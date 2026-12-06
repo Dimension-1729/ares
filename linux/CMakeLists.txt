@@ -111,6 +111,15 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/packaging/${APPLICATION_ID}.desktop"
 install(FILES "${PROJECT_SOURCE_DIR}/../assets/icon/icon.png"
   DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/1024x1024/apps"
   RENAME "${APPLICATION_ID}.png" COMPONENT Runtime)
+# Taskbars request 16-32 px icons and some theme engines draw nothing at all
+# rather than downscale a lone 1024 px source (#455), so pre-rendered sizes
+# ship alongside it. Sources are checked in at assets/icon/hicolor/.
+foreach(icon_size 16 22 24 32 48 64 96 128 256 512)
+  install(FILES
+    "${PROJECT_SOURCE_DIR}/../assets/icon/hicolor/${icon_size}x${icon_size}/com.hermesagent.ares.png"
+    DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/${icon_size}x${icon_size}/apps"
+    RENAME "${APPLICATION_ID}.png" COMPONENT Runtime)
+endforeach()
 
 add_executable(ares-pty ../native/terminal/pty_posix.cc)
 target_link_libraries(ares-pty PRIVATE util)

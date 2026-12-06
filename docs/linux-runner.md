@@ -18,7 +18,7 @@ tar -C "$bundle" -czf ares-linux-arm64.tar.gz .
 
 `flutter pub get`, not just `dart pub get`, generates Flutter's native plugin registrations. No Linux-only pub dependency or custom engine is needed. The host must provide a GTK3 graphical session/GL driver and the runtime libraries used by the build, including GStreamer and libsecret. Saved credentials need an unlocked Secret Service on the session D-Bus. Audio recording has separate PulseAudio-compatible utilities and encoder requirements; it was not tested by this launch smoke. PDF attachment previews are not available on Linux: pdfx has no Linux renderer and the runner installs no `attachment_pdf` channel, so the preview shows Save/Share instead (Android, iOS, macOS and Windows render pages).
 
-The bundle installs the desktop entry in `share/applications/` and the matching launcher icon at `share/icons/hicolor/1024x1024/apps/com.hermesagent.ares.png`.
+The bundle installs the desktop entry in `share/applications/` and the matching launcher icon at `share/icons/hicolor/1024x1024/apps/com.hermesagent.ares.png`, plus pre-rendered sizes 16, 22, 24, 32, 48, 64, 96, 128, 256 and 512 px in the same tree (`share/icons/hicolor/<size>x<size>/apps/`). The size set exists because taskbars request 16-32 px and some theme engines draw nothing when only a 1024 px source is present; the sources are checked in at `assets/icon/hicolor/`.
 
 ## Desktop integration (tray, quick entry, hotkey, power, capture)
 
