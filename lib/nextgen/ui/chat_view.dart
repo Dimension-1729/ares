@@ -112,7 +112,6 @@ import '../../core/widgets/client_held_queue_bar.dart';
 import '../../core/widgets/keyboard_room.dart';
 import '../../core/widgets/prepared_image_recovery.dart';
 import '../../core/services/live_change_refresher.dart';
-import '../../core/services/prepared_image_store.dart';
 import '../../core/services/voice_composer_adapter.dart';
 import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
@@ -1165,11 +1164,16 @@ class _NgChatViewState extends State<NgChatView>
       _showSessionFiles = false;
       _preview.close();
       _composerRevision.value++;
-      final recovered = _drafts.where(PreparedImageStore.isRestored).toList();
-      if (recovered.isNotEmpty) {
-        _drafts.removeWhere(PreparedImageStore.isRestored);
+      // Staged drafts belong to the chat they were staged in. The intake
+      // queue already drops a draft whose chat was swapped out from under
+      // it (see _queueDraft); the same holds once a draft is staged: the
+      // swap drops every one of them, restored or freshly staged, so the
+      // next send can never upload the old chat's files into the new one.
+      final staged = List.of(_drafts);
+      if (staged.isNotEmpty) {
+        _drafts.clear();
         _input.clear();
-        unawaited(old.chat.attachmentService.removeAll(recovered));
+        unawaited(old.chat.attachmentService.removeAll(staged));
       }
       old.chat.removeListener(_onChat);
       old.chat.agentBrowser.removeListener(_onAgentBrowserChanged);
@@ -2201,6 +2205,7 @@ class _NgChatViewState extends State<NgChatView>
       );
       return;
     }
+    final owner = chat;
     await captureScreenIntoDraft(
       context,
       controller: widget.screenCapture,
@@ -2208,14 +2213,23 @@ class _NgChatViewState extends State<NgChatView>
         if (!mounted) return;
         setState(() => _preparing = true);
         try {
-          final draft = await chat.attachmentService.prepareImage(
+          final draft = await owner.attachmentService.prepareImage(
             sourcePath: png.path,
             displayName: name,
             existingDrafts: _drafts,
             mode: AttachmentDraftMode.remoteGateway,
             maxTotalBytes: maxNextGenAttachmentDraftBytes,
           );
-          if (mounted) setState(() => _drafts.add(draft));
+          if (!mounted) return;
+          if (!identical(owner, chat)) {
+            // The host swapped the chat while the capture was in flight.
+            // The draft belongs to the chat that asked for the capture:
+            // it is dropped, never staged in the other chat — the same
+            // invariant _queueDraft holds for file intake.
+            unawaited(owner.attachmentService.removeAll([draft]));
+            return;
+          }
+          setState(() => _drafts.add(draft));
         } on AttachmentDraftException catch (e) {
           if (mounted) ngToast(context, e.message);
         } finally {

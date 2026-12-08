@@ -619,6 +619,57 @@ void main() {
     );
   }
 
+  testWidgets(
+    'chat swap after intake completes drops the staged drafts (unkeyed swap): they never render or send in the other chat',
+      (tester) async {
+        final h = await pump(tester, keyed: false);
+        final other = NgChatController(h.gateway, sessionId: 'stored-2')
+          ..runtimeId = 'rt-2';
+        addTearDown(other.dispose);
+        final first = h.chat.value;
+        // All intake finishes first: the drafts are fully staged in A's
+        // composer, chips and all.
+        target(tester).onFiles(make(2, 'a'));
+        await _drain(tester, done: () => _chips().length >= 2);
+        expect(_chips(), hasLength(2));
+        // The two staged drafts hold prepared cache files on disk; the
+        // swap must release them, not just forget them.
+        late List<String> stagedFiles;
+        await tester.runAsync(() async {
+          stagedFiles = root
+              .listSync(recursive: true)
+              .whereType<File>()
+              .where((f) => f.uri.pathSegments.last.startsWith('draft-'))
+              .map((f) => f.path)
+              .toList();
+        });
+        expect(stagedFiles, hasLength(2));
+        // The host swaps the chat without remounting the view.
+        h.chat.value = other;
+        await tester.pump();
+        await _drain(tester);
+        _log('swap-after-staged chips in B=${_chips()}');
+        expect(_chips(), isEmpty);
+        await tester.runAsync(() async {
+          for (var i = 0; i < 50 && stagedFiles.any((f) => File(f).existsSync()); i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 20));
+          }
+        });
+        expect(
+          stagedFiles.where((f) => File(f).existsSync()),
+          isEmpty,
+          reason: 'the swap released the drafts but not their cache files',
+        );
+        // Back to A: the staged drafts were dropped with the chat they were
+        // staged in, never re-staged later.
+        h.chat.value = first;
+        await tester.pump();
+        await _drain(tester);
+        _log('swap-after-staged chips back in A=${_chips()}');
+        expect(_chips(), isEmpty);
+      },
+    );
+
   testWidgets('NR7 a send refuses more than maxRemoteAttachmentDrafts '
       '(NextGen limits)', (tester) async {
     final service = AttachmentDraftService(
