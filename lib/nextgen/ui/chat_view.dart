@@ -4005,8 +4005,14 @@ class _NgChatViewState extends State<NgChatView>
           onRewound: (text) {
             if (!mounted) return;
             chat.resync();
-            _input.text = text;
-            _input.selection = TextSelection.collapsed(offset: text.length);
+            // Never write over newer typing: like the session-files hand-off
+            // beside it, append to a draft the user already typed instead of
+            // silently discarding it.
+            final current = _input.text.trim();
+            _input.text = current.isEmpty ? text : '$current\n$text';
+            _input.selection = TextSelection.collapsed(
+              offset: _input.text.length,
+            );
           },
           onRestored: () {
             if (mounted) chat.resync();
