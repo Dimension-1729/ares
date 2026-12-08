@@ -179,6 +179,27 @@ class NgChatAgent {
   final bool showBack;
 }
 
+// The dialog, not the originating view's Future, owns this registration.
+// Navigator teardown can dispose a route without resolving showDialog's Future.
+class _ErrorDetailsLifetime extends StatefulWidget {
+  const _ErrorDetailsLifetime({required this.child, required this.onDispose});
+  final Widget child;
+  final VoidCallback onDispose;
+  @override
+  State<_ErrorDetailsLifetime> createState() => _ErrorDetailsLifetimeState();
+}
+
+class _ErrorDetailsLifetimeState extends State<_ErrorDetailsLifetime> {
+  @override
+  void dispose() {
+    widget.onDispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 class NgChatView extends StatefulWidget {
   const NgChatView({
     super.key,
@@ -4287,38 +4308,45 @@ class _NgChatViewState extends State<NgChatView>
     final source = chat;
     source.beginLocalEdit(row);
     var draft = row.text;
-    try {
-      final result = await showDialog<String>(
+    // The release lives in the dialog's own dispose, not a finally here:
+    // Navigator teardown can dispose the route without resolving
+    // showDialog's Future, and a lock stranded by that skips this row in
+    // every later drain. On a normal pop the Future completes before the
+    // route disposes, so the edit lands while the lock is still held.
+    unawaited(
+      showDialog<String>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: Text(
-            context
-                .sharedL10n
-                .release_core_client_held_queue_bar_edit_unsent_prompt,
-          ),
-          content: TextFormField(
-            initialValue: draft,
-            onChanged: (v) => draft = v,
-            maxLines: 4,
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(context.sharedL10n.cancel),
+        builder: (context) => _ErrorDetailsLifetime(
+          onDispose: () => source.endLocalEdit(row),
+          child: AlertDialog(
+            title: Text(
+              context
+                  .sharedL10n
+                  .release_core_client_held_queue_bar_edit_unsent_prompt,
             ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, draft),
-              child: Text(context.sharedL10n.save),
+            content: TextFormField(
+              initialValue: draft,
+              onChanged: (v) => draft = v,
+              maxLines: 4,
             ),
-          ],
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(context.sharedL10n.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, draft),
+                child: Text(context.sharedL10n.save),
+              ),
+            ],
+          ),
         ),
-      );
-      if (mounted && source == chat && result != null) {
-        source.editLocalQueue(row, result);
-      }
-    } finally {
-      source.endLocalEdit(row);
-    }
+      ).then((result) {
+        if (mounted && source == chat && result != null) {
+          source.editLocalQueue(row, result);
+        }
+      }),
+    );
   }
 
   NgQueued? _queuedByKey(String id) {
