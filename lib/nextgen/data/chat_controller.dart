@@ -3222,7 +3222,10 @@ class NgChatController extends ChangeNotifier
     } else {
       if (!canonical) _legacyDropSettledTurn = true;
       if (wasRunning) {
-        // It ended while the app was away.
+        // It ended while the app was away. The resume snapshot says the turn
+        // is over but carries no outcome field, so a failed or stopped turn
+        // cannot be told from a clean one here; the reset at least keeps the
+        // previous turn's flags from leaking into this turn's notification.
         lastTurnFailed = false;
         lastTurnInterrupted = false;
         _finishTurn();
@@ -3480,6 +3483,8 @@ class NgChatController extends ChangeNotifier
         turnFailure = FailureSurface.parse(
           p['surface'] ?? p['error_surface'] ?? p,
         );
+        lastTurnFailed = true;
+        lastTurnInterrupted = false;
         _finishTurn(failed: true);
       case 'message.complete' || 'turn.end':
         final live = running;
