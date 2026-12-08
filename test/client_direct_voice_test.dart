@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/client_direct_voice.dart';
@@ -50,6 +51,10 @@ final _elevenLabsJson = {
     'voice': 'Jenny',
   },
 };
+
+/// A TTS config with a tiny timeout, for the timeout test.
+Map<String, dynamic> _configJsonWithTts(Map<String, dynamic> tts) =>
+    {..._configJson, 'tts': tts};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -347,5 +352,127 @@ void main() {
     final config = parseVoiceClientConfig(_configJson)!;
     expect(config.stt!.toString(), isNot(contains('fixture')));
     expect(config.tts!.toString(), isNot(contains('fixture')));
+  });
+
+  group('TTS failure surfaces and logs', () {
+    final logs = <String>[];
+
+    setUp(() {
+      logs.clear();
+      debugPrint = (message, {int? wrapWidth}) =>
+          logs.add(message is String ? message : message.toString());
+    });
+
+    tearDown(() {
+      debugPrint = debugPrintThrottled;
+    });
+
+    test('timeout_s defaults to 30 and parses when given', () {
+      final config = parseVoiceClientConfig(_configJson)!;
+      expect(config.tts!.timeoutSeconds, 30);
+      final parsed = parseVoiceClientConfig(
+        _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'timeout_s': 8,
+        }),
+      )!;
+      expect(parsed.tts!.timeoutSeconds, 8);
+      final nonPositive = parseVoiceClientConfig(
+        _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'timeout_s': 0,
+        }),
+      )!;
+      expect(nonPositive.tts!.timeoutSeconds, 30);
+    });
+
+    test('a slow TTS provider times out and reports the provider', () async {
+      final store = VoiceClientConfigStore(
+        fetchConfig: () async => _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'timeout_s': 0.05,
+        }),
+        httpClient: MockClient((_) async {
+          await Future<void>.delayed(const Duration(seconds: 5));
+          return http.Response('late', 200);
+        }),
+      );
+      addTearDown(store.dispose);
+      final config = await store.configFor('conn::profile');
+      await expectLater(
+        store.synthesize('Too slow.', config: config),
+        throwsA(
+          isA<ClientDirectVoiceException>().having(
+            (error) => error.message,
+            'message',
+            contains('openai'),
+          ),
+        ),
+      );
+      expect(logs, isNotEmpty);
+      expect(logs.join('\n'), isNot(contains('fixture-tts-key')));
+      expect(logs.join('\n'), isNot(contains('tts.invalid')));
+    });
+
+    test('a non-2xx TTS answer throws the provider status', () async {
+      final store = VoiceClientConfigStore(
+        fetchConfig: () async => _configJson,
+        httpClient: MockClient((_) async => http.Response('quota', 429)),
+      );
+      addTearDown(store.dispose);
+      final config = await store.configFor('conn::profile');
+      await expectLater(
+        store.synthesize('A reply.', config: config),
+        throwsA(
+          isA<ClientDirectVoiceException>().having(
+            (error) => error.message,
+            'message',
+            contains('HTTP 429'),
+          ),
+        ),
+      );
+    });
+
+    test('a thrown TTS transport still reports, and relays nothing', () async {
+      // The OSError message carries real secret shapes: the call's API key,
+      // a bare sk_ key, the base URL and a credentialed URI. Assembled from
+      // adjacent literals so no single line of source carries a complete
+      // key-shaped token. None of them may reach the sanitized log line.
+      final store = VoiceClientConfigStore(
+        fetchConfig: () async => _configJson,
+        httpClient: MockClient((_) async => throw SocketException(
+          'failed',
+          osError: OSError(
+            'refused fixture-tts-key sk_'
+            'Zx9yKa1b2c3d4E5f '
+            'https://tts.invalid/v1 '
+            'https://user:'
+            'secretpass'
+            '@tts.invalid/v1?api_key=leak',
+            111,
+          ),
+        )),
+      );
+      addTearDown(store.dispose);
+      final config = await store.configFor('conn::profile');
+      await expectLater(
+        store.synthesize('A reply.', config: config),
+        throwsA(
+          isA<ClientDirectVoiceException>().having(
+            (error) => error.message,
+            'message',
+            contains('openai'),
+          ),
+        ),
+      );
+      // The sanitized log line carries neither the key, an sk_ secret, the
+      // host, the URI password, nor the leaked query value.
+      final log = logs.join('\n');
+      expect(log, isNot(contains('fixture-tts-key')));
+      expect(log, isNot(contains('sk_')));
+      expect(log, isNot(contains('tts.invalid')));
+      expect(log, isNot(contains('secretpass')));
+      expect(log, isNot(contains('leak')));
+    });
   });
 }

@@ -23,6 +23,7 @@ import '../../core/services/barge_in_preference.dart';
 import '../../core/services/client_direct_voice_speaker.dart';
 import '../../core/services/hands_free_speech.dart';
 import '../../core/services/streaming_tts_speaker.dart';
+import '../../core/services/voice_error_detail.dart';
 
 class NgReadAloud extends ChangeNotifier {
   NgReadAloud({
@@ -99,6 +100,11 @@ class NgReadAloud extends ChangeNotifier {
 
   /// Set by the view to surface playback failures as a toast.
   void Function()? onUnavailable;
+
+  /// Set by the view to surface a provider-direct synthesis failure (the
+  /// already key-free, localised message) as a toast. When null such a
+  /// failure still clears the reading state; it is simply not named.
+  void Function(String message)? onDirectVoiceError;
 
   /// The key of the reply currently being read, if any.
   String? get readingKey => _readingKey;
@@ -271,6 +277,7 @@ class NgReadAloud extends ChangeNotifier {
     HandsFreeSpeechOutcome? outcome;
     var interrupted = false;
     var ended = false;
+    String? directMessage;
     try {
       await _configureVoice();
       if (_disposed || intent != _generation) return;
@@ -300,7 +307,20 @@ class NgReadAloud extends ChangeNotifier {
         );
       }
       outcome = await _speak(spoken, intent);
-    } catch (_) {
+    } on SurfacedVoiceException catch (error) {
+      // A provider-direct synthesis failure: name it, key-free.
+      debugPrint(
+        '[nextgen-read-aloud] failed: ${sanitizeVoiceErrorDetail(error)}',
+      );
+      outcome = HandsFreeSpeechOutcome.failed;
+      // A blank (whitespace-only) message names nothing: parity with the
+      // Classic snackbar, which falls back to the generic unavailable toast.
+      final surfaced = error.surfacedMessage;
+      if (surfaced.trim().isNotEmpty) directMessage = surfaced;
+    } catch (error) {
+      debugPrint(
+        '[nextgen-read-aloud] failed: ${sanitizeVoiceErrorDetail(error)}',
+      );
       outcome = HandsFreeSpeechOutcome.failed;
     } finally {
       ended = true;
@@ -315,6 +335,14 @@ class NgReadAloud extends ChangeNotifier {
     if (outcome == null || _disposed || intent != _generation) return;
     _readingKey = null;
     notifyListeners();
+    if (directMessage != null) {
+      final named = onDirectVoiceError;
+      if (named != null) {
+        named(directMessage);
+        return;
+      }
+      // No view hooked up to name it: the generic notice still fires.
+    }
     if (outcome != HandsFreeSpeechOutcome.completed &&
         outcome != HandsFreeSpeechOutcome.canceled) {
       onUnavailable?.call();

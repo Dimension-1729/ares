@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/controllers/hands_free_conversation_controller.dart'
     show HandsFreeSpeechOutcome;
+import 'package:hermes_android/core/services/client_direct_voice.dart'
+    show ClientDirectVoiceException;
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/hands_free_speech.dart';
 import 'package:hermes_android/core/services/ws_client.dart' show StreamEvent;
@@ -30,6 +32,8 @@ class _FakeSpeaker implements VoiceReplySpeaker {
   int prepares = 0;
   bool prepareResult = true;
   bool gated = false;
+  bool throwDirect = false;
+  String directMessage = 'openai TTS error (HTTP 401)';
   Completer<HandsFreeSpeechOutcome>? gate;
   HandsFreeSpeechOutcome outcome = HandsFreeSpeechOutcome.completed;
 
@@ -45,6 +49,9 @@ class _FakeSpeaker implements VoiceReplySpeaker {
     required bool Function() isCurrent,
   }) {
     spoken.add(text);
+    if (throwDirect) {
+      throw ClientDirectVoiceException(directMessage);
+    }
     if (!isCurrent()) return Future.value(HandsFreeSpeechOutcome.canceled);
     if (gated) {
       final c = gate = Completer<HandsFreeSpeechOutcome>();
@@ -308,6 +315,57 @@ void main() {
       expect(unavailable, 1);
       expect(controller.readingKey, isNull);
     });
+
+    test('a provider-direct rejection surfaces its message', () async {
+      final fake = _FakeSpeaker()..throwDirect = true;
+      final controller = NgReadAloud(speaker: fake);
+      addTearDown(controller.dispose);
+      var unavailable = 0;
+      final surfaced = <String>[];
+      controller.onUnavailable = () => unavailable++;
+      controller.onDirectVoiceError = surfaced.add;
+
+      await controller.read('a', 'A reply.');
+      expect(controller.readingKey, isNull);
+      expect(fake.spoken, ['A reply.']);
+      expect(surfaced, ['openai TTS error (HTTP 401)']);
+      expect(unavailable, 0);
+    });
+
+    test(
+      'a provider-direct rejection without a named callback still announces',
+      () async {
+        final fake = _FakeSpeaker()..throwDirect = true;
+        final controller = NgReadAloud(speaker: fake);
+        addTearDown(controller.dispose);
+        var unavailable = 0;
+        controller.onUnavailable = () => unavailable++;
+
+        await controller.read('a', 'A reply.');
+        expect(controller.readingKey, isNull);
+        expect(unavailable, 1);
+      },
+    );
+
+    test(
+      'a whitespace-only direct message falls back to unavailable, not named',
+      () async {
+        final fake = _FakeSpeaker()
+          ..throwDirect = true
+          ..directMessage = '   ';
+        final controller = NgReadAloud(speaker: fake);
+        addTearDown(controller.dispose);
+        var unavailable = 0;
+        final surfaced = <String>[];
+        controller.onUnavailable = () => unavailable++;
+        controller.onDirectVoiceError = surfaced.add;
+
+        await controller.read('a', 'A reply.');
+        expect(controller.readingKey, isNull);
+        expect(surfaced, isEmpty);
+        expect(unavailable, 1);
+      },
+    );
   });
 
   group('NextGen transcript read aloud', () {
