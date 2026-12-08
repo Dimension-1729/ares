@@ -757,9 +757,27 @@ class NextGenGateway extends ChangeNotifier {
     return (active: active, cached: cached);
   }
 
+  /// Canonical clarify prompts whose answer RPC is still in flight, and the
+  /// subset the server settled (deadline `request.cancel`) before the RPC
+  /// came back. A late RPC error for a settled prompt must not re-present:
+  /// the question is closed, and re-presenting it would produce a card no
+  /// answer can dismiss. Every entry is consumed by its RPC's completion
+  /// (the call carries its own timeout), so both sets stay bounded by the
+  /// number of in-flight answers.
+  final _clarifyInFlight = <String>{};
+  final _clarifySettled = <String>{};
+
   /// Marks [id] answered (or cancelled) and tells listeners.
   void resolveRequest(String id) {
     _openPreviewRequests.remove(id);
+    // The answer path retires the request synchronously when it dispatches
+    // the RPC, so a settle that finds the id already gone while its answer
+    // RPC is in flight is the server's: tombstone it.
+    if (_clarifyInFlight.contains(id) &&
+        !openRequests.containsKey(id) &&
+        !_dropped.containsKey(id)) {
+      _clarifySettled.add(id);
+    }
     final open = openRequests.remove(id) != null;
     final dropped = _dropped.remove(id) != null;
     if (!open && !dropped) return;
@@ -1004,9 +1022,14 @@ class NextGenGateway extends ChangeNotifier {
 
   /// Builds and delivers a [NgServerRequest] for a canonical `clarify.request`
   /// event; false when the event carries no usable identity.
-  bool _surfaceCanonicalClarify(StreamEvent event) {
+  bool _surfaceCanonicalClarify(StreamEvent event) =>
+      _presentCanonicalClarify(event.data);
+
+  /// Surfaces one canonical clarify question. Also re-presents a question
+  /// whose answer RPC failed, so a refused send returns the card to the user
+  /// instead of silently dropping their answer.
+  bool _presentCanonicalClarify(Map<String, dynamic> p) {
     if (_disposed) return false;
-    final p = event.data;
     final id =
         p['prompt_id']?.toString().trim() ??
         p['request_id']?.toString().trim() ??
@@ -1021,9 +1044,9 @@ class NextGenGateway extends ChangeNotifier {
       id: id,
       method: 'clarify',
       params: Map<String, dynamic>.from(p),
-      respond: (result) => _respondCanonicalClarify(id, result),
+      respond: (result) => _respondCanonicalClarify(id, result, p),
       respondGuarded: (result, maySend) =>
-          _respondCanonicalClarify(id, result, maySend: maySend),
+          _respondCanonicalClarify(id, result, p, maySend: maySend),
     );
     final wrapped = NgServerRequest(request);
     openRequests[id] = wrapped;
@@ -1038,9 +1061,13 @@ class NextGenGateway extends ChangeNotifier {
   /// Sends a canonical clarify answer through the socket. The legacy peer-request
   /// path responds via a JSON-RPC server response; a canonical event is answered
   /// via the `clarify.respond` RPC (one prompt per event, flat question shape).
+  /// A refused RPC re-presents the question: claiming delivery while the answer
+  /// never reached the gateway would drop it silently and leave the agent
+  /// waiting out its own deadline.
   bool _respondCanonicalClarify(
     String id,
-    Map<String, dynamic> result, {
+    Map<String, dynamic> result,
+    Map<String, dynamic> question, {
     bool Function()? maySend,
   }) {
     final socket = this.socket;
@@ -1058,18 +1085,31 @@ class NextGenGateway extends ChangeNotifier {
               ),
           ]
         : [(questionId: null, answer: result['answer']?.toString() ?? '')];
-    for (final reply in replies) {
-      unawaited(
-        socket
-            .respondToClarify(
-              requestId: id,
-              answer: reply.answer,
-              questionId: reply.questionId,
-              maySend: maySend,
-            )
-            .then<void>((_) {}, onError: (_, _) {}),
-      );
-    }
+    _clarifyInFlight.add(id);
+    // The same guarded `clarify.respond` frame WsClient.respondToClarify
+    // sends, through the gateway's guarded call so a refusal is seen.
+    unawaited(
+      Future.wait([
+        for (final reply in replies)
+          callGuarded('clarify.respond', {
+            'request_id': id,
+            'answer': reply.answer,
+            'question_id': ?reply.questionId,
+          }, maySend: maySend),
+      ]).then<void>(
+        (_) {
+          _clarifyInFlight.remove(id);
+          _clarifySettled.remove(id);
+        },
+        onError: (_, _) {
+          _clarifyInFlight.remove(id);
+          // A prompt the server settled while the answer was in flight stays
+          // settled; anything else returns to the user for a retry.
+          if (_clarifySettled.remove(id)) return;
+          _presentCanonicalClarify(question);
+        },
+      ),
+    );
     return true;
   }
 
