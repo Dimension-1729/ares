@@ -902,9 +902,17 @@ bundle id deliberately differs from the Android application id
 `com.hermesagent.hermes_android`: App Store Connect's bundle-id form rejects
 underscores, so `com.hermesagent.ares` was registered for the iOS/macOS app
 container. This is a native Flutter port, not an APK wrapper or a web shell. Deployment
-floors are **iOS 15.0** and **macOS 13.0**; the Xcode 27 / Flutter 3.44 runner
+floors for current source builds are **iOS 16.4** and **macOS 13.0**; the Xcode 27 / Flutter 3.44 runner
 uses arm64-only `ARCHS` and a Podfile deployment-target clamp because Xcode 27
 rejects the older Flutter ancillary targets.
+
+Current source iOS builds also include **bundled Local Hermes** in the standard
+Runner app, exposed in onboarding and Settings without an experimental flavor.
+It can use a cloud provider without downloading a model; optional pinned local
+inference is foreground-only and still needs physical-device qualification.
+See [bundled iOS runtime and release gates](docs/local-runtime/bundled-ios.md).
+Previously published App Store/IPA versions linked above retain their published
+requirements; these source changes do not imply a new store release.
 
 ### Adaptive layout (size-driven, never a device-name check)
 

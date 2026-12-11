@@ -40,7 +40,9 @@ Future<bool> importPinnedLocalGguf(LocalRuntimeController controller) async {
       'Selected GGUF checksum does not match Qwen3 0.6B Q8_0.',
     );
   }
-  final documents = await getApplicationDocumentsDirectory();
+  final documents = Platform.isIOS
+      ? await getApplicationSupportDirectory()
+      : await getApplicationDocumentsDirectory();
   final models = Directory('${documents.path}/local-models');
   await models.create(recursive: true);
   final destination = File('${models.path}/${model.filename}');
@@ -51,8 +53,14 @@ Future<bool> importPinnedLocalGguf(LocalRuntimeController controller) async {
   await staging.delete().catchError((_) => staging);
   try {
     await source.copy(staging.path);
-    if (await staging.length() != model.expectedBytes) {
-      throw const FormatException('Imported GGUF copy was truncated.');
+    if (await staging.length() != model.expectedBytes ||
+        (await sha256.bind(staging.openRead()).first)
+                .toString()
+                .toLowerCase() !=
+            model.expectedSha256.toLowerCase()) {
+      throw const FormatException(
+        'Imported GGUF copy failed size/checksum verification.',
+      );
     }
     await staging.rename(destination.path);
     final modified = await destination.lastModified();
@@ -243,6 +251,7 @@ class _NgLocalRuntimeScreenState extends State<NgLocalRuntimeScreen> {
     });
     try {
       if (widget.controller.status.modelInstalled &&
+          widget.controller.capabilities.memorySufficient &&
           !widget.controller.status.localModelLoaded) {
         final loaded = await widget.controller.loadLocalModel();
         if (loaded['ok'] != true) {

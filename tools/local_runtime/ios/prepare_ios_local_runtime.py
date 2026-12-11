@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -330,6 +331,30 @@ def cmd_stage(cache_dir: Path, target_name: str, out_dir: Path | None) -> int:
         raise ValueError(f"Hermes archive SHA-256 mismatch: expected {expected_hermes}, got {actual_hermes}")
     shutil.copy2(hermes_src_tgz, hermes_dir / "hermes-mobile-runtime.tgz")
     shutil.copy2(hermes_src_manifest, hermes_dir / "hermes-mobile-runtime.manifest.json")
+
+    manifest = json.loads(hermes_src_manifest.read_text(encoding="utf-8"))
+    if (manifest["commit"] != artifact_lock["hermes_fork"]["fork_commit"]
+            or manifest["archive_sha256"] != expected_hermes):
+        raise ValueError("Hermes manifest does not match the release pin")
+
+    py_lock = artifact_lock["python_support"]
+    py_archive = cache_dir / "downloads" / py_lock["filename"]
+    if sha256_file(py_archive) != py_lock["sha256"]:
+        raise ValueError("Python support archive does not match release pin")
+    # Compare cached extracted Python files to the pinned archive, not merely
+    # the downloaded tarball. Never mutate the shared artifact cache.
+    py_root = cache_dir / "python/ios-b14"
+    with tarfile.open(py_archive) as tf:
+        for member in tf:
+            if member.isfile():
+                cached = py_root / member.name
+                stream = tf.extractfile(member)
+                if stream is None or not cached.is_file() or hashlib.sha256(stream.read()).hexdigest() != sha256_file(cached):
+                    raise ValueError(f"Python extracted input mismatch: {member.name}")
+    llama = artifact_lock["llama_xcframework"]["slices"][target_name]
+    if sha256_file(cache_dir / "llama/AresLlama.xcframework" / llama["path"]) != llama["sha256"]:
+        raise ValueError("AresLlama slice does not match release pin")
+    shutil.copy2(LOCK_DIR / "runtime-artifacts.lock.json", hermes_dir / "runtime-artifacts.lock.json")
 
     # 4. Write stage marker
     (stage_dir / ".staged-manifest.json").write_text(

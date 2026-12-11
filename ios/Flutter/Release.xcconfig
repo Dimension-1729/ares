@@ -4,3 +4,4 @@
 // Xcode 27 lipo rejects Flutter 3.44 multi-arch -verify_arch; build arm64-only
 // (Apple Silicon simulators and devices). See macos/Runner/Configs for same fix.
 ARCHS = arm64
+#include "LocalRuntime-Common.xcconfig"
