@@ -142,6 +142,8 @@ Map<String, dynamic> _canonicalSnapshot({
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // Chat open now restores the device-local inline bot correlation ledger.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group(
     'Canonical undo (session.mutate rewind) with revision/generation fences',

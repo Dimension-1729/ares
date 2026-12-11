@@ -77,6 +77,8 @@ class _ReplayGateway extends NextGenGateway {
 void main() {
   HttpOverrides? savedHttpOverrides;
   setUp(() {
+    // Ordinary-chat recovery reads its device-local bot ledger on open.
+    SharedPreferences.setMockInitialValues({});
     savedHttpOverrides = HttpOverrides.current;
     HttpOverrides.global = null;
   });
