@@ -254,6 +254,40 @@ String _meta(WidgetTester tester, String id) =>
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  testWidgets(
+    'actual serialized Kanban provenance appears without local tool seed',
+    (tester) async {
+      final gateway = NextGenGateway(_connection());
+      final source = FakeKanbanSource();
+      final chat = _chat(gateway, 'chat-a', source);
+      await _show(tester, gateway, chat);
+      final task =
+          jsonDecode(
+                File(
+                  'test/fixtures/group_workspace_kanban_task.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      source.put('default', task);
+      source.put('default', {
+        ...task,
+        'id': 't_other',
+        'session_id': 'other-chat',
+      });
+      source.emit('default', [
+        {'id': 1, 'kind': 'created', 'task_id': task['id']},
+      ]);
+      await _settle(tester);
+      expect(find.byKey(_section), findsOneWidget);
+      await tester.tap(find.byKey(_section));
+      await _settle(tester);
+      expect(_row('t_fixture'), findsOneWidget);
+      expect(_row('t_other'), findsNothing);
+      await _close(tester, gateway);
+      expect(source.watching, isEmpty);
+    },
+  );
+
   testWidgets('kanban_create in a turn makes a row appear with its status, '
       'and a board event updates it', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -264,8 +298,8 @@ void main() {
     final chat = _chat(gateway, 'chat-a', source);
     await _show(tester, gateway, chat);
     expect(find.byKey(_section), findsNothing);
-    // A chat with nothing on the board keeps no stream open.
-    expect(source.watching, isEmpty);
+    // Even before its first card, the chat follows authoritative provenance.
+    expect(source.watching, {'default'});
 
     source.put('default', _task('t_1', status: 'todo'));
     final call = kanbanCreateEvent(
