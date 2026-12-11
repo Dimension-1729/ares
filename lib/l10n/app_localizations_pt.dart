@@ -44,6 +44,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get attachment_audio_seek => 'Posição do áudio';
 
   @override
+  String get ng_inline_bot_text_only => 'Turno de bot separado · apenas texto';
+
+  @override
   String get workspace_workers => 'Subagentes ativos';
 
   @override
@@ -21365,6 +21368,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get attachment_audio_seek => 'Posição do áudio';
+
+  @override
+  String get ng_inline_bot_text_only => 'Turno de bot separado · somente texto';
 
   @override
   String get workspace_workers => 'Subagentes ativos';

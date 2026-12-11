@@ -138,6 +138,7 @@ void main() {
     await chat.open();
     addTearDown(() async {
       chat.dispose();
+      await chat.inlineBotShutdown;
       gateway.dispose();
       await server.close();
       HermesSignInVault.resetForTesting();
@@ -145,6 +146,35 @@ void main() {
     });
     return (server, chat);
   }
+
+  test(
+    'explicit tags submit isolated turns alongside the selected model',
+    () async {
+      final (server, chat) = await fixture();
+      expect(
+        await chat.send('Ask @ops @ops and @hermes', submissionId: 'inline-1'),
+        isTrue,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+      final sends = server.calls('prompt.submit');
+      expect(sends, hasLength(3));
+      expect(sends.map((p) => p['profile']).toSet(), {
+        'work',
+        'ops',
+        'default',
+      });
+      expect(sends.map((p) => p['session_id']).toSet(), hasLength(3));
+      expect(sends.first['session_id'], 'stored-1');
+      expect(sends.first['text'], contains('Do not contact these agents'));
+      expect(server.calls('session.create'), hasLength(2));
+      for (final params in server.calls('session.create')) {
+        expect(params['follow_profile_config'], isTrue);
+        expect(params['hidden'], isTrue);
+        expect(params.containsKey('model'), isFalse);
+      }
+      expect(server.refused, isEmpty);
+    },
+  );
 
   test(
     'unsupported roster refuses before submit without leaking server details',
@@ -200,9 +230,16 @@ void main() {
       server.handler = (method, params) =>
           method == 'profiles.list' ? {'profiles': []} : null;
       await chat.send('@ops help', submissionId: 'stable');
-      expect(server.calls('prompt.submit').last['text'], first['text']);
+      expect(
+        server
+            .calls('prompt.submit')
+            .where((p) => p['session_id'] == 'stored-1')
+            .last['text'],
+        first['text'],
+      );
       expect(server.calls('prompt.submit').last['submission_id'], 'stable');
-      expect(server.calls('profiles.list'), hasLength(1));
+      expect(server.calls('profiles.list'), hasLength(2));
+      expect(server.calls('session.create'), isEmpty);
       chat.debugApplyHistory([
         {'role': 'user', 'content': first['text']},
       ]);
@@ -225,6 +262,7 @@ void main() {
       final chat = NgChatController(gateway, sessionId: 'stored-1');
       addTearDown(() async {
         chat.dispose();
+        await chat.inlineBotShutdown;
         gateway.dispose();
         await server.close();
         HermesSignInVault.resetForTesting();
@@ -236,11 +274,15 @@ void main() {
         await chat.send('Ask @ops to review', submissionId: 'mention-1'),
         isTrue,
       );
-      final params = server.calls('prompt.submit').single;
+      final params = server
+          .calls('prompt.submit')
+          .singleWhere((p) => p['session_id'] == 'stored-1');
       expect(params['session_id'], 'stored-1');
       expect(params['profile'], 'work');
       expect(params['submission_id'], 'mention-1');
-      expect(params['text'], contains('message_agent target: "ops"'));
+      expect(params['text'], contains('separate turns for agent profiles ops'));
+      expect(params['text'], contains('Do not contact these agents'));
+      expect(server.calls('prompt.submit'), hasLength(2));
       final capture = Platform.environment['ARES_MENTION_WIRE'];
       if (capture != null) File(capture).writeAsStringSync(jsonEncode(params));
       expect(params.containsKey('agent_targets'), isFalse);

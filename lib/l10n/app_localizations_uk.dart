@@ -44,6 +44,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attachment_audio_seek => 'Позиція аудіо';
 
   @override
+  String get ng_inline_bot_text_only => 'Окремий хід бота · лише текст';
+
+  @override
   String get workspace_workers => 'Активні субагенти';
 
   @override

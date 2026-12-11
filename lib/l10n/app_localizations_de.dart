@@ -44,6 +44,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attachment_audio_seek => 'Audioposition';
 
   @override
+  String get ng_inline_bot_text_only => 'Separater Bot-Durchlauf · nur Text';
+
+  @override
   String get workspace_workers => 'Aktive Unteragenten';
 
   @override

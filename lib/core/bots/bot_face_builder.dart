@@ -86,10 +86,11 @@ Widget buildBotFace(
   Uint8List? picture,
   Map<String, PantheonLook> localPantheon = const {},
   Key? faceKey,
+  AgentActivity? activityOverride,
 }) => ListenableBuilder(
   listenable: AgentActivityBoard.instance,
   builder: (context, _) {
-    final activity = botActivityOf(bot);
+    final activity = activityOverride ?? botActivityOf(bot);
     if (botShowsPicture(bot, picture)) {
       final look = botAppearance(bot.name, bot.look);
       return AgentActivityHalo(

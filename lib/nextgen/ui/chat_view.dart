@@ -3,6 +3,9 @@
 // pill composer (model chip, dictation, send/stop, steer or queue while busy).
 import 'dart:async';
 import 'dart:io';
+import '../../core/bots/agent_activity.dart';
+import '../../core/bots/bot_face_builder.dart';
+import '../../core/services/remote_workspace.dart' show botDesktopDisplayName;
 import '../../core/workspace/terminal_chat_link.dart';
 import '../../core/services/hermes_deeplink.dart' show appendComposerPrefill;
 import '../../core/services/connection_manager.dart';
@@ -139,6 +142,8 @@ import '../nextgen_l10n.dart';
 import 'generation_speed_scope.dart';
 import '../../core/services/android_share_intent_service.dart';
 import '../../core/desktop/screen_capture.dart';
+
+part 'inline_bot_turn_view.dart';
 
 /// The agent a chat belongs to (Agents menu): its avatar and name stand in
 /// for the chat title, and greet an empty chat.
@@ -541,6 +546,12 @@ class _NgChatViewState extends State<NgChatView>
   static int _itemTailSize(NgItem item) => switch (item) {
     NgAssistantItem() =>
       item.text.length + item.reasoning.length + item.tools.length,
+    NgInlineBotItem() =>
+      item.chat?.items.fold<int>(
+        0,
+        (size, child) => size + _itemTailSize(child),
+      ) ??
+      0,
     NgUserItem() => item.text.length,
     NgNoticeItem() => item.text.length,
     _ => 0,
@@ -552,8 +563,8 @@ class _NgChatViewState extends State<NgChatView>
   }
 
   void _alignReplyStart() {
-    if (!_scroll.hasClients || chat.items.isEmpty) return;
-    final row = _transcriptRows[chat.items.last.key]?.currentContext
+    if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
+    final row = _transcriptRows[chat.transcriptItems.last.key]?.currentContext
         ?.findRenderObject();
     final viewport = _transcriptViewport.currentContext?.findRenderObject();
     if (row is! RenderBox ||
@@ -579,7 +590,7 @@ class _NgChatViewState extends State<NgChatView>
   /// reader's visible passage, in place instead of following streamed text.
   void _queueTranscriptAnchor() {
     if (_transcriptFramePending || _preservingTranscript) return;
-    final tail = chat.items.lastOrNull;
+    final tail = chat.transcriptItems.lastOrNull;
     final tailKey = tail?.key;
     final tailSize = tail == null ? 0 : _itemTailSize(tail);
     final tailGrew =
@@ -610,10 +621,10 @@ class _NgChatViewState extends State<NgChatView>
       if (!mounted || owner != chat || navigation != _transcriptNavigation) {
         return;
       }
-      if (!_scroll.hasClients || chat.items.isEmpty) return;
+      if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
       if (_followReply) {
         if (chat.viewingHistoryWindow) return;
-        if (_transcriptRows[chat.items.last.key]?.currentContext != null) {
+        if (_transcriptRows[chat.transcriptItems.last.key]?.currentContext != null) {
           _alignReplyStart();
           return;
         }
@@ -4257,10 +4268,10 @@ class _NgChatViewState extends State<NgChatView>
   );
 
   Widget _transcript(NgColors c) {
-    if (chat.loadingHistory && chat.items.isEmpty) {
+    if (chat.loadingHistory && chat.transcriptItems.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (chat.items.isEmpty) {
+    if (chat.transcriptItems.isEmpty) {
       final brand = chat.isNew && chat.historyError == null;
       final agent = widget.agent;
       if (agent != null && chat.historyError == null) {
@@ -4329,7 +4340,7 @@ class _NgChatViewState extends State<NgChatView>
         ),
       );
     }
-    final items = chat.items;
+    final items = chat.transcriptItems;
     final itemKeys = items.map((i) => i.key).toSet();
     _transcriptRows.removeWhere((key, _) => !itemKeys.contains(key));
     final lastUserIndex = items.lastIndexWhere((i) => i is NgUserItem);
@@ -4527,11 +4538,12 @@ class _NgChatViewState extends State<NgChatView>
   }
 
   Widget _row(NgColors c, NgItem item, int i, int lastUserIndex) {
-    final items = chat.items;
+    final items = chat.transcriptItems;
     final itemKeys = items.map((i) => i.key).toSet();
     _transcriptRows.removeWhere((key, _) => !itemKeys.contains(key));
     final verbose = verboseModeEnabled.value;
     return switch (item) {
+      NgInlineBotItem() => _inlineBotRow(c, item),
       NgUserItem() => _UserBubble(
         item: item,
         files: _filesClient,
@@ -5791,6 +5803,7 @@ class _SessionChipSyntax extends md.InlineSyntax {
 
 class _AssistantBlock extends StatefulWidget {
   const _AssistantBlock({
+    super.key,
     required this.item,
     this.onOpenSessionId,
     required this.last,
@@ -6548,6 +6561,7 @@ class _ToolRow extends StatelessWidget {
 /// What the agent is waiting on: approval, a question or a secret.
 class _InputPanel extends StatefulWidget {
   const _InputPanel({
+    super.key,
     required this.chat,
     required this.request,
     this.available = double.infinity,

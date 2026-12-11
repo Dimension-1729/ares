@@ -436,7 +436,7 @@ class PantheonMedallion extends StatefulWidget {
 }
 
 class _PantheonMedallionState extends State<PantheonMedallion>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   AnimationController? _spin;
 
   bool get _animate =>

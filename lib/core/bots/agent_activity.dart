@@ -151,7 +151,7 @@ class AgentActivityHalo extends StatefulWidget {
 }
 
 class _AgentActivityHaloState extends State<AgentActivityHalo>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   AnimationController? _beat;
 
   bool get _still => MediaQuery.maybeDisableAnimationsOf(context) ?? false;

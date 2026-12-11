@@ -9,6 +9,7 @@
   "attachment_audio_failed": "No se pudo reproducir este audio. Puede que el formato o códec no sea compatible o que se haya superado el límite de tamaño de la vista previa. Reintenta, guarda o comparte el archivo original.",
   "attachment_audio_seek": "Posición del audio",
   "@@locale": "es",
+  "ng_inline_bot_text_only": "Turno de bot independiente · solo texto",
   "workspace_workers": "Subagentes activos",
   "workers_unattached": "Solo se muestran cantidades. Para dirigir un subagente, elige Subagentes activos en el chat principal conectado.",
   "slash_local_arguments": "Este atajo no admite argumentos aquí. Usa los controles de la aplicación; se conservó tu borrador.",

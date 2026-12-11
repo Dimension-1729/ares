@@ -173,6 +173,12 @@ abstract class AppLocalizations {
   /// **'Audio position'**
   String get attachment_audio_seek;
 
+  /// No description provided for @ng_inline_bot_text_only.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate bot turn · text only'**
+  String get ng_inline_bot_text_only;
+
   /// No description provided for @workspace_workers.
   ///
   /// In en, this message translates to:

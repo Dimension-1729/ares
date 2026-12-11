@@ -44,6 +44,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attachment_audio_seek => '音声の再生位置';
 
   @override
+  String get ng_inline_bot_text_only => '独立したボットのターン · テキストのみ';
+
+  @override
   String get workspace_workers => '実行中のサブエージェント';
 
   @override

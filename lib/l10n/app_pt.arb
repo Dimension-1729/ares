@@ -9,6 +9,7 @@
   "attachment_audio_failed": "Não foi possível reproduzir este áudio. O formato ou codec pode não ser compatível, ou o limite de tamanho da pré-visualização foi excedido. Tente novamente, guarde ou partilhe o ficheiro original.",
   "attachment_audio_seek": "Posição do áudio",
   "@@locale": "pt",
+  "ng_inline_bot_text_only": "Turno de bot separado · apenas texto",
   "workspace_workers": "Subagentes ativos",
   "workers_unattached": "Apenas contagens. Para orientar um subagente, escolha Subagentes ativos na conversa principal ligada.",
   "slash_local_arguments": "Este atalho não aceita argumentos aqui. Use os controlos da aplicação; o rascunho foi mantido.",

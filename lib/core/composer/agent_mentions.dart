@@ -1,6 +1,6 @@
-/// Ordinary chat mentions are identification for message_agent, not fan-out.
-/// Matches Desktop hermes-bots/plugin.tsx's mention middleware: the current
-/// session composes its own message, and reports unavailable tools explicitly.
+/// Ordinary-chat mention tokenisation and exact local roster resolution.
+/// New sends use explicit client-owned bot turns; the legacy annotation helper
+/// remains for decoding and regression coverage of previously saved prompts.
 library;
 
 class AgentMentionResolutionException implements Exception {
@@ -13,7 +13,13 @@ String publicAgentMentionText(String text) {
   const ending =
       'If this session has no message_agent tool, agent messaging is unavailable here — say so.]';
   final start = text.lastIndexOf(marker);
-  return start >= 0 && text.endsWith(ending) ? text.substring(0, start) : text;
+  if (start >= 0 && text.endsWith(ending)) return text.substring(0, start);
+  const explicitMarker = '\n\n[Ares inline bot turns: ';
+  const explicitEnd = 'Their replies appear separately in this chat.]';
+  final explicitStart = text.lastIndexOf(explicitMarker);
+  return explicitStart >= 0 && text.endsWith(explicitEnd)
+      ? text.substring(0, explicitStart)
+      : text;
 }
 
 class AgentMentionToken {
@@ -36,7 +42,7 @@ Iterable<AgentMentionToken> agentMentionTokens(String text) sync* {
   }
 }
 
-String identifyAgentMentions(
+List<Map<String, dynamic>> resolveAgentMentionProfiles(
   String text,
   Map<String, dynamic> roster, {
   String? activeProfile,
@@ -65,11 +71,33 @@ String identifyAgentMentions(
     }
   }
   final seen = <String>{};
-  final lines = <String>[];
+  final resolved = <Map<String, dynamic>>[];
   for (final token in agentMentionTokens(text)) {
     final row = byHandle[token.handle.toLowerCase()];
     final name = row?['name'];
     if (name is! String || name == activeProfile || !seen.add(name)) continue;
+    resolved.add(Map<String, dynamic>.from(row!));
+  }
+  return resolved;
+}
+
+/// Legacy annotation decoder/contract, retained for old saved prompts.
+String identifyAgentMentions(
+  String text,
+  Map<String, dynamic> roster, {
+  String? activeProfile,
+}) {
+  final rows = resolveAgentMentionProfiles(
+    text,
+    roster,
+    activeProfile: activeProfile,
+  );
+  final hermesTaken = (roster['profiles'] as List).whereType<Map>().any(
+    (r) => r['name'] == 'hermes',
+  );
+  final lines = <String>[];
+  for (final row in rows) {
+    final name = row['name'] as String;
     final handle = name == 'default' && !hermesTaken ? 'hermes' : name;
     lines.add(
       '@$handle = agent profile "$name" (message_agent target: "$handle")',

@@ -44,6 +44,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override
+  String get ng_inline_bot_text_only => '별도 봇 턴 · 텍스트만';
+
+  @override
   String get workspace_workers => '실행 중인 하위 에이전트';
 
   @override

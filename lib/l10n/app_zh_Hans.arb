@@ -9,6 +9,7 @@
   "attachment_audio_failed": "无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。",
   "attachment_audio_seek": "音频位置",
   "@@locale": "zh_Hans",
+  "ng_inline_bot_text_only": "独立机器人回合 · 仅文本",
   "workspace_workers": "运行中的子代理",
   "workers_unattached": "仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。",
   "slash_local_arguments": "此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。",

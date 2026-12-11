@@ -77,6 +77,13 @@ abstract interface class NgTrackedChat {
   void dispose();
 }
 
+/// Optional activity owned by a chat but executed on dedicated profile
+/// gateways. Retention must not mistake a finished main model for an idle chat.
+abstract interface class NgOwnedWorkProvider {
+  bool get hasOwnedRunningWork;
+  bool get hasOwnedOpenRequest;
+}
+
 /// Optional replay cursor hook implemented by live chats so [NextGenGateway]
 /// can fold their watermarks into one `client.hello` round trip on reconnect.
 abstract interface class NgReplayCursorProvider {
@@ -659,12 +666,22 @@ class NextGenGateway extends ChangeNotifier {
 
   bool get isDisposed => _disposed;
 
-  bool get hasRunningChat => _trackedChats.any((c) => c.running);
+  bool get hasRunningChat => _trackedChats.any(
+    (c) =>
+        c.running ||
+        (c is NgOwnedWorkProvider &&
+            (c as NgOwnedWorkProvider).hasOwnedRunningWork),
+  );
 
   bool get hasOpenWork =>
       hasRunningChat ||
       openRequests.isNotEmpty ||
-      _trackedChats.any((c) => c.hasOpenRequest);
+      _trackedChats.any(
+        (c) =>
+            c.hasOpenRequest ||
+            (c is NgOwnedWorkProvider &&
+                (c as NgOwnedWorkProvider).hasOwnedOpenRequest),
+      );
 
   void addActivityListener(VoidCallback listener) =>
       _activityListeners.add(listener);
@@ -1370,12 +1387,7 @@ class NextGenGateway extends ChangeNotifier {
       throw const CapabilityException.superseded();
     }
     if (_ws != null) {
-      return _callDirect(
-        method,
-        params,
-        timeout: timeout,
-        maySend: maySend,
-      );
+      return _callDirect(method, params, timeout: timeout, maySend: maySend);
     }
     // Preserve compatibility with test subclasses that override `call`.
     return call(method, params, timeout: timeout);

@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/composer/agent_mentions.dart';
+import '../../core/bots/agent_activity.dart';
 
 import '../../core/agent_browser/agent_browser_controller.dart';
 import '../../core/agent_browser/agent_browser_platform.dart';
@@ -56,6 +57,8 @@ import 'slash_exec.dart';
 import 'phone_tool_requests.dart';
 import '../nextgen_l10n.dart';
 import '../nextgen_preferences.dart';
+
+part 'inline_bot_turns.dart';
 
 /// The gateway outcome for a per-chat model pick.
 sealed class NgModelSwitchResult {
@@ -853,7 +856,7 @@ class NgUsage {
 }
 
 class NgChatController extends ChangeNotifier
-    implements NgTrackedChat, NgReplayCursorProvider {
+    implements NgTrackedChat, NgReplayCursorProvider, NgOwnedWorkProvider {
   NgChatController(
     this.gateway, {
     String? sessionId,
@@ -861,13 +864,16 @@ class NgChatController extends ChangeNotifier
     String? workingDirectory,
     this.onCreated,
     this.onTurnFinished,
+    this.inlineBotChild = false,
+    this.dispatchInlineBotMentions = true,
+    this.sendOwner,
     AttachmentDraftService? attachmentService,
     String? initialText,
     // Keep the public named argument while the mutable field stays private.
     // ignore: prefer_initializing_formals
   }) : _workingDirectory = workingDirectory,
        _imageEpoch = ConnectionMutationBarrier.capture(gateway.connection.id),
-       storedId = sessionId,
+       _storedId = sessionId,
        draftKey = sessionId ?? ComposerDraftStore.newLocalKey(),
        attachmentService = attachmentService ?? AttachmentDraftService() {
     _initialText = initialText;
@@ -958,7 +964,9 @@ class NgChatController extends ChangeNotifier
     GatewayServerRequest req, {
     required bool fallbackOnly,
   }) {
-    if (_disposed || !draftOwnerCurrent) return false;
+    if (_disposed || !draftOwnerCurrent || sendOwner?.call() == false) {
+      return false;
+    }
     final sid = req.params['session_id']?.toString();
     final rt = runtimeId;
     if (sid == null || sid.isEmpty || rt == null || sid != rt) return false;
@@ -1024,6 +1032,56 @@ class NgChatController extends ChangeNotifier
   }
 
   final NextGenGateway gateway;
+  final bool inlineBotChild;
+
+  /// Canonical Bot Chat pages keep their existing model-owned message_agent
+  /// workflow; ordinary chat views explicitly orchestrate separate turns.
+  final bool dispatchInlineBotMentions;
+  final bool Function()? sendOwner;
+  late final _inlineBots = _InlineBotTurns(this);
+  @override
+  bool get hasOwnedRunningWork =>
+      !inlineBotChild &&
+      _inlineBots.current &&
+      _inlineBots.entries.any(
+        (e) =>
+            e.chat?.running == true ||
+            e.phase == 'creating' ||
+            e.phase == 'submitting',
+      );
+  @override
+  bool get hasOwnedOpenRequest =>
+      !inlineBotChild &&
+      _inlineBots.current &&
+      _inlineBots.entries.any((e) => e.chat?.hasOpenRequest == true);
+  Future<void> get inlineBotShutdown => _inlineBots.shutdown;
+  List<NgInlineBotItem> get inlineBotTurns =>
+      List.unmodifiable(_inlineBots.entries);
+
+  /// Stable request-time ordering without changing the main transcript or
+  /// feeding another bot's output into the selected model.
+  List<NgItem> get transcriptItems {
+    if (inlineBotChild || !_inlineBots.current || _inlineBots.entries.isEmpty) {
+      return items;
+    }
+    final result = List<NgItem>.of(items);
+    for (final entry in _inlineBots.entries) {
+      final index = result.indexWhere((item) {
+        final time = switch (item) {
+          NgUserItem() => item.time,
+          NgAssistantItem() => item.time,
+          NgNoticeItem() => item.time,
+          NgCommandItem() => item.time,
+          NgSystemItem() => item.time,
+          NgInlineBotItem() => item.time,
+        };
+        return time != null && time.isAfter(entry.time);
+      });
+      result.insert(index < 0 ? result.length : index, entry);
+    }
+    return result;
+  }
+
   @override
   final String draftKey;
 
@@ -1095,11 +1153,28 @@ class NgChatController extends ChangeNotifier
   final AttachmentDraftService attachmentService;
 
   /// The stored session id (`/api/sessions`), null until the first send.
+  String? _storedId;
   @override
-  String? storedId;
+  String? get storedId => _storedId;
+  set storedId(String? value) {
+    if (_storedId != value) {
+      _bindingEpoch++;
+      if (_storedId != null && !inlineBotChild) _inlineBots.dispose();
+    }
+    _storedId = value;
+  }
 
   /// The live session id on the current socket.
-  String? runtimeId;
+  int _bindingEpoch = 0;
+  String? _runtimeId;
+  String? get runtimeId => _runtimeId;
+  set runtimeId(String? value) {
+    if (_runtimeId != value) {
+      _bindingEpoch++;
+      if (_runtimeId != null && !inlineBotChild) _inlineBots.dispose();
+    }
+    _runtimeId = value;
+  }
 
   String title;
   final List<NgItem> items = [];
@@ -1736,6 +1811,7 @@ class NgChatController extends ChangeNotifier
     }
     unawaited(loadTimeline());
     await _attach();
+    if (!inlineBotChild && !_disposed) await _inlineBots.restore();
   }
 
   Future<void> _ensureInfo() async {
@@ -3630,7 +3706,7 @@ class NgChatController extends ChangeNotifier
   }
 
   void _onServerRequest(NgServerRequest req) {
-    if (_disposed) return;
+    if (_disposed || sendOwner?.call() == false) return;
     final id = req.sessionId;
     if (id == null || (id != runtimeId && id != storedId)) return;
     if (PhoneToolRequestBroker.handles(req)) {
@@ -3650,7 +3726,7 @@ class NgChatController extends ChangeNotifier
   // ── Actions ─────────────────────────────────────────────────────────
 
   Future<void> _ensureSession() async {
-    if (_disposed) {
+    if (_disposed || sendOwner?.call() == false) {
       throw StateError(ngL.ng_the_gateway_connection_dropped_try_again);
     }
     if (runtimeId != null && storedId != null) return;
@@ -3671,7 +3747,7 @@ class NgChatController extends ChangeNotifier
     _changed();
     try {
       await gateway.connected();
-      if (_disposed) {
+      if (_disposed || sendOwner?.call() == false) {
         throw StateError(ngL.ng_the_gateway_connection_dropped_try_again);
       }
       final cwd = workingDirectory;
@@ -3684,6 +3760,11 @@ class NgChatController extends ChangeNotifier
           // CanonicalCreateParams.source refuses the legacy 'desktop' hint on
           // the authority route; 'gui' is the canonical graphical surface (#291).
           'source': gateway.sessionAuthority ? 'gui' : 'desktop',
+          if (inlineBotChild) ...{
+            'title': title,
+            'hidden': true,
+            'follow_profile_config': true,
+          },
           if (cwd != null && cwd.trim().isNotEmpty) ...{
             'cwd': cwd,
             // Current legacy + canonical contracts declare this. Older closed
@@ -3993,6 +4074,7 @@ class NgChatController extends ChangeNotifier
     Map<String, Object> promptParams = const {},
   }) async {
     final trimmed = text.trim();
+    if (_disposed || sendOwner?.call() == false) return false;
     if (fleetTarget != null && promptParams.isNotEmpty) return false;
     // A fleet send is text only, on the exact bound route and runtime.
     if (fleetTarget != null &&
@@ -4058,6 +4140,7 @@ class NgChatController extends ChangeNotifier
       final epoch = socket?.socketEpoch;
       sameUploadOwner = () =>
           !_disposed &&
+          sendOwner?.call() != false &&
           live == runtimeId &&
           identical(socket, gateway.socket) &&
           epoch == socket?.socketEpoch &&
@@ -4100,8 +4183,8 @@ class NgChatController extends ChangeNotifier
             await _upload(draft, queued, wireImages, checkOwner);
         if (ref != null) refs.add(ref);
       }
-      // Desktop's ordinary-chat middleware identifies agents for message_agent.
-      // Resolve only this gateway's fresh roster; never fan out the user's draft.
+      // Explicit, user-authorised client orchestration. Roster resolution is
+      // frozen with this logical prompt; child sessions never use Bot Chat DMs.
       final retainedMention = _mentionPrompts[effectiveSubmissionId];
       if (retainedMention != null && retainedMention.$1 != trimmed) {
         throw const AgentMentionResolutionException();
@@ -4110,6 +4193,7 @@ class NgChatController extends ChangeNotifier
       if (adopted == null &&
           retainedMention == null &&
           !hidden &&
+          !inlineBotChild &&
           fleetTarget == null &&
           agentMentionTokens(
             trimmed,
@@ -4119,11 +4203,23 @@ class NgChatController extends ChangeNotifier
           final roster = await gateway.call('profiles.list', const {
             'include_sessions': false,
           });
-          identified = identifyAgentMentions(
+          checkOwner();
+          final profiles = resolveAgentMentionProfiles(
             trimmed,
             roster,
-            activeProfile: gateway.profile,
+            activeProfile: gateway.profile ?? 'default',
           );
+          identified = dispatchInlineBotMentions
+              ? await _inlineBots.prepare(
+                  effectiveSubmissionId,
+                  trimmed,
+                  profiles,
+                )
+              : identifyAgentMentions(
+                  trimmed,
+                  roster,
+                  activeProfile: gateway.profile,
+                );
         } catch (_) {
           throw const AgentMentionResolutionException();
         }
@@ -4185,8 +4281,12 @@ class NgChatController extends ChangeNotifier
       if (item != null && item.attachments.isNotEmpty) {
         unawaited(attachmentService.removeAll(item.attachments));
       }
+      if (!inlineBotChild && sameUploadOwner()) {
+        await _inlineBots.launch(effectiveSubmissionId);
+      }
       return true;
     } catch (e) {
+      if (!inlineBotChild) _inlineBots.parentFailed(effectiveSubmissionId);
       if (item != null) {
         if (!mayHaveSubmitted && sameUploadOwner?.call() == true) {
           await _detach(queued);
@@ -5011,12 +5111,31 @@ class NgChatController extends ChangeNotifier
       ...baseParams,
       'submission_id': submissionId,
     };
-    try {
-      return await gateway.call(
+    Future<Map<String, dynamic>> submit(Map<String, dynamic> params) {
+      if (!inlineBotChild) {
+        return gateway.call(
+          'prompt.submit',
+          params,
+          timeout: const Duration(seconds: 60),
+        );
+      }
+      return gateway.callGuarded(
         'prompt.submit',
-        sent,
+        params,
         timeout: const Duration(seconds: 60),
+        maySend: () {
+          try {
+            checkOwner();
+            return true;
+          } catch (_) {
+            return false;
+          }
+        },
       );
+    }
+
+    try {
+      return await submit(sent);
     } on JsonRpcError catch (e) {
       // Backends predating confirm_deep_truncate reject it at contract
       // admission (4000, handler never runs). The user already confirmed, so
@@ -5027,20 +5146,12 @@ class NgChatController extends ChangeNotifier
         message: e.message,
         sentParams: sent,
       )) {
-        return gateway.call(
-          'prompt.submit',
-          stripRejectedDeepTruncate(sent),
-          timeout: const Duration(seconds: 60),
-        );
+        return submit(stripRejectedDeepTruncate(sent));
       }
       if (!isRejectedSubmissionIdError(e)) rethrow;
       if (attempt != null) await attempt.beforeLegacy();
       checkOwner();
-      return gateway.call(
-        'prompt.submit',
-        baseParams,
-        timeout: const Duration(seconds: 60),
-      );
+      return submit(baseParams);
     }
   }
 
@@ -5823,6 +5934,7 @@ class NgChatController extends ChangeNotifier
   @override
   void dispose() {
     _disposed = true;
+    _inlineBots.dispose();
     _unregisterPreviewHandler?.call();
     _unregisterPreviewHandler = null;
     agentBrowser.dispose();

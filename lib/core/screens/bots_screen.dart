@@ -4243,6 +4243,7 @@ class _BotChatPageState extends State<BotChatPage> {
         gateway,
         sessionId: widget.storedId,
         title: widget.title,
+        dispatchInlineBotMentions: false,
       );
       _chat = chat;
       chat.addListener(_reportActivity);

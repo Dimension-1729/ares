@@ -38,6 +38,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get attachment_audio_seek => '音频位置';
 
   @override
+  String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
+
+  @override
   String get workspace_workers => '运行中的子代理';
 
   @override
@@ -20022,6 +20025,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get attachment_audio_seek => '音频位置';
 
   @override
+  String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
+
+  @override
   String get workspace_workers => '运行中的子代理';
 
   @override
@@ -40004,6 +40010,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get attachment_audio_seek => '音訊位置';
+
+  @override
+  String get ng_inline_bot_text_only => '獨立機器人回合 · 僅文字';
 
   @override
   String get workspace_workers => '即時工作者';

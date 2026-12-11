@@ -9,6 +9,7 @@
   "attachment_audio_failed": "Dieses Audio konnte nicht abgespielt werden. Format oder Codec werden möglicherweise nicht unterstützt oder die Vorschau ist zu groß. Erneut versuchen oder die Originaldatei speichern oder teilen.",
   "attachment_audio_seek": "Audioposition",
   "@@locale": "de",
+  "ng_inline_bot_text_only": "Separater Bot-Durchlauf · nur Text",
   "workspace_workers": "Aktive Unteragenten",
   "workers_unattached": "Nur Anzahl. Wähle zum Steuern im verbundenen übergeordneten Chat „Aktive Unteragenten“.",
   "slash_local_arguments": "Diese Verknüpfung unterstützt hier keine Argumente. Verwende die App-Steuerelemente; dein Entwurf wurde beibehalten.",

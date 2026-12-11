@@ -44,6 +44,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get attachment_audio_seek => 'Position audio';
 
   @override
+  String get ng_inline_bot_text_only =>
+      'Tour de bot distinct · texte uniquement';
+
+  @override
   String get workspace_workers => 'Sous-agents actifs';
 
   @override
