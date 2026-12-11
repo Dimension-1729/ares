@@ -19997,6 +19997,38 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => '瀏覽免費模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '没有匹配的群聊。使用 + 创建或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此网关不支持群聊。';
+
+  @override
+  String get ng_group_workspace_expand => '显示工作中的智能体';
+
+  @override
+  String get ng_group_workspace_collapse => '隐藏工作中的智能体';
+
+  @override
+  String get ng_group_workspace_no_active => '没有工作中的智能体';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '当前聊天不可用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此网关不提供房间任务链接。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 个活跃智能体';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展开群聊';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收起群聊';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -39992,6 +40024,38 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_free_models_open_monitor => '浏览免费模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '没有匹配的群聊。使用 + 创建或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此网关不支持群聊。';
+
+  @override
+  String get ng_group_workspace_expand => '显示工作中的智能体';
+
+  @override
+  String get ng_group_workspace_collapse => '隐藏工作中的智能体';
+
+  @override
+  String get ng_group_workspace_no_active => '没有工作中的智能体';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '当前聊天不可用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此网关不提供房间任务链接。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 个活跃智能体';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展开群聊';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收起群聊';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60001,4 +60065,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_free_models_open_monitor => '瀏覽免費模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '沒有符合的群組聊天。使用 + 建立或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此閘道不支援群組聊天。';
+
+  @override
+  String get ng_group_workspace_expand => '顯示工作中的代理';
+
+  @override
+  String get ng_group_workspace_collapse => '隱藏工作中的代理';
+
+  @override
+  String get ng_group_workspace_no_active => '沒有工作中的代理';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '目前的聊天無法使用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此閘道不提供房間任務連結。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 個活躍代理';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展開群組聊天';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收合群組聊天';
 }

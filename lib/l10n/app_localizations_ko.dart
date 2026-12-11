@@ -20437,4 +20437,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => '무료 모델 보기';
+
+  @override
+  String get ng_group_workspace_no_rooms => '일치하는 그룹 채팅이 없습니다. +로 만들거나 참여하세요.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      '이 게이트웨이는 그룹 채팅을 지원하지 않습니다.';
+
+  @override
+  String get ng_group_workspace_expand => '작업 중인 에이전트 표시';
+
+  @override
+  String get ng_group_workspace_collapse => '작업 중인 에이전트 숨기기';
+
+  @override
+  String get ng_group_workspace_no_active => '작업 중인 에이전트 없음';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '현재 채팅을 사용할 수 없음';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      '이 게이트웨이에서는 방 작업 링크를 사용할 수 없습니다.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '활성 에이전트 $count명';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '그룹 채팅 펼치기';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '그룹 채팅 접기';
 }

@@ -21336,6 +21336,43 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Explorar modelos gratuitos';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Nenhuma conversa de grupo correspondente. Use + para criar ou entrar.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Este gateway não suporta conversas de grupo.';
+
+  @override
+  String get ng_group_workspace_expand => 'Mostrar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_collapse => 'Ocultar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_no_active => 'Nenhum agente a trabalhar';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'Conversa atual indisponível';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Os links de tarefas da sala não estão disponíveis neste gateway.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count agentes ativos';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expandir conversas de grupo';
+
+  @override
+  String get ng_group_workspace_collapse_groups =>
+      'Recolher conversas de grupo';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -42642,4 +42679,41 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_free_models_open_monitor => 'Explorar modelos gratuitos';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Nenhuma conversa de grupo correspondente. Use + para criar ou entrar.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Este gateway não suporta conversas de grupo.';
+
+  @override
+  String get ng_group_workspace_expand => 'Mostrar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_collapse => 'Ocultar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_no_active => 'Nenhum agente a trabalhar';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'Conversa atual indisponível';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Os links de tarefas da sala não estão disponíveis neste gateway.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count agentes ativos';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expandir conversas em grupo';
+
+  @override
+  String get ng_group_workspace_collapse_groups =>
+      'Recolher conversas em grupo';
 }

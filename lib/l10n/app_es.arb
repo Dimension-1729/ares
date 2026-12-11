@@ -9810,5 +9810,15 @@
   "ng_free_models_alert_affected": "{model} ({provider}) — usado por: {targets}",
   "ng_free_models_tap_wrong_account": "Vuelve a ese gateway y perfil para ver esta alerta.",
   "ng_free_models_alias_mapping": "Alias {alias} → {canonical}",
-  "ng_free_models_open_monitor": "Explorar modelos gratuitos"
+  "ng_free_models_open_monitor": "Explorar modelos gratuitos",
+  "ng_group_workspace_no_rooms": "No hay chats de grupo coincidentes. Usa + para crear o unirte.",
+  "ng_group_workspace_rooms_unsupported": "Esta puerta de enlace no admite chats de grupo.",
+  "ng_group_workspace_expand": "Mostrar agentes trabajando",
+  "ng_group_workspace_collapse": "Ocultar agentes trabajando",
+  "ng_group_workspace_no_active": "Ningún agente trabajando",
+  "ng_group_workspace_chat_unavailable": "Chat actual no disponible",
+  "ng_group_workspace_kanban_unavailable": "Los enlaces de tareas de la sala no están disponibles en esta puerta de enlace.",
+  "ng_group_workspace_active": "{count} agentes activos",
+  "ng_group_workspace_expand_groups": "Expandir chats de grupo",
+  "ng_group_workspace_collapse_groups": "Contraer chats de grupo"
 }

@@ -34345,6 +34345,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse free models'**
   String get ng_free_models_open_monitor;
+
+  /// No description provided for @ng_group_workspace_no_rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching group chats. Use + to create or join.'**
+  String get ng_group_workspace_no_rooms;
+
+  /// No description provided for @ng_group_workspace_rooms_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This gateway does not support group chats.'**
+  String get ng_group_workspace_rooms_unsupported;
+
+  /// No description provided for @ng_group_workspace_expand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show working agents'**
+  String get ng_group_workspace_expand;
+
+  /// No description provided for @ng_group_workspace_collapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide working agents'**
+  String get ng_group_workspace_collapse;
+
+  /// No description provided for @ng_group_workspace_no_active.
+  ///
+  /// In en, this message translates to:
+  /// **'No agents working'**
+  String get ng_group_workspace_no_active;
+
+  /// No description provided for @ng_group_workspace_chat_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Current chat unavailable'**
+  String get ng_group_workspace_chat_unavailable;
+
+  /// No description provided for @ng_group_workspace_kanban_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Room task links are unavailable on this gateway.'**
+  String get ng_group_workspace_kanban_unavailable;
+
+  /// No description provided for @ng_group_workspace_active.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active agents'**
+  String ng_group_workspace_active(int count);
+
+  /// No description provided for @ng_group_workspace_expand_groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand group chats'**
+  String get ng_group_workspace_expand_groups;
+
+  /// No description provided for @ng_group_workspace_collapse_groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse group chats'**
+  String get ng_group_workspace_collapse_groups;
 }
 
 class _AppLocalizationsDelegate

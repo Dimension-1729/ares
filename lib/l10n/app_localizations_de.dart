@@ -21313,4 +21313,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Kostenlose Modelle ansehen';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Keine passenden Gruppenchats. Mit + erstellen oder beitreten.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Dieses Gateway unterstützt keine Gruppenchats.';
+
+  @override
+  String get ng_group_workspace_expand => 'Arbeitende Agenten anzeigen';
+
+  @override
+  String get ng_group_workspace_collapse => 'Arbeitende Agenten ausblenden';
+
+  @override
+  String get ng_group_workspace_no_active => 'Keine Agenten arbeiten';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'Aktueller Chat nicht verfügbar';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Aufgabenlinks für diesen Raum sind auf diesem Gateway nicht verfügbar.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count aktive Agenten';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Gruppenchats ausklappen';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Gruppenchats einklappen';
 }

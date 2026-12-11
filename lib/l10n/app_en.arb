@@ -16444,5 +16444,22 @@
       }
     }
   },
-  "ng_free_models_open_monitor": "Browse free models"
+  "ng_free_models_open_monitor": "Browse free models",
+  "ng_group_workspace_no_rooms": "No matching group chats. Use + to create or join.",
+  "ng_group_workspace_rooms_unsupported": "This gateway does not support group chats.",
+  "ng_group_workspace_expand": "Show working agents",
+  "ng_group_workspace_collapse": "Hide working agents",
+  "ng_group_workspace_no_active": "No agents working",
+  "ng_group_workspace_chat_unavailable": "Current chat unavailable",
+  "ng_group_workspace_kanban_unavailable": "Room task links are unavailable on this gateway.",
+  "ng_group_workspace_active": "{count} active agents",
+  "@ng_group_workspace_active": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_group_workspace_expand_groups": "Expand group chats",
+  "ng_group_workspace_collapse_groups": "Collapse group chats"
 }

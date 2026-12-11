@@ -21274,4 +21274,39 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Огляд безкоштовних моделей';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Немає відповідних групових чатів. Натисніть +, щоб створити або приєднатися.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Цей шлюз не підтримує групові чати.';
+
+  @override
+  String get ng_group_workspace_expand => 'Показати агентів, що працюють';
+
+  @override
+  String get ng_group_workspace_collapse => 'Приховати агентів, що працюють';
+
+  @override
+  String get ng_group_workspace_no_active => 'Немає агентів, що працюють';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => 'Поточний чат недоступний';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Посилання на завдання кімнати недоступні на цьому шлюзі.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return 'Активних агентів: $count';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Розгорнути групові чати';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Згорнути групові чати';
 }

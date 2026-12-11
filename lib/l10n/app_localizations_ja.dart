@@ -20433,4 +20433,39 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => '無料モデルを見る';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      '一致するグループチャットはありません。+ で作成または参加できます。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'このゲートウェイはグループチャットに対応していません。';
+
+  @override
+  String get ng_group_workspace_expand => '作業中のエージェントを表示';
+
+  @override
+  String get ng_group_workspace_collapse => '作業中のエージェントを非表示';
+
+  @override
+  String get ng_group_workspace_no_active => '作業中のエージェントはいません';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '現在のチャットは利用できません';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'このゲートウェイではルームのタスクリンクを利用できません。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '稼働中のエージェント: $count';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'グループチャットを展開';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'グループチャットを折りたたむ';
 }

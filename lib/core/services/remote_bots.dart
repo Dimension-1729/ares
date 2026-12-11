@@ -1256,6 +1256,7 @@ final class RoomDriverStatus {
     this.counts = const {},
     this.pendingActions = const [],
     this.memberActivity = const [],
+    this.memberActivityAvailable = true,
     this.peerRoutes = const [],
     this.lastError,
     this.maxRounds,
@@ -1269,6 +1270,7 @@ final class RoomDriverStatus {
   final Map<String, int> counts;
   final List<RoomPendingAction> pendingActions;
   final List<RoomMemberActivity> memberActivity;
+  final bool memberActivityAvailable;
   final List<PeerRouteStatus> peerRoutes;
   final String? lastError;
   final int? maxRounds;
@@ -1299,6 +1301,7 @@ final class RoomDriverStatus {
                 if (item is Map) RoomPendingAction.fromJson(item),
             ])
           : const [],
+      memberActivityAvailable: raw['member_activity'] is List,
       memberActivity: raw['member_activity'] is List
           ? List<RoomMemberActivity>.unmodifiable([
               for (final item in raw['member_activity'] as List)

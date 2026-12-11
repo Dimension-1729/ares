@@ -9810,5 +9810,15 @@
   "ng_free_models_alert_affected": "{model} ({provider}) — utilisé par : {targets}",
   "ng_free_models_tap_wrong_account": "Revenez à cette passerelle et à ce profil pour voir cette alerte.",
   "ng_free_models_alias_mapping": "Alias {alias} → {canonical}",
-  "ng_free_models_open_monitor": "Parcourir les modèles gratuits"
+  "ng_free_models_open_monitor": "Parcourir les modèles gratuits",
+  "ng_group_workspace_no_rooms": "Aucune discussion de groupe correspondante. Utilisez + pour créer ou rejoindre.",
+  "ng_group_workspace_rooms_unsupported": "Cette passerelle ne prend pas en charge les discussions de groupe.",
+  "ng_group_workspace_expand": "Afficher les agents au travail",
+  "ng_group_workspace_collapse": "Masquer les agents au travail",
+  "ng_group_workspace_no_active": "Aucun agent au travail",
+  "ng_group_workspace_chat_unavailable": "Discussion actuelle indisponible",
+  "ng_group_workspace_kanban_unavailable": "Les liens des tâches de cette salle sont indisponibles sur cette passerelle.",
+  "ng_group_workspace_active": "{count} agents actifs",
+  "ng_group_workspace_expand_groups": "Développer les discussions de groupe",
+  "ng_group_workspace_collapse_groups": "Réduire les discussions de groupe"
 }

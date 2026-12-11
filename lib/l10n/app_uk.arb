@@ -9926,5 +9926,15 @@
   "ng_free_models_alert_affected": "{model} ({provider}) — використовується в: {targets}",
   "ng_free_models_tap_wrong_account": "Перемкніться назад на цей шлюз і профіль, щоб переглянути це сповіщення.",
   "ng_free_models_alias_mapping": "Псевдонім {alias} → {canonical}",
-  "ng_free_models_open_monitor": "Огляд безкоштовних моделей"
+  "ng_free_models_open_monitor": "Огляд безкоштовних моделей",
+  "ng_group_workspace_no_rooms": "Немає відповідних групових чатів. Натисніть +, щоб створити або приєднатися.",
+  "ng_group_workspace_rooms_unsupported": "Цей шлюз не підтримує групові чати.",
+  "ng_group_workspace_expand": "Показати агентів, що працюють",
+  "ng_group_workspace_collapse": "Приховати агентів, що працюють",
+  "ng_group_workspace_no_active": "Немає агентів, що працюють",
+  "ng_group_workspace_chat_unavailable": "Поточний чат недоступний",
+  "ng_group_workspace_kanban_unavailable": "Посилання на завдання кімнати недоступні на цьому шлюзі.",
+  "ng_group_workspace_active": "Активних агентів: {count}",
+  "ng_group_workspace_expand_groups": "Розгорнути групові чати",
+  "ng_group_workspace_collapse_groups": "Згорнути групові чати"
 }

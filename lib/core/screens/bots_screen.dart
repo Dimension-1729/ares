@@ -43,6 +43,9 @@ import 'bots_roster_widgets.dart';
 import 'cross_machine_room_widgets.dart';
 import 'room_settings_screen.dart';
 import 'room_conversation_widgets.dart';
+import 'room_working_agents.dart';
+import '../../nextgen/ui/composer_primitives.dart';
+import '../../nextgen/data/agent_activity_feed.dart';
 import 'room_agent_mentions.dart';
 import '../widgets/slash_command_highlight.dart';
 import 'room_conversation_history.dart';
@@ -248,9 +251,8 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     });
   }
 
-  Timer? _activityTimer;
+  NgAgentActivityFeed? _activityFeed;
   bool _activityPaused = false;
-  int _activityFailures = 0;
   void Function()? _unwatchLiveEvents;
   final _groupsBroadcasts = BroadcastIdDeduper();
   LiveChangeRefresher? _roomsRefresher;
@@ -260,32 +262,23 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// Reads Hermes's live sessions (`session.active_list`) for the halos:
   /// every few seconds while this screen is up and the app is in front.
   /// A gateway without the method is asked again only rarely.
+  void _activityChanged() {
+    if (mounted) setState(() {});
+  }
+
   Future<void> _pollActivity() async {
-    _activityTimer?.cancel();
     if (!mounted) return;
-    var next = const Duration(seconds: 3);
     final gateway = context.getInheritedWidgetOfExactType<NgScope>()?.gateway;
-    if (!_activityPaused &&
-        gateway != null &&
-        gateway.connection.id == widget.connection.id &&
-        gateway.state.isConnected) {
-      try {
-        final result = await gateway.call(
-          'session.active_list',
-          const {},
-          timeout: const Duration(seconds: 5),
-        );
-        _activityFailures = 0;
-        AgentActivityBoard.instance.setLiveSessions(
-          AgentActivityBoard.parseActiveList(result),
-        );
-      } catch (_) {
-        _activityFailures++;
-        if (_activityFailures >= 3) next = const Duration(seconds: 60);
-      }
+    if (gateway == null || gateway.connection.id != widget.connection.id) {
+      return;
     }
-    if (!mounted) return;
-    _activityTimer = Timer(next, () => unawaited(_pollActivity()));
+    final feed = NgAgentActivityFeed.forGateway(gateway);
+    if (identical(feed, _activityFeed)) return;
+    _activityFeed?.removeListener(_activityChanged);
+    _activityFeed?.release();
+    _activityFeed = feed;
+    feed.addListener(_activityChanged);
+    feed.retain();
   }
 
   @override
@@ -298,6 +291,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
       _cancelThumbnail();
       // Sections are this connection's: the next roster reads its own.
+      unawaited(_pollActivity());
       _sectionsScope = null;
       _sections = const [];
       _sectionDeletes.clear();
@@ -316,7 +310,8 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     RoomImageStore.revision.removeListener(_onRoomImagesChanged);
-    _activityTimer?.cancel();
+    _activityFeed?.removeListener(_activityChanged);
+    _activityFeed?.release();
     _unwatchLiveEvents?.call();
     _unwatchLiveEvents = null;
     _roomsRefresher?.dispose();
@@ -617,6 +612,13 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
         picture: _avatarOf(bot),
         localPantheon: _localPantheon,
         faceKey: keyed ? Key('bots-face-${bot.name}') : null,
+        activityOverride:
+            _activityFeed?.board.of(bot.name, [
+              bot.canonicalSessionId,
+              bot.workerSessionId,
+              for (final session in bot.sessions) session.id,
+            ]) ??
+            AgentActivity.idle,
       );
 
   /// Opens the picker and stores the choice on the agent's profile, so every
@@ -4259,11 +4261,22 @@ class _BotChatPageState extends State<BotChatPage> {
     }
   }
 
+  AgentActivityBoard? _reportedActivityBoard;
+
   /// Tells the Agents screen what this agent's chat is doing.
   void _reportActivity() {
     if (!widget.reportActivity) return;
     final chat = _chat;
-    if (chat == null) return;
+    if (chat == null || !chat.draftOwnerCurrent) return;
+    _reportedActivityBoard = NgAgentActivityFeed.boardForConnection(
+      widget.connection,
+    );
+    _reportedActivityBoard!.reportChat(
+      widget.profile,
+      running: chat.running,
+      waiting: chat.hasOpenRequest,
+      failed: chat.lastTurnFailed,
+    );
     AgentActivityBoard.instance.reportChat(
       widget.profile,
       running: chat.running,
@@ -4277,6 +4290,7 @@ class _BotChatPageState extends State<BotChatPage> {
     _chat?.removeListener(_reportActivity);
     if (widget.reportActivity) {
       AgentActivityBoard.instance.chatClosed(widget.profile);
+      _reportedActivityBoard?.chatClosed(widget.profile);
     }
     _chat?.dispose();
     _gateway?.dispose();
@@ -4461,10 +4475,12 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   String? _error;
 
   final _messageInput = SlashCommandHighlightController();
+  final _messageFocus = FocusNode();
   final _conversationScroll = ScrollController();
   final _roomDetailsController = ExpansibleController();
   Timer? _conversationPoll;
   int _conversationRequest = 0;
+  bool _workingAgentsExpanded = false;
   bool _historyHasOlder = false;
   bool _historyHasNewer = false;
   bool _loadingOlder = false;
@@ -5118,6 +5134,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _roomDetailsController.dispose();
     _conversationRequest++;
     _messageInput.dispose();
+    _messageFocus.dispose();
     _pane?.close();
     super.dispose();
   }
@@ -5723,6 +5740,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       _sendPayloadKey = payloadKey;
     }
     final eventId = _sendEventId!;
+    final focusLease = ComposerSendFocusLease(_messageFocus);
     bool current() =>
         _owns(target) &&
         widget.room.roomId == roomId &&
@@ -5744,6 +5762,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                   ],
               }) ==
               payloadKey) {
+        focusLease.accepted(isCurrent: current);
         _messageInput.clear();
         _stagedAttachments = const [];
       }
@@ -5899,7 +5918,6 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           : LayoutBuilder(
               builder: (context, constraints) => Column(
                 children: [
-                  RoomAgentActivityStrip(presentation: presentation),
                   Expanded(
                     child: ListView(
                       key: const Key('room-conversation-list'),
@@ -6153,8 +6171,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                       ],
                     ),
                   ),
-                  Material(
-                    color: c.surface2,
+                  NgComposerSurface(
                     child: SafeArea(
                       top: false,
                       child: ConstrainedBox(
@@ -6164,6 +6181,20 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                            if (_workingAgentsExpanded)
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight: constraints.maxHeight * .2,
+                                ),
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
+                                  child: RoomWorkingAgentsPanel(
+                                    presentation: presentation,
+                                  ),
+                                ),
+                              ),
                             Flexible(
                               fit: FlexFit.loose,
                               child: SingleChildScrollView(
@@ -6223,11 +6254,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                         room.roomId,
                                       )),
                                       controller: _messageInput,
+                                      focusNode: _messageFocus,
                                       enabled:
                                           !room.disbanded &&
-                                          !_hasPendingApproval &&
-                                          !_sending &&
-                                          !_sendUnknown,
+                                          !_hasPendingApproval,
+                                      readOnly: _sending || _sendUnknown,
                                       canMention: !sendBlocked && !_sendUnknown,
                                       isCurrent: () =>
                                           _target != null && _owns(_target!),
@@ -6269,30 +6300,34 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                             Padding(
                               key: const Key('room-composer-actions'),
                               padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-                              child: Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                crossAxisAlignment: WrapCrossAlignment.center,
+                              child: Row(
                                 children: [
-                                  if (_canUploadAttachment)
-                                    OutlinedButton.icon(
-                                      key: const Key('room-attach-button'),
-                                      onPressed: sendBlocked || _sendUnknown
-                                          ? null
-                                          : () => unawaited(_attachFile()),
-                                      icon: const Icon(
-                                        Icons.attach_file,
-                                        size: 18,
+                                  NgComposerAttachButton(
+                                    key: const Key('room-attach-button'),
+                                    label: l.ng_h1mg_room_attach_file,
+                                    onPressed:
+                                        !_canUploadAttachment ||
+                                            sendBlocked ||
+                                            _sendUnknown
+                                        ? null
+                                        : () => unawaited(_attachFile()),
+                                  ),
+                                  Expanded(
+                                    child: RoomWorkingAgentsButton(
+                                      presentation: presentation,
+                                      expanded: _workingAgentsExpanded,
+                                      onPressed: () => setState(
+                                        () => _workingAgentsExpanded =
+                                            !_workingAgentsExpanded,
                                       ),
-                                      label: Text(l.ng_h1mg_room_attach_file),
                                     ),
-                                  ElevatedButton.icon(
+                                  ),
+                                  NgComposerSendButton(
                                     key: const Key('room-send-button'),
+                                    label: _sendEventId == null
+                                        ? l.send
+                                        : l.retry,
                                     onPressed: sendBlocked ? null : _send,
-                                    icon: const Icon(Icons.send),
-                                    label: Text(
-                                      _sendEventId == null ? l.send : l.retry,
-                                    ),
                                   ),
                                 ],
                               ),

@@ -657,10 +657,8 @@ class ChatKanbanDockController extends ChangeNotifier {
   /// A turn of this chat ended. With a live event stream the board has
   /// already said what changed; without one, read once now.
   void turnEnded() {
-    if (!_attached || _entries.isEmpty) return;
-    final streamed = _entries.every(
-      (e) => e.settled || (e.board != null && _subs.containsKey(e.board)),
-    );
+    if (!_attached || (_entries.isEmpty && _sessionIds.isEmpty)) return;
+    final streamed = _wanted.isNotEmpty && _wanted.every(_subs.containsKey);
     if (!streamed) unawaited(refresh());
   }
 
@@ -936,6 +934,9 @@ class ChatKanbanDockController extends ChangeNotifier {
 
   /// The boards with an unfinished card of this chat.
   Set<String> get _wanted => {
+    // Watch the current board before the first card exists: delegated/background
+    // work may stamp this session's provenance without a local tool.complete.
+    if (_sessionIds.isNotEmpty && _currentBoard != null) _currentBoard!,
     for (final e in _entries)
       if (!e.settled && e.board != null) e.board!,
   };

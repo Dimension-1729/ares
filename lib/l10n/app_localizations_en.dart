@@ -21031,4 +21031,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Browse free models';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'No matching group chats. Use + to create or join.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'This gateway does not support group chats.';
+
+  @override
+  String get ng_group_workspace_expand => 'Show working agents';
+
+  @override
+  String get ng_group_workspace_collapse => 'Hide working agents';
+
+  @override
+  String get ng_group_workspace_no_active => 'No agents working';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => 'Current chat unavailable';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Room task links are unavailable on this gateway.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count active agents';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expand group chats';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Collapse group chats';
 }

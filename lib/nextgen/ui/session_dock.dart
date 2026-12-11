@@ -144,6 +144,15 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
       if (agents.isNotEmpty) _subagentSection(c, agents),
       if (todos != null && todos.items.isNotEmpty) _taskSection(c, todos),
       if (kanban != null && cards.isNotEmpty) _kanbanSection(c, kanban, cards),
+      if (kanban?.block case final block? when cards.isEmpty)
+        Padding(
+          key: const ValueKey('ng-dock-kanban-unavailable'),
+          padding: const EdgeInsets.all(10),
+          child: Text(
+            kanbanBlockReason(ngL, block),
+            style: NgType.caption.copyWith(color: c.text3),
+          ),
+        ),
     ];
     // Never more than about half the visible screen, so the transcript stays
     // usable on a small phone at large text; the dock scrolls beyond that.

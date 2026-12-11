@@ -21014,4 +21014,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'تصفح النماذج المجانية';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'لا توجد محادثات جماعية مطابقة. استخدم + للإنشاء أو الانضمام.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'هذه البوابة لا تدعم المحادثات الجماعية.';
+
+  @override
+  String get ng_group_workspace_expand => 'عرض الوكلاء العاملين';
+
+  @override
+  String get ng_group_workspace_collapse => 'إخفاء الوكلاء العاملين';
+
+  @override
+  String get ng_group_workspace_no_active => 'لا يوجد وكلاء يعملون';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'المحادثة الحالية غير متاحة';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'روابط مهام الغرفة غير متاحة على هذه البوابة.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count وكلاء نشطين';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'توسيع المحادثات الجماعية';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'طي المحادثات الجماعية';
 }

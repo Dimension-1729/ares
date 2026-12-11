@@ -10768,5 +10768,15 @@
   "ng_free_models_alert_affected": "{model} ({provider}) — 使用於：{targets}",
   "ng_free_models_tap_wrong_account": "請切換回原來的閘道與設定檔以查看此通知。",
   "ng_free_models_alias_mapping": "別名 {alias} → {canonical}",
-  "ng_free_models_open_monitor": "瀏覽免費模型"
+  "ng_free_models_open_monitor": "瀏覽免費模型",
+  "ng_group_workspace_no_rooms": "沒有符合的群組聊天。使用 + 建立或加入。",
+  "ng_group_workspace_rooms_unsupported": "此閘道不支援群組聊天。",
+  "ng_group_workspace_expand": "顯示工作中的代理",
+  "ng_group_workspace_collapse": "隱藏工作中的代理",
+  "ng_group_workspace_no_active": "沒有工作中的代理",
+  "ng_group_workspace_chat_unavailable": "目前的聊天無法使用",
+  "ng_group_workspace_kanban_unavailable": "此閘道不提供房間任務連結。",
+  "ng_group_workspace_active": "{count} 個活躍代理",
+  "ng_group_workspace_expand_groups": "展開群組聊天",
+  "ng_group_workspace_collapse_groups": "收合群組聊天"
 }

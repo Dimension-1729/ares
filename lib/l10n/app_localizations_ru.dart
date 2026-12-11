@@ -21284,4 +21284,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Обзор бесплатных моделей';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Нет подходящих групповых чатов. Нажмите +, чтобы создать или присоединиться.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Этот шлюз не поддерживает групповые чаты.';
+
+  @override
+  String get ng_group_workspace_expand => 'Показать работающих агентов';
+
+  @override
+  String get ng_group_workspace_collapse => 'Скрыть работающих агентов';
+
+  @override
+  String get ng_group_workspace_no_active => 'Нет работающих агентов';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => 'Текущий чат недоступен';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Ссылки на задачи комнаты недоступны на этом шлюзе.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return 'Активных агентов: $count';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Развернуть групповые чаты';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Свернуть групповые чаты';
 }

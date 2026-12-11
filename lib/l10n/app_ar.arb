@@ -10756,5 +10756,15 @@
   "ng_free_models_alert_affected": "{model} ({provider}) — مستخدم بواسطة: {targets}",
   "ng_free_models_tap_wrong_account": "عُد إلى تلك البوابة وملفها الشخصي لعرض هذا التنبيه.",
   "ng_free_models_alias_mapping": "الاسم المستعار {alias} ← {canonical}",
-  "ng_free_models_open_monitor": "تصفح النماذج المجانية"
+  "ng_free_models_open_monitor": "تصفح النماذج المجانية",
+  "ng_group_workspace_no_rooms": "لا توجد محادثات جماعية مطابقة. استخدم + للإنشاء أو الانضمام.",
+  "ng_group_workspace_rooms_unsupported": "هذه البوابة لا تدعم المحادثات الجماعية.",
+  "ng_group_workspace_expand": "عرض الوكلاء العاملين",
+  "ng_group_workspace_collapse": "إخفاء الوكلاء العاملين",
+  "ng_group_workspace_no_active": "لا يوجد وكلاء يعملون",
+  "ng_group_workspace_chat_unavailable": "المحادثة الحالية غير متاحة",
+  "ng_group_workspace_kanban_unavailable": "روابط مهام الغرفة غير متاحة على هذه البوابة.",
+  "ng_group_workspace_active": "{count} وكلاء نشطين",
+  "ng_group_workspace_expand_groups": "توسيع المحادثات الجماعية",
+  "ng_group_workspace_collapse_groups": "طي المحادثات الجماعية"
 }

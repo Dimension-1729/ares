@@ -1,0 +1,76 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:markdown/markdown.dart' as md;
+
+import '../../core/render/latex_math.dart';
+import '../../core/presentation/transcript_reading.dart';
+import '../../core/widgets/markdown_link_handler.dart';
+import '../theme/nextgen_theme.dart';
+
+/// The same safe Markdown prose in regular and group chats. No files client,
+/// arbitrary host reads, raw HTML, session intents or executable embed reader.
+class NgMarkdownProse extends StatelessWidget {
+  const NgMarkdownProse({
+    super.key,
+    required this.text,
+    this.inlineSyntaxes = const [],
+    this.onTapLink,
+  });
+  final String text;
+  final List<md.InlineSyntax> inlineSyntaxes;
+  final void Function(String? href)? onTapLink;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = NgColors.of(context);
+    final theme = Theme.of(context);
+    return MarkdownBody(
+      data: text,
+      blockSyntaxes: latexMarkdownBlockSyntaxes(),
+      inlineSyntaxes: [...inlineSyntaxes, ...latexMarkdownInlineSyntaxes()],
+      builders: latexMarkdownBuilders(),
+      selectable: false,
+      sizedImageBuilder: (image) => externalEmbed(
+        context,
+        uri: '${image.uri}',
+        alt: image.alt ?? image.title,
+        blocked: Text(
+          image.alt ?? image.title ?? '',
+          style: NgType.body.copyWith(color: c.text3),
+        ),
+        linkColor: c.accentText,
+      ),
+      onTapLink: (_, href, _) {
+        if (onTapLink case final open?) {
+          open(href);
+        } else {
+          unawaited(openMarkdownWebLink(context, href));
+        }
+      },
+      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+        p: chatTypeface(context, NgType.body.copyWith(color: c.text)),
+        listBullet: NgType.body.copyWith(color: c.text),
+        h1: NgType.title.copyWith(color: c.text),
+        h2: NgType.heading.copyWith(color: c.text, fontSize: 18),
+        h3: NgType.heading.copyWith(color: c.text),
+        code: terminalTypeface(
+          context,
+          NgType.code.copyWith(color: c.text, backgroundColor: c.well),
+        ),
+        codeblockDecoration: BoxDecoration(
+          color: c.well,
+          borderRadius: BorderRadius.circular(NgRadii.md),
+          border: Border.all(color: c.stroke),
+        ),
+        codeblockPadding: const EdgeInsets.all(12),
+        blockquoteDecoration: BoxDecoration(
+          border: Border(left: BorderSide(color: c.strokeStrong, width: 3)),
+        ),
+        a: NgType.body.copyWith(color: c.accentText),
+        tableBorder: TableBorder.all(color: c.stroke),
+      ),
+    );
+  }
+}

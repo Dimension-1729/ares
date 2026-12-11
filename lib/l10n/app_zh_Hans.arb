@@ -9810,5 +9810,15 @@
   "ng_free_models_alert_affected": "{model} ({provider}) — 使用方：{targets}",
   "ng_free_models_tap_wrong_account": "请切换回原网关和配置文件以查看此提醒。",
   "ng_free_models_alias_mapping": "别名 {alias} → {canonical}",
-  "ng_free_models_open_monitor": "浏览免费模型"
+  "ng_free_models_open_monitor": "浏览免费模型",
+  "ng_group_workspace_no_rooms": "没有匹配的群聊。使用 + 创建或加入。",
+  "ng_group_workspace_rooms_unsupported": "此网关不支持群聊。",
+  "ng_group_workspace_expand": "显示工作中的智能体",
+  "ng_group_workspace_collapse": "隐藏工作中的智能体",
+  "ng_group_workspace_no_active": "没有工作中的智能体",
+  "ng_group_workspace_chat_unavailable": "当前聊天不可用",
+  "ng_group_workspace_kanban_unavailable": "此网关不提供房间任务链接。",
+  "ng_group_workspace_active": "{count} 个活跃智能体",
+  "ng_group_workspace_expand_groups": "展开群聊",
+  "ng_group_workspace_collapse_groups": "收起群聊"
 }

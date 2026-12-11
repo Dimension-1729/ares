@@ -683,6 +683,34 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
   final _scroll = ScrollController();
   NgSidebarFilter _filter = NgSidebarFilter.all;
   bool _agentsCollapsed = false;
+  bool _groupsCollapsed = false;
+  String? _foldConnection;
+
+  String get _groupsFoldKey =>
+      'nextgen.sidebar.groups_collapsed.${widget.model.scope.connection.id}';
+
+  void _loadGroupsFold() {
+    final id = widget.model.scope.connection.id;
+    if (_foldConnection == id) return;
+    _foldConnection = id;
+    _groupsCollapsed =
+        widget.model.scope.prefs.getBool(_groupsFoldKey) ?? false;
+    widget.agentsModel?.setSectionExpanded(
+      !_agentsCollapsed || !_groupsCollapsed || _search.text.trim().isNotEmpty,
+    );
+  }
+
+  void _toggleGroupsCollapsed() {
+    setState(() => _groupsCollapsed = !_groupsCollapsed);
+    widget.agentsModel?.setSectionExpanded(
+      !_agentsCollapsed || !_groupsCollapsed,
+    );
+    unawaited(
+      widget.model.scope.prefs
+          .setBool(_groupsFoldKey, _groupsCollapsed)
+          .catchError((Object _) => false),
+    );
+  }
 
   /// Agents whose sessions are folded away (kept per connection), and agents
   /// showing every session instead of the first few.
@@ -716,22 +744,23 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     );
   }
 
-  bool get _agentsFilterAllows =>
-      _filter == NgSidebarFilter.all &&
-      widget.model.query.isEmpty &&
-      _search.text.trim().isEmpty;
+  bool get _agentsFilterAllows => _filter == NgSidebarFilter.all;
 
   void _syncAgentsVisibility() {
     final agents = widget.agentsModel;
     if (agents == null) return;
-    agents.setSectionExpanded(!_agentsCollapsed);
+    agents.setSectionExpanded(
+      !_agentsCollapsed || !_groupsCollapsed || _search.text.trim().isNotEmpty,
+    );
     agents.setFilterAllows(_agentsFilterAllows);
     agents.setSidebarOpen(true);
   }
 
   void _toggleAgentsCollapsed() {
     setState(() => _agentsCollapsed = !_agentsCollapsed);
-    widget.agentsModel?.setSectionExpanded(!_agentsCollapsed);
+    widget.agentsModel?.setSectionExpanded(
+      !_agentsCollapsed || !_groupsCollapsed,
+    );
     unawaited(
       NextGenPreferences.setSidebarAgentsCollapsed(
         widget.model.scope.prefs,
@@ -753,6 +782,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     _agentsCollapsed = NextGenPreferences.sidebarAgentsCollapsed(
       widget.model.scope.prefs,
     );
+    _loadGroupsFold();
     _loadCollapsedAgents();
     _syncAgentsVisibility();
     _scroll.addListener(() {
@@ -1098,7 +1128,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   focusNode: _searchFocus,
                   onChanged: (value) {
                     widget.model.search(value);
-                    widget.agentsModel?.setFilterAllows(_agentsFilterAllows);
+                    _syncAgentsVisibility();
                     setState(() {});
                   },
                   style: NgType.body.copyWith(color: c.text),
@@ -1143,7 +1173,8 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                 child: RefreshIndicator(
                   onRefresh: () async {
                     final futures = <Future<void>>[widget.model.refresh()];
-                    if (showAgentsSection && !_agentsCollapsed) {
+                    if (showAgentsSection &&
+                        (!_agentsCollapsed || !_groupsCollapsed)) {
                       futures.add(agentsModel.refresh());
                     }
                     await Future.wait(futures);
@@ -1451,19 +1482,85 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
   }
 
   List<Widget> _agentsSection(NgColors c, NgSidebarAgentsModel agents) {
+    _loadGroupsFold();
+    final query = _search.text.trim().toLowerCase();
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final roster = agents.agents;
-    final rooms = agents.rooms;
+    final roster = agents.agents
+        .where(
+          (bot) =>
+              query.isEmpty ||
+              bot.title.toLowerCase().contains(query) ||
+              bot.name.toLowerCase().contains(query),
+        )
+        .toList();
+    final rooms = agents.rooms
+        .where(
+          (room) =>
+              query.isEmpty ||
+              room.name.toLowerCase().contains(query) ||
+              room.roomId.toLowerCase().contains(query),
+        )
+        .toList();
     // Each agent's sessions sit under that agent, newest first as loaded.
     final sessionsOf = <String, List<NgSidebarAgentSession>>{};
     for (final entry in agents.agentSessions) {
       (sessionsOf[entry.bot.name] ??= []).add(entry);
     }
-    final hasAnyRows = roster.isNotEmpty || rooms.isNotEmpty;
+    final hasAnyRows = roster.isNotEmpty;
 
     final groupRows = <Widget>[
-      if (!_agentsCollapsed && rooms.isNotEmpty) ...[
-        _agentsSubLabel(c, ngL.ng_sidebar_agents_group_chats),
+      Row(
+        key: const ValueKey('ng-sidebar-groups-header'),
+        children: [
+          IconButton(
+            key: const ValueKey('ng-sidebar-groups-toggle'),
+            tooltip: _groupsCollapsed
+                ? ngL.ng_group_workspace_expand_groups
+                : ngL.ng_group_workspace_collapse_groups,
+            onPressed: _toggleGroupsCollapsed,
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+            padding: EdgeInsets.zero,
+            iconSize: 18,
+            color: c.text3,
+            icon: Icon(
+              _groupsCollapsed
+                  ? (isRtl ? Icons.chevron_left : Icons.chevron_right)
+                  : Icons.expand_more,
+            ),
+          ),
+          Expanded(
+            child: Text(
+              ngL.ng_sidebar_agents_group_chats,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: NgType.eyebrow.copyWith(color: c.text3),
+            ),
+          ),
+          IconButton(
+            tooltip: ngL.ng_sidebar_agents_open_menu,
+            onPressed: () => widget.onDestination(NgDestination.agents),
+            icon: Icon(Icons.add_circle_outline, color: c.text3, size: 18),
+          ),
+        ],
+      ),
+      if (!_groupsCollapsed || query.isNotEmpty) ...[
+        if (agents.loading && !agents.hasLoaded)
+          const LinearProgressIndicator(),
+        if (agents.error != null)
+          TextButton(onPressed: agents.refresh, child: Text(ngL.ng_retry)),
+        if (agents.hasLoaded &&
+            !agents.loading &&
+            agents.error == null &&
+            rooms.isEmpty)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 12, 8),
+            child: Text(
+              agents.roomsSupported
+                  ? ngL.ng_group_workspace_no_rooms
+                  : ngL.ng_group_workspace_rooms_unsupported,
+              style: NgType.caption.copyWith(color: c.text3),
+            ),
+          ),
         for (final room in rooms) _roomRow(c, agents, room),
       ],
     ];
@@ -1628,10 +1725,8 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     return [
       if (nextGenSidebarGroupsFirst.value && groupRows.isNotEmpty) groups,
       if (roster.isNotEmpty ||
-          rooms.isEmpty ||
-          _agentsCollapsed ||
-          agents.loading ||
-          agents.error != null)
+          (query.isEmpty &&
+              (rooms.isEmpty || agents.loading || agents.error != null)))
         agentSection,
       if (!nextGenSidebarGroupsFirst.value && groupRows.isNotEmpty) groups,
       Padding(
@@ -1640,19 +1735,6 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
       ),
     ];
   }
-
-  Widget _agentsSubLabel(NgColors c, String label) => Padding(
-    padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 2),
-    child: Text(
-      label,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: NgType.caption.copyWith(
-        color: c.text3,
-        fontWeight: FontWeight.w600,
-      ),
-    ),
-  );
 
   Widget _agentRow(
     NgColors c,
@@ -1681,15 +1763,21 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   26,
                   picture: agents.avatarOf(bot),
                   localPantheon: agents.localPantheon,
+                  activityOverride: agents.activityOf(bot),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: ListenableBuilder(
                     listenable: AgentActivityBoard.instance,
                     builder: (context, _) {
-                      final activity = botActivityOf(bot);
+                      final activity = agents.activityOf(bot);
                       final (statusText, statusColor) = switch (activity) {
-                        AgentActivity.idle => (null, c.text3),
+                        AgentActivity.idle => (
+                          agents.activityKnown
+                              ? null
+                              : ngL.ng_bots_room_unknown,
+                          c.text3,
+                        ),
                         AgentActivity.working => (
                           ngL.ng_agent_status_working,
                           c.success,
@@ -1781,15 +1869,28 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
               padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 8, 6),
               child: Row(
                 children: [
-                  RoomMedallion(
-                    key: ValueKey('ng-sidebar-room-medallion-${room.roomId}'),
-                    members: room.members,
-                    roster: agents.agents,
-                    avatarOf: agents.avatarOf,
-                    localPantheon: agents.localPantheon,
-                    customImage: agents.roomImageOf(room.roomId),
-                    size: faceBox,
-                    semanticLabel: room.name,
+                  Semantics(
+                    value: agents.roomActivity(room.roomId) == null
+                        ? ngL.ng_bots_room_unknown
+                        : null,
+                    child: AgentActivityHalo(
+                      activity:
+                          agents.roomActivity(room.roomId) ??
+                          AgentActivity.idle,
+                      size: faceBox,
+                      child: RoomMedallion(
+                        key: ValueKey(
+                          'ng-sidebar-room-medallion-${room.roomId}',
+                        ),
+                        members: room.members,
+                        roster: agents.agents,
+                        avatarOf: agents.avatarOf,
+                        localPantheon: agents.localPantheon,
+                        customImage: agents.roomImageOf(room.roomId),
+                        size: faceBox,
+                        semanticLabel: room.name,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1851,6 +1952,14 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
               padding: const EdgeInsetsDirectional.fromSTEB(46, 6, 8, 6),
               child: Row(
                 children: [
+                  buildBotFace(
+                    entry.bot,
+                    18,
+                    picture: agents.avatarOf(entry.bot),
+                    localPantheon: agents.localPantheon,
+                    activityOverride: agents.sessionActivity(entry.session.id),
+                  ),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       entry.session.displayTitle,
@@ -1977,24 +2086,18 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
                   child: Row(
                     children: [
-                      if (waiting)
+                      if (waiting || s.isActive)
                         Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: Icon(
-                            Icons.pan_tool_alt,
-                            size: 15,
-                            color: c.warning,
-                          ),
-                        )
-                      else if (s.isActive)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: SizedBox(
-                            width: 10,
-                            height: 10,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 1.6,
-                              color: c.accent,
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: AgentActivityHalo(
+                            activity: waiting
+                                ? AgentActivity.waiting
+                                : AgentActivity.working,
+                            size: 16,
+                            child: Icon(
+                              Icons.chat_bubble_outline,
+                              size: 14,
+                              color: waiting ? c.warning : c.success,
                             ),
                           ),
                         ),

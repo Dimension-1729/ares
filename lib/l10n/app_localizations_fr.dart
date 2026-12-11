@@ -21401,4 +21401,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Parcourir les modèles gratuits';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Aucune discussion de groupe correspondante. Utilisez + pour créer ou rejoindre.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Cette passerelle ne prend pas en charge les discussions de groupe.';
+
+  @override
+  String get ng_group_workspace_expand => 'Afficher les agents au travail';
+
+  @override
+  String get ng_group_workspace_collapse => 'Masquer les agents au travail';
+
+  @override
+  String get ng_group_workspace_no_active => 'Aucun agent au travail';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'Discussion actuelle indisponible';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Les liens des tâches de cette salle sont indisponibles sur cette passerelle.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count agents actifs';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups =>
+      'Développer les discussions de groupe';
+
+  @override
+  String get ng_group_workspace_collapse_groups =>
+      'Réduire les discussions de groupe';
 }
