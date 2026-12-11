@@ -68,12 +68,67 @@ or increasing a timing threshold to obtain green.
 
 ## Limitations / integration gate
 
-No live gateway, emulator or native/profile build was used; do not call the live
-bug verified fixed yet. The existing real-font debug widget benchmark still
-reported **1,613 ms** first pump and **208 ms** rebuild on this shared host,
+The initial framework pass did not use a live gateway, emulator or native/profile
+build. The bounded native addendum below supersedes its emulator qualification;
+no live gateway was used. The existing real-font debug widget benchmark reported **1,613 ms** first pump and **208 ms** rebuild on this shared host,
 although only two cards were built. This is not a demonstrated 60-fps render
 budget. Native profiling with the user's real catalogue remains the integration
 check, especially for cold font/layout, For-you ranking and transport queueing.
 Earlier runs encountered fake-async worker joins and host-load timing failures;
 those are not counted as passes. No version, dependency, localization, backend,
 release or live-gateway state was changed.
+
+## Bounded Android PROFILE probe
+
+Built a **probe**, not a delivery APK, using `tools/discover_profile_main.dart`
+with `flutter build apk --profile --no-pub --target-platform android-arm64`.
+`ARES_LOCAL_RUNTIME=false` and `ARES_EMBEDDED_TAILSCALE=false` were paired in the
+native environment and Dart defines. Gradle used two workers, no parallel build.
+No version/dependency/native configuration was edited. Runtime reports
+`kProfileMode=true`. Only task-owned `AresShowcase35`, port **5584**, was booted
+with `-read-only -no-snapshot -no-window -gpu swiftshader_indirect`.
+
+The actual NextGen page and production controllers read a 2,393,001-byte,
+3,000-entry fixture from the process's loopback HTTP server. One installed
+plugin and skill exercise real For-you ranking; public consent is false.
+The fixture is generated from the regression shape rather than downloaded.
+No installs/model requests/live gateway writes occurred.
+
+Native measurements exposed a second, bounded UI cost: unchanged For-you
+getters retokenized/sorted every entry, **60,986 / 45,370 µs** on consecutive
+calls. A single targeted fix caches ranked **names**, keyed by the controller's
+catalogue/plugin-inventory/skill-inventory identities. Filters and current
+setup/action overlays are still applied afterward; owner invalidation clears
+it. Its runtime counting-list regression failed **6 expected / 12 actual reads**
+before the fix, then passed with inventory invalidation preserved. The same
+native probe measured **422 / 352 µs** afterward. New route owners still perform
+one initial ranking; no global account-shared ranking cache was introduced.
+
+Final receipt: `artifacts/discover-profile/ranking-fixed/receipt.json`, raw
+logcat and native real-font screenshot alongside it. APK SHA-256:
+`5ca45655e7163efa34cac24c8efeec814ac237d8775148a95263696b71798bca`.
+The APK remains under `build/app/outputs/flutter-apk/app-profile.apk`, not Git.
+
+- Physical Android Back popped while metadata was held (**236.85 ms** host
+  input-to-pop) and after release while catalogue processing was still pending
+  (**79.11 ms**, 16 heartbeat ticks, largest interval **68 ms** in that phase).
+- All 3,000 entries rendered; each of the five metadata reads occurred once,
+  including across in-flight re-entry. Warm re-entry had **zero** additional
+  metadata calls, a route frame in **115 ms**, then cached catalogue paint.
+- Warm-phase maximum Dart build was **113,450 µs**; accepting-catalogue maximum
+  was **192,079 µs**. Software-emulator raster remained variable (up to
+  **411,912 µs** in the accepting phase). These are **not 60-fps acceptance** or
+  proof that all native rendering jank is gone. Phase tags denote timing callback
+  delivery, so batches spanning a route transition may overlap adjacent phases.
+- Screenshot was inspected with vision: real Geist text/icons and For-you cards,
+  no missing glyphs or blocking/error overlay.
+- First attempt was obstructed by an unrelated Android System UI ANR dialog
+  before catalogue release; its failed receipt and screenshot are retained.
+  The read-only emulator's inherited older Ares install also required removal
+  from that disposable overlay before installing the probe. Neither altered the
+  default AVD. Successful probe records are separate, not substituted for it.
+- Owned emulator stopped; subsequent `adb devices` was empty.
+
+The native pass demonstrates processing-time input liveness and scoped cache
+re-entry, not a live-user gateway fix. Real hardware/live-catalogue profiling
+remains a qualification, not grounds for another speculative rendering rewrite.

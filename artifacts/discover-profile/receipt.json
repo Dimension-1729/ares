@@ -1,0 +1,2083 @@
+{
+  "apkSha256": "8bfcaf533f410605b5336588c4b4479f6fae68501e49c1b32d35c1b21f4bd60b",
+  "package": "com.hermesagent.hermes_android",
+  "serial": "emulator-5584",
+  "avd": "AresShowcase35",
+  "deviceAbi": "arm64-v8a",
+  "physicalInput": [],
+  "finalStatus": {
+    "profileMode": true,
+    "phase": "cold-delayed",
+    "reads": {
+      "plugins.manage/list": 1,
+      "/api/skills": 1,
+      "/api/skills/hub/official": 1,
+      "/api/dashboard/plugins/catalog": 1,
+      "/api/skills/hub/sources": 1
+    },
+    "heartbeatTicks": 1445,
+    "maxHeartbeatGapMs": 153,
+    "catalogueStatus": "loading",
+    "cached": false,
+    "frames": [
+      {
+        "phase": "shell",
+        "atMs": 118,
+        "buildUs": 1,
+        "rasterUs": 121262,
+        "totalUs": 121344
+      },
+      {
+        "phase": "shell",
+        "atMs": 274,
+        "buildUs": 51,
+        "rasterUs": 34229,
+        "totalUs": 137094
+      },
+      {
+        "phase": "shell",
+        "atMs": 274,
+        "buildUs": 83,
+        "rasterUs": 2639,
+        "totalUs": 87210
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 580,
+        "buildUs": 17966,
+        "rasterUs": 106264,
+        "totalUs": 126844
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 2184,
+        "buildUs": 19360,
+        "rasterUs": 1244468,
+        "totalUs": 1345540
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 2184,
+        "buildUs": 20866,
+        "rasterUs": 284770,
+        "totalUs": 1513924
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 2184,
+        "buildUs": 352,
+        "rasterUs": 87006,
+        "totalUs": 367694
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 2726,
+        "buildUs": 704,
+        "rasterUs": 380092,
+        "totalUs": 481432
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 2726,
+        "buildUs": 425,
+        "rasterUs": 46691,
+        "totalUs": 411592
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 2726,
+        "buildUs": 264,
+        "rasterUs": 104839,
+        "totalUs": 149865
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3012,
+        "buildUs": 1507,
+        "rasterUs": 83449,
+        "totalUs": 193076
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3012,
+        "buildUs": 392,
+        "rasterUs": 81335,
+        "totalUs": 174565
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3012,
+        "buildUs": 390,
+        "rasterUs": 94135,
+        "totalUs": 168794
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3367,
+        "buildUs": 327,
+        "rasterUs": 93978,
+        "totalUs": 187837
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3367,
+        "buildUs": 339,
+        "rasterUs": 96333,
+        "totalUs": 184765
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3367,
+        "buildUs": 429,
+        "rasterUs": 90100,
+        "totalUs": 175295
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3367,
+        "buildUs": 348,
+        "rasterUs": 90549,
+        "totalUs": 182719
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3742,
+        "buildUs": 621,
+        "rasterUs": 95819,
+        "totalUs": 178895
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3742,
+        "buildUs": 328,
+        "rasterUs": 93760,
+        "totalUs": 190128
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3742,
+        "buildUs": 652,
+        "rasterUs": 92038,
+        "totalUs": 182444
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 3742,
+        "buildUs": 349,
+        "rasterUs": 93114,
+        "totalUs": 225781
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4031,
+        "buildUs": 357,
+        "rasterUs": 90953,
+        "totalUs": 183927
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4031,
+        "buildUs": 461,
+        "rasterUs": 97907,
+        "totalUs": 182429
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4031,
+        "buildUs": 521,
+        "rasterUs": 98585,
+        "totalUs": 197904
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4314,
+        "buildUs": 2408,
+        "rasterUs": 86822,
+        "totalUs": 185089
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4314,
+        "buildUs": 307,
+        "rasterUs": 99937,
+        "totalUs": 185309
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4314,
+        "buildUs": 546,
+        "rasterUs": 94421,
+        "totalUs": 180294
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4603,
+        "buildUs": 379,
+        "rasterUs": 89804,
+        "totalUs": 170467
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4603,
+        "buildUs": 511,
+        "rasterUs": 108606,
+        "totalUs": 195890
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4603,
+        "buildUs": 315,
+        "rasterUs": 89814,
+        "totalUs": 202574
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4919,
+        "buildUs": 533,
+        "rasterUs": 99472,
+        "totalUs": 185510
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4919,
+        "buildUs": 1915,
+        "rasterUs": 120198,
+        "totalUs": 206493
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 4919,
+        "buildUs": 507,
+        "rasterUs": 94986,
+        "totalUs": 201615
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5211,
+        "buildUs": 375,
+        "rasterUs": 94621,
+        "totalUs": 181166
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5211,
+        "buildUs": 345,
+        "rasterUs": 95512,
+        "totalUs": 193725
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5211,
+        "buildUs": 322,
+        "rasterUs": 100492,
+        "totalUs": 194314
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5565,
+        "buildUs": 641,
+        "rasterUs": 95760,
+        "totalUs": 190287
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5565,
+        "buildUs": 361,
+        "rasterUs": 124732,
+        "totalUs": 215281
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5565,
+        "buildUs": 393,
+        "rasterUs": 132034,
+        "totalUs": 247476
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5870,
+        "buildUs": 342,
+        "rasterUs": 99511,
+        "totalUs": 230684
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5870,
+        "buildUs": 368,
+        "rasterUs": 96419,
+        "totalUs": 194069
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 5870,
+        "buildUs": 889,
+        "rasterUs": 109540,
+        "totalUs": 203905
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6235,
+        "buildUs": 335,
+        "rasterUs": 113506,
+        "totalUs": 217602
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6235,
+        "buildUs": 425,
+        "rasterUs": 130479,
+        "totalUs": 232102
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6235,
+        "buildUs": 386,
+        "rasterUs": 114176,
+        "totalUs": 246401
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6529,
+        "buildUs": 414,
+        "rasterUs": 95497,
+        "totalUs": 209434
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6529,
+        "buildUs": 675,
+        "rasterUs": 103039,
+        "totalUs": 196155
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6529,
+        "buildUs": 404,
+        "rasterUs": 97941,
+        "totalUs": 195469
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6853,
+        "buildUs": 499,
+        "rasterUs": 99099,
+        "totalUs": 194995
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6853,
+        "buildUs": 792,
+        "rasterUs": 121074,
+        "totalUs": 216298
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 6853,
+        "buildUs": 338,
+        "rasterUs": 93909,
+        "totalUs": 210582
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7145,
+        "buildUs": 443,
+        "rasterUs": 89006,
+        "totalUs": 183229
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7145,
+        "buildUs": 366,
+        "rasterUs": 113833,
+        "totalUs": 197421
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7145,
+        "buildUs": 1176,
+        "rasterUs": 94404,
+        "totalUs": 208729
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7437,
+        "buildUs": 940,
+        "rasterUs": 89626,
+        "totalUs": 182155
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7437,
+        "buildUs": 300,
+        "rasterUs": 93276,
+        "totalUs": 176290
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7437,
+        "buildUs": 330,
+        "rasterUs": 110279,
+        "totalUs": 203341
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7723,
+        "buildUs": 355,
+        "rasterUs": 90112,
+        "totalUs": 194001
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7723,
+        "buildUs": 398,
+        "rasterUs": 96531,
+        "totalUs": 174103
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7723,
+        "buildUs": 492,
+        "rasterUs": 98325,
+        "totalUs": 189232
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7999,
+        "buildUs": 357,
+        "rasterUs": 98738,
+        "totalUs": 188378
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7999,
+        "buildUs": 331,
+        "rasterUs": 96443,
+        "totalUs": 185196
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 7999,
+        "buildUs": 1556,
+        "rasterUs": 65968,
+        "totalUs": 151247
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8381,
+        "buildUs": 366,
+        "rasterUs": 127592,
+        "totalUs": 195650
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8381,
+        "buildUs": 654,
+        "rasterUs": 81322,
+        "totalUs": 194810
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8381,
+        "buildUs": 642,
+        "rasterUs": 92274,
+        "totalUs": 170702
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8381,
+        "buildUs": 393,
+        "rasterUs": 93304,
+        "totalUs": 180793
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8666,
+        "buildUs": 399,
+        "rasterUs": 88504,
+        "totalUs": 169626
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8666,
+        "buildUs": 576,
+        "rasterUs": 94908,
+        "totalUs": 181556
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8666,
+        "buildUs": 333,
+        "rasterUs": 99305,
+        "totalUs": 197790
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8955,
+        "buildUs": 577,
+        "rasterUs": 100071,
+        "totalUs": 198597
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8955,
+        "buildUs": 776,
+        "rasterUs": 92602,
+        "totalUs": 191580
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 8955,
+        "buildUs": 480,
+        "rasterUs": 96326,
+        "totalUs": 188061
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9262,
+        "buildUs": 683,
+        "rasterUs": 99254,
+        "totalUs": 187717
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9262,
+        "buildUs": 519,
+        "rasterUs": 109154,
+        "totalUs": 197133
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9262,
+        "buildUs": 385,
+        "rasterUs": 97398,
+        "totalUs": 194711
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9552,
+        "buildUs": 780,
+        "rasterUs": 90144,
+        "totalUs": 185558
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9552,
+        "buildUs": 586,
+        "rasterUs": 99092,
+        "totalUs": 184980
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9552,
+        "buildUs": 406,
+        "rasterUs": 98648,
+        "totalUs": 183827
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9850,
+        "buildUs": 354,
+        "rasterUs": 107231,
+        "totalUs": 208595
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9850,
+        "buildUs": 466,
+        "rasterUs": 99490,
+        "totalUs": 208537
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 9850,
+        "buildUs": 367,
+        "rasterUs": 81730,
+        "totalUs": 174690
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10132,
+        "buildUs": 460,
+        "rasterUs": 100370,
+        "totalUs": 175596
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10132,
+        "buildUs": 764,
+        "rasterUs": 78996,
+        "totalUs": 191416
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10132,
+        "buildUs": 1789,
+        "rasterUs": 90114,
+        "totalUs": 182549
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10462,
+        "buildUs": 344,
+        "rasterUs": 95927,
+        "totalUs": 178962
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10462,
+        "buildUs": 1242,
+        "rasterUs": 172584,
+        "totalUs": 269469
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10462,
+        "buildUs": 752,
+        "rasterUs": 56151,
+        "totalUs": 225720
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10771,
+        "buildUs": 612,
+        "rasterUs": 89182,
+        "totalUs": 131697
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10771,
+        "buildUs": 919,
+        "rasterUs": 98691,
+        "totalUs": 180505
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 10771,
+        "buildUs": 352,
+        "rasterUs": 101935,
+        "totalUs": 199202
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11045,
+        "buildUs": 819,
+        "rasterUs": 103986,
+        "totalUs": 203431
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11045,
+        "buildUs": 342,
+        "rasterUs": 94601,
+        "totalUs": 198198
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11045,
+        "buildUs": 444,
+        "rasterUs": 96265,
+        "totalUs": 178023
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11336,
+        "buildUs": 1692,
+        "rasterUs": 102954,
+        "totalUs": 197895
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11336,
+        "buildUs": 298,
+        "rasterUs": 89921,
+        "totalUs": 188430
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11336,
+        "buildUs": 429,
+        "rasterUs": 96916,
+        "totalUs": 202473
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11635,
+        "buildUs": 785,
+        "rasterUs": 103817,
+        "totalUs": 190131
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11635,
+        "buildUs": 372,
+        "rasterUs": 105862,
+        "totalUs": 196334
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11635,
+        "buildUs": 668,
+        "rasterUs": 88077,
+        "totalUs": 184554
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11929,
+        "buildUs": 350,
+        "rasterUs": 103111,
+        "totalUs": 188202
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11929,
+        "buildUs": 672,
+        "rasterUs": 90863,
+        "totalUs": 180781
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 11929,
+        "buildUs": 411,
+        "rasterUs": 98115,
+        "totalUs": 178988
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12235,
+        "buildUs": 450,
+        "rasterUs": 107158,
+        "totalUs": 203214
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12235,
+        "buildUs": 334,
+        "rasterUs": 104793,
+        "totalUs": 208368
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12235,
+        "buildUs": 425,
+        "rasterUs": 92892,
+        "totalUs": 184738
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12529,
+        "buildUs": 413,
+        "rasterUs": 95784,
+        "totalUs": 181130
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12529,
+        "buildUs": 394,
+        "rasterUs": 92009,
+        "totalUs": 173466
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12529,
+        "buildUs": 655,
+        "rasterUs": 104747,
+        "totalUs": 195163
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12843,
+        "buildUs": 667,
+        "rasterUs": 92028,
+        "totalUs": 187625
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12843,
+        "buildUs": 518,
+        "rasterUs": 99342,
+        "totalUs": 187265
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 12843,
+        "buildUs": 355,
+        "rasterUs": 121397,
+        "totalUs": 209523
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13236,
+        "buildUs": 616,
+        "rasterUs": 94477,
+        "totalUs": 204324
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13236,
+        "buildUs": 323,
+        "rasterUs": 84182,
+        "totalUs": 172081
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13236,
+        "buildUs": 344,
+        "rasterUs": 84389,
+        "totalUs": 156663
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13236,
+        "buildUs": 608,
+        "rasterUs": 91780,
+        "totalUs": 182050
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13540,
+        "buildUs": 368,
+        "rasterUs": 96136,
+        "totalUs": 178483
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13540,
+        "buildUs": 428,
+        "rasterUs": 93918,
+        "totalUs": 189208
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13540,
+        "buildUs": 388,
+        "rasterUs": 96954,
+        "totalUs": 186334
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13868,
+        "buildUs": 865,
+        "rasterUs": 54911,
+        "totalUs": 179026
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13868,
+        "buildUs": 312,
+        "rasterUs": 86208,
+        "totalUs": 115464
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13868,
+        "buildUs": 367,
+        "rasterUs": 103486,
+        "totalUs": 185736
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 13868,
+        "buildUs": 490,
+        "rasterUs": 98895,
+        "totalUs": 201486
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14156,
+        "buildUs": 599,
+        "rasterUs": 104500,
+        "totalUs": 189839
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14156,
+        "buildUs": 368,
+        "rasterUs": 92604,
+        "totalUs": 199443
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14156,
+        "buildUs": 443,
+        "rasterUs": 88511,
+        "totalUs": 171734
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14437,
+        "buildUs": 335,
+        "rasterUs": 95154,
+        "totalUs": 184156
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14437,
+        "buildUs": 441,
+        "rasterUs": 92510,
+        "totalUs": 194050
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14437,
+        "buildUs": 594,
+        "rasterUs": 92785,
+        "totalUs": 170391
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14742,
+        "buildUs": 1256,
+        "rasterUs": 98878,
+        "totalUs": 186363
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14742,
+        "buildUs": 396,
+        "rasterUs": 101780,
+        "totalUs": 188485
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 14742,
+        "buildUs": 360,
+        "rasterUs": 102940,
+        "totalUs": 258367
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15024,
+        "buildUs": 377,
+        "rasterUs": 89711,
+        "totalUs": 181984
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15024,
+        "buildUs": 512,
+        "rasterUs": 92605,
+        "totalUs": 174810
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15024,
+        "buildUs": 512,
+        "rasterUs": 98029,
+        "totalUs": 189855
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15413,
+        "buildUs": 642,
+        "rasterUs": 52438,
+        "totalUs": 142458
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15413,
+        "buildUs": 449,
+        "rasterUs": 194148,
+        "totalUs": 237336
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15413,
+        "buildUs": 332,
+        "rasterUs": 101481,
+        "totalUs": 288932
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15659,
+        "buildUs": 319,
+        "rasterUs": 99657,
+        "totalUs": 189682
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15659,
+        "buildUs": 787,
+        "rasterUs": 95383,
+        "totalUs": 185310
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15659,
+        "buildUs": 479,
+        "rasterUs": 90151,
+        "totalUs": 175724
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15950,
+        "buildUs": 1831,
+        "rasterUs": 100907,
+        "totalUs": 243774
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15950,
+        "buildUs": 983,
+        "rasterUs": 88198,
+        "totalUs": 183022
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 15950,
+        "buildUs": 348,
+        "rasterUs": 99640,
+        "totalUs": 166244
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16246,
+        "buildUs": 3337,
+        "rasterUs": 95458,
+        "totalUs": 195354
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16246,
+        "buildUs": 755,
+        "rasterUs": 106896,
+        "totalUs": 202503
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16246,
+        "buildUs": 311,
+        "rasterUs": 92735,
+        "totalUs": 195452
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16635,
+        "buildUs": 361,
+        "rasterUs": 95135,
+        "totalUs": 174083
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16635,
+        "buildUs": 483,
+        "rasterUs": 92198,
+        "totalUs": 183152
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16635,
+        "buildUs": 318,
+        "rasterUs": 77167,
+        "totalUs": 160596
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16635,
+        "buildUs": 1749,
+        "rasterUs": 103822,
+        "totalUs": 181196
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16900,
+        "buildUs": 391,
+        "rasterUs": 80647,
+        "totalUs": 178700
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16900,
+        "buildUs": 2237,
+        "rasterUs": 99732,
+        "totalUs": 178618
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 16900,
+        "buildUs": 342,
+        "rasterUs": 76616,
+        "totalUs": 183260
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17174,
+        "buildUs": 289,
+        "rasterUs": 91559,
+        "totalUs": 175016
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17174,
+        "buildUs": 424,
+        "rasterUs": 91640,
+        "totalUs": 183449
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17174,
+        "buildUs": 352,
+        "rasterUs": 102183,
+        "totalUs": 190163
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17468,
+        "buildUs": 1312,
+        "rasterUs": 95025,
+        "totalUs": 202524
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17468,
+        "buildUs": 485,
+        "rasterUs": 98896,
+        "totalUs": 185648
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17468,
+        "buildUs": 569,
+        "rasterUs": 90612,
+        "totalUs": 183703
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17754,
+        "buildUs": 405,
+        "rasterUs": 98529,
+        "totalUs": 182630
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17754,
+        "buildUs": 634,
+        "rasterUs": 91533,
+        "totalUs": 191109
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 17754,
+        "buildUs": 300,
+        "rasterUs": 93957,
+        "totalUs": 185498
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18047,
+        "buildUs": 532,
+        "rasterUs": 96248,
+        "totalUs": 182913
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18047,
+        "buildUs": 565,
+        "rasterUs": 100050,
+        "totalUs": 183912
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18047,
+        "buildUs": 442,
+        "rasterUs": 95649,
+        "totalUs": 196544
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18330,
+        "buildUs": 496,
+        "rasterUs": 89537,
+        "totalUs": 186595
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18330,
+        "buildUs": 546,
+        "rasterUs": 92404,
+        "totalUs": 179546
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18330,
+        "buildUs": 445,
+        "rasterUs": 98964,
+        "totalUs": 178708
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18620,
+        "buildUs": 370,
+        "rasterUs": 98208,
+        "totalUs": 194323
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18620,
+        "buildUs": 345,
+        "rasterUs": 96876,
+        "totalUs": 191434
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18620,
+        "buildUs": 563,
+        "rasterUs": 93928,
+        "totalUs": 185456
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18914,
+        "buildUs": 643,
+        "rasterUs": 90455,
+        "totalUs": 194367
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18914,
+        "buildUs": 342,
+        "rasterUs": 97699,
+        "totalUs": 259324
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 18914,
+        "buildUs": 403,
+        "rasterUs": 104319,
+        "totalUs": 197261
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19223,
+        "buildUs": 1080,
+        "rasterUs": 95315,
+        "totalUs": 192818
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19223,
+        "buildUs": 1078,
+        "rasterUs": 102364,
+        "totalUs": 195484
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19223,
+        "buildUs": 343,
+        "rasterUs": 110303,
+        "totalUs": 206026
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19573,
+        "buildUs": 467,
+        "rasterUs": 127643,
+        "totalUs": 233812
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19573,
+        "buildUs": 384,
+        "rasterUs": 103828,
+        "totalUs": 221866
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19573,
+        "buildUs": 412,
+        "rasterUs": 117434,
+        "totalUs": 206349
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19924,
+        "buildUs": 439,
+        "rasterUs": 126214,
+        "totalUs": 232709
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19924,
+        "buildUs": 519,
+        "rasterUs": 142565,
+        "totalUs": 258951
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 19924,
+        "buildUs": 557,
+        "rasterUs": 81075,
+        "totalUs": 223445
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20299,
+        "buildUs": 2072,
+        "rasterUs": 103690,
+        "totalUs": 194100
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20299,
+        "buildUs": 672,
+        "rasterUs": 89510,
+        "totalUs": 183776
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20299,
+        "buildUs": 628,
+        "rasterUs": 87667,
+        "totalUs": 171633
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20299,
+        "buildUs": 363,
+        "rasterUs": 93250,
+        "totalUs": 181761
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20680,
+        "buildUs": 288,
+        "rasterUs": 110922,
+        "totalUs": 192824
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20680,
+        "buildUs": 7171,
+        "rasterUs": 108855,
+        "totalUs": 241727
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20680,
+        "buildUs": 341,
+        "rasterUs": 155220,
+        "totalUs": 263778
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20998,
+        "buildUs": 401,
+        "rasterUs": 98704,
+        "totalUs": 246156
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20998,
+        "buildUs": 472,
+        "rasterUs": 153328,
+        "totalUs": 249657
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 20998,
+        "buildUs": 1741,
+        "rasterUs": 63206,
+        "totalUs": 213078
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21292,
+        "buildUs": 335,
+        "rasterUs": 95467,
+        "totalUs": 158865
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21292,
+        "buildUs": 332,
+        "rasterUs": 108686,
+        "totalUs": 201240
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21292,
+        "buildUs": 457,
+        "rasterUs": 90405,
+        "totalUs": 192099
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21587,
+        "buildUs": 340,
+        "rasterUs": 94910,
+        "totalUs": 187525
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21587,
+        "buildUs": 334,
+        "rasterUs": 98789,
+        "totalUs": 186662
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21587,
+        "buildUs": 414,
+        "rasterUs": 97917,
+        "totalUs": 201448
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21871,
+        "buildUs": 397,
+        "rasterUs": 93497,
+        "totalUs": 178956
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21871,
+        "buildUs": 731,
+        "rasterUs": 90480,
+        "totalUs": 186362
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 21871,
+        "buildUs": 323,
+        "rasterUs": 100443,
+        "totalUs": 187283
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22217,
+        "buildUs": 5456,
+        "rasterUs": 118170,
+        "totalUs": 205648
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22217,
+        "buildUs": 329,
+        "rasterUs": 134155,
+        "totalUs": 306691
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22217,
+        "buildUs": 431,
+        "rasterUs": 92764,
+        "totalUs": 216680
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22505,
+        "buildUs": 345,
+        "rasterUs": 85057,
+        "totalUs": 168735
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22505,
+        "buildUs": 418,
+        "rasterUs": 114514,
+        "totalUs": 200185
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22505,
+        "buildUs": 426,
+        "rasterUs": 87580,
+        "totalUs": 188032
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22807,
+        "buildUs": 351,
+        "rasterUs": 93680,
+        "totalUs": 182087
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22807,
+        "buildUs": 773,
+        "rasterUs": 93994,
+        "totalUs": 176472
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 22807,
+        "buildUs": 365,
+        "rasterUs": 106731,
+        "totalUs": 200388
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23089,
+        "buildUs": 447,
+        "rasterUs": 96156,
+        "totalUs": 197117
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23089,
+        "buildUs": 389,
+        "rasterUs": 91425,
+        "totalUs": 188837
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23089,
+        "buildUs": 474,
+        "rasterUs": 100232,
+        "totalUs": 189245
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23427,
+        "buildUs": 593,
+        "rasterUs": 106310,
+        "totalUs": 195864
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23427,
+        "buildUs": 525,
+        "rasterUs": 114469,
+        "totalUs": 210780
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23427,
+        "buildUs": 391,
+        "rasterUs": 114680,
+        "totalUs": 226600
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23724,
+        "buildUs": 388,
+        "rasterUs": 100655,
+        "totalUs": 211133
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23724,
+        "buildUs": 520,
+        "rasterUs": 98128,
+        "totalUs": 193093
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 23724,
+        "buildUs": 1638,
+        "rasterUs": 97464,
+        "totalUs": 190809
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24003,
+        "buildUs": 422,
+        "rasterUs": 88737,
+        "totalUs": 179854
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24003,
+        "buildUs": 319,
+        "rasterUs": 100753,
+        "totalUs": 180852
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24003,
+        "buildUs": 929,
+        "rasterUs": 88471,
+        "totalUs": 186500
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24336,
+        "buildUs": 303,
+        "rasterUs": 110464,
+        "totalUs": 197359
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24336,
+        "buildUs": 897,
+        "rasterUs": 117855,
+        "totalUs": 216269
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24336,
+        "buildUs": 434,
+        "rasterUs": 103400,
+        "totalUs": 219985
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24747,
+        "buildUs": 404,
+        "rasterUs": 112480,
+        "totalUs": 216006
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24747,
+        "buildUs": 268,
+        "rasterUs": 129748,
+        "totalUs": 229855
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 24747,
+        "buildUs": 470,
+        "rasterUs": 163123,
+        "totalUs": 293083
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25090,
+        "buildUs": 359,
+        "rasterUs": 136708,
+        "totalUs": 296700
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25090,
+        "buildUs": 493,
+        "rasterUs": 98221,
+        "totalUs": 228486
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25090,
+        "buildUs": 520,
+        "rasterUs": 102995,
+        "totalUs": 199035
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25385,
+        "buildUs": 341,
+        "rasterUs": 96612,
+        "totalUs": 196299
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25385,
+        "buildUs": 1038,
+        "rasterUs": 116294,
+        "totalUs": 262765
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25385,
+        "buildUs": 708,
+        "rasterUs": 88559,
+        "totalUs": 201567
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25868,
+        "buildUs": 292,
+        "rasterUs": 187794,
+        "totalUs": 273346
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25868,
+        "buildUs": 418,
+        "rasterUs": 137589,
+        "totalUs": 329028
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 25868,
+        "buildUs": 1743,
+        "rasterUs": 154354,
+        "totalUs": 317059
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26191,
+        "buildUs": 377,
+        "rasterUs": 117577,
+        "totalUs": 268858
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26191,
+        "buildUs": 373,
+        "rasterUs": 106494,
+        "totalUs": 225748
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26191,
+        "buildUs": 464,
+        "rasterUs": 87089,
+        "totalUs": 179637
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26495,
+        "buildUs": 340,
+        "rasterUs": 105669,
+        "totalUs": 192079
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26495,
+        "buildUs": 585,
+        "rasterUs": 95354,
+        "totalUs": 171001
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26495,
+        "buildUs": 414,
+        "rasterUs": 106733,
+        "totalUs": 194700
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26830,
+        "buildUs": 336,
+        "rasterUs": 98767,
+        "totalUs": 193925
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26830,
+        "buildUs": 313,
+        "rasterUs": 127512,
+        "totalUs": 221871
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 26830,
+        "buildUs": 368,
+        "rasterUs": 106508,
+        "totalUs": 228993
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27307,
+        "buildUs": 434,
+        "rasterUs": 212026,
+        "totalUs": 308758
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27307,
+        "buildUs": 577,
+        "rasterUs": 133307,
+        "totalUs": 342469
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27307,
+        "buildUs": 1658,
+        "rasterUs": 130825,
+        "totalUs": 256752
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27620,
+        "buildUs": 16726,
+        "rasterUs": 103200,
+        "totalUs": 243766
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27620,
+        "buildUs": 367,
+        "rasterUs": 96246,
+        "totalUs": 190319
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27620,
+        "buildUs": 513,
+        "rasterUs": 96043,
+        "totalUs": 200623
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27920,
+        "buildUs": 324,
+        "rasterUs": 129094,
+        "totalUs": 249231
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27920,
+        "buildUs": 10472,
+        "rasterUs": 92285,
+        "totalUs": 225216
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 27920,
+        "buildUs": 367,
+        "rasterUs": 77781,
+        "totalUs": 169861
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28180,
+        "buildUs": 345,
+        "rasterUs": 35262,
+        "totalUs": 105345
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28180,
+        "buildUs": 387,
+        "rasterUs": 91906,
+        "totalUs": 113981
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28180,
+        "buildUs": 342,
+        "rasterUs": 132448,
+        "totalUs": 213392
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28471,
+        "buildUs": 1580,
+        "rasterUs": 99888,
+        "totalUs": 230353
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28471,
+        "buildUs": 827,
+        "rasterUs": 98643,
+        "totalUs": 195896
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28471,
+        "buildUs": 326,
+        "rasterUs": 90177,
+        "totalUs": 186326
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28760,
+        "buildUs": 448,
+        "rasterUs": 93333,
+        "totalUs": 180669
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28760,
+        "buildUs": 356,
+        "rasterUs": 92981,
+        "totalUs": 174018
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 28760,
+        "buildUs": 405,
+        "rasterUs": 100222,
+        "totalUs": 191320
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29114,
+        "buildUs": 387,
+        "rasterUs": 84824,
+        "totalUs": 176977
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29114,
+        "buildUs": 328,
+        "rasterUs": 87471,
+        "totalUs": 164975
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29114,
+        "buildUs": 317,
+        "rasterUs": 85513,
+        "totalUs": 167416
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29114,
+        "buildUs": 337,
+        "rasterUs": 95809,
+        "totalUs": 180260
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29403,
+        "buildUs": 580,
+        "rasterUs": 65867,
+        "totalUs": 163555
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29403,
+        "buildUs": 894,
+        "rasterUs": 30333,
+        "totalUs": 94031
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29403,
+        "buildUs": 248,
+        "rasterUs": 90917,
+        "totalUs": 118346
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29403,
+        "buildUs": 476,
+        "rasterUs": 100828,
+        "totalUs": 186380
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29679,
+        "buildUs": 403,
+        "rasterUs": 93417,
+        "totalUs": 196962
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29679,
+        "buildUs": 336,
+        "rasterUs": 89924,
+        "totalUs": 170439
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29679,
+        "buildUs": 425,
+        "rasterUs": 91595,
+        "totalUs": 178973
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29971,
+        "buildUs": 470,
+        "rasterUs": 93222,
+        "totalUs": 172625
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29971,
+        "buildUs": 713,
+        "rasterUs": 90274,
+        "totalUs": 179961
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 29971,
+        "buildUs": 484,
+        "rasterUs": 104735,
+        "totalUs": 184832
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30242,
+        "buildUs": 426,
+        "rasterUs": 89139,
+        "totalUs": 193801
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30242,
+        "buildUs": 376,
+        "rasterUs": 98203,
+        "totalUs": 192201
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30242,
+        "buildUs": 559,
+        "rasterUs": 83233,
+        "totalUs": 175658
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30493,
+        "buildUs": 343,
+        "rasterUs": 103278,
+        "totalUs": 179280
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30493,
+        "buildUs": 439,
+        "rasterUs": 102379,
+        "totalUs": 198959
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30493,
+        "buildUs": 370,
+        "rasterUs": 44108,
+        "totalUs": 143501
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30848,
+        "buildUs": 566,
+        "rasterUs": 102471,
+        "totalUs": 146503
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30848,
+        "buildUs": 277,
+        "rasterUs": 63703,
+        "totalUs": 160425
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30848,
+        "buildUs": 362,
+        "rasterUs": 94283,
+        "totalUs": 154841
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 30848,
+        "buildUs": 444,
+        "rasterUs": 92399,
+        "totalUs": 180953
+      }
+    ],
+    "events": [
+      {
+        "event": "shell-painted",
+        "phase": "shell",
+        "atMs": 0,
+        "profileMode": true,
+        "fixtureBytes": 2393001,
+        "fontFamily": "Geist"
+      },
+      {
+        "event": "open",
+        "phase": "cold-delayed",
+        "atMs": 319,
+        "cached": false,
+        "reads": {}
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "cold-delayed",
+        "atMs": 352,
+        "elapsedMs": 33
+      },
+      {
+        "event": "catalogue-request-held",
+        "phase": "cold-delayed",
+        "atMs": 567
+      }
+    ]
+  }
+}

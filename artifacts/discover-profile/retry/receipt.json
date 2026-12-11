@@ -1,0 +1,1119 @@
+{
+  "apkSha256": "8bfcaf533f410605b5336588c4b4479f6fae68501e49c1b32d35c1b21f4bd60b",
+  "package": "com.hermesagent.hermes_android",
+  "serial": "emulator-5584",
+  "avd": "AresShowcase35",
+  "deviceAbi": "arm64-v8a",
+  "physicalInput": [
+    {
+      "phase": "cold-delayed",
+      "statusAtInput": "loading",
+      "hostInputToPopMs": 275.56,
+      "events": {
+        "event": "back-completed",
+        "phase": "cold-delayed",
+        "atMs": 571,
+        "elapsedMs": 556,
+        "maxHeartbeatGapMs": 269,
+        "heartbeatTicks": 14
+      }
+    },
+    {
+      "phase": "reopen-inflight",
+      "statusAtInput": "loading",
+      "hostInputToPopMs": 84.53,
+      "events": {
+        "event": "back-completed",
+        "phase": "reopen-inflight",
+        "atMs": 891,
+        "elapsedMs": 265,
+        "maxHeartbeatGapMs": 39,
+        "heartbeatTicks": 16
+      }
+    },
+    {
+      "phase": "accepting-catalogue",
+      "statusAtInput": "ready",
+      "hostInputToPopMs": 27.73,
+      "events": {
+        "event": "back-completed",
+        "phase": "accepting-catalogue",
+        "atMs": 3316,
+        "elapsedMs": 2388,
+        "maxHeartbeatGapMs": 117,
+        "heartbeatTicks": 118
+      }
+    }
+  ],
+  "warmAdditionalMetadataReads": 0,
+  "processingBackWasPending": true,
+  "runtime": {
+    "profileMode": true,
+    "phase": "warm-reopen",
+    "reads": {
+      "plugins.manage/list": 1,
+      "/api/skills": 1,
+      "/api/skills/hub/official": 1,
+      "/api/dashboard/plugins/catalog": 1,
+      "/api/skills/hub/sources": 1
+    },
+    "heartbeatTicks": 38,
+    "maxHeartbeatGapMs": 61,
+    "catalogueStatus": "ready",
+    "cached": true,
+    "frames": [
+      {
+        "phase": "shell",
+        "atMs": 13,
+        "buildUs": 1,
+        "rasterUs": 14046,
+        "totalUs": 14141
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 344,
+        "buildUs": 6812,
+        "rasterUs": 6155,
+        "totalUs": 24992
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 344,
+        "buildUs": 5621,
+        "rasterUs": 150918,
+        "totalUs": 176395
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 747,
+        "buildUs": 13990,
+        "rasterUs": 126507,
+        "totalUs": 192414
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 747,
+        "buildUs": 443,
+        "rasterUs": 141120,
+        "totalUs": 250494
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 747,
+        "buildUs": 1769,
+        "rasterUs": 55020,
+        "totalUs": 189120
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1115,
+        "buildUs": 5357,
+        "rasterUs": 67296,
+        "totalUs": 123504
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1115,
+        "buildUs": 35826,
+        "rasterUs": 81155,
+        "totalUs": 138273
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1115,
+        "buildUs": 881,
+        "rasterUs": 224621,
+        "totalUs": 296313
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1454,
+        "buildUs": 1080,
+        "rasterUs": 80715,
+        "totalUs": 295477
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1454,
+        "buildUs": 15858,
+        "rasterUs": 141970,
+        "totalUs": 221012
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1454,
+        "buildUs": 2993,
+        "rasterUs": 99493,
+        "totalUs": 270681
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 744,
+        "rasterUs": 122516,
+        "totalUs": 210060
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 671,
+        "rasterUs": 23729,
+        "totalUs": 133853
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 299,
+        "rasterUs": 117769,
+        "totalUs": 135016
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 914,
+        "rasterUs": 30024,
+        "totalUs": 148471
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1919,
+        "buildUs": 4242,
+        "rasterUs": 83867,
+        "totalUs": 115843
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1919,
+        "buildUs": 115503,
+        "rasterUs": 4026,
+        "totalUs": 127525
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1919,
+        "buildUs": 60,
+        "rasterUs": 27697,
+        "totalUs": 31551
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 12958,
+        "rasterUs": 3823,
+        "totalUs": 22232
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 378,
+        "rasterUs": 15517,
+        "totalUs": 18162
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 363,
+        "rasterUs": 31213,
+        "totalUs": 32835
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 429,
+        "rasterUs": 20102,
+        "totalUs": 36318
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 277,
+        "rasterUs": 19699,
+        "totalUs": 39392
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 239,
+        "rasterUs": 20872,
+        "totalUs": 26987
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 380,
+        "rasterUs": 46214,
+        "totalUs": 59326
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 324,
+        "rasterUs": 17680,
+        "totalUs": 60440
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 644,
+        "rasterUs": 24533,
+        "totalUs": 51704
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 227,
+        "rasterUs": 30382,
+        "totalUs": 48800
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 54107,
+        "rasterUs": 1227,
+        "totalUs": 67531
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 254,
+        "rasterUs": 10262,
+        "totalUs": 11840
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 290,
+        "rasterUs": 18188,
+        "totalUs": 20471
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 295,
+        "rasterUs": 19498,
+        "totalUs": 23396
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 254,
+        "rasterUs": 21567,
+        "totalUs": 28346
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 407,
+        "rasterUs": 24145,
+        "totalUs": 35874
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3248,
+        "buildUs": 370,
+        "rasterUs": 24097,
+        "totalUs": 43576
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3248,
+        "buildUs": 196,
+        "rasterUs": 25827,
+        "totalUs": 36133
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 55745,
+        "rasterUs": 1772,
+        "totalUs": 65099
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 59664,
+        "rasterUs": 5411,
+        "totalUs": 68686
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 574,
+        "rasterUs": 125754,
+        "totalUs": 128765
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 631,
+        "rasterUs": 56437,
+        "totalUs": 168658
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3971,
+        "buildUs": 1449,
+        "rasterUs": 97979,
+        "totalUs": 150150
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3971,
+        "buildUs": 365,
+        "rasterUs": 109629,
+        "totalUs": 193429
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3971,
+        "buildUs": 223,
+        "rasterUs": 111449,
+        "totalUs": 221735
+      }
+    ],
+    "events": [
+      {
+        "event": "shell-painted",
+        "phase": "shell",
+        "atMs": 0,
+        "profileMode": true,
+        "fixtureBytes": 2393001,
+        "fontFamily": "Geist"
+      },
+      {
+        "event": "open",
+        "phase": "cold-delayed",
+        "atMs": 15,
+        "cached": false,
+        "reads": {}
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "cold-delayed",
+        "atMs": 35,
+        "elapsedMs": 20
+      },
+      {
+        "event": "catalogue-request-held",
+        "phase": "cold-delayed",
+        "atMs": 45
+      },
+      {
+        "event": "back-completed",
+        "phase": "cold-delayed",
+        "atMs": 571,
+        "elapsedMs": 556,
+        "maxHeartbeatGapMs": 269,
+        "heartbeatTicks": 14
+      },
+      {
+        "event": "open",
+        "phase": "reopen-inflight",
+        "atMs": 626,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "reopen-inflight",
+        "atMs": 694,
+        "elapsedMs": 68
+      },
+      {
+        "event": "metadata-released",
+        "phase": "reopen-inflight",
+        "atMs": 813
+      },
+      {
+        "event": "back-completed",
+        "phase": "reopen-inflight",
+        "atMs": 891,
+        "elapsedMs": 265,
+        "maxHeartbeatGapMs": 39,
+        "heartbeatTicks": 16
+      },
+      {
+        "event": "open",
+        "phase": "accepting-catalogue",
+        "atMs": 928,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "accepting-catalogue",
+        "atMs": 1142,
+        "elapsedMs": 214
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "accepting-catalogue",
+        "atMs": 1727,
+        "elapsedMs": 796,
+        "rows": 3000,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 2505,
+        "elapsedUs": 132
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 2902,
+        "elapsedUs": 13
+      },
+      {
+        "event": "back-completed",
+        "phase": "accepting-catalogue",
+        "atMs": 3316,
+        "elapsedMs": 2388,
+        "maxHeartbeatGapMs": 117,
+        "heartbeatTicks": 118
+      },
+      {
+        "event": "open",
+        "phase": "warm-reopen",
+        "atMs": 3324,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "warm-reopen",
+        "atMs": 3396,
+        "elapsedMs": 72
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "warm-reopen",
+        "atMs": 3397,
+        "elapsedMs": 72,
+        "rows": 3000,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      }
+    ]
+  },
+  "frameSummary": {
+    "shell": {
+      "buildUs": {
+        "count": 1,
+        "median": 1,
+        "max": 1,
+        "p95": 1
+      },
+      "rasterUs": {
+        "count": 1,
+        "median": 14046,
+        "max": 14046,
+        "p95": 14046
+      },
+      "totalUs": {
+        "count": 1,
+        "median": 14141,
+        "max": 14141,
+        "p95": 14141
+      }
+    },
+    "cold-delayed": {
+      "buildUs": {
+        "count": 2,
+        "median": 6216.5,
+        "max": 6812,
+        "p95": 5621
+      },
+      "rasterUs": {
+        "count": 2,
+        "median": 78536.5,
+        "max": 150918,
+        "p95": 6155
+      },
+      "totalUs": {
+        "count": 2,
+        "median": 100693.5,
+        "max": 176395,
+        "p95": 24992
+      }
+    },
+    "reopen-inflight": {
+      "buildUs": {
+        "count": 3,
+        "median": 1769,
+        "max": 13990,
+        "p95": 1769
+      },
+      "rasterUs": {
+        "count": 3,
+        "median": 126507,
+        "max": 141120,
+        "p95": 126507
+      },
+      "totalUs": {
+        "count": 3,
+        "median": 192414,
+        "max": 250494,
+        "p95": 192414
+      }
+    },
+    "accepting-catalogue": {
+      "buildUs": {
+        "count": 31,
+        "median": 407,
+        "max": 115503,
+        "p95": 35826
+      },
+      "rasterUs": {
+        "count": 31,
+        "median": 24533,
+        "max": 224621,
+        "p95": 122516
+      },
+      "totalUs": {
+        "count": 31,
+        "median": 51704,
+        "max": 296313,
+        "p95": 270681
+      }
+    },
+    "warm-reopen": {
+      "buildUs": {
+        "count": 7,
+        "median": 631,
+        "max": 59664,
+        "p95": 55745
+      },
+      "rasterUs": {
+        "count": 7,
+        "median": 97979,
+        "max": 125754,
+        "p95": 111449
+      },
+      "totalUs": {
+        "count": 7,
+        "median": 150150,
+        "max": 221735,
+        "p95": 193429
+      }
+    }
+  },
+  "crashLog": "",
+  "qualifiedPass": true,
+  "finalStatus": {
+    "profileMode": true,
+    "phase": "warm-reopen",
+    "reads": {
+      "plugins.manage/list": 1,
+      "/api/skills": 1,
+      "/api/skills/hub/official": 1,
+      "/api/dashboard/plugins/catalog": 1,
+      "/api/skills/hub/sources": 1
+    },
+    "heartbeatTicks": 52,
+    "maxHeartbeatGapMs": 61,
+    "catalogueStatus": "ready",
+    "cached": true,
+    "frames": [
+      {
+        "phase": "shell",
+        "atMs": 13,
+        "buildUs": 1,
+        "rasterUs": 14046,
+        "totalUs": 14141
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 344,
+        "buildUs": 6812,
+        "rasterUs": 6155,
+        "totalUs": 24992
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 344,
+        "buildUs": 5621,
+        "rasterUs": 150918,
+        "totalUs": 176395
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 747,
+        "buildUs": 13990,
+        "rasterUs": 126507,
+        "totalUs": 192414
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 747,
+        "buildUs": 443,
+        "rasterUs": 141120,
+        "totalUs": 250494
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 747,
+        "buildUs": 1769,
+        "rasterUs": 55020,
+        "totalUs": 189120
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1115,
+        "buildUs": 5357,
+        "rasterUs": 67296,
+        "totalUs": 123504
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1115,
+        "buildUs": 35826,
+        "rasterUs": 81155,
+        "totalUs": 138273
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1115,
+        "buildUs": 881,
+        "rasterUs": 224621,
+        "totalUs": 296313
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1454,
+        "buildUs": 1080,
+        "rasterUs": 80715,
+        "totalUs": 295477
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1454,
+        "buildUs": 15858,
+        "rasterUs": 141970,
+        "totalUs": 221012
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1454,
+        "buildUs": 2993,
+        "rasterUs": 99493,
+        "totalUs": 270681
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 744,
+        "rasterUs": 122516,
+        "totalUs": 210060
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 671,
+        "rasterUs": 23729,
+        "totalUs": 133853
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 299,
+        "rasterUs": 117769,
+        "totalUs": 135016
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1731,
+        "buildUs": 914,
+        "rasterUs": 30024,
+        "totalUs": 148471
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1919,
+        "buildUs": 4242,
+        "rasterUs": 83867,
+        "totalUs": 115843
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1919,
+        "buildUs": 115503,
+        "rasterUs": 4026,
+        "totalUs": 127525
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 1919,
+        "buildUs": 60,
+        "rasterUs": 27697,
+        "totalUs": 31551
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 12958,
+        "rasterUs": 3823,
+        "totalUs": 22232
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 378,
+        "rasterUs": 15517,
+        "totalUs": 18162
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 363,
+        "rasterUs": 31213,
+        "totalUs": 32835
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 429,
+        "rasterUs": 20102,
+        "totalUs": 36318
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 277,
+        "rasterUs": 19699,
+        "totalUs": 39392
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2665,
+        "buildUs": 239,
+        "rasterUs": 20872,
+        "totalUs": 26987
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 380,
+        "rasterUs": 46214,
+        "totalUs": 59326
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 324,
+        "rasterUs": 17680,
+        "totalUs": 60440
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 644,
+        "rasterUs": 24533,
+        "totalUs": 51704
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2822,
+        "buildUs": 227,
+        "rasterUs": 30382,
+        "totalUs": 48800
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 54107,
+        "rasterUs": 1227,
+        "totalUs": 67531
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 254,
+        "rasterUs": 10262,
+        "totalUs": 11840
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 290,
+        "rasterUs": 18188,
+        "totalUs": 20471
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 295,
+        "rasterUs": 19498,
+        "totalUs": 23396
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 254,
+        "rasterUs": 21567,
+        "totalUs": 28346
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3102,
+        "buildUs": 407,
+        "rasterUs": 24145,
+        "totalUs": 35874
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3248,
+        "buildUs": 370,
+        "rasterUs": 24097,
+        "totalUs": 43576
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3248,
+        "buildUs": 196,
+        "rasterUs": 25827,
+        "totalUs": 36133
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 55745,
+        "rasterUs": 1772,
+        "totalUs": 65099
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 59664,
+        "rasterUs": 5411,
+        "totalUs": 68686
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 574,
+        "rasterUs": 125754,
+        "totalUs": 128765
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3651,
+        "buildUs": 631,
+        "rasterUs": 56437,
+        "totalUs": 168658
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3971,
+        "buildUs": 1449,
+        "rasterUs": 97979,
+        "totalUs": 150150
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3971,
+        "buildUs": 365,
+        "rasterUs": 109629,
+        "totalUs": 193429
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 3971,
+        "buildUs": 223,
+        "rasterUs": 111449,
+        "totalUs": 221735
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 4143,
+        "buildUs": 1220,
+        "rasterUs": 70706,
+        "totalUs": 176063
+      }
+    ],
+    "events": [
+      {
+        "event": "shell-painted",
+        "phase": "shell",
+        "atMs": 0,
+        "profileMode": true,
+        "fixtureBytes": 2393001,
+        "fontFamily": "Geist"
+      },
+      {
+        "event": "open",
+        "phase": "cold-delayed",
+        "atMs": 15,
+        "cached": false,
+        "reads": {}
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "cold-delayed",
+        "atMs": 35,
+        "elapsedMs": 20
+      },
+      {
+        "event": "catalogue-request-held",
+        "phase": "cold-delayed",
+        "atMs": 45
+      },
+      {
+        "event": "back-completed",
+        "phase": "cold-delayed",
+        "atMs": 571,
+        "elapsedMs": 556,
+        "maxHeartbeatGapMs": 269,
+        "heartbeatTicks": 14
+      },
+      {
+        "event": "open",
+        "phase": "reopen-inflight",
+        "atMs": 626,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "reopen-inflight",
+        "atMs": 694,
+        "elapsedMs": 68
+      },
+      {
+        "event": "metadata-released",
+        "phase": "reopen-inflight",
+        "atMs": 813
+      },
+      {
+        "event": "back-completed",
+        "phase": "reopen-inflight",
+        "atMs": 891,
+        "elapsedMs": 265,
+        "maxHeartbeatGapMs": 39,
+        "heartbeatTicks": 16
+      },
+      {
+        "event": "open",
+        "phase": "accepting-catalogue",
+        "atMs": 928,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "accepting-catalogue",
+        "atMs": 1142,
+        "elapsedMs": 214
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "accepting-catalogue",
+        "atMs": 1727,
+        "elapsedMs": 796,
+        "rows": 3000,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 2505,
+        "elapsedUs": 132
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 2902,
+        "elapsedUs": 13
+      },
+      {
+        "event": "back-completed",
+        "phase": "accepting-catalogue",
+        "atMs": 3316,
+        "elapsedMs": 2388,
+        "maxHeartbeatGapMs": 117,
+        "heartbeatTicks": 118
+      },
+      {
+        "event": "open",
+        "phase": "warm-reopen",
+        "atMs": 3324,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "warm-reopen",
+        "atMs": 3396,
+        "elapsedMs": 72
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "warm-reopen",
+        "atMs": 3397,
+        "elapsedMs": 72,
+        "rows": 3000,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      }
+    ]
+  }
+}

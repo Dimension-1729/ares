@@ -659,6 +659,8 @@ class DiscoverController extends ChangeNotifier {
     _pluginCatalogEntries = const [];
     _categoryEntries = null;
     _pluginCategories = const [];
+    _forYouInputs = null;
+    _forYouNames = const [];
     _removedPlugins = const [];
     _pluginsLoadedOnce = false;
     _pluginCatalogNeedsConsent = false;
@@ -3163,41 +3165,53 @@ class DiscoverController extends ChangeNotifier {
     ].where(_matchesSkillViewFilters).toList(growable: false);
   }
 
+  (List<PluginCatalogEntry>, List<PluginRecord>, List<SkillRecord>)?
+  _forYouInputs;
+  List<String> _forYouNames = const [];
+
   ({List<DiscoverPluginItem> pluginsAndTools, List<DiscoverSkillItem> skills})
   get forYouRecommendations {
     if (!hasKnownInstalls) {
+      _forYouInputs = null;
+      _forYouNames = const [];
       return (pluginsAndTools: const [], skills: const []);
     }
     final allPlugins = buildPluginItems(applyFilters: false);
-    final catItems = [for (final p in allPlugins) p.toDiscoverItem()];
-    final scored = ng_rank.scoreForYouCatalogue(
-      catalogue: catItems,
-      installedPlugins: [
-        for (final p in _installedPlugins)
-          ng_discover.InstalledPluginInfo(
-            name: p.name,
-            key: p.key,
-            status: p.status,
-            description: p.description,
-            source: p.source,
-            catalogName: p.catalogName,
-          ),
-      ],
-      installedSkills: [
-        for (final s in _installedSkills)
-          ng_discover.InstalledSkillInfo(name: s.name),
-      ],
-      limit: 16,
-    );
+    final inputs = (_pluginCatalogEntries, _installedPlugins, _installedSkills);
+    if (_forYouInputs != inputs) {
+      final scored = ng_rank.scoreForYouCatalogue(
+        catalogue: [for (final p in allPlugins) p.toDiscoverItem()],
+        installedPlugins: [
+          for (final p in _installedPlugins)
+            ng_discover.InstalledPluginInfo(
+              name: p.name,
+              key: p.key,
+              status: p.status,
+              description: p.description,
+              source: p.source,
+              catalogName: p.catalogName,
+            ),
+        ],
+        installedSkills: [
+          for (final s in _installedSkills)
+            ng_discover.InstalledSkillInfo(name: s.name),
+        ],
+        limit: 16,
+      );
+      // Only rank IDs are retained. Current overlays/filters are applied below,
+      // so cached ranking never lends stale installed/setup/action authority.
+      _forYouNames = List.unmodifiable(scored.map((item) => item.name));
+      _forYouInputs = inputs;
+    }
     final byName = {for (final p in allPlugins) p.name: p};
     final pluginsAndTools = [
-      for (final d in scored)
-        if (byName[d.name] != null &&
+      for (final name in _forYouNames)
+        if (byName[name] != null &&
             _matchesPluginViewFilters(
-              byName[d.name]!,
+              byName[name]!,
               toolsOnly: _kindFilter == DiscoverKindFilter.tools,
             ))
-          byName[d.name]!,
+          byName[name]!,
     ];
     final installedNames = {
       for (final s in _installedSkills) s.name.toLowerCase(),
