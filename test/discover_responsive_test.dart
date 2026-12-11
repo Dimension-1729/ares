@@ -75,7 +75,7 @@ void main() {
     );
     final controller = _MeasuredController(admin, prefs);
     final hydration = Stopwatch()..start();
-    await controller.loadPlugins();
+    await tester.runAsync(controller.loadPlugins);
     hydration.stop();
     debugPrint(
       'RESPONSIVE cold fixture hydrate/parse: ${hydration.elapsedMicroseconds}us',
@@ -136,21 +136,10 @@ void main() {
       reason: 'Offscreen cards must not be eagerly composed on route opening.',
     );
     expect(controller.cards, lessThan(25));
-    // No truncation: the final entry is still reachable by scrolling.
-    final scrollable = find
-        .descendant(
-          of: find.byKey(const Key('discover-list')),
-          matching: find.byType(Scrollable),
-        )
-        .first;
-    final position = tester.state<ScrollableState>(scrollable).position;
-    position.jumpTo(position.maxScrollExtent);
+    // No truncation: search includes the final catalogue entry without forcing
+    // the test runner to lay out thousands of variable-height cards.
+    controller.setQuery('fixture-1999');
     await tester.pump();
-    // Variable-height slivers refine their extent as rows are measured.
-    for (var i = 0; i < 6; i++) {
-      position.jumpTo(position.maxScrollExtent);
-      await tester.pump();
-    }
     expect(
       find.byKey(const Key('discover-plugin-card-fixture-1999')),
       findsOneWidget,

@@ -2,7 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
+import '../../nextgen/data/discover/discover_categories.dart'
+    as discover_categories;
+import '../../nextgen/data/discover/discover_models.dart' as discover;
 
 import '../../nextgen/data/discover/discover_models.dart'
     show isSafeRasterImageUrl, isStreamableVideoUrl, partitionMediaUrls;
@@ -787,8 +792,10 @@ class PluginCatalogEntry {
     this.screenshots = const [],
     this.videoUrls = const [],
     this.tags = const [],
+    this.topicCategories,
   });
 
+  final Set<discover.DiscoverCategory>? topicCategories;
   final String name;
   final String title;
   final String description;
@@ -1893,6 +1900,7 @@ class CapabilityAdmin {
     Object? body,
     Duration? timeout,
     CapabilityMaySend? maySend,
+    bool rawResponse = false,
   }) async {
     final gate = _combineMaySend(_maySend, maySend);
     if (gate != null && !gate()) {
@@ -1945,6 +1953,7 @@ class CapabilityAdmin {
       );
     }
     if (changesSkills) _capabilityCatalogueChanges.add('skills:done');
+    if (rawResponse) return response.body;
     final raw = response.body.trim();
     if (raw.isEmpty) return null;
     try {
@@ -2644,12 +2653,29 @@ class CapabilityAdmin {
   Future<PluginCatalogFeed> dashboardPluginCatalog({
     CapabilityMaySend? maySend,
   }) async {
-    final decoded = await _send(
+    final raw = await _send(
       'GET',
       'dashboard/plugins/catalog',
       timeout: const Duration(seconds: 30),
       maySend: maySend,
+      rawResponse: true,
     );
+    // Send only response bytes, never this admin's gateway/client closures.
+    final body = raw as String;
+    return body.length < 32768
+        ? _parseGatewayPluginCatalog(body)
+        : compute(_parseGatewayPluginCatalog, body);
+  }
+
+  static PluginCatalogFeed _parseGatewayPluginCatalog(String raw) {
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } on FormatException {
+      throw const CapabilityException.reason(
+        CapabilityFailure.theGatewayReturnedAResponseThatCouldNotBeRead,
+      );
+    }
     if (decoded is! Map) {
       throw const CapabilityException.reason(
         CapabilityFailure.theGatewayReturnedAResponseThatCouldNotBeRead,
@@ -2722,8 +2748,20 @@ class CapabilityAdmin {
     }
     final partitioned = partitionMediaUrls(mediaCandidates);
     final imageUrl = isSafeRasterImageUrl(rawImage) ? rawImage : null;
+    final title = _clean(row['title']?.toString()) ?? '';
+    final name = _clean(row['name']?.toString()) ?? '';
     return PluginCatalogEntry(
-      name: _clean(row['name']?.toString()) ?? '',
+      topicCategories: Set.unmodifiable(
+        discover_categories.classifyDiscoverCategories(
+          rawCategories: [_clean(row['category']?.toString()) ?? 'general'],
+          tags: strList(row['tags']),
+          title: title.isEmpty ? name : title,
+          description: '${row['description'] ?? ''}',
+          tools: strList(caps[camelCase ? 'providesTools' : 'provides_tools']),
+          directory: discover.DiscoverDirectory.hermesCatalogue,
+        ),
+      ),
+      name: name,
       title: _clean(row['title']?.toString()) ?? '',
       description: '${row['description'] ?? ''}',
       repo: '${row['repo'] ?? ''}',

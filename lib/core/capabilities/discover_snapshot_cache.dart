@@ -424,6 +424,9 @@ PluginCatalogEntry _freezePluginEntry(PluginCatalogEntry v) =>
       sha: v.sha,
       tier: v.tier,
       category: v.category,
+      topicCategories: v.topicCategories == null
+          ? null
+          : Set.unmodifiable(v.topicCategories!),
       title: v.title,
       maintainer: v.maintainer,
       subdir: v.subdir,

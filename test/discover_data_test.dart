@@ -55,9 +55,8 @@ class _MemoryInstallStore implements DiscoverInstallRegistryStore {
   @override
   Future<Map<String, DiscoverInstallRecord>> loadForOwner(
     String ownerKey,
-  ) async => Map<String, DiscoverInstallRecord>.from(
-    _records[ownerKey] ?? const {},
-  );
+  ) async =>
+      Map<String, DiscoverInstallRecord>.from(_records[ownerKey] ?? const {});
 
   @override
   Future<void> put(String ownerKey, DiscoverInstallRecord record) async {
@@ -655,10 +654,9 @@ void main() {
 
           await controller.loadAll();
           expect(controller.clawHubPopularState.error, isNotNull);
-          expect(
-            controller.officialAndVerifiedPluginItems.map((i) => i.name),
-            ['good-plugin'],
-          );
+          expect(controller.officialAndVerifiedPluginItems.map((i) => i.name), [
+            'good-plugin',
+          ]);
           expect(controller.browseShSkillItems.map((i) => i.name), [
             'site-task',
           ]);
@@ -743,9 +741,10 @@ void main() {
           addTearDown(controller.dispose);
 
           controller.setQuery('old');
-          await Future<void>.delayed(const Duration(milliseconds: 30));
+          expect(client.requests, isEmpty, reason: 'Typing is local only');
+          final oldSearch = controller.searchExternalSkills();
           controller.setQuery('new');
-          await Future<void>.delayed(const Duration(milliseconds: 50));
+          await controller.searchExternalSkills();
 
           expect(
             controller.combinedExternalSkillSearchResults.map((i) => i.name),
@@ -764,7 +763,7 @@ void main() {
               ],
             }),
           );
-          await Future<void>.delayed(const Duration(milliseconds: 30));
+          await oldSearch;
           expect(
             controller.combinedExternalSkillSearchResults.map((i) => i.name),
             ['fresh-skill'],

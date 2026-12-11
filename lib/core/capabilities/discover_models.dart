@@ -86,7 +86,9 @@ class DiscoverOwnerSnapshot {
       label: connection.label.trim().isEmpty
           ? connection.host
           : connection.label.trim(),
-      baseUrl: resolvedBaseUrl.isNotEmpty ? resolvedBaseUrl : connection.baseUrl,
+      baseUrl: resolvedBaseUrl.isNotEmpty
+          ? resolvedBaseUrl
+          : connection.baseUrl,
       profile: (profile == null || profile.isEmpty) ? null : profile,
       authFingerprint: _authFingerprint(
         connection,
@@ -136,12 +138,7 @@ class DiscoverOwnerSnapshot {
   String get durableOwnerKey => sha256
       .convert(
         utf8.encode(
-          jsonEncode([
-            connectionId,
-            baseUrl,
-            profile ?? '',
-            authFingerprint,
-          ]),
+          jsonEncode([connectionId, baseUrl, profile ?? '', authFingerprint]),
         ),
       )
       .toString();
@@ -418,7 +415,7 @@ class DiscoverSkillItem {
     this.imageUrl,
     this.screenshots = const [],
     this.videoUrls = const [],
-    this.topicCategories = const {},
+    this.topicCategories,
     this.directory = ng_discover.DiscoverDirectory.hermesHub,
     this.tier,
   });
@@ -446,7 +443,8 @@ class DiscoverSkillItem {
   final String? imageUrl;
   final List<String> screenshots;
   final List<String> videoUrls;
-  final Set<DiscoverTopicCategory> topicCategories;
+  // null means not classified; an empty set is a valid prepared result.
+  final Set<DiscoverTopicCategory>? topicCategories;
   final ng_discover.DiscoverDirectory directory;
   final ng_discover.DiscoverTier? tier;
 
@@ -479,19 +477,18 @@ class DiscoverSkillItem {
   }
 
   Set<DiscoverTopicCategory> get effectiveTopicCategories =>
-      topicCategories.isNotEmpty
-          ? topicCategories
-          : ng_cat.classifyDiscoverCategories(
-              rawCategories: [
-                if (category != null && category!.isNotEmpty) category!,
-                if (source.isNotEmpty) source,
-              ],
-              tags: tags,
-              title: displayName,
-              summary: summary,
-              description: description,
-              directory: directory,
-            );
+      topicCategories ??
+      ng_cat.classifyDiscoverCategories(
+        rawCategories: [
+          if (category != null && category!.isNotEmpty) category!,
+          if (source.isNotEmpty) source,
+        ],
+        tags: tags,
+        title: displayName,
+        summary: summary,
+        description: description,
+        directory: directory,
+      );
 
   ng_discover.DiscoverItem toDiscoverItem() => ng_discover.DiscoverItem(
     id: keyId,
@@ -555,7 +552,7 @@ class DiscoverPluginItem {
     this.screenshots = const [],
     this.videoUrls = const [],
     this.tags = const [],
-    this.topicCategories = const {},
+    this.topicCategories,
     this.isNewSinceLastVisit = false,
   });
 
@@ -589,7 +586,8 @@ class DiscoverPluginItem {
   final List<String> screenshots;
   final List<String> videoUrls;
   final List<String> tags;
-  final Set<DiscoverTopicCategory> topicCategories;
+  // null means not classified; an empty set is a valid prepared result.
+  final Set<DiscoverTopicCategory>? topicCategories;
   final bool isNewSinceLastVisit;
 
   String get displayName => title.trim().isNotEmpty ? title.trim() : name;
@@ -608,16 +606,15 @@ class DiscoverPluginItem {
       imageUrl ?? (screenshots.isNotEmpty ? screenshots.first : null);
   bool get hasDemoVideo => videoUrls.isNotEmpty;
   Set<DiscoverTopicCategory> get effectiveTopicCategories =>
-      topicCategories.isNotEmpty
-          ? topicCategories
-          : ng_cat.classifyDiscoverCategories(
-              rawCategories: [if (category.isNotEmpty) category],
-              tags: tags,
-              title: displayName,
-              description: description,
-              tools: providesTools,
-              directory: ng_discover.DiscoverDirectory.hermesCatalogue,
-            );
+      topicCategories ??
+      ng_cat.classifyDiscoverCategories(
+        rawCategories: [if (category.isNotEmpty) category],
+        tags: tags,
+        title: displayName,
+        description: description,
+        tools: providesTools,
+        directory: ng_discover.DiscoverDirectory.hermesCatalogue,
+      );
 
   bool get installed => installedRecord != null || catalogReportedInstalled;
   bool get enabled => installedRecord?.enabled ?? false;
