@@ -38,6 +38,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get attachment_audio_seek => '音频位置';
 
   @override
+  String get whats_new_531_inline_bots =>
+      '在普通聊天中标记机器人，即可使用各自的模型和正常用量启动独立文本回合。回复、头像、活动和提问会与所选模型一起显示。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '机器人不会收到先前的聊天记录或附件。关联仅保存在此设备上，不会加入原聊天的服务器记录或导出内容。';
+
+  @override
   String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
 
   @override
@@ -20025,6 +20033,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get attachment_audio_seek => '音频位置';
 
   @override
+  String get whats_new_531_inline_bots =>
+      '在普通聊天中标记机器人，即可使用各自的模型和正常用量启动独立文本回合。回复、头像、活动和提问会与所选模型一起显示。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '机器人不会收到先前的聊天记录或附件。关联仅保存在此设备上，不会加入原聊天的服务器记录或导出内容。';
+
+  @override
   String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
 
   @override
@@ -40010,6 +40026,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get attachment_audio_seek => '音訊位置';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      '在一般聊天中標記機器人，即可使用各自的模型與正常用量啟動獨立文字回合。回覆、頭像、活動與提問會與所選模型一起顯示。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '機器人不會收到先前的聊天記錄或附件。關聯僅儲存在此裝置，不會加入原聊天的伺服器記錄或匯出內容。';
 
   @override
   String get ng_inline_bot_text_only => '獨立機器人回合 · 僅文字';

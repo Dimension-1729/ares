@@ -44,6 +44,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get attachment_audio_seek => 'Позиция аудио';
 
   @override
+  String get whats_new_531_inline_bots =>
+      'Упоминание ботов в обычном чате запускает отдельные текстовые ходы с моделью и обычным расходом ресурсов каждого бота. Ответы, аватары, активность и вопросы видны рядом с выбранной моделью.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Боты не получают предыдущую историю чата и вложения. Связи хранятся только на этом устройстве и не входят в серверную историю или экспорт исходного чата.';
+
+  @override
   String get ng_inline_bot_text_only => 'Отдельный ход бота · только текст';
 
   @override

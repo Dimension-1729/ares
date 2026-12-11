@@ -44,6 +44,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override
+  String get whats_new_531_inline_bots =>
+      '일반 채팅에서 봇을 태그하면 각 봇의 모델과 일반 사용량으로 독립적인 텍스트 턴을 시작합니다. 선택한 모델과 함께 답변, 아바타, 활동 상태와 질문을 볼 수 있습니다.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '봇에는 이전 채팅 기록이나 첨부 파일이 전달되지 않습니다. 연결 정보는 이 기기에만 저장되며 원본 채팅의 서버 기록이나 내보내기에 포함되지 않습니다.';
+
+  @override
   String get ng_inline_bot_text_only => '별도 봇 턴 · 텍스트만';
 
   @override

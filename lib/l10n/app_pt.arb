@@ -9,6 +9,8 @@
   "attachment_audio_failed": "Não foi possível reproduzir este áudio. O formato ou codec pode não ser compatível, ou o limite de tamanho da pré-visualização foi excedido. Tente novamente, guarde ou partilhe o ficheiro original.",
   "attachment_audio_seek": "Posição do áudio",
   "@@locale": "pt",
+  "whats_new_531_inline_bots": "Mencione bots em conversas normais para iniciar turnos de texto separados com o modelo e consumo habitual de cada bot. Veja respostas, avatares, atividade e perguntas ao lado do modelo selecionado.",
+  "whats_new_531_bot_limits": "Os bots não recebem o histórico anterior nem anexos. As suas ligações são guardadas apenas neste dispositivo e não são incluídas no histórico do servidor nem nas exportações da conversa original.",
   "ng_inline_bot_text_only": "Turno de bot separado · apenas texto",
   "workspace_workers": "Subagentes ativos",
   "workers_unattached": "Apenas contagens. Para orientar um subagente, escolha Subagentes ativos na conversa principal ligada.",

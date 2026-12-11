@@ -157,24 +157,29 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.0** (base build **6041**) is prepared for Android, iPhone, iPad,
-Mac and Windows. It brings live room conversations, public activity, a pinned
-composer, incremental room history, a room-agent @ picker, Agent Browser tools,
-Discover skills/plugins and a searchable workspace. See the
-[cumulative notes and platform limits](docs/releases/5.3.0.md).
+**5.3.1** (base build **6042**) is prepared for Android, iPhone, iPad,
+Mac and Windows. Tagging bots in ordinary chats starts independent text-only
+turns using each bot's own model and normal usage, alongside the selected model.
+Replies, avatars, activity and approval/question controls appear inline. It also
+retains 5.3.0's rooms, browser tools, Discover/MCP and searchable workspace. See
+[cumulative notes and platform limits](docs/releases/5.3.1.md).
 
-This source preparation does not establish store submission, approval or live
-availability. Use the stores above or the [published releases page](https://github.com/rusty4444/ares/releases)
-for downloads that actually exist. Official Android ABI splits from base `6041`
-have installed codes `60411`/`60412`/`60413`, above test candidate `60407`.
-Do not use an unsplit installed code `6041` to update a parity test build.
-The default full-native GitHub ARM64 artifact reserves **60414**, with the
-standard `app-arm64-v8a-release.apk` name; remote-only ARM64 **60412** is
-separately named `app-arm64-v8a-remote-release.apk`. Tag CI creates a draft,
-not a public remote-only release. [Full-artifact publication gates](docs/releases/5.3-full-github-publication.md)
-require exact-source, signer, runtime and checksum verification before explicit
-manual finalisation; this is not a claim that an artifact has been published.
-Windows package identity is `5.3.0.0`; Linux remains a later distribution target.
+Bot turns do not receive earlier source history or attachments. Correlation is
+saved only on this device and is absent from source-server transcripts/exports;
+results are not automatically fed back to the selected model. This source
+preparation has no live paid inference or native device/build proof. Full-suite,
+build/signing and store gates remain pending; preparation is not publication.
+Use the stores above or the [published releases page](https://github.com/rusty4444/ares/releases)
+for downloads that actually exist.
+
+Official Android splits from base `6042` use `60421`/`60422`/`60423`; the
+full-private ARM64 code is **60424**, all above previous full-private **60414**.
+Do not distribute an unsplit installed code `6042` as an upgrade from a split
+or full-private install. Full-private builds must explicitly use build number
+`60424` without ABI splitting. Windows package identity is `5.3.1.0`; Apple
+bundles inherit `5.3.1` / `6042` from Flutter. Linux remains a later distribution
+target. The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
+is intentionally not a 5.3.1 publication tool or approval.
 
 The Android package `com.hermesagent.hermes_android` and its signing key are unchanged since Hermes Android, so every update installs over the existing app. Do not uninstall or clear app data first.
 
@@ -397,6 +402,20 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.3.1
+
+- **Inline tagged bots:** ordinary chats explicitly start independent text-only
+  bot turns alongside the selected model, with real replies, avatars, activity
+  and approval/question controls. Each bot uses its own model and normal usage.
+- **Recovery and limits:** exact local correlation, dedupe and owner fences;
+  admitted children survive same-source runtime rebinds. No earlier history or
+  attachments are copied, and bot turns are absent from source-server history
+  and exports. There is no live native proof in this source preparation.
+- **Cumulative workspace:** retains the rooms, browser, Discover/MCP, transcript,
+  model and streaming-voice improvements below with their existing build limits.
+
+See [5.3.1 release notes](docs/releases/5.3.1.md).
+
 ## What's new in v5.3.0
 
 - **Room conversations:** live agent replies and public activity, a pinned composer,
@@ -422,16 +441,6 @@ See [5.3.0 release notes](docs/releases/5.3.0.md).
   and Answer stay in view.
 
 See [5.2.4 release notes](docs/releases/5.2.4.md).
-
-## What's new in v5.2.3
-
-- **Tag an agent with @.** Typing `@` in any chat lists your agents first, with
-  their avatar and live status (working, waiting for you or idle). Tap one to
-  hand it the message.
-- **A taller list.** With the keyboard open, the `@` list shows about five rows
-  instead of two.
-
-See [5.2.3 release notes](docs/releases/5.2.3.md).
 
 ## Features
 

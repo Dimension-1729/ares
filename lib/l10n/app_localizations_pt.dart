@@ -44,6 +44,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get attachment_audio_seek => 'Posição do áudio';
 
   @override
+  String get whats_new_531_inline_bots =>
+      'Mencione bots em conversas normais para iniciar turnos de texto separados com o modelo e consumo habitual de cada bot. Veja respostas, avatares, atividade e perguntas ao lado do modelo selecionado.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Os bots não recebem o histórico anterior nem anexos. As suas ligações são guardadas apenas neste dispositivo e não são incluídas no histórico do servidor nem nas exportações da conversa original.';
+
+  @override
   String get ng_inline_bot_text_only => 'Turno de bot separado · apenas texto';
 
   @override
@@ -21368,6 +21376,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get attachment_audio_seek => 'Posição do áudio';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      'Mencione bots em chats normais para iniciar turnos de texto separados com o modelo e consumo habitual de cada bot. Veja respostas, avatares, atividade e perguntas junto ao modelo selecionado.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Os bots não recebem o histórico anterior nem anexos. Os vínculos são salvos apenas neste dispositivo e não são incluídos no histórico do servidor nem nas exportações do chat original.';
 
   @override
   String get ng_inline_bot_text_only => 'Turno de bot separado · somente texto';

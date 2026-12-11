@@ -24,6 +24,8 @@ class ReleaseNote {
   final List<ReleaseNoteItem> items;
 }
 
+String _bots531(AppLocalizations l) => l.whats_new_531_inline_bots;
+String _botLimits531(AppLocalizations l) => l.whats_new_531_bot_limits;
 String _rooms530(AppLocalizations l) => l.whats_new_530_rooms;
 String _browser530(AppLocalizations l) => l.whats_new_530_browser;
 String _discover530(AppLocalizations l) => l.whats_new_530_discover;
@@ -80,6 +82,17 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.3.1', [
+    ReleaseNoteItem(_bots531),
+    ReleaseNoteItem(_botLimits531),
+    ReleaseNoteItem(_rooms530),
+    ReleaseNoteItem(_browser530),
+    ReleaseNoteItem(_discover530),
+    ReleaseNoteItem(_workspace530),
+    ReleaseNoteItem(_voice530),
+    ReleaseNoteItem(_models530),
+    ReleaseNoteItem(_tailnet530, platforms: {TargetPlatform.android}),
+  ]),
   ReleaseNote('5.3.0', [
     ReleaseNoteItem(_rooms530),
     ReleaseNoteItem(_browser530),

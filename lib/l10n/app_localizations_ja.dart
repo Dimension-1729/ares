@@ -44,6 +44,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attachment_audio_seek => '音声の再生位置';
 
   @override
+  String get whats_new_531_inline_bots =>
+      '通常のチャットでボットをタグ付けすると、各ボットのモデルと通常の使用量で独立したテキストのターンを開始します。選択中のモデルと並んで返信、アバター、活動状況、質問を確認できます。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'ボットには以前のチャット履歴や添付ファイルは渡されません。関連付けはこの端末だけに保存され、元のチャットのサーバー履歴やエクスポートには含まれません。';
+
+  @override
   String get ng_inline_bot_text_only => '独立したボットのターン · テキストのみ';
 
   @override

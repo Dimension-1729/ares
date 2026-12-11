@@ -44,6 +44,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attachment_audio_seek => 'Audio position';
 
   @override
+  String get whats_new_531_inline_bots =>
+      'Tag bots in ordinary chats to start separate text-only turns using each bot’s own model and normal usage. See replies, avatars, activity and questions alongside the selected model.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Bot turns do not receive earlier chat history or attachments. Their links are saved only on this device and are not included in the source chat’s server transcript or exports.';
+
+  @override
   String get ng_inline_bot_text_only => 'Separate bot turn · text only';
 
   @override

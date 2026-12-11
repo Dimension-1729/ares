@@ -59,8 +59,12 @@ void main() {
       final en = lookupAppLocalizations(const Locale('en'));
       for (final platform in TargetPlatform.values) {
         final pending = pendingReleaseNotes(prefs, platform: platform);
-        expect(_versions(pending), ['5.3.0']);
-        final texts = [for (final item in pending.single.items) item.text(en)];
+        expect(_versions(pending), ['5.3.1', '5.3.0']);
+        final texts = [
+          for (final item
+              in pending.singleWhere((n) => n.version == '5.3.0').items)
+            item.text(en),
+        ];
         expect(
           texts,
           containsAll([
@@ -77,6 +81,50 @@ void main() {
           platform == TargetPlatform.android,
         );
       }
+    },
+  );
+
+  test(
+    '5.3.1 upgrade notes disclose independent turns and local-only limits in every locale',
+    () async {
+      final prefs = await _prefs({
+        ..._upgraded,
+        whatsNewSeenVersionKey: '5.3.0',
+      });
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l = lookupAppLocalizations(locale);
+        for (final platform in TargetPlatform.values) {
+          final pending = pendingReleaseNotes(prefs, platform: platform);
+          expect(_versions(pending), ['5.3.1']);
+          final texts = pending.single.items
+              .map((item) => item.text(l))
+              .toList();
+          expect(texts.take(2), [
+            l.whats_new_531_inline_bots,
+            l.whats_new_531_bot_limits,
+          ]);
+          expect(
+            texts,
+            containsAll([
+              l.whats_new_530_rooms,
+              l.whats_new_530_browser,
+              l.whats_new_530_discover,
+              l.whats_new_530_workspace,
+              l.whats_new_530_voice,
+              l.whats_new_530_models,
+            ]),
+          );
+          expect(
+            texts.contains(l.whats_new_530_tailnet),
+            platform == TargetPlatform.android,
+          );
+        }
+      }
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect(en.whats_new_531_inline_bots, contains('text-only'));
+      expect(en.whats_new_531_inline_bots, contains('normal usage'));
+      expect(en.whats_new_531_bot_limits, contains('only on this device'));
+      expect(en.whats_new_531_bot_limits, contains('exports'));
     },
   );
 
@@ -108,6 +156,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen500, platform: TargetPlatform.android)),
       [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',
@@ -132,6 +181,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen501, platform: TargetPlatform.android)),
       [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',
@@ -155,6 +205,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen502, platform: TargetPlatform.android)),
       [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',
@@ -177,6 +228,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen503, platform: TargetPlatform.android)),
       [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',
@@ -198,6 +250,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen504, platform: TargetPlatform.android)),
       [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',
@@ -237,6 +290,7 @@ void main() {
           _versions(pending),
           platform == TargetPlatform.android
               ? [
+                  '5.3.1',
                   '5.3.0',
                   '5.2.4',
                   '5.2.3',
@@ -249,6 +303,7 @@ void main() {
                   '5.0.6',
                 ]
               : [
+                  '5.3.1',
                   '5.3.0',
                   '5.2.4',
                   '5.2.3',
@@ -385,7 +440,11 @@ void main() {
     final en = lookupAppLocalizations(const Locale('en'));
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
-      expect(_versions(pending), ['5.3.0', '5.2.4'], reason: '$platform');
+      expect(_versions(pending), [
+        '5.3.1',
+        '5.3.0',
+        '5.2.4',
+      ], reason: '$platform');
       expect(
         [
           for (final item
@@ -402,6 +461,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',
@@ -422,6 +482,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',
@@ -443,6 +504,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        '5.3.1',
         '5.3.0',
         '5.2.4',
         '5.2.3',

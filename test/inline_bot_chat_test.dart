@@ -343,6 +343,103 @@ void main() {
   );
 
   test(
+    'admitted child survives an authoritative runtime rebind without another paid send',
+    () async {
+      final f = _Fixture();
+      await f.start();
+      addTearDown(f.close);
+      await f.chat.send('@ops help', submissionId: 'reconnect');
+      final turn = f.chat.inlineBotTurns.single;
+      final child = turn.chat!;
+      f.event('message.delta', child.storedId!, 1, {
+        'text': 'Before reconnect',
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      f.server.handler = (method, params) {
+        if (method == 'profiles.list') return f.roster;
+        if (method == 'session.resume' && params['session_id'] == 'source') {
+          return {
+            ...f.server.snapshot('resumed-source-runtime'),
+            'stored_session_id': 'source',
+          };
+        }
+        return null;
+      };
+      await f.chat.open();
+      expect(f.chat.runtimeId, 'resumed-source-runtime');
+      expect(child.isDisposed, isFalse);
+      expect(
+        f.chat.transcriptItems.whereType<NgInlineBotItem>().single,
+        same(turn),
+      );
+      f.event('message.delta', child.storedId!, 2, {
+        'text': ' and after reconnect',
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      expect(
+        child.items.whereType<NgAssistantItem>().single.text,
+        'Before reconnect and after reconnect',
+      );
+      expect(f.server.calls('prompt.submit'), hasLength(2));
+      expect(f.server.calls('session.create'), hasLength(1));
+      f.chat.viewingHistoryWindow = true;
+      expect(f.chat.transcriptItems.whereType<NgInlineBotItem>(), isEmpty);
+      f.chat.viewingHistoryWindow = false;
+      expect(
+        f.chat.transcriptItems.whereType<NgInlineBotItem>().single,
+        same(turn),
+      );
+    },
+  );
+
+  test(
+    'a physically submitted child can still ask for input after the pending-send lease is revoked',
+    () async {
+      final f = _Fixture();
+      await f.start();
+      addTearDown(f.close);
+      final entered = Completer<void>();
+      final release = Completer<Map<String, dynamic>>();
+      f.server.handler = (method, params) {
+        if (method == 'profiles.list') return f.roster;
+        if (method == 'prompt.submit' && params['profile'] == 'ops') {
+          entered.complete();
+          return release.future;
+        }
+        return null;
+      };
+      final sending = f.chat.send(
+        '@ops help',
+        submissionId: 'physical-before-rebind',
+      );
+      await entered.future;
+      final turn = f.chat.inlineBotTurns.single;
+      final child = turn.chat!;
+      f.chat.runtimeId = 'reconnected-source';
+      f.server.requestClarify(
+        child.storedId!,
+        'held-child-question',
+        question: 'Still need input',
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      expect(child.request, isNotNull);
+      expect(turn.activity, AgentActivity.waiting);
+      final params = f.server
+          .calls('prompt.submit')
+          .singleWhere((p) => p['profile'] == 'ops');
+      release.complete(
+        f.server.standardAnswer('prompt.submit', params)
+            as Map<String, dynamic>,
+      );
+      expect(await sending, isTrue);
+      expect(turn.phase, 'unknown');
+      expect(child.request, isNotNull);
+      expect(child.isDisposed, isFalse);
+      expect(f.server.calls('prompt.submit'), hasLength(2));
+    },
+  );
+
+  test(
     'canonical Bot Chat keeps its existing model-owned messaging path',
     () async {
       final f = _Fixture();
@@ -487,7 +584,8 @@ void main() {
         isTrue,
       ); // The original selected-model prompt WAS admitted.
       expect(f.server.calls('prompt.submit'), hasLength(1));
-      expect(f.chat.transcriptItems.whereType<NgInlineBotItem>(), isEmpty);
+      expect(f.chat.inlineBotTurns.single.failure, isNotNull);
+      expect(f.chat.inlineBotTurns.single.chat?.running, isNot(true));
       f.chat.dispose();
       await f.chat.inlineBotShutdown;
       f.chat = NgChatController(f.gateway, sessionId: 'source');

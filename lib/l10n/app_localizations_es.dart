@@ -44,6 +44,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get attachment_audio_seek => 'Posición del audio';
 
   @override
+  String get whats_new_531_inline_bots =>
+      'Menciona bots en chats normales para iniciar turnos de texto independientes con el modelo y consumo habitual de cada bot. Verás respuestas, avatares, actividad y preguntas junto al modelo seleccionado.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Los bots no reciben el historial anterior ni los adjuntos. Sus vínculos solo se guardan en este dispositivo y no se incluyen en el historial del servidor ni en las exportaciones del chat original.';
+
+  @override
   String get ng_inline_bot_text_only =>
       'Turno de bot independiente · solo texto';
 

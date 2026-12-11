@@ -70,7 +70,6 @@ class _InlineBotTurns {
   Future<void>? _loading;
   String? _key;
   bool _closed = false;
-  int? _binding;
   final _lease = Object();
   static final _leases = <String, Object>{};
 
@@ -78,7 +77,6 @@ class _InlineBotTurns {
       !_closed &&
       !owner._disposed &&
       owner.draftOwnerCurrent &&
-      (_binding == null || _binding == owner._bindingEpoch) &&
       (_key == null ||
           (_scopeKey() == _key && identical(_leases[_key], _lease)));
 
@@ -103,7 +101,6 @@ class _InlineBotTurns {
         !current) {
       return;
     }
-    _binding = owner._bindingEpoch;
     _key = _scopeKey();
     _leases[_key!] = _lease;
     final prefs = await SharedPreferences.getInstance();
@@ -236,6 +233,9 @@ class _InlineBotTurns {
         .where((e) => e.submission == submission && e.phase == 'planned')
         .toList();
     if (pending.isEmpty) return;
+    final binding = owner._bindingEpoch;
+    final socket = owner.gateway.socket;
+    final epoch = socket?.socketEpoch;
     Map<String, dynamic> roster;
     try {
       roster = await owner.gateway.call('profiles.list', const {
@@ -252,10 +252,9 @@ class _InlineBotTurns {
     if (!current) return;
     final sourceRuntime = owner.runtimeId;
     final sourceStored = owner.storedId;
-    final socket = owner.gateway.socket;
-    final epoch = socket?.socketEpoch;
     bool owns() =>
         current &&
+        binding == owner._bindingEpoch &&
         owner.runtimeId == sourceRuntime &&
         owner.storedId == sourceStored &&
         identical(socket, owner.gateway.socket) &&
@@ -347,6 +346,7 @@ class _InlineBotTurns {
       sessionId: entry.session,
       title: 'Ares inline ${entry.id}',
       inlineBotChild: true,
+      receiveOwner: () => current,
       sendOwner: () =>
           current && (entry.phase == 'admitted' || owns == null || owns()),
     );

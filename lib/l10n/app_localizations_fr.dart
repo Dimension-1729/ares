@@ -44,6 +44,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get attachment_audio_seek => 'Position audio';
 
   @override
+  String get whats_new_531_inline_bots =>
+      'Mentionnez des bots dans les chats ordinaires pour lancer des tours textuels distincts avec leur propre modèle et leur consommation habituelle. Réponses, avatars, activité et questions apparaissent à côté du modèle choisi.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Les bots ne reçoivent ni l’historique précédent ni les pièces jointes. Leurs liens sont conservés uniquement sur cet appareil, sans figurer dans l’historique serveur ni les exports du chat d’origine.';
+
+  @override
   String get ng_inline_bot_text_only =>
       'Tour de bot distinct · texte uniquement';
 

@@ -44,6 +44,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attachment_audio_seek => 'Audioposition';
 
   @override
+  String get whats_new_531_inline_bots =>
+      'Markiere Bots in normalen Chats, um separate reine Textdurchläufe mit dem jeweiligen Bot-Modell und dessen üblichem Verbrauch zu starten. Antworten, Avatare, Aktivität und Fragen erscheinen neben dem ausgewählten Modell.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Bot-Durchläufe erhalten weder den bisherigen Chatverlauf noch Anhänge. Ihre Verknüpfungen werden nur auf diesem Gerät gespeichert und sind weder im Serververlauf noch in Exporten des ursprünglichen Chats enthalten.';
+
+  @override
   String get ng_inline_bot_text_only => 'Separater Bot-Durchlauf · nur Text';
 
   @override

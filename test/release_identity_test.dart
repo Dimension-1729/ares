@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'Stable 5.3.0 has the exact identity and upgrades every published split',
+    'Stable 5.3.1 has the exact identity and upgrades every published split',
     () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
       final match = RegExp(
@@ -12,20 +12,21 @@ void main() {
         multiLine: true,
       ).firstMatch(pubspec);
       expect(match, isNotNull);
-      expect(match!.group(1), '5.3.0');
+      expect(match!.group(1), '5.3.1');
       final baseCode = int.parse(match.group(2)!);
-      expect(baseCode, 6041);
+      expect(baseCode, 6042);
       expect(baseCode, greaterThan(6036));
-      // Every split must upgrade RC.5 (base 6036) and the delivered
-      // non-split parity.7 candidate (exact installed code 60407).
+      // Every split and reserved full-private code must upgrade full 60414.
+      expect(baseCode * 10 + 4, 60424);
+      expect(baseCode * 10 + 4, greaterThan(60414));
       for (final abiCode in [1, 2, 3]) {
-        expect(baseCode * 10 + abiCode, greaterThan(60407));
+        expect(baseCode * 10 + abiCode, greaterThan(60414));
       }
       expect(
         [
           for (final abiCode in [1, 2, 3]) baseCode * 10 + abiCode,
         ],
-        [60411, 60412, 60413],
+        [60421, 60422, 60423],
       );
     },
   );
@@ -50,7 +51,7 @@ void main() {
     );
     expect(gradle, contains('variant.versionCode * 10 + abiVersionCode'));
     expect(releaseWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6041'"));
+    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6042'"));
     expect(releaseWorkflow, contains("ARM64_ABI_CODE: '2'"));
     expect(
       releaseWorkflow,
@@ -75,7 +76,7 @@ void main() {
     );
     expect(releaseWorkflow, contains('if certs != {expected_cert}:'));
     expect(qualityWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6041'"));
+    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6042'"));
     expect(qualityWorkflow, contains('scripts.test_verify_release_apks'));
     expect(releaseWorkflow, contains('scripts.test_verify_play_bundle'));
     expect(
@@ -89,17 +90,38 @@ void main() {
   test('Desktop package and installer share the stable marketing version', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final installer = File('windows/installer/ares.iss').readAsStringSync();
-    expect(pubspec, contains('msix_version: 5.3.0.0'));
-    expect(installer, contains('#define MyAppVersion "5.3.0"'));
+    expect(pubspec, contains('msix_version: 5.3.1.0'));
+    expect(installer, contains('#define MyAppVersion "5.3.1"'));
   });
 
-  test('Store notes cover the base and every exact ABI split code', () {
-    const directory = 'fastlane/metadata/android/en-US/changelogs';
-    final notes = File('$directory/6041.txt').readAsStringSync();
-    expect(notes.trim(), isNotEmpty);
-    expect(notes.runes.length, lessThanOrEqualTo(500));
-    for (final splitCode in [60411, 60412, 60413]) {
-      expect(File('$directory/$splitCode.txt').readAsStringSync(), notes);
-    }
-  });
+  test(
+    'Apple bundles inherit the shared Flutter marketing and build identity',
+    () {
+      for (final path in ['ios/Runner/Info.plist', 'macos/Runner/Info.plist']) {
+        final plist = File(path).readAsStringSync();
+        expect(plist, contains(r'$(FLUTTER_BUILD_NAME)'));
+        expect(plist, contains(r'$(FLUTTER_BUILD_NUMBER)'));
+      }
+      final windows = File('windows/runner/Runner.rc').readAsStringSync();
+      expect(
+        windows,
+        contains(
+          'FLUTTER_VERSION_MAJOR,FLUTTER_VERSION_MINOR,FLUTTER_VERSION_PATCH,FLUTTER_VERSION_BUILD',
+        ),
+      );
+    },
+  );
+
+  test(
+    'Store notes cover the base, every exact ABI split and full-private code',
+    () {
+      const directory = 'fastlane/metadata/android/en-US/changelogs';
+      final notes = File('$directory/6042.txt').readAsStringSync();
+      expect(notes.trim(), isNotEmpty);
+      expect(notes.runes.length, lessThanOrEqualTo(500));
+      for (final splitCode in [60421, 60422, 60423, 60424]) {
+        expect(File('$directory/$splitCode.txt').readAsStringSync(), notes);
+      }
+    },
+  );
 }

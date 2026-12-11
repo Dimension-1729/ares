@@ -9,6 +9,8 @@
   "attachment_audio_failed": "No se pudo reproducir este audio. Puede que el formato o códec no sea compatible o que se haya superado el límite de tamaño de la vista previa. Reintenta, guarda o comparte el archivo original.",
   "attachment_audio_seek": "Posición del audio",
   "@@locale": "es",
+  "whats_new_531_inline_bots": "Menciona bots en chats normales para iniciar turnos de texto independientes con el modelo y consumo habitual de cada bot. Verás respuestas, avatares, actividad y preguntas junto al modelo seleccionado.",
+  "whats_new_531_bot_limits": "Los bots no reciben el historial anterior ni los adjuntos. Sus vínculos solo se guardan en este dispositivo y no se incluyen en el historial del servidor ni en las exportaciones del chat original.",
   "ng_inline_bot_text_only": "Turno de bot independiente · solo texto",
   "workspace_workers": "Subagentes activos",
   "workers_unattached": "Solo se muestran cantidades. Para dirigir un subagente, elige Subagentes activos en el chat principal conectado.",

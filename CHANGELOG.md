@@ -21,6 +21,32 @@ Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
 
+## [5.3.1] - 2026-12-12
+
+Prepared `5.3.1+6042` for Android, iPhone/iPad, macOS and Windows, with Linux
+source support retained. Windows identity is `5.3.1.0`; Android splits
+`60421`/`60422`/`60423` and reserved full-private ARM64 `60424` all exceed
+previous full-private `60414`. This is source preparation, not publication.
+
+### Fixed and added
+- **Tagged bots reply in the original chat:** explicit independent text-only
+  turns use each bot's own model and normal usage alongside the selected model.
+  Real replies, avatars, status and approval/question controls appear inline.
+- **Safe correlation:** exact dedicated child sessions, local durable linkage,
+  retry/replay deduplication and owner fences; no unrelated canonical history.
+  Admitted children remain accessible across same-source runtime rebinds while
+  new pending sends lose their old lease. Historical windows do not overlay
+  detached bot groups. Unknown outcomes never auto-resend.
+- **Limits:** no earlier source history or attachments are copied. Correlation
+  is device-local and excluded from source-server transcripts/exports; results
+  are not fed back into the selected model. Native device/inference proof and
+  exact-head full-suite/build/signing gates remain pending.
+
+Cumulatively retains 5.3.0's rooms/public activity, browser annotations/zoom,
+Discover/MCP, searchable workspace, transcript navigation, model wheel and
+streaming voice with existing platform/build limits. Full details:
+[docs/releases/5.3.1.md](docs/releases/5.3.1.md).
+
 ## [5.3.0] - 2026-12-12
 
 Prepared release `5.3.0+6041` for Android, iOS, iPadOS, macOS and Windows;

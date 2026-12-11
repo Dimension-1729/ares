@@ -44,6 +44,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override
+  String get whats_new_531_inline_bots =>
+      'أشر إلى البوتات في المحادثات العادية لبدء أدوار نصية مستقلة بنموذج كل بوت واستهلاكه المعتاد. تظهر الردود والصور والنشاط والأسئلة بجانب النموذج المحدد.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'لا تتلقى أدوار البوت سجل المحادثة السابق أو المرفقات. تُحفظ روابطها على هذا الجهاز فقط ولا تُضمّن في سجل المحادثة الأصلية على الخادم أو صادراتها.';
+
+  @override
   String get ng_inline_bot_text_only => 'دور مستقل للبوت · نص فقط';
 
   @override

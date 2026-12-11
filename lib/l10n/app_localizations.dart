@@ -173,6 +173,18 @@ abstract class AppLocalizations {
   /// **'Audio position'**
   String get attachment_audio_seek;
 
+  /// No description provided for @whats_new_531_inline_bots.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag bots in ordinary chats to start separate text-only turns using each bot’s own model and normal usage. See replies, avatars, activity and questions alongside the selected model.'**
+  String get whats_new_531_inline_bots;
+
+  /// No description provided for @whats_new_531_bot_limits.
+  ///
+  /// In en, this message translates to:
+  /// **'Bot turns do not receive earlier chat history or attachments. Their links are saved only on this device and are not included in the source chat’s server transcript or exports.'**
+  String get whats_new_531_bot_limits;
+
   /// No description provided for @ng_inline_bot_text_only.
   ///
   /// In en, this message translates to:

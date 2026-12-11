@@ -1,5 +1,11 @@
 # Ares 5.3 store packaging and Tailnet review gate
 
+Current prepared identity is **5.3.1+6042**: splits **60421/60422/60423**,
+full-private ARM64 **60424**. See [current release limits](releases/5.3.1.md).
+The 5.3.0 identity/checklist below records its historical audit; it is not
+5.3.1 build, publication or store approval. Existing platform policy gates
+remain applicable, with final exact-head verification owned by the parent.
+
 Scope: source review on 12 December 2026; **not approval or a legal declaration**.
 Sam approved retaining embedded Tailscale in Android store builds subject to
 these gates. Do not replace that approval with a Tailnet-disabled build.

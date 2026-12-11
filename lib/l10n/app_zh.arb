@@ -9,6 +9,8 @@
   "attachment_audio_failed": "无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。",
   "attachment_audio_seek": "音频位置",
   "@@locale": "zh",
+  "whats_new_531_inline_bots": "在普通聊天中标记机器人，即可使用各自的模型和正常用量启动独立文本回合。回复、头像、活动和提问会与所选模型一起显示。",
+  "whats_new_531_bot_limits": "机器人不会收到先前的聊天记录或附件。关联仅保存在此设备上，不会加入原聊天的服务器记录或导出内容。",
   "ng_inline_bot_text_only": "独立机器人回合 · 仅文本",
   "workspace_workers": "运行中的子代理",
   "workers_unattached": "仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。",

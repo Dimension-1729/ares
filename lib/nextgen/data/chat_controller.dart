@@ -867,6 +867,7 @@ class NgChatController extends ChangeNotifier
     this.inlineBotChild = false,
     this.dispatchInlineBotMentions = true,
     this.sendOwner,
+    this.receiveOwner,
     AttachmentDraftService? attachmentService,
     String? initialText,
     // Keep the public named argument while the mutable field stays private.
@@ -964,7 +965,7 @@ class NgChatController extends ChangeNotifier
     GatewayServerRequest req, {
     required bool fallbackOnly,
   }) {
-    if (_disposed || !draftOwnerCurrent || sendOwner?.call() == false) {
+    if (_disposed || !draftOwnerCurrent || receiveOwner?.call() == false) {
       return false;
     }
     final sid = req.params['session_id']?.toString();
@@ -1038,6 +1039,9 @@ class NgChatController extends ChangeNotifier
   /// workflow; ordinary chat views explicitly orchestrate separate turns.
   final bool dispatchInlineBotMentions;
   final bool Function()? sendOwner;
+
+  /// Observation/control authority outlives a revoked pending-submit lease.
+  final bool Function()? receiveOwner;
   late final _inlineBots = _InlineBotTurns(this);
   @override
   bool get hasOwnedRunningWork =>
@@ -1061,11 +1065,20 @@ class NgChatController extends ChangeNotifier
   /// Stable request-time ordering without changing the main transcript or
   /// feeding another bot's output into the selected model.
   List<NgItem> get transcriptItems {
-    if (inlineBotChild || !_inlineBots.current || _inlineBots.entries.isEmpty) {
+    if (inlineBotChild ||
+        viewingHistoryWindow ||
+        !_inlineBots.current ||
+        _inlineBots.entries.isEmpty) {
       return items;
     }
     final result = List<NgItem>.of(items);
+    final firstLoadedPrompt = items.whereType<NgUserItem>().firstOrNull;
     for (final entry in _inlineBots.entries) {
+      if (hasOlder &&
+          firstLoadedPrompt?.time != null &&
+          entry.time.isBefore(firstLoadedPrompt!.time!)) {
+        continue;
+      }
       final index = result.indexWhere((item) {
         final time = switch (item) {
           NgUserItem() => item.time,
@@ -1171,7 +1184,6 @@ class NgChatController extends ChangeNotifier
   set runtimeId(String? value) {
     if (_runtimeId != value) {
       _bindingEpoch++;
-      if (_runtimeId != null && !inlineBotChild) _inlineBots.dispose();
     }
     _runtimeId = value;
   }
@@ -3706,7 +3718,9 @@ class NgChatController extends ChangeNotifier
   }
 
   void _onServerRequest(NgServerRequest req) {
-    if (_disposed || sendOwner?.call() == false) return;
+    if (_disposed || !draftOwnerCurrent || receiveOwner?.call() == false) {
+      return;
+    }
     final id = req.sessionId;
     if (id == null || (id != runtimeId && id != storedId)) return;
     if (PhoneToolRequestBroker.handles(req)) {
@@ -4136,10 +4150,12 @@ class NgChatController extends ChangeNotifier
           PreparedImageStore.supports(composerImageText, attachments);
       final target = journal ? imageTarget : null;
       final live = runtimeId;
+      final binding = _bindingEpoch;
       final socket = gateway.socket;
       final epoch = socket?.socketEpoch;
       sameUploadOwner = () =>
           !_disposed &&
+          binding == _bindingEpoch &&
           sendOwner?.call() != false &&
           live == runtimeId &&
           identical(socket, gateway.socket) &&
@@ -4282,7 +4298,12 @@ class NgChatController extends ChangeNotifier
         unawaited(attachmentService.removeAll(item.attachments));
       }
       if (!inlineBotChild && sameUploadOwner()) {
-        await _inlineBots.launch(effectiveSubmissionId);
+        try {
+          await _inlineBots.launch(effectiveSubmissionId);
+        } catch (_) {
+          // Child orchestration cannot revoke the source admission ACK.
+          _inlineBots.parentFailed(effectiveSubmissionId);
+        }
       }
       return true;
     } catch (e) {

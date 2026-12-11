@@ -42,8 +42,12 @@ canonical Bot Chats. No routing fields were added to `prompt.submit`.
   sessions/history. It never creates or submits work automatically.
 - A lost create/admission outcome remains unconfirmed. There is deliberately
   no automatic retry or inference from equal prose.
-- Runtime/stored-session replacement (including A→B→A), account mutation and
-  controller destruction revoke pending dispatch. Disposal interrupts known
+- Runtime rebinding revokes new pending dispatch leases without destroying
+  already-admitted exact child sessions. Observation/request authority is separate
+  from the pending paid-submit lease, so a physically submitted child can still
+  surface a question after that lease is revoked. Stored-source replacement, account
+  mutation and controller destruction still revoke the whole coordinator.
+  Disposal interrupts known
   running children best-effort and closes their gateways; cancellation cannot
   be guaranteed if the host is unreachable.
 - The parent gateway's existing background-retention decision includes owned
@@ -60,6 +64,8 @@ canonical Bot Chats. No routing fields were added to `prompt.submit`.
   stated in the bot's model-facing context.
 - The bot uses its profile configuration but not its canonical chat's history.
 - Correlation is device-local, not added to the source server transcript. It
+  is hidden in source historical windows and below a known loaded-page boundary;
+  return to latest/load the corresponding page to see those groups. It
   does not sync to another device or become input to the selected model, and
   source-chat exports currently remain the main transcript.
 - Unknown creates/submissions are held rather than automatically repaired.
@@ -103,7 +109,7 @@ All commands ran from the isolated worktree with
 - `flutter analyze --fatal-infos` — exit 0, no issues.
 - `git diff --check` — exit 0.
 
-Final focused command (exit 0, **58 tests passed**):
+Initial implementation checkpoint (exit 0, **58 tests passed**):
 
 ```sh
 flutter test --no-pub \
