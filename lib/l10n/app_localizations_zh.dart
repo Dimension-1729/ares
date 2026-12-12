@@ -20295,6 +20295,56 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       '请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。';
+
+  @override
+  String get group_task_actions => '任务';
+
+  @override
+  String get group_task_create => '创建任务';
+
+  @override
+  String get group_task_assign => '分配 / 重新分配任务';
+
+  @override
+  String get group_task_board => '看板';
+
+  @override
+  String get group_task_card => '任务';
+
+  @override
+  String get group_task_title => '标题';
+
+  @override
+  String get group_task_description => '描述';
+
+  @override
+  String get group_task_agent => '智能体';
+
+  @override
+  String get group_task_close => '关闭';
+
+  @override
+  String get group_task_scheduling =>
+      '服务器会调度已分配的任务。重新分配可能停止当前执行者。保存并不表示智能体已开始运行。';
+
+  @override
+  String get group_task_board_only =>
+      '仅创建看板任务：此服务器无法将手动创建的任务关联到此群组。看板和任务 ID 将显示至此对话框关闭。';
+
+  @override
+  String get group_task_peer => '此服务器的本地 Kanban API 不支持分配远程智能体。';
+
+  @override
+  String get group_task_saved => '已保存并验证';
+
+  @override
+  String get group_task_failed => '不可用或已更改。请关闭后重新打开以刷新权限和目标。';
+
+  @override
+  String get group_task_unverified => '无法验证写入结果。创建其他任务前请先检查看板。';
+
+  @override
+  String get group_task_open_board => '打开看板任务';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40588,6 +40638,56 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get group_push_disclosure =>
       '请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。';
+
+  @override
+  String get group_task_actions => '任务';
+
+  @override
+  String get group_task_create => '创建任务';
+
+  @override
+  String get group_task_assign => '分配 / 重新分配任务';
+
+  @override
+  String get group_task_board => '看板';
+
+  @override
+  String get group_task_card => '任务';
+
+  @override
+  String get group_task_title => '标题';
+
+  @override
+  String get group_task_description => '描述';
+
+  @override
+  String get group_task_agent => '智能体';
+
+  @override
+  String get group_task_close => '关闭';
+
+  @override
+  String get group_task_scheduling =>
+      '服务器会调度已分配的任务。重新分配可能停止当前执行者。保存并不表示智能体已开始运行。';
+
+  @override
+  String get group_task_board_only =>
+      '仅创建看板任务：此服务器无法将手动创建的任务关联到此群组。看板和任务 ID 将显示至此对话框关闭。';
+
+  @override
+  String get group_task_peer => '此服务器的本地 Kanban API 不支持分配远程智能体。';
+
+  @override
+  String get group_task_saved => '已保存并验证';
+
+  @override
+  String get group_task_failed => '不可用或已更改。请关闭后重新打开以刷新权限和目标。';
+
+  @override
+  String get group_task_unverified => '无法验证写入结果。创建其他任务前请先检查看板。';
+
+  @override
+  String get group_task_open_board => '打开看板任务';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60895,4 +60995,54 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get group_push_disclosure =>
       '請先在設定中啟用背景通知。需要更新後的伺服器，以及操作員對此房間的明確授權。更改選擇會更新加密同意，並捨棄先前的通知。';
+
+  @override
+  String get group_task_actions => '任務';
+
+  @override
+  String get group_task_create => '建立任務';
+
+  @override
+  String get group_task_assign => '分配 / 重新分配任務';
+
+  @override
+  String get group_task_board => '看板';
+
+  @override
+  String get group_task_card => '任務';
+
+  @override
+  String get group_task_title => '標題';
+
+  @override
+  String get group_task_description => '描述';
+
+  @override
+  String get group_task_agent => '智慧代理';
+
+  @override
+  String get group_task_close => '關閉';
+
+  @override
+  String get group_task_scheduling =>
+      '伺服器會排程已分配的任務。重新分配可能停止目前的執行者。儲存不表示智慧代理已開始執行。';
+
+  @override
+  String get group_task_board_only =>
+      '僅建立看板任務：此伺服器無法將手動建立的任務連結到此群組。看板和任務 ID 將顯示至此對話框關閉。';
+
+  @override
+  String get group_task_peer => '此伺服器的本機 Kanban API 不支援分配遠端智慧代理。';
+
+  @override
+  String get group_task_saved => '已儲存並驗證';
+
+  @override
+  String get group_task_failed => '無法使用或已變更。請關閉後重新開啟以更新權限和目標。';
+
+  @override
+  String get group_task_unverified => '無法驗證寫入結果。建立其他任務前請先檢查看板。';
+
+  @override
+  String get group_task_open_board => '開啟看板任務';
 }

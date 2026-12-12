@@ -9896,5 +9896,21 @@
   "group_hide_idle": "Masquer les entrées inactives/passées",
   "group_push_messages": "Messages de groupe en arrière-plan",
   "group_push_idle": "Notifier les tours passés (tous les groupes suivis)",
-  "group_push_disclosure": "Activez d’abord les notifications en arrière-plan dans les réglages. Un serveur à jour et une autorisation explicite de l’opérateur pour ce salon sont nécessaires. Toute modification renouvelle le consentement chiffré et supprime les anciennes notifications."
+  "group_push_disclosure": "Activez d’abord les notifications en arrière-plan dans les réglages. Un serveur à jour et une autorisation explicite de l’opérateur pour ce salon sont nécessaires. Toute modification renouvelle le consentement chiffré et supprime les anciennes notifications.",
+  "group_task_actions": "Tâches",
+  "group_task_create": "Créer une tâche",
+  "group_task_assign": "Attribuer / réattribuer une tâche",
+  "group_task_board": "Tableau",
+  "group_task_card": "Tâche",
+  "group_task_title": "Titre",
+  "group_task_description": "Description",
+  "group_task_agent": "Agent",
+  "group_task_close": "Fermer",
+  "group_task_scheduling": "Le serveur planifie les tâches attribuées. Une réattribution peut arrêter le worker actuel. Enregistrer ne confirme pas le démarrage d’un agent.",
+  "group_task_board_only": "Tâche du tableau uniquement : ce serveur ne peut pas lier les tâches créées manuellement à ce groupe. Le tableau et l’identifiant restent visibles jusqu’à la fermeture.",
+  "group_task_peer": "L’API Kanban locale de ce serveur ne permet pas d’attribuer des agents distants.",
+  "group_task_saved": "Enregistré et vérifié",
+  "group_task_failed": "Indisponible ou modifié. Fermez puis rouvrez pour actualiser les autorisations et les cibles.",
+  "group_task_unverified": "Impossible de vérifier le résultat. Consultez le tableau avant de créer une autre tâche.",
+  "group_task_open_board": "Ouvrir la tâche du tableau"
 }

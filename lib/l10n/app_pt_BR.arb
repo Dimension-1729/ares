@@ -9896,5 +9896,21 @@
   "group_hide_idle": "Ocultar entradas de inatividade/passo",
   "group_push_messages": "Mensagens de grupo em segundo plano",
   "group_push_idle": "Notificar passagens (todos os grupos inscritos)",
-  "group_push_disclosure": "Ative primeiro as notificações em segundo plano nas Configurações. Requer um servidor atualizado e uma autorização explícita do operador para esta sala. As alterações renovam o consentimento criptografado e descartam as notificações anteriores."
+  "group_push_disclosure": "Ative primeiro as notificações em segundo plano nas Configurações. Requer um servidor atualizado e uma autorização explícita do operador para esta sala. As alterações renovam o consentimento criptografado e descartam as notificações anteriores.",
+  "group_task_actions": "Tarefas",
+  "group_task_create": "Criar tarefa",
+  "group_task_assign": "Atribuir / reatribuir tarefa",
+  "group_task_board": "Quadro",
+  "group_task_card": "Tarefa",
+  "group_task_title": "Título",
+  "group_task_description": "Descrição",
+  "group_task_agent": "Agente",
+  "group_task_close": "Fechar",
+  "group_task_scheduling": "O servidor agenda as tarefas atribuídas. Reatribuir pode parar o executor atual. Salvar não confirma que um agente tenha iniciado.",
+  "group_task_board_only": "Somente tarefa do quadro: este servidor não pode vincular tarefas criadas manualmente a este grupo. O quadro e o ID ficam visíveis até fechar este diálogo.",
+  "group_task_peer": "A API Kanban local deste servidor não permite atribuir agentes remotos.",
+  "group_task_saved": "Salvo e verificado",
+  "group_task_failed": "Indisponível ou alterado. Feche e reabra para atualizar permissões e destinos.",
+  "group_task_unverified": "Não foi possível verificar o resultado. Confira o quadro antes de criar outra tarefa.",
+  "group_task_open_board": "Abrir tarefa do quadro"
 }

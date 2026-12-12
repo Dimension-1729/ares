@@ -9896,5 +9896,21 @@
   "group_hide_idle": "隐藏空闲/跳过记录",
   "group_push_messages": "后台群组消息",
   "group_push_idle": "通知跳过事件（所有已订阅群组）",
-  "group_push_disclosure": "请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。"
+  "group_push_disclosure": "请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。",
+  "group_task_actions": "任务",
+  "group_task_create": "创建任务",
+  "group_task_assign": "分配 / 重新分配任务",
+  "group_task_board": "看板",
+  "group_task_card": "任务",
+  "group_task_title": "标题",
+  "group_task_description": "描述",
+  "group_task_agent": "智能体",
+  "group_task_close": "关闭",
+  "group_task_scheduling": "服务器会调度已分配的任务。重新分配可能停止当前执行者。保存并不表示智能体已开始运行。",
+  "group_task_board_only": "仅创建看板任务：此服务器无法将手动创建的任务关联到此群组。看板和任务 ID 将显示至此对话框关闭。",
+  "group_task_peer": "此服务器的本地 Kanban API 不支持分配远程智能体。",
+  "group_task_saved": "已保存并验证",
+  "group_task_failed": "不可用或已更改。请关闭后重新打开以刷新权限和目标。",
+  "group_task_unverified": "无法验证写入结果。创建其他任务前请先检查看板。",
+  "group_task_open_board": "打开看板任务"
 }

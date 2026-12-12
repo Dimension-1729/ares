@@ -20739,4 +20739,55 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       '最初に設定でバックグラウンド通知を有効にしてください。更新されたサーバーと、このルームへの運営者の明示的な許可が必要です。選択を変更すると暗号化された同意が更新され、以前の通知は破棄されます。';
+
+  @override
+  String get group_task_actions => 'タスク';
+
+  @override
+  String get group_task_create => 'タスクを作成';
+
+  @override
+  String get group_task_assign => 'タスクを割り当て・再割り当て';
+
+  @override
+  String get group_task_board => 'ボード';
+
+  @override
+  String get group_task_card => 'タスク';
+
+  @override
+  String get group_task_title => 'タイトル';
+
+  @override
+  String get group_task_description => '説明';
+
+  @override
+  String get group_task_agent => 'エージェント';
+
+  @override
+  String get group_task_close => '閉じる';
+
+  @override
+  String get group_task_scheduling =>
+      '割り当てたタスクはサーバーが実行を調整します。再割り当てで現在のワーカーが停止する場合があります。保存はエージェントの開始を意味しません。';
+
+  @override
+  String get group_task_board_only =>
+      'ボード上のタスクのみ：このサーバーは手動で作成したタスクをグループに関連付けできません。ボードとタスクIDはこの画面を閉じるまで表示されます。';
+
+  @override
+  String get group_task_peer => 'このサーバーのローカルKanban APIではピアエージェントを割り当てできません。';
+
+  @override
+  String get group_task_saved => '保存・確認済み';
+
+  @override
+  String get group_task_failed => '利用できないか変更されました。閉じて開き直すと権限と対象が更新されます。';
+
+  @override
+  String get group_task_unverified =>
+      '書き込み結果を確認できませんでした。別のタスクを作成する前にボードを確認してください。';
+
+  @override
+  String get group_task_open_board => 'ボードのタスクを開く';
 }

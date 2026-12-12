@@ -21346,4 +21346,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'First enable background notifications in Settings. Requires an updated server and an explicit operator grant for this room. Changing this selection renews encrypted consent; previous notifications are discarded.';
+
+  @override
+  String get group_task_actions => 'Tasks';
+
+  @override
+  String get group_task_create => 'Create task';
+
+  @override
+  String get group_task_assign => 'Assign / reassign task';
+
+  @override
+  String get group_task_board => 'Board';
+
+  @override
+  String get group_task_card => 'Task';
+
+  @override
+  String get group_task_title => 'Title';
+
+  @override
+  String get group_task_description => 'Description';
+
+  @override
+  String get group_task_agent => 'Agent';
+
+  @override
+  String get group_task_close => 'Close';
+
+  @override
+  String get group_task_scheduling =>
+      'The server schedules assigned tasks. Reassignment may stop the current worker. Saving does not confirm that an agent has started.';
+
+  @override
+  String get group_task_board_only =>
+      'Board task only: this server cannot attach a manually created task to this group. The saved board and task ID remain available here until you close this dialog.';
+
+  @override
+  String get group_task_peer =>
+      'Peer agents cannot be assigned through this server’s local Kanban API.';
+
+  @override
+  String get group_task_saved => 'Saved and verified';
+
+  @override
+  String get group_task_failed =>
+      'Unavailable or changed. Close and reopen to refresh permissions and targets.';
+
+  @override
+  String get group_task_unverified =>
+      'Could not verify the write result. Check the board before creating another task.';
+
+  @override
+  String get group_task_open_board => 'Open board task';
 }

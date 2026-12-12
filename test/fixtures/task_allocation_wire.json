@@ -1,0 +1,18 @@
+{
+  "create": {
+    "board": "default",
+    "body": {
+      "title": "Allocation contract task",
+      "body": "Native validation",
+      "assignee": "workbot"
+    }
+  },
+  "reassign": {
+    "board": "default",
+    "task_id": "t_f18bb943",
+    "body": {
+      "profile": "researchbot",
+      "reclaim_first": true
+    }
+  }
+}

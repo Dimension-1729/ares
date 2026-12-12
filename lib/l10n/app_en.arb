@@ -16670,5 +16670,21 @@
   "group_hide_idle": "Hide idle/pass entries",
   "group_push_messages": "Background group messages",
   "group_push_idle": "Notify about passes (all subscribed groups)",
-  "group_push_disclosure": "First enable background notifications in Settings. Requires an updated server and an explicit operator grant for this room. Changing this selection renews encrypted consent; previous notifications are discarded."
+  "group_push_disclosure": "First enable background notifications in Settings. Requires an updated server and an explicit operator grant for this room. Changing this selection renews encrypted consent; previous notifications are discarded.",
+  "group_task_actions": "Tasks",
+  "group_task_create": "Create task",
+  "group_task_assign": "Assign / reassign task",
+  "group_task_board": "Board",
+  "group_task_card": "Task",
+  "group_task_title": "Title",
+  "group_task_description": "Description",
+  "group_task_agent": "Agent",
+  "group_task_close": "Close",
+  "group_task_scheduling": "The server schedules assigned tasks. Reassignment may stop the current worker. Saving does not confirm that an agent has started.",
+  "group_task_board_only": "Board task only: this server cannot attach a manually created task to this group. The saved board and task ID remain available here until you close this dialog.",
+  "group_task_peer": "Peer agents cannot be assigned through this server’s local Kanban API.",
+  "group_task_saved": "Saved and verified",
+  "group_task_failed": "Unavailable or changed. Close and reopen to refresh permissions and targets.",
+  "group_task_unverified": "Could not verify the write result. Check the board before creating another task.",
+  "group_task_open_board": "Open board task"
 }

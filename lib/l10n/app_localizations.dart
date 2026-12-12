@@ -34865,6 +34865,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First enable background notifications in Settings. Requires an updated server and an explicit operator grant for this room. Changing this selection renews encrypted consent; previous notifications are discarded.'**
   String get group_push_disclosure;
+
+  /// No description provided for @group_task_actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get group_task_actions;
+
+  /// No description provided for @group_task_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task'**
+  String get group_task_create;
+
+  /// No description provided for @group_task_assign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign / reassign task'**
+  String get group_task_assign;
+
+  /// No description provided for @group_task_board.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get group_task_board;
+
+  /// No description provided for @group_task_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get group_task_card;
+
+  /// No description provided for @group_task_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get group_task_title;
+
+  /// No description provided for @group_task_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get group_task_description;
+
+  /// No description provided for @group_task_agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent'**
+  String get group_task_agent;
+
+  /// No description provided for @group_task_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get group_task_close;
+
+  /// No description provided for @group_task_scheduling.
+  ///
+  /// In en, this message translates to:
+  /// **'The server schedules assigned tasks. Reassignment may stop the current worker. Saving does not confirm that an agent has started.'**
+  String get group_task_scheduling;
+
+  /// No description provided for @group_task_board_only.
+  ///
+  /// In en, this message translates to:
+  /// **'Board task only: this server cannot attach a manually created task to this group. The saved board and task ID remain available here until you close this dialog.'**
+  String get group_task_board_only;
+
+  /// No description provided for @group_task_peer.
+  ///
+  /// In en, this message translates to:
+  /// **'Peer agents cannot be assigned through this server’s local Kanban API.'**
+  String get group_task_peer;
+
+  /// No description provided for @group_task_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved and verified'**
+  String get group_task_saved;
+
+  /// No description provided for @group_task_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable or changed. Close and reopen to refresh permissions and targets.'**
+  String get group_task_failed;
+
+  /// No description provided for @group_task_unverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify the write result. Check the board before creating another task.'**
+  String get group_task_unverified;
+
+  /// No description provided for @group_task_open_board.
+  ///
+  /// In en, this message translates to:
+  /// **'Open board task'**
+  String get group_task_open_board;
 }
 
 class _AppLocalizationsDelegate

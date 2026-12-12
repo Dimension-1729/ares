@@ -21665,4 +21665,57 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'Activa primero las notificaciones en segundo plano en Ajustes. Requiere un servidor actualizado y un permiso explícito del operador para esta sala. Los cambios renuevan el consentimiento cifrado y descartan las notificaciones anteriores.';
+
+  @override
+  String get group_task_actions => 'Tareas';
+
+  @override
+  String get group_task_create => 'Crear tarea';
+
+  @override
+  String get group_task_assign => 'Asignar / reasignar tarea';
+
+  @override
+  String get group_task_board => 'Tablero';
+
+  @override
+  String get group_task_card => 'Tarea';
+
+  @override
+  String get group_task_title => 'Título';
+
+  @override
+  String get group_task_description => 'Descripción';
+
+  @override
+  String get group_task_agent => 'Agente';
+
+  @override
+  String get group_task_close => 'Cerrar';
+
+  @override
+  String get group_task_scheduling =>
+      'El servidor programa las tareas asignadas. Reasignar puede detener al ejecutor actual. Guardar no confirma que un agente haya comenzado.';
+
+  @override
+  String get group_task_board_only =>
+      'Solo tarea del tablero: este servidor no puede vincular tareas creadas manualmente a este grupo. El tablero y el ID quedan visibles hasta cerrar este diálogo.';
+
+  @override
+  String get group_task_peer =>
+      'La API Kanban local de este servidor no permite asignar agentes remotos.';
+
+  @override
+  String get group_task_saved => 'Guardado y verificado';
+
+  @override
+  String get group_task_failed =>
+      'No disponible o modificado. Cierra y vuelve a abrir para actualizar permisos y destinos.';
+
+  @override
+  String get group_task_unverified =>
+      'No se pudo verificar el resultado. Revisa el tablero antes de crear otra tarea.';
+
+  @override
+  String get group_task_open_board => 'Abrir tarea del tablero';
 }

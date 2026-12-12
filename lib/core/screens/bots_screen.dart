@@ -29,6 +29,7 @@ import '../services/remote_workspace.dart';
 import '../theme/hermes_theme.dart';
 import '../widgets/bot_desktop_viewer.dart';
 import '../widgets/group_conversation_options.dart';
+import '../widgets/group_task_actions.dart';
 import '../../nextgen/data/chat_controller.dart';
 import '../../nextgen/data/nextgen_gateway.dart';
 import '../../nextgen/nextgen_preferences.dart';
@@ -1871,6 +1872,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
 
   Widget _header() {
     final l10n = context.sharedL10n;
+    final taskTarget = _target;
     return AgentsHeader(
       title: l10n.ng_agents,
       subtitle: [
@@ -1881,6 +1883,12 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
           ? () => Navigator.of(context).maybePop()
           : null,
       actions: [
+        if (taskTarget != null)
+          GroupTaskActions(
+            connectionId: widget.connection.id,
+            resolveTarget: () async => taskTarget,
+            isCurrent: (target) => !_activityPaused && _owns(target),
+          ),
         if (_botModeProtocol)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -6317,6 +6325,20 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           ],
         ),
         actions: [
+          if (feedbackTarget != null && !room.disbanded)
+            GroupTaskActions(
+              connectionId: widget.connection.id,
+              room: room,
+              resolveTarget: () async => feedbackTarget,
+              isCurrent: (target) =>
+                  _appActive &&
+                  _owns(target) &&
+                  _room.roomId == room.roomId &&
+                  _room.revision == room.revision &&
+                  _room.authorityEpoch == room.authorityEpoch &&
+                  _room.authorityGatewayId == room.authorityGatewayId &&
+                  !_room.disbanded,
+            ),
           IconButton(
             key: const Key('room-conversation-info'),
             tooltip: l.ng_bots_members,

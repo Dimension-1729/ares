@@ -1158,6 +1158,8 @@ class BotsReviewGateway {
 }
 
 class BotsReviewSocket extends Fake implements WsClient {
+  @override
+  void Function() observeWorkspaceBindings(void Function() changed) => () {};
   BotsReviewSocket(this.baseUrl, this.gateway);
   @override
   final String baseUrl;

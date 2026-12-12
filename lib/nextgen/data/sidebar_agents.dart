@@ -197,6 +197,7 @@ class NgSidebarAgentsModel extends ChangeNotifier {
     _feed.addListener(_onActivity);
     if (_sidebarOpen) _feed.retain();
     _generation++;
+    _bindingEpoch++;
     _refreshing = null;
     _pane?.close();
     _pane = null;
@@ -229,6 +230,10 @@ class NgSidebarAgentsModel extends ChangeNotifier {
   WorkspacePane? _pane;
   WorkspaceTarget? _target;
   int _generation = 0;
+  int _bindingEpoch = 0;
+
+  /// Captured by explicit task menus so a scope A-B-A never revives consent.
+  int get bindingEpoch => _bindingEpoch;
   Future<void>? _refreshing;
   bool _disposed = false;
 
@@ -546,6 +551,7 @@ class NgSidebarAgentsModel extends ChangeNotifier {
     _feed.removeListener(_onActivity);
     if (_sidebarOpen) _feed.release();
     _generation++;
+    _bindingEpoch++;
     _refreshing = null;
     RoomImageStore.revision.removeListener(_onRoomImagesChanged);
     nextGenSidebarAgentsEnabled.removeListener(_onSettingChanged);

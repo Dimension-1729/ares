@@ -21592,4 +21592,57 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'Спочатку увімкніть фонові сповіщення в налаштуваннях. Потрібні оновлений сервер і явний дозвіл оператора для цієї кімнати. Зміна вибору поновлює зашифровану згоду й видаляє старі сповіщення.';
+
+  @override
+  String get group_task_actions => 'Завдання';
+
+  @override
+  String get group_task_create => 'Створити завдання';
+
+  @override
+  String get group_task_assign => 'Призначити / перепризначити завдання';
+
+  @override
+  String get group_task_board => 'Дошка';
+
+  @override
+  String get group_task_card => 'Завдання';
+
+  @override
+  String get group_task_title => 'Назва';
+
+  @override
+  String get group_task_description => 'Опис';
+
+  @override
+  String get group_task_agent => 'Агент';
+
+  @override
+  String get group_task_close => 'Закрити';
+
+  @override
+  String get group_task_scheduling =>
+      'Сервер планує призначені завдання. Перепризначення може зупинити поточного виконавця. Збереження не підтверджує запуск агента.';
+
+  @override
+  String get group_task_board_only =>
+      'Лише завдання на дошці: сервер не підтримує прив’язування створених вручну завдань до групи. Дошка та ID завдання видимі до закриття вікна.';
+
+  @override
+  String get group_task_peer =>
+      'Локальний Kanban API цього сервера не підтримує призначення віддалених агентів.';
+
+  @override
+  String get group_task_saved => 'Збережено й перевірено';
+
+  @override
+  String get group_task_failed =>
+      'Недоступно або змінено. Закрийте й відкрийте знову, щоб оновити права та цілі.';
+
+  @override
+  String get group_task_unverified =>
+      'Не вдалося перевірити результат запису. Перевірте дошку перед створенням іншого завдання.';
+
+  @override
+  String get group_task_open_board => 'Відкрити завдання на дошці';
 }

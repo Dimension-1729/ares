@@ -21726,4 +21726,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'Activez d’abord les notifications en arrière-plan dans les réglages. Un serveur à jour et une autorisation explicite de l’opérateur pour ce salon sont nécessaires. Toute modification renouvelle le consentement chiffré et supprime les anciennes notifications.';
+
+  @override
+  String get group_task_actions => 'Tâches';
+
+  @override
+  String get group_task_create => 'Créer une tâche';
+
+  @override
+  String get group_task_assign => 'Attribuer / réattribuer une tâche';
+
+  @override
+  String get group_task_board => 'Tableau';
+
+  @override
+  String get group_task_card => 'Tâche';
+
+  @override
+  String get group_task_title => 'Titre';
+
+  @override
+  String get group_task_description => 'Description';
+
+  @override
+  String get group_task_agent => 'Agent';
+
+  @override
+  String get group_task_close => 'Fermer';
+
+  @override
+  String get group_task_scheduling =>
+      'Le serveur planifie les tâches attribuées. Une réattribution peut arrêter le worker actuel. Enregistrer ne confirme pas le démarrage d’un agent.';
+
+  @override
+  String get group_task_board_only =>
+      'Tâche du tableau uniquement : ce serveur ne peut pas lier les tâches créées manuellement à ce groupe. Le tableau et l’identifiant restent visibles jusqu’à la fermeture.';
+
+  @override
+  String get group_task_peer =>
+      'L’API Kanban locale de ce serveur ne permet pas d’attribuer des agents distants.';
+
+  @override
+  String get group_task_saved => 'Enregistré et vérifié';
+
+  @override
+  String get group_task_failed =>
+      'Indisponible ou modifié. Fermez puis rouvrez pour actualiser les autorisations et les cibles.';
+
+  @override
+  String get group_task_unverified =>
+      'Impossible de vérifier le résultat. Consultez le tableau avant de créer une autre tâche.';
+
+  @override
+  String get group_task_open_board => 'Ouvrir la tâche du tableau';
 }

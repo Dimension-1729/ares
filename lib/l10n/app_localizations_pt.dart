@@ -21660,6 +21660,59 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'Ative primeiro as notificações em segundo plano nas Definições. Requer um servidor atualizado e uma autorização explícita do operador para esta sala. As alterações renovam o consentimento cifrado e descartam as notificações anteriores.';
+
+  @override
+  String get group_task_actions => 'Tarefas';
+
+  @override
+  String get group_task_create => 'Criar tarefa';
+
+  @override
+  String get group_task_assign => 'Atribuir / reatribuir tarefa';
+
+  @override
+  String get group_task_board => 'Quadro';
+
+  @override
+  String get group_task_card => 'Tarefa';
+
+  @override
+  String get group_task_title => 'Título';
+
+  @override
+  String get group_task_description => 'Descrição';
+
+  @override
+  String get group_task_agent => 'Agente';
+
+  @override
+  String get group_task_close => 'Fechar';
+
+  @override
+  String get group_task_scheduling =>
+      'O servidor agenda as tarefas atribuídas. Reatribuir pode parar o executor atual. Guardar não confirma que um agente tenha iniciado.';
+
+  @override
+  String get group_task_board_only =>
+      'Apenas tarefa do quadro: este servidor não pode associar tarefas criadas manualmente a este grupo. O quadro e o ID ficam visíveis até fechar este diálogo.';
+
+  @override
+  String get group_task_peer =>
+      'A API Kanban local deste servidor não permite atribuir agentes remotos.';
+
+  @override
+  String get group_task_saved => 'Guardado e verificado';
+
+  @override
+  String get group_task_failed =>
+      'Indisponível ou alterado. Feche e reabra para atualizar permissões e destinos.';
+
+  @override
+  String get group_task_unverified =>
+      'Não foi possível verificar o resultado. Consulte o quadro antes de criar outra tarefa.';
+
+  @override
+  String get group_task_open_board => 'Abrir tarefa do quadro';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43290,4 +43343,57 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get group_push_disclosure =>
       'Ative primeiro as notificações em segundo plano nas Configurações. Requer um servidor atualizado e uma autorização explícita do operador para esta sala. As alterações renovam o consentimento criptografado e descartam as notificações anteriores.';
+
+  @override
+  String get group_task_actions => 'Tarefas';
+
+  @override
+  String get group_task_create => 'Criar tarefa';
+
+  @override
+  String get group_task_assign => 'Atribuir / reatribuir tarefa';
+
+  @override
+  String get group_task_board => 'Quadro';
+
+  @override
+  String get group_task_card => 'Tarefa';
+
+  @override
+  String get group_task_title => 'Título';
+
+  @override
+  String get group_task_description => 'Descrição';
+
+  @override
+  String get group_task_agent => 'Agente';
+
+  @override
+  String get group_task_close => 'Fechar';
+
+  @override
+  String get group_task_scheduling =>
+      'O servidor agenda as tarefas atribuídas. Reatribuir pode parar o executor atual. Salvar não confirma que um agente tenha iniciado.';
+
+  @override
+  String get group_task_board_only =>
+      'Somente tarefa do quadro: este servidor não pode vincular tarefas criadas manualmente a este grupo. O quadro e o ID ficam visíveis até fechar este diálogo.';
+
+  @override
+  String get group_task_peer =>
+      'A API Kanban local deste servidor não permite atribuir agentes remotos.';
+
+  @override
+  String get group_task_saved => 'Salvo e verificado';
+
+  @override
+  String get group_task_failed =>
+      'Indisponível ou alterado. Feche e reabra para atualizar permissões e destinos.';
+
+  @override
+  String get group_task_unverified =>
+      'Não foi possível verificar o resultado. Confira o quadro antes de criar outra tarefa.';
+
+  @override
+  String get group_task_open_board => 'Abrir tarefa do quadro';
 }

@@ -32,6 +32,7 @@ import '../../core/widgets/session_organisation.dart';
 import '../data/routines_inbox.dart';
 import '../data/seen_chats.dart';
 import '../data/sidebar_agents.dart';
+import '../../core/widgets/group_task_actions.dart';
 import '../data/sidebar_room_status.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
@@ -1484,6 +1485,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
 
   List<Widget> _agentsSection(NgColors c, NgSidebarAgentsModel agents) {
     _loadGroupsFold();
+    final taskBindingEpoch = agents.bindingEpoch;
     final query = _search.text.trim().toLowerCase();
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     agents.setGroupsVisible(!_groupsCollapsed || query.isNotEmpty);
@@ -1625,6 +1627,15 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   ),
                 ),
               ),
+            ),
+            GroupTaskActions(
+              connectionId: agents.scope.connection.id,
+              resolveTarget: agents.resolveTarget,
+              isCurrent: (target) =>
+                  mounted &&
+                  identical(widget.agentsModel, agents) &&
+                  taskBindingEpoch == agents.bindingEpoch &&
+                  agents.ownsTarget(target),
             ),
           ],
         ),

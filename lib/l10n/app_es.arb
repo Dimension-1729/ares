@@ -9896,5 +9896,21 @@
   "group_hide_idle": "Ocultar entradas de inactividad/paso",
   "group_push_messages": "Mensajes de grupo en segundo plano",
   "group_push_idle": "Notificar los pasos (todos los grupos suscritos)",
-  "group_push_disclosure": "Activa primero las notificaciones en segundo plano en Ajustes. Requiere un servidor actualizado y un permiso explícito del operador para esta sala. Los cambios renuevan el consentimiento cifrado y descartan las notificaciones anteriores."
+  "group_push_disclosure": "Activa primero las notificaciones en segundo plano en Ajustes. Requiere un servidor actualizado y un permiso explícito del operador para esta sala. Los cambios renuevan el consentimiento cifrado y descartan las notificaciones anteriores.",
+  "group_task_actions": "Tareas",
+  "group_task_create": "Crear tarea",
+  "group_task_assign": "Asignar / reasignar tarea",
+  "group_task_board": "Tablero",
+  "group_task_card": "Tarea",
+  "group_task_title": "Título",
+  "group_task_description": "Descripción",
+  "group_task_agent": "Agente",
+  "group_task_close": "Cerrar",
+  "group_task_scheduling": "El servidor programa las tareas asignadas. Reasignar puede detener al ejecutor actual. Guardar no confirma que un agente haya comenzado.",
+  "group_task_board_only": "Solo tarea del tablero: este servidor no puede vincular tareas creadas manualmente a este grupo. El tablero y el ID quedan visibles hasta cerrar este diálogo.",
+  "group_task_peer": "La API Kanban local de este servidor no permite asignar agentes remotos.",
+  "group_task_saved": "Guardado y verificado",
+  "group_task_failed": "No disponible o modificado. Cierra y vuelve a abrir para actualizar permisos y destinos.",
+  "group_task_unverified": "No se pudo verificar el resultado. Revisa el tablero antes de crear otra tarea.",
+  "group_task_open_board": "Abrir tarea del tablero"
 }

@@ -21636,4 +21636,57 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'Aktiviere zuerst Hintergrundbenachrichtigungen in den Einstellungen. Erfordert einen aktualisierten Server und eine ausdrückliche Betreiberfreigabe für diesen Raum. Änderungen erneuern die verschlüsselte Einwilligung; alte Benachrichtigungen werden verworfen.';
+
+  @override
+  String get group_task_actions => 'Aufgaben';
+
+  @override
+  String get group_task_create => 'Aufgabe erstellen';
+
+  @override
+  String get group_task_assign => 'Aufgabe zuweisen / neu zuweisen';
+
+  @override
+  String get group_task_board => 'Board';
+
+  @override
+  String get group_task_card => 'Aufgabe';
+
+  @override
+  String get group_task_title => 'Titel';
+
+  @override
+  String get group_task_description => 'Beschreibung';
+
+  @override
+  String get group_task_agent => 'Agent';
+
+  @override
+  String get group_task_close => 'Schließen';
+
+  @override
+  String get group_task_scheduling =>
+      'Der Server plant zugewiesene Aufgaben. Eine Neuzuweisung kann den aktuellen Worker stoppen. Speichern bestätigt keinen Agentenstart.';
+
+  @override
+  String get group_task_board_only =>
+      'Nur Board-Aufgabe: Dieser Server kann manuell erstellte Aufgaben nicht mit dieser Gruppe verknüpfen. Board und Aufgaben-ID bleiben bis zum Schließen sichtbar.';
+
+  @override
+  String get group_task_peer =>
+      'Peer-Agenten können über die lokale Kanban-API dieses Servers nicht zugewiesen werden.';
+
+  @override
+  String get group_task_saved => 'Gespeichert und überprüft';
+
+  @override
+  String get group_task_failed =>
+      'Nicht verfügbar oder geändert. Schließen und erneut öffnen, um Berechtigungen und Ziele zu aktualisieren.';
+
+  @override
+  String get group_task_unverified =>
+      'Das Schreibergebnis konnte nicht überprüft werden. Vor einer weiteren Erstellung das Board prüfen.';
+
+  @override
+  String get group_task_open_board => 'Board-Aufgabe öffnen';
 }

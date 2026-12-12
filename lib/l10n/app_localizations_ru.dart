@@ -21604,4 +21604,57 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'Сначала включите фоновые уведомления в настройках. Нужны обновлённый сервер и явное разрешение оператора для этой комнаты. При изменении выбора зашифрованное согласие обновляется, а старые уведомления удаляются.';
+
+  @override
+  String get group_task_actions => 'Задачи';
+
+  @override
+  String get group_task_create => 'Создать задачу';
+
+  @override
+  String get group_task_assign => 'Назначить / переназначить задачу';
+
+  @override
+  String get group_task_board => 'Доска';
+
+  @override
+  String get group_task_card => 'Задача';
+
+  @override
+  String get group_task_title => 'Название';
+
+  @override
+  String get group_task_description => 'Описание';
+
+  @override
+  String get group_task_agent => 'Агент';
+
+  @override
+  String get group_task_close => 'Закрыть';
+
+  @override
+  String get group_task_scheduling =>
+      'Сервер планирует назначенные задачи. Переназначение может остановить текущего исполнителя. Сохранение не подтверждает запуск агента.';
+
+  @override
+  String get group_task_board_only =>
+      'Только задача на доске: сервер не поддерживает привязку созданных вручную задач к группе. Доска и ID задачи видны до закрытия окна.';
+
+  @override
+  String get group_task_peer =>
+      'Локальный Kanban API этого сервера не поддерживает назначение удалённых агентов.';
+
+  @override
+  String get group_task_saved => 'Сохранено и проверено';
+
+  @override
+  String get group_task_failed =>
+      'Недоступно или изменено. Закройте и откройте снова для обновления прав и целей.';
+
+  @override
+  String get group_task_unverified =>
+      'Не удалось проверить результат записи. Проверьте доску перед созданием другой задачи.';
+
+  @override
+  String get group_task_open_board => 'Открыть задачу на доске';
 }

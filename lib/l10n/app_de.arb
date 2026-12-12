@@ -9896,5 +9896,21 @@
   "group_hide_idle": "Leerlauf-/Aussetzen-Einträge ausblenden",
   "group_push_messages": "Gruppennachrichten im Hintergrund",
   "group_push_idle": "Über Aussetzen informieren (alle abonnierten Gruppen)",
-  "group_push_disclosure": "Aktiviere zuerst Hintergrundbenachrichtigungen in den Einstellungen. Erfordert einen aktualisierten Server und eine ausdrückliche Betreiberfreigabe für diesen Raum. Änderungen erneuern die verschlüsselte Einwilligung; alte Benachrichtigungen werden verworfen."
+  "group_push_disclosure": "Aktiviere zuerst Hintergrundbenachrichtigungen in den Einstellungen. Erfordert einen aktualisierten Server und eine ausdrückliche Betreiberfreigabe für diesen Raum. Änderungen erneuern die verschlüsselte Einwilligung; alte Benachrichtigungen werden verworfen.",
+  "group_task_actions": "Aufgaben",
+  "group_task_create": "Aufgabe erstellen",
+  "group_task_assign": "Aufgabe zuweisen / neu zuweisen",
+  "group_task_board": "Board",
+  "group_task_card": "Aufgabe",
+  "group_task_title": "Titel",
+  "group_task_description": "Beschreibung",
+  "group_task_agent": "Agent",
+  "group_task_close": "Schließen",
+  "group_task_scheduling": "Der Server plant zugewiesene Aufgaben. Eine Neuzuweisung kann den aktuellen Worker stoppen. Speichern bestätigt keinen Agentenstart.",
+  "group_task_board_only": "Nur Board-Aufgabe: Dieser Server kann manuell erstellte Aufgaben nicht mit dieser Gruppe verknüpfen. Board und Aufgaben-ID bleiben bis zum Schließen sichtbar.",
+  "group_task_peer": "Peer-Agenten können über die lokale Kanban-API dieses Servers nicht zugewiesen werden.",
+  "group_task_saved": "Gespeichert und überprüft",
+  "group_task_failed": "Nicht verfügbar oder geändert. Schließen und erneut öffnen, um Berechtigungen und Ziele zu aktualisieren.",
+  "group_task_unverified": "Das Schreibergebnis konnte nicht überprüft werden. Vor einer weiteren Erstellung das Board prüfen.",
+  "group_task_open_board": "Board-Aufgabe öffnen"
 }

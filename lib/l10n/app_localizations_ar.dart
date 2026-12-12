@@ -21331,4 +21331,57 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       'فعّل إشعارات الخلفية في الإعدادات أولاً. يلزم خادم محدّث وإذن صريح من المشغّل لهذه الغرفة. يؤدي تغيير الاختيار إلى تجديد الموافقة المشفّرة وحذف الإشعارات السابقة.';
+
+  @override
+  String get group_task_actions => 'المهام';
+
+  @override
+  String get group_task_create => 'إنشاء مهمة';
+
+  @override
+  String get group_task_assign => 'تعيين / إعادة تعيين مهمة';
+
+  @override
+  String get group_task_board => 'اللوحة';
+
+  @override
+  String get group_task_card => 'المهمة';
+
+  @override
+  String get group_task_title => 'العنوان';
+
+  @override
+  String get group_task_description => 'الوصف';
+
+  @override
+  String get group_task_agent => 'الوكيل';
+
+  @override
+  String get group_task_close => 'إغلاق';
+
+  @override
+  String get group_task_scheduling =>
+      'يجدول الخادم المهام المعينة. قد تؤدي إعادة التعيين إلى إيقاف العامل الحالي. الحفظ لا يؤكد بدء الوكيل.';
+
+  @override
+  String get group_task_board_only =>
+      'مهمة في اللوحة فقط: لا يدعم هذا الخادم ربط المهام المنشأة يدويًا بهذه المجموعة. تبقى اللوحة ومعرف المهمة ظاهرين حتى إغلاق الحوار.';
+
+  @override
+  String get group_task_peer =>
+      'لا يمكن تعيين الوكلاء البعيدين عبر واجهة كانبان المحلية لهذا الخادم.';
+
+  @override
+  String get group_task_saved => 'تم الحفظ والتحقق';
+
+  @override
+  String get group_task_failed =>
+      'غير متاح أو تغير. أغلق ثم أعد الفتح لتحديث الأذونات والأهداف.';
+
+  @override
+  String get group_task_unverified =>
+      'تعذر التحقق من نتيجة الكتابة. راجع اللوحة قبل إنشاء مهمة أخرى.';
+
+  @override
+  String get group_task_open_board => 'فتح مهمة اللوحة';
 }

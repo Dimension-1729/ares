@@ -28,6 +28,9 @@ import 'support/bots_review_fixture.dart';
 import 'support/discover_responsive_capture.dart';
 import 'support/settings_fixture.dart';
 import 'support/room_contract_fixture.dart';
+import 'support/task_allocation_fixture.dart';
+import 'group_task_allocation_test.dart'
+    show openAllocation, createDraft, pickAgent;
 import 'package:hermes_android/nextgen/data/sidebar_room_status.dart';
 
 SavedConnection _connection({
@@ -414,6 +417,119 @@ void main() {
   });
 
   group('NgSessionsSidebar Agents section', () {
+    testWidgets('an old task menu cannot revive across sidebar scope A-B-A', (
+      tester,
+    ) async {
+      final prefs = await SharedPreferences.getInstance();
+      final gateway = _SidebarTestGateway(botsReviewConnection);
+      final gatewayB = _SidebarTestGateway(_connection(id: 'c-other'));
+      final scope = _makeScope(
+        prefs: prefs,
+        gateway: gateway,
+        child: const SizedBox(),
+      );
+      final scopeB = _makeScope(
+        prefs: prefs,
+        gateway: gatewayB,
+        child: const SizedBox(),
+      );
+      final fixture = RoomContractFixture();
+      final transport = TaskAllocationHttp(fixture);
+      final owner = roomContractOwner(
+        TaskAllocationGateway(fixture),
+        transport,
+      );
+      final ownerB = _ownerFor(
+        _ConfigurableBotsGateway(),
+        connectionId: 'c-other',
+      );
+      final sessions = NgSessionsModel(scope);
+      final agents = NgSidebarAgentsModel(scope, owner: owner);
+      await tester.pumpWidget(
+        _sidebarHarness(
+          prefs: prefs,
+          gateway: gateway,
+          sessionsModel: sessions,
+          agentsModel: agents,
+        ),
+      );
+      await botsShown(tester, find.byKey(const Key('group-task-actions')));
+      await tester.tap(find.byKey(const Key('group-task-actions')));
+      await botsStep(tester, 3);
+      final epoch = agents.bindingEpoch;
+      agents.updateScope(scopeB, owner: ownerB);
+      agents.updateScope(scope, owner: owner);
+      expect(agents.bindingEpoch, greaterThan(epoch));
+      await tester.tap(find.text('Create task').last);
+      await botsStep(tester, 8);
+      expect(find.byKey(const Key('group-task-dialog')), findsNothing);
+      expect(transport.writes, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      agents.dispose();
+      sessions.dispose();
+      owner.close();
+      ownerB.close();
+      gateway.dispose();
+      gatewayB.dispose();
+    });
+    testWidgets(
+      'sidebar task creation and assignment use its real scoped roster',
+      (tester) async {
+        final prefs = await SharedPreferences.getInstance();
+        final gateway = _SidebarTestGateway(botsReviewConnection);
+        final scope = _makeScope(
+          prefs: prefs,
+          gateway: gateway,
+          child: const SizedBox(),
+        );
+        final fixture = RoomContractFixture();
+        final bots = TaskAllocationGateway(fixture);
+        final transport = TaskAllocationHttp(fixture);
+        final owner = roomContractOwner(bots, transport);
+        final sessions = NgSessionsModel(scope);
+        final agents = NgSidebarAgentsModel(scope, owner: owner);
+        await tester.pumpWidget(
+          _sidebarHarness(
+            prefs: prefs,
+            gateway: gateway,
+            sessionsModel: sessions,
+            agentsModel: agents,
+          ),
+        );
+        await openAllocation(tester);
+        await createDraft(tester);
+        expect(transport.writes, isEmpty);
+        await tester.tap(find.byKey(const Key('group-task-submit')));
+        await botsStep(tester, 8);
+        expect(transport.writes, hasLength(1));
+        expect(
+          jsonDecode(transport.writes.single.body),
+          containsPair('assignee', 'workbot'),
+        );
+        await tester.tap(find.text('Close'));
+        await botsStep(tester, 3);
+        await openAllocation(tester, assign: true);
+        await tester.tap(
+          find.byKey(ValueKey('group-task-card-${fixture.boardName}')),
+        );
+        await botsStep(tester, 3);
+        await tester.tap(find.textContaining(fixture.taskId).last);
+        await botsStep(tester, 3);
+        await pickAgent(tester, 'researchbot');
+        await tester.tap(find.byKey(const Key('group-task-submit')));
+        await botsStep(tester, 8);
+        expect(transport.writes, hasLength(2));
+        expect(jsonDecode(transport.writes.last.body), {
+          'profile': 'researchbot',
+          'reclaim_first': true,
+        });
+        await tester.pumpWidget(const SizedBox());
+        agents.dispose();
+        sessions.dispose();
+        owner.close();
+        gateway.dispose();
+      },
+    );
     testWidgets(
       'group folds reload independently across retained A-B-A owners',
       (tester) async {

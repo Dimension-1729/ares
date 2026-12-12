@@ -20746,4 +20746,56 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get group_push_disclosure =>
       '먼저 설정에서 백그라운드 알림을 켜세요. 업데이트된 서버와 이 방에 대한 운영자의 명시적 허가가 필요합니다. 선택을 변경하면 암호화된 동의가 갱신되고 이전 알림은 삭제됩니다.';
+
+  @override
+  String get group_task_actions => '작업';
+
+  @override
+  String get group_task_create => '작업 만들기';
+
+  @override
+  String get group_task_assign => '작업 할당 / 재할당';
+
+  @override
+  String get group_task_board => '보드';
+
+  @override
+  String get group_task_card => '작업';
+
+  @override
+  String get group_task_title => '제목';
+
+  @override
+  String get group_task_description => '설명';
+
+  @override
+  String get group_task_agent => '에이전트';
+
+  @override
+  String get group_task_close => '닫기';
+
+  @override
+  String get group_task_scheduling =>
+      '할당된 작업은 서버가 예약합니다. 재할당하면 현재 작업자가 중지될 수 있습니다. 저장은 에이전트 시작을 확인하는 것이 아닙니다.';
+
+  @override
+  String get group_task_board_only =>
+      '보드 작업만 생성: 이 서버는 수동으로 만든 작업을 이 그룹에 연결할 수 없습니다. 보드와 작업 ID는 대화 상자를 닫을 때까지 표시됩니다.';
+
+  @override
+  String get group_task_peer => '이 서버의 로컬 Kanban API로는 피어 에이전트를 할당할 수 없습니다.';
+
+  @override
+  String get group_task_saved => '저장 및 확인 완료';
+
+  @override
+  String get group_task_failed =>
+      '사용할 수 없거나 변경되었습니다. 닫고 다시 열어 권한과 대상을 새로 고치세요.';
+
+  @override
+  String get group_task_unverified =>
+      '쓰기 결과를 확인할 수 없습니다. 다른 작업을 만들기 전에 보드를 확인하세요.';
+
+  @override
+  String get group_task_open_board => '보드 작업 열기';
 }
