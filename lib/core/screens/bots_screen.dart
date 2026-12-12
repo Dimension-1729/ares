@@ -43,6 +43,11 @@ import 'bots_roster_widgets.dart';
 import 'cross_machine_room_widgets.dart';
 import 'room_settings_screen.dart';
 import 'room_conversation_widgets.dart';
+import 'room_working_agents.dart';
+import 'room_execution_feedback.dart';
+import '../../nextgen/ui/composer_primitives.dart';
+import '../../nextgen/ui/session_dock.dart' show ngComposerStripMaxHeight;
+import '../../nextgen/data/agent_activity_feed.dart';
 import 'room_agent_mentions.dart';
 import '../widgets/slash_command_highlight.dart';
 import 'room_conversation_history.dart';
@@ -248,9 +253,8 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     });
   }
 
-  Timer? _activityTimer;
+  NgAgentActivityFeed? _activityFeed;
   bool _activityPaused = false;
-  int _activityFailures = 0;
   void Function()? _unwatchLiveEvents;
   final _groupsBroadcasts = BroadcastIdDeduper();
   LiveChangeRefresher? _roomsRefresher;
@@ -260,32 +264,23 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// Reads Hermes's live sessions (`session.active_list`) for the halos:
   /// every few seconds while this screen is up and the app is in front.
   /// A gateway without the method is asked again only rarely.
+  void _activityChanged() {
+    if (mounted) setState(() {});
+  }
+
   Future<void> _pollActivity() async {
-    _activityTimer?.cancel();
     if (!mounted) return;
-    var next = const Duration(seconds: 3);
     final gateway = context.getInheritedWidgetOfExactType<NgScope>()?.gateway;
-    if (!_activityPaused &&
-        gateway != null &&
-        gateway.connection.id == widget.connection.id &&
-        gateway.state.isConnected) {
-      try {
-        final result = await gateway.call(
-          'session.active_list',
-          const {},
-          timeout: const Duration(seconds: 5),
-        );
-        _activityFailures = 0;
-        AgentActivityBoard.instance.setLiveSessions(
-          AgentActivityBoard.parseActiveList(result),
-        );
-      } catch (_) {
-        _activityFailures++;
-        if (_activityFailures >= 3) next = const Duration(seconds: 60);
-      }
+    if (gateway == null || gateway.connection.id != widget.connection.id) {
+      return;
     }
-    if (!mounted) return;
-    _activityTimer = Timer(next, () => unawaited(_pollActivity()));
+    final feed = NgAgentActivityFeed.forGateway(gateway);
+    if (identical(feed, _activityFeed)) return;
+    _activityFeed?.removeListener(_activityChanged);
+    _activityFeed?.release();
+    _activityFeed = feed;
+    feed.addListener(_activityChanged);
+    feed.retain();
   }
 
   @override
@@ -298,6 +293,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
       _cancelThumbnail();
       // Sections are this connection's: the next roster reads its own.
+      unawaited(_pollActivity());
       _sectionsScope = null;
       _sections = const [];
       _sectionDeletes.clear();
@@ -316,7 +312,8 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     RoomImageStore.revision.removeListener(_onRoomImagesChanged);
-    _activityTimer?.cancel();
+    _activityFeed?.removeListener(_activityChanged);
+    _activityFeed?.release();
     _unwatchLiveEvents?.call();
     _unwatchLiveEvents = null;
     _roomsRefresher?.dispose();
@@ -617,6 +614,9 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
         picture: _avatarOf(bot),
         localPantheon: _localPantheon,
         faceKey: keyed ? Key('bots-face-${bot.name}') : null,
+        activityBoard: NgAgentActivityFeed.boardForConnection(
+          widget.connection,
+        ),
       );
 
   /// Opens the picker and stores the choice on the agent's profile, so every
@@ -4036,8 +4036,13 @@ BotChatPage buildBotChatPage({
   face: faceAt(34),
   faceAt: faceAt,
   status: (_) => ListenableBuilder(
-    listenable: AgentActivityBoard.instance,
-    builder: (_, _) => AgentActivityLabel(activity: botActivityOf(bot)),
+    listenable: NgAgentActivityFeed.boardForConnection(connection),
+    builder: (_, _) => AgentActivityLabel(
+      activity: botActivityOf(
+        bot,
+        board: NgAgentActivityFeed.boardForConnection(connection),
+      ),
+    ),
   ),
   embedded: embedded,
   gatewayFactory: gatewayFactory,
@@ -4259,13 +4264,19 @@ class _BotChatPageState extends State<BotChatPage> {
     }
   }
 
+  AgentActivityBoard? _reportedActivityBoard;
+
   /// Tells the Agents screen what this agent's chat is doing.
   void _reportActivity() {
     if (!widget.reportActivity) return;
     final chat = _chat;
-    if (chat == null) return;
-    AgentActivityBoard.instance.reportChat(
+    if (chat == null || !chat.draftOwnerCurrent) return;
+    _reportedActivityBoard = NgAgentActivityFeed.boardForConnection(
+      widget.connection,
+    );
+    _reportedActivityBoard!.reportSource(
       widget.profile,
+      source: this,
       running: chat.running,
       waiting: chat.hasOpenRequest,
       failed: chat.lastTurnFailed,
@@ -4276,7 +4287,7 @@ class _BotChatPageState extends State<BotChatPage> {
   void dispose() {
     _chat?.removeListener(_reportActivity);
     if (widget.reportActivity) {
-      AgentActivityBoard.instance.chatClosed(widget.profile);
+      _reportedActivityBoard?.closeSource(widget.profile, source: this);
     }
     _chat?.dispose();
     _gateway?.dispose();
@@ -4461,10 +4472,20 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   String? _error;
 
   final _messageInput = SlashCommandHighlightController();
+  final _messageFocus = FocusNode();
   final _conversationScroll = ScrollController();
   final _roomDetailsController = ExpansibleController();
   Timer? _conversationPoll;
+  DateTime? _lastRoomObservation;
+  bool _roomObservationFailed = false;
+  bool get _roomObservationFresh =>
+      _appActive &&
+      !_roomObservationFailed &&
+      _lastRoomObservation != null &&
+      DateTime.now().difference(_lastRoomObservation!) <=
+          const Duration(seconds: 12);
   int _conversationRequest = 0;
+  bool _workingAgentsExpanded = false;
   bool _historyHasOlder = false;
   bool _historyHasNewer = false;
   bool _loadingOlder = false;
@@ -5019,18 +5040,8 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     }
   }
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _room = widget.room;
-    _roster = widget.roster;
-    _avatars = widget.avatars;
-    _localPantheon = widget.localPantheon;
-    _banner = widget.initialBanner;
-    _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
-    ConnectionMutationBarrier.addListener(_onAccountChanged);
-    RoomImageStore.revision.addListener(_onRoomImagesChanged);
+  void _bindRoomRefresher() {
+    _roomRefresher?.dispose();
     _roomRefresher = LiveChangeRefresher(
       refresh: _load,
       isVisible: () =>
@@ -5042,12 +5053,36 @@ class _BotRoomScreenState extends State<BotRoomScreen>
             appActive: _appActive,
           ),
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _appActive =
+        WidgetsBinding.instance.lifecycleState == null ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+    _room = widget.room;
+    _roster = widget.roster;
+    _avatars = widget.avatars;
+    _localPantheon = widget.localPantheon;
+    _banner = widget.initialBanner;
+    _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
+    ConnectionMutationBarrier.addListener(_onAccountChanged);
+    RoomImageStore.revision.addListener(_onRoomImagesChanged);
+    _bindRoomRefresher();
     _conversationScroll.addListener(() {
       if (_conversationScroll.hasClients) {
         _followConversation = _conversationScroll.position.extentAfter < 100;
       }
     });
     _conversationPoll = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted || !_appActive) return;
+      if (_lastRoomObservation != null && !_roomObservationFresh) {
+        setState(() {});
+      }
+      // Poll independently of transcript changes and push-event availability:
+      // a quiet turn, absent groups.changed or socket replay must not stop reads.
       if (!_loadingOlder) _roomRefresher?.notify();
     });
     unawaited(_loadDeviceState());
@@ -5068,6 +5103,15 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       _target = null;
       _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
       _room = widget.room;
+      _driver = null;
+      _context = null;
+      _roster = widget.roster;
+      _avatars = widget.avatars;
+      _localPantheon = widget.localPantheon;
+      _lastRoomObservation = null;
+      _roomObservationFailed = false;
+      _workingAgentsExpanded = false;
+      _groupsBroadcasts.clear();
       _conversationRequest++;
       _log = const [];
       _historyBeginningReached = false;
@@ -5102,7 +5146,19 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _appActive = state == AppLifecycleState.resumed;
-    if (!_appActive) _roomRefresher?.cancelPending();
+    if (!_appActive) {
+      _conversationRequest++;
+      _loadingOlder = false;
+      _roomObservationFailed = true;
+      _roomRefresher?.dispose();
+      _roomRefresher = null;
+    } else {
+      // Do not let a pre-background read hold the refresh scheduler until its
+      // socket timeout. Its response is fenced; the new scheduler can observe.
+      _bindRoomRefresher();
+      _roomRefresher?.notify();
+    }
+    if (mounted) setState(() {});
   }
 
   @override
@@ -5118,6 +5174,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _roomDetailsController.dispose();
     _conversationRequest++;
     _messageInput.dispose();
+    _messageFocus.dispose();
     _pane?.close();
     super.dispose();
   }
@@ -5157,6 +5214,10 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     }
     _pane?.invalidate();
     _target = null;
+    _conversationRequest++;
+    _lastRoomObservation = null;
+    _roomObservationFailed = true;
+    _driver = null;
     if (mounted) {
       setState(() {
         _loading = false;
@@ -5187,9 +5248,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     final bound = await pane.bind(widget.route);
     if (!mounted || !identical(pane, _pane)) return bound;
     _target = bound;
+    final roomId = widget.room.roomId;
     _unwatchGroups = bound.liveEventWatcher?.call(const {'groups.changed'}, (
       event,
     ) {
+      if (!_owns(bound) || roomId != widget.room.roomId || !_appActive) return;
       if (!_groupsBroadcasts.accept(event.data['broadcast_id'])) return;
       if (!matchesGroupsChanged(event.data, roomId: _room.roomId)) return;
       _roomRefresher?.notify();
@@ -5198,9 +5261,19 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   }
 
   Future<void> _load() async {
-    if (_loadingOlder) return;
+    if (_loadingOlder || !mounted || !_appActive) return;
     final request = ++_conversationRequest;
-    bool current() => mounted && request == _conversationRequest;
+    final owner = widget.owner;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    bool current() =>
+        mounted &&
+        _appActive &&
+        request == _conversationRequest &&
+        identical(owner, widget.owner) &&
+        roomId == widget.room.roomId &&
+        ConnectionMutationBarrier.isCurrent(widget.route.connectionId, account);
+    var observedState = false;
     final follow = _followConversation;
     try {
       final target = await _bound();
@@ -5210,6 +5283,13 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         includeDisbanded: widget.room.disbanded,
       );
       if (!current() || !_owns(target)) return;
+      observedState = true;
+      setState(() {
+        _room = state.room;
+        _driver = state.driverStatus;
+        _lastRoomObservation = DateTime.now();
+        _roomObservationFailed = false;
+      });
       final log = await readRoomConversation(
         read: (since, limit) =>
             target.roomLog(widget.room.roomId, sinceSeq: since, limit: limit),
@@ -5373,6 +5453,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     } catch (e) {
       if (!current()) return;
       setState(() {
+        if (!observedState) _roomObservationFailed = true;
         _loading = false;
         _error = context.sharedL10n.ng_bots_room_load_failed(
           context.sharedL10n.ng_bots_room_unknown,
@@ -5723,6 +5804,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       _sendPayloadKey = payloadKey;
     }
     final eventId = _sendEventId!;
+    final focusLease = ComposerSendFocusLease(_messageFocus);
     bool current() =>
         _owns(target) &&
         widget.room.roomId == roomId &&
@@ -5744,6 +5826,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                   ],
               }) ==
               payloadKey) {
+        focusLease.accepted(isCurrent: current);
         _messageInput.clear();
         _stagedAttachments = const [];
       }
@@ -5824,8 +5907,25 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           if (_avatarOf(bot) != null) bot.name: _avatarOf(bot)!,
       },
       looks: _localPantheon,
-      fresh: _error == null && !_loading,
+      fresh: _roomObservationFresh,
     );
+    final feedback = RoomExecutionFeedback(
+      presentation: presentation,
+      observedAt: _lastRoomObservation,
+      observationFailed: _roomObservationFailed,
+      foreground: _appActive,
+    );
+    final feedbackPause = feedback.pauseEvent;
+    final feedbackTarget = _target;
+    final feedbackRequest = _conversationRequest;
+    final feedbackOwner = widget.owner;
+    bool ownsFeedback() =>
+        mounted &&
+        identical(widget.owner, feedbackOwner) &&
+        widget.room.roomId == room.roomId &&
+        feedbackRequest == _conversationRequest &&
+        feedbackTarget != null &&
+        _owns(feedbackTarget);
     final visibleEvents = _log
         .where(
           (ev) =>
@@ -5899,7 +5999,6 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           : LayoutBuilder(
               builder: (context, constraints) => Column(
                 children: [
-                  RoomAgentActivityStrip(presentation: presentation),
                   Expanded(
                     child: ListView(
                       key: const Key('room-conversation-list'),
@@ -6153,17 +6252,55 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                       ],
                     ),
                   ),
-                  Material(
-                    color: c.surface2,
+                  NgComposerSurface(
                     child: SafeArea(
                       top: false,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: constraints.maxHeight * .55,
+                          maxHeight: ngComposerStripMaxHeight(
+                            (constraints.maxHeight -
+                                    MediaQuery.paddingOf(context).bottom -
+                                    10)
+                                .clamp(0.0, double.infinity)
+                                .toDouble(),
+                          ),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                            if (_workingAgentsExpanded)
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight: constraints.maxHeight * .2,
+                                ),
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
+                                  child: RoomWorkingAgentsPanel(
+                                    presentation: presentation,
+                                    feedback: feedback,
+                                    onContinue:
+                                        feedback.fresh &&
+                                            feedbackPause != null &&
+                                            pauses[feedbackPause.seq]
+                                                    ?.actionable ==
+                                                true &&
+                                            _canContinue &&
+                                            !_acting &&
+                                            !_sending
+                                        ? () {
+                                            if (!ownsFeedback()) return;
+                                            unawaited(
+                                              _continueDiscussion(
+                                                feedbackPause.discussionEventId,
+                                              ),
+                                            );
+                                          }
+                                        : null,
+                                  ),
+                                ),
+                              ),
                             Flexible(
                               fit: FlexFit.loose,
                               child: SingleChildScrollView(
@@ -6223,11 +6360,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                         room.roomId,
                                       )),
                                       controller: _messageInput,
+                                      focusNode: _messageFocus,
                                       enabled:
                                           !room.disbanded &&
-                                          !_hasPendingApproval &&
-                                          !_sending &&
-                                          !_sendUnknown,
+                                          !_hasPendingApproval,
+                                      readOnly: _sending || _sendUnknown,
                                       canMention: !sendBlocked && !_sendUnknown,
                                       isCurrent: () =>
                                           _target != null && _owns(_target!),
@@ -6269,30 +6406,35 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                             Padding(
                               key: const Key('room-composer-actions'),
                               padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-                              child: Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                crossAxisAlignment: WrapCrossAlignment.center,
+                              child: Row(
                                 children: [
-                                  if (_canUploadAttachment)
-                                    OutlinedButton.icon(
-                                      key: const Key('room-attach-button'),
-                                      onPressed: sendBlocked || _sendUnknown
-                                          ? null
-                                          : () => unawaited(_attachFile()),
-                                      icon: const Icon(
-                                        Icons.attach_file,
-                                        size: 18,
+                                  NgComposerAttachButton(
+                                    key: const Key('room-attach-button'),
+                                    label: l.ng_h1mg_room_attach_file,
+                                    onPressed:
+                                        !_canUploadAttachment ||
+                                            sendBlocked ||
+                                            _sendUnknown
+                                        ? null
+                                        : () => unawaited(_attachFile()),
+                                  ),
+                                  Expanded(
+                                    child: RoomWorkingAgentsButton(
+                                      presentation: presentation,
+                                      feedback: feedback,
+                                      expanded: _workingAgentsExpanded,
+                                      onPressed: () => setState(
+                                        () => _workingAgentsExpanded =
+                                            !_workingAgentsExpanded,
                                       ),
-                                      label: Text(l.ng_h1mg_room_attach_file),
                                     ),
-                                  ElevatedButton.icon(
+                                  ),
+                                  NgComposerSendButton(
                                     key: const Key('room-send-button'),
+                                    label: _sendEventId == null
+                                        ? l.send
+                                        : l.retry,
                                     onPressed: sendBlocked ? null : _send,
-                                    icon: const Icon(Icons.send),
-                                    label: Text(
-                                      _sendEventId == null ? l.send : l.retry,
-                                    ),
                                   ),
                                 ],
                               ),

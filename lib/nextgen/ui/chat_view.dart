@@ -13,12 +13,13 @@ import '../../core/services/voice_locale.dart';
 import '../../core/services/remote_workspace.dart' show RemoteWorkspaceOwner;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:uuid/uuid.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:markdown/markdown.dart' as md;
 
 import '../../core/agent_browser/agent_browser_annotate_models.dart';
@@ -29,7 +30,6 @@ import '../../core/preview/chat_preview.dart';
 import '../../core/render/render_scope.dart';
 import '../../core/capabilities/capability_admin.dart';
 import '../../core/render/catalog_install.dart';
-import '../../core/render/latex_math.dart';
 import '../../core/render/rich_transcript.dart';
 import '../../core/render/setup_beat.dart';
 import '../../core/screens/workspace_workers_screen.dart';
@@ -117,6 +117,7 @@ import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
 import '../data/sidebar_agents.dart';
+import '../data/agent_activity_feed.dart';
 import '../data/slash_catalog.dart';
 import '../data/slash_exec.dart';
 import '../theme/nextgen_theme.dart';
@@ -128,6 +129,10 @@ import '../data/model_capabilities.dart';
 import 'nextgen_scope.dart';
 import 'project_greeting.dart';
 import 'session_dock.dart';
+import 'composer_primitives.dart';
+import 'markdown_runs.dart';
+import 'markdown_prose.dart';
+export 'markdown_runs.dart';
 import 'sessions_sidebar.dart';
 import 'slash_command_info.dart';
 import 'brand.dart';
@@ -1093,6 +1098,8 @@ class _NgChatViewState extends State<NgChatView>
   void didUpdateWidget(covariant NgChatView old) {
     super.didUpdateWidget(old);
     if (old.chat != chat) {
+      _composerSending = false;
+      _composerAttempt = null;
       _pauseReplyFollowing();
       _followReply = true;
       _transcriptRows.clear();
@@ -1826,6 +1833,7 @@ class _NgChatViewState extends State<NgChatView>
       call: (method, params) =>
           gateway.call(method, params, timeout: const Duration(seconds: 10)),
       connectionId: gateway.connection.id,
+      board: NgAgentActivityFeed.boardForConnection(gateway.connection),
       // An agent's own chat does not offer the agent itself.
       exclude: profile == null || profile.isEmpty ? null : profile,
     );
@@ -2154,7 +2162,66 @@ class _NgChatViewState extends State<NgChatView>
   /// so a second tap cannot run it twice.
   bool _decidingCommand = false;
 
+  bool _composerSending = false;
+  ({
+    NgChatController chat,
+    String text,
+    List<AttachmentDraft> drafts,
+    String id,
+  })?
+  _composerAttempt;
+
+  Future<void> _sendComposerPrompt(
+    String text, {
+    bool withAttachments = false,
+  }) async {
+    final source = chat;
+    final writer = _draftWriter;
+    final value = _input.value;
+    final drafts = List.of(_drafts);
+    final lease = ComposerSendFocusLease(_focus);
+    final previous = _composerAttempt;
+    final submission =
+        previous != null &&
+            identical(previous.chat, source) &&
+            previous.text == text &&
+            listEquals(previous.drafts, drafts)
+        ? previous.id
+        : const Uuid().v4();
+    _composerAttempt = (
+      chat: source,
+      text: text,
+      drafts: drafts,
+      id: submission,
+    );
+    bool current() =>
+        mounted &&
+        identical(source, chat) &&
+        identical(writer, _draftWriter) &&
+        source.draftOwnerCurrent &&
+        writer.isCurrent &&
+        _input.value == value &&
+        listEquals(_drafts, drafts);
+    _composerSending = true;
+    try {
+      final accepted = await source.send(
+        text,
+        submissionId: submission,
+        attachments: withAttachments ? drafts : const [],
+        composerImageText: withAttachments ? value.text : null,
+      );
+      if (!accepted || !current()) return;
+      lease.accepted(isCurrent: current);
+      _composerAttempt = null;
+      _input.clear();
+      if (withAttachments) setState(_drafts.clear);
+    } finally {
+      if (mounted && identical(source, chat)) _composerSending = false;
+    }
+  }
+
   Future<void> _send() async {
+    if (_composerSending) return;
     if (_decidingCommand ||
         _listening ||
         _startingDictation ||
@@ -2213,13 +2280,8 @@ class _NgChatViewState extends State<NgChatView>
         ngToast(context, error.message);
         return;
       }
-      final raw = _input.text;
-      final drafts = List.of(_drafts);
-      _input.clear();
-      setState(_drafts.clear);
-      // A refused prompt keeps its files on the message for Retry.
       _followReply = true;
-      await chat.send(text, attachments: drafts, composerImageText: raw);
+      await _sendComposerPrompt(text, withAttachments: true);
       return;
     }
     if (text.isEmpty) return;
@@ -2258,9 +2320,8 @@ class _NgChatViewState extends State<NgChatView>
       }
       return;
     }
-    _input.clear();
     _followReply = true;
-    await chat.send(text);
+    await _sendComposerPrompt(text);
   }
 
   /// `/resume`, `/btw`, `/background` and `/handoff`, run the way Desktop
@@ -4697,13 +4758,7 @@ class _NgChatViewState extends State<NgChatView>
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
-          child: Container(
-            decoration: BoxDecoration(
-              color: c.input,
-              borderRadius: BorderRadius.circular(NgRadii.xl),
-              border: Border.all(color: c.stroke),
-            ),
-            padding: const EdgeInsets.fromLTRB(6, 4, 6, 6),
+          child: NgComposerSurface(
             child: LayoutBuilder(
               builder: (context, box) => _composerColumn(
                 box.maxHeight,
@@ -4981,25 +5036,13 @@ class _NgChatViewState extends State<NgChatView>
                               maxLines: 8,
                               textCapitalization: TextCapitalization.sentences,
                               style: NgType.body.copyWith(color: c.text),
-                              decoration: InputDecoration(
-                                hintText: _listening
+                              decoration: ngComposerInputDecoration(
+                                context,
+                                _listening
                                     ? ngL.ng_listening
                                     : chat.running
                                     ? ngL.ng_steer_or_queue_a_message
                                     : ngL.ng_message_hermes,
-                                // One line: at large text a wrapped hint made
-                                // an empty composer two lines tall.
-                                hintMaxLines: 1,
-                                hintStyle: NgType.body.copyWith(
-                                  color: c.textMuted,
-                                ),
-                                border: InputBorder.none,
-                                contentPadding: const EdgeInsets.fromLTRB(
-                                  16,
-                                  12,
-                                  16,
-                                  6,
-                                ),
                               ),
                             ),
                           ),
@@ -5010,9 +5053,8 @@ class _NgChatViewState extends State<NgChatView>
                 ),
                 actions: Row(
                   children: [
-                    IconButton(
-                      tooltip: ngL.ng_attach,
-                      icon: Icon(Icons.add_circle_outline, color: c.text2),
+                    NgComposerAttachButton(
+                      label: ngL.ng_attach,
                       onPressed: _preparing ? null : _attach,
                     ),
                     NgSharedBotSetupButton(chat: chat),
@@ -5062,14 +5104,8 @@ class _NgChatViewState extends State<NgChatView>
                         onStop: () => unawaited(_stopLiveVoice()),
                       ),
                       if (hasText)
-                        IconButton.filled(
-                          tooltip: ngL.ng_send,
-                          style: IconButton.styleFrom(
-                            backgroundColor: c.accent,
-                            foregroundColor: c.onAccent,
-                            disabledBackgroundColor: c.surface3,
-                          ),
-                          icon: const Icon(Icons.arrow_upward_rounded),
+                        NgComposerSendButton(
+                          label: ngL.ng_send,
                           onPressed: canSend ? _send : null,
                         ),
                     ] else ...[
@@ -5128,14 +5164,8 @@ class _NgChatViewState extends State<NgChatView>
                           onPressed: chat.stop,
                         )
                       else
-                        IconButton.filled(
-                          tooltip: ngL.ng_send,
-                          style: IconButton.styleFrom(
-                            backgroundColor: c.accent,
-                            foregroundColor: c.onAccent,
-                            disabledBackgroundColor: c.surface3,
-                          ),
-                          icon: const Icon(Icons.arrow_upward_rounded),
+                        NgComposerSendButton(
+                          label: ngL.ng_send,
                           onPressed: canSend ? _send : null,
                         ),
                     ],
@@ -5631,87 +5661,6 @@ class _UserBubble extends StatelessWidget {
   }
 }
 
-/// Splits Markdown into (text, isCode) runs on fenced code blocks, keeping
-/// each fence verbatim. An unclosed fence runs to the end, as Markdown does.
-@visibleForTesting
-List<(String, bool)> ngSplitCodeFences(String text) {
-  final out = <(String, bool)>[];
-  final buffer = StringBuffer();
-  String? fence;
-  void flush(bool code) {
-    if (buffer.isEmpty) return;
-    out.add((buffer.toString(), code));
-    buffer.clear();
-  }
-
-  final lines = text.split('\n');
-  for (var i = 0; i < lines.length; i++) {
-    final line = lines[i];
-    final eol = i == lines.length - 1 ? '' : '\n';
-    final marker = RegExp(r'^\s{0,3}(`{3,}|~{3,})').firstMatch(line)?.group(1);
-    if (fence == null && marker != null) {
-      flush(false);
-      fence = marker;
-      buffer.write('$line$eol');
-    } else if (fence != null &&
-        marker != null &&
-        marker[0] == fence[0] &&
-        marker.length >= fence.length &&
-        line.trim() == marker) {
-      buffer.write('$line$eol');
-      flush(true);
-      fence = null;
-    } else {
-      buffer.write('$line$eol');
-    }
-  }
-  flush(fence != null);
-  return out;
-}
-
-/// Extracts the selectable source and optional language from one run produced
-/// by [ngSplitCodeFences]. Open fences are supported too, so a reply keeps its
-/// copy control while Hermes is still streaming the code.
-@visibleForTesting
-({String code, String? language}) ngCodeFenceParts(String block) {
-  final firstBreak = block.indexOf('\n');
-  if (firstBreak < 0) return (code: '', language: null);
-  final firstLine = block
-      .substring(0, firstBreak)
-      .replaceFirst(RegExp(r'\r$'), '');
-  final opening = RegExp(r'^\s{0,3}(`{3,}|~{3,})(.*)$').firstMatch(firstLine);
-  if (opening == null) return (code: block, language: null);
-  final fence = opening.group(1)!;
-  final info = opening.group(2)!.trim();
-  final language = info.isEmpty ? null : info.split(RegExp(r'\s+')).first;
-  final contentStart = firstBreak + 1;
-
-  // A closing fence is the final non-empty line of a split code run. Keep the
-  // line break before it in the copied source, matching Classic's renderer.
-  var lastLineEnd = block.length;
-  if (block.endsWith('\n')) lastLineEnd--;
-  if (lastLineEnd > contentStart && block[lastLineEnd - 1] == '\r') {
-    lastLineEnd--;
-  }
-  if (lastLineEnd >= contentStart) {
-    final lastLineStart = block.lastIndexOf('\n', lastLineEnd - 1) + 1;
-    final lastLine = block.substring(lastLineStart, lastLineEnd);
-    final closing = RegExp(
-      r'^\s{0,3}(`{3,}|~{3,})',
-    ).firstMatch(lastLine)?.group(1);
-    if (closing != null &&
-        closing[0] == fence[0] &&
-        closing.length >= fence.length &&
-        lastLine.trim() == closing) {
-      return (
-        code: block.substring(contentStart, lastLineStart),
-        language: language,
-      );
-    }
-  }
-  return (code: block.substring(contentStart), language: language);
-}
-
 /// Characters of a prompt or system body shown inline; long-press copy
 /// still takes the whole text.
 const ngShownChars = 20000;
@@ -5719,33 +5668,6 @@ const ngShownChars = 20000;
 String ngCapShown(String text) => text.length <= ngShownChars
     ? text
     : '${text.substring(0, ngShownChars)}\n…';
-
-/// Splits long Markdown prose at paragraph breaks into chunks of roughly
-/// [target] characters, so a long reply lays out and re-parses piecewise.
-/// It only breaks before an unindented line, keeping list continuations
-/// and indented code with their item. Short text stays whole.
-@visibleForTesting
-List<String> ngMarkdownChunks(String text, {int target = 1500}) {
-  if (text.length <= target * 2) return [text];
-  final out = <String>[];
-  final parts = text.split('\n\n');
-  final buffer = StringBuffer();
-  for (final part in parts) {
-    final breakable =
-        buffer.length >= target &&
-        part.isNotEmpty &&
-        !part.startsWith(' ') &&
-        !part.startsWith('\t');
-    if (breakable) {
-      out.add(buffer.toString());
-      buffer.clear();
-    }
-    if (buffer.isNotEmpty) buffer.write('\n\n');
-    buffer.write(part);
-  }
-  if (buffer.isNotEmpty) out.add(buffer.toString());
-  return out;
-}
 
 final _sessionIdPattern = RegExp(r'^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$');
 
@@ -5893,32 +5815,10 @@ class _AssistantBlockState extends State<_AssistantBlock> {
       _proseLook = look;
     }
     final used = <String>{};
-    Widget parse(String text) => MarkdownBody(
-      data: text,
-      blockSyntaxes: latexMarkdownBlockSyntaxes(),
-      inlineSyntaxes: [
-        _SessionChipSyntax(),
-        ...latexMarkdownInlineSyntaxes(),
-      ],
-      builders: latexMarkdownBuilders(),
-      // Plain text inside the reply's one SelectionArea so a drag can run
-      // across paragraphs and code fences; a SelectableText here would be
-      // its own island and confine the selection to a single block.
-      selectable: false,
-      // Remote images follow Inline Embeds, as in Classic: a link when Off,
-      // a placeholder until Load or Always allow when Ask, the image (https
-      // only, capped) when Always or allowed.
-      sizedImageBuilder: (image) => externalEmbed(
-        context,
-        uri: '${image.uri}',
-        alt: image.alt ?? image.title,
-        blocked: Text(
-          image.alt ?? image.title ?? '',
-          style: NgType.body.copyWith(color: c.text3),
-        ),
-        linkColor: c.accentText,
-      ),
-      onTapLink: (_, href, _) {
+    Widget parse(String text) => NgMarkdownProse(
+      text: text,
+      inlineSyntaxes: [_SessionChipSyntax()],
+      onTapLink: (href) {
         if (_openDelivered(href)) return;
         final target = _sessionLink(href);
         if (target != null) {
@@ -5966,28 +5866,6 @@ class _AssistantBlockState extends State<_AssistantBlock> {
         // Windows offer the Store ("get an app to open this link").
         unawaited(openMarkdownWebLink(context, href));
       },
-      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
-        p: chatTypeface(context, NgType.body.copyWith(color: c.text)),
-        listBullet: NgType.body.copyWith(color: c.text),
-        h1: NgType.title.copyWith(color: c.text),
-        h2: NgType.heading.copyWith(color: c.text, fontSize: 18),
-        h3: NgType.heading.copyWith(color: c.text),
-        code: terminalTypeface(
-          context,
-          NgType.code.copyWith(color: c.text, backgroundColor: c.well),
-        ),
-        codeblockDecoration: BoxDecoration(
-          color: c.well,
-          borderRadius: BorderRadius.circular(NgRadii.md),
-          border: Border.all(color: c.stroke),
-        ),
-        codeblockPadding: const EdgeInsets.all(12),
-        blockquoteDecoration: BoxDecoration(
-          border: Border(left: BorderSide(color: c.strokeStrong, width: 3)),
-        ),
-        a: NgType.body.copyWith(color: c.accentText),
-        tableBorder: TableBorder.all(color: c.stroke),
-      ),
     );
     Widget cached(String text) {
       used.add(text);

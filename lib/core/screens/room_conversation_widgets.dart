@@ -8,6 +8,7 @@ import '../bots/bot_face_builder.dart';
 import '../bots/pantheon.dart';
 import '../l10n/l10n.dart';
 import '../services/remote_workspace.dart';
+import 'room_message_body.dart';
 
 /// Public room messages/activity only. Never renders raw task arguments,
 /// results, exception bodies, hidden reasoning or another chat's activity.
@@ -53,13 +54,21 @@ class RoomConversationPresentation {
 
   AgentActivity activity(RoomMember member) {
     if (!fresh || driver?.running != true) return AgentActivity.idle;
-    if (driver!.pendingActions.any((a) => a.memberId == member.memberId)) {
+    if (driver!.pendingActions.any(
+      (a) =>
+          a.memberId == member.memberId &&
+          const ['approval', 'question'].contains(a.kind),
+    )) {
       return AgentActivity.waiting;
     }
     for (final value in driver!.memberActivity) {
       if (value.memberId != member.memberId) continue;
       return switch (value.status) {
-        'running' || 'working' || 'starting' => AgentActivity.working,
+        'queued' ||
+        'running' ||
+        'working' ||
+        'starting' ||
+        'stopping' => AgentActivity.working,
         'waiting' || 'blocked' || 'awaiting_approval' => AgentActivity.waiting,
         'failed' || 'error' => AgentActivity.error,
         _ => AgentActivity.idle,
@@ -77,6 +86,19 @@ class RoomConversationPresentation {
     return AgentActivity.idle;
   }
 
+  bool get activityKnown =>
+      fresh && driver?.running == true && driver!.memberActivityAvailable;
+
+  List<RoomMember> get activeMembers => activityKnown
+      ? room.members
+            .where(
+              (member) =>
+                  activity(member) == AgentActivity.working ||
+                  activity(member) == AgentActivity.waiting,
+            )
+            .toList()
+      : const [];
+
   static String safeTool(Object? value) =>
       value is String &&
           RegExp(r'^[A-Za-z_][A-Za-z0-9_.:-]{0,95}$').hasMatch(value)
@@ -92,8 +114,15 @@ class RoomConversationPresentation {
   }
 
   String status(BuildContext context, RoomMember member) {
-    if (!fresh || driver?.running != true) {
+    if (!activityKnown) {
       return context.sharedL10n.ng_bots_room_unknown;
+    }
+    for (final row in driver!.memberActivity) {
+      if (row.memberId != member.memberId) continue;
+      if (row.status == 'queued') return context.sharedL10n.ng_subagent_queued;
+      if (row.status == 'stopping') {
+        return context.sharedL10n.ng_group_feedback_stopping;
+      }
     }
     return switch (activity(member)) {
       AgentActivity.working => context.sharedL10n.ng_agent_status_working,
@@ -339,12 +368,9 @@ class RoomConversationEvent extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
                   if (message && event.text.isNotEmpty)
-                    SelectableText(
-                      event.text,
-                      style: NgType.bodySmall.copyWith(
-                        color: c.text,
-                        height: 1.5,
-                      ),
+                    RoomMessageBody(
+                      key: ValueKey(('room-public-message', event.eventId)),
+                      text: event.text,
                     )
                   else
                     Text(

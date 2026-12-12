@@ -6,6 +6,7 @@ import 'package:hermes_android/core/bots/agent_activity.dart';
 import 'package:hermes_android/core/services/connection_mutation_barrier.dart';
 import 'package:hermes_android/core/services/hermes_sign_in.dart';
 import 'package:hermes_android/core/services/ws_client.dart';
+import 'package:hermes_android/nextgen/data/agent_activity_feed.dart';
 import 'package:hermes_android/nextgen/data/chat_controller.dart';
 import 'package:hermes_android/nextgen/data/shared_chat_bridge.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -435,6 +436,49 @@ void main() {
       f.missingTarget = true;
       await f.device();
       expect(f.chat.inlineBotTurns.single.chat, isNull);
+    },
+  );
+
+  test(
+    'merged activity reports use roster identity and close only their source on the original account board',
+    () async {
+      final f = SharedBridgeFixture()..published = true;
+      await f.start();
+      addTearDown(f.close);
+      final board = NgAgentActivityFeed.boardForConnection(
+        f.gateway.connection,
+      );
+      final turn = f.chat.inlineBotTurns.single;
+      final other = Object();
+      board.reportSource(
+        'ops',
+        source: other,
+        running: true,
+        waiting: false,
+        failed: false,
+      );
+      f.server.requestApproval(f.child, 'board-approval');
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(board.of('ops', const []), AgentActivity.waiting);
+      expect(board.of(turn.key, const []), AgentActivity.idle);
+      f.chat.dispose();
+      await f.chat.inlineBotShutdown;
+      expect(board.of('ops', const []), AgentActivity.working);
+      final barrier = ConnectionMutationBarrier.begin([
+        f.gateway.connection.id,
+      ]);
+      expect(
+        NgAgentActivityFeed.boardForConnection(f.gateway.connection),
+        isNot(same(board)),
+      );
+      expect(
+        NgAgentActivityFeed.boardForConnection(
+          f.gateway.connection,
+        ).of('ops', const []),
+        AgentActivity.idle,
+      );
+      barrier.release();
+      board.closeSource('ops', source: other);
     },
   );
 

@@ -8,11 +8,13 @@ import 'package:hermes_android/core/bots/agent_activity.dart';
 import 'package:hermes_android/core/bots/bot_face_builder.dart';
 import 'package:hermes_android/core/screens/bots_screen.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
+import 'package:hermes_android/core/services/connection_mutation_barrier.dart';
 import 'package:hermes_android/core/services/remote_workspace.dart';
 import 'package:hermes_android/core/settings/settings_browser.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
 import 'package:hermes_android/nextgen/data/sidebar_agents.dart';
+import 'package:hermes_android/nextgen/data/agent_activity_feed.dart';
 import 'package:hermes_android/nextgen/nextgen_l10n.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
@@ -71,6 +73,21 @@ class _SidebarTestGateway extends NextGenGateway {
           }),
         ),
       );
+
+  List<Map<String, dynamic>> activeRows = [];
+  int activityReads = 0;
+  @override
+  Future<Map<String, dynamic>> call(
+    String method,
+    Map<String, dynamic> params, {
+    Duration timeout = const Duration(seconds: 30),
+  }) async {
+    if (method == 'session.active_list') {
+      activityReads++;
+      return {'sessions': activeRows};
+    }
+    return super.call(method, params, timeout: timeout);
+  }
 
   @override
   NgConnectionState get state =>
@@ -175,6 +192,7 @@ Widget _sidebarHarness({
   Locale locale = const Locale('en'),
   double textScale = 1.0,
   bool docked = false,
+  bool reduceMotion = false,
   Key? sidebarKey,
 }) => MaterialApp(
   locale: locale,
@@ -182,9 +200,10 @@ Widget _sidebarHarness({
   supportedLocales: AppLocalizations.supportedLocales,
   theme: nextGenTheme(Brightness.light, NextGenLook.instance),
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(textScaler: TextScaler.linear(textScale)),
+    data: MediaQuery.of(context).copyWith(
+      textScaler: TextScaler.linear(textScale),
+      disableAnimations: reduceMotion,
+    ),
     child: NgLocalizationScope(
       child: _makeScope(prefs: prefs, gateway: gateway, child: child!),
     ),
@@ -394,6 +413,246 @@ void main() {
 
   group('NgSessionsSidebar Agents section', () {
     testWidgets(
+      'group folds reload independently across retained A-B-A owners',
+      (tester) async {
+        tester.view.physicalSize = const Size(900, 1200);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('nextgen.sidebar.groups_collapsed.c-sidebar', true);
+        final gatewayA = _SidebarTestGateway(_connection());
+        final gatewayB = _SidebarTestGateway(_connection(id: 'c-other'));
+        final ownerA = _ownerFor(_ConfigurableBotsGateway());
+        final ownerB = _ownerFor(
+          _ConfigurableBotsGateway(),
+          connectionId: 'c-other',
+        );
+        final scopeA = _makeScope(
+          prefs: prefs,
+          gateway: gatewayA,
+          child: const SizedBox(),
+        );
+        final scopeB = _makeScope(
+          prefs: prefs,
+          gateway: gatewayB,
+          child: const SizedBox(),
+        );
+        final sessions = NgSessionsModel(scopeA);
+        final agents = NgSidebarAgentsModel(scopeA, owner: ownerA);
+        for (final (scope, gateway, owner, collapsed) in [
+          (scopeA, gatewayA, ownerA, true),
+          (scopeB, gatewayB, ownerB, false),
+          (scopeA, gatewayA, ownerA, true),
+        ]) {
+          sessions.scope = scope;
+          agents.updateScope(scope, owner: owner);
+          await tester.pumpWidget(
+            _sidebarHarness(
+              prefs: prefs,
+              gateway: gateway,
+              sessionsModel: sessions,
+              agentsModel: agents,
+            ),
+          );
+          await _settle(tester, 12);
+          expect(
+            find.byKey(const ValueKey('ng-sidebar-groups-header')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const ValueKey('ng-sidebar-room-room-ops')),
+            collapsed ? findsNothing : findsOneWidget,
+          );
+          expect(find.text('WorkBot'), findsWidgets);
+        }
+        await tester.pumpWidget(const SizedBox());
+        agents.dispose();
+        sessions.dispose();
+        ownerA.close();
+        ownerB.close();
+        gatewayA.dispose();
+        gatewayB.dispose();
+      },
+    );
+
+    testWidgets(
+      'owner-scoped live feed colours agent/session and room separately',
+      (tester) async {
+        tester.view.physicalSize = const Size(900, 1200);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final prefs = await SharedPreferences.getInstance();
+        final gateway = _SidebarTestGateway(_connection())
+          ..activeRows = [
+            {
+              'id': 'sess-canonical-workbot',
+              'session_key': 'runtime-work',
+              'status': 'working',
+            },
+          ];
+        final scope = _makeScope(
+          prefs: prefs,
+          gateway: gateway,
+          child: const SizedBox(),
+        );
+        final bots = _ConfigurableBotsGateway();
+        final owner = _ownerFor(bots);
+        final sessions = NgSessionsModel(scope);
+        final agents = NgSidebarAgentsModel(scope, owner: owner);
+        final feed = NgAgentActivityFeed.forGateway(gateway);
+        // Two consumers still share one active_list flight/timer.
+        feed.retain();
+        final capture = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: capture,
+            child: _sidebarHarness(
+              prefs: prefs,
+              gateway: gateway,
+              sessionsModel: sessions,
+              agentsModel: agents,
+            ),
+          ),
+        );
+        await _settle(tester, 12);
+        expect(gateway.activityReads, 1);
+        final row = find.byKey(const ValueKey('ng-sidebar-agent-workbot'));
+        expect(
+          find.descendant(
+            of: row,
+            matching: find.byKey(const ValueKey('agent-halo-working')),
+          ),
+          findsOneWidget,
+        );
+        final halo = tester.widget<DecoratedBox>(
+          find.descendant(
+            of: row,
+            matching: find.byKey(const ValueKey('agent-halo-working')),
+          ),
+        );
+        final colors = NgColors.of(tester.element(row));
+        expect(
+          ((halo.decoration as BoxDecoration).border! as Border).top.color,
+          colors.success.withValues(alpha: .9),
+        );
+        // A globally busy bot does not make an unrelated room busy.
+        final room = find.byKey(const ValueKey('ng-sidebar-room-room-ops'));
+        expect(
+          find.descendant(
+            of: room,
+            matching: find.byKey(const ValueKey('agent-halo-working')),
+          ),
+          findsNothing,
+        );
+        bots.roomOverride = (method, params) => method == 'groups.state'
+            ? {
+                'result': {
+                  'room': bots.rooms[params['room_id']],
+                  'driver_status': {
+                    'running': true,
+                    'working': true,
+                    'member_activity': [
+                      {
+                        'member_id': 'workbot',
+                        'status': 'running',
+                        'tool': 'terminal',
+                      },
+                    ],
+                  },
+                },
+              }
+            : null;
+        await feed.refresh();
+        await _settle(tester, 12);
+        expect(
+          find.descendant(
+            of: room,
+            matching: find.byKey(const ValueKey('agent-halo-working')),
+          ),
+          findsOneWidget,
+        );
+        final captureDirectory =
+            Platform.environment['ARES_GROUP_SIDEBAR_CAPTURE_DIR'];
+        if (captureDirectory != null) {
+          final bytes = await captureResponsiveWidget(
+            tester,
+            capture,
+            'group-working-sidebar',
+          );
+          await tester.runAsync(() async {
+            await Directory(captureDirectory).create(recursive: true);
+            await File(
+              '$captureDirectory/sidebar-working.png',
+            ).writeAsBytes(bytes);
+          });
+        }
+        gateway.activeRows = [
+          {'id': 'sess-canonical-workbot', 'status': 'waiting'},
+        ];
+        await feed.refresh();
+        await _settle(tester);
+        expect(
+          find.descendant(
+            of: row,
+            matching: find.byKey(const ValueKey('agent-halo-waiting')),
+          ),
+          findsOneWidget,
+        );
+        await tester.pumpWidget(
+          _sidebarHarness(
+            prefs: prefs,
+            gateway: gateway,
+            sessionsModel: sessions,
+            agentsModel: agents,
+            reduceMotion: true,
+          ),
+        );
+        await _settle(tester);
+        final waitingHalo = find
+            .descendant(of: row, matching: find.byType(AgentActivityHalo))
+            .first;
+        expect(
+          find.descendant(
+            of: waitingHalo,
+            matching: find.byType(AnimatedBuilder),
+          ),
+          findsNothing,
+        );
+        gateway.activeRows = [];
+        await feed.refresh();
+        feed.board.reportTurn('workbot', failed: true);
+        await _settle(tester);
+        expect(
+          find.descendant(
+            of: row,
+            matching: find.byKey(const ValueKey('agent-halo-error')),
+          ),
+          findsOneWidget,
+        );
+        final lease = ConnectionMutationBarrier.begin([gateway.connection.id]);
+        await _settle(tester);
+        expect(
+          find.descendant(
+            of: row,
+            matching: find.byKey(const ValueKey('agent-halo-error')),
+          ),
+          findsNothing,
+        );
+        expect(agents.activityKnown, isFalse);
+        lease.release();
+        await tester.pumpWidget(const SizedBox());
+        feed.release();
+        final reads = gateway.activityReads;
+        await tester.pump(const Duration(seconds: 10));
+        expect(gateway.activityReads, reads);
+        agents.dispose();
+        sessions.dispose();
+        owner.close();
+        gateway.dispose();
+      },
+    );
+
+    testWidgets(
       'visible by default with agents, group chats and capped agent sessions',
       (tester) async {
         tester.view.physicalSize = const Size(900, 1400);
@@ -558,6 +817,23 @@ void main() {
         expect(headerLinkSize.height, greaterThanOrEqualTo(40));
 
         expect(find.text('WorkBot'), findsWidgets);
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-groups-toggle')),
+          findsOneWidget,
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('ng-sidebar-groups-toggle')),
+        );
+        await _settle(tester);
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-groups-section')),
+          findsOneWidget,
+        );
+        expect(find.text('WorkBot'), findsWidgets);
+        expect(
+          prefs.getBool('nextgen.sidebar.groups_collapsed.c-sidebar'),
+          isTrue,
+        );
 
         // Tap chevron to collapse.
         await tester.tap(
@@ -945,7 +1221,7 @@ void main() {
     });
 
     testWidgets(
-      'unsupported gateway hides section; unsupported rooms silently omits group chats',
+      'unsupported gateway hides section; unsupported rooms shows an explicit explanation',
       (tester) async {
         tester.view.physicalSize = const Size(900, 1200);
         tester.view.devicePixelRatio = 1;
@@ -1004,7 +1280,11 @@ void main() {
         );
         await _settle(tester);
         expect(find.text('WorkBot'), findsWidgets);
-        expect(find.text('Group chats'), findsNothing);
+        expect(find.text('Group chats'), findsOneWidget);
+        expect(
+          find.text('This gateway does not support group chats.'),
+          findsOneWidget,
+        );
         expect(find.text('Ops Room'), findsNothing);
       },
     );

@@ -33,6 +33,7 @@ import '../data/nextgen_gateway.dart';
 import '../data/chat_controller.dart';
 import '../data/routines_inbox.dart';
 import '../data/sidebar_agents.dart';
+import '../data/agent_activity_feed.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
 import 'capabilities_page.dart';
@@ -1476,6 +1477,7 @@ class _NgMainPageState extends State<_NgMainContent>
         size,
         picture: agents.avatarOf(bot),
         localPantheon: agents.localPantheon,
+        activityBoard: NgAgentActivityFeed.boardForConnection(scope.connection),
       ),
       onError: (msg) {
         if (mounted) ngToast(context, msg);
@@ -1521,6 +1523,9 @@ class _NgMainPageState extends State<_NgMainContent>
           size,
           picture: agents.avatarOf(bot),
           localPantheon: agents.localPantheon,
+          activityBoard: NgAgentActivityFeed.boardForConnection(
+            scope.connection,
+          ),
         ),
       ),
     );

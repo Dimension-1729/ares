@@ -21422,4 +21422,82 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Explorar modelos gratuitos';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'No hay chats de grupo coincidentes. Usa + para crear o unirte.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Esta puerta de enlace no admite chats de grupo.';
+
+  @override
+  String get ng_group_workspace_expand => 'Mostrar agentes trabajando';
+
+  @override
+  String get ng_group_workspace_collapse => 'Ocultar agentes trabajando';
+
+  @override
+  String get ng_group_workspace_no_active => 'Ningún agente trabajando';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => 'Chat actual no disponible';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Los enlaces de tareas de la sala no están disponibles en esta puerta de enlace.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count agentes activos';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expandir chats de grupo';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Contraer chats de grupo';
+
+  @override
+  String get ng_group_feedback_checking => 'Comprobando la ejecución';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Actualizaciones no disponibles · reintentando';
+
+  @override
+  String get ng_group_feedback_stopping => 'Deteniendo';
+
+  @override
+  String get ng_group_feedback_attention => 'Requiere atención';
+
+  @override
+  String get ng_group_feedback_round_limit => 'En pausa · límite de rondas';
+
+  @override
+  String get ng_group_feedback_message_limit => 'En pausa · límite de mensajes';
+
+  @override
+  String get ng_group_feedback_time_limit => 'En pausa · límite de tiempo';
+
+  @override
+  String get ng_group_feedback_provider_limit =>
+      'En pausa · límite del proveedor';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Sin turnos ejecutables · finalización no confirmada';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Comprobado $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Última actividad: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Sin turnos ejecutables';
 }

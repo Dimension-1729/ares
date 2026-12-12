@@ -197,7 +197,7 @@ class SharedBridgeFixture {
   }
 
   Future<void> closeDevice() async {
-    chat.dispose();
+    if (!chat.isDisposed) chat.dispose();
     await chat.inlineBotShutdown;
     gateway.dispose();
   }

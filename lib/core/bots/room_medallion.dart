@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../nextgen/theme/nextgen_theme.dart';
 import '../services/remote_workspace.dart';
 import 'bot_face_builder.dart';
+import 'agent_activity.dart';
 import 'pantheon.dart';
 
 /// Deterministic slot geometry for [RoomMedallion], derived solely from the
@@ -242,6 +243,7 @@ class RoomMedallion extends StatelessWidget {
         each,
         picture: avatarOf?.call(bot),
         localPantheon: localPantheon,
+        activityOverride: AgentActivity.idle,
       );
     }
     return PantheonMedallion(

@@ -21418,6 +21418,87 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Explorar modelos gratuitos';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Nenhuma conversa de grupo correspondente. Use + para criar ou entrar.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Este gateway não suporta conversas de grupo.';
+
+  @override
+  String get ng_group_workspace_expand => 'Mostrar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_collapse => 'Ocultar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_no_active => 'Nenhum agente a trabalhar';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'Conversa atual indisponível';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Os links de tarefas da sala não estão disponíveis neste gateway.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count agentes ativos';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expandir conversas de grupo';
+
+  @override
+  String get ng_group_workspace_collapse_groups =>
+      'Recolher conversas de grupo';
+
+  @override
+  String get ng_group_feedback_checking => 'A verificar a execução';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Atualizações indisponíveis · nova tentativa';
+
+  @override
+  String get ng_group_feedback_stopping => 'A parar';
+
+  @override
+  String get ng_group_feedback_attention => 'Requer atenção';
+
+  @override
+  String get ng_group_feedback_round_limit => 'Em pausa · limite de rondas';
+
+  @override
+  String get ng_group_feedback_message_limit =>
+      'Em pausa · limite de mensagens';
+
+  @override
+  String get ng_group_feedback_time_limit => 'Em pausa · limite de tempo';
+
+  @override
+  String get ng_group_feedback_provider_limit =>
+      'Em pausa · limite do fornecedor';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Sem turnos executáveis · conclusão não confirmada';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Verificado $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Última atividade: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Sem turnos executáveis';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -42806,4 +42887,85 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_free_models_open_monitor => 'Explorar modelos gratuitos';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Nenhuma conversa de grupo correspondente. Use + para criar ou entrar.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Este gateway não suporta conversas de grupo.';
+
+  @override
+  String get ng_group_workspace_expand => 'Mostrar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_collapse => 'Ocultar agentes a trabalhar';
+
+  @override
+  String get ng_group_workspace_no_active => 'Nenhum agente a trabalhar';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'Conversa atual indisponível';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Os links de tarefas da sala não estão disponíveis neste gateway.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count agentes ativos';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expandir conversas em grupo';
+
+  @override
+  String get ng_group_workspace_collapse_groups =>
+      'Recolher conversas em grupo';
+
+  @override
+  String get ng_group_feedback_checking => 'Verificando a execução';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Atualizações indisponíveis · tentando novamente';
+
+  @override
+  String get ng_group_feedback_stopping => 'Parando';
+
+  @override
+  String get ng_group_feedback_attention => 'Requer atenção';
+
+  @override
+  String get ng_group_feedback_round_limit => 'Em pausa · limite de rodadas';
+
+  @override
+  String get ng_group_feedback_message_limit =>
+      'Em pausa · limite de mensagens';
+
+  @override
+  String get ng_group_feedback_time_limit => 'Em pausa · limite de tempo';
+
+  @override
+  String get ng_group_feedback_provider_limit =>
+      'Em pausa · limite do provedor';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Sem turnos executáveis · conclusão não confirmada';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Verificado $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Última atividade: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Sem turnos executáveis';
 }

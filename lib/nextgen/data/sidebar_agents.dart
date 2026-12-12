@@ -12,6 +12,8 @@ import '../../core/services/remote_workspace.dart';
 import '../nextgen_l10n.dart';
 import '../nextgen_preferences.dart';
 import '../ui/nextgen_scope.dart';
+import '../../core/bots/agent_activity.dart';
+import 'agent_activity_feed.dart';
 
 /// One agent session entry surfaced in the sidebar's Agents section, pairing
 /// the owning [bot] with its [session].
@@ -41,6 +43,104 @@ class NgSidebarAgentsModel extends ChangeNotifier {
     RoomImageStore.revision.addListener(_onRoomImagesChanged);
     nextGenSidebarAgentsEnabled.addListener(_onSettingChanged);
     _listenGateway();
+    _feed = NgAgentActivityFeed.forGateway(scope.gateway);
+    _feed.addListener(_onActivity);
+  }
+
+  late NgAgentActivityFeed _feed;
+  final Map<String, AgentActivity?> _roomActivity = {};
+  bool _readingRoomActivity = false;
+
+  AgentActivity activityOf(BotRosterProfile bot) => _feed.board.of(bot.name, [
+    bot.canonicalSessionId,
+    bot.workerSessionId,
+    for (final session in bot.sessions) session.id,
+  ]);
+  AgentActivity sessionActivity(String id) => _feed.board.of('', [id]);
+  bool get activityKnown => _feed.known;
+  AgentActivityBoard get activityBoard => _feed.board;
+  AgentActivity? roomActivity(String id) =>
+      _feed.foreground ? _roomActivity[id] : null;
+
+  void _onActivity() {
+    if (_disposed) return;
+    notifyListeners();
+    if (!_feed.foreground || !_feed.known) _roomActivity.clear();
+    if (_sidebarOpen && _feed.foreground) unawaited(_refreshRoomActivity());
+  }
+
+  Future<void> _refreshRoomActivity() async {
+    if (_readingRoomActivity ||
+        !_sidebarOpen ||
+        !_feed.foreground ||
+        _disposed ||
+        !_hasLoaded ||
+        _loading ||
+        rooms.isEmpty) {
+      return;
+    }
+    _readingRoomActivity = true;
+    final generation = _generation;
+    try {
+      final target = await resolveTarget();
+      for (final room in rooms) {
+        if (!_sidebarOpen ||
+            !_feed.foreground ||
+            generation != _generation ||
+            !ownsTarget(target)) {
+          return;
+        }
+        AgentActivity? activity;
+        try {
+          final state = await target.roomState(room.roomId);
+          final driver = state.driverStatus;
+          if (driver != null &&
+              driver.running &&
+              driver.memberActivityAvailable) {
+            activity =
+                driver.hasPendingApproval ||
+                    driver.memberActivity.any(
+                      (a) => const [
+                        'waiting',
+                        'blocked',
+                        'awaiting_approval',
+                      ].contains(a.status),
+                    )
+                ? AgentActivity.waiting
+                : driver.working ||
+                      driver.memberActivity.any(
+                        (a) => const [
+                          'queued',
+                          'running',
+                          'starting',
+                          'stopping',
+                        ].contains(a.status),
+                      )
+                ? AgentActivity.working
+                : driver.lastError != null
+                ? AgentActivity.error
+                : AgentActivity.idle;
+          }
+        } catch (_) {
+          /* Unknown is not evidence of idle or failure. */
+        }
+        if (!_sidebarOpen ||
+            !_feed.foreground ||
+            generation != _generation ||
+            !ownsTarget(target)) {
+          return;
+        }
+        _roomActivity[room.roomId] = activity;
+      }
+      if (!_disposed) notifyListeners();
+    } catch (_) {
+      if (!_disposed && generation == _generation) {
+        _roomActivity.clear();
+        notifyListeners();
+      }
+    } finally {
+      _readingRoomActivity = false;
+    }
   }
 
   NgScope _scope;
@@ -62,6 +162,12 @@ class NgSidebarAgentsModel extends ChangeNotifier {
       return;
     }
     _scope.gateway.removeListener(_onGatewayChanged);
+    _feed.removeListener(_onActivity);
+    if (_sidebarOpen) _feed.release();
+    _roomActivity.clear();
+    _feed = NgAgentActivityFeed.forGateway(value.gateway);
+    _feed.addListener(_onActivity);
+    if (_sidebarOpen) _feed.retain();
     _generation++;
     _refreshing = null;
     _pane?.close();
@@ -194,7 +300,14 @@ class NgSidebarAgentsModel extends ChangeNotifier {
   void setSidebarOpen(bool open) {
     if (_disposed || _sidebarOpen == open) return;
     _sidebarOpen = open;
-    if (open) _maybeLoad(force: true);
+    if (open) {
+      _feed.retain();
+      _maybeLoad(force: true);
+      unawaited(_refreshRoomActivity());
+    } else {
+      _feed.release();
+      _roomActivity.clear();
+    }
   }
 
   /// Called when the user collapses or expands the Agents section header.
@@ -347,6 +460,7 @@ class NgSidebarAgentsModel extends ChangeNotifier {
       if (isCurrent()) {
         _loading = false;
         notifyListeners();
+        unawaited(_refreshRoomActivity());
       }
     }
   }
@@ -401,6 +515,8 @@ class NgSidebarAgentsModel extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _feed.removeListener(_onActivity);
+    if (_sidebarOpen) _feed.release();
     _generation++;
     _refreshing = null;
     RoomImageStore.revision.removeListener(_onRoomImagesChanged);

@@ -21112,4 +21112,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => 'Browse free models';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'No matching group chats. Use + to create or join.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'This gateway does not support group chats.';
+
+  @override
+  String get ng_group_workspace_expand => 'Show working agents';
+
+  @override
+  String get ng_group_workspace_collapse => 'Hide working agents';
+
+  @override
+  String get ng_group_workspace_no_active => 'No agents working';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => 'Current chat unavailable';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Room task links are unavailable on this gateway.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count active agents';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expand group chats';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Collapse group chats';
+
+  @override
+  String get ng_group_feedback_checking => 'Checking execution state';
+
+  @override
+  String get ng_group_feedback_unavailable => 'Updates unavailable · retrying';
+
+  @override
+  String get ng_group_feedback_stopping => 'Stopping';
+
+  @override
+  String get ng_group_feedback_attention => 'Needs attention';
+
+  @override
+  String get ng_group_feedback_round_limit => 'Paused · round limit';
+
+  @override
+  String get ng_group_feedback_message_limit => 'Paused · message limit';
+
+  @override
+  String get ng_group_feedback_time_limit => 'Paused · time limit';
+
+  @override
+  String get ng_group_feedback_provider_limit => 'Paused · provider limit';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'No runnable turns · completion not confirmed';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Checked $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Last activity: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'No runnable turns';
 }

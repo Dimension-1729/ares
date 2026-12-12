@@ -67,7 +67,10 @@ class NgInlineBotItem extends NgItem {
 /// Only a fresh user send can create more turns. Existing children keep their
 /// original IDs, profile and dedicated session, even if the roster changes.
 class _InlineBotTurns {
-  _InlineBotTurns(this.owner) {
+  _InlineBotTurns(this.owner)
+    : _activityBoard = NgAgentActivityFeed.boardForConnection(
+        owner.gateway.connection,
+      ) {
     ConnectionMutationBarrier.addListener(_accountChanged);
   }
   void _accountChanged() {
@@ -79,10 +82,25 @@ class _InlineBotTurns {
       (e) => e.submission == submission && e.phase == 'planned',
     )) {
       entry.failure = ngL.received_outcome_unknown;
+      if (entry.sharedMode) entry.phase = 'held_unknown';
+      _report(entry);
     }
   }
 
   final NgChatController owner;
+  final AgentActivityBoard _activityBoard;
+  void _report(NgInlineBotItem entry) {
+    if (!current) return;
+    final activity = entry.activity;
+    _activityBoard.reportSource(
+      entry.bot.name,
+      source: entry,
+      running: activity == AgentActivity.working,
+      waiting: activity == AgentActivity.waiting,
+      failed: activity == AgentActivity.error,
+    );
+  }
+
   late final shared = _SharedBotTurns(this);
   final entries = <NgInlineBotItem>[];
   Future<void>? _loading;
@@ -417,12 +435,7 @@ class _InlineBotTurns {
     entry.chat = child;
     child.addListener(() {
       if (!current) return;
-      AgentActivityBoard.instance.reportChat(
-        entry.key,
-        running: child.running,
-        waiting: child.hasOpenRequest,
-        failed: child.lastTurnFailed || entry.failure != null,
-      );
+      _report(entry);
       owner.gateway.noteChatActivityChanged();
       owner._changed();
     });
@@ -460,7 +473,7 @@ class _InlineBotTurns {
     if (identical(_leases[_key], _lease)) _leases.remove(_key);
     final closing = <Future<void>>[];
     for (final entry in entries) {
-      AgentActivityBoard.instance.chatClosed(entry.key);
+      _activityBoard.closeSource(entry.bot.name, source: entry);
       final child = entry.chat;
       final gateway = entry.gateway;
       if (child == null) {

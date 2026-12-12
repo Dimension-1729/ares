@@ -20511,4 +20511,79 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => '無料モデルを見る';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      '一致するグループチャットはありません。+ で作成または参加できます。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'このゲートウェイはグループチャットに対応していません。';
+
+  @override
+  String get ng_group_workspace_expand => '作業中のエージェントを表示';
+
+  @override
+  String get ng_group_workspace_collapse => '作業中のエージェントを非表示';
+
+  @override
+  String get ng_group_workspace_no_active => '作業中のエージェントはいません';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '現在のチャットは利用できません';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'このゲートウェイではルームのタスクリンクを利用できません。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '稼働中のエージェント: $count';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'グループチャットを展開';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'グループチャットを折りたたむ';
+
+  @override
+  String get ng_group_feedback_checking => '実行状態を確認中';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新を取得できません · 再試行中';
+
+  @override
+  String get ng_group_feedback_stopping => '停止処理中';
+
+  @override
+  String get ng_group_feedback_attention => '対応が必要';
+
+  @override
+  String get ng_group_feedback_round_limit => '一時停止 · ラウンド上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '一時停止 · メッセージ上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '一時停止 · 時間制限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '一時停止 · プロバイダー制限';
+
+  @override
+  String get ng_group_feedback_quiescent => '実行可能なターンなし · 完了は未確認';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '確認時刻 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最新のアクティビティ: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '実行可能なターンなし';
 }

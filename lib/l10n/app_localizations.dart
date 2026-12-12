@@ -34477,6 +34477,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse free models'**
   String get ng_free_models_open_monitor;
+
+  /// No description provided for @ng_group_workspace_no_rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching group chats. Use + to create or join.'**
+  String get ng_group_workspace_no_rooms;
+
+  /// No description provided for @ng_group_workspace_rooms_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This gateway does not support group chats.'**
+  String get ng_group_workspace_rooms_unsupported;
+
+  /// No description provided for @ng_group_workspace_expand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show working agents'**
+  String get ng_group_workspace_expand;
+
+  /// No description provided for @ng_group_workspace_collapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide working agents'**
+  String get ng_group_workspace_collapse;
+
+  /// No description provided for @ng_group_workspace_no_active.
+  ///
+  /// In en, this message translates to:
+  /// **'No agents working'**
+  String get ng_group_workspace_no_active;
+
+  /// No description provided for @ng_group_workspace_chat_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Current chat unavailable'**
+  String get ng_group_workspace_chat_unavailable;
+
+  /// No description provided for @ng_group_workspace_kanban_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Room task links are unavailable on this gateway.'**
+  String get ng_group_workspace_kanban_unavailable;
+
+  /// No description provided for @ng_group_workspace_active.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active agents'**
+  String ng_group_workspace_active(int count);
+
+  /// No description provided for @ng_group_workspace_expand_groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand group chats'**
+  String get ng_group_workspace_expand_groups;
+
+  /// No description provided for @ng_group_workspace_collapse_groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse group chats'**
+  String get ng_group_workspace_collapse_groups;
+
+  /// No description provided for @ng_group_feedback_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking execution state'**
+  String get ng_group_feedback_checking;
+
+  /// No description provided for @ng_group_feedback_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates unavailable · retrying'**
+  String get ng_group_feedback_unavailable;
+
+  /// No description provided for @ng_group_feedback_stopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping'**
+  String get ng_group_feedback_stopping;
+
+  /// No description provided for @ng_group_feedback_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get ng_group_feedback_attention;
+
+  /// No description provided for @ng_group_feedback_round_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · round limit'**
+  String get ng_group_feedback_round_limit;
+
+  /// No description provided for @ng_group_feedback_message_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · message limit'**
+  String get ng_group_feedback_message_limit;
+
+  /// No description provided for @ng_group_feedback_time_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · time limit'**
+  String get ng_group_feedback_time_limit;
+
+  /// No description provided for @ng_group_feedback_provider_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · provider limit'**
+  String get ng_group_feedback_provider_limit;
+
+  /// No description provided for @ng_group_feedback_quiescent.
+  ///
+  /// In en, this message translates to:
+  /// **'No runnable turns · completion not confirmed'**
+  String get ng_group_feedback_quiescent;
+
+  /// No description provided for @ng_group_feedback_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {time}'**
+  String ng_group_feedback_checked(String time);
+
+  /// No description provided for @ng_group_feedback_last_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Last activity: {activity}'**
+  String ng_group_feedback_last_activity(String activity);
+
+  /// No description provided for @ng_group_feedback_quiet_short.
+  ///
+  /// In en, this message translates to:
+  /// **'No runnable turns'**
+  String get ng_group_feedback_quiet_short;
 }
 
 class _AppLocalizationsDelegate

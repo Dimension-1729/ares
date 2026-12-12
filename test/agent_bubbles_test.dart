@@ -1,4 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:hermes_android/core/bots/agent_activity.dart';
+import 'package:hermes_android/core/services/ws_client.dart';
+import 'package:hermes_android/nextgen/data/agent_activity_feed.dart';
+import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
+import 'support/bots_review_fixture.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/bubbles/agent_bubbles_controller.dart';
 import 'package:hermes_android/core/bubbles/agent_bubbles_platform.dart';
@@ -13,6 +20,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _FakeBubblesPlatform extends AgentBubblesPlatform {
   List<BubbleAgent>? lastShown;
   int dismissCount = 0;
+  @override
+  Future<void> updateAgent(BubbleAgent agent) async {}
 
   @override
   Future<void> showBubbles(
@@ -29,6 +38,15 @@ class _FakeBubblesPlatform extends AgentBubblesPlatform {
   }
 }
 
+class _ActivityGateway extends NextGenGateway {
+  _ActivityGateway(super.connection);
+  final ready = Completer<WsClient>();
+  @override
+  Future<WsClient> connected({
+    Duration timeout = const Duration(seconds: 20),
+  }) => ready.future;
+}
+
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -40,6 +58,55 @@ void main() {
     debugSupportsAgentBubblesOverride = null;
     AgentBubblesPrefs.instance.resetForTest();
   });
+
+  for (final replaceOwner in [false, true]) {
+    test(
+      'Bubbles reports working/failure only to captured scoped owner replace=$replaceOwner',
+      () async {
+        final platform = _FakeBubblesPlatform();
+        final prefs = AgentBubblesPrefs();
+        final controller = AgentBubblesController(
+          prefs: prefs,
+          platform: platform,
+        );
+        final gateway = _ActivityGateway(botsReviewConnection);
+        final replacement = _ActivityGateway(
+          botsReviewConnection.copyWith(label: 'Other owner'),
+        );
+        final activity = NgAgentActivityFeed.boardForConnection(
+          gateway.connection,
+        )..reset();
+        final other = NgAgentActivityFeed.boardForConnection(
+          replacement.connection,
+        )..reset();
+        controller.attachGateway(gateway);
+        final send = platform.onSend!(
+          'researchbot',
+          'Isolated fixture, never sent',
+        );
+        await Future<void>.delayed(Duration.zero);
+        expect(activity.of('researchbot', const []), AgentActivity.working);
+        expect(
+          AgentActivityBoard.instance.of('researchbot', const []),
+          AgentActivity.idle,
+        );
+        expect(other.of('researchbot', const []), AgentActivity.idle);
+        if (replaceOwner) controller.attachGateway(replacement);
+        gateway.ready.completeError(StateError('Isolated connection failure'));
+        await send;
+        expect(
+          activity.of('researchbot', const []),
+          replaceOwner ? AgentActivity.idle : AgentActivity.error,
+        );
+        expect(other.of('researchbot', const []), AgentActivity.idle);
+        controller.dispose();
+        gateway.dispose();
+        replacement.dispose();
+        activity.reset();
+        other.reset();
+      },
+    );
+  }
 
   group('AgentBubblesPrefs', () {
     test('persists enabled state and pinned agents up to cap', () async {
@@ -68,13 +135,16 @@ void main() {
       expect(reloaded.isPinned('agent-1'), isTrue);
     });
 
-    test('stays disabled when platform does not support bubbles (iOS)', () async {
-      debugSupportsAgentBubblesOverride = false;
-      final prefs = AgentBubblesPrefs();
-      await prefs.load();
-      await prefs.setEnabled(true);
-      expect(prefs.enabled, isFalse);
-    });
+    test(
+      'stays disabled when platform does not support bubbles (iOS)',
+      () async {
+        debugSupportsAgentBubblesOverride = false;
+        final prefs = AgentBubblesPrefs();
+        await prefs.load();
+        await prefs.setEnabled(true);
+        expect(prefs.enabled, isFalse);
+      },
+    );
   });
 
   group('AgentBubblesSettingsCard', () {
@@ -135,9 +205,7 @@ void main() {
           title: 'ResearchBot',
           god: 'athena',
           tone: 'theme',
-          messages: [
-            BubbleMessage(role: 'assistant', text: 'Ready to help.'),
-          ],
+          messages: [BubbleMessage(role: 'assistant', text: 'Ready to help.')],
         ),
       ];
 
@@ -148,9 +216,8 @@ void main() {
             home: AgentBubblesSurface(
               agents: agents,
               selectedAgent: selected,
-              onToggleAgent: (name) => setState(
-                () => selected = selected == name ? null : name,
-              ),
+              onToggleAgent: (name) =>
+                  setState(() => selected = selected == name ? null : name),
               onCollapse: () => setState(() => selected = null),
               onSend: (agent, text) {
                 sentAgent = agent;

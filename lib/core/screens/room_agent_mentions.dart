@@ -4,6 +4,8 @@ import '../l10n/l10n.dart';
 import '../widgets/slash_command_highlight.dart';
 import '../services/remote_workspace.dart';
 import 'room_conversation_widgets.dart';
+import '../../nextgen/ui/composer_primitives.dart';
+import '../../nextgen/theme/nextgen_theme.dart';
 
 /// A cursor-local token. Offsets use the controller's UTF-16 coordinates.
 class RoomMentionToken {
@@ -92,6 +94,8 @@ class RoomMentionInput extends StatefulWidget {
     required this.isCurrent,
     required this.presentation,
     required this.pickerHeight,
+    this.focusNode,
+    this.readOnly = false,
   });
   final TextEditingController controller;
   final bool enabled;
@@ -99,13 +103,15 @@ class RoomMentionInput extends StatefulWidget {
   final bool Function() isCurrent;
   final RoomConversationPresentation presentation;
   final double pickerHeight;
+  final FocusNode? focusNode;
+  final bool readOnly;
 
   @override
   State<RoomMentionInput> createState() => _RoomMentionInputState();
 }
 
 class _RoomMentionInputState extends State<RoomMentionInput> {
-  final _focus = FocusNode();
+  late final _focus = widget.focusNode ?? FocusNode();
   final _completedHandles = <String>{};
 
   @override
@@ -122,7 +128,8 @@ class _RoomMentionInputState extends State<RoomMentionInput> {
   @override
   void dispose() {
     widget.controller.removeListener(_changed);
-    _focus.dispose();
+    _focus.removeListener(_changed);
+    if (widget.focusNode == null) _focus.dispose();
     super.dispose();
   }
 
@@ -157,14 +164,15 @@ class _RoomMentionInputState extends State<RoomMentionInput> {
             controller: widget.controller,
             focusNode: _focus,
             enabled: widget.enabled,
+            readOnly: widget.readOnly,
             minLines: 1,
             maxLines: 3,
             maxLength: 65536,
-            decoration: InputDecoration(
-              hintText: context.sharedL10n.ng_bots_room_hint,
-              border: const OutlineInputBorder(),
-              alignLabelWithHint: true,
-              counterText: '',
+            style: NgType.body.copyWith(color: NgColors.of(context).text),
+            textCapitalization: TextCapitalization.sentences,
+            decoration: ngComposerInputDecoration(
+              context,
+              context.sharedL10n.ng_bots_room_hint,
             ),
           ),
           if (matches.isNotEmpty)

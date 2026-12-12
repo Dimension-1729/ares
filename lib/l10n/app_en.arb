@@ -16469,5 +16469,48 @@
       }
     }
   },
-  "ng_free_models_open_monitor": "Browse free models"
+  "ng_free_models_open_monitor": "Browse free models",
+  "ng_group_workspace_no_rooms": "No matching group chats. Use + to create or join.",
+  "ng_group_workspace_rooms_unsupported": "This gateway does not support group chats.",
+  "ng_group_workspace_expand": "Show working agents",
+  "ng_group_workspace_collapse": "Hide working agents",
+  "ng_group_workspace_no_active": "No agents working",
+  "ng_group_workspace_chat_unavailable": "Current chat unavailable",
+  "ng_group_workspace_kanban_unavailable": "Room task links are unavailable on this gateway.",
+  "ng_group_workspace_active": "{count} active agents",
+  "@ng_group_workspace_active": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_group_workspace_expand_groups": "Expand group chats",
+  "ng_group_workspace_collapse_groups": "Collapse group chats",
+  "ng_group_feedback_checking": "Checking execution state",
+  "ng_group_feedback_unavailable": "Updates unavailable · retrying",
+  "ng_group_feedback_stopping": "Stopping",
+  "ng_group_feedback_attention": "Needs attention",
+  "ng_group_feedback_round_limit": "Paused · round limit",
+  "ng_group_feedback_message_limit": "Paused · message limit",
+  "ng_group_feedback_time_limit": "Paused · time limit",
+  "ng_group_feedback_provider_limit": "Paused · provider limit",
+  "ng_group_feedback_quiescent": "No runnable turns · completion not confirmed",
+  "ng_group_feedback_checked": "Checked {time}",
+  "ng_group_feedback_last_activity": "Last activity: {activity}",
+  "@ng_group_feedback_checked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@ng_group_feedback_last_activity": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_group_feedback_quiet_short": "No runnable turns"
 }

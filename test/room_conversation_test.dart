@@ -3,7 +3,12 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:hermes_android/core/widgets/markdown_code_block.dart';
+import 'package:hermes_android/core/render/rich_transcript.dart';
+import 'package:hermes_android/core/render/sandbox_webview.dart';
 import 'package:hermes_android/core/bots/agent_activity.dart';
 import 'package:hermes_android/core/screens/bots_screen.dart';
 import 'package:hermes_android/core/screens/room_conversation_history.dart';
@@ -33,7 +38,24 @@ RoomLogEvent event(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(loadResponsiveCaptureFonts);
+  setUpAll(() async {
+    await loadResponsiveCaptureFonts();
+    final bytes = await File(
+      'assets/fonts/geist/GeistMono-Regular.ttf',
+    ).readAsBytes();
+    await (FontLoader(
+      'monospace',
+    )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    // Flutter's headless engine has no Android system fallback. Supplement
+    // Geist with the host's real Arabic font for the optional RTL capture.
+    final arabic = File('/System/Library/Fonts/SFArabic.ttf');
+    if (await arabic.exists()) {
+      final fallback = await arabic.readAsBytes();
+      await (FontLoader(
+        'AresCaptureArabic',
+      )..addFont(Future.value(ByteData.sublistView(fallback)))).load();
+    }
+  });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test(
@@ -140,6 +162,36 @@ void main() {
     },
   );
 
+  test(
+    'retry actions are not a currently working or approval-waiting agent',
+    () {
+      final presentation = RoomConversationPresentation(
+        room: const RoomSummary(
+          roomId: 'room',
+          name: 'Room',
+          members: [RoomMember(memberId: 'member', profile: 'ops')],
+        ),
+        driver: const RoomDriverStatus(
+          running: true,
+          pendingActions: [
+            RoomPendingAction(
+              kind: 'retry',
+              memberId: 'member',
+              taskId: 'attempt',
+              executionGeneration: 1,
+            ),
+          ],
+        ),
+        events: const [],
+        roster: const [],
+        avatars: const {},
+        looks: const {},
+        fresh: true,
+      );
+      expect(presentation.activeMembers, isEmpty);
+    },
+  );
+
   test('room activity is per member and never borrowed from another chat', () {
     const members = [
       RoomMember(
@@ -221,7 +273,8 @@ void main() {
             'kind': 'message.member',
             'actor': {'kind': 'member', 'id': 'm-ops'},
             'payload': {
-              'text': 'I checked the tests. I will review the package next.',
+              'text':
+                  '**Release checked**\n\n- Tests passed\n- Package next\n\n[Docs](https://example.com) · [unsafe](javascript:alert(1))\n\n```dart\nfinal release = "a deliberately long public code line that scrolls horizontally on a phone";\n```\n\n| Item | Status |\n| --- | --- |\n| Release | Checked |\n\n<script>alert(1)</script> ![blocked](file:///private/fixture.png)',
             },
           },
           {
@@ -290,7 +343,11 @@ void main() {
         final boundary = GlobalKey();
         await tester.pumpWidget(
           MaterialApp(
-            theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
+            theme: nextGenTheme(Brightness.dark, NextGenLook.instance).copyWith(
+              textTheme: nextGenTheme(Brightness.dark, NextGenLook.instance)
+                  .textTheme
+                  .apply(fontFamilyFallback: const ['AresCaptureArabic']),
+            ),
             locale: narrow ? const Locale('ar') : const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -315,7 +372,52 @@ void main() {
         );
         await botsShown(tester, find.byKey(const Key('room-message-input')));
         await botsStep(tester, 10);
-        expect(find.byKey(const Key('room-live-agent-strip')), findsOneWidget);
+        expect(
+          find.byKey(const Key('room-working-agents-toggle')),
+          findsOneWidget,
+        );
+        expect(find.byType(MarkdownCodeBlock), findsOneWidget);
+        expect(find.byType(ResizableMarkdownTable), findsOneWidget);
+        expect(find.byType(SandboxWebView), findsNothing);
+        expect(
+          find.byWidgetPredicate((w) => w is Image && w.image is NetworkImage),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: find.byType(MarkdownCodeBlock),
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is SingleChildScrollView &&
+                  w.scrollDirection == Axis.horizontal,
+            ),
+          ),
+          findsOneWidget,
+        );
+        expect(find.byType(MarkdownBody), findsWidgets);
+        expect(find.textContaining('**Release checked**'), findsNothing);
+        final rendered = tester
+            .widgetList<RichText>(find.byType(RichText))
+            .map((w) => w.text.toPlainText())
+            .join('\n');
+        expect(rendered, contains('Release checked'));
+        expect(rendered, contains('Tests passed'));
+        final markdown = tester
+            .widgetList<MarkdownBody>(find.byType(MarkdownBody))
+            .firstWhere((w) => w.data.contains('javascript:'));
+        markdown.onTapLink?.call('unsafe', 'javascript:alert(1)', '');
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.byKey(const Key('room-working-agents-toggle')));
+        await botsStep(tester);
+        expect(
+          find.byKey(const Key('room-working-agent-m-default')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const Key('room-working-agent-m-ops')),
+          findsOneWidget,
+        );
         expect(find.text('Ares'), findsWidgets);
         expect(find.text('Artemis'), findsWidgets);
         expect(

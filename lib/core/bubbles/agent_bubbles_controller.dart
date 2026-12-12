@@ -6,7 +6,8 @@ import 'package:flutter/foundation.dart';
 import '../../nextgen/data/nextgen_gateway.dart';
 import '../../nextgen/nextgen_preferences.dart';
 import '../../nextgen/nextgen_l10n.dart';
-import '../bots/agent_activity.dart';
+import '../../nextgen/data/agent_activity_feed.dart';
+import '../services/connection_mutation_barrier.dart';
 import '../bots/pantheon.dart';
 import '../bots/pantheon_picker.dart' show renderPantheonPng;
 import '../desktop/desktop_os.dart';
@@ -53,6 +54,7 @@ class AgentBubblesController {
   void attachGateway(NextGenGateway? gateway) {
     if (identical(_gateway, gateway)) return;
     _gateway = gateway;
+    _agents.clear();
     _agentSessions.clear();
   }
 
@@ -182,6 +184,10 @@ class AgentBubblesController {
   }
 
   Future<void> _handleSend(String agentName, String text) async {
+    final admittedGateway = _gateway;
+    final admittedAccount = admittedGateway == null
+        ? null
+        : ConnectionMutationBarrier.capture(admittedGateway.connection.id);
     final norm = agentName.trim().toLowerCase();
     final existing =
         _agents[norm] ??
@@ -204,7 +210,15 @@ class AgentBubblesController {
     _agents[norm] = working;
     await _platform.updateAgent(working);
 
-    final gateway = _gateway;
+    final gateway = admittedGateway;
+    if (!identical(gateway, _gateway) ||
+        (gateway != null &&
+            !ConnectionMutationBarrier.isCurrent(
+              gateway.connection.id,
+              admittedAccount,
+            ))) {
+      return;
+    }
     if (gateway == null) {
       working = working.copyWith(
         busy: false,
@@ -215,8 +229,24 @@ class AgentBubblesController {
       return;
     }
 
+    final activityBoard = NgAgentActivityFeed.boardForConnection(
+      gateway.connection,
+    );
+    final account = ConnectionMutationBarrier.capture(gateway.connection.id);
+    bool current() =>
+        identical(gateway, _gateway) &&
+        ConnectionMutationBarrier.isCurrent(gateway.connection.id, account);
+    final activitySource = Object();
+    activityBoard.reportSource(
+      existing.name,
+      source: activitySource,
+      running: true,
+      waiting: false,
+      failed: false,
+    );
     try {
       final replyText = await _sendViaGateway(gateway, existing.name, text);
+      if (!current()) return;
       final updated = working.copyWith(
         busy: false,
         error: null,
@@ -230,16 +260,31 @@ class AgentBubblesController {
         ],
       );
       _agents[norm] = updated;
-      AgentActivityBoard.instance.reportTurn(existing.name, failed: false);
+      activityBoard.reportSource(
+        existing.name,
+        source: activitySource,
+        running: false,
+        waiting: false,
+        failed: false,
+      );
       await _platform.updateAgent(updated);
     } catch (e) {
-      AgentActivityBoard.instance.reportTurn(existing.name, failed: true);
+      if (!current()) return;
+      activityBoard.reportSource(
+        existing.name,
+        source: activitySource,
+        running: false,
+        waiting: false,
+        failed: true,
+      );
       final failed = working.copyWith(
         busy: false,
         error: 'Could not reach ${existing.title}: $e',
       );
       _agents[norm] = failed;
       await _platform.updateAgent(failed);
+    } finally {
+      activityBoard.closeSource(existing.name, source: activitySource);
     }
   }
 

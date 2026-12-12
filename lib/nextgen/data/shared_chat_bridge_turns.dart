@@ -135,13 +135,19 @@ final class _SharedBotTurns {
           _dirty = true;
         }
       });
-      _poll = Timer.periodic(const Duration(seconds: 3), (_) {
-        if (current && visible && description?.supportsShared == true) {
-          unawaited(refresh());
-        }
-      });
+      _updatePolling();
     }
     await refresh();
+  }
+
+  void _updatePolling() {
+    _poll?.cancel();
+    _poll = null;
+    if (current && visible && description?.supportsShared == true) {
+      _poll = Timer.periodic(const Duration(seconds: 3), (_) {
+        if (current && visible) unawaited(refresh());
+      });
+    }
   }
 
   Future<void> _save() {
@@ -176,6 +182,7 @@ final class _SharedBotTurns {
     final result = await _client().describe();
     if (!owns()) throw const NgBridgeException(NgBridgeFailure.stale);
     description = result;
+    _updatePolling();
     error = null;
     return result;
   }
@@ -346,6 +353,7 @@ final class _SharedBotTurns {
       )) {
         entry.phase = 'held_unknown';
         entry.failure = ngBridgeErrorMessage(failure);
+        parent._report(entry);
       }
       await _save();
       owner._changedNow();
@@ -398,15 +406,17 @@ final class _SharedBotTurns {
       final failure = _asBridgeFailure(cause);
       if (!owns()) return;
       error = failure;
-      if (failure.kind == NgBridgeFailure.refused) {
-        for (final entry in parent.entries.where((e) => e.sharedMode)) {
-          entry.sharedAuthorized = false;
-          entry.chat?.dispose();
-          entry.gateway?.dispose();
-          entry.chat = null;
-          entry.gateway = null;
-          entry.failure = ngBridgeErrorMessage(failure);
-        }
+      // No fresh source grant: keep identifiers for observation/recovery, but
+      // revoke this view's controls and close streams until an authoritative read.
+      for (final entry in parent.entries.where((e) => e.sharedMode)) {
+        entry.sharedAuthorized = false;
+        entry.chat?.dispose();
+        entry.gateway?.dispose();
+        entry.chat = null;
+        entry.gateway = null;
+        entry.phase = 'held_unknown';
+        entry.failure = ngBridgeErrorMessage(failure);
+        parent._activityBoard.closeSource(entry.bot.name, source: entry);
       }
     } finally {
       if (!owns() && current) _dirty = true;
@@ -464,6 +474,16 @@ final class _SharedBotTurns {
       final previous = _jobs[job.id];
       if (previous != null) {
         if (previous.target != job.target ||
+            previous.sourceAdmission != job.sourceAdmission ||
+            (previous.snapshot != null &&
+                job.snapshot != null &&
+                previous.snapshot!.digest != job.snapshot!.digest) ||
+            (previous.childAdmission != null &&
+                job.childAdmission != null &&
+                previous.childAdmission != job.childAdmission) ||
+            (previous.childSubmission != null &&
+                job.childSubmission != null &&
+                previous.childSubmission != job.childSubmission) ||
             previous.sourceSubmission != job.sourceSubmission ||
             (previous.childSession != null &&
                 job.childSession != null &&
@@ -522,6 +542,13 @@ final class _SharedBotTurns {
           : ngBridgeErrorMessage(
               NgBridgeException(NgBridgeFailure.refused, job.reason),
             );
+      if (allowed.length != 1) {
+        entry.failure = ngL.ng_shared_refused('profile_unavailable');
+      }
+      if (job.outcome != null && job.outcome != 'completed') {
+        entry.failure = ngL.ng_shared_refused('target_${job.outcome}');
+      }
+      parent._report(entry);
       if (!entry.sharedAuthorized) {
         entry.chat?.dispose();
         entry.gateway?.dispose();
@@ -575,6 +602,7 @@ extension NgSharedBotControls on NgChatController {
   void setSharedBotsVisible(bool visible) {
     if (_inlineBots.shared.visible == visible) return;
     _inlineBots.shared.visible = visible;
+    _inlineBots.shared._updatePolling();
     if (visible && !_disposed && storedId != null) {
       unawaited(_inlineBots.restore());
     }

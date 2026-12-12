@@ -20072,6 +20072,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_free_models_open_monitor => '瀏覽免費模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '没有匹配的群聊。使用 + 创建或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此网关不支持群聊。';
+
+  @override
+  String get ng_group_workspace_expand => '显示工作中的智能体';
+
+  @override
+  String get ng_group_workspace_collapse => '隐藏工作中的智能体';
+
+  @override
+  String get ng_group_workspace_no_active => '没有工作中的智能体';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '当前聊天不可用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此网关不提供房间任务链接。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 个活跃智能体';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展开群聊';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收起群聊';
+
+  @override
+  String get ng_group_feedback_checking => '正在检查执行状态';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新不可用 · 正在重试';
+
+  @override
+  String get ng_group_feedback_stopping => '正在停止';
+
+  @override
+  String get ng_group_feedback_attention => '需要处理';
+
+  @override
+  String get ng_group_feedback_round_limit => '已暂停 · 达到轮次上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '已暂停 · 达到消息上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '已暂停 · 达到时间上限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '已暂停 · 达到提供商限制';
+
+  @override
+  String get ng_group_feedback_quiescent => '没有可执行的回合 · 尚未确认完成';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '检查时间 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最近活动：$activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '没有可执行的回合';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40142,6 +40214,78 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_free_models_open_monitor => '浏览免费模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '没有匹配的群聊。使用 + 创建或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此网关不支持群聊。';
+
+  @override
+  String get ng_group_workspace_expand => '显示工作中的智能体';
+
+  @override
+  String get ng_group_workspace_collapse => '隐藏工作中的智能体';
+
+  @override
+  String get ng_group_workspace_no_active => '没有工作中的智能体';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '当前聊天不可用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此网关不提供房间任务链接。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 个活跃智能体';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展开群聊';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收起群聊';
+
+  @override
+  String get ng_group_feedback_checking => '正在检查执行状态';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新不可用 · 正在重试';
+
+  @override
+  String get ng_group_feedback_stopping => '正在停止';
+
+  @override
+  String get ng_group_feedback_attention => '需要处理';
+
+  @override
+  String get ng_group_feedback_round_limit => '已暂停 · 达到轮次上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '已暂停 · 达到消息上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '已暂停 · 达到时间上限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '已暂停 · 达到提供商限制';
+
+  @override
+  String get ng_group_feedback_quiescent => '没有可执行的回合 · 尚未确认完成';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '检查时间 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最近活动：$activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '没有可执行的回合';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60226,4 +60370,76 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_free_models_open_monitor => '瀏覽免費模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '沒有符合的群組聊天。使用 + 建立或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此閘道不支援群組聊天。';
+
+  @override
+  String get ng_group_workspace_expand => '顯示工作中的代理';
+
+  @override
+  String get ng_group_workspace_collapse => '隱藏工作中的代理';
+
+  @override
+  String get ng_group_workspace_no_active => '沒有工作中的代理';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '目前的聊天無法使用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此閘道不提供房間任務連結。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 個活躍代理';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展開群組聊天';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收合群組聊天';
+
+  @override
+  String get ng_group_feedback_checking => '正在檢查執行狀態';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新無法取得 · 正在重試';
+
+  @override
+  String get ng_group_feedback_stopping => '正在停止';
+
+  @override
+  String get ng_group_feedback_attention => '需要處理';
+
+  @override
+  String get ng_group_feedback_round_limit => '已暫停 · 達到輪次上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '已暫停 · 達到訊息上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '已暫停 · 達到時間上限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '已暫停 · 達到供應商限制';
+
+  @override
+  String get ng_group_feedback_quiescent => '沒有可執行的回合 · 尚未確認完成';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '檢查時間 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最近活動：$activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '沒有可執行的回合';
 }

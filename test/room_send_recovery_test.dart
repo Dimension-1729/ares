@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show FontLoader;
 import 'package:hermes_android/core/services/connection_mutation_barrier.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hermes_android/nextgen/ui/composer_primitives.dart';
 import 'package:hermes_android/core/screens/bots_screen.dart';
 import 'package:hermes_android/core/services/remote_workspace.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
@@ -100,6 +101,7 @@ void main() {
       await botsStep(tester);
       expect(find.byKey(const Key('room-send-error')), findsOneWidget);
       expect(tester.widget<TextField>(input).controller!.text, 'fixture draft');
+      expect(tester.widget<TextField>(input).focusNode!.hasFocus, isTrue);
       expect(find.textContaining('secret.invalid'), findsNothing);
       await tester.ensureVisible(find.byKey(const Key('room-send-button')));
       await tester.tap(find.byKey(const Key('room-send-button')));
@@ -108,6 +110,7 @@ void main() {
       expect(ids[1], ids[0]);
       expect(committed.length, 1);
       expect(tester.widget<TextField>(input).controller!.text, isEmpty);
+      expect(tester.widget<TextField>(input).focusNode!.hasFocus, isFalse);
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
@@ -260,7 +263,9 @@ void _extraTests() {
       );
       expect(
         tester
-            .widget<ElevatedButton>(find.byKey(const Key('room-send-button')))
+            .widget<NgComposerSendButton>(
+              find.byKey(const Key('room-send-button')),
+            )
             .onPressed,
         isNull,
       );
@@ -440,7 +445,9 @@ void _extraTests() {
       );
       expect(
         tester
-            .widget<ElevatedButton>(find.byKey(const Key('room-send-button')))
+            .widget<NgComposerSendButton>(
+              find.byKey(const Key('room-send-button')),
+            )
             .onPressed,
         isNull,
       );
@@ -462,7 +469,9 @@ void _extraTests() {
       expect(gateway.named('groups.send').length, 1);
       expect(
         tester
-            .widget<ElevatedButton>(find.byKey(const Key('room-send-button')))
+            .widget<NgComposerSendButton>(
+              find.byKey(const Key('room-send-button')),
+            )
             .onPressed,
         isNotNull,
       );
@@ -481,7 +490,9 @@ void _extraTests() {
     expect(find.byKey(const Key('room-send-error')), findsOneWidget);
     expect(
       tester
-          .widget<ElevatedButton>(find.byKey(const Key('room-send-button')))
+          .widget<NgComposerSendButton>(
+            find.byKey(const Key('room-send-button')),
+          )
           .onPressed,
       isNull,
     );
@@ -510,7 +521,7 @@ void _extraTests() {
         final field = tester.widget<TextField>(
           find.byKey(const Key('room-message-input')),
         );
-        expect(field.enabled, isFalse);
+        expect(field.readOnly, isTrue);
         field.controller!.text = 'new draft';
       } else if (switchKind == 'room') {
         await tester.pumpWidget(_roomApp(owner, gateway, roomId: 'room-new'));
@@ -539,6 +550,15 @@ void _extraTests() {
       });
       await botsStep(tester);
       expect(tester.takeException(), isNull);
+      if (const ['new draft', 'room', 'owner'].contains(switchKind)) {
+        expect(
+          tester
+              .widget<TextField>(find.byKey(const Key('room-message-input')))
+              .focusNode!
+              .hasFocus,
+          isTrue,
+        );
+      }
       if (switchKind == 'new draft') {
         expect(
           tester
@@ -620,8 +640,8 @@ void _extraTests() {
       expect(
         tester
             .widget<TextField>(find.byKey(const Key('room-message-input')))
-            .enabled,
-        isFalse,
+            .readOnly,
+        isTrue,
       );
       await _sendFixture(tester);
       expect(payloads.length, 2);

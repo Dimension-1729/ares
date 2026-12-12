@@ -50,6 +50,7 @@ import '../../core/history/rewind_submit.dart'
         isRejectedDeepTruncatePayload,
         stripRejectedDeepTruncate;
 import '../../core/composer/regenerate.dart';
+import 'agent_activity_feed.dart';
 import 'history_rows.dart';
 import 'nextgen_gateway.dart';
 import 'shared_chat_bridge.dart';
