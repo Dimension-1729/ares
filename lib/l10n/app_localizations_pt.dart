@@ -21417,6 +21417,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => 'Sem turnos executáveis';
+
+  @override
+  String get ng_room_tasks_empty => 'Sem tarefas confirmadas da sala';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'Não foi possível ler os links ou detalhes das tarefas da sala';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -42804,4 +42811,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_group_feedback_quiet_short => 'Sem turnos executáveis';
+
+  @override
+  String get ng_room_tasks_empty => 'Nenhuma tarefa confirmada da sala';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'Não foi possível ler os links ou detalhes das tarefas da sala';
 }

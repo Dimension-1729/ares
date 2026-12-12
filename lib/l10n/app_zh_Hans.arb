@@ -9832,5 +9832,7 @@
   "ng_group_feedback_quiescent": "没有可执行的回合 · 尚未确认完成",
   "ng_group_feedback_checked": "检查时间 {time}",
   "ng_group_feedback_last_activity": "最近活动：{activity}",
-  "ng_group_feedback_quiet_short": "没有可执行的回合"
+  "ng_group_feedback_quiet_short": "没有可执行的回合",
+  "ng_room_tasks_empty": "没有已确认的房间任务",
+  "ng_room_tasks_failed": "无法读取房间任务链接或详情"
 }

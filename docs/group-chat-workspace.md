@@ -1,123 +1,95 @@
 # Group chat workspace
 
 App lane: `ares-531-groups`, `feat/531-group-chat-workspace`.
+Core consumer frozen against `2a125e4b84848e4a35034fc3e7db94ac70fafffe` and
+`docs/diagnostics/group-room-observation-contract.md` in the core worktree.
+This lane does not edit core or the shared-bot/Discover app lanes.
 
-## Core contract requirements (not implemented by this app lane)
+## Behaviour
 
-The installed `tui_gateway/contracts/groups_bot_relay.py::RoomMemberActivity`
-contains only member_id/status/thread_id/round_index/started_at/tool/progress_at.
-`HostedRoomService._member_activity` does not expose a session. Therefore a room
-member must not open profiles.list's canonical/last/worker chat: that need not be
-the room attempt.
+- Group chats have their own connection-keyed collapsible heading, independent
+  of Agents, matching-room search, loading/empty/error/unsupported states and
+  existing create/join management access.
+- Room and ordinary composers use the same surface, input decoration, plus and
+  upward-arrow Send primitives. Mentions, manifests, exact matching receipt IDs,
+  explicit retry/recheck, approval gates and owner-fenced draft/focus recovery
+  remain in the existing send path.
+- The model-picker slot shows current-room active/waiting identity, avatar and
+  count. Expansion shows public status/tool names, not arguments, tool results,
+  hidden reasoning, global roster activity or another session's work. Narrow
+  layouts preserve the name and count; expansion/tooltip retains full feedback.
+- A successful observation timestamp and persistent state remain visible during
+  quiet transcripts. Foreground read-only polling runs every three seconds,
+  independently of new log rows or optional `groups.changed` events. Stale,
+  failed, missing and unknown observations are not idle. Background/resume and
+  owner/account/room replacement fence pending reads and reset subscriptions.
+- `discussion_observation_v1` makes the typed `driver_status.observation` primary.
+  Only public reason enums are presented. Legacy log-derived feedback is used
+  only without that capability. Settled means no more runnable room turns, not
+  confirmed project completion. Explicit Continue still requires its existing
+  receipt/capability/grant; the app never automatically continues or spends.
+- `member_session_navigation_v1` enables only complete current local
+  `(session_profile, session_id, task_id, execution_generation)` tuples. The app
+  rechecks capabilities, authority, owner/route and the current generation at
+  pointer dispatch and after awaited reads. Normal authorized `session.resume`
+  must return the exact stored ID/profile before the existing chat page opens.
+  It never constructs a canonical/default chat, synthesizes an agent from a
+  profile name or routes a peer/foreign/unknown reference to a local chat.
+- `room_kanban_provenance_v1` consumes only exact top-level `{board, task_id}`
+  references. Missing/unadvertised is unsupported; null/malformed is failed;
+  `[]` means no confirmed links. These are distinct readable states. References
+  are bounded to 200, validated without normalizing identifiers, and replaced
+  rather than accumulated. Driver room-task IDs are never Kanban IDs.
+- The existing `ChatKanbanDockController`, `WorkspaceChatKanbanSource`, REST
+  parsers, `NgDock` renderer and board/card navigation are reused. One controller
+  follows the exact referenced boards, one subscription per board (or its shared
+  fallback poller), including after the room settles. Removing links/background/
+  disposal stops observation. Room card navigation starts with a board-specific
+  room-card filter, not an unrelated global board. No name/title/assignee/session
+  inference broadens a room's authoritative link set.
+- Ordinary Kanban had a separate discovery gap: an empty/settled dock watched no
+  board and missed provenance-only background work. Mounted ordinary docks now
+  follow their current board and discover exact `Task.session_id` matches;
+  unsupported/read failures remain visible even without seeded cards.
+- Public room text shares safe Markdown/code/table rendering with ordinary chat,
+  without a foreign FilesClient, executable artifacts or arbitrary session links.
+  Owner-scoped ordinary activity feeds cover Agents/sidebar/chat/mentions/Bubbles.
+  Inline turn production belongs to the separate shared-bot lane.
 
-Required additive fields on each `driver_status.member_activity` row:
-- `session_id`: actual persisted session backing this room task/attempt, or null;
-- `session_profile`: exact local profile owning that persisted session, or null.
-These must come from the member transport's authoritative execution result/info,
-not a profile/name construction. Peer rows remain unavailable until a trusted
-peer-navigation identity/route is supplied. Include the fields in the canonical
-contract and isolated serialized fixtures.
+## Evidence and limits
 
-Room Kanban linkage needs an additive `kanban_tasks` list on the `groups.state`
-result, each item `{board, task_id}` identifying tasks created/linked by this
-room, retained across member turn completion. Room task IDs from pending_actions
-are **not** Kanban task IDs. Alternative: an authoritative room-specific list of
-persisted member session IDs, scoped to this room and including completed turns,
-which can match Kanban's existing `Task.session_id` provenance. Do not return all
-profile worker sessions or infer title matches. Until available the app must
-show an explicit unavailable explanation, never another chat's board cards.
+`test/fixtures/room_observation_contract.json` is serialized output captured from
+frozen core's real native-admission/Kanban test, not a hand-authored extra-field
+schema. `test/support/capture_room_contract.py` verifies that exact core SHA and
+runs the isolated test with fake inference. It captures capabilities, active,
+approval and settled room state, logs, actual `get_board`/`get_task`/board registry
+serializers and a normal production authorized resume. No live gateway, actual
+user send, credential or paid inference is used.
 
-These requirements are for the parent/core lane; this lane never edits core.
+Regressions exercise the actual room screen and production REST source, exact
+session navigation, denied/withdrawn/replaced/peer/foreign/unsupported targets,
+owner/account fences, real serialized linkage, task updates/reopen, multi-board
+subscriptions, lifecycle cleanup and Arabic RTL 320px/2x composer hit tests.
+The small `room_kanban_native_wire_test.dart` uses the pre-consumer public API so
+it can demonstrate the missing-card failure on `c1b74aee` without a compile-error
+substitute. Simulated negative/update variants are explicitly test mutations of
+the captured schema, not claims about live server execution.
 
-## Implemented app behaviour
+The focused 18-file gate passed 193 tests; fatal-info analysis passed. The
+baseline-compatible test failed on archived `c1b74aee` with no `Fixture card`
+rendered, then passed on this consumer. The isolated frozen-core capture test
+passed. Generated localization retains existing unrelated Russian/Ukrainian ICU
+warnings; the new keys add no placeholders.
 
-- Group chats have an independent connection-keyed fold, their own header,
-  matching-room title/id search, explicit loading/empty/unsupported states and
-  the existing Agents management entry point for create/join.
-- Ordinary and room composers share the surface, input decoration, plus and
-  upward-arrow Send widgets. Room mention completion, manifests, approval gates,
-  matching receipt IDs and explicit retry/recheck stay in the existing send path.
-- The room model-picker slot is an expandable current-room working/waiting
-  roster, with public tool names only. Queued/stopping are active. Missing driver
-  activity is unknown, not idle. No global roster activity or private arguments,
-  results or thinking enter this panel. On this core contract, chat navigation
-  and room Kanban linkage deliberately show unavailable rather than inventing
-  identifiers. The actual shared room Kanban dock remains blocked on the fields
-  above; the fallback is not evidence of completed room-task integration.
-- One retained foreground `session.active_list` feed is shared by sidebar and
-  Agents for a gateway object. Its board is connection-object/account-epoch
-  scoped; local observed bot-chat failures use that same scoped board. Group
-  halos come from each room's `groups.state`, never a matching profile name's
-  unrelated activity. Background, disposal and account replacement fence reads.
-- Normal Kanban had a real discovery gap: an empty/fully settled dock watched
-  no board and stopped discovering provenance-only background work. It now
-  watches the current board while mounted and discovers cards by exact
-  `Task.session_id`; no title/assignee matching. Unsupported/read failures render
-  even without seed cards. Existing route/pane attachment owns subscriptions.
-- The canonical Kanban fixture was produced locally by the installed core's
-  `plugins.kanban.dashboard.plugin_api._task_dict(Task(...))`, without creating
-  tasks, sending messages or touching a live gateway. Volatile age fields are
-  retained as captured, not interpreted as progress.
-- Public room message text uses the same extracted safe Markdown prose/style,
-  table renderer and syntax-highlighted copyable code widget as ordinary chat.
-  It has SelectionArea and chunk/cache reuse. No room-foreign FilesClient,
-  executable HTML/artifact reader or arbitrary session-link navigation is
-  supplied. Explicit room attachments keep their existing owner-bound actions.
-- Confirmed ordinary new-prompt and room Send receipts dismiss only their
-  captured focused editor. Refusal/unknown outcomes keep draft and focus, and
-  an explicit unchanged ordinary retry reuses its submission ID. A delayed old
-  owner cannot clear/unfocus a replacement composer. Ordinary running-turn
-  queue/steer/Stop controls retain their separate existing semantics.
+Focused Flutter tests, all 14 ARBs/generated localization, fatal-info analysis
+and `git diff --check` are app gates. Real-font screenshots load Geist,
+GeistMono and MaterialIcons; optional SFArabic supplements Arabic capture. The
+wide native-link capture is legible without overflow. The Arabic stress capture
+has reachable plus/Send and visible name/count; some unrelated RichText fallback
+has missing glyphs in this headless capture, and narrow labels/time ellipsize.
+These screenshots are fixture UI, not live execution receipts.
 
-## Validation scope
-
-Focused Flutter widget/service tests, generated localisation checks (14 ARBs),
-real-font headless screenshots and fatal-info analysis are the app-lane gates.
-Screenshots are fixture UI, not live gateway execution receipts. English captures
-load Geist/GeistMono plus MaterialIcons; optional macOS Arabic captures supplement
-with SFArabic as a system-font fallback. Horizontal code/table scrolling and
-transcript viewport clipping are intentional; composer controls stay pinned.
-Parent owns independent integration verification, full suite and native builds.
-No dependency/version/release metadata changes, live sends, installs, pushes,
-store operations or gateway restarts are part of this lane.
-
-## Feedback review-fix
-
-The compact composer row now always reports a public execution/observation state
-and a successful observation timestamp, including when the transcript is quiet.
-Queued, running, stopping and approval waits use driver state; unresolved bounded
-Discussion events identify round/message caps. Only typed public failure codes
-identify time/provider limits. Deferred/indeterminate work needs attention.
-Quiescence requires a positive settled Discussion receipt with no outstanding
-runnable/uncertain work, and explicitly does **not** confirm project completion.
-Failed/stale observations are not idle. The expanded panel also shows a safe tool
-name and the existing explicit Continue action when its receipt/capability/grant
-allows it; it never continues or spends automatically.
-
-Three-second read-only room polling is independent of new log rows and optional
-`groups.changed` push events. The existing bound RPC is used; there is no invented
-HTTP group-state endpoint. Backgrounding fences pending reads and replaces the
-refresh scheduler on resume so an old socket timeout cannot hold new observations.
-Old owner/room/account responses and queued Continue callbacks cannot commit into
-a replacement view. Historical paging cancellation cannot leave `_loadingOlder`
-stuck across background/resume.
-
-The parent-found roster regression was a fixed-idle fallback when no NgScope feed
-existed. `buildBotFace` now accepts/subscribes to an explicit owner board; standalone
-Agents, sidebar rows, opened agent-chat headers, mentions and Bubbles use their
-scoped board. Room medallion member faces stay static rather than borrowing global
-activity. Local `reportSource`/`closeSource` aggregate concurrent turns by canonical
-profile plus a local source object, not a fabricated session or transcript row id.
-
-**Other lane handoff:** `nextgen/data/inline_bot_turns.dart` is not edited here.
-Its global report/close currently uses `entry.key` (`inline-bot:<id>`), which cannot
-match a roster profile. Its owning worker should use
-`NgAgentActivityFeed.boardForConnection(owner.gateway.connection)` and
-`reportSource(entry.bot.name, source: entry, running: ..., waiting: ..., failed: ...)`
-plus `closeSource(entry.bot.name, source: entry)`. Inline faces already receive the
-authoritative `turn.activity` override. This remaining producer is not claimed as
-migrated by this lane.
-
-The room panel exposes `canOpenMember`/`onOpenMember` and `taskDock` consumer seams,
-rechecks availability at pointer dispatch and refuses unknown/peer navigation.
-No new wire fields are parsed until the core worker supplies its verified DTO.
+Parent owns independent integration, full suite and native builds. No dependency,
+version/release metadata, installs, pushes/tags/store operations, live sends or
+gateway restarts are part of this lane. Older servers intentionally retain
+unavailable navigation/task hints rather than invented links.

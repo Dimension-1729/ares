@@ -20511,4 +20511,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => '실행 가능한 차례 없음';
+
+  @override
+  String get ng_room_tasks_empty => '확인된 방 작업 없음';
+
+  @override
+  String get ng_room_tasks_failed => '방 작업 링크 또는 세부 정보를 읽을 수 없습니다';
 }

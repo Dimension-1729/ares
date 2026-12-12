@@ -567,13 +567,24 @@ Future<void> openChatKanban(
     return;
   }
   final all = card == null ? dock.showAll : null;
+  final board = card == null ? all!.board : dock.boardFor(card);
+  final filter = dock.onlyLinkedCards
+      ? dock.linkedIdsForBoard(board)
+      : all?.ids;
+  if (dock.onlyLinkedCards &&
+      (filter == null ||
+          filter.isEmpty ||
+          (card != null && !filter.contains(card.id)))) {
+    explain(l.ng_room_tasks_failed);
+    return;
+  }
   final request = KanbanOpenRequest(
     owner: owner,
     route: owner.route(),
     connection: connection,
-    board: card == null ? all!.board : dock.boardFor(card),
+    board: board,
     cardId: card?.id,
-    cardFilter: all?.ids,
+    cardFilter: filter,
     includeArchived: card?.archived ?? all!.archived,
   );
   if (pane != null && pane.fits) {

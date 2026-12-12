@@ -9948,5 +9948,7 @@
   "ng_group_feedback_quiescent": "Немає доступних ходів · завершення не підтверджено",
   "ng_group_feedback_checked": "Перевірено {time}",
   "ng_group_feedback_last_activity": "Остання активність: {activity}",
-  "ng_group_feedback_quiet_short": "Немає доступних ходів"
+  "ng_group_feedback_quiet_short": "Немає доступних ходів",
+  "ng_room_tasks_empty": "Немає підтверджених завдань кімнати",
+  "ng_room_tasks_failed": "Не вдалося прочитати посилання або відомості про завдання кімнати"
 }

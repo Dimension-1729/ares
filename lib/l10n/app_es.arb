@@ -9832,5 +9832,7 @@
   "ng_group_feedback_quiescent": "Sin turnos ejecutables · finalización no confirmada",
   "ng_group_feedback_checked": "Comprobado {time}",
   "ng_group_feedback_last_activity": "Última actividad: {activity}",
-  "ng_group_feedback_quiet_short": "Sin turnos ejecutables"
+  "ng_group_feedback_quiet_short": "Sin turnos ejecutables",
+  "ng_room_tasks_empty": "No hay tareas confirmadas de la sala",
+  "ng_room_tasks_failed": "No se pudieron leer los enlaces o detalles de las tareas de la sala"
 }

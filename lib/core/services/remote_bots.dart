@@ -1007,6 +1007,7 @@ final class RoomMemberActivity {
     this.startedAt,
     this.tool,
     this.progressAt,
+    this.sessionReference,
   });
 
   final String memberId;
@@ -1016,8 +1017,10 @@ final class RoomMemberActivity {
   final double? startedAt;
   final String? tool;
   final double? progressAt;
+  final RoomMemberSessionReference? sessionReference;
 
   factory RoomMemberActivity.fromJson(Map raw) => RoomMemberActivity(
+    sessionReference: RoomMemberSessionReference.parse(raw),
     memberId: raw['member_id'] as String? ?? '',
     status: raw['status'] as String? ?? '',
     threadId: raw['thread_id'] as String?,
@@ -1260,6 +1263,8 @@ final class RoomDriverStatus {
     this.peerRoutes = const [],
     this.lastError,
     this.maxRounds,
+    this.maxMessages,
+    this.observation,
     this.maxContinues,
     this.routingModes,
   });
@@ -1274,6 +1279,8 @@ final class RoomDriverStatus {
   final List<PeerRouteStatus> peerRoutes;
   final String? lastError;
   final int? maxRounds;
+  final int? maxMessages;
+  final RoomDiscussionObservation? observation;
   final int? maxContinues;
   final List<String>? routingModes;
 
@@ -1316,6 +1323,11 @@ final class RoomDriverStatus {
           : const [],
       lastError: raw['last_error'] as String?,
       maxRounds: (raw['max_rounds'] as num?)?.toInt(),
+      maxMessages:
+          raw['max_messages'] is int && (raw['max_messages'] as int) > 0
+          ? raw['max_messages'] as int
+          : null,
+      observation: RoomDiscussionObservation.parse(raw['observation']),
       maxContinues: (raw['max_continues'] as num?)?.toInt(),
       routingModes: raw['routing_modes'] is List
           ? List<String>.unmodifiable(
@@ -1380,18 +1392,21 @@ final class RoomReadResult {
     this.driverStatus,
     this.context,
     this.changeEvents,
+    this.kanbanReferences = const RoomKanbanReferences(),
   });
 
   final RoomSummary room;
   final RoomDriverStatus? driverStatus;
   final RoomContext? context;
   final bool? changeEvents;
+  final RoomKanbanReferences kanbanReferences;
 
   factory RoomReadResult.fromJson(Map raw) {
     final room = raw['room'];
     if (room is! Map) _fail(WorkspaceFailure.invalid);
     return RoomReadResult(
       room: RoomSummary.fromJson(room),
+      kanbanReferences: RoomKanbanReferences.parse(raw),
       driverStatus: raw['driver_status'] is Map
           ? RoomDriverStatus.fromJson(raw['driver_status'] as Map)
           : null,
@@ -2038,6 +2053,36 @@ extension WorkspaceBots on WorkspaceTarget {
     return result;
   });
 
+  /// Ordinary authorized read-only mount of the exact confirmed room attempt.
+  /// This neither finds/creates a canonical Bot Chat nor submits a prompt.
+  Future<RoomSessionReadReceipt> resumeRoomMemberSession(
+    RoomMemberSessionReference reference,
+  ) async {
+    final raw = await _rpcBot(reference.profile, 'session.resume', {
+      'session_id': reference.sessionId,
+      'omit_messages': true,
+      'defer_history': true,
+      'source': 'desktop',
+    });
+    final info = raw['info'];
+    if (info is! Map || _roomReferenceToken(raw['session_id']) == null) {
+      _fail(WorkspaceFailure.invalid);
+    }
+    // This feature is gated to the canonical native contract. Require its
+    // actual persisted-ID/profile proof, not legacy/title-like aliases.
+    final stored = raw['stored_session_id'];
+    final profile = info['profile_name'];
+    if (stored != reference.sessionId || profile != reference.profile) {
+      _fail(WorkspaceFailure.mismatch);
+    }
+    final title = info['title'];
+    return RoomSessionReadReceipt(
+      sessionId: reference.sessionId,
+      profile: reference.profile,
+      title: title is String && title.length <= 512 ? title : '',
+    );
+  }
+
   // ── Roster ─────────────────────────────────────────────────────────────
 
   Future<BotRoster> botRoster({bool includeSessions = true}) async {
@@ -2602,7 +2647,9 @@ extension WorkspaceBots on WorkspaceTarget {
       'room_id': roomId,
       if (includeDisbanded) 'include_disbanded': true,
     });
-    return RoomReadResult.fromJson(raw);
+    final state = RoomReadResult.fromJson(raw);
+    if (state.room.roomId != roomId) _fail(WorkspaceFailure.mismatch);
+    return state;
   }
 
   Future<RoomSummary> roomCreate({

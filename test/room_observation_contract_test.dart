@@ -1,0 +1,642 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+import 'package:flutter/services.dart' show FontLoader;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hermes_android/core/screens/bots_screen.dart';
+import 'package:hermes_android/core/screens/kanban_board_screen.dart';
+import 'package:hermes_android/core/services/chat_kanban_dock.dart';
+import 'package:hermes_android/core/services/connection_mutation_barrier.dart';
+import 'package:hermes_android/core/services/remote_workspace.dart';
+import 'package:hermes_android/l10n/app_localizations.dart';
+import 'package:hermes_android/nextgen/nextgen_preferences.dart';
+import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/bots_review_fixture.dart';
+import 'support/discover_cache_capture.dart'
+    show loadResponsiveCaptureFonts, captureCacheWidget;
+import 'support/fake_kanban_source.dart';
+import 'support/room_contract_fixture.dart';
+
+Widget _app(
+  RemoteWorkspaceOwner owner,
+  RoomContractGateway gateway,
+  List<BotChatPage> opened, {
+  bool narrow = false,
+  GlobalKey? boundary,
+}) => MaterialApp(
+  theme: nextGenTheme(Brightness.dark, NextGenLook.instance).copyWith(
+    textTheme: nextGenTheme(
+      Brightness.dark,
+      NextGenLook.instance,
+    ).textTheme.apply(fontFamilyFallback: const ['AresCaptureArabic']),
+  ),
+  locale: narrow ? const Locale('ar') : const Locale('en'),
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  builder: (context, child) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(
+      textScaler: TextScaler.linear(narrow ? 2 : 1),
+      disableAnimations: true,
+      viewInsets: EdgeInsets.only(bottom: narrow ? 200 : 0),
+    ),
+    child: Directionality(
+      textDirection: narrow ? TextDirection.rtl : TextDirection.ltr,
+      child: RepaintBoundary(key: boundary, child: child!),
+    ),
+  ),
+  home: BotRoomScreen(
+    owner: owner,
+    route: owner.route(),
+    connection: botsReviewConnection,
+    room: RoomSummary.fromJson(gateway.state['room'] as Map),
+    openWorkingSession: (_, page) async {
+      opened.add(page);
+    },
+  ),
+);
+
+Future<void> _ready(WidgetTester tester) async {
+  await botsShown(
+    tester,
+    find.byKey(const ValueKey('room-working-agents-toggle')),
+  );
+  await botsStep(tester, 12);
+}
+
+Future<void> _expand(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('room-working-agents-toggle')));
+  await botsStep(tester, 6);
+}
+
+Future<void> _tick(WidgetTester tester, [int seconds = 4]) async {
+  await tester.pump(Duration(seconds: seconds));
+  await botsStep(tester, 8);
+}
+
+Future<void> _close(WidgetTester tester, RemoteWorkspaceOwner owner) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await botsStep(tester, 2);
+  owner.close();
+}
+
+Future<void> _capture(WidgetTester tester, GlobalKey key, String name) async {
+  const directory = String.fromEnvironment('ROOM_LINK_CAPTURE_DIR');
+  if (directory.isEmpty) return;
+  final bytes = await captureCacheWidget(tester, key, name);
+  await tester.runAsync(() async {
+    await Directory(directory).create(recursive: true);
+    await File('$directory/$name.png').writeAsBytes(bytes);
+  });
+}
+
+void main() {
+  setUpAll(() async {
+    await loadResponsiveCaptureFonts();
+    final font = File('/System/Library/Fonts/SFArabic.ttf');
+    if (font.existsSync()) {
+      await (FontLoader('AresCaptureArabic')..addFont(
+            Future.value(ByteData.sublistView(font.readAsBytesSync())),
+          ))
+          .load();
+    }
+  });
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  test(
+    'frozen serialization contains actual native/session/card provenance',
+    () {
+      final f = RoomContractFixture();
+      expect(
+        f.data['source_commit'],
+        '2a125e4b84848e4a35034fc3e7db94ac70fafffe',
+      );
+      final read = RoomReadResult.fromJson(f.active);
+      final caps = RoomCapabilities.fromJson(f.capabilities);
+      final member = read.room.members.firstWhere(
+        (member) => member.memberId == f.memberId,
+      );
+      final ref = currentRoomMemberSession(
+        room: read.room,
+        driver: read.driverStatus,
+        capabilities: caps,
+        member: member,
+      )!;
+      expect(ref.sessionId, f.sessionId);
+      expect(ref.profile, f.profile);
+      expect(ref.executionGeneration, f.row['execution_generation']);
+      expect(ref.taskId, f.row['task_id']);
+      expect(
+        KanbanBoardSnapshot.fromJson(
+          f.board,
+        ).allTasks.singleWhere((task) => task.id == f.taskId).sessionId,
+        f.sessionId,
+      );
+      expect(read.kanbanReferences.cards.single.taskId, f.taskId);
+      expect(
+        RoomReadResult.fromJson(f.settled).driverStatus?.observation?.status,
+        RoomObservationStatus.settled,
+      );
+    },
+  );
+
+  testWidgets(
+    'actual RoomScreen opens only the authorized current native session',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f);
+      final http = RoomContractHttp(f);
+      final owner = roomContractOwner(gateway, http);
+      final opened = <BotChatPage>[];
+      final boundary = GlobalKey();
+      await tester.pumpWidget(_app(owner, gateway, opened, boundary: boundary));
+      await _ready(tester);
+      await _expand(tester);
+      await _capture(tester, boundary, 'room-native-links');
+      await tester.tap(find.byKey(ValueKey('room-open-agent-${f.memberId}')));
+      await botsStep(tester, 12);
+      expect(opened, hasLength(1));
+      expect(opened.single.storedId, f.sessionId);
+      expect(opened.single.profile, f.profile);
+      expect(opened.single.connection, same(botsReviewConnection));
+      expect(opened.single.reportActivity, isFalse);
+      expect(gateway.named('session.resume'), hasLength(1));
+      expect(gateway.publishedStates.length, greaterThanOrEqualTo(3));
+      expect(gateway.named('groups.send'), isEmpty);
+      expect(gateway.named('session.list'), isEmpty);
+      expect(find.textContaining('PRIVATE_'), findsNothing);
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets(
+    'normal session read denial never falls back to a canonical chat',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f)..denySession = true;
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      final opened = <BotChatPage>[];
+      await tester.pumpWidget(_app(owner, gateway, opened));
+      await _ready(tester);
+      await _expand(tester);
+      await tester.tap(find.byKey(ValueKey('room-open-agent-${f.memberId}')));
+      await botsStep(tester, 10);
+      expect(opened, isEmpty);
+      expect(gateway.named('session.resume'), hasLength(1));
+      expect(gateway.named('session.list'), isEmpty);
+      expect(find.textContaining('PRIVATE_SESSION_DENIED'), findsNothing);
+      await _close(tester, owner);
+    },
+  );
+
+  for (final mismatch in ['sibling', 'foreign-profile', 'missing-profile']) {
+    testWidgets('$mismatch authorized receipt cannot open the room chat', (
+      tester,
+    ) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f);
+      final bad = f.resume;
+      if (mismatch == 'sibling') {
+        bad['stored_session_id'] = 'wrong-sibling-session';
+      }
+      if (mismatch == 'foreign-profile') {
+        (bad['info'] as Map)['profile_name'] = 'foreign';
+      }
+      if (mismatch == 'missing-profile') {
+        (bad['info'] as Map).remove('profile_name');
+      }
+      gateway.resumeOverride = bad;
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      final opened = <BotChatPage>[];
+      await tester.pumpWidget(_app(owner, gateway, opened));
+      await _ready(tester);
+      await _expand(tester);
+      await tester.tap(find.byKey(ValueKey('room-open-agent-${f.memberId}')));
+      await botsStep(tester, 10);
+      expect(opened, isEmpty);
+      expect(gateway.named('session.resume'), hasLength(1));
+      await _close(tester, owner);
+    });
+  }
+
+  testWidgets(
+    'native serialized approval stays waiting and navigable without acting on it',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f)
+        ..state = cloneRoomJson(f.data['approval']);
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      final opened = <BotChatPage>[];
+      await tester.pumpWidget(_app(owner, gateway, opened));
+      await _ready(tester);
+      expect(find.byKey(const Key('room-execution-waiting')), findsOneWidget);
+      await _expand(tester);
+      await tester.tap(find.byKey(ValueKey('room-open-agent-${f.memberId}')));
+      await botsStep(tester, 10);
+      expect(opened, hasLength(1));
+      expect(find.byKey(const Key('room-execution-waiting')), findsOneWidget);
+      expect(gateway.named('groups.approve'), isEmpty);
+      expect(gateway.named('groups.send'), isEmpty);
+      expect(gateway.named('groups.continue'), isEmpty);
+      await _close(tester, owner);
+    },
+  );
+
+  for (final mutation in [
+    'missing',
+    'generation',
+    'foreign',
+    'peer',
+    'unsupported',
+  ]) {
+    testWidgets('$mutation reference cannot reuse a displayed session target', (
+      tester,
+    ) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f);
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      final opened = <BotChatPage>[];
+      await tester.pumpWidget(_app(owner, gateway, opened));
+      await _ready(tester);
+      await _expand(tester);
+      final rowFinder = find.byKey(ValueKey('room-open-agent-${f.memberId}'));
+      final oldTap = tester.widget<InkWell>(rowFinder).onTap!;
+      final row =
+          (gateway.state['driver_status'] as Map)['member_activity'][0] as Map;
+      switch (mutation) {
+        case 'missing':
+          row.remove('session_id');
+        case 'generation':
+          row['execution_generation'] =
+              (row['execution_generation'] as int) + 1;
+        case 'foreign':
+          row['session_profile'] = 'foreign';
+        case 'peer':
+          final members = (gateway.state['room'] as Map)['members'] as List;
+          (members.firstWhere((member) => member['member_id'] == f.memberId)
+              as Map)['target'] = {
+            'kind': 'peer',
+            'profile': f.profile,
+            'installation_id': 'peer-installation',
+          };
+        case 'unsupported':
+          (gateway.caps['features'] as List).remove(
+            RoomObservationFeatures.navigation,
+          );
+      }
+      // Dispatch the cached gesture as well as checking live UI: every pointer
+      // action preflights the newest authoritative task/generation and caps.
+      oldTap();
+      await botsStep(tester, 12);
+      expect(opened, isEmpty);
+      expect(gateway.named('session.resume'), isEmpty);
+      await _close(tester, owner);
+    });
+  }
+
+  testWidgets('owner replacement fences a late authorized resume', (
+    tester,
+  ) async {
+    final f = RoomContractFixture();
+    final first = RoomContractGateway(f);
+    final held = first.resumeHold = Completer<Map<String, dynamic>>();
+    final owner = roomContractOwner(first, RoomContractHttp(f));
+    final opened = <BotChatPage>[];
+    await tester.pumpWidget(_app(owner, first, opened));
+    await _ready(tester);
+    await _expand(tester);
+    await tester.tap(find.byKey(ValueKey('room-open-agent-${f.memberId}')));
+    await botsStep(tester, 8);
+    expect(first.named('session.resume'), hasLength(1));
+    final second = RoomContractGateway(f);
+    final replacement = roomContractOwner(second, RoomContractHttp(f));
+    await tester.pumpWidget(_app(replacement, second, opened));
+    await _ready(tester);
+    held.complete({'result': f.resume});
+    await botsStep(tester, 8);
+    expect(opened, isEmpty);
+    expect(second.named('session.resume'), isEmpty);
+    owner.close();
+    await _close(tester, replacement);
+  });
+
+  testWidgets(
+    'production REST adapter renders only exact linked cards and updates/reopens',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f)
+        ..state = f.settled
+        ..log = f.settledLog;
+      final http = RoomContractHttp(f);
+      final owner = roomContractOwner(gateway, http);
+      final linked = f.cards.singleWhere((card) => card['id'] == f.taskId);
+      final unrelated = f.cards.singleWhere((card) => card['id'] != f.taskId);
+      await tester.pumpWidget(_app(owner, gateway, []));
+      await _ready(tester);
+      expect(
+        find.text(linked['title'] as String),
+        findsOneWidget,
+        reason:
+            'HTTP ${http.requests.map((r) => r.url)}; UI ${tester.widgetList<Text>(find.byType(Text)).map((w) => w.data)}',
+      );
+      expect(find.text(unrelated['title'] as String), findsNothing);
+      expect(http.boardReads, greaterThan(0));
+      expect(
+        http.requests.where((request) => request.url.path.endsWith('/boards')),
+        isEmpty,
+      );
+      await tester.tap(find.byKey(const ValueKey('ng-dock-kanban')));
+      await botsStep(tester, 4);
+      http.status('running');
+      await _tick(tester, 16);
+      expect(find.textContaining('Running'), findsWidgets);
+      http.status('done');
+      await _tick(tester, 16);
+      expect(find.textContaining('Done'), findsWidgets);
+      http.status('ready');
+      await _tick(tester, 16);
+      expect(
+        find.text(linked['title'] as String),
+        findsOneWidget,
+        reason:
+            'HTTP ${http.requests.map((r) => r.url)}; UI ${tester.widgetList<Text>(find.byType(Text)).map((w) => w.data)}',
+      );
+      expect(find.text(unrelated['title'] as String), findsNothing);
+      expect(gateway.named('groups.continue'), isEmpty);
+      await _close(tester, owner);
+      final reads = http.boardReads;
+      await _tick(tester, 30);
+      expect(http.boardReads, reads);
+    },
+  );
+
+  for (final mode in ['null', 'absent', 'empty']) {
+    testWidgets(
+      'room task metadata $mode is distinct and never discovers global cards',
+      (tester) async {
+        final f = RoomContractFixture();
+        final gateway = RoomContractGateway(f);
+        if (mode == 'null') gateway.state['kanban_tasks'] = null;
+        if (mode == 'absent') gateway.state.remove('kanban_tasks');
+        if (mode == 'empty') gateway.state['kanban_tasks'] = [];
+        final http = RoomContractHttp(f);
+        final owner = roomContractOwner(gateway, http);
+        await tester.pumpWidget(_app(owner, gateway, []));
+        await _ready(tester);
+        final key = switch (mode) {
+          'null' => 'room-kanban-failed',
+          'absent' => 'room-kanban-unavailable',
+          _ => 'room-kanban-empty',
+        };
+        expect(find.byKey(ValueKey(key)), findsOneWidget);
+        expect(http.boardReads, 0);
+        await _close(tester, owner);
+      },
+    );
+  }
+
+  testWidgets(
+    'advertised observation overrides contradictory legacy settled events',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f)
+        ..state = f.settled
+        ..log = f.settledLog;
+      (gateway.state['driver_status'] as Map)['observation'] = {
+        'status': 'unknown',
+        'reason_code': 'PRIVATE_REASON',
+        'event_seq': 0,
+      };
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      await tester.pumpWidget(_app(owner, gateway, []));
+      await _ready(tester);
+      expect(find.textContaining('PRIVATE_REASON'), findsNothing);
+      expect(find.text('No runnable turns'), findsNothing);
+      expect(
+        find.byKey(const ValueKey('room-execution-unknown')),
+        findsWidgets,
+      );
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets('task tap opens the correct board/card with a room-only filter', (
+    tester,
+  ) async {
+    final f = RoomContractFixture();
+    final gateway = RoomContractGateway(f);
+    final owner = roomContractOwner(gateway, RoomContractHttp(f));
+    await tester.pumpWidget(_app(owner, gateway, []));
+    await _ready(tester);
+    await tester.tap(find.byKey(const ValueKey('ng-dock-kanban')));
+    await botsStep(tester, 4);
+    await tester.tap(find.byKey(ValueKey('kanban-dock-card-${f.taskId}')));
+    await botsShown(tester, find.byType(KanbanBoardScreen));
+    final screen = tester.widget<KanbanBoardScreen>(
+      find.byType(KanbanBoardScreen),
+    );
+    expect(screen.owner, same(owner));
+    expect(screen.initialBoard, f.boardName);
+    expect(screen.initialCardId, f.taskId);
+    expect(screen.initialCardFilter, {f.taskId});
+    await _close(tester, owner);
+  });
+
+  testWidgets(
+    'account transition fences a late session read and room task polling',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f);
+      final hold = gateway.resumeHold = Completer<Map<String, dynamic>>();
+      final http = RoomContractHttp(f);
+      final owner = roomContractOwner(gateway, http);
+      final opened = <BotChatPage>[];
+      await tester.pumpWidget(_app(owner, gateway, opened));
+      await _ready(tester);
+      await _expand(tester);
+      await tester.tap(find.byKey(ValueKey('room-open-agent-${f.memberId}')));
+      await botsStep(tester, 8);
+      expect(gateway.named('session.resume'), hasLength(1));
+      final lease = ConnectionMutationBarrier.begin([botsReviewConnection.id]);
+      addTearDown(lease.release);
+      hold.complete({'result': f.resume});
+      await botsStep(tester, 8);
+      expect(opened, isEmpty);
+      final reads = http.boardReads;
+      await _tick(tester, 20);
+      expect(http.boardReads, reads);
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets(
+    'foreground/resume owns one task poller and withdrawn links clear it',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f);
+      final http = RoomContractHttp(f);
+      final owner = roomContractOwner(gateway, http);
+      await tester.pumpWidget(_app(owner, gateway, []));
+      await _ready(tester);
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await botsStep(tester, 4);
+      final reads = http.boardReads;
+      await _tick(tester, 32);
+      expect(http.boardReads, reads);
+      for (final state in [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await botsStep(tester, 12);
+      expect(http.boardReads, greaterThan(reads));
+      gateway.state['kanban_tasks'] = null;
+      await _tick(tester);
+      expect(find.byKey(const ValueKey('room-kanban-failed')), findsOneWidget);
+      final stopped = http.boardReads;
+      await _tick(tester, 32);
+      expect(http.boardReads, stopped);
+      await _close(tester, owner);
+    },
+  );
+
+  test(
+    'multiple boards keep exact identities, one stream each, and no title/session inference',
+    () async {
+      final f = RoomContractFixture();
+      final source = FakeKanbanSource(current: 'unrelated');
+      final linked = f.cards.singleWhere((card) => card['id'] == f.taskId);
+      final other = f.cards.singleWhere((card) => card['id'] != f.taskId)
+        ..['title'] = linked['title']
+        ..['session_id'] = f.sessionId;
+      source.put(f.boardName, linked);
+      source.put(f.boardName, other);
+      source.put('ops', cloneRoomJson(linked));
+      final dock = ChatKanbanDockController(
+        connectionId: 'fixture-room',
+        profile: 'work',
+        onlyLinkedCards: true,
+        openSource: () => source..closed = false,
+      );
+      addTearDown(dock.dispose);
+      dock.replaceLinkedCards([
+        ChatKanbanSeed(taskId: f.taskId, board: f.boardName),
+        ChatKanbanSeed(taskId: f.taskId, board: 'ops'),
+      ]);
+      dock.attach();
+      await dock.refresh();
+      expect(dock.cards.map((card) => (card.board, card.id)).toSet(), {
+        (f.boardName, f.taskId),
+        ('ops', f.taskId),
+      });
+      expect(source.watching, {f.boardName, 'ops'});
+      expect(source.requests, isNot(contains('boards')));
+      expect(
+        source.requests.where((request) => request.startsWith('watch:')),
+        hasLength(2),
+      );
+      dock.replaceLinkedCards([ChatKanbanSeed(taskId: f.taskId, board: 'ops')]);
+      await dock.refresh();
+      expect(source.watching, {'ops'});
+      expect(dock.cards.single.board, 'ops');
+      expect(dock.linkedIdsForBoard('ops'), {f.taskId});
+      dock.detach();
+      expect(source.watching, isEmpty);
+    },
+  );
+
+  test(
+    'new generation and partial session tuples fail closed without cached links',
+    () {
+      final f = RoomContractFixture();
+      for (final field in [
+        'session_id',
+        'session_profile',
+        'task_id',
+        'execution_generation',
+      ]) {
+        final state = f.active;
+        ((state['driver_status'] as Map)['member_activity'][0] as Map).remove(
+          field,
+        );
+        final read = RoomReadResult.fromJson(state);
+        final member = read.room.members.firstWhere(
+          (member) => member.memberId == f.memberId,
+        );
+        expect(
+          currentRoomMemberSession(
+            room: read.room,
+            driver: read.driverStatus,
+            capabilities: RoomCapabilities.fromJson(f.capabilities),
+            member: member,
+          ),
+          isNull,
+        );
+      }
+      for (final board in ['../default', ' Default', 'default/', 'DEFAULT']) {
+        expect(
+          RoomKanbanReferences.parse({
+            'kanban_tasks': [
+              {'board': board, 'task_id': f.taskId},
+            ],
+          }).status,
+          RoomKanbanReferenceStatus.failed,
+        );
+      }
+    },
+  );
+
+  testWidgets(
+    '320px RTL 2x actual roster and task dock keep composer controls reachable',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final f = RoomContractFixture();
+      final gateway = RoomContractGateway(f);
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        _app(owner, gateway, [], narrow: true, boundary: key),
+      );
+      await _ready(tester);
+      await _expand(tester);
+      expect(
+        find.byKey(const Key('room-attach-button')).hitTestable(),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('room-send-button')).hitTestable(),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      const directory = String.fromEnvironment('ROOM_LINK_CAPTURE_DIR');
+      if (directory.isNotEmpty) {
+        final bytes = await captureCacheWidget(
+          tester,
+          key,
+          'room-native-links-rtl',
+        );
+        await tester.runAsync(() async {
+          await Directory(directory).create(recursive: true);
+          await File(
+            '$directory/room-native-links-rtl.png',
+          ).writeAsBytes(bytes);
+        });
+      }
+      await _close(tester, owner);
+    },
+  );
+}

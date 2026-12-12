@@ -21351,4 +21351,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => 'Немає доступних ходів';
+
+  @override
+  String get ng_room_tasks_empty => 'Немає підтверджених завдань кімнати';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'Не вдалося прочитати посилання або відомості про завдання кімнати';
 }

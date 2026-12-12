@@ -21092,4 +21092,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => 'لا توجد أدوار قابلة للتنفيذ';
+
+  @override
+  String get ng_room_tasks_empty => 'لا توجد مهام غرفة مؤكدة';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'تعذرت قراءة روابط مهام الغرفة أو تفاصيلها';
 }

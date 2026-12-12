@@ -34,6 +34,8 @@ void main() {
       'ng_group_feedback_checked',
       'ng_group_feedback_last_activity',
       'ng_group_feedback_quiet_short',
+      'ng_room_tasks_empty',
+      'ng_room_tasks_failed',
     ];
     for (final file in files) {
       final source = file.readAsStringSync();
@@ -70,6 +72,13 @@ void main() {
         if (file.path.endsWith('app_en.arb')) {
           expect(values['@$key']['placeholders'][parameter]['type'], 'String');
         }
+      }
+      for (final key in ['ng_room_tasks_empty', 'ng_room_tasks_failed']) {
+        expect(
+          RegExp(r'\{[^}]+\}').allMatches(values[key] as String),
+          isEmpty,
+          reason: 'no invented placeholders ${file.path}:$key',
+        );
       }
       if (file.path.endsWith('app_en.arb')) {
         expect(

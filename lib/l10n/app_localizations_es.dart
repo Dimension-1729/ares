@@ -21416,4 +21416,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => 'Sin turnos ejecutables';
+
+  @override
+  String get ng_room_tasks_empty => 'No hay tareas confirmadas de la sala';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'No se pudieron leer los enlaces o detalles de las tareas de la sala';
 }

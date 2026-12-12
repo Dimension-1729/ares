@@ -10790,5 +10790,7 @@
   "ng_group_feedback_quiescent": "沒有可執行的回合 · 尚未確認完成",
   "ng_group_feedback_checked": "檢查時間 {time}",
   "ng_group_feedback_last_activity": "最近活動：{activity}",
-  "ng_group_feedback_quiet_short": "沒有可執行的回合"
+  "ng_group_feedback_quiet_short": "沒有可執行的回合",
+  "ng_room_tasks_empty": "沒有已確認的房間任務",
+  "ng_room_tasks_failed": "無法讀取房間任務連結或詳細資料"
 }

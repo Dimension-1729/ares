@@ -10778,5 +10778,7 @@
   "ng_group_feedback_quiescent": "لا توجد أدوار قابلة للتنفيذ · لم يُؤكد الاكتمال",
   "ng_group_feedback_checked": "تم التحقق {time}",
   "ng_group_feedback_last_activity": "آخر نشاط: {activity}",
-  "ng_group_feedback_quiet_short": "لا توجد أدوار قابلة للتنفيذ"
+  "ng_group_feedback_quiet_short": "لا توجد أدوار قابلة للتنفيذ",
+  "ng_room_tasks_empty": "لا توجد مهام غرفة مؤكدة",
+  "ng_room_tasks_failed": "تعذرت قراءة روابط مهام الغرفة أو تفاصيلها"
 }

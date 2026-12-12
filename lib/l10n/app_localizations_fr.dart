@@ -21482,4 +21482,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => 'Aucun tour exécutable';
+
+  @override
+  String get ng_room_tasks_empty => 'Aucune tâche de salle confirmée';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'Impossible de lire les liens ou les détails des tâches de la salle';
 }
