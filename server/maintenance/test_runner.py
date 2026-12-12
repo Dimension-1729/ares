@@ -82,6 +82,9 @@ class MaintenanceFilesTest(unittest.TestCase):
             builder.build(CORE, cls.candidate)
         runner = load(cls.candidate / "maintenance.py", "built_maintenance")
         cls.release = runner.payload()
+        cls.provider_baseline = subprocess.check_output(
+            ["git", "-C", str(CORE), "show", f"{runner.BASE}:hermes_cli/auth.py"]
+        )
         cls.old = {}
         for name, entry in cls.release["files"].items():
             if entry["old"] is not None:
@@ -128,8 +131,10 @@ class MaintenanceFilesTest(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("synthetic sentinel: " + name + "\n")
             self.sentinels.append(path)
-        self.provider = self.core / "local_provider_patch.py"
-        self.provider.write_text("# unrelated synthetic provider patch\n")
+        self.provider = self.core / "hermes_cli/auth.py"
+        self.provider.write_bytes(
+            self.provider_baseline + b"\n# unrelated synthetic provider patch\n"
+        )
         self.sentinels.append(self.provider)
         self.before = {str(p): runner.digest(p.read_bytes()) for p in self.sentinels}
         self.lifecycle = LifecycleDouble()
@@ -366,6 +371,155 @@ class MaintenanceFilesTest(unittest.TestCase):
         with self.assertRaisesRegex(runner.Refused, "read_receipt_no_retry"):
             self.engine.run("activate", self.action)
         self.assertEqual(self.lifecycle.start_calls, 1)
+
+
+class SystemdDefinitionContractTest(unittest.TestCase):
+    """Synthetic systemctl replies only; NOT native Linux lifecycle evidence."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(
+            prefix="ares-unit-contract-", dir=SCRATCH
+        )
+        self.root = Path(self.temporary.name)
+        self.home = self.root / ".hermes"
+        self.core = self.home / "hermes-agent"
+        self.launcher = self.core / ".hermes/bin/hermes"
+        self.launcher.parent.mkdir(parents=True)
+        self.launcher.write_text("# synthetic launcher fixture, never executed\n")
+        self.unit = self.root / ".config/systemd/user/hermes-gateway.service"
+        self.unit.parent.mkdir(parents=True)
+        self.unit.write_text(
+            '[Service]\nEnvironment="HERMES_HOME='
+            + str(self.home)
+            + '"\nExecStart='
+            + str(self.launcher)
+            + " gateway run\n"
+        )
+        self.reply = {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "MainPID": "12345",
+            "ControlPID": "0",
+            "FragmentPath": str(self.unit),
+            "DropInPaths": "",
+            "KillSignal": "15",
+            "SendSIGKILL": "no",
+        }
+        self.stack = contextlib.ExitStack()
+        self.stack.enter_context(patch.object(runner.sys, "platform", "linux"))
+        self.stack.enter_context(
+            patch.object(runner.Path, "home", return_value=self.root)
+        )
+        self.stack.enter_context(
+            patch.object(
+                runner,
+                "command",
+                side_effect=lambda *_args, **_kwargs: "\n".join(
+                    key + "=" + value for key, value in self.reply.items()
+                ),
+            )
+        )
+
+    def tearDown(self):
+        self.stack.close()
+        self.temporary.cleanup()
+
+    def make(self):
+        return runner.UserSystemd(self.home, self.core)
+
+    def test_exact_owned_definition_and_launcher_are_bound(self):
+        native = self.make()
+        self.assertEqual(
+            native.identity()["launcher_sha256"],
+            runner.digest(self.launcher.read_bytes()),
+        )
+
+    def test_default_forced_termination_policy_is_refused(self):
+        self.reply["SendSIGKILL"] = "yes"
+        with self.assertRaisesRegex(runner.Refused, "force_stop_not_supported"):
+            self.make()
+
+    def test_duplicate_home_override_is_refused(self):
+        self.unit.write_text(
+            self.unit.read_text() + 'Environment="HERMES_HOME=/unowned/other"\n'
+        )
+        with self.assertRaisesRegex(runner.Refused, "foreign_home"):
+            self.make()
+
+    def test_symlink_launcher_is_refused(self):
+        other = self.launcher.with_name("other")
+        self.launcher.rename(other)
+        self.launcher.symlink_to(other)
+        with self.assertRaisesRegex(runner.Refused, "symlink"):
+            self.make()
+
+    def test_later_launcher_changes_are_refused(self):
+        native = self.make()
+        self.launcher.write_text("# changed after admission\n")
+        with self.assertRaisesRegex(runner.Refused, "launcher_changed"):
+            native.status()
+
+    def test_start_polls_native_identity_without_reissuing_start(self):
+        native = self.make()
+        with (
+            patch.object(native, "stopped"),
+            patch.object(
+                native,
+                "running",
+                side_effect=[
+                    FileNotFoundError(),
+                    runner.Refused("unknown_process"),
+                    12346,
+                ],
+            ),
+            patch.object(runner.time, "sleep"),
+            patch.object(runner, "command") as sent,
+        ):
+            self.assertEqual(native.start(), 12346)
+        sent.assert_called_once_with(
+            ["/usr/bin/systemctl", "--user", "start", native.UNIT]
+        )
+
+    def test_start_readback_deadline_never_restarts_again(self):
+        native = self.make()
+        with (
+            patch.object(native, "stopped"),
+            patch.object(native, "running", side_effect=FileNotFoundError()),
+            patch.object(runner.time, "monotonic", side_effect=[0, 31]),
+            patch.object(runner, "command") as sent,
+        ):
+            with self.assertRaisesRegex(runner.Refused, "activation_readback_unknown"):
+                native.start()
+        self.assertEqual(sent.call_count, 1)
+
+    def test_missing_profile_pid_with_held_lock_is_unknown(self):
+        native = self.make()
+        lock = self.home / "profiles/synthetic/gateway.lock"
+        lock.parent.mkdir(parents=True)
+        lock.touch(mode=0o600)
+        with lock.open("r+") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaisesRegex(runner.Refused, "unknown_other_gateway"):
+                native.other_gateways(0)
+
+    def test_malformed_profile_pid_is_unknown(self):
+        native = self.make()
+        path = self.home / "profiles/synthetic/gateway.pid"
+        path.parent.mkdir(parents=True)
+        path.write_text('{"pid":true,"start_time":1}')
+        with self.assertRaisesRegex(runner.Refused, "unknown_other_gateway"):
+            native.other_gateways(0)
+
+    def test_later_effective_service_changes_are_refused(self):
+        native = self.make()
+        self.reply["DropInPaths"] = "/synthetic/new-dropin.conf"
+        with self.assertRaisesRegex(runner.Refused, "foreign_service"):
+            native.status()
+        self.reply["DropInPaths"] = ""
+        self.reply["SendSIGKILL"] = "yes"
+        with self.assertRaisesRegex(runner.Refused, "force_stop_not_supported"):
+            native.status()
 
 
 if __name__ == "__main__":

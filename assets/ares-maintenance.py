@@ -184,13 +184,19 @@ class UserSystemd:
                 env.extend(shlex.split(line.split("=", 1)[1]))
             if line.startswith("ExecStart="):
                 starts.append(shlex.split(line.split("=", 1)[1]))
-        require(f"HERMES_HOME={home}" in env, "foreign_home")
+        require(
+            [value for value in env if value.startswith("HERMES_HOME=")]
+            == [f"HERMES_HOME={home}"],
+            "foreign_home",
+        )
         allowed = [
             [str(core / ".hermes/bin/hermes"), "gateway", "run"],
             [str(core / "venv/bin/python"), "-m", "hermes_cli.main", "gateway", "run"],
         ]
         require(len(starts) == 1 and starts[0] in allowed, "unsupported_launcher")
         self.argv = starts[0]
+        self.launcher = Path(self.argv[0])
+        self.launcher_digest = digest(read(self.launcher))
         # No custom drop-ins or aliases, no foreign unit adoption, no daemon-reload.
         state = self.status()
         require(
@@ -204,6 +210,7 @@ class UserSystemd:
 
     def status(self):
         require(digest(read(self.unit)) == self.definition, "service_changed")
+        require(digest(read(self.launcher)) == self.launcher_digest, "launcher_changed")
         fields = (
             "LoadState",
             "ActiveState",
@@ -229,12 +236,21 @@ class UserSystemd:
             set(value) == set(fields) and value["LoadState"] == "loaded",
             "unknown_supervisor",
         )
+        require(
+            value["FragmentPath"] == str(self.unit) and not value["DropInPaths"],
+            "foreign_service",
+        )
+        require(
+            value["KillSignal"] in ("15", "SIGTERM") and value["SendSIGKILL"] == "no",
+            "force_stop_not_supported",
+        )
         return value
 
     def identity(self):
         return {
             "kind": "systemd_user",
             "unit_sha256": self.definition,
+            "launcher_sha256": self.launcher_digest,
             "unit": str(self.unit),
             "argv": self.argv,
         }
@@ -282,8 +298,53 @@ class UserSystemd:
         require(f"HERMES_HOME={self.home}".encode() in env, "foreign_process")
         return pid
 
+    def other_gateways(self, expected_pid):
+        # A standalone profile using this checkout must not remain live while
+        # the host service is maintained. Never stop it or adopt another unit.
+        homes = [self.home]
+        profiles = self.home / "profiles"
+        if profiles.exists() or profiles.is_symlink():
+            owned(profiles, directory=True)
+            for profile in profiles.iterdir():
+                if profile.is_dir() or profile.is_symlink():
+                    owned(profile, directory=True)
+                    homes.append(profile)
+        for home in homes:
+            lock = home / "gateway.lock"
+            if home != self.home and (lock.exists() or lock.is_symlink()):
+                # An independently held profile lock is not absence, even if
+                # its PID file is missing or stale. Do not stop that consumer.
+                owned(lock)
+                descriptor = os.open(lock, os.O_RDWR | os.O_NOFOLLOW)
+                try:
+                    try:
+                        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        raise Refused("unknown_other_gateway") from None
+                finally:
+                    os.close(descriptor)
+            path = home / "gateway.pid"
+            if not path.exists() and not path.is_symlink():
+                continue
+            record = json.loads(read(path))
+            pid = record.get("pid")
+            require(
+                type(pid) is int and pid > 1 and type(record.get("start_time")) is int,
+                "unknown_other_gateway",
+            )
+            if pid == expected_pid:
+                continue
+            process = Path("/proc") / str(pid)
+            try:
+                fields = (process / "stat").read_text().rsplit(")", 1)[1].split()
+            except FileNotFoundError:
+                continue  # A stale PID record, not a live process.
+            require(process.stat().st_uid == os.getuid(), "unknown_other_gateway")
+            require(int(fields[19]) != record["start_time"], "other_gateway_running")
+
     def idle(self):
         pid = self.running()
+        self.other_gateways(pid)
         state = json.loads(read(self.home / "gateway_state.json"))
         require(type(state.get("pid")) is int and state["pid"] == pid, "unknown_work")
         stamp = state.get("updated_at")
@@ -325,11 +386,24 @@ class UserSystemd:
             and state["ControlPID"] == "0",
             "not_stopped",
         )
+        self.other_gateways(0)
 
     def start(self):
         self.stopped()
         command(["/usr/bin/systemctl", "--user", "start", self.UNIT])
-        return self.running()
+        deadline = time.monotonic() + 30
+        while True:
+            try:
+                return self.running()
+            except FileNotFoundError:
+                # Type=simple returns before native boot publishes gateway.pid.
+                pass
+            except Refused as error:
+                if str(error) not in ("unknown_supervisor", "unknown_process"):
+                    raise
+            require(time.monotonic() < deadline, "activation_readback_unknown")
+            # Observational bounded polling only. Never repeats systemctl start.
+            time.sleep(0.2)
 
 
 class Maintenance:

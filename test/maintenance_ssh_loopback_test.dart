@@ -59,6 +59,9 @@ void main() {
             () {},
           );
           final receipt = jsonDecode(result) as Map<String, dynamic>;
+          stdout.writeln(
+            'Real pinned SSH production-runner receipt (not native lifecycle proof): ${jsonEncode(receipt)}',
+          );
           expect(receipt['state'], 'refused');
           expect(
             receipt['reason'],
