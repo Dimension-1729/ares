@@ -865,7 +865,7 @@ class _ArtifactRevisionCardState extends State<ArtifactRevisionCard> {
             if (_source || (html == null && svg == null))
               source
             else if (html != null)
-              _HtmlBody(document: html)
+              SandboxHtmlDocumentView(document: html)
             else if (svg != null)
               SafeSvgView(drawing: svg),
           ],
@@ -875,8 +875,9 @@ class _ArtifactRevisionCardState extends State<ArtifactRevisionCard> {
   }
 }
 
-class _HtmlBody extends StatelessWidget {
-  const _HtmlBody({required this.document});
+/// Already-authorized HTML, isolated from file loaders and chat actions.
+class SandboxHtmlDocumentView extends StatelessWidget {
+  const SandboxHtmlDocumentView({required this.document, super.key});
 
   final SandboxDocument document;
 

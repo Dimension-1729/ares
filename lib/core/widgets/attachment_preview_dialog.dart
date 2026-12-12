@@ -18,7 +18,7 @@ import 'attachment_document_preview.dart';
 import 'attachment_video_preview.dart';
 import 'attachment_audio_preview.dart';
 import 'hermes_system_ui.dart';
-import 'markdown_file_preview.dart';
+import 'document_file_preview.dart';
 
 export '../utils/attachment_types.dart' show attachmentIsImage;
 
@@ -366,10 +366,11 @@ class AttachmentPreviewDialog extends StatelessWidget {
               child: Text(context.l10n.attachment_text_truncated),
             ),
           Expanded(
-            child: isMarkdownFilename(controller.ref.filename)
+            child: isDocumentPreviewFilename(controller.ref.filename)
                 ? Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: MarkdownFilePreview(
+                    child: DocumentFilePreview(
+                      filename: controller.ref.filename,
                       key: ObjectKey(controller),
                       text: content.text!,
                     ),

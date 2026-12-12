@@ -7,7 +7,7 @@ import '../services/remote_files_client.dart';
 import '../services/remote_workspace.dart';
 import '../theme/hermes_theme.dart';
 import '../widgets/hermes_components.dart';
-import '../widgets/markdown_file_preview.dart';
+import '../widgets/document_file_preview.dart';
 import '../widgets/attachment_audio_preview.dart';
 
 import 'package:hermes_android/core/l10n/l10n.dart';
@@ -309,8 +309,9 @@ class _FilesScreenState extends State<FilesScreen> {
     }
     if (preview != null &&
         !preview.binary &&
-        isMarkdownFilename(selected.name)) {
-      return MarkdownFilePreview(
+        isDocumentPreviewFilename(selected.name)) {
+      return DocumentFilePreview(
+        filename: selected.name,
         key: ValueKey(selected.path),
         text: preview.text,
       );
