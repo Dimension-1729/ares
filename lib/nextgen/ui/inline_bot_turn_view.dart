@@ -50,6 +50,22 @@ extension _InlineBotTranscript on _NgChatViewState {
                   ],
                 ),
               ),
+              if (turn.sharedMode &&
+                  turn.sharedJob != null &&
+                  const {
+                    'staged',
+                    'waiting_source',
+                    'prepared',
+                    'creating',
+                    'ready',
+                  }.contains(turn.phase))
+                IconButton(
+                  tooltip: ngL.ng_cancel,
+                  icon: const Icon(Icons.cancel_outlined),
+                  onPressed: chat.draftOwnerCurrent
+                      ? () => unawaited(chat.holdSharedBotTurn(turn))
+                      : null,
+                ),
               AgentActivityLabel(activity: turn.activity),
               if (child?.running == true)
                 IconButton(
@@ -63,16 +79,19 @@ extension _InlineBotTranscript on _NgChatViewState {
           ),
           if (turn.sharedMode) ...[
             const SizedBox(height: 6),
-            Text(
-              snapshot != null
-                  ? ngL.ng_shared_receipt(
-                      snapshot.includedRows,
-                      snapshot.estimatedTokens,
-                      turn.sharedJob!.attachments.length,
-                    )
-                  : ngL.ng_shared_pending,
-              style: NgType.caption.copyWith(color: c.text3),
-            ),
+            if (snapshot != null || turn.failure == null)
+              Text(
+                snapshot != null
+                    ? ngL.ng_shared_receipt(
+                        snapshot.includedRows,
+                        snapshot.estimatedTokens,
+                        turn.sharedJob!.attachments.length,
+                      )
+                    : turn.phase == 'held_user'
+                    ? ngL.task_status_cancelled
+                    : ngL.ng_shared_pending,
+                style: NgType.caption.copyWith(color: c.text3),
+              ),
             if (turn.sharedJob?.snapshot?.truncated == true)
               Text(
                 ngL.ng_shared_truncated,

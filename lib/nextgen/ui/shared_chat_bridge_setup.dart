@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../core/services/connection_mutation_barrier.dart';
 import '../../core/screens/host_operations_screen.dart';
 import '../data/chat_controller.dart';
 import '../data/shared_chat_bridge.dart';
@@ -17,9 +18,26 @@ class NgSharedBotSetupButton extends StatefulWidget {
   State<NgSharedBotSetupButton> createState() => _NgSharedBotSetupButtonState();
 }
 
-class _NgSharedBotSetupButtonState extends State<NgSharedBotSetupButton> {
+class _NgSharedBotSetupButtonState extends State<NgSharedBotSetupButton>
+    with WidgetsBindingObserver {
+  Object _viewToken = Object();
+  @override
+  void initState() {
+    super.initState();
+    widget.chat.claimSharedBotView(_viewToken);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (mounted) _visibility();
+  }
+
   void _visibility() => widget.chat.setSharedBotsVisible(
-    TickerMode.valuesOf(context).enabled &&
+    (WidgetsBinding.instance.lifecycleState == null ||
+            WidgetsBinding.instance.lifecycleState ==
+                AppLifecycleState.resumed) &&
+        TickerMode.valuesOf(context).enabled &&
         (ModalRoute.isCurrentOf(context) ?? true),
   );
   @override
@@ -32,14 +50,17 @@ class _NgSharedBotSetupButtonState extends State<NgSharedBotSetupButton> {
   void didUpdateWidget(covariant NgSharedBotSetupButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(oldWidget.chat, widget.chat)) {
-      oldWidget.chat.setSharedBotsVisible(false);
+      oldWidget.chat.releaseSharedBotView(_viewToken);
+      _viewToken = Object();
+      widget.chat.claimSharedBotView(_viewToken);
       _visibility();
     }
   }
 
   @override
   void dispose() {
-    widget.chat.setSharedBotsVisible(false);
+    WidgetsBinding.instance.removeObserver(this);
+    widget.chat.releaseSharedBotView(_viewToken);
     super.dispose();
   }
 
@@ -144,7 +165,8 @@ class _NgSharedBotSetupState extends State<NgSharedBotSetup> {
     _targets
       ..clear()
       ..addAll(actual.settings.targets);
-    _consented = false;
+    _consented =
+        enabled; // reflect this applied consent; target edits require a new confirmation
   });
   @override
   void dispose() {
@@ -174,6 +196,10 @@ class _NgSharedBotSetupState extends State<NgSharedBotSetup> {
                 if (active && value != null) {
                   _run(() async {
                     await widget.chat.chooseBotTurnMode(value);
+                    if (value == NgBotTurnMode.serverShared) {
+                      final actual = await widget.chat.describeSharedBots();
+                      if (_owns) _description = actual;
+                    }
                   });
                 }
               },
@@ -214,6 +240,7 @@ class _NgSharedBotSetupState extends State<NgSharedBotSetup> {
                   value: _targets.contains(target),
                   onChanged: active && (actual.supportsShared)
                       ? (selected) => setState(() {
+                          _consented = false;
                           if (selected == true &&
                               _targets.length <
                                   (actual.limits['targets'] ?? 8)) {
@@ -243,13 +270,16 @@ class _NgSharedBotSetupState extends State<NgSharedBotSetup> {
                         _targets.isNotEmpty
                     ? () => _configure(true)
                     : null,
-                child: Text(l.ng_shared_enable),
+                child: Text(
+                  actual.enabled &&
+                          widget.chat.botTurnMode == NgBotTurnMode.serverShared
+                      ? l.ng_save
+                      : l.ng_shared_enable,
+                ),
               ),
               if (actual.enabled)
                 TextButton(
-                  onPressed: active && _consented
-                      ? () => _configure(false)
-                      : null,
+                  onPressed: active ? () => _configure(false) : null,
                   child: Text(l.ng_shared_disable),
                 ),
             ],
@@ -295,43 +325,96 @@ Future<void> showNgSharedAttachment(
 ) async {
   // Start from the visible owner's action; the client verifies every source-scoped
   // chunk, total length and SHA-256, not a model path, filename, or arbitrary URL.
-  final pending = source.readSharedBotAttachment(turn, manifest);
+  Future<Uint8List> pending;
+  try {
+    pending = source.readSharedBotAttachment(turn, manifest);
+  } catch (_) {
+    return;
+  } // an already-retired pointer cannot open an old owner's file
+  pending.ignore(); // register error handling before the dialog's first frame
   final sourceId = source.storedId;
-  await showDialog<void>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(manifest.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-      content: SizedBox(
-        width: 560,
-        height: 400,
-        child: FutureBuilder<Uint8List>(
-          future: pending,
-          builder: (context, snapshot) {
-            if (!source.draftOwnerCurrent || source.storedId != sourceId) {
-              return Text(ngL.ng_shared_unknown);
-            }
-            if (snapshot.hasError) return Text(ngL.ng_shared_preview_error);
-            final bytes = snapshot.data;
-            if (bytes == null) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (manifest.mime.startsWith('image/')) {
-              return Image.memory(
-                bytes,
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) => Text(ngL.ng_shared_preview_error),
-              );
-            }
-            try {
-              return SingleChildScrollView(
-                child: SelectableText(utf8.decode(bytes)),
-              );
-            } catch (_) {
-              return Text(ngL.ng_shared_preview_error);
-            }
-          },
+  final account = ConnectionMutationBarrier.capture(
+    source.gateway.connection.id,
+  );
+  final viewToken = source.sharedBotViewIdentity;
+  final viewChanges = source.sharedBotViewChanges;
+  bool owns() =>
+      source.draftOwnerCurrent &&
+      !source.isDisposed &&
+      source.storedId == sourceId &&
+      ConnectionMutationBarrier.isCurrent(
+        source.gateway.connection.id,
+        account,
+      ) &&
+      viewToken != null &&
+      identical(viewToken, source.sharedBotViewIdentity) &&
+      turn.sharedAuthorized &&
+      source.transcriptItems.contains(turn);
+  final available = ValueNotifier(owns());
+  var listening = true;
+  void recheck() {
+    final next = owns();
+    Future.microtask(() {
+      if (listening) available.value = next;
+    });
+  }
+
+  source.addListener(recheck);
+  viewChanges.addListener(recheck);
+  ConnectionMutationBarrier.addListener(recheck);
+  try {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => ValueListenableBuilder<bool>(
+        valueListenable: available,
+        builder: (context, allowed, _) => AlertDialog(
+          title: Text(
+            allowed ? manifest.name : ngL.ng_shared_title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          content: SizedBox(
+            width: 560,
+            height: 400,
+            child: !allowed
+                ? Text(ngL.ng_shared_unknown)
+                : FutureBuilder<Uint8List>(
+                    future: pending,
+                    builder: (context, snapshot) {
+                      if (!owns()) return Text(ngL.ng_shared_unknown);
+                      if (snapshot.hasError) {
+                        return Text(ngL.ng_shared_preview_error);
+                      }
+                      final bytes = snapshot.data;
+                      if (bytes == null) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (manifest.mime.startsWith('image/')) {
+                        return Image.memory(
+                          bytes,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) =>
+                              Text(ngL.ng_shared_preview_error),
+                        );
+                      }
+                      try {
+                        return SingleChildScrollView(
+                          child: SelectableText(utf8.decode(bytes)),
+                        );
+                      } catch (_) {
+                        return Text(ngL.ng_shared_preview_error);
+                      }
+                    },
+                  ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  } finally {
+    listening = false;
+    source.removeListener(recheck);
+    viewChanges.removeListener(recheck);
+    ConnectionMutationBarrier.removeListener(recheck);
+    available.dispose();
+  }
 }

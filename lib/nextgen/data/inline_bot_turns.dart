@@ -423,6 +423,7 @@ class _InlineBotTurns {
       sessionId: entry.session,
       title: 'Ares inline ${entry.id}',
       inlineBotChild: true,
+      sendOwnerIdentity: entry.sharedMode ? () => shared.focusIdentity : null,
       receiveOwner: () => current,
       sendOwner: () =>
           current &&

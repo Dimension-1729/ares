@@ -5057,7 +5057,8 @@ class _NgChatViewState extends State<NgChatView>
                       label: ngL.ng_attach,
                       onPressed: _preparing ? null : _attach,
                     ),
-                    NgSharedBotSetupButton(chat: chat),
+                    if (chat.dispatchInlineBotMentions && !chat.inlineBotChild)
+                      NgSharedBotSetupButton(chat: chat),
                     // The model pill may grow into the row's available width;
                     // its text only truncates when that real limit is reached.
                     // Align keeps shorter names left of the trailing controls.

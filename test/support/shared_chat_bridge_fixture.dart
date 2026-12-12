@@ -45,11 +45,20 @@ class SharedBridgeFixture {
   bool enabled = true;
   bool published = false;
   bool waiting = false;
+  bool held = false;
+  bool paginate = false;
+  static const opaqueCursor = 'opaque-fixture-only:keep/+?=verbatim';
+  Map<String, dynamic> get currentJob => held
+      ? {...queued, 'phase': 'held_user', 'revision': 1, 'change_seq': 2}
+      : waiting
+      ? queued
+      : completed;
   bool incompatibleStage = false;
   bool incompatibleList = false;
   bool oldHost = false;
   bool denied = false;
   bool missingTarget = false;
+  bool renderReplies = false;
   Completer<void>? stageGate, listGate;
   final gateReached = Completer<void>();
   String get source =>
@@ -89,6 +98,19 @@ class SharedBridgeFixture {
           };
         }
         switch (method) {
+          case 'prompt.submit':
+            // Complete canonical admission shape; submission_id is NOT the admission_id.
+            return {
+              ...(server.standardAnswer(method, params)
+                  as Map<String, dynamic>),
+              'authority_epoch': 1,
+            };
+          case 'image.attach_bytes':
+            return {
+              'attached': true,
+              'path': '/work/native-upload.png',
+              'mime': 'image/png',
+            };
           case 'profiles.list':
             return roster;
           case 'runtime.describe':
@@ -122,20 +144,58 @@ class SharedBridgeFixture {
             return incompatibleStage
                 ? {'protocol': 2, 'value': {}}
                 : bridgeCopy(bridgeResult('chat.bridge.stage'));
+          case 'chat.bridge.hold':
+            if (params['expected_job_revision'] != currentJob['revision']) {
+              return {
+                'error': {
+                  'code': 4001,
+                  'message': 'revision_conflict',
+                  'data': {'reason': 'revision_conflict'},
+                },
+              };
+            }
+            held = true;
+            return {
+              'protocol': 1,
+              'value': {'job': currentJob},
+            };
           case 'chat.bridge.list':
             await listGate?.future;
+            if (paginate && published) {
+              // Deliberately simulated opaque pagination, NOT a minted core cursor.
+              return {
+                'protocol': 1,
+                'value': {
+                  'jobs': params['cursor'] == null
+                      ? [currentJob]
+                      : [
+                          {
+                            ...queued,
+                            'job_id': 'unit-older-job',
+                            'submission_id': 'unit-older-submission',
+                            'admission_id': 'unit-older-admission',
+                            'phase': 'held_user',
+                            'revision': 1,
+                            'change_seq': 2,
+                          },
+                        ],
+                  'next_cursor': params['cursor'] == null ? opaqueCursor : null,
+                  'change_seq': 7,
+                },
+              };
+            }
             return {
               'protocol': incompatibleList ? 2 : 1,
               'value': {
-                'jobs': published ? [waiting ? queued : completed] : [],
+                'jobs': published ? [currentJob] : [],
                 'next_cursor': null,
-                'change_seq': published ? (waiting ? 1 : 7) : 0,
+                'change_seq': published ? currentJob['change_seq'] : 0,
               },
             };
           case 'chat.bridge.get':
             return {
               'protocol': 1,
-              'value': {'job': waiting ? queued : completed},
+              'value': {'job': currentJob},
             };
           case 'chat.bridge.attachment':
             return bridgeCopy(
@@ -175,6 +235,22 @@ class SharedBridgeFixture {
                           'content': '@ops TAGGED_CURRENT_REQUEST',
                           'display_metadata': {'submission_id': 'tagged'},
                         },
+                      if (renderReplies && published)
+                        {
+                          'id': 4,
+                          'role': 'assistant',
+                          'content':
+                              'Selected model reply stays in the main chat.',
+                        },
+                    ]
+                  : renderReplies && parts[2] == child
+                  ? [
+                      {
+                        'id': 1,
+                        'role': 'assistant',
+                        'content':
+                            'Operations reply: this dedicated turn has its own shared snapshot.',
+                      },
                     ]
                   : [],
             },
@@ -214,6 +290,7 @@ class SharedBridgeFixture {
     envelope: {'seq': 55, 'replay_epoch': 'strict-epoch'},
   );
   Widget view({Widget? childWidget}) => MaterialApp(
+    debugShowCheckedModeBanner: false,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: preferredSupportedLocales(),
     theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
@@ -227,7 +304,11 @@ class SharedBridgeFixture {
       signOut: (_) async {},
       reload: () async {},
       signInAgain: () async {},
-      child: childWidget ?? Scaffold(body: NgChatView(chat: chat)),
+      child:
+          childWidget ??
+          Scaffold(
+            body: NgChatView(chat: chat, onOpenSidebar: () {}),
+          ),
     ),
   );
 }

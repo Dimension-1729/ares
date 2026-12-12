@@ -230,6 +230,7 @@ final class NgBridgeJob {
     snapshot = value['snapshot'] == null
         ? null
         : NgBridgeSnapshot.fromJson(value['snapshot']);
+    if (snapshot != null && digest != snapshot!.digest) _invalid();
     final rawAttachments = value['attachments'] ?? const [];
     if (rawAttachments is! List || rawAttachments.length > 18) _invalid();
     attachments = List.unmodifiable(
@@ -347,8 +348,21 @@ final class NgSharedChatBridge {
   Future<NgBridgePage> list({String? cursor}) async => NgBridgePage.fromJson(
     await _call('list', {'cursor': cursor, 'limit': 50}),
   );
+  NgBridgeJob _job(Map<String, dynamic> value) {
+    _keys(value, {'job'});
+    return NgBridgeJob.fromJson(value['job']);
+  }
+
   Future<NgBridgeJob> get(String job) async =>
-      NgBridgeJob.fromJson((await _call('get', {'job_id': job}))['job']);
+      _job(await _call('get', {'job_id': job}));
+  Future<NgBridgeJob> hold(String job, int revision, String requestId) async =>
+      _job(
+        await _call('hold', {
+          'job_id': job,
+          'expected_job_revision': revision,
+          'request_id': requestId,
+        }),
+      );
 
   Future<Uint8List> attachment(String job, NgBridgeAttachment manifest) async {
     final builder = BytesBuilder(copy: false);

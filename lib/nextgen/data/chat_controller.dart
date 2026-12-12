@@ -871,6 +871,7 @@ class NgChatController extends ChangeNotifier
     this.inlineBotChild = false,
     this.dispatchInlineBotMentions = true,
     this.sendOwner,
+    this.sendOwnerIdentity,
     this.receiveOwner,
     AttachmentDraftService? attachmentService,
     String? initialText,
@@ -1043,6 +1044,7 @@ class NgChatController extends ChangeNotifier
   /// workflow; ordinary chat views explicitly orchestrate separate turns.
   final bool dispatchInlineBotMentions;
   final bool Function()? sendOwner;
+  final Object? Function()? sendOwnerIdentity;
 
   /// Observation/control authority outlives a revoked pending-submit lease.
   final bool Function()? receiveOwner;
@@ -4492,6 +4494,14 @@ class NgChatController extends ChangeNotifier
     if (id == null) return;
     final canonical = gateway.sessionAuthority;
     final generation = _executionGeneration;
+    final identity = sendOwnerIdentity?.call();
+    bool mayStop() =>
+        sendOwnerIdentity == null ||
+        (_answerOwnerCurrent &&
+            identical(identity, sendOwnerIdentity?.call()) &&
+            runtimeId == id &&
+            _executionGeneration == generation);
+    if (!mayStop()) return;
     if (canonical && generation == null) {
       error = ngL.ng_couldn_t_stop(ngL.ng_turn_not_known_yet);
       _changed();
@@ -4499,11 +4509,11 @@ class NgChatController extends ChangeNotifier
     }
     try {
       final holdQueue = canonical && parkLocalQueue && ownerSupportsQueueHold;
-      await gateway.call('session.interrupt', {
+      await gateway.callGuarded('session.interrupt', {
         'session_id': id,
         if (canonical) 'execution_generation': generation,
         if (holdQueue) 'hold_queue': true,
-      });
+      }, maySend: mayStop);
     } catch (e) {
       error = ngL.ng_couldn_t_stop(_controlFailure(e));
       _changed();
@@ -5434,8 +5444,10 @@ class NgChatController extends ChangeNotifier
     final binding = _bindingEpoch;
     final socket = gateway.socket;
     final epoch = socket?.socketEpoch;
+    final identity = sendOwnerIdentity?.call();
     bool ownsAnswer() =>
         _answerOwnerCurrent &&
+        identical(identity, sendOwnerIdentity?.call()) &&
         binding == _bindingEpoch &&
         identical(socket, gateway.socket) &&
         epoch == socket?.socketEpoch;

@@ -26,8 +26,12 @@ final class _SharedBotTurns {
   NgBridgeDescription? description;
   NgBridgeException? error;
   bool visible = false;
+  bool _hasBeenVisible = false;
+  Object focusIdentity = Object();
+  final viewIdentity = ValueNotifier<Object?>(null);
   bool _closed = false;
   bool _opened = false;
+  bool _journalInvalid = false;
   Future<void>? _refreshing;
   bool _dirty = false;
   int _generation = 0;
@@ -69,12 +73,13 @@ final class _SharedBotTurns {
         epoch == socket?.socketEpoch;
   }
 
-  NgSharedChatBridge _client() {
+  NgSharedChatBridge _client({bool Function()? maySend}) {
     final id = owner.storedId;
     if (id == null || !current) {
       throw const NgBridgeException(NgBridgeFailure.stale);
     }
-    final owns = _lease();
+    final lease = _lease();
+    bool owns() => lease() && maySend?.call() != false;
     return NgSharedChatBridge(
       (method, params) =>
           owner.gateway.callGuarded(method, params, maySend: owns),
@@ -99,22 +104,26 @@ final class _SharedBotTurns {
       try {
         final raw = prefs.getString(_intentKey);
         final rows = raw == null ? const [] : jsonDecode(raw);
-        if (rows is List) {
-          for (final row in rows.whereType<Map>()) {
-            if (row['logical'] is String &&
-                row['mode'] is String &&
-                row['stage'] is String &&
-                row['phase'] is String &&
-                row['targets'] is List &&
-                row['prompt'] is String) {
-              _intents[row['logical'] as String] = Map<String, dynamic>.from(
-                row,
-              );
-            }
+        if (rows is! List || rows.length > 4096) {
+          throw const FormatException('invalid intent journal');
+        }
+        for (final row in rows) {
+          if (row is! Map ||
+              row['logical'] is! String ||
+              !NgBotTurnMode.values.any((mode) => mode.name == row['mode']) ||
+              row['stage'] is! String ||
+              row['phase'] is! String ||
+              row['prompt'] is! String ||
+              row['targets'] is! List ||
+              (row['targets'] as List).any((target) => target is! String) ||
+              (row['source'] != null && row['source'] is! String)) {
+            throw const FormatException('invalid intent journal');
           }
+          _intents[row['logical'] as String] = Map<String, dynamic>.from(row);
         }
       } catch (_) {
-        /* A corrupt local journal cannot grant or create any server child. */
+        _journalInvalid =
+            true; // unknown original mode must never become a local paid fallback
       }
       _events = owner.gateway.events.listen((event) {
         if (event.type == 'chat.bridge.changed' &&
@@ -138,6 +147,31 @@ final class _SharedBotTurns {
       _updatePolling();
     }
     await refresh();
+  }
+
+  Future<void> observeFocusedControls() async {
+    final focus = focusIdentity;
+    await refresh();
+    for (final entry in parent.entries.toList()) {
+      if (!current || !visible || !identical(focus, focusIdentity)) return;
+      final child = entry.chat;
+      if (!entry.sharedMode ||
+          !entry.sharedAuthorized ||
+          child == null ||
+          !owner.transcriptItems.contains(entry) ||
+          !(child.running ||
+              child.hasOpenRequest ||
+              const {'admitting', 'admitted'}.contains(entry.phase))) {
+        continue;
+      }
+      // Re-read questions/approvals after a queued answer was fenced, or another
+      // device settled one while hidden. Existing exact session; never submit/create.
+      try {
+        await child.open();
+      } catch (_) {
+        /* normal child status exposes read failures */
+      }
+    }
   }
 
   void _updatePolling() {
@@ -223,6 +257,12 @@ final class _SharedBotTurns {
     String prompt,
     List<Map<String, dynamic>> profiles,
   ) async {
+    if (_journalInvalid) {
+      throw const NgBridgeException(
+        NgBridgeFailure.unknown,
+        'local_intent_unreadable',
+      );
+    }
     final old = _intents[logical];
     if (old != null) {
       if (old['prompt'] != prompt ||
@@ -237,7 +277,13 @@ final class _SharedBotTurns {
           : NgBotTurnMode.legacyLocal;
     }
     final selected =
-        parent.entries.any((e) => !e.sharedMode && e.submission == logical)
+        parent.entries.any(
+          (e) =>
+              e.sharedMode &&
+              (e.sourceSubmission == logical || e.submission == logical),
+        )
+        ? NgBotTurnMode.serverShared
+        : parent.entries.any((e) => !e.sharedMode && e.submission == logical)
         ? NgBotTurnMode.legacyLocal
         : mode;
     _intents[logical] = {
@@ -586,6 +632,8 @@ final class _SharedBotTurns {
 
   void dispose() {
     _closed = true;
+    viewIdentity.value = null;
+    viewIdentity.dispose();
     _generation++;
     _poll?.cancel();
     _events?.cancel();
@@ -596,23 +644,47 @@ final class _SharedBotTurns {
 extension NgSharedBotControls on NgChatController {
   NgBotTurnMode get botTurnMode => _inlineBots.shared.mode;
   NgBridgeException? get sharedBotError => _inlineBots.shared.error;
+  Object? get sharedBotViewIdentity => _inlineBots.shared.viewIdentity.value;
+  Listenable get sharedBotViewChanges => _inlineBots.shared.viewIdentity;
+  void claimSharedBotView(Object token) {
+    if (!_inlineBots.shared.current) return;
+    _inlineBots.shared.viewIdentity.value = token;
+    _inlineBots.shared.focusIdentity = Object();
+  }
+
+  void releaseSharedBotView(Object token) {
+    if (identical(sharedBotViewIdentity, token)) {
+      _inlineBots.shared.viewIdentity.value = null;
+      setSharedBotsVisible(false);
+    }
+  }
 
   /// Called by the composer control's route/TickerMode lifecycle. Hidden views
   /// retain observation but cannot answer or stop a shared native child.
   void setSharedBotsVisible(bool visible) {
     if (_inlineBots.shared.visible == visible) return;
+    final revisit = visible && _inlineBots.shared._hasBeenVisible;
+    if (visible) _inlineBots.shared._hasBeenVisible = true;
     _inlineBots.shared.visible = visible;
+    _inlineBots.shared.focusIdentity = Object();
     _inlineBots.shared._updatePolling();
     if (visible && !_disposed && storedId != null) {
       unawaited(_inlineBots.restore());
     }
     if (visible && _inlineBots.shared._opened) {
-      unawaited(_inlineBots.shared.refresh());
+      unawaited(
+        revisit
+            ? _inlineBots.shared.observeFocusedControls()
+            : _inlineBots.shared.refresh(),
+      );
     }
   }
 
   Future<void> _sharedSetupSession() async {
-    if (_disposed || !draftOwnerCurrent || inlineBotChild) {
+    if (_disposed ||
+        !draftOwnerCurrent ||
+        inlineBotChild ||
+        !dispatchInlineBotMentions) {
       throw const NgBridgeException(NgBridgeFailure.stale);
     }
     await _ensureSession(); // ordinary empty draft only; never a bot child or model call
@@ -645,6 +717,46 @@ extension NgSharedBotControls on NgChatController {
   Future<void> reloadSharedBots() async {
     await _inlineBots.restore();
     await _inlineBots.shared.refresh();
+  }
+
+  Future<bool> holdSharedBotTurn(NgInlineBotItem item) async {
+    final shared = _inlineBots.shared;
+    final job = item.sharedJob;
+    bool owns() =>
+        shared.current && shared.visible && transcriptItems.contains(item);
+    if (job == null ||
+        !owns() ||
+        !const {
+          'staged',
+          'waiting_source',
+          'prepared',
+          'creating',
+          'ready',
+        }.contains(job.phase)) {
+      return false;
+    }
+    final client = shared._client(maySend: owns);
+    final requestId = const Uuid()
+        .v4(); // one explicit cancel intent, never automatically retried
+    try {
+      final saved = await client.hold(job.id, job.revision, requestId);
+      final actual = await client.get(
+        job.id,
+      ); // exact authoritative read-back, not success-by-ACK
+      if (saved.id != job.id ||
+          actual.id != job.id ||
+          actual.phase != 'held_user') {
+        throw const NgBridgeException(NgBridgeFailure.invalid);
+      }
+      await shared._merge([actual]);
+      return true;
+    } catch (cause) {
+      if (shared.current) {
+        item.failure = ngBridgeErrorMessage(_asBridgeFailure(cause));
+        _changedNow();
+      }
+      return false; // never retry a revision conflict or an uncertain write
+    }
   }
 
   Future<Uint8List> readSharedBotAttachment(

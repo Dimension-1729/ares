@@ -16,6 +16,12 @@ import tempfile
 import threading
 
 
+class _ModelServer(ThreadingHTTPServer):
+    requests: list[dict]
+    blocked: threading.Event
+    release: threading.Event
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--core', type=Path, required=True)
@@ -34,9 +40,9 @@ def main():
         os.environ.update(HOME=str(user), USERPROFILE=str(user), HERMES_HOME=str(home))
         sys.path.insert(0, str(core))
         from tests.gateway.fixtures.local_recovery_probe import Model, child_env, daemon, rpc
-        from tests.gateway.test_chat_bridge_native import PNG, _socket, _terminal, _job
+        from tests.gateway.test_chat_bridge_native import PNG, _socket, _terminal, _job  # ty: ignore[import-not-found] -- module is in the explicit frozen --core tree
         from tests.waiting import async_wait_until
-        model = ThreadingHTTPServer(('127.0.0.1', 0), Model)
+        model = _ModelServer(('127.0.0.1', 0), Model)
         model.requests = []
         model.blocked, model.release = threading.Event(), threading.Event()
         threading.Thread(target=model.serve_forever, daemon=True).start()
