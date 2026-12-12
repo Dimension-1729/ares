@@ -21234,4 +21234,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => 'No runnable turns';
+
+  @override
+  String get ng_room_tasks_empty => 'No confirmed room tasks';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'Room task links or details could not be read';
 }

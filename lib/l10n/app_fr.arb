@@ -9867,5 +9867,7 @@
   "ng_group_feedback_quiescent": "Aucun tour exécutable · achèvement non confirmé",
   "ng_group_feedback_checked": "Vérifié à {time}",
   "ng_group_feedback_last_activity": "Dernière activité : {activity}",
-  "ng_group_feedback_quiet_short": "Aucun tour exécutable"
+  "ng_group_feedback_quiet_short": "Aucun tour exécutable",
+  "ng_room_tasks_empty": "Aucune tâche de salle confirmée",
+  "ng_room_tasks_failed": "Impossible de lire les liens ou les détails des tâches de la salle"
 }

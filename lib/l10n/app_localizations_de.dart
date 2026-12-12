@@ -21522,4 +21522,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => 'Keine ausführbaren Züge';
+
+  @override
+  String get ng_room_tasks_empty => 'Keine bestätigten Raumaufgaben';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'Aufgabenlinks oder Details des Raums konnten nicht gelesen werden';
 }

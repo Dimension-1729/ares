@@ -21,6 +21,7 @@ class RoomConversationPresentation {
     required this.avatars,
     required this.looks,
     required this.fresh,
+    this.authoritativeObservation = false,
   });
 
   final RoomSummary room;
@@ -30,6 +31,7 @@ class RoomConversationPresentation {
   final Map<String, Uint8List> avatars;
   final Map<String, PantheonLook> looks;
   final bool fresh;
+  final bool authoritativeObservation;
 
   RoomMember? memberFor(RoomLogEvent event) {
     final id = event.payload['member_id'];
@@ -53,7 +55,7 @@ class RoomConversationPresentation {
   }
 
   AgentActivity activity(RoomMember member) {
-    if (!fresh || driver?.running != true) return AgentActivity.idle;
+    if (!activityKnown) return AgentActivity.idle;
     if (driver!.pendingActions.any(
       (a) =>
           a.memberId == member.memberId &&
@@ -86,8 +88,20 @@ class RoomConversationPresentation {
     return AgentActivity.idle;
   }
 
-  bool get activityKnown =>
-      fresh && driver?.running == true && driver!.memberActivityAvailable;
+  bool get activityKnown {
+    final status = driver;
+    if (!fresh || status == null || !status.memberActivityAvailable) {
+      return false;
+    }
+    if (!authoritativeObservation) return status.running;
+    return const [
+      RoomObservationStatus.queued,
+      RoomObservationStatus.running,
+      RoomObservationStatus.stopping,
+      RoomObservationStatus.waitingForApproval,
+      RoomObservationStatus.blocked,
+    ].contains(status.observation?.status);
+  }
 
   List<RoomMember> get activeMembers => activityKnown
       ? room.members
@@ -106,7 +120,7 @@ class RoomConversationPresentation {
       : '';
 
   String tool(RoomMember member) {
-    if (!fresh || driver?.running != true) return '';
+    if (!activityKnown) return '';
     for (final value in driver!.memberActivity) {
       if (value.memberId == member.memberId) return safeTool(value.tool);
     }
@@ -114,6 +128,16 @@ class RoomConversationPresentation {
   }
 
   String status(BuildContext context, RoomMember member) {
+    if (fresh &&
+        authoritativeObservation &&
+        const [
+          RoomObservationStatus.settled,
+          RoomObservationStatus.stopped,
+        ].contains(driver?.observation?.status)) {
+      return driver!.observation!.status == RoomObservationStatus.stopped
+          ? context.sharedL10n.ng_subagent_stopped
+          : context.sharedL10n.ng_bots_room_idle;
+    }
     if (!activityKnown) {
       return context.sharedL10n.ng_bots_room_unknown;
     }

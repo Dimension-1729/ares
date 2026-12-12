@@ -52,9 +52,8 @@ class RoomWorkingAgentsButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(NgRadii.full),
         onTap: onPressed,
         child: Tooltip(
-          message: expanded
-              ? l.ng_group_workspace_collapse
-              : l.ng_group_workspace_expand,
+          message:
+              '${expanded ? l.ng_group_workspace_collapse : l.ng_group_workspace_expand}\n$label\n${feedback.checkedLabel(context)}',
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 44),
             child: Row(
@@ -64,28 +63,61 @@ class RoomWorkingAgentsButton extends StatelessWidget {
                   const SizedBox(width: 5),
                 ],
                 Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        key: ValueKey('room-execution-${feedback.phase.name}'),
-                        maxLines: first == null ? 2 : 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: NgType.caption.copyWith(color: tone),
-                      ),
-                      Text(
-                        feedback.checkedLabel(context),
-                        key: const Key('room-execution-last-observation'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: NgType.caption.copyWith(
-                          color: c.text3,
-                          fontSize: 10,
-                        ),
-                      ),
-                    ],
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final compact =
+                          first != null && constraints.maxWidth < 180;
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (compact)
+                            Row(
+                              key: ValueKey(
+                                'room-execution-${feedback.phase.name}',
+                              ),
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    first.title,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: NgType.caption.copyWith(color: tone),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '${members.length}',
+                                  semanticsLabel: l.ng_group_workspace_active(
+                                    members.length,
+                                  ),
+                                  style: NgType.caption.copyWith(color: tone),
+                                ),
+                              ],
+                            )
+                          else
+                            Text(
+                              label,
+                              key: ValueKey(
+                                'room-execution-${feedback.phase.name}',
+                              ),
+                              maxLines: first == null ? 2 : 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: NgType.caption.copyWith(color: tone),
+                            ),
+                          Text(
+                            feedback.checkedLabel(context),
+                            key: const Key('room-execution-last-observation'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: NgType.caption.copyWith(
+                              color: c.text3,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 Icon(
@@ -151,18 +183,12 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
             onPressed: onContinue,
             child: Text(l.ng_h1mg_room_continue_action),
           ),
-        if (members.isEmpty)
-          Text(
-            presentation.activityKnown
-                ? l.ng_group_workspace_no_active
-                : l.ng_bots_room_unknown,
-            style: NgType.caption.copyWith(color: c.text3),
-          ),
         for (final member in members)
           Padding(
             key: ValueKey('room-working-agent-${member.memberId}'),
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: InkWell(
+              key: ValueKey('room-open-agent-${member.memberId}'),
               onTap:
                   !member.isPeer &&
                       canOpenMember?.call(member) == true &&
@@ -196,8 +222,8 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
                           ].join(' · '),
                           style: NgType.caption.copyWith(color: c.text2),
                         ),
-                        // Core currently provides no authoritative room-session
-                        // target. Never substitute this profile's unrelated chat.
+                        // Only a confirmed current local attempt can open.
+                        // Never substitute the profile's canonical/last chat.
                         if (member.isPeer ||
                             canOpenMember?.call(member) != true ||
                             onOpenMember == null)
@@ -208,6 +234,17 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (!member.isPeer &&
+                      canOpenMember?.call(member) == true &&
+                      onOpenMember != null)
+                    Tooltip(
+                      message: l.history_open_chat,
+                      child: Icon(
+                        Icons.open_in_new,
+                        size: 18,
+                        color: c.accentText,
+                      ),
+                    ),
                 ],
               ),
             ),

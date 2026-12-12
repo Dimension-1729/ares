@@ -17,6 +17,7 @@ enum RoomExecutionPhase {
   pausedMessages,
   pausedTime,
   pausedProvider,
+  stopped,
   quiescent,
 }
 
@@ -45,6 +46,19 @@ class RoomExecutionFeedback {
 
   RoomLogEvent? get pauseEvent {
     final events = presentation.events;
+    if (presentation.authoritativeObservation) {
+      final observation = presentation.driver?.observation;
+      if (observation?.status != RoomObservationStatus.bounded ||
+          observation?.eventSeq == null) {
+        return null;
+      }
+      return events
+          .where(
+            (event) =>
+                event.seq == observation!.eventSeq && event.isBoundedActivity,
+          )
+          .firstOrNull;
+    }
     for (var i = events.length - 1; i >= 0; i--) {
       final event = events[i];
       if (!event.isBoundedActivity) continue;
@@ -89,6 +103,24 @@ class RoomExecutionFeedback {
     }
     if (observedAt == null) return RoomExecutionPhase.checking;
     final driver = presentation.driver;
+    if (presentation.authoritativeObservation) {
+      final observation = driver?.observation;
+      return switch (observation?.status) {
+        RoomObservationStatus.queued => RoomExecutionPhase.queued,
+        RoomObservationStatus.running => RoomExecutionPhase.working,
+        RoomObservationStatus.stopping => RoomExecutionPhase.stopping,
+        RoomObservationStatus.waitingForApproval => RoomExecutionPhase.waiting,
+        RoomObservationStatus.blocked => RoomExecutionPhase.needsAttention,
+        RoomObservationStatus.settled => RoomExecutionPhase.quiescent,
+        RoomObservationStatus.stopped => RoomExecutionPhase.stopped,
+        RoomObservationStatus.bounded => switch (observation?.reasonCode) {
+          'max_rounds' => RoomExecutionPhase.pausedRounds,
+          'max_messages' => RoomExecutionPhase.pausedMessages,
+          _ => RoomExecutionPhase.needsAttention,
+        },
+        _ => RoomExecutionPhase.unknown,
+      };
+    }
     if (driver == null || !driver.running) return RoomExecutionPhase.unknown;
     if (driver.hasPendingApproval ||
         driver.memberActivity.any(
@@ -192,6 +224,7 @@ class RoomExecutionFeedback {
       RoomExecutionPhase.pausedMessages => l.ng_group_feedback_message_limit,
       RoomExecutionPhase.pausedTime => l.ng_group_feedback_time_limit,
       RoomExecutionPhase.pausedProvider => l.ng_group_feedback_provider_limit,
+      RoomExecutionPhase.stopped => l.ng_subagent_stopped,
       RoomExecutionPhase.quiescent => l.ng_group_feedback_quiescent,
     };
   }

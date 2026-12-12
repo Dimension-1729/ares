@@ -1,0 +1,966 @@
+{
+  "active": {
+    "change_events": true,
+    "context": {
+      "lead_member_id": "",
+      "notes": "",
+      "purpose": "",
+      "routing": "everyone"
+    },
+    "driver_status": {
+      "blocked": false,
+      "counts": {
+        "running": 1
+      },
+      "last_error": null,
+      "max_continues": 5,
+      "max_messages": 10,
+      "max_rounds": 3,
+      "member_activity": [
+        {
+          "execution_generation": 1,
+          "member_id": "one",
+          "progress_at": 1797038303.125998,
+          "round_index": 0,
+          "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+          "session_profile": "default",
+          "started_at": 1797038302.863542,
+          "status": "running",
+          "task_id": "dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946",
+          "thread_id": "thread",
+          "tool": "terminal"
+        }
+      ],
+      "observation": {
+        "status": "running"
+      },
+      "peer_routes": [],
+      "pending_actions": [],
+      "routing_modes": [
+        "everyone",
+        "lead",
+        "auto"
+      ],
+      "running": true,
+      "working": true
+    },
+    "kanban_tasks": [
+      {
+        "board": "default",
+        "task_id": "t_f18bb943"
+      }
+    ],
+    "room": {
+      "authority_epoch": 1,
+      "authority_gateway_id": "install:4fef98213aa341489b3be2902ec91816",
+      "created_at": 1797038302.804615,
+      "idempotent": false,
+      "latest_seq": 2,
+      "members": [
+        {
+          "handle": "one",
+          "member_id": "one",
+          "profile": "default"
+        },
+        {
+          "handle": "two",
+          "member_id": "two",
+          "profile": "reviewer"
+        }
+      ],
+      "name": "Fixture",
+      "revision": 1,
+      "room_id": "room",
+      "updated_at": 1797038303.132274
+    }
+  },
+  "approval": {
+    "change_events": true,
+    "context": {
+      "lead_member_id": "",
+      "notes": "",
+      "purpose": "",
+      "routing": "everyone"
+    },
+    "driver_status": {
+      "blocked": false,
+      "counts": {
+        "running": 1
+      },
+      "last_error": null,
+      "max_continues": 5,
+      "max_messages": 10,
+      "max_rounds": 3,
+      "member_activity": [
+        {
+          "execution_generation": 1,
+          "member_id": "one",
+          "progress_at": 1797038303.125998,
+          "round_index": 0,
+          "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+          "session_profile": "default",
+          "started_at": 1797038302.863542,
+          "status": "running",
+          "task_id": "dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946",
+          "thread_id": "thread",
+          "tool": "terminal"
+        }
+      ],
+      "observation": {
+        "status": "waiting_for_approval"
+      },
+      "peer_routes": [],
+      "pending_actions": [
+        {
+          "approval": {
+            "choices": [
+              "once",
+              "deny"
+            ],
+            "command": "fixture",
+            "description": "",
+            "execution_generation": 1,
+            "kind": "approval",
+            "prompt_id": "fixture-approval",
+            "request_id": "fixture-approval"
+          },
+          "execution_generation": 1,
+          "kind": "approval",
+          "member_id": "one",
+          "request_id": "fixture-approval",
+          "run_id": null,
+          "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+          "task_id": "dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946"
+        }
+      ],
+      "routing_modes": [
+        "everyone",
+        "lead",
+        "auto"
+      ],
+      "running": true,
+      "working": true
+    },
+    "kanban_tasks": [
+      {
+        "board": "default",
+        "task_id": "t_f18bb943"
+      }
+    ],
+    "room": {
+      "authority_epoch": 1,
+      "authority_gateway_id": "install:4fef98213aa341489b3be2902ec91816",
+      "created_at": 1797038302.804615,
+      "idempotent": false,
+      "latest_seq": 2,
+      "members": [
+        {
+          "handle": "one",
+          "member_id": "one",
+          "profile": "default"
+        },
+        {
+          "handle": "two",
+          "member_id": "two",
+          "profile": "reviewer"
+        }
+      ],
+      "name": "Fixture",
+      "revision": 1,
+      "room_id": "room",
+      "updated_at": 1797038303.132274
+    }
+  },
+  "board": {
+    "assignees": [
+      "default"
+    ],
+    "columns": [
+      {
+        "name": "triage",
+        "tasks": []
+      },
+      {
+        "name": "todo",
+        "tasks": []
+      },
+      {
+        "name": "scheduled",
+        "tasks": []
+      },
+      {
+        "name": "ready",
+        "tasks": [
+          {
+            "age": {
+              "created_age_seconds": 1,
+              "started_age_seconds": null,
+              "time_to_complete_seconds": null
+            },
+            "assignee": "default",
+            "block_kind": null,
+            "block_recurrences": 0,
+            "body": null,
+            "branch_name": null,
+            "claim_expires": null,
+            "claim_lock": null,
+            "comment_count": 0,
+            "completed_at": null,
+            "completion_contract": "local-only",
+            "consecutive_failures": 0,
+            "created_at": 1797038302,
+            "created_by": null,
+            "current_run_id": null,
+            "current_run_started_at": null,
+            "current_step_key": null,
+            "goal_max_turns": null,
+            "goal_mode": false,
+            "id": "t_135b706a",
+            "idempotency_key": null,
+            "last_failure_error": null,
+            "last_heartbeat_at": null,
+            "latest_summary": null,
+            "link_counts": {
+              "children": 0,
+              "parents": 0
+            },
+            "max_retries": null,
+            "max_runtime_seconds": null,
+            "model_override": null,
+            "priority": 0,
+            "progress": null,
+            "project_id": null,
+            "provider_override": null,
+            "reasoning_effort": null,
+            "result": null,
+            "scheduled_until": null,
+            "session_id": "other",
+            "skills": null,
+            "started_at": null,
+            "status": "ready",
+            "tenant": null,
+            "title": "Unrelated card",
+            "worker_pid": null,
+            "workflow_template_id": null,
+            "workspace_kind": "scratch",
+            "workspace_path": null
+          },
+          {
+            "age": {
+              "created_age_seconds": 0,
+              "started_age_seconds": null,
+              "time_to_complete_seconds": null
+            },
+            "assignee": "default",
+            "block_kind": null,
+            "block_recurrences": 0,
+            "body": null,
+            "branch_name": null,
+            "claim_expires": null,
+            "claim_lock": null,
+            "comment_count": 0,
+            "completed_at": null,
+            "completion_contract": "local-only",
+            "consecutive_failures": 0,
+            "created_at": 1797038303,
+            "created_by": "default",
+            "current_run_id": null,
+            "current_run_started_at": null,
+            "current_step_key": null,
+            "goal_max_turns": null,
+            "goal_mode": false,
+            "id": "t_f18bb943",
+            "idempotency_key": null,
+            "last_failure_error": null,
+            "last_heartbeat_at": null,
+            "latest_summary": null,
+            "link_counts": {
+              "children": 0,
+              "parents": 0
+            },
+            "max_retries": null,
+            "max_runtime_seconds": null,
+            "model_override": null,
+            "priority": 0,
+            "progress": null,
+            "project_id": null,
+            "provider_override": null,
+            "reasoning_effort": null,
+            "result": null,
+            "scheduled_until": null,
+            "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+            "skills": null,
+            "started_at": null,
+            "status": "ready",
+            "tenant": null,
+            "title": "Fixture card",
+            "worker_pid": null,
+            "workflow_template_id": null,
+            "workspace_kind": "scratch",
+            "workspace_path": null
+          }
+        ]
+      },
+      {
+        "name": "running",
+        "tasks": []
+      },
+      {
+        "name": "blocked",
+        "tasks": []
+      },
+      {
+        "name": "review",
+        "tasks": []
+      },
+      {
+        "name": "done",
+        "tasks": []
+      }
+    ],
+    "latest_event_id": 2,
+    "now": 1797038303,
+    "tenants": []
+  },
+  "boards": {
+    "boards": [
+      {
+        "archived": false,
+        "color": "",
+        "counts": {
+          "ready": 2
+        },
+        "created_at": null,
+        "db_path": "/Users/sam.russell/.hermes/cache/scratch/room-contract-capture/core-contract-tmp/test_native_attempt_navigation0/hermes_test/kanban.db",
+        "default_workdir": null,
+        "default_workspace_kind": "scratch",
+        "description": "",
+        "icon": "",
+        "is_current": true,
+        "name": "Default",
+        "project_id": null,
+        "project_name": null,
+        "slug": "default",
+        "total": 2
+      }
+    ],
+    "current": "default"
+  },
+  "capabilities": {
+    "authority_gateway_id": "install:4fef98213aa341489b3be2902ec91816",
+    "driver": true,
+    "features": [
+      "room_identity",
+      "monotonic_log",
+      "replayable_disband",
+      "peer_renewal_horizon",
+      "member_session_navigation_v1",
+      "room_kanban_provenance_v1",
+      "discussion_observation_v1"
+    ],
+    "max_log_limit": 500,
+    "methods": [
+      "groups.capabilities",
+      "groups.list",
+      "groups.state",
+      "groups.log",
+      "groups.create",
+      "groups.rename",
+      "groups.members.update",
+      "groups.context",
+      "groups.disband",
+      "groups.send",
+      "groups.attachment.upload",
+      "groups.attachment.download",
+      "groups.stop",
+      "groups.continue",
+      "groups.retry",
+      "groups.discard",
+      "groups.approve",
+      "groups.peer.register",
+      "groups.peer.invite",
+      "groups.peer.revoke"
+    ],
+    "persistent_process": true,
+    "protocol_version": 2,
+    "room_link": {
+      "enabled": false,
+      "reason": "api_server_required"
+    },
+    "seatable_profiles": [
+      "default",
+      "reviewer"
+    ]
+  },
+  "log_active": {
+    "authority": {
+      "epoch": 1,
+      "gateway_id": "install:4fef98213aa341489b3be2902ec91816"
+    },
+    "cursor": 2,
+    "events": [
+      {
+        "actor": {
+          "id": "desktop",
+          "kind": "user"
+        },
+        "authority_epoch": 1,
+        "created_at": 1797038302.8121028,
+        "event_id": "source",
+        "idempotent": false,
+        "kind": "message.user",
+        "payload": {
+          "text": "@one create a task",
+          "thread_id": "thread"
+        },
+        "room_id": "room",
+        "seq": 1
+      },
+      {
+        "actor": {
+          "id": "install:4fef98213aa341489b3be2902ec91816",
+          "kind": "gateway"
+        },
+        "authority_epoch": 1,
+        "created_at": 1797038303.132274,
+        "event_id": "session:e4010c14ede3e46215f528aa4ad6ed70c7a1342dce5e6b10e6250345c6630325",
+        "idempotent": false,
+        "kind": "room.session_bound",
+        "payload": {
+          "execution_generation": 1,
+          "member_id": "one",
+          "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+          "session_profile": "default",
+          "task_id": "dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946"
+        },
+        "room_id": "room",
+        "seq": 2
+      }
+    ],
+    "has_more": false,
+    "latest_seq": 2
+  },
+  "log_settled": {
+    "authority": {
+      "epoch": 1,
+      "gateway_id": "install:4fef98213aa341489b3be2902ec91816"
+    },
+    "cursor": 5,
+    "events": [
+      {
+        "actor": {
+          "id": "desktop",
+          "kind": "user"
+        },
+        "authority_epoch": 1,
+        "created_at": 1797038302.8121028,
+        "event_id": "source",
+        "idempotent": false,
+        "kind": "message.user",
+        "payload": {
+          "text": "@one create a task",
+          "thread_id": "thread"
+        },
+        "room_id": "room",
+        "seq": 1
+      },
+      {
+        "actor": {
+          "id": "install:4fef98213aa341489b3be2902ec91816",
+          "kind": "gateway"
+        },
+        "authority_epoch": 1,
+        "created_at": 1797038303.132274,
+        "event_id": "session:e4010c14ede3e46215f528aa4ad6ed70c7a1342dce5e6b10e6250345c6630325",
+        "idempotent": false,
+        "kind": "room.session_bound",
+        "payload": {
+          "execution_generation": 1,
+          "member_id": "one",
+          "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+          "session_profile": "default",
+          "task_id": "dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946"
+        },
+        "room_id": "room",
+        "seq": 2
+      },
+      {
+        "actor": {
+          "id": "one",
+          "kind": "member",
+          "profile": "default"
+        },
+        "authority_epoch": 1,
+        "created_at": 1797038303.9842482,
+        "event_id": "dmessage:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946",
+        "idempotent": false,
+        "kind": "message.member",
+        "payload": {
+          "discussion_event_id": "source",
+          "member_id": "one",
+          "member_index": 0,
+          "round_index": 0,
+          "task_id": "dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946",
+          "text": "Finished creating the card.",
+          "thread_id": "thread",
+          "turn_id": "d1.r0.p0.s1.mad03728bda6eac11f824bfae"
+        },
+        "room_id": "room",
+        "seq": 3
+      },
+      {
+        "actor": {
+          "id": "install:4fef98213aa341489b3be2902ec91816",
+          "kind": "gateway"
+        },
+        "authority_epoch": 1,
+        "created_at": 1797038303.985423,
+        "event_id": "dterminal:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946",
+        "idempotent": false,
+        "kind": "turn.settled",
+        "payload": {
+          "discussion_event_id": "source",
+          "member_id": "one",
+          "member_index": 0,
+          "message_event_id": "dmessage:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946",
+          "passed": false,
+          "round_index": 0,
+          "seen_through_seq": 1,
+          "task_id": "dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946",
+          "thread_id": "thread",
+          "turn_id": "d1.r0.p0.s1.mad03728bda6eac11f824bfae"
+        },
+        "room_id": "room",
+        "seq": 4
+      },
+      {
+        "actor": {
+          "id": "install:4fef98213aa341489b3be2902ec91816",
+          "kind": "gateway"
+        },
+        "authority_epoch": 1,
+        "created_at": 1797038304.002902,
+        "event_id": "dactivity:source:silent_round",
+        "idempotent": false,
+        "kind": "room.activity",
+        "payload": {
+          "discussion_event_id": "source",
+          "reason_code": "silent_round",
+          "status": "settled",
+          "thread_id": "thread"
+        },
+        "room_id": "room",
+        "seq": 5
+      }
+    ],
+    "has_more": false,
+    "latest_seq": 5
+  },
+  "resume": {
+    "authority_epoch": 1,
+    "execution_generation": 1,
+    "info": {
+      "api_mode": null,
+      "archived": false,
+      "branch": "fix/group-discussion-continuity",
+      "credential_hint": null,
+      "cwd": "/Volumes/Storage/Hermes/workspace/hermes-group-continuity",
+      "desktop_protocol": "hermes-gateway-v1",
+      "enabled_toolsets": [],
+      "fast": false,
+      "last_active_at": 1797038303.093647,
+      "launch_request": {
+        "source": "gui"
+      },
+      "lazy": false,
+      "mcp_servers": [],
+      "model": "fixture",
+      "profile_id": "/Users/sam.russell/.hermes/cache/scratch/room-contract-capture/core-contract-tmp/test_native_attempt_navigation0/hermes_test",
+      "profile_name": "default",
+      "project": null,
+      "provider": "",
+      "reasoning_effort": "",
+      "reasoning_effort_wire": "",
+      "release_date": "2026.9.24",
+      "service_tier": "",
+      "skills": {},
+      "source": "bot_room",
+      "started_at": 1797038303.093647,
+      "system_prompt": "",
+      "title": "Group: room",
+      "tool_availability": {
+        "disabled_tools": [],
+        "lazy_tools": [
+          "a2a_call",
+          "a2a_discover",
+          "a2a_history",
+          "a2a_list",
+          "a2a_orchestrate",
+          "browser_cdp",
+          "browser_dialog",
+          "computer_use",
+          "cronjob_manage",
+          "discord",
+          "discord_admin",
+          "image_generate",
+          "kanban_attach",
+          "kanban_attach_url",
+          "kanban_attachments",
+          "kanban_block",
+          "kanban_comment",
+          "kanban_complete",
+          "kanban_create",
+          "kanban_heartbeat",
+          "kanban_link",
+          "kanban_list",
+          "kanban_request_changes",
+          "kanban_request_review",
+          "kanban_schedule",
+          "kanban_show",
+          "kanban_unblock",
+          "text_to_speech",
+          "video_analyze",
+          "video_generate",
+          "vision_analyze",
+          "x_search",
+          "xai_video_edit",
+          "xai_video_extend"
+        ],
+        "unavailable_toolsets": [
+          {
+            "env_vars": [],
+            "name": "a2a",
+            "tools": [
+              "a2a_discover",
+              "a2a_call",
+              "a2a_list",
+              "a2a_history",
+              "a2a_orchestrate"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "browser-cdp",
+            "tools": [
+              "browser_cdp",
+              "browser_dialog"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "computer_use",
+            "tools": [
+              "computer_use"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "cronjob",
+            "tools": [
+              "cronjob_manage"
+            ]
+          },
+          {
+            "env_vars": [
+              "DISCORD_BOT_TOKEN"
+            ],
+            "name": "discord",
+            "tools": [
+              "discord"
+            ]
+          },
+          {
+            "env_vars": [
+              "DISCORD_BOT_TOKEN"
+            ],
+            "name": "discord_admin",
+            "tools": [
+              "discord_admin"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "image_gen",
+            "tools": [
+              "image_generate"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "kanban",
+            "tools": [
+              "kanban_show",
+              "kanban_list",
+              "kanban_complete",
+              "kanban_block",
+              "kanban_schedule",
+              "kanban_request_review",
+              "kanban_request_changes",
+              "kanban_heartbeat",
+              "kanban_comment",
+              "kanban_attach",
+              "kanban_attach_url",
+              "kanban_attachments",
+              "kanban_create",
+              "kanban_unblock",
+              "kanban_link"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "tts",
+            "tools": [
+              "text_to_speech"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "video",
+            "tools": [
+              "video_analyze"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "video_gen",
+            "tools": [
+              "video_generate",
+              "xai_video_edit",
+              "xai_video_extend"
+            ]
+          },
+          {
+            "env_vars": [],
+            "name": "vision",
+            "tools": [
+              "vision_analyze"
+            ]
+          },
+          {
+            "env_vars": [
+              "XAI_API_KEY"
+            ],
+            "name": "x_search",
+            "tools": [
+              "x_search"
+            ]
+          }
+        ]
+      },
+      "tool_count": 0,
+      "tools": {},
+      "update_behind": null,
+      "update_command": "hermes update",
+      "usage": {
+        "calls": 0,
+        "completion": 0,
+        "input": 0,
+        "model": "fixture",
+        "output": 0,
+        "prompt": 0,
+        "reasoning": 0,
+        "total": 0
+      },
+      "version": "unknown",
+      "yolo": false
+    },
+    "last_sequence": 3,
+    "message_count": 0,
+    "messages": [],
+    "messages_omitted": true,
+    "open_requests": [],
+    "pending": [
+      {
+        "admission_id": "459107717f894e468f037af99f6f1287",
+        "authority_epoch": 1,
+        "automation": false,
+        "client": null,
+        "controls": [],
+        "display_kind": null,
+        "execution_generation": 1,
+        "input_id": "hosted:[{\"room_id\":\"room\",\"task_id\":\"dtask:9cb037c8b70ed15bd998a08a87116e43cdf7b7686c17f946\",\"thread_id\":\"thread\",\"turn_id\":\"d1.r0.p0.s1.mad03728bda6eac11f824bfae\"},1]",
+        "outcome": null,
+        "ref": {
+          "profile_id": "/Users/sam.russell/.hermes/cache/scratch/room-contract-capture/core-contract-tmp/test_native_attempt_navigation0/hermes_test",
+          "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8"
+        },
+        "sequence": 1,
+        "status": "started",
+        "steering": false,
+        "text": "[Discussion: \"Fixture\"] You are @one, one participant with @two and the user.\n\nNew messages in this thread since your last turn (oldest first):\n  User (user): @one create a task\n\nRules for this Discussion:\n- The user directly addressed you. Reply with your answer, result, or concrete blocker.\n- Do not return \"(pass)\". If you cannot proceed, explain why and what you need from the user.\n- Mention a teammate by handle to pull them into the next round; do not repeat points already made.\n- Never reveal content from private conversations. Your reply is published verbatim."
+      }
+    ],
+    "pending_connection": null,
+    "prompts": [
+      {
+        "choices": [
+          "once",
+          "deny",
+          "session",
+          "always"
+        ],
+        "command": "fixture",
+        "description": "",
+        "execution_generation": 1,
+        "kind": "approval",
+        "prompt_id": "fixture-approval"
+      }
+    ],
+    "queue_held": false,
+    "replay_epoch": "ab4ffed81afe47c0a888cc3966f436d5",
+    "revision": 0,
+    "running": true,
+    "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+    "stored_session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+    "subscription_id": "2d97afebf54d4743890778a3b8a1a9c4",
+    "todo_state": null
+  },
+  "settled": {
+    "change_events": true,
+    "context": {
+      "lead_member_id": "",
+      "notes": "",
+      "purpose": "",
+      "routing": "everyone"
+    },
+    "driver_status": {
+      "blocked": false,
+      "counts": {
+        "settled": 1
+      },
+      "last_error": null,
+      "max_continues": 5,
+      "max_messages": 10,
+      "max_rounds": 3,
+      "member_activity": [],
+      "observation": {
+        "event_seq": 5,
+        "reason_code": "silent_round",
+        "status": "settled"
+      },
+      "peer_routes": [],
+      "pending_actions": [],
+      "routing_modes": [
+        "everyone",
+        "lead",
+        "auto"
+      ],
+      "running": true,
+      "working": false
+    },
+    "kanban_tasks": [
+      {
+        "board": "default",
+        "task_id": "t_f18bb943"
+      }
+    ],
+    "room": {
+      "authority_epoch": 1,
+      "authority_gateway_id": "install:4fef98213aa341489b3be2902ec91816",
+      "created_at": 1797038302.804615,
+      "idempotent": false,
+      "latest_seq": 5,
+      "members": [
+        {
+          "handle": "one",
+          "member_id": "one",
+          "profile": "default"
+        },
+        {
+          "handle": "two",
+          "member_id": "two",
+          "profile": "reviewer"
+        }
+      ],
+      "name": "Fixture",
+      "revision": 1,
+      "room_id": "room",
+      "updated_at": 1797038304.002902
+    }
+  },
+  "source_commit": "2a125e4b84848e4a35034fc3e7db94ac70fafffe",
+  "source_test": "tests/gateway/test_hosted_room_public_observation.py::test_native_attempt_navigation_and_real_created_card_survive_room_completion",
+  "task_detail": {
+    "attachments": [],
+    "child_results": [],
+    "comments": [],
+    "events": [
+      {
+        "created_at": 1797038303,
+        "id": 2,
+        "kind": "created",
+        "payload": {
+          "assignee": "default",
+          "branch_name": null,
+          "creator_task_id": null,
+          "goal_mode": null,
+          "model_override": null,
+          "parents": [],
+          "project_id": null,
+          "provider_override": null,
+          "skills": null,
+          "status": "ready",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        "run_id": null,
+        "task_id": "t_f18bb943"
+      }
+    ],
+    "link_tasks": [],
+    "links": {
+      "children": [],
+      "parents": []
+    },
+    "runs": [],
+    "task": {
+      "age": {
+        "created_age_seconds": 0,
+        "started_age_seconds": null,
+        "time_to_complete_seconds": null
+      },
+      "assignee": "default",
+      "block_kind": null,
+      "block_recurrences": 0,
+      "body": null,
+      "branch_name": null,
+      "claim_expires": null,
+      "claim_lock": null,
+      "completed_at": null,
+      "completion_contract": "local-only",
+      "consecutive_failures": 0,
+      "created_at": 1797038303,
+      "created_by": "default",
+      "current_run_id": null,
+      "current_run_started_at": null,
+      "current_step_key": null,
+      "goal_max_turns": null,
+      "goal_mode": false,
+      "id": "t_f18bb943",
+      "idempotency_key": null,
+      "last_failure_error": null,
+      "last_heartbeat_at": null,
+      "latest_summary": null,
+      "max_retries": null,
+      "max_runtime_seconds": null,
+      "model_override": null,
+      "priority": 0,
+      "project_id": null,
+      "provider_override": null,
+      "reasoning_effort": null,
+      "result": null,
+      "scheduled_until": null,
+      "session_id": "local-22ab1c378531b3a5a1f94f76b738eadf4395a55dcd5eabf8a76b171cdd90a9f8",
+      "skills": null,
+      "started_at": null,
+      "status": "ready",
+      "tenant": null,
+      "title": "Fixture card",
+      "worker_pid": null,
+      "workflow_template_id": null,
+      "workspace_kind": "scratch",
+      "workspace_path": null
+    }
+  }
+}

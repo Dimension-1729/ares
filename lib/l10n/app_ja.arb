@@ -9867,5 +9867,7 @@
   "ng_group_feedback_quiescent": "実行可能なターンなし · 完了は未確認",
   "ng_group_feedback_checked": "確認時刻 {time}",
   "ng_group_feedback_last_activity": "最新のアクティビティ: {activity}",
-  "ng_group_feedback_quiet_short": "実行可能なターンなし"
+  "ng_group_feedback_quiet_short": "実行可能なターンなし",
+  "ng_room_tasks_empty": "確認済みのルームタスクはありません",
+  "ng_room_tasks_failed": "ルームタスクのリンクまたは詳細を読み取れませんでした"
 }

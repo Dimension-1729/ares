@@ -34687,6 +34687,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No runnable turns'**
   String get ng_group_feedback_quiet_short;
+
+  /// No description provided for @ng_room_tasks_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No confirmed room tasks'**
+  String get ng_room_tasks_empty;
+
+  /// No description provided for @ng_room_tasks_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Room task links or details could not be read'**
+  String get ng_room_tasks_failed;
 }
 
 class _AppLocalizationsDelegate

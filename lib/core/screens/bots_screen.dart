@@ -45,6 +45,9 @@ import 'room_settings_screen.dart';
 import 'room_conversation_widgets.dart';
 import 'room_working_agents.dart';
 import 'room_execution_feedback.dart';
+import 'room_kanban_dock.dart';
+import '../services/chat_kanban_dock.dart';
+import '../widgets/kanban_dock.dart' show openChatKanban;
 import '../../nextgen/ui/composer_primitives.dart';
 import '../../nextgen/ui/session_dock.dart' show ngComposerStripMaxHeight;
 import '../../nextgen/data/agent_activity_feed.dart';
@@ -4420,6 +4423,8 @@ class BotRoomScreen extends StatefulWidget {
     this.peerConnectionsLoader,
     this.openPeerSession,
     this.initialBanner,
+    this.openWorkingSession,
+    this.kanbanSource,
   });
 
   final RemoteWorkspaceOwner owner;
@@ -4443,6 +4448,11 @@ class BotRoomScreen extends StatefulWidget {
   @visibleForTesting
   final PeerGatewaySessionOpener? openPeerSession;
   final String? initialBanner;
+  @visibleForTesting
+  final Future<void> Function(BuildContext context, BotChatPage page)?
+  openWorkingSession;
+  @visibleForTesting
+  final ChatKanbanSource? Function()? kanbanSource;
 
   @override
   State<BotRoomScreen> createState() => _BotRoomScreenState();
@@ -4460,6 +4470,10 @@ class _BotRoomScreenState extends State<BotRoomScreen>
 
   RoomSummary _room = RoomSummary(roomId: '', name: '');
   RoomDriverStatus? _driver;
+  RoomKanbanReferences _roomTaskReferences = const RoomKanbanReferences();
+  ChatKanbanDockController? _roomKanban;
+  Object? _roomNavigation;
+  int _roomStateVersion = 0;
   RoomContext? _context;
   RoomCapabilities? _caps;
   List<RoomLogEvent> _log = const [];
@@ -5040,6 +5054,200 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     }
   }
 
+  void _resetRoomKanban() {
+    _roomNavigation = null;
+    _roomStateVersion++;
+    _roomTaskReferences = const RoomKanbanReferences();
+    _roomKanban?.dispose();
+    final owner = widget.owner;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    final factory = widget.kanbanSource;
+    _roomKanban = ChatKanbanDockController(
+      connectionId: widget.connection.id,
+      profile: owner.profile,
+      onlyLinkedCards: true,
+      openSource: factory ?? () => WorkspaceChatKanbanSource(owner),
+      online: () =>
+          mounted &&
+          _appActive &&
+          identical(owner, widget.owner) &&
+          roomId == widget.room.roomId &&
+          ConnectionMutationBarrier.isCurrent(owner.connectionId, account),
+    );
+  }
+
+  void _syncRoomKanban() {
+    final allowed =
+        _caps?.features.contains(RoomObservationFeatures.kanban) == true &&
+        _roomTaskReferences.status == RoomKanbanReferenceStatus.ready;
+    _roomKanban?.replaceLinkedCards([
+      if (allowed)
+        for (final reference in _roomTaskReferences.cards)
+          ChatKanbanSeed(
+            board: reference.board,
+            taskId: reference.taskId,
+            linked: true,
+          ),
+    ]);
+  }
+
+  void _takeRoomObservation(RoomReadResult state) {
+    _room = state.room;
+    _driver = state.driverStatus;
+    _roomTaskReferences = state.kanbanReferences;
+    _lastRoomObservation = DateTime.now();
+    _roomObservationFailed = false;
+    _syncRoomKanban();
+  }
+
+  RoomMemberSessionReference? _workingReference(RoomMember member) =>
+      _roomObservationFresh && _target != null && _owns(_target!)
+      ? currentRoomMemberSession(
+          room: _room,
+          driver: _driver,
+          capabilities: _caps,
+          member: member,
+        )
+      : null;
+
+  Future<void> _openWorkingMember(
+    RoomMember member,
+    RoomMemberSessionReference shown,
+  ) async {
+    final target = _target;
+    if (_roomNavigation != null ||
+        target == null ||
+        !_owns(target) ||
+        _workingReference(member)?.identity != shown.identity) {
+      return;
+    }
+    final token = _roomNavigation = Object();
+    final owner = widget.owner;
+    final connection = widget.connection;
+    final roomId = widget.room.roomId;
+    final authority = (_room.authorityGatewayId, _room.authorityEpoch);
+    bool current() =>
+        mounted &&
+        _appActive &&
+        identical(_roomNavigation, token) &&
+        identical(owner, widget.owner) &&
+        identical(connection, widget.connection) &&
+        roomId == widget.room.roomId &&
+        _owns(target);
+    try {
+      final capabilities = await target.roomCapabilities();
+      if (!current()) return;
+      setState(() {
+        _caps = capabilities;
+        _syncRoomKanban();
+      });
+      Future<bool> confirm() async {
+        final version = ++_roomStateVersion;
+        final state = await target.roomState(roomId);
+        if (!current() || version != _roomStateVersion) return false;
+        setState(() => _takeRoomObservation(state));
+        return (state.room.authorityGatewayId, state.room.authorityEpoch) ==
+                authority &&
+            currentRoomMemberSession(
+                  room: state.room,
+                  driver: state.driverStatus,
+                  capabilities: capabilities,
+                  member: member,
+                )?.identity ==
+                shown.identity;
+      }
+
+      if (!capabilities.features.contains(RoomObservationFeatures.navigation) ||
+          !await confirm()) {
+        if (mounted && current()) {
+          _showSnack(context.sharedL10n.ng_group_workspace_chat_unavailable);
+        }
+        return;
+      }
+      final receipt = await target.resumeRoomMemberSession(shown);
+      if (!current() || !await confirm() || !current()) return;
+      if (!mounted) return;
+      if (!current() || _workingReference(member)?.identity != shown.identity) {
+        return;
+      }
+      final presentation = RoomConversationPresentation(
+        room: _room,
+        driver: _driver,
+        events: _log,
+        roster: _roster,
+        avatars: const {},
+        looks: _localPantheon,
+        fresh: _roomObservationFresh,
+        authoritativeObservation: capabilities.features.contains(
+          RoomObservationFeatures.discussion,
+        ),
+      );
+      final face = presentation.face(context, member, size: 36);
+      final page = BotChatPage(
+        connection: connection,
+        profile: receipt.profile,
+        storedId: receipt.sessionId,
+        title: receipt.title.isEmpty ? member.title : receipt.title,
+        name: member.title,
+        reportActivity: false,
+        face: face,
+        faceAt: (size) => SizedBox.square(
+          dimension: size,
+          child: FittedBox(child: face),
+        ),
+      );
+      final open = widget.openWorkingSession;
+      if (open != null) {
+        await open(context, page);
+      } else {
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => page));
+      }
+    } catch (_) {
+      if (mounted && current()) {
+        _showSnack(context.sharedL10n.ng_group_workspace_chat_unavailable);
+      }
+    } finally {
+      if (mounted && identical(_roomNavigation, token)) {
+        setState(() => _roomNavigation = null);
+        _roomRefresher?.notify();
+      }
+    }
+  }
+
+  Future<void> _openRoomKanban([ChatKanbanCard? card]) async {
+    final dock = _roomKanban;
+    final owner = widget.owner;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    if (dock == null) return;
+    bool current() =>
+        mounted &&
+        identical(dock, _roomKanban) &&
+        identical(owner, widget.owner) &&
+        roomId == widget.room.roomId &&
+        ConnectionMutationBarrier.isCurrent(widget.connection.id, account) &&
+        _caps?.features.contains(RoomObservationFeatures.kanban) == true &&
+        _roomTaskReferences.status == RoomKanbanReferenceStatus.ready &&
+        (card == null ||
+            _roomTaskReferences.cards.any(
+              (reference) =>
+                  reference.board == card.board && reference.taskId == card.id,
+            ));
+    if (!current()) return;
+    await openChatKanban(
+      context,
+      dock: dock,
+      owner: owner,
+      connection: widget.connection,
+      card: card,
+      isCurrent: current,
+      explain: _showSnack,
+    );
+  }
+
   void _bindRoomRefresher() {
     _roomRefresher?.dispose();
     _roomRefresher = LiveChangeRefresher(
@@ -5070,6 +5278,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
     ConnectionMutationBarrier.addListener(_onAccountChanged);
     RoomImageStore.revision.addListener(_onRoomImagesChanged);
+    _resetRoomKanban();
     _bindRoomRefresher();
     _conversationScroll.addListener(() {
       if (_conversationScroll.hasClients) {
@@ -5138,6 +5347,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       _migrationOriginalCheckError = null;
       _migrationActionError = null;
       _outgoingMigrationRecord = null;
+      _resetRoomKanban();
       unawaited(_loadDeviceState());
       unawaited(_load());
     }
@@ -5170,6 +5380,10 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     RoomImageStore.revision.removeListener(_onRoomImagesChanged);
     ConnectionMutationBarrier.removeListener(_onAccountChanged);
     _conversationPoll?.cancel();
+    _roomNavigation = null;
+    _roomStateVersion++;
+    _roomKanban?.dispose();
+    _roomKanban = null;
     _conversationScroll.dispose();
     _roomDetailsController.dispose();
     _conversationRequest++;
@@ -5218,6 +5432,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _lastRoomObservation = null;
     _roomObservationFailed = true;
     _driver = null;
+    _roomNavigation = null;
+    _roomStateVersion++;
+    _roomTaskReferences = const RoomKanbanReferences();
+    _roomKanban?.dispose();
+    _roomKanban = null;
     if (mounted) {
       setState(() {
         _loading = false;
@@ -5241,6 +5460,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   Future<WorkspaceTarget> _bound() async {
     final existing = _target;
     if (existing != null && existing.isCurrent) return existing;
+    _caps = null;
+    _driver = null;
+    _roomNavigation = null;
+    _roomTaskReferences = const RoomKanbanReferences();
+    _syncRoomKanban();
     _unwatchGroups?.call();
     _unwatchGroups = null;
     _pane?.close();
@@ -5266,10 +5490,12 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     final owner = widget.owner;
     final roomId = widget.room.roomId;
     final account = _account;
+    int? stateVersion;
     bool current() =>
         mounted &&
         _appActive &&
         request == _conversationRequest &&
+        (stateVersion == null || stateVersion == _roomStateVersion) &&
         identical(owner, widget.owner) &&
         roomId == widget.room.roomId &&
         ConnectionMutationBarrier.isCurrent(widget.route.connectionId, account);
@@ -5278,18 +5504,14 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     try {
       final target = await _bound();
       if (!current() || !_owns(target)) return;
+      stateVersion = ++_roomStateVersion;
       final state = await target.roomState(
         widget.room.roomId,
         includeDisbanded: widget.room.disbanded,
       );
       if (!current() || !_owns(target)) return;
       observedState = true;
-      setState(() {
-        _room = state.room;
-        _driver = state.driverStatus;
-        _lastRoomObservation = DateTime.now();
-        _roomObservationFailed = false;
-      });
+      setState(() => _takeRoomObservation(state));
       final log = await readRoomConversation(
         read: (since, limit) =>
             target.roomLog(widget.room.roomId, sinceSeq: since, limit: limit),
@@ -5422,10 +5644,9 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       }
       if (!current() || !_owns(target)) return;
       setState(() {
-        _room = state.room;
-        _driver = state.driverStatus;
         _context = state.context;
         _caps = caps;
+        _syncRoomKanban();
         _log = log.events;
         _historyHasOlder =
             !_historyBeginningReached && _log.isNotEmpty && _log.first.seq > 1;
@@ -5908,6 +6129,8 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       },
       looks: _localPantheon,
       fresh: _roomObservationFresh,
+      authoritativeObservation:
+          _caps?.features.contains(RoomObservationFeatures.discussion) == true,
     );
     final feedback = RoomExecutionFeedback(
       presentation: presentation,
@@ -5926,6 +6149,24 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         feedbackRequest == _conversationRequest &&
         feedbackTarget != null &&
         _owns(feedbackTarget);
+    final displayedCapabilities = _caps;
+    RoomMemberSessionReference? displayedReference(RoomMember member) =>
+        currentRoomMemberSession(
+          room: room,
+          driver: driver,
+          capabilities: displayedCapabilities,
+          member: member,
+        );
+    bool canOpenDisplayedMember(RoomMember member) {
+      final shown = displayedReference(member);
+      return mounted &&
+          identical(widget.owner, feedbackOwner) &&
+          widget.room.roomId == room.roomId &&
+          identical(_target, feedbackTarget) &&
+          shown != null &&
+          _workingReference(member)?.identity == shown.identity;
+    }
+
     final visibleEvents = _log
         .where(
           (ev) =>
@@ -6268,6 +6509,31 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                            if (_caps?.features.contains(
+                                  RoomObservationFeatures.kanban,
+                                ) ==
+                                true)
+                              if (_roomKanban case final dock?)
+                                Flexible(
+                                  fit: FlexFit.loose,
+                                  child: TickerMode(
+                                    enabled: _appActive,
+                                    child: RoomKanbanDock(
+                                      dock: dock,
+                                      references: _roomTaskReferences,
+                                      supported:
+                                          _caps?.features.contains(
+                                            RoomObservationFeatures.kanban,
+                                          ) ==
+                                          true,
+                                      available: constraints.maxHeight,
+                                      onOpenCard: (card) =>
+                                          unawaited(_openRoomKanban(card)),
+                                      onShowAll: () =>
+                                          unawaited(_openRoomKanban()),
+                                    ),
+                                  ),
+                                ),
                             if (_workingAgentsExpanded)
                               ConstrainedBox(
                                 constraints: BoxConstraints(
@@ -6280,6 +6546,23 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                   child: RoomWorkingAgentsPanel(
                                     presentation: presentation,
                                     feedback: feedback,
+                                    taskDock:
+                                        _caps?.features.contains(
+                                              RoomObservationFeatures.kanban,
+                                            ) ==
+                                            true
+                                        ? const SizedBox.shrink()
+                                        : null,
+                                    canOpenMember: canOpenDisplayedMember,
+                                    onOpenMember: (member) {
+                                      final shown = displayedReference(member);
+                                      if (shown != null &&
+                                          canOpenDisplayedMember(member)) {
+                                        unawaited(
+                                          _openWorkingMember(member, shown),
+                                        );
+                                      }
+                                    },
                                     onContinue:
                                         feedback.fresh &&
                                             feedbackPause != null &&

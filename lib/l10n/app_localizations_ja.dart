@@ -20630,4 +20630,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => '実行可能なターンなし';
+
+  @override
+  String get ng_room_tasks_empty => '確認済みのルームタスクはありません';
+
+  @override
+  String get ng_room_tasks_failed => 'ルームタスクのリンクまたは詳細を読み取れませんでした';
 }

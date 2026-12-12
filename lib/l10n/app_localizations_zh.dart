@@ -20187,6 +20187,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_group_feedback_quiet_short => '没有可执行的回合';
+
+  @override
+  String get ng_room_tasks_empty => '没有已确认的房间任务';
+
+  @override
+  String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40372,6 +40378,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_group_feedback_quiet_short => '没有可执行的回合';
+
+  @override
+  String get ng_room_tasks_empty => '没有已确认的房间任务';
+
+  @override
+  String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60571,4 +60583,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_group_feedback_quiet_short => '沒有可執行的回合';
+
+  @override
+  String get ng_room_tasks_empty => '沒有已確認的房間任務';
+
+  @override
+  String get ng_room_tasks_failed => '無法讀取房間任務連結或詳細資料';
 }

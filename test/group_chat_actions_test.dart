@@ -23,6 +23,7 @@ import 'package:hermes_android/core/services/ws_client.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
+import 'package:hermes_android/nextgen/ui/composer_primitives.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -447,7 +448,7 @@ void main() {
           find.byKey(const Key('room-approval-blocks-send')),
           findsOneWidget,
         );
-        final sendBtn = tester.widget<ElevatedButton>(
+        final sendBtn = tester.widget<NgComposerSendButton>(
           find.byKey(const Key('room-send-button')),
         );
         expect(sendBtn.onPressed, isNull);
@@ -840,7 +841,15 @@ void main() {
         await tester.pumpWidget(_roomApp(owner, _room()));
         await botsShown(tester, find.byKey(const Key('room-send-button')));
 
-        expect(find.byKey(const Key('room-attach-button')), findsNothing);
+        // Composer parity keeps Plus visible, but unsupported uploads stay disabled.
+        expect(
+          tester
+              .widget<NgComposerAttachButton>(
+                find.byKey(const Key('room-attach-button')),
+              )
+              .onPressed,
+          isNull,
+        );
         expect(find.byKey(const Key('room-retry-t-old')), findsNothing);
         expect(find.byKey(const Key('room-continue-3')), findsNothing);
       },
@@ -956,7 +965,9 @@ void main() {
         );
         expect(
           tester
-              .widget<ElevatedButton>(find.byKey(const Key('room-send-button')))
+              .widget<NgComposerSendButton>(
+                find.byKey(const Key('room-send-button')),
+              )
               .onPressed,
           isNull,
         );

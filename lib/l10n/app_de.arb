@@ -9867,5 +9867,7 @@
   "ng_group_feedback_quiescent": "Keine ausführbaren Züge · Abschluss nicht bestätigt",
   "ng_group_feedback_checked": "Geprüft {time}",
   "ng_group_feedback_last_activity": "Letzte Aktivität: {activity}",
-  "ng_group_feedback_quiet_short": "Keine ausführbaren Züge"
+  "ng_group_feedback_quiet_short": "Keine ausführbaren Züge",
+  "ng_room_tasks_empty": "Keine bestätigten Raumaufgaben",
+  "ng_room_tasks_failed": "Aufgabenlinks oder Details des Raums konnten nicht gelesen werden"
 }

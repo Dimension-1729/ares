@@ -16526,5 +16526,7 @@
       }
     }
   },
-  "ng_group_feedback_quiet_short": "No runnable turns"
+  "ng_group_feedback_quiet_short": "No runnable turns",
+  "ng_room_tasks_empty": "No confirmed room tasks",
+  "ng_room_tasks_failed": "Room task links or details could not be read"
 }

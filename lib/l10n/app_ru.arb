@@ -9867,5 +9867,7 @@
   "ng_group_feedback_quiescent": "Нет доступных ходов · завершение не подтверждено",
   "ng_group_feedback_checked": "Проверено {time}",
   "ng_group_feedback_last_activity": "Последняя активность: {activity}",
-  "ng_group_feedback_quiet_short": "Нет доступных ходов"
+  "ng_group_feedback_quiet_short": "Нет доступных ходов",
+  "ng_room_tasks_empty": "Нет подтверждённых задач комнаты",
+  "ng_room_tasks_failed": "Не удалось прочитать ссылки или сведения о задачах комнаты"
 }
