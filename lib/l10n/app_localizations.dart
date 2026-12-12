@@ -34805,6 +34805,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Optional separate Ares-managed shared-context server installation over verified SSH. Existing servers, providers and history stay untouched. Installation and loopback activation require separate consent; no automatic migration or public listener.'**
   String get whats_new_531_managed_server;
+
+  /// Remote browser control trackpad; not a local browser or model action.
+  ///
+  /// In en, this message translates to:
+  /// **'Trackpad'**
+  String get ng_host_browser_trackpad;
+
+  /// Remote browser control trackpad; not a local browser or model action.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move the cursor. Tap to click.'**
+  String get ng_host_browser_trackpad_hint;
+
+  /// Remote browser control trackpad; not a local browser or model action.
+  ///
+  /// In en, this message translates to:
+  /// **'Click'**
+  String get ng_host_browser_click;
+
+  /// Cumulative 5.3.1 private release follow-up; preserve server/plugin prerequisites.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML files now open as rendered previews, with a Source toggle.'**
+  String get whats_new_531_html_files;
+
+  /// Cumulative 5.3.1 private release follow-up; preserve server/plugin prerequisites.
+  ///
+  /// In en, this message translates to:
+  /// **'In lead-led groups, completed work returns to the lead automatically within room limits. Requires the updated server.'**
+  String get whats_new_531_group_completion;
+
+  /// Cumulative 5.3.1 private release follow-up; preserve server/plugin prerequisites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote browser control now has a trackpad. The updated browser plugin preserves the point you tap.'**
+  String get whats_new_531_browser_precision;
 }
 
 class _AppLocalizationsDelegate

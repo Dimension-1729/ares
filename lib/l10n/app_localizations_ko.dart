@@ -20712,4 +20712,25 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       '검증된 SSH를 통해 별도의 Ares 공유 컨텍스트 서버를 선택적으로 설치할 수 있습니다. 기존 서버, 공급자, 기록은 변경하지 않습니다. 설치와 루프백 시작에는 각각 동의가 필요하며 자동 이전이나 공개 수신은 없습니다.';
+
+  @override
+  String get ng_host_browser_trackpad => '트랙패드';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '드래그하여 커서를 이동하고 탭하여 클릭하세요.';
+
+  @override
+  String get ng_host_browser_click => '클릭';
+
+  @override
+  String get whats_new_531_html_files =>
+      'HTML 파일을 렌더링된 미리보기로 열고 소스 보기로 전환할 수 있습니다.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '리더가 있는 그룹에서는 완료된 작업이 방의 제한 내에서 자동으로 리더에게 돌아갑니다. 업데이트된 서버가 필요합니다.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '원격 브라우저 제어에 트랙패드가 추가되었습니다. 업데이트된 브라우저 플러그인은 탭한 위치를 정확하게 유지합니다.';
 }

@@ -350,7 +350,8 @@ class AttachmentPreviewDialog extends StatelessWidget {
       }
       return _AttachmentPdfPreview(bytes: bytes);
     }
-    if (attachmentIsText(extension)) {
+    if (attachmentIsText(extension) ||
+        isHtmlFilename(controller.ref.filename)) {
       final content = AttachmentTextContent(bytes);
       if (content.text == null) {
         return _AttachmentInfo(

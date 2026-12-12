@@ -20705,4 +20705,25 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       '検証済み SSH で、共有コンテキスト対応の独立した Ares 管理サーバーを任意で導入できます。既存サーバー、プロバイダー、履歴は変更しません。インストールとループバック起動にはそれぞれ同意が必要です。自動移行や公開リスナーはありません。';
+
+  @override
+  String get ng_host_browser_trackpad => 'トラックパッド';
+
+  @override
+  String get ng_host_browser_trackpad_hint => 'ドラッグでカーソルを移動し、タップでクリックします。';
+
+  @override
+  String get ng_host_browser_click => 'クリック';
+
+  @override
+  String get whats_new_531_html_files =>
+      'HTMLファイルを描画されたプレビューで開き、ソース表示に切り替えられます。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'リーダーがいるグループでは、完了した作業がルームの制限内で自動的にリーダーへ戻ります。更新済みサーバーが必要です。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'リモートブラウザーの操作にトラックパッドを追加しました。更新済みブラウザープラグインはタップした位置を正確に保持します。';
 }

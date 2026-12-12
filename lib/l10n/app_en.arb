@@ -11,7 +11,13 @@
   "ng_discover_operation_no_percentage": "The gateway does not report percentage progress.",
   "ng_discover_operation_not_started": "Action not started. Refresh and check permissions.",
   "ng_discover_operation_confirm_update": "Update {name}?",
-  "@ng_discover_operation_confirm_update": {"placeholders": {"name": {"type": "String"}}},
+  "@ng_discover_operation_confirm_update": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "ng_discover_operation_update_ref_notice": "The gateway selects the update revision. The displayed commit is the current catalogue reference; check the installed version afterward.",
   "ng_shared_title": "Bot context & sync",
   "ng_shared_legacy": "Local only · text, this device",
@@ -30,13 +36,37 @@
   "ng_shared_protocol_error": "The server returned an incompatible sharing response. No local fallback was started.",
   "ng_shared_unknown": "Sharing confirmation is unavailable. Recheck the server; this device will not retry a bot submission automatically.",
   "ng_shared_refused": "Server sharing refused ({reason}). No local fallback was started.",
-  "@ng_shared_refused": {"placeholders": {"reason": {"type": "String"}}},
+  "@ng_shared_refused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "ng_shared_pending": "Awaiting source/server confirmation. No bot submission will be retried automatically.",
   "ng_shared_receipt": "Source snapshot: {rows} stored rows · ~{tokens} estimated tokens · {attachments} attachments",
-  "@ng_shared_receipt": {"placeholders": {"rows": {"type": "int"}, "tokens": {"type": "int"}, "attachments": {"type": "int"}}},
+  "@ng_shared_receipt": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "tokens": {
+        "type": "int"
+      },
+      "attachments": {
+        "type": "int"
+      }
+    }
+  },
   "ng_shared_truncated": "Earlier history was omitted to fit the source snapshot limit.",
   "ng_shared_omitted": "Public messages omitted for context limits: {count}",
-  "@ng_shared_omitted": {"placeholders": {"count": {"type": "int"}}},
+  "@ng_shared_omitted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_shared_preview_error": "The authorised attachment could not be read or verified. Recheck server access.",
   "whats_new_530_rooms": "Rooms open as live agent conversations, with public activity, a pinned composer, older history and a room-agent @ picker.",
   "whats_new_530_browser": "Browse with the agent browser, pin page annotations to chat and zoom the host browser view locally.",
@@ -14011,7 +14041,16 @@
   "ng_room_send_unknown_kept": "Delivery is unconfirmed. Your draft and files are kept. Retry uses the same message ID, not a new message.",
   "ng_room_send_rpc_code": "{explanation} (RPC {code})",
   "ng_room_execution_problem": "Room execution reported a problem. Recheck the room status.",
-  "@ng_room_send_rpc_code": {"placeholders": {"explanation": {"type": "String"}, "code": {"type": "int"}}},
+  "@ng_room_send_rpc_code": {
+    "placeholders": {
+      "explanation": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
   "ng_host_browser_zoom_in": "Zoom in",
   "ng_host_browser_zoom_out": "Zoom out",
   "ng_host_browser_zoom_reset": "Reset to fit",
@@ -16603,5 +16642,29 @@
   "whats_new_531_managed_server": "Optional separate Ares-managed shared-context server installation over verified SSH. Existing servers, providers and history stay untouched. Installation and loopback activation require separate consent; no automatic migration or public listener.",
   "@whats_new_531_managed_server": {
     "description": "Opt-in separate managed-server installer. No migration or automatic activation."
+  },
+  "ng_host_browser_trackpad": "Trackpad",
+  "@ng_host_browser_trackpad": {
+    "description": "Remote browser control trackpad; not a local browser or model action."
+  },
+  "ng_host_browser_trackpad_hint": "Drag to move the cursor. Tap to click.",
+  "@ng_host_browser_trackpad_hint": {
+    "description": "Remote browser control trackpad; not a local browser or model action."
+  },
+  "ng_host_browser_click": "Click",
+  "@ng_host_browser_click": {
+    "description": "Remote browser control trackpad; not a local browser or model action."
+  },
+  "whats_new_531_html_files": "HTML files now open as rendered previews, with a Source toggle.",
+  "@whats_new_531_html_files": {
+    "description": "Cumulative 5.3.1 private release follow-up; preserve server/plugin prerequisites."
+  },
+  "whats_new_531_group_completion": "In lead-led groups, completed work returns to the lead automatically within room limits. Requires the updated server.",
+  "@whats_new_531_group_completion": {
+    "description": "Cumulative 5.3.1 private release follow-up; preserve server/plugin prerequisites."
+  },
+  "whats_new_531_browser_precision": "Remote browser control now has a trackpad. The updated browser plugin preserves the point you tap.",
+  "@whats_new_531_browser_precision": {
+    "description": "Cumulative 5.3.1 private release follow-up; preserve server/plugin prerequisites."
   }
 }

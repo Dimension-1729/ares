@@ -21624,6 +21624,28 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       'Instalação opcional de servidor Ares separado com contexto compartilhado por SSH verificado. Servidores, provedores e histórico existentes são mantidos. Instalação e início em loopback exigem consentimentos separados; sem migração automática nem escuta pública.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Painel tátil';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Arraste para mover o cursor. Toque para clicar.';
+
+  @override
+  String get ng_host_browser_click => 'Clicar';
+
+  @override
+  String get whats_new_531_html_files =>
+      'Os ficheiros HTML abrem como pré-visualizações renderizadas, com uma opção para ver o código-fonte.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'Nos grupos com coordenador, o trabalho concluído regressa automaticamente ao coordenador dentro dos limites da sala. Requer o servidor atualizado.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'O controlo do navegador remoto tem agora um painel tátil. O plugin atualizado mantém o ponto exato em que toca.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43218,4 +43240,26 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_531_managed_server =>
       'Instalação opcional de servidor Ares separado com contexto compartilhado por SSH verificado. Servidores, provedores e histórico existentes são mantidos. Instalação e início em loopback exigem consentimentos separados; sem migração automática nem escuta pública.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Touchpad';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Arraste para mover o cursor. Toque para clicar.';
+
+  @override
+  String get ng_host_browser_click => 'Clicar';
+
+  @override
+  String get whats_new_531_html_files =>
+      'Os arquivos HTML abrem como prévias renderizadas, com uma opção para ver o código-fonte.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'Nos grupos com coordenador, o trabalho concluído retorna automaticamente ao coordenador dentro dos limites da sala. Requer o servidor atualizado.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'O controle do navegador remoto agora tem um touchpad. O plugin atualizado mantém o ponto exato em que você toca.';
 }

@@ -10844,5 +10844,11 @@
   "managed_server_ready": "託管執行個體已在回環位址啟動。原生身分核驗已通過，共用仍然關閉。供應商和安全通道需要另行設定。原連線未改變。",
   "managed_server_unknown": "沒有經過驗證的結果。主機、金鑰、下載或回執可能無法使用，或帳號已變更。請勿重新安裝或啟動第二個副本。請使用同一個已驗證 SSH 帳號讀取現有回執。",
   "managed_server_refused": "託管操作遭拒：{reason}。尚未確認相容性或連線。",
-  "whats_new_531_managed_server": "可自願透過已驗證的 SSH 安裝獨立的 Ares 共用內容脈絡伺服器。現有伺服器、供應商和歷史紀錄保持不變。安裝和回環啟動分別需要同意；不會自動移轉或開放公開接聽。"
+  "whats_new_531_managed_server": "可自願透過已驗證的 SSH 安裝獨立的 Ares 共用內容脈絡伺服器。現有伺服器、供應商和歷史紀錄保持不變。安裝和回環啟動分別需要同意；不會自動移轉或開放公開接聽。",
+  "ng_host_browser_trackpad": "觸控板",
+  "ng_host_browser_trackpad_hint": "拖曳以移動游標，輕觸以點擊。",
+  "ng_host_browser_click": "點擊",
+  "whats_new_531_html_files": "HTML 檔案現在以算繪後的預覽開啟，並可切換檢視原始碼。",
+  "whats_new_531_group_completion": "在設有組長的群組中，已完成的工作會在聊天室限制內自動返回組長。需要更新後的伺服器。",
+  "whats_new_531_browser_precision": "遠端瀏覽器控制現已加入觸控板。更新後的瀏覽器外掛可保留準確的點擊位置。"
 }

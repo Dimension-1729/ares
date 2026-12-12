@@ -616,6 +616,82 @@ void main() {
     },
   );
 
+  test('trackpad movement uses the same inverse as direct taps after zoom', () {
+    final transform = HostBrowserViewTransform(
+      const Size(400, 300),
+      const Rect.fromLTWH(0, 50, 400, 200),
+    );
+    transform.place(2, const Offset(-80, -100));
+    final next = transform.moveCursor(
+      const Offset(0.25, 0.5),
+      const Offset(40, -20),
+    );
+    expect(next.dx, closeTo(0.30, 0.000001));
+    expect(next.dy, closeTo(0.45, 0.000001));
+    expect(transform.project(next), const Offset(160, 180));
+    final edge = transform.moveCursor(next, const Offset(999999, 999999));
+    expect(edge.dx, inInclusiveRange(0, 1));
+    expect(edge.dy, inInclusiveRange(0, 1));
+    transform.dispose();
+  });
+
+  testWidgets(
+    'trackpad drag moves only the cursor and Click sends its precise point',
+    (tester) async {
+      final host = ZoomHostFixture();
+      await showZoom(tester, host);
+      expect(key('host-browser-trackpad'), findsNothing);
+      await enableControl(tester);
+      final size = tester.getSize(key('host-browser-viewport'));
+      await tester.ensureVisible(key('host-browser-trackpad'));
+      final gesture = await tester.startGesture(
+        tester.getCenter(key('host-browser-trackpad')),
+      );
+      await gesture.moveBy(const Offset(20, -10));
+      await gesture.up();
+      await tester.pump();
+      expect(host.inputs, isEmpty);
+      await tester.ensureVisible(key('host-browser-trackpad-click'));
+      await tester.tap(key('host-browser-trackpad-click'));
+      await tester.pump();
+      final click = host.inputs.single.$2 as HostBrowserClick;
+      expect(click.x, closeTo(0.5 + 20 / size.width, 0.000001));
+      expect(click.y, closeTo(0.5 - 10 / size.height, 0.000001));
+      await closeZoom(tester);
+    },
+  );
+
+  testWidgets(
+    'trackpad tap clicks once and cancellation or multiple fingers never click',
+    (tester) async {
+      final host = ZoomHostFixture();
+      await showZoom(tester, host);
+      await enableControl(tester);
+      await tester.ensureVisible(key('host-browser-trackpad'));
+      final center = tester.getCenter(key('host-browser-trackpad'));
+      final first = await tester.startGesture(center, pointer: 11);
+      final second = await tester.startGesture(
+        center + const Offset(20, 0),
+        pointer: 12,
+      );
+      await second.up();
+      await first.up();
+      await tester.pump();
+      expect(host.inputs, isEmpty);
+      final cancelled = await tester.startGesture(center, pointer: 13);
+      await cancelled.cancel();
+      await tester.pump();
+      expect(host.inputs, isEmpty);
+      await tester.tapAt(center);
+      await tester.pump();
+      expect(
+        host.inputs.where((row) => row.$2 is HostBrowserClick),
+        hasLength(1),
+      );
+      await closeZoom(tester);
+    },
+  );
+
   test(
     'letterboxed image mapping rejects margins and inverts one transform',
     () {

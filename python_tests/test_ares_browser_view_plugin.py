@@ -43,6 +43,7 @@ class FakeCamofox:
                       "listItemId": "task_x"}]
         self.png = _png(64, 36)
         self.coordinates_supported = True
+        self.viewport: list[int | float] = [1280, 720]
         self.element_at_point = True
         self.down = False
 
@@ -62,7 +63,7 @@ class FakeCamofox:
         if path.endswith("/evaluate"):
             expression = body["expression"]
             if "innerWidth" in expression and "elementFromPoint" not in expression:
-                return {"ok": True, "result": [1280, 720]}
+                return {"ok": True, "result": self.viewport}
             if "elementFromPoint" in expression:
                 return {"ok": True, "result": self.element_at_point}
             return {"ok": True, "result": None}
@@ -175,16 +176,28 @@ class BrowserViewApiTest(unittest.TestCase):
         click = self.fake.posts("/click")[0][3]
         self.assertEqual(click, {"userId": USER, "coordinates": {"x": 640.0, "y": 180.0}})
 
-    def test_click_falls_back_to_marking_the_element_for_a_selector_only_camofox(self):
+    def test_invalid_viewport_never_becomes_a_guessed_click(self):
+        for dimensions in ([0, 720], [True, 720], [float('inf'), 720], [0.5, 720]):
+            with self.subTest(dimensions=dimensions):
+                self.fake.viewport = list(dimensions)
+                self.assertEqual(self._input(type="click", x=0.5, y=0.5).status_code, 502)
+        self.assertEqual(self.fake.posts("/click"), [])
+
+    def test_last_pixel_fraction_is_clamped_inside_the_css_viewport(self):
+        self.assertEqual(self._input(type="click", x=1, y=1).status_code, 200)
+        self.assertEqual(self.fake.posts("/click")[0][3]["coordinates"], {"x": 1279.0, "y": 719.0})
+
+    def test_old_camofox_never_replaces_a_point_with_an_element_centre_click(self):
         self.fake.coordinates_supported = False
         self.assertEqual(self._input(type="click", x=0.5, y=0.5).status_code, 200)
         clicks = self.fake.posts("/click")
-        self.assertEqual(len(clicks), 2)
-        selector = clicks[1][3]["selector"]
-        self.assertRegex(selector, r'^\[data-ares-view-target="[0-9a-f]{32}"\]$')
-        evaluations = [c[3]["expression"] for c in self.fake.posts("/evaluate")]
-        self.assertTrue(any("elementFromPoint(640.0, 360.0)" in e for e in evaluations))
-        self.assertIn("removeAttribute", evaluations[-1])  # the mark is taken down afterwards
+        self.assertEqual(len(clicks), 1)
+        self.assertEqual(clicks[0][3]["coordinates"], {"x": 640.0, "y": 360.0})
+        self.assertFalse(any("selector" in call[3] for call in clicks))
+        # DOM event geometry is exercised against a real browser separately;
+        # this transport fixture only proves scope and no centre-click fallback.
+        self.assertEqual(len(self.fake.posts("/evaluate")), 2)
+        self.assertTrue(all(call[3]["userId"] == USER for call in self.fake.posts("/evaluate")))
 
     def test_click_on_nothing_is_reported_not_forwarded(self):
         self.fake.coordinates_supported = False

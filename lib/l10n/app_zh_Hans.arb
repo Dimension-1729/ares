@@ -9886,5 +9886,11 @@
   "managed_server_ready": "托管实例已在回环地址启动。原生身份核验已通过，共享仍然关闭。提供商和安全隧道需要另行设置。原连接未改变。",
   "managed_server_unknown": "没有经过验证的结果。主机、密钥、下载或回执可能不可用，或者账户已变更。请勿重装或启动第二个副本。请使用同一个已验证 SSH 账户读取现有回执。",
   "managed_server_refused": "托管操作被拒绝：{reason}。尚未确认兼容性或连接。",
-  "whats_new_531_managed_server": "可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。"
+  "whats_new_531_managed_server": "可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。",
+  "ng_host_browser_trackpad": "触控板",
+  "ng_host_browser_trackpad_hint": "拖动以移动光标，轻触以点击。",
+  "ng_host_browser_click": "点击",
+  "whats_new_531_html_files": "HTML 文件现在以渲染后的预览打开，并可切换查看源代码。",
+  "whats_new_531_group_completion": "在设有组长的群组中，已完成的工作会在房间限制内自动返回组长。需要更新后的服务器。",
+  "whats_new_531_browser_precision": "远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。"
 }

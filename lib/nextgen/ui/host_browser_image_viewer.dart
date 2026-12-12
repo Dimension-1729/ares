@@ -95,6 +95,26 @@ class HostBrowserViewTransform extends TransformationController {
   void pan(Offset delta) =>
       place(scale, Offset(value.entry(0, 3), value.entry(1, 3)) + delta);
 
+  Offset project(Offset fraction) => MatrixUtils.transformPoint(
+    value,
+    image.topLeft +
+        Offset(fraction.dx * image.width, fraction.dy * image.height),
+  );
+
+  Offset moveCursor(Offset current, Offset delta) {
+    var position = project(current);
+    final bounds = Offset.zero & viewport;
+    if (!bounds.contains(position)) position = bounds.center;
+    final next = position + delta;
+    return fraction(
+          Offset(
+            next.dx.clamp(0.0, math.max(0.0, viewport.width - 0.001)),
+            next.dy.clamp(0.0, math.max(0.0, viewport.height - 0.001)),
+          ),
+        ) ??
+        current;
+  }
+
   Offset? fraction(Offset local) {
     final scene = toScene(local);
     if (!image.contains(scene)) return null;
@@ -142,6 +162,7 @@ class _ZoomSceneState extends State<_ZoomScene> {
   Timer? _wheelFlush;
   Timer? _tapTimer;
   Offset? _tapPosition;
+  Offset _cursor = const Offset(0.5, 0.5);
 
   bool get _remote => widget.control && !_panMode;
 
@@ -149,6 +170,12 @@ class _ZoomSceneState extends State<_ZoomScene> {
   void initState() {
     super.initState();
     _view = HostBrowserViewTransform(widget.size, Offset.zero & widget.size);
+    _view.addListener(_keepCursorVisible);
+  }
+
+  void _keepCursorVisible() {
+    final next = _view.moveCursor(_cursor, Offset.zero);
+    if (mounted && next != _cursor) setState(() => _cursor = next);
   }
 
   @override
@@ -172,6 +199,7 @@ class _ZoomSceneState extends State<_ZoomScene> {
   void dispose() {
     _tapTimer?.cancel();
     _wheelFlush?.cancel();
+    _view.removeListener(_keepCursorVisible);
     _view.dispose();
     super.dispose();
   }
@@ -268,7 +296,21 @@ class _ZoomSceneState extends State<_ZoomScene> {
       return;
     }
     final fraction = _view.fraction(position);
-    if (fraction != null) widget.onClick(fraction);
+    if (fraction != null) {
+      setState(() => _cursor = fraction);
+      widget.onClick(fraction);
+    }
+  }
+
+  void _trackpadMove(Offset delta) {
+    if (!mounted || !widget.control) return;
+    setState(() => _cursor = _view.moveCursor(_cursor, delta));
+  }
+
+  void _trackpadClick() {
+    if (!mounted || !widget.control || _pointers.isNotEmpty) return;
+    _cancelPendingInput();
+    widget.onClick(_cursor);
   }
 
   void _tap(Offset position) {
@@ -519,14 +561,44 @@ class _ZoomSceneState extends State<_ZoomScene> {
                     child: AnimatedBuilder(
                       animation: _view,
                       child: image,
-                      builder: (context, child) => Transform(
-                        key: const ValueKey('host-browser-transform'),
-                        transform: _view.value,
-                        // The outer detector receives viewport coordinates. Do
-                        // not let hit testing apply the inverse a second time.
-                        transformHitTests: false,
-                        child: child,
-                      ),
+                      builder: (context, child) {
+                        final cursor = _view.project(_cursor);
+                        return Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Transform(
+                              key: const ValueKey('host-browser-transform'),
+                              transform: _view.value,
+                              // Input is mapped through the inverse exactly once.
+                              transformHitTests: false,
+                              child: child,
+                            ),
+                            if (widget.control)
+                              Positioned(
+                                left: cursor.dx - 10,
+                                top: cursor.dy - 10,
+                                child: IgnorePointer(
+                                  child: ExcludeSemantics(
+                                    child: Icon(
+                                      Icons.add_circle_outline,
+                                      key: const ValueKey(
+                                        'host-browser-cursor',
+                                      ),
+                                      size: 20,
+                                      color: colors.accent,
+                                      shadows: const [
+                                        Shadow(
+                                          color: Colors.black,
+                                          blurRadius: 3,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -534,7 +606,121 @@ class _ZoomSceneState extends State<_ZoomScene> {
             ),
           ),
         ),
+        if (widget.control) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  ngL.ng_host_browser_trackpad,
+                  style: NgType.caption.copyWith(color: colors.text2),
+                ),
+              ),
+              TextButton.icon(
+                key: const ValueKey('host-browser-trackpad-click'),
+                onPressed: _trackpadClick,
+                icon: const Icon(Icons.ads_click, size: 18),
+                label: Text(ngL.ng_host_browser_click),
+              ),
+            ],
+          ),
+          _TrackpadSurface(
+            onBegin: _cancelPendingInput,
+            onMove: _trackpadMove,
+            onClick: _trackpadClick,
+          ),
+          Text(
+            ngL.ng_host_browser_trackpad_hint,
+            style: NgType.caption.copyWith(color: colors.textMuted),
+          ),
+        ],
       ],
+    );
+  }
+}
+
+class _TrackpadSurface extends StatefulWidget {
+  const _TrackpadSurface({
+    required this.onBegin,
+    required this.onMove,
+    required this.onClick,
+  });
+  final VoidCallback onBegin;
+  final ValueChanged<Offset> onMove;
+  final VoidCallback onClick;
+
+  @override
+  State<_TrackpadSurface> createState() => _TrackpadSurfaceState();
+}
+
+class _TrackpadSurfaceState extends State<_TrackpadSurface> {
+  final _pointers = <int>{};
+  Offset _previous = Offset.zero;
+  double _travel = 0;
+  bool _cancelled = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = NgColors.of(context);
+    return Semantics(
+      label: ngL.ng_host_browser_trackpad,
+      onTap: widget.onClick,
+      child: Listener(
+        key: const ValueKey('host-browser-trackpad'),
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (event) {
+          if (event.buttons & kPrimaryButton == 0) return;
+          if (_pointers.isEmpty) {
+            widget.onBegin();
+            _travel = 0;
+            _cancelled = false;
+            _previous = event.localPosition;
+          }
+          _pointers.add(event.pointer);
+          if (_pointers.length > 1) _cancelled = true;
+        },
+        onPointerMove: (event) {
+          if (_cancelled ||
+              _pointers.length != 1 ||
+              !_pointers.contains(event.pointer)) {
+            return;
+          }
+          final delta = event.localPosition - _previous;
+          _previous = event.localPosition;
+          _travel += delta.distance;
+          widget.onMove(delta);
+        },
+        onPointerUp: (event) {
+          if (!_pointers.remove(event.pointer)) return;
+          if (_pointers.isEmpty && !_cancelled && _travel < 3) widget.onClick();
+        },
+        onPointerCancel: (event) {
+          _pointers.remove(event.pointer);
+          _cancelled = true;
+        },
+        child: RawGestureDetector(
+          gestures: {
+            EagerGestureRecognizer:
+                GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                  EagerGestureRecognizer.new,
+                  (_) {},
+                ),
+          },
+          child: Container(
+            height: 110,
+            decoration: BoxDecoration(
+              color: colors.surface2,
+              border: Border.all(color: colors.stroke),
+              borderRadius: BorderRadius.circular(NgRadii.sm),
+            ),
+            child: Icon(
+              Icons.touch_app_outlined,
+              color: colors.textMuted,
+              size: 28,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

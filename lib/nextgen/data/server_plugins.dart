@@ -6,7 +6,7 @@ import 'nextgen_gateway.dart';
 /// moving branch is never installed; `test/server_plugins_test.dart` ties each
 /// pin to the plugin files this build ships.
 const aresServerPluginsRef = '3a32f2093b0d40c528a4f8270afa1c6cef3d13f6';
-const aresHostBrowserPluginRef = 'a3250b3823abcd783dec1764f8aa6d70f7ea5e9b';
+const aresHostBrowserPluginRef = '66cada527e522d7026da97b2216cea6a4fee878e';
 
 enum ServerPluginId {
   hostBrowser,

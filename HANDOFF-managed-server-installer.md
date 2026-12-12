@@ -1,5 +1,7 @@
 # Managed server installer handoff — private 60444 source
 
+> Parent combined-cut update: current client pins now use reviewed core `2527abef2e6afafd396fe144e8ee436dd21dbd39`, not the old fc installer baseline. The combined 748-test gate, actual SSH bootstrap and separately consented native activation/readback passed. The hold and baseline paths below are historical; final APK/publication receipts remain the authority for shipping status.
+
 ## Outcome
 
 Implemented a typed opt-in direct-SSH installer and separate loopback activation, with verified host fingerprints, fixed release bytes/digests, frozen owner/host admission, durable UUID receipts, no blind retry and no automatic connection/migration/sharing. Entry points are Shared bot setup and Host operations. Every new string is in all 14 source-ordered ARBs with generated locales; translations are supplied, not English fallbacks. Recut is 5.3.1+6044 / full 60444 / splits 60441–60443; Windows remains 5.3.1.0. 6043/6042 historical fastlane notes and changelog sections remain intact.

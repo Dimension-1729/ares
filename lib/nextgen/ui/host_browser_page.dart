@@ -21,7 +21,7 @@ import 'widgets.dart';
 
 /// Setup guide for a Hermes server without the plugin.
 const hostBrowserGuideUrl =
-    'https://github.com/rusty4444/ares/blob/main/docs/host-browser-view.md';
+    'https://github.com/rusty4444/ares/blob/$aresHostBrowserPluginRef/docs/host-browser-view.md';
 
 /// Where the server downloads the plugin from: this repository, the plugin's
 /// folder, at the one commit this build of Ares was tested with. A moving
@@ -768,23 +768,28 @@ class _NgHostBrowserPageState extends State<NgHostBrowserPage>
         // steps, so a small resize does not refetch at a new size.
         final wanted = ((box.maxWidth * ratio) / 160).ceil() * 160;
         _frameWidth = wanted.clamp(320, 1600);
-        return ListView(
+        // A small, always-built control surface: keyboard/accessibility focus
+        // must be able to reach controls below the image and dedicated trackpad.
+        return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
-          children: [
-            _header(c, tab, status),
-            const SizedBox(height: 10),
-            // With the controls open the picture is shorter, so they are
-            // in reach without scrolling on a phone.
-            _picture(
-              c,
-              tab,
-              math.max(160, box.maxHeight * (_control ? 0.45 : 0.62)),
-            ),
-            if (_control && status.input) ...[
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _header(c, tab, status),
               const SizedBox(height: 10),
-              _controls(c, status),
+              // With the controls open the picture is shorter, so they are
+              // in reach without scrolling on a phone.
+              _picture(
+                c,
+                tab,
+                math.max(160, box.maxHeight * (_control ? 0.45 : 0.62)),
+              ),
+              if (_control && status.input) ...[
+                const SizedBox(height: 10),
+                _controls(c, status),
+              ],
             ],
-          ],
+          ),
         );
       },
     );

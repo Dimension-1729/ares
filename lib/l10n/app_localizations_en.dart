@@ -21311,4 +21311,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       'Optional separate Ares-managed shared-context server installation over verified SSH. Existing servers, providers and history stay untouched. Installation and loopback activation require separate consent; no automatic migration or public listener.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Trackpad';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Drag to move the cursor. Tap to click.';
+
+  @override
+  String get ng_host_browser_click => 'Click';
+
+  @override
+  String get whats_new_531_html_files =>
+      'HTML files now open as rendered previews, with a Source toggle.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'In lead-led groups, completed work returns to the lead automatically within room limits. Requires the updated server.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'Remote browser control now has a trackpad. The updated browser plugin preserves the point you tap.';
 }

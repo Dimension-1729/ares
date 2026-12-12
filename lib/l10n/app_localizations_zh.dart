@@ -20262,6 +20262,26 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       '可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。';
+
+  @override
+  String get ng_host_browser_trackpad => '触控板';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '拖动以移动光标，轻触以点击。';
+
+  @override
+  String get ng_host_browser_click => '点击';
+
+  @override
+  String get whats_new_531_html_files => 'HTML 文件现在以渲染后的预览打开，并可切换查看源代码。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '在设有组长的群组中，已完成的工作会在房间限制内自动返回组长。需要更新后的服务器。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40522,6 +40542,26 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_531_managed_server =>
       '可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。';
+
+  @override
+  String get ng_host_browser_trackpad => '触控板';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '拖动以移动光标，轻触以点击。';
+
+  @override
+  String get ng_host_browser_click => '点击';
+
+  @override
+  String get whats_new_531_html_files => 'HTML 文件现在以渲染后的预览打开，并可切换查看源代码。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '在设有组长的群组中，已完成的工作会在房间限制内自动返回组长。需要更新后的服务器。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60796,4 +60836,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_531_managed_server =>
       '可自願透過已驗證的 SSH 安裝獨立的 Ares 共用內容脈絡伺服器。現有伺服器、供應商和歷史紀錄保持不變。安裝和回環啟動分別需要同意；不會自動移轉或開放公開接聽。';
+
+  @override
+  String get ng_host_browser_trackpad => '觸控板';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '拖曳以移動游標，輕觸以點擊。';
+
+  @override
+  String get ng_host_browser_click => '點擊';
+
+  @override
+  String get whats_new_531_html_files => 'HTML 檔案現在以算繪後的預覽開啟，並可切換檢視原始碼。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '在設有組長的群組中，已完成的工作會在聊天室限制內自動返回組長。需要更新後的伺服器。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '遠端瀏覽器控制現已加入觸控板。更新後的瀏覽器外掛可保留準確的點擊位置。';
 }

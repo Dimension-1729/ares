@@ -21690,4 +21690,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       'Installation facultative d’un serveur Ares distinct à contexte partagé via SSH vérifié. Serveurs, fournisseurs et historique existants sont conservés. Installation et démarrage en boucle locale nécessitent des accords séparés ; aucune migration automatique ni écoute publique.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Pavé tactile';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Faites glisser pour déplacer le curseur. Touchez pour cliquer.';
+
+  @override
+  String get ng_host_browser_click => 'Cliquer';
+
+  @override
+  String get whats_new_531_html_files =>
+      'Les fichiers HTML s’ouvrent en aperçu rendu, avec une option pour afficher le code source.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'Dans les groupes avec coordinateur, le travail terminé lui revient automatiquement dans les limites du salon. Nécessite le serveur mis à jour.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'Le contrôle du navigateur distant dispose d’un pavé tactile. Le plugin mis à jour conserve le point exact touché.';
 }

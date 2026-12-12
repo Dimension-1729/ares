@@ -12,6 +12,16 @@ It is the companion of the [Agent browser](agent-browser.md): that one is a page
 | Works while Ares is closed | No | Yes (you watch when you open Ares) |
 | Server setup | None | The `ares_browser_view` plugin (below) |
 
+## Pointer precision and trackpad (5.3.1 / plugin 1.0.1)
+
+With **Control** enabled, the trackpad below the picture moves a visible local cursor. Drag to position it, then tap the pad or use **Click**. Movement alone sends no browser action. Direct taps and the trackpad share the same zoom/pan coordinate transform. Cancelling a gesture, multiple fingers and leaving the owner/tab do not send a delayed click.
+
+The tap fix requires the updated `ares_browser_view` plugin. The former compatibility fallback clicked an element's centre, which was wrong for canvases and other large elements. The new fallback preserves the actual CSS point. Native coordinate input remains preferred; old Camofox compatibility events are not a substitute for every native pointer capability. Frame points that cannot be reached precisely are refused rather than redirected to the frame centre.
+
+Install the plugin from this APK's pinned revision. For an already installed older copy, use the server's existing plugin management and scan/consent workflow to replace it, then reload/restart only if requested. No scan is bypassed, browser login/data is not migrated or deleted, and this does not create a takeover lease against the agent's own concurrent actions.
+
+The core fix was checked in a task-owned real Camofox instance: a requested `(80, 90)` reached `(340, 160)` before the fix and `(80, 90)` afterwards. Gesture/zoom, cancellation and 320px/2x-text regressions are covered separately. Interaction score: **8/10 before native-device smoke**; remaining checks are device hit-target/latency and the final signed build, not simulated success.
+
 ## What you need
 
 - Ares connected to a Hermes server through its dashboard (the usual Ares connection).

@@ -292,7 +292,7 @@ void main() {
     // update the digest here.
     const shipped = {
       'hermes_plugins/ares_browser_view':
-          '553287d80bac0a18e037c4b9d0f23a15d2f735410d4ca1c24c78c4603d49e93a',
+          '0bc14ac070a61c7a2638ec6928b596325fbdf007678afd7f06cd7717d46b35fe',
       'server/mobile-push':
           'cc00fbaf2dc6d868ca824cceff18193767063f174536413ef82cf593fb69d29b',
       'server/ares-push-relay':

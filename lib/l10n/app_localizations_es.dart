@@ -21629,4 +21629,26 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       'Instalación opcional de un servidor Ares independiente de contexto compartido mediante SSH verificado. Conserva servidores, proveedores e historial existentes. Instalar e iniciar en loopback requieren consentimientos separados; sin migración automática ni escucha pública.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Panel táctil';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Arrastra para mover el cursor. Toca para hacer clic.';
+
+  @override
+  String get ng_host_browser_click => 'Clic';
+
+  @override
+  String get whats_new_531_html_files =>
+      'Los archivos HTML se abren como vistas renderizadas, con una opción para ver el código fuente.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'En los grupos con coordinador, el trabajo terminado vuelve automáticamente al coordinador dentro de los límites de la sala. Requiere el servidor actualizado.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'El control del navegador remoto incluye un panel táctil. El complemento actualizado conserva el punto exacto que tocas.';
 }

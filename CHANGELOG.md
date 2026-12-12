@@ -1,5 +1,9 @@
 ## 5.3.1 private recut — 6044
 
+- HTML file previews render inside Ares with a Source toggle and the existing isolated sandbox.
+- Lead-routed groups report delegated results and return to the coordinator within room limits on the updated server.
+- Remote browser control adds a trackpad and visible cursor; browser plugin 1.0.1 preserves exact tap coordinates instead of centring large elements.
+
 Optional separate Ares-managed shared-context server installation over pinned, verified SSH. Stage and authenticated loopback activation have separate consent. Existing origins, homes, providers, services and history are not migrated. No automatic connection or public listener. Server publication is separate from Android releases; parent owns publication and private signing.
 
 Source identity `5.3.1+6044`: full-private ARM64 `60444`, splits `60441`/`60442`/`60443`, above delivered `60434`. Windows remains `5.3.1.0`. Prior 6043/6042 notes below are retained.

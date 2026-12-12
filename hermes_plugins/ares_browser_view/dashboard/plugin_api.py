@@ -25,6 +25,7 @@ import hashlib
 import io
 import json
 import logging
+import math
 import re
 import struct
 import urllib.error
@@ -322,21 +323,47 @@ async def _viewport(tab_id: str, user: str) -> tuple[float, float]:
     if isinstance(value, dict):  # some builds wrap the value
         value = value.get("value")
     if (isinstance(value, list) and len(value) == 2
-            and all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in value)):
+            and all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                    and math.isfinite(v) and v >= 1 for v in value)):
         return float(value[0]), float(value[1])
     raise HTTPException(status_code=502, detail="Camofox did not report the page size.")
 
 
-_MARK = "data-ares-view-target"
+def _point_click_expression(x: float, y: float) -> str:
+    # Old Camofox only accepts element-centre selector clicks. Dispatch at the
+    # actual viewport point instead; centring a canvas/body is not a point click.
+    return """(() => {
+      const x = %r, y = %r;
+      let el = document.elementFromPoint(x, y);
+      while (el && el.shadowRoot) {
+        const inner = el.shadowRoot.elementFromPoint(x, y);
+        if (!inner || inner === el) break;
+        el = inner;
+      }
+      if (!el || el.localName === 'iframe' || el.localName === 'frame') return false;
+      if (typeof el.focus === 'function') el.focus({preventScroll: true});
+      const base = {bubbles: true, cancelable: true, composed: true,
+                    view: el.ownerDocument.defaultView, clientX: x, clientY: y, button: 0};
+      if (typeof PointerEvent === 'function') {
+        el.dispatchEvent(new PointerEvent('pointerdown', {...base, buttons: 1,
+                         pointerId: 1, pointerType: 'mouse', isPrimary: true}));
+      }
+      el.dispatchEvent(new MouseEvent('mousedown', {...base, buttons: 1}));
+      if (typeof PointerEvent === 'function') {
+        el.dispatchEvent(new PointerEvent('pointerup', {...base, buttons: 0,
+                         pointerId: 1, pointerType: 'mouse', isPrimary: true}));
+      }
+      el.dispatchEvent(new MouseEvent('mouseup', {...base, buttons: 0}));
+      el.dispatchEvent(new MouseEvent('click', {...base, buttons: 0}));
+      return true;
+    })()""" % (float(x), float(y))
 
 
 async def _click_at(tab: str, user: str, x: float, y: float) -> None:
-    """Click the page at CSS point ``(x, y)``.
+    """Prefer native point input; old backends retain the exact DOM event point.
 
-    A Camofox that takes ``coordinates`` gets them. One that only clicks a ref or selector answers
-    400; for it the element under the point is marked and clicked by selector, so the click is still
-    Camofox's own trusted pointer click (on that element's centre). The page of a frame or a closed
-    shadow root is not reachable that way: the click lands on its host element.
+    The compatibility path is not a trusted native pointer and cannot enter
+    cross-origin frames. Refuse those instead of clicking the frame's centre.
     """
     try:
         await asyncio.to_thread(_request, "POST", f"/tabs/{tab}/click",
@@ -345,21 +372,10 @@ async def _click_at(tab: str, user: str, x: float, y: float) -> None:
     except CamofoxUnavailable as exc:
         if exc.upstream != 400:
             raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
-    mark = uuid.uuid4().hex
-    found = await _camofox("POST", f"/tabs/{tab}/evaluate", body={"userId": user, "expression": (
-        "(() => { const el = document.elementFromPoint(%r, %r); if (!el) return false;"
-        " document.querySelectorAll('[%s]').forEach((e) => e.removeAttribute('%s'));"
-        " el.setAttribute('%s', '%s'); return true; })()" % (float(x), float(y), _MARK, _MARK, _MARK, mark))})
-    if not (isinstance(found, dict) and found.get("result") is True):
-        raise HTTPException(status_code=409, detail="nothing to click at that point")
-    try:
-        await _camofox("POST", f"/tabs/{tab}/click", body={"userId": user, "selector": f'[{_MARK}="{mark}"]'})
-    finally:
-        try:  # the click may have navigated: the mark is then already gone
-            await asyncio.to_thread(_request, "POST", f"/tabs/{tab}/evaluate", body={"userId": user, "expression": (
-                "document.querySelectorAll('[%s]').forEach((e) => e.removeAttribute('%s'))" % (_MARK, _MARK))})
-        except CamofoxUnavailable:
-            pass
+    result = await _camofox("POST", f"/tabs/{tab}/evaluate", body={
+        "userId": user, "expression": _point_click_expression(x, y)})
+    if not (isinstance(result, dict) and result.get("result") is True):
+        raise HTTPException(status_code=409, detail="Precise input is unavailable here; update the host Camofox backend.")
 
 
 @router.post("/tabs/{tab_id}/input")
@@ -372,7 +388,8 @@ async def send_input(tab_id: str, body: InputBody) -> dict[str, Any]:
         if body.x is None or body.y is None:
             raise HTTPException(status_code=400, detail="click needs x and y")
         width, height = await _viewport(tab, user)
-        await _click_at(tab, user, round(body.x * width, 1), round(body.y * height, 1))
+        await _click_at(tab, user, min(width - 1, round(body.x * width, 1)),
+                        min(height - 1, round(body.y * height, 1)))
     elif kind == "type":
         if not body.text:
             raise HTTPException(status_code=400, detail="type needs text")

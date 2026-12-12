@@ -21296,4 +21296,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       'تثبيت اختياري لخادم Ares مستقل للسياق المشترك عبر SSH متحقق منه. تبقى الخوادم والمزوّدون والسجل الحالي دون تغيير. يتطلب التثبيت والبدء على loopback موافقتين منفصلتين؛ بلا ترحيل تلقائي أو استماع عام.';
+
+  @override
+  String get ng_host_browser_trackpad => 'لوحة اللمس';
+
+  @override
+  String get ng_host_browser_trackpad_hint => 'اسحب لتحريك المؤشر. المس للنقر.';
+
+  @override
+  String get ng_host_browser_click => 'نقر';
+
+  @override
+  String get whats_new_531_html_files =>
+      'تُفتح ملفات HTML الآن كمعاينات معروضة، مع خيار لعرض المصدر.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'في المجموعات التي يديرها قائد، تعود نتائج العمل إليه تلقائياً ضمن حدود الغرفة. يتطلب ذلك الخادم المحدّث.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'يتضمن التحكم بالمتصفح البعيد الآن لوحة لمس. تحافظ إضافة المتصفح المحدّثة على موضع النقر.';
 }

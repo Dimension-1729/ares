@@ -21557,4 +21557,26 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_531_managed_server =>
       'Окремий сервер спільного контексту Ares за згодою через перевірений SSH. Наявні сервери, провайдери й історія не змінюються. Установлення та запуск на loopback потребують окремих згод; без автоматичного перенесення й публічного слухача.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Трекпад';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Перетягуйте для переміщення курсора. Торкніться для клацання.';
+
+  @override
+  String get ng_host_browser_click => 'Клацнути';
+
+  @override
+  String get whats_new_531_html_files =>
+      'HTML-файли відкриваються як готові сторінки з перемикачем перегляду вихідного коду.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'У групах із координатором результати завершеної роботи автоматично повертаються координатору в межах лімітів кімнати. Потрібен оновлений сервер.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'У керуванні віддаленим браузером з’явилася сенсорна панель. Оновлений плагін зберігає точну точку натискання.';
 }
