@@ -4,4 +4,4 @@ const managedServerSourceCommit = '7b41c451107bdde3243aae488e904632eed0fa28';
 const managedServerInstallerUrl =
     'https://github.com/rusty4444/ares/releases/download/ares-shared-context-v1.0.0/installer.py';
 const managedServerInstallerSha256 =
-    'f65045f0195fba2dccb96a845d1d1cfeb33046d85652c4e950f76377742d2ae9';
+    '18a5080d83647c80e631150af26e3b15a862703ab9ba6549773702b167395b6d';
