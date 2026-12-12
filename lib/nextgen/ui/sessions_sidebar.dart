@@ -32,6 +32,7 @@ import '../../core/widgets/session_organisation.dart';
 import '../data/routines_inbox.dart';
 import '../data/seen_chats.dart';
 import '../data/sidebar_agents.dart';
+import '../data/sidebar_room_status.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
 import 'nextgen_scope.dart';
@@ -1485,6 +1486,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     _loadGroupsFold();
     final query = _search.text.trim().toLowerCase();
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+    agents.setGroupsVisible(!_groupsCollapsed || query.isNotEmpty);
     final roster = agents.agents
         .where(
           (bot) =>
@@ -1849,6 +1851,16 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
 
   Widget _roomRow(NgColors c, NgSidebarAgentsModel agents, RoomSummary room) {
     const faceBox = 26.0;
+    final phase = agents.roomPhase(room.roomId);
+    final (Color? tone, String? status) = switch (phase) {
+      SidebarRoomPhase.working => (c.accent, ngL.ng_agent_status_working),
+      SidebarRoomPhase.waiting => (c.warning, ngL.ng_agent_status_waiting),
+      SidebarRoomPhase.finished => (c.success, ngL.ng_loop_finished),
+      SidebarRoomPhase.error => (c.danger, ngL.ng_agent_status_error),
+      SidebarRoomPhase.paused => (c.warning, ngL.ng_paused),
+      SidebarRoomPhase.unknown => (null, ngL.ng_bots_room_unknown),
+      SidebarRoomPhase.idle => (null, null),
+    };
     final updated = room.updatedAt;
     final when = updated != null && updated > 0
         ? ngAgo(DateTime.fromMillisecondsSinceEpoch((updated * 1000).round()))
@@ -1856,7 +1868,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1),
       child: Material(
-        color: Colors.transparent,
+        color: tone?.withValues(alpha: .12) ?? Colors.transparent,
         borderRadius: BorderRadius.circular(NgRadii.sm),
         child: InkWell(
           key: ValueKey('ng-sidebar-room-${room.roomId}'),
@@ -1871,13 +1883,10 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
               child: Row(
                 children: [
                   Semantics(
-                    value: agents.roomActivity(room.roomId) == null
-                        ? ngL.ng_bots_room_unknown
-                        : null,
+                    value: status,
                     child: AgentActivityHalo(
-                      activity:
-                          agents.roomActivity(room.roomId) ??
-                          AgentActivity.idle,
+                      activity: sidebarRoomActivity(phase),
+                      activityColor: tone,
                       size: faceBox,
                       child: RoomMedallion(
                         key: ValueKey(
@@ -1895,14 +1904,32 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
-                      room.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: NgType.label.copyWith(
-                        color: c.text2,
-                        fontWeight: FontWeight.w500,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          room.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: NgType.label.copyWith(
+                            color: c.text2,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        if (status != null)
+                          Text(
+                            status,
+                            key: ValueKey(
+                              'ng-sidebar-room-status-${room.roomId}',
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: NgType.caption.copyWith(
+                              color: tone ?? c.text3,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   if (when.isNotEmpty) ...[

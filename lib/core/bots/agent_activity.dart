@@ -182,8 +182,10 @@ class AgentActivityHalo extends StatefulWidget {
     required this.activity,
     required this.size,
     required this.child,
+    this.activityColor,
   });
 
+  final Color? activityColor;
   final AgentActivity activity;
   final double size;
   final Widget child;
@@ -240,12 +242,14 @@ class _AgentActivityHaloState extends State<AgentActivityHalo>
   Widget _frame(double t) {
     final c = NgColors.of(context);
     final size = widget.size;
-    final color = switch (widget.activity) {
-      AgentActivity.working => c.success,
-      AgentActivity.waiting => c.warning,
-      AgentActivity.error => c.danger,
-      AgentActivity.idle => Colors.transparent,
-    };
+    final color =
+        widget.activityColor ??
+        switch (widget.activity) {
+          AgentActivity.working => c.success,
+          AgentActivity.waiting => c.warning,
+          AgentActivity.error => c.danger,
+          AgentActivity.idle => Colors.transparent,
+        };
     // 0 → 1 → 0 once per beat; held at its middle when still.
     final pulse = _beat == null ? .6 : .5 - .5 * math.cos(2 * math.pi * t);
     final (glowAlpha, blur) = switch (widget.activity) {

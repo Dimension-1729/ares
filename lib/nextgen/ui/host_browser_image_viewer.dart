@@ -586,9 +586,11 @@ class _ZoomSceneState extends State<_ZoomScene> {
                                       ),
                                       size: 20,
                                       color: colors.accent,
-                                      shadows: const [
+                                      shadows: [
                                         Shadow(
-                                          color: Colors.black,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.shadow,
                                           blurRadius: 3,
                                         ),
                                       ],

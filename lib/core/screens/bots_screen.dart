@@ -4500,6 +4500,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           const Duration(seconds: 12);
   int _conversationRequest = 0;
   bool _workingAgentsExpanded = false;
+  final _workingAgentsScroll = ScrollController(keepScrollOffset: false);
   bool _historyHasOlder = false;
   bool _historyHasNewer = false;
   bool _loadingOlder = false;
@@ -5385,6 +5386,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _roomKanban?.dispose();
     _roomKanban = null;
     _conversationScroll.dispose();
+    _workingAgentsScroll.dispose();
     _roomDetailsController.dispose();
     _conversationRequest++;
     _messageInput.dispose();
@@ -6498,13 +6500,22 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                       top: false,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: ngComposerStripMaxHeight(
-                            (constraints.maxHeight -
-                                    MediaQuery.paddingOf(context).bottom -
-                                    10)
-                                .clamp(0.0, double.infinity)
-                                .toDouble(),
-                          ),
+                          maxHeight: _workingAgentsExpanded
+                              ? (constraints.maxHeight -
+                                            MediaQuery.paddingOf(
+                                              context,
+                                            ).bottom -
+                                            10)
+                                        .clamp(0.0, double.infinity)
+                                        .toDouble() *
+                                    .78
+                              : ngComposerStripMaxHeight(
+                                  (constraints.maxHeight -
+                                          MediaQuery.paddingOf(context).bottom -
+                                          10)
+                                      .clamp(0.0, double.infinity)
+                                      .toDouble(),
+                                ),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -6535,52 +6546,68 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                   ),
                                 ),
                             if (_workingAgentsExpanded)
-                              ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxHeight: constraints.maxHeight * .2,
-                                ),
-                                child: SingleChildScrollView(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
+                              Flexible(
+                                flex: 2,
+                                fit: FlexFit.loose,
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxHeight: constraints.maxHeight * .5,
                                   ),
-                                  child: RoomWorkingAgentsPanel(
-                                    presentation: presentation,
-                                    feedback: feedback,
-                                    taskDock:
-                                        _caps?.features.contains(
-                                              RoomObservationFeatures.kanban,
-                                            ) ==
-                                            true
-                                        ? const SizedBox.shrink()
-                                        : null,
-                                    canOpenMember: canOpenDisplayedMember,
-                                    onOpenMember: (member) {
-                                      final shown = displayedReference(member);
-                                      if (shown != null &&
-                                          canOpenDisplayedMember(member)) {
-                                        unawaited(
-                                          _openWorkingMember(member, shown),
-                                        );
-                                      }
-                                    },
-                                    onContinue:
-                                        feedback.fresh &&
-                                            feedbackPause != null &&
-                                            pauses[feedbackPause.seq]
-                                                    ?.actionable ==
-                                                true &&
-                                            _canContinue &&
-                                            !_acting &&
-                                            !_sending
-                                        ? () {
-                                            if (!ownsFeedback()) return;
+                                  child: Scrollbar(
+                                    controller: _workingAgentsScroll,
+                                    thumbVisibility: true,
+                                    child: SingleChildScrollView(
+                                      key: const Key(
+                                        'room-working-agents-scroll',
+                                      ),
+                                      controller: _workingAgentsScroll,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                      ),
+                                      child: RoomWorkingAgentsPanel(
+                                        presentation: presentation,
+                                        feedback: feedback,
+                                        taskDock:
+                                            _caps?.features.contains(
+                                                  RoomObservationFeatures
+                                                      .kanban,
+                                                ) ==
+                                                true
+                                            ? const SizedBox.shrink()
+                                            : null,
+                                        canOpenMember: canOpenDisplayedMember,
+                                        onOpenMember: (member) {
+                                          final shown = displayedReference(
+                                            member,
+                                          );
+                                          if (shown != null &&
+                                              canOpenDisplayedMember(member)) {
                                             unawaited(
-                                              _continueDiscussion(
-                                                feedbackPause.discussionEventId,
-                                              ),
+                                              _openWorkingMember(member, shown),
                                             );
                                           }
-                                        : null,
+                                        },
+                                        onContinue:
+                                            feedback.fresh &&
+                                                feedbackPause != null &&
+                                                pauses[feedbackPause.seq]
+                                                        ?.actionable ==
+                                                    true &&
+                                                _canContinue &&
+                                                !_acting &&
+                                                !_sending
+                                            ? () {
+                                                if (!ownsFeedback()) return;
+                                                unawaited(
+                                                  _continueDiscussion(
+                                                    feedbackPause
+                                                        .discussionEventId,
+                                                  ),
+                                                );
+                                              }
+                                            : null,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -6706,10 +6733,26 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                       presentation: presentation,
                                       feedback: feedback,
                                       expanded: _workingAgentsExpanded,
-                                      onPressed: () => setState(
-                                        () => _workingAgentsExpanded =
-                                            !_workingAgentsExpanded,
-                                      ),
+                                      onPressed: () {
+                                        final opening = !_workingAgentsExpanded;
+                                        if (opening) _messageFocus.unfocus();
+                                        setState(
+                                          () =>
+                                              _workingAgentsExpanded = opening,
+                                        );
+                                        if (opening) {
+                                          WidgetsBinding.instance
+                                              .addPostFrameCallback((_) {
+                                                if (mounted &&
+                                                    _workingAgentsScroll
+                                                        .hasClients) {
+                                                  _workingAgentsScroll.jumpTo(
+                                                    0,
+                                                  );
+                                                }
+                                              });
+                                        }
+                                      },
                                     ),
                                   ),
                                   NgComposerSendButton(

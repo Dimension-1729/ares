@@ -108,6 +108,56 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
+  testWidgets(
+    'all working agents update without chat messages and fit the expanded panel',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final fixture = RoomContractFixture();
+      final gateway = RoomContractGateway(fixture);
+      final owner = roomContractOwner(gateway, RoomContractHttp(fixture));
+      final boundary = GlobalKey();
+      await tester.pumpWidget(_app(owner, gateway, [], boundary: boundary));
+      await _ready(tester);
+      await _expand(tester);
+      expect(
+        find.byKey(const ValueKey('room-working-agent-one')),
+        findsOneWidget,
+      );
+
+      // UI edge-case data derived from the captured native shape: do not claim
+      // these synthetic parallel task rows are a fresh native-admission proof.
+      (gateway.state['driver_status'] as Map)['member_activity'] = [
+        {...fixture.row, 'status': 'idle'},
+        fixture.row,
+        {'member_id': 'two', 'status': 'running', 'tool': 'terminal'},
+      ];
+      final previousLog = cloneRoomJson(gateway.log);
+      await _tick(tester);
+      expect(gateway.log, previousLog);
+      final viewport = tester.getRect(
+        find
+            .ancestor(
+              of: find.byKey(const Key('room-working-agents-panel')),
+              matching: find.byType(SingleChildScrollView),
+            )
+            .first,
+      );
+      for (final member in ['one', 'two']) {
+        final row = find.byKey(ValueKey('room-working-agent-$member'));
+        expect(row, findsOneWidget);
+        final bounds = tester.getRect(row);
+        expect(bounds.top, greaterThanOrEqualTo(viewport.top));
+        expect(bounds.bottom, lessThanOrEqualTo(viewport.bottom));
+      }
+      await _capture(tester, boundary, 'group-all-working');
+      expect(tester.takeException(), isNull);
+      await _close(tester, owner);
+    },
+  );
+
   test(
     'frozen serialization contains actual native/session/card provenance',
     () {

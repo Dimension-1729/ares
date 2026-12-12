@@ -14,6 +14,7 @@ import '../nextgen_preferences.dart';
 import '../ui/nextgen_scope.dart';
 import '../../core/bots/agent_activity.dart';
 import 'agent_activity_feed.dart';
+import 'sidebar_room_status.dart';
 
 /// One agent session entry surfaced in the sidebar's Agents section, pairing
 /// the owning [bot] with its [session].
@@ -34,9 +35,13 @@ final class NgSidebarAgentSession {
 /// against a monotonic generation counter so stale replies after an A→B→A
 /// connection or profile switch are dropped.
 class NgSidebarAgentsModel extends ChangeNotifier {
-  NgSidebarAgentsModel(NgScope scope, {RemoteWorkspaceOwner? owner})
-    : _scope = scope,
-      _ownerOverride = owner {
+  NgSidebarAgentsModel(
+    NgScope scope, {
+    RemoteWorkspaceOwner? owner,
+    DateTime Function()? clock,
+  }) : _scope = scope,
+       _clock = clock ?? DateTime.now,
+       _ownerOverride = owner {
     _sectionExpanded = !NextGenPreferences.sidebarAgentsCollapsed(scope.prefs);
     _localPantheon = readLocalPantheonLooks(scope.prefs, scope.connection.id);
     _roomImages = RoomImageStore.readAll(scope.prefs, scope.connection.id);
@@ -47,9 +52,22 @@ class NgSidebarAgentsModel extends ChangeNotifier {
     _feed.addListener(_onActivity);
   }
 
+  final DateTime Function() _clock;
   late NgAgentActivityFeed _feed;
-  final Map<String, AgentActivity?> _roomActivity = {};
+  final Map<String, ({SidebarRoomPhase phase, DateTime checked})>
+  _roomActivity = {};
   bool _readingRoomActivity = false;
+  bool _groupsVisible = true;
+
+  void setGroupsVisible(bool visible) {
+    if (_disposed || _groupsVisible == visible) return;
+    _groupsVisible = visible;
+    if (!visible) {
+      _roomActivity.clear();
+    } else {
+      scheduleMicrotask(() => unawaited(_refreshRoomActivity()));
+    }
+  }
 
   AgentActivity activityOf(BotRosterProfile bot) => _feed.board.of(bot.name, [
     bot.canonicalSessionId,
@@ -59,8 +77,23 @@ class NgSidebarAgentsModel extends ChangeNotifier {
   AgentActivity sessionActivity(String id) => _feed.board.of('', [id]);
   bool get activityKnown => _feed.known;
   AgentActivityBoard get activityBoard => _feed.board;
-  AgentActivity? roomActivity(String id) =>
-      _feed.foreground ? _roomActivity[id] : null;
+  SidebarRoomPhase roomPhase(String id) {
+    final value = _roomActivity[id];
+    if (!_feed.foreground ||
+        _target?.isCurrent != true ||
+        value == null ||
+        _clock().difference(value.checked) > const Duration(seconds: 8)) {
+      return SidebarRoomPhase.unknown;
+    }
+    return value.phase;
+  }
+
+  AgentActivity? roomActivity(String id) {
+    final phase = roomPhase(id);
+    return phase == SidebarRoomPhase.unknown
+        ? null
+        : sidebarRoomActivity(phase);
+  }
 
   void _onActivity() {
     if (_disposed) return;
@@ -72,6 +105,9 @@ class NgSidebarAgentsModel extends ChangeNotifier {
   Future<void> _refreshRoomActivity() async {
     if (_readingRoomActivity ||
         !_sidebarOpen ||
+        !_groupsVisible ||
+        !_sectionExpanded ||
+        !_filterAllows ||
         !_feed.foreground ||
         _disposed ||
         !_hasLoaded ||
@@ -83,54 +119,46 @@ class NgSidebarAgentsModel extends ChangeNotifier {
     final generation = _generation;
     try {
       final target = await resolveTarget();
+      if (!_sidebarOpen ||
+          !_groupsVisible ||
+          !_sectionExpanded ||
+          !_filterAllows ||
+          !_feed.foreground ||
+          generation != _generation ||
+          !ownsTarget(target)) {
+        return;
+      }
+      final caps = await target.roomCapabilities();
+      final primary = caps.features.contains(
+        RoomObservationFeatures.discussion,
+      );
       for (final room in rooms) {
         if (!_sidebarOpen ||
+            !_groupsVisible ||
+            !_sectionExpanded ||
+            !_filterAllows ||
             !_feed.foreground ||
             generation != _generation ||
             !ownsTarget(target)) {
           return;
         }
-        AgentActivity? activity;
+        var phase = SidebarRoomPhase.unknown;
         try {
           final state = await target.roomState(room.roomId);
-          final driver = state.driverStatus;
-          if (driver != null &&
-              driver.running &&
-              driver.memberActivityAvailable) {
-            activity =
-                driver.hasPendingApproval ||
-                    driver.memberActivity.any(
-                      (a) => const [
-                        'waiting',
-                        'blocked',
-                        'awaiting_approval',
-                      ].contains(a.status),
-                    )
-                ? AgentActivity.waiting
-                : driver.working ||
-                      driver.memberActivity.any(
-                        (a) => const [
-                          'queued',
-                          'running',
-                          'starting',
-                          'stopping',
-                        ].contains(a.status),
-                      )
-                ? AgentActivity.working
-                : driver.lastError != null
-                ? AgentActivity.error
-                : AgentActivity.idle;
-          }
+          phase = sidebarRoomPhase(state.driverStatus, primary: primary);
         } catch (_) {
-          /* Unknown is not evidence of idle or failure. */
+          // Failed reads revoke the previous positive room-run state.
         }
         if (!_sidebarOpen ||
+            !_groupsVisible ||
+            !_sectionExpanded ||
+            !_filterAllows ||
             !_feed.foreground ||
             generation != _generation ||
             !ownsTarget(target)) {
           return;
         }
-        _roomActivity[room.roomId] = activity;
+        _roomActivity[room.roomId] = (phase: phase, checked: _clock());
       }
       if (!_disposed) notifyListeners();
     } catch (_) {

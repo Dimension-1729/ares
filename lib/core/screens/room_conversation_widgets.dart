@@ -63,19 +63,35 @@ class RoomConversationPresentation {
     )) {
       return AgentActivity.waiting;
     }
-    for (final value in driver!.memberActivity) {
-      if (value.memberId != member.memberId) continue;
-      return switch (value.status) {
-        'queued' ||
-        'running' ||
-        'working' ||
-        'starting' ||
-        'stopping' => AgentActivity.working,
-        'waiting' || 'blocked' || 'awaiting_approval' => AgentActivity.waiting,
-        'failed' || 'error' => AgentActivity.error,
-        _ => AgentActivity.idle,
-      };
+    // A member may own multiple task rows. An older idle row must not mask
+    // another current task, and task ordering must not change the visible agent.
+    final rows = driver!.memberActivity
+        .where((row) => row.memberId == member.memberId)
+        .toList();
+    if (rows.any(
+      (row) => const [
+        'waiting',
+        'blocked',
+        'awaiting_approval',
+      ].contains(row.status),
+    )) {
+      return AgentActivity.waiting;
     }
+    if (rows.any(
+      (row) => const [
+        'queued',
+        'running',
+        'working',
+        'starting',
+        'stopping',
+      ].contains(row.status),
+    )) {
+      return AgentActivity.working;
+    }
+    if (rows.any((row) => const ['failed', 'error'].contains(row.status))) {
+      return AgentActivity.error;
+    }
+    if (rows.isNotEmpty) return AgentActivity.idle;
     for (final event in events.reversed) {
       if (memberFor(event)?.memberId != member.memberId) continue;
       if (event.kind == 'turn.failed') return AgentActivity.error;
@@ -121,10 +137,25 @@ class RoomConversationPresentation {
 
   String tool(RoomMember member) {
     if (!activityKnown) return '';
-    for (final value in driver!.memberActivity) {
-      if (value.memberId == member.memberId) return safeTool(value.tool);
-    }
-    return '';
+    final tools = driver!.memberActivity
+        .where(
+          (row) =>
+              row.memberId == member.memberId &&
+              const [
+                'queued',
+                'running',
+                'working',
+                'starting',
+                'stopping',
+                'waiting',
+                'blocked',
+                'awaiting_approval',
+              ].contains(row.status),
+        )
+        .map((row) => safeTool(row.tool))
+        .where((tool) => tool.isNotEmpty)
+        .toSet();
+    return tools.join(' · ');
   }
 
   String status(BuildContext context, RoomMember member) {
@@ -141,11 +172,20 @@ class RoomConversationPresentation {
     if (!activityKnown) {
       return context.sharedL10n.ng_bots_room_unknown;
     }
-    for (final row in driver!.memberActivity) {
-      if (row.memberId != member.memberId) continue;
-      if (row.status == 'queued') return context.sharedL10n.ng_subagent_queued;
-      if (row.status == 'stopping') {
+    final rows = driver!.memberActivity
+        .where((row) => row.memberId == member.memberId)
+        .toList();
+    if (activity(member) == AgentActivity.working) {
+      if (rows.any(
+        (row) => const ['running', 'working', 'starting'].contains(row.status),
+      )) {
+        return context.sharedL10n.ng_agent_status_working;
+      }
+      if (rows.any((row) => row.status == 'stopping')) {
         return context.sharedL10n.ng_group_feedback_stopping;
+      }
+      if (rows.any((row) => row.status == 'queued')) {
+        return context.sharedL10n.ng_subagent_queued;
       }
     }
     return switch (activity(member)) {

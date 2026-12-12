@@ -27,6 +27,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/bots_review_fixture.dart';
 import 'support/discover_responsive_capture.dart';
 import 'support/settings_fixture.dart';
+import 'support/room_contract_fixture.dart';
+import 'package:hermes_android/nextgen/data/sidebar_room_status.dart';
 
 SavedConnection _connection({
   String id = 'c-sidebar',
@@ -498,7 +500,12 @@ void main() {
         final bots = _ConfigurableBotsGateway();
         final owner = _ownerFor(bots);
         final sessions = NgSessionsModel(scope);
-        final agents = NgSidebarAgentsModel(scope, owner: owner);
+        var clock = DateTime.utc(2030);
+        final agents = NgSidebarAgentsModel(
+          scope,
+          owner: owner,
+          clock: () => clock,
+        );
         final feed = NgAgentActivityFeed.forGateway(gateway);
         // Two consumers still share one active_list flight/timer.
         feed.retain();
@@ -586,6 +593,80 @@ void main() {
             ).writeAsBytes(bytes);
           });
         }
+        // A capability-advertised committed terminal observation wins over
+        // contradictory legacy flags. Quiet/failed/missing reads never turn green.
+        final native = RoomContractFixture();
+        var state = native.settled;
+        var failRoomRead = false;
+        bots.roomOverride = (method, params) {
+          if (method == 'groups.capabilities') {
+            return {'result': native.capabilities};
+          }
+          if (method != 'groups.state') return null;
+          if (failRoomRead) throw StateError('room unavailable');
+          return {
+            'result': {...state, 'room': bots.rooms[params['room_id']]},
+          };
+        };
+        await feed.refresh();
+        await _settle(tester, 12);
+        expect(agents.roomPhase('room-ops'), SidebarRoomPhase.finished);
+        final material = tester.widget<Material>(
+          find.ancestor(of: room, matching: find.byType(Material)).first,
+        );
+        expect(material.color, colors.success.withValues(alpha: .12));
+        final status = find.byKey(
+          const ValueKey('ng-sidebar-room-status-room-ops'),
+        );
+        expect(tester.widget<Text>(status).data, ngL.ng_loop_finished);
+        if (captureDirectory != null) {
+          final bytes = await captureResponsiveWidget(
+            tester,
+            capture,
+            'group-finished-sidebar',
+          );
+          await tester.runAsync(
+            () => File(
+              '$captureDirectory/sidebar-finished.png',
+            ).writeAsBytes(bytes),
+          );
+        }
+        clock = clock.add(const Duration(seconds: 9));
+        expect(agents.roomPhase('room-ops'), SidebarRoomPhase.unknown);
+        state = native.active;
+        await feed.refresh();
+        await _settle(tester, 12);
+        expect(agents.roomPhase('room-ops'), SidebarRoomPhase.working);
+        expect(
+          tester
+              .widget<Material>(
+                find.ancestor(of: room, matching: find.byType(Material)).first,
+              )
+              .color,
+          colors.accent.withValues(alpha: .12),
+        );
+        failRoomRead = true;
+        await feed.refresh();
+        await _settle(tester, 12);
+        expect(agents.roomPhase('room-ops'), SidebarRoomPhase.unknown);
+        failRoomRead = false;
+        await feed.refresh();
+        await _settle(tester, 12);
+        await tester.tap(
+          find.byKey(const ValueKey('ng-sidebar-groups-toggle')),
+        );
+        await _settle(tester);
+        final hiddenReads = bots.calls
+            .where((call) => call.method == 'groups.state')
+            .length;
+        await feed.refresh();
+        await _settle(tester);
+        expect(
+          bots.calls.where((call) => call.method == 'groups.state').length,
+          hiddenReads,
+        );
+        expect(agents.roomPhase('room-ops'), SidebarRoomPhase.unknown);
+
         gateway.activeRows = [
           {'id': 'sess-canonical-workbot', 'status': 'waiting'},
         ];
