@@ -15,6 +15,7 @@ import 'package:hermes_android/core/render/rich_blocks.dart';
 import 'package:hermes_android/core/render/rich_transcript.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/hermes_sign_in.dart';
+import 'package:hermes_android/core/services/verbose_mode_preference.dart';
 import 'package:hermes_android/core/services/ws_client.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/data/chat_controller.dart';
@@ -465,6 +466,8 @@ void main() {
     testWidgets('R1b NextGen expands a vision row with a data URL in budget', (
       tester,
     ) async {
+      // This probe expands the disclosures; start explicitly collapsed.
+      await VerboseModePreferenceStore.setEnabled(false);
       final gateway = NextGenGateway(_ngConnection('c1'));
       addTearDown(gateway.dispose);
       final chat = _ngChat(gateway, 's', [
@@ -494,10 +497,18 @@ void main() {
         {'role': 'assistant', 'content': 'It is a cat.'},
       ]);
       await _pumpNg(tester, gateway, chat);
-      await tester.tap(find.text('Used vision_analyze'));
+      // Verbose mode may already have the group open; do not collapse it.
+      if (find.text('vision_analyze').evaluate().isEmpty) {
+        await tester.ensureVisible(find.text('Used vision_analyze'));
+        await tester.pump();
+        await tester.tap(find.text('Used vision_analyze'));
+        await tester.pump();
+      }
+      await tester.ensureVisible(find.text('vision_analyze'));
       await tester.pump();
       final watch = Stopwatch()..start();
       await tester.tap(find.text('vision_analyze'));
+      await tester.pump();
       await tester.pump();
       final ms = watch.elapsedMilliseconds;
       expect(ms, lessThan(_frameBudgetMs), reason: 'expand frame ${ms}ms');

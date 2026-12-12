@@ -123,6 +123,21 @@ class TranscriptReaderState extends State<TranscriptReader> {
   final _focus = FocusNode();
   bool _open = false, _userScrolling = false;
   int _generation = 0;
+  int? _navigationGeneration;
+
+  /// User find/timeline navigation takes priority over background reflow anchors.
+  bool get isNavigating => _navigationGeneration == _generation;
+
+  void _navigateTo(Object id, {double alignment = 0.32}) {
+    final generation = ++_generation;
+    _navigationGeneration = generation;
+    unawaited(
+      _reveal(generation, id, alignment: alignment).whenComplete(() {
+        if (_navigationGeneration == generation) _navigationGeneration = null;
+      }),
+    );
+  }
+
   Object? _selectedId;
   int _occurrence = 0;
   bool _passageUnavailable = false;
@@ -302,7 +317,7 @@ class TranscriptReaderState extends State<TranscriptReader> {
       _occurrence = occurrence;
       _passageUnavailable = false;
     });
-    unawaited(_reveal(++_generation, id));
+    _navigateTo(id);
   }
 
   /// Scrolls directly to a loaded entry (used by the sticky prompt header and
@@ -315,7 +330,7 @@ class TranscriptReaderState extends State<TranscriptReader> {
         _passageUnavailable = false;
       });
     }
-    unawaited(_reveal(++_generation, id, alignment: alignment));
+    _navigateTo(id, alignment: alignment);
   }
 
   /// Opens the prompt timeline dialog.
@@ -426,9 +441,9 @@ class TranscriptReaderState extends State<TranscriptReader> {
             ? pos.pixels +
                   (widget.reverse ? 1 : -1) *
                       (globalTop - row.localToGlobal(Offset.zero).dy)
-            : RenderAbstractViewport.of(
-                box,
-              ).getOffsetToReveal(box, alignment, rect: glyphs?.rects.first).offset;
+            : RenderAbstractViewport.of(box)
+                  .getOffsetToReveal(box, alignment, rect: glyphs?.rects.first)
+                  .offset;
         pos.jumpTo(
           off.clamp(pos.minScrollExtent, pos.maxScrollExtent).toDouble(),
         );

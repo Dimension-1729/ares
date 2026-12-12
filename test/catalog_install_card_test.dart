@@ -99,8 +99,15 @@ class _Gateway extends NextGenGateway {
     Map<String, dynamic> params, {
     Duration timeout = const Duration(seconds: 30),
   }) async {
-    // Read-only composer diagnostics are not catalog/user action commands.
-    if (method == 'session.context_breakdown') return {};
+    // Composer diagnostics and shared-turn discovery are read-only, not
+    // catalog/user action commands. This legacy fixture advertises neither.
+    if (const {
+      'session.context_breakdown',
+      'chat.bridge.describe',
+      'chat.bridge.list',
+    }.contains(method)) {
+      return {};
+    }
     calls.add((method, params));
     return switch (method) {
       'connection.respond' => {'status': 'ok', 'settled': false},

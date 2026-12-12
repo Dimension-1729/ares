@@ -682,7 +682,9 @@ void main() {
       // 4. Mobile Light — Plugin details + bundled raster screenshot fixture + video Play control
       await tester.tap(find.byKey(const Key('discover-plugin-details-kanban')));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const ValueKey('discover-play-demo')));
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('discover-play-demo')),
+      );
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 150)),
       );
@@ -692,7 +694,9 @@ void main() {
         captureKey,
         '04_mobile_light_details_media_fixture.png',
       );
-      await tester.ensureVisible(find.byKey(const Key('discover-detail-close')));
+      await tester.ensureVisible(
+        find.byKey(const Key('discover-detail-close')),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('discover-detail-close')));
       await tester.pumpAndSettle();
@@ -721,18 +725,29 @@ void main() {
       await tester.scrollUntilVisible(
         find.byKey(const Key('discover-plugin-install-memory-palace')),
         120,
-        scrollable: find
-            .descendant(
-              of: find.byKey(const Key('discover-list')),
-              matching: find.byWidgetPredicate(
-                (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-              ),
-            ),
+        scrollable: find.descendant(
+          of: find.byKey(const Key('discover-list')),
+          matching: find.byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          ),
+        ),
       );
       await tester.tap(
         find.byKey(const Key('discover-plugin-install-memory-palace')),
       );
-      await tester.pumpAndSettle();
+      // Preparation intentionally animates until consent. Wait for the actual
+      // confirmation, not pumpAndSettle on an indeterminate progress bar.
+      final confirmation = find.byKey(const Key('discover-confirm-cancel'));
+      final deadline = Stopwatch()..start();
+      while (confirmation.evaluate().isEmpty &&
+          deadline.elapsed < const Duration(seconds: 6)) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(confirmation, findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 300));
       await _captureBoundary(
         tester,
         captureKey,
@@ -767,6 +782,18 @@ void main() {
       await tester.tap(find.byKey(const Key('discover-plugin-toggle-kanban')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('discover-plugin-update-kanban')));
+      final updateConsent = find.byKey(const Key('discover-confirm-update'));
+      final updateDeadline = Stopwatch()..start();
+      while (updateConsent.evaluate().isEmpty &&
+          updateDeadline.elapsed < const Duration(seconds: 6)) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(updateConsent, findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(updateConsent);
       await tester.pumpAndSettle();
       await _captureBoundary(
         tester,
