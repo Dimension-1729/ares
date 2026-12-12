@@ -23,6 +23,7 @@ import 'package:hermes_android/nextgen/data/slash_exec.dart';
 import 'package:hermes_android/nextgen/nextgen_l10n.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/canonical_wire_contracts.g.dart' show sessionControlActions;
 import 'support/strict_authority_server.dart';
 import 'support/wire_capture.dart';
 
@@ -150,7 +151,9 @@ void main() {
     () async {
       final chat = await opened();
       final directory = await Directory.systemTemp.createTemp('wire-capture');
-      addTearDown(() => directory.delete(recursive: true));
+      addTearDown(() async {
+        if (await directory.exists()) await directory.delete(recursive: true);
+      });
       final png = File('${directory.path}/shot.png')
         ..writeAsBytesSync(const [137, 80, 78, 71, 13, 10, 26, 10]);
       final text = File('${directory.path}/notes.txt')..writeAsStringSync('hi');
@@ -274,18 +277,22 @@ void main() {
     final chat = await opened();
     await record('NgChatController.refreshControl', chat.refreshControl);
     for (final action in NgControlAction.values) {
-      await record(
-        'NgChatController.runControl (${action.wire})',
-        () => chat.runControl(
+      await record('NgChatController.runControl (${action.wire})', () async {
+        final applied = await chat.runControl(
           action,
           text: action == NgControlAction.subgoalAdd ? 'ship it' : null,
           index: action == NgControlAction.subgoalRemove ? 1 : null,
-        ),
-      );
+        );
+        expect(applied, sessionControlActions.contains(action.wire));
+      });
     }
     expect(
       gateway.calls('session.control'),
-      hasLength(NgControlAction.values.length),
+      hasLength(sessionControlActions.length),
+    );
+    expect(
+      gateway.calls('session.control').map((call) => call['action']).toSet(),
+      sessionControlActions,
     );
   });
 

@@ -3606,6 +3606,13 @@ class NgChatController extends ChangeNotifier
     int? index,
   }) async {
     if (controlBusy != null) return false;
+    // The canonical authority's closed action set has goal/loop/subgoal,
+    // not the legacy heartbeat controls. Never send a known-invalid mutation.
+    if (gateway.sessionAuthority && action.wire.startsWith('heartbeat.')) {
+      controlError = ngL.ng_wire_method_unavailable(action.wire);
+      _changed();
+      return false;
+    }
     controlBusy = action;
     controlError = null;
     _changed();

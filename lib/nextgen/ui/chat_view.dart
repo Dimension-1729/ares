@@ -595,7 +595,11 @@ class _NgChatViewState extends State<NgChatView>
   /// Reverse lists anchor a growing row's bottom. Keep its start, or the
   /// reader's visible passage, in place instead of following streamed text.
   void _queueTranscriptAnchor() {
-    if (_transcriptFramePending || _preservingTranscript) return;
+    if (_transcriptFramePending ||
+        _preservingTranscript ||
+        _reader.currentState?.isNavigating == true) {
+      return;
+    }
     final tail = chat.transcriptItems.lastOrNull;
     final tailKey = tail?.key;
     final tailSize = tail == null ? 0 : _itemTailSize(tail);
@@ -624,7 +628,10 @@ class _NgChatViewState extends State<NgChatView>
     ]..sort((a, b) => (a.top - top).abs().compareTo((b.top - top).abs()));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _transcriptFramePending = false;
-      if (!mounted || owner != chat || navigation != _transcriptNavigation) {
+      if (!mounted ||
+          owner != chat ||
+          navigation != _transcriptNavigation ||
+          _reader.currentState?.isNavigating == true) {
         return;
       }
       if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
