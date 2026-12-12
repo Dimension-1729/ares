@@ -119,6 +119,84 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @ng_discover_operation_preparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing action…'**
+  String get ng_discover_operation_preparing;
+
+  /// No description provided for @ng_discover_operation_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and confirm'**
+  String get ng_discover_operation_confirm;
+
+  /// No description provided for @ng_discover_operation_updating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating on gateway…'**
+  String get ng_discover_operation_updating;
+
+  /// No description provided for @ng_discover_operation_verifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking gateway state…'**
+  String get ng_discover_operation_verifying;
+
+  /// No description provided for @ng_discover_operation_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready on gateway'**
+  String get ng_discover_operation_ready;
+
+  /// No description provided for @ng_discover_operation_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome unknown. Check the gateway before retrying.'**
+  String get ng_discover_operation_unknown;
+
+  /// No description provided for @ng_discover_operation_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Action failed'**
+  String get ng_discover_operation_failed;
+
+  /// No description provided for @ng_discover_operation_check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check gateway state'**
+  String get ng_discover_operation_check;
+
+  /// No description provided for @ng_discover_operation_setup_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure the listed keys or services on the gateway. Enable the item or restart manually if required.'**
+  String get ng_discover_operation_setup_help;
+
+  /// No description provided for @ng_discover_operation_no_percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'The gateway does not report percentage progress.'**
+  String get ng_discover_operation_no_percentage;
+
+  /// No description provided for @ng_discover_operation_not_started.
+  ///
+  /// In en, this message translates to:
+  /// **'Action not started. Refresh and check permissions.'**
+  String get ng_discover_operation_not_started;
+
+  /// No description provided for @ng_discover_operation_confirm_update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {name}?'**
+  String ng_discover_operation_confirm_update(String name);
+
+  /// No description provided for @ng_discover_operation_update_ref_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'The gateway selects the update revision. The displayed commit is the current catalogue reference; check the installed version afterward.'**
+  String get ng_discover_operation_update_ref_notice;
+
   /// No description provided for @whats_new_530_rooms.
   ///
   /// In en, this message translates to:

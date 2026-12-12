@@ -40,9 +40,7 @@ class SharedPreferencesDiscoverInstallStore
   final Future<SharedPreferences> Function() _preferencesProvider;
   static Future<void>? _tail;
 
-  Future<T> _serialized<T>(
-    Future<T> Function(SharedPreferences prefs) action,
-  ) {
+  Future<T> _serialized<T>(Future<T> Function(SharedPreferences prefs) action) {
     Future<T> perform() async {
       final SharedPreferences prefs;
       try {
@@ -132,6 +130,32 @@ class SharedPreferencesDiscoverInstallStore
           ? Map<String, dynamic>.from(rawBucket)
           : <String, dynamic>{};
       bucket[record.keyId] = record.toJson();
+      if (record.kind == 'operation') {
+        const terminal = {
+          'completed',
+          'needsSetup',
+          'restartRequired',
+          'failed',
+        };
+        final history =
+            bucket.entries
+                .where(
+                  (entry) =>
+                      entry.value is Map &&
+                      (entry.value as Map)['kind'] == 'operation' &&
+                      terminal.contains((entry.value as Map)['status']),
+                )
+                .toList()
+              ..sort(
+                (a, b) => (((a.value as Map)['updatedAtMs'] as num?) ?? 0)
+                    .compareTo(((b.value as Map)['updatedAtMs'] as num?) ?? 0),
+              );
+        for (final entry in history.take(
+          history.length > 32 ? history.length - 32 : 0,
+        )) {
+          bucket.remove(entry.key);
+        }
+      }
       root[ownerKey] = bucket;
       await _saveRoot(prefs, root);
     });
@@ -164,9 +188,8 @@ class InMemoryDiscoverInstallStore implements DiscoverInstallRegistryStore {
   @override
   Future<Map<String, DiscoverInstallRecord>> loadForOwner(
     String ownerKey,
-  ) async => Map<String, DiscoverInstallRecord>.from(
-    _owners[ownerKey] ?? const {},
-  );
+  ) async =>
+      Map<String, DiscoverInstallRecord>.from(_owners[ownerKey] ?? const {});
 
   @override
   Future<void> put(String ownerKey, DiscoverInstallRecord record) async {

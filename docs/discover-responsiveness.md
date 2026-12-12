@@ -132,3 +132,11 @@ The APK remains under `build/app/outputs/flutter-apk/app-profile.apk`, not Git.
 The native pass demonstrates processing-time input liveness and scoped cache
 re-entry, not a live-user gateway fix. Real hardware/live-catalogue profiling
 remains a qualification, not grounds for another speculative rendering rewrite.
+
+## Install and Update feedback
+
+Install/Update now show preparation, dispatched work and fresh-inventory verification in a pinned route panel, the item's row and an open detail sheet. The bar is indeterminate: the gateway does not provide byte or percentage progress. Update has an explicit confirmation naming the target, source, version/ref, permissions and setup requirements. Success distinguishes ready, disabled/setup-required, restart-required and activation failure; a transport timeout remains outcome-unknown, not a fabricated success or an automatic retry.
+
+Owner/account/epoch-scoped operation leases suppress duplicate mutations across overlapping controllers. Already dispatched work outlives route teardown; its sanitized local journal restores feedback on re-entry/application restart. It is not server-wide cross-device operation tracking. A read-only Check action reconciles inventory; uncertain updates require the requested installed SHA before clearing the hold. Existing scan, immutable install-ref, owner invalidation and consent fences remain authoritative. No automatic restart, permission acceptance or setup-secret collection was introduced. Terminal display history is bounded without discarding uncertain acceptance.
+
+The parent finished the initial uncommitted implementation, fixed an actual ExpansionTile/Material assertion, and migrated legacy widget fixtures to wait for confirmation and real isolate work instead of settling an indefinite progress animation. Existing end-to-end browse/install/remove, account fencing, lost reply, journal hydration, simultaneous controller, activation-error, read-only update-check and lazy-card assertions remain exercised. The parent verified **133 tests across 14 focused files**, clean fatal-info analysis and complete localization placeholder/ICU checks. Headless Arabic captures use an optional host font fallback; screenshots are fixture evidence, not live installs. Native PROFILE evidence above covers catalogue responsiveness only, not these installation UI changes.

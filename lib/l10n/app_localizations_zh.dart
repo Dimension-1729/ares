@@ -9,6 +9,49 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => '正在准备操作…';
+
+  @override
+  String get ng_discover_operation_confirm => '检查并确认';
+
+  @override
+  String get ng_discover_operation_updating => '正在网关上更新…';
+
+  @override
+  String get ng_discover_operation_verifying => '正在检查网关状态…';
+
+  @override
+  String get ng_discover_operation_ready => '已在网关上就绪';
+
+  @override
+  String get ng_discover_operation_unknown => '结果未知。重试前请先检查网关。';
+
+  @override
+  String get ng_discover_operation_failed => '操作失败';
+
+  @override
+  String get ng_discover_operation_check => '检查网关状态';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '请在网关上配置所列密钥或服务。如有需要，请启用此项或手动重启网关。';
+
+  @override
+  String get ng_discover_operation_no_percentage => '网关未提供进度百分比。';
+
+  @override
+  String get ng_discover_operation_not_started => '操作未开始。请刷新并检查权限。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '更新 $name？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '网关会选择更新版本。显示的提交是当前目录的引用；更新后请检查已安装的版本。';
+
+  @override
   String get whats_new_530_rooms =>
       '房间以实时智能体对话打开，提供公开活动、固定输入框、更早的历史记录和房间智能体 @ 选择器。';
 
@@ -20004,6 +20047,49 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   AppLocalizationsZhHans() : super('zh_Hans');
 
   @override
+  String get ng_discover_operation_preparing => '正在准备操作…';
+
+  @override
+  String get ng_discover_operation_confirm => '检查并确认';
+
+  @override
+  String get ng_discover_operation_updating => '正在网关上更新…';
+
+  @override
+  String get ng_discover_operation_verifying => '正在检查网关状态…';
+
+  @override
+  String get ng_discover_operation_ready => '已在网关上就绪';
+
+  @override
+  String get ng_discover_operation_unknown => '结果未知。重试前请先检查网关。';
+
+  @override
+  String get ng_discover_operation_failed => '操作失败';
+
+  @override
+  String get ng_discover_operation_check => '检查网关状态';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '请在网关上配置所列密钥或服务。如有需要，请启用此项或手动重启网关。';
+
+  @override
+  String get ng_discover_operation_no_percentage => '网关未提供进度百分比。';
+
+  @override
+  String get ng_discover_operation_not_started => '操作未开始。请刷新并检查权限。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '更新 $name？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '网关会选择更新版本。显示的提交是当前目录的引用；更新后请检查已安装的版本。';
+
+  @override
   String get whats_new_530_rooms =>
       '房间以实时智能体对话打开，提供公开活动、固定输入框、更早的历史记录和房间智能体 @ 选择器。';
 
@@ -39997,6 +40083,49 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get ng_discover_operation_preparing => '正在準備操作…';
+
+  @override
+  String get ng_discover_operation_confirm => '檢查並確認';
+
+  @override
+  String get ng_discover_operation_updating => '正在閘道上更新…';
+
+  @override
+  String get ng_discover_operation_verifying => '正在檢查閘道狀態…';
+
+  @override
+  String get ng_discover_operation_ready => '已在閘道上就緒';
+
+  @override
+  String get ng_discover_operation_unknown => '結果未知。重試前請先檢查閘道。';
+
+  @override
+  String get ng_discover_operation_failed => '操作失敗';
+
+  @override
+  String get ng_discover_operation_check => '檢查閘道狀態';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '請在閘道上設定所列金鑰或服務。如有需要，請啟用此項目或手動重新啟動閘道。';
+
+  @override
+  String get ng_discover_operation_no_percentage => '閘道未提供進度百分比。';
+
+  @override
+  String get ng_discover_operation_not_started => '操作尚未開始。請重新整理並檢查權限。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '更新 $name？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '閘道會選擇更新版本。顯示的提交是目前目錄的參照；更新後請檢查已安裝的版本。';
 
   @override
   String get whats_new_530_rooms =>

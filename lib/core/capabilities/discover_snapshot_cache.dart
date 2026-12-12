@@ -806,6 +806,13 @@ extension _DiscoverSnapshotLifecycle on DiscoverController {
   }
 
   void _onMetadataInvalidated() {
+    if (_disposed) return;
+    // Process-wide stream observers may be registered by another route/zone.
+    // A replacement consumer must own the continuations of its own refresh.
+    if (!identical(Zone.current, _callbackZone)) {
+      _callbackZone.run(_onMetadataInvalidated);
+      return;
+    }
     final key = _metadataCacheKey;
     if (_disposed || key == null) return;
     if (!_DiscoverSnapshots.current(key)) {

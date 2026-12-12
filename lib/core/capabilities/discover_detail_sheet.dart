@@ -12,6 +12,7 @@ import 'capability_admin.dart';
 import 'discover_artwork.dart';
 import 'discover_controller.dart';
 import 'discover_models.dart';
+import 'discover_operation_feedback.dart';
 
 typedef DiscoverModalCloser = void Function();
 
@@ -114,6 +115,10 @@ Future<bool> showDiscoverInstallConfirmDialog(
   List<String> warnings = const [],
   List<String> setupEnv = const [],
   bool isCommunity = false,
+  bool isUpdate = false,
+  String version = '',
+  List<String> permissions = const [],
+  List<String> requirements = const [],
 }) async {
   final nav = Navigator.of(context);
   var closed = false;
@@ -132,7 +137,9 @@ Future<bool> showDiscoverInstallConfirmDialog(
     builder: (dialogContext) => AlertDialog(
       backgroundColor: c.surface,
       title: Text(
-        l10n.ng_discover_confirm_install_title(itemName),
+        isUpdate
+            ? l10n.ng_discover_operation_confirm_update(itemName)
+            : l10n.ng_discover_confirm_install_title(itemName),
         style: NgType.title.copyWith(color: c.text),
       ),
       content: SingleChildScrollView(
@@ -150,6 +157,27 @@ Future<bool> showDiscoverInstallConfirmDialog(
                 l10n.ng_discover_confirm_install_commit(commitSha),
                 key: const Key('discover-confirm-sha'),
                 style: NgType.code.copyWith(color: c.text),
+              ),
+            ],
+            if (version.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text('${l10n.ng_discover_detail_version}: $version'),
+            ],
+            if (permissions.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                '${l10n.ng_discover_detail_permissions}: ${permissions.join(', ')}',
+              ),
+            ],
+            for (final requirement in requirements) ...[
+              const SizedBox(height: 6),
+              Text(requirement, style: NgType.caption.copyWith(color: c.text2)),
+            ],
+            if (isUpdate) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.ng_discover_operation_update_ref_notice,
+                style: NgType.caption.copyWith(color: c.warning),
               ),
             ],
             if (components.isNotEmpty) ...[
@@ -212,9 +240,13 @@ Future<bool> showDiscoverInstallConfirmDialog(
           child: Text(l10n.cancel),
         ),
         FilledButton(
-          key: const Key('discover-confirm-install'),
+          key: Key(
+            isUpdate ? 'discover-confirm-update' : 'discover-confirm-install',
+          ),
           onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(l10n.ng_discover_install),
+          child: Text(
+            isUpdate ? l10n.ng_discover_update : l10n.ng_discover_install,
+          ),
         ),
       ],
     ),
@@ -467,6 +499,13 @@ class _DiscoverSkillDetailSheetState extends State<_DiscoverSkillDetailSheet> {
         final youtubeDocs = isYouTubeUrl(docsUrl);
 
         return _SheetFrame(
+          feedback: widget.controller.operationFor(current.keyId) == null
+              ? null
+              : DiscoverOperationFeedback(
+                  controller: widget.controller,
+                  keyId: current.keyId,
+                  placement: 'detail',
+                ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -762,7 +801,9 @@ class _DiscoverSkillDetailSheetState extends State<_DiscoverSkillDetailSheet> {
                     FilledButton(
                       key: const Key('discover-detail-install'),
                       onPressed:
-                          blocked || !widget.controller.isGatewayConnected
+                          busy ||
+                              blocked ||
+                              !widget.controller.isGatewayConnected
                           ? null
                           : () => widget.onInstall(current),
                       child: Text(
@@ -879,6 +920,13 @@ class _DiscoverPluginDetailSheet extends StatelessWidget {
         final youtubeDocs = isYouTubeUrl(current.docsUrl);
 
         return _SheetFrame(
+          feedback: controller.operationFor(current.keyId) == null
+              ? null
+              : DiscoverOperationFeedback(
+                  controller: controller,
+                  keyId: current.keyId,
+                  placement: 'detail',
+                ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1142,7 +1190,8 @@ class _DiscoverPluginDetailSheet extends StatelessWidget {
                   if (!current.installed)
                     FilledButton(
                       key: const Key('discover-detail-install'),
-                      onPressed: blocked || !controller.isGatewayConnected
+                      onPressed:
+                          busy || blocked || !controller.isGatewayConnected
                           ? null
                           : () => onInstall(current),
                       child: Text(
@@ -1169,10 +1218,15 @@ class _DiscoverPluginDetailSheet extends StatelessWidget {
                     if (current.updateAvailable)
                       FilledButton.tonal(
                         key: const Key('discover-detail-update'),
-                        onPressed: busy || !controller.pluginActionsEnabled
+                        onPressed:
+                            busy || blocked || !controller.pluginActionsEnabled
                             ? null
                             : () => onUpdate(current),
-                        child: Text(l10n.ng_discover_update),
+                        child: Text(
+                          busy
+                              ? l10n.ng_discover_operation_updating
+                              : l10n.ng_discover_update,
+                        ),
                       ),
                     if (current.removable)
                       OutlinedButton(
@@ -1441,8 +1495,9 @@ class _DiscoverGitPluginInstallSheetState
 }
 
 class _SheetFrame extends StatelessWidget {
-  const _SheetFrame({required this.child});
+  const _SheetFrame({required this.child, this.feedback});
   final Widget child;
+  final Widget? feedback;
 
   @override
   Widget build(BuildContext context) {
@@ -1469,7 +1524,17 @@ class _SheetFrame extends StatelessWidget {
             16,
             16 + MediaQuery.viewInsetsOf(context).bottom,
           ),
-          child: SingleChildScrollView(child: child),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (feedback != null)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: maxHeight * 0.4),
+                  child: SingleChildScrollView(child: feedback),
+                ),
+              Flexible(child: SingleChildScrollView(child: child)),
+            ],
+          ),
         ),
       ),
     );

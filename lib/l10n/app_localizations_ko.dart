@@ -9,6 +9,52 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => '작업 준비 중…';
+
+  @override
+  String get ng_discover_operation_confirm => '검토 및 확인';
+
+  @override
+  String get ng_discover_operation_updating => '게이트웨이에서 업데이트 중…';
+
+  @override
+  String get ng_discover_operation_verifying => '게이트웨이 상태 확인 중…';
+
+  @override
+  String get ng_discover_operation_ready => '게이트웨이에서 사용 가능';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      '결과를 알 수 없습니다. 다시 시도하기 전에 게이트웨이를 확인하세요.';
+
+  @override
+  String get ng_discover_operation_failed => '작업 실패';
+
+  @override
+  String get ng_discover_operation_check => '게이트웨이 상태 확인';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '표시된 키 또는 서비스를 게이트웨이에서 설정하세요. 필요한 경우 항목을 활성화하거나 수동으로 다시 시작하세요.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      '게이트웨이는 진행률을 백분율로 보고하지 않습니다.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      '작업이 시작되지 않았습니다. 새로고침하고 권한을 확인하세요.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '$name을(를) 업데이트할까요?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '게이트웨이가 업데이트 리비전을 선택합니다. 표시된 커밋은 현재 카탈로그의 참조입니다. 업데이트 후 설치된 버전을 확인하세요.';
+
+  @override
   String get whats_new_530_rooms =>
       '대화방이 실시간 에이전트 대화로 열리며 공개 활동, 고정 입력창, 이전 기록, 대화방 에이전트 @ 선택기를 제공합니다.';
 

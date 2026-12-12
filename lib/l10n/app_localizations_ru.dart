@@ -9,6 +9,52 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'Подготовка действия…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Проверить и подтвердить';
+
+  @override
+  String get ng_discover_operation_updating => 'Обновление на шлюзе…';
+
+  @override
+  String get ng_discover_operation_verifying => 'Проверка состояния шлюза…';
+
+  @override
+  String get ng_discover_operation_ready => 'Готово на шлюзе';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Результат неизвестен. Проверьте шлюз перед повторной попыткой.';
+
+  @override
+  String get ng_discover_operation_failed => 'Действие не выполнено';
+
+  @override
+  String get ng_discover_operation_check => 'Проверить состояние шлюза';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Настройте указанные ключи или службы на шлюзе. При необходимости включите компонент или перезапустите шлюз вручную.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'Шлюз не сообщает о ходе выполнения в процентах.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'Действие не запущено. Обновите данные и проверьте разрешения.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'Обновить $name?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'Шлюз выбирает ревизию обновления. Показанный коммит — текущая ссылка каталога; затем проверьте установленную версию.';
+
+  @override
   String get whats_new_530_rooms =>
       'Комнаты открываются как живые беседы с агентами: общая активность, закреплённое поле ввода, ранняя история и выбор агентов комнаты через @.';
 

@@ -9,6 +9,53 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'A preparar a ação…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Rever e confirmar';
+
+  @override
+  String get ng_discover_operation_updating => 'A atualizar no gateway…';
+
+  @override
+  String get ng_discover_operation_verifying =>
+      'A verificar o estado do gateway…';
+
+  @override
+  String get ng_discover_operation_ready => 'Pronto no gateway';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Resultado desconhecido. Verifique o gateway antes de tentar novamente.';
+
+  @override
+  String get ng_discover_operation_failed => 'A ação falhou';
+
+  @override
+  String get ng_discover_operation_check => 'Verificar o estado do gateway';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Configure as chaves ou os serviços indicados no gateway. Ative o item ou reinicie manualmente, se necessário.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'O gateway não indica a percentagem de progresso.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'A ação não foi iniciada. Atualize e verifique as permissões.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'Atualizar $name?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'O gateway escolhe a revisão da atualização. O commit apresentado é a referência atual do catálogo; verifique depois a versão instalada.';
+
+  @override
   String get whats_new_530_rooms =>
       'As salas abrem como conversas em direto com agentes, com atividade pública, editor fixo, histórico anterior e seletor @ dos agentes da sala.';
 
@@ -21341,6 +21388,53 @@ class AppLocalizationsPt extends AppLocalizations {
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get ng_discover_operation_preparing => 'Preparando a ação…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Revisar e confirmar';
+
+  @override
+  String get ng_discover_operation_updating => 'Atualizando no gateway…';
+
+  @override
+  String get ng_discover_operation_verifying =>
+      'Verificando o estado do gateway…';
+
+  @override
+  String get ng_discover_operation_ready => 'Pronto no gateway';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Resultado desconhecido. Verifique o gateway antes de tentar novamente.';
+
+  @override
+  String get ng_discover_operation_failed => 'A ação falhou';
+
+  @override
+  String get ng_discover_operation_check => 'Verificar o estado do gateway';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Configure as chaves ou os serviços indicados no gateway. Ative o item ou reinicie manualmente, se necessário.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'O gateway não informa a porcentagem de progresso.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'A ação não foi iniciada. Atualize e verifique as permissões.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'Atualizar $name?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'O gateway escolhe a revisão da atualização. O commit exibido é a referência atual do catálogo; verifique depois a versão instalada.';
 
   @override
   String get whats_new_530_rooms =>

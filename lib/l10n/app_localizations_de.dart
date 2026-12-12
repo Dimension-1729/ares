@@ -9,6 +9,53 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'Aktion wird vorbereitet…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Prüfen und bestätigen';
+
+  @override
+  String get ng_discover_operation_updating =>
+      'Wird auf dem Gateway aktualisiert…';
+
+  @override
+  String get ng_discover_operation_verifying => 'Gateway-Status wird geprüft…';
+
+  @override
+  String get ng_discover_operation_ready => 'Auf dem Gateway bereit';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Ergebnis unbekannt. Vor einem erneuten Versuch das Gateway prüfen.';
+
+  @override
+  String get ng_discover_operation_failed => 'Aktion fehlgeschlagen';
+
+  @override
+  String get ng_discover_operation_check => 'Gateway-Status prüfen';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Die aufgeführten Schlüssel oder Dienste auf dem Gateway konfigurieren. Den Eintrag bei Bedarf aktivieren oder manuell neu starten.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'Das Gateway meldet keinen prozentualen Fortschritt.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'Aktion nicht gestartet. Aktualisieren und Berechtigungen prüfen.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '$name aktualisieren?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'Das Gateway wählt die Update-Revision. Der angezeigte Commit ist die aktuelle Katalogreferenz; die installierte Version anschließend prüfen.';
+
+  @override
   String get whats_new_530_rooms =>
       'Räume öffnen sich als Live-Agentenchats mit öffentlicher Aktivität, festem Eingabefeld, älterem Verlauf und @-Auswahl der Raumagenten.';
 

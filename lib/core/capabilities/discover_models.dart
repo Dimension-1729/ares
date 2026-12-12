@@ -11,6 +11,9 @@ import '../services/connection_mutation_barrier.dart';
 import '../services/desktop_gateway_client.dart';
 import '../services/gateway_headers.dart';
 import '../services/hermes_sign_in.dart';
+import 'discover_operation_models.dart';
+export 'discover_operation_models.dart';
+
 import 'capability_admin.dart';
 
 export '../../nextgen/data/discover/discover_models.dart'
@@ -238,7 +241,15 @@ class DiscoverOwnerSnapshot {
 /// Durable install lifecycle state tracked per-owner in local persistence so
 /// acknowledged async spawns and lost-reply mutations cannot be duplicated
 /// across refreshes or route close/reopen.
-enum DiscoverInstallStatus { pendingDispatch, spawned, outcomeUnknown, failed }
+enum DiscoverInstallStatus {
+  pendingDispatch,
+  spawned,
+  outcomeUnknown,
+  failed,
+  completed,
+  needsSetup,
+  restartRequired,
+}
 
 /// Durable install record for a skill or plugin bound to a specific owner.
 @immutable
@@ -253,6 +264,7 @@ class DiscoverInstallRecord {
     this.actionName,
     this.pid,
     this.errorMessage,
+    this.operation,
     this.updatedAtMs = 0,
   });
 
@@ -273,6 +285,11 @@ class DiscoverInstallRecord {
       actionName: json['actionName'] as String?,
       pid: rawPid is num ? rawPid.toInt() : null,
       errorMessage: json['errorMessage'] as String?,
+      operation: json['operation'] is Map
+          ? DiscoverOperation.fromJson(
+              Map<String, dynamic>.from(json['operation'] as Map),
+            )
+          : null,
       updatedAtMs: (json['updatedAtMs'] as num?)?.toInt() ?? 0,
     );
   }
@@ -286,6 +303,7 @@ class DiscoverInstallRecord {
   final String? actionName;
   final int? pid;
   final String? errorMessage;
+  final DiscoverOperation? operation;
   final int updatedAtMs;
 
   bool get blocksNewInstall =>
@@ -303,6 +321,7 @@ class DiscoverInstallRecord {
     if (actionName != null) 'actionName': actionName,
     if (pid != null) 'pid': pid,
     if (errorMessage != null) 'errorMessage': errorMessage,
+    if (operation != null) 'operation': operation!.toJson(),
     'updatedAtMs': updatedAtMs,
   };
 }
