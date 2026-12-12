@@ -9,6 +9,53 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'Préparation de l’action…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Vérifier et confirmer';
+
+  @override
+  String get ng_discover_operation_updating => 'Mise à jour sur la passerelle…';
+
+  @override
+  String get ng_discover_operation_verifying =>
+      'Vérification de l’état de la passerelle…';
+
+  @override
+  String get ng_discover_operation_ready => 'Prêt sur la passerelle';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Résultat inconnu. Vérifiez la passerelle avant de réessayer.';
+
+  @override
+  String get ng_discover_operation_failed => 'Échec de l’action';
+
+  @override
+  String get ng_discover_operation_check => 'Vérifier l’état de la passerelle';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Configurez les clés ou services indiqués sur la passerelle. Activez l’élément ou redémarrez manuellement si nécessaire.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'La passerelle n’indique pas de pourcentage de progression.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'Action non démarrée. Actualisez et vérifiez les autorisations.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'Mettre à jour $name ?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'La passerelle choisit la révision à installer. Le commit affiché est la référence actuelle du catalogue ; vérifiez ensuite la version installée.';
+
+  @override
   String get whats_new_530_rooms =>
       'Les salons deviennent des conversations en direct avec les agents, avec activité publique, zone de saisie fixe, ancien historique et sélection @ des agents du salon.';
 

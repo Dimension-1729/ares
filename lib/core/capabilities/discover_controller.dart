@@ -29,6 +29,7 @@ export '../../nextgen/data/discover/discover_models.dart'
 
 part 'discover_snapshot_cache.dart';
 part 'discover_catalogue_processing.dart';
+part 'discover_operations.dart';
 
 /// Canonical Desktop public plugin catalogue URL
 /// (`apps/desktop/src/app/capabilities/catalog/catalog-data.ts:60`,
@@ -113,6 +114,8 @@ class DiscoverController extends ChangeNotifier {
            ? NextGenPreferences.discoverNoticeAccepted(prefs)
            : nextGenDiscoverNoticeAccepted.value {
     _cacheEntryKind = _kindFilter;
+    _bindOperations();
+    _DiscoverOperations.changed.addListener(_onOperationChanged);
     _bindMetadataCache();
     _restoreMetadataCache();
     _DiscoverSnapshots.changed.addListener(_onMetadataInvalidated);
@@ -188,7 +191,15 @@ class DiscoverController extends ChangeNotifier {
   /// any open detail sheet or confirmation dialog closes immediately.
   VoidCallback? onOwnerInvalidated;
 
+  final Zone _callbackZone = Zone.current;
   bool _disposed = false;
+  _OperationScopeKey? _operationScopeKey;
+  final Object _operationToken = Object();
+  int _operationFlights = 0;
+  bool _viewReleased = false;
+  bool _operationRefreshRunning = false;
+  Object? _operationRefreshToken;
+  final Map<String, DiscoverOperation> _observedOperations = {};
   int _epoch = 0;
   int _externalConsentEpoch = 0;
   bool _noticeAccepted;
@@ -363,11 +374,13 @@ class DiscoverController extends ChangeNotifier {
       _installRecords[keyId];
 
   bool isItemBusy(String keyId) =>
+      (operationFor(keyId)?.busy ?? false) ||
       _inFlightKeys.contains(keyId) ||
       _installRecords[keyId]?.status == DiscoverInstallStatus.pendingDispatch ||
       _installRecords[keyId]?.status == DiscoverInstallStatus.spawned;
 
   bool isInstallBlocked(String keyId) =>
+      _operationBlocksMutation(keyId) ||
       !(keyId.startsWith('skill:')
           ? skillActionsEnabled
           : pluginActionsEnabled) ||
@@ -389,6 +402,9 @@ class DiscoverController extends ChangeNotifier {
       !_disposed &&
       capturedEpoch == _epoch &&
       _owner.sameTargetAs(capturedOwner) &&
+      (_operationFlights == 0 ||
+          _operationScopeKey == null ||
+          _DiscoverOperations.current(_operationScopeKey!)) &&
       capturedOwner.isBarrierCurrent();
 
   bool isExternalAllowed(
@@ -600,6 +616,11 @@ class DiscoverController extends ChangeNotifier {
   }
 
   void _invalidateOwnerState() {
+    _DiscoverOperations.abort(_operationScopeKey!, _operationToken);
+    _bindOperations();
+    _observedOperations.clear();
+    _operationRefreshRunning = false;
+    _operationRefreshToken = null;
     _initialFlight = null;
     _metadataDates.clear();
     _restoredMetadata = false;
@@ -659,6 +680,8 @@ class DiscoverController extends ChangeNotifier {
     _pluginCatalogEntries = const [];
     _categoryEntries = null;
     _pluginCategories = const [];
+    _forYouInputs = null;
+    _forYouNames = const [];
     _removedPlugins = const [];
     _pluginsLoadedOnce = false;
     _pluginCatalogNeedsConsent = false;
@@ -695,6 +718,8 @@ class DiscoverController extends ChangeNotifier {
   void dispose() {
     _saveMetadataPresentation();
     _DiscoverSnapshots.changed.removeListener(_onMetadataInvalidated);
+    _DiscoverOperations.changed.removeListener(_onOperationChanged);
+    _DiscoverOperations.abort(_operationScopeKey!, _operationToken);
     _disposed = true;
     _epoch++;
     _externalConsentEpoch++;
@@ -903,6 +928,10 @@ class DiscoverController extends ChangeNotifier {
       // Preserve any live in-memory records added before load completed.
       for (final entry in loaded.entries) {
         _installRecords.putIfAbsent(entry.key, () => entry.value);
+        final operation = entry.value.operation;
+        if (operation != null) {
+          _DiscoverOperations.restore(_operationScopeKey!, operation);
+        }
       }
       if (!_restoredMetadata) {
         _reconcileSkillUncertainStates();
@@ -932,6 +961,7 @@ class DiscoverController extends ChangeNotifier {
     await _installRegistry.put(ownerKey, record);
     if (isEpochCurrent(expectedEpoch, expectedOwner)) {
       _installRecords[record.keyId] = record;
+      _syncInstallFeedback(record);
       _safeNotify();
     }
   }
@@ -945,6 +975,7 @@ class DiscoverController extends ChangeNotifier {
     _actionPollTimers.remove(keyId)?.cancel();
     if (isEpochCurrent(expectedEpoch, expectedOwner)) {
       _installRecords.remove(keyId);
+      _syncClearedInstallFeedback(keyId);
       _safeNotify();
     }
     try {
@@ -1540,6 +1571,18 @@ class DiscoverController extends ChangeNotifier {
   Future<HubInstallResult?> installSkill(
     DiscoverSkillItem item, {
     bool force = false,
+  }) => _runOperation<HubInstallResult>(
+    keyId: item.keyId,
+    name: item.displayName,
+    verb: 'install',
+    source: item.identifier,
+    version: item.version ?? '',
+    action: () => _installSkillNow(item, force: force),
+  );
+
+  Future<HubInstallResult?> _installSkillNow(
+    DiscoverSkillItem item, {
+    bool force = false,
   }) async {
     if (!_canMutateMetadata(DiscoverKindFilter.skills)) return null;
     if (force) return null;
@@ -1590,6 +1633,7 @@ class DiscoverController extends ChangeNotifier {
         return result;
       }
       if (result.installed) {
+        _operationVerifying(keyId);
         await loadSkills();
         if (!isEpochCurrent(capturedEpoch, capturedOwner)) return null;
         if (_isSkillInstalledInInventory(item.name, ident)) {
@@ -2476,6 +2520,30 @@ class DiscoverController extends ChangeNotifier {
     String? inspectedSha,
     bool force = false,
     bool enable = true,
+  }) => _runOperation<PluginInstallOutcome>(
+    keyId:
+        'plugin:${catalogName?.trim().isNotEmpty == true ? catalogName!.trim() : identifier.trim()}',
+    name: catalogName ?? identifier,
+    verb: 'install',
+    source: identifier,
+    ref: ref ?? inspectedSha ?? '',
+    action: () => _installPluginNow(
+      identifier: identifier,
+      catalogName: catalogName,
+      ref: ref,
+      inspectedSha: inspectedSha,
+      force: force,
+      enable: enable,
+    ),
+  );
+
+  Future<PluginInstallOutcome?> _installPluginNow({
+    String identifier = '',
+    String? catalogName,
+    String? ref,
+    String? inspectedSha,
+    bool force = false,
+    bool enable = true,
   }) async {
     if (!_canMutateMetadata(DiscoverKindFilter.plugins)) return null;
     final cleanCatalog = catalogName?.trim();
@@ -2552,7 +2620,11 @@ class DiscoverController extends ChangeNotifier {
           liveSkills: outcome.liveSkills,
           liveMcpServers: outcome.liveMcpServers,
           deferredKinds: outcome.deferredKinds,
+          loadError: outcome.loadError == null
+              ? null
+              : redactLogText(outcome.loadError!),
         );
+        _operationVerifying(keyId);
         await loadPluginsInventory();
         if (!isEpochCurrent(capturedEpoch, capturedOwner)) return null;
         if (needsRestart) {
@@ -2611,8 +2683,8 @@ class DiscoverController extends ChangeNotifier {
             expectedEpoch: capturedEpoch,
             expectedOwner: capturedOwner,
           );
-          // Reconcile safely from server inventory; never retry install!
-          unawaited(loadPluginsInventory());
+          // Keep the uncertain receipt visible. The feedback's read-only
+          // Check action reconciles inventory; never replay this install.
         }
       }
       rethrow;
@@ -2800,6 +2872,24 @@ class DiscoverController extends ChangeNotifier {
     DiscoverPluginItem item, {
     bool force = false,
     bool acceptCapabilities = false,
+  }) => _runOperation<PluginMutation>(
+    keyId: item.keyId,
+    name: item.displayName,
+    verb: 'update',
+    source: item.repo,
+    version: item.version,
+    ref: item.sha,
+    action: () => _updatePluginNow(
+      item,
+      force: force,
+      acceptCapabilities: acceptCapabilities,
+    ),
+  );
+
+  Future<PluginMutation?> _updatePluginNow(
+    DiscoverPluginItem item, {
+    bool force = false,
+    bool acceptCapabilities = false,
   }) async {
     if (!_canMutateMetadata(DiscoverKindFilter.plugins)) return null;
     final keyId = item.keyId;
@@ -2856,10 +2946,13 @@ class DiscoverController extends ChangeNotifier {
           liveSkills: result.liveSkills,
           liveMcpServers: result.liveMcpServers,
           deferredKinds: result.deferredKinds,
-          loadError: result.loadError,
+          loadError: result.loadError == null
+              ? null
+              : redactLogText(result.loadError!),
         );
         _postInstallNotes[keyId] = note;
         _postInstallNotes['plugin:$effectiveName'] = note;
+        _operationVerifying(keyId);
         await loadPluginsInventory();
       }
       return result;
@@ -3163,41 +3256,53 @@ class DiscoverController extends ChangeNotifier {
     ].where(_matchesSkillViewFilters).toList(growable: false);
   }
 
+  (List<PluginCatalogEntry>, List<PluginRecord>, List<SkillRecord>)?
+  _forYouInputs;
+  List<String> _forYouNames = const [];
+
   ({List<DiscoverPluginItem> pluginsAndTools, List<DiscoverSkillItem> skills})
   get forYouRecommendations {
     if (!hasKnownInstalls) {
+      _forYouInputs = null;
+      _forYouNames = const [];
       return (pluginsAndTools: const [], skills: const []);
     }
     final allPlugins = buildPluginItems(applyFilters: false);
-    final catItems = [for (final p in allPlugins) p.toDiscoverItem()];
-    final scored = ng_rank.scoreForYouCatalogue(
-      catalogue: catItems,
-      installedPlugins: [
-        for (final p in _installedPlugins)
-          ng_discover.InstalledPluginInfo(
-            name: p.name,
-            key: p.key,
-            status: p.status,
-            description: p.description,
-            source: p.source,
-            catalogName: p.catalogName,
-          ),
-      ],
-      installedSkills: [
-        for (final s in _installedSkills)
-          ng_discover.InstalledSkillInfo(name: s.name),
-      ],
-      limit: 16,
-    );
+    final inputs = (_pluginCatalogEntries, _installedPlugins, _installedSkills);
+    if (_forYouInputs != inputs) {
+      final scored = ng_rank.scoreForYouCatalogue(
+        catalogue: [for (final p in allPlugins) p.toDiscoverItem()],
+        installedPlugins: [
+          for (final p in _installedPlugins)
+            ng_discover.InstalledPluginInfo(
+              name: p.name,
+              key: p.key,
+              status: p.status,
+              description: p.description,
+              source: p.source,
+              catalogName: p.catalogName,
+            ),
+        ],
+        installedSkills: [
+          for (final s in _installedSkills)
+            ng_discover.InstalledSkillInfo(name: s.name),
+        ],
+        limit: 16,
+      );
+      // Only rank IDs are retained. Current overlays/filters are applied below,
+      // so cached ranking never lends stale installed/setup/action authority.
+      _forYouNames = List.unmodifiable(scored.map((item) => item.name));
+      _forYouInputs = inputs;
+    }
     final byName = {for (final p in allPlugins) p.name: p};
     final pluginsAndTools = [
-      for (final d in scored)
-        if (byName[d.name] != null &&
+      for (final name in _forYouNames)
+        if (byName[name] != null &&
             _matchesPluginViewFilters(
-              byName[d.name]!,
+              byName[name]!,
               toolsOnly: _kindFilter == DiscoverKindFilter.tools,
             ))
-          byName[d.name]!,
+          byName[name]!,
     ];
     final installedNames = {
       for (final s in _installedSkills) s.name.toLowerCase(),
@@ -3400,6 +3505,7 @@ class DiscoverController extends ChangeNotifier {
     for (final keyId in toRemove) {
       _actionPollTimers.remove(keyId)?.cancel();
       _installRecords.remove(keyId);
+      _syncClearedInstallFeedback(keyId);
       unawaited(_installRegistry.remove(ownerKey, keyId).catchError((_) {}));
     }
   }
@@ -3428,6 +3534,7 @@ class DiscoverController extends ChangeNotifier {
     final ownerKey = _owner.durableOwnerKey;
     for (final keyId in toRemove) {
       _installRecords.remove(keyId);
+      _syncClearedInstallFeedback(keyId);
       unawaited(_installRegistry.remove(ownerKey, keyId).catchError((_) {}));
     }
   }

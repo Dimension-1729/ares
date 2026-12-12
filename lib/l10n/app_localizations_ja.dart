@@ -9,6 +9,50 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => '操作を準備中…';
+
+  @override
+  String get ng_discover_operation_confirm => '内容を確認して確定';
+
+  @override
+  String get ng_discover_operation_updating => 'ゲートウェイで更新中…';
+
+  @override
+  String get ng_discover_operation_verifying => 'ゲートウェイの状態を確認中…';
+
+  @override
+  String get ng_discover_operation_ready => 'ゲートウェイで利用可能';
+
+  @override
+  String get ng_discover_operation_unknown => '結果が不明です。再試行する前にゲートウェイを確認してください。';
+
+  @override
+  String get ng_discover_operation_failed => '操作に失敗しました';
+
+  @override
+  String get ng_discover_operation_check => 'ゲートウェイの状態を確認';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '表示されたキーやサービスをゲートウェイで設定してください。必要に応じて項目を有効にするか、手動で再起動してください。';
+
+  @override
+  String get ng_discover_operation_no_percentage => 'ゲートウェイは進捗の割合を報告しません。';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      '操作は開始されていません。更新して権限を確認してください。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '$name を更新しますか？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '更新するリビジョンはゲートウェイが選びます。表示されたコミットは現在のカタログの参照です。更新後にインストール済みバージョンを確認してください。';
+
+  @override
   String get whats_new_530_rooms =>
       'ルームがエージェントとのライブ会話として開き、公開アクティビティ、固定入力欄、過去の履歴、ルーム内エージェントの@選択を利用できます。';
 

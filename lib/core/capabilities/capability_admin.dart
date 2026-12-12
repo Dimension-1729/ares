@@ -904,6 +904,7 @@ class PluginInstallOutcome {
     this.exists = false,
     this.lines = const [],
     this.message,
+    this.loadError,
   });
 
   final bool ok;
@@ -926,6 +927,7 @@ class PluginInstallOutcome {
   final bool exists;
   final List<String> lines;
   final String? message;
+  final String? loadError;
 }
 
 class PluginToggleOutcome {
@@ -2974,6 +2976,7 @@ class CapabilityAdmin {
       knownIssues: _stringList(decoded['known_issues']),
       pythonDependencies: _stringList(decoded['python_dependencies']),
       missingDependencies: parsedActivation.missingDependencies,
+      loadError: parsedActivation.loadError,
       liveSkills: parsedActivation.liveSkills,
       liveMcpServers: parsedActivation.liveMcpServers,
       deferredKinds: parsedActivation.deferredKinds,

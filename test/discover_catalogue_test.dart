@@ -590,7 +590,11 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('discover-detail-install')));
-        await tester.pumpAndSettle();
+        await _waitFor(
+          tester,
+          find.byKey(const Key('discover-confirm-install')),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
         expect(find.textContaining('Fixture Gateway · work'), findsWidgets);
         await tester.tap(find.byKey(const Key('discover-confirm-cancel')));
         await tester.pumpAndSettle();
@@ -605,7 +609,11 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('discover-detail-install')));
-        await tester.pumpAndSettle();
+        await _waitFor(
+          tester,
+          find.byKey(const Key('discover-confirm-install')),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.byKey(const Key('discover-confirm-install')));
         await tester.pump();
         await _waitFor(tester, find.byKey(const Key('discover-detail-toggle')));
@@ -640,7 +648,11 @@ void main() {
 
         await tester.tap(find.byKey(const Key('discover-filter-installed')));
         await tester.pumpAndSettle();
-        expect(find.text('git-review'), findsOneWidget);
+        // The installed card remains unique; pinned/list receipts also name it.
+        expect(
+          find.byKey(const Key('discover-skill-details-git-review')),
+          findsOneWidget,
+        );
 
         // 6. Skill update checking: distinct no-updates vs error
         await tester.tap(find.byKey(const Key('discover-check-updates')));
@@ -690,7 +702,11 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('discover-detail-install')));
-        await tester.pumpAndSettle();
+        await _waitFor(
+          tester,
+          find.byKey(const Key('discover-confirm-install')),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
         expect(find.byKey(const Key('discover-confirm-sha')), findsOneWidget);
         expect(
           find.byKey(const Key('discover-confirm-code-warning')),
@@ -733,6 +749,11 @@ void main() {
                 widget.onPressed != null,
           ),
         );
+        // Verifying receipts can resize the pinned area after the first scroll.
+        await tester.ensureVisible(
+          find.byKey(const Key('discover-detail-remove')),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.byKey(const Key('discover-detail-remove')));
         await tester.pumpAndSettle();
         expect(find.textContaining('Fixture Gateway · work'), findsWidgets);
@@ -1432,13 +1453,18 @@ void main() {
         find.byKey(const Key('discover-plugin-install-kanban')),
       );
       await tester.tap(find.byKey(const Key('discover-plugin-install-kanban')));
-      await tester.pumpAndSettle();
+      await _waitFor(tester, find.byKey(const Key('discover-confirm-install')));
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('discover-confirm-install')));
       await tester.pumpAndSettle();
       expect(pluginInstallCount, 1);
       expect(find.byKey(const Key('discover-restart-banner')), findsNothing);
-      // After background inventory refresh, item reconciles to Enabled cleanly
-      expect(find.text('Enabled'), findsWidgets);
+      // A lost reply stays explicit until a read confirms the requested ref.
+      expect(
+        find.text('Outcome unknown. Check the gateway before retrying.'),
+        findsWidgets,
+      );
+      expect(pluginInstallCount, 1);
 
       // Open confirmation dialog on hub-skill then switch same-ID owner -> dialog closes cleanly
       await tester.tap(find.byKey(const Key('discover-category-skills')));
@@ -1450,7 +1476,8 @@ void main() {
       await tester.tap(
         find.byKey(const Key('discover-skill-install-hub-skill')),
       );
-      await tester.pumpAndSettle();
+      await _waitFor(tester, find.byKey(const Key('discover-confirm-install')));
+      await tester.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const Key('discover-confirm-install')), findsOneWidget);
 
       final ownerSwitched = DiscoverOwnerSnapshot.fromConnection(

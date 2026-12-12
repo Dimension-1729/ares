@@ -9,6 +9,55 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'Preparando la acción…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Revisar y confirmar';
+
+  @override
+  String get ng_discover_operation_updating =>
+      'Actualizando en la puerta de enlace…';
+
+  @override
+  String get ng_discover_operation_verifying =>
+      'Comprobando el estado de la puerta de enlace…';
+
+  @override
+  String get ng_discover_operation_ready => 'Listo en la puerta de enlace';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Resultado desconocido. Comprueba la puerta de enlace antes de reintentar.';
+
+  @override
+  String get ng_discover_operation_failed => 'La acción ha fallado';
+
+  @override
+  String get ng_discover_operation_check =>
+      'Comprobar el estado de la puerta de enlace';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Configura las claves o los servicios indicados en la puerta de enlace. Activa el elemento o reinicia manualmente si es necesario.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'La puerta de enlace no informa del porcentaje de progreso.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'La acción no se ha iniciado. Actualiza y comprueba los permisos.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '¿Actualizar $name?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'La puerta de enlace elige la revisión de la actualización. El commit mostrado es la referencia actual del catálogo; comprueba después la versión instalada.';
+
+  @override
   String get whats_new_530_rooms =>
       'Las salas se abren como conversaciones en directo con agentes, actividad pública, editor fijo, historial anterior y selector @ de agentes de la sala.';
 

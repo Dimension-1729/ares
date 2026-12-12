@@ -223,7 +223,7 @@ Future<void> _mount(
   _Fixture fixture,
   DiscoverKindFilter kind,
 ) async {
-  await fixture.hydrate(kind);
+  await tester.runAsync(() => fixture.hydrate(kind));
   await tester.pumpWidget(_app(fixture, kind));
   await tester.pumpAndSettle();
 }
@@ -842,6 +842,17 @@ void main() {
           reason: 'Loading animation cannot rebuild the catalogue',
         );
         expect(cards, lessThan(30));
+        final checksFinished = Completer<void>();
+        void observeFinished() {
+          if (!fixture.controller.checkingSkillUpdates &&
+              !fixture.controller.checkingPluginUpdates &&
+              !checksFinished.isCompleted) {
+            checksFinished.complete();
+          }
+        }
+
+        fixture.controller.addListener(observeFinished);
+        addTearDown(() => fixture.controller.removeListener(observeFinished));
         skillHold.complete(
           CapabilityResponse(
             200,
@@ -867,6 +878,9 @@ void main() {
             },
           ),
         });
+        await tester.runAsync(
+          () => checksFinished.future.timeout(const Duration(seconds: 10)),
+        );
         await tester.pumpAndSettle();
         expect(
           find.byKey(const Key('discover-updates-available')),

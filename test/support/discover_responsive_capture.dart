@@ -18,6 +18,14 @@ Future<void> loadResponsiveCaptureFonts() async {
       entry.key,
     )..addFont(Future.value(ByteData.sublistView(data)))).load();
   }
+  // Headless Flutter has no Android system font fallback for Arabic captures.
+  final arabic = File('/System/Library/Fonts/SFArabic.ttf');
+  if (await arabic.exists()) {
+    final data = await arabic.readAsBytes();
+    await (FontLoader(
+      'AresCaptureArabic',
+    )..addFont(Future.value(ByteData.sublistView(data)))).load();
+  }
 }
 
 Future<Uint8List> captureResponsiveWidget(

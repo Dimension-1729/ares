@@ -9,6 +9,52 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'Preparing action…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Review and confirm';
+
+  @override
+  String get ng_discover_operation_updating => 'Updating on gateway…';
+
+  @override
+  String get ng_discover_operation_verifying => 'Checking gateway state…';
+
+  @override
+  String get ng_discover_operation_ready => 'Ready on gateway';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Outcome unknown. Check the gateway before retrying.';
+
+  @override
+  String get ng_discover_operation_failed => 'Action failed';
+
+  @override
+  String get ng_discover_operation_check => 'Check gateway state';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Configure the listed keys or services on the gateway. Enable the item or restart manually if required.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'The gateway does not report percentage progress.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'Action not started. Refresh and check permissions.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'Update $name?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'The gateway selects the update revision. The displayed commit is the current catalogue reference; check the installed version afterward.';
+
+  @override
   String get whats_new_530_rooms =>
       'Rooms open as live agent conversations, with public activity, a pinned composer, older history and a room-agent @ picker.';
 

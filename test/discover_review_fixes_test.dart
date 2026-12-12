@@ -52,8 +52,32 @@ Widget _app(Widget child, {Key? key}) => MaterialApp(
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
+  // Security interleavings settle metadata/dialogs, not an intentionally
+  // indefinite operation animation. Exercise the supported reduced-motion UI.
+  builder: (context, child) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(disableAnimations: true),
+    child: child!,
+  ),
   home: child,
 );
+
+Future<void> _showInCatalogue(WidgetTester tester, Finder target) async {
+  final scrollable = find
+      .descendant(
+        of: find.byKey(const Key('discover-list')),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+  tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+  await tester.pump();
+  await tester.scrollUntilVisible(
+    target,
+    200,
+    scrollable: scrollable,
+    maxScrolls: 12,
+  );
+  await tester.pump();
+}
 
 Future<void> _waitFor(
   WidgetTester tester,
@@ -237,9 +261,7 @@ void main() {
               return http.Response(
                 '{}',
                 200,
-                headers: {
-                  'set-cookie': 'hermes_session_at=tok1; Path=/',
-                },
+                headers: {'set-cookie': 'hermes_session_at=tok1; Path=/'},
               );
             }
             return authRefreshGate.future;
@@ -263,7 +285,10 @@ void main() {
         });
 
         final connA = _conn(id: 'same-id-auth', headers: {'X-User': 'alice'});
-        final dash = DashboardClient.fromConnection(connA, httpClient: mockHttp);
+        final dash = DashboardClient.fromConnection(
+          connA,
+          httpClient: mockHttp,
+        );
         addTearDown(dash.close);
 
         final controller = DiscoverController(
@@ -383,9 +408,14 @@ void main() {
         await _waitFor(tester, find.text('Kanban Board'));
 
         holdReconnect = true;
-        await tester.tap(find.byKey(const Key('discover-plugin-install-kanban')));
+        await tester.tap(
+          find.byKey(const Key('discover-plugin-install-kanban')),
+        );
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('discover-confirm-install')), findsOneWidget);
+        expect(
+          find.byKey(const Key('discover-confirm-install')),
+          findsOneWidget,
+        );
         await tester.tap(find.byKey(const Key('discover-confirm-install')));
         await tester.pump();
 
@@ -539,25 +569,47 @@ void main() {
         );
         await _waitFor(tester, find.text('Kanban Board'));
 
-        await tester.tap(find.byKey(const Key('discover-plugin-install-kanban')));
+        await tester.tap(
+          find.byKey(const Key('discover-plugin-install-kanban')),
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('discover-confirm-install')));
         await tester.pumpAndSettle();
 
         expect(installRpcCount, 1);
-        expect(find.byKey(const Key('discover-uncertain-kanban')), findsOneWidget);
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-uncertain-kanban')),
+        );
+        expect(
+          find.byKey(const Key('discover-uncertain-kanban')),
+          findsOneWidget,
+        );
 
         // Refresh while server inventory is STILL empty -> must stay blocked!
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-refresh-button')),
+        );
         await tester.tap(find.byKey(const Key('discover-refresh-button')));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('discover-uncertain-kanban')), findsOneWidget);
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-uncertain-kanban')),
+        );
+        expect(
+          find.byKey(const Key('discover-uncertain-kanban')),
+          findsOneWidget,
+        );
         final btnAfterRefresh = tester.widget<FilledButton>(
           find.byKey(const Key('discover-plugin-install-kanban')),
         );
         expect(btnAfterRefresh.onPressed, isNull);
 
         // Close and reopen the route with the SAME owner -> still blocked!
-        await tester.pumpWidget(_app(const SizedBox.shrink(), key: const ValueKey('closed')));
+        await tester.pumpWidget(
+          _app(const SizedBox.shrink(), key: const ValueKey('closed')),
+        );
         await tester.pumpAndSettle();
         await tester.pumpWidget(
           _app(
@@ -574,7 +626,14 @@ void main() {
         );
         await _waitFor(tester, find.text('Kanban Board'));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('discover-uncertain-kanban')), findsOneWidget);
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-uncertain-kanban')),
+        );
+        expect(
+          find.byKey(const Key('discover-uncertain-kanban')),
+          findsOneWidget,
+        );
         final btnReopened = tester.widget<FilledButton>(
           find.byKey(const Key('discover-plugin-install-kanban')),
         );
@@ -598,7 +657,10 @@ void main() {
         );
         await _waitFor(tester, find.text('Kanban Board'));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('discover-uncertain-kanban')), findsNothing);
+        expect(
+          find.byKey(const Key('discover-uncertain-kanban')),
+          findsNothing,
+        );
         final btnOwnerB = tester.widget<FilledButton>(
           find.byKey(const Key('discover-plugin-install-kanban')),
         );
@@ -619,8 +681,12 @@ void main() {
             key: const ValueKey('owner-a-reconciled-app'),
           ),
         );
+        await _showInCatalogue(tester, find.text('Enabled'));
         await _waitFor(tester, find.text('Enabled'));
-        expect(find.byKey(const Key('discover-uncertain-kanban')), findsNothing);
+        expect(
+          find.byKey(const Key('discover-uncertain-kanban')),
+          findsNothing,
+        );
         expect(installRpcCount, 1);
       },
     );
@@ -708,7 +774,9 @@ void main() {
           },
         );
 
-        final owner = DiscoverOwnerSnapshot.fromConnection(_conn(id: 'spawn-1'));
+        final owner = DiscoverOwnerSnapshot.fromConnection(
+          _conn(id: 'spawn-1'),
+        );
         await tester.pumpWidget(
           _app(DiscoverCatalogueScreen(admin: buildAdmin(), owner: owner)),
         );
@@ -722,13 +790,19 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(skillSpawnCount, 1);
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-skill-install-git-review')),
+        );
         final pendingBtn = tester.widget<FilledButton>(
           find.byKey(const Key('discover-skill-install-git-review')),
         );
         expect(pendingBtn.onPressed, isNull);
 
         // Close and reopen while child is still running & inventory empty
-        await tester.pumpWidget(_app(const SizedBox.shrink(), key: const ValueKey('s-close')));
+        await tester.pumpWidget(
+          _app(const SizedBox.shrink(), key: const ValueKey('s-close')),
+        );
         await tester.pumpAndSettle();
         await tester.pumpWidget(
           _app(
@@ -742,6 +816,10 @@ void main() {
         );
         await _waitFor(tester, find.text('git-review'));
         await tester.pumpAndSettle();
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-skill-install-git-review')),
+        );
         final reopenedPendingBtn = tester.widget<FilledButton>(
           find.byKey(const Key('discover-skill-install-git-review')),
         );
@@ -757,7 +835,12 @@ void main() {
           'pid': 4242,
           'lines': ['Installed: git-review'],
         };
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-refresh-button')),
+        );
         await tester.tap(find.byKey(const Key('discover-refresh-button')));
+        await _showInCatalogue(tester, find.text('Enabled'));
         await _waitFor(tester, find.text('Enabled'));
         expect(skillSpawnCount, 1);
       },
@@ -1020,7 +1103,10 @@ void main() {
             }
             if (path == 'skills/hub/install' && method == 'POST') {
               skillInstallPosts++;
-              return const CapabilityResponse(200, '{"ok":true,"installed":true}');
+              return const CapabilityResponse(
+                200,
+                '{"ok":true,"installed":true}',
+              );
             }
             return const CapabilityResponse(200, '{}');
           },
@@ -1030,7 +1116,9 @@ void main() {
           _app(
             DiscoverCatalogueScreen(
               admin: admin,
-              owner: DiscoverOwnerSnapshot.fromConnection(_conn(id: 'caution-ui')),
+              owner: DiscoverOwnerSnapshot.fromConnection(
+                _conn(id: 'caution-ui'),
+              ),
             ),
           ),
         );
@@ -1043,12 +1131,20 @@ void main() {
         await tester.tap(find.byKey(const Key('discover-confirm-install')));
         await tester.pumpAndSettle();
 
-        expect(find.byKey(const Key('discover-skill-caution-confirm')), findsNothing);
         expect(
-          find.textContaining('hermes skills install official/dev/risky-tool --force'),
+          find.byKey(const Key('discover-skill-caution-confirm')),
+          findsNothing,
+        );
+        expect(
+          find.textContaining(
+            'hermes skills install official/dev/risky-tool --force',
+          ),
           findsOneWidget,
         );
-        expect(find.textContaining('Reads environment variables'), findsOneWidget);
+        expect(
+          find.textContaining('Reads environment variables'),
+          findsOneWidget,
+        );
         expect(skillInstallPosts, 0);
       },
     );
@@ -1127,7 +1223,12 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(
-          find.textContaining('https://github.com/example/mono#safe'),
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.textContaining(
+              'https://github.com/example/mono#safe',
+            ),
+          ),
           findsOneWidget,
         );
 
@@ -1146,11 +1247,16 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(installCalls, isEmpty);
+        await _showInCatalogue(
+          tester,
+          find.byKey(const Key('discover-action-banner')),
+        );
         expect(find.byKey(const Key('discover-action-banner')), findsOneWidget);
 
         // Also verify kill-list removal (`status: unknown`) refuses with zero custom-install bypass
         lookupResponse = {'status': 'unknown', 'entry': null};
-        await tester.ensureVisible(
+        await _showInCatalogue(
+          tester,
           find.byKey(const Key('discover-plugin-install-mono-plug')),
         );
         await tester.pumpAndSettle();
@@ -1173,7 +1279,8 @@ void main() {
             'tier': 'community',
           },
         };
-        await tester.ensureVisible(
+        await _showInCatalogue(
+          tester,
           find.byKey(const Key('discover-plugin-install-mono-plug')),
         );
         await tester.pumpAndSettle();
@@ -1310,23 +1417,36 @@ void main() {
         await _waitFor(tester, find.text('Kanban Board'));
 
         // 1. Disable plugin -> returns {ok:true, restart_required:true, gateway_reloaded:false}
-        await tester.tap(find.byKey(const Key('discover-plugin-toggle-kanban')));
+        await tester.tap(
+          find.byKey(const Key('discover-plugin-toggle-kanban')),
+        );
         await tester.pumpAndSettle();
 
         expect(find.text('Disabled'), findsWidgets);
         expect(find.text('Restart required'), findsWidgets);
-        expect(find.byKey(const Key('discover-restart-banner')), findsOneWidget);
+        expect(
+          find.byKey(const Key('discover-restart-banner')),
+          findsOneWidget,
+        );
         expect(
           find.byKey(const Key('discover-disabled-still-running-kanban')),
           findsOneWidget,
         );
 
         // 2. Update plugin -> returns new version + activation.missing_dependencies + restart_required
-        await tester.tap(find.byKey(const Key('discover-plugin-update-kanban')));
+        await tester.tap(
+          find.byKey(const Key('discover-plugin-update-kanban')),
+        );
         await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('discover-confirm-update')));
+        await tester.pumpAndSettle();
+        await _showInCatalogue(tester, find.text('v2.0.0'));
 
         expect(find.text('v2.0.0'), findsOneWidget);
-        expect(find.byKey(const Key('discover-restart-banner')), findsOneWidget);
+        expect(
+          find.byKey(const Key('discover-restart-banner')),
+          findsOneWidget,
+        );
         expect(find.textContaining('kanban-sdk'), findsWidgets);
         expect(find.textContaining('Needs setup'), findsWidgets);
       },

@@ -9,6 +9,52 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'جارٍ تحضير الإجراء…';
+
+  @override
+  String get ng_discover_operation_confirm => 'مراجعة وتأكيد';
+
+  @override
+  String get ng_discover_operation_updating => 'جارٍ التحديث على البوابة…';
+
+  @override
+  String get ng_discover_operation_verifying => 'جارٍ التحقق من حالة البوابة…';
+
+  @override
+  String get ng_discover_operation_ready => 'جاهز على البوابة';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'النتيجة غير معروفة. تحقّق من البوابة قبل إعادة المحاولة.';
+
+  @override
+  String get ng_discover_operation_failed => 'فشل الإجراء';
+
+  @override
+  String get ng_discover_operation_check => 'التحقق من حالة البوابة';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'اضبط المفاتيح أو الخدمات المدرجة على البوابة. فعّل العنصر أو أعد التشغيل يدويًا عند الحاجة.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'لا تعرض البوابة نسبة مئوية للتقدم.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'لم يبدأ الإجراء. حدّث البيانات وتحقّق من الأذونات.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'تحديث $name؟';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'تختار البوابة مراجعة التحديث. الالتزام المعروض هو مرجع الكتالوج الحالي؛ تحقّق من الإصدار المثبّت بعد التحديث.';
+
+  @override
   String get whats_new_530_rooms =>
       'تفتح الغرف كمحادثات مباشرة مع الوكلاء، مع نشاط عام ومحرر ثابت وسجل أقدم وقائمة @ لوكلاء الغرفة.';
 
