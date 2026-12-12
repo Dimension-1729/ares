@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/nextgen_theme.dart';
@@ -59,6 +61,53 @@ const _monochromeLogos = {
   'hermes',
 };
 
+const _fallbackSwatches = [
+  Color(0xFF0F766E),
+  Color(0xFF4338CA),
+  Color(0xFF047857),
+  Color(0xFFB45309),
+  Color(0xFFBE123C),
+  Color(0xFF6D28D9),
+  Color(0xFF1D4ED8),
+  Color(0xFF9D174D),
+];
+
+int _fallbackSwatchIndex(String normalized) {
+  var hash = 0x811C9DC5;
+  for (final unit in normalized.codeUnits) {
+    hash = ((hash ^ unit) * 0x01000193) & 0x7FFFFFFF;
+  }
+  return hash % _fallbackSwatches.length;
+}
+
+/// Short badge text that disambiguates colliding brand aliases (e.g.
+/// `openai-codex` vs `openai`) and fallback providers (`opencode-go` vs
+/// `opencode-zen`, `local`). Returns `null` for unambiguous canonical marks.
+String? providerLogoBadge(String provider, [String? model]) {
+  final p = provider.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '');
+  final key = providerLogoKey(provider, model);
+  if (key == 'openai' && p.contains('codex')) return 'CX';
+  if (key == 'openai' && p.contains('azure')) return 'AZ';
+  if (key == 'xai' && p.contains('cursor')) return 'CR';
+  if (key == 'anthropic' && p.contains('bedrock')) return 'BR';
+  if (key == 'google' && p.contains('vertex')) return 'VX';
+  if (key != 'hermes' || p.isEmpty || p == 'hermes' || p == 'ares') {
+    return null;
+  }
+  final parts = RegExp(
+    r'[A-Za-z0-9]+',
+  ).allMatches(provider).map((m) => m[0]!).toList();
+  if (parts.length >= 2) {
+    final last = parts.last;
+    if (RegExp(r'^\d{2,}$').hasMatch(last)) {
+      return last.substring(last.length - 2);
+    }
+    return '${parts.first[0]}${last[0]}'.toUpperCase();
+  }
+  final word = parts.isEmpty ? p : parts.first;
+  return (word.length >= 2 ? word.substring(0, 2) : word).toUpperCase();
+}
+
 class NgProviderLogo extends StatelessWidget {
   const NgProviderLogo({
     super.key,
@@ -73,7 +122,45 @@ class NgProviderLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = NgColors.of(context);
     final key = providerLogoKey(provider, model);
+    final badge = providerLogoBadge(provider, model);
+    final normalized = provider.toLowerCase().replaceAll(
+      RegExp(r'[^a-z0-9]+'),
+      '',
+    );
+    if (key == 'hermes' && badge != null) {
+      return Semantics(
+        label: provider,
+        image: true,
+        child: Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: _fallbackSwatches[_fallbackSwatchIndex(normalized)],
+            borderRadius: BorderRadius.circular(size * 0.28),
+            border: Border.all(
+              color: colors.strokeStrong,
+              width: size >= 18 ? 1 : 0.6,
+            ),
+          ),
+          child: Text(
+            badge,
+            maxLines: 1,
+            textScaler: TextScaler.noScaling,
+            style: TextStyle(
+              fontFamily: NgType.family,
+              color: Colors.white,
+              fontSize: math.max(7.0, size * 0.43),
+              fontWeight: FontWeight.w700,
+              height: 1.0,
+              letterSpacing: -0.3,
+            ),
+          ),
+        ),
+      );
+    }
     final asset = key == 'hermes'
         ? 'assets/icon/ares_mark_white.png'
         : 'assets/providers/$key.png';
@@ -83,19 +170,52 @@ class NgProviderLogo extends StatelessWidget {
       height: size,
       fit: BoxFit.contain,
       filterQuality: FilterQuality.high,
-      errorBuilder: (_, _, _) => Icon(
-        Icons.auto_awesome,
-        size: size,
-        color: NgColors.of(context).text3,
-      ),
+      errorBuilder: (_, _, _) =>
+          Icon(Icons.auto_awesome, size: size, color: colors.text3),
     );
     if (_monochromeLogos.contains(key)) {
       image = ColorFiltered(
-        colorFilter: ColorFilter.mode(
-          NgColors.of(context).text,
-          BlendMode.srcIn,
-        ),
+        colorFilter: ColorFilter.mode(colors.text, BlendMode.srcIn),
         child: image,
+      );
+    }
+    if (badge != null && size >= 15) {
+      image = SizedBox.square(
+        dimension: size,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Center(child: image),
+            Positioned(
+              right: -2,
+              bottom: -1,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 2.5,
+                  vertical: 0.5,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.inverse,
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: colors.sheet, width: 1),
+                ),
+                child: Text(
+                  badge,
+                  maxLines: 1,
+                  textScaler: TextScaler.noScaling,
+                  style: TextStyle(
+                    fontFamily: NgType.family,
+                    color: colors.onInverse,
+                    fontSize: math.max(6.5, size * 0.34),
+                    fontWeight: FontWeight.w800,
+                    height: 1.05,
+                    letterSpacing: -0.2,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       );
     }
     return Semantics(label: provider, image: true, child: image);

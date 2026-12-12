@@ -21402,4 +21402,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'فتح مهمة اللوحة';
+
+  @override
+  String get ng_wheel_list_view => 'عرض القائمة';
+
+  @override
+  String get ng_wheel_picker_view => 'عرض العجلة';
+
+  @override
+  String get ng_wheel_previous => 'السابق';
+
+  @override
+  String get ng_wheel_next => 'التالي';
 }

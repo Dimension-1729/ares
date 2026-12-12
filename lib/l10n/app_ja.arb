@@ -9917,5 +9917,9 @@
   "group_task_saved": "保存・確認済み",
   "group_task_failed": "利用できないか変更されました。閉じて開き直すと権限と対象が更新されます。",
   "group_task_unverified": "書き込み結果を確認できませんでした。別のタスクを作成する前にボードを確認してください。",
-  "group_task_open_board": "ボードのタスクを開く"
+  "group_task_open_board": "ボードのタスクを開く",
+  "ng_wheel_list_view": "リスト表示",
+  "ng_wheel_picker_view": "ホイール表示",
+  "ng_wheel_previous": "前へ",
+  "ng_wheel_next": "次へ"
 }

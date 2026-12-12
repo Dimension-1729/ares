@@ -10863,5 +10863,9 @@
   "group_task_saved": "تم الحفظ والتحقق",
   "group_task_failed": "غير متاح أو تغير. أغلق ثم أعد الفتح لتحديث الأذونات والأهداف.",
   "group_task_unverified": "تعذر التحقق من نتيجة الكتابة. راجع اللوحة قبل إنشاء مهمة أخرى.",
-  "group_task_open_board": "فتح مهمة اللوحة"
+  "group_task_open_board": "فتح مهمة اللوحة",
+  "ng_wheel_list_view": "عرض القائمة",
+  "ng_wheel_picker_view": "عرض العجلة",
+  "ng_wheel_previous": "السابق",
+  "ng_wheel_next": "التالي"
 }

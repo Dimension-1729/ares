@@ -20807,4 +20807,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'ボードのタスクを開く';
+
+  @override
+  String get ng_wheel_list_view => 'リスト表示';
+
+  @override
+  String get ng_wheel_picker_view => 'ホイール表示';
+
+  @override
+  String get ng_wheel_previous => '前へ';
+
+  @override
+  String get ng_wheel_next => '次へ';
 }

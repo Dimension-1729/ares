@@ -21731,6 +21731,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Abrir tarefa do quadro';
+
+  @override
+  String get ng_wheel_list_view => 'Vista de lista';
+
+  @override
+  String get ng_wheel_picker_view => 'Vista em roda';
+
+  @override
+  String get ng_wheel_previous => 'Anterior';
+
+  @override
+  String get ng_wheel_next => 'Seguinte';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43432,4 +43444,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get group_task_open_board => 'Abrir tarefa do quadro';
+
+  @override
+  String get ng_wheel_list_view => 'Visualização em lista';
+
+  @override
+  String get ng_wheel_picker_view => 'Visualização em roda';
+
+  @override
+  String get ng_wheel_previous => 'Anterior';
+
+  @override
+  String get ng_wheel_next => 'Próximo';
 }

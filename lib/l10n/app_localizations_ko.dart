@@ -20815,4 +20815,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get group_task_open_board => '보드 작업 열기';
+
+  @override
+  String get ng_wheel_list_view => '목록 보기';
+
+  @override
+  String get ng_wheel_picker_view => '휠 보기';
+
+  @override
+  String get ng_wheel_previous => '이전';
+
+  @override
+  String get ng_wheel_next => '다음';
 }

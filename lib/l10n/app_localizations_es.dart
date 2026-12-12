@@ -21736,4 +21736,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Abrir tarea del tablero';
+
+  @override
+  String get ng_wheel_list_view => 'Vista de lista';
+
+  @override
+  String get ng_wheel_picker_view => 'Vista de rueda';
+
+  @override
+  String get ng_wheel_previous => 'Anterior';
+
+  @override
+  String get ng_wheel_next => 'Siguiente';
 }

@@ -9917,5 +9917,9 @@
   "group_task_saved": "Salvo e verificado",
   "group_task_failed": "Indisponível ou alterado. Feche e reabra para atualizar permissões e destinos.",
   "group_task_unverified": "Não foi possível verificar o resultado. Confira o quadro antes de criar outra tarefa.",
-  "group_task_open_board": "Abrir tarefa do quadro"
+  "group_task_open_board": "Abrir tarefa do quadro",
+  "ng_wheel_list_view": "Visualização em lista",
+  "ng_wheel_picker_view": "Visualização em roda",
+  "ng_wheel_previous": "Anterior",
+  "ng_wheel_next": "Próximo"
 }

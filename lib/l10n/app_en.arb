@@ -16691,5 +16691,9 @@
   "group_task_saved": "Saved and verified",
   "group_task_failed": "Unavailable or changed. Close and reopen to refresh permissions and targets.",
   "group_task_unverified": "Could not verify the write result. Check the board before creating another task.",
-  "group_task_open_board": "Open board task"
+  "group_task_open_board": "Open board task",
+  "ng_wheel_list_view": "List view",
+  "ng_wheel_picker_view": "Wheel view",
+  "ng_wheel_previous": "Previous",
+  "ng_wheel_next": "Next"
 }

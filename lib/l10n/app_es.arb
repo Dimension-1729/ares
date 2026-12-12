@@ -9917,5 +9917,9 @@
   "group_task_saved": "Guardado y verificado",
   "group_task_failed": "No disponible o modificado. Cierra y vuelve a abrir para actualizar permisos y destinos.",
   "group_task_unverified": "No se pudo verificar el resultado. Revisa el tablero antes de crear otra tarea.",
-  "group_task_open_board": "Abrir tarea del tablero"
+  "group_task_open_board": "Abrir tarea del tablero",
+  "ng_wheel_list_view": "Vista de lista",
+  "ng_wheel_picker_view": "Vista de rueda",
+  "ng_wheel_previous": "Anterior",
+  "ng_wheel_next": "Siguiente"
 }

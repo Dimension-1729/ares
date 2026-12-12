@@ -20361,6 +20361,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get group_task_open_board => '打开看板任务';
+
+  @override
+  String get ng_wheel_list_view => '列表视图';
+
+  @override
+  String get ng_wheel_picker_view => '滚轮视图';
+
+  @override
+  String get ng_wheel_previous => '上一个';
+
+  @override
+  String get ng_wheel_next => '下一个';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40720,6 +40732,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get group_task_open_board => '打开看板任务';
+
+  @override
+  String get ng_wheel_list_view => '列表视图';
+
+  @override
+  String get ng_wheel_picker_view => '滚轮视图';
+
+  @override
+  String get ng_wheel_previous => '上一个';
+
+  @override
+  String get ng_wheel_next => '下一个';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -61093,4 +61117,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get group_task_open_board => '開啟看板任務';
+
+  @override
+  String get ng_wheel_list_view => '列表檢視';
+
+  @override
+  String get ng_wheel_picker_view => '滾輪檢視';
+
+  @override
+  String get ng_wheel_previous => '上一個';
+
+  @override
+  String get ng_wheel_next => '下一個';
 }

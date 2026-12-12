@@ -21675,4 +21675,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Открыть задачу на доске';
+
+  @override
+  String get ng_wheel_list_view => 'Список';
+
+  @override
+  String get ng_wheel_picker_view => 'Колесо';
+
+  @override
+  String get ng_wheel_previous => 'Предыдущий';
+
+  @override
+  String get ng_wheel_next => 'Следующий';
 }

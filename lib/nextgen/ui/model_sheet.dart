@@ -226,6 +226,50 @@ Widget _ngSheetScope(NgScope scope, Widget child) => NgScope(
   child: child,
 );
 
+class _NgModelPickerHost extends StatefulWidget {
+  const _NgModelPickerHost({
+    required this.initialWheel,
+    this.chat,
+    this.pickedProvider,
+    this.pickedModel,
+  });
+
+  final bool initialWheel;
+  final NgChatController? chat;
+  final String? pickedProvider;
+  final String? pickedModel;
+
+  @override
+  State<_NgModelPickerHost> createState() => _NgModelPickerHostState();
+}
+
+class _NgModelPickerHostState extends State<_NgModelPickerHost> {
+  late bool _wheel = widget.initialWheel;
+
+  void _setWheel(bool value) {
+    if (_wheel == value) return;
+    setState(() => _wheel = value);
+    unawaited(
+      NextGenPreferences.setWheelModelPicker(NgScope.of(context).prefs, value),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => _wheel
+      ? _NgModelWheelSheet(
+          chat: widget.chat,
+          pickedProvider: widget.pickedProvider,
+          pickedModel: widget.pickedModel,
+          onUseList: () => _setWheel(false),
+        )
+      : _ModelSheet(
+          chat: widget.chat,
+          pickedProvider: widget.pickedProvider,
+          pickedModel: widget.pickedModel,
+          onUseWheel: () => _setWheel(true),
+        );
+}
+
 /// navigator's bottom sheet.
 Future<void> showNgModelSheet(BuildContext context, NgChatController chat) {
   final scope = NgScope.of(context);
@@ -235,12 +279,12 @@ Future<void> showNgModelSheet(BuildContext context, NgChatController chat) {
     context,
     builder: (_) => _ngSheetScope(
       scope,
-      wheel ? _NgModelWheelSheet(chat: chat) : _ModelSheet(chat: chat),
+      _NgModelPickerHost(initialWheel: wheel, chat: chat),
     ),
   );
 }
 
-/// The model wheel as a plain picker: nothing is switched, the picked
+/// The model picker as a plain selector: nothing is switched, the picked
 /// provider and model are returned (null when the sheet is dismissed).
 /// [provider] and [model] mark what is chosen now. [scope] is for a caller
 /// whose [context] is not under an [NgScope] (a pushed form).
@@ -251,12 +295,14 @@ Future<NgModelChoice?> showNgModelWheelPicker(
   String? model,
 }) {
   final ng = scope ?? NgScope.of(context);
+  final wheel =
+      ng.prefs.getBool(NextGenPreferences.wheelModelPickerKey) ?? true;
   return showNgSheet<NgModelChoice>(
     context,
     builder: (_) => _ngSheetScope(
       ng,
-      _NgModelWheelSheet(
-        chat: null,
+      _NgModelPickerHost(
+        initialWheel: wheel,
         pickedProvider: provider,
         pickedModel: model,
       ),
@@ -308,8 +354,17 @@ Widget? ngModelCapabilityBadge(
 }
 
 class _ModelSheet extends StatefulWidget {
-  const _ModelSheet({required this.chat});
-  final NgChatController chat;
+  const _ModelSheet({
+    this.chat,
+    this.pickedProvider,
+    this.pickedModel,
+    this.onUseWheel,
+  });
+
+  final NgChatController? chat;
+  final String? pickedProvider;
+  final String? pickedModel;
+  final VoidCallback? onUseWheel;
 
   @override
   State<_ModelSheet> createState() => _ModelSheetState();
@@ -359,11 +414,25 @@ class _ModelSheetState extends State<_ModelSheet> {
     }
   }
 
+  String? get _chosenProvider =>
+      widget.chat?.provider ?? _blankToNull(widget.pickedProvider);
+
+  String? get _chosenModel =>
+      widget.chat?.model ?? _blankToNull(widget.pickedModel);
+
+  static String? _blankToNull(String? value) =>
+      value == null || value.trim().isEmpty ? null : value.trim();
+
   Future<void> _pick(NgModelChoice choice) async {
     if (_switching) return;
+    final chat = widget.chat;
+    if (chat == null) {
+      Navigator.of(context).pop(choice);
+      return;
+    }
     setState(() => _switching = true);
     try {
-      await _pickNgModelChoice(context, widget.chat, choice);
+      await _pickNgModelChoice(context, chat, choice);
     } finally {
       if (mounted) setState(() => _switching = false);
     }
@@ -399,8 +468,8 @@ class _ModelSheetState extends State<_ModelSheet> {
         providers,
         _configuredSlugs,
         _visibility,
-        chat.provider,
-        chat.model,
+        _chosenProvider,
+        _chosenModel,
       );
       shownProviders = result.providers;
       hiddenByUser = result.hiddenByUser;
@@ -425,9 +494,22 @@ class _ModelSheetState extends State<_ModelSheet> {
 
     Widget modelTile(NgModelChoice m) {
       final current =
-          m.model == chat.model &&
-          (chat.provider == null || chat.provider == m.provider);
+          m.model == _chosenModel &&
+          (_chosenProvider == null || _chosenProvider == m.provider);
       final isStarred = starred.contains(m.key);
+      final providerLabel = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          NgProviderLogo(provider: m.provider, model: m.model, size: 16),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              m.providerName,
+              style: NgType.caption.copyWith(color: c.text2),
+            ),
+          ),
+        ],
+      );
       return ListTile(
         dense: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 20),
@@ -440,19 +522,9 @@ class _ModelSheetState extends State<_ModelSheet> {
         subtitle: switch (_badge(m)) {
           final badge? => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                m.providerName,
-                style: NgType.caption.copyWith(color: c.text3),
-              ),
-              const SizedBox(height: 4),
-              badge,
-            ],
+            children: [providerLabel, const SizedBox(height: 4), badge],
           ),
-          null => Text(
-            m.providerName,
-            style: NgType.caption.copyWith(color: c.text3),
-          ),
+          null => providerLabel,
         },
         trailing: IconButton(
           icon: Icon(
@@ -475,10 +547,45 @@ class _ModelSheetState extends State<_ModelSheet> {
           controller: scroll,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text(
-                ngL.ng_model,
-                style: NgType.title.copyWith(color: c.text),
+              padding: const EdgeInsets.fromLTRB(20, 0, 12, 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      ngL.ng_model,
+                      style: NgType.title.copyWith(color: c.text),
+                    ),
+                  ),
+                  if (widget.onUseWheel != null)
+                    Flexible(
+                      flex: 0,
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('ng-model-wheel-mode'),
+                        onPressed: widget.onUseWheel,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: c.text,
+                          backgroundColor: c.surface3,
+                          side: BorderSide(color: c.strokeStrong),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          minimumSize: const Size(0, 30),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          shape: const StadiumBorder(),
+                        ),
+                        icon: Icon(
+                          Icons.donut_large_outlined,
+                          size: 16,
+                          color: c.text,
+                        ),
+                        label: Text(
+                          ngL.ng_wheel_picker_view,
+                          style: NgType.label.copyWith(color: c.text),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
             Padding(
@@ -527,33 +634,38 @@ class _ModelSheetState extends State<_ModelSheet> {
                   },
                 ),
               ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: NgSectionLabel(ngL.ng_thinking_2),
-            ),
-            SizedBox(
-              height: math.max(40.0, 40.0 * MediaQuery.textScalerOf(context).scale(1.0)),
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                children: [
-                  for (final (wire, label) in ngEfforts.skip(2))
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: ChoiceChip(
-                        label: Text(label),
-                        selected: chat.reasoningEffort == wire,
-                        showCheckmark: false,
-                        shape: const StadiumBorder(),
-                        onSelected: (_) async {
-                          await chat.setReasoning(wire);
-                          if (mounted) setState(() {});
-                        },
-                      ),
-                    ),
-                ],
+            if (chat != null) ...[
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: NgSectionLabel(ngL.ng_thinking_2),
               ),
-            ),
+              SizedBox(
+                height: math.max(
+                  40.0,
+                  40.0 * MediaQuery.textScalerOf(context).scale(1.0),
+                ),
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  children: [
+                    for (final (wire, label) in ngEfforts.skip(2))
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(label),
+                          selected: chat.reasoningEffort == wire,
+                          showCheckmark: false,
+                          shape: const StadiumBorder(),
+                          onSelected: (_) async {
+                            await chat.setReasoning(wire);
+                            if (mounted) setState(() {});
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
               child: TextField(
@@ -574,7 +686,10 @@ class _ModelSheetState extends State<_ModelSheet> {
             ),
             if (shownProviders != null && shownProviders.length > 1)
               SizedBox(
-                height: math.max(44.0, 44.0 * MediaQuery.textScalerOf(context).scale(1.0)),
+                height: math.max(
+                  44.0,
+                  44.0 * MediaQuery.textScalerOf(context).scale(1.0),
+                ),
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.fromLTRB(18, 6, 18, 2),

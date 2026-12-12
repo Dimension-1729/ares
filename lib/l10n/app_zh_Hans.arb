@@ -9917,5 +9917,9 @@
   "group_task_saved": "已保存并验证",
   "group_task_failed": "不可用或已更改。请关闭后重新打开以刷新权限和目标。",
   "group_task_unverified": "无法验证写入结果。创建其他任务前请先检查看板。",
-  "group_task_open_board": "打开看板任务"
+  "group_task_open_board": "打开看板任务",
+  "ng_wheel_list_view": "列表视图",
+  "ng_wheel_picker_view": "滚轮视图",
+  "ng_wheel_previous": "上一个",
+  "ng_wheel_next": "下一个"
 }

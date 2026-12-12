@@ -9917,5 +9917,9 @@
   "group_task_saved": "Enregistré et vérifié",
   "group_task_failed": "Indisponible ou modifié. Fermez puis rouvrez pour actualiser les autorisations et les cibles.",
   "group_task_unverified": "Impossible de vérifier le résultat. Consultez le tableau avant de créer une autre tâche.",
-  "group_task_open_board": "Ouvrir la tâche du tableau"
+  "group_task_open_board": "Ouvrir la tâche du tableau",
+  "ng_wheel_list_view": "Vue liste",
+  "ng_wheel_picker_view": "Vue roue",
+  "ng_wheel_previous": "Précédent",
+  "ng_wheel_next": "Suivant"
 }

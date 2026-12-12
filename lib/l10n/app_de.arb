@@ -9917,5 +9917,9 @@
   "group_task_saved": "Gespeichert und überprüft",
   "group_task_failed": "Nicht verfügbar oder geändert. Schließen und erneut öffnen, um Berechtigungen und Ziele zu aktualisieren.",
   "group_task_unverified": "Das Schreibergebnis konnte nicht überprüft werden. Vor einer weiteren Erstellung das Board prüfen.",
-  "group_task_open_board": "Board-Aufgabe öffnen"
+  "group_task_open_board": "Board-Aufgabe öffnen",
+  "ng_wheel_list_view": "Listenansicht",
+  "ng_wheel_picker_view": "Radansicht",
+  "ng_wheel_previous": "Vorheriges",
+  "ng_wheel_next": "Nächstes"
 }

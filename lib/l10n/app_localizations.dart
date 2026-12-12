@@ -34991,6 +34991,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open board task'**
   String get group_task_open_board;
+
+  /// No description provided for @ng_wheel_list_view.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get ng_wheel_list_view;
+
+  /// No description provided for @ng_wheel_picker_view.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel view'**
+  String get ng_wheel_picker_view;
+
+  /// No description provided for @ng_wheel_previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get ng_wheel_previous;
+
+  /// No description provided for @ng_wheel_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get ng_wheel_next;
 }
 
 class _AppLocalizationsDelegate

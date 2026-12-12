@@ -10875,5 +10875,9 @@
   "group_task_saved": "已儲存並驗證",
   "group_task_failed": "無法使用或已變更。請關閉後重新開啟以更新權限和目標。",
   "group_task_unverified": "無法驗證寫入結果。建立其他任務前請先檢查看板。",
-  "group_task_open_board": "開啟看板任務"
+  "group_task_open_board": "開啟看板任務",
+  "ng_wheel_list_view": "列表檢視",
+  "ng_wheel_picker_view": "滾輪檢視",
+  "ng_wheel_previous": "上一個",
+  "ng_wheel_next": "下一個"
 }

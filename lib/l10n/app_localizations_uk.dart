@@ -21663,4 +21663,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Відкрити завдання на дошці';
+
+  @override
+  String get ng_wheel_list_view => 'Список';
+
+  @override
+  String get ng_wheel_picker_view => 'Колесо';
+
+  @override
+  String get ng_wheel_previous => 'Попередній';
+
+  @override
+  String get ng_wheel_next => 'Наступний';
 }
