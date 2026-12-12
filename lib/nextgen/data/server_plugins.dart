@@ -7,6 +7,8 @@ import 'nextgen_gateway.dart';
 /// pin to the plugin files this build ships.
 const aresServerPluginsRef = '3a32f2093b0d40c528a4f8270afa1c6cef3d13f6';
 const aresHostBrowserPluginRef = '66cada527e522d7026da97b2216cea6a4fee878e';
+// Reviewed source revision; publication is a separate operator-approved step.
+const aresMobilePushPluginRef = '2cf5e7122e9f8b8bbb9ed635999b46398a714375';
 
 enum ServerPluginId {
   hostBrowser,
@@ -76,7 +78,7 @@ const serverPlugins = <ServerPluginSpec>[
     id: ServerPluginId.mobilePush,
     name: 'mobile-push',
     identifier: 'rusty4444/ares#server/mobile-push',
-    ref: aresServerPluginsRef,
+    ref: aresMobilePushPluginRef,
     path: 'server/mobile-push',
   ),
   ServerPluginSpec(

@@ -57,25 +57,29 @@ class RoomKanbanDock extends StatelessWidget {
     }
     return ListenableBuilder(
       listenable: dock,
-      builder: (context, _) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Keep the shared dock mounted even while the details read is pending:
-          // its route/pane attachment is what starts and stops the source.
-          NgDock(
-            kanban: dock,
-            available: available,
-            onOpenKanbanCard: onOpenCard,
-            onShowAllKanban: onShowAll,
-            onOpenControl: () {},
-            onStopSubagent: (_) async {},
-          ),
-          if (dock.loading && dock.cards.every((card) => !card.confirmed))
-            message('room-kanban-loading', l.loading),
-          if (!dock.loading && dock.cards.isEmpty && dock.block == null)
-            message('room-kanban-failed', l.ng_room_tasks_failed),
-        ],
+      // The room composer can be shorter than the scaled dock header.
+      // Keep every control reachable rather than overflowing its flex slot.
+      builder: (context, _) => SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Keep the shared dock mounted even while the details read is pending:
+            // its route/pane attachment is what starts and stops the source.
+            NgDock(
+              kanban: dock,
+              available: available,
+              onOpenKanbanCard: onOpenCard,
+              onShowAllKanban: onShowAll,
+              onOpenControl: () {},
+              onStopSubagent: (_) async {},
+            ),
+            if (dock.loading && dock.cards.every((card) => !card.confirmed))
+              message('room-kanban-loading', l.loading),
+            if (!dock.loading && dock.cards.isEmpty && dock.block == null)
+              message('room-kanban-failed', l.ng_room_tasks_failed),
+          ],
+        ),
       ),
     );
   }

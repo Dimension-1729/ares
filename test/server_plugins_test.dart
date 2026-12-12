@@ -294,7 +294,7 @@ void main() {
       'hermes_plugins/ares_browser_view':
           '0bc14ac070a61c7a2638ec6928b596325fbdf007678afd7f06cd7717d46b35fe',
       'server/mobile-push':
-          'cc00fbaf2dc6d868ca824cceff18193767063f174536413ef82cf593fb69d29b',
+          '8ef0c216c3bad400b2ab3dc59fa0f1e9512b5efc3455a4db42468ff4831fce43',
       'server/ares-push-relay':
           '2691fc2bf2d1efa45c9e8bc0de0e3b3ed31b44e7eff10b9e5e55ee98a95530d5',
       'hermes_plugins/ares_phone':

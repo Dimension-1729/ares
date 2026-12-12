@@ -398,8 +398,14 @@ void main() {
     );
     expect(bounds.left, greaterThanOrEqualTo(transcript.left));
     expect(bounds.right, lessThanOrEqualTo(transcript.right));
-    expect(bounds.bottom, lessThanOrEqualTo(transcript.bottom));
-    expect(bounds.top, greaterThanOrEqualTo(transcript.top));
+    // Latest has its own bounded slot: it must not obscure transcript rows
+    // or the expanded activity/composer when the keyboard is visible.
+    expect(transcript.height, greaterThan(40));
+    expect(bounds.top, greaterThanOrEqualTo(transcript.bottom));
+    final activity = tester.getRect(
+      find.byKey(const Key('room-working-agents-panel')),
+    );
+    expect(bounds.bottom, lessThanOrEqualTo(activity.top));
     await _capture(tester, boundary, 'group-latest-rtl-2x-keyboard-expanded');
     await tester.tap(latest);
     await botsStep(tester, 16);
