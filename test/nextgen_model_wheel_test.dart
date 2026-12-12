@@ -751,15 +751,38 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final chat = NgChatController(gateway)
       ..provider = 'anthropic'
-      ..model = _longModel;
+      ..model = 'short';
     await tester.pumpWidget(
       _app(chat: chat, gateway: gateway, connections: ConnectionManager(prefs)),
     );
     await _frames(tester, 5);
-    final width = tester
-        .getSize(find.byKey(const ValueKey('ng-model-picker')))
-        .width;
-    expect(width, greaterThan(180));
+    final picker = find.byKey(const ValueKey('ng-model-picker'));
+    final shortWidth = tester.getSize(picker).width;
+    chat.model = _longModel;
+    chat.notifyListeners();
+    await _frames(tester, 5);
+    final pill = tester.getRect(picker);
+    final setup = find.byKey(const ValueKey('shared-bot-setup'));
+    expect(setup, findsOneWidget);
+    final preceding = tester.getRect(setup);
+    final mic = find.ancestor(
+      of: find.byIcon(Icons.mic_none),
+      matching: find.byType(IconButton),
+    );
+    expect(mic, findsOneWidget);
+    final trailing = tester.getRect(mic);
+    final remaining = trailing.left - preceding.right;
+    expect(pill.width, greaterThan(shortWidth));
+    // Measure the entire mic touch target, not its inset Tooltip child:
+    // the long pill must use exactly the bounded remaining control-row width.
+    expect(
+      tester.renderObject<RenderBox>(picker).constraints.maxWidth,
+      closeTo(remaining, 0.5),
+    );
+    expect(pill.width, closeTo(remaining, 0.5));
+    expect(pill.left, closeTo(preceding.right, 0.5));
+    expect(pill.right, closeTo(trailing.left, 0.5));
+    expect(picker.hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     chat.dispose();

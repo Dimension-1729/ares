@@ -17,6 +17,7 @@ import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 import 'package:hermes_android/nextgen/ui/chat_view.dart';
+import 'package:hermes_android/nextgen/ui/composer_primitives.dart';
 import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -183,20 +184,22 @@ Rect _editableRect(WidgetTester tester) {
   return editable.localToGlobal(Offset.zero) & editable.size;
 }
 
-/// The composer's rounded input container (the field's nearest decorated
-/// Container ancestor).
+/// The field's nearest shared rounded composer surface (Material-backed).
 Rect _inputContainerRect(WidgetTester tester) {
-  final container = find
-      .ancestor(of: find.byKey(_fieldKey), matching: find.byType(Container))
-      .evaluate()
-      .map((element) => element.widget as Container)
-      .firstWhere((widget) => widget.decoration is BoxDecoration);
-  return tester.getRect(find.byWidget(container));
+  final surface = find
+      .ancestor(
+        of: find.byKey(_fieldKey),
+        matching: find.byType(NgComposerSurface),
+      )
+      .first;
+  expect(surface, findsOneWidget);
+  return tester.getRect(surface);
 }
 
 Map<String, Rect> _controlRects(WidgetTester tester) {
   final finders = <String, Finder>{
     'attach': find.byTooltip('Attach'),
+    'shared setup': find.byKey(const ValueKey('shared-bot-setup')),
     'model': find.byKey(const ValueKey('ng-model-picker')),
     'dictate': find.byTooltip('Dictate'),
     'send': find.byTooltip('Send'),
