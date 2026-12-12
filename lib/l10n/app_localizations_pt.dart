@@ -7300,6 +7300,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalog_kind_skill => 'Competência';
 
   @override
+  String get catalog_kind_mcp => 'Servidor MCP';
+
+  @override
   String get catalog_tier_official => 'Oficial';
 
   @override
@@ -29015,6 +29018,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get catalog_kind_skill => 'Habilidade';
+
+  @override
+  String get catalog_kind_mcp => 'Servidor MCP';
 
   @override
   String get catalog_tier_official => 'Oficial';

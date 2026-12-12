@@ -7289,6 +7289,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalog_kind_skill => 'Навичка';
 
   @override
+  String get catalog_kind_mcp => 'MCP-сервер';
+
+  @override
   String get catalog_tier_official => 'Офіційний';
 
   @override

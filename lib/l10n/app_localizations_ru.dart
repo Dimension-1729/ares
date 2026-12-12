@@ -7290,6 +7290,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalog_kind_skill => 'Навык';
 
   @override
+  String get catalog_kind_mcp => 'MCP-сервер';
+
+  @override
   String get catalog_tier_official => 'Официальный';
 
   @override

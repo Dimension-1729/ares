@@ -68,7 +68,7 @@ class CatalogRow {
 
   final String name;
 
-  /// `plugin` or `skill`.
+  /// `plugin`, `skill` or `mcp`.
   final String kind;
 
   /// pending, initiated, connected, skipped, failed, expired, not_connected.
@@ -125,7 +125,7 @@ class CatalogRow {
     if (raw is! Map) return null;
     final kind = raw['kind'];
     final name = _string(raw['name']);
-    if ((kind != 'plugin' && kind != 'skill') || name == null) return null;
+    if ((kind != 'plugin' && kind != 'skill' && kind != 'mcp') || name == null) return null;
     final scan = raw['scan'];
     final approved = raw['approved'];
     return CatalogRow(
@@ -473,9 +473,11 @@ class _CatalogInstallCardState extends State<CatalogInstallCard> {
               Chip(
                 visualDensity: VisualDensity.compact,
                 label: Text(
-                  row.kind == 'plugin'
-                      ? l.catalog_kind_plugin
-                      : l.catalog_kind_skill,
+                  switch (row.kind) {
+                    'plugin' => l.catalog_kind_plugin,
+                    'skill' => l.catalog_kind_skill,
+                    _ => l.catalog_kind_mcp,
+                  },
                 ),
               ),
               if (row.tier != null)
