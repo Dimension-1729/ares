@@ -85,7 +85,7 @@ void main() {
   );
 
   test(
-    '5.3.1 upgrade notes disclose independent turns and local-only limits in every locale',
+    '5.3.1 notes distinguish legacy local turns and opt-in shared features in every locale',
     () async {
       final prefs = await _prefs({
         ..._upgraded,
@@ -106,6 +106,9 @@ void main() {
           expect(
             texts,
             containsAll([
+              l.whats_new_531_shared_context,
+              l.whats_new_531_group_feedback,
+              l.whats_new_531_discover_feedback,
               l.whats_new_530_rooms,
               l.whats_new_530_browser,
               l.whats_new_530_discover,
@@ -121,10 +124,30 @@ void main() {
         }
       }
       final en = lookupAppLocalizations(const Locale('en'));
-      expect(en.whats_new_531_inline_bots, contains('text-only'));
+      expect(en.whats_new_531_inline_bots, contains('own model'));
       expect(en.whats_new_531_inline_bots, contains('normal usage'));
+      expect(
+        en.whats_new_531_inline_bots,
+        contains('main model still responds'),
+      );
+      expect(en.whats_new_531_bot_limits, contains('Legacy local-only'));
       expect(en.whats_new_531_bot_limits, contains('only on this device'));
       expect(en.whats_new_531_bot_limits, contains('exports'));
+      expect(
+        en.whats_new_531_shared_context,
+        contains('compatible published server'),
+      );
+      expect(en.whats_new_531_shared_context, contains('consent'));
+      expect(en.whats_new_531_shared_context, contains('Extra model usage'));
+      expect(
+        en.whats_new_531_shared_context,
+        contains('PDF, Office, audio and video are refused'),
+      );
+      expect(
+        en.whats_new_531_group_feedback,
+        contains('not project completion'),
+      );
+      expect(en.whats_new_531_discover_feedback, contains('install/update'));
     },
   );
 

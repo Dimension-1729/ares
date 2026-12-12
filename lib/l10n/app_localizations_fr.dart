@@ -175,11 +175,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get whats_new_531_inline_bots =>
-      'Mentionnez des bots dans les chats ordinaires pour lancer des tours textuels distincts avec leur propre modèle et leur consommation habituelle. Réponses, avatars, activité et questions apparaissent à côté du modèle choisi.';
+      'Mentionnez des bots dans les chats ordinaires pour des réponses distinctes avec leur propre modèle et leur consommation habituelle ; le modèle principal répond toujours.';
 
   @override
   String get whats_new_531_bot_limits =>
-      'Les bots ne reçoivent ni l’historique précédent ni les pièces jointes. Leurs liens sont conservés uniquement sur cet appareil, sans figurer dans l’historique serveur ni les exports du chat d’origine.';
+      'L’ancien mode uniquement local ne reçoit ni historique antérieur ni pièces jointes. Ses liens restent uniquement sur cet appareil, hors historique serveur et exports.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'Avec un serveur compatible publié et votre accord, partagez historique public, images et texte UTF-8/Markdown/CSV/JSON avec les bots choisis et synchronisez les liens entre appareils. Consommation supplémentaire ; PDF, Office, audio et vidéo refusés.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'Les groupes gagnent des sections latérales, du texte enrichi, une saisie unifiée et l’état de l’agent actif. Les liens exacts vers sessions/tâches nécessitent un serveur compatible. Une discussion au repos ne signifie pas un projet terminé.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover améliore la réactivité des catalogues et affiche la progression des installations/mises à jour, les réglages nécessaires et les résultats incertains.';
 
   @override
   String get ng_inline_bot_text_only =>

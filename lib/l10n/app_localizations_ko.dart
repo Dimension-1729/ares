@@ -171,11 +171,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get whats_new_531_inline_bots =>
-      '일반 채팅에서 봇을 태그하면 각 봇의 모델과 일반 사용량으로 독립적인 텍스트 턴을 시작합니다. 선택한 모델과 함께 답변, 아바타, 활동 상태와 질문을 볼 수 있습니다.';
+      '일반 채팅에서 봇을 태그하면 각 봇의 자체 모델과 일반 사용량으로 별도 답변을 받습니다. 기본 모델도 계속 응답합니다.';
 
   @override
   String get whats_new_531_bot_limits =>
-      '봇에는 이전 채팅 기록이나 첨부 파일이 전달되지 않습니다. 연결 정보는 이 기기에만 저장되며 원본 채팅의 서버 기록이나 내보내기에 포함되지 않습니다.';
+      '기존 로컬 전용 모드는 이전 기록이나 첨부 파일을 받지 않습니다. 연결 정보는 이 기기에만 남으며 원본 서버 기록과 내보내기에 포함되지 않습니다.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '호환되는 정식 배포 서버와 동의가 있으면 공개 기록, 이미지 및 UTF-8 텍스트/Markdown/CSV/JSON을 선택한 봇과 공유하고 기기 간 연결 정보를 동기화할 수 있습니다. 모델 사용량이 추가되며 PDF, Office, 오디오, 동영상은 거부됩니다.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '그룹 채팅에 사이드바 구역, 서식 있는 텍스트, 통합 입력창, 현재 에이전트 상태를 추가했습니다. 정확한 세션/작업 링크는 호환 서버가 필요합니다. 대화가 멈췄다고 프로젝트가 완료된 것은 아닙니다.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover의 카탈로그 응답성을 개선하고 설치/업데이트 진행, 필요한 설정, 불확실한 결과를 표시합니다.';
 
   @override
   String get ng_inline_bot_text_only => '별도 봇 턴 · 텍스트만';

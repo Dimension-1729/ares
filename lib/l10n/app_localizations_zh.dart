@@ -157,11 +157,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whats_new_531_inline_bots =>
-      '在普通聊天中标记机器人，即可使用各自的模型和正常用量启动独立文本回合。回复、头像、活动和提问会与所选模型一起显示。';
+      '在普通聊天中标记机器人，即可由各自的模型独立回复并产生正常用量；主模型仍会回复。';
 
   @override
   String get whats_new_531_bot_limits =>
-      '机器人不会收到先前的聊天记录或附件。关联仅保存在此设备上，不会加入原聊天的服务器记录或导出内容。';
+      '旧版本地专用模式不接收先前历史或附件。其关联仅保存在此设备，不进入源聊天的服务器历史或导出。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '使用兼容的已发布服务器并同意后，可向选定机器人共享公开历史、图片和 UTF-8 文本/Markdown/CSV/JSON，并跨设备同步关联。这会增加模型用量；PDF、Office、音频和视频会被拒绝。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '群聊新增侧栏分区、富文本、统一输入框和当前智能体状态；精确的会话/任务链接需要兼容服务器支持。讨论暂时结束不代表项目完成。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover 改善目录加载响应，并显示安装/更新进度、待配置事项及不确定结果。';
 
   @override
   String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
@@ -20348,11 +20360,23 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get whats_new_531_inline_bots =>
-      '在普通聊天中标记机器人，即可使用各自的模型和正常用量启动独立文本回合。回复、头像、活动和提问会与所选模型一起显示。';
+      '在普通聊天中标记机器人，即可由各自的模型独立回复并产生正常用量；主模型仍会回复。';
 
   @override
   String get whats_new_531_bot_limits =>
-      '机器人不会收到先前的聊天记录或附件。关联仅保存在此设备上，不会加入原聊天的服务器记录或导出内容。';
+      '旧版本地专用模式不接收先前历史或附件。其关联仅保存在此设备，不进入源聊天的服务器历史或导出。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '使用兼容的已发布服务器并同意后，可向选定机器人共享公开历史、图片和 UTF-8 文本/Markdown/CSV/JSON，并跨设备同步关联。这会增加模型用量；PDF、Office、音频和视频会被拒绝。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '群聊新增侧栏分区、富文本、统一输入框和当前智能体状态；精确的会话/任务链接需要兼容服务器支持。讨论暂时结束不代表项目完成。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover 改善目录加载响应，并显示安装/更新进度、待配置事项及不确定结果。';
 
   @override
   String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
@@ -40539,11 +40563,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get whats_new_531_inline_bots =>
-      '在一般聊天中標記機器人，即可使用各自的模型與正常用量啟動獨立文字回合。回覆、頭像、活動與提問會與所選模型一起顯示。';
+      '在一般聊天中標記機器人，即可由各自的模型獨立回覆並產生正常用量；主模型仍會回覆。';
 
   @override
   String get whats_new_531_bot_limits =>
-      '機器人不會收到先前的聊天記錄或附件。關聯僅儲存在此裝置，不會加入原聊天的伺服器記錄或匯出內容。';
+      '舊版本機專用模式不接收先前記錄或附件。其關聯僅儲存在此裝置，不進入來源聊天的伺服器記錄或匯出。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '使用相容的已發布伺服器並同意後，可向選定機器人分享公開記錄、圖片和 UTF-8 文字/Markdown/CSV/JSON，並跨裝置同步關聯。這會增加模型用量；PDF、Office、音訊和影片會被拒絕。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '群組聊天新增側欄分區、豐富文字、統一輸入框和目前代理狀態；精確的工作階段/任務連結需要相容伺服器支援。討論暫時結束不代表專案完成。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover 改善目錄載入回應，並顯示安裝/更新進度、待設定事項及不確定結果。';
 
   @override
   String get ng_inline_bot_text_only => '獨立機器人回合 · 僅文字';

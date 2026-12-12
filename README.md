@@ -157,29 +157,38 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.1** (base build **6042**) is prepared for Android, iPhone, iPad,
-Mac and Windows. Tagging bots in ordinary chats starts independent text-only
-turns using each bot's own model and normal usage, alongside the selected model.
-Replies, avatars, activity and approval/question controls appear inline. It also
-retains 5.3.0's rooms, browser tools, Discover/MCP and searchable workspace. See
-[cumulative notes and platform limits](docs/releases/5.3.1.md).
+**5.3.1** (base build **6043**) is prepared for Android, iPhone, iPad,
+Mac and Windows. Tagged bots keep their own models and normal usage alongside
+the main model's response. Legacy local-only turns retain their text-only,
+this-device limits; **opt-in shared mode** can share public history, images and
+UTF-8 text/Markdown/CSV/JSON and restore server-owned links across devices.
+Shared mode needs a compatible **published** server, explicit consent and extra
+model usage; PDF, Office, audio and video are refused. Setup links to guided
+**Host operations** maintenance plus consent, not a standalone native plugin.
+The compatible core is not published yet: the updater cannot install an
+unpublished SHA. Bot replies are not automatically fed back to the main model.
 
-Bot turns do not receive earlier source history or attachments. Correlation is
-saved only on this device and is absent from source-server transcripts/exports;
-results are not automatically fed back to the selected model. This source
-preparation has no live paid inference or native device/build proof. Full-suite,
-build/signing and store gates remain pending; preparation is not publication.
-Use the stores above or the [published releases page](https://github.com/rusty4444/ares/releases)
-for downloads that actually exist.
+Group chats gain sidebar sections, rich text, a unified composer and current-agent
+feedback; exact session/task links require compatible server capabilities.
+Settled discussion is **not** project completion. Discover improves catalogue
+responsiveness and exposes install/update progress, verification, setup/restart
+needs and unknown outcomes. See [cumulative notes and platform limits](docs/releases/5.3.1.md).
 
-Official Android splits from base `6042` use `60421`/`60422`/`60423`; the
-full-private ARM64 code is **60424**, all above previous full-private **60414**.
-Do not distribute an unsplit installed code `6042` as an upgrade from a split
-or full-private install. Full-private builds must explicitly use build number
-`60424` without ABI splitting. Windows package identity is `5.3.1.0`; Apple
-bundles inherit `5.3.1` / `6042` from Flutter. Linux remains a later distribution
-target. The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
-is intentionally not a 5.3.1 publication tool or approval.
+Final full-suite/build/signing gates remain parent-owned. Shared-mode public
+privacy copy, server-side history/attachment forwarding and cross-device sync
+need privacy/store review before submission; this hold is not solved by consent
+or release notes. Preparation is not publication. Use the stores above or the
+[published releases page](https://github.com/rusty4444/ares/releases) for files
+that actually exist; historical fixture/native probe receipts are not final-build proof.
+
+Official Android splits from base `6043` use `60431`/`60432`/`60433`; the
+full-private ARM64 code is **60434**, all above already delivered **60424**.
+Do not distribute an unsplit installed code `6043` as an upgrade from a split
+or full-private install. Full-private builds explicitly use build number
+`60434` without ABI splitting. Windows identity stays `5.3.1.0`; Apple inherits
+`5.3.1` / `6043` from Flutter. Linux remains a later distribution target.
+The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
+is not a 5.3.1 publication tool or approval.
 
 The Android package `com.hermesagent.hermes_android` and its signing key are unchanged since Hermes Android, so every update installs over the existing app. Do not uninstall or clear app data first.
 
@@ -404,15 +413,21 @@ See [4.0.0 release notes](docs/releases/4.0.0.md).
 
 ## What's new in v5.3.1
 
-- **Inline tagged bots:** ordinary chats explicitly start independent text-only
-  bot turns alongside the selected model, with real replies, avatars, activity
-  and approval/question controls. Each bot uses its own model and normal usage.
-- **Recovery and limits:** exact local correlation, dedupe and owner fences;
-  admitted children survive same-source runtime rebinds. No earlier history or
-  attachments are copied, and bot turns are absent from source-server history
-  and exports. There is no live native proof in this source preparation.
-- **Cumulative workspace:** retains the rooms, browser, Discover/MCP, transcript,
-  model and streaming-voice improvements below with their existing build limits.
+- **Inline tagged bots:** each uses its own model and normal usage alongside the
+  main reply. Legacy local-only turns keep their text-only, device-local limits.
+- **Opt-in sharing:** compatible published servers can share public history,
+  images and UTF-8 text/Markdown/CSV/JSON with selected bots and sync links across
+  devices, with explicit consent and extra usage. PDF/Office/audio/video are refused.
+  Guided Host operations setup cannot install an unpublished core SHA.
+- **Group workspace:** sidebar sections, rich text, unified composer and current-agent
+  feedback; authorised session/task links need compatible server capabilities.
+  Settled discussion does not mean project completion.
+- **Discover:** catalogue responsiveness and visible install/update, verification,
+  setup/restart and unknown-outcome feedback. No automatic replay or restart.
+- **Release gates:** 6043/60431–60434 upgrade delivered 60424. Shared-mode privacy
+  disclosures, compatible core publication and final builds/review remain held.
+- **Cumulative workspace:** retains 5.3.0's browser, rooms, models and voice features
+  with their existing build and platform limits.
 
 See [5.3.1 release notes](docs/releases/5.3.1.md).
 

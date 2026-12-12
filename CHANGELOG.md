@@ -23,28 +23,37 @@ The paging change it names (#284) first ships in the published 4.0.7 APKs.
 
 ## [5.3.1] - 2026-12-12
 
-Prepared `5.3.1+6042` for Android, iPhone/iPad, macOS and Windows, with Linux
-source support retained. Windows identity is `5.3.1.0`; Android splits
-`60421`/`60422`/`60423` and reserved full-private ARM64 `60424` all exceed
-previous full-private `60414`. This is source preparation, not publication.
+Prepared `5.3.1+6043` for Android, iPhone/iPad, macOS and Windows, with Linux
+source support retained. Windows stays `5.3.1.0`; Apple inherits `5.3.1 / 6043`.
+Android splits `60431`/`60432`/`60433` and full-private ARM64 `60434` upgrade the
+already delivered private `60424`. Historical 6042 notes/receipts remain unchanged.
+This is unpublished source preparation, not a store release or final build receipt.
 
 ### Fixed and added
-- **Tagged bots reply in the original chat:** explicit independent text-only
-  turns use each bot's own model and normal usage alongside the selected model.
-  Real replies, avatars, status and approval/question controls appear inline.
-- **Safe correlation:** exact dedicated child sessions, local durable linkage,
-  retry/replay deduplication and owner fences; no unrelated canonical history.
-  Admitted children remain accessible across same-source runtime rebinds while
-  new pending sends lose their old lease. Historical windows do not overlay
-  detached bot groups. Unknown outcomes never auto-resend.
-- **Limits:** no earlier source history or attachments are copied. Correlation
-  is device-local and excluded from source-server transcripts/exports; results
-  are not fed back into the selected model. Native device/inference proof and
-  exact-head full-suite/build/signing gates remain pending.
+- **Tagged bots:** separate replies use each bot's own model and normal usage;
+  the selected main model still responds. Real replies, avatars, activity and
+  approval/question controls remain inline. Results do not feed back automatically.
+- **Two explicit modes:** legacy local-only turns receive no earlier history or
+  attachments and keep device-local links outside source-server history/exports.
+  Opt-in shared mode can share public history, images and UTF-8 text/Markdown/CSV/JSON
+  with selected bots and sync authoritative links across devices. It requires a
+  compatible published server, consent/target allowlist and extra model usage.
+  PDF, Office, audio, video and unverifiable older media are refused.
+- **Setup and recovery:** guided Host operations maintenance plus consent is not
+  a standalone plugin or a promise to install unpublished core. Unknown outcomes
+  do not auto-resend; shared errors never silently become local paid turns.
+- **Groups:** dedicated sidebar sections, safe rich text, a unified composer and
+  current-agent feedback; exact session/task links require compatible capabilities.
+  Settled means no more runnable discussion turns, not project completion.
+- **Discover:** responsive catalogue processing/scoped reuse and visible action
+  progress, inventory verification, setup/restart needs, failures and unknown
+  outcomes. No invented percentage, duplicate mutation replay or automatic restart.
 
-Cumulatively retains 5.3.0's rooms/public activity, browser annotations/zoom,
-Discover/MCP, searchable workspace, transcript navigation, model wheel and
-streaming voice with existing platform/build limits. Full details:
+Cumulatively retains 5.3.0's rooms, browser, Discover/MCP, workspace, model and
+streaming-voice features with existing platform limits. Shared-mode public privacy
+copy/data flows still require review before submission; compatible core publication,
+the pending core ingress/non-sharing boundary fix, final full-suite/build/signing
+and store gates remain parent-owned. Full details:
 [docs/releases/5.3.1.md](docs/releases/5.3.1.md).
 
 ## [5.3.0] - 2026-12-12

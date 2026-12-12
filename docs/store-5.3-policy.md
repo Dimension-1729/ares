@@ -1,7 +1,20 @@
 # Ares 5.3 store packaging and Tailnet review gate
 
-Current prepared identity is **5.3.1+6042**: splits **60421/60422/60423**,
-full-private ARM64 **60424**. See [current release limits](releases/5.3.1.md).
+Current prepared identity is **5.3.1+6043**: splits **60431/60432/60433**,
+full-private ARM64 **60434**, each upgrading the already delivered **60424**.
+Windows remains **5.3.1.0**; Apple inherits **5.3.1 / 6043**. See
+[current release limits](releases/5.3.1.md). Historical 6042 notes/receipts are
+not changed and do not verify the final 6043 artifacts.
+
+**5.3.1 submission hold:** opt-in shared bot turns add server-side public-history
+copying, eligible images/UTF-8-document forwarding and cross-device job/link
+synchronisation. Review public privacy copy and store Data safety/App Privacy
+answers before submission; consent alone does not resolve those disclosures.
+Compatible server support must first be published. Guided Host operations
+maintenance and consent are not a standalone plugin installer and cannot install
+an unpublished SHA. The parent also owns the pending core ingress/non-sharing
+boundary fix and final full-suite/native/signer checks. This metadata pass does
+not resolve or approve these gates.
 The 5.3.0 identity/checklist below records its historical audit; it is not
 5.3.1 build, publication or store approval. Existing platform policy gates
 remain applicable, with final exact-head verification owned by the parent.

@@ -167,11 +167,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whats_new_531_inline_bots =>
-      '通常のチャットでボットをタグ付けすると、各ボットのモデルと通常の使用量で独立したテキストのターンを開始します。選択中のモデルと並んで返信、アバター、活動状況、質問を確認できます。';
+      '通常のチャットでボットをタグ付けすると、各ボット自身のモデルと通常の使用量で個別に返信します。メインモデルも引き続き返信します。';
 
   @override
   String get whats_new_531_bot_limits =>
-      'ボットには以前のチャット履歴や添付ファイルは渡されません。関連付けはこの端末だけに保存され、元のチャットのサーバー履歴やエクスポートには含まれません。';
+      '従来のローカル専用モードでは過去の履歴や添付ファイルは渡されません。関連付けはこの端末だけに保存され、元のサーバー履歴やエクスポートには入りません。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '互換性のある公開済みサーバーと同意があれば、公開履歴、画像、UTF-8テキスト/Markdown/CSV/JSONを選択したボットと共有し、端末間で関連付けを同期できます。モデル使用量が増えます。PDF、Office、音声、動画は拒否されます。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'グループチャットにサイドバー区分、リッチテキスト、統一入力欄、現在のエージェントの状態を追加。正確なセッション/タスクリンクは対応サーバーが必要です。議論の停止はプロジェクトの完了ではありません。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discoverのカタログ応答性を改善し、インストール/更新の進捗、必要な設定、不明な結果を表示します。';
 
   @override
   String get ng_inline_bot_text_only => '独立したボットのターン · テキストのみ';

@@ -386,14 +386,32 @@ abstract class AppLocalizations {
   /// No description provided for @whats_new_531_inline_bots.
   ///
   /// In en, this message translates to:
-  /// **'Tag bots in ordinary chats to start separate text-only turns using each bot’s own model and normal usage. See replies, avatars, activity and questions alongside the selected model.'**
+  /// **'Tag bots in ordinary chats for separate replies using each bot’s own model and normal usage; the main model still responds.'**
   String get whats_new_531_inline_bots;
 
   /// No description provided for @whats_new_531_bot_limits.
   ///
   /// In en, this message translates to:
-  /// **'Bot turns do not receive earlier chat history or attachments. Their links are saved only on this device and are not included in the source chat’s server transcript or exports.'**
+  /// **'Legacy local-only turns receive no earlier history or attachments. Their links stay only on this device, outside source-server history and exports.'**
   String get whats_new_531_bot_limits;
+
+  /// No description provided for @whats_new_531_shared_context.
+  ///
+  /// In en, this message translates to:
+  /// **'With a compatible published server and consent, share public history, images and UTF-8 text/Markdown/CSV/JSON with selected bots and sync links across devices. Extra model usage applies; PDF, Office, audio and video are refused.'**
+  String get whats_new_531_shared_context;
+
+  /// No description provided for @whats_new_531_group_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats gain sidebar sections, rich text, a unified composer and current-agent feedback; exact session/task links need compatible server support. Settled is not project completion.'**
+  String get whats_new_531_group_feedback;
+
+  /// No description provided for @whats_new_531_discover_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover improves catalogue responsiveness and makes install/update progress, setup needs and uncertain outcomes visible.'**
+  String get whats_new_531_discover_feedback;
 
   /// No description provided for @ng_inline_bot_text_only.
   ///
