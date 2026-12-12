@@ -226,6 +226,9 @@ internal object MobilePushBridge {
                 val sessions = JSONArray(args["sessions"] as List<*>)
                 val scope = args["session_scope"] ?: "explicit"
                 check(scope == "explicit" || scope == "authorized") { "Unknown session scope" }
+                val groups = JSONObject().put("group_rooms", JSONArray(args["group_rooms"] as? List<*> ?: emptyList<Any>()))
+                    .put("group_idle", args["group_idle"] ?: false)
+                check(MobilePushPolicy.validGroups(groups)) { "Invalid public room consent" }
                 check(if (scope == "authorized") sessions.length() == 0 else MobilePushPolicy.validSessions(sessions)) {
                     "Select 1-128 session IDs of 1-200 ASCII letters, digits, _ . : @ or -; authorized scope requires no IDs"
                 }
@@ -252,6 +255,7 @@ internal object MobilePushBridge {
                     .put("installation", UUID.randomUUID().toString()).put("nonce", UUID.randomUUID().toString())
                     .put("registration_fence", 1).put("revision", 1).put("generation", 0).put("connection", args["connection"])
                     .put("binding", args["binding"]).put("sessions", sessions).put("session_scope", scope)
+                    .put("group_rooms", groups.getJSONArray("group_rooms")).put("group_idle", groups.getBoolean("group_idle"))
                     .put("distributor", distributor).put("vapid", args["vapid"])
                     .put("revocations", revoke).put("master", args["master"])
                     .put("kinds", JSONArray(args["kinds"] as List<*>))

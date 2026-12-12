@@ -21712,4 +21712,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'Le contrôle du navigateur distant dispose d’un pavé tactile. Le plugin mis à jour conserve le point exact touché.';
+
+  @override
+  String get group_hide_idle => 'Masquer les entrées inactives/passées';
+
+  @override
+  String get group_push_messages => 'Messages de groupe en arrière-plan';
+
+  @override
+  String get group_push_idle =>
+      'Notifier les tours passés (tous les groupes suivis)';
+
+  @override
+  String get group_push_disclosure =>
+      'Activez d’abord les notifications en arrière-plan dans les réglages. Un serveur à jour et une autorisation explicite de l’opérateur pour ce salon sont nécessaires. Toute modification renouvelle le consentement chiffré et supprime les anciennes notifications.';
 }

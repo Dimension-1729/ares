@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "event_id": "f09c484369184e0f86968aec9f4e2c5e",
+  "kind": "group_message",
+  "generation": 1,
+  "registration_nonce": "nonce_0123456789abcdef",
+  "expires_at": 1797073664
+}

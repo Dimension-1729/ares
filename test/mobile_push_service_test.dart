@@ -64,6 +64,7 @@ class Fixture {
   Future<http.Response> Function(http.Request)? onCapabilities;
   Future<http.Response> Function(http.Request)? onConfirm;
   Future<http.Response> Function(http.Request)? onEvents;
+  Future<http.Response> Function(http.Request)? onGroupAccess;
   List<Map<String, dynamic>> feed = [];
   int eventPageSize = 100;
   final int expiry = DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600;
@@ -273,6 +274,9 @@ class Fixture {
             }),
             capsStatus,
           );
+        }
+        if (request.url.path.contains('/groups/') && onGroupAccess != null) {
+          return onGroupAccess!(request);
         }
         if (request.method == 'PUT') {
           if (onPut != null) return onPut!(request);

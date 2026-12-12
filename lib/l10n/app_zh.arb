@@ -9892,5 +9892,9 @@
   "ng_host_browser_click": "点击",
   "whats_new_531_html_files": "HTML 文件现在以渲染后的预览打开，并可切换查看源代码。",
   "whats_new_531_group_completion": "在设有组长的群组中，已完成的工作会在房间限制内自动返回组长。需要更新后的服务器。",
-  "whats_new_531_browser_precision": "远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。"
+  "whats_new_531_browser_precision": "远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。",
+  "group_hide_idle": "隐藏空闲/跳过记录",
+  "group_push_messages": "后台群组消息",
+  "group_push_idle": "通知跳过事件（所有已订阅群组）",
+  "group_push_disclosure": "请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。"
 }

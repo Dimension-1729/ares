@@ -10850,5 +10850,9 @@
   "ng_host_browser_click": "點擊",
   "whats_new_531_html_files": "HTML 檔案現在以算繪後的預覽開啟，並可切換檢視原始碼。",
   "whats_new_531_group_completion": "在設有組長的群組中，已完成的工作會在聊天室限制內自動返回組長。需要更新後的伺服器。",
-  "whats_new_531_browser_precision": "遠端瀏覽器控制現已加入觸控板。更新後的瀏覽器外掛可保留準確的點擊位置。"
+  "whats_new_531_browser_precision": "遠端瀏覽器控制現已加入觸控板。更新後的瀏覽器外掛可保留準確的點擊位置。",
+  "group_hide_idle": "隱藏閒置/跳過紀錄",
+  "group_push_messages": "背景群組訊息",
+  "group_push_idle": "通知跳過事件（所有已訂閱群組）",
+  "group_push_disclosure": "請先在設定中啟用背景通知。需要更新後的伺服器，以及操作員對此房間的明確授權。更改選擇會更新加密同意，並捨棄先前的通知。"
 }

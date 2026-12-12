@@ -34841,6 +34841,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remote browser control now has a trackpad. The updated browser plugin preserves the point you tap.'**
   String get whats_new_531_browser_precision;
+
+  /// No description provided for @group_hide_idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide idle/pass entries'**
+  String get group_hide_idle;
+
+  /// No description provided for @group_push_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Background group messages'**
+  String get group_push_messages;
+
+  /// No description provided for @group_push_idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify about passes (all subscribed groups)'**
+  String get group_push_idle;
+
+  /// No description provided for @group_push_disclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'First enable background notifications in Settings. Requires an updated server and an explicit operator grant for this room. Changing this selection renews encrypted consent; previous notifications are discarded.'**
+  String get group_push_disclosure;
 }
 
 class _AppLocalizationsDelegate

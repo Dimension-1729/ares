@@ -9892,5 +9892,9 @@
   "ng_host_browser_click": "Clicar",
   "whats_new_531_html_files": "Os ficheiros HTML abrem como pré-visualizações renderizadas, com uma opção para ver o código-fonte.",
   "whats_new_531_group_completion": "Nos grupos com coordenador, o trabalho concluído regressa automaticamente ao coordenador dentro dos limites da sala. Requer o servidor atualizado.",
-  "whats_new_531_browser_precision": "O controlo do navegador remoto tem agora um painel tátil. O plugin atualizado mantém o ponto exato em que toca."
+  "whats_new_531_browser_precision": "O controlo do navegador remoto tem agora um painel tátil. O plugin atualizado mantém o ponto exato em que toca.",
+  "group_hide_idle": "Ocultar entradas de inatividade/passo",
+  "group_push_messages": "Mensagens de grupo em segundo plano",
+  "group_push_idle": "Notificar passagens (todos os grupos subscritos)",
+  "group_push_disclosure": "Ative primeiro as notificações em segundo plano nas Definições. Requer um servidor atualizado e uma autorização explícita do operador para esta sala. As alterações renovam o consentimento cifrado e descartam as notificações anteriores."
 }

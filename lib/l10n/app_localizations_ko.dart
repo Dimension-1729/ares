@@ -20733,4 +20733,17 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       '원격 브라우저 제어에 트랙패드가 추가되었습니다. 업데이트된 브라우저 플러그인은 탭한 위치를 정확하게 유지합니다.';
+
+  @override
+  String get group_hide_idle => '대기/패스 항목 숨기기';
+
+  @override
+  String get group_push_messages => '백그라운드 그룹 메시지';
+
+  @override
+  String get group_push_idle => '패스 알림 (구독한 모든 그룹)';
+
+  @override
+  String get group_push_disclosure =>
+      '먼저 설정에서 백그라운드 알림을 켜세요. 업데이트된 서버와 이 방에 대한 운영자의 명시적 허가가 필요합니다. 선택을 변경하면 암호화된 동의가 갱신되고 이전 알림은 삭제됩니다.';
 }

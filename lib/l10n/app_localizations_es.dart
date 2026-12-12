@@ -21651,4 +21651,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'El control del navegador remoto incluye un panel táctil. El complemento actualizado conserva el punto exacto que tocas.';
+
+  @override
+  String get group_hide_idle => 'Ocultar entradas de inactividad/paso';
+
+  @override
+  String get group_push_messages => 'Mensajes de grupo en segundo plano';
+
+  @override
+  String get group_push_idle =>
+      'Notificar los pasos (todos los grupos suscritos)';
+
+  @override
+  String get group_push_disclosure =>
+      'Activa primero las notificaciones en segundo plano en Ajustes. Requiere un servidor actualizado y un permiso explícito del operador para esta sala. Los cambios renuevan el consentimiento cifrado y descartan las notificaciones anteriores.';
 }

@@ -28,6 +28,7 @@ import '../services/profile_file_save.dart';
 import '../services/remote_workspace.dart';
 import '../theme/hermes_theme.dart';
 import '../widgets/bot_desktop_viewer.dart';
+import '../widgets/group_conversation_options.dart';
 import '../../nextgen/data/chat_controller.dart';
 import '../../nextgen/data/nextgen_gateway.dart';
 import '../../nextgen/nextgen_preferences.dart';
@@ -4468,6 +4469,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   LiveChangeRefresher? _roomRefresher;
   bool _appActive = true;
 
+  bool _hideIdle = false;
   RoomSummary _room = RoomSummary(roomId: '', name: '');
   RoomDriverStatus? _driver;
   RoomKanbanReferences _roomTaskReferences = const RoomKanbanReferences();
@@ -6275,6 +6277,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     }
 
     final visibleEvents = _log
+        .where((event) => !_hideIdle || !isGroupIdleEvent(event))
         .where(
           (ev) =>
               ev.kind == 'message.user' ||
@@ -6457,6 +6460,15 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                   _outgoingMigrationRecord != null ||
                                   room.members.any((m) => m.isPeer),
                               children: [
+                                GroupConversationOptions(
+                                  connection: widget.connection,
+                                  roomId: room.roomId,
+                                  onHideIdle: (value) {
+                                    if (mounted && value != _hideIdle) {
+                                      setState(() => _hideIdle = value);
+                                    }
+                                  },
+                                ),
                                 _roomHeaderCard(room, driver),
                                 const SizedBox(height: 12),
                                 _membersCard(room, driver),

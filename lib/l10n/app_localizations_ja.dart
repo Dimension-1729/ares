@@ -20726,4 +20726,17 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'リモートブラウザーの操作にトラックパッドを追加しました。更新済みブラウザープラグインはタップした位置を正確に保持します。';
+
+  @override
+  String get group_hide_idle => '待機・パスの記録を非表示';
+
+  @override
+  String get group_push_messages => 'バックグラウンドのグループメッセージ';
+
+  @override
+  String get group_push_idle => 'パスを通知（購読中の全グループ）';
+
+  @override
+  String get group_push_disclosure =>
+      '最初に設定でバックグラウンド通知を有効にしてください。更新されたサーバーと、このルームへの運営者の明示的な許可が必要です。選択を変更すると暗号化された同意が更新され、以前の通知は破棄されます。';
 }

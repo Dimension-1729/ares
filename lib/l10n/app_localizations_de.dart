@@ -21622,4 +21622,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'Die Fernsteuerung des Browsers hat jetzt ein Touchpad. Das aktualisierte Browser-Plugin bewahrt die genaue Tippstelle.';
+
+  @override
+  String get group_hide_idle => 'Leerlauf-/Aussetzen-Einträge ausblenden';
+
+  @override
+  String get group_push_messages => 'Gruppennachrichten im Hintergrund';
+
+  @override
+  String get group_push_idle =>
+      'Über Aussetzen informieren (alle abonnierten Gruppen)';
+
+  @override
+  String get group_push_disclosure =>
+      'Aktiviere zuerst Hintergrundbenachrichtigungen in den Einstellungen. Erfordert einen aktualisierten Server und eine ausdrückliche Betreiberfreigabe für diesen Raum. Änderungen erneuern die verschlüsselte Einwilligung; alte Benachrichtigungen werden verworfen.';
 }

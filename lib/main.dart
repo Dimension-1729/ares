@@ -43,6 +43,8 @@ import 'core/services/locale_preference.dart';
 import 'core/services/verbose_mode_preference.dart';
 import 'core/services/connector_push.dart';
 import 'core/services/mobile_push_service.dart';
+import 'core/screens/bots_screen.dart' show openBotRoom;
+import 'core/services/remote_workspace.dart';
 import 'core/services/notification_approval_authority.dart';
 import 'core/services/notification_prefs.dart';
 import 'core/services/notification_tap_routing.dart';
@@ -821,6 +823,10 @@ class HermesAppState extends State<HermesApp> with WidgetsBindingObserver {
         if (!mounted || _closingTurnOwner) return;
         if (generation != _notificationGeneration) continue;
         if (route == null) continue;
+        if (route.roomId != null) {
+          await _openNotificationGroup(route, generation);
+          continue;
+        }
         await _openNotificationSession(
           route.connection,
           route.sessionId,
@@ -834,6 +840,58 @@ class HermesAppState extends State<HermesApp> with WidgetsBindingObserver {
       if (_pushDirty && mounted && !_closingTurnOwner && !_background) {
         _onMobilePushChanged();
       }
+    }
+  }
+
+  Future<void> _openNotificationGroup(
+    MobilePushRoute route,
+    int generation,
+  ) async {
+    final connection = route.connection;
+    bool current() =>
+        mounted &&
+        !_closingTurnOwner &&
+        !_background &&
+        generation == _notificationGeneration &&
+        _connectionIsCurrent(connection) &&
+        !ConnectionMutationBarrier.isPending(connection.id);
+    if (!current() || !await _mobilePush.isRouteCurrent(route) || !current()) {
+      return;
+    }
+    final gateway = NextGenGateway(connection);
+    final pane = gateway.workspace.pane();
+    var handedOff = false;
+    try {
+      final target = await pane.bind(gateway.workspace.route());
+      if (!current() ||
+          !await _mobilePush.isRouteCurrent(route) ||
+          !current()) {
+        return;
+      }
+      final state = await target.roomState(route.roomId!);
+      if (!current() ||
+          state.room.roomId != route.roomId ||
+          !await _mobilePush.isRouteCurrent(route) ||
+          !current()) {
+        return;
+      }
+      final context = _navigatorKey.currentContext;
+      if (context == null || !context.mounted) return;
+      final opened = openBotRoom(
+        context: context,
+        owner: gateway.workspace,
+        route: gateway.workspace.route(),
+        connection: connection,
+        room: state.room,
+      );
+      handedOff = true;
+      unawaited(opened.whenComplete(gateway.dispose));
+    } catch (_) {
+      // An unsupported, inaccessible or revoked room never falls back to a
+      // private member's chat or a room-shaped session identifier.
+    } finally {
+      pane.close();
+      if (!handedOff) gateway.dispose();
     }
   }
 

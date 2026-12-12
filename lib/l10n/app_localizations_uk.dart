@@ -21579,4 +21579,17 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'У керуванні віддаленим браузером з’явилася сенсорна панель. Оновлений плагін зберігає точну точку натискання.';
+
+  @override
+  String get group_hide_idle => 'Приховувати записи про пропуск ходу';
+
+  @override
+  String get group_push_messages => 'Групові повідомлення у фоні';
+
+  @override
+  String get group_push_idle => 'Сповіщати про пропуски (усі вибрані групи)';
+
+  @override
+  String get group_push_disclosure =>
+      'Спочатку увімкніть фонові сповіщення в налаштуваннях. Потрібні оновлений сервер і явний дозвіл оператора для цієї кімнати. Зміна вибору поновлює зашифровану згоду й видаляє старі сповіщення.';
 }

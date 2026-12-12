@@ -21317,4 +21317,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'يتضمن التحكم بالمتصفح البعيد الآن لوحة لمس. تحافظ إضافة المتصفح المحدّثة على موضع النقر.';
+
+  @override
+  String get group_hide_idle => 'إخفاء إدخالات الخمول وتجاوز الدور';
+
+  @override
+  String get group_push_messages => 'رسائل المجموعة في الخلفية';
+
+  @override
+  String get group_push_idle =>
+      'الإشعار بتجاوز الأدوار (كل المجموعات المشترك بها)';
+
+  @override
+  String get group_push_disclosure =>
+      'فعّل إشعارات الخلفية في الإعدادات أولاً. يلزم خادم محدّث وإذن صريح من المشغّل لهذه الغرفة. يؤدي تغيير الاختيار إلى تجديد الموافقة المشفّرة وحذف الإشعارات السابقة.';
 }

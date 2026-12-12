@@ -20282,6 +20282,19 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       '远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。';
+
+  @override
+  String get group_hide_idle => '隐藏空闲/跳过记录';
+
+  @override
+  String get group_push_messages => '后台群组消息';
+
+  @override
+  String get group_push_idle => '通知跳过事件（所有已订阅群组）';
+
+  @override
+  String get group_push_disclosure =>
+      '请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40562,6 +40575,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_531_browser_precision =>
       '远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。';
+
+  @override
+  String get group_hide_idle => '隐藏空闲/跳过记录';
+
+  @override
+  String get group_push_messages => '后台群组消息';
+
+  @override
+  String get group_push_idle => '通知跳过事件（所有已订阅群组）';
+
+  @override
+  String get group_push_disclosure =>
+      '请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60856,4 +60882,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_531_browser_precision =>
       '遠端瀏覽器控制現已加入觸控板。更新後的瀏覽器外掛可保留準確的點擊位置。';
+
+  @override
+  String get group_hide_idle => '隱藏閒置/跳過紀錄';
+
+  @override
+  String get group_push_messages => '背景群組訊息';
+
+  @override
+  String get group_push_idle => '通知跳過事件（所有已訂閱群組）';
+
+  @override
+  String get group_push_disclosure =>
+      '請先在設定中啟用背景通知。需要更新後的伺服器，以及操作員對此房間的明確授權。更改選擇會更新加密同意，並捨棄先前的通知。';
 }

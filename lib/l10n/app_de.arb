@@ -9892,5 +9892,9 @@
   "ng_host_browser_click": "Klicken",
   "whats_new_531_html_files": "HTML-Dateien öffnen sich jetzt als gerenderte Vorschau mit einer Quelltextansicht.",
   "whats_new_531_group_completion": "In Gruppen mit Leitung werden abgeschlossene Aufgaben innerhalb der Raumgrenzen automatisch an die Leitung zurückgegeben. Erfordert den aktualisierten Server.",
-  "whats_new_531_browser_precision": "Die Fernsteuerung des Browsers hat jetzt ein Touchpad. Das aktualisierte Browser-Plugin bewahrt die genaue Tippstelle."
+  "whats_new_531_browser_precision": "Die Fernsteuerung des Browsers hat jetzt ein Touchpad. Das aktualisierte Browser-Plugin bewahrt die genaue Tippstelle.",
+  "group_hide_idle": "Leerlauf-/Aussetzen-Einträge ausblenden",
+  "group_push_messages": "Gruppennachrichten im Hintergrund",
+  "group_push_idle": "Über Aussetzen informieren (alle abonnierten Gruppen)",
+  "group_push_disclosure": "Aktiviere zuerst Hintergrundbenachrichtigungen in den Einstellungen. Erfordert einen aktualisierten Server und eine ausdrückliche Betreiberfreigabe für diesen Raum. Änderungen erneuern die verschlüsselte Einwilligung; alte Benachrichtigungen werden verworfen."
 }

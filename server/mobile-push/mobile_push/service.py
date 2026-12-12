@@ -9,6 +9,7 @@ import sqlite3
 import threading
 
 from .config import Rejected, identifier
+from .groups import permitted_group, poll_groups
 from .inbox import Inbox
 from .scope import SessionScope
 from .store import Store
@@ -72,6 +73,7 @@ class Runtime:
         policy = self.profile.policy()
         if not policy.enabled or self.stopping.is_set():
             return False
+        poll_groups(self.store, self.profile, policy)
         # Move inbox -> outbox before sending any queued hints. Record-then-delete is
         # crash-safe because Store.record deduplicates; inbox and outbox need no shared WAL.
         for _ in range(32):
@@ -152,6 +154,8 @@ class Runtime:
             return registration["status"] == "pending" and scope.ready(
                 principal, policy, self.profile.durable
             )
+        if event["room_id"]:
+            return permitted_group(registration, event, policy, self.profile)
         return (
             registration["status"] == "active"
             and event["kind"] in json.loads(registration["kinds_json"])

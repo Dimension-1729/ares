@@ -77,6 +77,15 @@ class Store:
                     "ALTER TABLE registrations ADD COLUMN registration_revision "
                     "INTEGER NOT NULL DEFAULT 0"
                 )
+            for name, declaration in (("groups_json", "TEXT NOT NULL DEFAULT '{}'"),):
+                if name not in columns:
+                    db.execute(f"ALTER TABLE registrations ADD COLUMN {name} {declaration}")
+            event_columns = {row["name"] for row in db.execute("PRAGMA table_info(events)")}
+            for name in ("room_id", "source_event_id", "group_acl"):
+                if name not in event_columns:
+                    db.execute(f"ALTER TABLE events ADD COLUMN {name} TEXT")
+            if "source_seq" not in event_columns:
+                db.execute("ALTER TABLE events ADD COLUMN source_seq INTEGER")
             legacy = db.execute(
                 "SELECT * FROM registrations WHERE registration_revision=0 "
                 "AND status IN ('pending','active')"
@@ -192,6 +201,10 @@ class Store:
                 values,
             )
             db.execute(
+                "UPDATE registrations SET groups_json=? WHERE installation=?",
+                (json.dumps(body.get("groups", {})), installation),
+            )
+            db.execute(
                 "INSERT OR IGNORE INTO registration_nonces VALUES(?,?)",
                 (installation, self.nonce_hash(body["registration_nonce"])),
             )
@@ -221,7 +234,9 @@ class Store:
             "registration_revision": revision,
         }
 
-    def confirm(self, principal, installation, generation, challenge, policy, durable=None):
+    def confirm(
+        self, principal, installation, generation, challenge, policy, durable=None, profile=None
+    ):
         with self.transaction() as db:
             row = db.execute(
                 "SELECT * FROM registrations WHERE installation=?", (installation,)
@@ -240,6 +255,20 @@ class Store:
                 principal, policy, durable or (lambda sid: False)
             ):
                 raise Rejected(403, "Session scope is no longer authorised or durable")
+            if profile and json.loads(row["groups_json"]):
+                from .groups import PublicGroups, _acl
+
+                groups = json.loads(row["groups_json"])
+                cursors = {}
+                for room in groups["rooms"]:
+                    if not policy.room_allowed(principal, room):
+                        raise Rejected(403, "Room grant revoked")
+                    cursors[room] = PublicGroups(profile.home).read(room, limit=1)["latest_seq"]
+                groups.update(cursors=cursors, acl=_acl(policy, principal))
+                db.execute(
+                    "UPDATE registrations SET groups_json=? WHERE installation=?",
+                    (json.dumps(groups), installation),
+                )
             db.execute(
                 "UPDATE registrations SET status='active',challenge_hash='' WHERE installation=?",
                 (installation,),
@@ -422,9 +451,7 @@ class Store:
                     ).fetchone()
                     if asked:
                         extra["resolves"] = asked[0]
-                hint = self.hint(
-                    event_id, kind, row["generation"], row["nonce"], expires, **extra
-                )
+                hint = self.hint(event_id, kind, row["generation"], row["nonce"], expires, **extra)
                 self._queue(db, row["installation"], row["generation"], event_id, hint, now)
             self._prune(db, policy, now)
 
@@ -453,7 +480,17 @@ class Store:
             (policy.max_events,),
         )
 
-    def events(self, principal, after, limit, policy, durable, installation=None, generation=None):
+    def events(
+        self,
+        principal,
+        after,
+        limit,
+        policy,
+        durable,
+        installation=None,
+        generation=None,
+        profile=None,
+    ):
         bound = installation is not None or generation is not None
         if bound and (
             not identifier(installation)
@@ -490,7 +527,24 @@ class Store:
         visible = []
         cursor = after
         for row in rows:
-            if scope is not None:
+            if row["room_id"]:
+                from .groups import permitted_group
+
+                permitted = bool(
+                    bound and profile and permitted_group(registration, row, policy, profile)
+                )
+                if permitted:
+                    # An event for another generation/installation is never
+                    # historical authority after new consent or a later grant.
+                    with self.connection() as db:
+                        permitted = (
+                            db.execute(
+                                "SELECT 1 FROM outbox WHERE event_id=? AND installation=? AND generation=?",
+                                (row["event_id"], installation, generation),
+                            ).fetchone()
+                            is not None
+                        )
+            elif scope is not None:
                 permitted = (
                     row["kind"] in kinds
                     and scope.allows(principal, row["session_id"], policy)
@@ -510,7 +564,7 @@ class Store:
             event = {
                 key: row[key] for key in ("cursor", "event_id", "kind", "created_at", "expires_at")
             }
-            for key in ("session_id", "turn_id", "request_id"):
+            for key in ("session_id", "turn_id", "request_id", "room_id", "source_event_id"):
                 if row[key]:
                     event[key] = row[key]
             if row["installation"]:

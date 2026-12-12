@@ -21646,6 +21646,20 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'O controlo do navegador remoto tem agora um painel tátil. O plugin atualizado mantém o ponto exato em que toca.';
+
+  @override
+  String get group_hide_idle => 'Ocultar entradas de inatividade/passo';
+
+  @override
+  String get group_push_messages => 'Mensagens de grupo em segundo plano';
+
+  @override
+  String get group_push_idle =>
+      'Notificar passagens (todos os grupos subscritos)';
+
+  @override
+  String get group_push_disclosure =>
+      'Ative primeiro as notificações em segundo plano nas Definições. Requer um servidor atualizado e uma autorização explícita do operador para esta sala. As alterações renovam o consentimento cifrado e descartam as notificações anteriores.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43262,4 +43276,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_531_browser_precision =>
       'O controle do navegador remoto agora tem um touchpad. O plugin atualizado mantém o ponto exato em que você toca.';
+
+  @override
+  String get group_hide_idle => 'Ocultar entradas de inatividade/passo';
+
+  @override
+  String get group_push_messages => 'Mensagens de grupo em segundo plano';
+
+  @override
+  String get group_push_idle =>
+      'Notificar passagens (todos os grupos inscritos)';
+
+  @override
+  String get group_push_disclosure =>
+      'Ative primeiro as notificações em segundo plano nas Configurações. Requer um servidor atualizado e uma autorização explícita do operador para esta sala. As alterações renovam o consentimento criptografado e descartam as notificações anteriores.';
 }

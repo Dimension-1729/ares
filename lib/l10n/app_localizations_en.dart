@@ -21333,4 +21333,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_531_browser_precision =>
       'Remote browser control now has a trackpad. The updated browser plugin preserves the point you tap.';
+
+  @override
+  String get group_hide_idle => 'Hide idle/pass entries';
+
+  @override
+  String get group_push_messages => 'Background group messages';
+
+  @override
+  String get group_push_idle => 'Notify about passes (all subscribed groups)';
+
+  @override
+  String get group_push_disclosure =>
+      'First enable background notifications in Settings. Requires an updated server and an explicit operator grant for this room. Changing this selection renews encrypted consent; previous notifications are discarded.';
 }
