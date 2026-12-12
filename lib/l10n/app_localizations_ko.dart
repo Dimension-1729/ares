@@ -55,6 +55,86 @@ class AppLocalizationsKo extends AppLocalizations {
       '게이트웨이가 업데이트 리비전을 선택합니다. 표시된 커밋은 현재 카탈로그의 참조입니다. 업데이트 후 설치된 버전을 확인하세요.';
 
   @override
+  String get ng_shared_title => '봇 컨텍스트 및 동기화';
+
+  @override
+  String get ng_shared_legacy => '로컬 전용 · 텍스트, 이 기기';
+
+  @override
+  String get ng_shared_sync => '기록 및 첨부 공유 · 연결 동기화';
+
+  @override
+  String get ng_shared_scope =>
+      '공유 턴은 멘션한 메시지까지의 공개 사용자/어시스턴트 기록, 이미지, UTF-8 텍스트, Markdown, CSV 또는 JSON을 받습니다. 각 봇은 자신의 모델과 도구를 사용하며 일반 사용량이 발생합니다. 원본의 자격 증명, 시스템 정책과 도구는 가져오지 않으며 답변은 기본 채팅에 자동 삽입되지 않습니다. 파일 업로드 전에 활성화하세요. 검증되지 않은 이전 파일은 다시 첨부해야 합니다. PDF, 오피스 파일, 오디오와 동영상은 지원하지 않습니다.';
+
+  @override
+  String get ng_shared_consent =>
+      '선택한 로컬 프로필과 기록 및 지원 첨부 파일을 공유하고, 추가 일반 모델 사용량과 이 서버의 대상 허용 목록 변경에 동의합니다.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '호환되는 정식 Hermes 버전이 필요합니다. 호스트 업데이트는 서버의 릴리스 채널을 따르므로 이 미공개 기능 커밋은 설치할 수 없습니다. 기존 유지 관리 검사를 사용하고, 업데이트를 검토 및 확인하고, 재시작이 제공되면 별도로 확인한 다음 다시 연결하여 여기서 재확인하세요.';
+
+  @override
+  String get ng_shared_maintenance => '서버 업데이트 및 유지 관리';
+
+  @override
+  String get ng_shared_enable => '공유 봇 턴 활성화 및 사용';
+
+  @override
+  String get ng_shared_disable => '서버 공유 비활성화';
+
+  @override
+  String get ng_shared_recheck => '서버 및 동기화된 턴 재확인';
+
+  @override
+  String get ng_shared_targets => '허용된 로컬 대상 프로필(최대 8개)';
+
+  @override
+  String get ng_shared_enabled => '서버 공유 활성화됨';
+
+  @override
+  String get ng_shared_disabled => '서버 공유 비활성화됨';
+
+  @override
+  String get ng_shared_unavailable =>
+      '호환되는 서버 업데이트가 필요합니다. 로컬 대체 실행은 시작하지 않았습니다.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      '서버가 호환되지 않는 공유 응답을 반환했습니다. 로컬 대체 실행은 시작하지 않았습니다.';
+
+  @override
+  String get ng_shared_unknown =>
+      '공유를 확인할 수 없습니다. 서버를 재확인하세요. 이 기기는 봇 제출을 자동으로 재시도하지 않습니다.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '서버가 공유를 거부했습니다($reason). 로컬 대체 실행은 시작하지 않았습니다.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      '원본 또는 서버 확인을 기다리는 중입니다. 봇 제출을 자동 재시도하지 않습니다.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '원본 스냅샷: 저장 행 $rows개 · 추정 약 $tokens 토큰 · 첨부 $attachments개';
+  }
+
+  @override
+  String get ng_shared_truncated => '원본 스냅샷 제한에 맞추기 위해 이전 기록이 생략되었습니다.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '컨텍스트 제한으로 생략된 공개 메시지: $count개';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      '허가된 첨부 파일을 읽거나 검증할 수 없습니다. 서버 접근 권한을 재확인하세요.';
+
+  @override
   String get whats_new_530_rooms =>
       '대화방이 실시간 에이전트 대화로 열리며 공개 활동, 고정 입력창, 이전 기록, 대화방 에이전트 @ 선택기를 제공합니다.';
 

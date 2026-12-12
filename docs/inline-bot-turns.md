@@ -1,5 +1,7 @@
 # Ordinary-chat inline bot turns
 
+> This document describes the original **local-only/text-only** mode. The native shared history, supported-upload and cross-device-link mode is implemented separately; see [shared inline bot turns](shared-inline-bot-turns.md) for its consent/setup flow, authoritative correlation, bounds and verified hand-off.
+
 A normal `@bot` send is explicit client orchestration, not `message_agent`.
 The selected chat receives its own prompt unchanged in public presentation and
 keeps its selected model. Canonical Bot Chat pages explicitly retain their

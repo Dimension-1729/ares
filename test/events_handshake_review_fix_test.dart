@@ -887,7 +887,10 @@ void main() {
         final reconnected = ng.reconnected.first;
         await gw.dropLatestSocket();
         await reconnected;
-        await _waitFor(() => resumeCalls >= 2);
+        // Receipt arrival at the fixture is earlier than applying its response.
+        await _waitFor(
+          () => resumeCalls >= 2 && chat!.helloReplayCursor?.epoch == 'ep-2',
+        );
 
         // Wrong-epoch delta was NOT applied; session reconciled onto ep-2.
         expect(

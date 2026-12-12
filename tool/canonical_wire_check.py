@@ -90,7 +90,7 @@ _SESSION_ONLY_ANCHOR = "if set(params) - {'session_id', 'profile'} or not isinst
 _ROLLBACK_ANCHOR = "_ROLLBACK_FIELDS = {'list': {'session_id', 'profile', 'undo_since', 'undo_message_id'}, 'diff': {'session_id', 'profile', 'hash'},"
 _ROLLBACK_ANCHOR_2 = "'restore': {'session_id', 'profile', 'hash', 'file_path', 'all'},"
 _DISCOVERY_ANCHOR = "allowed = {'profile', 'text', 'session_id'} if completion else {'profile', 'session_id'}"
-_COMMAND_ANCHOR = "allowed = {'session_id', 'profile', 'name', 'arg'} if dispatch else {'session_id', 'profile', 'command'}"
+_COMMAND_ANCHOR = "allowed = {'session_id', 'profile', 'name', 'arg'} if dispatch else {'session_id', 'profile', 'command', 'ask_owner'}"
 _SIDE_ANCHOR = "if (set(params) - {'session_id', 'profile', required, *optional} or not isinstance(ref.session_id, str)"
 _CORRECT_ANCHOR = "if (set(params) - {'session_id', 'profile', 'text', 'execution_generation'}"
 
@@ -154,7 +154,7 @@ HANDLER_RULES = {
                             strings=True),
     'complete.path': _rule('gateway/session_complete_path.py', "if (set(params) - {'session_id', 'profile', 'word', 'cwd'}",
                            {'session_id', 'profile', 'word', 'cwd'}, (), strings=True),
-    'slash.exec': _rule('gateway/session_commands.py', _COMMAND_ANCHOR, {'session_id', 'profile', 'command'},
+    'slash.exec': _rule('gateway/session_commands.py', _COMMAND_ANCHOR, {'session_id', 'profile', 'command', 'ask_owner'},
                         ('command',), strings=True),
     'command.dispatch': _rule('gateway/session_commands.py', _COMMAND_ANCHOR, {'session_id', 'profile', 'name', 'arg'},
                               ('name',), strings=True),
@@ -420,7 +420,8 @@ def _type_tag(annotation):
     if annotation is typing.Any:
         return 'any'
     if origin is typing.Literal:
-        return 'enum:' + '|'.join(str(arg) for arg in args)
+        prefix = 'enum-int:' if args and all(type(arg) is int for arg in args) else 'enum:'
+        return prefix + '|'.join(str(arg) for arg in args)
     if origin in (typing.Union, getattr(__import__('types'), 'UnionType')):
         tags = [_type_tag(arg) for arg in args if arg is not type(None)]
         if len(tags) == 1:

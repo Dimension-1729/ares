@@ -197,6 +197,138 @@ abstract class AppLocalizations {
   /// **'The gateway selects the update revision. The displayed commit is the current catalogue reference; check the installed version afterward.'**
   String get ng_discover_operation_update_ref_notice;
 
+  /// No description provided for @ng_shared_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bot context & sync'**
+  String get ng_shared_title;
+
+  /// No description provided for @ng_shared_legacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Local only · text, this device'**
+  String get ng_shared_legacy;
+
+  /// No description provided for @ng_shared_sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared history & attachments · synced links'**
+  String get ng_shared_sync;
+
+  /// No description provided for @ng_shared_scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared turns receive public user/assistant history through your tagged message, images and UTF-8 text, Markdown, CSV or JSON. Each bot uses its own model, tools and normal usage. Source credentials, system policy and tools are not imported. Replies do not feed the main chat. Enable before uploading files; older unverified files must be reattached. PDF, office files, audio and video are not supported.'**
+  String get ng_shared_scope;
+
+  /// No description provided for @ng_shared_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'I consent to sharing history and eligible attachments with the selected local profiles, extra normal model usage, and this server\'s target allowlist change.'**
+  String get ng_shared_consent;
+
+  /// No description provided for @ng_shared_prerequisite.
+  ///
+  /// In en, this message translates to:
+  /// **'A compatible published Hermes build is required. Host updates follow the server\'s release channel; they cannot install this unpublished feature commit. Use the existing maintenance checks, review and confirm any update, confirm restart separately if offered, then reconnect and recheck here.'**
+  String get ng_shared_prerequisite;
+
+  /// No description provided for @ng_shared_maintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Server update & maintenance'**
+  String get ng_shared_maintenance;
+
+  /// No description provided for @ng_shared_enable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable & use shared bot turns'**
+  String get ng_shared_enable;
+
+  /// No description provided for @ng_shared_disable.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable server sharing'**
+  String get ng_shared_disable;
+
+  /// No description provided for @ng_shared_recheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Recheck server & synced turns'**
+  String get ng_shared_recheck;
+
+  /// No description provided for @ng_shared_targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed local target profiles (up to 8)'**
+  String get ng_shared_targets;
+
+  /// No description provided for @ng_shared_enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Server sharing enabled'**
+  String get ng_shared_enabled;
+
+  /// No description provided for @ng_shared_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Server sharing disabled'**
+  String get ng_shared_disabled;
+
+  /// No description provided for @ng_shared_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared turns need a compatible server update. No local fallback was started.'**
+  String get ng_shared_unavailable;
+
+  /// No description provided for @ng_shared_protocol_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an incompatible sharing response. No local fallback was started.'**
+  String get ng_shared_protocol_error;
+
+  /// No description provided for @ng_shared_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing confirmation is unavailable. Recheck the server; this device will not retry a bot submission automatically.'**
+  String get ng_shared_unknown;
+
+  /// No description provided for @ng_shared_refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Server sharing refused ({reason}). No local fallback was started.'**
+  String ng_shared_refused(String reason);
+
+  /// No description provided for @ng_shared_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting source/server confirmation. No bot submission will be retried automatically.'**
+  String get ng_shared_pending;
+
+  /// No description provided for @ng_shared_receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Source snapshot: {rows} stored rows · ~{tokens} estimated tokens · {attachments} attachments'**
+  String ng_shared_receipt(int rows, int tokens, int attachments);
+
+  /// No description provided for @ng_shared_truncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier history was omitted to fit the source snapshot limit.'**
+  String get ng_shared_truncated;
+
+  /// No description provided for @ng_shared_omitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Public messages omitted for context limits: {count}'**
+  String ng_shared_omitted(int count);
+
+  /// No description provided for @ng_shared_preview_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The authorised attachment could not be read or verified. Recheck server access.'**
+  String get ng_shared_preview_error;
+
   /// No description provided for @whats_new_530_rooms.
   ///
   /// In en, this message translates to:

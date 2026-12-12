@@ -55,6 +55,87 @@ class AppLocalizationsAr extends AppLocalizations {
       'تختار البوابة مراجعة التحديث. الالتزام المعروض هو مرجع الكتالوج الحالي؛ تحقّق من الإصدار المثبّت بعد التحديث.';
 
   @override
+  String get ng_shared_title => 'سياق الروبوتات والمزامنة';
+
+  @override
+  String get ng_shared_legacy => 'محلي فقط · نص، هذا الجهاز';
+
+  @override
+  String get ng_shared_sync => 'سجل ومرفقات مشتركة · روابط متزامنة';
+
+  @override
+  String get ng_shared_scope =>
+      'تتلقى الجولات المشتركة سجل المستخدم والمساعد العام حتى رسالة الإشارة، والصور ونصوص UTF-8 وMarkdown وCSV أو JSON. يستخدم كل روبوت نموذجه وأدواته وحصته العادية. لا تُستورد بيانات اعتماد المصدر أو سياسات نظامه أو أدواته، ولا تُضاف الردود إلى المحادثة الرئيسية تلقائيًا. فعّل المشاركة قبل رفع الملفات؛ أعد إرفاق الملفات القديمة غير المتحقق منها. ملفات PDF والمستندات المكتبية والصوت والفيديو غير مدعومة.';
+
+  @override
+  String get ng_shared_consent =>
+      'أوافق على مشاركة السجل والمرفقات المؤهلة مع الملفات الشخصية المحلية المختارة، والاستخدام العادي الإضافي للنموذج، وتغيير قائمة الأهداف المسموح بها على هذا الخادم.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'يلزم إصدار منشور متوافق من Hermes. تتبع تحديثات المضيف قناة إصدار الخادم ولا يمكنها تثبيت هذا الالتزام غير المنشور. استخدم فحوص الصيانة الموجودة، وراجع التحديث وأكّده، وأكّد إعادة التشغيل بشكل منفصل إن عُرضت، ثم أعد الاتصال والتحقق هنا.';
+
+  @override
+  String get ng_shared_maintenance => 'تحديث الخادم وصيانته';
+
+  @override
+  String get ng_shared_enable => 'تفعيل جولات الروبوت المشتركة واستخدامها';
+
+  @override
+  String get ng_shared_disable => 'تعطيل مشاركة الخادم';
+
+  @override
+  String get ng_shared_recheck => 'إعادة فحص الخادم والجولات المتزامنة';
+
+  @override
+  String get ng_shared_targets => 'الملفات الشخصية المحلية المسموح بها (حتى 8)';
+
+  @override
+  String get ng_shared_enabled => 'مشاركة الخادم مفعّلة';
+
+  @override
+  String get ng_shared_disabled => 'مشاركة الخادم معطّلة';
+
+  @override
+  String get ng_shared_unavailable =>
+      'تحتاج الجولات المشتركة إلى تحديث خادم متوافق. لم يبدأ أي بديل محلي.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'أعاد الخادم استجابة مشاركة غير متوافقة. لم يبدأ أي بديل محلي.';
+
+  @override
+  String get ng_shared_unknown =>
+      'تأكيد المشاركة غير متاح. أعد فحص الخادم؛ لن يعيد هذا الجهاز إرسال طلبات الروبوت تلقائيًا.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'رفض الخادم المشاركة ($reason). لم يبدأ أي بديل محلي.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'بانتظار تأكيد المصدر أو الخادم. لن تُعاد طلبات الروبوت تلقائيًا.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'لقطة المصدر: $rows صفوف محفوظة · نحو $tokens رمزًا تقديريًا · $attachments مرفقات';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'حُذف السجل الأقدم للالتزام بحد لقطة المصدر.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'الرسائل العامة المحذوفة بسبب حدود السياق: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'تعذرت قراءة المرفق المصرّح به أو التحقق منه. أعد فحص الوصول إلى الخادم.';
+
+  @override
   String get whats_new_530_rooms =>
       'تفتح الغرف كمحادثات مباشرة مع الوكلاء، مع نشاط عام ومحرر ثابت وسجل أقدم وقائمة @ لوكلاء الغرفة.';
 

@@ -56,6 +56,88 @@ class AppLocalizationsPt extends AppLocalizations {
       'O gateway escolhe a revisão da atualização. O commit apresentado é a referência atual do catálogo; verifique depois a versão instalada.';
 
   @override
+  String get ng_shared_title => 'Contexto e sincronização de bots';
+
+  @override
+  String get ng_shared_legacy => 'Apenas local · texto, este dispositivo';
+
+  @override
+  String get ng_shared_sync =>
+      'Histórico e anexos partilhados · ligações sincronizadas';
+
+  @override
+  String get ng_shared_scope =>
+      'Os turnos partilhados recebem o histórico público do utilizador/assistente até à mensagem com a menção, imagens e texto UTF-8, Markdown, CSV ou JSON. Cada bot usa o seu modelo, ferramentas e quota normal. Credenciais, políticas do sistema e ferramentas da origem não são importadas. As respostas não entram na conversa principal. Ative antes de carregar ficheiros; volte a anexar os antigos não verificados. PDF, documentos de escritório, áudio e vídeo não são suportados.';
+
+  @override
+  String get ng_shared_consent =>
+      'Aceito partilhar o histórico e anexos elegíveis com os perfis locais escolhidos, o uso normal adicional do modelo e a alteração desta lista de destinos do servidor.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'É necessária uma versão publicada compatível do Hermes. As atualizações seguem o canal do servidor e não instalam este commit ainda não publicado. Use as verificações de manutenção existentes, reveja e confirme a atualização, confirme o reinício separadamente se disponível, volte a ligar e verifique aqui.';
+
+  @override
+  String get ng_shared_maintenance => 'Atualização e manutenção do servidor';
+
+  @override
+  String get ng_shared_enable => 'Ativar e usar turnos partilhados';
+
+  @override
+  String get ng_shared_disable => 'Desativar a partilha do servidor';
+
+  @override
+  String get ng_shared_recheck => 'Verificar servidor e turnos sincronizados';
+
+  @override
+  String get ng_shared_targets => 'Perfis locais de destino permitidos (até 8)';
+
+  @override
+  String get ng_shared_enabled => 'Partilha do servidor ativada';
+
+  @override
+  String get ng_shared_disabled => 'Partilha do servidor desativada';
+
+  @override
+  String get ng_shared_unavailable =>
+      'É necessária uma atualização compatível do servidor. Não foi iniciado um modo local alternativo.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'A resposta de partilha do servidor é incompatível. Não foi iniciado um modo local alternativo.';
+
+  @override
+  String get ng_shared_unknown =>
+      'Partilha por confirmar. Verifique o servidor; este dispositivo não repete pedidos ao bot automaticamente.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'O servidor recusou a partilha ($reason). Não foi iniciado um modo local alternativo.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'A aguardar confirmação da origem ou servidor. Os pedidos ao bot não serão repetidos automaticamente.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Instantâneo da origem: $rows linhas guardadas · ~$tokens tokens estimados · $attachments anexos';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'O histórico anterior foi omitido para respeitar o limite do instantâneo.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Mensagens públicas omitidas por limites de contexto: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'Não foi possível ler ou verificar o anexo autorizado. Verifique o acesso ao servidor.';
+
+  @override
   String get whats_new_530_rooms =>
       'As salas abrem como conversas em direto com agentes, com atividade pública, editor fixo, histórico anterior e seletor @ dos agentes da sala.';
 
@@ -21516,6 +21598,88 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_discover_operation_update_ref_notice =>
       'O gateway escolhe a revisão da atualização. O commit exibido é a referência atual do catálogo; verifique depois a versão instalada.';
+
+  @override
+  String get ng_shared_title => 'Contexto e sincronização de bots';
+
+  @override
+  String get ng_shared_legacy => 'Somente local · texto, este dispositivo';
+
+  @override
+  String get ng_shared_sync =>
+      'Histórico e anexos compartilhados · links sincronizados';
+
+  @override
+  String get ng_shared_scope =>
+      'Os turnos compartilhados recebem o histórico público do usuário/assistente até a mensagem com a menção, imagens e texto UTF-8, Markdown, CSV ou JSON. Cada bot usa seu próprio modelo, ferramentas e cota normal. Credenciais, políticas do sistema e ferramentas da origem não são importadas. As respostas não entram na conversa principal. Ative antes de enviar arquivos; anexe novamente os antigos não verificados. PDF, documentos de escritório, áudio e vídeo não são compatíveis.';
+
+  @override
+  String get ng_shared_consent =>
+      'Aceito compartilhar o histórico e anexos permitidos com os perfis locais escolhidos, o uso normal adicional do modelo e a alteração desta lista de destinos do servidor.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'É necessária uma versão publicada compatível do Hermes. As atualizações seguem o canal do servidor e não instalam este commit ainda não publicado. Use as verificações de manutenção existentes, revise e confirme a atualização, confirme a reinicialização separadamente se disponível, reconecte e verifique aqui.';
+
+  @override
+  String get ng_shared_maintenance => 'Atualização e manutenção do servidor';
+
+  @override
+  String get ng_shared_enable => 'Ativar e usar turnos compartilhados';
+
+  @override
+  String get ng_shared_disable => 'Desativar compartilhamento do servidor';
+
+  @override
+  String get ng_shared_recheck => 'Verificar servidor e turnos sincronizados';
+
+  @override
+  String get ng_shared_targets => 'Perfis locais de destino permitidos (até 8)';
+
+  @override
+  String get ng_shared_enabled => 'Compartilhamento do servidor ativado';
+
+  @override
+  String get ng_shared_disabled => 'Compartilhamento do servidor desativado';
+
+  @override
+  String get ng_shared_unavailable =>
+      'É necessária uma atualização compatível do servidor. Nenhum modo local alternativo foi iniciado.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'A resposta de compartilhamento do servidor é incompatível. Nenhum modo local alternativo foi iniciado.';
+
+  @override
+  String get ng_shared_unknown =>
+      'Compartilhamento não confirmado. Verifique o servidor; este dispositivo não repete solicitações ao bot automaticamente.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'O servidor recusou o compartilhamento ($reason). Nenhum modo local alternativo foi iniciado.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'Aguardando confirmação da origem ou servidor. Solicitações ao bot não serão repetidas automaticamente.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Instantâneo da origem: $rows linhas salvas · ~$tokens tokens estimados · $attachments anexos';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'O histórico anterior foi omitido para respeitar o limite do instantâneo.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Mensagens públicas omitidas por limites de contexto: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'Não foi possível ler ou verificar o anexo autorizado. Verifique o acesso ao servidor.';
 
   @override
   String get whats_new_530_rooms =>

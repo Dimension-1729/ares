@@ -50,8 +50,11 @@ import '../../core/history/rewind_submit.dart'
         isRejectedDeepTruncatePayload,
         stripRejectedDeepTruncate;
 import '../../core/composer/regenerate.dart';
+import 'agent_activity_feed.dart';
 import 'history_rows.dart';
 import 'nextgen_gateway.dart';
+import 'shared_chat_bridge.dart';
+import 'shared_chat_bridge_strings.dart';
 import 'session_control.dart';
 import 'slash_exec.dart';
 import 'phone_tool_requests.dart';
@@ -59,6 +62,7 @@ import '../nextgen_l10n.dart';
 import '../nextgen_preferences.dart';
 
 part 'inline_bot_turns.dart';
+part 'shared_chat_bridge_turns.dart';
 
 /// The gateway outcome for a per-chat model pick.
 sealed class NgModelSwitchResult {
@@ -867,6 +871,7 @@ class NgChatController extends ChangeNotifier
     this.inlineBotChild = false,
     this.dispatchInlineBotMentions = true,
     this.sendOwner,
+    this.sendOwnerIdentity,
     this.receiveOwner,
     AttachmentDraftService? attachmentService,
     String? initialText,
@@ -1039,6 +1044,7 @@ class NgChatController extends ChangeNotifier
   /// workflow; ordinary chat views explicitly orchestrate separate turns.
   final bool dispatchInlineBotMentions;
   final bool Function()? sendOwner;
+  final Object? Function()? sendOwnerIdentity;
 
   /// Observation/control authority outlives a revoked pending-submit lease.
   final bool Function()? receiveOwner;
@@ -1050,6 +1056,9 @@ class NgChatController extends ChangeNotifier
       _inlineBots.entries.any(
         (e) =>
             e.chat?.running == true ||
+            (e.sharedMode &&
+                (e.activity == AgentActivity.working ||
+                    e.activity == AgentActivity.waiting)) ||
             e.phase == 'creating' ||
             e.phase == 'submitting',
       );
@@ -1074,6 +1083,23 @@ class NgChatController extends ChangeNotifier
     final result = List<NgItem>.of(items);
     final firstLoadedPrompt = items.whereType<NgUserItem>().firstOrNull;
     for (final entry in _inlineBots.entries) {
+      if (entry.sharedMode) {
+        final source = result.indexWhere(
+          (item) =>
+              item is NgUserItem &&
+              ((entry.sourceSubmission != null &&
+                      item.submissionId == entry.sourceSubmission) ||
+                  (entry.sharedJob?.snapshot != null &&
+                      item.rowId == entry.sharedJob!.snapshot!.anchorRowId)),
+        );
+        if (source < 0) continue;
+        var after = source + 1;
+        while (after < result.length && result[after] is! NgUserItem) {
+          after++;
+        }
+        result.insert(after, entry);
+        continue;
+      }
       if (hasOlder &&
           firstLoadedPrompt?.time != null &&
           entry.time.isBefore(firstLoadedPrompt!.time!)) {
@@ -1981,6 +2007,7 @@ class NgChatController extends ChangeNotifier
   }
 
   static String _clean(Object e) => switch (e) {
+    NgBridgeException() => ngBridgeErrorMessage(e),
     AgentMentionResolutionException() => ngL.check_the_connection_and_try_again,
     // The transport's own refusals, in the user's language.
     JsonRpcError(reason: rewindTargetUnsavedReason) =>
@@ -2403,6 +2430,9 @@ class NgChatController extends ChangeNotifier
             _key('u'),
             body,
             rowId: rowId,
+            submissionId: metadata is Map && metadata['submission_id'] is String
+                ? metadata['submission_id'] as String
+                : null,
             time: _time(m['timestamp']),
             steered: displayKind == 'steer',
             files: files,
@@ -4172,42 +4202,13 @@ class NgChatController extends ChangeNotifier
       }
 
       checkOwner();
-      final adopted = journal
-          ? await PreparedImageStore.shared.adopt(
-              target!,
-              composerImageText,
-              attachments,
-            )
-          : null;
-      if (journal && adopted == null) {
-        capture = await PreparedImageStore.shared.capture(
-          attachments,
-          beforeUpload: (target: target!, text: composerImageText),
-        );
-      }
-      checkOwner();
-      final refs = <String>[];
-      final wireImages = <Map<String, String>>[];
-      for (final draft
-          in capture?.drafts ??
-              item?.attachments ??
-              const <AttachmentDraft>[]) {
-        if (adopted != null) break;
-        checkOwner();
-        final ref =
-            draft.refText ??
-            await _upload(draft, queued, wireImages, checkOwner);
-        if (ref != null) refs.add(ref);
-      }
-      // Explicit, user-authorised client orchestration. Roster resolution is
-      // frozen with this logical prompt; child sessions never use Bot Chat DMs.
+      // Freeze the selected transport BEFORE uploads or any paid submission.
       final retainedMention = _mentionPrompts[effectiveSubmissionId];
       if (retainedMention != null && retainedMention.$1 != trimmed) {
         throw const AgentMentionResolutionException();
       }
       var identified = retainedMention?.$2 ?? trimmed;
-      if (adopted == null &&
-          retainedMention == null &&
+      if (retainedMention == null &&
           !hidden &&
           !inlineBotChild &&
           fleetTarget == null &&
@@ -4236,12 +4237,64 @@ class NgChatController extends ChangeNotifier
                   roster,
                   activeProfile: gateway.profile,
                 );
+        } on NgBridgeException {
+          rethrow;
         } catch (_) {
           throw const AgentMentionResolutionException();
         }
         checkOwner();
         _mentionPrompts[effectiveSubmissionId] = (trimmed, identified);
+      } else if (retainedMention != null &&
+          _inlineBots.shared.sharedIntent(effectiveSubmissionId)) {
+        await _inlineBots.shared.requireReady([
+          for (final target
+              in _inlineBots.shared._intents[effectiveSubmissionId]!['targets']
+                  as List)
+            {'name': target},
+        ]);
+        checkOwner();
       }
+      if (!inlineBotChild &&
+          dispatchInlineBotMentions &&
+          (queued.isNotEmpty || attachments.isNotEmpty)) {
+        await _inlineBots.restore();
+        final frozen =
+            _inlineBots.shared._intents[effectiveSubmissionId]?['mode'];
+        final sharedIngress =
+            frozen == NgBotTurnMode.serverShared.name ||
+            (frozen == null &&
+                _inlineBots.shared.mode == NgBotTurnMode.serverShared);
+        if (sharedIngress) await _inlineBots.shared.requireReady(const []);
+        checkOwner();
+      }
+      final adopted = journal
+          ? await PreparedImageStore.shared.adopt(
+              target!,
+              composerImageText,
+              attachments,
+            )
+          : null;
+      if (journal && adopted == null) {
+        capture = await PreparedImageStore.shared.capture(
+          attachments,
+          beforeUpload: (target: target!, text: composerImageText),
+        );
+      }
+      checkOwner();
+      final refs = <String>[];
+      final wireImages = <Map<String, String>>[];
+      for (final draft
+          in capture?.drafts ??
+              item?.attachments ??
+              const <AttachmentDraft>[]) {
+        if (adopted != null) break;
+        checkOwner();
+        final ref =
+            draft.refText ??
+            await _upload(draft, queued, wireImages, checkOwner);
+        if (ref != null) refs.add(ref);
+      }
+      // Identification/mode WAL and shared readiness precede every attachment upload.
       // Like Desktop and Kyllene: the file references first, then the text.
       final prompt =
           adopted?.entry.prompt ??
@@ -4269,6 +4322,13 @@ class NgChatController extends ChangeNotifier
       }
       final wireSubmissionId = item?.submissionId ?? effectiveSubmissionId;
       final explicitImages = adopted?.entry.wireImages ?? wireImages;
+      checkOwner();
+      await _inlineBots.shared.bindSubmission(
+        effectiveSubmissionId,
+        wireSubmissionId,
+        adopted: adopted != null,
+      );
+      checkOwner();
       _clearRetainedModelMutation();
       _retainedUndoMutation = null;
       mayHaveSubmitted = true;
@@ -4434,6 +4494,14 @@ class NgChatController extends ChangeNotifier
     if (id == null) return;
     final canonical = gateway.sessionAuthority;
     final generation = _executionGeneration;
+    final identity = sendOwnerIdentity?.call();
+    bool mayStop() =>
+        sendOwnerIdentity == null ||
+        (_answerOwnerCurrent &&
+            identical(identity, sendOwnerIdentity?.call()) &&
+            runtimeId == id &&
+            _executionGeneration == generation);
+    if (!mayStop()) return;
     if (canonical && generation == null) {
       error = ngL.ng_couldn_t_stop(ngL.ng_turn_not_known_yet);
       _changed();
@@ -4441,11 +4509,11 @@ class NgChatController extends ChangeNotifier
     }
     try {
       final holdQueue = canonical && parkLocalQueue && ownerSupportsQueueHold;
-      await gateway.call('session.interrupt', {
+      await gateway.callGuarded('session.interrupt', {
         'session_id': id,
         if (canonical) 'execution_generation': generation,
         if (holdQueue) 'hold_queue': true,
-      });
+      }, maySend: mayStop);
     } catch (e) {
       error = ngL.ng_couldn_t_stop(_controlFailure(e));
       _changed();
@@ -5364,17 +5432,37 @@ class NgChatController extends ChangeNotifier
     return sent;
   }
 
+  bool get _answerOwnerCurrent =>
+      !_disposed &&
+      draftOwnerCurrent &&
+      sendOwner?.call() != false &&
+      receiveOwner?.call() != false;
+
   bool _answer(Map<String, dynamic> result) {
     final current = request;
-    if (current == null) return false;
-    var ok = current.request.raw.respond(result);
+    if (current == null || !_answerOwnerCurrent) return false;
+    final binding = _bindingEpoch;
+    final socket = gateway.socket;
+    final epoch = socket?.socketEpoch;
+    final identity = sendOwnerIdentity?.call();
+    bool ownsAnswer() =>
+        _answerOwnerCurrent &&
+        identical(identity, sendOwnerIdentity?.call()) &&
+        binding == _bindingEpoch &&
+        identical(socket, gateway.socket) &&
+        epoch == socket?.socketEpoch;
+    var ok = current.request.raw.respond(result, maySend: ownsAnswer);
     if (!ok &&
         gateway.socket?.isConnected == true &&
         !gateway.isRequestAnswerUnsupported) {
       // Fallback for an open request whose original frame/socket was missed:
       // proxy the response via `request.answer` (`prompt_voice.py:301`).
       unawaited(
-        gateway.answerOpenRequest(id: current.request.id, result: result),
+        gateway.answerOpenRequest(
+          id: current.request.id,
+          result: result,
+          maySend: ownsAnswer,
+        ),
       );
       ok = true;
     }

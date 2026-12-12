@@ -52,6 +52,81 @@ class AppLocalizationsZh extends AppLocalizations {
       '网关会选择更新版本。显示的提交是当前目录的引用；更新后请检查已安装的版本。';
 
   @override
+  String get ng_shared_title => '机器人上下文与同步';
+
+  @override
+  String get ng_shared_legacy => '仅本地 · 文本、当前设备';
+
+  @override
+  String get ng_shared_sync => '共享历史与附件 · 同步关联';
+
+  @override
+  String get ng_shared_scope =>
+      '共享轮次可接收截至提及消息的公开用户/助手历史、图片及 UTF-8 文本、Markdown、CSV 或 JSON。每个机器人使用自己的模型、工具和正常额度。不导入来源代理的凭据、系统策略或工具，回复也不会自动写入主聊天。请在上传文件前启用；旧的未验证文件须重新附加。不支持 PDF、办公文档、音频或视频。';
+
+  @override
+  String get ng_shared_consent =>
+      '我同意向所选本地配置共享历史及符合条件的附件、额外的正常模型用量，以及修改此服务器的目标允许列表。';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '需要兼容的已发布 Hermes 版本。主机更新遵循服务器发布渠道，无法安装此尚未发布的功能提交。请使用现有维护检查，审核并确认更新；如提供重启，请单独确认，然后重新连接并在此复查。';
+
+  @override
+  String get ng_shared_maintenance => '服务器更新与维护';
+
+  @override
+  String get ng_shared_enable => '启用并使用共享机器人轮次';
+
+  @override
+  String get ng_shared_disable => '停用服务器共享';
+
+  @override
+  String get ng_shared_recheck => '复查服务器与同步轮次';
+
+  @override
+  String get ng_shared_targets => '允许的本地目标配置（最多 8 个）';
+
+  @override
+  String get ng_shared_enabled => '服务器共享已启用';
+
+  @override
+  String get ng_shared_disabled => '服务器共享已停用';
+
+  @override
+  String get ng_shared_unavailable => '共享轮次需要兼容的服务器更新。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_protocol_error => '服务器返回了不兼容的共享响应。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_unknown => '共享确认不可用。请复查服务器；本设备不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '服务器拒绝共享（$reason）。未启动任何本地回退。';
+  }
+
+  @override
+  String get ng_shared_pending => '正在等待来源或服务器确认。不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '来源快照：$rows 条存储行 · 估计约 $tokens 个词元 · $attachments 个附件';
+  }
+
+  @override
+  String get ng_shared_truncated => '为符合来源快照限制，已省略较早的历史。';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '因上下文限制省略的公开消息：$count';
+  }
+
+  @override
+  String get ng_shared_preview_error => '无法读取或验证已授权附件。请复查服务器访问权限。';
+
+  @override
   String get whats_new_530_rooms =>
       '房间以实时智能体对话打开，提供公开活动、固定输入框、更早的历史记录和房间智能体 @ 选择器。';
 
@@ -20162,6 +20237,81 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '网关会选择更新版本。显示的提交是当前目录的引用；更新后请检查已安装的版本。';
 
   @override
+  String get ng_shared_title => '机器人上下文与同步';
+
+  @override
+  String get ng_shared_legacy => '仅本地 · 文本、当前设备';
+
+  @override
+  String get ng_shared_sync => '共享历史与附件 · 同步关联';
+
+  @override
+  String get ng_shared_scope =>
+      '共享轮次可接收截至提及消息的公开用户/助手历史、图片及 UTF-8 文本、Markdown、CSV 或 JSON。每个机器人使用自己的模型、工具和正常额度。不导入来源代理的凭据、系统策略或工具，回复也不会自动写入主聊天。请在上传文件前启用；旧的未验证文件须重新附加。不支持 PDF、办公文档、音频或视频。';
+
+  @override
+  String get ng_shared_consent =>
+      '我同意向所选本地配置共享历史及符合条件的附件、额外的正常模型用量，以及修改此服务器的目标允许列表。';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '需要兼容的已发布 Hermes 版本。主机更新遵循服务器发布渠道，无法安装此尚未发布的功能提交。请使用现有维护检查，审核并确认更新；如提供重启，请单独确认，然后重新连接并在此复查。';
+
+  @override
+  String get ng_shared_maintenance => '服务器更新与维护';
+
+  @override
+  String get ng_shared_enable => '启用并使用共享机器人轮次';
+
+  @override
+  String get ng_shared_disable => '停用服务器共享';
+
+  @override
+  String get ng_shared_recheck => '复查服务器与同步轮次';
+
+  @override
+  String get ng_shared_targets => '允许的本地目标配置（最多 8 个）';
+
+  @override
+  String get ng_shared_enabled => '服务器共享已启用';
+
+  @override
+  String get ng_shared_disabled => '服务器共享已停用';
+
+  @override
+  String get ng_shared_unavailable => '共享轮次需要兼容的服务器更新。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_protocol_error => '服务器返回了不兼容的共享响应。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_unknown => '共享确认不可用。请复查服务器；本设备不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '服务器拒绝共享（$reason）。未启动任何本地回退。';
+  }
+
+  @override
+  String get ng_shared_pending => '正在等待来源或服务器确认。不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '来源快照：$rows 条存储行 · 估计约 $tokens 个词元 · $attachments 个附件';
+  }
+
+  @override
+  String get ng_shared_truncated => '为符合来源快照限制，已省略较早的历史。';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '因上下文限制省略的公开消息：$count';
+  }
+
+  @override
+  String get ng_shared_preview_error => '无法读取或验证已授权附件。请复查服务器访问权限。';
+
+  @override
   String get whats_new_530_rooms =>
       '房间以实时智能体对话打开，提供公开活动、固定输入框、更早的历史记录和房间智能体 @ 选择器。';
 
@@ -40270,6 +40420,81 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get ng_discover_operation_update_ref_notice =>
       '閘道會選擇更新版本。顯示的提交是目前目錄的參照；更新後請檢查已安裝的版本。';
+
+  @override
+  String get ng_shared_title => '機器人上下文與同步';
+
+  @override
+  String get ng_shared_legacy => '僅本機 · 文字、目前裝置';
+
+  @override
+  String get ng_shared_sync => '共用歷史與附件 · 同步關聯';
+
+  @override
+  String get ng_shared_scope =>
+      '共用回合可接收截至提及訊息的公開使用者／助理歷史、圖片及 UTF-8 文字、Markdown、CSV 或 JSON。每個機器人使用自己的模型、工具和正常額度。不匯入來源代理的憑證、系統原則或工具，回覆也不會自動寫入主聊天。請在上傳檔案前啟用；舊的未驗證檔案須重新附加。不支援 PDF、辦公文件、音訊或影片。';
+
+  @override
+  String get ng_shared_consent =>
+      '我同意向所選本機設定檔共用歷史及符合條件的附件、額外的正常模型用量，以及修改此伺服器的目標允許清單。';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '需要相容的已發佈 Hermes 版本。主機更新遵循伺服器發佈管道，無法安裝此尚未發佈的功能提交。請使用現有維護檢查，審閱並確認更新；如提供重新啟動，請單獨確認，然後重新連線並在此複查。';
+
+  @override
+  String get ng_shared_maintenance => '伺服器更新與維護';
+
+  @override
+  String get ng_shared_enable => '啟用並使用共用機器人回合';
+
+  @override
+  String get ng_shared_disable => '停用伺服器共用';
+
+  @override
+  String get ng_shared_recheck => '複查伺服器與同步回合';
+
+  @override
+  String get ng_shared_targets => '允許的本機目標設定檔（最多 8 個）';
+
+  @override
+  String get ng_shared_enabled => '伺服器共用已啟用';
+
+  @override
+  String get ng_shared_disabled => '伺服器共用已停用';
+
+  @override
+  String get ng_shared_unavailable => '共用回合需要相容的伺服器更新。未啟動任何本機備援。';
+
+  @override
+  String get ng_shared_protocol_error => '伺服器傳回了不相容的共用回應。未啟動任何本機備援。';
+
+  @override
+  String get ng_shared_unknown => '無法確認共用狀態。請複查伺服器；本裝置不會自動重試機器人提交。';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '伺服器拒絕共用（$reason）。未啟動任何本機備援。';
+  }
+
+  @override
+  String get ng_shared_pending => '正在等候來源或伺服器確認。不會自動重試機器人提交。';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '來源快照：$rows 個儲存列 · 估計約 $tokens 個詞元 · $attachments 個附件';
+  }
+
+  @override
+  String get ng_shared_truncated => '為符合來源快照限制，已省略較早的歷史。';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '因上下文限制省略的公開訊息：$count';
+  }
+
+  @override
+  String get ng_shared_preview_error => '無法讀取或驗證已授權附件。請複查伺服器存取權限。';
 
   @override
   String get whats_new_530_rooms =>

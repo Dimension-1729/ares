@@ -11,6 +11,8 @@ class NgInlineBotItem extends NgItem {
     required this.time,
     this.session,
     this.phase = 'planned',
+    this.sharedMode = false,
+    this.sourceSubmission,
   }) : super('inline-bot:$id');
 
   final String id;
@@ -24,11 +26,26 @@ class NgInlineBotItem extends NgItem {
   NextGenGateway? gateway;
   Uint8List? picture;
   String? failure;
+  final bool sharedMode;
+  String? sourceSubmission;
+  NgBridgeJob? sharedJob;
+  bool sharedAuthorized = false;
 
   BotRosterProfile get bot => BotRosterProfile.fromJson(profile);
   AgentActivity get activity => chat?.hasOpenRequest == true
       ? AgentActivity.waiting
-      : phase == 'creating' || phase == 'submitting' || chat?.running == true
+      : phase == 'creating' ||
+            phase == 'submitting' ||
+            (sharedMode &&
+                const {
+                  'planned',
+                  'waiting_source',
+                  'prepared',
+                  'ready',
+                  'admitting',
+                  'admitted',
+                }.contains(phase)) ||
+            chat?.running == true
       ? AgentActivity.working
       : failure != null || chat?.lastTurnFailed == true
       ? AgentActivity.error
@@ -50,7 +67,10 @@ class NgInlineBotItem extends NgItem {
 /// Only a fresh user send can create more turns. Existing children keep their
 /// original IDs, profile and dedicated session, even if the roster changes.
 class _InlineBotTurns {
-  _InlineBotTurns(this.owner) {
+  _InlineBotTurns(this.owner)
+    : _activityBoard = NgAgentActivityFeed.boardForConnection(
+        owner.gateway.connection,
+      ) {
     ConnectionMutationBarrier.addListener(_accountChanged);
   }
   void _accountChanged() {
@@ -62,10 +82,26 @@ class _InlineBotTurns {
       (e) => e.submission == submission && e.phase == 'planned',
     )) {
       entry.failure = ngL.received_outcome_unknown;
+      if (entry.sharedMode) entry.phase = 'held_unknown';
+      _report(entry);
     }
   }
 
   final NgChatController owner;
+  final AgentActivityBoard _activityBoard;
+  void _report(NgInlineBotItem entry) {
+    if (!current) return;
+    final activity = entry.activity;
+    _activityBoard.reportSource(
+      entry.bot.name,
+      source: entry,
+      running: activity == AgentActivity.working,
+      waiting: activity == AgentActivity.waiting,
+      failed: activity == AgentActivity.error,
+    );
+  }
+
+  late final shared = _SharedBotTurns(this);
   final entries = <NgInlineBotItem>[];
   Future<void>? _loading;
   String? _key;
@@ -92,7 +128,13 @@ class _InlineBotTurns {
     return 'ares.inline-bots.v1.${base64Url.encode(utf8.encode(jsonEncode(scope)))}';
   }
 
-  Future<void> restore() => _loading ??= _restore();
+  Future<void> restore() => _loading ??= _restoreAll();
+  Future<void> _restoreAll() async {
+    await _restore();
+    if (current && !owner.inlineBotChild && owner.dispatchInlineBotMentions) {
+      await shared.open();
+    }
+  }
 
   Future<void> _restore() async {
     if (owner.storedId == null ||
@@ -189,7 +231,12 @@ class _InlineBotTurns {
     if (!current) throw const AgentMentionResolutionException();
     final ok = await prefs.setString(
       _key!,
-      jsonEncode(entries.map((e) => e.toJson()).toList()),
+      jsonEncode(
+        entries
+            .where((entry) => !entry.sharedMode)
+            .map((e) => e.toJson())
+            .toList(),
+      ),
     );
     if (!ok || !current) throw const AgentMentionResolutionException();
   }
@@ -200,8 +247,34 @@ class _InlineBotTurns {
     List<Map<String, dynamic>> profiles,
   ) async {
     await restore();
+    await shared.open();
     if (!current) throw const AgentMentionResolutionException();
-    final existing = entries.where((e) => e.submission == submission).toList();
+    if (profiles.isNotEmpty &&
+        await shared.freeze(submission, prompt, profiles) ==
+            NgBotTurnMode.serverShared) {
+      await shared.requireReady(profiles);
+      if (!current) throw const NgBridgeException(NgBridgeFailure.stale);
+      if (!entries.any((e) => e.sharedMode && e.submission == submission)) {
+        for (final profile in profiles) {
+          entries.add(
+            NgInlineBotItem(
+              id: 'shared-pending:$submission:${profile['name']}',
+              submission: submission,
+              prompt: prompt,
+              profile: Map.of(profile),
+              time: DateTime.now(),
+              sharedMode: true,
+              sourceSubmission:
+                  shared._intents[submission]?['source'] as String?,
+            ),
+          );
+        }
+      }
+      return '$prompt\n\n[Ares inline bot turns: the user requested independent server-owned turns for ${profiles.map((p) => p['name']).join(', ')}. Their attributed public history and eligible attachments are shared separately after this source admission. Answer independently with this chat’s selected model; do not contact, delegate to or speak for these agents. Their replies are separate and are not inserted into your context.]';
+    }
+    final existing = entries
+        .where((e) => !e.sharedMode && e.submission == submission)
+        .toList();
     if (existing.any((e) => e.prompt != prompt)) {
       throw const AgentMentionResolutionException();
     }
@@ -229,6 +302,10 @@ class _InlineBotTurns {
 
   Future<void> launch(String submission) async {
     if (!current) return;
+    if (shared.sharedIntent(submission)) {
+      await shared.stage(submission);
+      return;
+    }
     final pending = entries
         .where((e) => e.submission == submission && e.phase == 'planned')
         .toList();
@@ -346,19 +423,20 @@ class _InlineBotTurns {
       sessionId: entry.session,
       title: 'Ares inline ${entry.id}',
       inlineBotChild: true,
+      sendOwnerIdentity: entry.sharedMode ? () => shared.focusIdentity : null,
       receiveOwner: () => current,
       sendOwner: () =>
-          current && (entry.phase == 'admitted' || owns == null || owns()),
+          current &&
+          (entry.sharedMode
+              ? entry.sharedAuthorized &&
+                    shared.visible &&
+                    owner.transcriptItems.contains(entry)
+              : (entry.phase == 'admitted' || owns == null || owns())),
     );
     entry.chat = child;
     child.addListener(() {
       if (!current) return;
-      AgentActivityBoard.instance.reportChat(
-        entry.key,
-        running: child.running,
-        waiting: child.hasOpenRequest,
-        failed: child.lastTurnFailed || entry.failure != null,
-      );
+      _report(entry);
       owner.gateway.noteChatActivityChanged();
       owner._changed();
     });
@@ -391,18 +469,21 @@ class _InlineBotTurns {
   void dispose() {
     if (_closed) return;
     _closed = true;
+    shared.dispose();
     ConnectionMutationBarrier.removeListener(_accountChanged);
     if (identical(_leases[_key], _lease)) _leases.remove(_key);
     final closing = <Future<void>>[];
     for (final entry in entries) {
-      AgentActivityBoard.instance.chatClosed(entry.key);
+      _activityBoard.closeSource(entry.bot.name, source: entry);
       final child = entry.chat;
       final gateway = entry.gateway;
       if (child == null) {
         gateway?.dispose();
         continue;
       }
-      final stopping = child.running ? child.stop() : Future<void>.value();
+      final stopping = !entry.sharedMode && child.running
+          ? child.stop()
+          : Future<void>.value();
       child.dispose();
       closing.add(
         stopping
