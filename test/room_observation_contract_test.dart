@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/screens/bots_screen.dart';
+import 'package:hermes_android/core/screens/room_conversation_widgets.dart';
 import 'package:hermes_android/core/screens/kanban_board_screen.dart';
 import 'package:hermes_android/core/services/chat_kanban_dock.dart';
 import 'package:hermes_android/core/services/connection_mutation_barrier.dart';
@@ -29,6 +30,14 @@ Widget _app(
   GlobalKey? boundary,
 }) => MaterialApp(
   theme: nextGenTheme(Brightness.dark, NextGenLook.instance).copyWith(
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        textStyle: const TextStyle(
+          fontFamily: 'Geist',
+          fontFamilyFallback: ['AresCaptureArabic'],
+        ),
+      ),
+    ),
     textTheme: nextGenTheme(
       Brightness.dark,
       NextGenLook.instance,
@@ -93,6 +102,64 @@ Future<void> _capture(WidgetTester tester, GlobalKey key, String name) async {
   });
 }
 
+// UI-only sequence expansion of the captured native event shape.
+class _LatestGateway extends RoomContractGateway {
+  _LatestGateway(super.fixture);
+  Completer<void>? logHold;
+  bool failLog = false;
+  @override
+  Future<Map<String, dynamic>> handle(
+    String method,
+    Map<String, dynamic> params,
+  ) async {
+    if (method == 'groups.log') {
+      final hold = logHold;
+      if (hold != null) await hold.future;
+      if (failLog) {
+        return {
+          'error': {'code': 500, 'message': 'read failed'},
+        };
+      }
+    }
+    return super.handle(method, params);
+  }
+
+  void messages(int count) {
+    final template = (fixture.activeLog['events'] as List).first as Map;
+    log = {
+      'events': List.generate(
+        count,
+        (i) => {
+          ...template,
+          'seq': i + 1,
+          'event_id': 'latest-test-${i + 1}',
+          'kind': 'message.user',
+          'payload': {'text': 'Conversation message ${i + 1}'},
+        },
+      ),
+      'cursor': count,
+      'latest_seq': count,
+      'has_more': false,
+    };
+  }
+}
+
+ScrollController _transcript(WidgetTester tester) => tester
+    .widget<ListView>(find.byKey(const Key('room-conversation-list')))
+    .controller!;
+
+List<int> _loadedSequences(WidgetTester tester) =>
+    (tester
+                .widget<ListView>(
+                  find.byKey(const Key('room-conversation-list')),
+                )
+                .childrenDelegate
+            as SliverChildListDelegate)
+        .children
+        .whereType<RoomConversationEvent>()
+        .map((row) => row.event.seq)
+        .toList();
+
 void main() {
   setUpAll(() async {
     await loadResponsiveCaptureFonts();
@@ -106,6 +173,238 @@ void main() {
   });
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets(
+    'Latest button replaces an old window, fences polls and follows replies',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final f = RoomContractFixture();
+      final gateway = _LatestGateway(f)..messages(400);
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      final boundary = GlobalKey();
+      await tester.pumpWidget(_app(owner, gateway, [], boundary: boundary));
+      await _ready(tester);
+      final scroll = _transcript(tester);
+      final latest = find.byKey(const Key('room-jump-to-latest'));
+      expect(latest, findsNothing);
+      scroll.jumpTo(scroll.position.maxScrollExtent - 350);
+      await botsStep(tester, 3);
+      expect(latest.hitTestable(), findsOneWidget);
+      await _capture(tester, boundary, 'group-latest-scrolled-up');
+      final offset = scroll.offset;
+      gateway.messages(2000);
+      await _tick(tester);
+      expect(
+        scroll.offset,
+        offset,
+      ); // Background refresh must not move the reader.
+      expect(
+        gateway.named('groups.log').last.params['since_seq'],
+        lessThan(2000),
+      );
+      final hold = gateway.logHold = Completer<void>();
+      await tester.tap(latest);
+      await botsStep(tester, 3);
+      expect(tester.widget<FilledButton>(latest).onPressed, isNull);
+      expect(
+        find.descendant(
+          of: latest,
+          matching: find.byType(CircularProgressIndicator),
+        ),
+        findsOneWidget,
+      );
+      final states = gateway.named('groups.state').length;
+      await _tick(tester);
+      expect(gateway.named('groups.state'), hasLength(states));
+      await _capture(tester, boundary, 'group-latest-loading');
+      gateway.logHold = null;
+      hold.complete();
+      await botsStep(tester, 16);
+      expect(
+        find
+            .byKey(const ValueKey('room-conversation-event-2000'))
+            .hitTestable(),
+        findsOneWidget,
+      );
+      expect(scroll.position.extentAfter, lessThan(1));
+      expect(latest, findsNothing);
+      gateway.messages(2001);
+      await _tick(tester);
+      expect(
+        find
+            .byKey(const ValueKey('room-conversation-event-2001'))
+            .hitTestable(),
+        findsOneWidget,
+      );
+      expect(scroll.position.extentAfter, lessThan(1));
+      expect(gateway.named('groups.send'), isEmpty);
+      expect(gateway.named('groups.continue'), isEmpty);
+      expect(gateway.named('session.resume'), isEmpty);
+      expect(tester.takeException(), isNull);
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets(
+    'Latest read failure preserves history and background completion is discarded',
+    (tester) async {
+      final f = RoomContractFixture();
+      final gateway = _LatestGateway(f)..messages(400);
+      final owner = roomContractOwner(gateway, RoomContractHttp(f));
+      await tester.pumpWidget(_app(owner, gateway, []));
+      await _ready(tester);
+      final scroll = _transcript(tester);
+      scroll.jumpTo(scroll.position.maxScrollExtent - 350);
+      await botsStep(tester, 3);
+      final latest = find.byKey(const Key('room-jump-to-latest'));
+      gateway.failLog = true;
+      await tester.tap(latest);
+      await botsStep(tester, 10);
+      expect(latest.hitTestable(), findsOneWidget);
+      expect(tester.widget<FilledButton>(latest).onPressed, isNotNull);
+      expect(_loadedSequences(tester).last, 400);
+      gateway.failLog = false;
+      gateway.messages(2000);
+      final hold = gateway.logHold = Completer<void>();
+      await tester.tap(latest);
+      await botsStep(tester, 3);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      gateway.logHold = null;
+      hold.complete();
+      await botsStep(tester, 10);
+      expect(_loadedSequences(tester), isNot(contains(2000)));
+      expect(_loadedSequences(tester).last, 400);
+      await _close(tester, owner);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Latest supersedes older reads and source A-B-A cannot publish a late tail',
+    (tester) async {
+      final f = RoomContractFixture();
+      final a = _LatestGateway(f)..messages(400);
+      final b = _LatestGateway(f)..messages(40);
+      final ownerA = roomContractOwner(a, RoomContractHttp(f));
+      final ownerB = roomContractOwner(b, RoomContractHttp(f));
+      await tester.pumpWidget(_app(ownerA, a, []));
+      await _ready(tester);
+      final scroll = _transcript(tester);
+      scroll.jumpTo(0);
+      await botsStep(tester, 4);
+      final old = a.logHold = Completer<void>();
+      await tester.tap(find.byKey(const Key('room-load-older')));
+      await botsStep(tester, 3);
+      a.logHold = null;
+      a.messages(900);
+      await tester.tap(find.byKey(const Key('room-jump-to-latest')));
+      await botsStep(tester, 16);
+      expect(_loadedSequences(tester).last, 900);
+      old.complete();
+      await botsStep(tester, 8);
+      expect(_loadedSequences(tester).last, 900);
+      expect(scroll.position.extentAfter, lessThan(1));
+
+      scroll.jumpTo(0);
+      await botsStep(tester, 3);
+      final late = a.logHold = Completer<void>();
+      await tester.tap(find.byKey(const Key('room-jump-to-latest')));
+      await botsStep(tester, 3);
+      await tester.pumpWidget(_app(ownerB, b, []));
+      await _ready(tester);
+      a.logHold = null;
+      a.messages(80);
+      await tester.pumpWidget(_app(ownerA, a, []));
+      await _ready(tester);
+      expect(_loadedSequences(tester).last, 80);
+      a.messages(3000);
+      // Hold legitimate new-owner polls separately from the obsolete read.
+      final currentPoll = a.logHold = Completer<void>();
+      late.complete();
+      await botsStep(tester, 10);
+      expect(_loadedSequences(tester).last, 80);
+      // A detached screen also discards its pending explicit read.
+      scroll.jumpTo(0);
+      await botsStep(tester, 3);
+      final detached = a.logHold = Completer<void>();
+      await tester.tap(find.byKey(const Key('room-jump-to-latest')));
+      await botsStep(tester, 3);
+      await _close(tester, ownerA);
+      a.logHold = null;
+      detached.complete();
+      currentPoll.complete();
+      await botsStep(tester, 8);
+      ownerB.close();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Latest account mutation discards pending tail without actions', (
+    tester,
+  ) async {
+    final f = RoomContractFixture();
+    final gateway = _LatestGateway(f)..messages(400);
+    final owner = roomContractOwner(gateway, RoomContractHttp(f));
+    await tester.pumpWidget(_app(owner, gateway, []));
+    await _ready(tester);
+    _transcript(tester).jumpTo(0);
+    await botsStep(tester, 3);
+    gateway.messages(2000);
+    final hold = gateway.logHold = Completer<void>();
+    await tester.tap(find.byKey(const Key('room-jump-to-latest')));
+    await botsStep(tester, 3);
+    final lease = ConnectionMutationBarrier.begin([botsReviewConnection.id]);
+    addTearDown(lease.release);
+    gateway.logHold = null;
+    hold.complete();
+    await botsStep(tester, 8);
+    expect(_loadedSequences(tester).last, 400);
+    expect(gateway.named('groups.send'), isEmpty);
+    expect(gateway.named('groups.continue'), isEmpty);
+    expect(tester.takeException(), isNull);
+    await _close(tester, owner);
+  });
+
+  testWidgets('Latest stays above expanded activity and keyboard at RTL 2x', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final f = RoomContractFixture();
+    final gateway = _LatestGateway(f)..messages(400);
+    final owner = roomContractOwner(gateway, RoomContractHttp(f));
+    final boundary = GlobalKey();
+    await tester.pumpWidget(
+      _app(owner, gateway, [], narrow: true, boundary: boundary),
+    );
+    await _ready(tester);
+    await _expand(tester);
+    final scroll = _transcript(tester);
+    scroll.jumpTo(0);
+    await botsStep(tester, 4);
+    final latest = find.byKey(const Key('room-jump-to-latest'));
+    expect(latest.hitTestable(), findsOneWidget);
+    final bounds = tester.getRect(latest);
+    final transcript = tester.getRect(
+      find.byKey(const Key('room-conversation-list')),
+    );
+    expect(bounds.left, greaterThanOrEqualTo(transcript.left));
+    expect(bounds.right, lessThanOrEqualTo(transcript.right));
+    expect(bounds.bottom, lessThanOrEqualTo(transcript.bottom));
+    expect(bounds.top, greaterThanOrEqualTo(transcript.top));
+    await _capture(tester, boundary, 'group-latest-rtl-2x-keyboard-expanded');
+    await tester.tap(latest);
+    await botsStep(tester, 16);
+    expect(scroll.position.extentAfter, lessThan(1));
+    expect(tester.takeException(), isNull);
+    await _close(tester, owner);
   });
 
   testWidgets(
