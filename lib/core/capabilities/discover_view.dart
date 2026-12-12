@@ -294,9 +294,11 @@ class _DiscoverCatalogueViewState extends State<DiscoverCatalogueView> {
     _setBanner(null);
     final q = _searchController.text;
     _controller.setQuery(q);
-    if (_controller.showsSkills && _controller.isGatewayConnected) {
-      await _controller.searchSkillsHub(q);
-    }
+    await Future.wait([
+      if (_controller.showsSkills && _controller.isGatewayConnected)
+        _controller.searchSkillsHub(q),
+      _controller.searchExternalSkills(),
+    ]);
   }
 
   Future<void> _installSkillFlow(DiscoverSkillItem item) async {
@@ -967,81 +969,80 @@ class _DiscoverCatalogueViewState extends State<DiscoverCatalogueView> {
             ? _controller.buildPluginItems()
             : const <DiscoverPluginItem>[];
 
+        final rows = <Widget>[
+          _buildHeaderRow(c, l10n),
+          if (!_controller.isGatewayConnected) ...[
+            const SizedBox(height: 4),
+            _BannerCard(
+              key: const ValueKey('discover-disconnected-banner'),
+              text: l10n.ng_discover_disconnected_banner,
+              color: c.warning,
+              background: c.warningSoft,
+            ),
+          ],
+          if (!_controller.noticeAccepted &&
+              (!_noticeDismissed || _controller.pluginCatalogNeedsConsent)) ...[
+            const SizedBox(height: 4),
+            _buildNoticeCard(c, l10n),
+          ],
+          const SizedBox(height: 4),
+          _buildCategoryControls(c, l10n),
+          const SizedBox(height: 4),
+          _buildTopicCategoryChips(c),
+          const SizedBox(height: 4),
+          _buildSearchAndActions(c, l10n, isSkills, isAll),
+          const SizedBox(height: 4),
+          _buildFilterControls(c, l10n, isSkills, isAll),
+          if (_ownerChangedNotice) ...[
+            const SizedBox(height: 10),
+            _BannerCard(
+              key: const Key('discover-owner-changed-banner'),
+              text: l10n.ng_discover_owner_changed,
+              color: c.warning,
+              background: c.warningSoft,
+            ),
+          ],
+          if (_actionBanner != null) ...[
+            const SizedBox(height: 10),
+            _BannerCard(
+              key: const Key('discover-action-banner'),
+              text: _actionBanner!,
+              color: _actionBannerIsError ? c.danger : c.accentText,
+              background: _actionBannerIsError ? c.dangerSoft : c.accentSoft,
+            ),
+          ],
+          if (_controller.pendingRestartKeys.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _BannerCard(
+              key: const Key('discover-restart-banner'),
+              text: l10n.ng_discover_restart_banner,
+              color: c.warning,
+              background: c.warningSoft,
+              actionLabel: widget.onOpenHost != null
+                  ? l10n.ng_host_browser_open_host
+                  : null,
+              onAction: widget.onOpenHost,
+            ),
+          ],
+          ..._buildUpdateBanner(c, l10n, isSkills, isAll),
+          const SizedBox(height: 4),
+          if (isAll)
+            ..._buildHomeBody(c, l10n, skillItems, pluginItems)
+          else if (isSkills)
+            ..._buildSkillsBody(c, l10n, skillItems)
+          else
+            ..._buildPluginsBody(c, l10n, pluginItems),
+        ];
         return Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 960),
-            child: ListView(
+            child: ListView.builder(
               key: const Key('discover-list'),
               controller: _catalogueScroll,
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-              children: [
-                _buildHeaderRow(c, l10n),
-                if (!_controller.isGatewayConnected) ...[
-                  const SizedBox(height: 4),
-                  _BannerCard(
-                    key: const ValueKey('discover-disconnected-banner'),
-                    text: l10n.ng_discover_disconnected_banner,
-                    color: c.warning,
-                    background: c.warningSoft,
-                  ),
-                ],
-                if (!_controller.noticeAccepted &&
-                    (!_noticeDismissed ||
-                        _controller.pluginCatalogNeedsConsent)) ...[
-                  const SizedBox(height: 4),
-                  _buildNoticeCard(c, l10n),
-                ],
-                const SizedBox(height: 4),
-                _buildCategoryControls(c, l10n),
-                const SizedBox(height: 4),
-                _buildTopicCategoryChips(c),
-                const SizedBox(height: 4),
-                _buildSearchAndActions(c, l10n, isSkills, isAll),
-                const SizedBox(height: 4),
-                _buildFilterControls(c, l10n, isSkills, isAll),
-                if (_ownerChangedNotice) ...[
-                  const SizedBox(height: 10),
-                  _BannerCard(
-                    key: const Key('discover-owner-changed-banner'),
-                    text: l10n.ng_discover_owner_changed,
-                    color: c.warning,
-                    background: c.warningSoft,
-                  ),
-                ],
-                if (_actionBanner != null) ...[
-                  const SizedBox(height: 10),
-                  _BannerCard(
-                    key: const Key('discover-action-banner'),
-                    text: _actionBanner!,
-                    color: _actionBannerIsError ? c.danger : c.accentText,
-                    background: _actionBannerIsError
-                        ? c.dangerSoft
-                        : c.accentSoft,
-                  ),
-                ],
-                if (_controller.pendingRestartKeys.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  _BannerCard(
-                    key: const Key('discover-restart-banner'),
-                    text: l10n.ng_discover_restart_banner,
-                    color: c.warning,
-                    background: c.warningSoft,
-                    actionLabel: widget.onOpenHost != null
-                        ? l10n.ng_host_browser_open_host
-                        : null,
-                    onAction: widget.onOpenHost,
-                  ),
-                ],
-                ..._buildUpdateBanner(c, l10n, isSkills, isAll),
-                const SizedBox(height: 4),
-                if (isAll)
-                  ..._buildHomeBody(c, l10n, skillItems, pluginItems)
-                else if (isSkills)
-                  ..._buildSkillsBody(c, l10n, skillItems)
-                else
-                  ..._buildPluginsBody(c, l10n, pluginItems),
-              ],
+              itemCount: rows.length,
+              itemBuilder: (_, index) => rows[index],
             ),
           ),
         );

@@ -618,6 +618,17 @@ void main() {
       final rig = _Rig(await SharedPreferences.getInstance(), entries: 2000);
       await tester.pumpWidget(_navigation(rig));
       await tester.tap(find.byKey(const Key('open-discover')));
+      await tester.pump();
+      // Real compute isolates are not driven by Flutter's fake clock. Join
+      // semantic readiness through real I/O turns rather than pumpAndSettle.
+      final ready = find.byKey(const Key('discover-plugin-card-cached-0'));
+      final deadline = Stopwatch()..start();
+      while (ready.evaluate().isEmpty && deadline.elapsed.inSeconds < 20) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+      }
       await tester.pumpAndSettle();
       expect(rig.requests.length, greaterThan(0));
       expect(

@@ -28,6 +28,7 @@ export '../../nextgen/data/discover/discover_models.dart'
     show DiscoverSectionState;
 
 part 'discover_snapshot_cache.dart';
+part 'discover_catalogue_processing.dart';
 
 /// Canonical Desktop public plugin catalogue URL
 /// (`apps/desktop/src/app/capabilities/catalog/catalog-data.ts:60`,
@@ -55,7 +56,7 @@ Future<PluginCatalogFeed> defaultDesktopPublicPluginFeedFetcher() async {
         statusCode: response.statusCode,
       );
     }
-    return parseDiscoverPublicPluginsBody(response.body);
+    return compute(parseDiscoverPublicPluginsBody, response.body);
   } finally {
     client.close();
   }
@@ -656,6 +657,8 @@ class DiscoverController extends ChangeNotifier {
     _pluginsCatalogueError = null;
     _pluginCatalogSource = DiscoverPluginCatalogSource.none;
     _pluginCatalogEntries = const [];
+    _categoryEntries = null;
+    _pluginCategories = const [];
     _removedPlugins = const [];
     _pluginsLoadedOnce = false;
     _pluginCatalogNeedsConsent = false;
@@ -778,15 +781,28 @@ class DiscoverController extends ChangeNotifier {
       _safeNotify();
       return;
     }
-    if (_noticeAccepted && showsSkills) {
-      _remoteExternalSearchLoading = true;
-      _remoteExternalSearchError = null;
-      final gen = _remoteSearchGeneration;
-      _searchTimer = Timer(searchDebounce, () {
-        unawaited(_runExternalSkillSearch(trimmed, gen));
-      });
-    }
+    // Typing filters the complete retained catalogue locally. External search
+    // is an explicit submit action, not a background request per keystroke.
+    _remoteExternalSearchLoading = false;
+    _remoteExternalSearchError = null;
+    _remoteExternalSkillResults = const [];
     _safeNotify();
+  }
+
+  Future<void> searchExternalSkills() async {
+    if (!_noticeAccepted || !showsSkills || _query.trim().isEmpty) return;
+    final query = _query.trim();
+    final generation = ++_remoteSearchGeneration;
+    final epoch = _epoch;
+    final owner = _owner;
+    _remoteExternalSearchLoading = true;
+    _remoteExternalSearchError = null;
+    _safeNotify();
+    if (!isEpochCurrent(epoch, owner) ||
+        generation != _remoteSearchGeneration) {
+      return;
+    }
+    await _runExternalSkillSearch(query, generation);
   }
 
   Future<void> _runExternalSkillSearch(String queryText, int generation) async {
@@ -2244,47 +2260,11 @@ class DiscoverController extends ChangeNotifier {
     try {
       // Sanitize: persist ONLY public catalogue fields + kill-list, NEVER
       // credentials, tokens, headers, or local secret config values.
-      final sanitized = jsonEncode({
-        if (feed.generatedAt != null) 'generated_at': feed.generatedAt,
-        'removed': [
-          for (final r in feed.removed)
-            {
-              'name': r.name,
-              'repo': r.repo,
-              'reason': r.reason,
-              'date': r.date,
-            },
-        ],
-        'entries': [
-          for (final e in feed.entries)
-            {
-              'name': e.name,
-              'title': e.title,
-              'description': e.description,
-              'repo': e.repo,
-              'sha': e.sha,
-              'subdir': e.subdir,
-              'tier': e.tier,
-              'category': e.category,
-              'maintainer': e.maintainer,
-              'version': e.version,
-              'requires_hermes': e.requiresHermes,
-              'docs_url': e.docsUrl,
-              'platforms': e.platforms,
-              'tags': e.tags,
-              if (e.imageUrl != null) 'image': e.imageUrl,
-              if (e.screenshots.isNotEmpty) 'screenshots': e.screenshots,
-              if (e.videoUrls.isNotEmpty) 'videos': e.videoUrls,
-              'known_issues': e.knownIssues,
-              'capabilities': {
-                'provides_tools': e.providesTools,
-                'provides_hooks': e.providesHooks,
-                'provides_middleware': e.providesMiddleware,
-                'requires_env': e.requiresEnv,
-              },
-            },
-        ],
-      });
+      final large = _gatewayCatalogueNeedsIsolate(feed);
+      final sanitized = large
+          ? await compute(_encodeGatewayCatalogue, feed)
+          : _encodeGatewayCatalogue(feed);
+      if (!isEpochCurrent(capturedEpoch, ownerSnapshot)) return;
       final snap = await _ensureGatewayCatalogCache(ownerSnapshot)
           .recordSanitizedCatalog(
             sanitized,
@@ -2339,6 +2319,7 @@ class DiscoverController extends ChangeNotifier {
   static PluginCatalogEntry _pluginEntryFromDiscoverItem(
     ng_discover.DiscoverItem item,
   ) => PluginCatalogEntry(
+    topicCategories: item.categories,
     name: item.name,
     title: item.title,
     description: item.description,
@@ -2893,13 +2874,19 @@ class DiscoverController extends ChangeNotifier {
 
   // ── Merged view lists ─────────────────────────────────────────────────────
 
+  List<PluginCatalogEntry>? _categoryEntries;
+  List<String> _pluginCategories = const [];
+
   List<String> get availablePluginCategories {
+    if (identical(_categoryEntries, _pluginCatalogEntries)) {
+      return _pluginCategories;
+    }
     final set = <String>{
       for (final e in _pluginCatalogEntries)
         if (e.category.trim().isNotEmpty) e.category.trim(),
     };
-    final list = set.toList()..sort();
-    return list;
+    _categoryEntries = _pluginCatalogEntries;
+    return _pluginCategories = List.unmodifiable(set.toList()..sort());
   }
 
   List<DiscoverSkillItem> buildSkillItems() {
@@ -3335,14 +3322,16 @@ class DiscoverController extends ChangeNotifier {
           screenshots: entry.screenshots,
           videoUrls: entry.videoUrls,
           tags: entry.tags,
-          topicCategories: ng_cat.classifyDiscoverCategories(
-            rawCategories: [if (entry.category.isNotEmpty) entry.category],
-            tags: entry.tags,
-            title: entry.displayName,
-            description: entry.description,
-            tools: entry.providesTools,
-            directory: ng_discover.DiscoverDirectory.hermesCatalogue,
-          ),
+          topicCategories:
+              entry.topicCategories ??
+              ng_cat.classifyDiscoverCategories(
+                rawCategories: [if (entry.category.isNotEmpty) entry.category],
+                tags: entry.tags,
+                title: entry.displayName,
+                description: entry.description,
+                tools: entry.providesTools,
+                directory: ng_discover.DiscoverDirectory.hermesCatalogue,
+              ),
           isNewSinceLastVisit: _newSinceLastVisitNames.contains(entry.name),
         ),
       );
