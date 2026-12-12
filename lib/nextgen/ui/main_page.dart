@@ -1522,13 +1522,15 @@ class _NgMainPageState extends State<_NgMainContent>
 
   void _newChat() {
     _scaffold.currentState?.closeDrawer();
-    _showPlainChat();
     if (_landing) setState(() => _landing = false);
     if (_chat?.isNew == true &&
         _chat!.items.isEmpty &&
         _chat!.workingDirectory == null) {
+      _showPlainChat();
       return;
     }
+    // Switching to a new conversation must not briefly view (and mark read)
+    // the ordinary chat that was hidden behind the selected room.
     _openId(null, '');
   }
 

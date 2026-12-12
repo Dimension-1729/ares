@@ -252,6 +252,44 @@ class _Harness {
 }
 
 void main() {
+  testWidgets('New chat from a group leaves hidden ordinary alerts intact', (
+    t,
+  ) async {
+    final sink = RecordingTurnNotificationSink()..permissionResult = true;
+    final service = TurnNotificationService(sink: sink);
+    await service.ensureInitialized();
+    TurnNotificationService.debugShared = service;
+    addTearDown(() => TurnNotificationService.debugShared = null);
+    notificationPrefs.value = NotificationPrefs.defaults;
+    final h = _Harness();
+    await h.mount(t, const Size(393, 852));
+    await h.chats(t);
+    final ordinary = h.sidebar(t).model.sessions.single;
+    h.sidebar(t).onOpen(ordinary);
+    await botsStep(t);
+    await h.select(t, 'A');
+    h.gateway.debugRequest(
+      GatewayServerRequest.forTesting(
+        id: 'hidden-before-new-chat',
+        method: 'clarify',
+        params: {'session_id': 'plain', 'question': 'Keep this draft?'},
+        respond: (_) => fail('New chat must not answer the hidden chat'),
+      ),
+    );
+    await botsStep(t);
+    final alert = sink.shown.single;
+    await h.chats(t);
+    h.sidebar(t).onNewChat();
+    await botsStep(t);
+    expect(find.byType(BotRoomScreen), findsNothing);
+    expect(
+      sink.cancelled,
+      isNot(contains(alert.id)),
+      reason: 'Creating another chat does not view the hidden ordinary chat',
+    );
+    await h.close(t);
+  });
+
   testWidgets(
     'group visibility does not suppress or dismiss hidden ordinary chat alerts',
     (t) async {
