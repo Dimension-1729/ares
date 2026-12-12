@@ -22,6 +22,18 @@ void main() {
       'ng_group_workspace_active',
       'ng_group_workspace_expand_groups',
       'ng_group_workspace_collapse_groups',
+      'ng_group_feedback_checking',
+      'ng_group_feedback_unavailable',
+      'ng_group_feedback_stopping',
+      'ng_group_feedback_attention',
+      'ng_group_feedback_round_limit',
+      'ng_group_feedback_message_limit',
+      'ng_group_feedback_time_limit',
+      'ng_group_feedback_provider_limit',
+      'ng_group_feedback_quiescent',
+      'ng_group_feedback_checked',
+      'ng_group_feedback_last_activity',
+      'ng_group_feedback_quiet_short',
     ];
     for (final file in files) {
       final source = file.readAsStringSync();
@@ -44,6 +56,21 @@ void main() {
         ).allMatches(values[keys[7]] as String).map((m) => m.group(0)).toList(),
         ['{count}'],
       );
+      for (final (key, parameter) in [
+        ('ng_group_feedback_checked', 'time'),
+        ('ng_group_feedback_last_activity', 'activity'),
+      ]) {
+        expect(
+          RegExp(r'\{[^}]+\}')
+              .allMatches(values[key] as String)
+              .map((match) => match.group(0))
+              .toList(),
+          ['{$parameter}'],
+        );
+        if (file.path.endsWith('app_en.arb')) {
+          expect(values['@$key']['placeholders'][parameter]['type'], 'String');
+        }
+      }
       if (file.path.endsWith('app_en.arb')) {
         expect(
           values['@ng_group_workspace_active']['placeholders']['count']['type'],

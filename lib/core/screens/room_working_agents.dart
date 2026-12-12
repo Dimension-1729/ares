@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../nextgen/theme/nextgen_theme.dart';
 import '../l10n/l10n.dart';
 import 'room_conversation_widgets.dart';
+import 'room_execution_feedback.dart';
+import '../services/remote_workspace.dart' show RoomMember;
 
 /// Only the current room's public activity, never profiles.list's global
 /// activity or private tool payloads. Kept in the composer's model slot.
@@ -10,10 +12,12 @@ class RoomWorkingAgentsButton extends StatelessWidget {
   const RoomWorkingAgentsButton({
     super.key,
     required this.presentation,
+    required this.feedback,
     required this.expanded,
     required this.onPressed,
   });
   final RoomConversationPresentation presentation;
+  final RoomExecutionFeedback feedback;
   final bool expanded;
   final VoidCallback onPressed;
 
@@ -23,11 +27,24 @@ class RoomWorkingAgentsButton extends StatelessWidget {
     final c = NgColors.of(context);
     final members = presentation.activeMembers;
     final first = members.firstOrNull;
-    final label = !presentation.activityKnown
-        ? l.ng_bots_room_unknown
-        : first == null
-        ? l.ng_group_workspace_no_active
-        : '${first.title} · ${l.ng_group_workspace_active(members.length)}';
+    final state = feedback.phase == RoomExecutionPhase.quiescent
+        ? l.ng_group_feedback_quiet_short
+        : feedback.label(context);
+    final label = first == null
+        ? state
+        : '$state · ${first.title} · ${l.ng_group_workspace_active(members.length)}';
+    final tone = switch (feedback.phase) {
+      RoomExecutionPhase.working ||
+      RoomExecutionPhase.queued ||
+      RoomExecutionPhase.stopping => c.success,
+      RoomExecutionPhase.waiting ||
+      RoomExecutionPhase.needsAttention ||
+      RoomExecutionPhase.pausedRounds ||
+      RoomExecutionPhase.pausedMessages ||
+      RoomExecutionPhase.pausedTime ||
+      RoomExecutionPhase.pausedProvider => c.warning,
+      _ => c.text3,
+    };
     return Semantics(
       expanded: expanded,
       child: InkWell(
@@ -47,11 +64,28 @@ class RoomWorkingAgentsButton extends StatelessWidget {
                   const SizedBox(width: 5),
                 ],
                 Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: NgType.caption.copyWith(color: c.text),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        key: ValueKey('room-execution-${feedback.phase.name}'),
+                        maxLines: first == null ? 2 : 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: NgType.caption.copyWith(color: tone),
+                      ),
+                      Text(
+                        feedback.checkedLabel(context),
+                        key: const Key('room-execution-last-observation'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: NgType.caption.copyWith(
+                          color: c.text3,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 Icon(
@@ -69,8 +103,23 @@ class RoomWorkingAgentsButton extends StatelessWidget {
 }
 
 class RoomWorkingAgentsPanel extends StatelessWidget {
-  const RoomWorkingAgentsPanel({super.key, required this.presentation});
+  const RoomWorkingAgentsPanel({
+    super.key,
+    required this.presentation,
+    required this.feedback,
+    this.onContinue,
+    this.canOpenMember,
+    this.onOpenMember,
+    this.taskDock,
+  });
   final RoomConversationPresentation presentation;
+  final RoomExecutionFeedback feedback;
+  final VoidCallback? onContinue;
+  // Consumer seams: the gateway DTO adapter must provide authoritative targets
+  // and task linkage. No profile-name/session or same-title task inference here.
+  final bool Function(RoomMember member)? canOpenMember;
+  final ValueChanged<RoomMember>? onOpenMember;
+  final Widget? taskDock;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +131,26 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text(
+          feedback.label(context),
+          key: const Key('room-execution-detail'),
+          style: NgType.label.copyWith(color: c.text),
+        ),
+        Text(
+          feedback.checkedLabel(context),
+          style: NgType.caption.copyWith(color: c.text3),
+        ),
+        if (feedback.safeActivity case final activity?)
+          Text(
+            l.ng_group_feedback_last_activity(activity),
+            style: NgType.caption.copyWith(color: c.text3),
+          ),
+        if (onContinue != null)
+          TextButton(
+            key: const Key('room-feedback-continue'),
+            onPressed: onContinue,
+            child: Text(l.ng_h1mg_room_continue_action),
+          ),
         if (members.isEmpty)
           Text(
             presentation.activityKnown
@@ -93,55 +162,74 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
           Padding(
             key: ValueKey('room-working-agent-${member.memberId}'),
             padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(
-              children: [
-                presentation.face(context, member, size: 28),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        member.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: NgType.label.copyWith(color: c.text),
-                      ),
-                      Text(
-                        [
-                          presentation.status(context, member),
-                          if (presentation.tool(member).isNotEmpty)
-                            presentation.tool(member),
-                        ].join(' · '),
-                        style: NgType.caption.copyWith(color: c.text2),
-                      ),
-                      // Core currently provides no authoritative room-session
-                      // target. Never substitute this profile's unrelated chat.
-                      Text(
-                        l.ng_group_workspace_chat_unavailable,
-                        style: NgType.caption.copyWith(color: c.text3),
-                      ),
-                    ],
+            child: InkWell(
+              onTap:
+                  !member.isPeer &&
+                      canOpenMember?.call(member) == true &&
+                      onOpenMember != null
+                  ? () {
+                      if (!member.isPeer &&
+                          canOpenMember?.call(member) == true) {
+                        onOpenMember?.call(member);
+                      }
+                    }
+                  : null,
+              child: Row(
+                children: [
+                  presentation.face(context, member, size: 28),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          member.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: NgType.label.copyWith(color: c.text),
+                        ),
+                        Text(
+                          [
+                            presentation.status(context, member),
+                            if (presentation.tool(member).isNotEmpty)
+                              presentation.tool(member),
+                          ].join(' · '),
+                          style: NgType.caption.copyWith(color: c.text2),
+                        ),
+                        // Core currently provides no authoritative room-session
+                        // target. Never substitute this profile's unrelated chat.
+                        if (member.isPeer ||
+                            canOpenMember?.call(member) != true ||
+                            onOpenMember == null)
+                          Text(
+                            l.ng_group_workspace_chat_unavailable,
+                            style: NgType.caption.copyWith(color: c.text3),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         const Divider(),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.view_kanban_outlined, size: 18, color: c.text3),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                l.ng_group_workspace_kanban_unavailable,
-                key: const Key('room-kanban-unavailable'),
-                style: NgType.caption.copyWith(color: c.text3),
+        if (taskDock != null)
+          taskDock!
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.view_kanban_outlined, size: 18, color: c.text3),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l.ng_group_workspace_kanban_unavailable,
+                  key: const Key('room-kanban-unavailable'),
+                  style: NgType.caption.copyWith(color: c.text3),
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
       ],
     );
   }

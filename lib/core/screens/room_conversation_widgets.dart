@@ -117,6 +117,13 @@ class RoomConversationPresentation {
     if (!activityKnown) {
       return context.sharedL10n.ng_bots_room_unknown;
     }
+    for (final row in driver!.memberActivity) {
+      if (row.memberId != member.memberId) continue;
+      if (row.status == 'queued') return context.sharedL10n.ng_subagent_queued;
+      if (row.status == 'stopping') {
+        return context.sharedL10n.ng_group_feedback_stopping;
+      }
+    }
     return switch (activity(member)) {
       AgentActivity.working => context.sharedL10n.ng_agent_status_working,
       AgentActivity.waiting => context.sharedL10n.ng_agent_status_waiting,

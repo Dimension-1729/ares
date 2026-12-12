@@ -31,6 +31,43 @@ class AgentActivityBoard extends ChangeNotifier {
 
   /// Agent → activity of its chat open in Ares.
   final Map<String, AgentActivity> _chats = {};
+  final Map<String, Map<Object, AgentActivity>> _sources = {};
+
+  /// One scoped UI observer/turn. The source is local bookkeeping, not a
+  /// fabricated remote session id. Concurrent turns for one profile aggregate.
+  void reportSource(
+    String agent, {
+    required Object source,
+    required bool running,
+    required bool waiting,
+    required bool failed,
+  }) {
+    final key = _key(agent);
+    final reports = _sources.putIfAbsent(key, () => {});
+    final next = waiting
+        ? AgentActivity.waiting
+        : running
+        ? AgentActivity.working
+        : failed
+        ? AgentActivity.error
+        : AgentActivity.idle;
+    var changed = reports[source] != next;
+    reports[source] = next;
+    if (running || waiting) {
+      changed |= _failed.remove(key);
+    } else if (failed) {
+      changed |= _failed.add(key);
+    }
+    if (changed) notifyListeners();
+  }
+
+  void closeSource(String agent, {required Object source}) {
+    final key = _key(agent);
+    final reports = _sources[key];
+    if (reports == null || reports.remove(source) == null) return;
+    if (reports.isEmpty) _sources.remove(key);
+    notifyListeners();
+  }
 
   /// Agents whose last turn seen in Ares failed.
   final Set<String> _failed = {};
@@ -107,6 +144,10 @@ class AgentActivityBoard extends ChangeNotifier {
     final key = _key(agent);
     var working = _chats[key] == AgentActivity.working;
     var waiting = _chats[key] == AgentActivity.waiting;
+    for (final activity in _sources[key]?.values ?? const <AgentActivity>[]) {
+      working |= activity == AgentActivity.working;
+      waiting |= activity == AgentActivity.waiting;
+    }
     for (final id in sessionIds) {
       if (id == null) continue;
       switch (_live[id]) {
@@ -127,6 +168,7 @@ class AgentActivityBoard extends ChangeNotifier {
   void reset() {
     _live = const {};
     _chats.clear();
+    _sources.clear();
     _failed.clear();
     notifyListeners();
   }

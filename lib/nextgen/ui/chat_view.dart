@@ -117,6 +117,7 @@ import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
 import '../data/sidebar_agents.dart';
+import '../data/agent_activity_feed.dart';
 import '../data/slash_catalog.dart';
 import '../data/slash_exec.dart';
 import '../theme/nextgen_theme.dart';
@@ -1831,6 +1832,7 @@ class _NgChatViewState extends State<NgChatView>
       call: (method, params) =>
           gateway.call(method, params, timeout: const Duration(seconds: 10)),
       connectionId: gateway.connection.id,
+      board: NgAgentActivityFeed.boardForConnection(gateway.connection),
       // An agent's own chat does not offer the agent itself.
       exclude: profile == null || profile.isEmpty ? null : profile,
     );

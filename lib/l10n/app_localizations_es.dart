@@ -21373,4 +21373,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_group_workspace_collapse_groups => 'Contraer chats de grupo';
+
+  @override
+  String get ng_group_feedback_checking => 'Comprobando la ejecución';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Actualizaciones no disponibles · reintentando';
+
+  @override
+  String get ng_group_feedback_stopping => 'Deteniendo';
+
+  @override
+  String get ng_group_feedback_attention => 'Requiere atención';
+
+  @override
+  String get ng_group_feedback_round_limit => 'En pausa · límite de rondas';
+
+  @override
+  String get ng_group_feedback_message_limit => 'En pausa · límite de mensajes';
+
+  @override
+  String get ng_group_feedback_time_limit => 'En pausa · límite de tiempo';
+
+  @override
+  String get ng_group_feedback_provider_limit =>
+      'En pausa · límite del proveedor';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Sin turnos ejecutables · finalización no confirmada';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Comprobado $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Última actividad: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Sin turnos ejecutables';
 }

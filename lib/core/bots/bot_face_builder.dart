@@ -65,8 +65,14 @@ bool botShowsPicture(BotRosterProfile bot, Uint8List? picture) {
 }
 
 /// Live activity for [bot] from [AgentActivityBoard.instance].
-AgentActivity botActivityOf(BotRosterProfile bot) => AgentActivityBoard.instance
-    .of(bot.name, [bot.canonicalSessionId, bot.workerSessionId]);
+AgentActivity botActivityOf(
+  BotRosterProfile bot, {
+  AgentActivityBoard? board,
+}) => (board ?? AgentActivityBoard.instance).of(bot.name, [
+  bot.canonicalSessionId,
+  bot.workerSessionId,
+  for (final session in bot.sessions) session.id,
+]);
 
 /// One-line summary of [bot]: its short role (when brief) and its model.
 String botAgentLine(BotRosterProfile bot, {required String noModelLabel}) {
@@ -87,10 +93,12 @@ Widget buildBotFace(
   Map<String, PantheonLook> localPantheon = const {},
   Key? faceKey,
   AgentActivity? activityOverride,
+  AgentActivityBoard? activityBoard,
 }) => ListenableBuilder(
-  listenable: AgentActivityBoard.instance,
+  listenable: activityBoard ?? AgentActivityBoard.instance,
   builder: (context, _) {
-    final activity = activityOverride ?? botActivityOf(bot);
+    final activity =
+        activityOverride ?? botActivityOf(bot, board: activityBoard);
     if (botShowsPicture(bot, picture)) {
       final look = botAppearance(bot.name, bot.look);
       return AgentActivityHalo(

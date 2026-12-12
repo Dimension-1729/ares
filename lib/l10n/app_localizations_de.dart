@@ -21349,4 +21349,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ng_group_workspace_collapse_groups => 'Gruppenchats einklappen';
+
+  @override
+  String get ng_group_feedback_checking => 'Ausführungsstatus wird geprüft';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Updates nicht verfügbar · erneuter Versuch';
+
+  @override
+  String get ng_group_feedback_stopping => 'Wird gestoppt';
+
+  @override
+  String get ng_group_feedback_attention => 'Aufmerksamkeit erforderlich';
+
+  @override
+  String get ng_group_feedback_round_limit => 'Pausiert · Rundenlimit';
+
+  @override
+  String get ng_group_feedback_message_limit => 'Pausiert · Nachrichtenlimit';
+
+  @override
+  String get ng_group_feedback_time_limit => 'Pausiert · Zeitlimit';
+
+  @override
+  String get ng_group_feedback_provider_limit => 'Pausiert · Anbieterlimit';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Keine ausführbaren Züge · Abschluss nicht bestätigt';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Geprüft $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Letzte Aktivität: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Keine ausführbaren Züge';
 }

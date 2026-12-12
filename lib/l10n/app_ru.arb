@@ -9820,5 +9820,17 @@
   "ng_group_workspace_kanban_unavailable": "Ссылки на задачи комнаты недоступны на этом шлюзе.",
   "ng_group_workspace_active": "Активных агентов: {count}",
   "ng_group_workspace_expand_groups": "Развернуть групповые чаты",
-  "ng_group_workspace_collapse_groups": "Свернуть групповые чаты"
+  "ng_group_workspace_collapse_groups": "Свернуть групповые чаты",
+  "ng_group_feedback_checking": "Проверка состояния выполнения",
+  "ng_group_feedback_unavailable": "Обновления недоступны · повторная попытка",
+  "ng_group_feedback_stopping": "Остановка",
+  "ng_group_feedback_attention": "Требуется внимание",
+  "ng_group_feedback_round_limit": "Пауза · лимит раундов",
+  "ng_group_feedback_message_limit": "Пауза · лимит сообщений",
+  "ng_group_feedback_time_limit": "Пауза · лимит времени",
+  "ng_group_feedback_provider_limit": "Пауза · лимит провайдера",
+  "ng_group_feedback_quiescent": "Нет доступных ходов · завершение не подтверждено",
+  "ng_group_feedback_checked": "Проверено {time}",
+  "ng_group_feedback_last_activity": "Последняя активность: {activity}",
+  "ng_group_feedback_quiet_short": "Нет доступных ходов"
 }

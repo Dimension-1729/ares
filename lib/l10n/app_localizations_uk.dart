@@ -21309,4 +21309,46 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ng_group_workspace_collapse_groups => 'Згорнути групові чати';
+
+  @override
+  String get ng_group_feedback_checking => 'Перевірка стану виконання';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Оновлення недоступні · повторна спроба';
+
+  @override
+  String get ng_group_feedback_stopping => 'Зупинка';
+
+  @override
+  String get ng_group_feedback_attention => 'Потрібна увага';
+
+  @override
+  String get ng_group_feedback_round_limit => 'Пауза · ліміт раундів';
+
+  @override
+  String get ng_group_feedback_message_limit => 'Пауза · ліміт повідомлень';
+
+  @override
+  String get ng_group_feedback_time_limit => 'Пауза · ліміт часу';
+
+  @override
+  String get ng_group_feedback_provider_limit => 'Пауза · ліміт постачальника';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Немає доступних ходів · завершення не підтверджено';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Перевірено $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Остання активність: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Немає доступних ходів';
 }

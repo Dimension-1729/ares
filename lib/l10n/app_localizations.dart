@@ -34405,6 +34405,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Collapse group chats'**
   String get ng_group_workspace_collapse_groups;
+
+  /// No description provided for @ng_group_feedback_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking execution state'**
+  String get ng_group_feedback_checking;
+
+  /// No description provided for @ng_group_feedback_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates unavailable · retrying'**
+  String get ng_group_feedback_unavailable;
+
+  /// No description provided for @ng_group_feedback_stopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping'**
+  String get ng_group_feedback_stopping;
+
+  /// No description provided for @ng_group_feedback_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get ng_group_feedback_attention;
+
+  /// No description provided for @ng_group_feedback_round_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · round limit'**
+  String get ng_group_feedback_round_limit;
+
+  /// No description provided for @ng_group_feedback_message_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · message limit'**
+  String get ng_group_feedback_message_limit;
+
+  /// No description provided for @ng_group_feedback_time_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · time limit'**
+  String get ng_group_feedback_time_limit;
+
+  /// No description provided for @ng_group_feedback_provider_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · provider limit'**
+  String get ng_group_feedback_provider_limit;
+
+  /// No description provided for @ng_group_feedback_quiescent.
+  ///
+  /// In en, this message translates to:
+  /// **'No runnable turns · completion not confirmed'**
+  String get ng_group_feedback_quiescent;
+
+  /// No description provided for @ng_group_feedback_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {time}'**
+  String ng_group_feedback_checked(String time);
+
+  /// No description provided for @ng_group_feedback_last_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Last activity: {activity}'**
+  String ng_group_feedback_last_activity(String activity);
+
+  /// No description provided for @ng_group_feedback_quiet_short.
+  ///
+  /// In en, this message translates to:
+  /// **'No runnable turns'**
+  String get ng_group_feedback_quiet_short;
 }
 
 class _AppLocalizationsDelegate

@@ -9820,5 +9820,17 @@
   "ng_group_workspace_kanban_unavailable": "이 게이트웨이에서는 방 작업 링크를 사용할 수 없습니다.",
   "ng_group_workspace_active": "활성 에이전트 {count}명",
   "ng_group_workspace_expand_groups": "그룹 채팅 펼치기",
-  "ng_group_workspace_collapse_groups": "그룹 채팅 접기"
+  "ng_group_workspace_collapse_groups": "그룹 채팅 접기",
+  "ng_group_feedback_checking": "실행 상태 확인 중",
+  "ng_group_feedback_unavailable": "업데이트 불가 · 재시도 중",
+  "ng_group_feedback_stopping": "중지 중",
+  "ng_group_feedback_attention": "주의 필요",
+  "ng_group_feedback_round_limit": "일시 중지 · 라운드 제한",
+  "ng_group_feedback_message_limit": "일시 중지 · 메시지 제한",
+  "ng_group_feedback_time_limit": "일시 중지 · 시간 제한",
+  "ng_group_feedback_provider_limit": "일시 중지 · 제공업체 제한",
+  "ng_group_feedback_quiescent": "실행 가능한 차례 없음 · 완료 미확인",
+  "ng_group_feedback_checked": "확인 시각 {time}",
+  "ng_group_feedback_last_activity": "최근 활동: {activity}",
+  "ng_group_feedback_quiet_short": "실행 가능한 차례 없음"
 }

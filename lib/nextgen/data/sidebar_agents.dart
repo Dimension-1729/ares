@@ -58,6 +58,7 @@ class NgSidebarAgentsModel extends ChangeNotifier {
   ]);
   AgentActivity sessionActivity(String id) => _feed.board.of('', [id]);
   bool get activityKnown => _feed.known;
+  AgentActivityBoard get activityBoard => _feed.board;
   AgentActivity? roomActivity(String id) =>
       _feed.foreground ? _roomActivity[id] : null;
 

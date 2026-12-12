@@ -1763,12 +1763,13 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   26,
                   picture: agents.avatarOf(bot),
                   localPantheon: agents.localPantheon,
+                  activityBoard: agents.activityBoard,
                   activityOverride: agents.activityOf(bot),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: ListenableBuilder(
-                    listenable: AgentActivityBoard.instance,
+                    listenable: agents.activityBoard,
                     builder: (context, _) {
                       final activity = agents.activityOf(bot);
                       final (statusText, statusColor) = switch (activity) {
@@ -1957,6 +1958,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                     18,
                     picture: agents.avatarOf(entry.bot),
                     localPantheon: agents.localPantheon,
+                    activityBoard: agents.activityBoard,
                     activityOverride: agents.sessionActivity(entry.session.id),
                   ),
                   const SizedBox(width: 8),

@@ -21319,4 +21319,46 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ng_group_workspace_collapse_groups => 'Свернуть групповые чаты';
+
+  @override
+  String get ng_group_feedback_checking => 'Проверка состояния выполнения';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Обновления недоступны · повторная попытка';
+
+  @override
+  String get ng_group_feedback_stopping => 'Остановка';
+
+  @override
+  String get ng_group_feedback_attention => 'Требуется внимание';
+
+  @override
+  String get ng_group_feedback_round_limit => 'Пауза · лимит раундов';
+
+  @override
+  String get ng_group_feedback_message_limit => 'Пауза · лимит сообщений';
+
+  @override
+  String get ng_group_feedback_time_limit => 'Пауза · лимит времени';
+
+  @override
+  String get ng_group_feedback_provider_limit => 'Пауза · лимит провайдера';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Нет доступных ходов · завершение не подтверждено';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Проверено $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Последняя активность: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Нет доступных ходов';
 }

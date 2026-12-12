@@ -9820,5 +9820,17 @@
   "ng_group_workspace_kanban_unavailable": "Os links de tarefas da sala não estão disponíveis neste gateway.",
   "ng_group_workspace_active": "{count} agentes ativos",
   "ng_group_workspace_expand_groups": "Expandir conversas de grupo",
-  "ng_group_workspace_collapse_groups": "Recolher conversas de grupo"
+  "ng_group_workspace_collapse_groups": "Recolher conversas de grupo",
+  "ng_group_feedback_checking": "A verificar a execução",
+  "ng_group_feedback_unavailable": "Atualizações indisponíveis · nova tentativa",
+  "ng_group_feedback_stopping": "A parar",
+  "ng_group_feedback_attention": "Requer atenção",
+  "ng_group_feedback_round_limit": "Em pausa · limite de rondas",
+  "ng_group_feedback_message_limit": "Em pausa · limite de mensagens",
+  "ng_group_feedback_time_limit": "Em pausa · limite de tempo",
+  "ng_group_feedback_provider_limit": "Em pausa · limite do fornecedor",
+  "ng_group_feedback_quiescent": "Sem turnos executáveis · conclusão não confirmada",
+  "ng_group_feedback_checked": "Verificado {time}",
+  "ng_group_feedback_last_activity": "Última atividade: {activity}",
+  "ng_group_feedback_quiet_short": "Sem turnos executáveis"
 }

@@ -21050,4 +21050,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ng_group_workspace_collapse_groups => 'طي المحادثات الجماعية';
+
+  @override
+  String get ng_group_feedback_checking => 'جارٍ التحقق من التنفيذ';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'التحديثات غير متاحة · إعادة المحاولة';
+
+  @override
+  String get ng_group_feedback_stopping => 'جارٍ الإيقاف';
+
+  @override
+  String get ng_group_feedback_attention => 'يحتاج إلى انتباه';
+
+  @override
+  String get ng_group_feedback_round_limit => 'متوقف مؤقتًا · حد الجولات';
+
+  @override
+  String get ng_group_feedback_message_limit => 'متوقف مؤقتًا · حد الرسائل';
+
+  @override
+  String get ng_group_feedback_time_limit => 'متوقف مؤقتًا · حد الوقت';
+
+  @override
+  String get ng_group_feedback_provider_limit => 'متوقف مؤقتًا · حد المزود';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'لا توجد أدوار قابلة للتنفيذ · لم يُؤكد الاكتمال';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'تم التحقق $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'آخر نشاط: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'لا توجد أدوار قابلة للتنفيذ';
 }

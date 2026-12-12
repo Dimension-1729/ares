@@ -20468,4 +20468,44 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_group_workspace_collapse_groups => 'グループチャットを折りたたむ';
+
+  @override
+  String get ng_group_feedback_checking => '実行状態を確認中';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新を取得できません · 再試行中';
+
+  @override
+  String get ng_group_feedback_stopping => '停止処理中';
+
+  @override
+  String get ng_group_feedback_attention => '対応が必要';
+
+  @override
+  String get ng_group_feedback_round_limit => '一時停止 · ラウンド上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '一時停止 · メッセージ上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '一時停止 · 時間制限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '一時停止 · プロバイダー制限';
+
+  @override
+  String get ng_group_feedback_quiescent => '実行可能なターンなし · 完了は未確認';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '確認時刻 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最新のアクティビティ: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '実行可能なターンなし';
 }

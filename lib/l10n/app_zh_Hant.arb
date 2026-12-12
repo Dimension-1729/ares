@@ -10778,5 +10778,17 @@
   "ng_group_workspace_kanban_unavailable": "此閘道不提供房間任務連結。",
   "ng_group_workspace_active": "{count} 個活躍代理",
   "ng_group_workspace_expand_groups": "展開群組聊天",
-  "ng_group_workspace_collapse_groups": "收合群組聊天"
+  "ng_group_workspace_collapse_groups": "收合群組聊天",
+  "ng_group_feedback_checking": "正在檢查執行狀態",
+  "ng_group_feedback_unavailable": "更新無法取得 · 正在重試",
+  "ng_group_feedback_stopping": "正在停止",
+  "ng_group_feedback_attention": "需要處理",
+  "ng_group_feedback_round_limit": "已暫停 · 達到輪次上限",
+  "ng_group_feedback_message_limit": "已暫停 · 達到訊息上限",
+  "ng_group_feedback_time_limit": "已暫停 · 達到時間上限",
+  "ng_group_feedback_provider_limit": "已暫停 · 達到供應商限制",
+  "ng_group_feedback_quiescent": "沒有可執行的回合 · 尚未確認完成",
+  "ng_group_feedback_checked": "檢查時間 {time}",
+  "ng_group_feedback_last_activity": "最近活動：{activity}",
+  "ng_group_feedback_quiet_short": "沒有可執行的回合"
 }

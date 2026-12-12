@@ -9936,5 +9936,17 @@
   "ng_group_workspace_kanban_unavailable": "Посилання на завдання кімнати недоступні на цьому шлюзі.",
   "ng_group_workspace_active": "Активних агентів: {count}",
   "ng_group_workspace_expand_groups": "Розгорнути групові чати",
-  "ng_group_workspace_collapse_groups": "Згорнути групові чати"
+  "ng_group_workspace_collapse_groups": "Згорнути групові чати",
+  "ng_group_feedback_checking": "Перевірка стану виконання",
+  "ng_group_feedback_unavailable": "Оновлення недоступні · повторна спроба",
+  "ng_group_feedback_stopping": "Зупинка",
+  "ng_group_feedback_attention": "Потрібна увага",
+  "ng_group_feedback_round_limit": "Пауза · ліміт раундів",
+  "ng_group_feedback_message_limit": "Пауза · ліміт повідомлень",
+  "ng_group_feedback_time_limit": "Пауза · ліміт часу",
+  "ng_group_feedback_provider_limit": "Пауза · ліміт постачальника",
+  "ng_group_feedback_quiescent": "Немає доступних ходів · завершення не підтверджено",
+  "ng_group_feedback_checked": "Перевірено {time}",
+  "ng_group_feedback_last_activity": "Остання активність: {activity}",
+  "ng_group_feedback_quiet_short": "Немає доступних ходів"
 }

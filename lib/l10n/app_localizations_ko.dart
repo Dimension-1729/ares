@@ -20471,4 +20471,44 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_group_workspace_collapse_groups => '그룹 채팅 접기';
+
+  @override
+  String get ng_group_feedback_checking => '실행 상태 확인 중';
+
+  @override
+  String get ng_group_feedback_unavailable => '업데이트 불가 · 재시도 중';
+
+  @override
+  String get ng_group_feedback_stopping => '중지 중';
+
+  @override
+  String get ng_group_feedback_attention => '주의 필요';
+
+  @override
+  String get ng_group_feedback_round_limit => '일시 중지 · 라운드 제한';
+
+  @override
+  String get ng_group_feedback_message_limit => '일시 중지 · 메시지 제한';
+
+  @override
+  String get ng_group_feedback_time_limit => '일시 중지 · 시간 제한';
+
+  @override
+  String get ng_group_feedback_provider_limit => '일시 중지 · 제공업체 제한';
+
+  @override
+  String get ng_group_feedback_quiescent => '실행 가능한 차례 없음 · 완료 미확인';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '확인 시각 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '최근 활동: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '실행 가능한 차례 없음';
 }
