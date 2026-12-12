@@ -686,7 +686,11 @@ class _NgChatViewState extends State<NgChatView>
   /// Files picked for the next message.
   final List<AttachmentDraft> _drafts = [];
   final _preview = PreviewSlot();
-  int _imageDraftRevision = 0;
+  final _composerRevision = ValueNotifier<int>(0);
+  void _bumpComposerRevision() {
+    _composerRevision.value++;
+  }
+
   Object? _imageRestoreRevision() =>
       mounted &&
           !_preparing &&
@@ -698,7 +702,7 @@ class _NgChatViewState extends State<NgChatView>
       ? (
           chat,
           chat.imageTarget!.key,
-          _imageDraftRevision,
+          _composerRevision.value,
           _draftWriter.revision,
         )
       : null;
@@ -1011,11 +1015,7 @@ class _NgChatViewState extends State<NgChatView>
         ngToast(context, ngL.read_aloud_is_unavailable_on_this_device);
       }
     };
-    _input.addListener(
-      () => setState(() {
-        _imageDraftRevision++;
-      }),
-    );
+    _input.addListener(_bumpComposerRevision);
     _scroll.addListener(() {
       if (_scroll.hasClients &&
           _scroll.position.userScrollDirection != ScrollDirection.idle) {
@@ -1121,7 +1121,7 @@ class _NgChatViewState extends State<NgChatView>
       _toolRowExpansions.clear();
       _showSessionFiles = false;
       _preview.close();
-      _imageDraftRevision++;
+      _composerRevision.value++;
       final recovered = _drafts.where(PreparedImageStore.isRestored).toList();
       if (recovered.isNotEmpty) {
         _drafts.removeWhere(PreparedImageStore.isRestored);
@@ -1877,6 +1877,7 @@ class _NgChatViewState extends State<NgChatView>
     _readAloud.dispose();
     _breakdownPollTimer?.cancel();
     _breakdownPollTimer = null;
+    _composerRevision.dispose();
     _dictationIntent++;
     _voiceComposerBound = false;
     _voiceComposer
@@ -1984,7 +1985,7 @@ class _NgChatViewState extends State<NgChatView>
     final owner = chat;
     final offerCapture = await screenCaptureOffered(widget.screenCapture);
     if (!mounted) return;
-    _imageDraftRevision++;
+    _composerRevision.value++;
     final c = NgColors.of(context);
     final choice = await showNgSheet<String>(
       context,
@@ -4754,12 +4755,6 @@ class _NgChatViewState extends State<NgChatView>
   }
 
   Widget _composer(NgColors c, NgConnectionState state) {
-    final hasText = _input.text.trim().isNotEmpty;
-    final canSend =
-        !_listening &&
-        !_startingDictation &&
-        !_voiceComposer.starting &&
-        (hasText || (_drafts.isNotEmpty && !chat.running));
     final modelLabel = [
       chat.model == null ? ngL.ng_default_model : _shortModel(chat.model!),
       if (chat.reasoningEffort != null && chat.reasoningEffort!.isNotEmpty)
@@ -4782,17 +4777,21 @@ class _NgChatViewState extends State<NgChatView>
               builder: (context, box) => _composerColumn(
                 box.maxHeight,
                 extras: [
-                  if (_imageRestoreRevision() != null)
-                    PreparedImageRecovery(
-                      target: chat.imageTarget!,
-                      revision: () => _draftWriter.hasConfirmedEmptyDraft
-                          ? _imageRestoreRevision()
-                          : null,
-                      install: (text, drafts) {
-                        setState(() => _drafts.addAll(drafts));
-                        _setComposer(text);
-                      },
-                    ),
+                  ValueListenableBuilder<int>(
+                    valueListenable: _composerRevision,
+                    builder: (_, _, _) => _imageRestoreRevision() != null
+                        ? PreparedImageRecovery(
+                            target: chat.imageTarget!,
+                            revision: () => _draftWriter.hasConfirmedEmptyDraft
+                                ? _imageRestoreRevision()
+                                : null,
+                            install: (text, drafts) {
+                              setState(() => _drafts.addAll(drafts));
+                              _setComposer(text);
+                            },
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                   if (_drafts.isNotEmpty || _preparing)
                     SizedBox(
                       height: 44,
@@ -5120,80 +5119,99 @@ class _NgChatViewState extends State<NgChatView>
                         ),
                       ),
                     ),
-                    if (_liveEngine case final live? when live.active) ...[
-                      VoiceLiveInlineControls(
-                        engine: live,
-                        compact: MediaQuery.sizeOf(context).width < 480,
-                        onToggleMute: _toggleLiveMute,
-                        onInterrupt: _interruptLiveVoice,
-                        onStop: () => unawaited(_stopLiveVoice()),
-                      ),
-                      if (hasText)
-                        NgComposerSendButton(
-                          label: ngL.ng_send,
-                          onPressed: canSend ? _send : null,
-                        ),
-                    ] else ...[
-                      if (!isParkedAutomotive)
-                        IconButton(
-                          tooltip: _listening
-                              ? ngL.ng_stop_dictation
-                              : ngL.ng_dictate,
-                          icon: Icon(
-                            _listening ? Icons.mic : Icons.mic_none,
-                            color: _listening ? c.accent : c.text2,
-                          ),
-                          onPressed:
-                              _startingDictation ||
-                                  (!_listening &&
-                                      (_voiceComposer.starting ||
-                                          _voiceComposer.releasing))
-                              ? null
-                              : _toggleDictation,
-                        ),
-                      if (!isParkedAutomotive &&
-                          _voiceMode.hasStatus &&
-                          !chat.running &&
-                          !hasText &&
-                          !_listening &&
-                          !_voiceComposer.starting &&
-                          !_voiceComposer.releasing)
-                        GestureDetector(
-                          onLongPress: () => unawaited(
-                            showVoiceEngineSheet(
-                              context,
-                              controller: _voiceMode,
-                            ),
-                          ),
-                          child: IconButton(
-                            key: const ValueKey('voice-live-start'),
-                            tooltip: ngL.voice_live_start,
-                            icon: Icon(
-                              Icons.graphic_eq,
-                              color: _voiceMode.effectiveMode == 'gpt-live'
-                                  ? c.accent
-                                  : c.text2,
-                            ),
-                            onPressed: () =>
-                                unawaited(_startVoiceConversation()),
-                          ),
-                        ),
-                      if (chat.running && !hasText)
-                        IconButton.filled(
-                          tooltip: ngL.ng_stop,
-                          style: IconButton.styleFrom(
-                            backgroundColor: c.inverse,
-                            foregroundColor: c.onInverse,
-                          ),
-                          icon: const Icon(Icons.stop_rounded),
-                          onPressed: chat.stop,
-                        )
-                      else
-                        NgComposerSendButton(
-                          label: ngL.ng_send,
-                          onPressed: canSend ? _send : null,
-                        ),
-                    ],
+                    ValueListenableBuilder<int>(
+                      valueListenable: _composerRevision,
+                      builder: (context, _, _) {
+                        final hasText = _input.text.trim().isNotEmpty;
+                        final canSend =
+                            !_composerSending &&
+                            !_listening &&
+                            !_startingDictation &&
+                            !_voiceComposer.starting &&
+                            (hasText || (_drafts.isNotEmpty && !chat.running));
+                        return Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (_liveEngine case final live?
+                                when live.active) ...[
+                              VoiceLiveInlineControls(
+                                engine: live,
+                                compact: MediaQuery.sizeOf(context).width < 480,
+                                onToggleMute: _toggleLiveMute,
+                                onInterrupt: _interruptLiveVoice,
+                                onStop: () => unawaited(_stopLiveVoice()),
+                              ),
+                              if (hasText)
+                                NgComposerSendButton(
+                                  label: ngL.ng_send,
+                                  onPressed: canSend ? _send : null,
+                                ),
+                            ] else ...[
+                              if (!isParkedAutomotive)
+                                IconButton(
+                                  tooltip: _listening
+                                      ? ngL.ng_stop_dictation
+                                      : ngL.ng_dictate,
+                                  icon: Icon(
+                                    _listening ? Icons.mic : Icons.mic_none,
+                                    color: _listening ? c.accent : c.text2,
+                                  ),
+                                  onPressed:
+                                      _startingDictation ||
+                                          (!_listening &&
+                                              (_voiceComposer.starting ||
+                                                  _voiceComposer.releasing))
+                                      ? null
+                                      : _toggleDictation,
+                                ),
+                              if (!isParkedAutomotive &&
+                                  _voiceMode.hasStatus &&
+                                  !chat.running &&
+                                  !hasText &&
+                                  !_listening &&
+                                  !_voiceComposer.starting &&
+                                  !_voiceComposer.releasing)
+                                GestureDetector(
+                                  onLongPress: () => unawaited(
+                                    showVoiceEngineSheet(
+                                      context,
+                                      controller: _voiceMode,
+                                    ),
+                                  ),
+                                  child: IconButton(
+                                    key: const ValueKey('voice-live-start'),
+                                    tooltip: ngL.voice_live_start,
+                                    icon: Icon(
+                                      Icons.graphic_eq,
+                                      color:
+                                          _voiceMode.effectiveMode == 'gpt-live'
+                                          ? c.accent
+                                          : c.text2,
+                                    ),
+                                    onPressed: () =>
+                                        unawaited(_startVoiceConversation()),
+                                  ),
+                                ),
+                              if (chat.running && !hasText)
+                                IconButton.filled(
+                                  tooltip: ngL.ng_stop,
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: c.inverse,
+                                    foregroundColor: c.onInverse,
+                                  ),
+                                  icon: const Icon(Icons.stop_rounded),
+                                  onPressed: chat.stop,
+                                )
+                              else
+                                NgComposerSendButton(
+                                  label: ngL.ng_send,
+                                  onPressed: canSend ? _send : null,
+                                ),
+                            ],
+                          ],
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),

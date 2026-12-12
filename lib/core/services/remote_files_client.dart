@@ -4,7 +4,6 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import 'connection_manager.dart';
-import 'desktop_gateway_client.dart';
 
 /// In-memory budget for previews (images, PDFs, video) of chat deliveries
 /// and Assets. Larger files go to disk instead; see [maxLargeAttachmentBytes].
@@ -121,31 +120,16 @@ class RemoteFilesClient
     http.Client? httpClient,
     http.Client? urlHttpClient,
     int? maxDownloadBytes,
-  }) {
-    final baseUri = Uri.parse(
-      DesktopGatewayClient.normalizedGatewayBaseUrl(connection),
-    );
-    return RemoteFilesClient(
-      dashboard: DashboardClient(
-        host: baseUri.host,
-        port: baseUri.port,
-        useHttps: baseUri.scheme == 'https',
-        pathPrefix: baseUri.path == '/' ? '' : baseUri.path,
-        proxied: connection.dashboardProxied,
-        username: connection.dashboardUsername,
-        password: connection.dashboardPassword,
-        gatewayProfile: connection.gatewayProfile,
-        clientCertificate: connection.clientCertificate,
-        deploymentToken: connection.deploymentToken,
-        customHeaders: connection.customHeaders,
-        httpClient: httpClient,
-      ),
-      profile: connection.gatewayProfile,
-      sessionId: sessionId,
-      maxDownloadBytes: maxDownloadBytes,
-      urlHttpClient: urlHttpClient,
-    );
-  }
+  }) => RemoteFilesClient(
+    dashboard: DashboardClient.fromConnection(
+      connection,
+      httpClient: httpClient,
+    ),
+    profile: connection.gatewayProfile,
+    sessionId: sessionId,
+    maxDownloadBytes: maxDownloadBytes,
+    urlHttpClient: urlHttpClient,
+  );
 
   Map<String, String> _scopedQuery(
     Map<String, String> parameters, {

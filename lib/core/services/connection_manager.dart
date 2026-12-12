@@ -194,6 +194,25 @@ class ConnectionManager {
   late final TailnetSettingsStore _tailnetSettings = TailnetSettingsStore(
     _credentialStore,
   );
+  List<String>? _cachedRawList;
+  List<String?>? _cachedRawCredentials;
+  List<SavedConnection>? _cachedConnections;
+
+  static bool _sameStrings(List<String> a, List<String>? b) {
+    if (b == null || a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  static bool _sameNullableStrings(List<String?> a, List<String?>? b) {
+    if (b == null || a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
 
   ConnectionManager(
     this.prefs, {
@@ -307,9 +326,28 @@ class ConnectionManager {
   /// Synchronous UI projection. Credentials are only as fresh as this store's
   /// last read-back. Fleet startup uses [readFleetConnection] instead.
   List<SavedConnection> getConnections() {
-    return _connectionsFromMaps(
-      _readConnectionMaps(),
+    final raw = prefs.getStringList(_key) ?? const <String>[];
+    final cached = _cachedConnections;
+    if (cached != null && _sameStrings(raw, _cachedRawList)) {
+      final creds = [
+        for (final connection in cached)
+          _credentialStore.readCached(_credentialKey(connection.id)),
+      ];
+      if (_sameNullableStrings(creds, _cachedRawCredentials)) {
+        return List<SavedConnection>.of(cached);
+      }
+    }
+    final maps = _readConnectionMaps();
+    final connections = _connectionsFromMaps(
+      maps,
     ).map(_hydrateFromCachedCredentials).toList();
+    _cachedRawList = List<String>.of(raw);
+    _cachedRawCredentials = [
+      for (final connection in connections)
+        _credentialStore.readCached(_credentialKey(connection.id)),
+    ];
+    _cachedConnections = List<SavedConnection>.unmodifiable(connections);
+    return connections;
   }
 
   Future<SavedConnection?> readFleetConnection(String id) =>

@@ -151,6 +151,16 @@ const ngMaxInlineAttachmentBytes = 12 * 1000 * 1000;
 /// The folder under the managed files' home that uploads wait in.
 const ngUploadsFolder = '.ares-uploads';
 
+final _unsafeEdgeCharsRe = RegExp(r'^[ .]+|[ .]+$');
+final _trailingEdgeCharsRe = RegExp(r'[ .]+$');
+final _dosDevicePortRe = RegExp(r'^(COM|LPT)[1-9]$');
+final _fileRefLineRe = RegExp(r'^\s*@file:(\S.*)$');
+final _leadingBracketsRe = RegExp(r'^\[+');
+final _trailingBracketsRe = RegExp(r'\]+$');
+final _systemLabelPrefixRe = RegExp(r'^(IMPORTANT|System|SYSTEM|NOTE)\s*:\s*');
+final _jsonRpcPrefixRe = RegExp(r'^JsonRpcError\([^)]*\): ');
+final _trailingPathSlashRe = RegExp(r'[/\\]+$');
+
 /// [name] as one path segment the gateway finds again: no folders, no `..`,
 /// no characters `file.attach` expands or its path checks turn down.
 String ngSafeUploadName(String name) {
@@ -162,15 +172,14 @@ String ngSafeUploadName(String name) {
         return unit >= 0x20 && unit != 0x7f && !'<>:"|?*\$%'.contains(c);
       })
       .join()
-      .replaceAll(RegExp(r'^[ .]+|[ .]+$'), '');
+      .replaceAll(_unsafeEdgeCharsRe, '');
   if (cleaned.isEmpty) cleaned = 'attachment';
   if (cleaned.length > 200) {
-    cleaned = cleaned.substring(0, 200).replaceAll(RegExp(r'[ .]+$'), '');
+    cleaned = cleaned.substring(0, 200).replaceAll(_trailingEdgeCharsRe, '');
   }
   const devices = {'CON', 'PRN', 'AUX', 'NUL'};
   final stem = cleaned.split('.').first.toUpperCase();
-  final device =
-      devices.contains(stem) || RegExp(r'^(COM|LPT)[1-9]$').hasMatch(stem);
+  final device = devices.contains(stem) || _dosDevicePortRe.hasMatch(stem);
   return device ? '_$cleaned' : cleaned;
 }
 
@@ -179,7 +188,7 @@ String ngSafeUploadName(String name) {
   final files = <String>[];
   final kept = <String>[];
   for (final line in text.split('\n')) {
-    final match = RegExp(r'^\s*@file:(\S.*)$').firstMatch(line);
+    final match = _fileRefLineRe.firstMatch(line);
     if (match == null) {
       kept.add(line);
       continue;
@@ -425,9 +434,9 @@ class NgSystemItem extends NgItem {
       var line = raw.trim();
       if (line.isEmpty) continue;
       line = line
-          .replaceFirst(RegExp(r'^\[+'), '')
-          .replaceFirst(RegExp(r'\]+$'), '')
-          .replaceFirst(RegExp(r'^(IMPORTANT|System|SYSTEM|NOTE)\s*:\s*'), '')
+          .replaceFirst(_leadingBracketsRe, '')
+          .replaceFirst(_trailingBracketsRe, '')
+          .replaceFirst(_systemLabelPrefixRe, '')
           .trim();
       if (line.isEmpty) continue;
       return line.length > 160 ? '${line.substring(0, 160)}…' : line;
@@ -2021,7 +2030,7 @@ class NgChatController extends ChangeNotifier
       .toString()
       .replaceFirst('Bad state: ', '')
       .replaceFirst('Exception: ', '')
-      .replaceFirst(RegExp(r'^JsonRpcError\([^)]*\): '), '');
+      .replaceFirst(_jsonRpcPrefixRe, '');
 
   void _captureGitTurnBaseline() {
     final session = storedId;
@@ -3861,8 +3870,8 @@ class NgChatController extends ChangeNotifier
       final actualCwd = info is Map ? info['cwd']?.toString() : null;
       if (cwd != null &&
           actualCwd != null &&
-          cwd.replaceFirst(RegExp(r'[/\\]+$'), '') !=
-              actualCwd.replaceFirst(RegExp(r'[/\\]+$'), '')) {
+          cwd.replaceFirst(_trailingPathSlashRe, '') !=
+              actualCwd.replaceFirst(_trailingPathSlashRe, '')) {
         error = ngL.ng_project_cwd_fallback(actualCwd);
       }
       if (runtimeId != null) gateway.bindRuntime(runtimeId!, storedId!);
@@ -4009,7 +4018,7 @@ class NgChatController extends ChangeNotifier
       16,
       (_) => random.nextInt(16).toRadixString(16),
     ).join();
-    final base = home.replaceFirst(RegExp(r'[/\\]+$'), '');
+    final base = home.replaceFirst(_trailingPathSlashRe, '');
     final folder = '$base$sep$ngUploadsFolder$sep$id';
     final target = '$folder$sep${ngSafeUploadName(draft.name)}';
     Future<void> removeFolder() async {

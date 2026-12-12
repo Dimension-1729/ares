@@ -21,6 +21,7 @@
 ///   Android rank the same project differently from Desktop.
 library;
 
+import 'project_json_helpers.dart';
 import 'session.dart';
 
 /// One branch/worktree lane inside a repo.
@@ -50,17 +51,17 @@ class ProjectLane {
   });
 
   factory ProjectLane.fromJson(Map<String, dynamic> json) {
-    final id = _trimmedString(json['id']);
+    final id = jsonTrimmedString(json['id']);
     if (id == null) {
       throw const FormatException('A project lane requires an id');
     }
     return ProjectLane(
       id: id,
-      label: _trimmedString(json['label']) ?? id,
-      path: _trimmedString(json['path']),
+      label: jsonTrimmedString(json['label']) ?? id,
+      path: jsonTrimmedString(json['path']),
       isMain: json['isMain'] == true,
       isKanban: json['isKanban'] == true,
-      sessions: _sessions(json['sessions']),
+      sessions: parseProjectSessions(json['sessions']),
     );
   }
 }
@@ -88,7 +89,7 @@ class ProjectRepo {
   });
 
   factory ProjectRepo.fromJson(Map<String, dynamic> json) {
-    final id = _trimmedString(json['id']);
+    final id = jsonTrimmedString(json['id']);
     if (id == null) {
       throw const FormatException('A project repo requires an id');
     }
@@ -101,11 +102,11 @@ class ProjectRepo {
               )
               .toList(growable: false)
         : const <ProjectLane>[];
-    final reported = _asInt(json['sessionCount']);
+    final reported = jsonInt(json['sessionCount']);
     return ProjectRepo(
       id: id,
-      label: _trimmedString(json['label']) ?? id,
-      path: _trimmedString(json['path']),
+      label: jsonTrimmedString(json['label']) ?? id,
+      path: jsonTrimmedString(json['path']),
       sessionCount:
           reported ??
           lanes.fold<int>(0, (total, lane) => total + lane.sessions.length),
@@ -146,19 +147,19 @@ class ProjectSessionsTree {
   });
 
   factory ProjectSessionsTree.fromJson(Map<String, dynamic> json) {
-    final id = _trimmedString(json['id']);
+    final id = jsonTrimmedString(json['id']);
     if (id == null) {
       throw const FormatException('A project node requires an id');
     }
     final rawRepos = json['repos'];
     return ProjectSessionsTree(
       id: id,
-      label: _trimmedString(json['label']) ?? id,
-      path: _trimmedString(json['path']),
-      color: _trimmedString(json['color']),
-      icon: _trimmedString(json['icon']),
-      sessionCount: _asInt(json['sessionCount']) ?? 0,
-      lastActive: _asDouble(json['lastActive']) ?? 0,
+      label: jsonTrimmedString(json['label']) ?? id,
+      path: jsonTrimmedString(json['path']),
+      color: jsonTrimmedString(json['color']),
+      icon: jsonTrimmedString(json['icon']),
+      sessionCount: jsonInt(json['sessionCount']) ?? 0,
+      lastActive: jsonDouble(json['lastActive']) ?? 0,
       repos: rawRepos is List
           ? rawRepos
                 .whereType<Map>()
@@ -168,7 +169,7 @@ class ProjectSessionsTree {
                 )
                 .toList(growable: false)
           : const <ProjectRepo>[],
-      previewSessions: _sessions(json['previewSessions']),
+      previewSessions: parseProjectSessions(json['previewSessions']),
     );
   }
 
@@ -192,38 +193,4 @@ class ProjectSessionsTree {
 
   /// Whether the project holds no chat at all — the designed empty state.
   bool get isEmpty => allSessions.isEmpty;
-}
-
-/// Decodes a list of session rows, skipping any row that carries no id.
-///
-/// An id-less row could never be opened, so rendering it would only produce a
-/// dead tap target.
-List<Session> _sessions(Object? raw) {
-  if (raw is! List) return const [];
-  final sessions = <Session>[];
-  for (final entry in raw.whereType<Map>()) {
-    final row = Map<String, dynamic>.from(entry);
-    if (_trimmedString(row['id']) == null) continue;
-    // `is_active` on project rows is a fixed placeholder, never a liveness
-    // signal — ignore it so the recency window decides.
-    sessions.add(Session.fromJson(row, ignoreIsActive: true));
-  }
-  return List.unmodifiable(sessions);
-}
-
-String? _trimmedString(Object? value) {
-  if (value is! String) return null;
-  final trimmed = value.trim();
-  return trimmed.isEmpty ? null : trimmed;
-}
-
-int? _asInt(Object? value) {
-  if (value is int) return value;
-  if (value is num) return value.toInt();
-  return null;
-}
-
-double? _asDouble(Object? value) {
-  if (value is num) return value.toDouble();
-  return null;
 }

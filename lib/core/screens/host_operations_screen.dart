@@ -76,15 +76,34 @@ class _HostOperationsScreenState extends State<HostOperationsScreen> {
     });
     try {
       final target = await _bound();
-      final status = await target.hostStatus();
-      final logs = await target.hostLogs(
-        file: _file,
-        level: _level,
-        search: search.isEmpty ? null : search,
-      );
-      final eligibility = await target.updateEligibility();
-      final computer = await target.computerUse();
-      final curator = await target.curatorStatus();
+      late final RemoteHostStatus status;
+      late final RemoteHostLogs logs;
+      late final HostUpdateEligibility eligibility;
+      late final RemoteComputerUse computer;
+      late final RemoteCuratorStatus curator;
+      await Future.wait([
+        target.hostStatus().then((v) {
+          status = v;
+        }),
+        target
+            .hostLogs(
+              file: _file,
+              level: _level,
+              search: search.isEmpty ? null : search,
+            )
+            .then((v) {
+              logs = v;
+            }),
+        target.updateEligibility().then((v) {
+          eligibility = v;
+        }),
+        target.computerUse().then((v) {
+          computer = v;
+        }),
+        target.curatorStatus().then((v) {
+          curator = v;
+        }),
+      ]);
       if (!mounted) return;
       setState(() {
         _status = status;

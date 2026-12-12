@@ -2,7 +2,6 @@ import 'package:http/http.dart' as http;
 
 import '../models/session.dart';
 import 'connection_manager.dart' show DashboardClient, SavedConnection;
-import 'desktop_gateway_client.dart';
 
 export '../models/chat_asset.dart';
 
@@ -61,28 +60,13 @@ class ChatAssetsClient implements ChatAssetsDataSource {
   factory ChatAssetsClient.fromConnection(
     SavedConnection connection, {
     http.Client? httpClient,
-  }) {
-    final baseUri = Uri.parse(
-      DesktopGatewayClient.normalizedGatewayBaseUrl(connection),
-    );
-    return ChatAssetsClient(
-      dashboard: DashboardClient(
-        host: baseUri.host,
-        port: baseUri.port,
-        useHttps: baseUri.scheme == 'https',
-        pathPrefix: baseUri.path == '/' ? '' : baseUri.path,
-        proxied: connection.dashboardProxied,
-        username: connection.dashboardUsername,
-        password: connection.dashboardPassword,
-        gatewayProfile: connection.gatewayProfile,
-        clientCertificate: connection.clientCertificate,
-        deploymentToken: connection.deploymentToken,
-        customHeaders: connection.customHeaders,
-        httpClient: httpClient,
-      ),
-      profile: connection.gatewayProfile,
-    );
-  }
+  }) => ChatAssetsClient(
+    dashboard: DashboardClient.fromConnection(
+      connection,
+      httpClient: httpClient,
+    ),
+    profile: connection.gatewayProfile,
+  );
 
   Map<String, String> _query(int offset, int limit) => {
     'limit': '$limit',

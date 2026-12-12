@@ -49,25 +49,27 @@ final RegExp _hashPrefixHexRe = RegExp(
 final RegExp _hexRunRe = RegExp(r'[0-9a-fA-F]{7,64}');
 final RegExp _identifierTokenRe = RegExp(r'[A-Za-z0-9_./~@-]+');
 final RegExp _dateTokenRe = RegExp(r'^\d{4}[-/]\d{1,2}(?:[-/]\d{1,2})?$');
+final RegExp _pathPrefixRe = RegExp(r'^(?:~/|\.\.?/|/)');
+final RegExp _digitRe = RegExp(r'\d');
 
 bool _isDenseIdentifier(String token) {
   if (token.contains('@') || _dateTokenRe.hasMatch(token)) {
     return false; // email addresses, dates
   }
-  if (RegExp(r'^(?:~/|\.\.?/|/)').hasMatch(token)) {
+  if (_pathPrefixRe.hasMatch(token)) {
     return true; // filesystem paths
   }
-  if (token.contains('/') &&
-      (_filenameExtRe.hasMatch(token) || RegExp(r'\d').hasMatch(token))) {
+  final hasDigit = _digitRe.hasMatch(token);
+  if (token.contains('/') && (_filenameExtRe.hasMatch(token) || hasDigit)) {
     return true; // paths and dense model IDs
   }
   if (_filenameExtRe.hasMatch(token) || _uuidRe.hasMatch(token)) {
     return true;
   }
-  if (_hexRunRe.hasMatch(token) && RegExp(r'\d').hasMatch(token)) {
+  if (_hexRunRe.hasMatch(token) && hasDigit) {
     return true;
   }
-  if (!RegExp(r'\d').hasMatch(token)) {
+  if (!hasDigit) {
     return false;
   }
   final seps = ['_', '.', '/'].where((c) => token.contains(c)).length;
@@ -88,6 +90,18 @@ String _pruneIdentifierTokens(String text) {
 }
 
 final RegExp _markdownTableDelimiterCellRe = RegExp(r'^:?-{3,}:?$');
+final RegExp _leadingWsTabsRe = RegExp(r'^[ \t]*');
+final RegExp _pipeRe = RegExp(r'\|');
+final RegExp _escapedPipeRe = RegExp(r'\\\|');
+final RegExp _headerEndPunctRe = RegExp(r'[.!?:]$');
+final RegExp _crlfOrCrRe = RegExp(r'\r\n?');
+final RegExp _hyphenLineBreakRe = RegExp(r'(\p{L})-\n(\p{L})', unicode: true);
+final RegExp _sentenceCutRe = RegExp('[.!?…。！？]+["”’)\\]]*\\s+');
+final RegExp _mdHeadingRe = RegExp(r'^#{1,6}\s+', multiLine: true);
+final RegExp _mdMarkupCharsRe = RegExp(r'[*_~>#]');
+final RegExp _mdListBulletRe = RegExp(r'^\s*[-+*]\s+', multiLine: true);
+final RegExp _trailingColonRe = RegExp(r':\s*$');
+final RegExp _multiWsRe = RegExp(r'\s+');
 
 bool _isUnescapedPipe(String row, int index) {
   var backslashes = 0;
@@ -121,7 +135,7 @@ _MarkdownTableRow? _parseMarkdownTableRow(String line) {
   var blockquoteDepth = 0;
 
   while (true) {
-    final indentation = RegExp(r'^[ \t]*').firstMatch(row)?.group(0) ?? '';
+    final indentation = _leadingWsTabsRe.firstMatch(row)?.group(0) ?? '';
     if (indentation.contains('\t') || indentation.length > 3) {
       return null;
     }
@@ -137,7 +151,7 @@ _MarkdownTableRow? _parseMarkdownTableRow(String line) {
   row = row.trimRight();
 
   final pipeIndexes = <int>[];
-  final pipeMatches = RegExp(r'\|').allMatches(row);
+  final pipeMatches = _pipeRe.allMatches(row);
   for (final match in pipeMatches) {
     if (_isUnescapedPipe(row, match.start)) {
       pipeIndexes.add(match.start);
@@ -160,16 +174,16 @@ _MarkdownTableRow? _parseMarkdownTableRow(String line) {
 
 String _speakableTableHeader(List<String> cells) {
   final header = cells
-      .map((cell) => cell.replaceAll(RegExp(r'\\\|'), ' ').trim())
+      .map((cell) => cell.replaceAll(_escapedPipeRe, ' ').trim())
       .where((cell) => cell.isNotEmpty)
       .join(', ');
-  return header.isEmpty || RegExp(r'[.!?:]$').hasMatch(header)
+  return header.isEmpty || _headerEndPunctRe.hasMatch(header)
       ? header
       : '$header.';
 }
 
 String _summarizeMarkdownTables(String text) {
-  final lines = text.replaceAll(RegExp(r'\r\n?'), '\n').split('\n');
+  final lines = text.replaceAll(_crlfOrCrRe, '\n').split('\n');
   final tableLines = <int>{};
   final headers = <int, String>{};
 
@@ -217,11 +231,8 @@ String _summarizeMarkdownTables(String text) {
 
 String _normalizeLineBreaks(String text) {
   return text
-      .replaceAll(RegExp(r'\r\n?'), '\n')
-      .replaceAllMapped(
-        RegExp(r'(\p{L})-\n(\p{L})', unicode: true),
-        (m) => '${m[1]}${m[2]}',
-      )
+      .replaceAll(_crlfOrCrRe, '\n')
+      .replaceAllMapped(_hyphenLineBreakRe, (m) => '${m[1]}${m[2]}')
       .replaceAllMapped(_punctuatedParagraphBreakRe, (m) => '${m[1]}${m[2]} ')
       .replaceAll(_paragraphBreakRe, '. ')
       .replaceAll(_softBreakRe, ' ');
@@ -239,8 +250,7 @@ String _normalizeLineBreaks(String text) {
   var rest = buffer;
   var start = 0;
 
-  final sentenceCutRe = RegExp('[.!?…。！？]+["”’)\\]]*\\s+');
-  for (final match in sentenceCutRe.allMatches(buffer)) {
+  for (final match in _sentenceCutRe.allMatches(buffer)) {
     final end = match.start + match[0]!.length;
     final candidate = buffer.substring(start, end).trim();
     if (candidate.length >= minChars) {
@@ -298,10 +308,10 @@ String sanitizeTextForSpeech(String text) {
   );
 
   return withoutIdentifiers
-      .replaceAll(RegExp(r'^#{1,6}\s+', multiLine: true), '')
-      .replaceAll(RegExp(r'[*_~>#]'), '')
-      .replaceAll(RegExp(r'^\s*[-+*]\s+', multiLine: true), '')
-      .replaceAll(RegExp(r':\s*$'), '.')
-      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(_mdHeadingRe, '')
+      .replaceAll(_mdMarkupCharsRe, '')
+      .replaceAll(_mdListBulletRe, '')
+      .replaceAll(_trailingColonRe, '.')
+      .replaceAll(_multiWsRe, ' ')
       .trim();
 }

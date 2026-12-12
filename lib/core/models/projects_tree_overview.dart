@@ -32,6 +32,7 @@
 ///   `ProjectsSnapshot`.
 library;
 
+import 'project_json_helpers.dart';
 import 'project_sessions_tree.dart';
 import 'session.dart';
 
@@ -104,23 +105,23 @@ class ProjectOverviewNode {
   });
 
   factory ProjectOverviewNode.fromJson(Map<String, dynamic> json) {
-    final id = _trimmedString(json['id']);
+    final id = jsonTrimmedString(json['id']);
     if (id == null) {
       throw const FormatException('A project overview node requires an id');
     }
     final rawRepos = json['repos'];
     return ProjectOverviewNode(
       id: id,
-      label: _trimmedString(json['label']) ?? id,
-      path: _trimmedString(json['path']),
-      color: _trimmedString(json['color']),
-      icon: _trimmedString(json['icon']),
+      label: jsonTrimmedString(json['label']) ?? id,
+      path: jsonTrimmedString(json['path']),
+      color: jsonTrimmedString(json['color']),
+      icon: jsonTrimmedString(json['icon']),
       isAuto: json['isAuto'] == true,
       isNoProject: json['isNoProject'] == true,
-      sessionCount: _asInt(json['sessionCount']) ?? 0,
-      lastActive: _asDouble(json['lastActive']) ?? 0,
-      totalTokens: _asInt(json['totalTokens']) ?? 0,
-      totalCostUsd: _asDouble(json['totalCostUsd']) ?? 0,
+      sessionCount: jsonInt(json['sessionCount']) ?? 0,
+      lastActive: jsonDouble(json['lastActive']) ?? 0,
+      totalTokens: jsonInt(json['totalTokens']) ?? 0,
+      totalCostUsd: jsonDouble(json['totalCostUsd']) ?? 0,
       repos: rawRepos is List
           ? rawRepos
                 .whereType<Map>()
@@ -130,7 +131,7 @@ class ProjectOverviewNode {
                 )
                 .toList(growable: false)
           : const <ProjectRepo>[],
-      previewSessions: _sessions(json['previewSessions']),
+      previewSessions: parseProjectSessions(json['previewSessions']),
       sessionIds: _scopedIds(json['sessionIds']),
     );
   }
@@ -188,7 +189,7 @@ class ProjectsTreeOverview {
       }
     }
 
-    final rawActiveId = _trimmedString(json['active_id']);
+    final rawActiveId = jsonTrimmedString(json['active_id']);
     final activeId = projects.any((project) => project.id == rawActiveId)
         ? rawActiveId
         : null;
@@ -242,39 +243,8 @@ List<String> _scopedIds(Object? raw) {
   final seen = <String>{};
   final ids = <String>[];
   for (final entry in raw) {
-    final id = _trimmedString(entry);
+    final id = jsonTrimmedString(entry);
     if (id != null && seen.add(id)) ids.add(id);
   }
   return List.unmodifiable(ids);
-}
-
-/// Decodes a list of session rows, skipping any row that carries no id.
-List<Session> _sessions(Object? raw) {
-  if (raw is! List) return const [];
-  final sessions = <Session>[];
-  for (final entry in raw.whereType<Map>()) {
-    final row = Map<String, dynamic>.from(entry);
-    if (_trimmedString(row['id']) == null) continue;
-    // `is_active` on project rows is a fixed placeholder, never a liveness
-    // signal — ignore it so the recency window decides.
-    sessions.add(Session.fromJson(row, ignoreIsActive: true));
-  }
-  return List.unmodifiable(sessions);
-}
-
-String? _trimmedString(Object? value) {
-  if (value is! String) return null;
-  final trimmed = value.trim();
-  return trimmed.isEmpty ? null : trimmed;
-}
-
-int? _asInt(Object? value) {
-  if (value is int) return value;
-  if (value is num) return value.toInt();
-  return null;
-}
-
-double? _asDouble(Object? value) {
-  if (value is num) return value.toDouble();
-  return null;
 }
