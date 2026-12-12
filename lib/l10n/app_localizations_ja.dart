@@ -17481,7 +17481,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Core の更新が必要です。プラグインをインストールしてもこの機能は追加されません。Ares はまだ既存のサーバーを安全に更新できません。グループやデータは移動されていません。';
+      'Core の対応がありません。下の SSH メンテナンスで、このサーバーを安全に更新できるか確認できます。プラグインではこの Core 機能を追加できません。';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -20804,4 +20804,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'ボードのタスクを開く';
+
+  @override
+  String get maintenance_title => 'SSH によるサーバーメンテナンス';
+
+  @override
+  String get maintenance_body =>
+      '別のサーバーではなく、既存のサーバーを更新します。確認済み差分は無関係なローカルのプロバイダー変更と設定を保持します。対応するのは ~/.hermes/hermes-agent の厳密な 750c82d8 ベースと、強制終了を無効にした所有する Linux ユーザー systemd サービスのみです。他の起動方法、macOS・Windows サーバーは拒否します。この接続と同じホスト名を使ってください。準備では Core を変更しません。停止・適用と再起動には別々の承認が必要です。';
+
+  @override
+  String get maintenance_stage => '確認済み差分を準備';
+
+  @override
+  String get maintenance_stop_apply => 'サーバーを停止して適用';
+
+  @override
+  String get maintenance_activate => '再起動を承認';
+
+  @override
+  String get maintenance_rollback => '確認済みファイルを復元し、停止を維持';
+
+  @override
+  String get maintenance_staged => '準備済み。Core は変更されず、サーバーは停止していません。';
+
+  @override
+  String get maintenance_applied => '適用済み。サーバーはオフラインです。再起動には別の承認が必要です。';
+
+  @override
+  String get maintenance_activated =>
+      '起動しましたが、認証済みの稼働機能はまだ未確認です。記録を読み、再起動を繰り返さないでください。';
+
+  @override
+  String get maintenance_unknown =>
+      '結果は不明です。保存された記録を確認してください。変更操作を繰り返さないでください。部分的な変更は停止状態を維持し、所有者の確認が必要です。';
+
+  @override
+  String get maintenance_apply_consent =>
+      '既存のサーバーと提供中のすべてのプロファイルをオフラインにします。確認済みの所有サービスを停止し、停止を証明した後に確認済み差分のみを適用します。使用中・不明・競合の状態は拒否します。自動再起動や強制終了は行いません。停止と適用を承認しますか？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '確認済みファイルで同じ所有サービスを再起動しますか？Ares は実際の稼働プロセスと認証済み Core 機能を確認します。モデル、プロバイダー、設定、ルームは変更しません。';
 }

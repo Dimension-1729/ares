@@ -29431,7 +29431,7 @@ abstract class AppLocalizations {
   /// No description provided for @ng_core_handoff_update.
   ///
   /// In en, this message translates to:
-  /// **'Core update required. Installing a plugin cannot add this capability. Ares cannot safely update this existing server yet; no groups or data have been moved.'**
+  /// **'Core support is missing. Use SSH maintenance below to check whether this existing server can be safely updated. Plugins cannot add this Core feature.'**
   String get ng_core_handoff_update;
 
   /// No description provided for @ng_core_handoff_unknown.
@@ -34985,6 +34985,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open board task'**
   String get group_task_open_board;
+
+  /// No description provided for @maintenance_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Server maintenance over SSH'**
+  String get maintenance_title;
+
+  /// No description provided for @maintenance_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Update this existing server, not a second server. This reviewed delta preserves unrelated local provider changes and user settings. Only the exact 750c82d8 baseline in ~/.hermes/hermes-agent and an owned Linux user-systemd service with force-kill disabled are supported. Other launchers, macOS and Windows servers are refused. Use the same hostname as this connection. Staging does not stop or update Core. Stop/apply and restart each require separate approval.'**
+  String get maintenance_body;
+
+  /// No description provided for @maintenance_stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage verified delta'**
+  String get maintenance_stage;
+
+  /// No description provided for @maintenance_stop_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop server and apply'**
+  String get maintenance_stop_apply;
+
+  /// No description provided for @maintenance_activate.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve restart'**
+  String get maintenance_activate;
+
+  /// No description provided for @maintenance_rollback.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll back verified files; keep server stopped'**
+  String get maintenance_rollback;
+
+  /// No description provided for @maintenance_staged.
+  ///
+  /// In en, this message translates to:
+  /// **'Staged. Core is unchanged and the server has not been stopped.'**
+  String get maintenance_staged;
+
+  /// No description provided for @maintenance_applied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied. The server is offline. Restart needs separate approval.'**
+  String get maintenance_applied;
+
+  /// No description provided for @maintenance_activated.
+  ///
+  /// In en, this message translates to:
+  /// **'Started, but the authenticated running feature is not yet verified. Read the receipt; do not restart again.'**
+  String get maintenance_activated;
+
+  /// No description provided for @maintenance_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The result is uncertain. Read the saved receipt. Do not repeat a mutating operation. Partial changes remain stopped and need owner review.'**
+  String get maintenance_unknown;
+
+  /// No description provided for @maintenance_apply_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes the existing server and all its served profiles offline. Stop the verified owned service and apply only the reviewed delta after proving it is stopped. Busy, unknown or conflicting state is refused. No automatic restart or forced shutdown is allowed. Approve stop and apply?'**
+  String get maintenance_apply_consent;
+
+  /// No description provided for @maintenance_activate_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the same owned service with the verified files? Ares will check the actual running process and authenticated Core feature. This does not change your model, providers, settings or rooms.'**
+  String get maintenance_activate_consent;
 }
 
 class _AppLocalizationsDelegate

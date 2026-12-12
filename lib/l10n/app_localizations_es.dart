@@ -18257,7 +18257,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Se requiere actualizar Core. Instalar un complemento no añade esta función. Ares aún no puede actualizar este servidor existente de forma segura; no se han trasladado grupos ni datos.';
+      'Falta compatibilidad de Core. El mantenimiento SSH de abajo comprueba si este servidor puede actualizarse de forma segura. Los plugins no añaden esta función Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21733,4 +21733,48 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Abrir tarea del tablero';
+
+  @override
+  String get maintenance_title => 'Mantenimiento del servidor por SSH';
+
+  @override
+  String get maintenance_body =>
+      'Actualiza este servidor existente, no otro. El delta revisado conserva los cambios locales ajenos de proveedores y los ajustes. Solo se admite la base exacta 750c82d8 en ~/.hermes/hermes-agent y un servicio systemd de usuario Linux propio sin cierre forzado. Se rechazan otros lanzadores y servidores macOS o Windows. Usa el mismo nombre de host de esta conexión. Preparar no modifica Core. Detener/aplicar y reiniciar requieren aprobaciones separadas.';
+
+  @override
+  String get maintenance_stage => 'Preparar delta verificado';
+
+  @override
+  String get maintenance_stop_apply => 'Detener servidor y aplicar';
+
+  @override
+  String get maintenance_activate => 'Aprobar reinicio';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurar archivos verificados; mantener servidor detenido';
+
+  @override
+  String get maintenance_staged =>
+      'Preparado. Core no cambia y el servidor no se ha detenido.';
+
+  @override
+  String get maintenance_applied =>
+      'Aplicado. El servidor está sin conexión. Reiniciar requiere otra aprobación.';
+
+  @override
+  String get maintenance_activated =>
+      'Iniciado, pero la función activa autenticada aún no está verificada. Lee el recibo; no reinicies otra vez.';
+
+  @override
+  String get maintenance_unknown =>
+      'Resultado incierto. Lee el recibo guardado. No repitas una operación de escritura. Los cambios parciales quedan detenidos y requieren revisión del propietario.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'El servidor existente y todos sus perfiles quedarán sin conexión. Detener el servicio propio verificado y aplicar únicamente el delta revisado tras demostrar que está detenido. Se rechazan estados ocupados, desconocidos o en conflicto. Sin reinicio automático ni cierre forzado. ¿Aprobar detener y aplicar?';
+
+  @override
+  String get maintenance_activate_consent =>
+      '¿Reiniciar el mismo servicio propio con los archivos verificados? Ares comprobará el proceso activo y la función Core autenticada. No cambia el modelo, proveedores, ajustes ni salas.';
 }

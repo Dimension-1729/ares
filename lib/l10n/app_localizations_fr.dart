@@ -18304,7 +18304,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Mise à jour de Core requise. Installer une extension ne peut pas ajouter cette fonctionnalité. Ares ne peut pas encore mettre à jour ce serveur existant en toute sécurité ; aucun groupe ni aucune donnée n’a été déplacé.';
+      'La prise en charge Core manque. La maintenance SSH ci-dessous vérifie si ce serveur peut être mis à jour en sécurité. Les plugins ne peuvent pas ajouter cette fonction Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21794,4 +21794,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Ouvrir la tâche du tableau';
+
+  @override
+  String get maintenance_title => 'Maintenance du serveur par SSH';
+
+  @override
+  String get maintenance_body =>
+      'Met à jour ce serveur existant, pas un second. Le delta vérifié préserve les modifications locales indépendantes des fournisseurs et les réglages. Seuls la base exacte 750c82d8 dans ~/.hermes/hermes-agent et un service systemd utilisateur Linux détenu, sans arrêt forcé, sont pris en charge. Les autres lanceurs et serveurs macOS ou Windows sont refusés. Utilisez le même nom de serveur que cette connexion. Préparer ne modifie pas Core. Arrêt/application et redémarrage exigent des accords séparés.';
+
+  @override
+  String get maintenance_stage => 'Préparer le delta vérifié';
+
+  @override
+  String get maintenance_stop_apply => 'Arrêter le serveur et appliquer';
+
+  @override
+  String get maintenance_activate => 'Autoriser le redémarrage';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurer les fichiers vérifiés ; laisser le serveur arrêté';
+
+  @override
+  String get maintenance_staged =>
+      'Préparé. Core reste inchangé et le serveur n’a pas été arrêté.';
+
+  @override
+  String get maintenance_applied =>
+      'Appliqué. Le serveur est hors ligne. Le redémarrage exige un accord séparé.';
+
+  @override
+  String get maintenance_activated =>
+      'Démarré, mais la fonction active authentifiée n’est pas encore vérifiée. Lire le reçu ; ne pas redémarrer à nouveau.';
+
+  @override
+  String get maintenance_unknown =>
+      'Résultat incertain. Lisez le reçu enregistré. Ne répétez pas une opération de modification. Les changements partiels restent à l’arrêt et nécessitent une vérification du propriétaire.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'Le serveur existant et tous ses profils seront hors ligne. Arrêter le service détenu vérifié et appliquer uniquement le delta révisé après preuve de son arrêt. Tout état occupé, inconnu ou en conflit est refusé. Aucun redémarrage automatique ni arrêt forcé. Autoriser l’arrêt et l’application ?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Redémarrer le même service détenu avec les fichiers vérifiés ? Ares vérifiera le processus actif et la fonction Core authentifiée. Aucun changement du modèle, des fournisseurs, des réglages ou des salons.';
 }

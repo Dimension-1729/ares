@@ -17982,7 +17982,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'يلزم تحديث Core. تثبيت إضافة لا يوفر هذه الإمكانية. لا يستطيع Ares تحديث هذا الخادم الحالي بأمان بعد؛ لم يتم نقل أي مجموعات أو بيانات.';
+      'دعم Core مفقود. استخدم صيانة SSH أدناه للتحقق من إمكانية تحديث هذا الخادم بأمان. لا تضيف الإضافات ميزة Core هذه.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21399,4 +21399,48 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'فتح مهمة اللوحة';
+
+  @override
+  String get maintenance_title => 'صيانة الخادم عبر SSH';
+
+  @override
+  String get maintenance_body =>
+      'يُحدَّث الخادم الحالي، لا خادم ثانٍ. تحافظ الحزمة التفاضلية المُراجَعة على تعديلات المزوّدين المحلية غير المرتبطة والإعدادات. لا يُدعم إلا الأساس الدقيق 750c82d8 في ~/.hermes/hermes-agent وخدمة systemd خاصة بمستخدم Linux مملوكة له مع تعطيل الإنهاء القسري. تُرفض طرق التشغيل الأخرى وخوادم macOS وWindows. استخدم اسم المضيف نفسه لهذا الاتصال. التجهيز لا يغيّر Core. يتطلب الإيقاف والتطبيق وإعادة التشغيل موافقتين منفصلتين.';
+
+  @override
+  String get maintenance_stage => 'تجهيز الحزمة التفاضلية المتحقق منها';
+
+  @override
+  String get maintenance_stop_apply => 'إيقاف الخادم والتطبيق';
+
+  @override
+  String get maintenance_activate => 'الموافقة على إعادة التشغيل';
+
+  @override
+  String get maintenance_rollback =>
+      'استعادة الملفات المتحقق منها وإبقاء الخادم متوقفًا';
+
+  @override
+  String get maintenance_staged =>
+      'تم التجهيز. لم يتغيّر Core ولم يتوقف الخادم.';
+
+  @override
+  String get maintenance_applied =>
+      'تم التطبيق. الخادم غير متصل. تتطلب إعادة التشغيل موافقة منفصلة.';
+
+  @override
+  String get maintenance_activated =>
+      'بدأ التشغيل، لكن الميزة الفعلية المصادق عليها لم تُتحقق بعد. اقرأ الإيصال ولا تُعد التشغيل مجددًا.';
+
+  @override
+  String get maintenance_unknown =>
+      'النتيجة غير مؤكدة. اقرأ الإيصال المحفوظ. لا تكرر عملية تعديل. تبقى التغييرات الجزئية متوقفة وتحتاج مراجعة المالك.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'سيصبح الخادم الحالي وكل ملفاته الشخصية المخدومة غير متصل. أوقف الخدمة المملوكة المتحقق منها وطبّق الحزمة المُراجَعة فقط بعد إثبات توقفها. تُرفض الحالات المشغولة أو المجهولة أو المتعارضة. لا إعادة تشغيل تلقائية ولا إيقاف قسري. هل توافق على الإيقاف والتطبيق؟';
+
+  @override
+  String get maintenance_activate_consent =>
+      'هل تريد إعادة تشغيل الخدمة المملوكة نفسها بالملفات المتحقق منها؟ سيتحقق Ares من العملية الفعلية وميزة Core المصادق عليها. لن يتغيّر النموذج أو المزوّدون أو الإعدادات أو الغرف.';
 }

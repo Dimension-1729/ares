@@ -8010,7 +8010,7 @@
   "ng_host_browser_setup_link": "Configurar en el servidor",
   "ng_core_handoff_title": "Finalización de tareas del grupo",
   "ng_core_handoff_supported": "Este servidor conectado admite la entrega de resultados de tareas del grupo.",
-  "ng_core_handoff_update": "Se requiere actualizar Core. Instalar un complemento no añade esta función. Ares aún no puede actualizar este servidor existente de forma segura; no se han trasladado grupos ni datos.",
+  "ng_core_handoff_update": "Falta compatibilidad de Core. El mantenimiento SSH de abajo comprueba si este servidor puede actualizarse de forma segura. Los plugins no añaden esta función Core.",
   "ng_core_handoff_unknown": "No se pudo verificar la función de Core de este servidor. No se ha intentado ninguna actualización.",
   "ng_server_plugins_title": "Plugins del servidor",
   "ng_server_plugins_more_subtitle": "Instala lo que las funciones de Ares necesitan en tu Hermes",
@@ -9916,5 +9916,17 @@
   "group_task_saved": "Guardado y verificado",
   "group_task_failed": "No disponible o modificado. Cierra y vuelve a abrir para actualizar permisos y destinos.",
   "group_task_unverified": "No se pudo verificar el resultado. Revisa el tablero antes de crear otra tarea.",
-  "group_task_open_board": "Abrir tarea del tablero"
+  "group_task_open_board": "Abrir tarea del tablero",
+  "maintenance_title": "Mantenimiento del servidor por SSH",
+  "maintenance_body": "Actualiza este servidor existente, no otro. El delta revisado conserva los cambios locales ajenos de proveedores y los ajustes. Solo se admite la base exacta 750c82d8 en ~/.hermes/hermes-agent y un servicio systemd de usuario Linux propio sin cierre forzado. Se rechazan otros lanzadores y servidores macOS o Windows. Usa el mismo nombre de host de esta conexión. Preparar no modifica Core. Detener/aplicar y reiniciar requieren aprobaciones separadas.",
+  "maintenance_stage": "Preparar delta verificado",
+  "maintenance_stop_apply": "Detener servidor y aplicar",
+  "maintenance_activate": "Aprobar reinicio",
+  "maintenance_rollback": "Restaurar archivos verificados; mantener servidor detenido",
+  "maintenance_staged": "Preparado. Core no cambia y el servidor no se ha detenido.",
+  "maintenance_applied": "Aplicado. El servidor está sin conexión. Reiniciar requiere otra aprobación.",
+  "maintenance_activated": "Iniciado, pero la función activa autenticada aún no está verificada. Lee el recibo; no reinicies otra vez.",
+  "maintenance_unknown": "Resultado incierto. Lee el recibo guardado. No repitas una operación de escritura. Los cambios parciales quedan detenidos y requieren revisión del propietario.",
+  "maintenance_apply_consent": "El servidor existente y todos sus perfiles quedarán sin conexión. Detener el servicio propio verificado y aplicar únicamente el delta revisado tras demostrar que está detenido. Se rechazan estados ocupados, desconocidos o en conflicto. Sin reinicio automático ni cierre forzado. ¿Aprobar detener y aplicar?",
+  "maintenance_activate_consent": "¿Reiniciar el mismo servicio propio con los archivos verificados? Ares comprobará el proceso activo y la función Core autenticada. No cambia el modelo, proveedores, ajustes ni salas."
 }

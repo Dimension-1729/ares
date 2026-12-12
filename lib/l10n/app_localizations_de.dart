@@ -18230,7 +18230,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Core-Update erforderlich. Ein Plugin kann diese Funktion nicht hinzufügen. Ares kann diesen bestehenden Server noch nicht sicher aktualisieren; es wurden keine Gruppen oder Daten verschoben.';
+      'Core-Unterstützung fehlt. Die SSH-Wartung unten prüft, ob dieser Server sicher aktualisiert werden kann. Plugins können diese Core-Funktion nicht hinzufügen.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21704,4 +21704,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Board-Aufgabe öffnen';
+
+  @override
+  String get maintenance_title => 'Serverwartung über SSH';
+
+  @override
+  String get maintenance_body =>
+      'Aktualisiert diesen bestehenden Server, keinen zweiten. Das geprüfte Delta erhält unabhängige lokale Anbieteränderungen und Einstellungen. Unterstützt werden nur Basis 750c82d8 unter ~/.hermes/hermes-agent und ein eigener Linux-Benutzer-systemd-Dienst ohne erzwungenes Beenden. Andere Startarten sowie macOS- und Windows-Server werden abgelehnt. Verwende denselben Hostnamen wie diese Verbindung. Bereitstellen verändert Core nicht. Stoppen/Anwenden und Neustart benötigen getrennte Freigaben.';
+
+  @override
+  String get maintenance_stage => 'Geprüftes Delta bereitstellen';
+
+  @override
+  String get maintenance_stop_apply => 'Server stoppen und anwenden';
+
+  @override
+  String get maintenance_activate => 'Neustart freigeben';
+
+  @override
+  String get maintenance_rollback =>
+      'Geprüfte Dateien zurücksetzen; Server gestoppt lassen';
+
+  @override
+  String get maintenance_staged =>
+      'Bereitgestellt. Core bleibt unverändert; der Server wurde nicht gestoppt.';
+
+  @override
+  String get maintenance_applied =>
+      'Angewendet. Der Server ist offline. Ein Neustart benötigt eine separate Freigabe.';
+
+  @override
+  String get maintenance_activated =>
+      'Gestartet, aber die authentifizierte laufende Funktion ist noch nicht bestätigt. Beleg lesen; nicht erneut starten.';
+
+  @override
+  String get maintenance_unknown =>
+      'Ergebnis ungewiss. Gespeicherten Beleg lesen. Änderungen nicht wiederholen. Teiländerungen bleiben gestoppt und erfordern Prüfung durch den Eigentümer.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'Der bestehende Server und alle bedienten Profile gehen offline. Den verifizierten eigenen Dienst stoppen und erst nach bestätigtem Stopp das geprüfte Delta anwenden. Beschäftigte, unbekannte oder widersprüchliche Zustände werden abgelehnt. Kein automatischer Neustart oder erzwungenes Beenden. Stoppen und Anwenden freigeben?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Denselben eigenen Dienst mit den geprüften Dateien starten? Ares prüft den laufenden Prozess und die authentifizierte Core-Funktion. Modell, Anbieter, Einstellungen und Räume bleiben unverändert.';
 }

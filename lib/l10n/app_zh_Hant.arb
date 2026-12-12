@@ -8968,7 +8968,7 @@
   "ng_host_browser_setup_link": "在伺服器上設定",
   "ng_core_handoff_title": "群組任務完成",
   "ng_core_handoff_supported": "目前連線的伺服器支援群組任務完成交接。",
-  "ng_core_handoff_update": "需要更新 Core。安裝外掛程式無法新增此功能。Ares 暫時無法安全更新此現有伺服器；未移轉任何群組或資料。",
+  "ng_core_handoff_update": "缺少 Core 支援。請使用下方 SSH 維護，檢查能否安全更新此伺服器。外掛無法新增此 Core 功能。",
   "ng_core_handoff_unknown": "無法驗證此伺服器的 Core 功能。未嘗試更新。",
   "ng_server_plugins_title": "伺服器外掛",
   "ng_server_plugins_more_subtitle": "在你的 Hermes 上安裝 Ares 功能所需的外掛",
@@ -10874,5 +10874,17 @@
   "group_task_saved": "已儲存並驗證",
   "group_task_failed": "無法使用或已變更。請關閉後重新開啟以更新權限和目標。",
   "group_task_unverified": "無法驗證寫入結果。建立其他任務前請先檢查看板。",
-  "group_task_open_board": "開啟看板任務"
+  "group_task_open_board": "開啟看板任務",
+  "maintenance_title": "透過 SSH 維護伺服器",
+  "maintenance_body": "更新現有伺服器，而非另建伺服器。已審核的增量會保留無關的本機供應商修改與使用者設定。僅支援 ~/.hermes/hermes-agent 中精確的 750c82d8 基準，以及已停用強制終止且屬於目前使用者的 Linux 使用者級 systemd 服務。其他啟動方式、macOS 與 Windows 伺服器皆會被拒絕。請使用與此連線相同的主機名稱。暫存不會變更 Core。停止並套用與重新啟動需要分別核准。",
+  "maintenance_stage": "暫存已驗證增量",
+  "maintenance_stop_apply": "停止伺服器並套用",
+  "maintenance_activate": "核准重新啟動",
+  "maintenance_rollback": "還原已驗證檔案；保持伺服器停止",
+  "maintenance_staged": "已暫存。Core 未變更，伺服器未停止。",
+  "maintenance_applied": "已套用。伺服器已離線。重新啟動需要另外核准。",
+  "maintenance_activated": "已啟動，但尚未驗證已通過身分驗證的執行功能。請讀取回執，不要再次重新啟動。",
+  "maintenance_unknown": "結果不確定。請讀取已儲存的回執。不要重複執行修改操作。部分修改將維持停止狀態，需要擁有者審核。",
+  "maintenance_apply_consent": "這會讓現有伺服器與所有服務中的設定檔離線。停止已驗證且屬於您的服務，並僅在證明已停止後套用已審核增量。忙碌、未知或衝突狀態皆會被拒絕。不允許自動重新啟動或強制終止。核准停止並套用嗎？",
+  "maintenance_activate_consent": "以已驗證檔案重新啟動同一屬於您的服務嗎？Ares 將檢查實際執行程序與已通過身分驗證的 Core 功能。不會變更模型、供應商、設定或聊天室。"
 }

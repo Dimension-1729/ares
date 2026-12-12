@@ -17486,7 +17486,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Core 업데이트가 필요합니다. 플러그인을 설치해도 이 기능은 추가되지 않습니다. Ares는 아직 이 기존 서버를 안전하게 업데이트할 수 없습니다. 그룹이나 데이터는 이동되지 않았습니다.';
+      'Core 지원이 없습니다. 아래 SSH 유지보수에서 이 서버를 안전하게 업데이트할 수 있는지 확인하세요. 플러그인은 이 Core 기능을 추가할 수 없습니다.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -20812,4 +20812,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get group_task_open_board => '보드 작업 열기';
+
+  @override
+  String get maintenance_title => 'SSH 서버 유지보수';
+
+  @override
+  String get maintenance_body =>
+      '두 번째 서버가 아닌 기존 서버를 업데이트합니다. 검토한 델타는 관련 없는 로컬 공급자 변경과 설정을 보존합니다. ~/.hermes/hermes-agent의 정확한 750c82d8 기준과 강제 종료가 비활성화된 소유 Linux 사용자 systemd 서비스만 지원합니다. 다른 실행 방식, macOS 및 Windows 서버는 거부합니다. 이 연결과 동일한 호스트 이름을 사용하세요. 준비는 Core를 변경하지 않습니다. 중지/적용과 재시작은 각각 승인이 필요합니다.';
+
+  @override
+  String get maintenance_stage => '검증된 델타 준비';
+
+  @override
+  String get maintenance_stop_apply => '서버 중지 후 적용';
+
+  @override
+  String get maintenance_activate => '재시작 승인';
+
+  @override
+  String get maintenance_rollback => '검증된 파일 복원; 서버 중지 유지';
+
+  @override
+  String get maintenance_staged => '준비됨. Core는 변경되지 않았고 서버도 중지되지 않았습니다.';
+
+  @override
+  String get maintenance_applied => '적용됨. 서버가 오프라인입니다. 재시작에는 별도 승인이 필요합니다.';
+
+  @override
+  String get maintenance_activated =>
+      '시작되었지만 인증된 실행 기능이 아직 검증되지 않았습니다. 기록을 읽고 다시 재시작하지 마세요.';
+
+  @override
+  String get maintenance_unknown =>
+      '결과가 불확실합니다. 저장된 기록을 읽으세요. 변경 작업을 반복하지 마세요. 부분 변경은 중지 상태를 유지하며 소유자 검토가 필요합니다.';
+
+  @override
+  String get maintenance_apply_consent =>
+      '기존 서버와 제공 중인 모든 프로필이 오프라인이 됩니다. 검증된 소유 서비스를 중지하고 중지가 확인된 후 검토한 델타만 적용합니다. 사용 중, 알 수 없음 또는 충돌 상태는 거부합니다. 자동 재시작이나 강제 종료는 허용하지 않습니다. 중지 및 적용을 승인할까요?';
+
+  @override
+  String get maintenance_activate_consent =>
+      '검증된 파일로 동일한 소유 서비스를 재시작할까요? Ares가 실제 실행 프로세스와 인증된 Core 기능을 확인합니다. 모델, 공급자, 설정 및 방은 변경하지 않습니다.';
 }

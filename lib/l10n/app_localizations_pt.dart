@@ -18248,7 +18248,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'É necessário atualizar o Core. Instalar um plugin não adiciona esta funcionalidade. O Ares ainda não pode atualizar este servidor existente em segurança; não foram movidos grupos nem dados.';
+      'Falta suporte do Core. A manutenção SSH abaixo verifica se este servidor pode ser atualizado em segurança. Os plugins não adicionam esta funcionalidade Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21728,6 +21728,50 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get group_task_open_board => 'Abrir tarefa do quadro';
+
+  @override
+  String get maintenance_title => 'Manutenção do servidor por SSH';
+
+  @override
+  String get maintenance_body =>
+      'Atualiza este servidor existente, não um segundo. O delta revisto preserva alterações locais independentes dos fornecedores e definições. Apenas a base exata 750c82d8 em ~/.hermes/hermes-agent e um serviço systemd de utilizador Linux próprio sem terminação forçada são suportados. Outros lançadores e servidores macOS ou Windows são recusados. Use o mesmo nome de anfitrião desta ligação. Preparar não altera o Core. Parar/aplicar e reiniciar exigem aprovações separadas.';
+
+  @override
+  String get maintenance_stage => 'Preparar delta verificado';
+
+  @override
+  String get maintenance_stop_apply => 'Parar servidor e aplicar';
+
+  @override
+  String get maintenance_activate => 'Aprovar reinício';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurar ficheiros verificados; manter servidor parado';
+
+  @override
+  String get maintenance_staged =>
+      'Preparado. O Core não mudou e o servidor não foi parado.';
+
+  @override
+  String get maintenance_applied =>
+      'Aplicado. O servidor está offline. Reiniciar exige aprovação separada.';
+
+  @override
+  String get maintenance_activated =>
+      'Iniciado, mas a funcionalidade ativa autenticada ainda não foi verificada. Leia o recibo; não reinicie novamente.';
+
+  @override
+  String get maintenance_unknown =>
+      'Resultado incerto. Leia o recibo guardado. Não repita uma operação de escrita. Alterações parciais ficam paradas e exigem revisão do proprietário.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'O servidor existente e todos os perfis servidos ficarão offline. Parar o serviço próprio verificado e aplicar apenas o delta revisto após comprovar a paragem. Estados ocupados, desconhecidos ou em conflito são recusados. Sem reinício automático nem terminação forçada. Aprovar paragem e aplicação?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Reiniciar o mesmo serviço próprio com os ficheiros verificados? O Ares verificará o processo ativo e a funcionalidade Core autenticada. Modelo, fornecedores, definições e salas não mudam.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -39949,7 +39993,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_core_handoff_update =>
-      'É necessário atualizar o Core. Instalar um plugin não adiciona esse recurso. O Ares ainda não pode atualizar este servidor existente com segurança; nenhum grupo ou dado foi movido.';
+      'Falta suporte do Core. A manutenção SSH abaixo verifica se este servidor pode ser atualizado com segurança. Os plugins não adicionam este recurso Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -43426,4 +43470,48 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get group_task_open_board => 'Abrir tarefa do quadro';
+
+  @override
+  String get maintenance_title => 'Manutenção do servidor por SSH';
+
+  @override
+  String get maintenance_body =>
+      'Atualiza este servidor existente, não um segundo. O delta revisado preserva alterações locais independentes dos provedores e configurações. Apenas a base exata 750c82d8 em ~/.hermes/hermes-agent e um serviço systemd de usuário Linux próprio sem encerramento forçado são compatíveis. Outros inicializadores e servidores macOS ou Windows são recusados. Use o mesmo nome de host desta conexão. Preparar não altera o Core. Parar/aplicar e reiniciar exigem aprovações separadas.';
+
+  @override
+  String get maintenance_stage => 'Preparar delta verificado';
+
+  @override
+  String get maintenance_stop_apply => 'Parar servidor e aplicar';
+
+  @override
+  String get maintenance_activate => 'Aprovar reinício';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurar arquivos verificados; manter servidor parado';
+
+  @override
+  String get maintenance_staged =>
+      'Preparado. O Core não mudou e o servidor não foi parado.';
+
+  @override
+  String get maintenance_applied =>
+      'Aplicado. O servidor está offline. Reiniciar exige aprovação separada.';
+
+  @override
+  String get maintenance_activated =>
+      'Iniciado, mas o recurso ativo autenticado ainda não foi verificado. Leia o recibo; não reinicie novamente.';
+
+  @override
+  String get maintenance_unknown =>
+      'Resultado incerto. Leia o recibo salvo. Não repita uma operação de gravação. Alterações parciais ficam paradas e exigem revisão do proprietário.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'O servidor existente e todos os perfis atendidos ficarão offline. Parar o serviço próprio verificado e aplicar apenas o delta revisado após comprovar a parada. Estados ocupados, desconhecidos ou em conflito são recusados. Sem reinício automático nem encerramento forçado. Aprovar parada e aplicação?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Reiniciar o mesmo serviço próprio com os arquivos verificados? O Ares verificará o processo ativo e o recurso Core autenticado. Modelo, provedores, configurações e salas não mudam.';
 }

@@ -14207,7 +14207,7 @@
   "ng_host_browser_setup_link": "Set up on the server",
   "ng_core_handoff_title": "Group task completion",
   "ng_core_handoff_supported": "This connected server supports group task completion handoff.",
-  "ng_core_handoff_update": "Core update required. Installing a plugin cannot add this capability. Ares cannot safely update this existing server yet; no groups or data have been moved.",
+  "ng_core_handoff_update": "Core support is missing. Use SSH maintenance below to check whether this existing server can be safely updated. Plugins cannot add this Core feature.",
   "ng_core_handoff_unknown": "Could not verify this server’s Core capability. No update has been attempted.",
   "ng_server_plugins_title": "Server plugins",
   "ng_server_plugins_more_subtitle": "Install what Ares features need on your Hermes",
@@ -16690,5 +16690,17 @@
   "group_task_saved": "Saved and verified",
   "group_task_failed": "Unavailable or changed. Close and reopen to refresh permissions and targets.",
   "group_task_unverified": "Could not verify the write result. Check the board before creating another task.",
-  "group_task_open_board": "Open board task"
+  "group_task_open_board": "Open board task",
+  "maintenance_title": "Server maintenance over SSH",
+  "maintenance_body": "Update this existing server, not a second server. This reviewed delta preserves unrelated local provider changes and user settings. Only the exact 750c82d8 baseline in ~/.hermes/hermes-agent and an owned Linux user-systemd service with force-kill disabled are supported. Other launchers, macOS and Windows servers are refused. Use the same hostname as this connection. Staging does not stop or update Core. Stop/apply and restart each require separate approval.",
+  "maintenance_stage": "Stage verified delta",
+  "maintenance_stop_apply": "Stop server and apply",
+  "maintenance_activate": "Approve restart",
+  "maintenance_rollback": "Roll back verified files; keep server stopped",
+  "maintenance_staged": "Staged. Core is unchanged and the server has not been stopped.",
+  "maintenance_applied": "Applied. The server is offline. Restart needs separate approval.",
+  "maintenance_activated": "Started, but the authenticated running feature is not yet verified. Read the receipt; do not restart again.",
+  "maintenance_unknown": "The result is uncertain. Read the saved receipt. Do not repeat a mutating operation. Partial changes remain stopped and need owner review.",
+  "maintenance_apply_consent": "This takes the existing server and all its served profiles offline. Stop the verified owned service and apply only the reviewed delta after proving it is stopped. Busy, unknown or conflicting state is refused. No automatic restart or forced shutdown is allowed. Approve stop and apply?",
+  "maintenance_activate_consent": "Restart the same owned service with the verified files? Ares will check the actual running process and authenticated Core feature. This does not change your model, providers, settings or rooms."
 }

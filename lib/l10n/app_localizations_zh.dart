@@ -17109,7 +17109,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      '需要更新 Core。安装插件无法添加此功能。Ares 暂时无法安全更新此现有服务器；未迁移任何群组或数据。';
+      '缺少 Core 支持。请使用下方 SSH 维护，检查能否安全更新此服务器。插件无法添加此 Core 功能。';
 
   @override
   String get ng_core_handoff_unknown => '无法验证此服务器的 Core 功能。未尝试更新。';
@@ -20358,6 +20358,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get group_task_open_board => '打开看板任务';
+
+  @override
+  String get maintenance_title => '通过 SSH 维护服务器';
+
+  @override
+  String get maintenance_body =>
+      '更新现有服务器，而不是另建服务器。已审核的增量保留无关的本地提供商修改和用户设置。仅支持 ~/.hermes/hermes-agent 中精确的 750c82d8 基线，以及禁用强制终止且归当前用户所有的 Linux 用户级 systemd 服务。其他启动方式、macOS 和 Windows 服务器均被拒绝。请使用与当前连接相同的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
+
+  @override
+  String get maintenance_stage => '暂存已验证增量';
+
+  @override
+  String get maintenance_stop_apply => '停止服务器并应用';
+
+  @override
+  String get maintenance_activate => '批准重启';
+
+  @override
+  String get maintenance_rollback => '回滚已验证文件；保持服务器停止';
+
+  @override
+  String get maintenance_staged => '已暂存。Core 未更改，服务器未停止。';
+
+  @override
+  String get maintenance_applied => '已应用。服务器已离线。重启需要单独批准。';
+
+  @override
+  String get maintenance_activated => '已启动，但尚未验证经过身份认证的运行功能。请读取回执，不要再次重启。';
+
+  @override
+  String get maintenance_unknown =>
+      '结果不确定。请读取已保存的回执。不要重复执行修改操作。部分修改将保持停止状态，需要所有者审核。';
+
+  @override
+  String get maintenance_apply_consent =>
+      '这会使现有服务器及其所有服务中的配置档离线。停止已验证且归您所有的服务，并仅在证明已停止后应用已审核增量。忙碌、未知或冲突状态均被拒绝。不允许自动重启或强制终止。批准停止并应用吗？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '使用已验证文件重启同一归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -37465,7 +37505,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_core_handoff_update =>
-      '需要更新 Core。安装插件无法添加此功能。Ares 暂时无法安全更新此现有服务器；未迁移任何群组或数据。';
+      '缺少 Core 支持。请使用下方 SSH 维护，检查能否安全更新此服务器。插件无法添加此 Core 功能。';
 
   @override
   String get ng_core_handoff_unknown => '无法验证此服务器的 Core 功能。未尝试更新。';
@@ -40714,6 +40754,46 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get group_task_open_board => '打开看板任务';
+
+  @override
+  String get maintenance_title => '通过 SSH 维护服务器';
+
+  @override
+  String get maintenance_body =>
+      '更新现有服务器，而不是另建服务器。已审核的增量保留无关的本地提供商修改和用户设置。仅支持 ~/.hermes/hermes-agent 中精确的 750c82d8 基线，以及禁用强制终止且归当前用户所有的 Linux 用户级 systemd 服务。其他启动方式、macOS 和 Windows 服务器均被拒绝。请使用与当前连接相同的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
+
+  @override
+  String get maintenance_stage => '暂存已验证增量';
+
+  @override
+  String get maintenance_stop_apply => '停止服务器并应用';
+
+  @override
+  String get maintenance_activate => '批准重启';
+
+  @override
+  String get maintenance_rollback => '回滚已验证文件；保持服务器停止';
+
+  @override
+  String get maintenance_staged => '已暂存。Core 未更改，服务器未停止。';
+
+  @override
+  String get maintenance_applied => '已应用。服务器已离线。重启需要单独批准。';
+
+  @override
+  String get maintenance_activated => '已启动，但尚未验证经过身份认证的运行功能。请读取回执，不要再次重启。';
+
+  @override
+  String get maintenance_unknown =>
+      '结果不确定。请读取已保存的回执。不要重复执行修改操作。部分修改将保持停止状态，需要所有者审核。';
+
+  @override
+  String get maintenance_apply_consent =>
+      '这会使现有服务器及其所有服务中的配置档离线。停止已验证且归您所有的服务，并仅在证明已停止后应用已审核增量。忙碌、未知或冲突状态均被拒绝。不允许自动重启或强制终止。批准停止并应用吗？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '使用已验证文件重启同一归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -57831,7 +57911,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_core_handoff_update =>
-      '需要更新 Core。安裝外掛程式無法新增此功能。Ares 暫時無法安全更新此現有伺服器；未移轉任何群組或資料。';
+      '缺少 Core 支援。請使用下方 SSH 維護，檢查能否安全更新此伺服器。外掛無法新增此 Core 功能。';
 
   @override
   String get ng_core_handoff_unknown => '無法驗證此伺服器的 Core 功能。未嘗試更新。';
@@ -61084,4 +61164,44 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get group_task_open_board => '開啟看板任務';
+
+  @override
+  String get maintenance_title => '透過 SSH 維護伺服器';
+
+  @override
+  String get maintenance_body =>
+      '更新現有伺服器，而非另建伺服器。已審核的增量會保留無關的本機供應商修改與使用者設定。僅支援 ~/.hermes/hermes-agent 中精確的 750c82d8 基準，以及已停用強制終止且屬於目前使用者的 Linux 使用者級 systemd 服務。其他啟動方式、macOS 與 Windows 伺服器皆會被拒絕。請使用與此連線相同的主機名稱。暫存不會變更 Core。停止並套用與重新啟動需要分別核准。';
+
+  @override
+  String get maintenance_stage => '暫存已驗證增量';
+
+  @override
+  String get maintenance_stop_apply => '停止伺服器並套用';
+
+  @override
+  String get maintenance_activate => '核准重新啟動';
+
+  @override
+  String get maintenance_rollback => '還原已驗證檔案；保持伺服器停止';
+
+  @override
+  String get maintenance_staged => '已暫存。Core 未變更，伺服器未停止。';
+
+  @override
+  String get maintenance_applied => '已套用。伺服器已離線。重新啟動需要另外核准。';
+
+  @override
+  String get maintenance_activated => '已啟動，但尚未驗證已通過身分驗證的執行功能。請讀取回執，不要再次重新啟動。';
+
+  @override
+  String get maintenance_unknown =>
+      '結果不確定。請讀取已儲存的回執。不要重複執行修改操作。部分修改將維持停止狀態，需要擁有者審核。';
+
+  @override
+  String get maintenance_apply_consent =>
+      '這會讓現有伺服器與所有服務中的設定檔離線。停止已驗證且屬於您的服務，並僅在證明已停止後套用已審核增量。忙碌、未知或衝突狀態皆會被拒絕。不允許自動重新啟動或強制終止。核准停止並套用嗎？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '以已驗證檔案重新啟動同一屬於您的服務嗎？Ares 將檢查實際執行程序與已通過身分驗證的 Core 功能。不會變更模型、供應商、設定或聊天室。';
 }
