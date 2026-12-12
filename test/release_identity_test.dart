@@ -14,19 +14,19 @@ void main() {
       expect(match, isNotNull);
       expect(match!.group(1), '5.3.1');
       final baseCode = int.parse(match.group(2)!);
-      expect(baseCode, 6042);
-      expect(baseCode, greaterThan(6036));
-      // Every split and reserved full-private code must upgrade full 60414.
-      expect(baseCode * 10 + 4, 60424);
-      expect(baseCode * 10 + 4, greaterThan(60414));
+      expect(baseCode, 6043);
+      expect(baseCode, greaterThan(6042));
+      // Every split and full-private code must upgrade delivered full 60424.
+      expect(baseCode * 10 + 4, 60434);
+      expect(baseCode * 10 + 4, greaterThan(60424));
       for (final abiCode in [1, 2, 3]) {
-        expect(baseCode * 10 + abiCode, greaterThan(60414));
+        expect(baseCode * 10 + abiCode, greaterThan(60424));
       }
       expect(
         [
           for (final abiCode in [1, 2, 3]) baseCode * 10 + abiCode,
         ],
-        [60421, 60422, 60423],
+        [60431, 60432, 60433],
       );
     },
   );
@@ -51,7 +51,7 @@ void main() {
     );
     expect(gradle, contains('variant.versionCode * 10 + abiVersionCode'));
     expect(releaseWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6042'"));
+    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6043'"));
     expect(releaseWorkflow, contains("ARM64_ABI_CODE: '2'"));
     expect(
       releaseWorkflow,
@@ -76,7 +76,7 @@ void main() {
     );
     expect(releaseWorkflow, contains('if certs != {expected_cert}:'));
     expect(qualityWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6042'"));
+    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6043'"));
     expect(qualityWorkflow, contains('scripts.test_verify_release_apks'));
     expect(releaseWorkflow, contains('scripts.test_verify_play_bundle'));
     expect(
@@ -116,10 +116,10 @@ void main() {
     'Store notes cover the base, every exact ABI split and full-private code',
     () {
       const directory = 'fastlane/metadata/android/en-US/changelogs';
-      final notes = File('$directory/6042.txt').readAsStringSync();
+      final notes = File('$directory/6043.txt').readAsStringSync();
       expect(notes.trim(), isNotEmpty);
       expect(notes.runes.length, lessThanOrEqualTo(500));
-      for (final splitCode in [60421, 60422, 60423, 60424]) {
+      for (final splitCode in [60431, 60432, 60433, 60434]) {
         expect(File('$directory/$splitCode.txt').readAsStringSync(), notes);
       }
     },

@@ -172,11 +172,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whats_new_531_inline_bots =>
-      'Tag bots in ordinary chats to start separate text-only turns using each bot’s own model and normal usage. See replies, avatars, activity and questions alongside the selected model.';
+      'Tag bots in ordinary chats for separate replies using each bot’s own model and normal usage; the main model still responds.';
 
   @override
   String get whats_new_531_bot_limits =>
-      'Bot turns do not receive earlier chat history or attachments. Their links are saved only on this device and are not included in the source chat’s server transcript or exports.';
+      'Legacy local-only turns receive no earlier history or attachments. Their links stay only on this device, outside source-server history and exports.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'With a compatible published server and consent, share public history, images and UTF-8 text/Markdown/CSV/JSON with selected bots and sync links across devices. Extra model usage applies; PDF, Office, audio and video are refused.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'Group chats gain sidebar sections, rich text, a unified composer and current-agent feedback; exact session/task links need compatible server support. Settled is not project completion.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover improves catalogue responsiveness and makes install/update progress, setup needs and uncertain outcomes visible.';
 
   @override
   String get ng_inline_bot_text_only => 'Separate bot turn · text only';

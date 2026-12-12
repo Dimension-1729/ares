@@ -176,11 +176,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whats_new_531_inline_bots =>
-      'Markiere Bots in normalen Chats, um separate reine Textdurchläufe mit dem jeweiligen Bot-Modell und dessen üblichem Verbrauch zu starten. Antworten, Avatare, Aktivität und Fragen erscheinen neben dem ausgewählten Modell.';
+      'Markiere Bots in normalen Chats für separate Antworten mit ihrem eigenen Modell und üblichem Verbrauch; das Hauptmodell antwortet weiterhin.';
 
   @override
   String get whats_new_531_bot_limits =>
-      'Bot-Durchläufe erhalten weder den bisherigen Chatverlauf noch Anhänge. Ihre Verknüpfungen werden nur auf diesem Gerät gespeichert und sind weder im Serververlauf noch in Exporten des ursprünglichen Chats enthalten.';
+      'Der bisherige rein lokale Modus übernimmt weder früheren Verlauf noch Anhänge. Seine Verknüpfungen bleiben nur auf diesem Gerät, außerhalb des Serververlaufs und der Exporte.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'Mit kompatiblem veröffentlichtem Server und Zustimmung lassen sich öffentlicher Verlauf, Bilder und UTF-8-Text/Markdown/CSV/JSON mit gewählten Bots teilen und Links geräteübergreifend synchronisieren. Zusätzlicher Modellverbrauch; PDF, Office, Audio und Video werden abgelehnt.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'Gruppenchats erhalten Seitenleistenbereiche, Rich Text, ein einheitliches Eingabefeld und Rückmeldungen zum aktiven Agenten. Exakte Sitzungs-/Aufgabenlinks benötigen Serverunterstützung. Keine weiteren Gesprächsrunden bedeutet nicht Projektabschluss.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover lädt Kataloge reaktionsfähiger und zeigt Installations-/Updatefortschritt, Einrichtungsbedarf und ungewisse Ergebnisse.';
 
   @override
   String get ng_inline_bot_text_only => 'Separater Bot-Durchlauf · nur Text';

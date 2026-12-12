@@ -24,10 +24,14 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         notes = (directory / f"{self.base}.txt").read_text()
         self.assertTrue(notes.strip())
         self.assertLessEqual(len(notes), 500)
-        for abi in (1, 2, 3):
+        for abi in (1, 2, 3, 4):
             self.assertEqual(
                 (directory / f"{self.base * 10 + abi}.txt").read_text(), notes
             )
+        for platform in ("play", "ios", "macos", "windows"):
+            surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
+            self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
+            self.assertEqual(surface.read_text(), notes)
 
     def test_stable_readme_targets_and_full_scope_notes(self):
         self.assertTrue(self.version)  # dynamic current version
@@ -119,7 +123,7 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn(f"expect(baseCode, {self.base})", dart)
         splits = [self.base * 10 + abi for abi in (1, 2, 3)]
         self.assertIn(str(splits), dart)
-        self.assertGreater(min(splits), 30273)
+        self.assertGreater(min(splits), 60424)
         gradle = (ROOT / "android/app/build.gradle.kts").read_text()
         self.assertIn("minimumInstalledVersionCode = 2127", gradle)
         release = (ROOT / ".github/workflows/release.yml").read_text()

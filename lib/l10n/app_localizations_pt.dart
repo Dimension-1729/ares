@@ -174,11 +174,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get whats_new_531_inline_bots =>
-      'Mencione bots em conversas normais para iniciar turnos de texto separados com o modelo e consumo habitual de cada bot. Veja respostas, avatares, atividade e perguntas ao lado do modelo selecionado.';
+      'Mencione bots em conversas normais para respostas separadas com o modelo e consumo habitual de cada bot; o modelo principal continua a responder.';
 
   @override
   String get whats_new_531_bot_limits =>
-      'Os bots não recebem o histórico anterior nem anexos. As suas ligações são guardadas apenas neste dispositivo e não são incluídas no histórico do servidor nem nas exportações da conversa original.';
+      'O modo local anterior não recebe histórico prévio nem anexos. As suas ligações ficam apenas neste dispositivo, fora do histórico do servidor e das exportações.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'Com servidor compatível publicado e consentimento, partilhe histórico público, imagens e texto UTF-8/Markdown/CSV/JSON com bots escolhidos e sincronize ligações entre dispositivos. Há consumo adicional; PDF, Office, áudio e vídeo são recusados.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'Os grupos ganham secções laterais, texto formatado, editor unificado e estado do agente atual. Ligações exatas a sessões/tarefas requerem servidor compatível. Uma discussão sem trabalho pendente não significa projeto concluído.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'O Discover melhora a resposta dos catálogos e mostra progresso de instalação/atualização, configuração necessária e resultados incertos.';
 
   @override
   String get ng_inline_bot_text_only => 'Turno de bot separado · apenas texto';
@@ -21725,11 +21737,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get whats_new_531_inline_bots =>
-      'Mencione bots em chats normais para iniciar turnos de texto separados com o modelo e consumo habitual de cada bot. Veja respostas, avatares, atividade e perguntas junto ao modelo selecionado.';
+      'Mencione bots em chats normais para respostas separadas com o modelo e consumo habitual de cada bot; o modelo principal continua respondendo.';
 
   @override
   String get whats_new_531_bot_limits =>
-      'Os bots não recebem o histórico anterior nem anexos. Os vínculos são salvos apenas neste dispositivo e não são incluídos no histórico do servidor nem nas exportações do chat original.';
+      'O modo local anterior não recebe histórico prévio nem anexos. Seus vínculos ficam apenas neste dispositivo, fora do histórico do servidor e das exportações.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'Com servidor compatível publicado e consentimento, compartilhe histórico público, imagens e texto UTF-8/Markdown/CSV/JSON com bots escolhidos e sincronize vínculos entre dispositivos. Há consumo adicional; PDF, Office, áudio e vídeo são recusados.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'Os grupos ganham seções laterais, texto formatado, editor unificado e estado do agente atual. Links exatos para sessões/tarefas exigem servidor compatível. Uma discussão sem trabalho pendente não significa projeto concluído.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'O Discover melhora a resposta dos catálogos e mostra progresso de instalação/atualização, configuração necessária e resultados incertos.';
 
   @override
   String get ng_inline_bot_text_only => 'Turno de bot separado · somente texto';
