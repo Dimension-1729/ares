@@ -17479,6 +17479,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_host_browser_setup_link => '서버에서 설정';
 
   @override
+  String get ng_core_handoff_title => '그룹 작업 완료';
+
+  @override
+  String get ng_core_handoff_supported => '연결된 서버는 그룹 작업 완료 인계를 지원합니다.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Core 업데이트가 필요합니다. 플러그인을 설치해도 이 기능은 추가되지 않습니다. Ares는 아직 이 기존 서버를 안전하게 업데이트할 수 없습니다. 그룹이나 데이터는 이동되지 않았습니다.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      '이 서버의 Core 기능을 확인할 수 없습니다. 업데이트는 시도되지 않았습니다.';
+
+  @override
   String get ng_server_plugins_title => '서버 플러그인';
 
   @override

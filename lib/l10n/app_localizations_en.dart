@@ -17981,6 +17981,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_host_browser_setup_link => 'Set up on the server';
 
   @override
+  String get ng_core_handoff_title => 'Group task completion';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'This connected server supports group task completion handoff.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Core update required. Installing a plugin cannot add this capability. Ares cannot safely update this existing server yet; no groups or data have been moved.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'Could not verify this server’s Core capability. No update has been attempted.';
+
+  @override
   String get ng_server_plugins_title => 'Server plugins';
 
   @override

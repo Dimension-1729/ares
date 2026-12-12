@@ -18249,6 +18249,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_host_browser_setup_link => 'Configurar en el servidor';
 
   @override
+  String get ng_core_handoff_title => 'Finalización de tareas del grupo';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'Este servidor conectado admite la entrega de resultados de tareas del grupo.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Se requiere actualizar Core. Instalar un complemento no añade esta función. Ares aún no puede actualizar este servidor existente de forma segura; no se han trasladado grupos ni datos.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'No se pudo verificar la función de Core de este servidor. No se ha intentado ninguna actualización.';
+
+  @override
   String get ng_server_plugins_title => 'Plugins del servidor';
 
   @override

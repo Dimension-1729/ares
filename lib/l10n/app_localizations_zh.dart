@@ -17102,6 +17102,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_host_browser_setup_link => '在服务器上设置';
 
   @override
+  String get ng_core_handoff_title => '群组任务完成';
+
+  @override
+  String get ng_core_handoff_supported => '当前连接的服务器支持群组任务完成交接。';
+
+  @override
+  String get ng_core_handoff_update =>
+      '需要更新 Core。安装插件无法添加此功能。Ares 暂时无法安全更新此现有服务器；未迁移任何群组或数据。';
+
+  @override
+  String get ng_core_handoff_unknown => '无法验证此服务器的 Core 功能。未尝试更新。';
+
+  @override
   String get ng_server_plugins_title => '服务器插件';
 
   @override
@@ -37443,6 +37456,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_host_browser_setup_link => '在服务器上设置';
+
+  @override
+  String get ng_core_handoff_title => '群组任务完成';
+
+  @override
+  String get ng_core_handoff_supported => '当前连接的服务器支持群组任务完成交接。';
+
+  @override
+  String get ng_core_handoff_update =>
+      '需要更新 Core。安装插件无法添加此功能。Ares 暂时无法安全更新此现有服务器；未迁移任何群组或数据。';
+
+  @override
+  String get ng_core_handoff_unknown => '无法验证此服务器的 Core 功能。未尝试更新。';
 
   @override
   String get ng_server_plugins_title => '服务器插件';
@@ -57796,6 +57822,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_host_browser_setup_link => '在伺服器上設定';
+
+  @override
+  String get ng_core_handoff_title => '群組任務完成';
+
+  @override
+  String get ng_core_handoff_supported => '目前連線的伺服器支援群組任務完成交接。';
+
+  @override
+  String get ng_core_handoff_update =>
+      '需要更新 Core。安裝外掛程式無法新增此功能。Ares 暫時無法安全更新此現有伺服器；未移轉任何群組或資料。';
+
+  @override
+  String get ng_core_handoff_unknown => '無法驗證此伺服器的 Core 功能。未嘗試更新。';
 
   @override
   String get ng_server_plugins_title => '伺服器外掛';

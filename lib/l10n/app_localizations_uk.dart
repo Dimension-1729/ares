@@ -18192,6 +18192,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_host_browser_setup_link => 'Налаштувати на сервері';
 
   @override
+  String get ng_core_handoff_title => 'Завершення завдань групи';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'Підключений сервер підтримує передавання результатів завершених завдань групи.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Потрібне оновлення Core. Встановлення плагіна не додасть цю можливість. Ares поки не може безпечно оновити цей наявний сервер; групи та дані не переміщувалися.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'Не вдалося перевірити можливість Core цього сервера. Спроб оновлення не було.';
+
+  @override
   String get ng_server_plugins_title => 'Плагіни сервера';
 
   @override

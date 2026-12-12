@@ -17474,6 +17474,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_host_browser_setup_link => 'サーバーで設定する';
 
   @override
+  String get ng_core_handoff_title => 'グループタスクの完了';
+
+  @override
+  String get ng_core_handoff_supported => '接続中のサーバーはグループタスク完了の引き継ぎに対応しています。';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Core の更新が必要です。プラグインをインストールしてもこの機能は追加されません。Ares はまだ既存のサーバーを安全に更新できません。グループやデータは移動されていません。';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'このサーバーの Core 機能を確認できませんでした。更新は試行されていません。';
+
+  @override
   String get ng_server_plugins_title => 'サーバープラグイン';
 
   @override

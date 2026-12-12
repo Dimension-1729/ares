@@ -17974,6 +17974,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_host_browser_setup_link => 'الإعداد على الخادم';
 
   @override
+  String get ng_core_handoff_title => 'إكمال مهام المجموعة';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'يدعم هذا الخادم المتصل تسليم نتائج مهام المجموعة.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'يلزم تحديث Core. تثبيت إضافة لا يوفر هذه الإمكانية. لا يستطيع Ares تحديث هذا الخادم الحالي بأمان بعد؛ لم يتم نقل أي مجموعات أو بيانات.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'تعذر التحقق من إمكانية Core في هذا الخادم. لم تتم محاولة أي تحديث.';
+
+  @override
   String get ng_server_plugins_title => 'إضافات الخادم';
 
   @override

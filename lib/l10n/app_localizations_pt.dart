@@ -18240,6 +18240,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_host_browser_setup_link => 'Configurar no servidor';
 
   @override
+  String get ng_core_handoff_title => 'Conclusão de tarefas do grupo';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'Este servidor ligado suporta a entrega dos resultados das tarefas do grupo.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'É necessário atualizar o Core. Instalar um plugin não adiciona esta funcionalidade. O Ares ainda não pode atualizar este servidor existente em segurança; não foram movidos grupos nem dados.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'Não foi possível verificar a funcionalidade do Core deste servidor. Não foi tentada qualquer atualização.';
+
+  @override
   String get ng_server_plugins_title => 'Plugins do servidor';
 
   @override
@@ -39924,6 +39939,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_host_browser_setup_link => 'Configurar no servidor';
+
+  @override
+  String get ng_core_handoff_title => 'Conclusão de tarefas do grupo';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'Este servidor conectado oferece suporte à entrega dos resultados das tarefas do grupo.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'É necessário atualizar o Core. Instalar um plugin não adiciona esse recurso. O Ares ainda não pode atualizar este servidor existente com segurança; nenhum grupo ou dado foi movido.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'Não foi possível verificar o recurso do Core deste servidor. Nenhuma atualização foi tentada.';
 
   @override
   String get ng_server_plugins_title => 'Plugins do servidor';

@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/screens/host_operations_screen.dart';
 import '../../core/services/ws_client.dart' show JsonRpcError;
+import '../../core/services/connection_mutation_barrier.dart';
+import '../data/nextgen_gateway.dart';
 import '../data/server_plugins.dart';
 import '../nextgen_l10n.dart';
 import '../theme/nextgen_theme.dart';
@@ -38,32 +40,102 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
   ServerPluginId? _busy;
   final Map<ServerPluginId, String> _errors = {};
 
+  NextGenGateway? _gateway;
+  int _ownerGeneration = 0;
+  GroupCompletionSupport _completion = GroupCompletionSupport.unknown;
+
+  bool get _current => switch (_host) {
+    ServerPluginAuthority authority => authority.isCurrent,
+    _ => true,
+  };
+
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_host != null) return;
-    _host = widget.host ?? GatewayServerPluginHost(NgScope.of(context).gateway);
+  void initState() {
+    super.initState();
+    ConnectionMutationBarrier.addListener(_accountChanged);
+  }
+
+  void _accountChanged() {
+    if (!mounted || _current) return;
+    setState(() {
+      _ownerGeneration++;
+      _generation++;
+      _statuses = const {};
+      _unavailable = true;
+      _completion = GroupCompletionSupport.unknown;
+      _busy = null;
+      _errors.clear();
+    });
+  }
+
+  void _bind() {
+    final gateway = widget.host == null ? NgScope.of(context).gateway : null;
+    if (_host != null &&
+        identical(gateway, _gateway) &&
+        (widget.host == null || identical(widget.host, _host))) {
+      return;
+    }
+    _ownerGeneration++;
+    final owner = _ownerGeneration;
+    _gateway = gateway;
+    _host =
+        widget.host ??
+        GatewayServerPluginHost(
+          gateway!,
+          mayUse: () => mounted && owner == _ownerGeneration,
+        );
+    _statuses = null;
+    _completion = GroupCompletionSupport.unknown;
+    _busy = null;
+    _errors.clear();
     unawaited(_load());
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _bind();
+  }
+
+  @override
+  void didUpdateWidget(NgServerPluginsPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _bind();
+  }
+
+  @override
   void dispose() {
+    ConnectionMutationBarrier.removeListener(_accountChanged);
+    _ownerGeneration++;
     _generation++;
     super.dispose();
   }
 
   Future<void> _load() async {
     final generation = ++_generation;
+    final host = _host!;
     Map<String, ServerPluginStatus>? statuses;
+    // Independently read Core support even if the plugin manager is unavailable.
+    final core = Future.sync(() async {
+      try {
+        return host is ServerCoreStatusHost
+            ? await (host as ServerCoreStatusHost).groupCompletion()
+            : GroupCompletionSupport.unknown;
+      } catch (_) {
+        return GroupCompletionSupport.unknown;
+      }
+    });
     try {
-      statuses = await _host!.list();
+      statuses = await host.list();
     } catch (_) {
       statuses = null;
     }
-    if (!mounted || generation != _generation) return;
+    final completion = await core;
+    if (!mounted || generation != _generation || !_current) return;
     setState(() {
       _statuses = statuses ?? const {};
       _unavailable = statuses == null;
+      _completion = completion;
     });
   }
 
@@ -78,18 +150,29 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
     ServerPluginSpec spec,
     Future<void> Function(ServerPluginHost host) work,
   ) async {
-    if (_busy != null) return;
+    if (_busy != null || !_current) return;
+    final owner = _ownerGeneration;
+    final host = _host!;
     setState(() {
       _busy = spec.id;
       _errors.remove(spec.id);
     });
     String? failure;
     try {
-      await work(_host!);
+      await work(host);
     } catch (e) {
       failure = _reason(e);
     }
-    if (!mounted) return;
+    if (!mounted || owner != _ownerGeneration || !_current) return;
+    await _load();
+    if (!mounted || owner != _ownerGeneration || !_current) return;
+    // An acknowledgement is not installation proof, nor is a plugin listing
+    // proof of a new Core contract. Both are read back independently.
+    if (failure == null &&
+        (_unavailable ||
+            _statuses?[spec.name]?.state != ServerPluginState.on)) {
+      failure = '';
+    }
     setState(() {
       _busy = null;
       if (failure != null) {
@@ -101,10 +184,11 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
     if (failure == null) {
       ngToast(context, ngL.ng_server_plugins_installed(spec.name));
     }
-    await _load();
   }
 
   Future<void> _install(ServerPluginSpec spec) async {
+    final owner = _ownerGeneration;
+    if (!_current) return;
     final agreed = await showDialog<bool>(
       context: context,
       useRootNavigator: false,
@@ -132,11 +216,14 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
         ],
       ),
     );
-    if (agreed != true || !mounted) return;
+    if (agreed != true || !mounted || owner != _ownerGeneration || !_current) {
+      return;
+    }
     await _run(spec, (host) => host.install(spec));
   }
 
   void _openHost() {
+    if (!_current) return;
     final open = widget.openHost;
     if (open != null) return open();
     final scope = NgScope.maybeOf(context);
@@ -186,31 +273,37 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
                 key: ValueKey('server-plugins-loading'),
                 child: CircularProgressIndicator(),
               )
-            : _unavailable
-            ? NgEmpty(
-                key: const ValueKey('server-plugins-unavailable'),
-                icon: Icons.extension_off_outlined,
-                title: ngL.ng_server_plugins_title,
-                body: ngL.ng_server_plugins_unavailable,
-                action: FilledButton.tonal(
-                  onPressed: () {
-                    setState(() => _statuses = null);
-                    unawaited(_load());
-                  },
-                  child: Text(ngL.ng_try_again),
-                ),
-              )
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
                 children: [
-                  Text(
-                    ngL.ng_server_plugins_intro,
-                    style: NgType.bodySmall.copyWith(color: c.text2),
-                  ),
+                  _coreCard(c),
                   const SizedBox(height: 12),
-                  for (final spec in serverPlugins) ...[
-                    _card(c, spec, statuses[spec.name]),
-                    const SizedBox(height: 10),
+                  if (_unavailable)
+                    NgEmpty(
+                      key: const ValueKey('server-plugins-unavailable'),
+                      icon: Icons.extension_off_outlined,
+                      title: ngL.ng_server_plugins_title,
+                      body: ngL.ng_server_plugins_unavailable,
+                      action: FilledButton.tonal(
+                        onPressed: !_current
+                            ? null
+                            : () {
+                                setState(() => _statuses = null);
+                                unawaited(_load());
+                              },
+                        child: Text(ngL.ng_try_again),
+                      ),
+                    )
+                  else ...[
+                    Text(
+                      ngL.ng_server_plugins_intro,
+                      style: NgType.bodySmall.copyWith(color: c.text2),
+                    ),
+                    const SizedBox(height: 12),
+                    for (final spec in serverPlugins) ...[
+                      _card(c, spec, statuses[spec.name]),
+                      const SizedBox(height: 10),
+                    ],
                   ],
                   const SizedBox(height: 6),
                   Text(
@@ -222,7 +315,7 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
                     alignment: AlignmentDirectional.centerStart,
                     child: FilledButton.tonal(
                       key: const ValueKey('server-plugins-open-host'),
-                      onPressed: _openHost,
+                      onPressed: _current ? _openHost : null,
                       child: Text(ngL.ng_host_browser_open_host),
                     ),
                   ),
@@ -231,6 +324,41 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
       ),
     );
   }
+
+  Widget _coreCard(NgColors c) => NgCard(
+    key: const ValueKey('server-core-handoff'),
+    padding: const EdgeInsets.all(14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(ngL.ng_core_handoff_title, style: NgType.label),
+        const SizedBox(height: 6),
+        Text(
+          switch (_completion) {
+            GroupCompletionSupport.supported => ngL.ng_core_handoff_supported,
+            GroupCompletionSupport.coreUpdateRequired =>
+              ngL.ng_core_handoff_update,
+            GroupCompletionSupport.unknown => ngL.ng_core_handoff_unknown,
+          },
+          key: ValueKey('server-core-handoff-${_completion.name}'),
+          style: NgType.bodySmall.copyWith(color: c.text2),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          groupCompletionHandoffFeature,
+          textDirection: TextDirection.ltr,
+        ),
+        IconButton(
+          key: const ValueKey('server-core-handoff-refresh'),
+          onPressed: _current && _busy == null
+              ? () => unawaited(_load())
+              : null,
+          tooltip: ngL.ng_try_again,
+          icon: const Icon(Icons.refresh),
+        ),
+      ],
+    ),
+  );
 
   Widget _card(NgColors c, ServerPluginSpec spec, ServerPluginStatus? found) {
     final status = found ?? ServerPluginStatus.missing;

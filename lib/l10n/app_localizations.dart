@@ -29416,6 +29416,30 @@ abstract class AppLocalizations {
   /// **'Set up on the server'**
   String get ng_host_browser_setup_link;
 
+  /// No description provided for @ng_core_handoff_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Group task completion'**
+  String get ng_core_handoff_title;
+
+  /// No description provided for @ng_core_handoff_supported.
+  ///
+  /// In en, this message translates to:
+  /// **'This connected server supports group task completion handoff.'**
+  String get ng_core_handoff_supported;
+
+  /// No description provided for @ng_core_handoff_update.
+  ///
+  /// In en, this message translates to:
+  /// **'Core update required. Installing a plugin cannot add this capability. Ares cannot safely update this existing server yet; no groups or data have been moved.'**
+  String get ng_core_handoff_update;
+
+  /// No description provided for @ng_core_handoff_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify this server’s Core capability. No update has been attempted.'**
+  String get ng_core_handoff_unknown;
+
   /// No description provided for @ng_server_plugins_title.
   ///
   /// In en, this message translates to:
