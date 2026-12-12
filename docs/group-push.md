@@ -1,6 +1,6 @@
 # Native public-group background push
 
-This extends the existing `server/mobile-push` Web Push/UnifiedPush handshake and
+This extends mobile-push companion **0.2.0**, using the existing `server/mobile-push` Web Push/UnifiedPush handshake and
 Android headless service. It does not use a connected Flutter chat monitor and
 does not require a member's private session to remain open.
 

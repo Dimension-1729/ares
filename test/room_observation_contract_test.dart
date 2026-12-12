@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/screens/bots_screen.dart';
 import 'package:hermes_android/core/screens/room_conversation_widgets.dart';
 import 'package:hermes_android/core/screens/kanban_board_screen.dart';
+import 'package:hermes_android/core/widgets/group_conversation_options.dart';
 import 'package:hermes_android/core/services/chat_kanban_dock.dart';
 import 'package:hermes_android/core/services/connection_mutation_barrier.dart';
 import 'package:hermes_android/core/services/remote_workspace.dart';
@@ -456,6 +457,46 @@ void main() {
       await _close(tester, owner);
     },
   );
+
+  testWidgets('persisted idle filter applies before group details are opened', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      GroupConversationOptions.hideIdlePreferenceKey: true,
+    });
+    final fixture = RoomContractFixture();
+    final gateway = RoomContractGateway(fixture)
+      ..state = fixture.settled
+      ..log = fixture.settledLog;
+    // UI pass edge case derived from the actual native terminal DTO. The
+    // recorded successful reply itself is not being claimed as a native pass.
+    for (final raw in gateway.log['events'] as List) {
+      if (raw['kind'] == 'turn.settled') {
+        (raw['payload'] as Map)['passed'] = true;
+        (raw['payload'] as Map)['message_event_id'] = null;
+      }
+    }
+    final events = RoomLog.fromJson(gateway.log).events;
+    final idle = events.where(isGroupIdleEvent).toList();
+    expect(
+      idle,
+      isNotEmpty,
+      reason: 'The UI regression needs a typed pass-shaped terminal event',
+    );
+    final owner = roomContractOwner(gateway, RoomContractHttp(fixture));
+    await tester.pumpWidget(_app(owner, gateway, []));
+    await _ready(tester);
+    expect(find.byType(GroupConversationOptions), findsNothing);
+    for (final event in idle) {
+      expect(
+        find.byKey(ValueKey('room-conversation-event-${event.seq}')),
+        findsNothing,
+      );
+    }
+    expect(find.byType(RoomConversationEvent), findsWidgets);
+    expect(tester.takeException(), isNull);
+    await _close(tester, owner);
+  });
 
   test(
     'frozen serialization contains actual native/session/card provenance',

@@ -17,6 +17,7 @@ bool isGroupIdleEvent(RoomLogEvent event) =>
 
 /// Transcript filtering is device-local and independent of delivery consent.
 class GroupConversationOptions extends StatefulWidget {
+  static const hideIdlePreferenceKey = 'group_transcript_hide_idle_v1';
   const GroupConversationOptions({
     super.key,
     required this.connection,
@@ -34,7 +35,6 @@ class GroupConversationOptions extends StatefulWidget {
 }
 
 class _GroupConversationOptionsState extends State<GroupConversationOptions> {
-  static const hideKey = 'group_transcript_hide_idle_v1';
   late final push = widget.service ?? MobilePushService.shared;
   bool hide = false;
   bool busy = false;
@@ -53,7 +53,11 @@ class _GroupConversationOptionsState extends State<GroupConversationOptions> {
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
-    setState(() => hide = prefs.getBool(hideKey) ?? false);
+    setState(
+      () => hide =
+          prefs.getBool(GroupConversationOptions.hideIdlePreferenceKey) ??
+          false,
+    );
     widget.onHideIdle(hide);
   }
 
@@ -101,7 +105,10 @@ class _GroupConversationOptionsState extends State<GroupConversationOptions> {
             setState(() => hide = value);
             widget.onHideIdle(value);
             final prefs = await SharedPreferences.getInstance();
-            await prefs.setBool(hideKey, value);
+            await prefs.setBool(
+              GroupConversationOptions.hideIdlePreferenceKey,
+              value,
+            );
           },
         ),
         if (push.supported) ...[

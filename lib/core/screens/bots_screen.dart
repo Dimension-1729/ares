@@ -5515,6 +5515,9 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       setState(() {
         _customImage = img;
         _localPantheon = looks;
+        _hideIdle =
+            prefs.getBool(GroupConversationOptions.hideIdlePreferenceKey) ??
+            false;
       });
     } on Exception {
       // Device prefs unavailable: stay on default member faces.
