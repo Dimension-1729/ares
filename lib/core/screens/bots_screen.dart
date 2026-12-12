@@ -52,6 +52,7 @@ import '../services/chat_kanban_dock.dart';
 import '../widgets/kanban_dock.dart' show openChatKanban;
 import '../../nextgen/ui/composer_primitives.dart';
 import '../../nextgen/data/agent_activity_feed.dart';
+import 'room_transcript_overlay.dart';
 import 'room_agent_mentions.dart';
 import '../widgets/slash_command_highlight.dart';
 import 'room_conversation_history.dart';
@@ -6375,305 +6376,325 @@ class _BotRoomScreenState extends State<BotRoomScreen>
               builder: (context, constraints) => Column(
                 children: [
                   Expanded(
-                    child: ListView(
-                      key: const Key('room-conversation-list'),
-                      controller: _conversationScroll,
-                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                      children: [
-                        if (_banner != null) ...[
-                          Container(
-                            key: const Key('room-initial-banner'),
-                            margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: c.dangerSoft,
-                              borderRadius: BorderRadius.circular(NgRadii.sm),
-                              border: Border.all(
-                                color: c.danger.withValues(alpha: 0.4),
+                    child: RoomTranscriptOverlay(
+                      key: const Key('room-transcript-overlay'),
+                      transcript: ListView(
+                        key: const Key('room-conversation-list'),
+                        controller: _conversationScroll,
+                        padding: EdgeInsets.fromLTRB(
+                          12,
+                          8,
+                          12,
+                          (!_followConversation ||
+                                  _historyHasNewer ||
+                                  _jumpingLatest)
+                              ? 80
+                              : 12,
+                        ),
+                        children: [
+                          if (_banner != null) ...[
+                            Container(
+                              key: const Key('room-initial-banner'),
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: c.dangerSoft,
+                                borderRadius: BorderRadius.circular(NgRadii.sm),
+                                border: Border.all(
+                                  color: c.danger.withValues(alpha: 0.4),
+                                ),
                               ),
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    _banner!,
-                                    style: NgType.bodySmall.copyWith(
-                                      color: c.danger,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      _banner!,
+                                      style: NgType.bodySmall.copyWith(
+                                        color: c.danger,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                IconButton(
-                                  tooltip: l.close,
-                                  icon: Icon(
-                                    Icons.close,
-                                    size: 18,
-                                    color: c.danger,
+                                  IconButton(
+                                    tooltip: l.close,
+                                    icon: Icon(
+                                      Icons.close,
+                                      size: 18,
+                                      color: c.danger,
+                                    ),
+                                    onPressed: () =>
+                                        setState(() => _banner = null),
+                                    visualDensity: VisualDensity.compact,
                                   ),
-                                  onPressed: () =>
-                                      setState(() => _banner = null),
-                                  visualDensity: VisualDensity.compact,
+                                ],
+                              ),
+                            ),
+                          ],
+                          if (room.disbanded) ...[
+                            Container(
+                              key: const Key('room-disbanded-banner'),
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: c.surface2,
+                                borderRadius: BorderRadius.circular(NgRadii.sm),
+                                border: Border.all(color: c.stroke),
+                              ),
+                              child: Text(
+                                l.ng_h1mg_room_disbanded_notice,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.text2,
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (_actionError != null) ...[
+                            Container(
+                              key: const Key('room-action-error'),
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: c.dangerSoft,
+                                borderRadius: BorderRadius.circular(NgRadii.sm),
+                              ),
+                              child: Text(
+                                _actionError!,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.danger,
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (_error != null)
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                _error!,
+                                style: NgType.caption.copyWith(color: c.danger),
+                              ),
+                            ),
+                          ExpansionTile(
+                            key: const Key('room-conversation-details'),
+                            controller: _roomDetailsController,
+                            title: Text(l.ng_room_settings),
+                            onExpansionChanged: (expanded) {
+                              if (expanded) _followConversation = false;
+                            },
+                            initiallyExpanded:
+                                _migrationRecord != null ||
+                                _outgoingMigrationRecord != null ||
+                                room.members.any((m) => m.isPeer),
+                            children: [
+                              GroupConversationOptions(
+                                connection: widget.connection,
+                                roomId: room.roomId,
+                                onHideIdle: (value) {
+                                  if (mounted && value != _hideIdle) {
+                                    setState(() => _hideIdle = value);
+                                  }
+                                },
+                              ),
+                              _roomHeaderCard(room, driver),
+                              const SizedBox(height: 12),
+                              _membersCard(room, driver),
+                              if (_migrationRecord != null) ...[
+                                const SizedBox(height: 12),
+                                RoomMigrationStatusCard(
+                                  record: _migrationRecord!,
+                                  readiness: _migrationReadiness,
+                                  originalCheck: _migrationOriginalCheck,
+                                  originalCheckError:
+                                      _migrationOriginalCheckError,
+                                  actionError: _migrationActionError,
+                                  canDisband:
+                                      _caps?.supports('groups.disband') == true,
+                                  busy: _acting || _sending,
+                                  onFinishMigration: () =>
+                                      unawaited(_confirmAndFinishMigration()),
+                                  onRecheckStatus: () =>
+                                      unawaited(_recheckMigration()),
+                                  onOpenOriginalRoom: () =>
+                                      unawaited(_openOriginalMigrationRoom()),
+                                  onAbandonMigration: () =>
+                                      unawaited(_abandonMigration()),
+                                ),
+                              ] else if (_outgoingMigrationRecord != null) ...[
+                                const SizedBox(height: 12),
+                                OutgoingRoomMigrationBanner(
+                                  record: _outgoingMigrationRecord!,
+                                  busy: _acting || _sending,
+                                  onOpenReplacement: () =>
+                                      unawaited(_openOutgoingReplacementRoom()),
                                 ),
                               ],
-                            ),
-                          ),
-                        ],
-                        if (room.disbanded) ...[
-                          Container(
-                            key: const Key('room-disbanded-banner'),
-                            margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: c.surface2,
-                              borderRadius: BorderRadius.circular(NgRadii.sm),
-                              border: Border.all(color: c.stroke),
-                            ),
-                            child: Text(
-                              l.ng_h1mg_room_disbanded_notice,
-                              style: NgType.bodySmall.copyWith(color: c.text2),
-                            ),
-                          ),
-                        ],
-                        if (_actionError != null) ...[
-                          Container(
-                            key: const Key('room-action-error'),
-                            margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: c.dangerSoft,
-                              borderRadius: BorderRadius.circular(NgRadii.sm),
-                            ),
-                            child: Text(
-                              _actionError!,
-                              style: NgType.bodySmall.copyWith(color: c.danger),
-                            ),
-                          ),
-                        ],
-                        if (_error != null)
-                          Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Text(
-                              _error!,
-                              style: NgType.caption.copyWith(color: c.danger),
-                            ),
-                          ),
-                        ExpansionTile(
-                          key: const Key('room-conversation-details'),
-                          controller: _roomDetailsController,
-                          title: Text(l.ng_room_settings),
-                          onExpansionChanged: (expanded) {
-                            if (expanded) _followConversation = false;
-                          },
-                          initiallyExpanded:
-                              _migrationRecord != null ||
-                              _outgoingMigrationRecord != null ||
-                              room.members.any((m) => m.isPeer),
-                          children: [
-                            GroupConversationOptions(
-                              connection: widget.connection,
-                              roomId: room.roomId,
-                              onHideIdle: (value) {
-                                if (mounted && value != _hideIdle) {
-                                  setState(() => _hideIdle = value);
-                                }
-                              },
-                            ),
-                            _roomHeaderCard(room, driver),
-                            const SizedBox(height: 12),
-                            _membersCard(room, driver),
-                            if (_migrationRecord != null) ...[
-                              const SizedBox(height: 12),
-                              RoomMigrationStatusCard(
-                                record: _migrationRecord!,
-                                readiness: _migrationReadiness,
-                                originalCheck: _migrationOriginalCheck,
-                                originalCheckError:
-                                    _migrationOriginalCheckError,
-                                actionError: _migrationActionError,
-                                canDisband:
-                                    _caps?.supports('groups.disband') == true,
-                                busy: _acting || _sending,
-                                onFinishMigration: () =>
-                                    unawaited(_confirmAndFinishMigration()),
-                                onRecheckStatus: () =>
-                                    unawaited(_recheckMigration()),
-                                onOpenOriginalRoom: () =>
-                                    unawaited(_openOriginalMigrationRoom()),
-                                onAbandonMigration: () =>
-                                    unawaited(_abandonMigration()),
-                              ),
-                            ] else if (_outgoingMigrationRecord != null) ...[
-                              const SizedBox(height: 12),
-                              OutgoingRoomMigrationBanner(
-                                record: _outgoingMigrationRecord!,
-                                busy: _acting || _sending,
-                                onOpenReplacement: () =>
-                                    unawaited(_openOutgoingReplacementRoom()),
-                              ),
-                            ],
-                            if (!room.disbanded &&
-                                _caps?.supports('groups.peer.register') ==
-                                    true &&
-                                room.members.any((m) => m.isPeer)) ...[
-                              const SizedBox(height: 12),
-                              RoomPeerJoinSection(
-                                peerViews: peerMemberStates(
-                                  room.members,
-                                  driver?.peerRoutes ?? const [],
+                              if (!room.disbanded &&
+                                  _caps?.supports('groups.peer.register') ==
+                                      true &&
+                                  room.members.any((m) => m.isPeer)) ...[
+                                const SizedBox(height: 12),
+                                RoomPeerJoinSection(
+                                  peerViews: peerMemberStates(
+                                    room.members,
+                                    driver?.peerRoutes ?? const [],
+                                  ),
+                                  peerErrors: _peerErrors,
+                                  busy: _acting || _sending,
+                                  canStartWithout:
+                                      room.members.length > roomMinMembers &&
+                                      _caps?.supports('groups.create') ==
+                                          true &&
+                                      _caps?.supports('groups.disband') == true,
+                                  onRejoin: (member, status) =>
+                                      unawaited(_rejoinPeer(member, status)),
+                                  onStartWithout: (member) => unawaited(
+                                    _confirmAndStartWithoutPeer(member),
+                                  ),
                                 ),
-                                peerErrors: _peerErrors,
-                                busy: _acting || _sending,
-                                canStartWithout:
-                                    room.members.length > roomMinMembers &&
-                                    _caps?.supports('groups.create') == true &&
-                                    _caps?.supports('groups.disband') == true,
-                                onRejoin: (member, status) =>
-                                    unawaited(_rejoinPeer(member, status)),
-                                onStartWithout: (member) => unawaited(
-                                  _confirmAndStartWithoutPeer(member),
+                              ],
+                              const SizedBox(height: 12),
+                              _contextCard(),
+                            ],
+                          ),
+                          if (_historyHasOlder)
+                            Center(
+                              child: TextButton.icon(
+                                key: const Key('room-load-older'),
+                                onPressed: _loadingOlder ? null : _loadOlder,
+                                icon: const Icon(Icons.history),
+                                label: Text(l.load_more),
+                              ),
+                            ),
+                          if (visibleEvents.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 24),
+                              child: Text(
+                                l.ng_bots_room_hint,
+                                textAlign: TextAlign.center,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.text3,
                                 ),
                               ),
-                            ],
-                            const SizedBox(height: 12),
-                            _contextCard(),
+                            ),
+                          for (final ev in visibleEvents) ...[
+                            if (ev.isBoundedActivity &&
+                                pauses.containsKey(ev.seq))
+                              RoomPausedDiscussionCard(
+                                seq: ev.seq,
+                                paused: pauses[ev.seq]!,
+                                canContinue: _canContinue,
+                                busy: _acting || _sending,
+                                onContinue: () => unawaited(
+                                  _continueDiscussion(ev.discussionEventId),
+                                ),
+                                onStop: () => unawaited(_stop()),
+                              )
+                            else if (ev.isContinued)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
+                                child: Text(
+                                  l.ng_h1mg_room_continued_notice,
+                                  key: Key('room-continued-${ev.seq}'),
+                                ),
+                              )
+                            else
+                              RoomConversationEvent(
+                                event: ev,
+                                presentation: presentation,
+                              ),
+                            if (ev.attachments.isNotEmpty)
+                              RoomAttachmentStrip(
+                                attachments: ev.attachments,
+                                busy: _downloading,
+                                canDownload: _canDownloadAttachment,
+                                onDownload: (item) =>
+                                    unawaited(_downloadAttachment(item)),
+                              ),
                           ],
-                        ),
-                        if (_historyHasOlder)
-                          Center(
-                            child: TextButton.icon(
-                              key: const Key('room-load-older'),
-                              onPressed: _loadingOlder ? null : _loadOlder,
-                              icon: const Icon(Icons.history),
+                          if (_historyHasNewer)
+                            TextButton.icon(
+                              key: const Key('room-load-newer'),
+                              onPressed: _load,
+                              icon: const Icon(Icons.arrow_downward),
                               label: Text(l.load_more),
                             ),
-                          ),
-                        if (visibleEvents.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 24),
-                            child: Text(
-                              l.ng_bots_room_hint,
-                              textAlign: TextAlign.center,
-                              style: NgType.bodySmall.copyWith(color: c.text3),
+                          if (pendingActions.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              l.ng_h1mg_room_pending_actions_title,
+                              key: const Key('room-pending-actions-header'),
+                              style: NgType.label.copyWith(color: c.text2),
                             ),
-                          ),
-                        for (final ev in visibleEvents) ...[
-                          if (ev.isBoundedActivity &&
-                              pauses.containsKey(ev.seq))
-                            RoomPausedDiscussionCard(
-                              seq: ev.seq,
-                              paused: pauses[ev.seq]!,
-                              canContinue: _canContinue,
-                              busy: _acting || _sending,
-                              onContinue: () => unawaited(
-                                _continueDiscussion(ev.discussionEventId),
+                            const SizedBox(height: 8),
+                            for (final action in pendingActions)
+                              RoomPendingActionCard(
+                                action: action,
+                                memberLabel: _memberDisplayName(
+                                  action.memberId,
+                                ),
+                                busy: _acting || _sending,
+                                canApprove: _canApprove,
+                                canDeny: _canDenyApproval,
+                                canRetry: _canRetry,
+                                canDiscard: _canDiscard,
+                                onApprove: () =>
+                                    unawaited(_resolveApproval(action, 'once')),
+                                onDeny: () =>
+                                    unawaited(_resolveApproval(action, 'deny')),
+                                onRetry: () => unawaited(_retryAction(action)),
+                                onDiscard: () =>
+                                    unawaited(_confirmAndDiscard(action)),
+                                onRefresh: () => unawaited(_load()),
                               ),
-                              onStop: () => unawaited(_stop()),
-                            )
-                          else if (ev.isContinued)
+                          ],
+                          if (driver?.lastError != null)
                             Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              padding: const EdgeInsets.all(8),
                               child: Text(
-                                l.ng_h1mg_room_continued_notice,
-                                key: Key('room-continued-${ev.seq}'),
+                                l.ng_room_execution_problem,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.danger,
+                                ),
                               ),
-                            )
-                          else
-                            RoomConversationEvent(
-                              event: ev,
-                              presentation: presentation,
-                            ),
-                          if (ev.attachments.isNotEmpty)
-                            RoomAttachmentStrip(
-                              attachments: ev.attachments,
-                              busy: _downloading,
-                              canDownload: _canDownloadAttachment,
-                              onDownload: (item) =>
-                                  unawaited(_downloadAttachment(item)),
                             ),
                         ],
-                        if (_historyHasNewer)
-                          TextButton.icon(
-                            key: const Key('room-load-newer'),
-                            onPressed: _load,
-                            icon: const Icon(Icons.arrow_downward),
-                            label: Text(l.load_more),
-                          ),
-                        if (pendingActions.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            l.ng_h1mg_room_pending_actions_title,
-                            key: const Key('room-pending-actions-header'),
-                            style: NgType.label.copyWith(color: c.text2),
-                          ),
-                          const SizedBox(height: 8),
-                          for (final action in pendingActions)
-                            RoomPendingActionCard(
-                              action: action,
-                              memberLabel: _memberDisplayName(action.memberId),
-                              busy: _acting || _sending,
-                              canApprove: _canApprove,
-                              canDeny: _canDenyApproval,
-                              canRetry: _canRetry,
-                              canDiscard: _canDiscard,
-                              onApprove: () =>
-                                  unawaited(_resolveApproval(action, 'once')),
-                              onDeny: () =>
-                                  unawaited(_resolveApproval(action, 'deny')),
-                              onRetry: () => unawaited(_retryAction(action)),
-                              onDiscard: () =>
-                                  unawaited(_confirmAndDiscard(action)),
-                              onRefresh: () => unawaited(_load()),
-                            ),
-                        ],
-                        if (driver?.lastError != null)
-                          Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Text(
-                              l.ng_room_execution_problem,
-                              style: NgType.bodySmall.copyWith(color: c.danger),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (!_followConversation ||
-                      _historyHasNewer ||
-                      _jumpingLatest)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        12,
-                        0,
-                        12,
-                        8,
                       ),
-                      child: Center(
-                        child: FilledButton.icon(
-                          key: const Key('room-jump-to-latest'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: c.accent,
-                            foregroundColor: c.onAccent,
-                            elevation: 3,
-                            minimumSize: const Size(48, 48),
-                          ),
-                          onPressed: _jumpingLatest || !_appActive
-                              ? null
-                              : _jumpToLatest,
-                          icon: _jumpingLatest
-                              ? const SizedBox.square(
-                                  dimension: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : const Icon(Icons.arrow_downward, size: 18),
-                          label: Text(
-                            l.release_core_transcript_reader_jump_to_latest,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                      overlay: Offstage(
+                        offstage:
+                            _followConversation &&
+                            !_historyHasNewer &&
+                            !_jumpingLatest,
+                        child: Center(
+                          child: FilledButton.icon(
+                            key: const Key('room-jump-to-latest'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: c.accent,
+                              foregroundColor: c.onAccent,
+                              elevation: 3,
+                              minimumSize: const Size(48, 48),
+                            ),
+                            onPressed: _jumpingLatest || !_appActive
+                                ? null
+                                : _jumpToLatest,
+                            icon: _jumpingLatest
+                                ? const SizedBox.square(
+                                    dimension: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Icon(Icons.arrow_downward, size: 18),
+                            label: Text(
+                              l.release_core_transcript_reader_jump_to_latest,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ),
                       ),
                     ),
+                  ),
                   NgComposerSurface(
                     child: SafeArea(
                       top: false,

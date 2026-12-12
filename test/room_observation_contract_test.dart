@@ -387,6 +387,9 @@ void main() {
     );
     await _ready(tester);
     await _expand(tester);
+    final beforeFloating = tester.getRect(
+      find.byKey(const Key('room-conversation-list')),
+    );
     final scroll = _transcript(tester);
     scroll.jumpTo(0);
     await botsStep(tester, 4);
@@ -398,10 +401,23 @@ void main() {
     );
     expect(bounds.left, greaterThanOrEqualTo(transcript.left));
     expect(bounds.right, lessThanOrEqualTo(transcript.right));
-    // Latest has its own bounded slot: it must not obscure transcript rows
-    // or the expanded activity/composer when the keyboard is visible.
+    // The pill floats inside the message viewport, without a separate bar.
+    expect(
+      transcript,
+      beforeFloating,
+      reason: 'Showing Latest must not reserve a footer bar',
+    );
+    expect(transcript.bottom - bounds.bottom, closeTo(8, 1));
     expect(transcript.height, greaterThan(40));
-    expect(bounds.top, greaterThanOrEqualTo(transcript.bottom));
+    expect(bounds.top, greaterThanOrEqualTo(transcript.top));
+    expect(bounds.bottom, lessThanOrEqualTo(transcript.bottom));
+    expect(
+      find.ancestor(
+        of: latest,
+        matching: find.byKey(const Key('room-transcript-overlay')),
+      ),
+      findsOneWidget,
+    );
     final activity = tester.getRect(
       find.byKey(const Key('room-working-agents-panel')),
     );
