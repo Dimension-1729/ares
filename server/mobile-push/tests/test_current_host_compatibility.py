@@ -98,6 +98,7 @@ def test_real_hosted_asgi_admission_does_not_supply_verified_principal(env, monk
     before = env.profile.database.read_bytes()
     calls = [
         ("GET", "/capabilities", None),
+        ("GET", "/groups/room-a", None),
         ("PUT", "/registrations/hosted-phone", env.body),
         ("POST", "/registrations/hosted-phone/confirm",
          {"generation": 1, "challenge": "not_an_authorised_proof"}),

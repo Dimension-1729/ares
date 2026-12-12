@@ -76,6 +76,12 @@ remains available. This is not a promise to support historical shared stores.
 
 ## Reproducible local evidence
 
+For the later **unfiltered** companion run on core `2527abef2e`, see the
+[host applicability matrix](group-push-host-test-matrix.md). It records
+233 passes, one existing opt-in skip, three legacy-fixture failures and 18
+legacy-fixture setup errors. The focused results below do not imply a green
+full suite or secondary-profile deployment support.
+
 Run `flutter pub get --offline`, focused tests including `test/group_push_test.dart`,
 and `flutter analyze --no-pub`. Use the paired core checkout read-only:
 
