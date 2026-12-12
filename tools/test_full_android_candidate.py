@@ -11,7 +11,8 @@ from tools.prepare_tailscale_android import verify_inputs
 
 
 class FullCandidateContractTests(unittest.TestCase):
-    def test_full_candidate_and_isolated_proof_do_not_drop_flags_or_split(self):
+    @patch.object(build, 'verify_dependencies')
+    def test_full_candidate_and_isolated_proof_do_not_drop_flags_or_split(self, verify):
         with tempfile.TemporaryDirectory() as tmp:
             for proof in (False, True):
                 env, command=build.build_configuration(proof=proof,cache=Path(tmp))
@@ -22,6 +23,8 @@ class FullCandidateContractTests(unittest.TestCase):
                 self.assertNotIn('--split-per-abi',command)
                 self.assertNotIn('ORG_GRADLE_PROJECT_android.injected.signing.store.password',env)
                 self.assertEqual(env['ARES_BUILD_PROFILE'],'full-private-candidate')
+        self.assertEqual(verify.call_count, 2)
+        verify.assert_called_with(build.ROOT)
 
     def test_profile_flag_mismatch_or_missing_feature_is_fatal(self):
         profile=json.loads(build.PROFILE.read_text())
@@ -97,5 +100,6 @@ class FullCandidateContractTests(unittest.TestCase):
 # The existing release/PR quality entrypoint must exercise profile rejection
 # fixtures as well as full APK checks (unittest collects imported TestCases).
 from tools.test_tailscale_artifact_profiles import HostArtifactTests
+from tools.test_android_dependency_preflight import AndroidDependencyPreflightTests
 
 if __name__=='__main__': unittest.main()

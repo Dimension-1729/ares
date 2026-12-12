@@ -2,7 +2,7 @@
 import base64
 from pathlib import Path
 import subprocess
-from tools.build_full_android_candidate import ROOT, build_configuration
+from tools.build_full_android_candidate import ROOT, build_configuration, prepare_dependencies
 
 
 def main():
@@ -10,6 +10,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runtime-cache',type=Path,required=True)
     args=parser.parse_args()
+    prepare_dependencies(root=ROOT)
     env, command=build_configuration(proof=True,cache=args.runtime_cache)
     definitions=','.join(base64.b64encode(arg.split('=',1)[1].encode()).decode()
                          for arg in command if arg.startswith('--dart-define='))
