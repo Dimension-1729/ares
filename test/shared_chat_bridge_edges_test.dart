@@ -202,6 +202,78 @@ void main() {
   );
 
   test(
+    'plain image send does not require shared-bot support on an old host',
+    () async {
+      final root = await Directory.systemTemp.createTemp('ares-plain-image-');
+      final paths = PathProviderPlatform.instance;
+      PathProviderPlatform.instance = _Paths(root);
+      addTearDown(() async {
+        PathProviderPlatform.instance = paths;
+        await root.delete(recursive: true);
+      });
+      final frame = (bridgeWire['frames'] as List).firstWhere(
+        (frame) =>
+            frame['method'] == 'chat.bridge.attachment' &&
+            base64Decode(
+                  frame['response']['result']['value']['content_base64']
+                      as String,
+                ).length ==
+                69,
+      );
+      final bytes = base64Decode(
+        frame['response']['result']['value']['content_base64'] as String,
+      );
+      final file = await File('${root.path}/plain.png').writeAsBytes(bytes);
+      final draft = AttachmentDraft(
+        id: 'plain',
+        cachedPath: file.path,
+        name: 'plain.png',
+        byteLength: bytes.length,
+        mediaType: 'image/png',
+        kind: AttachmentDraftKind.image,
+        sanitized: true,
+      );
+      final fixture = SharedBridgeFixture();
+      await fixture.start();
+      addTearDown(fixture.close);
+      await fixture.chat.chooseBotTurnMode(NgBotTurnMode.serverShared);
+      fixture.oldHost = true;
+      fixture.enabled = false;
+      expect(
+        await fixture.chat.send(
+          'Describe this image',
+          attachments: [draft],
+          composerImageText: 'Describe this image',
+          submissionId: 'ordinary-image',
+        ),
+        isTrue,
+        reason: 'A normal image is not a request to run a shared bot turn.',
+      );
+      expect(fixture.server.calls('image.attach_bytes'), hasLength(1));
+      expect(fixture.server.calls('prompt.submit'), hasLength(1));
+      expect(fixture.server.calls('chat.bridge.stage'), isEmpty);
+      expect(fixture.server.calls('session.create'), isEmpty);
+      expect(fixture.chat.inlineBotTurns, isEmpty);
+      expect(
+        await fixture.chat.send(
+          '@ops describe this image',
+          attachments: [draft],
+          composerImageText: '@ops describe this image',
+          submissionId: 'explicit-shared-image',
+        ),
+        isFalse,
+      );
+      expect(fixture.server.calls('image.attach_bytes'), hasLength(1));
+      expect(fixture.server.calls('prompt.submit'), hasLength(1));
+      expect(fixture.server.calls('session.create'), isEmpty);
+      expect(
+        fixture.chat.items.whereType<NgUserItem>().last.failure,
+        contains('compatible server update'),
+      );
+    },
+  );
+
+  test(
     'source photo stages the ORIGINAL prepared-image wire submission, not its composer logical id; disabled sharing blocks upload first',
     () async {
       final root = await Directory.systemTemp.createTemp('ares-shared-image-');
@@ -242,7 +314,7 @@ void main() {
       f.enabled = false;
       expect(
         await f.chat.send(
-          'photo without tags',
+          '@ops photo with disabled sharing',
           attachments: [await image('disabled')],
           submissionId: 'disabled-photo',
         ),
@@ -273,7 +345,13 @@ void main() {
       expect(f.server.calls('session.create'), isEmpty);
       // This fixture deliberately returns the recorded *other* source receipt;
       // exact source correlation refuses it instead of inventing a child link.
-      expect(f.chat.inlineBotTurns.single.phase, 'held_unknown');
+      expect(
+        f.chat.inlineBotTurns
+            .where((entry) => entry.submission == 'photo-logical')
+            .single
+            .phase,
+        'held_unknown',
+      );
     },
   );
 }

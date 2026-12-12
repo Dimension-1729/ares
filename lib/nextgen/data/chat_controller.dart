@@ -4267,10 +4267,11 @@ class NgChatController extends ChangeNotifier
         await _inlineBots.restore();
         final frozen =
             _inlineBots.shared._intents[effectiveSubmissionId]?['mode'];
-        final sharedIngress =
-            frozen == NgBotTurnMode.serverShared.name ||
-            (frozen == null &&
-                _inlineBots.shared.mode == NgBotTurnMode.serverShared);
+        // The setting chooses transport for an identified bot request, not
+        // for every source-chat attachment. An untagged image has no shared
+        // intent and must not acquire a bridge prerequisite from that setting.
+        // Existing shared intents (including retries) still fail closed.
+        final sharedIngress = frozen == NgBotTurnMode.serverShared.name;
         if (sharedIngress) await _inlineBots.shared.requireReady(const []);
         checkOwner();
       }
