@@ -554,10 +554,10 @@ class _NgChatViewState extends State<NgChatView>
       item.text.length + item.reasoning.length + item.tools.length,
     NgInlineBotItem() =>
       item.chat?.items.fold<int>(
-        0,
-        (size, child) => size + _itemTailSize(child),
-      ) ??
-      0,
+            0,
+            (size, child) => size + _itemTailSize(child),
+          ) ??
+          0,
     NgUserItem() => item.text.length,
     NgNoticeItem() => item.text.length,
     _ => 0,
@@ -630,7 +630,8 @@ class _NgChatViewState extends State<NgChatView>
       if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
       if (_followReply) {
         if (chat.viewingHistoryWindow) return;
-        if (_transcriptRows[chat.transcriptItems.last.key]?.currentContext != null) {
+        if (_transcriptRows[chat.transcriptItems.last.key]?.currentContext !=
+            null) {
           _alignReplyStart();
           return;
         }
@@ -3338,424 +3339,435 @@ class _NgChatViewState extends State<NgChatView>
             final radio = compactTools ? compactRadioTool(context) : null;
             return KeyboardInsetGuard(
               child: Scaffold(
-              backgroundColor: c.background,
-              appBar: AppBar(
                 backgroundColor: c.background,
-                surfaceTintColor: Colors.transparent,
-                automaticallyImplyLeading: false,
-                leading: widget.onClose != null
-                    ? CloseButton(onPressed: widget.onClose)
-                    : widget.agent?.showBack == true
-                    ? const BackButton(key: ValueKey('ng-agent-chat-back'))
-                    : widget.onOpenSidebar == null
-                    ? null
-                    : ListenableBuilder(
-                        listenable: widget.sessions == null
-                            ? const _NoListenable()
-                            : Listenable.merge([widget.sessions, gateway]),
-                        builder: (context, _) {
-                          final unread = widget.sessions?.unreadCount ?? 0;
-                          final dot = switch (widget.sessions?.topAttention) {
-                            NgChatAttention.waiting => c.warning,
-                            NgChatAttention.finished => c.success,
-                            _ => c.accent,
-                          };
-                          return IconButton(
-                            key: const ValueKey('ng-sidebar-button'),
-                            tooltip: unread > 0
-                                ? ngL.ng_chats_unread(unread)
-                                : ngL.ng_chats,
-                            icon: Badge(
-                              isLabelVisible: unread > 0,
-                              smallSize: 8,
-                              backgroundColor: dot,
-                              child: const Icon(Icons.view_sidebar_outlined),
-                            ),
-                            onPressed: widget.onOpenSidebar,
-                          );
-                        },
-                      ),
-                titleSpacing: 0,
-                title: widget.agent != null
-                    ? Padding(
-                        padding: EdgeInsetsDirectional.only(
-                          start: widget.agent!.showBack ? 0 : 16,
+                appBar: AppBar(
+                  backgroundColor: c.background,
+                  surfaceTintColor: Colors.transparent,
+                  automaticallyImplyLeading: false,
+                  leading: widget.onClose != null
+                      ? CloseButton(onPressed: widget.onClose)
+                      : widget.agent?.showBack == true
+                      ? const BackButton(key: ValueKey('ng-agent-chat-back'))
+                      : widget.onOpenSidebar == null
+                      ? null
+                      : ListenableBuilder(
+                          listenable: widget.sessions == null
+                              ? const _NoListenable()
+                              : Listenable.merge([widget.sessions, gateway]),
+                          builder: (context, _) {
+                            final unread = widget.sessions?.unreadCount ?? 0;
+                            final dot = switch (widget.sessions?.topAttention) {
+                              NgChatAttention.waiting => c.warning,
+                              NgChatAttention.finished => c.success,
+                              _ => c.accent,
+                            };
+                            return IconButton(
+                              key: const ValueKey('ng-sidebar-button'),
+                              tooltip: unread > 0
+                                  ? ngL.ng_chats_unread(unread)
+                                  : ngL.ng_chats,
+                              icon: Badge(
+                                isLabelVisible: unread > 0,
+                                smallSize: 8,
+                                backgroundColor: dot,
+                                child: const Icon(Icons.view_sidebar_outlined),
+                              ),
+                              onPressed: widget.onOpenSidebar,
+                            );
+                          },
                         ),
-                        child: Row(
-                          key: const ValueKey('ng-agent-chat-title'),
-                          children: [
-                            widget.agent!.face(32),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          widget.agent!.name,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: NgType.heading.copyWith(
-                                            color: c.text,
+                  titleSpacing: 0,
+                  title: widget.agent != null
+                      ? Padding(
+                          padding: EdgeInsetsDirectional.only(
+                            start: widget.agent!.showBack ? 0 : 16,
+                          ),
+                          child: Row(
+                            key: const ValueKey('ng-agent-chat-title'),
+                            children: [
+                              widget.agent!.face(32),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Flexible(
+                                          child: Text(
+                                            widget.agent!.name,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: NgType.heading.copyWith(
+                                              color: c.text,
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      if (widget.agent!.status
-                                          case final status?)
-                                        status(context),
-                                    ],
-                                  ),
-                                  _subtitleLabel(state, c),
-                                ],
+                                        if (widget.agent!.status
+                                            case final status?)
+                                          status(context),
+                                      ],
+                                    ),
+                                    _subtitleLabel(state, c),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : GestureDetector(
-                        onTap: chat.isNew ? null : _rename,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              chat.title.isEmpty ? ngL.ng_new_chat : chat.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: NgType.heading.copyWith(color: c.text),
-                            ),
-                            _subtitleLabel(state, c),
-                          ],
-                        ),
-                      ),
-                actions: [
-                  PresentationChrome(
-                    compact: compactTools,
-                    activity: chat.running
-                        ? PetActivity.working
-                        : _companionUnread
-                        ? PetActivity.completed
-                        : PetActivity.idle,
-                    unread: _companionUnread,
-                    onCompose: () {
-                      setState(() => _companionUnread = false);
-                      _focus.requestFocus();
-                    },
-                  ),
-                  if (chat.items.isNotEmpty)
-                    IconButton(
-                      tooltip:
-                          context.sharedL10n.release_chat_find_in_transcript,
-                      icon: const Icon(Icons.find_in_page_outlined),
-                      onPressed: () => _reader.currentState?.open(),
-                    ),
-                  if (fileId != null && fileOwner != null && !_showSessionFiles)
-                    IconButton(
-                      tooltip: context
-                          .sharedL10n
-                          .release_core_session_files_view_session_files,
-                      icon: const Icon(Icons.account_tree_outlined),
-                      onPressed: () => setState(() => _showSessionFiles = true),
-                    ),
-                  if (!compactTools) ...[
-                    GatewayWakeToolbarButton(
-                      controller: _wake,
-                      sessionId: chat.storedId ?? chat.runtimeId,
-                      onNotice: (msg) => ngToast(context, msg),
-                    ),
-                    if (_voiceMode.hasStatus)
-                      IconButton(
-                        key: const ValueKey('voice-engine-toolbar'),
-                        tooltip: ngL.voice_engine_title,
-                        icon: const Icon(Icons.graphic_eq),
-                        onPressed: () => unawaited(
-                          showVoiceEngineSheet(
-                            context,
-                            controller: _voiceMode,
-                            disabled: _liveEngine?.active == true,
+                            ],
+                          ),
+                        )
+                      : GestureDetector(
+                          onTap: chat.isNew ? null : _rename,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                chat.title.isEmpty
+                                    ? ngL.ng_new_chat
+                                    : chat.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: NgType.heading.copyWith(color: c.text),
+                              ),
+                              _subtitleLabel(state, c),
+                            ],
                           ),
                         ),
-                      ),
-                    if (widget.onOpenCommandPalette != null)
-                      IconButton(
-                        key: const ValueKey('app-command-palette-button'),
-                        tooltip: ngL.palette_open,
-                        icon: const Icon(Icons.keyboard_command_key),
-                        onPressed: widget.onOpenCommandPalette,
-                      ),
-                    if (chat.storedId case final id?)
-                      IconButton(
-                        tooltip: context
-                            .sharedL10n
-                            .release_chat_open_browser_preview,
-                        icon: const Icon(Icons.web_asset),
-                        onPressed: () => setState(() {
-                          chat.agentBrowser.close();
-                          _preview.open(chat.gateway.workspace, id);
-                        }),
-                      ),
-                    if (!AgentBrowserPlatform.instance.isParkedBuild &&
-                        AgentBrowserPlatform.instance.isSupportedPlatform)
-                      IconButton(
-                        key: const ValueKey('open-agent-browser'),
-                        tooltip: ngL.ng_agent_browser_open_menu,
-                        icon: const Icon(Icons.public_rounded),
-                        onPressed: () => unawaited(_openAgentBrowserManually()),
-                      ),
-                    if (showQueue)
-                      IconButton(
-                        tooltip: context
-                            .sharedL10n
-                            .release_core_gateway_queue_screen_gateway_queue,
-                        icon: const Icon(Icons.queue),
-                        onPressed: () => _openGatewayQueue(chat, parentId!),
-                      ),
-                    if (workers != null)
-                      IconButton(
-                        tooltip: ngL.workspace_workers,
-                        icon: const Icon(Icons.hub_outlined),
-                        onPressed: () => workers.open(context),
-                      ),
-                    if (chat.canUndo)
-                      IconButton(
-                        key: const ValueKey('ng-chat-undo-btn'),
-                        tooltip: ngL.ng_h1se_undo_last_turn,
-                        icon: const Icon(Icons.undo),
-                        onPressed: () => unawaited(_undoLastTurn()),
-                      ),
-                    IconButton(
-                      key: const ValueKey('session-history'),
-                      tooltip: chat.storedId == null
-                          ? ngL.ng_import_claude_or_codex
-                          : ngL.ng_session_history,
-                      // Its own icon: Session files next to it is the tree.
-                      icon: const Icon(Icons.manage_history),
-                      onPressed: () => _openHistory(chat.storedId),
+                  actions: [
+                    PresentationChrome(
+                      compact: compactTools,
+                      activity: chat.running
+                          ? PetActivity.working
+                          : _companionUnread
+                          ? PetActivity.completed
+                          : PetActivity.idle,
+                      unread: _companionUnread,
+                      onCompose: () {
+                        setState(() => _companionUnread = false);
+                        _focus.requestFocus();
+                      },
                     ),
-                  ] else
-                    // Narrow panes (< 480 px) fold chat tools into one menu.
-                    ListenableBuilder(
-                      listenable: Listenable.merge([_wake, _voiceMode]),
-                      builder: (context, _) => PopupMenuButton<String>(
-                        key: const ValueKey('chat-tools-menu'),
-                        tooltip: context.sharedL10n.release_chat_more_tools,
-                        icon: const Icon(Icons.widgets_outlined),
-                        onSelected: (tool) async {
-                          if (tool == 'app-command-palette') {
-                            widget.onOpenCommandPalette?.call();
-                            return;
-                          }
-                          if (tool == voiceEngineToolValue) {
-                            await showVoiceEngineSheet(
+                    if (chat.items.isNotEmpty)
+                      IconButton(
+                        tooltip:
+                            context.sharedL10n.release_chat_find_in_transcript,
+                        icon: const Icon(Icons.find_in_page_outlined),
+                        onPressed: () => _reader.currentState?.open(),
+                      ),
+                    if (fileId != null &&
+                        fileOwner != null &&
+                        !_showSessionFiles)
+                      IconButton(
+                        tooltip: context
+                            .sharedL10n
+                            .release_core_session_files_view_session_files,
+                        icon: const Icon(Icons.account_tree_outlined),
+                        onPressed: () =>
+                            setState(() => _showSessionFiles = true),
+                      ),
+                    if (!compactTools) ...[
+                      GatewayWakeToolbarButton(
+                        controller: _wake,
+                        sessionId: chat.storedId ?? chat.runtimeId,
+                        onNotice: (msg) => ngToast(context, msg),
+                      ),
+                      if (_voiceMode.hasStatus)
+                        IconButton(
+                          key: const ValueKey('voice-engine-toolbar'),
+                          tooltip: ngL.voice_engine_title,
+                          icon: const Icon(Icons.graphic_eq),
+                          onPressed: () => unawaited(
+                            showVoiceEngineSheet(
                               context,
                               controller: _voiceMode,
                               disabled: _liveEngine?.active == true,
-                            );
-                            return;
-                          }
-                          if (tool == wakeWordToolValue) {
-                            final sid = chat.storedId ?? chat.runtimeId;
-                            final wasOn =
-                                _wake.state.listening ||
-                                (_wake.state.enabled && _wake.state.paused);
-                            final ok = await _wake.toggle(sessionId: sid);
-                            if (!ok &&
-                                !wasOn &&
-                                context.mounted &&
-                                _wake.state.notice.isNotEmpty) {
-                              ngToast(context, _wake.state.notice);
-                            }
-                            return;
-                          }
-                          if (tool == radioToolValue) {
-                            final current = compactRadioTool(context);
-                            if (current != null) {
-                              unawaited(showAresRadioSheet(context, current));
-                            }
-                            return;
-                          }
-                          final id = chat.storedId;
-                          if (tool == 'browser' && id != null) {
-                            setState(() {
-                              chat.agentBrowser.close();
-                              _preview.open(chat.gateway.workspace, id);
-                            });
-                          }
-                          if (tool == 'agent-browser') {
-                            unawaited(_openAgentBrowserManually());
-                          }
-                          if (tool == 'queue' && showQueue) {
-                            _openGatewayQueue(chat, parentId!);
-                          }
-                          if (tool == 'workers') workers?.open(context);
-                          if (tool == 'undo') unawaited(_undoLastTurn());
-                          if (tool == 'history') _openHistory(id);
-                        },
-                        itemBuilder: (_) => [
-                          if (widget.onOpenCommandPalette != null)
-                            PopupMenuItem(
-                              value: 'app-command-palette',
-                              child: ListTile(
-                                leading: const Icon(Icons.keyboard_command_key),
-                                title: Text(ngL.palette_open),
-                              ),
-                            ),
-                          if (_wake.state.offered)
-                            wakeWordToolItem(context, _wake.state),
-                          if (_voiceMode.hasStatus)
-                            voiceEngineToolItem(context, _voiceMode),
-                          if (chat.storedId != null)
-                            PopupMenuItem(
-                              value: 'browser',
-                              child: ListTile(
-                                leading: const Icon(Icons.web_asset),
-                                title: Text(
-                                  context
-                                      .sharedL10n
-                                      .release_chat_open_browser_preview,
-                                ),
-                              ),
-                            ),
-                          if (!AgentBrowserPlatform.instance.isParkedBuild &&
-                              AgentBrowserPlatform.instance.isSupportedPlatform)
-                            PopupMenuItem(
-                              value: 'agent-browser',
-                              child: ListTile(
-                                leading: const Icon(Icons.public_rounded),
-                                title: Text(ngL.ng_agent_browser_open_menu),
-                              ),
-                            ),
-                          if (showQueue)
-                            PopupMenuItem(
-                              value: 'queue',
-                              child: ListTile(
-                                leading: const Icon(Icons.queue),
-                                title: Text(
-                                  context
-                                      .sharedL10n
-                                      .release_core_gateway_queue_screen_gateway_queue,
-                                ),
-                              ),
-                            ),
-                          if (workers != null)
-                            PopupMenuItem(
-                              value: 'workers',
-                              child: ListTile(
-                                leading: const Icon(Icons.hub_outlined),
-                                title: Text(ngL.workspace_workers),
-                              ),
-                            ),
-                          if (chat.canUndo)
-                            PopupMenuItem(
-                              key: const ValueKey('ng-chat-undo-menu-item'),
-                              value: 'undo',
-                              child: ListTile(
-                                leading: const Icon(Icons.undo),
-                                title: Text(ngL.ng_h1se_undo_last_turn),
-                              ),
-                            ),
-                          PopupMenuItem(
-                            value: 'history',
-                            child: ListTile(
-                              leading: const Icon(Icons.manage_history),
-                              title: Text(
-                                chat.storedId == null
-                                    ? ngL.ng_import_claude_or_codex
-                                    : ngL.ng_session_history,
-                              ),
                             ),
                           ),
-                          if (radio != null) radioToolItem(context),
-                        ],
+                        ),
+                      if (widget.onOpenCommandPalette != null)
+                        IconButton(
+                          key: const ValueKey('app-command-palette-button'),
+                          tooltip: ngL.palette_open,
+                          icon: const Icon(Icons.keyboard_command_key),
+                          onPressed: widget.onOpenCommandPalette,
+                        ),
+                      if (chat.storedId case final id?)
+                        IconButton(
+                          tooltip: context
+                              .sharedL10n
+                              .release_chat_open_browser_preview,
+                          icon: const Icon(Icons.web_asset),
+                          onPressed: () => setState(() {
+                            chat.agentBrowser.close();
+                            _preview.open(chat.gateway.workspace, id);
+                          }),
+                        ),
+                      if (!AgentBrowserPlatform.instance.isParkedBuild &&
+                          AgentBrowserPlatform.instance.isSupportedPlatform)
+                        IconButton(
+                          key: const ValueKey('open-agent-browser'),
+                          tooltip: ngL.ng_agent_browser_open_menu,
+                          icon: const Icon(Icons.public_rounded),
+                          onPressed: () =>
+                              unawaited(_openAgentBrowserManually()),
+                        ),
+                      if (showQueue)
+                        IconButton(
+                          tooltip: context
+                              .sharedL10n
+                              .release_core_gateway_queue_screen_gateway_queue,
+                          icon: const Icon(Icons.queue),
+                          onPressed: () => _openGatewayQueue(chat, parentId!),
+                        ),
+                      if (workers != null)
+                        IconButton(
+                          tooltip: ngL.workspace_workers,
+                          icon: const Icon(Icons.hub_outlined),
+                          onPressed: () => workers.open(context),
+                        ),
+                      if (chat.canUndo)
+                        IconButton(
+                          key: const ValueKey('ng-chat-undo-btn'),
+                          tooltip: ngL.ng_h1se_undo_last_turn,
+                          icon: const Icon(Icons.undo),
+                          onPressed: () => unawaited(_undoLastTurn()),
+                        ),
+                      IconButton(
+                        key: const ValueKey('session-history'),
+                        tooltip: chat.storedId == null
+                            ? ngL.ng_import_claude_or_codex
+                            : ngL.ng_session_history,
+                        // Its own icon: Session files next to it is the tree.
+                        icon: const Icon(Icons.manage_history),
+                        onPressed: () => _openHistory(chat.storedId),
                       ),
-                    ),
-                  if (chat.usage != null)
-                    IconButton(
-                      tooltip: ngL.ng_usage,
-                      icon: const Icon(Icons.data_usage),
-                      onPressed: _showUsage,
-                    ),
-                  if (widget.onNewChat != null)
-                    IconButton(
-                      tooltip: ngL.ng_new_chat,
-                      icon: const Icon(Icons.edit_square),
-                      onPressed: widget.onNewChat,
-                    ),
-                ],
-              ),
-              body: SessionFilesLayout(
-                files: !_showSessionFiles || fileId == null || fileOwner == null
-                    ? null
-                    : SessionFilesView(
-                        owner: fileOwner,
-                        route: fileOwner.route(storedSessionId: fileId),
-                        audioFilesClient: _filesClient,
-                        startOnGit: _openGit,
-                        focusGitFile: _gitFocus,
-                        onGitClosed: () => setState(() => _openGit = false),
-                        onHandOff: (text) {
-                          final current = _input.text.trim();
-                          _input.text = current.isEmpty
-                              ? text
-                              : '$current\n$text';
-                          setState(() {
-                            _openGit = false;
-                            _showSessionFiles = false;
-                          });
-                        },
-                        onClose: () =>
-                            setState(() => _showSessionFiles = false),
-                        onReference: (ref) {
-                          if (chat != fileChat ||
-                              chat.storedId != fileId ||
-                              !identical(
-                                NgScope.of(context).gateway,
-                                gateway,
-                              )) {
-                            return;
-                          }
-                          appendWorkspaceReference(_input, ref);
-                          setState(() => _showSessionFiles = false);
-                        },
-                      ),
-                child: Column(
-                  children: [
-                    if (!state.isConnected) _connectionBanner(c, gateway),
-                    // The body's real height under the connection banner:
-                    // Scaffold has already taken the keyboard off it, so
-                    // cards above the composer size from it.
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, body) => Column(
-                          children: [
-                            Expanded(child: _transcript(c)),
-                            // Everything under the transcript shares one
-                            // strip bounded by the body (which the keyboard
-                            // has already shrunk): the cards keep their own
-                            // caps and the composer takes what is left, so
-                            // it is never pushed under the keyboard.
-                            ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxHeight: ngComposerStripMaxHeight(
-                                  body.maxHeight,
+                    ] else
+                      // Narrow panes (< 480 px) fold chat tools into one menu.
+                      ListenableBuilder(
+                        listenable: Listenable.merge([_wake, _voiceMode]),
+                        builder: (context, _) => PopupMenuButton<String>(
+                          key: const ValueKey('chat-tools-menu'),
+                          tooltip: context.sharedL10n.release_chat_more_tools,
+                          icon: const Icon(Icons.widgets_outlined),
+                          onSelected: (tool) async {
+                            if (tool == 'app-command-palette') {
+                              widget.onOpenCommandPalette?.call();
+                              return;
+                            }
+                            if (tool == voiceEngineToolValue) {
+                              await showVoiceEngineSheet(
+                                context,
+                                controller: _voiceMode,
+                                disabled: _liveEngine?.active == true,
+                              );
+                              return;
+                            }
+                            if (tool == wakeWordToolValue) {
+                              final sid = chat.storedId ?? chat.runtimeId;
+                              final wasOn =
+                                  _wake.state.listening ||
+                                  (_wake.state.enabled && _wake.state.paused);
+                              final ok = await _wake.toggle(sessionId: sid);
+                              if (!ok &&
+                                  !wasOn &&
+                                  context.mounted &&
+                                  _wake.state.notice.isNotEmpty) {
+                                ngToast(context, _wake.state.notice);
+                              }
+                              return;
+                            }
+                            if (tool == radioToolValue) {
+                              final current = compactRadioTool(context);
+                              if (current != null) {
+                                unawaited(showAresRadioSheet(context, current));
+                              }
+                              return;
+                            }
+                            final id = chat.storedId;
+                            if (tool == 'browser' && id != null) {
+                              setState(() {
+                                chat.agentBrowser.close();
+                                _preview.open(chat.gateway.workspace, id);
+                              });
+                            }
+                            if (tool == 'agent-browser') {
+                              unawaited(_openAgentBrowserManually());
+                            }
+                            if (tool == 'queue' && showQueue) {
+                              _openGatewayQueue(chat, parentId!);
+                            }
+                            if (tool == 'workers') workers?.open(context);
+                            if (tool == 'undo') unawaited(_undoLastTurn());
+                            if (tool == 'history') _openHistory(id);
+                          },
+                          itemBuilder: (_) => [
+                            if (widget.onOpenCommandPalette != null)
+                              PopupMenuItem(
+                                value: 'app-command-palette',
+                                child: ListTile(
+                                  leading: const Icon(
+                                    Icons.keyboard_command_key,
+                                  ),
+                                  title: Text(ngL.palette_open),
                                 ),
                               ),
-                              child: _bottomStrip(
-                                c,
-                                state,
-                                gateway,
-                                body.maxHeight,
+                            if (_wake.state.offered)
+                              wakeWordToolItem(context, _wake.state),
+                            if (_voiceMode.hasStatus)
+                              voiceEngineToolItem(context, _voiceMode),
+                            if (chat.storedId != null)
+                              PopupMenuItem(
+                                value: 'browser',
+                                child: ListTile(
+                                  leading: const Icon(Icons.web_asset),
+                                  title: Text(
+                                    context
+                                        .sharedL10n
+                                        .release_chat_open_browser_preview,
+                                  ),
+                                ),
+                              ),
+                            if (!AgentBrowserPlatform.instance.isParkedBuild &&
+                                AgentBrowserPlatform
+                                    .instance
+                                    .isSupportedPlatform)
+                              PopupMenuItem(
+                                value: 'agent-browser',
+                                child: ListTile(
+                                  leading: const Icon(Icons.public_rounded),
+                                  title: Text(ngL.ng_agent_browser_open_menu),
+                                ),
+                              ),
+                            if (showQueue)
+                              PopupMenuItem(
+                                value: 'queue',
+                                child: ListTile(
+                                  leading: const Icon(Icons.queue),
+                                  title: Text(
+                                    context
+                                        .sharedL10n
+                                        .release_core_gateway_queue_screen_gateway_queue,
+                                  ),
+                                ),
+                              ),
+                            if (workers != null)
+                              PopupMenuItem(
+                                value: 'workers',
+                                child: ListTile(
+                                  leading: const Icon(Icons.hub_outlined),
+                                  title: Text(ngL.workspace_workers),
+                                ),
+                              ),
+                            if (chat.canUndo)
+                              PopupMenuItem(
+                                key: const ValueKey('ng-chat-undo-menu-item'),
+                                value: 'undo',
+                                child: ListTile(
+                                  leading: const Icon(Icons.undo),
+                                  title: Text(ngL.ng_h1se_undo_last_turn),
+                                ),
+                              ),
+                            PopupMenuItem(
+                              value: 'history',
+                              child: ListTile(
+                                leading: const Icon(Icons.manage_history),
+                                title: Text(
+                                  chat.storedId == null
+                                      ? ngL.ng_import_claude_or_codex
+                                      : ngL.ng_session_history,
+                                ),
                               ),
                             ),
+                            if (radio != null) radioToolItem(context),
                           ],
                         ),
                       ),
-                    ),
+                    if (chat.usage != null)
+                      IconButton(
+                        tooltip: ngL.ng_usage,
+                        icon: const Icon(Icons.data_usage),
+                        onPressed: _showUsage,
+                      ),
+                    if (widget.onNewChat != null)
+                      IconButton(
+                        tooltip: ngL.ng_new_chat,
+                        icon: const Icon(Icons.edit_square),
+                        onPressed: widget.onNewChat,
+                      ),
                   ],
                 ),
-              ),
+                body: SessionFilesLayout(
+                  files:
+                      !_showSessionFiles || fileId == null || fileOwner == null
+                      ? null
+                      : SessionFilesView(
+                          owner: fileOwner,
+                          route: fileOwner.route(storedSessionId: fileId),
+                          audioFilesClient: _filesClient,
+                          startOnGit: _openGit,
+                          focusGitFile: _gitFocus,
+                          onGitClosed: () => setState(() => _openGit = false),
+                          onHandOff: (text) {
+                            final current = _input.text.trim();
+                            _input.text = current.isEmpty
+                                ? text
+                                : '$current\n$text';
+                            setState(() {
+                              _openGit = false;
+                              _showSessionFiles = false;
+                            });
+                          },
+                          onClose: () =>
+                              setState(() => _showSessionFiles = false),
+                          onReference: (ref) {
+                            if (chat != fileChat ||
+                                chat.storedId != fileId ||
+                                !identical(
+                                  NgScope.of(context).gateway,
+                                  gateway,
+                                )) {
+                              return;
+                            }
+                            appendWorkspaceReference(_input, ref);
+                            setState(() => _showSessionFiles = false);
+                          },
+                        ),
+                  child: Column(
+                    children: [
+                      if (!state.isConnected) _connectionBanner(c, gateway),
+                      // The body's real height under the connection banner:
+                      // Scaffold has already taken the keyboard off it, so
+                      // cards above the composer size from it.
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, body) => Column(
+                            children: [
+                              Expanded(child: _transcript(c)),
+                              // Everything under the transcript shares one
+                              // strip bounded by the body (which the keyboard
+                              // has already shrunk): the cards keep their own
+                              // caps and the composer takes what is left, so
+                              // it is never pushed under the keyboard.
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight: ngComposerStripMaxHeight(
+                                    body.maxHeight,
+                                  ),
+                                ),
+                                child: _bottomStrip(
+                                  c,
+                                  state,
+                                  gateway,
+                                  body.maxHeight,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             );
           },
@@ -5057,7 +5069,12 @@ class _NgChatViewState extends State<NgChatView>
                       label: ngL.ng_attach,
                       onPressed: _preparing ? null : _attach,
                     ),
-                    if (chat.dispatchInlineBotMentions && !chat.inlineBotChild)
+                    // Preserve live voice's Stop/mute/interrupt touch targets
+                    // on narrow phones. Context setup returns when voice stops.
+                    if (chat.dispatchInlineBotMentions &&
+                        !chat.inlineBotChild &&
+                        !(_liveEngine?.active == true &&
+                            MediaQuery.sizeOf(context).width < 360))
                       NgSharedBotSetupButton(chat: chat),
                     // The model pill may grow into the row's available width;
                     // its text only truncates when that real limit is reached.
@@ -5687,7 +5704,9 @@ class _SessionChipSyntax extends md.InlineSyntax {
     final id = match[1]!;
     if (!_validSessionId(id) ||
         (match.start > 0 &&
-            RegExp(r'[A-Za-z0-9_@]').hasMatch(parser.source[match.start - 1]))) {
+            RegExp(
+              r'[A-Za-z0-9_@]',
+            ).hasMatch(parser.source[match.start - 1]))) {
       return false;
     }
     parser.writeText();
@@ -7029,7 +7048,9 @@ class _InputPanelState extends State<_InputPanel> with WidgetsBindingObserver {
                           _clarifyError = null;
                           final on = !_picked[i].contains(choice);
                           if (!r.questions[i].multiSelect) _picked[i].clear();
-                          on ? _picked[i].add(choice) : _picked[i].remove(choice);
+                          on
+                              ? _picked[i].add(choice)
+                              : _picked[i].remove(choice);
                         }),
                 ),
               ),

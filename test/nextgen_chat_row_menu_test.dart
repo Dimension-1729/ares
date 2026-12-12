@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hermes_android/core/bots/agent_activity.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/dashboard_api_client.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
@@ -332,7 +333,11 @@ void main() {
           final title = tester.getRect(find.text('Unread one'));
           final dot = tester.getRect(_dot('Finished, unread reply'));
           final spinner = tester.getRect(
-            find.byType(CircularProgressIndicator),
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is AgentActivityHalo &&
+                  widget.activity == AgentActivity.working,
+            ),
           );
 
           final mouse = await tester.createGesture(
@@ -353,13 +358,19 @@ void main() {
           expect(button.right, lessThanOrEqualTo(dot.left));
           expect(button.overlaps(title.deflate(1)), isFalse);
 
-          // A running chat keeps its spinner while hovered.
+          // A running chat keeps its activity halo while hovered.
           await mouse.moveTo(tester.getCenter(find.text('Running job')));
           await tester.pump();
           expect(_more('run'), findsOneWidget);
           expect(_more('u'), findsNothing);
           expect(
-            tester.getRect(find.byType(CircularProgressIndicator)),
+            tester.getRect(
+              find.byWidgetPredicate(
+                (widget) =>
+                    widget is AgentActivityHalo &&
+                    widget.activity == AgentActivity.working,
+              ),
+            ),
             spinner,
           );
 
@@ -549,10 +560,16 @@ void main() {
           ),
         },
         'dot': tester.getRect(_dot('Finished, unread reply')),
-        'spinner': tester.getRect(find.byType(CircularProgressIndicator)),
+        'spinner': tester.getRect(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is AgentActivityHalo &&
+                widget.activity == AgentActivity.working,
+          ),
+        ),
       };
       final before = rects();
-      // Recorded on 66fb445 (v4.0.15) with the same fixture.
+      // Original row geometry, with the intentional 14px activity halo.
       expect(before, _kAndroidRects);
       expect(find.byTooltip('Chat actions'), findsNothing);
 
@@ -591,8 +608,8 @@ void main() {
   });
 }
 
-/// Title, time, unread-dot and spinner rects of the phone fixture on
-/// 66fb445, before the menu existed.
+/// Original phone geometry, except the intentional 14px working halo and
+/// its 4px wider leading slot. Hovering must not move any of these rects.
 const _kAndroidRects = <String, Rect>{
   'On screen': Rect.fromLTRB(22.0, 407.0, 280.13999938964844, 424.0),
   'On screen time': Rect.fromLTRB(288.13999938964844, 407.5, 312.0, 423.5),
@@ -602,8 +619,8 @@ const _kAndroidRects = <String, Rect>{
   'Beta time': Rect.fromLTRB(288.13999938964844, 326.5, 312.0, 342.5),
   'Unread one': Rect.fromLTRB(22.0, 485.0, 264.13999938964844, 502.0),
   'Unread one time': Rect.fromLTRB(272.13999938964844, 485.5, 296.0, 501.5),
-  'Running job': Rect.fromLTRB(42.0, 524.0, 280.13999938964844, 541.0),
+  'Running job': Rect.fromLTRB(46.0, 524.0, 280.13999938964844, 541.0),
   'Running job time': Rect.fromLTRB(288.13999938964844, 524.5, 312.0, 540.5),
   'dot': Rect.fromLTRB(304.0, 489.5, 312.0, 497.5),
-  'spinner': Rect.fromLTRB(22.0, 527.5, 32.0, 537.5),
+  'spinner': Rect.fromLTRB(22.0, 525.5, 36.0, 539.5),
 };
