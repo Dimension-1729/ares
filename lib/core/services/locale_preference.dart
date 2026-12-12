@@ -34,6 +34,7 @@ class LocalePreference {
     'fr' => 'Français',
     'ja' => '日本語',
     'ko' => '한국어',
+    'pl' => 'Polski',
     'pt' => 'Português',
     'pt-BR' => 'Português (Brasil)',
     'ru' => 'Русский',

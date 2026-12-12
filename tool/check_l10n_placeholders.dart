@@ -142,8 +142,8 @@ List<String> checkCatalogs({String directory = 'lib/l10n'}) {
       }
     }
   }
-  if (catalogs.length != 13) {
-    failures.add('Expected 13 translated catalogs, found ${catalogs.length}');
+  if (catalogs.length != 14) {
+    failures.add('Expected 14 translated catalogs, found ${catalogs.length}');
   }
   return failures;
 }
@@ -155,7 +155,7 @@ void main() {
     exitCode = 1;
   } else {
     stdout.writeln(
-      'All 13 locales: complete source-ordered keys and matching placeholders/ICU structure.',
+      'All 14 locales: complete source-ordered keys and matching placeholders/ICU structure.',
     );
   }
 }

@@ -54,7 +54,7 @@ void main() {
   });
 
   test(
-    'all 13 translated variants include new settings strings in source order',
+    'all 14 translated variants include new settings strings in source order',
     () {
       final en =
           jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map;
@@ -65,7 +65,7 @@ void main() {
         (file) =>
             file.path.endsWith('.arb') && !file.path.endsWith('app_en.arb'),
       );
-      expect(arbs.length, 13);
+      expect(arbs.length, 14);
       for (final arb in arbs) {
         final values = jsonDecode(arb.readAsStringSync()) as Map;
         expect(

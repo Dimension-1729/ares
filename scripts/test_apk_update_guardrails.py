@@ -101,7 +101,7 @@ class ApkUpdateGuardrailsTest(unittest.TestCase):
             "later", "release_notes",
         }
         catalogues = list((ROOT / "lib/l10n").glob("*.arb"))
-        self.assertEqual(len(catalogues), 14)  # English plus 13 translated locales.
+        self.assertEqual(len(catalogues), 15)  # English plus 14 translated locales.
         for catalogue in catalogues:
             keys = {key.removeprefix("@") for key in json.loads(catalogue.read_text())}
             self.assertFalse(keys & removed_keys, catalogue.name)

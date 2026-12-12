@@ -16,7 +16,7 @@ void main() {
   ];
 
   test(
-    'all 14 shipped ARB files include every server_profile_* key translated',
+    'all 15 shipped ARB files include every server_profile_* key translated',
     () {
       final arbFiles =
           l10nDir
@@ -26,7 +26,7 @@ void main() {
               .toList()
             ..sort((a, b) => a.path.compareTo(b.path));
 
-      expect(arbFiles, hasLength(14));
+      expect(arbFiles, hasLength(15));
       expect(featureKeys, hasLength(14));
 
       for (final file in arbFiles) {

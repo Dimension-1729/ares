@@ -58,6 +58,8 @@ const _keys = [
 /// Words a locale writes as English does.
 const _sameAsEnglish = {
   'fr': {'render_contributions', 'render_plugin_notes'},
+  // Polish says „widget” for a widget, so only the capitalisation differs.
+  'pl': {'render_widget_file'},
 };
 
 Widget _classic(Widget child) => MaterialApp(

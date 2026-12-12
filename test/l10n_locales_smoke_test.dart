@@ -21,6 +21,7 @@ const _addedLocales = [
   'de',
   'pt_BR',
   'ru',
+  'pl',
 ];
 
 /// Builds the [Locale] for a catalogue code (`zh_Hans` carries a script code,
@@ -95,6 +96,17 @@ void main() {
       expect(ru.chats_count(22), '22 чата');
       expect(ru.new_messages(3), '3 новых сообщения');
       expect(ru.new_messages(5), '5 новых сообщений');
+    });
+
+    test('Polish counts use one, few and many', () async {
+      final pl = await loadTestL10n(const Locale('pl'));
+      expect(pl.chats_count(1), '1 czat');
+      expect(pl.chats_count(2), '2 czaty');
+      expect(pl.chats_count(5), '5 czatów');
+      expect(pl.chats_count(22), '22 czaty');
+      expect(pl.chats_count(25), '25 czatów');
+      expect(pl.new_messages(3), '3 nowe wiadomości');
+      expect(pl.new_messages(5), '5 nowych wiadomości');
     });
 
     testWidgets(

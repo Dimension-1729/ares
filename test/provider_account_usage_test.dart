@@ -365,6 +365,10 @@ void main() {
         "Codex 및 Claude 구독에는 5시간 세션별 한도와 주간 한도가 있습니다. 제공업체가 보고한 구간만 표시되며, 보고되지 않은 한도와 초기화 시간은 확인할 수 없습니다. 주간 한도는 계정 전체 또는 특정 모델에 적용될 수 있습니다.",
         "5시간 세션",
       ),
+      "pl": (
+        "Subskrypcje Codex i Claude korzystają z limitów sesji pięciogodzinnej i tygodniowej. Pokazywane są tylko okna zgłaszane przez providera; brakujące limity i czasy resetu pozostają niedostępne. Limity tygodniowe mogą dotyczyć konta lub konkretnych modeli.",
+        "Sesja 5-godzinna",
+      ),
       "pt": (
         "As subscrições do Codex e do Claude têm limites por sessão de cinco horas e por semana. Apenas são apresentados os períodos comunicados pelo fornecedor; os limites e as horas de reposição não comunicados continuam indisponíveis. Os limites semanais podem aplicar-se à conta ou a modelos específicos.",
         "Sessão de 5 horas",
