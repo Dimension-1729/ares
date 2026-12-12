@@ -1,10 +1,10 @@
 # Ares 5.3 store packaging and Tailnet review gate
 
-Current prepared identity is **5.3.1+6043**: splits **60431/60432/60433**,
-full-private ARM64 **60434**, each upgrading the already delivered **60424**.
-Windows remains **5.3.1.0**; Apple inherits **5.3.1 / 6043**. See
+Current prepared identity is **5.3.1+6044**: splits **60441/60442/60443**,
+full-private ARM64 **60444**, each upgrading the already delivered **60434**.
+Windows remains **5.3.1.0**; Apple inherits **5.3.1 / 6044**. See
 [current release limits](releases/5.3.1.md). Historical 6042 notes/receipts are
-not changed and do not verify the final 6043 artifacts.
+not changed and do not verify the final 6044 artifacts.
 
 **5.3.1 submission hold:** opt-in shared bot turns add server-side public-history
 copying, eligible images/UTF-8-document forwarding and cross-device job/link

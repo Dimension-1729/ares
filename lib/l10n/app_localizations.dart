@@ -34717,6 +34717,94 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Room task links or details could not be read'**
   String get ng_room_tasks_failed;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate Ares-managed server'**
+  String get managed_server_title;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'The existing host updater follows its installed origin. It cannot install the Ares shared-context core. You can opt in to a separate managed server instead; the original connection is kept.'**
+  String get managed_server_existing_core;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Opt-in installation over verified SSH, for non-root Linux/macOS accounts with Python 3.11+, git, bash and curl. This creates a separate private runtime and home. No provider credentials, history, profiles, services or existing Hermes installations are copied or changed. Configure providers separately. Android embedded runtimes, Docker/system installs and public listeners are not supported. Version 1 starts on loopback only; remote access requires a separately configured secure tunnel. No connection is added automatically. Existing managed versions and unknown/busy transactions are refused, not overwritten.'**
+  String get managed_server_body;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Install separate server'**
+  String get managed_server_install;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start on loopback (separate consent)'**
+  String get managed_server_start;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Read existing action receipt'**
+  String get managed_server_receipt;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the SSH account {identity} and independently verified host key:\n{fingerprint}\n\nInstall {release} only in ~/.local/share/ares-server. Downloads and dependency installation use the owned prefix. No root/sudo install or automatic migration. Closing this screen stops client admission but an already admitted remote step may finish; read its receipt instead of retrying. Installation does not activate the server.'**
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  );
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start only the staged, verified Ares-managed server on authenticated loopback. This does not restart the original server, expose a public/LAN listener, configure a provider, enable sharing or add a connection. A new session is not the original chat. After a lost response, read the action receipt; do not start another copy.'**
+  String get managed_server_start_consent;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation admitted. Waiting for the exact durable receipt and native readback…'**
+  String get managed_server_progress;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate server staged. Authenticated runtime.describe and chat.bridge.describe passed in a disposable home. The managed instance is not started. Separate start consent is required.'**
+  String get managed_server_staged;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Managed instance started on loopback. Authenticated native readbacks passed; sharing remains off. Provider setup and a secure tunnel are separate. The original connection has not changed.'**
+  String get managed_server_ready;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified result. The host, key, release download or receipt may be unavailable, or the owner changed. Do not retry the installation or start another copy. Read the existing action receipt on the same verified SSH account.'**
+  String get managed_server_unknown;
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Managed operation refused: {reason}. No compatibility or connection is claimed.'**
+  String managed_server_refused(String reason);
+
+  /// Opt-in separate managed-server installer. No migration or automatic activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional separate Ares-managed shared-context server installation over verified SSH. Existing servers, providers and history stay untouched. Installation and loopback activation require separate consent; no automatic migration or public listener.'**
+  String get whats_new_531_managed_server;
 }
 
 class _AppLocalizationsDelegate

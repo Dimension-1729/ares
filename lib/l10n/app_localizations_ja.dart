@@ -20648,4 +20648,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_room_tasks_failed => 'ルームタスクのリンクまたは詳細を読み取れませんでした';
+
+  @override
+  String get managed_server_title => 'Ares 管理の独立サーバー';
+
+  @override
+  String get managed_server_existing_core =>
+      '既存ホストの更新はインストール元に従うため、Ares の共有コンテキスト対応コアは導入できません。別の管理サーバーを任意で追加できます。元の接続は保持されます。';
+
+  @override
+  String get managed_server_body =>
+      'ホスト鍵を検証した SSH による任意のインストールです。Python 3.11 以降、Git、Bash、Curl を備えた Linux/macOS の非 root アカウントが対象です。独立した実行環境とデータ領域を作成し、既存の Hermes、認証情報、履歴、プロファイル、サービスはコピーも変更もしません。プロバイダーは別途設定してください。組み込み Android、Docker/システム導入、公開リスナーには非対応です。バージョン 1 はループバックのみで起動します。リモート接続には別途安全なトンネルが必要です。接続は自動追加されません。既存の管理バージョン、不明または実行中の操作は上書きせず拒否します。';
+
+  @override
+  String get managed_server_install => '独立サーバーをインストール';
+
+  @override
+  String get managed_server_start => 'ループバックで起動（別途同意）';
+
+  @override
+  String get managed_server_receipt => '既存操作の記録を確認';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'SSH アカウント $identity と、別の方法で検証したホスト鍵を確認してください：\n$fingerprint\n\n$release を ~/.local/share/ares-server 内だけにインストールします。ダウンロードと依存関係も専用領域を使います。root/sudo や自動移行は行いません。画面を閉じても許可済みのリモート処理は完了する場合があります。再実行せず記録を確認してください。インストールではサーバーは起動しません。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '準備・検証済みの Ares 管理サーバーだけを認証付きループバックで起動します。元のサーバーの再起動、公開/LAN リスナー、プロバイダー設定、共有の有効化、接続の追加は行いません。新しいセッションは元のチャットとは別物です。応答が失われた場合は記録を確認し、別のプロセスを起動しないでください。';
+
+  @override
+  String get managed_server_progress => '操作を受け付けました。永続記録とネイティブ API の確認を待っています…';
+
+  @override
+  String get managed_server_staged =>
+      '独立サーバーを準備しました。一時データ領域で認証付き runtime.describe と chat.bridge.describe の確認に成功しました。管理インスタンスは未起動です。起動には別途同意が必要です。';
+
+  @override
+  String get managed_server_ready =>
+      '管理インスタンスをループバックで起動しました。認証付きネイティブ確認は成功し、共有は無効のままです。プロバイダーと安全なトンネルは別途設定してください。元の接続は変更していません。';
+
+  @override
+  String get managed_server_unknown =>
+      '結果を検証できません。ホスト、鍵、ダウンロード、操作記録が利用できないか、対象アカウントが変わりました。再インストールや別プロセスの起動は行わず、同じ検証済み SSH アカウントで既存の記録を確認してください。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '管理操作を拒否しました：$reason。互換性と接続は確認されていません。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '検証済み SSH で、共有コンテキスト対応の独立した Ares 管理サーバーを任意で導入できます。既存サーバー、プロバイダー、履歴は変更しません。インストールとループバック起動にはそれぞれ同意が必要です。自動移行や公開リスナーはありません。';
 }

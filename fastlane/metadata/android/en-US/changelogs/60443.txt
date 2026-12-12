@@ -1,0 +1,1 @@
+Optional separate Ares-managed shared-context server installer over verified SSH. Existing servers, provider credentials and history are not migrated. Installation and authenticated loopback start require separate consent. Includes the 5.3.1 inline-bot, group and Discover improvements.

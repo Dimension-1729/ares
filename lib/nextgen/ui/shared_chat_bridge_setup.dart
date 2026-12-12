@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/services/connection_mutation_barrier.dart';
 import '../../core/screens/host_operations_screen.dart';
+import '../../core/screens/managed_server_installer_screen.dart';
 import '../data/chat_controller.dart';
 import '../data/shared_chat_bridge.dart';
 import '../data/shared_chat_bridge_strings.dart';
@@ -291,6 +292,30 @@ class _NgSharedBotSetupState extends State<NgSharedBotSetup> {
             ),
             const Divider(height: 32),
             Text(l.ng_shared_prerequisite),
+            Text(l.managed_server_existing_core),
+            OutlinedButton.icon(
+              key: const ValueKey('shared-bot-managed-install'),
+              icon: const Icon(Icons.add_home_work_outlined),
+              label: Text(l.managed_server_title),
+              onPressed: active
+                  ? () async {
+                      final chat = widget.chat;
+                      final source = chat.storedId;
+                      await Navigator.of(context).push<void>(
+                        MaterialPageRoute(
+                          builder: (_) => ManagedServerInstallerScreen(
+                            scope: chat.gateway.connection.id,
+                            isCurrent: () =>
+                                mounted &&
+                                identical(widget.chat, chat) &&
+                                chat.draftOwnerCurrent &&
+                                chat.storedId == source,
+                          ),
+                        ),
+                      );
+                    }
+                  : null,
+            ),
             TextButton.icon(
               icon: const Icon(Icons.system_update_alt),
               label: Text(l.ng_shared_maintenance),

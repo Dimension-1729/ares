@@ -157,7 +157,7 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.1** (base build **6043**) is prepared for Android, iPhone, iPad,
+**5.3.1** (base build **6044**) is prepared for Android, iPhone, iPad,
 Mac and Windows. Tagged bots keep their own models and normal usage alongside
 the main model's response. Legacy local-only turns retain their text-only,
 this-device limits; **opt-in shared mode** can share public history, images and
@@ -181,14 +181,21 @@ or release notes. Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
 that actually exist; historical fixture/native probe receipts are not final-build proof.
 
-Official Android splits from base `6043` use `60431`/`60432`/`60433`; the
-full-private ARM64 code is **60434**, all above already delivered **60424**.
-Do not distribute an unsplit installed code `6043` as an upgrade from a split
+Official Android splits from base `6044` use `60441`/`60442`/`60443`; the
+full-private ARM64 code is **60444**, all above already delivered **60434**.
+Do not distribute an unsplit installed code `6044` as an upgrade from a split
 or full-private install. Full-private builds explicitly use build number
-`60434` without ABI splitting. Windows identity stays `5.3.1.0`; Apple inherits
-`5.3.1` / `6043` from Flutter. Linux remains a later distribution target.
+`60444` without ABI splitting. Windows identity stays `5.3.1.0`; Apple inherits
+`5.3.1` / `6044` from Flutter. Linux remains a later distribution target.
 The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
 is not a 5.3.1 publication tool or approval.
+
+Private recut 6044 adds the [optional separate Ares-managed server installer](docs/managed-server-installer.md)
+from shared bot setup and Host operations. It uses verified SSH, pinned full source,
+separate install/start consent and authenticated native readbacks. Existing servers,
+provider credentials and history are not migrated. V1 is loopback-only, with no
+automatic connection, in-place update, public listener or service registration.
+Server artifacts are published separately from private client delivery by the parent.
 
 The Android package `com.hermesagent.hermes_android` and its signing key are unchanged since Hermes Android, so every update installs over the existing app. Do not uninstall or clear app data first.
 
@@ -424,7 +431,7 @@ See [4.0.0 release notes](docs/releases/4.0.0.md).
   Settled discussion does not mean project completion.
 - **Discover:** catalogue responsiveness and visible install/update, verification,
   setup/restart and unknown-outcome feedback. No automatic replay or restart.
-- **Release gates:** 6043/60431–60434 upgrade delivered 60424. Shared-mode privacy
+- **Release gates:** 6044/60441–60444 upgrade delivered 60434. Shared-mode privacy
   disclosures, compatible core publication and final builds/review remain held.
 - **Cumulative workspace:** retains 5.3.0's browser, rooms, models and voice features
   with their existing build and platform limits.

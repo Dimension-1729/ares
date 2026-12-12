@@ -20205,6 +20205,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
+
+  @override
+  String get managed_server_title => '独立的 Ares 托管服务器';
+
+  @override
+  String get managed_server_existing_core =>
+      '现有主机更新器遵循已安装的来源，无法安装 Ares 共享上下文核心。你可以自愿安装独立的托管服务器，原连接将保留。';
+
+  @override
+  String get managed_server_body =>
+      '通过已验证主机密钥的 SSH 自愿安装。需要非 root 的 Linux/macOS 账户以及 Python 3.11+、Git、Bash 和 Curl。创建独立的运行环境和数据目录，不复制或修改现有 Hermes、提供商凭据、历史记录、配置档案或服务。提供商需另行设置。不支持内置 Android、Docker/系统安装或公共监听。版本 1 仅在回环地址启动；远程访问需要另行配置安全隧道。不会自动添加连接。现有托管版本以及繁忙或状态未知的事务将被拒绝，不会覆盖。';
+
+  @override
+  String get managed_server_install => '安装独立服务器';
+
+  @override
+  String get managed_server_start => '在回环地址启动（另行同意）';
+
+  @override
+  String get managed_server_receipt => '读取现有操作回执';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return '请确认 SSH 账户 $identity 及通过独立渠道验证的主机密钥：\n$fingerprint\n\n仅在 ~/.local/share/ares-server 中安装 $release。下载和依赖项也使用该专用目录。不使用 root/sudo 安装，不自动迁移。关闭界面后，已获准的远程步骤仍可能完成；请读取回执，不要重试安装。安装不会启动服务器。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '仅在经过身份验证的回环地址启动已暂存并验证的 Ares 托管服务器。不重启原服务器，不开放公共/LAN 监听，不设置提供商、不启用共享，也不添加连接。新会话并非原聊天。若响应丢失，请读取操作回执，不要启动第二个副本。';
+
+  @override
+  String get managed_server_progress => '操作已获准。正在等待持久回执和原生接口核验…';
+
+  @override
+  String get managed_server_staged =>
+      '独立服务器已暂存。在临时数据目录中，经过身份验证的 runtime.describe 和 chat.bridge.describe 核验已通过。托管实例尚未启动，启动需要另行同意。';
+
+  @override
+  String get managed_server_ready =>
+      '托管实例已在回环地址启动。原生身份核验已通过，共享仍然关闭。提供商和安全隧道需要另行设置。原连接未改变。';
+
+  @override
+  String get managed_server_unknown =>
+      '没有经过验证的结果。主机、密钥、下载或回执可能不可用，或者账户已变更。请勿重装或启动第二个副本。请使用同一个已验证 SSH 账户读取现有回执。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '托管操作被拒绝：$reason。尚未确认兼容性或连接。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40408,6 +40465,63 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
+
+  @override
+  String get managed_server_title => '独立的 Ares 托管服务器';
+
+  @override
+  String get managed_server_existing_core =>
+      '现有主机更新器遵循已安装的来源，无法安装 Ares 共享上下文核心。你可以自愿安装独立的托管服务器，原连接将保留。';
+
+  @override
+  String get managed_server_body =>
+      '通过已验证主机密钥的 SSH 自愿安装。需要非 root 的 Linux/macOS 账户以及 Python 3.11+、Git、Bash 和 Curl。创建独立的运行环境和数据目录，不复制或修改现有 Hermes、提供商凭据、历史记录、配置档案或服务。提供商需另行设置。不支持内置 Android、Docker/系统安装或公共监听。版本 1 仅在回环地址启动；远程访问需要另行配置安全隧道。不会自动添加连接。现有托管版本以及繁忙或状态未知的事务将被拒绝，不会覆盖。';
+
+  @override
+  String get managed_server_install => '安装独立服务器';
+
+  @override
+  String get managed_server_start => '在回环地址启动（另行同意）';
+
+  @override
+  String get managed_server_receipt => '读取现有操作回执';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return '请确认 SSH 账户 $identity 及通过独立渠道验证的主机密钥：\n$fingerprint\n\n仅在 ~/.local/share/ares-server 中安装 $release。下载和依赖项也使用该专用目录。不使用 root/sudo 安装，不自动迁移。关闭界面后，已获准的远程步骤仍可能完成；请读取回执，不要重试安装。安装不会启动服务器。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '仅在经过身份验证的回环地址启动已暂存并验证的 Ares 托管服务器。不重启原服务器，不开放公共/LAN 监听，不设置提供商、不启用共享，也不添加连接。新会话并非原聊天。若响应丢失，请读取操作回执，不要启动第二个副本。';
+
+  @override
+  String get managed_server_progress => '操作已获准。正在等待持久回执和原生接口核验…';
+
+  @override
+  String get managed_server_staged =>
+      '独立服务器已暂存。在临时数据目录中，经过身份验证的 runtime.describe 和 chat.bridge.describe 核验已通过。托管实例尚未启动，启动需要另行同意。';
+
+  @override
+  String get managed_server_ready =>
+      '托管实例已在回环地址启动。原生身份核验已通过，共享仍然关闭。提供商和安全隧道需要另行设置。原连接未改变。';
+
+  @override
+  String get managed_server_unknown =>
+      '没有经过验证的结果。主机、密钥、下载或回执可能不可用，或者账户已变更。请勿重装或启动第二个副本。请使用同一个已验证 SSH 账户读取现有回执。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '托管操作被拒绝：$reason。尚未确认兼容性或连接。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -60625,4 +60739,61 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_room_tasks_failed => '無法讀取房間任務連結或詳細資料';
+
+  @override
+  String get managed_server_title => '獨立的 Ares 託管伺服器';
+
+  @override
+  String get managed_server_existing_core =>
+      '現有主機更新器遵循已安裝的來源，無法安裝 Ares 共用內容脈絡核心。你可以自願安裝獨立的託管伺服器，原連線將保留。';
+
+  @override
+  String get managed_server_body =>
+      '透過已驗證主機金鑰的 SSH 自願安裝。需要非 root 的 Linux/macOS 帳號，以及 Python 3.11+、Git、Bash 和 Curl。建立獨立的執行環境和資料目錄，不複製或修改現有 Hermes、供應商憑證、歷史紀錄、設定檔或服務。供應商需另行設定。不支援內建 Android、Docker/系統安裝或公開接聽。版本 1 僅在回環位址啟動；遠端存取需要另行設定安全通道。不會自動新增連線。現有託管版本以及忙碌或狀態不明的交易將被拒絕，不會覆寫。';
+
+  @override
+  String get managed_server_install => '安裝獨立伺服器';
+
+  @override
+  String get managed_server_start => '在回環位址啟動（另行同意）';
+
+  @override
+  String get managed_server_receipt => '讀取現有操作回執';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return '請確認 SSH 帳號 $identity 及透過獨立管道驗證的主機金鑰：\n$fingerprint\n\n僅在 ~/.local/share/ares-server 中安裝 $release。下載和相依項目也使用該專用目錄。不使用 root/sudo 安裝，不自動移轉。關閉介面後，已獲准的遠端步驟仍可能完成；請讀取回執，不要重試安裝。安裝不會啟動伺服器。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '僅在經過身分驗證的回環位址啟動已暫存並驗證的 Ares 託管伺服器。不重新啟動原伺服器，不開放公開/LAN 接聽，不設定供應商、不啟用共用，也不新增連線。新工作階段並非原聊天。若回應遺失，請讀取操作回執，不要啟動第二個副本。';
+
+  @override
+  String get managed_server_progress => '操作已獲准。正在等待持久回執及原生介面核驗…';
+
+  @override
+  String get managed_server_staged =>
+      '獨立伺服器已暫存。在臨時資料目錄中，經過身分驗證的 runtime.describe 和 chat.bridge.describe 核驗已通過。託管執行個體尚未啟動，啟動需要另行同意。';
+
+  @override
+  String get managed_server_ready =>
+      '託管執行個體已在回環位址啟動。原生身分核驗已通過，共用仍然關閉。供應商和安全通道需要另行設定。原連線未改變。';
+
+  @override
+  String get managed_server_unknown =>
+      '沒有經過驗證的結果。主機、金鑰、下載或回執可能無法使用，或帳號已變更。請勿重新安裝或啟動第二個副本。請使用同一個已驗證 SSH 帳號讀取現有回執。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '託管操作遭拒：$reason。尚未確認相容性或連線。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '可自願透過已驗證的 SSH 安裝獨立的 Ares 共用內容脈絡伺服器。現有伺服器、供應商和歷史紀錄保持不變。安裝和回環啟動分別需要同意；不會自動移轉或開放公開接聽。';
 }

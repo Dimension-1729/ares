@@ -21253,4 +21253,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ng_room_tasks_failed =>
       'Room task links or details could not be read';
+
+  @override
+  String get managed_server_title => 'Separate Ares-managed server';
+
+  @override
+  String get managed_server_existing_core =>
+      'The existing host updater follows its installed origin. It cannot install the Ares shared-context core. You can opt in to a separate managed server instead; the original connection is kept.';
+
+  @override
+  String get managed_server_body =>
+      'Opt-in installation over verified SSH, for non-root Linux/macOS accounts with Python 3.11+, git, bash and curl. This creates a separate private runtime and home. No provider credentials, history, profiles, services or existing Hermes installations are copied or changed. Configure providers separately. Android embedded runtimes, Docker/system installs and public listeners are not supported. Version 1 starts on loopback only; remote access requires a separately configured secure tunnel. No connection is added automatically. Existing managed versions and unknown/busy transactions are refused, not overwritten.';
+
+  @override
+  String get managed_server_install => 'Install separate server';
+
+  @override
+  String get managed_server_start => 'Start on loopback (separate consent)';
+
+  @override
+  String get managed_server_receipt => 'Read existing action receipt';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'Confirm the SSH account $identity and independently verified host key:\n$fingerprint\n\nInstall $release only in ~/.local/share/ares-server. Downloads and dependency installation use the owned prefix. No root/sudo install or automatic migration. Closing this screen stops client admission but an already admitted remote step may finish; read its receipt instead of retrying. Installation does not activate the server.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      'Start only the staged, verified Ares-managed server on authenticated loopback. This does not restart the original server, expose a public/LAN listener, configure a provider, enable sharing or add a connection. A new session is not the original chat. After a lost response, read the action receipt; do not start another copy.';
+
+  @override
+  String get managed_server_progress =>
+      'Operation admitted. Waiting for the exact durable receipt and native readback…';
+
+  @override
+  String get managed_server_staged =>
+      'Separate server staged. Authenticated runtime.describe and chat.bridge.describe passed in a disposable home. The managed instance is not started. Separate start consent is required.';
+
+  @override
+  String get managed_server_ready =>
+      'Managed instance started on loopback. Authenticated native readbacks passed; sharing remains off. Provider setup and a secure tunnel are separate. The original connection has not changed.';
+
+  @override
+  String get managed_server_unknown =>
+      'No verified result. The host, key, release download or receipt may be unavailable, or the owner changed. Do not retry the installation or start another copy. Read the existing action receipt on the same verified SSH account.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return 'Managed operation refused: $reason. No compatibility or connection is claimed.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      'Optional separate Ares-managed shared-context server installation over verified SSH. Existing servers, providers and history stay untouched. Installation and loopback activation require separate consent; no automatic migration or public listener.';
 }

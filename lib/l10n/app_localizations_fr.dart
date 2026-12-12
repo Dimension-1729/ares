@@ -21631,4 +21631,63 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ng_room_tasks_failed =>
       'Impossible de lire les liens ou les détails des tâches de la salle';
+
+  @override
+  String get managed_server_title => 'Serveur distinct géré par Ares';
+
+  @override
+  String get managed_server_existing_core =>
+      'La mise à jour de cet hôte suit son origine installée et ne peut pas installer le cœur Ares à contexte partagé. Vous pouvez choisir un serveur géré distinct. La connexion initiale est conservée.';
+
+  @override
+  String get managed_server_body =>
+      'Installation facultative par SSH avec clé d’hôte vérifiée, pour un compte Linux/macOS non root disposant de Python 3.11+, Git, Bash et Curl. Crée un environnement et un dossier de données distincts. Aucun identifiant fournisseur, historique, profil, service ou Hermes existant n’est copié ou modifié. Configurez les fournisseurs séparément. Android intégré, Docker/installations système et écoute publique ne sont pas pris en charge. La version 1 démarre uniquement en boucle locale ; l’accès distant nécessite un tunnel sécurisé configuré séparément. Aucune connexion ajoutée automatiquement. Les versions gérées existantes et les opérations occupées ou inconnues sont refusées, jamais écrasées.';
+
+  @override
+  String get managed_server_install => 'Installer un serveur distinct';
+
+  @override
+  String get managed_server_start =>
+      'Démarrer en boucle locale (accord séparé)';
+
+  @override
+  String get managed_server_receipt => 'Lire le reçu de l’opération existante';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'Confirmez le compte SSH $identity et la clé d’hôte vérifiée indépendamment :\n$fingerprint\n\nInstaller $release uniquement dans ~/.local/share/ares-server. Téléchargements et dépendances restent dans ce préfixe dédié. Aucune installation root/sudo ni migration automatique. Un travail distant déjà autorisé peut se terminer après fermeture ; lisez son reçu au lieu de réessayer. Installer n’active pas le serveur.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      'Démarrer uniquement le serveur Ares préparé et vérifié en boucle locale authentifiée. Ne redémarre pas le serveur initial, n’expose aucun port public/LAN, ne configure aucun fournisseur et n’active ni partage ni connexion. Une nouvelle session n’est pas le chat d’origine. Si la réponse est perdue, lisez le reçu ; ne lancez pas une seconde instance.';
+
+  @override
+  String get managed_server_progress =>
+      'Opération autorisée. Attente du reçu durable exact et de la vérification native…';
+
+  @override
+  String get managed_server_staged =>
+      'Serveur distinct préparé. Les appels authentifiés runtime.describe et chat.bridge.describe ont réussi dans un dossier temporaire. L’instance gérée n’est pas démarrée. Un accord séparé est requis pour démarrer.';
+
+  @override
+  String get managed_server_ready =>
+      'Instance gérée démarrée en boucle locale. Vérifications natives authentifiées réussies ; le partage reste désactivé. Fournisseur et tunnel sécurisé sont à configurer séparément. La connexion initiale est inchangée.';
+
+  @override
+  String get managed_server_unknown =>
+      'Aucun résultat vérifié. Hôte, clé, téléchargement ou reçu peut être indisponible, ou le compte a changé. Ne réinstallez pas et ne démarrez pas une autre instance. Lisez le reçu existant avec le même compte SSH vérifié.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return 'Opération gérée refusée : $reason. Compatibilité et connexion ne sont pas confirmées.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      'Installation facultative d’un serveur Ares distinct à contexte partagé via SSH vérifié. Serveurs, fournisseurs et historique existants sont conservés. Installation et démarrage en boucle locale nécessitent des accords séparés ; aucune migration automatique ni écoute publique.';
 }

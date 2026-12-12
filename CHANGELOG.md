@@ -1,3 +1,9 @@
+## 5.3.1 private recut — 6044
+
+Optional separate Ares-managed shared-context server installation over pinned, verified SSH. Stage and authenticated loopback activation have separate consent. Existing origins, homes, providers, services and history are not migrated. No automatic connection or public listener. Server publication is separate from Android releases; parent owns publication and private signing.
+
+Source identity `5.3.1+6044`: full-private ARM64 `60444`, splits `60441`/`60442`/`60443`, above delivered `60434`. Windows remains `5.3.1.0`. Prior 6043/6042 notes below are retained.
+
 # Changelog
 
 All notable changes since v1.0.7 are documented here. This project adheres to

@@ -99,7 +99,8 @@ void main() {
           final texts = pending.single.items
               .map((item) => item.text(l))
               .toList();
-          expect(texts.take(2), [
+          expect(texts.take(3), [
+            l.whats_new_531_managed_server,
             l.whats_new_531_inline_bots,
             l.whats_new_531_bot_limits,
           ]);

@@ -10830,5 +10830,19 @@
   "ng_group_feedback_last_activity": "最近活動：{activity}",
   "ng_group_feedback_quiet_short": "沒有可執行的回合",
   "ng_room_tasks_empty": "沒有已確認的房間任務",
-  "ng_room_tasks_failed": "無法讀取房間任務連結或詳細資料"
+  "ng_room_tasks_failed": "無法讀取房間任務連結或詳細資料",
+  "managed_server_title": "獨立的 Ares 託管伺服器",
+  "managed_server_existing_core": "現有主機更新器遵循已安裝的來源，無法安裝 Ares 共用內容脈絡核心。你可以自願安裝獨立的託管伺服器，原連線將保留。",
+  "managed_server_body": "透過已驗證主機金鑰的 SSH 自願安裝。需要非 root 的 Linux/macOS 帳號，以及 Python 3.11+、Git、Bash 和 Curl。建立獨立的執行環境和資料目錄，不複製或修改現有 Hermes、供應商憑證、歷史紀錄、設定檔或服務。供應商需另行設定。不支援內建 Android、Docker/系統安裝或公開接聽。版本 1 僅在回環位址啟動；遠端存取需要另行設定安全通道。不會自動新增連線。現有託管版本以及忙碌或狀態不明的交易將被拒絕，不會覆寫。",
+  "managed_server_install": "安裝獨立伺服器",
+  "managed_server_start": "在回環位址啟動（另行同意）",
+  "managed_server_receipt": "讀取現有操作回執",
+  "managed_server_consent": "請確認 SSH 帳號 {identity} 及透過獨立管道驗證的主機金鑰：\n{fingerprint}\n\n僅在 ~/.local/share/ares-server 中安裝 {release}。下載和相依項目也使用該專用目錄。不使用 root/sudo 安裝，不自動移轉。關閉介面後，已獲准的遠端步驟仍可能完成；請讀取回執，不要重試安裝。安裝不會啟動伺服器。",
+  "managed_server_start_consent": "僅在經過身分驗證的回環位址啟動已暫存並驗證的 Ares 託管伺服器。不重新啟動原伺服器，不開放公開/LAN 接聽，不設定供應商、不啟用共用，也不新增連線。新工作階段並非原聊天。若回應遺失，請讀取操作回執，不要啟動第二個副本。",
+  "managed_server_progress": "操作已獲准。正在等待持久回執及原生介面核驗…",
+  "managed_server_staged": "獨立伺服器已暫存。在臨時資料目錄中，經過身分驗證的 runtime.describe 和 chat.bridge.describe 核驗已通過。託管執行個體尚未啟動，啟動需要另行同意。",
+  "managed_server_ready": "託管執行個體已在回環位址啟動。原生身分核驗已通過，共用仍然關閉。供應商和安全通道需要另行設定。原連線未改變。",
+  "managed_server_unknown": "沒有經過驗證的結果。主機、金鑰、下載或回執可能無法使用，或帳號已變更。請勿重新安裝或啟動第二個副本。請使用同一個已驗證 SSH 帳號讀取現有回執。",
+  "managed_server_refused": "託管操作遭拒：{reason}。尚未確認相容性或連線。",
+  "whats_new_531_managed_server": "可自願透過已驗證的 SSH 安裝獨立的 Ares 共用內容脈絡伺服器。現有伺服器、供應商和歷史紀錄保持不變。安裝和回環啟動分別需要同意；不會自動移轉或開放公開接聽。"
 }

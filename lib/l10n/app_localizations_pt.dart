@@ -21565,6 +21565,65 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ng_room_tasks_failed =>
       'Não foi possível ler os links ou detalhes das tarefas da sala';
+
+  @override
+  String get managed_server_title => 'Servidor separado gerenciado pelo Ares';
+
+  @override
+  String get managed_server_existing_core =>
+      'O atualizador do host segue a origem instalada e não pode instalar o núcleo de contexto compartilhado do Ares. Você pode optar por um servidor gerenciado separado. A conexão original é mantida.';
+
+  @override
+  String get managed_server_body =>
+      'Instalação opcional via SSH com chave do host verificada, para contas Linux/macOS sem root com Python 3.11+, Git, Bash e Curl. Cria ambiente e diretório de dados separados. Não copia nem altera credenciais, histórico, perfis, serviços ou instalações existentes do Hermes. Configure os provedores separadamente. Não suporta Android integrado, Docker/instalações de sistema ou escuta pública. A versão 1 inicia apenas em loopback; acesso remoto exige um túnel seguro configurado à parte. Nenhuma conexão é adicionada automaticamente. Versões gerenciadas existentes e operações ocupadas ou desconhecidas são recusadas, não sobrescritas.';
+
+  @override
+  String get managed_server_install => 'Instalar servidor separado';
+
+  @override
+  String get managed_server_start =>
+      'Iniciar em loopback (consentimento separado)';
+
+  @override
+  String get managed_server_receipt => 'Ler recibo da operação existente';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'Confirme a conta SSH $identity e a chave do host verificada independentemente:\n$fingerprint\n\nInstalar $release apenas em ~/.local/share/ares-server. Downloads e dependências usam esse prefixo próprio. Sem instalação root/sudo ou migração automática. Ao fechar, uma etapa remota já autorizada pode terminar; leia o recibo em vez de repetir. A instalação não ativa o servidor.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      'Iniciar apenas o servidor Ares preparado e verificado em loopback autenticado. Não reinicia o servidor original, abre escuta pública/LAN, configura provedor, ativa compartilhamento ou adiciona conexão. Uma sessão nova não é o chat original. Se a resposta se perder, leia o recibo; não inicie outra cópia.';
+
+  @override
+  String get managed_server_progress =>
+      'Operação autorizada. Aguardando o recibo persistente exato e a verificação nativa…';
+
+  @override
+  String get managed_server_staged =>
+      'Servidor separado preparado. runtime.describe e chat.bridge.describe autenticados verificados em um diretório temporário. A instância gerenciada ainda não foi iniciada. É necessário consentimento separado para iniciar.';
+
+  @override
+  String get managed_server_ready =>
+      'Instância gerenciada iniciada em loopback. Verificações nativas autenticadas concluídas; compartilhar permanece desativado. Provedor e túnel seguro são configurações separadas. A conexão original não mudou.';
+
+  @override
+  String get managed_server_unknown =>
+      'Sem resultado verificado. Host, chave, download ou recibo podem estar indisponíveis, ou a conta mudou. Não reinstale nem inicie outra cópia. Leia o recibo existente na mesma conta SSH verificada.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return 'Operação gerenciada recusada: $reason. Compatibilidade e conexão não são confirmadas.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      'Instalação opcional de servidor Ares separado com contexto compartilhado por SSH verificado. Servidores, provedores e histórico existentes são mantidos. Instalação e início em loopback exigem consentimentos separados; sem migração automática nem escuta pública.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43100,4 +43159,63 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_room_tasks_failed =>
       'Não foi possível ler os links ou detalhes das tarefas da sala';
+
+  @override
+  String get managed_server_title => 'Servidor separado gerenciado pelo Ares';
+
+  @override
+  String get managed_server_existing_core =>
+      'O atualizador do host segue a origem instalada e não pode instalar o núcleo de contexto compartilhado do Ares. Você pode optar por um servidor gerenciado separado. A conexão original é mantida.';
+
+  @override
+  String get managed_server_body =>
+      'Instalação opcional via SSH com chave do host verificada, para contas Linux/macOS sem root com Python 3.11+, Git, Bash e Curl. Cria ambiente e diretório de dados separados. Não copia nem altera credenciais, histórico, perfis, serviços ou instalações existentes do Hermes. Configure os provedores separadamente. Não suporta Android integrado, Docker/instalações de sistema ou escuta pública. A versão 1 inicia apenas em loopback; acesso remoto exige um túnel seguro configurado à parte. Nenhuma conexão é adicionada automaticamente. Versões gerenciadas existentes e operações ocupadas ou desconhecidas são recusadas, não sobrescritas.';
+
+  @override
+  String get managed_server_install => 'Instalar servidor separado';
+
+  @override
+  String get managed_server_start =>
+      'Iniciar em loopback (consentimento separado)';
+
+  @override
+  String get managed_server_receipt => 'Ler recibo da operação existente';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'Confirme a conta SSH $identity e a chave do host verificada independentemente:\n$fingerprint\n\nInstalar $release apenas em ~/.local/share/ares-server. Downloads e dependências usam esse prefixo próprio. Sem instalação root/sudo ou migração automática. Ao fechar, uma etapa remota já autorizada pode terminar; leia o recibo em vez de repetir. A instalação não ativa o servidor.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      'Iniciar apenas o servidor Ares preparado e verificado em loopback autenticado. Não reinicia o servidor original, abre escuta pública/LAN, configura provedor, ativa compartilhamento ou adiciona conexão. Uma sessão nova não é o chat original. Se a resposta se perder, leia o recibo; não inicie outra cópia.';
+
+  @override
+  String get managed_server_progress =>
+      'Operação autorizada. Aguardando o recibo persistente exato e a verificação nativa…';
+
+  @override
+  String get managed_server_staged =>
+      'Servidor separado preparado. runtime.describe e chat.bridge.describe autenticados verificados em um diretório temporário. A instância gerenciada ainda não foi iniciada. É necessário consentimento separado para iniciar.';
+
+  @override
+  String get managed_server_ready =>
+      'Instância gerenciada iniciada em loopback. Verificações nativas autenticadas concluídas; compartilhar permanece desativado. Provedor e túnel seguro são configurações separadas. A conexão original não mudou.';
+
+  @override
+  String get managed_server_unknown =>
+      'Sem resultado verificado. Host, chave, download ou recibo podem estar indisponíveis, ou a conta mudou. Não reinstale nem inicie outra cópia. Leia o recibo existente na mesma conta SSH verificada.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return 'Operação gerenciada recusada: $reason. Compatibilidade e conexão não são confirmadas.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      'Instalação opcional de servidor Ares separado com contexto compartilhado por SSH verificado. Servidores, provedores e histórico existentes são mantidos. Instalação e início em loopback exigem consentimentos separados; sem migração automática nem escuta pública.';
 }
