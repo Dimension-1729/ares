@@ -5,9 +5,11 @@ part of 'chat_view.dart';
 extension _InlineBotTranscript on _NgChatViewState {
   Widget _inlineBotRow(NgColors c, NgInlineBotItem turn) {
     final child = turn.chat;
+    final snapshot = turn.sharedJob?.snapshot;
     bool ownsTurn() =>
         child != null &&
         !child.isDisposed &&
+        child.sendOwner?.call() != false &&
         chat.draftOwnerCurrent &&
         chat.transcriptItems.contains(turn);
     final verbose = verboseModeEnabled.value;
@@ -38,7 +40,9 @@ extension _InlineBotTranscript on _NgChatViewState {
                     Text(botDesktopDisplayName(turn.bot), style: NgType.body),
                     Text(
                       [
-                        ngL.ng_inline_bot_text_only,
+                        turn.sharedMode
+                            ? ngL.ng_shared_sync
+                            : ngL.ng_shared_legacy,
                         child?.model ?? turn.bot.model,
                       ].where((part) => part.isNotEmpty).join(' · '),
                       style: NgType.caption.copyWith(color: c.text3),
@@ -57,6 +61,53 @@ extension _InlineBotTranscript on _NgChatViewState {
                 ),
             ],
           ),
+          if (turn.sharedMode) ...[
+            const SizedBox(height: 6),
+            Text(
+              snapshot != null
+                  ? ngL.ng_shared_receipt(
+                      snapshot.includedRows,
+                      snapshot.estimatedTokens,
+                      turn.sharedJob!.attachments.length,
+                    )
+                  : ngL.ng_shared_pending,
+              style: NgType.caption.copyWith(color: c.text3),
+            ),
+            if (turn.sharedJob?.snapshot?.truncated == true)
+              Text(
+                ngL.ng_shared_truncated,
+                style: NgType.caption.copyWith(color: c.warning),
+              ),
+            if ((turn.sharedJob?.snapshot?.publicMessagesOmitted ?? 0) > 0)
+              Text(
+                ngL.ng_shared_omitted(
+                  turn.sharedJob!.snapshot!.publicMessagesOmitted,
+                ),
+                style: NgType.caption.copyWith(color: c.warning),
+              ),
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final attachment in turn.sharedJob?.attachments ?? [])
+                  ActionChip(
+                    label: Text(
+                      attachment.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    avatar: const Icon(Icons.attachment, size: 16),
+                    onPressed: ownsTurn()
+                        ? () => showNgSharedAttachment(
+                            context,
+                            chat,
+                            turn,
+                            attachment,
+                          )
+                        : null,
+                  ),
+              ],
+            ),
+          ],
           if (turn.failure != null || child?.error != null)
             Text(
               turn.failure ?? child!.error!,

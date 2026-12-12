@@ -256,6 +256,8 @@ class GatewayServerRequest {
   final Map<String, dynamic> params;
   final bool replayed;
   final bool Function(Map<String, dynamic> result) _respond;
+  final bool Function(Map<String, dynamic> result, bool Function() maySend)?
+  _respondGuarded;
   final bool Function(int code, String message) _fail;
   bool _settled = false;
 
@@ -265,6 +267,7 @@ class GatewayServerRequest {
     required this.params,
     required this.replayed,
     required this._respond,
+    this._respondGuarded,
     required this._fail,
   });
 
@@ -277,12 +280,15 @@ class GatewayServerRequest {
     required String method,
     Map<String, dynamic> params = const {},
     required bool Function(Map<String, dynamic> result) respond,
+    bool Function(Map<String, dynamic> result, bool Function() maySend)?
+    respondGuarded,
   }) => GatewayServerRequest._(
     id: id,
     method: method,
     params: params,
     replayed: false,
     respond: respond,
+    respondGuarded: respondGuarded,
     fail: (_, _) => true,
   );
 
@@ -304,9 +310,12 @@ class GatewayServerRequest {
     fail: fail ?? (_, _) => true,
   );
 
-  bool respond(Map<String, dynamic> result) {
-    if (_settled) return false;
-    if (!_respond(result)) return false;
+  bool respond(Map<String, dynamic> result, {bool Function()? maySend}) {
+    if (_settled || maySend?.call() == false) return false;
+    final accepted = maySend != null && _respondGuarded != null
+        ? _respondGuarded(result, maySend)
+        : _respond(result);
+    if (!accepted) return false;
     _settled = true;
     return true;
   }
@@ -1334,6 +1343,21 @@ class WsClient {
       method: method,
       params: Map<String, dynamic>.from(params),
       replayed: replayed,
+      respondGuarded: prompt
+          ? (result, maySend) {
+              bool current() =>
+                  _connectionGeneration == generation && maySend();
+              if (!current()) return false;
+              final sent = _answerCanonicalPrompt(
+                id,
+                method,
+                result,
+                maySend: current,
+              );
+              if (sent) _forgetOpenServerRequest(id);
+              return sent;
+            }
+          : null,
       respond: prompt
           ? (result) {
               if (_connectionGeneration != generation) return false;
@@ -1424,9 +1448,12 @@ class WsClient {
   bool _answerCanonicalPrompt(
     String id,
     String kind,
-    Map<String, dynamic> result,
-  ) {
-    if (!_connected || _channel == null) return false;
+    Map<String, dynamic> result, {
+    bool Function()? maySend,
+  }) {
+    if (!_connected || _channel == null || maySend?.call() == false) {
+      return false;
+    }
     final Map<String, dynamic> params;
     if (kind == 'approval') {
       final choice = result['choice'];
@@ -1444,9 +1471,10 @@ class WsClient {
       params = {'prompt_id': id, 'answer': answer?.toString() ?? ''};
     }
     unawaited(
-      send(
+      sendGuarded(
         kind == 'approval' ? 'approval.respond' : 'clarify.respond',
         params,
+        maySend: maySend,
       ).then<void>((_) {}, onError: (_, _) {}),
     );
     return true;
@@ -2733,16 +2761,19 @@ class WsClient {
     required String id,
     required Map<String, dynamic> result,
     Duration timeout = const Duration(seconds: 30),
+    bool Function()? maySend,
   }) async {
     final requestId = id.trim();
     if (requestId.isEmpty || !_connected || _requestAnswerUnsupported) {
       return OpenRequestAnswerStatus.unsupported;
     }
     final generation = _connectionGeneration;
-    final reply = await send('request.answer', {
-      'id': requestId,
-      'result': result,
-    }, timeout: timeout);
+    final reply = await sendGuarded(
+      'request.answer',
+      {'id': requestId, 'result': result},
+      timeout: timeout,
+      maySend: maySend,
+    );
     if (_connectionGeneration != generation) {
       return OpenRequestAnswerStatus.expired;
     }
@@ -2821,6 +2852,7 @@ class WsClient {
     required String answer,
     String? questionId,
     bool lockAnswer = false,
+    bool Function()? maySend,
   }) async {
     if (requestId.trim().isEmpty) {
       throw ArgumentError.value(
@@ -2838,7 +2870,7 @@ class WsClient {
       throw ArgumentError('questionId is required to lock a clarify answer');
     }
     final method = lockAnswer ? 'clarify.lock' : 'clarify.respond';
-    final response = await send(method, params);
+    final response = await sendGuarded(method, params, maySend: maySend);
     final error = response['error'];
     if (error != null) {
       throw _gatewayResponseError(

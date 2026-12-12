@@ -9,6 +9,89 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get ng_shared_title => 'Contexte et synchronisation des bots';
+
+  @override
+  String get ng_shared_legacy => 'Local uniquement · texte, cet appareil';
+
+  @override
+  String get ng_shared_sync =>
+      'Historique et pièces jointes partagés · liens synchronisés';
+
+  @override
+  String get ng_shared_scope =>
+      'Les échanges partagés reçoivent l’historique public utilisateur/assistant jusqu’au message mentionné, les images et les fichiers UTF-8 texte, Markdown, CSV ou JSON. Chaque bot utilise son propre modèle, ses outils et le quota normal. Les identifiants, règles système et outils de la source ne sont pas importés. Les réponses ne sont pas réinjectées dans le chat principal. Activez avant l’envoi de fichiers ; joignez à nouveau les anciens fichiers non vérifiés. PDF, bureautique, audio et vidéo ne sont pas pris en charge.';
+
+  @override
+  String get ng_shared_consent =>
+      'J’accepte le partage de l’historique et des pièces jointes admissibles avec les profils locaux choisis, l’utilisation normale supplémentaire du modèle et la modification de cette liste de cibles du serveur.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'Une version publiée compatible d’Hermes est requise. La mise à jour suit le canal du serveur et ne peut pas installer ce commit inédit. Utilisez les vérifications de maintenance existantes, examinez et confirmez la mise à jour, confirmez séparément le redémarrage proposé, puis reconnectez-vous et revérifiez ici.';
+
+  @override
+  String get ng_shared_maintenance => 'Mise à jour et maintenance du serveur';
+
+  @override
+  String get ng_shared_enable => 'Activer et utiliser les échanges partagés';
+
+  @override
+  String get ng_shared_disable => 'Désactiver le partage du serveur';
+
+  @override
+  String get ng_shared_recheck =>
+      'Revérifier le serveur et les échanges synchronisés';
+
+  @override
+  String get ng_shared_targets => 'Profils locaux autorisés (8 maximum)';
+
+  @override
+  String get ng_shared_enabled => 'Partage du serveur activé';
+
+  @override
+  String get ng_shared_disabled => 'Partage du serveur désactivé';
+
+  @override
+  String get ng_shared_unavailable =>
+      'Une mise à jour compatible du serveur est nécessaire. Aucun mode local de secours n’a été lancé.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'La réponse de partage du serveur est incompatible. Aucun mode local de secours n’a été lancé.';
+
+  @override
+  String get ng_shared_unknown =>
+      'Le partage n’est pas confirmé. Revérifiez le serveur ; cet appareil ne renvoie pas automatiquement les demandes aux bots.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'Partage refusé par le serveur ($reason). Aucun mode local de secours n’a été lancé.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'En attente de confirmation de la source ou du serveur. Aucun renvoi automatique aux bots.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Instantané source : $rows lignes enregistrées · ~$tokens tokens estimés · $attachments pièces jointes';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'L’historique ancien a été omis pour respecter la limite de l’instantané.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Messages publics omis pour respecter les limites du contexte : $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'Impossible de lire ou de vérifier la pièce jointe autorisée. Revérifiez l’accès au serveur.';
+
+  @override
   String get whats_new_530_rooms =>
       'Les salons deviennent des conversations en direct avec les agents, avec activité publique, zone de saisie fixe, ancien historique et sélection @ des agents du salon.';
 

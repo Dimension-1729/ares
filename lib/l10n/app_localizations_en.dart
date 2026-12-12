@@ -9,6 +9,87 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get ng_shared_title => 'Bot context & sync';
+
+  @override
+  String get ng_shared_legacy => 'Local only · text, this device';
+
+  @override
+  String get ng_shared_sync => 'Shared history & attachments · synced links';
+
+  @override
+  String get ng_shared_scope =>
+      'Shared turns receive public user/assistant history through your tagged message, images and UTF-8 text, Markdown, CSV or JSON. Each bot uses its own model, tools and normal usage. Source credentials, system policy and tools are not imported. Replies do not feed the main chat. Enable before uploading files; older unverified files must be reattached. PDF, office files, audio and video are not supported.';
+
+  @override
+  String get ng_shared_consent =>
+      'I consent to sharing history and eligible attachments with the selected local profiles, extra normal model usage, and this server\'s target allowlist change.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'A compatible published Hermes build is required. Host updates follow the server\'s release channel; they cannot install this unpublished feature commit. Use the existing maintenance checks, review and confirm any update, confirm restart separately if offered, then reconnect and recheck here.';
+
+  @override
+  String get ng_shared_maintenance => 'Server update & maintenance';
+
+  @override
+  String get ng_shared_enable => 'Enable & use shared bot turns';
+
+  @override
+  String get ng_shared_disable => 'Disable server sharing';
+
+  @override
+  String get ng_shared_recheck => 'Recheck server & synced turns';
+
+  @override
+  String get ng_shared_targets => 'Allowed local target profiles (up to 8)';
+
+  @override
+  String get ng_shared_enabled => 'Server sharing enabled';
+
+  @override
+  String get ng_shared_disabled => 'Server sharing disabled';
+
+  @override
+  String get ng_shared_unavailable =>
+      'Shared turns need a compatible server update. No local fallback was started.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'The server returned an incompatible sharing response. No local fallback was started.';
+
+  @override
+  String get ng_shared_unknown =>
+      'Sharing confirmation is unavailable. Recheck the server; this device will not retry a bot submission automatically.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'Server sharing refused ($reason). No local fallback was started.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'Awaiting source/server confirmation. No bot submission will be retried automatically.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Source snapshot: $rows stored rows · ~$tokens estimated tokens · $attachments attachments';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'Earlier history was omitted to fit the source snapshot limit.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Public messages omitted for context limits: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'The authorised attachment could not be read or verified. Recheck server access.';
+
+  @override
   String get whats_new_530_rooms =>
       'Rooms open as live agent conversations, with public activity, a pinned composer, older history and a room-agent @ picker.';
 

@@ -121,6 +121,7 @@ import '../data/slash_catalog.dart';
 import '../data/slash_exec.dart';
 import '../theme/nextgen_theme.dart';
 import 'composer_inline_refs.dart';
+import 'shared_chat_bridge_setup.dart';
 import 'model_sheet.dart';
 import 'provider_logos.dart';
 import '../data/model_capabilities.dart';
@@ -5014,6 +5015,7 @@ class _NgChatViewState extends State<NgChatView>
                       icon: Icon(Icons.add_circle_outline, color: c.text2),
                       onPressed: _preparing ? null : _attach,
                     ),
+                    NgSharedBotSetupButton(chat: chat),
                     // The model pill may grow into the row's available width;
                     // its text only truncates when that real limit is reached.
                     // Align keeps shorter names left of the trailing controls.

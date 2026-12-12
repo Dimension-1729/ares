@@ -289,13 +289,18 @@ class NextGenGateway extends ChangeNotifier {
   Future<OpenRequestAnswerStatus> answerOpenRequest({
     required String id,
     required Map<String, dynamic> result,
+    bool Function()? maySend,
   }) async {
     final ws = _ws;
     if (_disposed || ws == null || !ws.isConnected) {
       return OpenRequestAnswerStatus.unsupported;
     }
     try {
-      final status = await ws.answerOpenRequest(id: id, result: result);
+      final status = await ws.answerOpenRequest(
+        id: id,
+        result: result,
+        maySend: maySend,
+      );
       if (!_disposed &&
           (status == OpenRequestAnswerStatus.ok ||
               status == OpenRequestAnswerStatus.expired)) {
@@ -327,6 +332,20 @@ class NextGenGateway extends ChangeNotifier {
       id: requestId,
       method: method,
       params: Map<String, dynamic>.from(params),
+      respondGuarded: (result, maySend) {
+        final ws = _ws;
+        if (_disposed ||
+            ws == null ||
+            !ws.isConnected ||
+            ws.isRequestAnswerUnsupported ||
+            !maySend()) {
+          return false;
+        }
+        unawaited(
+          answerOpenRequest(id: requestId, result: result, maySend: maySend),
+        );
+        return true;
+      },
       respond: (result) {
         final ws = _ws;
         if (_disposed ||
@@ -1000,6 +1019,8 @@ class NextGenGateway extends ChangeNotifier {
       method: 'clarify',
       params: Map<String, dynamic>.from(p),
       respond: (result) => _respondCanonicalClarify(id, result),
+      respondGuarded: (result, maySend) =>
+          _respondCanonicalClarify(id, result, maySend: maySend),
     );
     final wrapped = NgServerRequest(request);
     openRequests[id] = wrapped;
@@ -1011,13 +1032,17 @@ class NextGenGateway extends ChangeNotifier {
   /// Sends a canonical clarify answer through the socket. The legacy peer-request
   /// path responds via a JSON-RPC server response; a canonical event is answered
   /// via the `clarify.respond` RPC (one prompt per event, flat question shape).
-  bool _respondCanonicalClarify(String id, Map<String, dynamic> result) {
+  bool _respondCanonicalClarify(
+    String id,
+    Map<String, dynamic> result, {
+    bool Function()? maySend,
+  }) {
     final socket = _ws;
     if (socket == null || !socket.isConnected) return false;
     final answer = result['answer']?.toString() ?? '';
     unawaited(
       socket
-          .respondToClarify(requestId: id, answer: answer)
+          .respondToClarify(requestId: id, answer: answer, maySend: maySend)
           .then<void>((_) {}, onError: (_, _) {}),
     );
     return true;

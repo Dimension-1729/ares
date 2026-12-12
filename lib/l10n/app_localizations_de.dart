@@ -9,6 +9,90 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get ng_shared_title => 'Bot-Kontext & Synchronisierung';
+
+  @override
+  String get ng_shared_legacy => 'Nur lokal · Text, dieses Gerät';
+
+  @override
+  String get ng_shared_sync =>
+      'Verlauf & Anhänge teilen · synchronisierte Verknüpfungen';
+
+  @override
+  String get ng_shared_scope =>
+      'Geteilte Durchläufe erhalten den öffentlichen Benutzer-/Assistentenverlauf bis zur markierten Nachricht sowie Bilder und UTF-8-Text, Markdown, CSV oder JSON. Jeder Bot nutzt sein eigenes Modell, seine Werkzeuge und das normale Kontingent. Zugangsdaten, Systemrichtlinien und Werkzeuge der Quelle werden nicht importiert. Antworten fließen nicht in den Hauptchat ein. Vor dem Hochladen aktivieren; ältere ungeprüfte Dateien erneut anhängen. PDF, Office, Audio und Video werden nicht unterstützt.';
+
+  @override
+  String get ng_shared_consent =>
+      'Ich stimme der Freigabe von Verlauf und zulässigen Anhängen für die gewählten lokalen Profile, zusätzlicher normaler Modellnutzung und der Änderung dieser Server-Zielliste zu.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'Eine kompatible veröffentlichte Hermes-Version ist erforderlich. Der Host-Updater folgt dem Veröffentlichungskanal und kann diesen unveröffentlichten Feature-Commit nicht installieren. Vorhandene Wartungsprüfungen nutzen, Updates prüfen und bestätigen, einen Neustart gegebenenfalls separat bestätigen, dann neu verbinden und hier erneut prüfen.';
+
+  @override
+  String get ng_shared_maintenance => 'Server-Update & Wartung';
+
+  @override
+  String get ng_shared_enable =>
+      'Geteilte Bot-Durchläufe aktivieren und nutzen';
+
+  @override
+  String get ng_shared_disable => 'Serverfreigabe deaktivieren';
+
+  @override
+  String get ng_shared_recheck =>
+      'Server & synchronisierte Durchläufe erneut prüfen';
+
+  @override
+  String get ng_shared_targets => 'Zulässige lokale Zielprofile (höchstens 8)';
+
+  @override
+  String get ng_shared_enabled => 'Serverfreigabe aktiviert';
+
+  @override
+  String get ng_shared_disabled => 'Serverfreigabe deaktiviert';
+
+  @override
+  String get ng_shared_unavailable =>
+      'Geteilte Durchläufe benötigen ein kompatibles Server-Update. Kein lokaler Ersatz wurde gestartet.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'Die Freigabeantwort des Servers ist inkompatibel. Kein lokaler Ersatz wurde gestartet.';
+
+  @override
+  String get ng_shared_unknown =>
+      'Die Freigabe ist nicht bestätigt. Server erneut prüfen; dieses Gerät wiederholt Bot-Anfragen nicht automatisch.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'Serverfreigabe abgelehnt ($reason). Kein lokaler Ersatz wurde gestartet.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'Warte auf Quellen-/Serverbestätigung. Bot-Anfragen werden nicht automatisch wiederholt.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Quell-Snapshot: $rows gespeicherte Zeilen · ~$tokens geschätzte Tokens · $attachments Anhänge';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'Älterer Verlauf wurde wegen des Snapshot-Limits ausgelassen.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Wegen Kontextlimits ausgelassene öffentliche Nachrichten: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'Der autorisierte Anhang konnte nicht gelesen oder geprüft werden. Serverzugriff erneut prüfen.';
+
+  @override
   String get whats_new_530_rooms =>
       'Räume öffnen sich als Live-Agentenchats mit öffentlicher Aktivität, festem Eingabefeld, älterem Verlauf und @-Auswahl der Raumagenten.';
 

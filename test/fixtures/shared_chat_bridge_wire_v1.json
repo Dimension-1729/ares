@@ -1,0 +1,446 @@
+{
+  "core_commit": "e71e564eb4db842e6bd6555649115b3cea978be8",
+  "transport": "hermes-gateway-v1",
+  "target_model_requests": 1,
+  "frames": [
+    {
+      "method": "chat.bridge.describe",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.describe",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "available": true,
+            "enabled": false,
+            "targets": [
+              "ops"
+            ],
+            "settings": {
+              "enabled": false,
+              "targets": []
+            },
+            "features": [
+              "attributed-public-history",
+              "source-media",
+              "durable-dispatch",
+              "cross-device-links"
+            ],
+            "limits": {
+              "targets": 8,
+              "rows": 256,
+              "bytes": 524288,
+              "estimated_tokens": 16000
+            },
+            "documents": [
+              "text/plain",
+              "text/markdown",
+              "text/csv",
+              "application/json"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.settings",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "enabled": true,
+        "targets": [
+          "ops"
+        ]
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.settings",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "enabled": true,
+            "targets": [
+              "ops"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.describe",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.describe",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "available": true,
+            "enabled": true,
+            "targets": [
+              "ops"
+            ],
+            "settings": {
+              "enabled": true,
+              "targets": [
+                "ops"
+              ]
+            },
+            "features": [
+              "attributed-public-history",
+              "source-media",
+              "durable-dispatch",
+              "cross-device-links"
+            ],
+            "limits": {
+              "targets": 8,
+              "rows": 256,
+              "bytes": 524288,
+              "estimated_tokens": 16000
+            },
+            "documents": [
+              "text/plain",
+              "text/markdown",
+              "text/csv",
+              "application/json"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.stage",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "stage_key": "fixture-device",
+        "source_submission_id": "tagged",
+        "targets": [
+          {
+            "profile_id": "ops"
+          }
+        ],
+        "consent": {
+          "share_history": true,
+          "share_attachments": true,
+          "extra_model_usage": true
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.stage",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "jobs": [
+              {
+                "job_id": "190db64c460647edb06ff335cfb963ee",
+                "revision": 0,
+                "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+                "submission_id": "tagged",
+                "admission_id": "16dca90770674536ad1c3ef79af23f4e",
+                "target_profile_id": "ops",
+                "phase": "waiting_source",
+                "snapshot_digest": null,
+                "change_seq": 1
+              }
+            ],
+            "change_seq": 1
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.get",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "job_id": "190db64c460647edb06ff335cfb963ee"
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.get",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "job": {
+              "job_id": "190db64c460647edb06ff335cfb963ee",
+              "revision": 6,
+              "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+              "submission_id": "tagged",
+              "admission_id": "16dca90770674536ad1c3ef79af23f4e",
+              "target_profile_id": "ops",
+              "phase": "terminal",
+              "snapshot_digest": "0c83e6acb9a35d7c7ef52ed6e33b0ead96c1cfa4e330afffc3eafd0fcfba39a2",
+              "change_seq": 7,
+              "attachments": [
+                {
+                  "id": "432e9cdb50b945d0819ac363b44cf676",
+                  "mime": "image/png",
+                  "name": "upload_c4takqix.png",
+                  "sha256": "b1ff9c8ea3a780bad09b346c423d2d0e46815926879b18e841d928376a946640",
+                  "size": 69
+                },
+                {
+                  "id": "9c17c3b3a21f48caa8e83df43dfbdf23",
+                  "mime": "text/plain",
+                  "name": "notes.txt",
+                  "sha256": "19356e88558031932f24fe33cc4915269f925680c3077cd4a16b16da91372976",
+                  "size": 30
+                }
+              ],
+              "child_admission_id": "8129c0d86cf0443694b08384d7cf1cd9",
+              "child_session_id": "local-dfad7882512a27e38c1869c331264c2b1af0a6f24713e12543a504a27e6b4f6d",
+              "child_submission_id": "shared-input:190db64c460647edb06ff335cfb963ee",
+              "snapshot": {
+                "accounting": "core_estimate_plus_normal_target_preflight",
+                "anchor_row_id": 3,
+                "digest": "0c83e6acb9a35d7c7ef52ed6e33b0ead96c1cfa4e330afffc3eafd0fcfba39a2",
+                "estimated_tokens": 395,
+                "included_rows": 3,
+                "omitted_ranges": [],
+                "original_rows": 3,
+                "public_messages_omitted": 0,
+                "source_generation": 2,
+                "source_revision": 2,
+                "token_limit": 16000,
+                "truncated": false
+              },
+              "terminal_outcome": "completed"
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.list",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "cursor": null,
+        "limit": 50
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.list",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "jobs": [
+              {
+                "job_id": "190db64c460647edb06ff335cfb963ee",
+                "revision": 6,
+                "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+                "submission_id": "tagged",
+                "admission_id": "16dca90770674536ad1c3ef79af23f4e",
+                "target_profile_id": "ops",
+                "phase": "terminal",
+                "snapshot_digest": "0c83e6acb9a35d7c7ef52ed6e33b0ead96c1cfa4e330afffc3eafd0fcfba39a2",
+                "change_seq": 7,
+                "attachments": [
+                  {
+                    "id": "432e9cdb50b945d0819ac363b44cf676",
+                    "mime": "image/png",
+                    "name": "upload_c4takqix.png",
+                    "sha256": "b1ff9c8ea3a780bad09b346c423d2d0e46815926879b18e841d928376a946640",
+                    "size": 69
+                  },
+                  {
+                    "id": "9c17c3b3a21f48caa8e83df43dfbdf23",
+                    "mime": "text/plain",
+                    "name": "notes.txt",
+                    "sha256": "19356e88558031932f24fe33cc4915269f925680c3077cd4a16b16da91372976",
+                    "size": 30
+                  }
+                ],
+                "child_admission_id": "8129c0d86cf0443694b08384d7cf1cd9",
+                "child_session_id": "local-dfad7882512a27e38c1869c331264c2b1af0a6f24713e12543a504a27e6b4f6d",
+                "child_submission_id": "shared-input:190db64c460647edb06ff335cfb963ee",
+                "snapshot": {
+                  "accounting": "core_estimate_plus_normal_target_preflight",
+                  "anchor_row_id": 3,
+                  "digest": "0c83e6acb9a35d7c7ef52ed6e33b0ead96c1cfa4e330afffc3eafd0fcfba39a2",
+                  "estimated_tokens": 395,
+                  "included_rows": 3,
+                  "omitted_ranges": [],
+                  "original_rows": 3,
+                  "public_messages_omitted": 0,
+                  "source_generation": 2,
+                  "source_revision": 2,
+                  "token_limit": 16000,
+                  "truncated": false
+                },
+                "terminal_outcome": "completed"
+              }
+            ],
+            "change_seq": 7,
+            "next_cursor": null
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.stage",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "stage_key": "fixture-other-device",
+        "source_submission_id": "tagged",
+        "targets": [
+          {
+            "profile_id": "ops"
+          }
+        ],
+        "consent": {
+          "share_history": true,
+          "share_attachments": true,
+          "extra_model_usage": true
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.stage",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "jobs": [
+              {
+                "job_id": "190db64c460647edb06ff335cfb963ee",
+                "revision": 6,
+                "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+                "submission_id": "tagged",
+                "admission_id": "16dca90770674536ad1c3ef79af23f4e",
+                "target_profile_id": "ops",
+                "phase": "terminal",
+                "snapshot_digest": "0c83e6acb9a35d7c7ef52ed6e33b0ead96c1cfa4e330afffc3eafd0fcfba39a2",
+                "change_seq": 7,
+                "attachments": [
+                  {
+                    "id": "432e9cdb50b945d0819ac363b44cf676",
+                    "mime": "image/png",
+                    "name": "upload_c4takqix.png",
+                    "sha256": "b1ff9c8ea3a780bad09b346c423d2d0e46815926879b18e841d928376a946640",
+                    "size": 69
+                  },
+                  {
+                    "id": "9c17c3b3a21f48caa8e83df43dfbdf23",
+                    "mime": "text/plain",
+                    "name": "notes.txt",
+                    "sha256": "19356e88558031932f24fe33cc4915269f925680c3077cd4a16b16da91372976",
+                    "size": 30
+                  }
+                ],
+                "child_admission_id": "8129c0d86cf0443694b08384d7cf1cd9",
+                "child_session_id": "local-dfad7882512a27e38c1869c331264c2b1af0a6f24713e12543a504a27e6b4f6d",
+                "child_submission_id": "shared-input:190db64c460647edb06ff335cfb963ee",
+                "snapshot": {
+                  "accounting": "core_estimate_plus_normal_target_preflight",
+                  "anchor_row_id": 3,
+                  "digest": "0c83e6acb9a35d7c7ef52ed6e33b0ead96c1cfa4e330afffc3eafd0fcfba39a2",
+                  "estimated_tokens": 395,
+                  "included_rows": 3,
+                  "omitted_ranges": [],
+                  "original_rows": 3,
+                  "public_messages_omitted": 0,
+                  "source_generation": 2,
+                  "source_revision": 2,
+                  "token_limit": 16000,
+                  "truncated": false
+                },
+                "terminal_outcome": "completed"
+              }
+            ],
+            "change_seq": 7
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.stage",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "stage_key": "fixture-refused",
+        "source_submission_id": "tagged",
+        "targets": [
+          {
+            "profile_id": "ops"
+          }
+        ],
+        "consent": {
+          "share_history": false,
+          "share_attachments": true,
+          "extra_model_usage": true
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.stage",
+        "error": {
+          "code": 4001,
+          "message": "invalid_params",
+          "data": {
+            "reason": "invalid_params"
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.attachment",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "job_id": "190db64c460647edb06ff335cfb963ee",
+        "attachment_id": "432e9cdb50b945d0819ac363b44cf676",
+        "offset": 0,
+        "limit": 65536
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.attachment",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "attachment_id": "432e9cdb50b945d0819ac363b44cf676",
+            "offset": 0,
+            "total_size": 69,
+            "next_offset": null,
+            "content_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+          }
+        }
+      }
+    },
+    {
+      "method": "chat.bridge.attachment",
+      "params": {
+        "session_id": "local-9d3a542b74306405a1c1f452d76bd865313f68079fe1404f20cce4c1aea01d2c",
+        "protocol": 1,
+        "job_id": "190db64c460647edb06ff335cfb963ee",
+        "attachment_id": "9c17c3b3a21f48caa8e83df43dfbdf23",
+        "offset": 0,
+        "limit": 65536
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "chat.bridge.attachment",
+        "result": {
+          "protocol": 1,
+          "value": {
+            "attachment_id": "9c17c3b3a21f48caa8e83df43dfbdf23",
+            "offset": 0,
+            "total_size": 30,
+            "next_offset": null,
+            "content_base64": "RE9DVU1FTlRfQllURVNfU0hBUkVEX1dJVEhfT1BT"
+          }
+        }
+      }
+    }
+  ]
+}

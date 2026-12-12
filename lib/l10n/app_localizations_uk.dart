@@ -9,6 +9,89 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
+  String get ng_shared_title => 'Контекст і синхронізація ботів';
+
+  @override
+  String get ng_shared_legacy => 'Лише локально · текст, цей пристрій';
+
+  @override
+  String get ng_shared_sync =>
+      'Спільна історія та вкладення · синхронізовані посилання';
+
+  @override
+  String get ng_shared_scope =>
+      'Боти отримують публічну історію користувача й асистента до повідомлення зі згадкою, зображення та файли UTF-8: текст, Markdown, CSV або JSON. Кожен бот використовує власну модель, інструменти та звичайну квоту. Облікові дані, системні правила й інструменти джерела не імпортуються. Відповіді не передаються в головний чат. Увімкніть перед завантаженням файлів; старі неперевірені файли долучіть знову. PDF, офісні документи, аудіо та відео не підтримуються.';
+
+  @override
+  String get ng_shared_consent =>
+      'Я погоджуюся передати історію та дозволені вкладення вибраним локальним профілям, на додаткове звичайне використання моделі й зміну списку дозволених цілей цього сервера.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'Потрібна сумісна опублікована версія Hermes. Оновлення дотримуються каналу сервера й не встановлять цей неопублікований коміт. Виконайте наявні перевірки обслуговування, перегляньте й підтвердьте оновлення, окремо підтвердьте запропонований перезапуск, потім знову підключіться та перевірте тут.';
+
+  @override
+  String get ng_shared_maintenance => 'Оновлення й обслуговування сервера';
+
+  @override
+  String get ng_shared_enable =>
+      'Увімкнути й використовувати спільні запити ботів';
+
+  @override
+  String get ng_shared_disable => 'Вимкнути спільний доступ на сервері';
+
+  @override
+  String get ng_shared_recheck => 'Перевірити сервер і синхронізовані запити';
+
+  @override
+  String get ng_shared_targets => 'Дозволені локальні профілі (до 8)';
+
+  @override
+  String get ng_shared_enabled => 'Спільний доступ на сервері ввімкнено';
+
+  @override
+  String get ng_shared_disabled => 'Спільний доступ на сервері вимкнено';
+
+  @override
+  String get ng_shared_unavailable =>
+      'Потрібне сумісне оновлення сервера. Локальний запасний режим не запущено.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'Сервер повернув несумісну відповідь. Локальний запасний режим не запущено.';
+
+  @override
+  String get ng_shared_unknown =>
+      'Підтвердження недоступне. Перевірте сервер; пристрій не повторює запити до бота автоматично.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'Сервер відмовив у спільному доступі ($reason). Локальний запасний режим не запущено.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'Очікування підтвердження джерела або сервера. Запити до бота не повторюються автоматично.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Знімок джерела: рядків — $rows · оцінка токенів — ~$tokens · вкладень — $attachments';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'Давнішу історію пропущено через обмеження розміру знімка.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Публічних повідомлень пропущено через обмеження контексту: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'Не вдалося прочитати або перевірити дозволене вкладення. Перевірте доступ до сервера.';
+
+  @override
   String get whats_new_530_rooms =>
       'Кімнати відкриваються як живі розмови з агентами: спільна активність, закріплене поле введення, попередня історія та вибір агентів кімнати через @.';
 
