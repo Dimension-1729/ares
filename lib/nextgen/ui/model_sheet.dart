@@ -548,41 +548,40 @@ class _ModelSheetState extends State<_ModelSheet> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 12, 6),
-              child: Row(
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
                 children: [
-                  Expanded(
-                    child: Text(
-                      ngL.ng_model,
-                      style: NgType.title.copyWith(color: c.text),
-                    ),
+                  Text(
+                    ngL.ng_model,
+                    style: NgType.title.copyWith(color: c.text),
                   ),
                   if (widget.onUseWheel != null)
-                    Flexible(
-                      flex: 0,
-                      child: OutlinedButton.icon(
-                        key: const ValueKey('ng-model-wheel-mode'),
-                        onPressed: widget.onUseWheel,
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: c.text,
-                          backgroundColor: c.surface3,
-                          side: BorderSide(color: c.strokeStrong),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          minimumSize: const Size(0, 30),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          shape: const StadiumBorder(),
+                    OutlinedButton.icon(
+                      key: const ValueKey('ng-model-wheel-mode'),
+                      onPressed: widget.onUseWheel,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: c.text,
+                        backgroundColor: c.surface3,
+                        side: BorderSide(color: c.strokeStrong),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
                         ),
-                        icon: Icon(
-                          Icons.donut_large_outlined,
-                          size: 16,
-                          color: c.text,
-                        ),
-                        label: Text(
-                          ngL.ng_wheel_picker_view,
-                          style: NgType.label.copyWith(color: c.text),
-                        ),
+                        minimumSize: const Size(0, 30),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        shape: const StadiumBorder(),
+                      ),
+                      icon: Icon(
+                        Icons.donut_large_outlined,
+                        size: 16,
+                        color: c.text,
+                      ),
+                      label: Text(
+                        ngL.ng_wheel_picker_view,
+                        style: NgType.label.copyWith(color: c.text),
                       ),
                     ),
                 ],

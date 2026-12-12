@@ -99,30 +99,22 @@ void main() {
       );
       expect(manager.getConnections().first.apiKey, 'rotated-key');
 
-      // Benchmark repeated cached reads vs uncached reads.
-      final warmWatch = Stopwatch()..start();
-      for (var i = 0; i < 500; i++) {
-        manager.getConnections();
+      // Cache reuse is an identity contract, not a wall-clock benchmark.
+      // Lists remain independently mutable, but unchanged parsed entries are
+      // reused. Preference and credential changes above must invalidate them.
+      final cached = manager.getConnections();
+      final readsBefore = store.cacheReads;
+      for (var i = 0; i < 10; i++) {
+        final next = manager.getConnections();
+        expect(identical(next, cached), isFalse);
+        for (var index = 0; index < cached.length; index++) {
+          expect(identical(next[index], cached[index]), isTrue);
+        }
       }
-      warmWatch.stop();
-
-      final coldWatch = Stopwatch()..start();
-      for (var i = 0; i < 500; i++) {
-        ConnectionManager(
-          prefs,
-          credentialStore: store,
-          nativePushSupported: false,
-        ).getConnections();
-      }
-      coldWatch.stop();
-      debugPrint(
-        'ConnectionManager.getConnections 500x warm=${warmWatch.elapsedMicroseconds}us vs cold=${coldWatch.elapsedMicroseconds}us',
-      );
-      // Cached reads avoid repeated jsonDecode + SavedConnection.fromMap work.
-      expect(
-        warmWatch.elapsedMicroseconds,
-        lessThan(coldWatch.elapsedMicroseconds),
-      );
+      // Credentials are still checked on every read so rotation cannot be
+      // hidden behind the parsed-connection cache.
+      expect(store.cacheReads - readsBefore, 10 * cached.length);
+      expect(identical(cached.first, second.first), isFalse);
     },
   );
 

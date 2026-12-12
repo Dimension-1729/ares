@@ -10,6 +10,7 @@ import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/data/chat_controller.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
+import 'package:hermes_android/nextgen/nextgen_l10n.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 import 'package:hermes_android/nextgen/ui/chat_view.dart';
@@ -133,12 +134,49 @@ Widget _app({
   required ConnectionManager connections,
   Widget? home,
   Brightness brightness = Brightness.dark,
+  Locale? locale,
+  double? textScale,
 }) => RepaintBoundary(
   key: const ValueKey('wheel-preview-root'),
   child: MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    theme: nextGenTheme(brightness, NextGenLook.instance),
+    theme: nextGenTheme(brightness, NextGenLook.instance).copyWith(
+      chipTheme: nextGenTheme(brightness, NextGenLook.instance).chipTheme
+          .copyWith(
+            labelStyle: NgType.label.copyWith(
+              fontFamilyFallback: const ['AresTestArabic'],
+            ),
+            secondaryLabelStyle: NgType.label.copyWith(
+              fontFamilyFallback: const ['AresTestArabic'],
+            ),
+          ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: nextGenTheme(brightness, NextGenLook.instance)
+            .outlinedButtonTheme
+            .style
+            ?.copyWith(
+              textStyle: WidgetStatePropertyAll(
+                NgType.label.copyWith(
+                  fontFamilyFallback: const ['AresTestArabic'],
+                ),
+              ),
+            ),
+      ),
+      textTheme: nextGenTheme(
+        brightness,
+        NextGenLook.instance,
+      ).textTheme.apply(fontFamilyFallback: const ['AresTestArabic']),
+    ),
+    locale: locale,
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: textScale == null
+            ? MediaQuery.textScalerOf(context)
+            : TextScaler.linear(textScale),
+      ),
+      child: NgLocalizationScope(child: child!),
+    ),
     home: NgScope(
       connManager: connections,
       gateway: gateway,
@@ -262,6 +300,14 @@ void main() {
         ),
       );
     await fonts.load();
+    // Widget-test engines do not inherit the OS font fallback list. Load a
+    // real Arabic face for the RTL proof instead of accepting tofu glyphs.
+    final arabicFontPath = Platform.environment['ARES_ARABIC_FONT'];
+    if (arabicFontPath != null) {
+      final arabicFont = File(arabicFontPath);
+      final bytes = arabicFont.readAsBytesSync().buffer.asByteData();
+      await (FontLoader('AresTestArabic')..addFont(Future.value(bytes))).load();
+    }
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
@@ -1134,28 +1180,51 @@ void main() {
       final chat = NgChatController(gateway);
 
       await tester.pumpWidget(
-        MediaQuery(
-          data: const MediaQueryData(
-            size: Size(320, 640),
-            textScaler: TextScaler.linear(2.0),
-          ),
-          child: _app(
-            chat: chat,
-            gateway: gateway,
-            connections: ConnectionManager(prefs),
+        _app(
+          chat: chat,
+          gateway: gateway,
+          connections: ConnectionManager(prefs),
+          locale: const Locale('ar'),
+          textScale: 2,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  key: const ValueKey('open-accessible-model-picker'),
+                  onPressed: () => showNgModelSheet(context, chat),
+                  child: const Text('Open picker'),
+                ),
+              ),
+            ),
           ),
         ),
       );
       await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byKey(const ValueKey('ng-model-picker')));
+      await tester.tap(
+        find.byKey(const ValueKey('open-accessible-model-picker')),
+      );
       await _frames(tester, 20);
       expect(tester.takeException(), isNull);
       expect(find.byKey(const ValueKey('ng-model-wheel')), findsOneWidget);
+      final wheelContext = tester.element(
+        find.byKey(const ValueKey('ng-model-wheel')),
+      );
+      expect(Directionality.of(wheelContext), TextDirection.rtl);
+      expect(MediaQuery.textScalerOf(wheelContext).scale(12), 24);
+      await _capture(tester, 'phone-rtl-2x-wheel');
 
       await tester.tap(find.byKey(const ValueKey('ng-wheel-list-mode')));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byKey(const ValueKey('ng-model-search')), findsOneWidget);
+      final title = tester.renderObject<RenderParagraph>(
+        find.text(ngL.ng_model),
+      );
+      final titleLines = title.getBoxesForSelection(
+        TextSelection(baseOffset: 0, extentOffset: ngL.ng_model.length),
+      );
+      expect(titleLines.map((box) => box.top).toSet(), hasLength(1));
+      await _capture(tester, 'phone-rtl-2x-list');
 
       await tester.pumpWidget(const SizedBox());
       chat.dispose();
