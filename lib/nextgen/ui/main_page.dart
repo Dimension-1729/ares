@@ -19,7 +19,12 @@ import '../../core/services/notification_approval_authority.dart';
 import '../../core/services/notification_prefs.dart';
 import '../../core/services/connection_mutation_barrier.dart';
 import '../../core/services/remote_workspace.dart'
-    show BotRosterProfile, BotRosterSession, RoomSummary;
+    show
+        BotRosterProfile,
+        BotRosterSession,
+        RoomSummary,
+        RemoteWorkspaceOwner,
+        WorkspaceRoute;
 import '../../core/services/turn_notification_service.dart';
 import '../../core/utils/adaptive_layout.dart';
 import '../../core/utils/platform_capabilities.dart';
@@ -56,6 +61,17 @@ import 'slash_suggestions.dart';
 import '../nextgen_l10n.dart';
 import '../../core/desktop/desktop_integration.dart';
 import '../../core/desktop/quick_entry.dart';
+
+/// A room is not a stored chat session. Capture its exact workspace authority.
+final class _MainRoomTarget {
+  _MainRoomTarget(this.room, this.owner, this.route, this.initialBanner)
+    : account = ConnectionMutationBarrier.capture(route.connectionId);
+  final RoomSummary room;
+  final RemoteWorkspaceOwner owner;
+  final WorkspaceRoute route;
+  final Object? account;
+  final String? initialBanner;
+}
 
 class NgMainPage extends StatefulWidget {
   const NgMainPage({
@@ -130,6 +146,39 @@ class _NgMainPageState extends State<_NgMainContent>
   NgSidebarAgentsModel? _sidebarAgents;
   NgRoutinesInboxModel? _inbox;
   NgChatController? _chat;
+  _MainRoomTarget? _roomTarget;
+
+  bool _mainRouteCurrent = true;
+  bool get _plainChatVisible =>
+      _mainRouteCurrent && _roomTarget == null && !_landing;
+
+  void _checkRoomAuthority() {
+    final room = _roomTarget;
+    final agents = _sidebarAgents;
+    if (room == null || agents == null || !mounted) return;
+    if (!identical(room.owner, agents.workspaceOwner) ||
+        room.route != agents.workspaceRoute ||
+        !ConnectionMutationBarrier.isCurrent(
+          room.route.connectionId,
+          room.account,
+        )) {
+      setState(() {
+        _roomTarget = null;
+        _landing = true;
+      });
+    }
+  }
+
+  void _showPlainChat() {
+    if (_roomTarget == null) return;
+    setState(() {
+      _roomTarget = null;
+      _landing = false;
+    });
+    _sessions?.currentId = _chat?.storedId;
+    _sessions?.markRead(_chat?.storedId, running: _chat?.running ?? false);
+    _cancelAttention();
+  }
 
   /// The launch landing is dismissed permanently for this main-page visit
   /// when a chat is opened, started, or an external action is handled.
@@ -165,6 +214,7 @@ class _NgMainPageState extends State<_NgMainContent>
         if (mounted) _onPendingDeepLink();
       });
     }
+    ConnectionMutationBarrier.addListener(_checkRoomAuthority);
     nextGenOpenRequest.addListener(_onOpenRequest);
     nextGenFreeModelsOpenRequest.addListener(_onFreeModelsOpenRequest);
     nextGenNotificationAnswer.addListener(_onNotificationAnswer);
@@ -185,6 +235,7 @@ class _NgMainPageState extends State<_NgMainContent>
     if (deepLinkListener != null) {
       HermesDeepLinkService.shared.pendingLink.removeListener(deepLinkListener);
     }
+    ConnectionMutationBarrier.removeListener(_checkRoomAuthority);
     nextGenOpenRequest.removeListener(_onOpenRequest);
     nextGenFreeModelsOpenRequest.removeListener(_onFreeModelsOpenRequest);
     nextGenNotificationAnswer.removeListener(_onNotificationAnswer);
@@ -291,7 +342,10 @@ class _NgMainPageState extends State<_NgMainContent>
     final id = _takeOpenRequest(scope);
     if (id == null) return;
     _scaffold.currentState?.closeDrawer();
-    if (id == _chat?.storedId) return;
+    if (id == _chat?.storedId) {
+      _showPlainChat();
+      return;
+    }
     _openId(id, '');
   }
 
@@ -357,6 +411,7 @@ class _NgMainPageState extends State<_NgMainContent>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final scope = NgScope.of(context);
+    _mainRouteCurrent = ModalRoute.isCurrentOf(context) != false;
     _onTurnActivityChanged = scope.onTurnActivityChanged;
     if (!identical(_notificationGateway, scope.gateway)) {
       _notificationGateway = scope.gateway;
@@ -437,7 +492,11 @@ class _NgMainPageState extends State<_NgMainContent>
     } else {
       sessions.scope = scope;
       _sidebarAgents?.scope = scope;
+      _checkRoomAuthority();
     }
+    _sessions?.currentId = _plainChatVisible && _foreground
+        ? _chat?.storedId
+        : null;
   }
 
   void _adoptParkedActive(NgScope scope, NgChatController chat) {
@@ -470,9 +529,12 @@ class _NgMainPageState extends State<_NgMainContent>
         state == AppLifecycleState.resumed ||
         (!isWindowsPlatform && state == AppLifecycleState.inactive);
     final chat = _chat;
-    if (!_foreground && wasForeground && chat != null) {
-      // Out of sight: what arrives from now on is news when the user is back.
-      _sessions?.markRead(chat.storedId, running: chat.running);
+    if (!_foreground && wasForeground) {
+      // Only the chat that was actually visible has just been seen. A room
+      // must not mark its hidden ordinary controller read on backgrounding.
+      if (chat != null && _plainChatVisible) {
+        _sessions?.markRead(chat.storedId, running: chat.running);
+      }
       _sessions?.currentId = null;
     }
     // Pause socket-driven session list refreshes while backgrounded.
@@ -491,7 +553,7 @@ class _NgMainPageState extends State<_NgMainContent>
       unawaited(NgScope.of(context).gateway.revalidateOpenRequests());
     }
     if (_foreground) {
-      _sessions?.currentId = chat?.storedId;
+      _sessions?.currentId = _plainChatVisible ? chat?.storedId : null;
       final scope = NgScope.of(context);
       if (!scope.gateway.state.isConnected) scope.gateway.retry();
       unawaited(_sessions?.refresh());
@@ -508,6 +570,8 @@ class _NgMainPageState extends State<_NgMainContent>
   }) {
     final scope = NgScope.of(context);
     final old = _chat;
+    final wasPlainChatVisible = _plainChatVisible;
+    _roomTarget = null;
     if (initialText == null) _sharedPayload = null;
 
     // Try the LRU cache first: reuse the parsed transcript, just resync.
@@ -540,7 +604,9 @@ class _NgMainPageState extends State<_NgMainContent>
               profile: scope.gateway.profile,
             ),
           );
-          if (identical(_chat, chat)) _sessions?.currentId = stored;
+          if (identical(_chat, chat) && _plainChatVisible) {
+            _sessions?.currentId = stored;
+          }
           // Move into the cache under the new stored id.
           if (stored.isNotEmpty) _cache[stored] = chat;
           unawaited(_sessions?.refresh());
@@ -551,7 +617,9 @@ class _NgMainPageState extends State<_NgMainContent>
 
     // Leaving a chat counts as having seen it so far; one left mid-turn shows
     // unread when its reply lands.
-    _sessions?.markRead(old?.storedId, running: old?.running ?? false);
+    if (wasPlainChatVisible) {
+      _sessions?.markRead(old?.storedId, running: old?.running ?? false);
+    }
     _sessions?.currentId = id;
     if (id != null) _sessions?.markRead(id);
     old?.removeListener(_onChatChanged);
@@ -652,7 +720,13 @@ class _NgMainPageState extends State<_NgMainContent>
       : scope.gateway.storedIdFor(runtime) ?? runtime;
 
   Future<void> _notifyRequest(NgScope scope, NgServerRequest raw) async {
-    if (_foreground || !mounted || scope.gateway.retainedInBackground) return;
+    if ((_foreground &&
+            _plainChatVisible &&
+            _storedFor(scope, raw.sessionId) == _chat?.storedId) ||
+        !mounted ||
+        scope.gateway.retainedInBackground) {
+      return;
+    }
     if (scope.gateway.postedNotificationRequests.containsKey(raw.id)) return;
     if (scope.gateway.notifiedRequestIds.contains(raw.id)) return;
     // Answered elsewhere or withdrawn already: nothing to ask about.
@@ -669,7 +743,7 @@ class _NgMainPageState extends State<_NgMainContent>
     final turn = _lifecycleTurn;
     bool stillNeeded() =>
         mounted &&
-        !_foreground &&
+        !(_foreground && _plainChatVisible && stored == _chat?.storedId) &&
         turn == _lifecycleTurn &&
         !scope.gateway.retainedInBackground &&
         identical(_watchedGateway, scope.gateway) &&
@@ -730,7 +804,10 @@ class _NgMainPageState extends State<_NgMainContent>
 
   /// A request redelivered after a reconnect may be the one an approval
   /// button is waiting for.
-  void _onGatewayChanged() => _answerPending();
+  void _onGatewayChanged() {
+    _checkRoomAuthority();
+    _answerPending();
+  }
 
   void _cancelRequest(String id) {
     final gw = _watchedGateway;
@@ -766,12 +843,13 @@ class _NgMainPageState extends State<_NgMainContent>
   void _cancelAttention() {
     final gw = _watchedGateway;
     if (gw == null) return;
-    for (final id in gw.postedNotificationRequests.keys.toList()) {
-      _cancelRequest(id);
+    if (!_plainChatVisible) return;
+    final visible = _chat?.storedId;
+    if (visible == null) return;
+    for (final entry in gw.postedNotificationRequests.entries.toList()) {
+      if (entry.value.sessionId == visible) _cancelRequest(entry.key);
     }
-    for (final id in gw.postedReplySessionIds.toList()) {
-      _cancelReply(id);
-    }
+    if (gw.postedReplySessionIds.contains(visible)) _cancelReply(visible);
   }
 
   // An approval button pressed, answered on this socket once the request is
@@ -848,7 +926,7 @@ class _NgMainPageState extends State<_NgMainContent>
   void _onChatChanged() {
     final chat = _chat;
     if (chat == null) return;
-    if (chat.running && !_chatWasRunning) {
+    if (chat.running && !_chatWasRunning && _plainChatVisible) {
       final stored = chat.storedId;
       if (stored != null) _cancelReply(stored);
     }
@@ -863,7 +941,7 @@ class _NgMainPageState extends State<_NgMainContent>
     }
     unawaited(_sessions?.refresh());
     final label = chat.title.isEmpty ? ngL.ng_hermes_replied : chat.title;
-    if (_foreground) {
+    if (_foreground && _plainChatVisible && identical(chat, _chat)) {
       TurnNotificationService.recordAttempt(
         'reply',
         label,
@@ -1406,6 +1484,7 @@ class _NgMainPageState extends State<_NgMainContent>
         final open = _chat;
         final prefill = link.prefill;
         if (open != null && open.storedId == id) {
+          _showPlainChat();
           // Already open: the view appends the prefill to its draft.
           if (prefill != null) open.offerInitialText(prefill);
           return;
@@ -1434,6 +1513,7 @@ class _NgMainPageState extends State<_NgMainContent>
   void _open(Session s) {
     _scaffold.currentState?.closeDrawer();
     if (s.id == _chat?.storedId) {
+      _showPlainChat();
       if (_landing) setState(() => _landing = false);
       return;
     }
@@ -1442,6 +1522,7 @@ class _NgMainPageState extends State<_NgMainContent>
 
   void _newChat() {
     _scaffold.currentState?.closeDrawer();
+    _showPlainChat();
     if (_landing) setState(() => _landing = false);
     if (_chat?.isNew == true &&
         _chat!.items.isEmpty &&
@@ -1485,24 +1566,42 @@ class _NgMainPageState extends State<_NgMainContent>
     );
   }
 
-  void _openRoom(RoomSummary room) {
+  void _openRoom(RoomSummary room, {String? initialBanner}) {
     _scaffold.currentState?.closeDrawer();
     final agents = _sidebarAgents;
-    if (agents == null || !mounted) return;
-    final scope = NgScope.of(context);
-    unawaited(
-      openBotRoom(
-        context: context,
-        owner: agents.workspaceOwner,
-        route: agents.workspaceRoute,
-        connection: scope.connection,
-        room: room,
-        roster: agents.agents,
-        localPantheon: agents.localPantheon,
-      ).then((_) {
-        if (mounted) unawaited(agents.refresh());
-      }),
-    );
+    if (agents == null ||
+        !mounted ||
+        room.disbanded ||
+        ConnectionMutationBarrier.isPending(
+          agents.workspaceRoute.connectionId,
+        )) {
+      return;
+    }
+    final selected = _roomTarget;
+    if (selected != null &&
+        selected.room.roomId == room.roomId &&
+        identical(selected.owner, agents.workspaceOwner) &&
+        selected.route == agents.workspaceRoute &&
+        ConnectionMutationBarrier.isCurrent(
+          selected.route.connectionId,
+          selected.account,
+        )) {
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    if (_plainChatVisible) {
+      _sessions?.markRead(_chat?.storedId, running: _chat?.running ?? false);
+    }
+    _sessions?.currentId = null;
+    setState(() {
+      _landing = false;
+      _roomTarget = _MainRoomTarget(
+        room,
+        agents.workspaceOwner,
+        agents.workspaceRoute,
+        initialBanner,
+      );
+    });
   }
 
   void _openAgentSession(BotRosterProfile bot, BotRosterSession session) {
@@ -1558,10 +1657,24 @@ class _NgMainPageState extends State<_NgMainContent>
       ),
       NgDestination.agents => () {
         final scope = NgScope.of(context);
+        final owner = scope.gateway.workspace;
+        final account = ConnectionMutationBarrier.capture(scope.connection.id);
         return BotsScreen(
           owner: scope.gateway.workspace,
           route: scope.gateway.workspace.route(),
           connection: scope.connection,
+          onOpenRoom: (room, {initialBanner}) {
+            if (!mounted ||
+                !identical(_sidebarAgents?.workspaceOwner, owner) ||
+                !ConnectionMutationBarrier.isCurrent(
+                  scope.connection.id,
+                  account,
+                )) {
+              return;
+            }
+            Navigator.of(context).pop();
+            _openRoom(room, initialBanner: initialBanner);
+          },
         );
       }(),
       NgDestination.more => NgMorePage(
@@ -1597,7 +1710,7 @@ class _NgMainPageState extends State<_NgMainContent>
       model: _sessions!,
       agentsModel: _sidebarAgents,
       inboxModel: _inbox,
-      currentSessionId: chat?.storedId,
+      currentSessionId: _plainChatVisible ? chat?.storedId : null,
       onOpen: _open,
       onNewChat: _newChat,
       onDestination: _go,
@@ -1615,7 +1728,27 @@ class _NgMainPageState extends State<_NgMainContent>
       }
     }
 
-    final view = _landing
+    final roomTarget = _roomTarget;
+    final view = roomTarget != null
+        ? BotRoomScreen(
+            key: ObjectKey(roomTarget),
+            owner: roomTarget.owner,
+            route: roomTarget.route,
+            connection: NgScope.of(context).connection,
+            room: roomTarget.room,
+            roster: _sidebarAgents!.agents,
+            localPantheon: _sidebarAgents!.localPantheon,
+            initialBanner: roomTarget.initialBanner,
+            onOpenChats: toggleSidebar,
+            onDisbanded: () {
+              setState(() {
+                _roomTarget = null;
+                _landing = true;
+              });
+              unawaited(_sidebarAgents?.refresh());
+            },
+          )
+        : _landing
         ? NgBrandLanding(
             sessions: _sessions!,
             docked: docked,
@@ -1654,32 +1787,32 @@ class _NgMainPageState extends State<_NgMainContent>
       onPopInvokedWithResult: (didPop, _) => _onBack(didPop),
       child: KeyboardInsetGuard(
         child: Scaffold(
-        key: _scaffold,
-        drawerEdgeDragWidth: 48,
-        // Android gesture navigation uses the left edge for system Back. Leaving
-        // the drawer's open-drag recognizer active there lets a left-edge back
-        // swipe drag-open the drawer just before _onBack runs, which then sees
-        // isDrawerOpen == true and closes it immediately.
-        drawerEnableOpenDragGesture: !systemLeftBackGesture,
-        onDrawerChanged: (open) {
-          _sessions?.drawerOpen = open || docked;
-          _sidebarAgents?.setSidebarOpen(open || docked);
-          if (open) {
-            if (_focusDrawerSearch) _sidebarKey.currentState?.focusSearch();
-            _focusDrawerSearch = false;
-            unawaited(_sessions?.refresh());
-          }
-        },
-        drawer: docked ? null : sidebar,
-        body: docked
-            ? Row(
-                children: [
-                  sidebar,
-                  VerticalDivider(width: 1, thickness: 1, color: c.stroke),
-                  Expanded(child: chatView),
-                ],
-              )
-            : chatView,
+          key: _scaffold,
+          drawerEdgeDragWidth: 48,
+          // Android gesture navigation uses the left edge for system Back. Leaving
+          // the drawer's open-drag recognizer active there lets a left-edge back
+          // swipe drag-open the drawer just before _onBack runs, which then sees
+          // isDrawerOpen == true and closes it immediately.
+          drawerEnableOpenDragGesture: !systemLeftBackGesture,
+          onDrawerChanged: (open) {
+            _sessions?.drawerOpen = open || docked;
+            _sidebarAgents?.setSidebarOpen(open || docked);
+            if (open) {
+              if (_focusDrawerSearch) _sidebarKey.currentState?.focusSearch();
+              _focusDrawerSearch = false;
+              unawaited(_sessions?.refresh());
+            }
+          },
+          drawer: docked ? null : sidebar,
+          body: docked
+              ? Row(
+                  children: [
+                    sidebar,
+                    VerticalDivider(width: 1, thickness: 1, color: c.stroke),
+                    Expanded(child: chatView),
+                  ],
+                )
+              : chatView,
         ),
       ),
     );

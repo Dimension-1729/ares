@@ -74,7 +74,11 @@ class BotsScreen extends StatefulWidget {
     this.chatGatewayFactory,
     this.peerConnectionsLoader,
     this.openPeerSession,
+    this.onOpenRoom,
   });
+
+  /// Main-shell hosts select rooms inline; isolated hosts keep the route.
+  final void Function(RoomSummary room, {String? initialBanner})? onOpenRoom;
 
   /// Builds the gateway of a chat opened beside the roster. Tests supply
   /// one; production lets the chat build its own.
@@ -2885,6 +2889,10 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   }
 
   void _openRoom(RoomSummary room, {String? initialBanner}) {
+    if (widget.onOpenRoom != null) {
+      widget.onOpenRoom!(room, initialBanner: initialBanner);
+      return;
+    }
     final target = _target;
     unawaited(
       openBotRoom(
@@ -4415,7 +4423,36 @@ class _BotChatPageState extends State<BotChatPage> {
   }
 }
 
-/// Full-page room view: members, driver status, send form, history.
+/// The same authoritative room content either owns a standalone route or
+/// lives inside the main shell. Embedded mode must not introduce a second
+/// Scaffold, drawer, keyboard inset, or navigation stack.
+class _BotRoomLayout extends StatelessWidget {
+  const _BotRoomLayout({
+    required this.embedded,
+    required this.appBar,
+    required this.body,
+  });
+  final bool embedded;
+  final PreferredSizeWidget appBar;
+  final Widget body;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!embedded) return Scaffold(appBar: appBar, body: body);
+    return Column(
+      children: [
+        SizedBox(
+          height:
+              MediaQuery.paddingOf(context).top + appBar.preferredSize.height,
+          child: appBar,
+        ),
+        Expanded(child: body),
+      ],
+    );
+  }
+}
+
+/// Room view: members, driver status, send form, history.
 class BotRoomScreen extends StatefulWidget {
   const BotRoomScreen({
     super.key,
@@ -4434,7 +4471,13 @@ class BotRoomScreen extends StatefulWidget {
     this.initialBanner,
     this.openWorkingSession,
     this.kanbanSource,
+    this.onOpenChats,
+    this.onDisbanded,
   });
+
+  /// When hosted in the main pane, render chrome without another Scaffold.
+  final VoidCallback? onOpenChats;
+  final VoidCallback? onDisbanded;
 
   final RemoteWorkspaceOwner owner;
   final WorkspaceRoute route;
@@ -5844,6 +5887,10 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     );
     if (!mounted) return;
     if (result?.disbanded == true) {
+      if (widget.onDisbanded != null) {
+        widget.onDisbanded!();
+        return;
+      }
       Navigator.of(context).pop(true);
       return;
     }
@@ -6300,8 +6347,20 @@ class _BotRoomScreenState extends State<BotRoomScreen>
               ev.kind == 'authority.claimed',
         )
         .toList();
-    return Scaffold(
+    return _BotRoomLayout(
+      embedded: widget.onOpenChats != null,
       appBar: AppBar(
+        titleSpacing: widget.onOpenChats == null ? null : 8,
+        leadingWidth: widget.onOpenChats == null ? null : 48,
+        automaticallyImplyLeading: widget.onOpenChats == null,
+        leading: widget.onOpenChats == null
+            ? null
+            : IconButton(
+                key: const Key('room-open-chats'),
+                tooltip: l.ng_chats,
+                icon: const Icon(Icons.menu),
+                onPressed: widget.onOpenChats,
+              ),
         title: Row(
           children: [
             RoomMedallion(
@@ -6357,7 +6416,8 @@ class _BotRoomScreenState extends State<BotRoomScreen>
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => unawaited(_openSettings()),
           ),
-          if (MediaQuery.sizeOf(context).width >= 360)
+          if (MediaQuery.sizeOf(context).width >=
+              (widget.onOpenChats == null ? 360 : 600))
             IconButton(
               tooltip: l.refresh,
               icon: const Icon(Icons.refresh),
