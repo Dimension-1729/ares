@@ -27,6 +27,9 @@ PRIOR_PAYLOAD_SHA256 = (
 # Reviewed final worker-link Core: native worker/owner/completion suite 70/70.
 # The final test-only commit repairs per-profile fake credentials/toolset setup.
 TARGET = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
+OPERATOR_READINESS_SHA256 = (
+    "eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e"
+)
 
 PRIOR_PATHS = (
     "gateway/hosted_room_discussion.py",
@@ -316,6 +319,11 @@ def build(core, output, *, baseline_core=None, target_sha=TARGET):
 
     runner_source = Path(__file__).with_name("runner.py").read_text()
     lifecycle_source = Path(__file__).with_name("lifecycle.py").read_text()
+    operator_readiness_bytes = Path(__file__).with_name(
+        "operator_readiness.py"
+    ).read_bytes()
+    if hashlib.sha256(operator_readiness_bytes).hexdigest() != OPERATOR_READINESS_SHA256:
+        raise ValueError("operator_readiness_sha256_mismatch")
     for required_const in (
         f'CHECKOUT_BASE = "{CHECKOUT_BASE}"',
         f'FILE_BASELINE_SOURCE = "{FILE_BASELINE_SOURCE}"',
@@ -326,13 +334,26 @@ def build(core, output, *, baseline_core=None, target_sha=TARGET):
             raise ValueError(f"runner_constant_mismatch:{required_const}")
 
     runner = (
-        runner_source.replace("from lifecycle import Lifecycle", lifecycle_source)
+        runner_source.replace(
+            "from lifecycle import Lifecycle, PROCESS_PROBE", lifecycle_source
+        )
         .replace(
             "PAYLOAD_B64 = None",
             "PAYLOAD_B64 = "
             + repr(base64.b64encode(zlib.compress(payload, 9)).decode()),
         )
         .replace("PAYLOAD_SHA256 = None", "PAYLOAD_SHA256 = " + repr(digest))
+        .replace(
+            "OPERATOR_READINESS_B64 = None",
+            "OPERATOR_READINESS_B64 = "
+            + repr(
+                base64.b64encode(zlib.compress(operator_readiness_bytes, 9)).decode()
+            ),
+        )
+        .replace(
+            "OPERATOR_READINESS_SHA256 = None",
+            "OPERATOR_READINESS_SHA256 = " + repr(OPERATOR_READINESS_SHA256),
+        )
     )
     runner_sha256 = hashlib.sha256(runner.encode()).hexdigest()
 

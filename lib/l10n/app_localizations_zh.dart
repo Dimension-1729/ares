@@ -20456,6 +20456,69 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       '群组活动展开列表现可显示所有运行中的智能体，并改进了键盘布局与导航隔离保护。';
+
+  @override
+  String get maintenance_inspect => '检查就绪状态';
+
+  @override
+  String get maintenance_inspect_consent =>
+      '通过 SSH 运行只读就绪检查？不会停止任何服务，也不会修改任何文件。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '就绪检查通过。没有独立运行的 Voice 服务；请使用标准更新流程。';
+
+  @override
+  String get maintenance_voice_available =>
+      '就绪检查通过。已知的空闲 Voice 服务可在维护期间暂时暂停，并在验证激活或回滚后恢复。';
+
+  @override
+  String get maintenance_voice_busy =>
+      '就绪检查发现服务器或 Voice 服务正在处理任务。请等待空闲；未停止任何服务。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '就绪检查已阻止。未知、外部或未验证的服务或文件无法使用 Voice 协作。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '在暂存前暂时暂停已验证的 Voice 服务，并在验证完成或取消后恢复';
+
+  @override
+  String get maintenance_stage_voice => '暂停 Voice 并暂存已验证增量';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '重新检查所有基线文件、所有者绑定和空闲状态，然后仅通过公开 CLI 停止已验证的独立 Voice 服务，再暂存备份。此步骤不会修改 Core 文件。确认批准？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '已验证的 Voice 服务已为此维护操作暂停。请在验证 Core 激活、回滚或取消后恢复。';
+
+  @override
+  String get maintenance_voice_restored => '已验证的 Voice 服务已恢复并确认正在运行。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice 已停止，但在修改任何 Core 文件前暂存被拒绝。Core 未变更；请使用恢复 Voice 进行恢复。';
+
+  @override
+  String get maintenance_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      '在确认 Core 文件和运行中的服务器后，仅启动已验证的独立 Voice 服务？Ares 会验证新的 Voice 进程和状态新鲜度，不会自动重试。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      '取消而不修改 Core，并仅恢复已验证的独立 Voice 服务？已保存的维护回执会保留在记录中供核查。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40910,6 +40973,69 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_532_group_activity =>
       '群组活动展开列表现可显示所有运行中的智能体，并改进了键盘布局与导航隔离保护。';
+
+  @override
+  String get maintenance_inspect => '检查就绪状态';
+
+  @override
+  String get maintenance_inspect_consent =>
+      '通过 SSH 运行只读就绪检查？不会停止任何服务，也不会修改任何文件。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '就绪检查通过。没有独立运行的 Voice 服务；请使用标准更新流程。';
+
+  @override
+  String get maintenance_voice_available =>
+      '就绪检查通过。已知的空闲 Voice 服务可在维护期间暂时暂停，并在验证激活或回滚后恢复。';
+
+  @override
+  String get maintenance_voice_busy =>
+      '就绪检查发现服务器或 Voice 服务正在处理任务。请等待空闲；未停止任何服务。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '就绪检查已阻止。未知、外部或未验证的服务或文件无法使用 Voice 协作。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '在暂存前暂时暂停已验证的 Voice 服务，并在验证完成或取消后恢复';
+
+  @override
+  String get maintenance_stage_voice => '暂停 Voice 并暂存已验证增量';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '重新检查所有基线文件、所有者绑定和空闲状态，然后仅通过公开 CLI 停止已验证的独立 Voice 服务，再暂存备份。此步骤不会修改 Core 文件。确认批准？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '已验证的 Voice 服务已为此维护操作暂停。请在验证 Core 激活、回滚或取消后恢复。';
+
+  @override
+  String get maintenance_voice_restored => '已验证的 Voice 服务已恢复并确认正在运行。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice 已停止，但在修改任何 Core 文件前暂存被拒绝。Core 未变更；请使用恢复 Voice 进行恢复。';
+
+  @override
+  String get maintenance_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      '在确认 Core 文件和运行中的服务器后，仅启动已验证的独立 Voice 服务？Ares 会验证新的 Voice 进程和状态新鲜度，不会自动重试。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      '取消而不修改 Core，并仅恢复已验证的独立 Voice 服务？已保存的维护回执会保留在记录中供核查。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -61378,4 +61504,67 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_532_group_activity =>
       '群組活動展開清單現可列出所有運作中的代理，並改善鍵盤版面與更安全的導覽隔離。';
+
+  @override
+  String get maintenance_inspect => '檢查就緒狀態';
+
+  @override
+  String get maintenance_inspect_consent =>
+      '透過 SSH 執行唯讀就緒檢查？不會停止任何服務，也不會修改任何檔案。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '就緒檢查通過。沒有獨立執行的 Voice 服務；請使用標準更新流程。';
+
+  @override
+  String get maintenance_voice_available =>
+      '就緒檢查通過。已知的閒置 Voice 服務可在維護期間暫時暫停，並在驗證啟用或回復後恢復。';
+
+  @override
+  String get maintenance_voice_busy =>
+      '就緒檢查發現伺服器或 Voice 服務正在處理工作。請等待閒置；未停止任何服務。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '就緒檢查已封鎖。未知、外部或未驗證的服務或檔案無法使用 Voice 協作。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '在暫存前暫時暫停已驗證的 Voice 服務，並在驗證完成或取消後恢復';
+
+  @override
+  String get maintenance_stage_voice => '暫停 Voice 並暫存已驗證增量';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '重新檢查所有基準檔案、擁有者綁定與閒置狀態，然後僅透過公開 CLI 停止已驗證的獨立 Voice 服務，再暫存備份。此步驟不會修改 Core 檔案。確認核准？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '已驗證的 Voice 服務已為此維護操作暫停。請在驗證 Core 啟用、回復或取消後恢復。';
+
+  @override
+  String get maintenance_voice_restored => '已驗證的 Voice 服務已恢復並確認正在執行。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice 已停止，但在修改任何 Core 檔案前暫存遭到拒絕。Core 未變更；請使用恢復 Voice 進行復原。';
+
+  @override
+  String get maintenance_restore_voice => '恢復 Voice 服務';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      '在確認 Core 檔案與執行中的伺服器後，僅啟動已驗證的獨立 Voice 服務？Ares 會驗證新的 Voice 程序與狀態新鮮度，不會自動重試。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '取消更新並恢復 Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      '取消而不修改 Core，並僅恢復已驗證的獨立 Voice 服務？已儲存的維護收據會保留在記錄中供檢視。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      '已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。';
 }

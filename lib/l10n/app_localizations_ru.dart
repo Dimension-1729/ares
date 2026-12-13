@@ -21776,4 +21776,70 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'В раскрытой панели активности группы теперь отображаются все работающие агенты, а поведение клавиатуры и защита навигации улучшены.';
+
+  @override
+  String get maintenance_inspect => 'Проверить готовность';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Выполнить проверку готовности только для чтения по SSH? Службы не останавливаются, файлы не изменяются.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Проверка готовности пройдена. Отдельная служба Voice не запущена; используйте стандартный порядок обновления.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Проверка готовности пройдена. Известную простаивающую службу Voice можно временно приостановить и восстановить после подтверждённой активации или отката.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'Проверка обнаружила активную работу на сервере или в службе Voice. Дождитесь простоя; ни одна служба не была остановлена.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Проверка готовности заблокирована. Неизвестные, сторонние или неподтверждённые службы и файлы не поддерживают координацию с Voice.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Временно остановить проверенную службу Voice перед подготовкой и восстановить её после подтверждённого завершения или отмены';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Приостановить Voice и подготовить проверенную дельту';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Повторно проверить все базовые файлы, привязку владельца и простой, затем остановить только проверенную отдельную службу Voice через публичный CLI перед созданием резервных копий. Файлы Core на этом шаге не изменяются. Подтвердить?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'Проверенная служба Voice приостановлена для этого действия обслуживания. Восстановите её после подтверждённой активации Core, отката или отмены.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'Проверенная служба Voice восстановлена и подтверждена работающей.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice остановлена, но подготовка отклонена до изменения каких-либо файлов Core. Core не изменён; используйте Восстановить Voice.';
+
+  @override
+  String get maintenance_restore_voice => 'Восстановить службу Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Запустить только проверенную отдельную службу Voice после подтверждения файлов Core и работающего сервера? Ares проверяет новый процесс Voice и его свежесть. Без автоматических повторов.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Отменить обновление и восстановить Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Отменить без изменения Core и восстановить только проверенную отдельную службу Voice? Сохранённая квитанция обслуживания останется в журнале для проверки.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Обновление отменено до применения к Core. Прежний Core и проверенная служба Voice работают.';
 }

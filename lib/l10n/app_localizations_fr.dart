@@ -21898,4 +21898,70 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'Le volet d’activité du groupe liste désormais tous les agents au travail, avec une meilleure gestion du clavier et un cloisonnement de navigation plus sûr.';
+
+  @override
+  String get maintenance_inspect => 'Vérifier la disponibilité';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Exécuter une vérification de disponibilité en lecture seule via SSH ? Aucun service n’est arrêté et aucun fichier n’est modifié.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Vérification réussie. Aucun service Voice autonome n’est en cours d’exécution ; utilisez le flux de mise à jour standard.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Vérification réussie. Le service Voice inactif connu peut être temporairement mis en pause puis restauré après une activation ou une restauration vérifiée.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'La vérification a détecté une activité en cours sur le serveur ou le service Voice. Attendez l’inactivité ; aucun service n’a été arrêté.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Vérification bloquée. Les services ou fichiers inconnus, étrangers ou non vérifiés ne peuvent pas utiliser la coopération Voice.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Mettre temporairement en pause le service Voice vérifié avant la préparation et le restaurer après la finalisation vérifiée ou l’annulation';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Mettre Voice en pause et préparer le delta vérifié';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Revérifier tous les fichiers de référence, la liaison propriétaire et l’inactivité, puis arrêter uniquement le service Voice autonome vérifié via la CLI publique avant de préparer les sauvegardes. Les fichiers Core ne sont pas modifiés à cette étape. Approuver ?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'Le service Voice vérifié est en pause pour cette opération de maintenance. Restaurez-le après l’activation vérifiée de Core, la restauration ou l’annulation.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'Le service Voice vérifié a été restauré et confirmé en cours d’exécution.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice a été arrêté, mais la préparation a été refusée avant toute modification de Core. Core est inchangé ; utilisez Restaurer Voice pour récupérer.';
+
+  @override
+  String get maintenance_restore_voice => 'Restaurer le service Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Démarrer uniquement le service Voice autonome vérifié après confirmation des fichiers Core et du serveur actif ? Ares vérifie le nouveau processus Voice et sa fraîcheur. Aucune nouvelle tentative automatique.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Annuler la mise à jour et restaurer Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Annuler sans modifier Core et restaurer uniquement le service Voice autonome vérifié ? Le reçu de maintenance reste enregistré pour vérification.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Mise à jour annulée avant l’application sur Core. L’ancien Core et le service Voice vérifié sont en cours d’exécution.';
 }

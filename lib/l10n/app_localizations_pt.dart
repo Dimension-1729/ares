@@ -21831,6 +21831,72 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'A expansão de atividade do grupo lista agora todos os agentes a trabalhar, com layout de teclado melhorado e isolamento de navegação mais seguro.';
+
+  @override
+  String get maintenance_inspect => 'Verificar prontidão';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Executar uma verificação de prontidão só de leitura por SSH? Nenhum serviço será parado nem nenhum ficheiro alterado.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Verificação aprovada. Não existe nenhum serviço Voice autónomo em execução; utilize o fluxo de atualização padrão.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Verificação aprovada. O serviço Voice inativo conhecido pode ser pausado temporariamente e restaurado após ativação ou reversão verificada.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'A verificação detetou atividade no servidor ou no serviço Voice. Aguarde até ficar inativo; nenhum serviço foi parado.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Verificação bloqueada. Serviços ou ficheiros desconhecidos, externos ou não verificados não podem utilizar a cooperação com Voice.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Pausar temporariamente o serviço Voice verificado antes de preparar e restaurá-lo após conclusão verificada ou cancelamento';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Pausar Voice e preparar delta verificado';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Voltar a verificar todos os ficheiros de base, a vinculação do proprietário e o estado inativo e, em seguida, parar apenas o serviço Voice autónomo verificado com a CLI pública antes de preparar cópias de segurança. Os ficheiros do Core não são alterados neste passo. Aprovar?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'O serviço Voice verificado está em pausa para esta ação de manutenção. Restaure-o após a ativação verificada do Core, reversão ou cancelamento.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'O serviço Voice verificado foi restaurado e confirmado em execução.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'O Voice foi parado, mas a preparação foi recusada antes de qualquer alteração ao Core. O Core permanece inalterado; utilize Restaurar Voice para recuperar.';
+
+  @override
+  String get maintenance_restore_voice => 'Restaurar serviço Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Iniciar apenas o serviço Voice autónomo verificado após confirmar os ficheiros do Core e o servidor em execução? O Ares verifica o novo processo Voice e a sua atualidade. Sem novas tentativas automáticas.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Cancelar atualização e restaurar Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Cancelar sem alterar o Core e restaurar apenas o serviço Voice autónomo verificado? O recibo de manutenção guardado permanece no registo para revisão.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Atualização cancelada antes de aplicar ao Core. O Core anterior e o serviço Voice verificado estão em execução.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43632,4 +43698,70 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_532_group_activity =>
       'A expansão de atividade do grupo agora lista todos os agentes trabalhando, com layout de teclado aprimorado e isolamento de navegação mais seguro.';
+
+  @override
+  String get maintenance_inspect => 'Verificar prontidão';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Executar uma verificação de prontidão somente leitura via SSH? Nenhum serviço será parado e nenhum arquivo será alterado.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Verificação aprovada. Nenhum serviço Voice independente está em execução; use o fluxo de atualização padrão.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Verificação aprovada. O serviço Voice ocioso conhecido pode ser pausado temporariamente e restaurado após ativação ou reversão verificada.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'A verificação encontrou atividade no servidor ou no serviço Voice. Aguarde ficar ocioso; nenhum serviço foi parado.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Verificação bloqueada. Serviços ou arquivos desconhecidos, externos ou não verificados não podem usar a cooperação com Voice.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Pausar temporariamente o serviço Voice verificado antes de preparar e restaurá-lo após conclusão verificada ou cancelamento';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Pausar Voice e preparar delta verificado';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Verificar novamente todos os arquivos base, vínculo do proprietário e ociosidade e então parar apenas o serviço Voice independente verificado usando a CLI pública antes de preparar backups. Os arquivos do Core não são alterados nesta etapa. Aprovar?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'O serviço Voice verificado está pausado para esta ação de manutenção. Restaure-o após ativação verificada do Core, reversão ou cancelamento.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'O serviço Voice verificado foi restaurado e confirmado em execução.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'O Voice foi parado, mas a preparação foi recusada antes de qualquer mudança no Core. O Core não foi alterado; use Restaurar Voice para recuperar.';
+
+  @override
+  String get maintenance_restore_voice => 'Restaurar serviço Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Iniciar apenas o serviço Voice independente verificado após confirmar os arquivos do Core e o servidor em execução? O Ares verifica o novo processo Voice e sua atualidade. Sem novas tentativas automáticas.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Cancelar atualização e restaurar Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Cancelar sem alterar o Core e restaurar apenas o serviço Voice independente verificado? O recibo de manutenção salvo permanece no registro para revisão.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Atualização cancelada antes de aplicar ao Core. O Core anterior e o serviço Voice verificado estão em execução.';
 }

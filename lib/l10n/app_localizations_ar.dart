@@ -21503,4 +21503,69 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'يعرض توسيع نشاط المجموعة الآن جميع الوكلاء العاملين، مع تحسين تخطيط لوحة المفاتيح وحماية أدق للتنقل.';
+
+  @override
+  String get maintenance_inspect => 'التحقق من الجاهزية';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'هل تريد تشغيل فحص جاهزية للقراءة فقط عبر SSH؟ لن يتم إيقاف أي خدمات ولن يتم تغيير أي ملفات.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'نجح فحص الجاهزية. لا تعمل خدمة Voice مستقلة؛ استخدم مسار التحديث القياسي.';
+
+  @override
+  String get maintenance_voice_available =>
+      'نجح فحص الجاهزية. يمكن إيقاف خدمة Voice الخاملة المعروفة مؤقتاً واستعادتها بعد التفعيل أو التراجع المُتحقق منه.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'وجد فحص الجاهزية عملاً نشطاً على الخادم أو خدمة Voice. انتظر حتى الخمول؛ لم يتم إيقاف أي خدمات.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'تم حظر فحص الجاهزية. لا يمكن استخدام تعاون Voice مع خدمات أو ملفات غير معروفة أو أجنبية أو غير مُتحقق منها.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'إيقاف خدمة Voice المُتحقق منها مؤقتاً قبل التحضير واستعادتها بعد الإكمال المُتحقق منه أو الإلغاء';
+
+  @override
+  String get maintenance_stage_voice =>
+      'إيقاف Voice مؤقتاً وتحضير التحديث المُتحقق منه';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'إعادة فحص جميع ملفات الأساس وربط المالك وحالة الخمول، ثم إيقاف خدمة Voice المستقلة المُتحقق منها فقط عبر CLI العام قبل تحضير النسخ الاحتياطية. لا تتغير ملفات Core في هذه الخطوة. هل توافق؟';
+
+  @override
+  String get maintenance_voice_paused =>
+      'خدمة Voice المُتحقق منها متوقفة مؤقتاً لإجراء الصيانة هذا. استعدها بعد تفعيل Core أو التراجع أو الإلغاء.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'تمت استعادة خدمة Voice المُتحقق منها وتأكيد تشغيلها.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'تم إيقاف Voice، لكن رُفض التحضير قبل تغيير أي ملف Core. Core لم يتغير؛ استخدم استعادة Voice للاسترداد.';
+
+  @override
+  String get maintenance_restore_voice => 'استعادة خدمة Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'هل تريد بدء خدمة Voice المستقلة المُتحقق منها فقط بعد تأكيد ملفات Core والخادم العامل؟ يتحقق Ares من العملية الجديدة والحداثة دون إعادة محاولة تلقائية.';
+
+  @override
+  String get maintenance_cancel_restore_voice => 'إلغاء التحديث واستعادة Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'هل تريد الإلغاء دون تغيير Core واستعادة خدمة Voice المستقلة المُتحقق منها فقط؟ يبقى إيصال الصيانة محفوظاً للمراجعة.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'تم إلغاء التحديث قبل تطبيق Core. يعمل Core القديم وخدمة Voice المُتحقق منها.';
 }

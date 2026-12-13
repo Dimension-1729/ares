@@ -20911,4 +20911,68 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       '그룹 활동 펼침 목록에 작업 중인 모든 에이전트가 표시되며, 키보드 레이아웃과 탐색 보호가 개선되었습니다.';
+
+  @override
+  String get maintenance_inspect => '준비 상태 확인';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'SSH를 통해 읽기 전용 준비 상태 확인을 실행할까요? 서비스는 중지되지 않으며 파일도 변경되지 않습니다.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '준비 확인을 통과했습니다. 독립 실행 중인 Voice 서비스가 없으므로 표준 업데이트 절차를 사용하세요.';
+
+  @override
+  String get maintenance_voice_available =>
+      '준비 확인을 통과했습니다. 알려진 유휴 Voice 서비스를 일시 중지했다가 검증된 활성화 또는 롤백 후 복원할 수 있습니다.';
+
+  @override
+  String get maintenance_voice_busy =>
+      '서버 또는 Voice 서비스에서 활성 작업이 감지되었습니다. 유휴 상태가 될 때까지 기다리세요. 어떤 서비스도 중지되지 않았습니다.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '준비 확인이 차단되었습니다. 알 수 없거나 외부이거나 검증되지 않은 서비스나 파일에서는 Voice 협업을 사용할 수 없습니다.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '스테이징 전에 검증된 Voice 서비스를 일시 중지하고 검증된 완료 또는 취소 후 복원';
+
+  @override
+  String get maintenance_stage_voice => 'Voice 일시 중지 및 검증된 델타 스테이징';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '모든 기준 파일, 소유자 바인딩 및 유휴 상태를 다시 확인한 뒤 백업 스테이징 전에 공개 CLI로 검증된 독립 Voice 서비스만 중지합니다. 이 단계에서는 Core 파일이 변경되지 않습니다. 승인할까요?';
+
+  @override
+  String get maintenance_voice_paused =>
+      '이 유지보수 작업을 위해 검증된 Voice 서비스가 일시 중지되었습니다. 검증된 Core 활성화, 롤백 또는 취소 후 복원하세요.';
+
+  @override
+  String get maintenance_voice_restored =>
+      '검증된 Voice 서비스가 복원되어 실행 중임이 확인되었습니다.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice는 중지되었지만 Core 파일이 변경되기 전에 스테이징이 거부되었습니다. Core는 변경되지 않았습니다. Voice 복원으로 회복하세요.';
+
+  @override
+  String get maintenance_restore_voice => 'Voice 서비스 복원';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Core 파일과 실행 중인 서버를 확인한 후 검증된 독립 Voice 서비스만 시작할까요? Ares는 새 Voice 프로세스와 최신 상태를 검증하며 자동 재시도를 하지 않습니다.';
+
+  @override
+  String get maintenance_cancel_restore_voice => '업데이트 취소 및 Voice 복원';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Core를 변경하지 않고 취소하며 검증된 독립 Voice 서비스만 복원할까요? 저장된 유지보수 영수증은 검토를 위해 원장에 유지됩니다.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Core 적용 전에 업데이트가 취소되었습니다. 기존 Core와 검증된 Voice 서비스가 실행 중입니다.';
 }

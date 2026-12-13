@@ -326,12 +326,15 @@ class Lifecycle:
             PYTHONPATH=str(self.core),
         )
 
-    def _native(self, code, *args):
+    def _native(self, code, *args, env_override=None):
         self._check_interpreter()
+        env = self._env()
+        if env_override:
+            env.update(env_override)
         result = subprocess.run(
             [str(self.python), "-I", "-B", "-c", code, str(self.core), *args],
             cwd=self.core,
-            env=self._env(),
+            env=env,
             stdin=subprocess.DEVNULL,
             capture_output=True,
             timeout=35,
@@ -470,16 +473,23 @@ class Lifecycle:
             "pid": pid,
         }
 
-    def other_gateways(self, expected_pid, expected_birth=None):
+    def other_gateways(self, expected_pid, expected_birth=None, *, allowed_voice=None):
         profiles = self.home / "profiles"
         if not profiles.exists() and not profiles.is_symlink():
             return
         self.owned(profiles, directory=True)
+        voice_home = profiles / "voice"
         others = []
         for profile in profiles.iterdir():
             if not (profile.is_dir() or profile.is_symlink()):
                 continue
             self.owned(profile, directory=True)
+            is_allowed_voice = (
+                allowed_voice is not None
+                and profile == voice_home
+                and profile.name == "voice"
+                and profile.parent == profiles
+            )
             lock = profile / "gateway.lock"
             if lock.exists() or lock.is_symlink():
                 self.owned(lock)
@@ -491,26 +501,34 @@ class Lifecycle:
                         # The real 750 multiplexer holds each served profile's
                         # lock without a profile gateway.pid. Attribute ONLY a
                         # native lock record of the already-verified root PID
-                        # and birth. Empty/stale/foreign holders remain UNKNOWN.
-                        self.require(
-                            expected_pid > 1 and expected_birth is not None,
-                            "unknown_other_gateway",
-                        )
+                        # and birth (or the explicitly verified restored Voice
+                        # PID/birth during post-restore readback ONLY).
                         try:
                             record = json.loads(self.read(lock))
                         except ValueError:
                             self.require(False, "unknown_other_gateway")
-                        self.require(
+                        root_match = (
                             expected_pid > 1
                             and expected_birth is not None
+                            and not record.get("purpose")
                             and type(record.get("pid")) is int
                             and type(record.get("start_time")) is int
                             and record.get("pid") == expected_pid
                             and record.get("start_time") == expected_birth
                             and record.get("kind") == "hermes-gateway"
-                            and record.get("hermes_home") == str(profile),
-                            "unknown_other_gateway",
+                            and record.get("hermes_home") == str(profile)
                         )
+                        voice_match = (
+                            is_allowed_voice
+                            and not record.get("purpose")
+                            and type(record.get("pid")) is int
+                            and type(record.get("start_time")) is int
+                            and record.get("pid") == allowed_voice[0]
+                            and record.get("start_time") == allowed_voice[1]
+                            and record.get("kind") == "hermes-gateway"
+                            and record.get("hermes_home") == str(voice_home)
+                        )
+                        self.require(root_match or voice_match, "unknown_other_gateway")
                 finally:
                     os.close(fd)
             path = profile / "gateway.pid"
@@ -523,14 +541,23 @@ class Lifecycle:
                     "unknown_other_gateway",
                 )
                 if record["pid"] != expected_pid:
-                    others.append({"pid": record["pid"], "birth": record["start_time"]})
+                    if not (
+                        is_allowed_voice
+                        and record["pid"] == allowed_voice[0]
+                        and record["start_time"] == allowed_voice[1]
+                    ):
+                        others.append(
+                            {"pid": record["pid"], "birth": record["start_time"]}
+                        )
         if others:
             self.require(
                 self._native(PROCESS_PROBE, json.dumps(others)) == [],
                 "other_gateway_running",
             )
 
-    def _validate(self, value, *, idle=False):
+    def _validate(self, value, *, idle=False, allowed_voice=None):
+        if allowed_voice is not None:
+            self.require(not idle, "invalid_action")
         root = value["gateway"]
 
         self.require(
@@ -544,8 +571,22 @@ class Lifecycle:
             and root.get("source_matches") is True,
             "unknown_process",
         )
-        self.other_gateways(root["pid"], root["birth"])
-        self.require(value["others"] == [], "other_gateway_running")
+        self.other_gateways(
+            root["pid"], root["birth"], allowed_voice=allowed_voice
+        )
+        if allowed_voice is None:
+            self.require(value["others"] == [], "other_gateway_running")
+        else:
+            v_pid, v_birth = allowed_voice
+            others = value["others"]
+            self.require(
+                len(others) == 1
+                and isinstance(others[0], dict)
+                and others[0].get("pid") == v_pid
+                and others[0].get("birth") == v_birth
+                and others[0].get("uid") == os.getuid(),
+                "other_gateway_running",
+            )
         if self.kind == "manual":
             self.require(root.get("resume_safe") is True, "unknown_launcher")
         allowed = {(s["label"], s["scope"]) for s in self.services}
@@ -772,6 +813,328 @@ class Lifecycle:
                 # Observation only; never repeat any start/bootstrap command.
                 time.sleep(0.2)
         self.require(False, "activation_readback_unknown")
+
+    def _voice_home(self):
+        return self.home / "profiles" / "voice"
+
+    def _voice_argv_matches_core(self, argv):
+        if (
+            not isinstance(argv, list)
+            or not argv
+            or not all(isinstance(a, str) for a in argv)
+        ):
+            return False
+        exact = {
+            str(self.core / "venv/bin/hermes"),
+            str(self.core / ".hermes/bin/hermes"),
+            str(self.core / "hermes_cli/main.py"),
+            str(self.core / "gateway/run.py"),
+        }
+        needle = "sys.path.insert(0, " + repr(str(self.core)) + ")"
+        return any(a in exact or needle in a for a in argv)
+
+    def voice_cli_plan(self, *, stopping=False, expected_pid=None, expected_birth=None):
+        voice_home = self._voice_home()
+        self.owned(voice_home, directory=True)
+        plan = self._native(CLI_PLAN, env_override={"HERMES_HOME": str(voice_home)})
+        self.require(isinstance(plan, dict), "voice_cli_scope_unknown")
+        self.require(
+            plan.get("home") == str(voice_home)
+            and plan.get("core") == str(self.core),
+            "voice_cli_scope_unknown",
+        )
+        kind = plan.get("kind")
+        self.require(kind in (None, "launchd", "systemd"), "voice_cli_scope_unknown")
+        root_labels = {s["label"] for s in self.services}
+        root_paths = {s["path"] for s in self.services}
+        if kind == "launchd":
+            self.require(
+                plan.get("label") == "ai.hermes.gateway-voice"
+                and plan.get("scope") == f"gui/{os.getuid()}"
+                and isinstance(plan.get("path"), str)
+                and plan["label"] not in root_labels
+                and plan["path"] not in root_paths,
+                "voice_cli_scope_unknown",
+            )
+            plist_path = Path(plan["path"])
+            if plist_path.exists() or plist_path.is_symlink():
+                self.owned(plist_path)
+        elif kind == "systemd":
+            self.require(
+                plan.get("label") == "hermes-gateway-voice.service"
+                and plan.get("scope") == "user"
+                and isinstance(plan.get("path"), str)
+                and plan["label"] not in root_labels
+                and plan["path"] not in root_paths,
+                "voice_cli_scope_unknown",
+            )
+            unit_path = Path(plan["path"])
+            if unit_path.exists() or unit_path.is_symlink():
+                self.owned(unit_path)
+        else:
+            self.require(
+                plan.get("label") is None and plan.get("path") is None,
+                "voice_cli_scope_unknown",
+            )
+        if stopping:
+            self.require(
+                type(expected_pid) is int
+                and expected_pid > 1
+                and type(expected_birth) is int
+                and plan.get("pid") == expected_pid
+                and plan.get("birth") == expected_birth,
+                "voice_cli_process_changed",
+            )
+        else:
+            self.require(plan.get("pid") is None, "voice_already_running")
+        return {
+            "kind": kind,
+            "label": plan.get("label"),
+            "scope": plan.get("scope"),
+            "path": plan.get("path"),
+            "home": plan["home"],
+            "core": plan["core"],
+            "pid": plan.get("pid"),
+            "birth": plan.get("birth"),
+        }
+
+    def voice_stopped(self, *, expected_pid=None, expected_birth=None):
+        voice_home = self._voice_home()
+        self.owned(voice_home, directory=True)
+        lock_path = voice_home / "gateway.lock"
+        if lock_path.exists() or lock_path.is_symlink():
+            self.owned(lock_path)
+            fd = os.open(lock_path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            try:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    self.require(False, "voice_not_stopped")
+            finally:
+                os.close(fd)
+        candidates = []
+        if type(expected_pid) is int and expected_pid > 1 and type(expected_birth) is int:
+            candidates.append({"pid": expected_pid, "birth": expected_birth})
+        pid_path = voice_home / "gateway.pid"
+        if pid_path.exists() or pid_path.is_symlink():
+            try:
+                record = json.loads(self.read(pid_path))
+            except (ValueError, UnicodeError):
+                self.require(False, "invalid_voice_pid_record")
+            self.require(
+                isinstance(record, dict)
+                and type(record.get("pid")) is int
+                and record["pid"] > 1
+                and type(record.get("start_time")) is int,
+                "invalid_voice_pid_record",
+            )
+            pair = {"pid": record["pid"], "birth": record["start_time"]}
+            if pair not in candidates:
+                candidates.append(pair)
+        if candidates:
+            live = self._native(PROCESS_PROBE, json.dumps(candidates))
+            self.require(live == [], "voice_not_stopped")
+        snap = self.snapshot()
+        self.require(snap["others"] == [], "voice_not_stopped")
+
+    def voice_running(
+        self,
+        *,
+        voice_probe_code,
+        expected_base,
+        previous_pid=None,
+        previous_birth=None,
+    ):
+        voice_home = self._voice_home()
+        self.owned(voice_home, directory=True)
+        lock_path = voice_home / "gateway.lock"
+        self.require(lock_path.exists() or lock_path.is_symlink(), "voice_not_running")
+        self.owned(lock_path)
+        fd = os.open(lock_path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        try:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                held = False
+            except BlockingIOError:
+                held = True
+        finally:
+            os.close(fd)
+        self.require(held, "voice_not_running")
+        try:
+            lock_rec = json.loads(self.read(lock_path))
+        except (ValueError, UnicodeError):
+            self.require(False, "voice_lock_mismatch")
+        pid_path = voice_home / "gateway.pid"
+        self.require(pid_path.exists() or pid_path.is_symlink(), "voice_not_running")
+        try:
+            pid_rec = json.loads(self.read(pid_path))
+        except (ValueError, UnicodeError):
+            self.require(False, "invalid_voice_pid_record")
+        self.require(
+            isinstance(lock_rec, dict)
+            and isinstance(pid_rec, dict)
+            and not lock_rec.get("purpose")
+            and lock_rec.get("kind") == "hermes-gateway"
+            and lock_rec.get("hermes_home") == str(voice_home)
+            and pid_rec.get("kind") == "hermes-gateway"
+            and pid_rec.get("hermes_home") == str(voice_home)
+            and type(pid_rec.get("pid")) is int
+            and pid_rec["pid"] > 1
+            and type(pid_rec.get("start_time")) is int
+            and lock_rec.get("pid") == pid_rec["pid"]
+            and lock_rec.get("start_time") == pid_rec["start_time"]
+            and self._voice_argv_matches_core(pid_rec.get("argv")),
+            "voice_identity_mismatch",
+        )
+        v_pid = pid_rec["pid"]
+        v_birth = pid_rec["start_time"]
+        if previous_pid is not None and previous_birth is not None:
+            self.require(
+                (v_pid, v_birth) != (previous_pid, previous_birth),
+                "voice_not_fresh_process",
+            )
+        state_path = voice_home / "gateway_state.json"
+        self.require(state_path.exists() or state_path.is_symlink(), "voice_state_missing")
+        self.read(state_path)
+        v_probe = self._native(
+            voice_probe_code, str(voice_home), str(v_pid), str(v_birth)
+        )
+        self.require(
+            isinstance(v_probe, dict)
+            and v_probe.get("alive") is True
+            and v_probe.get("same_uid") is True
+            and v_probe.get("uid") == os.getuid()
+            and v_probe.get("birth_matches") is True
+            and v_probe.get("birth") == v_birth
+            and v_probe.get("native_owned") is True
+            and v_probe.get("source_matches") is True
+            and v_probe.get("gateway_cmdline_matches") is True
+            and v_probe.get("profile_cmdline_matches") is True
+            and v_probe.get("state_present") is True
+            and v_probe.get("state_valid") is True
+            and v_probe.get("state_pid_matches") is True
+            and v_probe.get("state_birth_matches") is True
+            and v_probe.get("state_home_matches") is True
+            and v_probe.get("state") == "running"
+            and v_probe.get("fresh") is True
+            and v_probe.get("code_sha") == expected_base,
+            "voice_restore_unverified",
+        )
+        return {
+            "pid": v_pid,
+            "birth": v_birth,
+            "uid": v_probe["uid"],
+            "home": str(voice_home),
+            "code_sha": v_probe["code_sha"],
+        }
+
+    def voice_stop(self, expected_pid, expected_birth, *, expected_plan=None):
+        self._check_interpreter()
+        plan = self.voice_cli_plan(
+            stopping=True, expected_pid=expected_pid, expected_birth=expected_birth
+        )
+        if expected_plan is not None:
+            actual = {
+                k: plan[k] for k in ("kind", "label", "scope", "path", "home", "core")
+            }
+            self.require(actual == expected_plan, "voice_cli_plan_changed")
+        # Public canonical CLI for ONLY the explicitly approved 'voice' profile.
+        # Preserves all HERMES environment/ancestry markers; no force or retries.
+        result = subprocess.run(
+            [
+                str(self.python),
+                "-B",
+                "-m",
+                "hermes_cli.main",
+                "-p",
+                "voice",
+                "gateway",
+                "stop",
+            ],
+            cwd=self.core,
+            env=self._env(),
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=180,
+        )
+        self.require(result.returncode == 0, "voice_stop_refused")
+        deadline = time.monotonic() + 90
+        while True:
+            try:
+                self.voice_stopped(
+                    expected_pid=expected_pid, expected_birth=expected_birth
+                )
+                return
+            except Exception as error:
+                if str(error) not in ("voice_not_stopped", "native_probe_unknown"):
+                    raise
+                self.require(time.monotonic() < deadline, "voice_stop_readback_unknown")
+                time.sleep(0.2)
+
+    def voice_start(
+        self,
+        *,
+        voice_probe_code,
+        expected_base,
+        expected_plan=None,
+        previous_pid=None,
+        previous_birth=None,
+    ):
+        self._check_interpreter()
+        self.voice_stopped(expected_pid=previous_pid, expected_birth=previous_birth)
+        plan = self.voice_cli_plan(stopping=False)
+        if expected_plan is not None:
+            actual = {
+                k: plan[k] for k in ("kind", "label", "scope", "path", "home", "core")
+            }
+            self.require(actual == expected_plan, "voice_cli_plan_changed")
+        # Public canonical CLI for ONLY the explicitly approved 'voice' profile.
+        # Preserves all HERMES environment/ancestry markers; never retries start.
+        result = subprocess.run(
+            [
+                str(self.python),
+                "-B",
+                "-m",
+                "hermes_cli.main",
+                "-p",
+                "voice",
+                "gateway",
+                "start",
+            ],
+            cwd=self.core,
+            env=self._env(),
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=180,
+        )
+        self.require(result.returncode == 0, "voice_start_refused")
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            try:
+                return self.voice_running(
+                    voice_probe_code=voice_probe_code,
+                    expected_base=expected_base,
+                    previous_pid=previous_pid,
+                    previous_birth=previous_birth,
+                )
+            except Exception:
+                # Observation only; never repeat the start command.
+                time.sleep(0.2)
+        self.require(False, "voice_restore_readback_unknown")
+
+    def running_with_verified_voice(
+        self, voice_pid, voice_birth, *, voice_probe_code, expected_base
+    ):
+        live_voice = self.voice_running(
+            voice_probe_code=voice_probe_code, expected_base=expected_base
+        )
+        self.require(
+            live_voice["pid"] == voice_pid and live_voice["birth"] == voice_birth,
+            "voice_process_mismatch",
+        )
+        return self._validate(
+            self.snapshot(), allowed_voice=(voice_pid, voice_birth)
+        )
 
 
 PROCESS_ID = r"""

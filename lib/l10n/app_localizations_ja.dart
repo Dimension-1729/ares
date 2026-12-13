@@ -20903,4 +20903,67 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'グループアクティビティの展開表示で稼働中のすべてのエージェントを一覧できるようになり、キーボード表示とナビゲーション保護も改善されました。';
+
+  @override
+  String get maintenance_inspect => '準備状況を確認';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'SSH経由で読み取り専用の準備確認を実行しますか？サービスは停止されず、ファイルも変更されません。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '準備確認に合格しました。独立したVoiceサービスは稼働していません。通常の更新手順を使用してください。';
+
+  @override
+  String get maintenance_voice_available =>
+      '準備確認に合格しました。既知のアイドル状態のVoiceサービスを一時停止し、検証済みの有効化またはロールバック後に復元できます。';
+
+  @override
+  String get maintenance_voice_busy =>
+      'サーバーまたはVoiceサービスで実行中の作業が検出されました。アイドル状態になるまでお待ちください。サービスは停止されていません。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '準備確認がブロックされました。不明・外部・未検証のサービスやファイルではVoice連携を使用できません。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'ステージング前に検証済みVoiceサービスを一時停止し、検証済み完了またはキャンセル後に復元する';
+
+  @override
+  String get maintenance_stage_voice => 'Voiceを一時停止して検証済み差分をステージング';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'すべてのベースラインファイル、所有者バインド、アイドル状態を再確認し、バックアップ作成前に公開CLIで検証済みの独立Voiceサービスのみを停止します。この手順ではCoreファイルは変更されません。承認しますか？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '検証済みVoiceサービスはこのメンテナンス操作のため一時停止中です。Coreの有効化検証、ロールバック、またはキャンセル後に復元してください。';
+
+  @override
+  String get maintenance_voice_restored => '検証済みVoiceサービスが復元され、稼働が確認されました。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voiceは停止されましたが、Coreファイル変更前にステージングが拒否されました。Coreは未変更です。Voice復元で回復してください。';
+
+  @override
+  String get maintenance_restore_voice => 'Voiceサービスを復元';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Coreファイルと稼働中サーバーを確認した後、検証済みの独立Voiceサービスのみを起動しますか？Aresは新しいVoiceプロセスと鮮度を検証します。自動再試行は行いません。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '更新をキャンセルしてVoiceを復元';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Coreを変更せずにキャンセルし、検証済みの独立Voiceサービスのみを復元しますか？保存されたメンテナンス記録は確認のため台帳に残ります。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。';
 }

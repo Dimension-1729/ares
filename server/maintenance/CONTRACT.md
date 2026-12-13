@@ -52,17 +52,20 @@ checked byte-for-byte by the Dart consumer tests.
   `7ea0a0119ba4102da3e38a081320c6c21e54ebab`
 - Payload SHA-256 (`schema: 2`, canonical manifest 700,425 bytes):
   `afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c`
-- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 334,078 bytes):
-  `84ff2bed6463cae8a58c3efcf98976da17ee52eeaa926debd83118f6abe9944b`
+- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 381,238 bytes):
+  `d9521638d494cb87fd8333a398ec6c3ec23d68d6cff092e21f09d2d95d317828`
+- Frozen embedded readiness checker (`server/maintenance/operator_readiness.py`):
+  `eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e`
 
 **Evidence boundary:** the immutable manual and launchd synthetic lifecycle
 proofs (`native-manual-proof.json`, `native-launchd-proof.json`) remain
 unchanged from runner `0447fb...`. Maintenance Python tests use real immutable
 file bytes, Git repositories and `flock` locks, with **explicit lifecycle
-doubles** (`LifecycleDouble`, mock `launchctl`/`systemctl`), NOT a new native
-3-service stop/apply/start proof. The worker tests use isolated native daemons
-and loopback FakeLLM inference, not a real user group or paid model. No live
-Core install/restart or application publication is implied by these receipts.
+doubles** (`LifecycleDouble`, mock `launchctl`/`systemctl`, offline mocked
+`-p voice gateway stop/start` CLI), NOT a new native 3-service stop/apply/start
+proof. The worker tests use isolated native daemons and loopback FakeLLM
+inference, not a real user group or paid model. No live Core install/restart or
+application publication is implied by these receipts.
 
 ## Authority and separation
 
@@ -70,8 +73,13 @@ Core install/restart or application publication is implied by these receipts.
   maintenance. Ordinary plugin installs/toggles still use `plugins.manage`.
 - Core maintenance is not a plugin. The opt-in fresh, side-by-side managed-server
   installer remains a different flow; its distribution pins are independent.
-- SSH receives only typed stage/apply/activate/rollback/activateRollback/receipt/
-  renew operations and a v4 action UUID. No UI-supplied command, URL, ref or path.
+- SSH receives only typed `inspect`/`stage`/`stageWithVoice`/`apply`/`activate`/
+  `rollback`/`activateRollback`/`restoreVoice`/`receipt`/`renew` operations and
+  a v4 action UUID. No UI-supplied command, profile, URL, ref, PID, or path.
+  The normal no-Voice path remains the exact 7 original operations; optional
+  Voice cooperation requires read-only `inspect` proving known idle `voice`,
+  explicit checkbox + confirmation (`stageWithVoice`), and separate typed
+  `restoreVoice` after verified activation, rollback, or cancel.
 - Before connecting, the embedded runner is checked against its pinned SHA-256.
   The existing SSH dialog and dartssh2 host-key verification are reused. For
   dartssh2 4.1.0 the callback receives UTF-8 `SHA256:<unpadded base64>`, not raw

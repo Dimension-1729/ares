@@ -11,26 +11,44 @@ import 'server_maintenance_release.dart';
 import 'server_maintenance_payload.dart';
 
 enum MaintenanceOperation {
+  inspect,
   stage,
+  stageWithVoice,
   apply,
   activate,
   rollback,
   activateRollback,
+  restoreVoice,
   renew,
   receipt,
 }
 
 enum MaintenanceState {
+  inspected,
   staged,
+  voiceStoppedStaging,
   appliedAwaitingActivation,
   activatedAwaitingFeature,
   ready,
   rolledBackStopped,
   rolledBackRunning,
+  cancelledVoiceRestored,
   terminalVerified,
   newActionReady,
   refused,
   unknown,
+}
+
+enum MaintenanceVoiceCooperation { notNeeded, available, busy, unsupported }
+
+enum MaintenanceVoiceState {
+  none,
+  stopping,
+  stopped,
+  paused,
+  restoring,
+  restored,
+  uncertain,
 }
 
 class MaintenanceReceipt {
@@ -40,12 +58,56 @@ class MaintenanceReceipt {
     this.reason,
     this.pid,
     this.revision,
+    this.voiceCooperation,
+    this.voiceWasRunning = false,
+    this.voiceState = MaintenanceVoiceState.none,
+    this.voicePid,
+    this.readinessReasons = const <String>[],
+    this.hostIdentity,
+    this.bindingDigest,
   });
   final String action;
   final MaintenanceState state;
   final String? reason;
   final int? pid;
   final String? revision;
+  final MaintenanceVoiceCooperation? voiceCooperation;
+  final bool voiceWasRunning;
+  final MaintenanceVoiceState voiceState;
+  final int? voicePid;
+  final List<String> readinessReasons;
+  final String? hostIdentity;
+  final String? bindingDigest;
+
+  MaintenanceReceipt copyWith({
+    MaintenanceState? state,
+    String? reason,
+    int? pid,
+    String? revision,
+    MaintenanceVoiceCooperation? voiceCooperation,
+    bool? voiceWasRunning,
+    MaintenanceVoiceState? voiceState,
+    int? voicePid,
+    List<String>? readinessReasons,
+    String? hostIdentity,
+    String? bindingDigest,
+  }) => MaintenanceReceipt(
+    action,
+    state ?? this.state,
+    reason: reason ?? this.reason,
+    pid: pid ?? this.pid,
+    revision: revision ?? this.revision,
+    voiceCooperation: voiceCooperation ?? this.voiceCooperation,
+    voiceWasRunning: voiceWasRunning ?? this.voiceWasRunning,
+    voiceState: voiceState ?? this.voiceState,
+    voicePid: voicePid ?? this.voicePid,
+    readinessReasons: readinessReasons ?? this.readinessReasons,
+    hostIdentity: hostIdentity ?? this.hostIdentity,
+    bindingDigest: bindingDigest ?? this.bindingDigest,
+  );
+
+  static final _reasonRe = RegExp(r'^[a-z0-9_]{1,64}$');
+  static final _hex64Re = RegExp(r'^[0-9a-f]{64}$');
 
   static MaintenanceReceipt parse(
     String text,
@@ -53,6 +115,7 @@ class MaintenanceReceipt {
     String expectedSource = maintenanceSource,
     String expectedPayload = maintenancePayloadSha256,
     String expectedBase = maintenanceBase,
+    bool allowInspect = false,
   }) {
     final data = jsonDecode(text) as Map<String, dynamic>;
     if (data['schema'] != 1 ||
@@ -61,31 +124,148 @@ class MaintenanceReceipt {
         data['payload'] != expectedPayload) {
       throw const FormatException('receipt_mismatch');
     }
-    final state = switch (data['state']) {
+    final rawReason = data['reason'];
+    final parsedReason = rawReason is String && _reasonRe.hasMatch(rawReason)
+        ? rawReason
+        : null;
+    final parsedPid = data['pid'] is int && (data['pid'] as int) > 1
+        ? data['pid'] as int
+        : null;
+
+    if (data['state'] == 'inspected') {
+      if (!allowInspect) {
+        return MaintenanceReceipt(action, MaintenanceState.unknown);
+      }
+      final rawReasons = data['readiness_reasons'];
+      final reasons = <String>[];
+      var reasonsValid = rawReasons is List && rawReasons.length <= 32;
+      if (reasonsValid) {
+        for (final item in rawReasons) {
+          if (item is String && _reasonRe.hasMatch(item)) {
+            reasons.add(item);
+          } else {
+            reasonsValid = false;
+            break;
+          }
+        }
+      }
+      final rawDigest = data['binding_digest'];
+      final bindingDigest = rawDigest is String && _hex64Re.hasMatch(rawDigest)
+          ? rawDigest
+          : null;
+      var cooperation = switch (data['voice_cooperation']) {
+        'not_needed' => MaintenanceVoiceCooperation.notNeeded,
+        'available' => MaintenanceVoiceCooperation.available,
+        'busy' => MaintenanceVoiceCooperation.busy,
+        'unsupported' => MaintenanceVoiceCooperation.unsupported,
+        _ => MaintenanceVoiceCooperation.unsupported,
+      };
+      if (!reasonsValid || bindingDigest == null) {
+        cooperation = MaintenanceVoiceCooperation.unsupported;
+      } else if (cooperation == MaintenanceVoiceCooperation.available) {
+        final eligible =
+            data['voice_eligible'] == true &&
+            data['voice_running'] == true &&
+            data['voice_idle'] == true &&
+            data['root_idle'] == true &&
+            parsedPid != null &&
+            reasons.isEmpty;
+        if (!eligible) {
+          cooperation = MaintenanceVoiceCooperation.unsupported;
+        }
+      }
+      return MaintenanceReceipt(
+        action,
+        MaintenanceState.inspected,
+        pid: parsedPid,
+        reason: parsedReason,
+        voiceCooperation: cooperation,
+        voiceWasRunning: data['voice_running'] == true,
+        readinessReasons: List.unmodifiable(reasons),
+        bindingDigest: bindingDigest,
+      );
+    }
+
+    var voiceWasRunning = false;
+    var voiceState = MaintenanceVoiceState.none;
+    int? voicePid;
+    var voiceMalformed = false;
+    final rawVoice = data['voice'];
+    if (rawVoice != null) {
+      if (rawVoice is! Map<String, dynamic> ||
+          rawVoice['profile'] != 'voice' ||
+          rawVoice['was_running'] is! bool) {
+        voiceMalformed = true;
+        voiceState = MaintenanceVoiceState.uncertain;
+      } else {
+        voiceWasRunning = rawVoice['was_running'] as bool;
+        voiceState = switch (rawVoice['state']) {
+          'stopping' => MaintenanceVoiceState.stopping,
+          'stopped' => MaintenanceVoiceState.stopped,
+          'paused' => MaintenanceVoiceState.paused,
+          'restoring' => MaintenanceVoiceState.restoring,
+          'restored' => MaintenanceVoiceState.restored,
+          _ => MaintenanceVoiceState.uncertain,
+        };
+        if (voiceState == MaintenanceVoiceState.restored) {
+          final rPid = rawVoice['restored_pid'];
+          final rBirth = rawVoice['restored_birth'];
+          final rUid = rawVoice['restored_uid'];
+          final rSource = rawVoice['restored_source'];
+          final sourceOk =
+              rSource == expectedSource || rSource == expectedBase;
+          if (rPid is int &&
+              rPid > 1 &&
+              rBirth is int &&
+              rUid is int &&
+              sourceOk) {
+            voicePid = rPid;
+          } else {
+            voiceMalformed = true;
+            voiceState = MaintenanceVoiceState.uncertain;
+          }
+        }
+      }
+    }
+
+    var state = switch (data['state']) {
       'staged' => MaintenanceState.staged,
+      'voice_stopped_staging'
+          when voiceWasRunning && voiceState == MaintenanceVoiceState.stopped =>
+        MaintenanceState.voiceStoppedStaging,
       'applied_awaiting_activation' =>
         MaintenanceState.appliedAwaitingActivation,
       'activated_awaiting_feature' => MaintenanceState.activatedAwaitingFeature,
       'rolled_back_stopped' => MaintenanceState.rolledBackStopped,
       'rolled_back_running' when data['active_source'] == expectedBase =>
         MaintenanceState.rolledBackRunning,
+      'cancelled_voice_restored'
+          when data['active_source'] == expectedBase &&
+              voiceWasRunning &&
+              voiceState == MaintenanceVoiceState.restored =>
+        MaintenanceState.cancelledVoiceRestored,
       'terminal_verified'
           when data['revision'] == 'old' || data['revision'] == 'new' =>
         MaintenanceState.terminalVerified,
       'refused' => MaintenanceState.refused,
       _ => MaintenanceState.unknown,
     };
-    final reason = data['reason'];
+    if (voiceMalformed ||
+        (voiceWasRunning &&
+            (voiceState == MaintenanceVoiceState.stopping ||
+                voiceState == MaintenanceVoiceState.restoring ||
+                voiceState == MaintenanceVoiceState.uncertain))) {
+      state = MaintenanceState.unknown;
+    }
     return MaintenanceReceipt(
       action,
       state,
       revision: data['revision'] is String ? data['revision'] as String : null,
-      pid: data['pid'] is int && (data['pid'] as int) > 1
-          ? data['pid'] as int
-          : null,
-      reason: reason is String && RegExp(r'^[a-z_]{1,64}$').hasMatch(reason)
-          ? reason
-          : null,
+      pid: parsedPid,
+      reason: parsedReason,
+      voiceWasRunning: voiceWasRunning,
+      voiceState: voiceState,
+      voicePid: voicePid,
     );
   }
 }
@@ -233,6 +413,8 @@ class ServerMaintenanceController {
     required ManagedServerHost host,
     required String password,
     required bool consent,
+    bool voiceConsent = false,
+    MaintenanceReceipt? verifiedInspection,
   }) async {
     check();
     host.validate();
@@ -251,17 +433,76 @@ class ServerMaintenanceController {
       if (prior != null && prior['identity'] != host.identity) {
         throw StateError('target_changed');
       }
-      if (operation == MaintenanceOperation.stage) {
+      if (operation == MaintenanceOperation.inspect) {
+        action = const Uuid().v4();
+        final bytes = await _bytes();
+        check();
+        if (sha256.convert(bytes).toString() != _digest) {
+          throw const FormatException('digest_mismatch');
+        }
+        final channel = await _connect(host, password, check);
+        _channel = channel;
+        try {
+          check();
+          final text = await channel.execute(operation, action, bytes, check);
+          check();
+          var receipt = MaintenanceReceipt.parse(
+            text,
+            action,
+            expectedSource: maintenanceSource,
+            expectedPayload: maintenancePayloadSha256,
+            expectedBase: maintenanceBase,
+            allowInspect: true,
+          );
+          if (receipt.state == MaintenanceState.inspected &&
+              receipt.voiceCooperation ==
+                  MaintenanceVoiceCooperation.available) {
+            final pid = receipt.pid;
+            check();
+            final runtimeOk = pid != null && await verifyRuntime(pid, false);
+            check();
+            if (!runtimeOk) {
+              receipt = receipt.copyWith(
+                voiceCooperation: MaintenanceVoiceCooperation.unsupported,
+              );
+            }
+          }
+          check();
+          return receipt.copyWith(hostIdentity: host.identity);
+        } finally {
+          channel.close();
+          _channel = null;
+        }
+      }
+      if (operation == MaintenanceOperation.stage ||
+          operation == MaintenanceOperation.stageWithVoice) {
         if (prior != null) throw StateError('read_receipt_no_retry');
+        if (operation == MaintenanceOperation.stageWithVoice) {
+          final okInspect =
+              voiceConsent &&
+              verifiedInspection != null &&
+              verifiedInspection.state == MaintenanceState.inspected &&
+              verifiedInspection.voiceCooperation ==
+                  MaintenanceVoiceCooperation.available &&
+              verifiedInspection.hostIdentity == host.identity &&
+              verifiedInspection.bindingDigest != null;
+          if (!okInspect) throw StateError('voice_consent_required');
+        }
         action = const Uuid().v4();
       } else {
         if (prior == null) throw StateError('missing_action');
         action = prior['action'] as String;
         if (operation == MaintenanceOperation.renew) {
+          final voiceMustBeRestored = prior['voiceWasRunning'] == true;
+          if (voiceMustBeRestored &&
+              prior['voiceState'] != MaintenanceVoiceState.restored.name) {
+            throw StateError('voice_not_restored');
+          }
           if (prior['uncertain'] == true ||
               ![
                 MaintenanceState.ready.name,
                 MaintenanceState.rolledBackRunning.name,
+                MaintenanceState.cancelledVoiceRestored.name,
               ].contains(prior['state'])) {
             throw StateError('not_verified_terminal');
           }
@@ -270,16 +511,34 @@ class ServerMaintenanceController {
               prior['payload'] != maintenancePayloadSha256) {
             throw StateError('different_release_read_receipt_only');
           }
-          final expected = switch (operation) {
-            MaintenanceOperation.apply => MaintenanceState.staged.name,
-            MaintenanceOperation.activate || MaintenanceOperation.rollback =>
-              MaintenanceState.appliedAwaitingActivation.name,
-            MaintenanceOperation.activateRollback =>
-              MaintenanceState.rolledBackStopped.name,
-            _ => '',
-          };
-          if (prior['state'] != expected || prior['uncertain'] == true) {
-            throw StateError('read_receipt_no_retry');
+          if (operation == MaintenanceOperation.restoreVoice) {
+            final allowedOrigin = [
+              MaintenanceState.ready.name,
+              MaintenanceState.rolledBackRunning.name,
+              MaintenanceState.staged.name,
+              MaintenanceState.voiceStoppedStaging.name,
+            ].contains(prior['state']);
+            final voicePausedOrStopped =
+                prior['voiceWasRunning'] == true &&
+                (prior['voiceState'] == MaintenanceVoiceState.paused.name ||
+                    prior['voiceState'] == MaintenanceVoiceState.stopped.name);
+            if (!allowedOrigin ||
+                !voicePausedOrStopped ||
+                prior['uncertain'] == true) {
+              throw StateError('read_receipt_no_retry');
+            }
+          } else {
+            final expected = switch (operation) {
+              MaintenanceOperation.apply => MaintenanceState.staged.name,
+              MaintenanceOperation.activate || MaintenanceOperation.rollback =>
+                MaintenanceState.appliedAwaitingActivation.name,
+              MaintenanceOperation.activateRollback =>
+                MaintenanceState.rolledBackStopped.name,
+              _ => '',
+            };
+            if (prior['state'] != expected || prior['uncertain'] == true) {
+              throw StateError('read_receipt_no_retry');
+            }
           }
         }
       }
@@ -302,6 +561,20 @@ class ServerMaintenanceController {
         'state': mutating ? MaintenanceState.unknown.name : prior!['state'],
         'uncertain': mutating || prior?['uncertain'] == true,
         'operation': mutating ? operation.name : prior!['operation'],
+        if (operation == MaintenanceOperation.stageWithVoice) ...{
+          'voiceWasRunning': true,
+          'voiceState': MaintenanceVoiceState.stopping.name,
+        } else if (operation == MaintenanceOperation.restoreVoice) ...{
+          'voiceWasRunning': true,
+          'voiceState': MaintenanceVoiceState.restoring.name,
+          'voiceRestoreOrigin': prior!['state'],
+        } else if (prior?['voiceWasRunning'] == true) ...{
+          'voiceWasRunning': true,
+          'voiceState': prior!['voiceState'],
+          if (prior['voicePid'] != null) 'voicePid': prior['voicePid'],
+          if (prior['voiceRestoreOrigin'] != null)
+            'voiceRestoreOrigin': prior['voiceRestoreOrigin'],
+        },
       };
       if (mutating) {
         check();
@@ -340,12 +613,20 @@ class ServerMaintenanceController {
         );
         if (operation == MaintenanceOperation.renew) {
           final revision =
-              prior!['state'] == MaintenanceState.rolledBackRunning.name
+              (prior!['state'] == MaintenanceState.rolledBackRunning.name ||
+                  prior['state'] ==
+                      MaintenanceState.cancelledVoiceRestored.name)
               ? 'old'
               : 'new';
           final pid = receipt.pid;
+          final voiceOk =
+              prior['voiceWasRunning'] != true ||
+              (receipt.voiceWasRunning &&
+                  receipt.voiceState == MaintenanceVoiceState.restored &&
+                  receipt.voicePid != null);
           if (receipt.state != MaintenanceState.terminalVerified ||
               receipt.revision != revision ||
+              !voiceOk ||
               pid == null ||
               !await verifyRuntime(
                 pid,
@@ -369,7 +650,8 @@ class ServerMaintenanceController {
         if (receipt.state == MaintenanceState.terminalVerified) {
           throw const FormatException('unexpected_terminal_receipt');
         }
-        if (receipt.state == MaintenanceState.rolledBackRunning) {
+        if (receipt.state == MaintenanceState.rolledBackRunning ||
+            receipt.state == MaintenanceState.cancelledVoiceRestored) {
           final pid = receipt.pid;
           if (pid == null || !await verifyRuntime(pid, false)) {
             throw StateError('rollback_process_unverified');
@@ -386,8 +668,16 @@ class ServerMaintenanceController {
         }
         // A successful reconnect/read never admits an uncertain mutation again.
         // It may prove a completed step and allow its DISTINCT next operation.
+        final restoreOrigin = ledger['voiceRestoreOrigin'] as String?;
         final completed = switch (ledger['operation']) {
           'stage' => receipt.state == MaintenanceState.staged,
+          'stageWithVoice' =>
+            (receipt.state == MaintenanceState.staged &&
+                    receipt.voiceWasRunning &&
+                    receipt.voiceState == MaintenanceVoiceState.paused) ||
+                (receipt.state == MaintenanceState.voiceStoppedStaging &&
+                    receipt.voiceWasRunning &&
+                    receipt.voiceState == MaintenanceVoiceState.stopped),
           'apply' =>
             receipt.state == MaintenanceState.appliedAwaitingActivation,
           'activate' =>
@@ -395,6 +685,21 @@ class ServerMaintenanceController {
           'rollback' => receipt.state == MaintenanceState.rolledBackStopped,
           'activateRollback' =>
             receipt.state == MaintenanceState.rolledBackRunning,
+          'restoreVoice' =>
+            receipt.voiceWasRunning &&
+                receipt.voiceState == MaintenanceVoiceState.restored &&
+                receipt.voicePid != null &&
+                ((restoreOrigin == MaintenanceState.ready.name &&
+                        receipt.state ==
+                            MaintenanceState.activatedAwaitingFeature) ||
+                    (restoreOrigin ==
+                            MaintenanceState.rolledBackRunning.name &&
+                        receipt.state == MaintenanceState.rolledBackRunning) ||
+                    ((restoreOrigin == MaintenanceState.staged.name ||
+                            restoreOrigin ==
+                                MaintenanceState.voiceStoppedStaging.name) &&
+                        receipt.state ==
+                            MaintenanceState.cancelledVoiceRestored)),
           _ => false,
         };
         if (completed) ledger['uncertain'] = false;
@@ -404,6 +709,11 @@ class ServerMaintenanceController {
             action,
             MaintenanceState.unknown,
             reason: 'read_receipt_no_retry',
+            voiceWasRunning:
+                receipt.voiceWasRunning || ledger['voiceWasRunning'] == true,
+            voiceState: receipt.voiceWasRunning
+                ? receipt.voiceState
+                : MaintenanceVoiceState.uncertain,
           );
         }
         if (receipt.state == MaintenanceState.activatedAwaitingFeature) {
@@ -419,11 +729,18 @@ class ServerMaintenanceController {
             check();
           }
           if (feature) {
-            receipt = MaintenanceReceipt(action, MaintenanceState.ready);
+            receipt = receipt.copyWith(state: MaintenanceState.ready);
           }
         }
         check();
         ledger['state'] = receipt.state.name;
+        if (receipt.voiceWasRunning) {
+          ledger['voiceWasRunning'] = true;
+          ledger['voiceState'] = receipt.voiceState.name;
+          if (receipt.voicePid != null) {
+            ledger['voicePid'] = receipt.voicePid;
+          }
+        }
         if (!await prefs.setString(_key, jsonEncode(ledger))) {
           throw StateError('ledger_failed');
         }

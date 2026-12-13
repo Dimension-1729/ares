@@ -29,6 +29,8 @@ class ChannelDouble implements MaintenanceChannel {
       revision = 'new';
   bool disconnected = false, wrongSource = false;
   Completer<void>? hold;
+  Map<String, dynamic>? nextResponseOverride;
+  Map<String, dynamic>? voicePayload;
   @override
   Future<String> execute(
     MaintenanceOperation operation,
@@ -41,6 +43,17 @@ class ChannelDouble implements MaintenanceChannel {
     actions.add(action);
     if (hold case final held?) await held.future;
     if (disconnected) throw StateError('synthetic_disconnect');
+    final override = nextResponseOverride;
+    if (override != null) {
+      nextResponseOverride = null;
+      return jsonEncode({
+        'schema': 1,
+        'action': action,
+        'source': wrongSource ? '0' * 40 : source,
+        'payload': payload,
+        ...override,
+      });
+    }
     return jsonEncode({
       'schema': 1,
       'action': action,
@@ -48,10 +61,13 @@ class ChannelDouble implements MaintenanceChannel {
       'pid': 12345,
       'source': wrongSource ? '0' * 40 : source,
       'payload': payload,
-      'active_source': state == 'rolled_back_running'
+      'active_source':
+          (state == 'rolled_back_running' ||
+              state == 'cancelled_voice_restored')
           ? maintenanceBase
           : source,
       'revision': revision,
+      if (voicePayload != null) 'voice': voicePayload,
     });
   }
 
@@ -91,12 +107,16 @@ void main() {
     ServerMaintenanceController controller,
     MaintenanceOperation operation, {
     bool consent = true,
+    bool voiceConsent = false,
+    MaintenanceReceipt? verifiedInspection,
     ManagedServerHost? target,
   }) => controller.run(
     operation: operation,
     host: target ?? host,
     password: 'generated-test-only',
     consent: consent,
+    voiceConsent: voiceConsent,
+    verifiedInspection: verifiedInspection,
   );
 
   setUp(() {
@@ -556,6 +576,23 @@ void main() {
           'maintenance_rolled_back_stopped',
           'maintenance_new_action',
           'maintenance_new_action_consent',
+          'maintenance_inspect',
+          'maintenance_inspect_consent',
+          'maintenance_voice_not_needed',
+          'maintenance_voice_available',
+          'maintenance_voice_busy',
+          'maintenance_voice_unsupported',
+          'maintenance_voice_consent_checkbox',
+          'maintenance_stage_voice',
+          'maintenance_stage_voice_consent',
+          'maintenance_voice_paused',
+          'maintenance_voice_restored',
+          'maintenance_voice_stopped_staging',
+          'maintenance_restore_voice',
+          'maintenance_restore_voice_consent',
+          'maintenance_cancel_restore_voice',
+          'maintenance_cancel_restore_voice_consent',
+          'maintenance_cancelled_voice_restored',
         ]) {
           expect(values[key], isA<String>(), reason: '${file.path}:$key');
         }
@@ -587,6 +624,361 @@ void main() {
       expect(receipt['source'], maintenanceSource);
       expect(receipt['payload_sha256'], maintenancePayloadSha256);
       expect(receipt['runner_sha256'], maintenanceRunnerSha256);
+    },
+  );
+
+  Map<String, dynamic> availableInspectPayload() => {
+    'state': 'inspected',
+    'pid': 12345,
+    'binding_digest': 'a' * 64,
+    'voice_cooperation': 'available',
+    'voice_eligible': true,
+    'voice_running': true,
+    'voice_idle': true,
+    'root_idle': true,
+    'readiness_reasons': <String>[],
+  };
+
+  test(
+    'inspect is read-only and fails closed on partial metadata or gateway mismatch',
+    () async {
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      final ok = await run(controller, MaintenanceOperation.inspect);
+      expect(ok.state, MaintenanceState.inspected);
+      expect(ok.voiceCooperation, MaintenanceVoiceCooperation.available);
+      expect(ok.hostIdentity, host.identity);
+      expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
+
+      // Gateway PID mismatch downgrades available -> unsupported.
+      verified = false;
+      channel.nextResponseOverride = availableInspectPayload();
+      final mismatch = await run(controller, MaintenanceOperation.inspect);
+      expect(mismatch.voiceCooperation, MaintenanceVoiceCooperation.unsupported);
+      verified = true;
+
+      // Partial/unknown inspect metadata fails closed to unsupported.
+      channel.nextResponseOverride = {
+        'state': 'inspected',
+        'pid': 12345,
+        'voice_cooperation': 'available',
+        'voice_eligible': true,
+        'voice_running': true,
+        'voice_idle': false,
+        'root_idle': true,
+        'readiness_reasons': <String>[],
+      };
+      final partial = await run(controller, MaintenanceOperation.inspect);
+      expect(partial.voiceCooperation, MaintenanceVoiceCooperation.unsupported);
+    },
+  );
+
+  test(
+    'stageWithVoice requires explicit voiceConsent and matching inspection; full activate+restoreVoice+renew works once',
+    () async {
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      final inspected = await run(controller, MaintenanceOperation.inspect);
+
+      // Missing voiceConsent refuses before SSH/ledger.
+      await expectLater(
+        run(
+          controller,
+          MaintenanceOperation.stageWithVoice,
+          voiceConsent: false,
+          verifiedInspection: inspected,
+        ),
+        throwsStateError,
+      );
+      expect(channel.operations, [MaintenanceOperation.inspect]);
+      expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
+
+      // Mismatched host identity refuses before SSH/ledger.
+      final wrongHost = const ManagedServerHost(
+        'fixture.example',
+        2222,
+        'other-user',
+        'SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+      );
+      await expectLater(
+        run(
+          controller,
+          MaintenanceOperation.stageWithVoice,
+          voiceConsent: true,
+          verifiedInspection: inspected,
+          target: wrongHost,
+        ),
+        throwsStateError,
+      );
+      expect(channel.operations, [MaintenanceOperation.inspect]);
+
+      // Consented stageWithVoice succeeds and records paused Voice.
+      channel.state = 'staged';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'paused',
+      };
+      final staged = await run(
+        controller,
+        MaintenanceOperation.stageWithVoice,
+        voiceConsent: true,
+        verifiedInspection: inspected,
+      );
+      expect(staged.state, MaintenanceState.staged);
+      expect(staged.voiceWasRunning, isTrue);
+      expect(staged.voiceState, MaintenanceVoiceState.paused);
+
+      // Apply keeps Voice paused; restoreVoice refused while Core stopped.
+      channel.state = 'applied_awaiting_activation';
+      await run(controller, MaintenanceOperation.apply);
+      await expectLater(
+        run(controller, MaintenanceOperation.restoreVoice),
+        throwsStateError,
+      );
+
+      // Activate with unverified feature refuses restoreVoice until ready.
+      verified = false;
+      channel.state = 'activated_awaiting_feature';
+      final unverifiedAct = await run(
+        controller,
+        MaintenanceOperation.activate,
+      );
+      expect(unverifiedAct.state, MaintenanceState.activatedAwaitingFeature);
+      await expectLater(
+        run(controller, MaintenanceOperation.restoreVoice),
+        throwsStateError,
+      );
+
+      // Receipt proves authenticated feature -> ready, still paused.
+      verified = true;
+      final readyPaused = await run(controller, MaintenanceOperation.receipt);
+      expect(readyPaused.state, MaintenanceState.ready);
+      expect(readyPaused.voiceState, MaintenanceVoiceState.paused);
+
+      // Renew refused while Voice not yet restored!
+      await expectLater(
+        run(controller, MaintenanceOperation.renew),
+        throwsStateError,
+      );
+
+      // Explicit restoreVoice starts Voice once and verifies fresh PID.
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'restored',
+        'restored_pid': 43001,
+        'restored_birth': 1700000300,
+        'restored_uid': 501,
+        'restored_source': maintenanceSource,
+      };
+      final restored = await run(controller, MaintenanceOperation.restoreVoice);
+      expect(restored.state, MaintenanceState.ready);
+      expect(restored.voiceState, MaintenanceVoiceState.restored);
+      expect(restored.voicePid, 43001);
+
+      // Second restoreVoice refused.
+      await expectLater(
+        run(controller, MaintenanceOperation.restoreVoice),
+        throwsStateError,
+      );
+
+      // Renew succeeds now that Voice is restored.
+      channel.state = 'terminal_verified';
+      channel.revision = 'new';
+      final renewed = await run(controller, MaintenanceOperation.renew);
+      expect(renewed.state, MaintenanceState.newActionReady);
+      expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
+    },
+  );
+
+  test(
+    'staged cancel restoreVoice restores old Core Voice without clearing ledger',
+    () async {
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      final inspected = await run(controller, MaintenanceOperation.inspect);
+      channel.state = 'staged';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'paused',
+      };
+      await run(
+        controller,
+        MaintenanceOperation.stageWithVoice,
+        voiceConsent: true,
+        verifiedInspection: inspected,
+      );
+      channel.state = 'cancelled_voice_restored';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'restored',
+        'restored_pid': 43002,
+        'restored_birth': 1700000301,
+        'restored_uid': 501,
+        'restored_source': maintenanceBase,
+      };
+      final cancelled = await run(
+        controller,
+        MaintenanceOperation.restoreVoice,
+      );
+      expect(cancelled.state, MaintenanceState.cancelledVoiceRestored);
+      expect(cancelled.voiceState, MaintenanceVoiceState.restored);
+      // Ledger is NOT cleared by cancel restoreVoice!
+      expect((await SharedPreferences.getInstance()).getKeys(), isNotEmpty);
+
+      // Explicit renew verifies old revision and retires cleanly.
+      channel.state = 'terminal_verified';
+      channel.revision = 'old';
+      expect(
+        (await run(controller, MaintenanceOperation.renew)).state,
+        MaintenanceState.newActionReady,
+      );
+    },
+  );
+
+  test(
+    'lost SSH during stageWithVoice or restoreVoice never auto-retries; receipt reconciles cleanly',
+    () async {
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      final inspected = await run(controller, MaintenanceOperation.inspect);
+      channel.disconnected = true;
+      final lost = await run(
+        controller,
+        MaintenanceOperation.stageWithVoice,
+        voiceConsent: true,
+        verifiedInspection: inspected,
+      );
+      expect(lost.state, MaintenanceState.unknown);
+      channel.disconnected = false;
+
+      // Cannot retry stageWithVoice!
+      await expectLater(
+        run(
+          controller,
+          MaintenanceOperation.stageWithVoice,
+          voiceConsent: true,
+          verifiedInspection: inspected,
+        ),
+        throwsStateError,
+      );
+
+      // Remote still pausing_voice -> receipt stays unknown, no retry!
+      channel.state = 'pausing_voice';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'stopping',
+      };
+      expect(
+        (await run(controller, MaintenanceOperation.receipt)).state,
+        MaintenanceState.unknown,
+      );
+      await expectLater(
+        run(controller, MaintenanceOperation.restoreVoice),
+        throwsStateError,
+      );
+
+      // If remote actually completed stageWithVoice before disconnect, receipt clears uncertainty.
+      channel.state = 'staged';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'paused',
+      };
+      expect(
+        (await run(controller, MaintenanceOperation.receipt)).state,
+        MaintenanceState.staged,
+      );
+
+      // Now simulate disconnect during restoreVoice (cancel).
+      channel.disconnected = true;
+      expect(
+        (await run(controller, MaintenanceOperation.restoreVoice)).state,
+        MaintenanceState.unknown,
+      );
+      channel.disconnected = false;
+      await expectLater(
+        run(controller, MaintenanceOperation.restoreVoice),
+        throwsStateError,
+      );
+      // Receipt sees completed cancel restore -> reconciles without repeating start!
+      channel.state = 'cancelled_voice_restored';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'restored',
+        'restored_pid': 43003,
+        'restored_birth': 1700000302,
+        'restored_uid': 501,
+        'restored_source': maintenanceBase,
+      };
+      final reconciled = await run(controller, MaintenanceOperation.receipt);
+      expect(reconciled.state, MaintenanceState.cancelledVoiceRestored);
+      expect(
+        channel.operations
+            .where((o) => o == MaintenanceOperation.restoreVoice)
+            .length,
+        1,
+      );
+    },
+  );
+
+  test(
+    'voiceStoppedStaging refuses apply and offers explicit restoreVoice only',
+    () async {
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      final inspected = await run(controller, MaintenanceOperation.inspect);
+      channel.state = 'voice_stopped_staging';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'stopped',
+      };
+      final stopped = await run(
+        controller,
+        MaintenanceOperation.stageWithVoice,
+        voiceConsent: true,
+        verifiedInspection: inspected,
+      );
+      expect(stopped.state, MaintenanceState.voiceStoppedStaging);
+      await expectLater(
+        run(controller, MaintenanceOperation.apply),
+        throwsStateError,
+      );
+      channel.state = 'cancelled_voice_restored';
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'restored',
+        'restored_pid': 43004,
+        'restored_birth': 1700000303,
+        'restored_uid': 501,
+        'restored_source': maintenanceBase,
+      };
+      final recovered = await run(
+        controller,
+        MaintenanceOperation.restoreVoice,
+      );
+      expect(recovered.state, MaintenanceState.cancelledVoiceRestored);
+    },
+  );
+
+  test(
+    'account A-B-A revoke across await during inspect stops SSH delivery',
+    () async {
+      final held = Completer<List<int>>();
+      final controller = make(download: () => held.future);
+      final work = run(controller, MaintenanceOperation.inspect);
+      await Future<void>.delayed(Duration.zero);
+      epoch += 2;
+      held.complete(bytes);
+      await expectLater(work, throwsStateError);
+      expect(channel.operations, isEmpty);
     },
   );
 }

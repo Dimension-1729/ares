@@ -21792,4 +21792,70 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'Rozwinięty widok aktywności grupy wyświetla teraz wszystkich pracujących agentów, a układ klawiatury i zabezpieczenia nawigacji zostały ulepszone.';
+
+  @override
+  String get maintenance_inspect => 'Sprawdź gotowość';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Uruchomić kontrolę gotowości tylko do odczytu przez SSH? Żadne usługi nie zostaną zatrzymane ani pliki zmienione.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Kontrola gotowości zakończona pomyślnie. Nie działa osobna usługa Voice; użyj standardowego przepływu aktualizacji.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Kontrola gotowości zakończona pomyślnie. Znaną bezczynną usługę Voice można tymczasowo wstrzymać i przywrócić po zweryfikowanej aktywacji lub cofnięciu.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'Kontrola gotowości wykryła aktywną pracę na serwerze lub w usłudze Voice. Poczekaj na bezczynność; żadne usługi nie zostały zatrzymane.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Kontrola gotowości zablokowana. Nieznane, obce lub niezweryfikowane usługi albo pliki nie mogą korzystać ze współpracy z Voice.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Tymczasowo wstrzymaj zweryfikowaną usługę Voice przed przygotowaniem i przywróć ją po zweryfikowanym zakończeniu lub anulowaniu';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Wstrzymaj Voice i przygotuj zweryfikowaną deltę';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Ponownie sprawdź wszystkie pliki bazowe, powiązanie właściciela i bezczynność, a następnie zatrzymaj wyłącznie zweryfikowaną niezależną usługę Voice przez publiczne CLI przed przygotowaniem kopii zapasowych. Pliki Core nie ulegają zmianie w tym kroku. Zatwierdzić?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'Zweryfikowana usługa Voice jest wstrzymana dla tej operacji konserwacji. Przywróć ją po zweryfikowanej aktywacji Core, cofnięciu lub anulowaniu.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'Zweryfikowana usługa Voice została przywrócona i potwierdzona jako uruchomiona.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Usługa Voice została zatrzymana, ale przygotowanie zostało odrzucone przed zmianą jakiegokolwiek pliku Core. Core jest niezmieniony; użyj Przywróć Voice, aby odzyskać.';
+
+  @override
+  String get maintenance_restore_voice => 'Przywróć usługę Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Uruchomić wyłącznie zweryfikowaną niezależną usługę Voice po potwierdzeniu plików Core i działającego serwera? Ares sprawdza nowy proces Voice i jego świeżość. Bez automatycznych ponowień.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Anuluj aktualizację i przywróć Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Anulować bez zmieniania Core i przywrócić wyłącznie zweryfikowaną niezależną usługę Voice? Zapisane potwierdzenie konserwacji pozostaje w rejestrze do wglądu.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Aktualizacja anulowana przed zastosowaniem w Core. Stary Core i zweryfikowana usługa Voice działają.';
 }

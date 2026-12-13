@@ -14,10 +14,14 @@ class ServerMaintenanceScreen extends StatefulWidget {
     required this.gatewayHost,
     required this.isCurrent,
     required this.verifyRuntime,
+    this.controller,
+    this.promptLogin,
   });
   final String scope, gatewayHost;
   final bool Function() isCurrent;
   final Future<bool> Function(int pid, bool requireFeature) verifyRuntime;
+  final ServerMaintenanceController? controller;
+  final Future<SshLogin?> Function(BuildContext context)? promptLogin;
 
   @override
   State<ServerMaintenanceScreen> createState() =>
@@ -25,29 +29,85 @@ class ServerMaintenanceScreen extends StatefulWidget {
 }
 
 class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
-  late final controller = ServerMaintenanceController(
-    scope: widget.scope,
-    gatewayHost: widget.gatewayHost,
-    isCurrent: () => mounted && widget.isCurrent(),
-    verifyRuntime: widget.verifyRuntime,
-  );
+  late final bool _ownsController = widget.controller == null;
+  late final ServerMaintenanceController controller =
+      widget.controller ??
+      ServerMaintenanceController(
+        scope: widget.scope,
+        gatewayHost: widget.gatewayHost,
+        isCurrent: () => mounted && widget.isCurrent(),
+        verifyRuntime: widget.verifyRuntime,
+      );
   MaintenanceReceipt? receipt;
+  MaintenanceReceipt? inspection;
+  bool voiceConsent = false;
   bool busy = false, failed = false;
 
   @override
   void dispose() {
-    controller.close();
+    if (_ownsController) controller.close();
     super.dispose();
+  }
+
+  bool get _voiceEligible =>
+      receipt == null &&
+      inspection?.state == MaintenanceState.inspected &&
+      inspection?.voiceCooperation == MaintenanceVoiceCooperation.available;
+
+  bool get _canRestoreVoice {
+    final current = receipt;
+    if (current == null || !current.voiceWasRunning) return false;
+    final pausedOrStopped =
+        current.voiceState == MaintenanceVoiceState.paused ||
+        current.voiceState == MaintenanceVoiceState.stopped;
+    if (!pausedOrStopped) return false;
+    return current.state == MaintenanceState.ready ||
+        current.state == MaintenanceState.rolledBackRunning ||
+        current.state == MaintenanceState.staged ||
+        current.state == MaintenanceState.voiceStoppedStaging;
+  }
+
+  bool get _isCancelVoiceRestore {
+    final s = receipt?.state;
+    return s == MaintenanceState.staged ||
+        s == MaintenanceState.voiceStoppedStaging;
   }
 
   Future<void> run(MaintenanceOperation operation) async {
     if (busy || !widget.isCurrent()) return;
-    final login = await showDialog<SshLogin>(
-      context: context,
-      builder: (_) =>
-          SshTerminalDialog(title: context.sharedL10n.maintenance_title),
-    );
+    final capturedInspection = inspection;
+    final capturedVoiceConsent =
+        operation == MaintenanceOperation.stageWithVoice && voiceConsent;
+    if (operation == MaintenanceOperation.stageWithVoice &&
+        (!capturedVoiceConsent ||
+            capturedInspection == null ||
+            capturedInspection.voiceCooperation !=
+                MaintenanceVoiceCooperation.available)) {
+      return;
+    }
+    final login = widget.promptLogin != null
+        ? await widget.promptLogin!(context)
+        : await showDialog<SshLogin>(
+            context: context,
+            builder: (_) =>
+                SshTerminalDialog(title: context.sharedL10n.maintenance_title),
+          );
     if (login == null || !mounted || !widget.isCurrent()) return;
+    final targetHost = ManagedServerHost(
+      login.host,
+      login.port,
+      login.user,
+      login.pin,
+    );
+    if (operation == MaintenanceOperation.stageWithVoice &&
+        capturedInspection?.hostIdentity != targetHost.identity) {
+      setState(() {
+        inspection = null;
+        voiceConsent = false;
+        failed = true;
+      });
+      return;
+    }
     final l = context.sharedL10n;
     final agreed = await showDialog<bool>(
       context: context,
@@ -58,11 +118,18 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(switch (operation) {
+                MaintenanceOperation.inspect => l.maintenance_inspect_consent,
+                MaintenanceOperation.stageWithVoice =>
+                  l.maintenance_stage_voice_consent,
                 MaintenanceOperation.apply => l.maintenance_apply_consent,
                 MaintenanceOperation.activate => l.maintenance_activate_consent,
                 MaintenanceOperation.rollback => l.maintenance_rollback,
                 MaintenanceOperation.activateRollback =>
                   l.maintenance_restart_old_consent,
+                MaintenanceOperation.restoreVoice =>
+                  _isCancelVoiceRestore
+                      ? l.maintenance_cancel_restore_voice_consent
+                      : l.maintenance_restore_voice_consent,
                 MaintenanceOperation.renew => l.maintenance_new_action_consent,
                 _ => l.maintenance_body,
               }),
@@ -95,16 +162,27 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     try {
       final result = await controller.run(
         operation: operation,
-        host: ManagedServerHost(login.host, login.port, login.user, login.pin),
+        host: targetHost,
         password: login.password,
         consent: true,
+        voiceConsent: capturedVoiceConsent,
+        verifiedInspection: operation == MaintenanceOperation.stageWithVoice
+            ? capturedInspection
+            : null,
       );
       if (mounted && widget.isCurrent()) {
-        setState(
-          () => receipt = result.state == MaintenanceState.newActionReady
-              ? null
-              : result,
-        );
+        setState(() {
+          if (operation == MaintenanceOperation.inspect) {
+            inspection = result;
+            voiceConsent = false;
+          } else {
+            inspection = null;
+            voiceConsent = false;
+            receipt = result.state == MaintenanceState.newActionReady
+                ? null
+                : result;
+          }
+        });
       }
     } catch (_) {
       if (mounted && widget.isCurrent()) setState(() => failed = true);
@@ -118,6 +196,13 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     final l = context.sharedL10n;
     final state = receipt?.state;
     final available = !busy && widget.isCurrent();
+    final canRenew =
+        available &&
+        (state == MaintenanceState.ready ||
+            state == MaintenanceState.rolledBackRunning ||
+            state == MaintenanceState.cancelledVoiceRestored) &&
+        (!(receipt?.voiceWasRunning ?? false) ||
+            receipt?.voiceState == MaintenanceVoiceState.restored);
     return Scaffold(
       appBar: AppBar(title: Text(l.maintenance_title)),
       body: ListView(
@@ -130,9 +215,39 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
           ),
           if (busy) const LinearProgressIndicator(),
           if (failed) Text(l.maintenance_unknown),
+          if (inspection case final inspected? when receipt == null) ...[
+            const SizedBox(height: 12),
+            Text(switch (inspected.voiceCooperation) {
+              MaintenanceVoiceCooperation.notNeeded =>
+                l.maintenance_voice_not_needed,
+              MaintenanceVoiceCooperation.available =>
+                l.maintenance_voice_available,
+              MaintenanceVoiceCooperation.busy => l.maintenance_voice_busy,
+              MaintenanceVoiceCooperation.unsupported ||
+              null => l.maintenance_voice_unsupported,
+            }),
+            if (inspected.readinessReasons.isNotEmpty)
+              SelectableText(inspected.readinessReasons.join(', ')),
+          ],
+          if (_voiceEligible)
+            CheckboxListTile(
+              key: const Key('maintenance-voice-consent'),
+              contentPadding: EdgeInsets.zero,
+              value: voiceConsent,
+              onChanged: available
+                  ? (value) {
+                      if (!widget.isCurrent()) return;
+                      setState(() => voiceConsent = value == true);
+                    }
+                  : null,
+              title: Text(l.maintenance_voice_consent_checkbox),
+            ),
           if (receipt case final result?) ...[
+            const SizedBox(height: 12),
             Text(switch (result.state) {
               MaintenanceState.staged => l.maintenance_staged,
+              MaintenanceState.voiceStoppedStaging =>
+                l.maintenance_voice_stopped_staging,
               MaintenanceState.appliedAwaitingActivation =>
                 l.maintenance_applied,
               MaintenanceState.activatedAwaitingFeature =>
@@ -142,6 +257,9 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                 l.maintenance_rolled_back_stopped,
               MaintenanceState.rolledBackRunning =>
                 l.maintenance_rolled_back_running,
+              MaintenanceState.cancelledVoiceRestored =>
+                l.maintenance_cancelled_voice_restored,
+              MaintenanceState.inspected ||
               MaintenanceState.terminalVerified ||
               MaintenanceState.newActionReady => l.maintenance_unknown,
               MaintenanceState.refused => l.managed_server_refused(
@@ -149,17 +267,41 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
               ),
               MaintenanceState.unknown => l.maintenance_unknown,
             }),
+            if (result.voiceWasRunning) ...[
+              const SizedBox(height: 4),
+              Text(switch (result.voiceState) {
+                MaintenanceVoiceState.paused ||
+                MaintenanceVoiceState.stopped => l.maintenance_voice_paused,
+                MaintenanceVoiceState.restored => l.maintenance_voice_restored,
+                _ => l.maintenance_unknown,
+              }),
+            ],
             SelectableText(
               '${result.action}\n${result.state.name}\n${result.reason ?? ''}',
             ),
           ],
           const SizedBox(height: 16),
+          OutlinedButton(
+            key: const Key('maintenance-inspect'),
+            onPressed: available && receipt == null
+                ? () => run(MaintenanceOperation.inspect)
+                : null,
+            child: Text(l.maintenance_inspect),
+          ),
           FilledButton(
             key: const Key('maintenance-stage'),
             onPressed: available && receipt == null
-                ? () => run(MaintenanceOperation.stage)
+                ? () => run(
+                    _voiceEligible && voiceConsent
+                        ? MaintenanceOperation.stageWithVoice
+                        : MaintenanceOperation.stage,
+                  )
                 : null,
-            child: Text(l.maintenance_stage),
+            child: Text(
+              _voiceEligible && voiceConsent
+                  ? l.maintenance_stage_voice
+                  : l.maintenance_stage,
+            ),
           ),
           OutlinedButton(
             key: const Key('maintenance-apply'),
@@ -184,6 +326,17 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                 : null,
             child: Text(l.maintenance_rollback),
           ),
+          OutlinedButton(
+            key: const Key('maintenance-restore-voice'),
+            onPressed: available && _canRestoreVoice
+                ? () => run(MaintenanceOperation.restoreVoice)
+                : null,
+            child: Text(
+              _isCancelVoiceRestore
+                  ? l.maintenance_cancel_restore_voice
+                  : l.maintenance_restore_voice,
+            ),
+          ),
           TextButton(
             key: const Key('maintenance-receipt'),
             onPressed: available
@@ -200,12 +353,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
           ),
           OutlinedButton(
             key: const Key('maintenance-new-action'),
-            onPressed:
-                available &&
-                    (state == MaintenanceState.ready ||
-                        state == MaintenanceState.rolledBackRunning)
-                ? () => run(MaintenanceOperation.renew)
-                : null,
+            onPressed: canRenew ? () => run(MaintenanceOperation.renew) : null,
             child: Text(l.maintenance_new_action),
           ),
         ],

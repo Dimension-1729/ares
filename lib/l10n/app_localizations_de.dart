@@ -21808,4 +21808,70 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'Die erweiterte Gruppenaktivität listet nun alle arbeitenden Agenten auf, mit verbessertem Tastaturlayout und sichererer Navigationsabgrenzung.';
+
+  @override
+  String get maintenance_inspect => 'Bereitschaft prüfen';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Eine schreibgeschützte Bereitschaftsprüfung über SSH ausführen? Es werden keine Dienste gestoppt und keine Dateien geändert.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Bereitschaftsprüfung bestanden. Kein eigenständiger Voice-Dienst aktiv; nutze den Standard-Update-Ablauf.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Bereitschaftsprüfung bestanden. Der bekannte inaktive Voice-Dienst kann vorübergehend pausiert und nach verifizierter Aktivierung oder Rollback wiederhergestellt werden.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'Die Bereitschaftsprüfung hat aktive Arbeit auf dem Server oder im Voice-Dienst festgestellt. Warte auf Leerlauf; es wurden keine Dienste gestoppt.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Bereitschaftsprüfung blockiert. Unbekannte, fremde oder nicht verifizierte Dienste oder Dateien können keine Voice-Kooperation nutzen.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Den verifizierten Voice-Dienst vor dem Bereitstellen vorübergehend pausieren und nach verifiziertem Abschluss oder Abbruch wiederherstellen';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Voice pausieren und verifiziertes Delta bereitstellen';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Alle Basisdateien, Besitzerbindung und Leerlauf erneut prüfen, dann nur den verifizierten eigenständigen Voice-Dienst über die öffentliche CLI stoppen, bevor Backups bereitgestellt werden. Core-Dateien werden in diesem Schritt nicht geändert. Zustimmen?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'Der verifizierte Voice-Dienst ist für diese Wartungsaktion pausiert. Stelle ihn nach verifizierter Core-Aktivierung, Rollback oder Abbruch wieder her.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'Der verifizierte Voice-Dienst wurde wiederhergestellt und läuft bestätigt.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice wurde gestoppt, aber das Bereitstellen wurde vor jeder Core-Änderung abgelehnt. Core ist unverändert; nutze Voice wiederherstellen zur Wiederherstellung.';
+
+  @override
+  String get maintenance_restore_voice => 'Voice-Dienst wiederherstellen';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Nur den verifizierten eigenständigen Voice-Dienst nach Bestätigung der Core-Dateien und des laufenden Servers starten? Ares prüft den neuen Voice-Prozess und dessen Aktualität. Keine automatischen Wiederholungen.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Update abbrechen und Voice wiederherstellen';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Ohne Änderung an Core abbrechen und nur den verifizierten eigenständigen Voice-Dienst wiederherstellen? Der gespeicherte Wartungsbeleg bleibt zur Prüfung im Protokoll.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Update vor dem Anwenden auf Core abgebrochen. Alter Core und der verifizierte Voice-Dienst laufen.';
 }

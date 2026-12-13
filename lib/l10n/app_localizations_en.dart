@@ -21517,4 +21517,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_532_group_activity =>
       'Group activity expansion now lists all working agents, with improved keyboard layout and safer navigation fencing.';
+
+  @override
+  String get maintenance_inspect => 'Check readiness';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Run a read-only readiness check over SSH? No services are stopped and no files are changed.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Readiness check passed. No standalone Voice service is running; use the standard update flow.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Readiness check passed. The known idle Voice service can be temporarily paused and restored after verified activation or rollback.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'Readiness check found active work on the server or Voice service. Wait until idle; no services were stopped.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Readiness check blocked. Unknown, foreign, or unverified services or files cannot use Voice cooperation.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Temporarily pause the verified Voice service before staging and restore it after verified completion or cancel';
+
+  @override
+  String get maintenance_stage_voice => 'Pause Voice and stage verified delta';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Recheck all baseline files, owner binding, and idle status, then stop only the verified standalone Voice service using the public CLI before staging backups. Core files are not changed at this step. Approve Voice pause and stage?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'Verified Voice service is paused for this maintenance action. Restore it after verified Core activation, rollback, or cancel.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'Verified Voice service has been restored and confirmed running.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice was stopped, but staging was refused before any Core file changed. Core is unchanged; use Restore Voice to recover.';
+
+  @override
+  String get maintenance_restore_voice => 'Restore Voice service';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Start only the verified standalone Voice service after confirming Core files and the running server? Ares verifies the new Voice process and freshness. No automatic retries.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Cancel update and restore Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Cancel without changing Core and restore only the verified standalone Voice service? The saved maintenance receipt remains in the ledger for review.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Update cancelled before applying Core. Old Core and the verified Voice service are running.';
 }

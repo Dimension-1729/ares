@@ -18,13 +18,16 @@ import re
 import stat
 import subprocess
 import sys
+import types
 import uuid
 import zlib
 
-from lifecycle import Lifecycle
+from lifecycle import Lifecycle, PROCESS_PROBE
 
 PAYLOAD_B64 = None
 PAYLOAD_SHA256 = None
+OPERATOR_READINESS_B64 = None
+OPERATOR_READINESS_SHA256 = None
 CHECKOUT_BASE = "750c82d8c6ea29fe0d431cd71d4baef86692eb64"
 BASE = CHECKOUT_BASE
 FILE_BASELINE_SOURCE = "564bda68b45727d59f9aff3aab05787b59f43994"
@@ -74,9 +77,22 @@ DELTA_ALLOWED = frozenset(
 ALLOWED = PRIOR_ALLOWED | DELTA_ALLOWED
 ALLOWED_NEW_DIRS = frozenset()
 OPERATIONS = frozenset(
-    ("stage", "apply", "activate", "rollback", "activateRollback", "renew", "receipt")
+    (
+        "inspect",
+        "stage",
+        "stageWithVoice",
+        "apply",
+        "activate",
+        "rollback",
+        "activateRollback",
+        "restoreVoice",
+        "renew",
+        "receipt",
+    )
 )
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+REASON_RE = re.compile(r"^[a-z0-9_]{1,64}$")
+_OPERATOR_READINESS_CACHE = None
 
 
 class Refused(Exception):
@@ -252,6 +268,43 @@ def lifecycle(home, core):
     )
 
 
+def _load_operator_readiness():
+    """Load the frozen operator_readiness module from pinned embedded bytes."""
+    global _OPERATOR_READINESS_CACHE
+    if _OPERATOR_READINESS_CACHE is not None:
+        return _OPERATOR_READINESS_CACHE
+    if isinstance(OPERATOR_READINESS_B64, str):
+        raw = zlib.decompress(base64.b64decode(OPERATOR_READINESS_B64))
+        require(digest(raw) == OPERATOR_READINESS_SHA256, "operator_readiness_digest")
+        source_name = "<embedded:operator_readiness>"
+    else:
+        path = Path(__file__).with_name("operator_readiness.py")
+        raw = read(path)
+        source_name = str(path)
+    mod = types.ModuleType("_ares_embedded_operator_readiness")
+    mod.__file__ = source_name
+    exec(compile(raw.decode(), source_name, "exec"), mod.__dict__)
+    current_runner = types.SimpleNamespace(
+        BASE=BASE,
+        Lifecycle=Lifecycle,
+        PROCESS_PROBE=PROCESS_PROBE,
+        Refused=Refused,
+        command=command,
+        digest=digest,
+        lifecycle=lifecycle,
+        owned=owned,
+        read=read,
+        require=require,
+    )
+
+    def _embedded_runner_loader(_runner_path=None):
+        return current_runner, PROCESS_PROBE, "<embedded>", PAYLOAD_SHA256
+
+    mod._load_runner_module = _embedded_runner_loader
+    _OPERATOR_READINESS_CACHE = mod
+    return mod
+
+
 class Maintenance:
     def __init__(self, home, release, lifecycle_factory=lifecycle):
         self.home = Path(home)
@@ -298,6 +351,14 @@ class Maintenance:
             state = rec.get("state")
             if state == "rolled_back_running":
                 # Historical completed rollback to 750; does not prove active 564.
+                continue
+            if (
+                state == "cancelled_voice_restored"
+                and isinstance(rec.get("voice"), dict)
+                and rec["voice"].get("state") == "restored"
+                and rec.get("active_source") == FILE_BASELINE_SOURCE
+            ):
+                # Historical cancelled no-op action with verified Voice restore.
                 continue
             require(state == "activated_awaiting_feature", "unfinished_prior_action")
             rec_binding = rec.get("binding")
@@ -492,6 +553,127 @@ class Maintenance:
         finally:
             os.close(fd)
 
+    def _inspect_readiness(self, host):
+        op_mod = _load_operator_readiness()
+        plan = op_mod.check_operator_readiness(
+            self.home,
+            core=self.core,
+            allow_standalone_profile="voice",
+            lifecycle_factory=lambda _home, _core: host,
+            check_cli_plan=True,
+        )
+        reasons = list(plan.get("reasons") or [])
+        root_gw = plan.get("root", {}).get("gateway", {})
+        root_pid = root_gw.get("pid") if type(root_gw.get("pid")) is int else None
+        root_idle = root_gw.get("idle") is True
+        voice = plan.get("voice") or {}
+        voice_live = voice.get("live") is True
+        voice_idle = False
+        voice_plan = None
+        voice_busy_only_provenance_ok = False
+        if voice_live:
+            voice_home_str = str(self.home / "profiles" / "voice")
+            provenance_ok = (
+                voice.get("home") == voice_home_str
+                and voice.get("uid") == os.getuid()
+                and type(voice.get("pid")) is int
+                and voice["pid"] > 1
+                and type(voice.get("birth")) is int
+                and voice.get("native_owned") is True
+                and voice.get("source_matches") is True
+                and voice.get("gateway_cmdline_matches") is True
+                and voice.get("profile_cmdline_matches") is True
+            )
+            if voice.get("verified") is not True and "voice_busy" not in reasons:
+                reasons.append("voice_unverified")
+            if voice.get("home") != voice_home_str:
+                reasons.append("voice_home_mismatch")
+            if voice.get("uid") != os.getuid():
+                reasons.append("voice_uid_mismatch")
+            if voice.get("state_present") is not True:
+                reasons.append("voice_state_missing")
+            else:
+                if voice.get("state") != "running":
+                    reasons.append("voice_not_running")
+                if voice.get("fresh") is not True:
+                    reasons.append("voice_status_stale")
+                if voice.get("code_sha") != CHECKOUT_BASE:
+                    reasons.append("voice_source_mismatch")
+                v_agents = voice.get("active_agents")
+                v_work = voice.get("active_work_count")
+                if type(v_agents) is not int or v_agents < 0:
+                    reasons.append("voice_active_agents_unknown")
+                elif v_agents > 0:
+                    reasons.append("voice_busy")
+                if type(v_work) is not int or v_work < 0:
+                    reasons.append("voice_active_work_unknown")
+                elif v_work > 0:
+                    reasons.append("voice_busy")
+                voice_idle = (
+                    type(v_agents) is int
+                    and v_agents == 0
+                    and type(v_work) is int
+                    and v_work == 0
+                    and voice.get("fresh") is True
+                    and voice.get("state") == "running"
+                    and voice.get("code_sha") == CHECKOUT_BASE
+                )
+            if provenance_ok:
+                try:
+                    voice_plan = host.voice_cli_plan(
+                        stopping=True,
+                        expected_pid=voice["pid"],
+                        expected_birth=voice["birth"],
+                    )
+                except Refused as err:
+                    reasons.append(str(err))
+                except Exception:
+                    reasons.append("voice_cli_scope_unknown")
+            else:
+                reasons.append("voice_cli_scope_unknown")
+            profiles_info = plan.get("profiles") or {}
+            if (
+                "voice_busy" in reasons
+                and provenance_ok
+                and voice_plan is not None
+                and profiles_info.get("unaccounted_others_count") == 1
+                and profiles_info.get("unknown_or_foreign_count") == 2
+            ):
+                # operator_readiness marks a busy Voice as unverified, which adds
+                # 'other_gateway_running' for that single Voice process only.
+                voice_busy_only_provenance_ok = True
+        deduped = sorted(
+            {r for r in reasons if isinstance(r, str) and REASON_RE.fullmatch(r)}
+        )
+        if voice_busy_only_provenance_ok:
+            deduped = [r for r in deduped if r != "other_gateway_running"]
+        busy_only = {"root_busy", "backend_busy", "voice_busy"}
+        if not deduped:
+            if voice_live:
+                cooperation = "available"
+                eligible = True
+            else:
+                cooperation = "not_needed"
+                eligible = False
+        elif set(deduped) <= busy_only:
+            cooperation = "busy"
+            eligible = False
+        else:
+            cooperation = "unsupported"
+            eligible = False
+        return {
+            "voice_cooperation": cooperation,
+            "voice_eligible": eligible,
+            "voice_running": voice_live,
+            "voice_idle": voice_idle,
+            "root_idle": root_idle,
+            "root_pid": root_pid,
+            "voice": voice,
+            "voice_cli_plan": voice_plan,
+            "reasons": deduped,
+            "op_mod": op_mod,
+        }
+
     def run(self, operation, action):
         require(
             operation in OPERATIONS and _is_canonical_uuid(action),
@@ -499,10 +681,36 @@ class Maintenance:
         )
         if operation == "receipt":
             return json.loads(read(self.store / action / "receipt.json"))
+        if operation == "inspect":
+            # Strictly read-only: no lock creation, no store writes, no stops.
+            host = self.factory(self.home, self.core)
+            binding = self.binding(host)
+            prior_action = self.baseline(host, current_action=action)
+            info = self._inspect_readiness(host)
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "inspected",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "checkout_base": CHECKOUT_BASE,
+                "file_baseline_source": FILE_BASELINE_SOURCE,
+                "prior_action": prior_action,
+                "binding_digest": digest(canonical(binding)),
+                "pid": info["root_pid"],
+                "voice_cooperation": info["voice_cooperation"],
+                "voice_eligible": info["voice_eligible"],
+                "voice_running": info["voice_running"],
+                "voice_idle": info["voice_idle"],
+                "root_idle": info["root_idle"],
+                "readiness_reasons": info["reasons"],
+            }
         if not self.store.exists() and not self.store.is_symlink():
             require(
                 False,
-                "missing_prior_receipt" if operation == "stage" else "missing_action",
+                "missing_prior_receipt"
+                if operation in ("stage", "stageWithVoice")
+                else "missing_action",
             )
         owned(self.store, directory=True)
         fd = os.open(
@@ -523,7 +731,9 @@ class Maintenance:
     def _run(self, operation, action):
         directory = self.store / action
         receipt_path = directory / "receipt.json"
-        if operation == "stage" and (directory.exists() or directory.is_symlink()):
+        if operation in ("stage", "stageWithVoice") and (
+            directory.exists() or directory.is_symlink()
+        ):
             return json.loads(read(receipt_path))
         host = self.factory(self.home, self.core)
         binding = self.binding(host)
@@ -561,6 +771,97 @@ class Maintenance:
             }
             write_new(receipt_path, canonical(value))
             return value
+        if operation == "stageWithVoice":
+            # Full pre-stop verification BEFORE any directory creation or stop.
+            prior_action = self.baseline(host, current_action=action)
+            protected = self.protected_state()
+            info = self._inspect_readiness(host)
+            if not info["voice_running"]:
+                reason = info["reasons"][0] if info["reasons"] else "voice_not_running"
+                raise Refused(reason)
+            if (
+                not info["voice_eligible"]
+                or info["voice_cooperation"] != "available"
+                or info["voice_cli_plan"] is None
+            ):
+                reason = info["reasons"][0] if info["reasons"] else "voice_not_eligible"
+                raise Refused(reason)
+            # Recheck all 26 preimages + protected state right before recording intent.
+            self.baseline(
+                host, current_action=action, expected_prior_action=prior_action
+            )
+            require(self.protected_state() == protected, "protected_state_changed")
+            v = info["voice"]
+            v_plan = {
+                k: info["voice_cli_plan"][k]
+                for k in ("kind", "label", "scope", "path", "home", "core")
+            }
+            # Record durable pending intent BEFORE stopping Voice.
+            directory.mkdir(mode=0o700)
+            write_new(directory / "manifest.json", canonical(self.release))
+            write_new(directory / "LICENSE", self.release["license"].encode())
+            write_new(directory / "NOTICE", self.release["notice"].encode())
+            voice_record = {
+                "profile": "voice",
+                "home": str(self.home / "profiles" / "voice"),
+                "was_running": True,
+                "state": "stopping",
+                "original_pid": v["pid"],
+                "original_birth": v["birth"],
+                "original_uid": v["uid"],
+                "code_sha": CHECKOUT_BASE,
+                "cli_plan": v_plan,
+                "restored_pid": None,
+                "restored_birth": None,
+                "restored_uid": None,
+                "restored_source": None,
+            }
+            value = {
+                "schema": 1,
+                "action": action,
+                "state": "pausing_voice",
+                "binding": binding,
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "checkout_base": CHECKOUT_BASE,
+                "file_baseline_source": FILE_BASELINE_SOURCE,
+                "prior_action": prior_action,
+                "prior_source": PRIOR_SOURCE,
+                "prior_payload": PRIOR_PAYLOAD_SHA256,
+                "feature": self.release["feature"],
+                "features": self.release.get("features", [self.release["feature"]]),
+                "pid": info["root_pid"],
+                "consumers": [],
+                "protected": protected,
+                "voice": voice_record,
+            }
+            write_new(receipt_path, canonical(value))
+            # Stop ONLY the verified standalone 'voice' profile via public CLI.
+            host.voice_stop(v["pid"], v["birth"], expected_plan=v_plan)
+            # Record Voice cleanly stopped durably before canonical stage.
+            value["voice"]["state"] = "stopped"
+            value["state"] = "voice_stopped_staging"
+            replace(receipt_path, canonical(value))
+            # Run UNCHANGED canonical stage checks (host.idle() still refuses any
+            # running other gateway!). No automatic start if staging refuses.
+            self.baseline(
+                host, current_action=action, expected_prior_action=prior_action
+            )
+            self.preserved(value)
+            pid = host.idle()
+            for index, (name, entry) in enumerate(
+                sorted(self.release["files"].items())
+            ):
+                if entry["old"] is not None:
+                    data = read(self.core / name)
+                    require(digest(data) == entry["old"], "target_conflict")
+                    write_new(directory / f"backup-{index}", data)
+            value["state"] = "staged"
+            value["pid"] = pid
+            value["consumers"] = getattr(host, "admitted", [])
+            value["voice"]["state"] = "paused"
+            replace(receipt_path, canonical(value))
+            return value
         value = json.loads(read(receipt_path))
         if operation == "renew":
             # Read-only completion proof can retire an older App's terminal
@@ -573,7 +874,12 @@ class Maintenance:
                 "binding_changed",
             )
             require(
-                value["state"] in ("activated_awaiting_feature", "rolled_back_running"),
+                value["state"]
+                in (
+                    "activated_awaiting_feature",
+                    "rolled_back_running",
+                    "cancelled_voice_restored",
+                ),
                 "not_verified_terminal",
             )
             previous_bytes = read(directory / "manifest.json")
@@ -590,7 +896,11 @@ class Maintenance:
                 and bool(previous["files"]),
                 "unreviewed_terminal_manifest",
             )
-            revision = "old" if value["state"] == "rolled_back_running" else "new"
+            revision = (
+                "old"
+                if value["state"] in ("rolled_back_running", "cancelled_voice_restored")
+                else "new"
+            )
             if previous["schema"] == 2:
                 prev_prior = previous.get("prior_overlay")
                 require(
@@ -604,7 +914,24 @@ class Maintenance:
                         self._check_file(name, meta["expected"])
             for name, entry in previous["files"].items():
                 self._check_file(name, entry[revision])
-            pid = host.running()
+            voice = value.get("voice")
+            if isinstance(voice, dict) and voice.get("was_running") is True:
+                require(
+                    voice.get("state") == "restored"
+                    and type(voice.get("restored_pid")) is int
+                    and voice["restored_pid"] > 1
+                    and type(voice.get("restored_birth")) is int,
+                    "voice_not_restored",
+                )
+                op_mod = _load_operator_readiness()
+                pid = host.running_with_verified_voice(
+                    voice["restored_pid"],
+                    voice["restored_birth"],
+                    voice_probe_code=op_mod.VOICE_PROBE,
+                    expected_base=CHECKOUT_BASE,
+                )
+            else:
+                pid = host.running()
             return {
                 **value,
                 "state": "terminal_verified",
@@ -623,6 +950,102 @@ class Maintenance:
             _is_canonical_uuid(prior_action) and prior_action != action,
             "prior_receipt_changed",
         )
+        if operation == "restoreVoice":
+            voice = value.get("voice")
+            require(
+                isinstance(voice, dict)
+                and voice.get("profile") == "voice"
+                and voice.get("was_running") is True,
+                "voice_not_applicable",
+            )
+            require(
+                voice.get("state") in ("paused", "stopped"),
+                "read_receipt_no_retry",
+            )
+            require(
+                voice.get("home") == str(self.home / "profiles" / "voice")
+                and voice.get("original_uid") == os.getuid()
+                and isinstance(voice.get("cli_plan"), dict),
+                "voice_binding_mismatch",
+            )
+            current_state = value.get("state")
+            require(
+                current_state
+                in (
+                    "activated_awaiting_feature",
+                    "rolled_back_running",
+                    "staged",
+                    "voice_stopped_staging",
+                ),
+                "read_receipt_no_retry",
+            )
+            is_new_core = current_state == "activated_awaiting_feature"
+            if is_new_core:
+                require(value.get("active_source") == SOURCE, "source_mismatch")
+                self.hashes("new")
+                self.verify_prior_receipt(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            else:
+                if current_state == "rolled_back_running":
+                    require(
+                        value.get("active_source") == FILE_BASELINE_SOURCE,
+                        "source_mismatch",
+                    )
+                self.baseline(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            self.preserved(value)
+            host.running()
+            host.voice_stopped(
+                expected_pid=voice.get("original_pid"),
+                expected_birth=voice.get("original_birth"),
+            )
+            op_mod = _load_operator_readiness()
+            target_state = (
+                current_state
+                if current_state in ("activated_awaiting_feature", "rolled_back_running")
+                else "cancelled_voice_restored"
+            )
+            value["state"] = "restoring_voice"
+            value["voice_restore_target"] = target_state
+            value["voice"]["state"] = "restoring"
+            replace(receipt_path, canonical(value))
+            restored = host.voice_start(
+                voice_probe_code=op_mod.VOICE_PROBE,
+                expected_base=CHECKOUT_BASE,
+                expected_plan=voice["cli_plan"],
+                previous_pid=voice.get("original_pid"),
+                previous_birth=voice.get("original_birth"),
+            )
+            root_pid = host.running_with_verified_voice(
+                restored["pid"],
+                restored["birth"],
+                voice_probe_code=op_mod.VOICE_PROBE,
+                expected_base=CHECKOUT_BASE,
+            )
+            if is_new_core:
+                self.hashes("new")
+                self.verify_prior_receipt(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            else:
+                self.baseline(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            self.preserved(value)
+            value["state"] = target_state
+            value["pid"] = root_pid
+            value["active_source"] = SOURCE if is_new_core else FILE_BASELINE_SOURCE
+            value["voice"]["state"] = "restored"
+            value["voice"]["restored_pid"] = restored["pid"]
+            value["voice"]["restored_birth"] = restored["birth"]
+            value["voice"]["restored_uid"] = restored["uid"]
+            value["voice"]["restored_source"] = (
+                SOURCE if is_new_core else FILE_BASELINE_SOURCE
+            )
+            replace(receipt_path, canonical(value))
+            return value
         if hasattr(host, "admitted"):
             host.admitted = value.get("consumers", [])
         allowed = {

@@ -35155,6 +35155,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Group activity expansion now lists all working agents, with improved keyboard layout and safer navigation fencing.'**
   String get whats_new_532_group_activity;
+
+  /// No description provided for @maintenance_inspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Check readiness'**
+  String get maintenance_inspect;
+
+  /// No description provided for @maintenance_inspect_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a read-only readiness check over SSH? No services are stopped and no files are changed.'**
+  String get maintenance_inspect_consent;
+
+  /// No description provided for @maintenance_voice_not_needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness check passed. No standalone Voice service is running; use the standard update flow.'**
+  String get maintenance_voice_not_needed;
+
+  /// No description provided for @maintenance_voice_available.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness check passed. The known idle Voice service can be temporarily paused and restored after verified activation or rollback.'**
+  String get maintenance_voice_available;
+
+  /// No description provided for @maintenance_voice_busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness check found active work on the server or Voice service. Wait until idle; no services were stopped.'**
+  String get maintenance_voice_busy;
+
+  /// No description provided for @maintenance_voice_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness check blocked. Unknown, foreign, or unverified services or files cannot use Voice cooperation.'**
+  String get maintenance_voice_unsupported;
+
+  /// No description provided for @maintenance_voice_consent_checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporarily pause the verified Voice service before staging and restore it after verified completion or cancel'**
+  String get maintenance_voice_consent_checkbox;
+
+  /// No description provided for @maintenance_stage_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Voice and stage verified delta'**
+  String get maintenance_stage_voice;
+
+  /// No description provided for @maintenance_stage_voice_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recheck all baseline files, owner binding, and idle status, then stop only the verified standalone Voice service using the public CLI before staging backups. Core files are not changed at this step. Approve Voice pause and stage?'**
+  String get maintenance_stage_voice_consent;
+
+  /// No description provided for @maintenance_voice_paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Voice service is paused for this maintenance action. Restore it after verified Core activation, rollback, or cancel.'**
+  String get maintenance_voice_paused;
+
+  /// No description provided for @maintenance_voice_restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Voice service has been restored and confirmed running.'**
+  String get maintenance_voice_restored;
+
+  /// No description provided for @maintenance_voice_stopped_staging.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice was stopped, but staging was refused before any Core file changed. Core is unchanged; use Restore Voice to recover.'**
+  String get maintenance_voice_stopped_staging;
+
+  /// No description provided for @maintenance_restore_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Voice service'**
+  String get maintenance_restore_voice;
+
+  /// No description provided for @maintenance_restore_voice_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Start only the verified standalone Voice service after confirming Core files and the running server? Ares verifies the new Voice process and freshness. No automatic retries.'**
+  String get maintenance_restore_voice_consent;
+
+  /// No description provided for @maintenance_cancel_restore_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel update and restore Voice'**
+  String get maintenance_cancel_restore_voice;
+
+  /// No description provided for @maintenance_cancel_restore_voice_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel without changing Core and restore only the verified standalone Voice service? The saved maintenance receipt remains in the ledger for review.'**
+  String get maintenance_cancel_restore_voice_consent;
+
+  /// No description provided for @maintenance_cancelled_voice_restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Update cancelled before applying Core. Old Core and the verified Voice service are running.'**
+  String get maintenance_cancelled_voice_restored;
 }
 
 class _AppLocalizationsDelegate
