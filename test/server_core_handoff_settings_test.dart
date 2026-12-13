@@ -119,21 +119,14 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(_key('server-core-maintenance'));
       await tester.pumpAndSettle();
-      expect(_key('maintenance-stage'), findsOneWidget);
-      expect(
-        tester.widget<OutlinedButton>(_key('maintenance-apply')).onPressed,
-        isNull,
-      );
-      expect(
-        tester.widget<OutlinedButton>(_key('maintenance-activate')).onPressed,
-        isNull,
-      );
-      expect(
-        find.textContaining(
-          'Stop/apply and restart each require separate approval',
-        ),
-        findsOneWidget,
-      );
+      // The guided flow starts read-only; mutation controls must not be
+      // exposed until inspection proves the matching server state.
+      expect(_key('maintenance-inspect'), findsOneWidget);
+      expect(find.text('Not checked yet'), findsOneWidget);
+      expect(find.textContaining('Checking is read-only'), findsOneWidget);
+      for (final operation in ['stage', 'apply', 'activate']) {
+        expect(_key('maintenance-$operation'), findsNothing);
+      }
       expect(
         gateway.calls.every(
           (call) =>
