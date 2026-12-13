@@ -24,7 +24,8 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         notes = (directory / f"{self.base}.txt").read_text()
         self.assertTrue(notes.strip())
         self.assertLessEqual(len(notes), 500)
-        for abi in (1, 2, 3, 4):
+        # Published ABI splits and the reserved universal Play suffix.
+        for abi in (1, 2, 3, 9):
             self.assertEqual(
                 (directory / f"{self.base * 10 + abi}.txt").read_text(), notes
             )
