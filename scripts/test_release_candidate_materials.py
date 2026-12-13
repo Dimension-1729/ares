@@ -1,5 +1,6 @@
 """Local-only release identity/material gates; no SDK or network required."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -21,9 +22,11 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
 
     def test_store_notes_cover_base_and_every_split(self):
         directory = ROOT / "fastlane/metadata/android/en-US/changelogs"
-        notes = (directory / f"{self.base}.txt").read_text()
+        notes_bytes = (directory / f"{self.base}.txt").read_bytes()
+        notes = notes_bytes.decode("utf-8")
         self.assertTrue(notes.strip())
         self.assertLessEqual(len(notes), 500)
+        self.assertLessEqual(len(notes_bytes), 500)
         # Published ABI splits, full ARM64 profile, universal Play suffix, and Automotive offset.
         for code in (
             self.base * 10 + 1,
@@ -33,7 +36,7 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             self.base * 10 + 9,
             self.base + 1_000_000_000,
         ):
-            self.assertEqual((directory / f"{code}.txt").read_text(), notes)
+            self.assertEqual((directory / f"{code}.txt").read_bytes(), notes_bytes)
         forbidden = re.compile(
             r"\b(android|ios|iphone|ipad|macos|mac|windows|linux|"
             r"google play|play store|app store|microsoft store|"
@@ -41,17 +44,21 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             re.IGNORECASE,
         )
         self.assertIsNone(forbidden.search(notes))
+        self.assertNotIn("256", notes)
         for platform in ("play", "ios", "macos", "windows"):
             surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
             self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
-            self.assertEqual(surface.read_text(), notes)
-        # Historical 6045 store notes stay intact.
-        for historical in (6045, 60451, 60452, 60453, 60459):
+            self.assertEqual(surface.read_bytes(), notes_bytes)
+        # Historical 6045 and 6046 store notes stay intact.
+        for historical in (
+            6045, 60451, 60452, 60453, 60459,
+            6046, 60461, 60462, 60463, 60464, 60469, 1000006046,
+        ):
             self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
-        self.assertTrue(self.version)  # dynamic current version
-        self.assertTrue(self.base > 3029)  # dynamic base
+        self.assertEqual(self.version, "5.3.3")
+        self.assertEqual(self.base, 6047)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
@@ -60,19 +67,36 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn("f-droid.org", readme.lower())
         self.assertIn(f"docs/releases/{self.version}.md", readme)
         self.assertIn(f"## What's new in v{self.version}", readme)
+        self.assertIn("## What's new in v5.3.2", readme)
         self.assertIn("## What's new in v5.3.1", readme)
-        self.assertIn("## What's new in v5.3.0", readme)
         patch_notes_path = ROOT / f"docs/releases/{self.version}.md"
         self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
         patch_notes = patch_notes_path.read_text()
         self.assertTrue(patch_notes.strip())
-        self.assertIn("60454", patch_notes)
+        self.assertIn("60464", patch_notes)
         self.assertIn(str(self.base * 10 + 4), patch_notes)
         self.assertIn(str(self.base * 10 + 9), patch_notes)
         self.assertIn(str(self.base + 1_000_000_000), patch_notes)
         self.assertIn(f"{self.version}.0", patch_notes)
+        self.assertIn("5.3.2", patch_notes)
         self.assertIn("5.3.1", patch_notes)
         self.assertIn("5.3.0", patch_notes)
+        self.assertIn("5.2.4", patch_notes)
+        # Existing pinned Core maintenance hashes remain untouched.
+        manifest = json.loads(
+            (ROOT / "server/maintenance/source-manifest.json").read_text()
+        )
+        self.assertEqual(
+            manifest["source"], "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
+        )
+        self.assertEqual(
+            manifest["payload_sha256"],
+            "afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c",
+        )
+        self.assertEqual(
+            manifest["runner_sha256"],
+            "3a85838376bf9a9223fed50b7a8463bc1e8f81eb35c072f7c23f6deaee679379",
+        )
         prev = re.findall(r"^## \[([^\]]+)\]", (ROOT / "CHANGELOG.md").read_text(), re.M)
         if prev and len(prev) > 1:
             prev_path = ROOT / f"docs/releases/{prev[1]}.md"
@@ -151,10 +175,10 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn(f"expect(baseCode, {self.base})", dart)
         splits = [self.base * 10 + abi for abi in (1, 2, 3)]
         self.assertIn(str(splits), dart)
-        self.assertGreater(min(splits), 60454)
-        self.assertGreater(self.base * 10 + 4, 60454)
+        self.assertGreater(min(splits), 60464)
+        self.assertGreater(self.base * 10 + 4, 60464)
         self.assertGreater(self.base * 10 + 9, self.base * 10 + 4)
-        self.assertGreater(self.base + 1_000_000_000, 60454)
+        self.assertGreater(self.base + 1_000_000_000, 60464)
         self.assertIn(str(self.base * 10 + 4), dart)
         self.assertIn(str(self.base * 10 + 9), dart)
         self.assertIn(str(self.base + 1_000_000_000), dart)

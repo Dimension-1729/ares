@@ -1,3 +1,9 @@
+## 5.3.3 patch release metadata — base 6047 (draft; publication held)
+
+- Guided SSH server maintenance replaces raw low-level controls with real step progress, plain-language error explanations and a clear safe next action while keeping explicit per-step approval and pre-connect admission checks (pinned Core maintenance hashes `7ea0a011`/`afc3ea69`/`3a858383` unchanged; no live Core update, universal native 3-service control or managed `35c` coverage claimed).
+- Draft group-chat notes cover server-provided author labels and group file cards with Save/Share actions pending integration of the parallel group writer; larger upload/download work remains pending producer proof (no 256 MB upload or server acceptance claimed).
+- Cumulatively carries all 5.3.2, 5.3.1 and 5.3.0 features for users upgrading from public stable 5.2.4 (all `5.3.x` candidates remain private and not store-live). Source identity `5.3.3+6047`: official splits `60471`/`60472`/`60473`, full-runtime ARM64 `60474`, Play phone bundle `60479`, Play Automotive bundle `1000006047`, Apple `5.3.3` / `6047`, Windows `5.3.3.0` — all above delivered immutable private 5.3.2 full ARM64 `60464` (source `1c3246d8`, SHA `5a74...`; neither user installation nor Core update claimed). Publication remains held pending parent lane merge, full-suite verification, native `60474` signed builds and store/privacy review.
+
 ## 5.3.2 patch release metadata — base 6046 (draft; publication held)
 
 - Persistent yellow active / red blocked group Kanban strip that expands with associated tasks and agents, opening verified Core-attested local worker chats on compatible gateways (server completion capability does not imply worker-link support).
@@ -45,6 +51,49 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.3] - 2026-12-14
+
+Draft release metadata prepared for `5.3.3+6047` across Android, iOS, iPadOS,
+macOS and Windows, with Linux source support retained. Windows uses `5.3.3.0`;
+Apple inherits marketing version `5.3.3` and base build `6047` (per-platform
+App Store Connect build numbers selected separately). Android splits
+`60471`/`60472`/`60473`, full-runtime ARM64 `60474`, Play phone bundle `60479`
+and Play Automotive bundle `1000006047` all upgrade the last delivered immutable
+private 5.3.2 full ARM64 APK `60464` (source `1c3246d8`, SHA `5a74...`), without
+claiming user installation or a live Core update. Remote published stable app
+remains `v5.2.4` (all `5.3.x` candidates are private and not store-live);
+existing public server release `ares-shared-context-v1.0.0` is unrelated and
+immutable. The existing `5.3.1` legal/privacy header covers unchanged data
+flows. This is unpublished draft source preparation, not a store release,
+hardware acceptance claim or final build receipt.
+
+### Added and improved
+- **Guided SSH server maintenance UX:** opt-in SSH server maintenance replaces
+  raw buttons with a guided flow showing real step progress, clear error
+  explanations and a safe next action while keeping explicit per-step approval
+  and pre-connect admission checks. Existing pinned Core maintenance hashes
+  (`3a858383` / `7ea0a011` / `afc3ea69`) are unchanged; no universal native
+  3-service control, live Core update or managed `35c` coverage is claimed.
+- **Group author labels and file cards (pending integration lane):** draft notes
+  reflect parallel group fixes for accurate server-provided author labels and
+  group file cards with Save and Share actions. Larger upload/download work is
+  pending producer proof; this draft does not claim 256 MB uploads or server
+  acceptance, and parent adjusts final wording after merge and verification.
+- **Cumulative 5.3.2, 5.3.1 and 5.3.0 baseline (since public 5.2.4):** retains
+  persistent active/blocked group Kanban bars with Core-attested worker links on
+  compatible gateways (completion capability does not imply worker-link support),
+  all-agent group activity expansion and fenced navigation, inline tagged bots
+  (local-only and opt-in shared mode with compatible server support and consent),
+  separate loopback-only managed-server installer (does not upgrade existing
+  servers), group workspace/floating Latest/task assignment, Discover
+  responsiveness, HTML previews with Source toggle, browser trackpad, Polish (15
+  languages), accessible model picker and all 5.3.0 capabilities with their
+  existing platform limits.
+
+Publication remains held pending parent merge of functional lanes, producer
+proof, full-suite verification, signed native `60474` builds and store/privacy
+review. Full details: [docs/releases/5.3.3.md](docs/releases/5.3.3.md).
 
 ## [5.3.2] - 2026-12-13
 

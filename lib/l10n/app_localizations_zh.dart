@@ -20966,6 +20966,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => '恢复操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '通过经验证的 SSH 进行引导式服务器维护时，现可显示真实步骤进度、清晰的错误说明与安全的下一步操作，并继续对每一步保留明确批准。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -41930,6 +41938,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_details_recovery => '恢复操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '通过经验证的 SSH 进行引导式服务器维护时，现可显示真实步骤进度、清晰的错误说明与安全的下一步操作，并继续对每一步保留明确批准。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -62905,4 +62921,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_details_recovery => '還原操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '透過經查驗的 SSH 進行引導式伺服器維護時，現可顯示真實步驟進度、清楚的錯誤說明與安全的下一步操作，並持續為每個步驟保留明確核准。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '群組聊天現可準確顯示伺服器提供的作者標籤，並將群組檔案顯示為附帶儲存與分享操作的卡片。';
 }

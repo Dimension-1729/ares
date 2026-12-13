@@ -36043,6 +36043,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recovery actions'**
   String get maintenance_ux_details_recovery;
+
+  /// No description provided for @whats_new_533_guided_maintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided server maintenance over verified SSH now shows real step progress, clear error explanations and a safe next action, while keeping explicit approval for each step.'**
+  String get whats_new_533_guided_maintenance;
+
+  /// No description provided for @whats_new_533_group_labels_files.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats now display server-provided author labels accurately and show group files as cards with Save and Share actions.'**
+  String get whats_new_533_group_labels_files;
 }
 
 class _AppLocalizationsDelegate

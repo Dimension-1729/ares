@@ -22042,4 +22042,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => 'إجراءات الاسترداد';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'تعرض صيانة الخادم الموجّهة عبر SSH الموثّق الآن تقدّمًا حقيقيًا للخطوات وتوضيحات واضحة للأخطاء وإجراءً تاليًا آمنًا، مع الإبقاء على الموافقة الصريحة لكل خطوة.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'تعرض محادثات المجموعات الآن تسميات المؤلفين المقدّمة من الخادم بدقة، وتعرض ملفات المجموعة كبطاقات مع إجراءات الحفظ والمشاركة.';
 }

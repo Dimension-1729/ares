@@ -22386,4 +22386,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => 'Acciones de recuperación';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'El mantenimiento guiado del servidor mediante SSH verificado muestra ahora progreso real por pasos, explicaciones claras de errores y una siguiente acción segura, manteniendo la aprobación explícita en cada paso.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'Los chats de grupo muestran ahora con precisión las etiquetas de autor proporcionadas por el servidor y presentan los archivos del grupo como tarjetas con acciones para guardar y compartir.';
 }

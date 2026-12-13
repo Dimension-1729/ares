@@ -22381,6 +22381,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => 'Ações de recuperação';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'A manutenção guiada do servidor por SSH verificado mostra agora progresso real por etapa, explicações claras de erros e uma próxima ação segura, mantendo a aprovação explícita em cada passo.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'Os chats de grupo apresentam agora com exatidão as etiquetas de autor fornecidas pelo servidor e mostram os ficheiros do grupo como cartões com ações de Guardar e Partilhar.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -44732,4 +44740,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get maintenance_ux_details_recovery => 'Ações de recuperação';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'A manutenção guiada do servidor via SSH verificado agora mostra progresso real por etapa, explicações claras de erros e uma próxima ação segura, mantendo a aprovação explícita para cada etapa.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'Os chats em grupo agora exibem com precisão os rótulos de autor fornecidos pelo servidor e mostram os arquivos do grupo como cartões com ações de Salvar e Compartilhar.';
 }

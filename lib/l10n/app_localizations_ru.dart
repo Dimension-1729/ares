@@ -22326,4 +22326,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => 'Действия восстановления';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'Пошаговое обслуживание сервера по проверенному SSH теперь показывает реальный прогресс шагов, понятные объяснения ошибок и безопасное следующее действие, сохраняя явное подтверждение каждого шага.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'В групповых чатах теперь точно отображаются переданные сервером метки авторов, а файлы группы показываются в виде карточек с действиями сохранения и отправки.';
 }

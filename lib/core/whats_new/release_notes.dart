@@ -24,6 +24,10 @@ class ReleaseNote {
   final List<ReleaseNoteItem> items;
 }
 
+String _guidedMaintenance533(AppLocalizations l) =>
+    l.whats_new_533_guided_maintenance;
+String _groupLabelsFiles533(AppLocalizations l) =>
+    l.whats_new_533_group_labels_files;
 String _kanbanBar532(AppLocalizations l) => l.whats_new_532_kanban_bar;
 String _groupActivity532(AppLocalizations l) => l.whats_new_532_group_activity;
 String _maintenance531(AppLocalizations l) => l.whats_new_531_maintenance;
@@ -95,6 +99,10 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.3.3', [
+    ReleaseNoteItem(_guidedMaintenance533),
+    ReleaseNoteItem(_groupLabelsFiles533),
+  ]),
   ReleaseNote('5.3.2', [
     ReleaseNoteItem(_kanbanBar532),
     ReleaseNoteItem(_groupActivity532),

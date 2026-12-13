@@ -10092,5 +10092,7 @@
   "maintenance_ux_details_action_id": "操作 ID",
   "maintenance_ux_details_raw_state": "原始状态",
   "maintenance_ux_details_raw_code": "诊断代码",
-  "maintenance_ux_details_recovery": "恢复操作"
+  "maintenance_ux_details_recovery": "恢复操作",
+  "whats_new_533_guided_maintenance": "通过经验证的 SSH 进行引导式服务器维护时，现可显示真实步骤进度、清晰的错误说明与安全的下一步操作，并继续对每一步保留明确批准。",
+  "whats_new_533_group_labels_files": "群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。"
 }

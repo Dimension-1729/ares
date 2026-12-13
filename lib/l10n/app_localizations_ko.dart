@@ -21438,4 +21438,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => '복구 작업';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '검증된 SSH 기반 안내형 서버 유지 관리에서 실제 단계별 진행 상황, 명확한 오류 설명, 안전한 다음 작업을 표시하며, 각 단계의 명시적 승인은 그대로 유지됩니다.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '그룹 채팅에서 서버가 제공한 작성자 레이블을 정확히 표시하고, 그룹 파일을 저장 및 공유 작업이 포함된 카드로 표시합니다.';
 }

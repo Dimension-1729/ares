@@ -21429,4 +21429,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => 'リカバリ操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '検証済み SSH 経由のガイド付きサーバーメンテナンスで、実際のステップ進捗、分かりやすいエラー説明、安全な次の操作が表示されるようになり、各ステップの明示的な承認は維持されます。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'グループチャットでサーバーから提供された作成者ラベルが正確に表示され、グループファイルが保存・共有アクション付きのカードとして表示されるようになりました。';
 }

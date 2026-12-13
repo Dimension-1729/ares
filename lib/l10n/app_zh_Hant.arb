@@ -11050,5 +11050,7 @@
   "maintenance_ux_details_action_id": "操作 ID",
   "maintenance_ux_details_raw_state": "原始狀態",
   "maintenance_ux_details_raw_code": "診斷代碼",
-  "maintenance_ux_details_recovery": "還原操作"
+  "maintenance_ux_details_recovery": "還原操作",
+  "whats_new_533_guided_maintenance": "透過經查驗的 SSH 進行引導式伺服器維護時，現可顯示真實步驟進度、清楚的錯誤說明與安全的下一步操作，並持續為每個步驟保留明確核准。",
+  "whats_new_533_group_labels_files": "群組聊天現可準確顯示伺服器提供的作者標籤，並將群組檔案顯示為附帶儲存與分享操作的卡片。"
 }

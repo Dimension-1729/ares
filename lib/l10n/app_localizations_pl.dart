@@ -22342,4 +22342,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get maintenance_ux_details_recovery => 'Akcje odzyskiwania';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'Prowadzona konserwacja serwera przez zweryfikowane SSH pokazuje teraz rzeczywisty postęp kroków, jasne wyjaśnienia błędów i bezpieczną kolejną czynność, z zachowaniem wyraźnej zgody na każdy krok.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'Czaty grupowe wyświetlają teraz dokładnie etykiety autorów przekazane przez serwer oraz prezentują pliki grupowe jako karty z opcjami Zapisz i Udostępnij.';
 }

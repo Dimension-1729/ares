@@ -10092,5 +10092,7 @@
   "maintenance_ux_details_action_id": "Aktions-ID",
   "maintenance_ux_details_raw_state": "Rohstatus",
   "maintenance_ux_details_raw_code": "Diagnosecode",
-  "maintenance_ux_details_recovery": "Wiederherstellungsaktionen"
+  "maintenance_ux_details_recovery": "Wiederherstellungsaktionen",
+  "whats_new_533_guided_maintenance": "Die geführte Serverwartung über verifiziertes SSH zeigt nun echten Schrittfortschritt, verständliche Fehlererklärungen und eine sichere nächste Aktion, wobei jede Stufe weiterhin eine ausdrückliche Zustimmung erfordert.",
+  "whats_new_533_group_labels_files": "Gruppenchats zeigen vom Server bereitgestellte Autorenbezeichnungen nun korrekt an und stellen Gruppendateien als Karten mit Aktionen zum Speichern und Teilen dar."
 }

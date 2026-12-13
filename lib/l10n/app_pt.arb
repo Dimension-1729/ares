@@ -10092,5 +10092,7 @@
   "maintenance_ux_details_action_id": "ID da ação",
   "maintenance_ux_details_raw_state": "Estado bruto",
   "maintenance_ux_details_raw_code": "Código de diagnóstico",
-  "maintenance_ux_details_recovery": "Ações de recuperação"
+  "maintenance_ux_details_recovery": "Ações de recuperação",
+  "whats_new_533_guided_maintenance": "A manutenção guiada do servidor por SSH verificado mostra agora progresso real por etapa, explicações claras de erros e uma próxima ação segura, mantendo a aprovação explícita em cada passo.",
+  "whats_new_533_group_labels_files": "Os chats de grupo apresentam agora com exatidão as etiquetas de autor fornecidas pelo servidor e mostram os ficheiros do grupo como cartões com ações de Guardar e Partilhar."
 }

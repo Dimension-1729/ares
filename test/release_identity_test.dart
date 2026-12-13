@@ -1,10 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'Stable 5.3.2 has the exact identity and upgrades delivered 60454 and every split',
+    'Stable 5.3.3 has the exact identity and upgrades delivered 60464 and every split',
     () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
       final match = RegExp(
@@ -12,19 +13,19 @@ void main() {
         multiLine: true,
       ).firstMatch(pubspec);
       expect(match, isNotNull);
-      expect(match!.group(1), '5.3.2');
+      expect(match!.group(1), '5.3.3');
       final baseCode = int.parse(match.group(2)!);
-      expect(baseCode, 6046);
-      expect(baseCode, greaterThan(6045));
-      // Sam already received production-signed private 5.3.1 full ARM64 60454;
-      // every 5.3.2 split, full ARM64, Play and Automotive code must exceed it.
-      const deliveredFloor = 60454;
+      expect(baseCode, 6047);
+      expect(baseCode, greaterThan(6046));
+      // Delivered immutable private 5.3.2 full ARM64 APK is 60464;
+      // every 5.3.3 split, full ARM64, Play and Automotive code must exceed it.
+      const deliveredFloor = 60464;
       final fullCandidateCode = baseCode * 10 + 4;
       final playBundleCode = baseCode * 10 + 9;
       final automotiveBundleCode = baseCode + 1000000000;
-      expect(fullCandidateCode, 60464);
-      expect(playBundleCode, 60469);
-      expect(automotiveBundleCode, 1000006046);
+      expect(fullCandidateCode, 60474);
+      expect(playBundleCode, 60479);
+      expect(automotiveBundleCode, 1000006047);
       expect(fullCandidateCode, greaterThan(deliveredFloor));
       expect(playBundleCode, greaterThan(fullCandidateCode));
       expect(automotiveBundleCode, greaterThan(deliveredFloor));
@@ -35,7 +36,7 @@ void main() {
         [
           for (final abiCode in [1, 2, 3]) baseCode * 10 + abiCode,
         ],
-        [60461, 60462, 60463],
+        [60471, 60472, 60473],
       );
     },
   );
@@ -60,7 +61,7 @@ void main() {
     );
     expect(gradle, contains('variant.versionCode * 10 + abiVersionCode'));
     expect(releaseWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6046'"));
+    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6047'"));
     expect(releaseWorkflow, contains("ARM64_ABI_CODE: '2'"));
     expect(
       releaseWorkflow,
@@ -85,10 +86,10 @@ void main() {
     );
     expect(releaseWorkflow, contains('if certs != {expected_cert}:'));
     expect(qualityWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6046'"));
+    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6047'"));
     expect(qualityWorkflow, contains('scripts.test_verify_release_apks'));
     expect(releaseWorkflow, contains('scripts.test_verify_play_bundle'));
-    expect(releaseWorkflow, contains('--build-number=60469'));
+    expect(releaseWorkflow, contains('--build-number=60479'));
     expect(
       releaseWorkflow,
       contains('flutter build appbundle --release --no-pub'),
@@ -100,8 +101,8 @@ void main() {
   test('Desktop package and installer share the stable marketing version', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final installer = File('windows/installer/ares.iss').readAsStringSync();
-    expect(pubspec, contains('msix_version: 5.3.2.0'));
-    expect(installer, contains('#define MyAppVersion "5.3.2"'));
+    expect(pubspec, contains('msix_version: 5.3.3.0'));
+    expect(installer, contains('#define MyAppVersion "5.3.3"'));
   });
 
   test(
@@ -126,25 +127,31 @@ void main() {
     'Store notes cover base, splits, full ARM64, Play, Automotive and store rules',
     () {
       const directory = 'fastlane/metadata/android/en-US/changelogs';
-      final notes = File('$directory/6046.txt').readAsStringSync();
+      final notesBytes = File('$directory/6047.txt').readAsBytesSync();
+      final notes = utf8.decode(notesBytes);
       expect(notes.trim(), isNotEmpty);
       expect(notes.runes.length, lessThanOrEqualTo(500));
+      expect(notesBytes.length, lessThanOrEqualTo(500));
+      expect(notes, isNot(contains('256')));
       for (final derivedCode in [
-        60461,
-        60462,
-        60463,
-        60464,
-        60469,
-        1000006046,
+        60471,
+        60472,
+        60473,
+        60474,
+        60479,
+        1000006047,
       ]) {
-        expect(File('$directory/$derivedCode.txt').readAsStringSync(), notes);
+        expect(
+          File('$directory/$derivedCode.txt').readAsBytesSync(),
+          notesBytes,
+        );
       }
       for (final platform in ['play', 'ios', 'macos', 'windows']) {
         expect(
           File(
-            'docs/releases/5.3.2-store-notes/$platform.txt',
-          ).readAsStringSync(),
-          notes,
+            'docs/releases/5.3.3-store-notes/$platform.txt',
+          ).readAsBytesSync(),
+          notesBytes,
         );
       }
       final forbidden = RegExp(
@@ -152,10 +159,40 @@ void main() {
         caseSensitive: false,
       );
       expect(forbidden.hasMatch(notes), isFalse);
-      // Historical 6045 notes remain preserved.
-      for (final oldCode in [6045, 60451, 60452, 60453, 60459]) {
+      // Historical 6045 and 6046 notes remain preserved.
+      for (final oldCode in [
+        6045,
+        60451,
+        60452,
+        60453,
+        60459,
+        6046,
+        60461,
+        60462,
+        60463,
+        60464,
+        60469,
+        1000006046,
+      ]) {
         expect(File('$directory/$oldCode.txt').existsSync(), isTrue);
       }
     },
   );
+
+  test('Pinned Core maintenance source/payload/runner hashes are unchanged', () {
+    final manifest =
+        jsonDecode(
+              File('server/maintenance/source-manifest.json').readAsStringSync(),
+            )
+            as Map<String, dynamic>;
+    expect(manifest['source'], '7ea0a0119ba4102da3e38a081320c6c21e54ebab');
+    expect(
+      manifest['payload_sha256'],
+      'afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c',
+    );
+    expect(
+      manifest['runner_sha256'],
+      '3a85838376bf9a9223fed50b7a8463bc1e8f81eb35c072f7c23f6deaee679379',
+    );
+  });
 }

@@ -16915,5 +16915,7 @@
   "maintenance_ux_details_action_id": "Action ID",
   "maintenance_ux_details_raw_state": "Raw state",
   "maintenance_ux_details_raw_code": "Diagnostic code",
-  "maintenance_ux_details_recovery": "Recovery actions"
+  "maintenance_ux_details_recovery": "Recovery actions",
+  "whats_new_533_guided_maintenance": "Guided server maintenance over verified SSH now shows real step progress, clear error explanations and a safe next action, while keeping explicit approval for each step.",
+  "whats_new_533_group_labels_files": "Group chats now display server-provided author labels accurately and show group files as cards with Save and Share actions."
 }
