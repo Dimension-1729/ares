@@ -1,6 +1,15 @@
+final _ngFenceMarkerRe = RegExp(r'^\s{0,3}(`{3,}|~{3,})');
+final _ngFenceOpeningRe = RegExp(r'^\s{0,3}(`{3,}|~{3,})(.*)$');
+final _ngTrailingCrRe = RegExp(r'\r$');
+final _ngFenceWsRe = RegExp(r'\s+');
+
 /// Splits Markdown into (text, isCode) runs on fenced code blocks, keeping
 /// each fence verbatim. An unclosed fence runs to the end, as Markdown does.
 List<(String, bool)> ngSplitCodeFences(String text) {
+  if (text.isEmpty) return const [];
+  if (!text.contains('```') && !text.contains('~~~')) {
+    return [(text, false)];
+  }
   final out = <(String, bool)>[];
   final buffer = StringBuffer();
   String? fence;
@@ -14,7 +23,7 @@ List<(String, bool)> ngSplitCodeFences(String text) {
   for (var i = 0; i < lines.length; i++) {
     final line = lines[i];
     final eol = i == lines.length - 1 ? '' : '\n';
-    final marker = RegExp(r'^\s{0,3}(`{3,}|~{3,})').firstMatch(line)?.group(1);
+    final marker = _ngFenceMarkerRe.firstMatch(line)?.group(1);
     if (fence == null && marker != null) {
       flush(false);
       fence = marker;
@@ -43,12 +52,12 @@ List<(String, bool)> ngSplitCodeFences(String text) {
   if (firstBreak < 0) return (code: '', language: null);
   final firstLine = block
       .substring(0, firstBreak)
-      .replaceFirst(RegExp(r'\r$'), '');
-  final opening = RegExp(r'^\s{0,3}(`{3,}|~{3,})(.*)$').firstMatch(firstLine);
+      .replaceFirst(_ngTrailingCrRe, '');
+  final opening = _ngFenceOpeningRe.firstMatch(firstLine);
   if (opening == null) return (code: block, language: null);
   final fence = opening.group(1)!;
   final info = opening.group(2)!.trim();
-  final language = info.isEmpty ? null : info.split(RegExp(r'\s+')).first;
+  final language = info.isEmpty ? null : info.split(_ngFenceWsRe).first;
   final contentStart = firstBreak + 1;
 
   // A closing fence is the final non-empty line of a split code run. Keep the
@@ -61,9 +70,7 @@ List<(String, bool)> ngSplitCodeFences(String text) {
   if (lastLineEnd >= contentStart) {
     final lastLineStart = block.lastIndexOf('\n', lastLineEnd - 1) + 1;
     final lastLine = block.substring(lastLineStart, lastLineEnd);
-    final closing = RegExp(
-      r'^\s{0,3}(`{3,}|~{3,})',
-    ).firstMatch(lastLine)?.group(1);
+    final closing = _ngFenceMarkerRe.firstMatch(lastLine)?.group(1);
     if (closing != null &&
         closing[0] == fence[0] &&
         closing.length >= fence.length &&

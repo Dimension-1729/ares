@@ -1811,19 +1811,60 @@ class NgChatController extends ChangeNotifier
   /// Coalesces high-frequency streaming deltas to one notification per frame.
   /// Terminal events (turn end, errors, requests) use [_changedNow] instead.
   bool _framePending = false;
-  void _changed() {
+  bool _pendingNonDelta = false;
+  String? _pendingStreamDeltaKey;
+  String? _notifyingStreamDeltaKey;
+
+  /// Non-null only during a [notifyListeners] callback when every change
+  /// coalesced into this frame was a pure text append onto an already-open,
+  /// already-non-empty [NgAssistantItem] with this key.
+  String? get streamingDeltaOnlyItemKey => _notifyingStreamDeltaKey;
+
+  void _scheduleFrameNotify() {
     if (_disposed || _framePending) return;
     _framePending = true;
     SchedulerBinding.instance.scheduleFrameCallback((_) {
       _framePending = false;
-      if (!_disposed) notifyListeners();
+      final deltaKey = _pendingNonDelta ? null : _pendingStreamDeltaKey;
+      _pendingNonDelta = false;
+      _pendingStreamDeltaKey = null;
+      if (_disposed) return;
+      _notifyingStreamDeltaKey = deltaKey;
+      try {
+        notifyListeners();
+      } finally {
+        _notifyingStreamDeltaKey = null;
+      }
     });
+  }
+
+  void _changed() {
+    if (_disposed) return;
+    _pendingNonDelta = true;
+    _pendingStreamDeltaKey = null;
+    _scheduleFrameNotify();
+  }
+
+  void _changedStreamDelta(String itemKey) {
+    if (_disposed) return;
+    if (!_pendingNonDelta) {
+      if (_pendingStreamDeltaKey == null || _pendingStreamDeltaKey == itemKey) {
+        _pendingStreamDeltaKey = itemKey;
+      } else {
+        _pendingNonDelta = true;
+        _pendingStreamDeltaKey = null;
+      }
+    }
+    _scheduleFrameNotify();
   }
 
   /// Immediate notification for terminal/lifecycle events.
   void _changedNow() {
     if (_disposed) return;
     _framePending = false;
+    _pendingNonDelta = false;
+    _pendingStreamDeltaKey = null;
+    _notifyingStreamDeltaKey = null;
     notifyListeners();
   }
 
@@ -3078,6 +3119,7 @@ class NgChatController extends ChangeNotifier
       return v?.toString();
     }
 
+    String? pureStreamDeltaKey;
     switch (event.type) {
       case 'message.start':
         // A new turn hasn't planned yet; the last plan is from before.
@@ -3100,9 +3142,22 @@ class NgChatController extends ChangeNotifier
       case 'message.delta':
         final chunk = s('text');
         if (chunk != null && chunk.isNotEmpty) {
-          if (!viewingHistoryWindow) _openReply().text += chunk;
-          running = true;
-          thinkingFrame = null;
+          final existing =
+              !viewingHistoryWindow &&
+                  running &&
+                  thinkingFrame == null &&
+                  items.isNotEmpty &&
+                  items.last is NgAssistantItem
+              ? items.last as NgAssistantItem
+              : null;
+          if (existing != null && existing.open && existing.text.isNotEmpty) {
+            existing.text += chunk;
+            pureStreamDeltaKey = existing.key;
+          } else {
+            if (!viewingHistoryWindow) _openReply().text += chunk;
+            running = true;
+            thinkingFrame = null;
+          }
         }
       case 'message.interim':
         if (p['already_streamed'] != true && !viewingHistoryWindow) {
@@ -3474,7 +3529,11 @@ class NgChatController extends ChangeNotifier
           'notice':
         _changedNow();
       default:
-        _changed();
+        if (pureStreamDeltaKey != null) {
+          _changedStreamDelta(pureStreamDeltaKey);
+        } else {
+          _changed();
+        }
     }
   }
 

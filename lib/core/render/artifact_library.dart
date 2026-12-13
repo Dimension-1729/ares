@@ -77,18 +77,20 @@ bool _tagNameChar(int c) =>
     _asciiLetter(c) || (c >= 0x30 && c <= 0x39) || c == 0x2d;
 
 /// The whitespace `\s` matched for these short markers.
-bool isMarkupSpace(int c) =>
-    c == 0x20 ||
-    (c >= 0x09 && c <= 0x0d) ||
-    c == 0xa0 ||
-    c == 0x1680 ||
-    (c >= 0x2000 && c <= 0x200a) ||
-    c == 0x2028 ||
-    c == 0x2029 ||
-    c == 0x202f ||
-    c == 0x205f ||
-    c == 0x3000 ||
-    c == 0xfeff;
+bool isMarkupSpace(int c) {
+  if (c > 0x20 && c < 0xa0) return false;
+  return c == 0x20 ||
+      (c >= 0x09 && c <= 0x0d) ||
+      c == 0xa0 ||
+      c == 0x1680 ||
+      (c >= 0x2000 && c <= 0x200a) ||
+      c == 0x2028 ||
+      c == 0x2029 ||
+      c == 0x202f ||
+      c == 0x205f ||
+      c == 0x3000 ||
+      c == 0xfeff;
+}
 
 enum GeneratedArtifactKind { code, html, svg }
 
@@ -821,23 +823,29 @@ void _fromProse(
       timestamp: timestamp,
     );
   }
-  for (final match in _bareUrl.allMatches(text)) {
-    _pushIndexed(
-      into,
-      match.group(0) ?? '',
-      sessionId: sessionId,
-      sessionTitle: sessionTitle,
-      timestamp: timestamp,
-    );
+  if (text.contains('://')) {
+    for (final match in _bareUrl.allMatches(text)) {
+      if (match.end - match.start > indexedValueMaxChars) continue;
+      _pushIndexed(
+        into,
+        match.group(0) ?? '',
+        sessionId: sessionId,
+        sessionTitle: sessionTitle,
+        timestamp: timestamp,
+      );
+    }
   }
-  for (final match in _unixPath.allMatches(text)) {
-    _pushIndexed(
-      into,
-      match.group(2) ?? '',
-      sessionId: sessionId,
-      sessionTitle: sessionTitle,
-      timestamp: timestamp,
-    );
+  if (text.contains('/')) {
+    for (final match in _unixPath.allMatches(text)) {
+      if (match.end - match.start > indexedValueMaxChars + 1) continue;
+      _pushIndexed(
+        into,
+        match.group(2) ?? '',
+        sessionId: sessionId,
+        sessionTitle: sessionTitle,
+        timestamp: timestamp,
+      );
+    }
   }
 }
 

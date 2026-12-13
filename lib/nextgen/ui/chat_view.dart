@@ -712,9 +712,30 @@ class _NgChatViewState extends State<NgChatView>
   final Map<String, bool> _reasoningExpansions = {};
   final Map<String, bool> _toolsGroupExpansions = {};
   final Map<String, bool> _toolRowExpansions = {};
+  final Map<String, ValueNotifier<int>> _itemExpansionRevisions = {};
+  final ValueNotifier<int> _activeReplyRevision = ValueNotifier<int>(0);
+  String? _activeReplyKey;
 
   void _onChatDisplayPrefChanged() {
     if (mounted) setState(() {});
+  }
+
+  ValueNotifier<int> _expansionNotifierFor(String itemKey) =>
+      _itemExpansionRevisions.putIfAbsent(itemKey, () => ValueNotifier<int>(0));
+
+  void _pinItemExpansion(
+    String itemKey,
+    Map<String, bool> map,
+    String mapKey,
+    bool value,
+  ) {
+    map[mapKey] = value;
+    final notifier = _itemExpansionRevisions[itemKey];
+    if (notifier != null) {
+      notifier.value++;
+    } else if (mounted) {
+      setState(() {});
+    }
   }
 
   void _pinExpansion(Map<String, bool> map, String key, bool value) {
@@ -1119,6 +1140,17 @@ class _NgChatViewState extends State<NgChatView>
       _reasoningExpansions.clear();
       _toolsGroupExpansions.clear();
       _toolRowExpansions.clear();
+      _activeReplyKey = null;
+      final previousExpansionNotifiers = _itemExpansionRevisions.values
+          .toList();
+      _itemExpansionRevisions.clear();
+      // Old row listeners detach during this rebuild. Dispose afterwards,
+      // without retaining any notifier across a different chat owner.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        for (final notifier in previousExpansionNotifiers) {
+          notifier.dispose();
+        }
+      });
       _showSessionFiles = false;
       _preview.close();
       _composerRevision.value++;
@@ -1549,6 +1581,18 @@ class _NgChatViewState extends State<NgChatView>
 
   void _onChat() {
     if (!mounted) return;
+    final deltaKey = chat.streamingDeltaOnlyItemKey;
+    if (deltaKey != null &&
+        deltaKey == _activeReplyKey &&
+        _wasRunning == chat.running &&
+        _lastBreakdownRuntimeId == chat.runtimeId &&
+        !_companionLeftDuringTurn) {
+      _queueTranscriptAnchor();
+      _feedNextGenLiveReply();
+      _maybeAutoReadReply();
+      _activeReplyRevision.value++;
+      return;
+    }
     _queueTranscriptAnchor();
     _wake.bindSessionId(chat.storedId ?? chat.runtimeId);
     // A link for this already-open chat (main page offers it here).
@@ -1878,6 +1922,11 @@ class _NgChatViewState extends State<NgChatView>
     _breakdownPollTimer?.cancel();
     _breakdownPollTimer = null;
     _composerRevision.dispose();
+    _activeReplyRevision.dispose();
+    for (final notifier in _itemExpansionRevisions.values) {
+      notifier.dispose();
+    }
+    _itemExpansionRevisions.clear();
     _dictationIntent++;
     _voiceComposerBound = false;
     _voiceComposer
@@ -4644,67 +4693,7 @@ class _NgChatViewState extends State<NgChatView>
             ? () => unawaited(chat.fetchFullUserMessage(item))
             : null,
       ),
-      NgAssistantItem() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _AssistantBlock(
-            item: item,
-            onOpenSessionId: widget.onOpenSessionId,
-            verbose: verbose,
-            showThinking: _reasoningExpansions[item.key] ?? verbose,
-            onToggleThinking: (next) =>
-                _pinExpansion(_reasoningExpansions, item.key, next),
-            showTools: _toolsGroupExpansions[item.key] ?? verbose,
-            onToggleTools: (next) =>
-                _pinExpansion(_toolsGroupExpansions, item.key, next),
-            isToolOpen: (toolId) =>
-                _toolRowExpansions['${item.key}:$toolId'] ?? verbose,
-            onToggleTool: (toolId, next) =>
-                _pinExpansion(_toolRowExpansions, '${item.key}:$toolId', next),
-            files: _filesClient,
-            filesIdentity: (NgScope.of(context).gateway, chat.storedId),
-            last: i == items.length - 1,
-            onRetry: i == items.length - 1 && !chat.running
-                ? () => unawaited(_retry())
-                : null,
-            onShowAllAssistant:
-                item.truncated &&
-                    item.truncatedRowId != null &&
-                    chat.fullMessageSupported
-                ? () => unawaited(chat.fetchFullAssistantMessage(item))
-                : null,
-            onShowAllTool: chat.fullMessageSupported
-                ? (tool) => unawaited(chat.fetchFullToolOutput(tool))
-                : null,
-            readAloud: _readAloud,
-            readHtml: _readWidgetHtml,
-            readBoard: _readGenuiBoard,
-            readBoardMarkdown: _readGenuiMarkdown,
-            onIntent: _deliverWidgetIntent,
-          ),
-          if (!item.open &&
-              _latestAssistant(items, item) &&
-              chat.storedId != null &&
-              identical(chat.gateway, NgScope.of(context).gateway))
-            TurnChangedFilesCard(
-              files: changedFilesFromToolParts([
-                for (final tool in item.tools)
-                  (
-                    name: tool.name,
-                    args: tool.input,
-                    result: tool.output,
-                    failed: tool.failed,
-                    running: tool.running,
-                  ),
-              ]),
-              onOpen: (file) => setState(() {
-                _showSessionFiles = true;
-                _openGit = true;
-                _gitFocus = file.path;
-              }),
-            ),
-        ],
-      ),
+      NgAssistantItem() => _assistantRow(item, i, items, verbose),
       NgSystemItem() => _SystemCard(item: item, verbose: verbose),
       NgCommandItem() => _CommandCard(item: item),
       NgNoticeItem() => Padding(
@@ -4725,6 +4714,99 @@ class _NgChatViewState extends State<NgChatView>
         ),
       ),
     };
+  }
+
+  Widget _assistantRow(
+    NgAssistantItem item,
+    int i,
+    List<NgItem> items,
+    bool verbose,
+  ) {
+    if (item.open) {
+      _activeReplyKey = item.key;
+    } else if (_activeReplyKey == item.key) {
+      _activeReplyKey = null;
+    }
+    Widget block() => _AssistantBlock(
+      item: item,
+      onOpenSessionId: widget.onOpenSessionId,
+      verbose: verbose,
+      expansionListenable: _expansionNotifierFor(item.key),
+      showThinking: _reasoningExpansions[item.key] ?? verbose,
+      isThinkingOpen: () =>
+          _reasoningExpansions[item.key] ?? verboseModeEnabled.value,
+      onToggleThinking: (next) =>
+          _pinItemExpansion(item.key, _reasoningExpansions, item.key, next),
+      showTools: _toolsGroupExpansions[item.key] ?? verbose,
+      isToolsOpen: () =>
+          _toolsGroupExpansions[item.key] ?? verboseModeEnabled.value,
+      onToggleTools: (next) =>
+          _pinItemExpansion(item.key, _toolsGroupExpansions, item.key, next),
+      isToolOpen: (toolId) =>
+          _toolRowExpansions['${item.key}:$toolId'] ?? verboseModeEnabled.value,
+      toolExpansionListenable: (toolId) =>
+          _expansionNotifierFor('${item.key}:$toolId'),
+      onToggleTool: (toolId, next) => _pinItemExpansion(
+        '${item.key}:$toolId',
+        _toolRowExpansions,
+        '${item.key}:$toolId',
+        next,
+      ),
+      files: _filesClient,
+      filesIdentity: (NgScope.of(context).gateway, chat.storedId),
+      last: i == items.length - 1,
+      onRetry: i == items.length - 1 && !chat.running
+          ? () => unawaited(_retry())
+          : null,
+      onShowAllAssistant:
+          item.truncated &&
+              item.truncatedRowId != null &&
+              chat.fullMessageSupported
+          ? () => unawaited(chat.fetchFullAssistantMessage(item))
+          : null,
+      onShowAllTool: chat.fullMessageSupported
+          ? (tool) => unawaited(chat.fetchFullToolOutput(tool))
+          : null,
+      readAloud: _readAloud,
+      readHtml: _readWidgetHtml,
+      readBoard: _readGenuiBoard,
+      readBoardMarkdown: _readGenuiMarkdown,
+      onIntent: _deliverWidgetIntent,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (item.open)
+          ListenableBuilder(
+            listenable: _activeReplyRevision,
+            builder: (context, _) => block(),
+          )
+        else
+          block(),
+        if (!item.open &&
+            _latestAssistant(items, item) &&
+            chat.storedId != null &&
+            identical(chat.gateway, NgScope.of(context).gateway))
+          TurnChangedFilesCard(
+            files: changedFilesFromToolParts([
+              for (final tool in item.tools)
+                (
+                  name: tool.name,
+                  args: tool.input,
+                  result: tool.output,
+                  failed: tool.failed,
+                  running: tool.running,
+                ),
+            ]),
+            onOpen: (file) => setState(() {
+              _showSessionFiles = true;
+              _openGit = true;
+              _gitFocus = file.path;
+            }),
+          ),
+      ],
+    );
   }
 
   Widget _statusLine(NgColors c) {
@@ -5780,11 +5862,15 @@ class _AssistantBlock extends StatefulWidget {
     required this.filesIdentity,
     required this.readAloud,
     this.verbose = false,
+    this.expansionListenable,
     required this.showThinking,
+    this.isThinkingOpen,
     required this.onToggleThinking,
     required this.showTools,
+    this.isToolsOpen,
     required this.onToggleTools,
     required this.isToolOpen,
+    this.toolExpansionListenable,
     required this.onToggleTool,
     this.readHtml,
     this.readBoard,
@@ -5795,11 +5881,15 @@ class _AssistantBlock extends StatefulWidget {
     this.onShowAllTool,
   });
   final bool verbose;
+  final Listenable? expansionListenable;
   final bool showThinking;
+  final bool Function()? isThinkingOpen;
   final ValueChanged<bool> onToggleThinking;
   final bool showTools;
+  final bool Function()? isToolsOpen;
   final ValueChanged<bool> onToggleTools;
   final bool Function(String toolId) isToolOpen;
+  final Listenable Function(String toolId)? toolExpansionListenable;
   final void Function(String toolId, bool open) onToggleTool;
   final WidgetHtmlReader? readHtml;
   final GenuiBoardReader? readBoard;
@@ -6048,6 +6138,15 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     builder: _build,
   );
 
+  Widget _withExpansion(WidgetBuilder builder) {
+    final listenable = widget.expansionListenable;
+    if (listenable == null) return builder(context);
+    return ListenableBuilder(
+      listenable: listenable,
+      builder: (context, _) => builder(context),
+    );
+  }
+
   Widget _build(BuildContext context) {
     final c = NgColors.of(context);
     final item = widget.item;
@@ -6062,51 +6161,79 @@ class _AssistantBlockState extends State<_AssistantBlock> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (item.reasoning.trim().isNotEmpty)
-              _Disclosure(
-                icon: Icons.psychology_outlined,
-                label: item.open && item.text.isEmpty
-                    ? ngL.ng_thinking
-                    : ngL.ng_thought,
-                open: widget.showThinking,
-                onTap: () => widget.onToggleThinking(!widget.showThinking),
-                child: Text(
-                  item.reasoning.trim(),
-                  style: NgType.bodySmall.copyWith(color: c.text3),
-                ),
-              ),
+              _withExpansion((context) {
+                final open =
+                    widget.isThinkingOpen?.call() ?? widget.showThinking;
+                return _Disclosure(
+                  icon: Icons.psychology_outlined,
+                  label: item.open && item.text.isEmpty
+                      ? ngL.ng_thinking
+                      : ngL.ng_thought,
+                  open: open,
+                  onTap: () => widget.onToggleThinking(!open),
+                  child: Text(
+                    item.reasoning.trim(),
+                    style: NgType.bodySmall.copyWith(color: c.text3),
+                  ),
+                );
+              }),
             if (tools.isNotEmpty)
-              _Disclosure(
-                icon: Icons.build_outlined,
-                label: runningTool != null
-                    ? runningTool.detail == null
-                          ? runningTool.name
-                          : ngL.ng_rel_chat_tool_detail(
-                              runningTool.name,
-                              runningTool.detail!,
+              _withExpansion((context) {
+                final open = widget.isToolsOpen?.call() ?? widget.showTools;
+                return _Disclosure(
+                  icon: Icons.build_outlined,
+                  label: runningTool != null
+                      ? runningTool.detail == null
+                            ? runningTool.name
+                            : ngL.ng_rel_chat_tool_detail(
+                                runningTool.name,
+                                runningTool.detail!,
+                              )
+                      : tools.length == 1
+                      ? ngL.ng_used(tools.first.name)
+                      : ngL.ng_used_tools(tools.length),
+                  busy: runningTool != null,
+                  open: open,
+                  onTap: () => widget.onToggleTools(!open),
+                  child: TranscriptSelectionArea(
+                    child: Column(
+                      children: [
+                        for (final t in tools)
+                          if (widget.toolExpansionListenable
+                              case final listenableFor?)
+                            ListenableBuilder(
+                              listenable: listenableFor(t.id),
+                              builder: (context, _) => _ToolRow(
+                                tool: t,
+                                open: widget.isToolOpen(t.id),
+                                onToggle: (next) =>
+                                    widget.onToggleTool(t.id, next),
+                                onShowAll:
+                                    t.truncated &&
+                                        t.rowId != null &&
+                                        widget.onShowAllTool != null
+                                    ? () => widget.onShowAllTool!(t)
+                                    : null,
+                              ),
                             )
-                    : tools.length == 1
-                    ? ngL.ng_used(tools.first.name)
-                    : ngL.ng_used_tools(tools.length),
-                busy: runningTool != null,
-                open: widget.showTools,
-                onTap: () => widget.onToggleTools(!widget.showTools),
-                child: Column(
-                  children: [
-                    for (final t in tools)
-                      _ToolRow(
-                        tool: t,
-                        open: widget.isToolOpen(t.id),
-                        onToggle: (next) => widget.onToggleTool(t.id, next),
-                        onShowAll:
-                            t.truncated &&
-                                t.rowId != null &&
-                                widget.onShowAllTool != null
-                            ? () => widget.onShowAllTool!(t)
-                            : null,
-                      ),
-                  ],
-                ),
-              ),
+                          else
+                            _ToolRow(
+                              tool: t,
+                              open: widget.isToolOpen(t.id),
+                              onToggle: (next) =>
+                                  widget.onToggleTool(t.id, next),
+                              onShowAll:
+                                  t.truncated &&
+                                      t.rowId != null &&
+                                      widget.onShowAllTool != null
+                                  ? () => widget.onShowAllTool!(t)
+                                  : null,
+                            ),
+                      ],
+                    ),
+                  ),
+                );
+              }),
             if (item.text.isNotEmpty)
               // One SelectionArea spans the whole reply so a single drag can
               // select across paragraphs, lists and code fences — as much of
@@ -6375,78 +6502,82 @@ class _ToolRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        InkWell(
-          onTap: canToggle ? () => onToggle(!open) : null,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(
-              children: [
-                Icon(
-                  t.running
-                      ? Icons.more_horiz
-                      : t.failed
-                      ? Icons.error_outline
-                      : Icons.check,
-                  size: 15,
-                  color: t.failed ? c.danger : c.text3,
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  flex: 2,
-                  child: Text(
-                    t.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: NgType.label.copyWith(color: c.text2),
+        SelectionContainer.disabled(
+          child: InkWell(
+            onTap: canToggle ? () => onToggle(!open) : null,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  Icon(
+                    t.running
+                        ? Icons.more_horiz
+                        : t.failed
+                        ? Icons.error_outline
+                        : Icons.check,
+                    size: 15,
+                    color: t.failed ? c.danger : c.text3,
                   ),
-                ),
-                if (detail != null && detail.isNotEmpty) ...[
                   const SizedBox(width: 8),
-                  Expanded(
-                    flex: 3,
+                  Flexible(
+                    flex: 2,
                     child: Text(
-                      detail,
+                      t.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: NgType.caption.copyWith(color: c.text3),
+                      style: NgType.label.copyWith(color: c.text2),
                     ),
                   ),
-                ] else
-                  const Spacer(),
-                if (t.startedAt != null)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: Text(
-                      ngStamp(context, t.startedAt!, seconds: true),
-                      key: const ValueKey('ng-tool-time'),
-                      style: NgType.caption.copyWith(color: c.textMuted),
-                    ),
-                  ),
-                if (t.durationSeconds != null)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 6),
-                    child: Text(
-                      ngL.ng_release_chat_tool_seconds(
-                        t.durationSeconds!.toStringAsFixed(1),
+                  if (detail != null && detail.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      flex: 3,
+                      child: Text(
+                        detail,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: NgType.caption.copyWith(color: c.text3),
                       ),
-                      style: NgType.caption.copyWith(color: c.textMuted),
                     ),
-                  )
-                else if (t.startedAt != null &&
-                    t.finishedAt != null &&
-                    t.finishedAt!.isAfter(t.startedAt!))
-                  Padding(
-                    padding: const EdgeInsets.only(left: 6),
-                    child: Text(
-                      ngL.ng_release_chat_tool_seconds(
-                        (t.finishedAt!.difference(t.startedAt!).inMilliseconds /
-                                1000)
-                            .toStringAsFixed(1),
+                  ] else
+                    const Spacer(),
+                  if (t.startedAt != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: Text(
+                        ngStamp(context, t.startedAt!, seconds: true),
+                        key: const ValueKey('ng-tool-time'),
+                        style: NgType.caption.copyWith(color: c.textMuted),
                       ),
-                      style: NgType.caption.copyWith(color: c.textMuted),
                     ),
-                  ),
-              ],
+                  if (t.durationSeconds != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Text(
+                        ngL.ng_release_chat_tool_seconds(
+                          t.durationSeconds!.toStringAsFixed(1),
+                        ),
+                        style: NgType.caption.copyWith(color: c.textMuted),
+                      ),
+                    )
+                  else if (t.startedAt != null &&
+                      t.finishedAt != null &&
+                      t.finishedAt!.isAfter(t.startedAt!))
+                    Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Text(
+                        ngL.ng_release_chat_tool_seconds(
+                          (t.finishedAt!
+                                      .difference(t.startedAt!)
+                                      .inMilliseconds /
+                                  1000)
+                              .toStringAsFixed(1),
+                        ),
+                        style: NgType.caption.copyWith(color: c.textMuted),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
@@ -6455,14 +6586,21 @@ class _ToolRow extends StatelessWidget {
           if (t.output?.isNotEmpty ?? false)
             _codeBlock(c, t.output!, full: t.fullLoaded),
           if (onShowAll != null)
-            NgShowAllButton(
-              onShowAll: onShowAll!,
-              contentBytes: t.contentBytes,
-              loading: t.loadingFull,
-              error: t.fullLoadError,
+            SelectionContainer.disabled(
+              child: NgShowAllButton(
+                onShowAll: onShowAll!,
+                contentBytes: t.contentBytes,
+                loading: t.loadingFull,
+                error: t.fullLoadError,
+              ),
             ),
           if (t.name == 'vision_analyze' || t.name == 'image_generate')
-            InspectedImageTile(source: t.input ?? '', output: t.output),
+            SelectionContainer.disabled(
+              child: InspectedImageTile(
+                source: t.input ?? '',
+                output: t.output,
+              ),
+            ),
         ],
       ],
     );
@@ -6476,7 +6614,7 @@ class _ToolRow extends StatelessWidget {
       color: c.well,
       borderRadius: BorderRadius.circular(NgRadii.sm),
     ),
-    child: TranscriptSelectableText(
+    child: Text(
       !full && text.length > 4000 ? '${text.substring(0, 4000)}…' : text,
       style: NgType.code.copyWith(color: c.text2, fontSize: 11.5),
     ),

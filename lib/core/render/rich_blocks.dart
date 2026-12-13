@@ -1002,38 +1002,40 @@ List<TranscriptPiece> _piecesFromProse(String text, {bool tablesOnly = false}) {
 
   if (!tablesOnly) {
     if (text.contains('<details')) _details(text, matches);
-    _directives(text, matches);
-    _alerts(text, matches);
+    if (text.contains('::')) _directives(text, matches);
+    if (text.contains('[!')) _alerts(text, matches);
   }
-  final lines = text.split('\n');
-  var offset = 0;
-  var row = 0;
-  while (row < lines.length) {
-    final lineStart = offset;
-    if (lines[row].contains('|') &&
-        row + 1 < lines.length &&
-        _separator(lines[row + 1]) &&
-        _cells(lines[row]).length == _cells(lines[row + 1]).length) {
-      final headers = _cells(lines[row]);
-      final rows = <List<String>>[];
-      var end = offset + lines[row].length + 1 + lines[row + 1].length;
-      var next = row + 2;
-      while (next < lines.length && lines[next].contains('|')) {
-        rows.add(_cells(lines[next]));
-        end += 1 + lines[next].length;
-        next++;
+  if (text.contains('|')) {
+    final lines = text.split('\n');
+    var offset = 0;
+    var row = 0;
+    while (row < lines.length) {
+      final lineStart = offset;
+      if (lines[row].contains('|') &&
+          row + 1 < lines.length &&
+          _separator(lines[row + 1]) &&
+          _cells(lines[row]).length == _cells(lines[row + 1]).length) {
+        final headers = _cells(lines[row]);
+        final rows = <List<String>>[];
+        var end = offset + lines[row].length + 1 + lines[row + 1].length;
+        var next = row + 2;
+        while (next < lines.length && lines[next].contains('|')) {
+          rows.add(_cells(lines[next]));
+          end += 1 + lines[next].length;
+          next++;
+        }
+        if (end <= text.length) {
+          matches.add(_Hit(lineStart, end, TablePiece(headers, rows)));
+        }
+        row = next;
+        offset = end + 1;
+        continue;
       }
-      if (end <= text.length) {
-        matches.add(_Hit(lineStart, end, TablePiece(headers, rows)));
-      }
-      row = next;
-      offset = end + 1;
-      continue;
+      // Provider links (YouTube, TikTok, Maps…) stay ordinary Markdown links:
+      // Ares embeds no third-party player, so there is nothing to consent to.
+      offset += lines[row].length + 1;
+      row++;
     }
-    // Provider links (YouTube, TikTok, Maps…) stay ordinary Markdown links:
-    // Ares embeds no third-party player, so there is nothing to consent to.
-    offset += lines[row].length + 1;
-    row++;
   }
 
   if (matches.isEmpty) return [ProsePiece(text)];
