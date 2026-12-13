@@ -603,8 +603,10 @@ class Lifecycle:
                     self.require(type(backend.get("turns")) is int, "unknown_work")
                     self.require(backend["turns"] == 0, "busy")
         if idle:
-            # The actual 750 producer heartbeats every 30s and defines staleness
-            # in gateway.status. A made-up 10s TTL rejects real idle gateways.
+            # The actual 750 checkout producer heartbeats every 30s and defines
+            # staleness in gateway.status. Even when an authenticated 564
+            # overlay is active, Git HEAD remains 750c82d8... so code_sha is 750;
+            # never relax code_sha or pretend Git HEAD moved.
             self.require(root.get("fresh") is True, "unknown_work")
             self.require(
                 root.get("state") == "running"

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Pinned, owner-authorised SSH maintenance; never an in-band Core plugin."""
+"""Pinned, owner-authorised SSH maintenance; never an in-band Core plugin.
+
+Incremental successor over a verified 750 checkout carrying the authenticated
+564 overlay (9133acad...). Never moves Git HEAD, never clears dirty bits, never
+weakens baseline/consumer/busy/lock/ownership guards, and restores the exact
+564 overlay on rollback.
+"""
 
 import base64
 import contextlib
@@ -8,6 +14,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
@@ -18,9 +25,14 @@ from lifecycle import Lifecycle
 
 PAYLOAD_B64 = None
 PAYLOAD_SHA256 = None
-BASE = "750c82d8c6ea29fe0d431cd71d4baef86692eb64"
-SOURCE = "564bda68b45727d59f9aff3aab05787b59f43994"
-ALLOWED = frozenset(
+CHECKOUT_BASE = "750c82d8c6ea29fe0d431cd71d4baef86692eb64"
+BASE = CHECKOUT_BASE
+FILE_BASELINE_SOURCE = "564bda68b45727d59f9aff3aab05787b59f43994"
+PRIOR_SOURCE = FILE_BASELINE_SOURCE
+PRIOR_PAYLOAD_SHA256 = "9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c"
+SOURCE = "18b1fff45306c3b7aa7ac608655158dd81606a5d"
+
+PRIOR_ALLOWED = frozenset(
     (
         "gateway/hosted_room_discussion.py",
         "gateway/hosted_rooms.py",
@@ -41,9 +53,27 @@ ALLOWED = frozenset(
         "tui_gateway/hosted_room_service.py",
     )
 )
+DELTA_ALLOWED = frozenset(
+    (
+        "gateway/hosted_room_context.py",
+        "gateway/hosted_room_observation.py",
+        "gateway/hosted_rooms.py",
+        "gateway/session_group_controls.py",
+        "gateway/session_hosted_rpc.py",
+        "hermes_cli/kanban_source_provenance.py",
+        "session_rules/hosted_rooms.py",
+        "tools/kanban_tools.py",
+        "tui_gateway/contracts/groups_bot_relay.py",
+        "tui_gateway/hosted_room_driver.py",
+        "tui_gateway/hosted_room_service.py",
+    )
+)
+ALLOWED = PRIOR_ALLOWED | DELTA_ALLOWED
+ALLOWED_NEW_DIRS = frozenset()
 OPERATIONS = frozenset(
     ("stage", "apply", "activate", "rollback", "activateRollback", "renew", "receipt")
 )
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 class Refused(Exception):
@@ -61,6 +91,19 @@ def digest(data):
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+
+
+def _is_hex64(value):
+    return isinstance(value, str) and bool(HEX64_RE.fullmatch(value))
+
+
+def _is_canonical_uuid(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        return str(uuid.UUID(value)) == value
+    except ValueError:
+        return False
 
 
 def owned(path, *, directory=False):
@@ -119,7 +162,7 @@ def replace(path, data, mode=0o600):
         os.close(fd)
 
 
-def command(argv, *, cwd=None):
+def command(argv, *, cwd=None, strip=True):
     result = subprocess.run(
         argv,
         cwd=cwd,
@@ -131,7 +174,8 @@ def command(argv, *, cwd=None):
     require(
         result.returncode == 0 and len(result.stdout) < 1024 * 1024, "command_refused"
     )
-    return result.stdout.decode().strip()
+    text = result.stdout.decode()
+    return text.strip() if strip else text
 
 
 def payload():
@@ -142,11 +186,50 @@ def payload():
     require(digest(data) == PAYLOAD_SHA256, "payload_digest")
     value = json.loads(data)
     require(
-        value["schema"] == 1 and value["base"] == BASE and value["source"] == SOURCE,
+        isinstance(value, dict)
+        and value.get("schema") == 2
+        and value.get("base") == CHECKOUT_BASE
+        and value.get("checkout_base") == CHECKOUT_BASE
+        and value.get("file_baseline_source") == FILE_BASELINE_SOURCE
+        and value.get("source") == SOURCE,
         "payload_source",
     )
-    require(set(value["files"]) == ALLOWED, "payload_paths")
-    for entry in value["files"].values():
+    prior = value.get("prior_overlay")
+    require(
+        isinstance(prior, dict)
+        and prior.get("checkout_base") == CHECKOUT_BASE
+        and prior.get("source") == PRIOR_SOURCE
+        and prior.get("payload_sha256") == PRIOR_PAYLOAD_SHA256
+        and isinstance(prior.get("files"), dict)
+        and set(prior["files"]) == PRIOR_ALLOWED,
+        "payload_prior_overlay",
+    )
+    for meta in prior["files"].values():
+        require(
+            isinstance(meta, dict)
+            and _is_hex64(meta.get("expected"))
+            and (meta.get("checkout_old") is None or _is_hex64(meta.get("checkout_old")))
+            and meta.get("checkout_old") != meta.get("expected"),
+            "payload_prior_overlay",
+        )
+    require(
+        isinstance(value.get("files"), dict) and set(value["files"]) == DELTA_ALLOWED,
+        "payload_paths",
+    )
+    require(set(prior["files"]) | set(value["files"]) == ALLOWED, "payload_paths")
+    for name, entry in value["files"].items():
+        require(
+            isinstance(entry, dict)
+            and _is_hex64(entry.get("new"))
+            and (entry.get("old") is None or _is_hex64(entry.get("old")))
+            and entry.get("old") != entry.get("new"),
+            "payload_digest",
+        )
+        if name in prior["files"]:
+            require(
+                entry["old"] == prior["files"][name]["expected"],
+                "payload_prior_overlay",
+            )
         require(
             digest(base64.b64decode(entry["bytes"], validate=True)) == entry["new"],
             "payload_digest",
@@ -175,15 +258,114 @@ class Maintenance:
         self.release, self.factory = release, lifecycle_factory
         self.store = self.home / ".ares-maintenance"
 
-    def baseline(self):
+    def verify_prior_receipt(
+        self, host, *, current_action=None, expected_prior_action=None
+    ):
+        require(
+            self.store.exists() or self.store.is_symlink(), "missing_prior_receipt"
+        )
+        owned(self.store, directory=True)
+        core_st = owned(self.core, directory=True)
+        current_supervisor = host.identity()
+        prior_files = self.release["prior_overlay"]["files"]
+        matched = []
+        for entry in sorted(self.store.iterdir(), key=lambda p: p.name):
+            if entry.name == "maintenance.lock":
+                owned(entry)
+                continue
+            owned(entry, directory=True)
+            require(_is_canonical_uuid(entry.name), "invalid_prior_receipt")
+            if entry.name == current_action:
+                continue
+            receipt_path = entry / "receipt.json"
+            require(
+                receipt_path.exists() or receipt_path.is_symlink(),
+                "invalid_prior_receipt",
+            )
+            try:
+                rec = json.loads(read(receipt_path))
+            except (ValueError, UnicodeError):
+                raise Refused("invalid_prior_receipt") from None
+            require(
+                isinstance(rec, dict)
+                and rec.get("schema") == 1
+                and rec.get("action") == entry.name,
+                "invalid_prior_receipt",
+            )
+            state = rec.get("state")
+            if state == "rolled_back_running":
+                # Historical completed rollback to 750; does not prove active 564.
+                continue
+            require(state == "activated_awaiting_feature", "unfinished_prior_action")
+            rec_binding = rec.get("binding")
+            require(
+                rec.get("source") == PRIOR_SOURCE
+                and rec.get("payload") == PRIOR_PAYLOAD_SHA256
+                and rec.get("active_source") == PRIOR_SOURCE
+                and isinstance(rec_binding, dict)
+                and rec_binding.get("uid") == os.getuid()
+                and rec_binding.get("home") == str(self.home)
+                and rec_binding.get("core") == str(self.core)
+                and rec_binding.get("device") == core_st.st_dev
+                and rec_binding.get("inode") == core_st.st_ino
+                and rec_binding.get("base") == CHECKOUT_BASE
+                and rec_binding.get("source") == PRIOR_SOURCE
+                and rec_binding.get("payload") == PRIOR_PAYLOAD_SHA256
+                and rec_binding.get("supervisor") == current_supervisor,
+                "invalid_prior_receipt",
+            )
+            manifest_path = entry / "manifest.json"
+            require(
+                manifest_path.exists() or manifest_path.is_symlink(),
+                "invalid_prior_receipt",
+            )
+            manifest_bytes = read(manifest_path)
+            require(
+                digest(manifest_bytes) == PRIOR_PAYLOAD_SHA256,
+                "invalid_prior_receipt",
+            )
+            try:
+                prior_manifest = json.loads(manifest_bytes)
+            except (ValueError, UnicodeError):
+                raise Refused("invalid_prior_receipt") from None
+            require(
+                isinstance(prior_manifest, dict)
+                and prior_manifest.get("schema") == 1
+                and prior_manifest.get("base") == CHECKOUT_BASE
+                and prior_manifest.get("source") == PRIOR_SOURCE
+                and isinstance(prior_manifest.get("files"), dict)
+                and set(prior_manifest["files"]) == PRIOR_ALLOWED,
+                "invalid_prior_receipt",
+            )
+            for name, meta in prior_files.items():
+                prior_entry = prior_manifest["files"][name]
+                require(
+                    isinstance(prior_entry, dict)
+                    and prior_entry.get("old") == meta["checkout_old"]
+                    and prior_entry.get("new") == meta["expected"],
+                    "invalid_prior_receipt",
+                )
+            matched.append(entry.name)
+        require(len(matched) > 0, "missing_prior_receipt")
+        require(len(matched) == 1, "ambiguous_prior_receipt")
+        if expected_prior_action is not None:
+            require(matched[0] == expected_prior_action, "prior_receipt_changed")
+        return matched[0]
+
+    def baseline(self, host, *, current_action=None, expected_prior_action=None):
         owned(self.core / ".git", directory=True)
         require(
             command(
                 ["/usr/bin/git", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"],
                 cwd=self.core,
             )
-            == BASE,
+            == CHECKOUT_BASE,
             "unsupported_baseline",
+        )
+        prior_action = self.verify_prior_receipt(
+            host,
+            current_action=current_action,
+            expected_prior_action=expected_prior_action,
         )
         dirty = command(
             [
@@ -192,27 +374,53 @@ class Maintenance:
                 "core.fsmonitor=false",
                 "status",
                 "--porcelain",
+                "-z",
                 "--untracked-files=all",
                 "--",
                 *sorted(ALLOWED),
             ],
             cwd=self.core,
+            strip=False,
         )
-        require(not dirty, "target_conflict")
+        observed = {}
+        if dirty:
+            require(dirty.endswith("\0"), "target_conflict")
+            for record in dirty[:-1].split("\0"):
+                require(len(record) >= 4 and record[2] == " ", "target_conflict")
+                status_xy, rel_path = record[:2], record[3:]
+                require(
+                    rel_path in ALLOWED and rel_path not in observed,
+                    "target_conflict",
+                )
+                observed[rel_path] = status_xy
+        expected_status = {
+            name: ("??" if meta["checkout_old"] is None else " M")
+            for name, meta in self.release["prior_overlay"]["files"].items()
+        }
+        require(observed == expected_status, "target_conflict")
         self.hashes("old")
+        return prior_action
+
+    def _check_file(self, name, expected):
+        path = self.core / name
+        ancestor = path.parent
+        while not ancestor.exists() and not ancestor.is_symlink():
+            ancestor = ancestor.parent
+        owned(ancestor, directory=True)
+        if expected is None:
+            require(not path.exists() and not path.is_symlink(), "target_conflict")
+        else:
+            require(digest(read(path)) == expected, "target_conflict")
 
     def hashes(self, revision):
+        # Always verify ALL 12 unchanged prior-overlay preconditions plus all
+        # delta targets (23-path union) before stage, before/after stop, before/
+        # after apply, before/after activate, and before/after rollback.
+        for name, meta in self.release["prior_overlay"]["files"].items():
+            if name not in self.release["files"]:
+                self._check_file(name, meta["expected"])
         for name, entry in self.release["files"].items():
-            path = self.core / name
-            ancestor = path.parent
-            while not ancestor.exists() and not ancestor.is_symlink():
-                ancestor = ancestor.parent
-            owned(ancestor, directory=True)
-            expected = entry[revision]
-            if expected is None:
-                require(not path.exists() and not path.is_symlink(), "target_conflict")
-            else:
-                require(digest(read(path)) == expected, "target_conflict")
+            self._check_file(name, entry[revision])
 
     def protected_state(self):
         # Hash only; never copy credentials, settings, history or profiles into
@@ -250,7 +458,11 @@ class Maintenance:
             "supervisor": host.identity(),
             "payload": PAYLOAD_SHA256,
             "source": SOURCE,
-            "base": BASE,
+            "base": CHECKOUT_BASE,
+            "checkout_base": CHECKOUT_BASE,
+            "file_baseline_source": FILE_BASELINE_SOURCE,
+            "prior_source": PRIOR_SOURCE,
+            "prior_payload": PRIOR_PAYLOAD_SHA256,
         }
 
     @contextlib.contextmanager
@@ -279,14 +491,16 @@ class Maintenance:
 
     def run(self, operation, action):
         require(
-            operation in OPERATIONS and str(uuid.UUID(action)) == action,
+            operation in OPERATIONS and _is_canonical_uuid(action),
             "invalid_action",
         )
         if operation == "receipt":
             return json.loads(read(self.store / action / "receipt.json"))
-        if not self.store.exists():
-            require(operation == "stage", "missing_action")
-            self.store.mkdir(mode=0o700)
+        if not self.store.exists() and not self.store.is_symlink():
+            require(
+                False,
+                "missing_prior_receipt" if operation == "stage" else "missing_action",
+            )
         owned(self.store, directory=True)
         fd = os.open(
             self.store / "maintenance.lock",
@@ -306,12 +520,12 @@ class Maintenance:
     def _run(self, operation, action):
         directory = self.store / action
         receipt_path = directory / "receipt.json"
-        if operation == "stage" and directory.exists():
+        if operation == "stage" and (directory.exists() or directory.is_symlink()):
             return json.loads(read(receipt_path))
         host = self.factory(self.home, self.core)
         binding = self.binding(host)
         if operation == "stage":
-            self.baseline()
+            prior_action = self.baseline(host, current_action=action)
             pid = host.idle()
             directory.mkdir(mode=0o700)
             write_new(directory / "manifest.json", canonical(self.release))
@@ -321,7 +535,9 @@ class Maintenance:
                 sorted(self.release["files"].items())
             ):
                 if entry["old"] is not None:
-                    write_new(directory / f"backup-{index}", read(self.core / name))
+                    data = read(self.core / name)
+                    require(digest(data) == entry["old"], "target_conflict")
+                    write_new(directory / f"backup-{index}", data)
             value = {
                 "schema": 1,
                 "action": action,
@@ -329,7 +545,13 @@ class Maintenance:
                 "binding": binding,
                 "source": SOURCE,
                 "payload": PAYLOAD_SHA256,
+                "checkout_base": CHECKOUT_BASE,
+                "file_baseline_source": FILE_BASELINE_SOURCE,
+                "prior_action": prior_action,
+                "prior_source": PRIOR_SOURCE,
+                "prior_payload": PRIOR_PAYLOAD_SHA256,
                 "feature": self.release["feature"],
+                "features": self.release.get("features", [self.release["feature"]]),
                 "pid": pid,
                 "consumers": getattr(host, "admitted", []),
                 "protected": self.protected_state(),
@@ -339,8 +561,8 @@ class Maintenance:
         value = json.loads(read(receipt_path))
         if operation == "renew":
             # Read-only completion proof can retire an older App's terminal
-            # action. It never selects that source for installation. The App
-            # still pins this returned source/payload to its saved old ledger.
+            # action (schema 1 prior 564 or schema 2 successor). It never
+            # selects that source for installation.
             fixed = ("uid", "core", "home", "device", "inode", "supervisor")
             require(
                 value["action"] == action
@@ -357,21 +579,28 @@ class Maintenance:
             )
             previous = json.loads(previous_bytes)
             require(
-                previous["source"] == value["source"]
+                isinstance(previous, dict)
+                and previous.get("schema") in (1, 2)
+                and previous.get("source") == value["source"]
+                and isinstance(previous.get("files"), dict)
                 and set(previous["files"]) <= ALLOWED
                 and bool(previous["files"]),
                 "unreviewed_terminal_manifest",
             )
             revision = "old" if value["state"] == "rolled_back_running" else "new"
+            if previous["schema"] == 2:
+                prev_prior = previous.get("prior_overlay")
+                require(
+                    isinstance(prev_prior, dict)
+                    and isinstance(prev_prior.get("files"), dict)
+                    and set(prev_prior["files"]) <= ALLOWED,
+                    "unreviewed_terminal_manifest",
+                )
+                for name, meta in prev_prior["files"].items():
+                    if name not in previous["files"]:
+                        self._check_file(name, meta["expected"])
             for name, entry in previous["files"].items():
-                path = self.core / name
-                expected = entry[revision]
-                if expected is None:
-                    require(
-                        not path.exists() and not path.is_symlink(), "target_conflict"
-                    )
-                else:
-                    require(digest(read(path)) == expected, "target_conflict")
+                self._check_file(name, entry[revision])
             pid = host.running()
             return {
                 **value,
@@ -385,6 +614,11 @@ class Maintenance:
         require(
             digest(read(directory / "manifest.json")) == PAYLOAD_SHA256,
             "staged_payload_changed",
+        )
+        prior_action = value.get("prior_action")
+        require(
+            _is_canonical_uuid(prior_action) and prior_action != action,
+            "prior_receipt_changed",
         )
         if hasattr(host, "admitted"):
             host.admitted = value.get("consumers", [])
@@ -400,6 +634,14 @@ class Maintenance:
             old = operation == "activateRollback"
             revision = "old" if old else "new"
             self.hashes(revision)
+            if old:
+                self.baseline(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            else:
+                self.verify_prior_receipt(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
             host.stopped()
             value["state"] = "activating_rollback" if old else "activating"
             replace(receipt_path, canonical(value))
@@ -409,12 +651,17 @@ class Maintenance:
             value.update(
                 state="rolled_back_running" if old else "activated_awaiting_feature",
                 pid=pid,
-                active_source=BASE if old else SOURCE,
+                active_source=FILE_BASELINE_SOURCE if old else SOURCE,
+                checkout_base=CHECKOUT_BASE,
             )
             replace(receipt_path, canonical(value))
             return value
         if operation == "rollback":
             self.hashes("new")
+            self.verify_prior_receipt(
+                host, current_action=action, expected_prior_action=prior_action
+            )
+            self.preserved(value)
             for index, (_, entry) in enumerate(sorted(self.release["files"].items())):
                 if entry["old"] is not None:
                     require(
@@ -422,7 +669,9 @@ class Maintenance:
                         "backup_changed",
                     )
         if operation == "apply":
-            self.baseline()
+            self.baseline(
+                host, current_action=action, expected_prior_action=prior_action
+            )
             self.preserved(value)
             host.idle()
             require(
@@ -434,9 +683,21 @@ class Maintenance:
             host.stop()
             self.preserved(value)
         with self.stopped_lock(host):
-            self.hashes("old" if operation == "apply" else "new")
+            # Fence producer/user read races between prior validation, stop, and
+            # Core writes while holding both maintenance.lock and gateway.lock.
+            if operation == "apply":
+                self.baseline(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            else:
+                self.hashes("new")
+                self.verify_prior_receipt(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            self.preserved(value)
             value["state"] = "applying" if operation == "apply" else "rolling_back"
             replace(receipt_path, canonical(value))
+            allowed_dirs = {self.core / rel for rel in ALLOWED_NEW_DIRS}
             for index, (name, entry) in enumerate(
                 sorted(self.release["files"].items())
             ):
@@ -444,11 +705,9 @@ class Maintenance:
                 path = self.core / name
                 if operation == "apply":
                     if not path.parent.exists():
-                        require(
-                            path.parent == self.core / "gateway/room_work",
-                            "unexpected_directory",
-                        )
+                        require(path.parent in allowed_dirs, "unexpected_directory")
                         path.parent.mkdir(mode=0o755)
+                    owned(path.parent, directory=True)
                     if entry["old"] is not None:
                         require(digest(read(path)) == entry["old"], "target_changed")
                     else:
@@ -460,12 +719,22 @@ class Maintenance:
                     mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
                     replace(path, data, mode)
                 elif entry["old"] is None:
+                    owned(path)
                     path.unlink()
                 else:
                     data = read(directory / f"backup-{index}")
                     require(digest(data) == entry["old"], "backup_changed")
+                    owned(path)
                     replace(path, data, stat.S_IMODE(path.stat().st_mode))
             self.hashes("new" if operation == "apply" else "old")
+            if operation == "rollback":
+                self.baseline(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
+            else:
+                self.verify_prior_receipt(
+                    host, current_action=action, expected_prior_action=prior_action
+                )
             self.preserved(value)
             value["state"] = (
                 "applied_awaiting_activation"
@@ -478,6 +747,7 @@ class Maintenance:
 
 def main():
     operation, action = sys.argv[1:]
+    engine = None
     try:
         engine = Maintenance(Path.home() / ".hermes", payload())
         result = engine.run(operation, action)
@@ -491,8 +761,11 @@ def main():
             "reason": str(error) if isinstance(error, Refused) else "operation_unknown",
         }
         try:
-            previous = json.loads(read(engine.store / action / "receipt.json"))
-            result = {**previous, "reason": result["reason"]}
+            if engine is not None:
+                previous = json.loads(read(engine.store / action / "receipt.json"))
+                result = {**previous, "reason": result["reason"]}
+            elif isinstance(error, Refused):
+                result["state"] = "refused"
         except Exception:
             if isinstance(error, Refused):
                 result["state"] = "refused"

@@ -74,6 +74,13 @@ class LaunchdFrameworkTest(unittest.TestCase):
         )
         self.loaded = {"gateway": True, "dashboard": True}
         self.host = self.runner.lifecycle(self.home, self.core)
+        # Rebind synthetic prior 564 receipt to this launchd host topology.
+        self.fixture._write_prior_receipt(
+            self.fixture.prior_action, supervisor_identity=self.host.identity()
+        )
+        self.fixture.prior_snapshot = self.fixture._snapshot_tree(
+            self.fixture.prior_dir
+        )
         self.real_run = subprocess.run
         self.stack.enter_context(
             patch.object(self.runner.subprocess, "run", side_effect=self.print_service)

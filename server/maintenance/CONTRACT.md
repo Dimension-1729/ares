@@ -2,6 +2,8 @@
 
 ## Acceptance status
 
+### Preserved immutable prior-release proofs (`750 -> 564`)
+
 Real isolated macOS manual-daemon **and dual-consumer launchd** stop/apply/restart,
 rollback/restart and new-action recovery passed with the original embedded
 runner (`0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30`).
@@ -18,22 +20,51 @@ regression for running backends (`running_backend_process` in `lifecycle.py`)
 and regenerated `embedded-runner.py` to SHA-256
 `43c5990131629091a7aab0c36b9cc93ce58fa933da8bd2062df69876f9a3686e` (398,033
 bytes). Commit `6548702a` added the read-only operator readiness preview
-(`operator_readiness.py`). The 17-file Core delta (`750c82d8... -> 564bda68...`),
-payload SHA-256 (`9133acad...`), and MIT/fork-notice licences did not change.
-Parent independently ran 63 maintenance Python tests plus 25 operator preview
-tests (88 PASS) and verified live read-only recognition of the installed macOS
-launcher.
+(`operator_readiness.py`). That prior 17-file Core delta
+(`750c82d8... -> 564bda68...`, payload SHA-256
+`9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c`) was applied
+to the existing installation (completed action
+`46b6d44f-fc74-49ae-b6c2-a9381aa009be`), leaving Git HEAD at `750c82d8...` with
+those exact 17 files overlaid.
+
+### Incremental overlay successor (`750 + authenticated 564 overlay -> 18b1fff4` offline candidate)
+
+This successor supports **only** the reviewed existing-Core upgrade path from a
+verified `750c82d8...` checkout carrying the authenticated `564bda68...`
+overlay (`9133acad...`), proven by an immutable completed prior receipt under
+`~/.hermes/.ares-maintenance/<prior-action-uuid>/{receipt.json,manifest.json}`.
+Pristine `750` checkouts without the verified `564` overlay refuse fail-closed
+without creating `.ares-maintenance/` or stopping services.
+
+Current initial offline candidate (basic group observation snapshot
+`18b1fff45306c3b7aa7ac608655158dd81606a5d`, before parent retargeting to the
+final worker-link Core commit):
+
+- Checkout base (real Git HEAD & running gateway `code_sha`):
+  `750c82d8c6ea29fe0d431cd71d4baef86692eb64`
+- File baseline source (authenticated prior overlay & rollback target):
+  `564bda68b45727d59f9aff3aab05787b59f43994`
+- Prior payload SHA-256:
+  `9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c`
+- Target source:
+  `18b1fff45306c3b7aa7ac608655158dd81606a5d`
+- Payload SHA-256 (`schema: 2`, canonical manifest 531,292 bytes):
+  `4748d36ef17ba0d6fde89c1424a34333c2aef296ad4f19ae1c9c0f79016beb3c`
+- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 269,553 bytes):
+  `75ed8a773d764b7362054ff39a2caf9546c26adaa134bdb360dd216fb13bd3ac`
 
 **Evidence boundary:** the immutable manual and launchd synthetic lifecycle
-proofs used runner `0447fb...`, not the current `43c599...` runner. Neither the
-new guard's live read-only preview nor mock/unit tests is live stop/apply/start
-evidence. The user's live server has not been updated or restarted, native Linux
-service acceptance has not been run here, and the combined release still
-requires its own final tests, builds and signing.
+proofs (`native-manual-proof.json`, `native-launchd-proof.json`) remain
+unchanged from runner `0447fb...`. Offline Python tests use real immutable file
+bytes, real Git repositories, and real `flock` locks, with **explicit lifecycle
+doubles** (`LifecycleDouble`, mock `launchctl`/`systemctl`), NOT live or native
+3-service stop/apply/start proof. No live service has been stopped, updated,
+or restarted, no APK has been built or signed, and parent must re-freeze to the
+final Core commit and run its own final verification before release.
 
 ## Authority and separation
 
-- Settings → Server plugins → Group task completion opens existing-server SSH
+- Settings -> Server plugins -> Group task completion opens existing-server SSH
   maintenance. Ordinary plugin installs/toggles still use `plugins.manage`.
 - Core maintenance is not a plugin. The opt-in fresh, side-by-side managed-server
   installer remains a different flow; its distribution pins are independent.
@@ -42,7 +73,7 @@ requires its own final tests, builds and signing.
 - Before connecting, the embedded runner is checked against its pinned SHA-256.
   The existing SSH dialog and dartssh2 host-key verification are reused. For
   dartssh2 4.1.0 the callback receives UTF-8 `SHA256:<unpadded base64>`, not raw
-  host-key bytes. Positive and wrong-key loopback handshakes were exercised.
+  host-key bytes.
 - Credentials remain in existing connection/dialog memory. The durable ledger
   contains host/port/account/fingerprint, source/payload hashes, action, state
   and uncertainty—not passwords, keys or gateway bearers.
@@ -50,128 +81,121 @@ requires its own final tests, builds and signing.
   redirection, stale writes and silent retries. An admitted step may finish only
   on its original target.
 
-## Immutable delta and preservation
+## Incremental prior-overlay chain format (`schema: 2` manifest)
 
-`build_candidate.py` reads immutable Git objects from baseline
-`750c82d8c6ea29fe0d431cd71d4baef86692eb64` and reviewed delta origin
-`564bda68b45727d59f9aff3aab05787b59f43994`. Exactly 17 runtime Python paths are
-allowlisted with old/new hashes and new bytes in `source-manifest.json`.
+`build_candidate.py` reads immutable Git objects from a read-only baseline
+repository (`750c82d8...` and `564bda68...`) and a read-only target donor
+repository whose `HEAD` MUST equal the exact reviewed 40-hex literal `TARGET`
+(arbitrary refs, branches, short SHAs, unreviewed SHAs, or donor HEAD drift all
+refuse). The builder cryptographically reconstructs the prior `750 -> 564`
+schema-1 manifest and requires its SHA-256 to equal `9133acad...`.
 
-The remote-only runner is compiled as a raw Dart constant generated by
-`tool/embed_maintenance_runner.dart`, not bundled as a standalone Python asset.
-This follows the existing Apple-export-safe remote-script pattern. The decoded
-Dart bytes are tested equal to `server/maintenance/embedded-runner.py` and the
-same pinned SHA, including the actual SSH transport. No local interpreter or
-execution path is introduced; licence/notice text remains readable app assets.
+The compressed embedded manifest uses `schema: 2`:
 
-Current embedded runner (`server/maintenance/embedded-runner.py`, 398,033 bytes)
-SHA-256:
-`43c5990131629091a7aab0c36b9cc93ce58fa933da8bd2062df69876f9a3686e`
-(matches `candidate-receipt.json`, `source-manifest.json`, and
-`lib/core/services/server_maintenance_release.dart`; immutable payload SHA-256
-unchanged at `9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c`).
+- `base` / `checkout_base`: `750c82d8c6ea29fe0d431cd71d4baef86692eb64` (actual Git HEAD)
+- `file_baseline_source`: `564bda68b45727d59f9aff3aab05787b59f43994` (overlaid disk baseline & rollback target)
+- `source`: reviewed target commit SHA (`18b1fff4...`)
+- `prior_overlay`:
+  - `checkout_base`: `750c82d8...`
+  - `source`: `564bda68...`
+  - `payload_sha256`: `9133acad...`
+  - `files`: all 17 prior overlay paths with `{checkout_old, expected}` hashes
+- `files`: exact 11 runtime Python paths changed between `564bda68...` and
+  `18b1fff4...` (`{old, new, bytes}` where `old` is the exact `564` SHA-256 or
+  `null` for new modules `gateway/hosted_room_observation.py` and
+  `hermes_cli/kanban_source_provenance.py`).
+- Union allowlist (`ALLOWED`): 23 paths = 17 prior + 6 new (`5` overlapping
+  prior+delta, `12` unchanged prior-17 pinned preconditions, `4` tracked new
+  targets, `2` absent new targets).
 
-Original synthetic-proof embedded runner SHA-256 (preserved immutably in
-`native-manual-proof.json` and `native-launchd-proof.json`):
-`0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30`.
-
-The writer neither moves Git HEAD nor claims a clean checkout at the delta origin.
-Post-apply proof is all 17 new hashes and authenticated feature readback. Unrelated
-tracked provider patches, model/default/fallbacks, configuration, `.env`, profile
-configuration and history are outside the writer's path set and preserved.
+The on-disk receipt (`receipt.json`) preserves `schema: 1` for compatibility
+with the unmodified Flutter receipt parser while recording `checkout_base`,
+`file_baseline_source`, `prior_action`, `prior_source`, and `prior_payload`.
+In `lib/core/services/server_maintenance_release.dart`, `maintenanceBase` is
+set to `maintenancePriorSource` (`564bda68...`) because rollback restores the
+`564` overlay (`active_source == FILE_BASELINE_SOURCE`), while
+`maintenanceCheckoutBase` explicitly pins `750c82d8...`.
 
 The MIT licence with its complete credential/fork exception is included unchanged
-in the payload, staging directory and readable app assets. A bounded delta audit
-rejects Google client and Google AI Ultra implementation/default markers. No
-credential implementation or user data is redistributed. The canonical full-source
-publisher/audit is not modified or bypassed by this separate delta mechanism.
+in the payload, staging directory and readable app assets. The conservative
+delta audit rejects Google client and Google AI Ultra markers
+(`apps.googleusercontent.com`, `gocsp-`, `google-ai-ultra`). Protected
+provider files (`hermes_cli/auth.py`), configs (`config.yaml`, `.env`,
+`profile.yaml`, `SOUL.md`), profiles and history are outside the writer's path
+set and preserved.
 
 ## Supported discovery and fail-closed boundaries
 
-Implemented adapters cover owned macOS launchd gateway/dashboard definitions,
-normal Linux user-systemd definitions and verified native manual gateways. The
-actual macOS launchd fixture included the osascript gateway supervisor plus the
-separate dashboard sharing one Core checkout. Real Linux service acceptance has
-not been run here. Windows, custom/unknown supervisors and conflicting consumers
-are refused rather than guessed.
+- Prior receipt proof: `verify_prior_receipt()` scans `~/.hermes/.ares-maintenance/`
+  (the actual canonical store path) read-only and requires exactly one
+  completed prior `564` action (`state == "activated_awaiting_feature"`,
+  `active_source == 564...`, `source == 564...`, `payload == 9133acad...`,
+  exact owned `manifest.json` digest `9133acad...`, matching `uid`, `home`,
+  `core`, `device`, `inode`, `base == 750...`, and `supervisor == host.identity()`).
+  Wrong source/payload/UID/binding/supervisor, uncompleted or rolled-back-only
+  receipts, tampered manifests, symlinks, or ambiguous duplicates all refuse.
+  The prior action directory is strictly immutable.
+- Exact Git status & hash proof: `baseline()` requires an owned real `.git`
+  directory, `HEAD == 750c82d8...`, and exact NUL-delimited
+  `git status --porcelain -z --untracked-files=all -- <23 union paths>` where
+  the 12 tracked prior-17 files have `" M"`, the 5 untracked prior-17 files
+  have `"??"`, and the 6 new paths are clean/absent. Any staged conflict
+  (`M `, `MM`, `A `), 1-byte drift on any of the 23 files (including the 12
+  unchanged prior-17 preconditions), symlink, or foreign pre-existing file at a
+  new path refuses before any stop or write.
+- Running lifecycle attribution: Git HEAD remains `750c82d8...` even with the
+  `564` overlay active, so `lifecycle.py` and `operator_readiness.py` retain
+  the exact `code_sha == 750c82d8...` check without relaxation.
+- Producer-race fence: `apply` re-runs full `baseline()` (including prior
+  receipt, Git status, and all 23 hashes) and `preserved()` inside
+  `stopped_lock` (holding both `maintenance.lock` and `gateway.lock` after
+  proving every consumer stopped) before transitioning to `applying` or writing
+  any Core file.
+- Rollback restores exact `564` overlay bytes (using verified `backup-*`
+  snapshots and unlinking the 2 new files), never pristine `750`.
+- `renew` verifies both schema-1 prior actions (allowing the successor runner
+  to retire completed 43c action `46b6d44f-...` read-only) and schema-2
+  successor actions.
 
-The existing account's default `~/.hermes/hermes-agent` must have a real owned
-`.git` directory, exact baseline HEAD and unchanged target paths. Unknown
-baselines, worktree `.git` indirection, unsafe paths and target conflicts refuse.
-There is no automatic downgrade to the older managed-server distribution.
+## Parent finalization steps for final Core commit
 
-Existing definition, launcher, ownership, native source/home, kernel PID/start-time
-and service ancestry are bound and rechecked. A supervisor PID is not assumed to
-be the native gateway's PID. Fresh running/idle metadata is mandatory. Held profile
-locks can be attributed only to the exact known multiplexer PID/birth/home;
-malformed, foreign, independently held or busy/unknown state refuses.
+When the parallel Core writer returns its final reviewed worker-link commit SHA
+`<FINAL_SHA>` in a frozen read-only donor checkout `<FINAL_CORE>`:
 
-Normal native supervisor termination policy is retained; the updater does not
-require rewriting units to add `SendSIGKILL=no`, modify a plist/drop-in or
-configure a new shutdown policy. It never supplies interrupt/force approval or
-sends its own SIGKILL fallback. The supervisor's configured policy is not claimed
-to be a provider-enforced no-force guarantee. Exact stopped proof remains required
-before writing any source file. Native busy guards are retained.
-
-Native `gateway status` on this baseline is human text, not an invented JSON CLI.
-The adapter uses scoped native metadata and fixed public CLI/supervisor commands;
-there is no private control-RPC update or wrapper around `hermes update --yes`.
-No atomic global pause primitive or hostile same-UID/root containment is claimed.
-
-## Operation boundaries
-
-1. **Stage consent:** verify baseline, target hashes and live idle evidence;
-   retain immutable manifest/notices and old-file backups. No stop or Core write.
-   The app binds the connected gateway PID and requires the SSH hostname to equal
-   that connection's hostname. Tunnel-to-LAN/SSH aliases are not silently adopted.
-2. **Separate stop/apply consent:** repeat source/work/binding checks, durably
-   record stopping, use fixed scoped native/supervisor stop commands, then prove
-   every known consumer stopped. Acquire the normal runtime lock only afterwards;
-   recheck source, definition and old hashes. Unknown/partial stop never permits
-   source writes or a second automatic physical stop.
-3. Record applying before replacements. Use exclusive temporaries, fsync, atomic
-   replace and directory fsync. Verify every new hash; record
-   `applied_awaiting_activation`. Leave the server offline.
-4. **Distinct restart consent:** require the same source/binding and exact new
-   files, record activating, start the same owned services and observe actual
-   process identities without repeating start. Authenticated `groups.capabilities`
-   must report driver=true and `kanban_completion_handoff_v1` before local ready.
-5. **Explicit rollback consent:** only a fully applied, stopped state qualifies.
-   Preflight all current new hashes and old snapshots before restoring anything.
-   Partial/unknown operations or later edits refuse. Successful rollback remains
-   stopped until a separate `activateRollback` consent. Verify exact old hashes,
-   actual old-code process and absence of the new feature; do not label old Core
-   ready for the new capability.
-6. **New action/recovery:** `renew` rechecks a verified terminal receipt, current
-   files and running server before retiring that completed action. It performs no
-   stop/apply/start. Unfinished/unknown operations remain fenced; a new mutation
-   still needs its own consent.
-
-Receipt reads never mutate, repair, resume or retry. Transitional states are
-uncertainty fences, not success. No automatic rollback or restart occurs.
-
-## Evidence and limits
-
-- Python tests use real immutable file bytes and filesystem transactions; their
-  supervisor replies are explicitly doubles, not native acceptance evidence.
-  Parent independently ran 63 maintenance tests + 25 operator readiness preview
-  tests (88 PASS) on the current `43c59901...` runner and verified actual live
-  read-only recognition of the installed macOS launcher. Neither that read-only
-  preview nor mock/unit tests constitutes live stop/apply/start evidence.
-- `native-manual-proof.json` (immutable, runner `0447fb...`, not `43c599...`)
-  records real old-Core stop, apply, old-code rollback restart, subsequent new
-  action, new-code restart and authenticated readback.
-- `native-launchd-proof.json` (immutable, runner `0447fb...`, not `43c599...`)
-  records the corresponding real external-Terminal test with unique synthetic
-  gateway/dashboard launchd labels, exact file hashes, unchanged installation
-  identity, protected-file hashes and final stopped cleanup.
-- Native fixture UI assets are explicitly synthetic static pages used only to
-  exercise the real backend lifecycle. They are not app screenshots/trailer media.
-- `ARES_RUN_REAL_SSH=1` enables the separate actual dartssh2/SSHD transport test.
-  That transport fixture's refusal is not itself native lifecycle proof.
-- Unknown/custom consumers outside the discoverable topology remain unsupported;
-  isolated acceptance is not permission to stop or update any live installation.
-
-Real launchd fixture bootstrap must be invoked by a human from external Terminal,
-not from an agent turn. Never remove delegation markers, bypass a refusal, use an
-alternate scheduler or auto-load a plist to evade that restriction.
+1. Inspect `git -C <FINAL_CORE> diff --name-only 564bda68b45727d59f9aff3aab05787b59f43994 <FINAL_SHA>`
+   and review every changed runtime Python path (rejecting any provider/config/
+   credential/Google markers).
+2. Update `TARGET` and `DELTA_PATHS` (and `FEATURES` / `ALLOWED_NEW_DIRS` if
+   applicable) in both `server/maintenance/build_candidate.py` and
+   `server/maintenance/runner.py`.
+3. Build twice into two temp directories and assert byte-identical outputs:
+   ```bash
+   env -u PYTHONPATH ~/.hermes/cache/scratch/ares-managed-43413-parent-test-env/bin/python \
+     server/maintenance/build_candidate.py \
+     --core <FINAL_CORE> \
+     --baseline-core ~/.hermes/cache/scratch/hermes-group-links-seed \
+     --target-sha <FINAL_SHA> \
+     --output /tmp/ares-final-1
+   ```
+   Copy `maintenance.py -> server/maintenance/embedded-runner.py`,
+   `source-manifest.json -> server/maintenance/source-manifest.json`,
+   `receipt.json -> server/maintenance/candidate-receipt.json`, `LICENSE`, and
+   `NOTICE`.
+4. Update `maintenanceSource`, `maintenancePayloadSha256`, and
+   `maintenanceRunnerSha256` in
+   `lib/core/services/server_maintenance_release.dart`, then run:
+   ```bash
+   dart run tool/embed_maintenance_runner.dart
+   ```
+5. Re-run offline verification:
+   ```bash
+   env -u PYTHONPATH ARES_MAINTENANCE_TARGET_CORE=<FINAL_CORE> \
+     ~/.hermes/cache/scratch/ares-managed-43413-parent-test-env/bin/python \
+     -m unittest discover -s server/maintenance -p 'test_*.py' -v
+   flutter test test/server_maintenance_test.dart
+   ```
+6. If full native isolated launchd proof is desired on macOS, invoke from an
+   outside human Terminal (never from an agent turn, never against live
+   `ai.hermes.*` jobs) and retain its output as a separately named proof file
+   (keeping `native-manual-proof.json` and `native-launchd-proof.json`
+   immutable).

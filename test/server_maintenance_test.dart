@@ -567,7 +567,26 @@ void main() {
       expect(asset, orderedEquals(source));
       expect(File('assets/ares-maintenance.py').existsSync(), isFalse);
       expect(sha256.convert(asset).toString(), maintenanceRunnerSha256);
-      expect(utf8.decode(asset), contains(maintenancePayloadSha256));
+      final decoded = utf8.decode(asset);
+      expect(decoded, contains(maintenancePayloadSha256));
+      expect(decoded, contains(maintenanceCheckoutBase));
+      expect(decoded, contains(maintenancePriorSource));
+      expect(decoded, contains(maintenancePriorPayloadSha256));
+      expect(decoded, contains(maintenanceSource));
+      expect(maintenanceBase, maintenancePriorSource);
+      final receipt =
+          jsonDecode(
+                File(
+                  'server/maintenance/candidate-receipt.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      expect(receipt['checkout_base'], maintenanceCheckoutBase);
+      expect(receipt['file_baseline_source'], maintenancePriorSource);
+      expect(receipt['prior_payload_sha256'], maintenancePriorPayloadSha256);
+      expect(receipt['source'], maintenanceSource);
+      expect(receipt['payload_sha256'], maintenancePayloadSha256);
+      expect(receipt['runner_sha256'], maintenanceRunnerSha256);
     },
   );
 }
