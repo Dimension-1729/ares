@@ -74,6 +74,23 @@ class Model(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+def prepare_native_entry(core):
+    """Use a console-script entry that preserves its path in process argv."""
+    entry = core / "venv/bin/hermes"
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    entry.write_text(
+        '#!/bin/sh\n'
+        '\'\'\'exec\' "$(dirname -- "$0")/python" "$0" "$@"\n'
+        '\' \'\'\'\n'
+        'import sys\n'
+        'from hermes_cli.main import main\n'
+        'if __name__ == "__main__":\n'
+        '    sys.exit(main())\n'
+    )
+    entry.chmod(0o700)
+    return entry
+
+
 def prepare_dashboard_dist(core):
     """Provide only the fixture page at native --skip-build's canonical path."""
     web = core / "hermes_cli/web_dist"
@@ -193,13 +210,7 @@ def fixture(args):
         sys.path.insert(0, str(core))
         from hermes_cli.gateway_launchd import launchd_program_arguments
 
-        entry = core / "venv/bin/hermes"
-        entry.write_text(
-            "#!/bin/sh\nexec "
-            + shlex.quote(str(shim))
-            + ' -B -m hermes_cli.main "$@"\n'
-        )
-        entry.chmod(0o700)
+        entry = prepare_native_entry(core)
         prepare_dashboard_dist(core)
         agents = user / "Library/LaunchAgents"
         agents.mkdir(parents=True)
