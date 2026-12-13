@@ -18251,7 +18251,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'É necessário atualizar o Core. Instalar um plugin não adiciona esta funcionalidade. O Ares ainda não pode atualizar este servidor existente em segurança; não foram movidos grupos nem dados.';
+      'Falta suporte do Core. A manutenção SSH abaixo verifica se este servidor pode ser atualizado em segurança. Os plugins não adicionam esta funcionalidade Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21743,6 +21743,73 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_wheel_next => 'Seguinte';
+
+  @override
+  String get maintenance_title => 'Manutenção do servidor por SSH';
+
+  @override
+  String get maintenance_body =>
+      'Atualiza este servidor existente, não um segundo. O delta revisto preserva alterações independentes dos fornecedores e definições. A descoberta abrange gateway e dashboard launchd próprios no macOS, serviços systemd de utilizador Linux normais e gateways nativos manuais verificados. Servidores Windows e processos desconhecidos ou ocupados são recusados. Só se aceita a base 750c82d8 em ~/.hermes/hermes-agent. Use o nome de anfitrião desta ligação. Preparar não altera o Core. Parar/aplicar e reiniciar exigem aprovações separadas.';
+
+  @override
+  String get maintenance_stage => 'Preparar delta verificado';
+
+  @override
+  String get maintenance_stop_apply => 'Parar servidor e aplicar';
+
+  @override
+  String get maintenance_activate => 'Aprovar reinício';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurar ficheiros verificados; manter servidor parado';
+
+  @override
+  String get maintenance_staged =>
+      'Preparado. O Core não mudou e o servidor não foi parado.';
+
+  @override
+  String get maintenance_applied =>
+      'Aplicado. O servidor está offline. Reiniciar exige aprovação separada.';
+
+  @override
+  String get maintenance_activated =>
+      'Iniciado, mas a funcionalidade ativa autenticada ainda não foi verificada. Leia o recibo; não reinicie novamente.';
+
+  @override
+  String get maintenance_unknown =>
+      'Resultado incerto. Leia o recibo guardado. Não repita uma operação de escrita. Alterações parciais ficam paradas e exigem revisão do proprietário.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'O gateway, o dashboard próprio e todos os perfis ficarão offline. Usa-se a paragem nativa sem aprovação de interrupção; a política de encerramento do supervisor não muda. O delta só é aplicado após comprovar a paragem de todos os processos conhecidos. Estados ocupados, desconhecidos ou em conflito são recusados. Sem reinício automático. Aprovar paragem e aplicação?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Reiniciar os mesmos serviços próprios com os ficheiros verificados? O Ares verifica os processos ativos e a funcionalidade Core autenticada. Modelo, fornecedores, definições e salas não mudam.';
+
+  @override
+  String get maintenance_restart_old => 'Aprovar reinício do Core restaurado';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Reiniciar os mesmos serviços com os ficheiros antigos restaurados exatamente? O Ares verifica os hashes antigos e o processo ativo. É uma reversão, não uma confirmação da nova funcionalidade Core.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'O Core restaurado está a funcionar e foi verificado. Não é marcado como pronto para a nova funcionalidade.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Ficheiros antigos restaurados e verificados. O servidor continua offline; reiniciar o Core antigo exige aprovação separada.';
+
+  @override
+  String get maintenance_new_action =>
+      'Verificar ação concluída e permitir novo pedido';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Voltar a verificar o recibo final, os hashes atuais e o servidor ativo antes de encerrar esta ação concluída. Não para, aplica nem reinicia nada. Alterações desconhecidas ou incompletas continuam bloqueadas. Cada novo pedido exige aprovação própria.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -39967,7 +40034,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_core_handoff_update =>
-      'É necessário atualizar o Core. Instalar um plugin não adiciona esse recurso. O Ares ainda não pode atualizar este servidor existente com segurança; nenhum grupo ou dado foi movido.';
+      'Falta suporte do Core. A manutenção SSH abaixo verifica se este servidor pode ser atualizado com segurança. Os plugins não adicionam este recurso Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -43456,4 +43523,71 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_wheel_next => 'Próximo';
+
+  @override
+  String get maintenance_title => 'Manutenção do servidor por SSH';
+
+  @override
+  String get maintenance_body =>
+      'Atualiza este servidor existente, não um segundo. O delta revisado preserva alterações independentes dos provedores e configurações. A descoberta inclui gateway e dashboard launchd próprios no macOS, serviços systemd de usuário Linux normais e gateways nativos manuais verificados. Servidores Windows e processos desconhecidos ou ocupados são recusados. Só aceita a base 750c82d8 em ~/.hermes/hermes-agent. Use o nome de host desta conexão. Preparar não altera o Core. Parar/aplicar e reiniciar exigem aprovações separadas.';
+
+  @override
+  String get maintenance_stage => 'Preparar delta verificado';
+
+  @override
+  String get maintenance_stop_apply => 'Parar servidor e aplicar';
+
+  @override
+  String get maintenance_activate => 'Aprovar reinício';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurar arquivos verificados; manter servidor parado';
+
+  @override
+  String get maintenance_staged =>
+      'Preparado. O Core não mudou e o servidor não foi parado.';
+
+  @override
+  String get maintenance_applied =>
+      'Aplicado. O servidor está offline. Reiniciar exige aprovação separada.';
+
+  @override
+  String get maintenance_activated =>
+      'Iniciado, mas o recurso ativo autenticado ainda não foi verificado. Leia o recibo; não reinicie novamente.';
+
+  @override
+  String get maintenance_unknown =>
+      'Resultado incerto. Leia o recibo salvo. Não repita uma operação de gravação. Alterações parciais ficam paradas e exigem revisão do proprietário.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'O gateway, seu dashboard próprio e todos os perfis ficarão offline. Usa a parada nativa sem aprovação de interrupção; a política de desligamento do supervisor não muda. O delta só é aplicado após comprovar a parada de todos os processos conhecidos. Estados ocupados, desconhecidos ou em conflito são recusados. Sem reinício automático. Aprovar parada e aplicação?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Reiniciar os mesmos serviços próprios com os arquivos verificados? O Ares verifica os processos ativos e o recurso Core autenticado. Modelo, provedores, configurações e salas não mudam.';
+
+  @override
+  String get maintenance_restart_old => 'Aprovar reinício do Core restaurado';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Reiniciar os mesmos serviços com os arquivos antigos restaurados exatamente? O Ares verifica os hashes antigos e o processo ativo. É uma reversão, não uma confirmação de que o novo recurso Core esteja pronto.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'O Core restaurado está em execução e verificado. Não é marcado como pronto para o novo recurso.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Arquivos antigos restaurados e verificados. O servidor continua offline; reiniciar o Core antigo exige aprovação separada.';
+
+  @override
+  String get maintenance_new_action =>
+      'Verificar ação concluída e permitir nova solicitação';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Verificar novamente o recibo final, os hashes atuais e o servidor ativo antes de encerrar esta ação concluída. Não para, aplica nem reinicia nada. Alterações desconhecidas ou incompletas continuam bloqueadas. Cada nova solicitação exige aprovação própria.';
 }

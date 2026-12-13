@@ -18233,7 +18233,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Core-Update erforderlich. Ein Plugin kann diese Funktion nicht hinzufügen. Ares kann diesen bestehenden Server noch nicht sicher aktualisieren; es wurden keine Gruppen oder Daten verschoben.';
+      'Core-Unterstützung fehlt. Die SSH-Wartung unten prüft, ob dieser Server sicher aktualisiert werden kann. Plugins können diese Core-Funktion nicht hinzufügen.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21719,4 +21719,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ng_wheel_next => 'Nächstes';
+
+  @override
+  String get maintenance_title => 'Serverwartung über SSH';
+
+  @override
+  String get maintenance_body =>
+      'Aktualisiert diesen bestehenden Server, keinen zweiten. Das geprüfte Delta erhält unabhängige Anbieteränderungen und Einstellungen. Unterstützt werden eigene macOS-launchd-Dienste für Gateway und Dashboard, normale Linux-Benutzer-systemd-Dienste und verifizierte manuelle native Gateways. Windows-Server sowie unbekannte oder beschäftigte Prozesse werden abgelehnt. Nur Basis 750c82d8 unter ~/.hermes/hermes-agent wird akzeptiert. Verwende den Hostnamen dieser Verbindung. Bereitstellen ändert Core nicht. Stoppen/Anwenden und Neustart benötigen getrennte Freigaben.';
+
+  @override
+  String get maintenance_stage => 'Geprüftes Delta bereitstellen';
+
+  @override
+  String get maintenance_stop_apply => 'Server stoppen und anwenden';
+
+  @override
+  String get maintenance_activate => 'Neustart freigeben';
+
+  @override
+  String get maintenance_rollback =>
+      'Geprüfte Dateien zurücksetzen; Server gestoppt lassen';
+
+  @override
+  String get maintenance_staged =>
+      'Bereitgestellt. Core bleibt unverändert; der Server wurde nicht gestoppt.';
+
+  @override
+  String get maintenance_applied =>
+      'Angewendet. Der Server ist offline. Ein Neustart benötigt eine separate Freigabe.';
+
+  @override
+  String get maintenance_activated =>
+      'Gestartet, aber die authentifizierte laufende Funktion ist noch nicht bestätigt. Beleg lesen; nicht erneut starten.';
+
+  @override
+  String get maintenance_unknown =>
+      'Ergebnis ungewiss. Gespeicherten Beleg lesen. Änderungen nicht wiederholen. Teiländerungen bleiben gestoppt und erfordern Prüfung durch den Eigentümer.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'Gateway, eigenes Dashboard und alle bedienten Profile gehen offline. Natives Stoppen ohne Unterbrechungsfreigabe; die Abschaltrichtlinie des Supervisors bleibt unverändert. Das geprüfte Delta erst anwenden, wenn alle bekannten Prozesse nachweislich gestoppt sind. Beschäftigte, unbekannte oder widersprüchliche Zustände werden abgelehnt. Kein automatischer Neustart. Stoppen und Anwenden freigeben?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Dieselben eigenen Dienste mit den geprüften Dateien starten? Ares prüft die laufenden Prozesse und die authentifizierte Core-Funktion. Modell, Anbieter, Einstellungen und Räume bleiben unverändert.';
+
+  @override
+  String get maintenance_restart_old =>
+      'Neustart des wiederhergestellten Core freigeben';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Dieselben eigenen Dienste mit den exakt wiederhergestellten alten Dateien starten? Ares prüft alte Hashes und den laufenden Prozess. Dies ist eine Rücksetzung, keine Bestätigung der neuen Core-Funktion.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'Der wiederhergestellte Core läuft und ist verifiziert. Die neue Funktion wird nicht als bereit markiert.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Alte Dateien wiederhergestellt und verifiziert. Der Server bleibt offline; der Start des alten Core benötigt eine separate Freigabe.';
+
+  @override
+  String get maintenance_new_action =>
+      'Abgeschlossene Aktion prüfen und neue Anfrage zulassen';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Abschlussbeleg, aktuelle Datei-Hashes und laufenden Server erneut prüfen, bevor diese abgeschlossene Aktion freigegeben wird. Es wird nichts gestoppt, angewendet oder neu gestartet. Unbekannte oder unfertige Änderungen bleiben gesperrt. Eine neue Anfrage benötigt eine eigene Freigabe.';
 }

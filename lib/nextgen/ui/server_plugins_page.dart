@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/screens/host_operations_screen.dart';
+import '../../core/screens/server_maintenance_screen.dart';
 import '../../core/services/ws_client.dart' show JsonRpcError;
 import '../../core/services/connection_mutation_barrier.dart';
 import '../data/nextgen_gateway.dart';
@@ -241,6 +242,46 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
     );
   }
 
+  Future<void> _openMaintenance() async {
+    final gateway = _gateway;
+    final host = _host;
+    final owner = _ownerGeneration;
+    bool current() =>
+        mounted &&
+        owner == _ownerGeneration &&
+        identical(_gateway, gateway) &&
+        _current;
+    if (gateway == null || host == null || !current()) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ServerMaintenanceScreen(
+          scope:
+              '${gateway.connection.id}:${gateway.dashboard.baseUrl}:${gateway.connection.gatewayProfile}',
+          gatewayHost: Uri.parse(gateway.dashboard.baseUrl).host,
+          isCurrent: current,
+          verifyRuntime: (pid, requireFeature) async {
+            if (!current()) return false;
+            final status = await gateway.dashboard.apiGet(
+              'status',
+              queryParameters: {'profile': ?gateway.connection.gatewayProfile},
+            );
+            if (!current() ||
+                status['gateway_pid'] != pid ||
+                status['gateway_running'] != true) {
+              return false;
+            }
+            if (!requireFeature) return true;
+            if (host is! ServerCoreStatusHost) return false;
+            final feature = await (host as ServerCoreStatusHost)
+                .groupCompletion();
+            return current() && feature == GroupCompletionSupport.supported;
+          },
+        ),
+      ),
+    );
+    if (current()) await _load();
+  }
+
   static String _purpose(ServerPluginId id) => switch (id) {
     ServerPluginId.hostBrowser => ngL.ng_server_plugins_host_browser_for,
     ServerPluginId.camofox => ngL.ng_server_plugins_camofox_for,
@@ -347,6 +388,13 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
         const Text(
           groupCompletionHandoffFeature,
           textDirection: TextDirection.ltr,
+        ),
+        FilledButton.tonal(
+          key: const ValueKey('server-core-maintenance'),
+          onPressed: _current && _busy == null && _gateway != null
+              ? () => unawaited(_openMaintenance())
+              : null,
+          child: Text(ngL.maintenance_title),
         ),
         IconButton(
           key: const ValueKey('server-core-handoff-refresh'),

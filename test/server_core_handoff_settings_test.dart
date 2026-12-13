@@ -11,6 +11,7 @@ import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
 import 'package:hermes_android/nextgen/data/server_plugins.dart';
 import 'package:hermes_android/nextgen/nextgen_l10n.dart';
 import 'package:hermes_android/nextgen/ui/server_plugins_page.dart';
+import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Gateway extends NextGenGateway {
@@ -88,6 +89,61 @@ Future<void> _install(WidgetTester tester) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  testWidgets(
+    'existing Settings Core card opens maintenance with no automatic mutation',
+    (tester) async {
+      final gateway = _Gateway('maintenance-surface');
+      addTearDown(gateway.dispose);
+      final manager = ConnectionManager(await SharedPreferences.getInstance());
+      tester.view.physicalSize = const Size(600, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (_, child) => NgLocalizationScope(child: child!),
+          home: NgScope(
+            connManager: manager,
+            gateway: gateway,
+            connections: [gateway.connection],
+            switchTo: (_) async {},
+            addGateway: () async {},
+            signOut: (_) async {},
+            reload: () async {},
+            signInAgain: () async {},
+            child: const NgServerPluginsPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(_key('server-core-maintenance'));
+      await tester.pumpAndSettle();
+      expect(_key('maintenance-stage'), findsOneWidget);
+      expect(
+        tester.widget<OutlinedButton>(_key('maintenance-apply')).onPressed,
+        isNull,
+      );
+      expect(
+        tester.widget<OutlinedButton>(_key('maintenance-activate')).onPressed,
+        isNull,
+      );
+      expect(
+        find.textContaining(
+          'Stop/apply and restart each require separate approval',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        gateway.calls.every(
+          (call) =>
+              call.$1 == 'plugins.manage' || call.$1 == 'groups.capabilities',
+        ),
+        isTrue,
+      );
+    },
+  );
+
   test('only exact native feature with a running driver proves support', () {
     for (final raw in <Map<String, dynamic>>[
       {},
@@ -160,7 +216,10 @@ void main() {
       addTearDown(gateway.dispose);
       await _show(tester, GatewayServerPluginHost(gateway));
       expect(_key('server-core-handoff-coreUpdateRequired'), findsOneWidget);
-      expect(find.textContaining('Installing a plugin cannot'), findsOneWidget);
+      expect(
+        find.textContaining('Plugins cannot add this Core feature'),
+        findsOneWidget,
+      );
       await _install(tester);
       final installs = gateway.calls
           .where((c) => c.$2['action'] == 'install')

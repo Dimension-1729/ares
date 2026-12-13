@@ -18307,7 +18307,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Mise à jour de Core requise. Installer une extension ne peut pas ajouter cette fonctionnalité. Ares ne peut pas encore mettre à jour ce serveur existant en toute sécurité ; aucun groupe ni aucune donnée n’a été déplacé.';
+      'La prise en charge Core manque. La maintenance SSH ci-dessous vérifie si ce serveur peut être mis à jour en sécurité. Les plugins ne peuvent pas ajouter cette fonction Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21809,4 +21809,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ng_wheel_next => 'Suivant';
+
+  @override
+  String get maintenance_title => 'Maintenance du serveur par SSH';
+
+  @override
+  String get maintenance_body =>
+      'Met à jour ce serveur existant, pas un second. Le delta révisé préserve les modifications indépendantes des fournisseurs et les réglages. La découverte couvre gateway et dashboard launchd détenus sous macOS, les services systemd utilisateur Linux normaux et les gateways natifs manuels vérifiés. Les serveurs Windows et processus inconnus ou occupés sont refusés. Seule la base 750c82d8 dans ~/.hermes/hermes-agent est acceptée. Utilisez le nom de serveur de cette connexion. Préparer ne modifie pas Core. Arrêt/application et redémarrage exigent des accords séparés.';
+
+  @override
+  String get maintenance_stage => 'Préparer le delta vérifié';
+
+  @override
+  String get maintenance_stop_apply => 'Arrêter le serveur et appliquer';
+
+  @override
+  String get maintenance_activate => 'Autoriser le redémarrage';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurer les fichiers vérifiés ; laisser le serveur arrêté';
+
+  @override
+  String get maintenance_staged =>
+      'Préparé. Core reste inchangé et le serveur n’a pas été arrêté.';
+
+  @override
+  String get maintenance_applied =>
+      'Appliqué. Le serveur est hors ligne. Le redémarrage exige un accord séparé.';
+
+  @override
+  String get maintenance_activated =>
+      'Démarré, mais la fonction active authentifiée n’est pas encore vérifiée. Lire le reçu ; ne pas redémarrer à nouveau.';
+
+  @override
+  String get maintenance_unknown =>
+      'Résultat incertain. Lisez le reçu enregistré. Ne répétez pas une opération de modification. Les changements partiels restent à l’arrêt et nécessitent une vérification du propriétaire.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'Gateway, son dashboard détenu et tous les profils seront hors ligne. Arrêt natif sans accord d’interruption ; la politique d’arrêt du superviseur reste inchangée. Le delta n’est appliqué qu’après preuve de l’arrêt de tous les processus connus. Tout état occupé, inconnu ou en conflit est refusé. Aucun redémarrage automatique. Autoriser l’arrêt et l’application ?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Redémarrer les mêmes services détenus avec les fichiers vérifiés ? Ares vérifie les processus actifs et la fonction Core authentifiée. Modèle, fournisseurs, réglages et salons restent inchangés.';
+
+  @override
+  String get maintenance_restart_old =>
+      'Autoriser le démarrage du Core restauré';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Redémarrer les mêmes services avec les anciens fichiers restaurés à l’identique ? Ares vérifie leurs empreintes et le processus actif. Il s’agit d’un retour arrière, pas d’une confirmation de la nouvelle fonction Core.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'Le Core restauré fonctionne et a été vérifié. La nouvelle fonction n’est pas déclarée prête.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Anciens fichiers restaurés et vérifiés. Le serveur reste hors ligne ; démarrer l’ancien Core exige un accord séparé.';
+
+  @override
+  String get maintenance_new_action =>
+      'Vérifier l’action terminée et autoriser une nouvelle demande';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Revérifier le reçu final, les empreintes actuelles et le serveur actif avant de clôturer cette action terminée. Rien n’est arrêté, appliqué ou redémarré. Les modifications inconnues ou inachevées restent bloquées. Chaque nouvelle demande exige son propre accord.';
 }

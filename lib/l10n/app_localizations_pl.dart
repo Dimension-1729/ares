@@ -21703,4 +21703,72 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ng_wheel_next => 'Następny';
+
+  @override
+  String get maintenance_title => 'Konserwacja serwera przez SSH';
+
+  @override
+  String get maintenance_body =>
+      'Zaktualizuj ten istniejący serwer zamiast tworzyć drugi. Sprawdzony zestaw zmian zachowuje niezwiązane modyfikacje dostawców i ustawienia. Obsługiwane wykrywanie obejmuje własną bramę i panel uruchamiane przez launchd w macOS, standardowe usługi użytkownika systemd w Linuksie oraz zweryfikowane bramy uruchamiane ręcznie. Serwery Windows oraz nieznane lub zajęte procesy korzystające z instalacji są odrzucane. Akceptowana jest wyłącznie wersja bazowa 750c82d8 w ~/.hermes/hermes-agent. Użyj nazwy hosta tego połączenia. Przygotowanie nie zmienia Core. Zatrzymanie i zastosowanie zmian oraz ponowne uruchomienie wymagają osobnych zgód.';
+
+  @override
+  String get maintenance_stage => 'Przygotuj zweryfikowany zestaw zmian';
+
+  @override
+  String get maintenance_stop_apply => 'Zatrzymaj serwer i zastosuj zmiany';
+
+  @override
+  String get maintenance_activate => 'Zatwierdź ponowne uruchomienie';
+
+  @override
+  String get maintenance_rollback =>
+      'Przywróć zweryfikowane pliki; pozostaw serwer zatrzymany';
+
+  @override
+  String get maintenance_staged =>
+      'Przygotowano. Core pozostaje bez zmian, a serwer nie został zatrzymany.';
+
+  @override
+  String get maintenance_applied =>
+      'Zastosowano. Serwer jest wyłączony. Ponowne uruchomienie wymaga osobnej zgody.';
+
+  @override
+  String get maintenance_activated =>
+      'Uruchomiono, ale działająca funkcja nie została jeszcze zweryfikowana z uwierzytelnieniem. Odczytaj potwierdzenie; nie uruchamiaj serwera ponownie.';
+
+  @override
+  String get maintenance_unknown =>
+      'Wynik jest niepewny. Odczytaj zapisane potwierdzenie. Nie powtarzaj operacji zmieniającej stan. Po częściowym zastosowaniu zmian serwer pozostaje zatrzymany i wymaga sprawdzenia przez właściciela.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'Spowoduje to wyłączenie istniejącej bramy, jej własnego panelu i wszystkich obsługiwanych profili. Użyj natywnego zatrzymania bez zgody na przerywanie pracy; nie zmieniaj zasad zamykania nadzorcy procesów. Zastosuj wyłącznie sprawdzony zestaw zmian po potwierdzeniu zatrzymania wszystkich znanych procesów korzystających z instalacji. Stan zajęty, nieznany lub sprzeczny jest odrzucany. Bez automatycznego ponownego uruchamiania. Zatwierdzić zatrzymanie i zastosowanie zmian?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Uruchomić ponownie te same własne usługi ze zweryfikowanymi plikami? Ares sprawdzi rzeczywiste działające procesy oraz funkcję Core z uwierzytelnieniem. Model, dostawcy, ustawienia i pokoje pozostają bez zmian.';
+
+  @override
+  String get maintenance_restart_old =>
+      'Zatwierdź ponowne uruchomienie przywróconego Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Uruchomić ponownie te same własne usługi z dokładnie przywróconymi starymi plikami? Ares sprawdzi skróty starych plików i działający proces. Jest to wycofanie zmian, a nie potwierdzenie gotowości nowej funkcji Core.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'Przywrócone Core działa i zostało zweryfikowane. Nie jest oznaczone jako gotowe do obsługi nowej funkcji.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Stare pliki zostały przywrócone i zweryfikowane. Serwer pozostaje wyłączony; ponowne uruchomienie starego Core wymaga osobnej zgody.';
+
+  @override
+  String get maintenance_new_action =>
+      'Zweryfikuj zakończoną operację i zezwól na nowe żądanie';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Przed zamknięciem zakończonej operacji ponownie sprawdź końcowe potwierdzenie, aktualne skróty plików i działający serwer. Nie powoduje to zatrzymania, zastosowania zmian ani ponownego uruchomienia. Nieznane lub niedokończone zmiany stanu pozostają zablokowane. Nowe żądanie wymaga osobnej zgody.';
 }

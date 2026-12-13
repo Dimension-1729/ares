@@ -18260,7 +18260,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Se requiere actualizar Core. Instalar un complemento no añade esta función. Ares aún no puede actualizar este servidor existente de forma segura; no se han trasladado grupos ni datos.';
+      'Falta compatibilidad de Core. El mantenimiento SSH de abajo comprueba si este servidor puede actualizarse de forma segura. Los plugins no añaden esta función Core.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21748,4 +21748,71 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_wheel_next => 'Siguiente';
+
+  @override
+  String get maintenance_title => 'Mantenimiento del servidor por SSH';
+
+  @override
+  String get maintenance_body =>
+      'Actualiza este servidor existente, no otro. El delta revisado conserva cambios ajenos de proveedores y ajustes. Se admiten gateway y dashboard propios de launchd en macOS, servicios normales systemd de usuario Linux y gateways nativos manuales verificados. Se rechazan servidores Windows y procesos desconocidos u ocupados. Solo se acepta la base 750c82d8 en ~/.hermes/hermes-agent. Usa el nombre de host de esta conexión. Preparar no cambia Core. Detener/aplicar y reiniciar requieren aprobaciones separadas.';
+
+  @override
+  String get maintenance_stage => 'Preparar delta verificado';
+
+  @override
+  String get maintenance_stop_apply => 'Detener servidor y aplicar';
+
+  @override
+  String get maintenance_activate => 'Aprobar reinicio';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurar archivos verificados; mantener servidor detenido';
+
+  @override
+  String get maintenance_staged =>
+      'Preparado. Core no cambia y el servidor no se ha detenido.';
+
+  @override
+  String get maintenance_applied =>
+      'Aplicado. El servidor está sin conexión. Reiniciar requiere otra aprobación.';
+
+  @override
+  String get maintenance_activated =>
+      'Iniciado, pero la función activa autenticada aún no está verificada. Lee el recibo; no reinicies otra vez.';
+
+  @override
+  String get maintenance_unknown =>
+      'Resultado incierto. Lee el recibo guardado. No repitas una operación de escritura. Los cambios parciales quedan detenidos y requieren revisión del propietario.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'El gateway, su dashboard propio y todos sus perfiles quedarán sin conexión. Se usa la parada nativa sin aprobar interrupciones y sin cambiar la política de apagado del supervisor. El delta solo se aplica tras demostrar que todos los procesos conocidos están detenidos. Se rechazan estados ocupados, desconocidos o en conflicto. Sin reinicio automático. ¿Aprobar detener y aplicar?';
+
+  @override
+  String get maintenance_activate_consent =>
+      '¿Reiniciar los mismos servicios propios con los archivos verificados? Ares comprueba los procesos activos y la función Core autenticada. No cambia modelo, proveedores, ajustes ni salas.';
+
+  @override
+  String get maintenance_restart_old => 'Aprobar reinicio del Core restaurado';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '¿Reiniciar los mismos servicios con los archivos antiguos restaurados exactamente? Ares verifica los hashes antiguos y el proceso activo. Es una reversión, no una confirmación de que la nueva función Core esté lista.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'El Core restaurado está activo y verificado. No se marca como listo para la nueva función.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Archivos antiguos restaurados y verificados. El servidor sigue sin conexión; reiniciar el Core antiguo requiere otra aprobación.';
+
+  @override
+  String get maintenance_new_action =>
+      'Verificar acción terminada y permitir otra solicitud';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Volver a comprobar el recibo terminal, los hashes actuales y el servidor activo antes de cerrar esta acción terminada. No detiene, aplica ni reinicia nada. Las modificaciones desconocidas o incompletas siguen bloqueadas. Cada solicitud nueva requiere su propia aprobación.';
 }

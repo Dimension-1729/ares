@@ -17992,7 +17992,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ng_core_handoff_update =>
-      'Core update required. Installing a plugin cannot add this capability. Ares cannot safely update this existing server yet; no groups or data have been moved.';
+      'Core support is missing. Use SSH maintenance below to check whether this existing server can be safely updated. Plugins cannot add this Core feature.';
 
   @override
   String get ng_core_handoff_unknown =>
@@ -21429,4 +21429,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ng_wheel_next => 'Next';
+
+  @override
+  String get maintenance_title => 'Server maintenance over SSH';
+
+  @override
+  String get maintenance_body =>
+      'Update this existing server, not a second server. The reviewed delta preserves unrelated provider changes and settings. Supported discovery covers the owned macOS launchd gateway and dashboard, normal Linux user-systemd services, and verified native manual gateways. Windows servers and unknown or busy consumers are refused. Only baseline 750c82d8 in ~/.hermes/hermes-agent is accepted. Use this connection\'s hostname. Staging does not change Core. Stop/apply and restart each require separate approval.';
+
+  @override
+  String get maintenance_stage => 'Stage verified delta';
+
+  @override
+  String get maintenance_stop_apply => 'Stop server and apply';
+
+  @override
+  String get maintenance_activate => 'Approve restart';
+
+  @override
+  String get maintenance_rollback =>
+      'Roll back verified files; keep server stopped';
+
+  @override
+  String get maintenance_staged =>
+      'Staged. Core is unchanged and the server has not been stopped.';
+
+  @override
+  String get maintenance_applied =>
+      'Applied. The server is offline. Restart needs separate approval.';
+
+  @override
+  String get maintenance_activated =>
+      'Started, but the authenticated running feature is not yet verified. Read the receipt; do not restart again.';
+
+  @override
+  String get maintenance_unknown =>
+      'The result is uncertain. Read the saved receipt. Do not repeat a mutating operation. Partial changes remain stopped and need owner review.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'This takes the existing gateway, its owned dashboard and all served profiles offline. Use native stop without interrupt approval; leave the supervisor\'s shutdown policy unchanged. Apply only the reviewed delta after every known consumer is proven stopped. Busy, unknown or conflicting state is refused. No automatic restart. Approve stop and apply?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Restart the same owned services with the verified files? Ares checks the actual running processes and authenticated Core feature. Model, providers, settings and rooms are unchanged.';
+
+  @override
+  String get maintenance_restart_old => 'Approve restart of restored Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Restart the same owned services with the exact restored old files? Ares verifies the old hashes and running process. This is a rollback, not confirmation that the new Core feature is ready.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'Restored Core is running and verified. It is not marked ready for the new feature.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Old files restored and verified. The server remains offline; restarting old Core needs separate approval.';
+
+  @override
+  String get maintenance_new_action =>
+      'Verify completed action and allow a new request';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Recheck the terminal receipt, current file hashes and running server before retiring this completed action. This does not stop, apply or restart anything. Unknown or unfinished mutations remain fenced. A new request needs its own approval.';
 }

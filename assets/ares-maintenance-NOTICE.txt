@@ -1,0 +1,1 @@
+Delta-only Hermes Agent source. Copyright (c) 2025 Nous Research. MIT; Google credential/fork exception retained in LICENSE. No OAuth client component or credentials are included. Private review candidate; not published.
