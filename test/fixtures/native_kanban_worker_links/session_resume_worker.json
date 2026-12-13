@@ -1,0 +1,189 @@
+{
+  "authority_epoch": 1,
+  "execution_generation": 1,
+  "info": {
+    "api_mode": null,
+    "approval_mode": "smart",
+    "archived": false,
+    "branch": "",
+    "credential_hint": null,
+    "cwd": "/private/var/tmp/hermes-pytest-501/r-08rt7e1f/pytest-of-sam.russell/pytest-0/test_native_same_profile_worke0/state/kanban/workspaces/t_a790e256",
+    "desktop_protocol": "hermes-gateway-v1",
+    "enabled_toolsets": [
+      "kanban"
+    ],
+    "fast": false,
+    "last_active_at": 1797157940.186712,
+    "launch_request": {
+      "board": "default",
+      "cwd": "/private/var/tmp/hermes-pytest-501/r-08rt7e1f/pytest-of-sam.russell/pytest-0/test_native_same_profile_worke0/state/kanban/workspaces/t_a790e256",
+      "run_id": 1,
+      "source": "kanban",
+      "task_id": "t_a790e256"
+    },
+    "lazy": true,
+    "mcp_servers": [],
+    "model": "fake-model",
+    "profile_id": "/private/var/tmp/hermes-pytest-501/r-08rt7e1f/pytest-of-sam.russell/pytest-0/test_native_same_profile_worke0/state",
+    "profile_name": "default",
+    "project": null,
+    "provider": "custom",
+    "reasoning_effort": "",
+    "reasoning_effort_wire": "",
+    "release_date": "2026.9.24",
+    "service_tier": "",
+    "skills": {
+      "apple": [
+        "apple-notes",
+        "apple-reminders",
+        "findmy",
+        "imessage"
+      ],
+      "autonomous-ai-agents": [
+        "claude-code",
+        "codex",
+        "computer-use",
+        "hermes-agent"
+      ],
+      "creative": [
+        "architecture-diagram",
+        "ascii-video",
+        "baoyu-infographic",
+        "claude-design",
+        "humanizer",
+        "manim-video",
+        "p5js",
+        "popular-web-designs",
+        "songwriting-and-ai-music"
+      ],
+      "devops": [
+        "sdlc-review"
+      ],
+      "email": [
+        "email-inbox-triage",
+        "himalaya"
+      ],
+      "media": [
+        "youtube-content"
+      ],
+      "note-taking": [
+        "obsidian"
+      ],
+      "productivity": [
+        "document-to-action-items",
+        "google-workspace",
+        "maps",
+        "meeting-action-items",
+        "microsoft-office",
+        "pdf",
+        "product-price-monitor",
+        "teams-meeting-pipeline",
+        "weekly-review-planning"
+      ],
+      "research": [
+        "arxiv",
+        "competitor-news-monitor",
+        "grounded-citations"
+      ],
+      "social-media": [
+        "xurl"
+      ],
+      "software-development": [
+        "codebase-inspection",
+        "dogfood",
+        "github",
+        "requesting-code-review",
+        "simplify-code",
+        "spike",
+        "systematic-debugging",
+        "test-driven-development"
+      ],
+      "web": [
+        "blocked-page-recovery"
+      ]
+    },
+    "source": "kanban",
+    "started_at": 1797157936.377519,
+    "terminal_backend": "local",
+    "title": "Same-profile worker card",
+    "tool_availability": {
+      "disabled_tools": [],
+      "lazy_tools": [],
+      "unavailable_toolsets": []
+    },
+    "tool_count": 17,
+    "tools": {
+      "kanban": [
+        "kanban_attach",
+        "kanban_attach_url",
+        "kanban_attachments",
+        "kanban_block",
+        "kanban_comment",
+        "kanban_complete",
+        "kanban_create",
+        "kanban_heartbeat",
+        "kanban_link",
+        "kanban_list",
+        "kanban_request_changes",
+        "kanban_request_review",
+        "kanban_show",
+        "kanban_unblock"
+      ],
+      "other": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    "update_behind": null,
+    "update_command": "hermes update",
+    "usage": {
+      "calls": 0,
+      "completion": 0,
+      "input": 0,
+      "model": "fake-model",
+      "output": 0,
+      "prompt": 0,
+      "reasoning": 0,
+      "total": 0
+    },
+    "version": "unknown",
+    "yolo": false
+  },
+  "last_sequence": 3,
+  "message_count": 1,
+  "messages": [],
+  "messages_omitted": true,
+  "open_requests": [],
+  "pending": [
+    {
+      "admission_id": "18db9d2a5d33429fb833b72a896c711b",
+      "authority_epoch": 1,
+      "automation": false,
+      "client": null,
+      "controls": [],
+      "display_kind": null,
+      "execution_generation": 1,
+      "input_id": "kanban:[\"default\",\"t_a790e256\",1]",
+      "outcome": null,
+      "ref": {
+        "profile_id": "/private/var/tmp/hermes-pytest-501/r-08rt7e1f/pytest-of-sam.russell/pytest-0/test_native_same_profile_worke0/state",
+        "session_id": "local-d9f538ed4e2df6068c425717d4f26b9893afb8b5daea211e2f6ebe8018adbe08"
+      },
+      "sequence": 2,
+      "status": "started",
+      "steering": false,
+      "text": "work kanban task t_a790e256"
+    }
+  ],
+  "pending_connection": null,
+  "prompts": [],
+  "queue_held": false,
+  "replay_epoch": "432173ea9b734465bdbe970c8655634f",
+  "revision": 6,
+  "running": true,
+  "session_id": "local-d9f538ed4e2df6068c425717d4f26b9893afb8b5daea211e2f6ebe8018adbe08",
+  "stored_session_id": "local-d9f538ed4e2df6068c425717d4f26b9893afb8b5daea211e2f6ebe8018adbe08",
+  "subscription_id": "a21687c662614706b6621d37893f9144",
+  "todo_state": null
+}
