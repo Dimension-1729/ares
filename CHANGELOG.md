@@ -1,4 +1,13 @@
-## 5.3.1 private recut — 6044
+## 5.3.1 final integrated candidate — base 6045
+
+- All four selected PRs: catalogue/cache cleanup (#506/#507), model-picker accessibility (#504) and Polish (#489), preserving original authorship.
+- Groups open in the normal chat pane, Latest floats above messages, all scoped agent activity is retained, idle/pass visibility and notification controls are explicit, image sends keep their frozen intent, and group/Agents surfaces can create and assign tasks.
+- Existing baseline-750 servers can install the completion-handoff fix from Settings through verified SSH with separate stage, stop/apply, restart and rollback approvals. Real isolated macOS manual/dual-launchd update, rollback and recovery passed; no live user installation was changed.
+- Rendered HTML previews with Source; browser trackpad and exact tap coordinates with the updated browser plugin.
+
+Source identity `5.3.1+6045`: official splits `60451`/`60452`/`60453`, Play bundle `60459`, full-profile ARM64 candidate `60446`, all above delivered `60445`. Windows remains `5.3.1.0`. Fresh separate-server and browser-plugin packages require independent publication/readback. Earlier source-only candidate notes below are historical, not current artifact receipts.
+
+## Historical private recut — base 6044
 
 - HTML file previews render inside Ares with a Source toggle and the existing isolated sandbox.
 - Lead-routed groups report delegated results and return to the coordinator within room limits on the updated server.

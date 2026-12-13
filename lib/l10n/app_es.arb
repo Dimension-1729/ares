@@ -48,6 +48,8 @@
   "whats_new_531_bot_limits": "El modo local anterior no recibe historial previo ni adjuntos. Sus vínculos permanecen solo en este dispositivo, fuera del historial del servidor y las exportaciones.",
   "whats_new_531_shared_context": "Con un servidor compatible publicado y consentimiento, comparte historial público, imágenes y texto UTF-8/Markdown/CSV/JSON con bots elegidos y sincroniza vínculos entre dispositivos. Supone consumo adicional; se rechazan PDF, Office, audio y vídeo.",
   "whats_new_531_group_feedback": "Los grupos incorporan secciones laterales, texto enriquecido, un editor unificado y estado del agente actual. Los enlaces exactos a sesiones/tareas requieren un servidor compatible. Una conversación detenida no significa un proyecto terminado.",
+  "whats_new_531_maintenance": "Actualiza servidores existentes compatibles desde Ajustes mediante SSH verificado. Detener y aplicar, reiniciar y revertir requieren aprobaciones explícitas independientes.",
+  "whats_new_531_picker_polish": "Traducciones al polaco, mejoras en la caché del catálogo y controles de selección de modelos más claros y accesibles.",
   "whats_new_531_discover_feedback": "Discover mejora la respuesta al cargar catálogos y muestra el progreso de instalación/actualización, la configuración pendiente y los resultados inciertos.",
   "ng_inline_bot_text_only": "Turno de bot independiente · solo texto",
   "workspace_workers": "Subagentes activos",

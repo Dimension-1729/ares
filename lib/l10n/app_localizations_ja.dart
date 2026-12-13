@@ -182,6 +182,14 @@ class AppLocalizationsJa extends AppLocalizations {
       'グループチャットにサイドバー区分、リッチテキスト、統一入力欄、現在のエージェントの状態を追加。正確なセッション/タスクリンクは対応サーバーが必要です。議論の停止はプロジェクトの完了ではありません。';
 
   @override
+  String get whats_new_531_maintenance =>
+      '設定から、検証済みSSH接続を使って対応する既存サーバーを更新できます。停止と適用、再起動、ロールバックには、それぞれ明示的な承認が必要です。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'ポーランド語翻訳、カタログキャッシュの改善、より分かりやすくアクセシブルなモデル選択コントロール。';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Discoverのカタログ応答性を改善し、インストール/更新の進捗、必要な設定、不明な結果を表示します。';
 

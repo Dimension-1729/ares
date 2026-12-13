@@ -409,6 +409,18 @@ abstract class AppLocalizations {
   /// **'Group chats gain sidebar sections, rich text, a unified composer and current-agent feedback; exact session/task links need compatible server support. Settled is not project completion.'**
   String get whats_new_531_group_feedback;
 
+  /// No description provided for @whats_new_531_maintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Update compatible existing servers from Settings over verified SSH. Stopping/applying, restarting and rollback each require explicit approval.'**
+  String get whats_new_531_maintenance;
+
+  /// No description provided for @whats_new_531_picker_polish.
+  ///
+  /// In en, this message translates to:
+  /// **'Polish translations, catalogue-cache improvements and clearer, more accessible model-picker controls.'**
+  String get whats_new_531_picker_polish;
+
   /// No description provided for @whats_new_531_discover_feedback.
   ///
   /// In en, this message translates to:

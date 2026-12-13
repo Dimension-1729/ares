@@ -187,6 +187,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Group chats gain sidebar sections, rich text, a unified composer and current-agent feedback; exact session/task links need compatible server support. Settled is not project completion.';
 
   @override
+  String get whats_new_531_maintenance =>
+      'Update compatible existing servers from Settings over verified SSH. Stopping/applying, restarting and rollback each require explicit approval.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Polish translations, catalogue-cache improvements and clearer, more accessible model-picker controls.';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Discover improves catalogue responsiveness and makes install/update progress, setup needs and uncertain outcomes visible.';
 

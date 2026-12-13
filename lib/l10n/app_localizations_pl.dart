@@ -189,6 +189,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Czaty grupowe zyskują sekcje paska bocznego, tekst formatowany, wspólne pole wiadomości i informacje o bieżącym agencie; dokładne powiązania sesji i zadań wymagają zgodnego serwera. Stan ustalony nie oznacza ukończenia projektu.';
 
   @override
+  String get whats_new_531_maintenance =>
+      'Aktualizuj zgodne istniejące serwery w Ustawieniach przez zweryfikowane SSH. Zatrzymanie i zastosowanie zmian, ponowne uruchomienie oraz wycofanie wymagają osobnych wyraźnych zgód.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Polskie tłumaczenia, ulepszona pamięć podręczna katalogu oraz czytelniejsze i bardziej dostępne sterowanie wyborem modeli.';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Odkrywanie przyspiesza działanie katalogu i pokazuje postęp instalacji i aktualizacji, wymagania konfiguracji oraz niepewne wyniki.';
 

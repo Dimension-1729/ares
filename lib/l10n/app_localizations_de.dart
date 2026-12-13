@@ -191,6 +191,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gruppenchats erhalten Seitenleistenbereiche, Rich Text, ein einheitliches Eingabefeld und Rückmeldungen zum aktiven Agenten. Exakte Sitzungs-/Aufgabenlinks benötigen Serverunterstützung. Keine weiteren Gesprächsrunden bedeutet nicht Projektabschluss.';
 
   @override
+  String get whats_new_531_maintenance =>
+      'Kompatible bestehende Server lassen sich in den Einstellungen über verifiziertes SSH aktualisieren. Stoppen und Anwenden, Neustart und Zurücksetzen erfordern jeweils eine ausdrückliche Zustimmung.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Polnische Übersetzungen, verbesserter Katalog-Cache und übersichtlichere, barriereärmere Modellauswahl.';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Discover lädt Kataloge reaktionsfähiger und zeigt Installations-/Updatefortschritt, Einrichtungsbedarf und ungewisse Ergebnisse.';
 

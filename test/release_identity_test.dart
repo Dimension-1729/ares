@@ -14,19 +14,22 @@ void main() {
       expect(match, isNotNull);
       expect(match!.group(1), '5.3.1');
       final baseCode = int.parse(match.group(2)!);
-      expect(baseCode, 6044);
-      expect(baseCode, greaterThan(6043));
-      // Every split and full-private code must upgrade delivered full 60434.
-      expect(baseCode * 10 + 4, 60444);
-      expect(baseCode * 10 + 4, greaterThan(60434));
+      expect(baseCode, 6045);
+      expect(baseCode, greaterThan(6044));
+      // The final full-profile candidate is 60446; official splits and the
+      // Play bundle must also upgrade every previously delivered full 60445.
+      const deliveredFloor = 60445;
+      const fullCandidateCode = 60446;
+      expect(fullCandidateCode, greaterThan(deliveredFloor));
+      expect(baseCode * 10, greaterThan(fullCandidateCode));
       for (final abiCode in [1, 2, 3]) {
-        expect(baseCode * 10 + abiCode, greaterThan(60434));
+        expect(baseCode * 10 + abiCode, greaterThan(deliveredFloor));
       }
       expect(
         [
           for (final abiCode in [1, 2, 3]) baseCode * 10 + abiCode,
         ],
-        [60441, 60442, 60443],
+        [60451, 60452, 60453],
       );
     },
   );
@@ -51,7 +54,7 @@ void main() {
     );
     expect(gradle, contains('variant.versionCode * 10 + abiVersionCode'));
     expect(releaseWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6044'"));
+    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6045'"));
     expect(releaseWorkflow, contains("ARM64_ABI_CODE: '2'"));
     expect(
       releaseWorkflow,
@@ -76,9 +79,10 @@ void main() {
     );
     expect(releaseWorkflow, contains('if certs != {expected_cert}:'));
     expect(qualityWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6044'"));
+    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6045'"));
     expect(qualityWorkflow, contains('scripts.test_verify_release_apks'));
     expect(releaseWorkflow, contains('scripts.test_verify_play_bundle'));
+    expect(releaseWorkflow, contains('--build-number=60459'));
     expect(
       releaseWorkflow,
       contains('flutter build appbundle --release --no-pub'),

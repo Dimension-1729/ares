@@ -49,7 +49,7 @@ class VerifyPlayBundleTest(unittest.TestCase):
     def manifest(self, car):
         a = v.A
         root = ET.Element('manifest', {'package': v.PLAY_PACKAGE, a+'versionName': self.version,
-                                       a+'versionCode': str(self.base + (v.AUTOMOTIVE_OFFSET if car else 0))})
+                                       a+'versionCode': str(self.base + v.AUTOMOTIVE_OFFSET if car else self.base * 10 + 9)})
         ET.SubElement(root, 'uses-sdk', {a+'minSdkVersion': '33' if car else '24', a+'targetSdkVersion': '36'})
         app = ET.SubElement(root, 'application', {a+'label': 'Ares'})
         if car:
@@ -95,10 +95,23 @@ class VerifyPlayBundleTest(unittest.TestCase):
             self.pack(self.manifest(car))
             result = self.verify(car)
             self.assertEqual(result['package'], v.PLAY_PACKAGE)
-            self.assertEqual(result['version_code'], self.base + (1_000_000_000 if car else 0))
+            self.assertEqual(result['version_code'], self.base + 1_000_000_000 if car else self.base * 10 + 9)
             self.assertFalse(result['signed'])
             with self.assertRaisesRegex(ValueError, 'unsigned'):
                 v.verify(self.bundle, automotive=car)
+
+    def test_mobile_bundle_upgrades_private_and_all_official_abi_codes(self):
+        self.assertEqual(v._expected_code(6045, False), 60459)
+        self.assertEqual(v._expected_code(6045, True), 1_000_006_045)
+        expected = self.base * 10 + 9
+        for stale in (self.base, self.base * 10 + 1, self.base * 10 + 2,
+                      self.base * 10 + 3, expected - 1):
+            with self.subTest(code=stale):
+                root = self.manifest(False)
+                root.set(v.A + 'versionCode', str(stale))
+                self.pack(root)
+                with self.assertRaisesRegex(ValueError, 'versionCode'):
+                    self.verify(False)
 
     def test_external_xml_cannot_swap_tracks(self):
         for car in (True, False):

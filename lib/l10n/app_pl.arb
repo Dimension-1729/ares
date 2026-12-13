@@ -81,6 +81,8 @@
   "whats_new_531_bot_limits": "Starsze tury tylko lokalne nie otrzymują wcześniejszej historii ani załączników. Ich powiązania pozostają wyłącznie na tym urządzeniu, poza historią i eksportami serwera źródłowego.",
   "whats_new_531_shared_context": "Za zgodą i przy zgodnym, opublikowanym serwerze udostępniaj wybranym botom publiczną historię, obrazy oraz tekst UTF-8/Markdown/CSV/JSON i synchronizuj powiązania między urządzeniami. Obowiązuje dodatkowe zużycie modelu; pliki PDF i Office, dźwięk oraz wideo są odrzucane.",
   "whats_new_531_group_feedback": "Czaty grupowe zyskują sekcje paska bocznego, tekst formatowany, wspólne pole wiadomości i informacje o bieżącym agencie; dokładne powiązania sesji i zadań wymagają zgodnego serwera. Stan ustalony nie oznacza ukończenia projektu.",
+  "whats_new_531_maintenance": "Aktualizuj zgodne istniejące serwery w Ustawieniach przez zweryfikowane SSH. Zatrzymanie i zastosowanie zmian, ponowne uruchomienie oraz wycofanie wymagają osobnych wyraźnych zgód.",
+  "whats_new_531_picker_polish": "Polskie tłumaczenia, ulepszona pamięć podręczna katalogu oraz czytelniejsze i bardziej dostępne sterowanie wyborem modeli.",
   "whats_new_531_discover_feedback": "Odkrywanie przyspiesza działanie katalogu i pokazuje postęp instalacji i aktualizacji, wymagania konfiguracji oraz niepewne wyniki.",
   "ng_inline_bot_text_only": "Osobna tura bota · tylko tekst",
   "workspace_workers": "Aktywne workery",

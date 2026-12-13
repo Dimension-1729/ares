@@ -24,6 +24,8 @@ class ReleaseNote {
   final List<ReleaseNoteItem> items;
 }
 
+String _maintenance531(AppLocalizations l) => l.whats_new_531_maintenance;
+String _pickerPolish531(AppLocalizations l) => l.whats_new_531_picker_polish;
 String _managed531(AppLocalizations l) => l.whats_new_531_managed_server;
 String _bots531(AppLocalizations l) => l.whats_new_531_inline_bots;
 String _botLimits531(AppLocalizations l) => l.whats_new_531_bot_limits;
@@ -101,6 +103,8 @@ const List<ReleaseNote> releaseNotes = [
     ReleaseNoteItem(_htmlFiles531),
     ReleaseNoteItem(_groupCompletion531),
     ReleaseNoteItem(_browserPrecision531),
+    ReleaseNoteItem(_maintenance531),
+    ReleaseNoteItem(_pickerPolish531),
     ReleaseNoteItem(_rooms530),
     ReleaseNoteItem(_browser530),
     ReleaseNoteItem(_discover530),

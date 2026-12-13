@@ -193,6 +193,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los grupos incorporan secciones laterales, texto enriquecido, un editor unificado y estado del agente actual. Los enlaces exactos a sesiones/tareas requieren un servidor compatible. Una conversación detenida no significa un proyecto terminado.';
 
   @override
+  String get whats_new_531_maintenance =>
+      'Actualiza servidores existentes compatibles desde Ajustes mediante SSH verificado. Detener y aplicar, reiniciar y revertir requieren aprobaciones explícitas independientes.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Traducciones al polaco, mejoras en la caché del catálogo y controles de selección de modelos más claros y accesibles.';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Discover mejora la respuesta al cargar catálogos y muestra el progreso de instalación/actualización, la configuración pendiente y los resultados inciertos.';
 

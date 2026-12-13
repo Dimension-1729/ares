@@ -48,6 +48,8 @@
   "whats_new_531_bot_limits": "旧版本地专用模式不接收先前历史或附件。其关联仅保存在此设备，不进入源聊天的服务器历史或导出。",
   "whats_new_531_shared_context": "使用兼容的已发布服务器并同意后，可向选定机器人共享公开历史、图片和 UTF-8 文本/Markdown/CSV/JSON，并跨设备同步关联。这会增加模型用量；PDF、Office、音频和视频会被拒绝。",
   "whats_new_531_group_feedback": "群聊新增侧栏分区、富文本、统一输入框和当前智能体状态；精确的会话/任务链接需要兼容服务器支持。讨论暂时结束不代表项目完成。",
+  "whats_new_531_maintenance": "在设置中通过已验证的 SSH 连接更新兼容的现有服务器。停止并应用、更改后的重启以及回滚均需分别明确批准。",
+  "whats_new_531_picker_polish": "新增波兰语翻译，改进目录缓存，并提供更清晰、更易用的无障碍模型选择控件。",
   "whats_new_531_discover_feedback": "Discover 改善目录加载响应，并显示安装/更新进度、待配置事项及不确定结果。",
   "ng_inline_bot_text_only": "独立机器人回合 · 仅文本",
   "workspace_workers": "运行中的子代理",

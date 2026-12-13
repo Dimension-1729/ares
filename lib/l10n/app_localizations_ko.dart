@@ -186,6 +186,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '그룹 채팅에 사이드바 구역, 서식 있는 텍스트, 통합 입력창, 현재 에이전트 상태를 추가했습니다. 정확한 세션/작업 링크는 호환 서버가 필요합니다. 대화가 멈췄다고 프로젝트가 완료된 것은 아닙니다.';
 
   @override
+  String get whats_new_531_maintenance =>
+      '설정에서 검증된 SSH 연결로 호환되는 기존 서버를 업데이트할 수 있습니다. 중지 및 적용, 다시 시작, 롤백에는 각각 명시적인 승인이 필요합니다.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '폴란드어 번역, 카탈로그 캐시 개선, 더 명확하고 접근성이 향상된 모델 선택 컨트롤을 제공합니다.';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Discover의 카탈로그 응답성을 개선하고 설치/업데이트 진행, 필요한 설정, 불확실한 결과를 표시합니다.';
 

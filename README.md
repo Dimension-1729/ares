@@ -157,16 +157,18 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.1** (base build **6044**) is prepared for Android, iPhone, iPad,
+**5.3.1** (base build **6045**) is prepared for Android, iPhone, iPad,
 Mac and Windows. Tagged bots keep their own models and normal usage alongside
 the main model's response. Legacy local-only turns retain their text-only,
 this-device limits; **opt-in shared mode** can share public history, images and
 UTF-8 text/Markdown/CSV/JSON and restore server-owned links across devices.
 Shared mode needs a compatible **published** server, explicit consent and extra
-model usage; PDF, Office, audio and video are refused. Setup links to guided
-**Host operations** maintenance plus consent, not a standalone native plugin.
-The compatible core is not published yet: the updater cannot install an
-unpublished SHA. Bot replies are not automatically fed back to the main model.
+model usage; PDF, Office, audio and video are refused. Existing baseline-750
+servers can install the reviewed embedded completion-handoff delta through
+Settings over verified SSH, with separate staging, stop/apply and restart
+approval. This is Core maintenance, not a plugin. A fresh separate managed
+server still needs its independently published installer assets. Bot replies
+are not automatically fed back to the main model.
 
 Group chats gain sidebar sections, rich text, a unified composer and current-agent
 feedback; exact session/task links require compatible server capabilities.
@@ -181,12 +183,13 @@ or release notes. Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
 that actually exist; historical fixture/native probe receipts are not final-build proof.
 
-Official Android splits from base `6044` use `60441`/`60442`/`60443`; the
-full-private ARM64 code is **60444**, all above already delivered **60434**.
-Do not distribute an unsplit installed code `6044` as an upgrade from a split
-or full-private install. Full-private builds explicitly use build number
-`60444` without ABI splitting. Windows identity stays `5.3.1.0`; Apple inherits
-`5.3.1` / `6044` from Flutter. Linux remains a later distribution target.
+Official Android splits from base `6045` use `60451`/`60452`/`60453`;
+the Play bundle uses `60459` (reserved suffix 9), and the full-profile ARM64
+candidate uses **60446**, all above delivered **60445**. Do not distribute an
+unsplit installed code `6045` as an upgrade from those installs. The full-profile
+candidate explicitly uses `60446` without ABI splitting. Windows identity stays
+`5.3.1.0`; Apple uses marketing version `5.3.1` and its recorded build number.
+Linux remains a later distribution target.
 The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
 is not a 5.3.1 publication tool or approval.
 

@@ -172,6 +172,14 @@ class AppLocalizationsZh extends AppLocalizations {
       '群聊新增侧栏分区、富文本、统一输入框和当前智能体状态；精确的会话/任务链接需要兼容服务器支持。讨论暂时结束不代表项目完成。';
 
   @override
+  String get whats_new_531_maintenance =>
+      '在设置中通过已验证的 SSH 连接更新兼容的现有服务器。停止并应用、更改后的重启以及回滚均需分别明确批准。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '新增波兰语翻译，改进目录缓存，并提供更清晰、更易用的无障碍模型选择控件。';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Discover 改善目录加载响应，并显示安装/更新进度、待配置事项及不确定结果。';
 
@@ -20605,6 +20613,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '群聊新增侧栏分区、富文本、统一输入框和当前智能体状态；精确的会话/任务链接需要兼容服务器支持。讨论暂时结束不代表项目完成。';
 
   @override
+  String get whats_new_531_maintenance =>
+      '在设置中通过已验证的 SSH 连接更新兼容的现有服务器。停止并应用、更改后的重启以及回滚均需分别明确批准。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '新增波兰语翻译，改进目录缓存，并提供更清晰、更易用的无障碍模型选择控件。';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'Discover 改善目录加载响应，并显示安装/更新进度、待配置事项及不确定结果。';
 
@@ -41036,6 +41052,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_531_group_feedback =>
       '群組聊天新增側欄分區、豐富文字、統一輸入框和目前代理狀態；精確的工作階段/任務連結需要相容伺服器支援。討論暫時結束不代表專案完成。';
+
+  @override
+  String get whats_new_531_maintenance =>
+      '在設定中透過已驗證的 SSH 連線更新相容的現有伺服器。停止並套用、重新啟動及回復均需分別明確核准。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '新增波蘭語翻譯、改善目錄快取，並提供更清楚、更容易操作的無障礙模型選擇控制項。';
 
   @override
   String get whats_new_531_discover_feedback =>

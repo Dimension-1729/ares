@@ -72,7 +72,9 @@ def _sha256(path: Path) -> str:
 def _expected_code(base: int, automotive: bool) -> int:
     if base <= 0 or (not automotive and base >= AUTOMOTIVE_OFFSET):
         raise ValueError("base versionCode is outside the mobile lane")
-    code = base + AUTOMOTIVE_OFFSET if automotive else base
+    # Reserve suffix 9 for the universal Play bundle, above every ABI split
+    # and full-profile test code from the same base release.
+    code = base + AUTOMOTIVE_OFFSET if automotive else base * 10 + 9
     if code > MAX_PLAY_CODE:
         raise ValueError("Automotive versionCode exceeds the Play limit")
     return code

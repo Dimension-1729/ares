@@ -189,6 +189,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Os grupos ganham secções laterais, texto formatado, editor unificado e estado do agente atual. Ligações exatas a sessões/tarefas requerem servidor compatível. Uma discussão sem trabalho pendente não significa projeto concluído.';
 
   @override
+  String get whats_new_531_maintenance =>
+      'Atualize servidores existentes compatíveis nas Definições através de SSH verificado. Parar e aplicar, reiniciar e reverter exigem aprovações explícitas separadas.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Traduções em polaco, melhorias na cache do catálogo e controlos de seleção de modelos mais claros e acessíveis.';
+
+  @override
   String get whats_new_531_discover_feedback =>
       'O Discover melhora a resposta dos catálogos e mostra progresso de instalação/atualização, configuração necessária e resultados incertos.';
 
@@ -21995,6 +22003,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_531_group_feedback =>
       'Os grupos ganham seções laterais, texto formatado, editor unificado e estado do agente atual. Links exatos para sessões/tarefas exigem servidor compatível. Uma discussão sem trabalho pendente não significa projeto concluído.';
+
+  @override
+  String get whats_new_531_maintenance =>
+      'Atualize servidores existentes compatíveis nas Configurações por SSH verificado. Parar e aplicar, reiniciar e reverter exigem aprovações explícitas separadas.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Traduções em polonês, melhorias no cache do catálogo e controles de seleção de modelos mais claros e acessíveis.';
 
   @override
   String get whats_new_531_discover_feedback =>
