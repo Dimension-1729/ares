@@ -526,8 +526,9 @@ class ServerMaintenanceController {
       }
       final action = data['action'] is String ? data['action'] as String : '';
       final stateName = data['state'] as String?;
-      final parsedState =
-          MaintenanceState.values.cast<MaintenanceState?>().firstWhere(
+      final parsedState = MaintenanceState.values
+          .cast<MaintenanceState?>()
+          .firstWhere(
             (s) => s?.name == stateName,
             orElse: () => MaintenanceState.unknown,
           )!;
@@ -536,13 +537,12 @@ class ServerMaintenanceController {
           .cast<MaintenanceOperation?>()
           .firstWhere((o) => o?.name == opName, orElse: () => null);
       final voiceStateName = data['voiceState'] as String?;
-      final parsedVoiceState =
-          MaintenanceVoiceState.values
-              .cast<MaintenanceVoiceState?>()
-              .firstWhere(
-                (v) => v?.name == voiceStateName,
-                orElse: () => MaintenanceVoiceState.none,
-              )!;
+      final parsedVoiceState = MaintenanceVoiceState.values
+          .cast<MaintenanceVoiceState?>()
+          .firstWhere(
+            (v) => v?.name == voiceStateName,
+            orElse: () => MaintenanceVoiceState.none,
+          )!;
       final identity = data['identity'] is String
           ? data['identity'] as String
           : null;
@@ -804,23 +804,31 @@ class ServerMaintenanceController {
             'voiceRestoreOrigin': prior['voiceRestoreOrigin'],
         },
       };
-      if (mutating) {
-        check();
-        if (!await prefs.setString(_key, jsonEncode(ledger))) {
-          throw StateError('ledger_failed');
-        }
-        check();
-        await prefs.reload();
-        check();
-        if (prefs.getString(_key) != jsonEncode(ledger)) {
-          throw StateError('ledger_mismatch');
-        }
-      }
       emit(MaintenancePhase.connecting);
       final channel = await _connect(host, password, check);
       _channel = channel;
       try {
         check();
+        // Connecting/authenticating cannot execute a maintenance operation.
+        // Do not create a false uncertain mutation when connection fails.
+        // Recheck any journal change during that await, then durably record
+        // and read back intent BEFORE execute can dispatch remote code.
+        await prefs.reload();
+        check();
+        if (prefs.getString(_key) != saved) {
+          throw StateError('ledger_mismatch');
+        }
+        if (mutating) {
+          if (!await prefs.setString(_key, jsonEncode(ledger))) {
+            throw StateError('ledger_failed');
+          }
+          check();
+          await prefs.reload();
+          check();
+          if (prefs.getString(_key) != jsonEncode(ledger)) {
+            throw StateError('ledger_mismatch');
+          }
+        }
         admitted = mutating;
         emit(MaintenancePhase.sendingRequest);
         if (channel is MaintenanceSsh) {
