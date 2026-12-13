@@ -35275,6 +35275,774 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update cancelled before applying Core. Old Core and the verified Voice service are running.'**
   String get maintenance_cancelled_voice_restored;
+
+  /// No description provided for @maintenance_ux_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your server'**
+  String get maintenance_ux_title;
+
+  /// No description provided for @maintenance_ux_benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Enables working group task links and completion on your server.'**
+  String get maintenance_ux_benefit;
+
+  /// No description provided for @maintenance_ux_target_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Target server'**
+  String get maintenance_ux_target_label;
+
+  /// No description provided for @maintenance_ux_not_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get maintenance_ux_not_checked;
+
+  /// No description provided for @maintenance_ux_not_checked_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your server to begin. Checking is read-only — nothing will be stopped or changed.'**
+  String get maintenance_ux_not_checked_hint;
+
+  /// No description provided for @maintenance_ux_last_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last observed at {time}'**
+  String maintenance_ux_last_checked(String time);
+
+  /// No description provided for @maintenance_ux_saved_record_banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved from an earlier session — recheck needed for current server status.'**
+  String get maintenance_ux_saved_record_banner;
+
+  /// No description provided for @maintenance_ux_badge_not_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get maintenance_ux_badge_not_checked;
+
+  /// No description provided for @maintenance_ux_badge_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get maintenance_ux_badge_checking;
+
+  /// No description provided for @maintenance_ux_badge_ready_to_prepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to prepare'**
+  String get maintenance_ux_badge_ready_to_prepare;
+
+  /// No description provided for @maintenance_ux_badge_busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Server busy'**
+  String get maintenance_ux_badge_busy;
+
+  /// No description provided for @maintenance_ux_badge_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready'**
+  String get maintenance_ux_badge_blocked;
+
+  /// No description provided for @maintenance_ux_badge_prepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Files prepared'**
+  String get maintenance_ux_badge_prepared;
+
+  /// No description provided for @maintenance_ux_badge_restart_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart required'**
+  String get maintenance_ux_badge_restart_required;
+
+  /// No description provided for @maintenance_ux_badge_awaiting_verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting verification'**
+  String get maintenance_ux_badge_awaiting_verify;
+
+  /// No description provided for @maintenance_ux_badge_voice_paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice paused'**
+  String get maintenance_ux_badge_voice_paused;
+
+  /// No description provided for @maintenance_ux_badge_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get maintenance_ux_badge_updated;
+
+  /// No description provided for @maintenance_ux_badge_rolled_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous version restored'**
+  String get maintenance_ux_badge_rolled_back;
+
+  /// No description provided for @maintenance_ux_badge_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Update cancelled'**
+  String get maintenance_ux_badge_cancelled;
+
+  /// No description provided for @maintenance_ux_badge_uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Status check needed'**
+  String get maintenance_ux_badge_uncertain;
+
+  /// No description provided for @maintenance_ux_steps_heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Update steps'**
+  String get maintenance_ux_steps_heading;
+
+  /// No description provided for @maintenance_ux_step_check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get maintenance_ux_step_check;
+
+  /// No description provided for @maintenance_ux_step_prepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get maintenance_ux_step_prepare;
+
+  /// No description provided for @maintenance_ux_step_install.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get maintenance_ux_step_install;
+
+  /// No description provided for @maintenance_ux_step_restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart & verify'**
+  String get maintenance_ux_step_restart;
+
+  /// No description provided for @maintenance_ux_step_restore_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Voice'**
+  String get maintenance_ux_step_restore_voice;
+
+  /// No description provided for @maintenance_ux_phase_preparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing verified update check...'**
+  String get maintenance_ux_phase_preparing;
+
+  /// No description provided for @maintenance_ux_phase_connecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting over SSH...'**
+  String get maintenance_ux_phase_connecting;
+
+  /// No description provided for @maintenance_ux_phase_sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending request to server...'**
+  String get maintenance_ux_phase_sending;
+
+  /// No description provided for @maintenance_ux_phase_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for server result...'**
+  String get maintenance_ux_phase_waiting;
+
+  /// No description provided for @maintenance_ux_phase_verifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying authenticated server runtime...'**
+  String get maintenance_ux_phase_verifying;
+
+  /// No description provided for @maintenance_ux_elapsed_seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Elapsed: {seconds}s'**
+  String maintenance_ux_elapsed_seconds(int seconds);
+
+  /// No description provided for @maintenance_ux_cta_check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check server'**
+  String get maintenance_ux_cta_check;
+
+  /// No description provided for @maintenance_ux_cta_check_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Check server again'**
+  String get maintenance_ux_cta_check_again;
+
+  /// No description provided for @maintenance_ux_cta_prepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare update'**
+  String get maintenance_ux_cta_prepare;
+
+  /// No description provided for @maintenance_ux_cta_prepare_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Voice & prepare'**
+  String get maintenance_ux_cta_prepare_voice;
+
+  /// No description provided for @maintenance_ux_cta_install.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop server & install'**
+  String get maintenance_ux_cta_install;
+
+  /// No description provided for @maintenance_ux_cta_restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart & verify server'**
+  String get maintenance_ux_cta_restart;
+
+  /// No description provided for @maintenance_ux_cta_restore_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Voice service'**
+  String get maintenance_ux_cta_restore_voice;
+
+  /// No description provided for @maintenance_ux_cta_cancel_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel update & restore Voice'**
+  String get maintenance_ux_cta_cancel_voice;
+
+  /// No description provided for @maintenance_ux_cta_check_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Check update status'**
+  String get maintenance_ux_cta_check_status;
+
+  /// No description provided for @maintenance_ux_cta_reconcile_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Check pending Voice status'**
+  String get maintenance_ux_cta_reconcile_voice;
+
+  /// No description provided for @maintenance_ux_cta_rollback.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll back to previous files'**
+  String get maintenance_ux_cta_rollback;
+
+  /// No description provided for @maintenance_ux_cta_restart_old.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart previous server'**
+  String get maintenance_ux_cta_restart_old;
+
+  /// No description provided for @maintenance_ux_cta_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & allow future updates'**
+  String get maintenance_ux_cta_finish;
+
+  /// No description provided for @maintenance_ux_cta_recheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Recheck server'**
+  String get maintenance_ux_cta_recheck;
+
+  /// No description provided for @maintenance_ux_state_ready_prepare_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Server check passed. Your server is ready to prepare the update. Preparing downloads and verifies backups without stopping your server or changing Core files.'**
+  String get maintenance_ux_state_ready_prepare_body;
+
+  /// No description provided for @maintenance_ux_state_ready_prepare_voice_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Server check passed. Your standalone Voice service is idle and can be paused safely while updating. Preparing does not change Core files.'**
+  String get maintenance_ux_state_ready_prepare_voice_body;
+
+  /// No description provided for @maintenance_ux_state_busy_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The server or Voice service is currently busy. Wait until active work finishes, then check again. No services were stopped and no files were changed.'**
+  String get maintenance_ux_state_busy_body;
+
+  /// No description provided for @maintenance_ux_state_unsupported_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This server setup is not ready for an automatic update right now. No services were stopped and no files were changed.'**
+  String get maintenance_ux_state_unsupported_body;
+
+  /// No description provided for @maintenance_ux_state_staged_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Update files are prepared. Your server is unchanged and still running the previous version. Installing will briefly stop your server and apply the new files; restarting requires a separate approval.'**
+  String get maintenance_ux_state_staged_body;
+
+  /// No description provided for @maintenance_ux_state_staged_voice_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice service is paused for this update. You can install now, or cancel and restore Voice without changing Core.'**
+  String get maintenance_ux_state_staged_voice_note;
+
+  /// No description provided for @maintenance_ux_state_voice_stopped_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice was paused, but preparing the update was refused before any Core files changed. Core is unchanged — restore Voice now.'**
+  String get maintenance_ux_state_voice_stopped_body;
+
+  /// No description provided for @maintenance_ux_state_applied_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Update files are installed and your server is currently offline. Approve restart to bring your server back online and verify group task completion.'**
+  String get maintenance_ux_state_applied_body;
+
+  /// No description provided for @maintenance_ux_state_activated_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The server restarted, but the updated group task feature has not been confirmed yet. Check update status — do not restart again.'**
+  String get maintenance_ux_state_activated_body;
+
+  /// No description provided for @maintenance_ux_state_core_verified_voice_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The server update is verified, but Voice is still paused. Restore Voice to finish the update.'**
+  String get maintenance_ux_state_core_verified_voice_body;
+
+  /// No description provided for @maintenance_ux_state_ready_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is updated and verified. Group task links and completion are ready to use.'**
+  String get maintenance_ux_state_ready_body;
+
+  /// No description provided for @maintenance_ux_state_ready_voice_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Voice service has also been restored and verified running.'**
+  String get maintenance_ux_state_ready_voice_note;
+
+  /// No description provided for @maintenance_ux_state_rolled_back_stopped_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The previous server files were restored and verified. Your server is currently offline and has not been updated. Restart the previous server when ready.'**
+  String get maintenance_ux_state_rolled_back_stopped_body;
+
+  /// No description provided for @maintenance_ux_state_rolled_back_running_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is running the restored previous version. The new update is not installed.'**
+  String get maintenance_ux_state_rolled_back_running_body;
+
+  /// No description provided for @maintenance_ux_state_cancelled_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The update was cancelled before Core files changed. Your previous server and Voice service are running.'**
+  String get maintenance_ux_state_cancelled_body;
+
+  /// No description provided for @maintenance_ux_state_pending_local_body.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier update record was found on this device. This is a saved local record, not a live server check — recheck update status before taking another step.'**
+  String get maintenance_ux_state_pending_local_body;
+
+  /// No description provided for @maintenance_ux_state_unknown_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The last update step could not be confirmed. Do not repeat it. Check the saved receipt on your server to see its actual state.'**
+  String get maintenance_ux_state_unknown_body;
+
+  /// No description provided for @maintenance_ux_state_refused_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this step to protect your installation. Check the reason below before continuing.'**
+  String get maintenance_ux_state_refused_body;
+
+  /// No description provided for @maintenance_ux_ssh_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in over SSH to {host}. Your password is used once and never saved.'**
+  String maintenance_ux_ssh_body(String host);
+
+  /// No description provided for @maintenance_ux_ssh_host_helper.
+  ///
+  /// In en, this message translates to:
+  /// **'Must match this server host: {host}'**
+  String maintenance_ux_ssh_host_helper(String host);
+
+  /// No description provided for @maintenance_ux_confirm_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {target}'**
+  String maintenance_ux_confirm_target(String target);
+
+  /// No description provided for @maintenance_ux_confirm_inspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a read-only check on this server? Nothing will be stopped and no files will be changed.'**
+  String get maintenance_ux_confirm_inspect;
+
+  /// No description provided for @maintenance_ux_confirm_stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare verified update backups on this server? Your server stays online and Core files will not change.'**
+  String get maintenance_ux_confirm_stage;
+
+  /// No description provided for @maintenance_ux_confirm_stage_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the idle Voice service and prepare verified update backups? Core files will not change at this step.'**
+  String get maintenance_ux_confirm_stage_voice;
+
+  /// No description provided for @maintenance_ux_confirm_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporarily stop your server and dashboard to install the verified update files? Settings, models, and rooms are preserved. Restart requires a separate confirmation.'**
+  String get maintenance_ux_confirm_apply;
+
+  /// No description provided for @maintenance_ux_confirm_activate.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart your server with the updated files and verify group task completion? Settings, models, and rooms stay unchanged.'**
+  String get maintenance_ux_confirm_activate;
+
+  /// No description provided for @maintenance_ux_confirm_restore_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your standalone Voice service again and verify it is running?'**
+  String get maintenance_ux_confirm_restore_voice;
+
+  /// No description provided for @maintenance_ux_confirm_cancel_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this update without changing Core files and restart your Voice service?'**
+  String get maintenance_ux_confirm_cancel_voice;
+
+  /// No description provided for @maintenance_ux_confirm_receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the server\'s saved update receipt? This is read-only and will not stop or change anything.'**
+  String get maintenance_ux_confirm_receipt;
+
+  /// No description provided for @maintenance_ux_confirm_reconcile_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the pending Voice step without repeating it? Nothing will be stopped or started.'**
+  String get maintenance_ux_confirm_reconcile_voice;
+
+  /// No description provided for @maintenance_ux_confirm_rollback.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the previous verified Core files and keep the server offline? Restarting requires a separate confirmation.'**
+  String get maintenance_ux_confirm_rollback;
+
+  /// No description provided for @maintenance_ux_confirm_restart_old.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart your server with the restored previous version? The new update will not be active.'**
+  String get maintenance_ux_confirm_restart_old;
+
+  /// No description provided for @maintenance_ux_confirm_renew.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify the completed update on the server and clear this finished record? Nothing will be stopped or restarted.'**
+  String get maintenance_ux_confirm_renew;
+
+  /// No description provided for @maintenance_ux_err_wrong_host_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong server host entered'**
+  String get maintenance_ux_err_wrong_host_title;
+
+  /// No description provided for @maintenance_ux_err_wrong_host_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This connection requires the exact host {host}. Enter {host} in the SSH dialog. No changes were made to your server.'**
+  String maintenance_ux_err_wrong_host_body(String host);
+
+  /// No description provided for @maintenance_ux_err_invalid_ssh_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid SSH details'**
+  String get maintenance_ux_err_invalid_ssh_title;
+
+  /// No description provided for @maintenance_ux_err_invalid_ssh_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the host, port, username, and SHA256 fingerprint format and try again. No changes were made to your server.'**
+  String get maintenance_ux_err_invalid_ssh_body;
+
+  /// No description provided for @maintenance_ux_err_missing_password_title.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH password required'**
+  String get maintenance_ux_err_missing_password_title;
+
+  /// No description provided for @maintenance_ux_err_missing_password_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your SSH password to connect. Passwords are never saved. No changes were made to your server.'**
+  String get maintenance_ux_err_missing_password_body;
+
+  /// No description provided for @maintenance_ux_err_host_key_title.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH host key fingerprint did not match'**
+  String get maintenance_ux_err_host_key_title;
+
+  /// No description provided for @maintenance_ux_err_host_key_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s SSH host key did not match the pinned fingerprint you entered. Verify the fingerprint before trying again. No changes were made to your server.'**
+  String get maintenance_ux_err_host_key_body;
+
+  /// No description provided for @maintenance_ux_err_auth_title.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH sign-in failed'**
+  String get maintenance_ux_err_auth_title;
+
+  /// No description provided for @maintenance_ux_err_auth_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your SSH username and password and try again. No changes were made to your server.'**
+  String get maintenance_ux_err_auth_body;
+
+  /// No description provided for @maintenance_ux_err_connection_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach server'**
+  String get maintenance_ux_err_connection_title;
+
+  /// No description provided for @maintenance_ux_err_connection_body_readonly.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that your server is online and reachable on the network, then try again. No changes were made to your server.'**
+  String get maintenance_ux_err_connection_body_readonly;
+
+  /// No description provided for @maintenance_ux_err_connection_body_uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped after this update step was sent. Do not assume the server is unchanged — check update status first.'**
+  String get maintenance_ux_err_connection_body_uncertain;
+
+  /// No description provided for @maintenance_ux_err_timeout_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Server did not respond in time'**
+  String get maintenance_ux_err_timeout_title;
+
+  /// No description provided for @maintenance_ux_err_timeout_body_readonly.
+  ///
+  /// In en, this message translates to:
+  /// **'The check timed out before finishing. Verify network connectivity and try again. No changes were made.'**
+  String get maintenance_ux_err_timeout_body_readonly;
+
+  /// No description provided for @maintenance_ux_err_timeout_body_uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'The request timed out after being sent. Check update status before taking another action.'**
+  String get maintenance_ux_err_timeout_body_uncertain;
+
+  /// No description provided for @maintenance_ux_err_target_changed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH target or saved record changed'**
+  String get maintenance_ux_err_target_changed_title;
+
+  /// No description provided for @maintenance_ux_err_target_changed_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the same SSH host, port, user, and fingerprint that started this update, or recheck first.'**
+  String get maintenance_ux_err_target_changed_body;
+
+  /// No description provided for @maintenance_ux_err_diff_release_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous update from another version is pending'**
+  String get maintenance_ux_err_diff_release_title;
+
+  /// No description provided for @maintenance_ux_err_diff_release_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Check update status first to finish or verify the earlier update record before starting a new one.'**
+  String get maintenance_ux_err_diff_release_body;
+
+  /// No description provided for @maintenance_ux_err_blocked_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Action blocked to protect your server'**
+  String get maintenance_ux_err_blocked_title;
+
+  /// No description provided for @maintenance_ux_err_blocked_body.
+  ///
+  /// In en, this message translates to:
+  /// **'An unfinished update is already recorded. Check update status instead of repeating a step.'**
+  String get maintenance_ux_err_blocked_body;
+
+  /// No description provided for @maintenance_ux_err_voice_not_restored_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice service must be restored first'**
+  String get maintenance_ux_err_voice_not_restored_title;
+
+  /// No description provided for @maintenance_ux_err_voice_not_restored_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore your paused Voice service before finishing this update record.'**
+  String get maintenance_ux_err_voice_not_restored_body;
+
+  /// No description provided for @maintenance_ux_err_unverified_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify running server'**
+  String get maintenance_ux_err_unverified_title;
+
+  /// No description provided for @maintenance_ux_err_unverified_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The server process could not be confirmed over the authenticated connection. Check update status after the server finishes starting.'**
+  String get maintenance_ux_err_unverified_body;
+
+  /// No description provided for @maintenance_ux_err_malformed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Server response could not be verified'**
+  String get maintenance_ux_err_malformed_title;
+
+  /// No description provided for @maintenance_ux_err_malformed_body_readonly.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unreadable or mismatched receipt. No changes were made to your server.'**
+  String get maintenance_ux_err_malformed_body_readonly;
+
+  /// No description provided for @maintenance_ux_err_malformed_body_uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unreadable receipt after the step was sent. Check update status before continuing.'**
+  String get maintenance_ux_err_malformed_body_uncertain;
+
+  /// No description provided for @maintenance_ux_err_stale_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Active server connection changed'**
+  String get maintenance_ux_err_stale_title;
+
+  /// No description provided for @maintenance_ux_err_stale_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to Server plugins and reopen this screen for your current server.'**
+  String get maintenance_ux_err_stale_body;
+
+  /// No description provided for @maintenance_ux_err_unknown_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get maintenance_ux_err_unknown_title;
+
+  /// No description provided for @maintenance_ux_err_unknown_body_readonly.
+  ///
+  /// In en, this message translates to:
+  /// **'The check could not be completed. No changes were made to your server. You can copy a safe diagnostic report below.'**
+  String get maintenance_ux_err_unknown_body_readonly;
+
+  /// No description provided for @maintenance_ux_err_unknown_body_uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'The step ended before confirmation was received. Check update status before continuing.'**
+  String get maintenance_ux_err_unknown_body_uncertain;
+
+  /// No description provided for @maintenance_ux_reason_busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Active work is running on the server or Voice service.'**
+  String get maintenance_ux_reason_busy;
+
+  /// No description provided for @maintenance_ux_reason_other_gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Another gateway process is running on this server.'**
+  String get maintenance_ux_reason_other_gateway;
+
+  /// No description provided for @maintenance_ux_reason_unsupported_env.
+  ///
+  /// In en, this message translates to:
+  /// **'This server\'s installation or service manager is not supported for automatic updates.'**
+  String get maintenance_ux_reason_unsupported_env;
+
+  /// No description provided for @maintenance_ux_reason_baseline.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s current files do not match the expected baseline version.'**
+  String get maintenance_ux_reason_baseline;
+
+  /// No description provided for @maintenance_ux_reason_lifecycle.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not confirm stopping or starting cleanly.'**
+  String get maintenance_ux_reason_lifecycle;
+
+  /// No description provided for @maintenance_ux_reason_voice_unavail.
+  ///
+  /// In en, this message translates to:
+  /// **'The standalone Voice service could not be controlled automatically.'**
+  String get maintenance_ux_reason_voice_unavail;
+
+  /// No description provided for @maintenance_ux_reason_generic.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this step to keep your setup safe.'**
+  String get maintenance_ux_reason_generic;
+
+  /// No description provided for @maintenance_ux_details_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details & recovery'**
+  String get maintenance_ux_details_title;
+
+  /// No description provided for @maintenance_ux_copy_diagnostic.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy diagnostic report'**
+  String get maintenance_ux_copy_diagnostic;
+
+  /// No description provided for @maintenance_ux_diagnostic_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic report copied (no passwords included).'**
+  String get maintenance_ux_diagnostic_copied;
+
+  /// No description provided for @maintenance_ux_details_version.
+  ///
+  /// In en, this message translates to:
+  /// **'Update version'**
+  String get maintenance_ux_details_version;
+
+  /// No description provided for @maintenance_ux_details_action_id.
+  ///
+  /// In en, this message translates to:
+  /// **'Action ID'**
+  String get maintenance_ux_details_action_id;
+
+  /// No description provided for @maintenance_ux_details_raw_state.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw state'**
+  String get maintenance_ux_details_raw_state;
+
+  /// No description provided for @maintenance_ux_details_raw_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic code'**
+  String get maintenance_ux_details_raw_code;
+
+  /// No description provided for @maintenance_ux_details_recovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery actions'**
+  String get maintenance_ux_details_recovery;
 }
 
 class _AppLocalizationsDelegate

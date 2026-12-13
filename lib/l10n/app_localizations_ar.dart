@@ -21579,4 +21579,467 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'تم إلغاء التحديث قبل تطبيق Core. يعمل Core القديم وخدمة Voice المُتحقق منها.';
+
+  @override
+  String get maintenance_ux_title => 'تحديث الخادم';
+
+  @override
+  String get maintenance_ux_benefit =>
+      'يفعّل روابط المهام الجماعية وإكمالها على خادمك.';
+
+  @override
+  String get maintenance_ux_target_label => 'الخادم المستهدف';
+
+  @override
+  String get maintenance_ux_not_checked => 'لم يتم الفحص بعد';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      'افحص خادمك للبدء. الفحص للقراءة فقط — لن يتوقف أي شيء ولن تتغير أي ملفات.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return 'آخر فحص في $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      'محفوظ من جلسة سابقة — يلزم إعادة الفحص لمعرفة حالة الخادم الحالية.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => 'لم يتم الفحص بعد';
+
+  @override
+  String get maintenance_ux_badge_checking => 'جارٍ التنفيذ';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => 'جاهز للتحضير';
+
+  @override
+  String get maintenance_ux_badge_busy => 'الخادم مشغول';
+
+  @override
+  String get maintenance_ux_badge_blocked => 'غير جاهز';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'تم تحضير الملفات';
+
+  @override
+  String get maintenance_ux_badge_restart_required => 'يلزم إعادة التشغيل';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => 'بانتظار التحقق';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'الصوت متوقف مؤقتًا';
+
+  @override
+  String get maintenance_ux_badge_updated => 'تم التحديث';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => 'تمت استعادة الإصدار السابق';
+
+  @override
+  String get maintenance_ux_badge_cancelled => 'تم إلغاء التحديث';
+
+  @override
+  String get maintenance_ux_badge_uncertain => 'يلزم فحص الحالة';
+
+  @override
+  String get maintenance_ux_steps_heading => 'خطوات التحديث';
+
+  @override
+  String get maintenance_ux_step_check => 'الفحص';
+
+  @override
+  String get maintenance_ux_step_prepare => 'التحضير';
+
+  @override
+  String get maintenance_ux_step_install => 'التثبيت';
+
+  @override
+  String get maintenance_ux_step_restart => 'إعادة التشغيل والتحقق';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'استعادة الصوت';
+
+  @override
+  String get maintenance_ux_phase_preparing => 'جارٍ تجهيز فحص التحديث...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'جارٍ الاتصال عبر SSH...';
+
+  @override
+  String get maintenance_ux_phase_sending => 'جارٍ إرسال الطلب إلى الخادم...';
+
+  @override
+  String get maintenance_ux_phase_waiting => 'بانتظار نتيجة الخادم...';
+
+  @override
+  String get maintenance_ux_phase_verifying => 'جارٍ التحقق من تشغيل الخادم...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return 'المنقضي: $seconds ث';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'فحص الخادم';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'إعادة فحص الخادم';
+
+  @override
+  String get maintenance_ux_cta_prepare => 'تحضير التحديث';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'إيقاف الصوت مؤقتًا والتحضير';
+
+  @override
+  String get maintenance_ux_cta_install => 'إيقاف الخادم والتثبيت';
+
+  @override
+  String get maintenance_ux_cta_restart => 'إعادة التشغيل والتحقق';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'استعادة خدمة الصوت';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => 'إلغاء التحديث واستعادة الصوت';
+
+  @override
+  String get maintenance_ux_cta_check_status => 'فحص حالة التحديث';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => 'فحص حالة الصوت المعلّقة';
+
+  @override
+  String get maintenance_ux_cta_rollback => 'العودة إلى الملفات السابقة';
+
+  @override
+  String get maintenance_ux_cta_restart_old => 'تشغيل الخادم السابق';
+
+  @override
+  String get maintenance_ux_cta_finish => 'التحقق والسماح بتحديثات لاحقة';
+
+  @override
+  String get maintenance_ux_cta_recheck => 'إعادة فحص الخادم';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'نجح فحص الخادم. خادمك جاهز لتحضير التحديث دون إيقاف الخادم أو تعديل ملفات النواة.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'نجح فحص الخادم. خدمة الصوت خاملة ويمكن إيقافها مؤقتًا بأمان أثناء التحديث دون تعديل ملفات النواة الآن.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'الخادم أو خدمة الصوت مشغولان حاليًا. انتظر حتى ينتهي العمل ثم افحص مجددًا. لم يتغير شيء.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'إعداد الخادم غير جاهز للتحديث التلقائي الآن. لم يتوقف أي شيء ولم تتغير الملفات.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      'تم تحضير ملفات التحديث. خادمك لم يتغير وما زال يعمل بالإصدار السابق. التثبيت سيوقف الخادم مؤقتًا ويتطلب إعادة التشغيل موافقة منفصلة.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'خدمة الصوت متوقفة مؤقتًا لهذا التحديث. يمكنك التثبيت الآن أو الإلغاء واستعادة الصوت دون تغيير النواة.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'تم إيقاف الصوت مؤقتًا، لكن تم رفض التحضير قبل تغيير أي ملف نواة. استعد الصوت الآن.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      'تم تثبيت ملفات التحديث والخادم غير متصل حاليًا. وافق على إعادة التشغيل لتشغيله والتحقق من الميزة.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'تمت إعادة تشغيل الخادم لكن لم يتم تأكيد الميزة بعد. افحص حالة التحديث ولا تُعد التشغيل مجددًا.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'تم التحقق من تحديث الخادم، لكن خدمة الصوت ما زالت متوقفة مؤقتًا. استعد الصوت لإتمام التحديث.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'تم تحديث خادمك والتحقق منه بنجاح. روابط المهام الجماعية جاهزة للاستخدام.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'تمت استعادة خدمة الصوت والتأكد من تشغيلها.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      'تمت استعادة الملفات السابقة والتحقق منها. الخادم متوقف حاليًا ولم يتم تحديثه. أعد تشغيل الخادم السابق عند الجاهزية.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'خادمك يعمل بالإصدار السابق المستعاد. التحديث الجديد غير مثبّت.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'تم إلغاء التحديث قبل تغيير ملفات النواة. الخادم السابق وخدمة الصوت يعملان.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'تم العثور على سجل تحديث سابق على هذا الجهاز. هذا سجل محلي وليس فحصًا حيًا — افحص حالة التحديث قبل أي خطوة أخرى.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      'تعذر تأكيد الخطوة الأخيرة. لا تكررها. افحص الإيصال المحفوظ على الخادم لمعرفة حالته الفعلية.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'رفض الخادم هذه الخطوة لحماية التثبيت. راجع السبب أدناه قبل المتابعة.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return 'سجّل الدخول عبر SSH إلى $host. تُستخدم كلمة المرور مرة واحدة ولا تُحفظ أبدًا.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'يجب أن يطابق مضيف الخادم: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return 'الهدف: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      'إجراء فحص للقراءة فقط على هذا الخادم؟ لن يتوقف أي شيء ولن تتغير الملفات.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      'تحضير نسخ التحديث الاحتياطية على هذا الخادم؟ يبقى الخادم متصلًا ولا تتغير ملفات النواة.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      'إيقاف خدمة الصوت الخاملة مؤقتًا وتحضير ملفات التحديث؟ لن تتغير ملفات النواة في هذه الخطوة.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      'إيقاف الخادم ولوحة التحكم مؤقتًا لتثبيت ملفات التحديث؟ تبقى الإعدادات والنماذج والغرف محفوظة. إعادة التشغيل تتطلب موافقة منفصلة.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      'إعادة تشغيل الخادم بالملفات المحدثة والتحقق من إكمال المهام الجماعية؟ تبقى الإعدادات والنماذج والغرف كما هي.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      'إعادة تشغيل خدمة الصوت المستقلة والتحقق من عملها؟';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'إلغاء التحديث دون تغيير ملفات النواة وإعادة تشغيل خدمة الصوت؟';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      'قراءة إيصال التحديث المحفوظ على الخادم؟ هذه العملية للقراءة فقط ولن توقف أو تغيّر أي شيء.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      'فحص خطوة الصوت المعلّقة دون تكرارها؟ لن يتم إيقاف أو تشغيل أي خدمة.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      'استعادة ملفات النواة السابقة وإبقاء الخادم متوقفًا؟ إعادة التشغيل تتطلب موافقة منفصلة.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      'إعادة تشغيل الخادم بالإصدار السابق المستعاد؟ لن يكون التحديث الجديد نشطًا.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      'التحقق من التحديث المكتمل ومسح هذا السجل المنتهي؟ لن يتوقف أو يُعاد تشغيل أي شيء.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => 'تم إدخال مضيف خادم خاطئ';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'يتطلب هذا الاتصال المضيف $host بالضبط. أدخل $host في نافذة SSH. لم يتم إجراء أي تغييرات على خادمك.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'بيانات SSH غير صالحة';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'تحقق من المضيف والمنفذ واسم المستخدم وبصمة SHA256 وحاول مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title =>
+      'كلمة مرور SSH مطلوبة';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      'أدخل كلمة مرور SSH للاتصال. لا يتم حفظ كلمات المرور أبدًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_host_key_title =>
+      'بصمة مفتاح مضيف SSH غير مطابقة';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'لم تطابق بصمة مفتاح الخادم البصمة التي أدخلتها. تحقق منها قبل المحاولة مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'فشل تسجيل الدخول عبر SSH';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'تحقق من اسم المستخدم وكلمة مرور SSH وحاول مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_connection_title => 'تعذر الوصول إلى الخادم';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'تأكد من أن الخادم متصل بالشبكة ثم حاول مجددًا. لم يتم إجراء أي تغييرات.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      'انقطع الاتصال بعد إرسال هذه الخطوة. لا تفترض أن الخادم لم يتغير — افحص حالة التحديث أولًا.';
+
+  @override
+  String get maintenance_ux_err_timeout_title =>
+      'لم يستجب الخادم في الوقت المحدد';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      'انتهت مهلة الفحص قبل الاكتمال. تحقق من الشبكة وحاول مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      'انتهت مهلة الطلب بعد إرساله. افحص حالة التحديث قبل أي إجراء آخر.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title =>
+      'تغيّر هدف SSH أو السجل المحفوظ';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      'استخدم نفس مضيف ومنفذ ومستخدم وبصمة SSH التي بدأت هذا التحديث، أو أعد الفحص أولًا.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title =>
+      'يوجد تحديث معلق من إصدار آخر';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      'افحص حالة التحديث أولًا لإتمام السجل السابق قبل بدء تحديث جديد.';
+
+  @override
+  String get maintenance_ux_err_blocked_title => 'تم حظر الإجراء لحماية خادمك';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      'يوجد تحديث غير مكتمل مسجل بالفعل. افحص حالة التحديث بدلًا من تكرار الخطوة.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      'يجب استعادة خدمة الصوت أولًا';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'استعد خدمة الصوت المتوقفة مؤقتًا قبل إنهاء هذا السجل.';
+
+  @override
+  String get maintenance_ux_err_unverified_title =>
+      'تعذر التحقق من الخادم العامل';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      'تعذر تأكيد عملية الخادم عبر الاتصال الموثق. افحص حالة التحديث بعد اكتمال التشغيل.';
+
+  @override
+  String get maintenance_ux_err_malformed_title =>
+      'تعذر التحقق من استجابة الخادم';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'أعاد الخادم إيصالًا غير مقروء أو غير مطابق. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      'أعاد الخادم إيصالًا غير مقروء بعد إرسال الخطوة. افحص حالة التحديث قبل المتابعة.';
+
+  @override
+  String get maintenance_ux_err_stale_title => 'تغيّر اتصال الخادم النشط';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'عد إلى إضافات الخادم وأعد فتح هذه الشاشة لخادمك الحالي.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'حدث خطأ ما';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      'تعذر إكمال الفحص. لم يتم تغيير شيء على خادمك. يمكنك نسخ تقرير تشخيص آمن أدناه.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      'انتهت الخطوة قبل تلقي التأكيد. افحص حالة التحديث قبل المتابعة.';
+
+  @override
+  String get maintenance_ux_reason_busy =>
+      'يوجد عمل نشط على الخادم أو خدمة الصوت.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'تعمل عملية بوابة أخرى على هذا الخادم.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'تثبيت هذا الخادم أو مدير الخدمة غير مدعوم للتحديث التلقائي.';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      'ملفات الخادم الحالية لا تطابق الإصدار الأساسي المتوقع.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      'لم يؤكد الخادم الإيقاف أو التشغيل بشكل سليم.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      'تعذر التحكم في خدمة الصوت المستقلة تلقائيًا.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      'رفض الخادم هذه الخطوة للحفاظ على أمان إعدادك.';
+
+  @override
+  String get maintenance_ux_details_title => 'التفاصيل التقنية والاسترداد';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => 'نسخ تقرير التشخيص';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      'تم نسخ تقرير التشخيص (بدون أي كلمات مرور).';
+
+  @override
+  String get maintenance_ux_details_version => 'إصدار التحديث';
+
+  @override
+  String get maintenance_ux_details_action_id => 'معرّف الإجراء';
+
+  @override
+  String get maintenance_ux_details_raw_state => 'الحالة الخام';
+
+  @override
+  String get maintenance_ux_details_raw_code => 'رمز التشخيص';
+
+  @override
+  String get maintenance_ux_details_recovery => 'إجراءات الاسترداد';
 }

@@ -20530,6 +20530,442 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_title => '更新你的服务器';
+
+  @override
+  String get maintenance_ux_benefit => '在你的服务器上启用可用的群组任务链接与完成功能。';
+
+  @override
+  String get maintenance_ux_target_label => '目标服务器';
+
+  @override
+  String get maintenance_ux_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '检查你的服务器以开始。检查为只读操作，不会停止服务或更改文件。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '上次检查时间：$time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '来自上次会话的本地记录 — 请重新检查以确认服务器当前状态。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_badge_checking => '进行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '可以准备';
+
+  @override
+  String get maintenance_ux_badge_busy => '服务器忙碌';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未就绪';
+
+  @override
+  String get maintenance_ux_badge_prepared => '文件已准备';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '需要重启';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '等待验证';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 已暂停';
+
+  @override
+  String get maintenance_ux_badge_updated => '已更新';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '已恢复旧版本';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '已取消更新';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '需要检查状态';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新步骤';
+
+  @override
+  String get maintenance_ux_step_check => '检查';
+
+  @override
+  String get maintenance_ux_step_prepare => '准备';
+
+  @override
+  String get maintenance_ux_step_install => '安装';
+
+  @override
+  String get maintenance_ux_step_restart => '重启并验证';
+
+  @override
+  String get maintenance_ux_step_restore_voice => '恢复 Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing => '正在准备验证检查...';
+
+  @override
+  String get maintenance_ux_phase_connecting => '正在通过 SSH 连接...';
+
+  @override
+  String get maintenance_ux_phase_sending => '正在向服务器发送请求...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '正在等待服务器结果...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '正在验证已认证的服务器运行状态...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '已用时：$seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '检查服务器';
+
+  @override
+  String get maintenance_ux_cta_check_again => '重新检查服务器';
+
+  @override
+  String get maintenance_ux_cta_prepare => '准备更新';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => '暂停 Voice 并准备';
+
+  @override
+  String get maintenance_ux_cta_install => '停止服务器并安装';
+
+  @override
+  String get maintenance_ux_cta_restart => '重启并验证服务器';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => '检查更新状态';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '检查待处理的 Voice 状态';
+
+  @override
+  String get maintenance_ux_cta_rollback => '回滚到旧文件';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '重启旧版本服务器';
+
+  @override
+  String get maintenance_ux_cta_finish => '验证并允许后续更新';
+
+  @override
+  String get maintenance_ux_cta_recheck => '重新检查';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '服务器检查已通过。现在可以准备更新备份，此步骤不会停止服务器，也不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '服务器检查已通过。独立 Voice 服务当前空闲，可在更新期间安全暂停。准备阶段不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '服务器或 Voice 服务正在忙碌。请等待当前任务完成后重新检查。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '当前服务器环境暂不支持自动更新。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新文件已准备就绪。服务器仍保持旧版本运行且未修改。安装会短暂停止服务器，重启需要单独确认。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice 服务已为此更新暂停。你可以立即安装，或取消并恢复 Voice（不修改 Core）。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice 已暂停，但在修改 Core 之前准备被拒绝。Core 未被更改，请立即恢复 Voice。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新文件已安装，服务器当前已离线。请批准重启以恢复上线并验证群组任务功能。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '服务器已重启，但新功能尚未确认。请检查更新状态，不要重复重启。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '服务器更新已验证，但 Voice 仍处于暂停状态。请恢复 Voice 以完成更新。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '你的服务器已完成更新并验证通过。群组任务链接与完成功能现已可用。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note => '你的 Voice 服务也已恢复并确认运行。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '旧版服务器文件已恢复并验证。服务器当前离线且未更新。准备好后请重启旧版本服务器。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '服务器正在运行已恢复的旧版本。新更新尚未安装。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      '更新已在修改 Core 前取消。旧版服务器与 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '在此设备上发现早期的更新记录。这只是本地保存的记录，并非服务器实时状态 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '无法确认上一步结果。请勿重复操作，先检查服务器上保存的回执。';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      '为保护你的安装环境，服务器拒绝了此步骤。请查看下方原因。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '通过 SSH 登录到 $host。你的密码仅使用一次，绝不保存。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '必须与此服务器主机一致：$host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '目标：$target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect => '对此服务器执行只读检查？不会停止服务或修改文件。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '在此服务器上准备已验证的更新备份？服务器保持在线，Core 文件不会变更。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '暂停空闲的 Voice 服务并准备更新备份？此步骤不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '暂时停止服务器和控制台以安装更新文件？设置、模型与房间均会保留。重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '使用更新后的文件重启服务器并验证群组任务功能？设置、模型与房间保持不变。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice => '重新启动独立 Voice 服务并验证其运行？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      '不修改 Core 文件，取消更新并重启 Voice 服务？';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      '读取服务器保存的更新回执？此操作为只读，不会停止或更改任何内容。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '在不重复操作的情况下检查待处理的 Voice 步骤？不会停止或启动任何服务。';
+
+  @override
+  String get maintenance_ux_confirm_rollback => '恢复旧版 Core 文件并保持服务器离线？重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old => '使用恢复的旧版本重启服务器？新更新不会生效。';
+
+  @override
+  String get maintenance_ux_confirm_renew => '验证已完成的更新并清除此记录？不会停止或重启任何服务。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '输入的服务器主机不正确';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '此连接要求准确主机 $host。请在 SSH 对话框中输入 $host。未对服务器做任何更改。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 信息无效';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '请检查主机、端口、用户名与 SHA256 指纹格式后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => '需要 SSH 密码';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '请输入 SSH 密码以连接。密码绝不保存。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 主机密钥指纹不匹配';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      '服务器密钥与输入的固定指纹不匹配。请核实后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 登录失败';
+
+  @override
+  String get maintenance_ux_err_auth_body => '请检查 SSH 用户名和密码后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_title => '无法连接到服务器';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '请确认服务器在线且网络可达后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '发送更新步骤后连接中断。切勿假定服务器未变 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '服务器响应超时';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '检查超时未完成。请检查网络后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '请求发送后超时。继续前请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 目标或保存记录已变化';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '请使用发起更新时的同一 SSH 主机、端口、用户和指纹，或先重新检查。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '存在其他版本的未完成更新';
+
+  @override
+  String get maintenance_ux_err_diff_release_body => '开始新更新前，请先检查更新状态以完成早期记录。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '已阻止此操作以保护服务器';
+
+  @override
+  String get maintenance_ux_err_blocked_body => '已有未完成的更新记录。请检查更新状态，不要重复执行。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title => '必须先恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '结束此更新记录前，请先恢复暂停的 Voice 服务。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '无法验证正在运行的服务器';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '无法通过认证连接确认服务器进程。请待启动完成后检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '无法验证服务器响应';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '服务器返回了无法读取或不匹配的回执。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '步骤发送后服务器返回了无法读取的回执。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_stale_title => '活动服务器连接已切换';
+
+  @override
+  String get maintenance_ux_err_stale_body => '请返回“服务器插件”并为当前服务器重新打开此页面。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '发生错误';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '无法完成检查。未对服务器做任何更改。你可以在下方复制安全的诊断报告。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '在收到确认前步骤已结束。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_reason_busy => '服务器或 Voice 服务正在处理活动任务。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env => '此服务器安装方式或服务管理器不支持自动更新。';
+
+  @override
+  String get maintenance_ux_reason_baseline => '服务器当前文件与预期基线版本不匹配。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => '服务器未能确认已正常停止或启动。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail => '无法自动控制独立 Voice 服务。';
+
+  @override
+  String get maintenance_ux_reason_generic => '为保护你的环境，服务器拒绝了此步骤。';
+
+  @override
+  String get maintenance_ux_details_title => '技术详情与恢复';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '复制诊断报告';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '已复制诊断报告（不含任何密码）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新版本';
+
+  @override
+  String get maintenance_ux_details_action_id => '操作 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '原始状态';
+
+  @override
+  String get maintenance_ux_details_raw_code => '诊断代码';
+
+  @override
+  String get maintenance_ux_details_recovery => '恢复操作';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -41058,6 +41494,442 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get maintenance_cancelled_voice_restored =>
       '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_title => '更新你的服务器';
+
+  @override
+  String get maintenance_ux_benefit => '在你的服务器上启用可用的群组任务链接与完成功能。';
+
+  @override
+  String get maintenance_ux_target_label => '目标服务器';
+
+  @override
+  String get maintenance_ux_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '检查你的服务器以开始。检查为只读操作，不会停止服务或更改文件。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '上次检查时间：$time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '来自上次会话的本地记录 — 请重新检查以确认服务器当前状态。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_badge_checking => '进行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '可以准备';
+
+  @override
+  String get maintenance_ux_badge_busy => '服务器忙碌';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未就绪';
+
+  @override
+  String get maintenance_ux_badge_prepared => '文件已准备';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '需要重启';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '等待验证';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 已暂停';
+
+  @override
+  String get maintenance_ux_badge_updated => '已更新';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '已恢复旧版本';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '已取消更新';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '需要检查状态';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新步骤';
+
+  @override
+  String get maintenance_ux_step_check => '检查';
+
+  @override
+  String get maintenance_ux_step_prepare => '准备';
+
+  @override
+  String get maintenance_ux_step_install => '安装';
+
+  @override
+  String get maintenance_ux_step_restart => '重启并验证';
+
+  @override
+  String get maintenance_ux_step_restore_voice => '恢复 Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing => '正在准备验证检查...';
+
+  @override
+  String get maintenance_ux_phase_connecting => '正在通过 SSH 连接...';
+
+  @override
+  String get maintenance_ux_phase_sending => '正在向服务器发送请求...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '正在等待服务器结果...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '正在验证已认证的服务器运行状态...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '已用时：$seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '检查服务器';
+
+  @override
+  String get maintenance_ux_cta_check_again => '重新检查服务器';
+
+  @override
+  String get maintenance_ux_cta_prepare => '准备更新';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => '暂停 Voice 并准备';
+
+  @override
+  String get maintenance_ux_cta_install => '停止服务器并安装';
+
+  @override
+  String get maintenance_ux_cta_restart => '重启并验证服务器';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => '检查更新状态';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '检查待处理的 Voice 状态';
+
+  @override
+  String get maintenance_ux_cta_rollback => '回滚到旧文件';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '重启旧版本服务器';
+
+  @override
+  String get maintenance_ux_cta_finish => '验证并允许后续更新';
+
+  @override
+  String get maintenance_ux_cta_recheck => '重新检查';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '服务器检查已通过。现在可以准备更新备份，此步骤不会停止服务器，也不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '服务器检查已通过。独立 Voice 服务当前空闲，可在更新期间安全暂停。准备阶段不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '服务器或 Voice 服务正在忙碌。请等待当前任务完成后重新检查。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '当前服务器环境暂不支持自动更新。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新文件已准备就绪。服务器仍保持旧版本运行且未修改。安装会短暂停止服务器，重启需要单独确认。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice 服务已为此更新暂停。你可以立即安装，或取消并恢复 Voice（不修改 Core）。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice 已暂停，但在修改 Core 之前准备被拒绝。Core 未被更改，请立即恢复 Voice。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新文件已安装，服务器当前已离线。请批准重启以恢复上线并验证群组任务功能。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '服务器已重启，但新功能尚未确认。请检查更新状态，不要重复重启。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '服务器更新已验证，但 Voice 仍处于暂停状态。请恢复 Voice 以完成更新。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '你的服务器已完成更新并验证通过。群组任务链接与完成功能现已可用。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note => '你的 Voice 服务也已恢复并确认运行。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '旧版服务器文件已恢复并验证。服务器当前离线且未更新。准备好后请重启旧版本服务器。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '服务器正在运行已恢复的旧版本。新更新尚未安装。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      '更新已在修改 Core 前取消。旧版服务器与 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '在此设备上发现早期的更新记录。这只是本地保存的记录，并非服务器实时状态 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '无法确认上一步结果。请勿重复操作，先检查服务器上保存的回执。';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      '为保护你的安装环境，服务器拒绝了此步骤。请查看下方原因。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '通过 SSH 登录到 $host。你的密码仅使用一次，绝不保存。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '必须与此服务器主机一致：$host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '目标：$target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect => '对此服务器执行只读检查？不会停止服务或修改文件。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '在此服务器上准备已验证的更新备份？服务器保持在线，Core 文件不会变更。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '暂停空闲的 Voice 服务并准备更新备份？此步骤不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '暂时停止服务器和控制台以安装更新文件？设置、模型与房间均会保留。重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '使用更新后的文件重启服务器并验证群组任务功能？设置、模型与房间保持不变。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice => '重新启动独立 Voice 服务并验证其运行？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      '不修改 Core 文件，取消更新并重启 Voice 服务？';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      '读取服务器保存的更新回执？此操作为只读，不会停止或更改任何内容。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '在不重复操作的情况下检查待处理的 Voice 步骤？不会停止或启动任何服务。';
+
+  @override
+  String get maintenance_ux_confirm_rollback => '恢复旧版 Core 文件并保持服务器离线？重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old => '使用恢复的旧版本重启服务器？新更新不会生效。';
+
+  @override
+  String get maintenance_ux_confirm_renew => '验证已完成的更新并清除此记录？不会停止或重启任何服务。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '输入的服务器主机不正确';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '此连接要求准确主机 $host。请在 SSH 对话框中输入 $host。未对服务器做任何更改。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 信息无效';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '请检查主机、端口、用户名与 SHA256 指纹格式后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => '需要 SSH 密码';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '请输入 SSH 密码以连接。密码绝不保存。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 主机密钥指纹不匹配';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      '服务器密钥与输入的固定指纹不匹配。请核实后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 登录失败';
+
+  @override
+  String get maintenance_ux_err_auth_body => '请检查 SSH 用户名和密码后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_title => '无法连接到服务器';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '请确认服务器在线且网络可达后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '发送更新步骤后连接中断。切勿假定服务器未变 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '服务器响应超时';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '检查超时未完成。请检查网络后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '请求发送后超时。继续前请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 目标或保存记录已变化';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '请使用发起更新时的同一 SSH 主机、端口、用户和指纹，或先重新检查。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '存在其他版本的未完成更新';
+
+  @override
+  String get maintenance_ux_err_diff_release_body => '开始新更新前，请先检查更新状态以完成早期记录。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '已阻止此操作以保护服务器';
+
+  @override
+  String get maintenance_ux_err_blocked_body => '已有未完成的更新记录。请检查更新状态，不要重复执行。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title => '必须先恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '结束此更新记录前，请先恢复暂停的 Voice 服务。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '无法验证正在运行的服务器';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '无法通过认证连接确认服务器进程。请待启动完成后检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '无法验证服务器响应';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '服务器返回了无法读取或不匹配的回执。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '步骤发送后服务器返回了无法读取的回执。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_stale_title => '活动服务器连接已切换';
+
+  @override
+  String get maintenance_ux_err_stale_body => '请返回“服务器插件”并为当前服务器重新打开此页面。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '发生错误';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '无法完成检查。未对服务器做任何更改。你可以在下方复制安全的诊断报告。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '在收到确认前步骤已结束。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_reason_busy => '服务器或 Voice 服务正在处理活动任务。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env => '此服务器安装方式或服务管理器不支持自动更新。';
+
+  @override
+  String get maintenance_ux_reason_baseline => '服务器当前文件与预期基线版本不匹配。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => '服务器未能确认已正常停止或启动。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail => '无法自动控制独立 Voice 服务。';
+
+  @override
+  String get maintenance_ux_reason_generic => '为保护你的环境，服务器拒绝了此步骤。';
+
+  @override
+  String get maintenance_ux_details_title => '技术详情与恢复';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '复制诊断报告';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '已复制诊断报告（不含任何密码）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新版本';
+
+  @override
+  String get maintenance_ux_details_action_id => '操作 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '原始状态';
+
+  @override
+  String get maintenance_ux_details_raw_code => '诊断代码';
+
+  @override
+  String get maintenance_ux_details_recovery => '恢复操作';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -61600,4 +62472,437 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get maintenance_cancelled_voice_restored =>
       '已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。';
+
+  @override
+  String get maintenance_ux_title => '更新你的伺服器';
+
+  @override
+  String get maintenance_ux_benefit => '在你的伺服器上啟用可用的群組任務連結與完成功能。';
+
+  @override
+  String get maintenance_ux_target_label => '目標伺服器';
+
+  @override
+  String get maintenance_ux_not_checked => '尚未檢查';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '檢查你的伺服器以開始。檢查為唯讀操作，不會停止服務或變更檔案。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '上次檢查時間：$time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '來自上次工作階段的本機紀錄 — 請重新檢查以確認伺服器目前狀態。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '尚未檢查';
+
+  @override
+  String get maintenance_ux_badge_checking => '進行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '可以準備';
+
+  @override
+  String get maintenance_ux_badge_busy => '伺服器忙碌';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未就緒';
+
+  @override
+  String get maintenance_ux_badge_prepared => '檔案已準備';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '需要重新啟動';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '等待驗證';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 已暫停';
+
+  @override
+  String get maintenance_ux_badge_updated => '已更新';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '已還原舊版本';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '已取消更新';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '需要檢查狀態';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新步驟';
+
+  @override
+  String get maintenance_ux_step_check => '檢查';
+
+  @override
+  String get maintenance_ux_step_prepare => '準備';
+
+  @override
+  String get maintenance_ux_step_install => '安裝';
+
+  @override
+  String get maintenance_ux_step_restart => '重啟並驗證';
+
+  @override
+  String get maintenance_ux_step_restore_voice => '還原 Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing => '正在準備驗證檢查...';
+
+  @override
+  String get maintenance_ux_phase_connecting => '正在透過 SSH 連線...';
+
+  @override
+  String get maintenance_ux_phase_sending => '正在傳送請求至伺服器...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '正在等待伺服器結果...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '正在驗證已認證的伺服器執行狀態...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '已用時：$seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '檢查伺服器';
+
+  @override
+  String get maintenance_ux_cta_check_again => '重新檢查伺服器';
+
+  @override
+  String get maintenance_ux_cta_prepare => '準備更新';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => '暫停 Voice 並準備';
+
+  @override
+  String get maintenance_ux_cta_install => '停止伺服器並安裝';
+
+  @override
+  String get maintenance_ux_cta_restart => '重啟並驗證伺服器';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => '還原 Voice 服務';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '取消更新並還原 Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => '檢查更新狀態';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '檢查待處理的 Voice 狀態';
+
+  @override
+  String get maintenance_ux_cta_rollback => '還原至舊檔案';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '重啟舊版本伺服器';
+
+  @override
+  String get maintenance_ux_cta_finish => '驗證並允許後續更新';
+
+  @override
+  String get maintenance_ux_cta_recheck => '重新檢查';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '伺服器檢查通過。現在可準備更新備份，此步驟不會停止伺服器或修改 Core 檔案。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '伺服器檢查通過。獨立 Voice 服務目前閒置，可在更新期間安全暫停。準備階段不會修改 Core 檔案。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '伺服器或 Voice 服務忙碌中。請等工作完成後再檢查。未停止任何服務或修改檔案。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '此伺服器設定目前不支援自動更新。未停止任何服務或修改檔案。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新檔案已準備完成。伺服器仍維持舊版本運行。安裝會短暫停止伺服器，重啟需要另外確認。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice 服務已為此更新暫停。你可以立即安裝，或取消並還原 Voice（不修改 Core）。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice 已暫停，但在修改 Core 前準備遭到拒絕。Core 未變更，請立即還原 Voice。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新檔案已安裝，伺服器目前離線。請批准重新啟動以恢復上線並驗證功能。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '伺服器已重新啟動，但新功能尚未確認。請檢查更新狀態，切勿再次重啟。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '伺服器更新已驗證，但 Voice 仍處於暫停狀態。請還原 Voice 以完成更新。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '你的伺服器已更新並驗證通過。群組任務連結與完成功能現已可用。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note => '你的 Voice 服務也已還原並確認執行中。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '舊版伺服器檔案已還原並驗證。伺服器目前離線且未更新。準備好後請重啟舊版本伺服器。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '伺服器正在執行已還原的舊版本。新更新尚未安裝。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      '更新已在修改 Core 前取消。舊版伺服器與 Voice 服務皆在執行。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '在此裝置發現先前的更新紀錄。這是本機紀錄而非即時狀態 — 請先檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '無法確認上一步結果。請勿重複操作，先檢查伺服器保存的回執。';
+
+  @override
+  String get maintenance_ux_state_refused_body => '為保護你的安裝，伺服器拒絕了此步驟。請檢視下方原因。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '透過 SSH 登入 $host。你的密碼僅使用一次，絕不儲存。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '必須符合此伺服器主機：$host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '目標：$target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect => '對此伺服器執行唯讀檢查？不會停止服務或修改檔案。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '在此伺服器準備已驗證的更新備份？伺服器保持上線且 Core 檔案不變。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '暫停閒置的 Voice 服務並準備更新備份？此步驟不修改 Core 檔案。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '暫時停止伺服器與控制台以安裝更新檔案？設定、模型與房間會保留。重啟需另外確認。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '使用更新檔案重啟伺服器並驗證群組任務功能？設定、模型與房間維持不變。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice => '重新啟動獨立 Voice 服務並驗證運作？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      '不修改 Core 檔案，取消更新並重啟 Voice 服務？';
+
+  @override
+  String get maintenance_ux_confirm_receipt => '讀取伺服器保存的更新回執？此為唯讀操作，不會變更任何內容。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '在不重複執行的情況下檢查待處理的 Voice 步驟？不會停止或啟動任何服務。';
+
+  @override
+  String get maintenance_ux_confirm_rollback => '還原舊版 Core 檔案並維持伺服器離線？重啟需另外確認。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old => '使用還原的舊版本重啟伺服器？新更新不會啟用。';
+
+  @override
+  String get maintenance_ux_confirm_renew => '驗證已完成的更新並清除此紀錄？不會停止或重啟任何服務。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '輸入的伺服器主機不正確';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '此連線需要確切主機 $host。請在 SSH 對話框輸入 $host。未做任何變更。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 資訊無效';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '請檢查主機、連接埠、使用者名稱與 SHA256 指紋格式後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => '需要 SSH 密碼';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '請輸入 SSH 密碼以連線。密碼絕不儲存。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 主機金鑰指紋不符';
+
+  @override
+  String get maintenance_ux_err_host_key_body => '伺服器金鑰與輸入的指紋不符。請核實後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 登入失敗';
+
+  @override
+  String get maintenance_ux_err_auth_body => '請檢查 SSH 使用者名稱與密碼後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_connection_title => '無法連線至伺服器';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '請確認伺服器在線上且網路可達後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '送出更新步驟後連線中斷。切勿假設伺服器未變 — 請先檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '伺服器回應逾時';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '檢查逾時未完成。請檢查網路後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '請求送出後逾時。繼續前請先檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 目標或紀錄已變更';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '請使用開始更新時的同一 SSH 主機、連接埠、使用者與指紋，或先重新檢查。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '有其他版本的未完成更新';
+
+  @override
+  String get maintenance_ux_err_diff_release_body => '開始新更新前，請先檢查更新狀態以完成先前紀錄。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '已封鎖操作以保護伺服器';
+
+  @override
+  String get maintenance_ux_err_blocked_body => '已有未完成的更新紀錄。請檢查更新狀態而非重複執行。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title => '必須先還原 Voice 服務';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '結束此更新紀錄前，請先還原暫停的 Voice 服務。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '無法驗證執行中的伺服器';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '無法透過認證連線確認伺服器程序。請待啟動完成後檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '無法驗證伺服器回應';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '伺服器回傳了無法讀取或不符的回執。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '步驟送出後回傳了無法讀取的回執。繼續前請檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_stale_title => '活動伺服器連線已切換';
+
+  @override
+  String get maintenance_ux_err_stale_body => '請返回「伺服器外掛」並為目前伺服器重新開啟此畫面。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '發生錯誤';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '無法完成檢查。未對伺服器做任何變更。你可在下方複製安全的診斷報告。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '在收到確認前步驟已結束。繼續前請檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_reason_busy => '伺服器或 Voice 服務正在執行活動任務。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway => '此伺服器上正執行另一個閘道程序。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env => '此伺服器安裝或服務管理員不支援自動更新。';
+
+  @override
+  String get maintenance_ux_reason_baseline => '伺服器目前檔案與預期基準版本不符。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => '伺服器未確認正常停止或啟動。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail => '無法自動控制獨立 Voice 服務。';
+
+  @override
+  String get maintenance_ux_reason_generic => '為保護你的設定，伺服器拒絕了此步驟。';
+
+  @override
+  String get maintenance_ux_details_title => '技術詳情與還原';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '複製診斷報告';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '已複製診斷報告（不含密碼）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新版本';
+
+  @override
+  String get maintenance_ux_details_action_id => '操作 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '原始狀態';
+
+  @override
+  String get maintenance_ux_details_raw_code => '診斷代碼';
+
+  @override
+  String get maintenance_ux_details_recovery => '還原操作';
 }

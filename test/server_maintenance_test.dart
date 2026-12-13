@@ -4,9 +4,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:dartssh2/dartssh2.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/managed_server_installer.dart';
 import 'package:hermes_android/core/services/server_maintenance.dart';
+import 'package:hermes_android/core/services/server_maintenance_diagnostics.dart';
 import 'package:hermes_android/core/services/server_maintenance_release.dart';
 import 'package:hermes_android/core/services/server_maintenance_payload.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1182,4 +1184,197 @@ void main() {
       expect(channel.operations, isEmpty);
     },
   );
+
+  test(
+    'readPendingAction is read-only, parses persisted ledger, and fails closed on corruption',
+    () async {
+      final controller = make();
+      expect(await controller.readPendingAction(), isNull);
+      expect(channel.operations, isEmpty);
+
+      await run(controller, MaintenanceOperation.stage);
+      final pending = await controller.readPendingAction();
+      expect(pending, isNotNull);
+      expect(pending!.state, MaintenanceState.staged);
+      expect(pending.uncertain, isFalse);
+      expect(pending.operation, MaintenanceOperation.stage);
+      expect(pending.sshHost, host.host);
+      expect(pending.sshPort, host.port);
+      expect(pending.sshUser, host.user);
+      expect(pending.sshFingerprint, host.fingerprint);
+      expect(channel.operations, [MaintenanceOperation.stage]);
+
+      // Corrupted ledger fails closed to unknown/uncertain, never idle.
+      final prefs = await SharedPreferences.getInstance();
+      final key = prefs.getKeys().single;
+      await prefs.setString(key, '{not-valid-json');
+      final corrupt = await controller.readPendingAction();
+      expect(corrupt, isNotNull);
+      expect(corrupt!.state, MaintenanceState.unknown);
+      expect(corrupt.uncertain, isTrue);
+
+      // Stale owner cannot read pending action.
+      epoch++;
+      await expectLater(controller.readPendingAction(), throwsStateError);
+    },
+  );
+
+  test(
+    'controller emits truthful real phases and suppresses late phases after close or A-B-A',
+    () async {
+      final seen = <MaintenancePhase>[];
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      await controller.run(
+        operation: MaintenanceOperation.inspect,
+        host: host,
+        password: 'generated-test-only',
+        consent: true,
+        onProgress: (p) => seen.add(p.phase),
+      );
+      expect(seen, [
+        MaintenancePhase.preparing,
+        MaintenancePhase.connecting,
+        MaintenancePhase.sendingRequest,
+        MaintenancePhase.waitingServerResult,
+        MaintenancePhase.verifyingRuntime,
+      ]);
+      expect(controller.progress.value, isNull);
+
+      // Late phases are never emitted after close/owner loss.
+      final lateSeen = <MaintenancePhase>[];
+      final held = Completer<void>();
+      final closing = make(
+        connect: (_, _, check) async {
+          await held.future;
+          check();
+          return channel;
+        },
+      );
+      final work = closing.run(
+        operation: MaintenanceOperation.inspect,
+        host: host,
+        password: 'generated-test-only',
+        consent: true,
+        onProgress: (p) => lateSeen.add(p.phase),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(lateSeen, [
+        MaintenancePhase.preparing,
+        MaintenancePhase.connecting,
+      ]);
+      closing.close();
+      expect(closing.progress.value, isNull);
+      held.complete();
+      await expectLater(work, throwsStateError);
+      expect(lateSeen, [
+        MaintenancePhase.preparing,
+        MaintenancePhase.connecting,
+      ]);
+    },
+  );
+
+  test(
+    'diagnostic classifier and report strictly allowlist codes and never leak passwords or hostile prose',
+    () {
+      final hostile = classifyMaintenanceError(
+        Exception('FAKE_PASSWORD_SECRET stderr dump'),
+        operation: MaintenanceOperation.inspect,
+        phase: MaintenancePhase.connecting,
+        gatewayHost: 'fixture.example',
+      );
+      expect(hostile.category, MaintenanceErrorCategory.unknownError);
+      expect(hostile.code, 'unexpected_error');
+      expect(hostile.mayHaveExecutedRemotely, isFalse);
+
+      final hostMismatch = classifyMaintenanceError(
+        StateError('gateway_host_mismatch'),
+        operation: MaintenanceOperation.inspect,
+        phase: MaintenancePhase.preparing,
+        gatewayHost: 'ares.example.internal',
+      );
+      expect(hostMismatch.category, MaintenanceErrorCategory.wrongGatewayHost);
+      expect(hostMismatch.requiredHost, 'ares.example.internal');
+
+      final hostKey = classifyMaintenanceError(
+        SSHHostkeyError('raw key bytes FAKE_PASSWORD'),
+        operation: MaintenanceOperation.inspect,
+        phase: MaintenancePhase.connecting,
+        gatewayHost: 'fixture.example',
+      );
+      expect(hostKey.category, MaintenanceErrorCategory.hostKeyMismatch);
+      expect(hostKey.code, 'ssh_host_key_mismatch');
+
+      final auth = classifyMaintenanceError(
+        SSHAuthFailError('bad auth FAKE_PASSWORD'),
+        operation: MaintenanceOperation.inspect,
+        phase: MaintenancePhase.connecting,
+        gatewayHost: 'fixture.example',
+      );
+      expect(auth.category, MaintenanceErrorCategory.authFailed);
+
+      final timeoutMutating = classifyMaintenanceError(
+        TimeoutException('timed out'),
+        operation: MaintenanceOperation.apply,
+        phase: MaintenancePhase.waitingServerResult,
+        gatewayHost: 'fixture.example',
+      );
+      expect(timeoutMutating.category, MaintenanceErrorCategory.timeout);
+      expect(timeoutMutating.mayHaveExecutedRemotely, isTrue);
+
+      final report = formatMaintenanceDiagnosticReport(
+        gatewayHost: 'fixture.example',
+        operation: MaintenanceOperation.inspect,
+        phase: MaintenancePhase.connecting,
+        receipt: null,
+        inspection: null,
+        pendingAction: null,
+        failure: hostile,
+        recordedAt: DateTime.utc(2026, 12, 14, 6, 30),
+      );
+      expect(report, contains('target_host: fixture.example'));
+      expect(report, contains('error_code: unexpected_error'));
+      expect(report, isNot(contains('FAKE_PASSWORD')));
+      expect(report, isNot(contains('stderr')));
+    },
+  );
+
+  test('all 15 ARBs include every maintenance_ux_ key with matching placeholders', () {
+    final en =
+        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final uxKeys = en.keys
+        .where((k) => k.startsWith('maintenance_ux_'))
+        .toList();
+    expect(uxKeys.length, greaterThanOrEqualTo(120));
+    final placeholderRe = RegExp(r'\{([a-zA-Z0-9_]+)\}');
+    final locales = Directory('lib/l10n')
+        .listSync()
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.arb'))
+        .toList();
+    expect(locales.length, 15);
+    for (final file in locales) {
+      final values =
+          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      for (final key in uxKeys) {
+        final enValue = en[key] as String;
+        final locValue = values[key];
+        expect(locValue, isA<String>(), reason: '${file.path}:$key missing');
+        final enPh = placeholderRe
+            .allMatches(enValue)
+            .map((m) => m.group(1)!)
+            .toSet();
+        final locPh = placeholderRe
+            .allMatches(locValue as String)
+            .map((m) => m.group(1)!)
+            .toSet();
+        expect(
+          locPh,
+          equals(enPh),
+          reason: '${file.path}:$key placeholders mismatch',
+        );
+      }
+    }
+  });
 }

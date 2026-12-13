@@ -20986,4 +20986,456 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Core 적용 전에 업데이트가 취소되었습니다. 기존 Core와 검증된 Voice 서비스가 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_title => '서버 업데이트';
+
+  @override
+  String get maintenance_ux_benefit => '서버에서 그룹 작업 링크 및 완료 기능을 활성화합니다.';
+
+  @override
+  String get maintenance_ux_target_label => '대상 서버';
+
+  @override
+  String get maintenance_ux_not_checked => '아직 확인하지 않음';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '시작하려면 서버를 확인하세요. 확인은 읽기 전용이며 서비스를 중지하거나 파일을 변경하지 않습니다.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '마지막 확인: $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '이전 세션에서 저장된 기록입니다 — 현재 서버 상태를 다시 확인하세요.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '아직 확인하지 않음';
+
+  @override
+  String get maintenance_ux_badge_checking => '진행 중';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '준비 가능';
+
+  @override
+  String get maintenance_ux_badge_busy => '서버 사용 중';
+
+  @override
+  String get maintenance_ux_badge_blocked => '준비되지 않음';
+
+  @override
+  String get maintenance_ux_badge_prepared => '파일 준비됨';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '재시작 필요';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '검증 대기 중';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 일시 중지됨';
+
+  @override
+  String get maintenance_ux_badge_updated => '업데이트 완료';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '이전 버전 복원됨';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '업데이트 취소됨';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '상태 확인 필요';
+
+  @override
+  String get maintenance_ux_steps_heading => '업데이트 단계';
+
+  @override
+  String get maintenance_ux_step_check => '확인';
+
+  @override
+  String get maintenance_ux_step_prepare => '준비';
+
+  @override
+  String get maintenance_ux_step_install => '설치';
+
+  @override
+  String get maintenance_ux_step_restart => '재시작 및 검증';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Voice 복원';
+
+  @override
+  String get maintenance_ux_phase_preparing => '검증된 업데이트 확인 준비 중...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'SSH 연결 중...';
+
+  @override
+  String get maintenance_ux_phase_sending => '서버에 요청 전송 중...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '서버 결과 대기 중...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '인증된 서버 런타임 검증 중...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '경과: $seconds초';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '서버 확인';
+
+  @override
+  String get maintenance_ux_cta_check_again => '서버 다시 확인';
+
+  @override
+  String get maintenance_ux_cta_prepare => '업데이트 준비';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'Voice 일시 중지 및 준비';
+
+  @override
+  String get maintenance_ux_cta_install => '서버 중지 및 설치';
+
+  @override
+  String get maintenance_ux_cta_restart => '재시작 및 검증';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Voice 서비스 복원';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '업데이트 취소 및 Voice 복원';
+
+  @override
+  String get maintenance_ux_cta_check_status => '업데이트 상태 확인';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '보류 중인 Voice 상태 확인';
+
+  @override
+  String get maintenance_ux_cta_rollback => '이전 파일로 되돌리기';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '이전 서버 재시작';
+
+  @override
+  String get maintenance_ux_cta_finish => '검증 및 다음 업데이트 허용';
+
+  @override
+  String get maintenance_ux_cta_recheck => '다시 확인';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '서버 확인을 통과했습니다. 서버를 중지하거나 Core 파일을 변경하지 않고 업데이트 파일을 준비할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '서버 확인을 통과했습니다. Voice 서비스가 유휴 상태이므로 업데이트 중 안전하게 일시 중지할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '서버 또는 Voice 서비스가 현재 작업 중입니다. 완료 후 다시 확인하세요. 아무것도 중지되거나 변경되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '현재 서버 구성은 자동 업데이트를 지원하지 않습니다. 아무것도 중지되거나 변경되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '업데이트 파일이 준비되었습니다. 서버는 이전 버전으로 계속 실행 중입니다. 설치 시 잠시 중지되며 재시작은 별도 승인이 필요합니다.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      '이 업데이트를 위해 Voice가 일시 중지되었습니다. 지금 설치하거나 Core를 변경하지 않고 취소하여 복원할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice가 일시 중지되었지만 Core 파일 변경 전에 준비가 거부되었습니다. 지금 Voice를 복원하세요.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '업데이트 파일이 설치되었으며 서버가 현재 오프라인입니다. 재시작을 승인하여 온라인으로 복구하고 검증하세요.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '서버가 재시작되었지만 새 기능이 아직 확인되지 않았습니다. 다시 재시작하지 말고 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '서버 업데이트가 검증되었지만 Voice가 아직 일시 중지되어 있습니다. Voice를 복원하여 완료하세요.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '서버가 업데이트되고 검증되었습니다. 그룹 작업 링크 및 완료 기능을 사용할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Voice 서비스도 복원되어 정상 실행이 확인되었습니다.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '이전 서버 파일이 복원되었습니다. 서버는 오프라인이며 업데이트되지 않았습니다. 준비되면 이전 서버를 재시작하세요.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '서버가 복원된 이전 버전으로 실행 중입니다. 새 업데이트는 설치되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'Core 파일 변경 전에 업데이트가 취소되었습니다. 이전 서버와 Voice 서비스가 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '이 기기에서 이전 업데이트 기록이 발견되었습니다. 실시간 상태가 아니므로 다음 단계 전에 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '마지막 단계를 확인할 수 없습니다. 반복하지 말고 서버에 저장된 영수증을 확인하세요.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      '설치 보호를 위해 서버가 이 단계를 거부했습니다. 아래 이유를 확인하세요.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '$host에 SSH로 로그인합니다. 비밀번호는 한 번만 사용되며 절대 저장되지 않습니다.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '정확히 이 서버 호스트와 일치해야 합니다: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '대상: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      '이 서버에서 읽기 전용 확인을 실행할까요? 아무것도 중지되거나 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '검증된 업데이트 백업을 준비할까요? 서버는 계속 온라인이며 Core 파일은 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '유휴 Voice 서비스를 일시 중지하고 백업을 준비할까요? 이 단계에서는 Core 파일이 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '업데이트 파일을 설치하기 위해 서버와 대시보드를 잠시 중지할까요? 설정, 모델, 방은 유지됩니다. 재시작은 별도 확인이 필요합니다.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '업데이트된 파일로 서버를 재시작하고 그룹 작업 완료 기능을 검증할까요? 설정, 모델, 방은 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      '독립 Voice 서비스를 다시 시작하고 실행 여부를 검증할까요?';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'Core 파일을 변경하지 않고 업데이트를 취소한 뒤 Voice를 다시 시작할까요?';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      '서버에 저장된 업데이트 영수증을 읽을까요? 읽기 전용이며 아무것도 변경하지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '보류 중인 Voice 단계를 반복하지 않고 확인할까요? 아무것도 중지하거나 시작하지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      '이전 검증된 Core 파일을 복원하고 서버를 오프라인 상태로 둘까요? 재시작은 별도 확인이 필요합니다.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      '복원된 이전 버전으로 서버를 재시작할까요? 새 업데이트는 활성화되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      '완료된 업데이트를 검증하고 이 기록을 정리할까요? 아무것도 중지하거나 재시작하지 않습니다.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '잘못된 서버 호스트 입력';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '이 연결에는 정확한 호스트 $host가 필요합니다. SSH 창에 $host를 입력하세요. 서버는 변경되지 않았습니다.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => '잘못된 SSH 정보';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '호스트, 포트, 사용자 이름, SHA256 지문 형식을 확인하고 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => 'SSH 비밀번호 필요';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '연결하려면 SSH 비밀번호를 입력하세요. 비밀번호는 저장되지 않습니다. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 호스트 키 지문 불일치';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      '서버의 SSH 키가 입력한 지문과 일치하지 않습니다. 확인 후 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 로그인 실패';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'SSH 사용자 이름과 비밀번호를 확인하고 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_connection_title => '서버에 연결할 수 없음';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '서버가 온라인 상태이고 네트워크에서 접근 가능한지 확인한 후 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '업데이트 단계 전송 후 연결이 끊겼습니다. 서버가 변경되지 않았다고 가정하지 말고 먼저 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '서버 응답 시간 초과';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '확인이 시간 내에 완료되지 않았습니다. 네트워크를 확인하고 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '전송 후 요청 시간이 초과되었습니다. 다음 작업 전에 업데이트 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 대상 또는 저장 기록이 변경됨';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '시작할 때 사용한 것과 동일한 SSH 호스트, 포트, 사용자, 지문을 사용하거나 다시 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '다른 버전의 보류 중인 업데이트가 있음';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      '새 업데이트를 시작하기 전에 먼저 상태를 확인해 이전 기록을 마무리하세요.';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '서버 보호를 위해 작업이 차단됨';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      '완료되지 않은 업데이트가 이미 기록되어 있습니다. 단계를 반복하지 말고 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      '먼저 Voice 서비스를 복원해야 함';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '이 업데이트 기록을 마치기 전에 일시 중지된 Voice 서비스를 복원하세요.';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '실행 중인 서버를 검증할 수 없음';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '인증된 연결로 서버 프로세스를 확인할 수 없습니다. 서버 시작이 끝난 뒤 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '서버 응답을 검증할 수 없음';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '서버가 읽을 수 없거나 일치하지 않는 영수증을 반환했습니다. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '전송 후 읽을 수 없는 영수증이 반환되었습니다. 계속하기 전에 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_stale_title => '활성 서버 연결이 변경됨';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      '서버 플러그인으로 돌아가 현재 서버에 대해 이 화면을 다시 여세요.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '문제가 발생했습니다';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '확인을 완료할 수 없습니다. 서버는 변경되지 않았습니다. 아래에서 안전한 진단 보고서를 복사할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '확인을 받기 전에 단계가 종료되었습니다. 계속하기 전에 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_reason_busy => '서버 또는 Voice 서비스에서 작업이 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      '이 서버에서 다른 게이트웨이 프로세스가 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      '이 서버 설치 또는 서비스 관리자는 자동 업데이트를 지원하지 않습니다.';
+
+  @override
+  String get maintenance_ux_reason_baseline => '현재 서버 파일이 예상 기준 버전과 일치하지 않습니다.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      '서버의 중지 또는 시작이 정상적으로 확인되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      '독립 Voice 서비스를 자동으로 제어할 수 없습니다.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      '설정을 안전하게 유지하기 위해 서버가 이 단계를 거부했습니다.';
+
+  @override
+  String get maintenance_ux_details_title => '기술 세부정보 및 복구';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '진단 보고서 복사';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '진단 보고서가 복사되었습니다(비밀번호 제외).';
+
+  @override
+  String get maintenance_ux_details_version => '업데이트 버전';
+
+  @override
+  String get maintenance_ux_details_action_id => '작업 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '원시 상태';
+
+  @override
+  String get maintenance_ux_details_raw_code => '진단 코드';
+
+  @override
+  String get maintenance_ux_details_recovery => '복구 작업';
 }

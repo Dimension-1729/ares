@@ -20977,4 +20977,456 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。';
+
+  @override
+  String get maintenance_ux_title => 'サーバーを更新';
+
+  @override
+  String get maintenance_ux_benefit => 'サーバーでグループタスクのリンクと完了機能を有効にします。';
+
+  @override
+  String get maintenance_ux_target_label => '対象サーバー';
+
+  @override
+  String get maintenance_ux_not_checked => '未確認';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '開始するにはサーバーを確認してください。確認は読み取り専用で、サービス停止やファイル変更は行いません。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '最終確認: $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '前回のセッションから保存された記録です。現在の状態を確認してください。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '未確認';
+
+  @override
+  String get maintenance_ux_badge_checking => '実行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '準備可能';
+
+  @override
+  String get maintenance_ux_badge_busy => 'サーバー稼働中';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未準備';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'ファイル準備完了';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '再起動が必要';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '検証待ち';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 一時停止中';
+
+  @override
+  String get maintenance_ux_badge_updated => '更新完了';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '以前のバージョンを復元済み';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '更新をキャンセル済み';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '状態確認が必要';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新手順';
+
+  @override
+  String get maintenance_ux_step_check => '確認';
+
+  @override
+  String get maintenance_ux_step_prepare => '準備';
+
+  @override
+  String get maintenance_ux_step_install => 'インストール';
+
+  @override
+  String get maintenance_ux_step_restart => '再起動と検証';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Voice を復元';
+
+  @override
+  String get maintenance_ux_phase_preparing => '検証済みチェックを準備中...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'SSH 接続中...';
+
+  @override
+  String get maintenance_ux_phase_sending => 'サーバーへリクエスト送信中...';
+
+  @override
+  String get maintenance_ux_phase_waiting => 'サーバーの結果を待機中...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '認証済みサーバー実行環境を検証中...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '経過: $seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'サーバーを確認';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'サーバーを再確認';
+
+  @override
+  String get maintenance_ux_cta_prepare => '更新を準備';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'Voice を一時停止して準備';
+
+  @override
+  String get maintenance_ux_cta_install => 'サーバーを停止してインストール';
+
+  @override
+  String get maintenance_ux_cta_restart => '再起動して検証';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Voice サービスを復元';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '更新を中止して Voice を復元';
+
+  @override
+  String get maintenance_ux_cta_check_status => '更新状態を確認';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '保留中の Voice 状態を確認';
+
+  @override
+  String get maintenance_ux_cta_rollback => '以前のファイルに戻す';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '以前のサーバーを再起動';
+
+  @override
+  String get maintenance_ux_cta_finish => '検証して今後の更新を許可';
+
+  @override
+  String get maintenance_ux_cta_recheck => '再確認';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'サーバー確認に合格しました。サーバーを停止せず Core ファイルも変更せずに更新ファイルを準備できます。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'サーバー確認に合格しました。独立した Voice サービスは待機中のため、安全に一時停止して更新できます。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'サーバーまたは Voice サービスが処理中です。完了を待ってから再確認してください。変更は行われていません。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'このサーバー構成は現在自動更新に対応していません。停止や変更は行われていません。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新ファイルの準備が完了しました。サーバーは以前のバージョンのまま稼働中です。インストールでは一時停止され、再起動には別途承認が必要です。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice サービスは一時停止中です。このままインストールするか、Core を変更せず中止して Voice を復元できます。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice は一時停止されましたが、Core 変更前に準備が拒否されました。Core は未変更です。Voice を復元してください。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新ファイルが適用され、サーバーは現在オフラインです。再起動を承認してオンラインに戻し検証してください。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'サーバーは再起動しましたが、新機能の検証が未完了です。再起動せず更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'サーバー更新は検証済みですが、Voice がまだ一時停止中です。Voice を復元して完了してください。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'サーバーは更新・検証されました。グループタスクのリンクと完了機能を利用できます。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Voice サービスも復元され、稼働が確認されました。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '以前のサーバーファイルを復元しました。サーバーはオフラインで、更新されていません。準備ができたら以前のサーバーを再起動してください。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'サーバーは復元された以前のバージョンで稼働中です。新しい更新はインストールされていません。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'Core 変更前に更新を中止しました。以前のサーバーと Voice サービスが稼働中です。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'この端末に以前の更新記録があります。これはローカル保存であり現在のサーバー状態ではありません。先に状態を確認してください。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '直前の更新手順を確認できませんでした。同じ操作を繰り返さず、サーバーの保存済みレシートを確認してください。';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'インストール保護のためサーバーがこの操作を拒否しました。下の理由を確認してください。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '$host に SSH サインインします。パスワードは一度だけ使用され、保存されません。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'このサーバーホストと一致する必要があります: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '対象: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      'このサーバーで読み取り専用チェックを実行しますか？停止やファイル変更は行いません。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '検証済み更新バックアップを準備しますか？サーバーは稼働したままで Core ファイルは変更されません。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '待機中の Voice サービスを一時停止し、更新バックアップを準備しますか？この手順では Core ファイルは変更されません。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      'サーバーとダッシュボードを一時停止して更新ファイルをインストールしますか？設定・モデル・ルームは保持されます。再起動には別途承認が必要です。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '更新ファイルでサーバーを再起動し、グループタスク完了機能を検証しますか？設定・モデル・ルームは変わりません。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      '独立した Voice サービスを再び起動し、稼働を検証しますか？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'Core ファイルを変更せずに更新を中止し、Voice サービスを再起動しますか？';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      'サーバーに保存された更新レシートを読み取りますか？読み取り専用で、停止や変更は行いません。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '保留中の Voice 手順を繰り返さずに確認しますか？停止や起動は行いません。';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      '以前の検証済み Core ファイルを復元し、サーバーをオフラインのままにしますか？再起動には別途承認が必要です。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      '復元した以前のバージョンでサーバーを再起動しますか？新しい更新は有効になりません。';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      '完了済み更新を検証してこの記録をクリアしますか？停止や再起動は行いません。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => 'サーバーホストが一致しません';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'この接続には正確なホスト $host が必要です。SSH ダイアログに $host を入力してください。サーバーへの変更はありません。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 情報が無効です';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'ホスト・ポート・ユーザー名・SHA256 フィンガープリント形式を確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => 'SSH パスワードが必要です';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '接続するため SSH パスワードを入力してください。パスワードは保存されません。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH ホストキーのフィンガープリント不一致';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'サーバーの SSH キーが入力したフィンガープリントと一致しませんでした。確認してから再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH サインインに失敗しました';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'SSH ユーザー名とパスワードを確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_connection_title => 'サーバーに接続できませんでした';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'サーバーがオンラインでネットワーク到達可能か確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '手順送信後に接続が切れました。未変更とみなさず、先に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => 'サーバー応答がタイムアウトしました';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '確認が時間内に完了しませんでした。ネットワークを確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '送信後にタイムアウトしました。次の操作の前に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 対象または保存記録が変更されました';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '開始時と同じ SSH ホスト・ポート・ユーザー・フィンガープリントを使用するか、再確認してください。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '別バージョンの更新が保留中です';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      '新しい更新を始める前に、まず更新状態を確認して以前の記録を完了してください。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => 'サーバー保護のため操作をブロックしました';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      '未完了の更新が記録されています。手順を繰り返さず更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      '先に Voice サービスを復元してください';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'この更新記録を終了する前に、一時停止中の Voice サービスを復元してください。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '稼働中サーバーを検証できませんでした';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '認証済み接続でサーバープロセスを確認できませんでした。起動完了後に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => 'サーバー応答を検証できませんでした';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'サーバーから読み取れない、または不一致のレシートが返されました。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '送信後に読み取れないレシートが返されました。続行前に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_stale_title => 'アクティブなサーバー接続が変更されました';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'サーバープラグイン画面に戻り、現在のサーバーでこの画面を開き直してください。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'エラーが発生しました';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '確認を完了できませんでした。サーバーへの変更はありません。下の安全な診断レポートをコピーできます。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '確認を受信する前に終了しました。続行前に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_reason_busy => 'サーバーまたは Voice サービスで処理が実行中です。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'このサーバーで別のゲートウェイプロセスが稼働中です。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'このサーバーの構成またはサービス管理方式は自動更新に対応していません。';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      '現在のサーバーファイルが期待されるベースラインと一致しません。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => 'サーバーの停止または起動が正常に確認できませんでした。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      '独立した Voice サービスを自動制御できませんでした。';
+
+  @override
+  String get maintenance_ux_reason_generic => '構成を安全に保つため、サーバーがこの操作を拒否しました。';
+
+  @override
+  String get maintenance_ux_details_title => '技術詳細とリカバリ';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '診断レポートをコピー';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      '診断レポートをコピーしました（パスワードは含まれません）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新バージョン';
+
+  @override
+  String get maintenance_ux_details_action_id => 'アクション ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '生の状態';
+
+  @override
+  String get maintenance_ux_details_raw_code => '診断コード';
+
+  @override
+  String get maintenance_ux_details_recovery => 'リカバリ操作';
 }

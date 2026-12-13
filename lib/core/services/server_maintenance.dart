@@ -53,6 +53,89 @@ enum MaintenanceVoiceState {
   uncertain,
 }
 
+/// Real phases reached by [ServerMaintenanceController.run].
+enum MaintenancePhase {
+  preparing,
+  connecting,
+  sendingRequest,
+  waitingServerResult,
+  verifyingRuntime,
+}
+
+@immutable
+class MaintenanceProgress {
+  const MaintenanceProgress({
+    required this.operation,
+    required this.phase,
+    required this.startedAt,
+    required this.phaseStartedAt,
+  });
+
+  final MaintenanceOperation operation;
+  final MaintenancePhase phase;
+  final DateTime startedAt;
+  final DateTime phaseStartedAt;
+}
+
+/// Read-only snapshot of any persisted local maintenance action in the durable
+/// ledger. Loaded locally without SSH or mutations.
+@immutable
+class MaintenancePendingAction {
+  const MaintenancePendingAction({
+    required this.action,
+    required this.state,
+    required this.uncertain,
+    required this.operation,
+    required this.source,
+    required this.payload,
+    required this.base,
+    this.hostIdentity,
+    this.sshHost,
+    this.sshPort,
+    this.sshUser,
+    this.sshFingerprint,
+    this.voiceWasRunning = false,
+    this.voiceState = MaintenanceVoiceState.none,
+    this.voicePid,
+    this.voiceRestoreOrigin,
+  });
+
+  final String action;
+  final MaintenanceState state;
+  final bool uncertain;
+  final MaintenanceOperation? operation;
+  final String source;
+  final String payload;
+  final String base;
+  final String? hostIdentity;
+  final String? sshHost;
+  final int? sshPort;
+  final String? sshUser;
+  final String? sshFingerprint;
+  final bool voiceWasRunning;
+  final MaintenanceVoiceState voiceState;
+  final int? voicePid;
+  final String? voiceRestoreOrigin;
+
+  bool get isDifferentRelease =>
+      source != maintenanceSource || payload != maintenancePayloadSha256;
+
+  bool get canReconcileVoice =>
+      voiceWasRunning &&
+      uncertain &&
+      (operation == MaintenanceOperation.stageWithVoice ||
+          operation == MaintenanceOperation.restoreVoice);
+
+  MaintenanceReceipt toLocalReceipt() => MaintenanceReceipt(
+    action,
+    uncertain ? MaintenanceState.unknown : state,
+    voiceWasRunning: voiceWasRunning,
+    voiceState: voiceState,
+    voicePid: voicePid,
+    hostIdentity: hostIdentity,
+  );
+}
+
 class MaintenanceReceipt {
   const MaintenanceReceipt(
     this.action,
@@ -293,6 +376,7 @@ typedef MaintenanceConnect =
 class MaintenanceSsh implements MaintenanceChannel {
   MaintenanceSsh._(this.connection);
   final ManagedServerSsh connection;
+  void Function()? _onWaitingResult;
 
   static Future<MaintenanceChannel> connect(
     ManagedServerHost host,
@@ -330,6 +414,8 @@ class MaintenanceSsh implements MaintenanceChannel {
       check();
       session.write(Uint8List.fromList(runner));
       session.stdin.close();
+      check();
+      _onWaitingResult?.call();
       final bytes = await output.timeout(const Duration(minutes: 8));
       check();
       return utf8.decode(bytes).trim();
@@ -393,9 +479,15 @@ class ServerMaintenanceController {
   final String _digest;
   MaintenanceChannel? _channel;
   bool _closed = false;
+  final ValueNotifier<MaintenanceProgress?> _progress =
+      ValueNotifier<MaintenanceProgress?>(null);
   static final Set<String> _active = {};
   String get _key =>
       'ares_maintenance_v1:${sha256.convert(utf8.encode(scope))}';
+
+  /// Live progress for an active [run] call. Always cleared when finished or
+  /// closed, and never delivers late phases after close or owner loss.
+  ValueListenable<MaintenanceProgress?> get progress => _progress;
 
   static Future<List<int>> _asset() async =>
       utf8.encode(maintenanceRunnerPython);
@@ -406,7 +498,106 @@ class ServerMaintenanceController {
 
   void close() {
     _closed = true;
+    _progress.value = null;
     _channel?.close();
+  }
+
+  /// Read-only inspection of any persisted local maintenance action in the
+  /// durable ledger. Performs no SSH and makes no mutations.
+  Future<MaintenancePendingAction?> readPendingAction() async {
+    check();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.reload();
+    check();
+    final saved = prefs.getString(_key);
+    if (saved == null) return null;
+    try {
+      final data = jsonDecode(saved);
+      if (data is! Map<String, dynamic>) {
+        return const MaintenancePendingAction(
+          action: '',
+          state: MaintenanceState.unknown,
+          uncertain: true,
+          operation: null,
+          source: maintenanceSource,
+          payload: maintenancePayloadSha256,
+          base: maintenanceBase,
+        );
+      }
+      final action = data['action'] is String ? data['action'] as String : '';
+      final stateName = data['state'] as String?;
+      final parsedState =
+          MaintenanceState.values.cast<MaintenanceState?>().firstWhere(
+            (s) => s?.name == stateName,
+            orElse: () => MaintenanceState.unknown,
+          )!;
+      final opName = data['operation'] as String?;
+      final parsedOp = MaintenanceOperation.values
+          .cast<MaintenanceOperation?>()
+          .firstWhere((o) => o?.name == opName, orElse: () => null);
+      final voiceStateName = data['voiceState'] as String?;
+      final parsedVoiceState =
+          MaintenanceVoiceState.values
+              .cast<MaintenanceVoiceState?>()
+              .firstWhere(
+                (v) => v?.name == voiceStateName,
+                orElse: () => MaintenanceVoiceState.none,
+              )!;
+      final identity = data['identity'] is String
+          ? data['identity'] as String
+          : null;
+      String? sshHost;
+      int? sshPort;
+      String? sshUser;
+      String? sshFingerprint;
+      if (identity != null) {
+        try {
+          final parts = jsonDecode(identity);
+          if (parts is List && parts.length == 4) {
+            if (parts[0] is String) sshHost = parts[0] as String;
+            if (parts[1] is int) sshPort = parts[1] as int;
+            if (parts[2] is String) sshUser = parts[2] as String;
+            if (parts[3] is String) sshFingerprint = parts[3] as String;
+          }
+        } catch (_) {}
+      }
+      final uncertain =
+          data['uncertain'] == true || parsedState == MaintenanceState.unknown;
+      return MaintenancePendingAction(
+        action: action,
+        state: uncertain ? MaintenanceState.unknown : parsedState,
+        uncertain: uncertain,
+        operation: parsedOp,
+        source: data['source'] is String
+            ? data['source'] as String
+            : maintenanceSource,
+        payload: data['payload'] is String
+            ? data['payload'] as String
+            : maintenancePayloadSha256,
+        base: data['base'] is String ? data['base'] as String : maintenanceBase,
+        hostIdentity: identity,
+        sshHost: sshHost,
+        sshPort: sshPort,
+        sshUser: sshUser,
+        sshFingerprint: sshFingerprint,
+        voiceWasRunning: data['voiceWasRunning'] == true,
+        voiceState: parsedVoiceState,
+        voicePid: data['voicePid'] is int ? data['voicePid'] as int : null,
+        voiceRestoreOrigin: data['voiceRestoreOrigin'] is String
+            ? data['voiceRestoreOrigin'] as String
+            : null,
+      );
+    } catch (_) {
+      return const MaintenancePendingAction(
+        action: '',
+        state: MaintenanceState.unknown,
+        uncertain: true,
+        operation: null,
+        source: maintenanceSource,
+        payload: maintenancePayloadSha256,
+        base: maintenanceBase,
+      );
+    }
   }
 
   Future<MaintenanceReceipt> run({
@@ -416,14 +607,29 @@ class ServerMaintenanceController {
     required bool consent,
     bool voiceConsent = false,
     MaintenanceReceipt? verifiedInspection,
+    void Function(MaintenanceProgress progress)? onProgress,
   }) async {
     check();
     host.validate();
     if (host.host != gatewayHost) throw StateError('gateway_host_mismatch');
     if (!consent || !_active.add(_key)) throw StateError('not_admitted');
+    final startedAt = DateTime.now();
+    void emit(MaintenancePhase phase) {
+      if (_closed || !isCurrent()) return;
+      final update = MaintenanceProgress(
+        operation: operation,
+        phase: phase,
+        startedAt: startedAt,
+        phaseStartedAt: DateTime.now(),
+      );
+      _progress.value = update;
+      onProgress?.call(update);
+    }
+
     String? action;
     bool admitted = false;
     try {
+      emit(MaintenancePhase.preparing);
       final prefs = await SharedPreferences.getInstance();
       await prefs.reload();
       check();
@@ -441,10 +647,18 @@ class ServerMaintenanceController {
         if (sha256.convert(bytes).toString() != _digest) {
           throw const FormatException('digest_mismatch');
         }
+        emit(MaintenancePhase.connecting);
         final channel = await _connect(host, password, check);
         _channel = channel;
         try {
           check();
+          emit(MaintenancePhase.sendingRequest);
+          if (channel is MaintenanceSsh) {
+            channel._onWaitingResult = () =>
+                emit(MaintenancePhase.waitingServerResult);
+          } else {
+            emit(MaintenancePhase.waitingServerResult);
+          }
           final text = await channel.execute(operation, action, bytes, check);
           check();
           var receipt = MaintenanceReceipt.parse(
@@ -460,6 +674,7 @@ class ServerMaintenanceController {
                   MaintenanceVoiceCooperation.available) {
             final pid = receipt.pid;
             check();
+            emit(MaintenancePhase.verifyingRuntime);
             final runtimeOk = pid != null && await verifyRuntime(pid, false);
             check();
             if (!runtimeOk) {
@@ -471,6 +686,7 @@ class ServerMaintenanceController {
           check();
           return receipt.copyWith(hostIdentity: host.identity);
         } finally {
+          if (channel is MaintenanceSsh) channel._onWaitingResult = null;
           channel.close();
           _channel = null;
         }
@@ -600,11 +816,19 @@ class ServerMaintenanceController {
           throw StateError('ledger_mismatch');
         }
       }
+      emit(MaintenancePhase.connecting);
       final channel = await _connect(host, password, check);
       _channel = channel;
       try {
         check();
         admitted = mutating;
+        emit(MaintenancePhase.sendingRequest);
+        if (channel is MaintenanceSsh) {
+          channel._onWaitingResult = () =>
+              emit(MaintenancePhase.waitingServerResult);
+        } else {
+          emit(MaintenancePhase.waitingServerResult);
+        }
         final text = await channel.execute(operation, action, bytes, check);
         check();
         final readingPrior =
@@ -636,6 +860,7 @@ class ServerMaintenanceController {
               (receipt.voiceWasRunning &&
                   receipt.voiceState == MaintenanceVoiceState.restored &&
                   receipt.voicePid != null);
+          emit(MaintenancePhase.verifyingRuntime);
           if (receipt.state != MaintenanceState.terminalVerified ||
               receipt.revision != revision ||
               !voiceOk ||
@@ -668,6 +893,7 @@ class ServerMaintenanceController {
         if (receipt.state == MaintenanceState.rolledBackRunning ||
             receipt.state == MaintenanceState.cancelledVoiceRestored) {
           final pid = receipt.pid;
+          emit(MaintenancePhase.verifyingRuntime);
           if (pid == null || !await verifyRuntime(pid, false)) {
             throw StateError('rollback_process_unverified');
           }
@@ -677,6 +903,7 @@ class ServerMaintenanceController {
             receipt.state == MaintenanceState.voiceStoppedStaging) {
           final pid = receipt.pid;
           check();
+          emit(MaintenancePhase.verifyingRuntime);
           if (pid == null || !await verifyRuntime(pid, false)) {
             throw StateError('gateway_process_mismatch');
           }
@@ -742,6 +969,7 @@ class ServerMaintenanceController {
           try {
             check();
             final pid = receipt.pid;
+            emit(MaintenancePhase.verifyingRuntime);
             feature = pid != null && await verifyRuntime(pid, true);
             check();
           } catch (_) {
@@ -772,6 +1000,7 @@ class ServerMaintenanceController {
         check();
         return receipt;
       } finally {
+        if (channel is MaintenanceSsh) channel._onWaitingResult = null;
         channel.close();
         _channel = null;
       }
@@ -779,6 +1008,7 @@ class ServerMaintenanceController {
       if (!admitted || action == null) rethrow;
       return MaintenanceReceipt(action, MaintenanceState.unknown);
     } finally {
+      _progress.value = null;
       _active.remove(_key);
     }
   }

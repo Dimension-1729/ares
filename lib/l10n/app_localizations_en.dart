@@ -21593,4 +21593,471 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Update cancelled before applying Core. Old Core and the verified Voice service are running.';
+
+  @override
+  String get maintenance_ux_title => 'Update your server';
+
+  @override
+  String get maintenance_ux_benefit =>
+      'Enables working group task links and completion on your server.';
+
+  @override
+  String get maintenance_ux_target_label => 'Target server';
+
+  @override
+  String get maintenance_ux_not_checked => 'Not checked yet';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      'Check your server to begin. Checking is read-only — nothing will be stopped or changed.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return 'Last observed at $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      'Saved from an earlier session — recheck needed for current server status.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => 'Not checked yet';
+
+  @override
+  String get maintenance_ux_badge_checking => 'In progress';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => 'Ready to prepare';
+
+  @override
+  String get maintenance_ux_badge_busy => 'Server busy';
+
+  @override
+  String get maintenance_ux_badge_blocked => 'Not ready';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'Files prepared';
+
+  @override
+  String get maintenance_ux_badge_restart_required => 'Restart required';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => 'Awaiting verification';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice paused';
+
+  @override
+  String get maintenance_ux_badge_updated => 'Updated';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => 'Previous version restored';
+
+  @override
+  String get maintenance_ux_badge_cancelled => 'Update cancelled';
+
+  @override
+  String get maintenance_ux_badge_uncertain => 'Status check needed';
+
+  @override
+  String get maintenance_ux_steps_heading => 'Update steps';
+
+  @override
+  String get maintenance_ux_step_check => 'Check';
+
+  @override
+  String get maintenance_ux_step_prepare => 'Prepare';
+
+  @override
+  String get maintenance_ux_step_install => 'Install';
+
+  @override
+  String get maintenance_ux_step_restart => 'Restart & verify';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Restore Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing =>
+      'Preparing verified update check...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'Connecting over SSH...';
+
+  @override
+  String get maintenance_ux_phase_sending => 'Sending request to server...';
+
+  @override
+  String get maintenance_ux_phase_waiting => 'Waiting for server result...';
+
+  @override
+  String get maintenance_ux_phase_verifying =>
+      'Verifying authenticated server runtime...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return 'Elapsed: ${seconds}s';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'Check server';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'Check server again';
+
+  @override
+  String get maintenance_ux_cta_prepare => 'Prepare update';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'Pause Voice & prepare';
+
+  @override
+  String get maintenance_ux_cta_install => 'Stop server & install';
+
+  @override
+  String get maintenance_ux_cta_restart => 'Restart & verify server';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Restore Voice service';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => 'Cancel update & restore Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => 'Check update status';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => 'Check pending Voice status';
+
+  @override
+  String get maintenance_ux_cta_rollback => 'Roll back to previous files';
+
+  @override
+  String get maintenance_ux_cta_restart_old => 'Restart previous server';
+
+  @override
+  String get maintenance_ux_cta_finish => 'Verify & allow future updates';
+
+  @override
+  String get maintenance_ux_cta_recheck => 'Recheck server';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'Server check passed. Your server is ready to prepare the update. Preparing downloads and verifies backups without stopping your server or changing Core files.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'Server check passed. Your standalone Voice service is idle and can be paused safely while updating. Preparing does not change Core files.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'The server or Voice service is currently busy. Wait until active work finishes, then check again. No services were stopped and no files were changed.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'This server setup is not ready for an automatic update right now. No services were stopped and no files were changed.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      'Update files are prepared. Your server is unchanged and still running the previous version. Installing will briefly stop your server and apply the new files; restarting requires a separate approval.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice service is paused for this update. You can install now, or cancel and restore Voice without changing Core.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice was paused, but preparing the update was refused before any Core files changed. Core is unchanged — restore Voice now.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      'Update files are installed and your server is currently offline. Approve restart to bring your server back online and verify group task completion.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'The server restarted, but the updated group task feature has not been confirmed yet. Check update status — do not restart again.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'The server update is verified, but Voice is still paused. Restore Voice to finish the update.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'Your server is updated and verified. Group task links and completion are ready to use.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Your Voice service has also been restored and verified running.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      'The previous server files were restored and verified. Your server is currently offline and has not been updated. Restart the previous server when ready.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'Your server is running the restored previous version. The new update is not installed.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'The update was cancelled before Core files changed. Your previous server and Voice service are running.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'An earlier update record was found on this device. This is a saved local record, not a live server check — recheck update status before taking another step.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      'The last update step could not be confirmed. Do not repeat it. Check the saved receipt on your server to see its actual state.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'The server refused this step to protect your installation. Check the reason below before continuing.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return 'Sign in over SSH to $host. Your password is used once and never saved.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'Must match this server host: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return 'Target: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      'Run a read-only check on this server? Nothing will be stopped and no files will be changed.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      'Prepare verified update backups on this server? Your server stays online and Core files will not change.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      'Pause the idle Voice service and prepare verified update backups? Core files will not change at this step.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      'Temporarily stop your server and dashboard to install the verified update files? Settings, models, and rooms are preserved. Restart requires a separate confirmation.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      'Restart your server with the updated files and verify group task completion? Settings, models, and rooms stay unchanged.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      'Start your standalone Voice service again and verify it is running?';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'Cancel this update without changing Core files and restart your Voice service?';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      'Read the server\'s saved update receipt? This is read-only and will not stop or change anything.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      'Check the pending Voice step without repeating it? Nothing will be stopped or started.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      'Restore the previous verified Core files and keep the server offline? Restarting requires a separate confirmation.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      'Restart your server with the restored previous version? The new update will not be active.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      'Verify the completed update on the server and clear this finished record? Nothing will be stopped or restarted.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => 'Wrong server host entered';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'This connection requires the exact host $host. Enter $host in the SSH dialog. No changes were made to your server.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'Invalid SSH details';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'Check the host, port, username, and SHA256 fingerprint format and try again. No changes were made to your server.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title =>
+      'SSH password required';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      'Enter your SSH password to connect. Passwords are never saved. No changes were made to your server.';
+
+  @override
+  String get maintenance_ux_err_host_key_title =>
+      'SSH host key fingerprint did not match';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'The server\'s SSH host key did not match the pinned fingerprint you entered. Verify the fingerprint before trying again. No changes were made to your server.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH sign-in failed';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'Check your SSH username and password and try again. No changes were made to your server.';
+
+  @override
+  String get maintenance_ux_err_connection_title => 'Could not reach server';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'Check that your server is online and reachable on the network, then try again. No changes were made to your server.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      'The connection dropped after this update step was sent. Do not assume the server is unchanged — check update status first.';
+
+  @override
+  String get maintenance_ux_err_timeout_title =>
+      'Server did not respond in time';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      'The check timed out before finishing. Verify network connectivity and try again. No changes were made.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      'The request timed out after being sent. Check update status before taking another action.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title =>
+      'SSH target or saved record changed';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      'Use the same SSH host, port, user, and fingerprint that started this update, or recheck first.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title =>
+      'Previous update from another version is pending';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      'Check update status first to finish or verify the earlier update record before starting a new one.';
+
+  @override
+  String get maintenance_ux_err_blocked_title =>
+      'Action blocked to protect your server';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      'An unfinished update is already recorded. Check update status instead of repeating a step.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      'Voice service must be restored first';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'Restore your paused Voice service before finishing this update record.';
+
+  @override
+  String get maintenance_ux_err_unverified_title =>
+      'Could not verify running server';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      'The server process could not be confirmed over the authenticated connection. Check update status after the server finishes starting.';
+
+  @override
+  String get maintenance_ux_err_malformed_title =>
+      'Server response could not be verified';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'The server returned an unreadable or mismatched receipt. No changes were made to your server.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      'The server returned an unreadable receipt after the step was sent. Check update status before continuing.';
+
+  @override
+  String get maintenance_ux_err_stale_title =>
+      'Active server connection changed';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'Return to Server plugins and reopen this screen for your current server.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'Something went wrong';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      'The check could not be completed. No changes were made to your server. You can copy a safe diagnostic report below.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      'The step ended before confirmation was received. Check update status before continuing.';
+
+  @override
+  String get maintenance_ux_reason_busy =>
+      'Active work is running on the server or Voice service.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'Another gateway process is running on this server.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'This server\'s installation or service manager is not supported for automatic updates.';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      'The server\'s current files do not match the expected baseline version.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      'The server did not confirm stopping or starting cleanly.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      'The standalone Voice service could not be controlled automatically.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      'The server refused this step to keep your setup safe.';
+
+  @override
+  String get maintenance_ux_details_title => 'Technical details & recovery';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => 'Copy diagnostic report';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      'Diagnostic report copied (no passwords included).';
+
+  @override
+  String get maintenance_ux_details_version => 'Update version';
+
+  @override
+  String get maintenance_ux_details_action_id => 'Action ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => 'Raw state';
+
+  @override
+  String get maintenance_ux_details_raw_code => 'Diagnostic code';
+
+  @override
+  String get maintenance_ux_details_recovery => 'Recovery actions';
 }

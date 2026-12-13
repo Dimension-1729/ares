@@ -108,6 +108,20 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  void expectActionUnavailable(WidgetTester tester, Key key) {
+    final finder = find.byKey(key);
+    if (finder.evaluate().isEmpty) return;
+    final button = tester.widget<ButtonStyleButton>(finder);
+    expect(button.onPressed, isNull, reason: 'Expected $key to be unavailable');
+  }
+
+  void expectActionEnabled(WidgetTester tester, Key key) {
+    final finder = find.byKey(key);
+    expect(finder, findsOneWidget, reason: 'Expected $key to be present');
+    final button = tester.widget<ButtonStyleButton>(finder);
+    expect(button.onPressed, isNotNull, reason: 'Expected $key to be enabled');
+  }
+
   testWidgets(
     'no arbitrary profile/path/PID inputs; checkbox only appears for eligible idle Voice',
     (tester) async {
@@ -238,11 +252,8 @@ void main() {
       await tapAndConfirm(tester, const Key('maintenance-stage'));
       await tapAndConfirm(tester, const Key('maintenance-apply'));
 
-      // Restore Voice button must be disabled while Core is applied/stopped.
-      final restoreDuringApply = tester.widget<OutlinedButton>(
-        find.byKey(const Key('maintenance-restore-voice')),
-      );
-      expect(restoreDuringApply.onPressed, isNull);
+      // Restore Voice button must be unavailable while Core is applied/stopped.
+      expectActionUnavailable(tester, const Key('maintenance-restore-voice'));
 
       await tapAndConfirm(tester, const Key('maintenance-activate'));
       await tester.drag(find.byType(ListView), const Offset(0, 1500));
@@ -266,30 +277,10 @@ void main() {
             )
             .first,
       );
-      expect(
-        tester
-            .widget<OutlinedButton>(
-              find.byKey(const Key('maintenance-restore-voice')),
-            )
-            .onPressed,
-        isNotNull,
-      );
+      expectActionEnabled(tester, const Key('maintenance-restore-voice'));
 
-      // New-action button must remain disabled until Voice is restored!
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('maintenance-new-action')),
-        200,
-        scrollable: find
-            .descendant(
-              of: find.byType(ListView),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
-      final renewBeforeRestore = tester.widget<OutlinedButton>(
-        find.byKey(const Key('maintenance-new-action')),
-      );
-      expect(renewBeforeRestore.onPressed, isNull);
+      // New-action button must remain unavailable until Voice is restored!
+      expectActionUnavailable(tester, const Key('maintenance-new-action'));
 
       await tapAndConfirm(tester, const Key('maintenance-restore-voice'));
       await tester.drag(find.byType(ListView), const Offset(0, 1500));
@@ -376,22 +367,8 @@ void main() {
         if (restoring) {
           await tapAndConfirm(tester, const Key('maintenance-restore-voice'));
         }
-        expect(
-          tester
-              .widget<OutlinedButton>(
-                find.byKey(const Key('maintenance-restore-voice')),
-              )
-              .onPressed,
-          isNull,
-        );
-        expect(
-          tester
-              .widget<OutlinedButton>(
-                find.byKey(const Key('maintenance-new-action')),
-              )
-              .onPressed,
-          isNull,
-        );
+        expectActionUnavailable(tester, const Key('maintenance-restore-voice'));
+        expectActionUnavailable(tester, const Key('maintenance-new-action'));
         await tapAndConfirm(tester, const Key('maintenance-reconcile-voice'));
         expect(
           channel.operations
@@ -406,22 +383,15 @@ void main() {
           restoring ? 1 : 0,
         );
         expect(channel.operations.last, MaintenanceOperation.reconcileVoice);
-        expect(
-          tester
-              .widget<OutlinedButton>(
-                find.byKey(const Key('maintenance-apply')),
-              )
-              .onPressed,
-          isNull,
-        );
-        expect(
-          tester
-              .widget<OutlinedButton>(
-                find.byKey(const Key('maintenance-restore-voice')),
-              )
-              .onPressed,
-          restoring ? isNull : isNotNull,
-        );
+        expectActionUnavailable(tester, const Key('maintenance-apply'));
+        if (restoring) {
+          expectActionUnavailable(
+            tester,
+            const Key('maintenance-restore-voice'),
+          );
+        } else {
+          expectActionEnabled(tester, const Key('maintenance-restore-voice'));
+        }
         expect((await SharedPreferences.getInstance()).getKeys(), isNotEmpty);
       },
     );

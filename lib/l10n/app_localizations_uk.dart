@@ -21840,4 +21840,474 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Оновлення скасовано до застосування змін Core. Попередній Core і перевірена служба Voice працюють.';
+
+  @override
+  String get maintenance_ux_title => 'Оновлення сервера';
+
+  @override
+  String get maintenance_ux_benefit =>
+      'Вмикає робочі посилання та завершення групових завдань на вашому сервері.';
+
+  @override
+  String get maintenance_ux_target_label => 'Цільовий сервер';
+
+  @override
+  String get maintenance_ux_not_checked => 'Ще не перевірено';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      'Перевірте сервер, щоб почати. Перевірка лише для читання — нічого не зупиняється і не змінюється.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return 'Остання перевірка: $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      'Збережено з попереднього сеансу — потрібна повторна перевірка поточного стану сервера.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => 'Ще не перевірено';
+
+  @override
+  String get maintenance_ux_badge_checking => 'Виконується';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => 'Готовий до підготовки';
+
+  @override
+  String get maintenance_ux_badge_busy => 'Сервер зайнятий';
+
+  @override
+  String get maintenance_ux_badge_blocked => 'Не готовий';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'Файли підготовлено';
+
+  @override
+  String get maintenance_ux_badge_restart_required => 'Потрібен перезапуск';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => 'Очікування перевірки';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice на паузі';
+
+  @override
+  String get maintenance_ux_badge_updated => 'Оновлено';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => 'Відновлено попередню версію';
+
+  @override
+  String get maintenance_ux_badge_cancelled => 'Оновлення скасовано';
+
+  @override
+  String get maintenance_ux_badge_uncertain => 'Потрібна перевірка стану';
+
+  @override
+  String get maintenance_ux_steps_heading => 'Етапи оновлення';
+
+  @override
+  String get maintenance_ux_step_check => 'Перевірка';
+
+  @override
+  String get maintenance_ux_step_prepare => 'Підготовка';
+
+  @override
+  String get maintenance_ux_step_install => 'Встановлення';
+
+  @override
+  String get maintenance_ux_step_restart => 'Перезапуск і перевірка';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Відновити Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing =>
+      'Підготовка перевірки оновлення...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'Підключення через SSH...';
+
+  @override
+  String get maintenance_ux_phase_sending => 'Надсилання запиту на сервер...';
+
+  @override
+  String get maintenance_ux_phase_waiting => 'Очікування результату сервера...';
+
+  @override
+  String get maintenance_ux_phase_verifying =>
+      'Перевірка запущеного сервера...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return 'Минуло: $secondsс';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'Перевірити сервер';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'Перевірити знову';
+
+  @override
+  String get maintenance_ux_cta_prepare => 'Підготувати оновлення';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice =>
+      'Призупинити Voice і підготувати';
+
+  @override
+  String get maintenance_ux_cta_install => 'Зупинити сервер і встановити';
+
+  @override
+  String get maintenance_ux_cta_restart => 'Перезапустити й перевірити';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Відновити службу Voice';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => 'Скасувати й відновити Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => 'Перевірити стан оновлення';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice =>
+      'Перевірити незавершений стан Voice';
+
+  @override
+  String get maintenance_ux_cta_rollback => 'Відкотити до попередніх файлів';
+
+  @override
+  String get maintenance_ux_cta_restart_old => 'Запустити попередній сервер';
+
+  @override
+  String get maintenance_ux_cta_finish =>
+      'Перевірити й дозволити майбутні оновлення';
+
+  @override
+  String get maintenance_ux_cta_recheck => 'Перевірити знову';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'Перевірку пройдено. Сервер готовий до підготовки оновлення без зупинки та зміни файлів Core.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'Перевірку пройдено. Служба Voice неактивна й може бути безпечно призупинена. Підготовка не змінює файли Core.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'Сервер або служба Voice зараз зайняті. Дочекайтеся завершення й перевірте знову. Нічого не змінено.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'Ця конфігурація сервера не готова до автоматичного оновлення. Нічого не зупинялося і не змінювалося.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      'Файли оновлення підготовлено. Сервер працює без змін на попередній версії. Встановлення ненадовго зупинить сервер; перезапуск потребує окремого підтвердження.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Служба Voice призупинена. Можна встановити зараз або скасувати й відновити Voice без змін у Core.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice призупинено, але підготовку відхилено до зміни Core. Відновіть Voice зараз.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      'Файли встановлено, сервер зараз офлайн. Підтвердьте перезапуск, щоб повернути його в мережу й перевірити.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'Сервер перезапущено, але нову функцію ще не підтверджено. Перевірте стан оновлення — не перезапускайте повторно.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'Оновлення сервера підтверджено, але Voice ще на паузі. Відновіть Voice для завершення.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'Сервер оновлено й перевірено. Посилання та завершення групових завдань готові.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Службу Voice також відновлено й перевірено.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      'Попередні файли відновлено. Сервер зараз офлайн і не оновлений. Перезапустіть попередній сервер, коли будете готові.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'Сервер працює на відновленій попередній версії. Нове оновлення не встановлено.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'Оновлення скасовано до зміни Core. Попередній сервер і Voice працюють.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'На цьому пристрої знайдено попередній запис оновлення. Це локальний запис, не жива перевірка — перевірте стан перед наступним кроком.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      'Не вдалося підтвердити останній крок. Не повторюйте його. Перевірте збережену квитанцію на сервері.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'Сервер відхилив цей крок для захисту встановлення. Перевірте причину нижче.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return 'Увійдіть через SSH до $host. Пароль використовується один раз і ніколи не зберігається.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'Має точно відповідати хосту: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return 'Ціль: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      'Виконати перевірку лише для читання? Нічого не буде зупинено чи змінено.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      'Підготувати перевірені резервні копії? Сервер лишиться онлайн, а файли Core не зміняться.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      'Призупинити неактивний Voice і підготувати копії? Файли Core на цьому кроці не змінюються.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      'Тимчасово зупинити сервер і панель для встановлення оновлення? Налаштування, моделі й кімнати збережуться. Перезапуск потребує окремого підтвердження.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      'Перезапустити сервер із новими файлами та перевірити групові завдання? Налаштування, моделі й кімнати не зміняться.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      'Запустити службу Voice знову та перевірити її роботу?';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'Скасувати оновлення без змін у Core і перезапустити Voice?';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      'Прочитати збережену квитанцію на сервері? Лише для читання — нічого не зміниться.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      'Перевірити незавершений крок Voice без повторення? Нічого не зупинятиметься і не запускатиметься.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      'Відновити попередні файли Core і залишити сервер офлайн? Перезапуск потребує окремого підтвердження.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      'Перезапустити сервер із відновленою попередньою версією? Нове оновлення не буде активним.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      'Перевірити завершене оновлення та очистити запис? Нічого не буде зупинено чи перезапущено.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title =>
+      'Введено неправильний хост сервера';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'Це з\'єднання вимагає точний хост $host. Введіть $host у діалозі SSH. Змін не внесено.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'Недійсні дані SSH';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'Перевірте хост, порт, користувача та формат відбитка SHA256. Змін не внесено.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => 'Потрібен пароль SSH';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      'Введіть пароль SSH для підключення. Паролі ніколи не зберігаються. Змін не внесено.';
+
+  @override
+  String get maintenance_ux_err_host_key_title =>
+      'Відбиток ключа SSH не збігається';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'Ключ сервера не збігся з введеним відбитком. Перевірте його перед повтором. Змін не внесено.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'Помилка входу SSH';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'Перевірте логін і пароль SSH та спробуйте знову. Змін не внесено.';
+
+  @override
+  String get maintenance_ux_err_connection_title =>
+      'Не вдалося підключитися до сервера';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'Переконайтеся, що сервер онлайн і доступний у мережі, та спробуйте знову. Змін не внесено.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      'З\'єднання обірвалося після надсилання кроку. Не вважайте, що сервер не змінився — спершу перевірте стан.';
+
+  @override
+  String get maintenance_ux_err_timeout_title => 'Сервер не відповів вчасно';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      'Час перевірки вичерпано. Перевірте мережу й спробуйте знову. Змін не внесено.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      'Час очікування вичерпано після надсилання. Перевірте стан перед іншими діями.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title =>
+      'Змінилася ціль SSH або запис';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      'Використовуйте ті самі хост, порт, користувача й відбиток SSH, або перевірте знову.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title =>
+      'Є незавершене оновлення іншої версії';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      'Спершу перевірте стан, щоб завершити попередній запис.';
+
+  @override
+  String get maintenance_ux_err_blocked_title =>
+      'Дію заблоковано для захисту сервера';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      'Вже записано незавершене оновлення. Перевірте стан замість повтору кроку.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      'Спершу відновіть службу Voice';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'Відновіть призупинену службу Voice перед завершенням запису.';
+
+  @override
+  String get maintenance_ux_err_unverified_title =>
+      'Не вдалося перевірити запущений сервер';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      'Процес сервера не підтверджено. Перевірте стан після завершення запуску.';
+
+  @override
+  String get maintenance_ux_err_malformed_title =>
+      'Не вдалося перевірити відповідь сервера';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'Сервер повернув нечитабельну або невідповідну квитанцію. Змін не внесено.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      'Після надсилання отримано нечитабельну квитанцію. Перевірте стан перед продовженням.';
+
+  @override
+  String get maintenance_ux_err_stale_title =>
+      'Активне підключення сервера змінилося';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'Поверніться до Плагінів сервера та відкрийте цей екран знову для поточного сервера.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'Щось пішло не так';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      'Не вдалося завершити перевірку. Змін не внесено. Нижче можна скопіювати безпечний звіт діагностики.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      'Крок завершився без підтвердження. Перевірте стан перед продовженням.';
+
+  @override
+  String get maintenance_ux_reason_busy =>
+      'На сервері або у службі Voice тривають активні завдання.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'На цьому сервері запущено інший процес шлюзу.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'Це встановлення або менеджер служб не підтримує автоматичні оновлення.';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      'Поточні файли сервера не відповідають очікуваній базовій версії.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      'Сервер не підтвердив коректну зупинку або запуск.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      'Не вдалося автоматично керувати службою Voice.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      'Сервер відхилив цей крок для безпеки налаштувань.';
+
+  @override
+  String get maintenance_ux_details_title => 'Технічні деталі та відновлення';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => 'Копіювати звіт діагностики';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      'Звіт діагностики скопійовано (без паролів).';
+
+  @override
+  String get maintenance_ux_details_version => 'Версія оновлення';
+
+  @override
+  String get maintenance_ux_details_action_id => 'ID дії';
+
+  @override
+  String get maintenance_ux_details_raw_state => 'Сирий стан';
+
+  @override
+  String get maintenance_ux_details_raw_code => 'Код діагностики';
+
+  @override
+  String get maintenance_ux_details_recovery => 'Дії відновлення';
 }
