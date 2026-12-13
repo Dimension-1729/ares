@@ -173,6 +173,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get attachment_audio_seek => 'Posição do áudio';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core atualizado e verificado. Voice continua em pausa; restaure-o explicitamente para concluir.';
+
+  @override
+  String get maintenance_reconcile_voice => 'Verificar ação pendente do Voice';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Observar a paragem ou restauração pendente do Voice sem a repetir. Nenhum serviço será parado ou iniciado e nenhum ficheiro Core será alterado. Se a verificação for incerta, a ação permanece bloqueada.';
+
+  @override
   String get whats_new_531_inline_bots =>
       'Mencione bots em conversas normais para respostas separadas com o modelo e consumo habitual de cada bot; o modelo principal continua a responder.';
 
@@ -22066,6 +22077,17 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get attachment_audio_seek => 'Posição do áudio';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core atualizado e verificado. Voice continua pausado; restaure-o explicitamente para concluir.';
+
+  @override
+  String get maintenance_reconcile_voice => 'Verificar ação pendente do Voice';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Observar a parada ou restauração pendente do Voice sem repeti-la. Nenhum serviço será parado ou iniciado e nenhum arquivo Core será alterado. Se a verificação for incerta, a ação permanece bloqueada.';
 
   @override
   String get whats_new_531_inline_bots =>

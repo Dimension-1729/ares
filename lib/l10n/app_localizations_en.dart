@@ -171,6 +171,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attachment_audio_seek => 'Audio position';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core updated and verified. Voice is still paused; restore it explicitly to finish.';
+
+  @override
+  String get maintenance_reconcile_voice => 'Verify pending Voice action';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Observe the pending Voice stop or restore without repeating it. No service will be stopped or started and no Core files will be changed. If verification is uncertain, the action stays blocked.';
+
+  @override
   String get whats_new_531_inline_bots =>
       'Tag bots in ordinary chats for separate replies using each bot’s own model and normal usage; the main model still responds.';
 

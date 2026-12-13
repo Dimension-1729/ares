@@ -171,6 +171,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'تم تحديث Core والتحقق منه. لا يزال Voice متوقفًا مؤقتًا؛ استعده صراحةً للإكمال.';
+
+  @override
+  String get maintenance_reconcile_voice => 'التحقق من إجراء Voice المعلق';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'راقب إيقاف Voice أو استعادته المعلقة دون تكرارها. لن يتم إيقاف أي خدمة أو تشغيلها ولن تتغير ملفات Core. إذا كان التحقق غير مؤكد، يبقى الإجراء محظورًا.';
+
+  @override
   String get whats_new_531_inline_bots =>
       'أشر إلى البوتات في المحادثات العادية للحصول على ردود منفصلة بنموذج كل بوت واستهلاكه المعتاد؛ ويظل النموذج الرئيسي يرد.';
 

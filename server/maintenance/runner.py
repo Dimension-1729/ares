@@ -86,6 +86,7 @@ OPERATIONS = frozenset(
         "rollback",
         "activateRollback",
         "restoreVoice",
+        "reconcileVoice",
         "renew",
         "receipt",
     )
@@ -950,6 +951,127 @@ class Maintenance:
             _is_canonical_uuid(prior_action) and prior_action != action,
             "prior_receipt_changed",
         )
+        if operation == "reconcileVoice":
+            # Explicit observation of durable intent, NEVER a CLI retry. Unknown
+            # observations leave both the original intent and its target intact.
+            require(
+                value.get("schema") == 1
+                and value.get("source") == SOURCE
+                and value.get("payload") == PAYLOAD_SHA256,
+                "source_mismatch",
+            )
+            voice = value.get("voice")
+            require(
+                isinstance(voice, dict)
+                and voice.get("profile") == "voice"
+                and voice.get("was_running") is True
+                and voice.get("home") == str(self.home / "profiles" / "voice")
+                and type(voice.get("original_uid")) is int
+                and voice["original_uid"] == os.getuid()
+                and type(voice.get("original_pid")) is int
+                and voice["original_pid"] > 1
+                and type(voice.get("original_birth")) is int
+                and voice.get("code_sha") == CHECKOUT_BASE
+                and isinstance(voice.get("cli_plan"), dict),
+                "voice_binding_mismatch",
+            )
+            pending_stop = (
+                value.get("state") == "pausing_voice"
+                and voice.get("state") == "stopping"
+            )
+            pending_restore = (
+                value.get("state") == "restoring_voice"
+                and voice.get("state") == "restoring"
+            )
+            require(pending_stop or pending_restore, "read_receipt_no_retry")
+            target = value.get("voice_restore_target")
+            if pending_restore:
+                require(
+                    target in (
+                        "activated_awaiting_feature", "rolled_back_running",
+                        "cancelled_voice_restored",
+                    ),
+                    "voice_restore_target_invalid",
+                )
+            is_new = pending_restore and target == "activated_awaiting_feature"
+
+            def check_core():
+                if is_new:
+                    require(value.get("active_source") == SOURCE, "source_mismatch")
+                    self.hashes("new")
+                    self.verify_prior_receipt(
+                        host, current_action=action, expected_prior_action=prior_action
+                    )
+                else:
+                    if target == "rolled_back_running":
+                        require(
+                            value.get("active_source") == FILE_BASELINE_SOURCE,
+                            "source_mismatch",
+                        )
+                    self.baseline(
+                        host, current_action=action, expected_prior_action=prior_action
+                    )
+                self.preserved(value)
+
+            check_core()
+            if pending_stop:
+                host.voice_stopped(
+                    expected_pid=voice["original_pid"],
+                    expected_birth=voice["original_birth"],
+                )
+                plan = host.voice_cli_plan(stopping=False)
+                root_pid = host.running()
+            else:
+                op_mod = _load_operator_readiness()
+                restored = host.voice_running(
+                    voice_probe_code=op_mod.VOICE_PROBE,
+                    expected_base=CHECKOUT_BASE,
+                    previous_pid=voice["original_pid"],
+                    previous_birth=voice["original_birth"],
+                )
+                plan = host.voice_cli_plan(
+                    stopping=True, expected_pid=restored["pid"],
+                    expected_birth=restored["birth"],
+                )
+                root_pid = host.running_with_verified_voice(
+                    restored["pid"], restored["birth"],
+                    voice_probe_code=op_mod.VOICE_PROBE,
+                    expected_base=CHECKOUT_BASE,
+                )
+            require(
+                {k: plan[k] for k in ("kind", "label", "scope", "path", "home", "core")}
+                == voice["cli_plan"],
+                "voice_cli_plan_changed",
+            )
+            snap = host.snapshot()
+            root = snap.get("gateway") or {}
+            require(
+                root.get("code_sha") == CHECKOUT_BASE
+                and type(root.get("active_agents")) is int
+                and root["active_agents"] >= 0
+                and type(root.get("active_work_count")) is int
+                and root["active_work_count"] >= 0
+                and all(
+                    type(b.get("turns")) is int and b["turns"] >= 0
+                    for b in snap.get("backends", []) if b.get("running")
+                ),
+                "unknown_work",
+            )
+            check_core()
+            value["pid"] = root_pid
+            if pending_stop:
+                value["state"] = "voice_stopped_staging"
+                voice["state"] = "stopped"
+            else:
+                value["state"] = target
+                value["active_source"] = SOURCE if is_new else FILE_BASELINE_SOURCE
+                voice.update(
+                    state="restored", restored_pid=restored["pid"],
+                    restored_birth=restored["birth"], restored_uid=restored["uid"],
+                    restored_source=value["active_source"],
+                )
+            replace(receipt_path, canonical(value))
+            return value
         if operation == "restoreVoice":
             voice = value.get("voice")
             require(

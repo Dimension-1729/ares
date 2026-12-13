@@ -1017,7 +1017,11 @@ class Lifecycle:
             and v_probe.get("state_home_matches") is True
             and v_probe.get("state") == "running"
             and v_probe.get("fresh") is True
-            and v_probe.get("code_sha") == expected_base,
+            and v_probe.get("code_sha") == expected_base
+            and type(v_probe.get("active_agents")) is int
+            and v_probe["active_agents"] >= 0
+            and type(v_probe.get("active_work_count")) is int
+            and v_probe["active_work_count"] >= 0,
             "voice_restore_unverified",
         )
         return {

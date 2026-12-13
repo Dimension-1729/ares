@@ -170,6 +170,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 업데이트와 검증이 완료되었습니다. Voice는 아직 일시 중지 상태입니다. 명시적으로 복원하여 완료하세요.';
+
+  @override
+  String get maintenance_reconcile_voice => '대기 중인 Voice 작업 검증';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '대기 중인 Voice 중지 또는 복원을 반복하지 않고 관찰합니다. 서비스를 중지하거나 시작하지 않으며 Core 파일도 변경하지 않습니다. 검증이 불확실하면 작업은 차단된 상태로 유지됩니다.';
+
+  @override
   String get whats_new_531_inline_bots =>
       '일반 채팅에서 봇을 태그하면 각 봇의 자체 모델과 일반 사용량으로 별도 답변을 받습니다. 기본 모델도 계속 응답합니다.';
 

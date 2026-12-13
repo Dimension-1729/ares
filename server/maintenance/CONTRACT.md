@@ -52,8 +52,8 @@ checked byte-for-byte by the Dart consumer tests.
   `7ea0a0119ba4102da3e38a081320c6c21e54ebab`
 - Payload SHA-256 (`schema: 2`, canonical manifest 700,425 bytes):
   `afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c`
-- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 381,238 bytes):
-  `d9521638d494cb87fd8333a398ec6c3ec23d68d6cff092e21f09d2d95d317828`
+- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 386,848 bytes):
+  `3a85838376bf9a9223fed50b7a8463bc1e8f81eb35c072f7c23f6deaee679379`
 - Frozen embedded readiness checker (`server/maintenance/operator_readiness.py`):
   `eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e`
 
@@ -69,12 +69,12 @@ application publication is implied by these receipts.
 
 ## Authority and separation
 
-- Settings -> Server plugins -> Group task completion opens existing-server SSH
+- More -> Server plugins -> Group task completion opens existing-server SSH
   maintenance. Ordinary plugin installs/toggles still use `plugins.manage`.
 - Core maintenance is not a plugin. The opt-in fresh, side-by-side managed-server
   installer remains a different flow; its distribution pins are independent.
 - SSH receives only typed `inspect`/`stage`/`stageWithVoice`/`apply`/`activate`/
-  `rollback`/`activateRollback`/`restoreVoice`/`receipt`/`renew` operations and
+  `rollback`/`activateRollback`/`restoreVoice`/`reconcileVoice`/`receipt`/`renew` operations and
   a v4 action UUID. No UI-supplied command, profile, URL, ref, PID, or path.
   The normal no-Voice path remains the exact 7 original operations; optional
   Voice cooperation requires read-only `inspect` proving known idle `voice`,
@@ -167,6 +167,32 @@ set and preserved.
 - `renew` verifies both schema-1 prior actions (allowing the successor runner
   to retire completed 43c action `46b6d44f-...` read-only) and schema-2
   successor actions.
+
+## Explicit Voice observation after a lost response
+
+`reconcileVoice` is a separately consented typed operation. It observes durable
+`pausing_voice`/`stopping` or `restoring_voice`/`restoring` intent; it never
+invokes stop, start, apply, or retries the original CLI command. Original
+action/binding/UID/profile, pinned CLI plan, protected state, authenticated
+prior receipt and full OLD/NEW Core hashes must still verify. Pending stop
+requires positive original-process absence, a free Voice lock and verified
+root with no unaccounted consumers. It records only `voice_stopped_staging`:
+apply stays blocked; explicit restore/cancel is a distinct next action.
+Pending restore requires a fresh canonical same-UID Voice tuple, held lock,
+fresh valid state with code SHA 750, matching CLI plan and root running with
+ONLY that verified Voice via the existing helper. It records the original
+whitelisted target and actual restored tuple. Missing processes, unknown or
+negative counts and changed evidence refuse without altering the pending
+receipt or clearing the local ledger. Reconciliation never issues a start.
+
+Core feature verification while originally-running Voice is still paused is
+locally `coreVerifiedAwaitingVoiceRestore`, not overall Ready. Restore remains
+explicitly enabled and renew disabled. Restored Voice evidence plus
+authenticated runtime feature evidence permits Ready. Existing account,
+source and owner revocation fences apply across every await. Offline tests
+use real built runners, receipts, Git preimages and flock locks, but mocked
+kernel probes/public CLI; they are NOT new native three-service proof.
+Immutable manual/launchd proof JSON files remain unchanged.
 
 ## Parent finalization steps for final Core commit
 

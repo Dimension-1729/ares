@@ -6,7 +6,7 @@ import '../services/server_maintenance.dart';
 import '../services/server_maintenance_release.dart';
 import '../workspace/ssh_terminal_dialog.dart';
 
-/// Opened from the existing Settings Core card, with its original owner fence.
+/// More -> Server plugins -> Group task completion, with its owner fence.
 class ServerMaintenanceScreen extends StatefulWidget {
   const ServerMaintenanceScreen({
     super.key,
@@ -62,6 +62,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         current.voiceState == MaintenanceVoiceState.stopped;
     if (!pausedOrStopped) return false;
     return current.state == MaintenanceState.ready ||
+        current.state == MaintenanceState.coreVerifiedAwaitingVoiceRestore ||
         current.state == MaintenanceState.rolledBackRunning ||
         current.state == MaintenanceState.staged ||
         current.state == MaintenanceState.voiceStoppedStaging;
@@ -130,6 +131,8 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                   _isCancelVoiceRestore
                       ? l.maintenance_cancel_restore_voice_consent
                       : l.maintenance_restore_voice_consent,
+                MaintenanceOperation.reconcileVoice =>
+                  l.maintenance_reconcile_voice_consent,
                 MaintenanceOperation.renew => l.maintenance_new_action_consent,
                 _ => l.maintenance_body,
               }),
@@ -253,6 +256,8 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
               MaintenanceState.activatedAwaitingFeature =>
                 l.maintenance_activated,
               MaintenanceState.ready => l.ng_core_handoff_supported,
+              MaintenanceState.coreVerifiedAwaitingVoiceRestore =>
+                l.maintenance_core_verified_awaiting_voice,
               MaintenanceState.rolledBackStopped =>
                 l.maintenance_rolled_back_stopped,
               MaintenanceState.rolledBackRunning =>
@@ -336,6 +341,13 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                   ? l.maintenance_cancel_restore_voice
                   : l.maintenance_restore_voice,
             ),
+          ),
+          TextButton(
+            key: const Key('maintenance-reconcile-voice'),
+            onPressed: available && state == MaintenanceState.unknown
+                ? () => run(MaintenanceOperation.reconcileVoice)
+                : null,
+            child: Text(l.maintenance_reconcile_voice),
           ),
           TextButton(
             key: const Key('maintenance-receipt'),

@@ -173,6 +173,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get attachment_audio_seek => 'Pozycja dźwięku';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core zaktualizowany i zweryfikowany. Voice nadal jest wstrzymany; jawnie go przywróć, aby zakończyć.';
+
+  @override
+  String get maintenance_reconcile_voice => 'Sprawdź oczekującą akcję Voice';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Obserwuj oczekujące zatrzymanie lub przywrócenie Voice bez powtarzania. Żadna usługa nie zostanie zatrzymana ani uruchomiona, a pliki Core nie zostaną zmienione. Przy niepewnej weryfikacji akcja pozostaje zablokowana.';
+
+  @override
   String get whats_new_531_inline_bots =>
       'Oznaczaj boty w zwykłych czatach, aby uzyskać osobne odpowiedzi z użyciem własnego modelu i zwykłego limitu każdego bota; główny model nadal odpowiada.';
 

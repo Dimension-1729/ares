@@ -156,6 +156,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get attachment_audio_seek => '音频位置';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 已更新并验证。Voice 仍处于暂停状态；请明确恢复它以完成操作。';
+
+  @override
+  String get maintenance_reconcile_voice => '验证待定的 Voice 操作';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '仅观察待定的 Voice 停止或恢复操作，不会重复执行。不会停止或启动任何服务，也不会更改 Core 文件。若验证结果不确定，操作将保持阻止状态。';
+
+  @override
   String get whats_new_531_inline_bots =>
       '在普通聊天中标记机器人，即可由各自的模型独立回复并产生正常用量；主模型仍会回复。';
 
@@ -20673,6 +20684,17 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get attachment_audio_seek => '音频位置';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 已更新并验证。Voice 仍处于暂停状态；请明确恢复它以完成操作。';
+
+  @override
+  String get maintenance_reconcile_voice => '验证待定的 Voice 操作';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '仅观察待定的 Voice 停止或恢复操作，不会重复执行。不会停止或启动任何服务，也不会更改 Core 文件。若验证结果不确定，操作将保持阻止状态。';
+
+  @override
   String get whats_new_531_inline_bots =>
       '在普通聊天中标记机器人，即可由各自的模型独立回复并产生正常用量；主模型仍会回复。';
 
@@ -41188,6 +41210,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get attachment_audio_seek => '音訊位置';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 已更新並驗證。Voice 仍處於暫停狀態；請明確還原它以完成操作。';
+
+  @override
+  String get maintenance_reconcile_voice => '驗證待定的 Voice 操作';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '僅觀察待定的 Voice 停止或還原操作，不會重複執行。不會停止或啟動任何服務，也不會更改 Core 檔案。若驗證結果不確定，操作將保持封鎖狀態。';
 
   @override
   String get whats_new_531_inline_bots =>

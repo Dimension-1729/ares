@@ -166,6 +166,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attachment_audio_seek => '音声の再生位置';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core の更新と検証が完了しました。Voice は一時停止中です。明示的に復元して完了してください。';
+
+  @override
+  String get maintenance_reconcile_voice => '保留中の Voice 操作を検証';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '保留中の Voice の停止または復元を再実行せずに確認します。サービスの停止・起動や Core ファイルの変更は行いません。検証が不確かな場合は操作をブロックしたままにします。';
+
+  @override
   String get whats_new_531_inline_bots =>
       '通常のチャットでボットをタグ付けすると、各ボット自身のモデルと通常の使用量で個別に返信します。メインモデルも引き続き返信します。';
 

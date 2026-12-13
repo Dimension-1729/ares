@@ -579,6 +579,9 @@ void main() {
           'maintenance_inspect',
           'maintenance_inspect_consent',
           'maintenance_voice_not_needed',
+          'maintenance_core_verified_awaiting_voice',
+          'maintenance_reconcile_voice',
+          'maintenance_reconcile_voice_consent',
           'maintenance_voice_available',
           'maintenance_voice_busy',
           'maintenance_voice_unsupported',
@@ -654,7 +657,10 @@ void main() {
       verified = false;
       channel.nextResponseOverride = availableInspectPayload();
       final mismatch = await run(controller, MaintenanceOperation.inspect);
-      expect(mismatch.voiceCooperation, MaintenanceVoiceCooperation.unsupported);
+      expect(
+        mismatch.voiceCooperation,
+        MaintenanceVoiceCooperation.unsupported,
+      );
       verified = true;
 
       // Partial/unknown inspect metadata fails closed to unsupported.
@@ -750,10 +756,10 @@ void main() {
         throwsStateError,
       );
 
-      // Receipt proves authenticated feature -> ready, still paused.
+      // Feature evidence alone must never label paused Voice as overall ready.
       verified = true;
       final readyPaused = await run(controller, MaintenanceOperation.receipt);
-      expect(readyPaused.state, MaintenanceState.ready);
+      expect(readyPaused.state.name, 'coreVerifiedAwaitingVoiceRestore');
       expect(readyPaused.voiceState, MaintenanceVoiceState.paused);
 
       // Renew refused while Voice not yet restored!
@@ -965,6 +971,201 @@ void main() {
         MaintenanceOperation.restoreVoice,
       );
       expect(recovered.state, MaintenanceState.cancelledVoiceRestored);
+    },
+  );
+
+  for (final restoring in [false, true]) {
+    test(
+      'explicit observational reconcile after lost Voice ${restoring ? 'restore' : 'stop'} response',
+      () async {
+        final controller = make();
+        channel.nextResponseOverride = availableInspectPayload();
+        final inspected = await run(controller, MaintenanceOperation.inspect);
+        channel.disconnected = !restoring;
+        channel.voicePayload = {
+          'profile': 'voice',
+          'was_running': true,
+          'state': 'paused',
+        };
+        await run(
+          controller,
+          MaintenanceOperation.stageWithVoice,
+          voiceConsent: true,
+          verifiedInspection: inspected,
+        );
+        if (restoring) {
+          channel.disconnected = true;
+          await run(controller, MaintenanceOperation.restoreVoice);
+        }
+        channel.disconnected = false;
+        channel.state = restoring ? 'restoring_voice' : 'pausing_voice';
+        channel.voicePayload = {
+          'profile': 'voice',
+          'was_running': true,
+          'state': restoring ? 'restoring' : 'stopping',
+        };
+        expect(
+          (await run(controller, MaintenanceOperation.receipt)).state,
+          MaintenanceState.unknown,
+        );
+        final prefs = await SharedPreferences.getInstance();
+        final key = prefs.getKeys().single;
+        final pending =
+            jsonDecode(prefs.getString(key)!) as Map<String, dynamic>;
+        // Resolve by name so this regression also runs against the old enum (RED).
+        final reconcile = MaintenanceOperation.values.firstWhere(
+          (o) => o.name == 'reconcileVoice',
+        );
+        await expectLater(
+          run(controller, reconcile, consent: false),
+          throwsStateError,
+        );
+        channel.wrongSource = true;
+        await expectLater(run(controller, reconcile), throwsFormatException);
+        channel.wrongSource = false;
+        final badDigest = make(digest: '0' * 64);
+        await expectLater(run(badDigest, reconcile), throwsFormatException);
+        expect(
+          (await run(controller, reconcile)).state,
+          MaintenanceState.unknown,
+        );
+        final stillPending =
+            jsonDecode(prefs.getString(key)!) as Map<String, dynamic>;
+        expect(stillPending['uncertain'], isTrue);
+        expect(stillPending['operation'], pending['operation']);
+        expect(stillPending['action'], pending['action']);
+        await expectLater(
+          run(controller, MaintenanceOperation.restoreVoice),
+          throwsStateError,
+        );
+        channel.state = restoring
+            ? 'cancelled_voice_restored'
+            : 'voice_stopped_staging';
+        channel.voicePayload = {
+          'profile': 'voice',
+          'was_running': true,
+          'state': restoring ? 'restored' : 'stopped',
+          if (restoring) ...{
+            'restored_pid': 43001,
+            'restored_birth': 1700000300,
+            'restored_uid': 501,
+            'restored_source': maintenanceBase,
+          },
+        };
+        final result = await run(controller, reconcile);
+        expect(
+          result.state,
+          restoring
+              ? MaintenanceState.cancelledVoiceRestored
+              : MaintenanceState.voiceStoppedStaging,
+        );
+        expect(jsonDecode(prefs.getString(key)!)['uncertain'], isFalse);
+        expect(
+          channel.operations
+              .where((o) => o == MaintenanceOperation.stageWithVoice)
+              .length,
+          1,
+        );
+        expect(
+          channel.operations
+              .where((o) => o == MaintenanceOperation.restoreVoice)
+              .length,
+          restoring ? 1 : 0,
+        );
+        expect(
+          channel.actions.where((a) => a == pending['action']).length,
+          channel.actions.length - 1,
+        );
+        expect(prefs.getKeys(), isNotEmpty);
+      },
+    );
+  }
+
+  test(
+    'reconciled new-Core Voice restore still requires runtime feature evidence',
+    () async {
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      final inspection = await run(controller, MaintenanceOperation.inspect);
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'paused',
+      };
+      await run(
+        controller,
+        MaintenanceOperation.stageWithVoice,
+        voiceConsent: true,
+        verifiedInspection: inspection,
+      );
+      channel.state = 'applied_awaiting_activation';
+      await run(controller, MaintenanceOperation.apply);
+      channel.state = 'activated_awaiting_feature';
+      expect(
+        (await run(controller, MaintenanceOperation.activate)).state,
+        MaintenanceState.coreVerifiedAwaitingVoiceRestore,
+      );
+      channel.disconnected = true;
+      await run(controller, MaintenanceOperation.restoreVoice);
+      channel.disconnected = false;
+      channel.voicePayload = {
+        'profile': 'voice',
+        'was_running': true,
+        'state': 'restored',
+        'restored_pid': 43001,
+        'restored_birth': 1700000300,
+        'restored_uid': 501,
+        'restored_source': maintenanceSource,
+      };
+      verified = false;
+      expect(
+        (await run(controller, MaintenanceOperation.reconcileVoice)).state,
+        MaintenanceState.activatedAwaitingFeature,
+      );
+      await expectLater(
+        run(controller, MaintenanceOperation.renew),
+        throwsStateError,
+      );
+      verified = true;
+      expect(
+        (await run(controller, MaintenanceOperation.receipt)).state,
+        MaintenanceState.ready,
+      );
+      expect(
+        channel.operations
+            .where((o) => o == MaintenanceOperation.restoreVoice)
+            .length,
+        1,
+      );
+    },
+  );
+
+  test(
+    'A-B-A during explicit Voice reconciliation preserves pending action with zero delivery',
+    () async {
+      final controller = make();
+      channel.nextResponseOverride = availableInspectPayload();
+      final inspection = await run(controller, MaintenanceOperation.inspect);
+      channel.disconnected = true;
+      await run(
+        controller,
+        MaintenanceOperation.stageWithVoice,
+        voiceConsent: true,
+        verifiedInspection: inspection,
+      );
+      final prefs = await SharedPreferences.getInstance();
+      final key = prefs.getKeys().single;
+      final pending = prefs.getString(key);
+      final held = Completer<List<int>>();
+      final observer = make(download: () => held.future);
+      final count = channel.operations.length;
+      final work = run(observer, MaintenanceOperation.reconcileVoice);
+      await Future<void>.delayed(Duration.zero);
+      epoch += 2;
+      held.complete(bytes);
+      await expectLater(work, throwsStateError);
+      expect(channel.operations.length, count);
+      expect(prefs.getString(key), pending);
     },
   );
 

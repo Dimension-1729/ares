@@ -175,6 +175,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attachment_audio_seek => 'Audioposition';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core aktualisiert und geprüft. Voice ist noch pausiert; zum Abschluss ausdrücklich wiederherstellen.';
+
+  @override
+  String get maintenance_reconcile_voice => 'Ausstehende Voice-Aktion prüfen';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Ausstehendes Stoppen oder Wiederherstellen von Voice nur beobachten, nicht wiederholen. Keine Dienste werden gestoppt oder gestartet und keine Core-Dateien geändert. Bei unklarer Prüfung bleibt die Aktion gesperrt.';
+
+  @override
   String get whats_new_531_inline_bots =>
       'Markiere Bots in normalen Chats für separate Antworten mit ihrem eigenen Modell und üblichem Verbrauch; das Hauptmodell antwortet weiterhin.';
 

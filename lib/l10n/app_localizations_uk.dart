@@ -173,6 +173,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attachment_audio_seek => 'Позиція аудіо';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core оновлено й перевірено. Voice досі призупинено; явно відновіть його для завершення.';
+
+  @override
+  String get maintenance_reconcile_voice => 'Перевірити очікувану дію Voice';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Перевірити очікувану зупинку або відновлення Voice без повторення. Служби не буде зупинено чи запущено, файли Core не зміняться. За невизначеної перевірки дія залишиться заблокованою.';
+
+  @override
   String get whats_new_531_inline_bots =>
       'Згадуйте ботів у звичайному чаті для окремих відповідей із власною моделлю та звичайним споживанням кожного бота; основна модель продовжує відповідати.';
 

@@ -190,29 +190,17 @@ void main() {
         MaintenanceOperation.stageWithVoice => {
           'state': 'staged',
           'pid': 12345,
-          'voice': {
-            'profile': 'voice',
-            'was_running': true,
-            'state': 'paused',
-          },
+          'voice': {'profile': 'voice', 'was_running': true, 'state': 'paused'},
         },
         MaintenanceOperation.apply => {
           'state': 'applied_awaiting_activation',
           'pid': 12345,
-          'voice': {
-            'profile': 'voice',
-            'was_running': true,
-            'state': 'paused',
-          },
+          'voice': {'profile': 'voice', 'was_running': true, 'state': 'paused'},
         },
         MaintenanceOperation.activate => {
           'state': 'activated_awaiting_feature',
           'pid': 12346,
-          'voice': {
-            'profile': 'voice',
-            'was_running': true,
-            'state': 'paused',
-          },
+          'voice': {'profile': 'voice', 'was_running': true, 'state': 'paused'},
         },
         MaintenanceOperation.restoreVoice => {
           'state': 'activated_awaiting_feature',
@@ -257,14 +245,66 @@ void main() {
       expect(restoreDuringApply.onPressed, isNull);
 
       await tapAndConfirm(tester, const Key('maintenance-activate'));
+      await tester.drag(find.byType(ListView), const Offset(0, 1500));
+      await tester.pumpAndSettle();
+
+      final l = AppLocalizations.of(
+        tester.element(find.byType(ServerMaintenanceScreen)),
+      )!;
+      expect(
+        find.text(l.maintenance_core_verified_awaiting_voice),
+        findsOneWidget,
+      );
+      expect(find.text(l.ng_core_handoff_supported), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('maintenance-restore-voice')),
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(
+        tester
+            .widget<OutlinedButton>(
+              find.byKey(const Key('maintenance-restore-voice')),
+            )
+            .onPressed,
+        isNotNull,
+      );
 
       // New-action button must remain disabled until Voice is restored!
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('maintenance-new-action')),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       final renewBeforeRestore = tester.widget<OutlinedButton>(
         find.byKey(const Key('maintenance-new-action')),
       );
       expect(renewBeforeRestore.onPressed, isNull);
 
       await tapAndConfirm(tester, const Key('maintenance-restore-voice'));
+      await tester.drag(find.byType(ListView), const Offset(0, 1500));
+      await tester.pumpAndSettle();
+      expect(find.text(l.ng_core_handoff_supported), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('maintenance-new-action')),
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await tapAndConfirm(tester, const Key('maintenance-new-action'));
 
       expect(channel.operations, [
@@ -277,6 +317,115 @@ void main() {
       ]);
     },
   );
+
+  for (final restoring in [false, true]) {
+    testWidgets(
+      'public explicit observation of pending Voice ${restoring ? 'restore' : 'stop'} never retries',
+      (tester) async {
+        await tester.pumpWidget(buildHarness());
+        var observed = false;
+        channel.handler = (op, _) {
+          if (op == MaintenanceOperation.inspect) {
+            return {
+              'state': 'inspected',
+              'pid': 12345,
+              'binding_digest': 'c' * 64,
+              'voice_cooperation': 'available',
+              'voice_eligible': true,
+              'voice_running': true,
+              'voice_idle': true,
+              'root_idle': true,
+              'readiness_reasons': <String>[],
+            };
+          }
+          if (op == MaintenanceOperation.reconcileVoice) observed = true;
+          final pending =
+              op == MaintenanceOperation.stageWithVoice && !restoring ||
+              op == MaintenanceOperation.restoreVoice;
+          return {
+            'state': pending
+                ? (restoring ? 'restoring_voice' : 'pausing_voice')
+                : observed
+                ? (restoring
+                      ? 'cancelled_voice_restored'
+                      : 'voice_stopped_staging')
+                : 'staged',
+            'pid': 12345,
+            'active_source': maintenanceBase,
+            'voice': {
+              'profile': 'voice',
+              'was_running': true,
+              'state': pending
+                  ? (restoring ? 'restoring' : 'stopping')
+                  : observed
+                  ? (restoring ? 'restored' : 'stopped')
+                  : 'paused',
+              if (restoring && observed) ...{
+                'restored_pid': 43001,
+                'restored_birth': 1700000300,
+                'restored_uid': 501,
+                'restored_source': maintenanceBase,
+              },
+            },
+          };
+        };
+        await tapAndConfirm(tester, const Key('maintenance-inspect'));
+        await tester.tap(find.byKey(const Key('maintenance-voice-consent')));
+        await tester.pumpAndSettle();
+        await tapAndConfirm(tester, const Key('maintenance-stage'));
+        if (restoring) {
+          await tapAndConfirm(tester, const Key('maintenance-restore-voice'));
+        }
+        expect(
+          tester
+              .widget<OutlinedButton>(
+                find.byKey(const Key('maintenance-restore-voice')),
+              )
+              .onPressed,
+          isNull,
+        );
+        expect(
+          tester
+              .widget<OutlinedButton>(
+                find.byKey(const Key('maintenance-new-action')),
+              )
+              .onPressed,
+          isNull,
+        );
+        await tapAndConfirm(tester, const Key('maintenance-reconcile-voice'));
+        expect(
+          channel.operations
+              .where((op) => op == MaintenanceOperation.stageWithVoice)
+              .length,
+          1,
+        );
+        expect(
+          channel.operations
+              .where((op) => op == MaintenanceOperation.restoreVoice)
+              .length,
+          restoring ? 1 : 0,
+        );
+        expect(channel.operations.last, MaintenanceOperation.reconcileVoice);
+        expect(
+          tester
+              .widget<OutlinedButton>(
+                find.byKey(const Key('maintenance-apply')),
+              )
+              .onPressed,
+          isNull,
+        );
+        expect(
+          tester
+              .widget<OutlinedButton>(
+                find.byKey(const Key('maintenance-restore-voice')),
+              )
+              .onPressed,
+          restoring ? isNull : isNotNull,
+        );
+        expect((await SharedPreferences.getInstance()).getKeys(), isNotEmpty);
+      },
+    );
+  }
 
   testWidgets(
     'staged cancel UI offers restoreVoice without applying Core and owner switch blocks retargeting',
@@ -297,11 +446,7 @@ void main() {
         MaintenanceOperation.stageWithVoice => {
           'state': 'staged',
           'pid': 12345,
-          'voice': {
-            'profile': 'voice',
-            'was_running': true,
-            'state': 'paused',
-          },
+          'voice': {'profile': 'voice', 'was_running': true, 'state': 'paused'},
         },
         MaintenanceOperation.restoreVoice => {
           'state': 'cancelled_voice_restored',

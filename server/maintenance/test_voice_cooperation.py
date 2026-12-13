@@ -833,5 +833,164 @@ class ConsentedVoiceCooperationTest(unittest.TestCase):
                 shutil.rmtree(self.home / ".ares-maintenance" / action)
 
 
+    def _lost_voice_response(self, *, restoring=False, new_core=False):
+        self.harness.setup_voice(running=True)
+        action = str(uuid.uuid4())
+        method = "voice_start" if restoring else "voice_stop"
+        if restoring:
+            self.engine.run("stageWithVoice", action)
+            if new_core:
+                self.engine.run("apply", action)
+                self.engine.run("activate", action)
+        original = getattr(self.harness, method)
+
+        def lost(*args, **kwargs):
+            original(*args, **kwargs)
+            raise ConnectionError("offline loss AFTER CLI success, BEFORE receipt write")
+
+        with patch.object(self.harness, method, side_effect=lost):
+            with self.assertRaises(ConnectionError):
+                self.engine.run("restoreVoice" if restoring else "stageWithVoice", action)
+        rec = self.engine.run("receipt", action)
+        self.assertEqual(rec["state"], "restoring_voice" if restoring else "pausing_voice")
+        return action
+
+    def test_reconcile_lost_stop_observes_only_then_distinct_explicit_cancel(self):
+        action = self._lost_voice_response()
+        before = list(self.harness.cli_invocations)
+        rec = self.engine.run("reconcileVoice", action)
+        self.assertEqual(rec["state"], "voice_stopped_staging")
+        self.assertEqual(rec["voice"]["state"], "stopped")
+        self.assertEqual(self.harness.cli_invocations, before)
+        with self.assertRaises(base_tests.runner.Refused):
+            self.engine.run("apply", action)
+        rec = self.engine.run("restoreVoice", action)
+        self.assertEqual(rec["state"], "cancelled_voice_restored")
+        self.assertEqual(len(self.harness.cli_invocations), len(before) + 1)
+        self._assert_prior_46_immutable()
+
+    def test_reconcile_lost_restore_old_observes_only_no_second_start(self):
+        action = self._lost_voice_response(restoring=True)
+        before = list(self.harness.cli_invocations)
+        rec = self.engine.run("reconcileVoice", action)
+        self.assertEqual(rec["state"], "cancelled_voice_restored")
+        self.assertEqual(rec["voice"]["restored_pid"], self.harness.voice_pid)
+        self.assertEqual(self.harness.cli_invocations, before)
+        with self.assertRaises(base_tests.runner.Refused):
+            self.engine.run("restoreVoice", action)
+        self.assertEqual(self.engine.run("renew", action)["revision"], "old")
+        self._assert_prior_46_immutable()
+
+    def test_reconcile_lost_restore_new_observes_only_and_keeps_feature_pending(self):
+        action = self._lost_voice_response(restoring=True, new_core=True)
+        before = list(self.harness.cli_invocations)
+        rec = self.engine.run("reconcileVoice", action)
+        self.assertEqual(rec["state"], "activated_awaiting_feature")
+        self.assertEqual(rec["voice"]["restored_source"], base_tests.runner.SOURCE)
+        self.assertEqual(self.harness.cli_invocations, before)
+        self.assertEqual(self.engine.run("renew", action)["revision"], "new")
+        self._assert_prior_46_immutable()
+
+    def test_reconcile_pending_stop_refusal_matrix_preserves_intent_zero_cli(self):
+        action = self._lost_voice_response()
+        receipt_path = self.home / ".ares-maintenance" / action / "receipt.json"
+        pristine = receipt_path.read_bytes()
+        original = json.loads(pristine)
+        cases = [
+            ("action", lambda r: r.update(action=str(uuid.uuid4()))),
+            ("uid", lambda r: r["voice"].update(original_uid=os.getuid() + 1)),
+            ("pid", lambda r: r["voice"].update(original_pid=None)),
+            ("birth", lambda r: r["voice"].update(original_birth=None)),
+            ("profile", lambda r: r["voice"].update(profile="other")),
+            ("plan", lambda r: r["voice"]["cli_plan"].update(label="other")),
+            ("source", lambda r: r["binding"].update(source="0" * 40)),
+            ("code", lambda r: r["voice"].update(code_sha="0" * 40)),
+            ("protected", lambda r: r.update(protected={})),
+        ]
+        before = list(self.harness.cli_invocations)
+        for label, mutate in cases:
+            with self.subTest(label=label):
+                rec = json.loads(pristine)
+                mutate(rec)
+                receipt_path.write_bytes(base_tests.runner.canonical(rec))
+                pending = receipt_path.read_bytes()
+                with self.assertRaises(base_tests.runner.Refused):
+                    self.engine.run("reconcileVoice", action)
+                self.assertEqual(receipt_path.read_bytes(), pending)
+                self.assertEqual(self.harness.cli_invocations, before)
+        receipt_path.write_bytes(pristine)
+        for field, value in (("root_active_work_count", None),
+                             ("root_active_agents", -1),
+                             ("extra_others", [{"pid": 55555, "uid": os.getuid(),
+                                                "birth": 1700009999, "parents": [1]}])):
+            with self.subTest(field=field):
+                old = getattr(self.harness, field)
+                setattr(self.harness, field, value)
+                with self.assertRaises(base_tests.runner.Refused):
+                    self.engine.run("reconcileVoice", action)
+                setattr(self.harness, field, old)
+                self.assertEqual(receipt_path.read_bytes(), pristine)
+        # Successful stop has not authorized arbitrary old Core drift.
+        target = next(name for name, meta in self.release["files"].items() if meta["old"])
+        path = self.core / target
+        old_bytes = path.read_bytes()
+        path.write_bytes(old_bytes + b"\n# drift\n")
+        with self.assertRaises(base_tests.runner.Refused):
+            self.engine.run("reconcileVoice", action)
+        path.write_bytes(old_bytes)
+        # Original process still alive, even with the same valid records, refuses.
+        self.harness.voice_running_flag = True
+        self.harness._write_voice_runtime(original["voice"]["original_pid"],
+                                          original["voice"]["original_birth"])
+        with self.assertRaises(base_tests.runner.Refused):
+            self.engine.run("reconcileVoice", action)
+        self.assertEqual(receipt_path.read_bytes(), pristine)
+        self.assertEqual(self.harness.cli_invocations, before)
+
+    def test_reconcile_pending_restore_refusal_matrix_preserves_intent_zero_cli(self):
+        action = self._lost_voice_response(restoring=True)
+        receipt_path = self.home / ".ares-maintenance" / action / "receipt.json"
+        pristine = receipt_path.read_bytes()
+        before = list(self.harness.cli_invocations)
+        for field, value in (
+            ("voice_uid", os.getuid() + 1000),
+            ("voice_source_matches", False),
+            ("voice_profile_cmdline_matches", False),
+            ("voice_code_sha", "0" * 40),
+            ("voice_fresh", False),
+            ("voice_active_work_count", None),
+            ("voice_active_agents", -1),
+            ("voice_cli_pid_override", 99999),
+            ("voice_cli_path", str(self.home / "wrong.plist")),
+            ("voice_running_flag", False),
+            ("root_active_work_count", None),
+        ):
+            with self.subTest(field=field):
+                old = getattr(self.harness, field)
+                setattr(self.harness, field, value)
+                with self.assertRaises(base_tests.runner.Refused):
+                    self.engine.run("reconcileVoice", action)
+                setattr(self.harness, field, old)
+                self.assertEqual(receipt_path.read_bytes(), pristine)
+                self.assertEqual(self.harness.cli_invocations, before)
+        for target in (None, "staged", "applying", "ready"):
+            rec = json.loads(pristine)
+            rec["voice_restore_target"] = target
+            receipt_path.write_bytes(base_tests.runner.canonical(rec))
+            pending = receipt_path.read_bytes()
+            with self.assertRaises(base_tests.runner.Refused):
+                self.engine.run("reconcileVoice", action)
+            self.assertEqual(receipt_path.read_bytes(), pending)
+        receipt_path.write_bytes(pristine)
+        self.harness.close()
+        self.harness.voice_pid = json.loads(pristine)["voice"]["original_pid"]
+        self.harness.voice_birth = json.loads(pristine)["voice"]["original_birth"]
+        self.harness._write_voice_runtime(self.harness.voice_pid, self.harness.voice_birth)
+        with self.assertRaisesRegex(base_tests.runner.Refused, "voice_not_fresh_process"):
+            self.engine.run("reconcileVoice", action)
+        self.assertEqual(receipt_path.read_bytes(), pristine)
+        self.assertEqual(self.harness.cli_invocations, before)
+
+
 if __name__ == "__main__":
     unittest.main()

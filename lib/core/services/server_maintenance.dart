@@ -19,6 +19,7 @@ enum MaintenanceOperation {
   rollback,
   activateRollback,
   restoreVoice,
+  reconcileVoice,
   renew,
   receipt,
 }
@@ -29,6 +30,7 @@ enum MaintenanceState {
   voiceStoppedStaging,
   appliedAwaitingActivation,
   activatedAwaitingFeature,
+  coreVerifiedAwaitingVoiceRestore,
   ready,
   rolledBackStopped,
   rolledBackRunning,
@@ -212,8 +214,7 @@ class MaintenanceReceipt {
           final rBirth = rawVoice['restored_birth'];
           final rUid = rawVoice['restored_uid'];
           final rSource = rawVoice['restored_source'];
-          final sourceOk =
-              rSource == expectedSource || rSource == expectedBase;
+          final sourceOk = rSource == expectedSource || rSource == expectedBase;
           if (rPid is int &&
               rPid > 1 &&
               rBirth is int &&
@@ -511,9 +512,19 @@ class ServerMaintenanceController {
               prior['payload'] != maintenancePayloadSha256) {
             throw StateError('different_release_read_receipt_only');
           }
-          if (operation == MaintenanceOperation.restoreVoice) {
+          if (operation == MaintenanceOperation.reconcileVoice) {
+            if (prior['voiceWasRunning'] != true ||
+                prior['uncertain'] != true ||
+                ![
+                  'stageWithVoice',
+                  'restoreVoice',
+                ].contains(prior['operation'])) {
+              throw StateError('read_receipt_no_retry');
+            }
+          } else if (operation == MaintenanceOperation.restoreVoice) {
             final allowedOrigin = [
               MaintenanceState.ready.name,
+              MaintenanceState.coreVerifiedAwaitingVoiceRestore.name,
               MaintenanceState.rolledBackRunning.name,
               MaintenanceState.staged.name,
               MaintenanceState.voiceStoppedStaging.name,
@@ -549,6 +560,7 @@ class ServerMaintenanceController {
       }
       final mutating =
           operation != MaintenanceOperation.receipt &&
+          operation != MaintenanceOperation.reconcileVoice &&
           operation != MaintenanceOperation.renew;
       final ledger = <String, dynamic>{
         'identity': host.identity,
@@ -650,6 +662,9 @@ class ServerMaintenanceController {
         if (receipt.state == MaintenanceState.terminalVerified) {
           throw const FormatException('unexpected_terminal_receipt');
         }
+        if (ledger['voiceWasRunning'] == true && !receipt.voiceWasRunning) {
+          throw const FormatException('voice_receipt_missing');
+        }
         if (receipt.state == MaintenanceState.rolledBackRunning ||
             receipt.state == MaintenanceState.cancelledVoiceRestored) {
           final pid = receipt.pid;
@@ -658,7 +673,8 @@ class ServerMaintenanceController {
           }
           check();
         }
-        if (receipt.state == MaintenanceState.staged) {
+        if (receipt.state == MaintenanceState.staged ||
+            receipt.state == MaintenanceState.voiceStoppedStaging) {
           final pid = receipt.pid;
           check();
           if (pid == null || !await verifyRuntime(pid, false)) {
@@ -689,11 +705,14 @@ class ServerMaintenanceController {
             receipt.voiceWasRunning &&
                 receipt.voiceState == MaintenanceVoiceState.restored &&
                 receipt.voicePid != null &&
-                ((restoreOrigin == MaintenanceState.ready.name &&
+                (((restoreOrigin == MaintenanceState.ready.name ||
+                            restoreOrigin ==
+                                MaintenanceState
+                                    .coreVerifiedAwaitingVoiceRestore
+                                    .name) &&
                         receipt.state ==
                             MaintenanceState.activatedAwaitingFeature) ||
-                    (restoreOrigin ==
-                            MaintenanceState.rolledBackRunning.name &&
+                    (restoreOrigin == MaintenanceState.rolledBackRunning.name &&
                         receipt.state == MaintenanceState.rolledBackRunning) ||
                     ((restoreOrigin == MaintenanceState.staged.name ||
                             restoreOrigin ==
@@ -729,7 +748,13 @@ class ServerMaintenanceController {
             check();
           }
           if (feature) {
-            receipt = receipt.copyWith(state: MaintenanceState.ready);
+            receipt = receipt.copyWith(
+              state:
+                  receipt.voiceWasRunning &&
+                      receipt.voiceState != MaintenanceVoiceState.restored
+                  ? MaintenanceState.coreVerifiedAwaitingVoiceRestore
+                  : MaintenanceState.ready,
+            );
           }
         }
         check();

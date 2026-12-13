@@ -385,6 +385,24 @@ abstract class AppLocalizations {
   /// **'Audio position'**
   String get attachment_audio_seek;
 
+  /// No description provided for @maintenance_core_verified_awaiting_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Core updated and verified. Voice is still paused; restore it explicitly to finish.'**
+  String get maintenance_core_verified_awaiting_voice;
+
+  /// No description provided for @maintenance_reconcile_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify pending Voice action'**
+  String get maintenance_reconcile_voice;
+
+  /// No description provided for @maintenance_reconcile_voice_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Observe the pending Voice stop or restore without repeating it. No service will be stopped or started and no Core files will be changed. If verification is uncertain, the action stays blocked.'**
+  String get maintenance_reconcile_voice_consent;
+
   /// No description provided for @whats_new_531_inline_bots.
   ///
   /// In en, this message translates to:

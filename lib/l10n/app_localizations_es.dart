@@ -177,6 +177,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get attachment_audio_seek => 'Posición del audio';
 
   @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core actualizado y verificado. Voice sigue en pausa; restáuralo explícitamente para terminar.';
+
+  @override
+  String get maintenance_reconcile_voice =>
+      'Verificar acción pendiente de Voice';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Observar la detención o restauración pendiente de Voice sin repetirla. No se detendrá ni iniciará ningún servicio ni se cambiarán archivos de Core. Si la verificación es incierta, la acción seguirá bloqueada.';
+
+  @override
   String get whats_new_531_inline_bots =>
       'Menciona bots en chats normales para recibir respuestas separadas con su propio modelo y consumo habitual; el modelo principal sigue respondiendo.';
 
