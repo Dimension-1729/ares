@@ -11040,5 +11040,17 @@
   "maintenance_ux_details_raw_code": "رمز التشخيص",
   "maintenance_ux_details_recovery": "إجراءات الاسترداد",
   "whats_new_533_guided_maintenance": "تعرض صيانة الخادم الموجّهة عبر SSH الموثّق الآن تقدّمًا حقيقيًا للخطوات وتوضيحات واضحة للأخطاء وإجراءً تاليًا آمنًا، مع الإبقاء على الموافقة الصريحة لكل خطوة.",
-  "whats_new_533_group_labels_files": "تعرض محادثات المجموعات الآن تسميات المؤلفين المقدّمة من الخادم بدقة، وتعرض ملفات المجموعة كبطاقات مع إجراءات الحفظ والمشاركة."
+  "whats_new_533_group_labels_files": "تعرض محادثات المجموعات الآن تسميات المؤلفين المقدّمة من الخادم بدقة، وتعرض ملفات المجموعة كبطاقات مع إجراءات الحفظ والمشاركة.",
+  "ng_room_sender_automated": "تحديث تلقائي",
+  "ng_room_sender_unknown": "مرسل غير معروف",
+  "ng_room_media_unavailable": "الملف غير متاح",
+  "ng_room_media_unavailable_origin": "الملف غير متاح من هذا المرسل على هذه البوابة.",
+  "attachment_unauthorized": "غير مصرح بتنزيل هذا الملف.",
+  "attachment_not_found": "الملف غير موجود على البوابة.",
+  "attachment_download_cancelled": "تم إلغاء التنزيل.",
+  "attachment_cancel_download": "إلغاء التنزيل",
+  "attachment_save_file": "حفظ الملف",
+  "attachment_kanban_label": "مرفق كانبان #{id}",
+  "ng_board_upload_too_large": "يتجاوز الملف حد الرفع البالغ {limitMb} ميغابايت.",
+  "ng_board_upload_memory_limit": "يمكن لهذا المتصفح رفع ملفات تصل إلى {limitMb} ميغابايت فقط في الذاكرة."
 }

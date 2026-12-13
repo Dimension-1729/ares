@@ -16917,5 +16917,41 @@
   "maintenance_ux_details_raw_code": "Diagnostic code",
   "maintenance_ux_details_recovery": "Recovery actions",
   "whats_new_533_guided_maintenance": "Guided server maintenance over verified SSH now shows real step progress, clear error explanations and a safe next action, while keeping explicit approval for each step.",
-  "whats_new_533_group_labels_files": "Group chats now display server-provided author labels accurately and show group files as cards with Save and Share actions."
+  "whats_new_533_group_labels_files": "Group chats now display server-provided author labels accurately and show group files as cards with Save and Share actions.",
+  "ng_room_sender_automated": "Automated update",
+  "ng_room_sender_unknown": "Unknown sender",
+  "ng_room_media_unavailable": "File unavailable",
+  "ng_room_media_unavailable_origin": "File unavailable from this sender on this gateway.",
+  "attachment_unauthorized": "Not authorized to download this file.",
+  "attachment_not_found": "File not found on the gateway.",
+  "attachment_download_cancelled": "Download cancelled.",
+  "attachment_cancel_download": "Cancel download",
+  "attachment_save_file": "Save file",
+  "attachment_kanban_label": "Kanban attachment #{id}",
+  "@attachment_kanban_label": {
+    "description": "Fallback title for a same-origin Kanban attachment URL before the server filename is fetched.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_board_upload_too_large": "File exceeds the {limitMb} MB upload limit.",
+  "@ng_board_upload_too_large": {
+    "description": "Shown when a file chosen for Kanban attachment upload exceeds the client upload limit.",
+    "placeholders": {
+      "limitMb": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_board_upload_memory_limit": "This browser can only upload files up to {limitMb} MB in memory.",
+  "@ng_board_upload_memory_limit": {
+    "description": "Shown on platforms that buffer uploads in memory when a chosen file exceeds the in-memory upload limit.",
+    "placeholders": {
+      "limitMb": {
+        "type": "int"
+      }
+    }
+  }
 }

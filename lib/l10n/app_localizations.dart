@@ -36055,6 +36055,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Group chats now display server-provided author labels accurately and show group files as cards with Save and Share actions.'**
   String get whats_new_533_group_labels_files;
+
+  /// No description provided for @ng_room_sender_automated.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated update'**
+  String get ng_room_sender_automated;
+
+  /// No description provided for @ng_room_sender_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown sender'**
+  String get ng_room_sender_unknown;
+
+  /// No description provided for @ng_room_media_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'File unavailable'**
+  String get ng_room_media_unavailable;
+
+  /// No description provided for @ng_room_media_unavailable_origin.
+  ///
+  /// In en, this message translates to:
+  /// **'File unavailable from this sender on this gateway.'**
+  String get ng_room_media_unavailable_origin;
+
+  /// No description provided for @attachment_unauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Not authorized to download this file.'**
+  String get attachment_unauthorized;
+
+  /// No description provided for @attachment_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'File not found on the gateway.'**
+  String get attachment_not_found;
+
+  /// No description provided for @attachment_download_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Download cancelled.'**
+  String get attachment_download_cancelled;
+
+  /// No description provided for @attachment_cancel_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get attachment_cancel_download;
+
+  /// No description provided for @attachment_save_file.
+  ///
+  /// In en, this message translates to:
+  /// **'Save file'**
+  String get attachment_save_file;
+
+  /// Fallback title for a same-origin Kanban attachment URL before the server filename is fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanban attachment #{id}'**
+  String attachment_kanban_label(String id);
+
+  /// Shown when a file chosen for Kanban attachment upload exceeds the client upload limit.
+  ///
+  /// In en, this message translates to:
+  /// **'File exceeds the {limitMb} MB upload limit.'**
+  String ng_board_upload_too_large(int limitMb);
+
+  /// Shown on platforms that buffer uploads in memory when a chosen file exceeds the in-memory upload limit.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can only upload files up to {limitMb} MB in memory.'**
+  String ng_board_upload_memory_limit(int limitMb);
 }
 
 class _AppLocalizationsDelegate

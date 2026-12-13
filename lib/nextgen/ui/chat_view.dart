@@ -6106,37 +6106,116 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     for (final ref in extractMarkdownFileRefs(text, isFinal: isFinal)) {
       if (cardPaths.add(ref.path)) out.add(card(ref, 'link'));
     }
+    // Same-origin trusted Kanban attachment URLs use dashboard auth/streaming
+    // instead of an unauthenticated external browser.
+    if (isFinal) {
+      final gateway = NgScope.maybeOf(context)?.gateway;
+      if (gateway != null) {
+        for (final kanban in extractTrustedKanbanAttachmentUrls(
+          text,
+          dashboardBaseUrl: gateway.dashboard.baseUrl,
+          allowedProfile: gateway.profile,
+        )) {
+          if (cardPaths.add(kanban.canonicalUrl)) {
+            out.add(
+              card(
+                MediaTagRef(
+                  path: kanban.canonicalUrl,
+                  suggestedFilename:
+                      kanban.label ??
+                      context.sharedL10n.attachment_kanban_label(
+                        kanban.attachmentId,
+                      ),
+                ),
+                ('kanban', kanban.dedupeKey),
+              ),
+            );
+          }
+        }
+      }
+    }
     _prose.removeWhere((key, _) => !used.contains(key));
     return out;
   }
 
   /// A tapped link to a delivered file opens its card in a sheet.
   bool _openDelivered(String? href) {
-    final path = href == null ? null : deliveredFilePathFromHref(href);
-    if (path == null) return false;
-    unawaited(
-      openMediaFilePreview(
-        context: context,
-        filesClient: widget.files,
-        ref: MediaTagRef(path: path),
-        sourceIdentity: widget.filesIdentity,
-        owner: _previewOwner.currentState,
-      ),
-    );
-    return true;
+    if (href == null) return false;
+    final path = deliveredFilePathFromHref(href);
+    if (path != null) {
+      unawaited(
+        openMediaFilePreview(
+          context: context,
+          filesClient: widget.files,
+          ref: MediaTagRef(path: path),
+          sourceIdentity: widget.filesIdentity,
+          owner: _previewOwner.currentState,
+        ),
+      );
+      return true;
+    }
+    final gateway = NgScope.maybeOf(context)?.gateway;
+    if (gateway != null) {
+      final kanban = parseTrustedKanbanAttachmentUrl(
+        href,
+        dashboardBaseUrl: gateway.dashboard.baseUrl,
+        allowedProfile: gateway.profile,
+      );
+      if (kanban != null) {
+        unawaited(
+          openMediaFilePreview(
+            context: context,
+            filesClient: widget.files,
+            ref: MediaTagRef(
+              path: kanban.canonicalUrl,
+              suggestedFilename:
+                  kanban.label ??
+                  context.sharedL10n.attachment_kanban_label(
+                    kanban.attachmentId,
+                  ),
+            ),
+            sourceIdentity: widget.filesIdentity,
+            owner: _previewOwner.currentState,
+          ),
+        );
+        return true;
+      }
+    }
+    return false;
   }
 
   @override
-  Widget build(BuildContext context) => InlineMediaPreviewScope(
-    key: _previewOwner,
-    filesClient: widget.files,
-    sourceIdentity: widget.filesIdentity,
-    references: extractDeliveredFileRefs(
-      widget.item.text,
-      isFinal: !widget.item.open,
-    ),
-    builder: _build,
-  );
+  Widget build(BuildContext context) {
+    final gateway = NgScope.maybeOf(context)?.gateway;
+    final isFinal = !widget.item.open;
+    final kanbanRefs = isFinal && gateway != null
+        ? [
+            for (final kanban in extractTrustedKanbanAttachmentUrls(
+              widget.item.text,
+              dashboardBaseUrl: gateway.dashboard.baseUrl,
+              allowedProfile: gateway.profile,
+            ))
+              MediaTagRef(
+                path: kanban.canonicalUrl,
+                suggestedFilename:
+                    kanban.label ??
+                    context.sharedL10n.attachment_kanban_label(
+                      kanban.attachmentId,
+                    ),
+              ),
+          ]
+        : const <MediaTagRef>[];
+    return InlineMediaPreviewScope(
+      key: _previewOwner,
+      filesClient: widget.files,
+      sourceIdentity: widget.filesIdentity,
+      references: [
+        ...extractDeliveredFileRefs(widget.item.text, isFinal: isFinal),
+        ...kanbanRefs,
+      ],
+      builder: _build,
+    );
+  }
 
   Widget _withExpansion(WidgetBuilder builder) {
     final listenable = widget.expansionListenable;

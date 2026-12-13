@@ -10094,5 +10094,17 @@
   "maintenance_ux_details_raw_code": "Код диагностики",
   "maintenance_ux_details_recovery": "Действия восстановления",
   "whats_new_533_guided_maintenance": "Пошаговое обслуживание сервера по проверенному SSH теперь показывает реальный прогресс шагов, понятные объяснения ошибок и безопасное следующее действие, сохраняя явное подтверждение каждого шага.",
-  "whats_new_533_group_labels_files": "В групповых чатах теперь точно отображаются переданные сервером метки авторов, а файлы группы показываются в виде карточек с действиями сохранения и отправки."
+  "whats_new_533_group_labels_files": "В групповых чатах теперь точно отображаются переданные сервером метки авторов, а файлы группы показываются в виде карточек с действиями сохранения и отправки.",
+  "ng_room_sender_automated": "Автоматическое обновление",
+  "ng_room_sender_unknown": "Неизвестный отправитель",
+  "ng_room_media_unavailable": "Файл недоступен",
+  "ng_room_media_unavailable_origin": "Файл от этого отправителя недоступен на этом шлюзе.",
+  "attachment_unauthorized": "Нет прав для загрузки этого файла.",
+  "attachment_not_found": "Файл не найден на шлюзе.",
+  "attachment_download_cancelled": "Загрузка отменена.",
+  "attachment_cancel_download": "Отменить загрузку",
+  "attachment_save_file": "Сохранить файл",
+  "attachment_kanban_label": "Вложение Kanban #{id}",
+  "ng_board_upload_too_large": "Файл превышает лимит отправки ({limitMb} МБ).",
+  "ng_board_upload_memory_limit": "Этот браузер может загружать в памяти только файлы до {limitMb} МБ."
 }

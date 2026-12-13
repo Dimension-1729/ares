@@ -21446,4 +21446,47 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_533_group_labels_files =>
       '그룹 채팅에서 서버가 제공한 작성자 레이블을 정확히 표시하고, 그룹 파일을 저장 및 공유 작업이 포함된 카드로 표시합니다.';
+
+  @override
+  String get ng_room_sender_automated => '자동 업데이트';
+
+  @override
+  String get ng_room_sender_unknown => '알 수 없는 발신자';
+
+  @override
+  String get ng_room_media_unavailable => '파일을 사용할 수 없음';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      '이 게이트웨이에서는 이 발신자의 파일을 사용할 수 없습니다.';
+
+  @override
+  String get attachment_unauthorized => '이 파일을 다운로드할 권한이 없습니다.';
+
+  @override
+  String get attachment_not_found => '게이트웨이에서 파일을 찾을 수 없습니다.';
+
+  @override
+  String get attachment_download_cancelled => '다운로드가 취소되었습니다.';
+
+  @override
+  String get attachment_cancel_download => '다운로드 취소';
+
+  @override
+  String get attachment_save_file => '파일 저장';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '칸반 첨부 파일 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '파일이 업로드 제한($limitMb MB)을 초과합니다.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '이 브라우저에서는 메모리에서 최대 $limitMb MB 파일만 업로드할 수 있습니다.';
+  }
 }

@@ -22370,4 +22370,48 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_533_group_labels_files =>
       'Gruppenchats zeigen vom Server bereitgestellte Autorenbezeichnungen nun korrekt an und stellen Gruppendateien als Karten mit Aktionen zum Speichern und Teilen dar.';
+
+  @override
+  String get ng_room_sender_automated => 'Automatisches Update';
+
+  @override
+  String get ng_room_sender_unknown => 'Unbekannter Absender';
+
+  @override
+  String get ng_room_media_unavailable => 'Datei nicht verfügbar';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Datei von diesem Absender auf diesem Gateway nicht verfügbar.';
+
+  @override
+  String get attachment_unauthorized =>
+      'Keine Berechtigung zum Herunterladen dieser Datei.';
+
+  @override
+  String get attachment_not_found => 'Datei auf dem Gateway nicht gefunden.';
+
+  @override
+  String get attachment_download_cancelled => 'Download abgebrochen.';
+
+  @override
+  String get attachment_cancel_download => 'Download abbrechen';
+
+  @override
+  String get attachment_save_file => 'Datei speichern';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Kanban-Anhang #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'Die Datei überschreitet das Upload-Limit von $limitMb MB.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Dieser Browser kann Dateien nur bis zu $limitMb MB im Arbeitsspeicher hochladen.';
+  }
 }

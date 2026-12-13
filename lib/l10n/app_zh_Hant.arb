@@ -11052,5 +11052,17 @@
   "maintenance_ux_details_raw_code": "診斷代碼",
   "maintenance_ux_details_recovery": "還原操作",
   "whats_new_533_guided_maintenance": "透過經查驗的 SSH 進行引導式伺服器維護時，現可顯示真實步驟進度、清楚的錯誤說明與安全的下一步操作，並持續為每個步驟保留明確核准。",
-  "whats_new_533_group_labels_files": "群組聊天現可準確顯示伺服器提供的作者標籤，並將群組檔案顯示為附帶儲存與分享操作的卡片。"
+  "whats_new_533_group_labels_files": "群組聊天現可準確顯示伺服器提供的作者標籤，並將群組檔案顯示為附帶儲存與分享操作的卡片。",
+  "ng_room_sender_automated": "自動更新",
+  "ng_room_sender_unknown": "未知傳送者",
+  "ng_room_media_unavailable": "檔案無法使用",
+  "ng_room_media_unavailable_origin": "此傳送者的檔案在目前閘道上無法使用。",
+  "attachment_unauthorized": "無權下載此檔案。",
+  "attachment_not_found": "在閘道上找不到此檔案。",
+  "attachment_download_cancelled": "已取消下載。",
+  "attachment_cancel_download": "取消下載",
+  "attachment_save_file": "儲存檔案",
+  "attachment_kanban_label": "看板附件 #{id}",
+  "ng_board_upload_too_large": "檔案超過 {limitMb} MB 的上傳上限。",
+  "ng_board_upload_memory_limit": "此瀏覽器僅支援在記憶體中上傳不超過 {limitMb} MB 的檔案。"
 }

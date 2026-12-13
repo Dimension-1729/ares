@@ -16837,5 +16837,17 @@
   "maintenance_ux_details_raw_code": "Kod diagnostyczny",
   "maintenance_ux_details_recovery": "Akcje odzyskiwania",
   "whats_new_533_guided_maintenance": "Prowadzona konserwacja serwera przez zweryfikowane SSH pokazuje teraz rzeczywisty postęp kroków, jasne wyjaśnienia błędów i bezpieczną kolejną czynność, z zachowaniem wyraźnej zgody na każdy krok.",
-  "whats_new_533_group_labels_files": "Czaty grupowe wyświetlają teraz dokładnie etykiety autorów przekazane przez serwer oraz prezentują pliki grupowe jako karty z opcjami Zapisz i Udostępnij."
+  "whats_new_533_group_labels_files": "Czaty grupowe wyświetlają teraz dokładnie etykiety autorów przekazane przez serwer oraz prezentują pliki grupowe jako karty z opcjami Zapisz i Udostępnij.",
+  "ng_room_sender_automated": "Automatyczna aktualizacja",
+  "ng_room_sender_unknown": "Nieznany nadawca",
+  "ng_room_media_unavailable": "Plik niedostępny",
+  "ng_room_media_unavailable_origin": "Plik od tego nadawcy jest niedostępny w tej bramce.",
+  "attachment_unauthorized": "Brak uprawnień do pobrania tego pliku.",
+  "attachment_not_found": "Nie znaleziono pliku w bramce.",
+  "attachment_download_cancelled": "Anulowano pobieranie.",
+  "attachment_cancel_download": "Anuluj pobieranie",
+  "attachment_save_file": "Zapisz plik",
+  "attachment_kanban_label": "Załącznik Kanban #{id}",
+  "ng_board_upload_too_large": "Plik przekracza limit wysyłania {limitMb} MB.",
+  "ng_board_upload_memory_limit": "Ta przeglądarka może wysyłać w pamięci tylko pliki do {limitMb} MB."
 }

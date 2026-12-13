@@ -20974,6 +20974,48 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_533_group_labels_files =>
       '群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。';
+
+  @override
+  String get ng_room_sender_automated => '自动更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知发送者';
+
+  @override
+  String get ng_room_media_unavailable => '文件不可用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此发送者的文件在当前网关上不可用。';
+
+  @override
+  String get attachment_unauthorized => '无权下载此文件。';
+
+  @override
+  String get attachment_not_found => '在网关上未找到该文件。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下载。';
+
+  @override
+  String get attachment_cancel_download => '取消下载';
+
+  @override
+  String get attachment_save_file => '保存文件';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '文件超过了 $limitMb MB 的上传限制。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -41946,6 +41988,48 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_533_group_labels_files =>
       '群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。';
+
+  @override
+  String get ng_room_sender_automated => '自动更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知发送者';
+
+  @override
+  String get ng_room_media_unavailable => '文件不可用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此发送者的文件在当前网关上不可用。';
+
+  @override
+  String get attachment_unauthorized => '无权下载此文件。';
+
+  @override
+  String get attachment_not_found => '在网关上未找到该文件。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下载。';
+
+  @override
+  String get attachment_cancel_download => '取消下载';
+
+  @override
+  String get attachment_save_file => '保存文件';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '文件超过了 $limitMb MB 的上传限制。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -62929,4 +63013,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_533_group_labels_files =>
       '群組聊天現可準確顯示伺服器提供的作者標籤，並將群組檔案顯示為附帶儲存與分享操作的卡片。';
+
+  @override
+  String get ng_room_sender_automated => '自動更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知傳送者';
+
+  @override
+  String get ng_room_media_unavailable => '檔案無法使用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此傳送者的檔案在目前閘道上無法使用。';
+
+  @override
+  String get attachment_unauthorized => '無權下載此檔案。';
+
+  @override
+  String get attachment_not_found => '在閘道上找不到此檔案。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下載。';
+
+  @override
+  String get attachment_cancel_download => '取消下載';
+
+  @override
+  String get attachment_save_file => '儲存檔案';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '檔案超過 $limitMb MB 的上傳上限。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此瀏覽器僅支援在記憶體中上傳不超過 $limitMb MB 的檔案。';
+  }
 }

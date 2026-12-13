@@ -245,10 +245,14 @@ class MediaTagRef {
   /// Optional producer-provided name for image URLs without a file extension.
   final String? suggestedFilename;
 
+  /// Optional known byte size (e.g. from a Kanban attachment record).
+  final int? byteSize;
+
   const MediaTagRef({
     required this.path,
     this.quoted = false,
     this.suggestedFilename,
+    this.byteSize,
   });
 
   String get filename {

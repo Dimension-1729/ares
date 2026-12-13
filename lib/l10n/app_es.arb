@@ -10094,5 +10094,17 @@
   "maintenance_ux_details_raw_code": "Código de diagnóstico",
   "maintenance_ux_details_recovery": "Acciones de recuperación",
   "whats_new_533_guided_maintenance": "El mantenimiento guiado del servidor mediante SSH verificado muestra ahora progreso real por pasos, explicaciones claras de errores y una siguiente acción segura, manteniendo la aprobación explícita en cada paso.",
-  "whats_new_533_group_labels_files": "Los chats de grupo muestran ahora con precisión las etiquetas de autor proporcionadas por el servidor y presentan los archivos del grupo como tarjetas con acciones para guardar y compartir."
+  "whats_new_533_group_labels_files": "Los chats de grupo muestran ahora con precisión las etiquetas de autor proporcionadas por el servidor y presentan los archivos del grupo como tarjetas con acciones para guardar y compartir.",
+  "ng_room_sender_automated": "Actualización automática",
+  "ng_room_sender_unknown": "Remitente desconocido",
+  "ng_room_media_unavailable": "Archivo no disponible",
+  "ng_room_media_unavailable_origin": "Archivo no disponible para este remitente en esta puerta de enlace.",
+  "attachment_unauthorized": "Sin autorización para descargar este archivo.",
+  "attachment_not_found": "Archivo no encontrado en la puerta de enlace.",
+  "attachment_download_cancelled": "Descarga cancelada.",
+  "attachment_cancel_download": "Cancelar descarga",
+  "attachment_save_file": "Guardar archivo",
+  "attachment_kanban_label": "Adjunto de Kanban #{id}",
+  "ng_board_upload_too_large": "El archivo supera el límite de carga de {limitMb} MB.",
+  "ng_board_upload_memory_limit": "Este navegador solo puede subir archivos de hasta {limitMb} MB en memoria."
 }

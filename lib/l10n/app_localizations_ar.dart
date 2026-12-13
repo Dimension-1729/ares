@@ -22050,4 +22050,47 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_533_group_labels_files =>
       'تعرض محادثات المجموعات الآن تسميات المؤلفين المقدّمة من الخادم بدقة، وتعرض ملفات المجموعة كبطاقات مع إجراءات الحفظ والمشاركة.';
+
+  @override
+  String get ng_room_sender_automated => 'تحديث تلقائي';
+
+  @override
+  String get ng_room_sender_unknown => 'مرسل غير معروف';
+
+  @override
+  String get ng_room_media_unavailable => 'الملف غير متاح';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'الملف غير متاح من هذا المرسل على هذه البوابة.';
+
+  @override
+  String get attachment_unauthorized => 'غير مصرح بتنزيل هذا الملف.';
+
+  @override
+  String get attachment_not_found => 'الملف غير موجود على البوابة.';
+
+  @override
+  String get attachment_download_cancelled => 'تم إلغاء التنزيل.';
+
+  @override
+  String get attachment_cancel_download => 'إلغاء التنزيل';
+
+  @override
+  String get attachment_save_file => 'حفظ الملف';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'مرفق كانبان #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'يتجاوز الملف حد الرفع البالغ $limitMb ميغابايت.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'يمكن لهذا المتصفح رفع ملفات تصل إلى $limitMb ميغابايت فقط في الذاكرة.';
+  }
 }

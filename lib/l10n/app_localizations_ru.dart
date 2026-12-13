@@ -22334,4 +22334,47 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_533_group_labels_files =>
       'В групповых чатах теперь точно отображаются переданные сервером метки авторов, а файлы группы показываются в виде карточек с действиями сохранения и отправки.';
+
+  @override
+  String get ng_room_sender_automated => 'Автоматическое обновление';
+
+  @override
+  String get ng_room_sender_unknown => 'Неизвестный отправитель';
+
+  @override
+  String get ng_room_media_unavailable => 'Файл недоступен';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Файл от этого отправителя недоступен на этом шлюзе.';
+
+  @override
+  String get attachment_unauthorized => 'Нет прав для загрузки этого файла.';
+
+  @override
+  String get attachment_not_found => 'Файл не найден на шлюзе.';
+
+  @override
+  String get attachment_download_cancelled => 'Загрузка отменена.';
+
+  @override
+  String get attachment_cancel_download => 'Отменить загрузку';
+
+  @override
+  String get attachment_save_file => 'Сохранить файл';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Вложение Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'Файл превышает лимит отправки ($limitMb МБ).';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Этот браузер может загружать в памяти только файлы до $limitMb МБ.';
+  }
 }

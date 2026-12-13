@@ -22350,4 +22350,48 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_533_group_labels_files =>
       'Czaty grupowe wyświetlają teraz dokładnie etykiety autorów przekazane przez serwer oraz prezentują pliki grupowe jako karty z opcjami Zapisz i Udostępnij.';
+
+  @override
+  String get ng_room_sender_automated => 'Automatyczna aktualizacja';
+
+  @override
+  String get ng_room_sender_unknown => 'Nieznany nadawca';
+
+  @override
+  String get ng_room_media_unavailable => 'Plik niedostępny';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Plik od tego nadawcy jest niedostępny w tej bramce.';
+
+  @override
+  String get attachment_unauthorized =>
+      'Brak uprawnień do pobrania tego pliku.';
+
+  @override
+  String get attachment_not_found => 'Nie znaleziono pliku w bramce.';
+
+  @override
+  String get attachment_download_cancelled => 'Anulowano pobieranie.';
+
+  @override
+  String get attachment_cancel_download => 'Anuluj pobieranie';
+
+  @override
+  String get attachment_save_file => 'Zapisz plik';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Załącznik Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'Plik przekracza limit wysyłania $limitMb MB.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Ta przeglądarka może wysyłać w pamięci tylko pliki do $limitMb MB.';
+  }
 }

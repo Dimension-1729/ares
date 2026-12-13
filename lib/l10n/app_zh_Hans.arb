@@ -10094,5 +10094,17 @@
   "maintenance_ux_details_raw_code": "诊断代码",
   "maintenance_ux_details_recovery": "恢复操作",
   "whats_new_533_guided_maintenance": "通过经验证的 SSH 进行引导式服务器维护时，现可显示真实步骤进度、清晰的错误说明与安全的下一步操作，并继续对每一步保留明确批准。",
-  "whats_new_533_group_labels_files": "群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。"
+  "whats_new_533_group_labels_files": "群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。",
+  "ng_room_sender_automated": "自动更新",
+  "ng_room_sender_unknown": "未知发送者",
+  "ng_room_media_unavailable": "文件不可用",
+  "ng_room_media_unavailable_origin": "此发送者的文件在当前网关上不可用。",
+  "attachment_unauthorized": "无权下载此文件。",
+  "attachment_not_found": "在网关上未找到该文件。",
+  "attachment_download_cancelled": "已取消下载。",
+  "attachment_cancel_download": "取消下载",
+  "attachment_save_file": "保存文件",
+  "attachment_kanban_label": "看板附件 #{id}",
+  "ng_board_upload_too_large": "文件超过了 {limitMb} MB 的上传限制。",
+  "ng_board_upload_memory_limit": "此浏览器仅支持在内存中上传不超过 {limitMb} MB 的文件。"
 }

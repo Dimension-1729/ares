@@ -1282,6 +1282,50 @@ extension WorkspaceKanban on WorkspaceTarget {
     return KanbanAttachmentRecord.fromJson(att);
   });
 
+  Future<KanbanAttachmentRecord> kanbanUploadAttachmentFile({
+    required String taskId,
+    String? board,
+    required File file,
+    String? filename,
+    String mimeType = 'application/octet-stream',
+    void Function(int sent, int total)? onProgress,
+  }) => _withOwner(() async {
+    final raw = await _owner._dashboard.uploadKanbanAttachmentFile(
+      taskId: taskId,
+      board: board,
+      file: file,
+      filename: filename,
+      mimeType: mimeType,
+      onProgress: onProgress,
+      check: checkCurrent,
+    );
+    final att = raw['attachment'] is Map ? raw['attachment'] as Map : raw;
+    return KanbanAttachmentRecord.fromJson(att);
+  });
+
+  Future<KanbanAttachmentRecord> kanbanUploadAttachmentStream({
+    required String taskId,
+    String? board,
+    required String filename,
+    required Stream<List<int>> stream,
+    required int length,
+    String mimeType = 'application/octet-stream',
+    void Function(int sent, int total)? onProgress,
+  }) => _withOwner(() async {
+    final raw = await _owner._dashboard.uploadKanbanAttachmentStream(
+      taskId: taskId,
+      board: board,
+      filename: filename,
+      stream: stream,
+      length: length,
+      mimeType: mimeType,
+      onProgress: onProgress,
+      check: checkCurrent,
+    );
+    final att = raw['attachment'] is Map ? raw['attachment'] as Map : raw;
+    return KanbanAttachmentRecord.fromJson(att);
+  });
+
   /// Opens a fenced live `/api/plugins/kanban/events` stream for [board] from
   /// [since]. Returns null when the host refuses WebSocket upgrades or in
   /// widget tests without real sockets so callers keep their polling loop.
