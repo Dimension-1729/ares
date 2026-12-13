@@ -21739,7 +21739,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get maintenance_body =>
-      'Actualiza este servidor existente, no otro. El delta revisado conserva los cambios locales ajenos de proveedores y los ajustes. Solo se admite la base exacta 750c82d8 en ~/.hermes/hermes-agent y un servicio systemd de usuario Linux propio sin cierre forzado. Se rechazan otros lanzadores y servidores macOS o Windows. Usa el mismo nombre de host de esta conexión. Preparar no modifica Core. Detener/aplicar y reiniciar requieren aprobaciones separadas.';
+      'Actualiza este servidor existente, no otro. El delta revisado conserva cambios ajenos de proveedores y ajustes. Se admiten gateway y dashboard propios de launchd en macOS, servicios normales systemd de usuario Linux y gateways nativos manuales verificados. Se rechazan servidores Windows y procesos desconocidos u ocupados. Solo se acepta la base 750c82d8 en ~/.hermes/hermes-agent. Usa el nombre de host de esta conexión. Preparar no cambia Core. Detener/aplicar y reiniciar requieren aprobaciones separadas.';
 
   @override
   String get maintenance_stage => 'Preparar delta verificado';
@@ -21772,9 +21772,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get maintenance_apply_consent =>
-      'El servidor existente y todos sus perfiles quedarán sin conexión. Detener el servicio propio verificado y aplicar únicamente el delta revisado tras demostrar que está detenido. Se rechazan estados ocupados, desconocidos o en conflicto. Sin reinicio automático ni cierre forzado. ¿Aprobar detener y aplicar?';
+      'El gateway, su dashboard propio y todos sus perfiles quedarán sin conexión. Se usa la parada nativa sin aprobar interrupciones y sin cambiar la política de apagado del supervisor. El delta solo se aplica tras demostrar que todos los procesos conocidos están detenidos. Se rechazan estados ocupados, desconocidos o en conflicto. Sin reinicio automático. ¿Aprobar detener y aplicar?';
 
   @override
   String get maintenance_activate_consent =>
-      '¿Reiniciar el mismo servicio propio con los archivos verificados? Ares comprobará el proceso activo y la función Core autenticada. No cambia el modelo, proveedores, ajustes ni salas.';
+      '¿Reiniciar los mismos servicios propios con los archivos verificados? Ares comprueba los procesos activos y la función Core autenticada. No cambia modelo, proveedores, ajustes ni salas.';
+
+  @override
+  String get maintenance_restart_old => 'Aprobar reinicio del Core restaurado';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '¿Reiniciar los mismos servicios con los archivos antiguos restaurados exactamente? Ares verifica los hashes antiguos y el proceso activo. Es una reversión, no una confirmación de que la nueva función Core esté lista.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'El Core restaurado está activo y verificado. No se marca como listo para la nueva función.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Archivos antiguos restaurados y verificados. El servidor sigue sin conexión; reiniciar el Core antiguo requiere otra aprobación.';
+
+  @override
+  String get maintenance_new_action =>
+      'Verificar acción terminada y permitir otra solicitud';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Volver a comprobar el recibo terminal, los hashes actuales y el servidor activo antes de cerrar esta acción terminada. No detiene, aplica ni reinicia nada. Las modificaciones desconocidas o incompletas siguen bloqueadas. Cada solicitud nueva requiere su propia aprobación.';
 }

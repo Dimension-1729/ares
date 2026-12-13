@@ -61,6 +61,9 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                 MaintenanceOperation.apply => l.maintenance_apply_consent,
                 MaintenanceOperation.activate => l.maintenance_activate_consent,
                 MaintenanceOperation.rollback => l.maintenance_rollback,
+                MaintenanceOperation.activateRollback =>
+                  l.maintenance_restart_old_consent,
+                MaintenanceOperation.renew => l.maintenance_new_action_consent,
                 _ => l.maintenance_body,
               }),
               const SizedBox(height: 16),
@@ -96,7 +99,13 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         password: login.password,
         consent: true,
       );
-      if (mounted && widget.isCurrent()) setState(() => receipt = result);
+      if (mounted && widget.isCurrent()) {
+        setState(
+          () => receipt = result.state == MaintenanceState.newActionReady
+              ? null
+              : result,
+        );
+      }
     } catch (_) {
       if (mounted && widget.isCurrent()) setState(() => failed = true);
     } finally {
@@ -129,7 +138,12 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
               MaintenanceState.activatedAwaitingFeature =>
                 l.maintenance_activated,
               MaintenanceState.ready => l.ng_core_handoff_supported,
-              MaintenanceState.rolledBackStopped => l.maintenance_rollback,
+              MaintenanceState.rolledBackStopped =>
+                l.maintenance_rolled_back_stopped,
+              MaintenanceState.rolledBackRunning =>
+                l.maintenance_rolled_back_running,
+              MaintenanceState.terminalVerified ||
+              MaintenanceState.newActionReady => l.maintenance_unknown,
               MaintenanceState.refused => l.managed_server_refused(
                 result.reason ?? 'unknown',
               ),
@@ -176,6 +190,23 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                 ? () => run(MaintenanceOperation.receipt)
                 : null,
             child: Text(l.managed_server_receipt),
+          ),
+          OutlinedButton(
+            key: const Key('maintenance-restart-old'),
+            onPressed: available && state == MaintenanceState.rolledBackStopped
+                ? () => run(MaintenanceOperation.activateRollback)
+                : null,
+            child: Text(l.maintenance_restart_old),
+          ),
+          OutlinedButton(
+            key: const Key('maintenance-new-action'),
+            onPressed:
+                available &&
+                    (state == MaintenanceState.ready ||
+                        state == MaintenanceState.rolledBackRunning)
+                ? () => run(MaintenanceOperation.renew)
+                : null,
+            child: Text(l.maintenance_new_action),
           ),
         ],
       ),

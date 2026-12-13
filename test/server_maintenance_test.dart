@@ -21,7 +21,11 @@ final expectedDigest = sha256.convert(bytes).toString();
 
 class ChannelDouble implements MaintenanceChannel {
   final operations = <MaintenanceOperation>[];
+  final actions = <String>[];
   String state = 'staged';
+  String source = maintenanceSource,
+      payload = maintenancePayloadSha256,
+      revision = 'new';
   bool disconnected = false, wrongSource = false;
   Completer<void>? hold;
   @override
@@ -33,6 +37,7 @@ class ChannelDouble implements MaintenanceChannel {
   ) async {
     check();
     operations.add(operation);
+    actions.add(action);
     if (hold case final held?) await held.future;
     if (disconnected) throw StateError('synthetic_disconnect');
     return jsonEncode({
@@ -40,8 +45,12 @@ class ChannelDouble implements MaintenanceChannel {
       'action': action,
       'state': state,
       'pid': 12345,
-      'source': wrongSource ? '0' * 40 : maintenanceSource,
-      'payload': maintenancePayloadSha256,
+      'source': wrongSource ? '0' * 40 : source,
+      'payload': payload,
+      'active_source': state == 'rolled_back_running'
+          ? maintenanceBase
+          : source,
+      'revision': revision,
     });
   }
 
@@ -224,7 +233,7 @@ void main() {
     // A staged readback does not clear the uncertainty of an admitted APPLY.
     expect(
       (await run(controller, MaintenanceOperation.receipt)).state,
-      MaintenanceState.staged,
+      MaintenanceState.unknown,
     );
     await expectLater(
       run(controller, MaintenanceOperation.apply),
@@ -367,6 +376,153 @@ void main() {
   );
 
   test(
+    'old-code restart needs separate approval and never claims new-feature ready',
+    () async {
+      final requested = <bool>[];
+      final controller = make(
+        verify: (_, feature) async {
+          requested.add(feature);
+          return true;
+        },
+      );
+      await run(controller, MaintenanceOperation.stage);
+      channel.state = 'applied_awaiting_activation';
+      await run(controller, MaintenanceOperation.apply);
+      channel.state = 'rolled_back_stopped';
+      await run(controller, MaintenanceOperation.rollback);
+      await expectLater(
+        run(controller, MaintenanceOperation.activateRollback, consent: false),
+        throwsStateError,
+      );
+      channel.state = 'rolled_back_running';
+      expect(
+        (await run(controller, MaintenanceOperation.activateRollback)).state,
+        MaintenanceState.rolledBackRunning,
+      );
+      expect(requested.every((value) => !value), isTrue);
+      expect(
+        channel.operations.contains(MaintenanceOperation.activate),
+        isFalse,
+      );
+      channel.state = 'terminal_verified';
+      channel.revision = 'old';
+      expect(
+        (await run(controller, MaintenanceOperation.renew)).state,
+        MaintenanceState.newActionReady,
+      );
+      channel.state = 'staged';
+      expect(
+        (await run(controller, MaintenanceOperation.stage)).state,
+        MaintenanceState.staged,
+      );
+      expect(channel.actions.first, isNot(channel.actions.last));
+    },
+  );
+
+  test(
+    'completed verified action can be retired without another apply or restart',
+    () async {
+      final controller = make();
+      await run(controller, MaintenanceOperation.stage);
+      channel.state = 'applied_awaiting_activation';
+      await run(controller, MaintenanceOperation.apply);
+      channel.state = 'activated_awaiting_feature';
+      await run(controller, MaintenanceOperation.activate);
+      channel.state = 'terminal_verified';
+      await expectLater(
+        run(controller, MaintenanceOperation.renew, consent: false),
+        throwsStateError,
+      );
+      expect(
+        (await run(controller, MaintenanceOperation.renew)).state,
+        MaintenanceState.newActionReady,
+      );
+      expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
+      expect(
+        channel.operations
+            .where((op) => op == MaintenanceOperation.apply)
+            .length,
+        1,
+      );
+      expect(
+        channel.operations
+            .where((op) => op == MaintenanceOperation.activate)
+            .length,
+        1,
+      );
+    },
+  );
+
+  test(
+    'unknown mutation fence cannot be retired even with a terminal-looking server',
+    () async {
+      final controller = make();
+      await run(controller, MaintenanceOperation.stage);
+      channel.disconnected = true;
+      await run(controller, MaintenanceOperation.apply);
+      channel.disconnected = false;
+      channel.state = 'terminal_verified';
+      final count = channel.operations.length;
+      await expectLater(
+        run(controller, MaintenanceOperation.renew),
+        throwsStateError,
+      );
+      expect(channel.operations.length, count);
+      expect((await SharedPreferences.getInstance()).getKeys(), isNotEmpty);
+    },
+  );
+
+  test(
+    'failed terminal hash/runtime proof leaves completed action and does not reapply',
+    () async {
+      final controller = make();
+      await run(controller, MaintenanceOperation.stage);
+      channel.state = 'applied_awaiting_activation';
+      await run(controller, MaintenanceOperation.apply);
+      channel.state = 'activated_awaiting_feature';
+      await run(controller, MaintenanceOperation.activate);
+      channel.state = 'terminal_verified';
+      verified = false;
+      await expectLater(
+        run(controller, MaintenanceOperation.renew),
+        throwsStateError,
+      );
+      expect((await SharedPreferences.getInstance()).getKeys(), isNotEmpty);
+      verified = true;
+      expect(
+        (await run(controller, MaintenanceOperation.renew)).state,
+        MaintenanceState.newActionReady,
+      );
+    },
+  );
+
+  test(
+    'a future App verifies the saved prior release instead of requiring its new manifest',
+    () async {
+      final controller = make();
+      await run(controller, MaintenanceOperation.stage);
+      channel.state = 'applied_awaiting_activation';
+      await run(controller, MaintenanceOperation.apply);
+      channel.state = 'activated_awaiting_feature';
+      await run(controller, MaintenanceOperation.activate);
+      final prefs = await SharedPreferences.getInstance();
+      final key = prefs.getKeys().single;
+      final ledger = jsonDecode(prefs.getString(key)!) as Map<String, dynamic>;
+      ledger['source'] = 'e' * 40;
+      ledger['payload'] = 'f' * 64;
+      await prefs.setString(key, jsonEncode(ledger));
+      channel.source = ledger['source'] as String;
+      channel.payload = ledger['payload'] as String;
+      channel.state = 'terminal_verified';
+      expect(
+        (await run(make(), MaintenanceOperation.renew)).state,
+        MaintenanceState.newActionReady,
+      );
+      expect(prefs.getKeys(), isEmpty);
+    },
+  );
+
+  test(
     'all source locales contain maintenance strings and private payload is pinned',
     () {
       final locales = Directory('lib/l10n')
@@ -374,7 +530,10 @@ void main() {
           .whereType<File>()
           .where((f) => f.path.endsWith('.arb'))
           .toList();
-      expect(locales.length, 14);
+      expect(
+        locales.length,
+        greaterThanOrEqualTo(14),
+      ); // Parent adds Polish as source locale 15.
       for (final file in locales) {
         final values = jsonDecode(file.readAsStringSync()) as Map;
         for (final key in [
@@ -390,6 +549,12 @@ void main() {
           'maintenance_unknown',
           'maintenance_apply_consent',
           'maintenance_activate_consent',
+          'maintenance_restart_old',
+          'maintenance_restart_old_consent',
+          'maintenance_rolled_back_running',
+          'maintenance_rolled_back_stopped',
+          'maintenance_new_action',
+          'maintenance_new_action_consent',
         ]) {
           expect(values[key], isA<String>(), reason: '${file.path}:$key');
         }

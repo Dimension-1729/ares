@@ -64,6 +64,10 @@ class LifecycleDouble:
         self.state = "running"
         return 12346
 
+    def running(self):
+        runner.require(self.state == "running", "not_running")
+        return 12346
+
 
 runner: Any = None
 
@@ -229,6 +233,84 @@ class MaintenanceFilesTest(unittest.TestCase):
             self.engine.hashes("old")
             self.assertEqual(self.lifecycle.stop_calls, 0)
 
+    def test_rollback_restart_is_old_core_and_allows_a_new_verified_action(self):
+        self.apply()
+        self.engine.run("rollback", self.action)
+        restarted = self.engine.run("activateRollback", self.action)
+        self.assertEqual(restarted["state"], "rolled_back_running")
+        self.assertEqual(restarted["active_source"], runner.BASE)
+        self.engine.hashes("old")
+        self.assertEqual(self.engine.run("renew", self.action)["revision"], "old")
+        self.assertEqual(self.engine.run("stage", str(uuid.uuid4()))["state"], "staged")
+        self.assertEqual(self.lifecycle.start_calls, 1)
+
+    def test_terminal_proof_is_readonly_and_cannot_clear_unfinished_states(self):
+        self.stage()
+        with self.assertRaisesRegex(runner.Refused, "not_verified_terminal"):
+            self.engine.run("renew", self.action)
+        self.engine.run("apply", self.action)
+        with self.assertRaisesRegex(runner.Refused, "not_verified_terminal"):
+            self.engine.run("renew", self.action)
+        self.engine.run("activate", self.action)
+        before = {n: (self.core / n).read_bytes() for n in runner.ALLOWED}
+        self.assertEqual(
+            self.engine.run("renew", self.action)["state"], "terminal_verified"
+        )
+        self.assertEqual(
+            before, {n: (self.core / n).read_bytes() for n in runner.ALLOWED}
+        )
+        self.assertEqual(
+            (self.lifecycle.stop_calls, self.lifecycle.start_calls), (1, 1)
+        )
+
+    def test_future_runner_can_verify_old_terminal_but_cannot_reapply_it(self):
+        self.apply()
+        self.engine.run("activate", self.action)
+        previous_payload = runner.PAYLOAD_SHA256
+        previous_source = runner.SOURCE
+        with (
+            patch.object(runner, "PAYLOAD_SHA256", "0" * 64),
+            patch.object(runner, "SOURCE", "e" * 40),
+        ):
+            result = self.engine.run("renew", self.action)
+            self.assertEqual(result["payload"], previous_payload)
+            self.assertEqual(result["source"], previous_source)
+            with self.assertRaisesRegex(runner.Refused, "binding_changed"):
+                self.engine.run("apply", self.action)
+        self.engine.hashes("new")
+
+    def test_later_settings_change_blocks_before_stop_and_is_not_overwritten(self):
+        self.stage()
+        config = self.home / "config.yaml"
+        changed = config.read_bytes() + b"# owner changed settings\n"
+        config.write_bytes(changed)
+        with self.assertRaisesRegex(runner.Refused, "protected_state_changed"):
+            self.engine.run("apply", self.action)
+        self.assertEqual(config.read_bytes(), changed)
+        self.engine.hashes("old")
+        self.assertEqual(self.lifecycle.stop_calls, 0)
+        self.before[str(config)] = runner.digest(changed)
+
+    def test_native_stop_config_effect_blocks_source_apply_without_restoring_settings(
+        self,
+    ):
+        self.stage()
+        config = self.home / "config.yaml"
+        changed = config.read_bytes() + b"# unexpected native CLI config effect\n"
+        real_stop = self.lifecycle.stop
+
+        def stop_with_config_effect():
+            real_stop()
+            config.write_bytes(changed)
+
+        self.lifecycle.stop = stop_with_config_effect
+        with self.assertRaisesRegex(runner.Refused, "protected_state_changed"):
+            self.engine.run("apply", self.action)
+        self.engine.hashes("old")
+        self.assertEqual(config.read_bytes(), changed)
+        self.before[str(config)] = runner.digest(changed)
+        self.assertEqual(self.lifecycle.start_calls, 0)
+
     def test_busy_after_staging(self):
         self.stage()
         self.lifecycle.busy = True
@@ -386,6 +468,10 @@ class SystemdDefinitionContractTest(unittest.TestCase):
         self.launcher = self.core / ".hermes/bin/hermes"
         self.launcher.parent.mkdir(parents=True)
         self.launcher.write_text("# synthetic launcher fixture, never executed\n")
+        python = self.core / "venv/bin/python"
+        python.parent.mkdir(parents=True)
+        python.write_text("# synthetic interpreter fixture, never executed\n")
+        python.chmod(0o700)
         self.unit = self.root / ".config/systemd/user/hermes-gateway.service"
         self.unit.parent.mkdir(parents=True)
         self.unit.write_text(
@@ -426,19 +512,20 @@ class SystemdDefinitionContractTest(unittest.TestCase):
         self.temporary.cleanup()
 
     def make(self):
-        return runner.UserSystemd(self.home, self.core)
+        return runner.lifecycle(self.home, self.core)
 
     def test_exact_owned_definition_and_launcher_are_bound(self):
         native = self.make()
         self.assertEqual(
-            native.identity()["launcher_sha256"],
+            native.identity()["services"][0]["launcher"]["sha256"],
             runner.digest(self.launcher.read_bytes()),
         )
 
-    def test_default_forced_termination_policy_is_refused(self):
+    def test_normal_native_termination_policy_is_not_reconfigured(self):
         self.reply["SendSIGKILL"] = "yes"
-        with self.assertRaisesRegex(runner.Refused, "force_stop_not_supported"):
-            self.make()
+        native = self.make()
+        self.assertTrue(native._service(native.services[0])["running"])
+        self.assertEqual(self.reply["SendSIGKILL"], "yes")
 
     def test_duplicate_home_override_is_refused(self):
         self.unit.write_text(
@@ -447,18 +534,21 @@ class SystemdDefinitionContractTest(unittest.TestCase):
         with self.assertRaisesRegex(runner.Refused, "foreign_home"):
             self.make()
 
-    def test_symlink_launcher_is_refused(self):
+    def test_execution_only_launcher_symlink_is_resolved_and_frozen(self):
         other = self.launcher.with_name("other")
         self.launcher.rename(other)
         self.launcher.symlink_to(other)
-        with self.assertRaisesRegex(runner.Refused, "symlink"):
-            self.make()
+        native = self.make()
+        self.assertEqual(native.services[0]["launcher"]["path"], str(other.resolve()))
+        other.write_text("# changed behind execution-only symlink\n")
+        with self.assertRaisesRegex(runner.Refused, "launcher_changed"):
+            native._service(native.services[0])
 
     def test_later_launcher_changes_are_refused(self):
         native = self.make()
         self.launcher.write_text("# changed after admission\n")
         with self.assertRaisesRegex(runner.Refused, "launcher_changed"):
-            native.status()
+            native._service(native.services[0])
 
     def test_start_polls_native_identity_without_reissuing_start(self):
         native = self.make()
@@ -474,11 +564,11 @@ class SystemdDefinitionContractTest(unittest.TestCase):
                 ],
             ),
             patch.object(runner.time, "sleep"),
-            patch.object(runner, "command") as sent,
+            patch.object(native, "command") as sent,
         ):
             self.assertEqual(native.start(), 12346)
         sent.assert_called_once_with(
-            ["/usr/bin/systemctl", "--user", "start", native.UNIT]
+            ["/usr/bin/systemctl", "--user", "start", "hermes-gateway.service"]
         )
 
     def test_start_readback_deadline_never_restarts_again(self):
@@ -486,8 +576,8 @@ class SystemdDefinitionContractTest(unittest.TestCase):
         with (
             patch.object(native, "stopped"),
             patch.object(native, "running", side_effect=FileNotFoundError()),
-            patch.object(runner.time, "monotonic", side_effect=[0, 31]),
-            patch.object(runner, "command") as sent,
+            patch.object(runner.time, "monotonic", side_effect=[0, 61]),
+            patch.object(native, "command") as sent,
         ):
             with self.assertRaisesRegex(runner.Refused, "activation_readback_unknown"):
                 native.start()
@@ -503,6 +593,23 @@ class SystemdDefinitionContractTest(unittest.TestCase):
             with self.assertRaisesRegex(runner.Refused, "unknown_other_gateway"):
                 native.other_gateways(0)
 
+    def test_known_multiplexer_profile_lock_is_attributed_by_exact_pid_birth_home(self):
+        native = self.make()
+        lock = self.home / "profiles/synthetic/gateway.lock"
+        lock.parent.mkdir(parents=True)
+        lock.write_text(
+            '{"pid":12345,"start_time":56789,"kind":"hermes-gateway","hermes_home":'
+            + __import__("json").dumps(str(lock.parent))
+            + "}"
+        )
+        with lock.open("r+") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            native.other_gateways(12345, 56789)
+            with self.assertRaisesRegex(runner.Refused, "unknown_other_gateway"):
+                native.other_gateways(12345, 56790)
+            with self.assertRaisesRegex(runner.Refused, "unknown_other_gateway"):
+                native.other_gateways(0)
+
     def test_malformed_profile_pid_is_unknown(self):
         native = self.make()
         path = self.home / "profiles/synthetic/gateway.pid"
@@ -514,12 +621,11 @@ class SystemdDefinitionContractTest(unittest.TestCase):
     def test_later_effective_service_changes_are_refused(self):
         native = self.make()
         self.reply["DropInPaths"] = "/synthetic/new-dropin.conf"
-        with self.assertRaisesRegex(runner.Refused, "foreign_service"):
-            native.status()
+        with self.assertRaisesRegex(runner.Refused, "unknown_supervisor"):
+            native._service(native.services[0])
         self.reply["DropInPaths"] = ""
         self.reply["SendSIGKILL"] = "yes"
-        with self.assertRaisesRegex(runner.Refused, "force_stop_not_supported"):
-            native.status()
+        self.assertTrue(native._service(native.services[0])["running"])
 
 
 if __name__ == "__main__":

@@ -9918,7 +9918,7 @@
   "group_task_unverified": "Impossible de vérifier le résultat. Consultez le tableau avant de créer une autre tâche.",
   "group_task_open_board": "Ouvrir la tâche du tableau",
   "maintenance_title": "Maintenance du serveur par SSH",
-  "maintenance_body": "Met à jour ce serveur existant, pas un second. Le delta vérifié préserve les modifications locales indépendantes des fournisseurs et les réglages. Seuls la base exacte 750c82d8 dans ~/.hermes/hermes-agent et un service systemd utilisateur Linux détenu, sans arrêt forcé, sont pris en charge. Les autres lanceurs et serveurs macOS ou Windows sont refusés. Utilisez le même nom de serveur que cette connexion. Préparer ne modifie pas Core. Arrêt/application et redémarrage exigent des accords séparés.",
+  "maintenance_body": "Met à jour ce serveur existant, pas un second. Le delta révisé préserve les modifications indépendantes des fournisseurs et les réglages. La découverte couvre gateway et dashboard launchd détenus sous macOS, les services systemd utilisateur Linux normaux et les gateways natifs manuels vérifiés. Les serveurs Windows et processus inconnus ou occupés sont refusés. Seule la base 750c82d8 dans ~/.hermes/hermes-agent est acceptée. Utilisez le nom de serveur de cette connexion. Préparer ne modifie pas Core. Arrêt/application et redémarrage exigent des accords séparés.",
   "maintenance_stage": "Préparer le delta vérifié",
   "maintenance_stop_apply": "Arrêter le serveur et appliquer",
   "maintenance_activate": "Autoriser le redémarrage",
@@ -9927,6 +9927,12 @@
   "maintenance_applied": "Appliqué. Le serveur est hors ligne. Le redémarrage exige un accord séparé.",
   "maintenance_activated": "Démarré, mais la fonction active authentifiée n’est pas encore vérifiée. Lire le reçu ; ne pas redémarrer à nouveau.",
   "maintenance_unknown": "Résultat incertain. Lisez le reçu enregistré. Ne répétez pas une opération de modification. Les changements partiels restent à l’arrêt et nécessitent une vérification du propriétaire.",
-  "maintenance_apply_consent": "Le serveur existant et tous ses profils seront hors ligne. Arrêter le service détenu vérifié et appliquer uniquement le delta révisé après preuve de son arrêt. Tout état occupé, inconnu ou en conflit est refusé. Aucun redémarrage automatique ni arrêt forcé. Autoriser l’arrêt et l’application ?",
-  "maintenance_activate_consent": "Redémarrer le même service détenu avec les fichiers vérifiés ? Ares vérifiera le processus actif et la fonction Core authentifiée. Aucun changement du modèle, des fournisseurs, des réglages ou des salons."
+  "maintenance_apply_consent": "Gateway, son dashboard détenu et tous les profils seront hors ligne. Arrêt natif sans accord d’interruption ; la politique d’arrêt du superviseur reste inchangée. Le delta n’est appliqué qu’après preuve de l’arrêt de tous les processus connus. Tout état occupé, inconnu ou en conflit est refusé. Aucun redémarrage automatique. Autoriser l’arrêt et l’application ?",
+  "maintenance_activate_consent": "Redémarrer les mêmes services détenus avec les fichiers vérifiés ? Ares vérifie les processus actifs et la fonction Core authentifiée. Modèle, fournisseurs, réglages et salons restent inchangés.",
+  "maintenance_restart_old": "Autoriser le démarrage du Core restauré",
+  "maintenance_restart_old_consent": "Redémarrer les mêmes services avec les anciens fichiers restaurés à l’identique ? Ares vérifie leurs empreintes et le processus actif. Il s’agit d’un retour arrière, pas d’une confirmation de la nouvelle fonction Core.",
+  "maintenance_rolled_back_running": "Le Core restauré fonctionne et a été vérifié. La nouvelle fonction n’est pas déclarée prête.",
+  "maintenance_rolled_back_stopped": "Anciens fichiers restaurés et vérifiés. Le serveur reste hors ligne ; démarrer l’ancien Core exige un accord séparé.",
+  "maintenance_new_action": "Vérifier l’action terminée et autoriser une nouvelle demande",
+  "maintenance_new_action_consent": "Revérifier le reçu final, les empreintes actuelles et le serveur actif avant de clôturer cette action terminée. Rien n’est arrêté, appliqué ou redémarré. Les modifications inconnues ou inachevées restent bloquées. Chaque nouvelle demande exige son propre accord."
 }

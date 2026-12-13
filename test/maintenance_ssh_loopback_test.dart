@@ -63,10 +63,7 @@ void main() {
             'Real pinned SSH production-runner receipt (not native lifecycle proof): ${jsonEncode(receipt)}',
           );
           expect(receipt['state'], 'refused');
-          expect(
-            receipt['reason'],
-            Platform.isLinux ? isA<String>() : 'unsupported_supervisor',
-          );
+          expect(receipt['reason'], 'native_interpreter_missing');
         } finally {
           channel.close();
         }

@@ -20364,7 +20364,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get maintenance_body =>
-      '更新现有服务器，而不是另建服务器。已审核的增量保留无关的本地提供商修改和用户设置。仅支持 ~/.hermes/hermes-agent 中精确的 750c82d8 基线，以及禁用强制终止且归当前用户所有的 Linux 用户级 systemd 服务。其他启动方式、macOS 和 Windows 服务器均被拒绝。请使用与当前连接相同的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
+      '更新现有服务器，而非另建服务器。已审核增量保留无关的提供商修改和设置。支持发现归您所有的 macOS launchd gateway 和 dashboard、正常的 Linux 用户级 systemd 服务及经过验证的手动原生 gateway。拒绝 Windows 服务器以及未知或忙碌的进程。仅接受 ~/.hermes/hermes-agent 中的 750c82d8 基线。请使用当前连接的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
 
   @override
   String get maintenance_stage => '暂存已验证增量';
@@ -20393,11 +20393,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get maintenance_apply_consent =>
-      '这会使现有服务器及其所有服务中的配置档离线。停止已验证且归您所有的服务，并仅在证明已停止后应用已审核增量。忙碌、未知或冲突状态均被拒绝。不允许自动重启或强制终止。批准停止并应用吗？';
+      '这会使 gateway、归您所有的 dashboard 及所有服务中的配置档离线。使用原生停止命令，不批准中断，也不更改进程管理器的关闭策略。仅在证明所有已知进程均已停止后应用增量。忙碌、未知或冲突状态均被拒绝。不自动重启。批准停止并应用吗？';
 
   @override
   String get maintenance_activate_consent =>
-      '使用已验证文件重启同一归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
+      '使用已验证文件重启原来的归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
+
+  @override
+  String get maintenance_restart_old => '批准重启已恢复的 Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '使用精确恢复的旧文件重启原来的服务吗？Ares 将验证旧哈希和实际运行进程。这是回滚，不表示新的 Core 功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '已恢复的 Core 正在运行且已验证。不会标记为新功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '旧文件已恢复并验证。服务器仍离线；重启旧 Core 需要单独批准。';
+
+  @override
+  String get maintenance_new_action => '验证已完成操作并允许新请求';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40760,7 +40782,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get maintenance_body =>
-      '更新现有服务器，而不是另建服务器。已审核的增量保留无关的本地提供商修改和用户设置。仅支持 ~/.hermes/hermes-agent 中精确的 750c82d8 基线，以及禁用强制终止且归当前用户所有的 Linux 用户级 systemd 服务。其他启动方式、macOS 和 Windows 服务器均被拒绝。请使用与当前连接相同的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
+      '更新现有服务器，而非另建服务器。已审核增量保留无关的提供商修改和设置。支持发现归您所有的 macOS launchd gateway 和 dashboard、正常的 Linux 用户级 systemd 服务及经过验证的手动原生 gateway。拒绝 Windows 服务器以及未知或忙碌的进程。仅接受 ~/.hermes/hermes-agent 中的 750c82d8 基线。请使用当前连接的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
 
   @override
   String get maintenance_stage => '暂存已验证增量';
@@ -40789,11 +40811,33 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get maintenance_apply_consent =>
-      '这会使现有服务器及其所有服务中的配置档离线。停止已验证且归您所有的服务，并仅在证明已停止后应用已审核增量。忙碌、未知或冲突状态均被拒绝。不允许自动重启或强制终止。批准停止并应用吗？';
+      '这会使 gateway、归您所有的 dashboard 及所有服务中的配置档离线。使用原生停止命令，不批准中断，也不更改进程管理器的关闭策略。仅在证明所有已知进程均已停止后应用增量。忙碌、未知或冲突状态均被拒绝。不自动重启。批准停止并应用吗？';
 
   @override
   String get maintenance_activate_consent =>
-      '使用已验证文件重启同一归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
+      '使用已验证文件重启原来的归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
+
+  @override
+  String get maintenance_restart_old => '批准重启已恢复的 Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '使用精确恢复的旧文件重启原来的服务吗？Ares 将验证旧哈希和实际运行进程。这是回滚，不表示新的 Core 功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '已恢复的 Core 正在运行且已验证。不会标记为新功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '旧文件已恢复并验证。服务器仍离线；重启旧 Core 需要单独批准。';
+
+  @override
+  String get maintenance_new_action => '验证已完成操作并允许新请求';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -61170,7 +61214,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get maintenance_body =>
-      '更新現有伺服器，而非另建伺服器。已審核的增量會保留無關的本機供應商修改與使用者設定。僅支援 ~/.hermes/hermes-agent 中精確的 750c82d8 基準，以及已停用強制終止且屬於目前使用者的 Linux 使用者級 systemd 服務。其他啟動方式、macOS 與 Windows 伺服器皆會被拒絕。請使用與此連線相同的主機名稱。暫存不會變更 Core。停止並套用與重新啟動需要分別核准。';
+      '更新現有伺服器，而非另建伺服器。已審核增量保留無關的供應商修改與設定。支援探索屬於您的 macOS launchd gateway 與 dashboard、正常的 Linux 使用者級 systemd 服務，以及經過驗證的手動原生 gateway。拒絕 Windows 伺服器以及未知或忙碌的程序。僅接受 ~/.hermes/hermes-agent 中的 750c82d8 基準。請使用此連線的主機名稱。暫存不會變更 Core。停止並套用與重新啟動需要分別核准。';
 
   @override
   String get maintenance_stage => '暫存已驗證增量';
@@ -61199,9 +61243,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get maintenance_apply_consent =>
-      '這會讓現有伺服器與所有服務中的設定檔離線。停止已驗證且屬於您的服務，並僅在證明已停止後套用已審核增量。忙碌、未知或衝突狀態皆會被拒絕。不允許自動重新啟動或強制終止。核准停止並套用嗎？';
+      '這會讓 gateway、屬於您的 dashboard 與所有服務中的設定檔離線。使用原生停止命令，不核准中斷，也不變更程序管理器的關閉原則。僅在證明所有已知程序皆已停止後套用增量。忙碌、未知或衝突狀態皆會被拒絕。不自動重新啟動。核准停止並套用嗎？';
 
   @override
   String get maintenance_activate_consent =>
-      '以已驗證檔案重新啟動同一屬於您的服務嗎？Ares 將檢查實際執行程序與已通過身分驗證的 Core 功能。不會變更模型、供應商、設定或聊天室。';
+      '以已驗證檔案重新啟動原來屬於您的服務嗎？Ares 將檢查實際執行程序與已通過身分驗證的 Core 功能。不會變更模型、供應商、設定或聊天室。';
+
+  @override
+  String get maintenance_restart_old => '核准重新啟動已還原的 Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '以精確還原的舊檔案重新啟動原來的服務嗎？Ares 將驗證舊雜湊與實際執行程序。這是還原操作，不代表新的 Core 功能已就緒。';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '已還原的 Core 正在執行且已驗證。不會標記為新功能已就緒。';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '舊檔案已還原並驗證。伺服器仍離線；重新啟動舊 Core 需要另外核准。';
+
+  @override
+  String get maintenance_new_action => '驗證已完成操作並允許新請求';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '結束此已完成操作前，重新檢查最終回執、目前檔案雜湊與執行中的伺服器。不會停止、套用或重新啟動任何內容。未知或未完成的修改仍保持封鎖。新請求需要另外核准。';
 }

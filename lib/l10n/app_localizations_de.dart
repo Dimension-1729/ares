@@ -21710,7 +21710,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get maintenance_body =>
-      'Aktualisiert diesen bestehenden Server, keinen zweiten. Das geprüfte Delta erhält unabhängige lokale Anbieteränderungen und Einstellungen. Unterstützt werden nur Basis 750c82d8 unter ~/.hermes/hermes-agent und ein eigener Linux-Benutzer-systemd-Dienst ohne erzwungenes Beenden. Andere Startarten sowie macOS- und Windows-Server werden abgelehnt. Verwende denselben Hostnamen wie diese Verbindung. Bereitstellen verändert Core nicht. Stoppen/Anwenden und Neustart benötigen getrennte Freigaben.';
+      'Aktualisiert diesen bestehenden Server, keinen zweiten. Das geprüfte Delta erhält unabhängige Anbieteränderungen und Einstellungen. Unterstützt werden eigene macOS-launchd-Dienste für Gateway und Dashboard, normale Linux-Benutzer-systemd-Dienste und verifizierte manuelle native Gateways. Windows-Server sowie unbekannte oder beschäftigte Prozesse werden abgelehnt. Nur Basis 750c82d8 unter ~/.hermes/hermes-agent wird akzeptiert. Verwende den Hostnamen dieser Verbindung. Bereitstellen ändert Core nicht. Stoppen/Anwenden und Neustart benötigen getrennte Freigaben.';
 
   @override
   String get maintenance_stage => 'Geprüftes Delta bereitstellen';
@@ -21743,9 +21743,33 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get maintenance_apply_consent =>
-      'Der bestehende Server und alle bedienten Profile gehen offline. Den verifizierten eigenen Dienst stoppen und erst nach bestätigtem Stopp das geprüfte Delta anwenden. Beschäftigte, unbekannte oder widersprüchliche Zustände werden abgelehnt. Kein automatischer Neustart oder erzwungenes Beenden. Stoppen und Anwenden freigeben?';
+      'Gateway, eigenes Dashboard und alle bedienten Profile gehen offline. Natives Stoppen ohne Unterbrechungsfreigabe; die Abschaltrichtlinie des Supervisors bleibt unverändert. Das geprüfte Delta erst anwenden, wenn alle bekannten Prozesse nachweislich gestoppt sind. Beschäftigte, unbekannte oder widersprüchliche Zustände werden abgelehnt. Kein automatischer Neustart. Stoppen und Anwenden freigeben?';
 
   @override
   String get maintenance_activate_consent =>
-      'Denselben eigenen Dienst mit den geprüften Dateien starten? Ares prüft den laufenden Prozess und die authentifizierte Core-Funktion. Modell, Anbieter, Einstellungen und Räume bleiben unverändert.';
+      'Dieselben eigenen Dienste mit den geprüften Dateien starten? Ares prüft die laufenden Prozesse und die authentifizierte Core-Funktion. Modell, Anbieter, Einstellungen und Räume bleiben unverändert.';
+
+  @override
+  String get maintenance_restart_old =>
+      'Neustart des wiederhergestellten Core freigeben';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Dieselben eigenen Dienste mit den exakt wiederhergestellten alten Dateien starten? Ares prüft alte Hashes und den laufenden Prozess. Dies ist eine Rücksetzung, keine Bestätigung der neuen Core-Funktion.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'Der wiederhergestellte Core läuft und ist verifiziert. Die neue Funktion wird nicht als bereit markiert.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Alte Dateien wiederhergestellt und verifiziert. Der Server bleibt offline; der Start des alten Core benötigt eine separate Freigabe.';
+
+  @override
+  String get maintenance_new_action =>
+      'Abgeschlossene Aktion prüfen und neue Anfrage zulassen';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Abschlussbeleg, aktuelle Datei-Hashes und laufenden Server erneut prüfen, bevor diese abgeschlossene Aktion freigegeben wird. Es wird nichts gestoppt, angewendet oder neu gestartet. Unbekannte oder unfertige Änderungen bleiben gesperrt. Eine neue Anfrage benötigt eine eigene Freigabe.';
 }

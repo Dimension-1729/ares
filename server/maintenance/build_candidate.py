@@ -86,6 +86,10 @@ def build(core, output):
         .with_name("runner.py")
         .read_text()
         .replace(
+            "from lifecycle import Lifecycle",
+            Path(__file__).with_name("lifecycle.py").read_text(),
+        )
+        .replace(
             "PAYLOAD_B64 = None",
             "PAYLOAD_B64 = "
             + repr(base64.b64encode(zlib.compress(payload, 9)).decode()),

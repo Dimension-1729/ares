@@ -9918,7 +9918,7 @@
   "group_task_unverified": "Não foi possível verificar o resultado. Consulte o quadro antes de criar outra tarefa.",
   "group_task_open_board": "Abrir tarefa do quadro",
   "maintenance_title": "Manutenção do servidor por SSH",
-  "maintenance_body": "Atualiza este servidor existente, não um segundo. O delta revisto preserva alterações locais independentes dos fornecedores e definições. Apenas a base exata 750c82d8 em ~/.hermes/hermes-agent e um serviço systemd de utilizador Linux próprio sem terminação forçada são suportados. Outros lançadores e servidores macOS ou Windows são recusados. Use o mesmo nome de anfitrião desta ligação. Preparar não altera o Core. Parar/aplicar e reiniciar exigem aprovações separadas.",
+  "maintenance_body": "Atualiza este servidor existente, não um segundo. O delta revisto preserva alterações independentes dos fornecedores e definições. A descoberta abrange gateway e dashboard launchd próprios no macOS, serviços systemd de utilizador Linux normais e gateways nativos manuais verificados. Servidores Windows e processos desconhecidos ou ocupados são recusados. Só se aceita a base 750c82d8 em ~/.hermes/hermes-agent. Use o nome de anfitrião desta ligação. Preparar não altera o Core. Parar/aplicar e reiniciar exigem aprovações separadas.",
   "maintenance_stage": "Preparar delta verificado",
   "maintenance_stop_apply": "Parar servidor e aplicar",
   "maintenance_activate": "Aprovar reinício",
@@ -9927,6 +9927,12 @@
   "maintenance_applied": "Aplicado. O servidor está offline. Reiniciar exige aprovação separada.",
   "maintenance_activated": "Iniciado, mas a funcionalidade ativa autenticada ainda não foi verificada. Leia o recibo; não reinicie novamente.",
   "maintenance_unknown": "Resultado incerto. Leia o recibo guardado. Não repita uma operação de escrita. Alterações parciais ficam paradas e exigem revisão do proprietário.",
-  "maintenance_apply_consent": "O servidor existente e todos os perfis servidos ficarão offline. Parar o serviço próprio verificado e aplicar apenas o delta revisto após comprovar a paragem. Estados ocupados, desconhecidos ou em conflito são recusados. Sem reinício automático nem terminação forçada. Aprovar paragem e aplicação?",
-  "maintenance_activate_consent": "Reiniciar o mesmo serviço próprio com os ficheiros verificados? O Ares verificará o processo ativo e a funcionalidade Core autenticada. Modelo, fornecedores, definições e salas não mudam."
+  "maintenance_apply_consent": "O gateway, o dashboard próprio e todos os perfis ficarão offline. Usa-se a paragem nativa sem aprovação de interrupção; a política de encerramento do supervisor não muda. O delta só é aplicado após comprovar a paragem de todos os processos conhecidos. Estados ocupados, desconhecidos ou em conflito são recusados. Sem reinício automático. Aprovar paragem e aplicação?",
+  "maintenance_activate_consent": "Reiniciar os mesmos serviços próprios com os ficheiros verificados? O Ares verifica os processos ativos e a funcionalidade Core autenticada. Modelo, fornecedores, definições e salas não mudam.",
+  "maintenance_restart_old": "Aprovar reinício do Core restaurado",
+  "maintenance_restart_old_consent": "Reiniciar os mesmos serviços com os ficheiros antigos restaurados exatamente? O Ares verifica os hashes antigos e o processo ativo. É uma reversão, não uma confirmação da nova funcionalidade Core.",
+  "maintenance_rolled_back_running": "O Core restaurado está a funcionar e foi verificado. Não é marcado como pronto para a nova funcionalidade.",
+  "maintenance_rolled_back_stopped": "Ficheiros antigos restaurados e verificados. O servidor continua offline; reiniciar o Core antigo exige aprovação separada.",
+  "maintenance_new_action": "Verificar ação concluída e permitir novo pedido",
+  "maintenance_new_action_consent": "Voltar a verificar o recibo final, os hashes atuais e o servidor ativo antes de encerrar esta ação concluída. Não para, aplica nem reinicia nada. Alterações desconhecidas ou incompletas continuam bloqueadas. Cada novo pedido exige aprovação própria."
 }

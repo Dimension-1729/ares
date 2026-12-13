@@ -21420,7 +21420,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenance_body =>
-      'Update this existing server, not a second server. This reviewed delta preserves unrelated local provider changes and user settings. Only the exact 750c82d8 baseline in ~/.hermes/hermes-agent and an owned Linux user-systemd service with force-kill disabled are supported. Other launchers, macOS and Windows servers are refused. Use the same hostname as this connection. Staging does not stop or update Core. Stop/apply and restart each require separate approval.';
+      'Update this existing server, not a second server. The reviewed delta preserves unrelated provider changes and settings. Supported discovery covers the owned macOS launchd gateway and dashboard, normal Linux user-systemd services, and verified native manual gateways. Windows servers and unknown or busy consumers are refused. Only baseline 750c82d8 in ~/.hermes/hermes-agent is accepted. Use this connection\'s hostname. Staging does not change Core. Stop/apply and restart each require separate approval.';
 
   @override
   String get maintenance_stage => 'Stage verified delta';
@@ -21453,9 +21453,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenance_apply_consent =>
-      'This takes the existing server and all its served profiles offline. Stop the verified owned service and apply only the reviewed delta after proving it is stopped. Busy, unknown or conflicting state is refused. No automatic restart or forced shutdown is allowed. Approve stop and apply?';
+      'This takes the existing gateway, its owned dashboard and all served profiles offline. Use native stop without interrupt approval; leave the supervisor\'s shutdown policy unchanged. Apply only the reviewed delta after every known consumer is proven stopped. Busy, unknown or conflicting state is refused. No automatic restart. Approve stop and apply?';
 
   @override
   String get maintenance_activate_consent =>
-      'Restart the same owned service with the verified files? Ares will check the actual running process and authenticated Core feature. This does not change your model, providers, settings or rooms.';
+      'Restart the same owned services with the verified files? Ares checks the actual running processes and authenticated Core feature. Model, providers, settings and rooms are unchanged.';
+
+  @override
+  String get maintenance_restart_old => 'Approve restart of restored Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Restart the same owned services with the exact restored old files? Ares verifies the old hashes and running process. This is a rollback, not confirmation that the new Core feature is ready.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'Restored Core is running and verified. It is not marked ready for the new feature.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Old files restored and verified. The server remains offline; restarting old Core needs separate approval.';
+
+  @override
+  String get maintenance_new_action =>
+      'Verify completed action and allow a new request';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Recheck the terminal receipt, current file hashes and running server before retiring this completed action. This does not stop, apply or restart anything. Unknown or unfinished mutations remain fenced. A new request needs its own approval.';
 }

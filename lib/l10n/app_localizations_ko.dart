@@ -20818,7 +20818,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get maintenance_body =>
-      '두 번째 서버가 아닌 기존 서버를 업데이트합니다. 검토한 델타는 관련 없는 로컬 공급자 변경과 설정을 보존합니다. ~/.hermes/hermes-agent의 정확한 750c82d8 기준과 강제 종료가 비활성화된 소유 Linux 사용자 systemd 서비스만 지원합니다. 다른 실행 방식, macOS 및 Windows 서버는 거부합니다. 이 연결과 동일한 호스트 이름을 사용하세요. 준비는 Core를 변경하지 않습니다. 중지/적용과 재시작은 각각 승인이 필요합니다.';
+      '두 번째 서버가 아닌 기존 서버를 업데이트합니다. 검토한 델타는 관련 없는 공급자 변경과 설정을 보존합니다. 소유한 macOS launchd gateway 및 dashboard, 일반 Linux 사용자 systemd 서비스와 검증된 수동 네이티브 gateway를 검색합니다. Windows 서버와 알 수 없거나 사용 중인 프로세스는 거부합니다. ~/.hermes/hermes-agent의 750c82d8 기준만 허용합니다. 이 연결의 호스트 이름을 사용하세요. 준비는 Core를 변경하지 않습니다. 중지/적용과 재시작은 각각 승인이 필요합니다.';
 
   @override
   String get maintenance_stage => '검증된 델타 준비';
@@ -20848,9 +20848,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get maintenance_apply_consent =>
-      '기존 서버와 제공 중인 모든 프로필이 오프라인이 됩니다. 검증된 소유 서비스를 중지하고 중지가 확인된 후 검토한 델타만 적용합니다. 사용 중, 알 수 없음 또는 충돌 상태는 거부합니다. 자동 재시작이나 강제 종료는 허용하지 않습니다. 중지 및 적용을 승인할까요?';
+      'gateway, 소유한 dashboard 및 모든 프로필이 오프라인이 됩니다. 중단 승인 없이 네이티브 중지를 사용하고 감독 서비스의 종료 정책은 변경하지 않습니다. 모든 알려진 프로세스의 중지가 확인된 후 델타를 적용합니다. 사용 중, 알 수 없음 또는 충돌 상태는 거부합니다. 자동 재시작은 없습니다. 중지 및 적용을 승인할까요?';
 
   @override
   String get maintenance_activate_consent =>
-      '검증된 파일로 동일한 소유 서비스를 재시작할까요? Ares가 실제 실행 프로세스와 인증된 Core 기능을 확인합니다. 모델, 공급자, 설정 및 방은 변경하지 않습니다.';
+      '검증된 파일로 동일한 소유 서비스들을 재시작할까요? Ares가 실제 실행 프로세스와 인증된 Core 기능을 확인합니다. 모델, 공급자, 설정 및 방은 변경하지 않습니다.';
+
+  @override
+  String get maintenance_restart_old => '복원된 Core 재시작 승인';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '정확히 복원된 이전 파일로 동일한 서비스들을 재시작할까요? Ares가 이전 해시와 실행 프로세스를 검증합니다. 이는 롤백이며 새 Core 기능이 준비되었다는 확인이 아닙니다.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '복원된 Core가 실행 중이며 검증되었습니다. 새 기능은 준비 완료로 표시하지 않습니다.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '이전 파일을 복원하고 검증했습니다. 서버는 오프라인 상태로 유지됩니다. 이전 Core 재시작은 별도 승인이 필요합니다.';
+
+  @override
+  String get maintenance_new_action => '완료된 작업 검증 후 새 요청 허용';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '완료된 작업을 종료하기 전에 최종 기록, 현재 파일 해시 및 실행 중인 서버를 다시 확인합니다. 중지, 적용 또는 재시작하지 않습니다. 알 수 없거나 미완료된 변경은 계속 차단됩니다. 새 요청에는 별도 승인이 필요합니다.';
 }

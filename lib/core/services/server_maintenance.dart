@@ -10,7 +10,15 @@ import 'package:uuid/uuid.dart';
 import 'managed_server_installer.dart';
 import 'server_maintenance_release.dart';
 
-enum MaintenanceOperation { stage, apply, activate, rollback, receipt }
+enum MaintenanceOperation {
+  stage,
+  apply,
+  activate,
+  rollback,
+  activateRollback,
+  renew,
+  receipt,
+}
 
 enum MaintenanceState {
   staged,
@@ -18,23 +26,39 @@ enum MaintenanceState {
   activatedAwaitingFeature,
   ready,
   rolledBackStopped,
+  rolledBackRunning,
+  terminalVerified,
+  newActionReady,
   refused,
   unknown,
 }
 
 class MaintenanceReceipt {
-  const MaintenanceReceipt(this.action, this.state, {this.reason, this.pid});
+  const MaintenanceReceipt(
+    this.action,
+    this.state, {
+    this.reason,
+    this.pid,
+    this.revision,
+  });
   final String action;
   final MaintenanceState state;
   final String? reason;
   final int? pid;
+  final String? revision;
 
-  static MaintenanceReceipt parse(String text, String action) {
+  static MaintenanceReceipt parse(
+    String text,
+    String action, {
+    String expectedSource = maintenanceSource,
+    String expectedPayload = maintenancePayloadSha256,
+    String expectedBase = maintenanceBase,
+  }) {
     final data = jsonDecode(text) as Map<String, dynamic>;
     if (data['schema'] != 1 ||
         data['action'] != action ||
-        data['source'] != maintenanceSource ||
-        data['payload'] != maintenancePayloadSha256) {
+        data['source'] != expectedSource ||
+        data['payload'] != expectedPayload) {
       throw const FormatException('receipt_mismatch');
     }
     final state = switch (data['state']) {
@@ -43,6 +67,11 @@ class MaintenanceReceipt {
         MaintenanceState.appliedAwaitingActivation,
       'activated_awaiting_feature' => MaintenanceState.activatedAwaitingFeature,
       'rolled_back_stopped' => MaintenanceState.rolledBackStopped,
+      'rolled_back_running' when data['active_source'] == expectedBase =>
+        MaintenanceState.rolledBackRunning,
+      'terminal_verified'
+          when data['revision'] == 'old' || data['revision'] == 'new' =>
+        MaintenanceState.terminalVerified,
       'refused' => MaintenanceState.refused,
       _ => MaintenanceState.unknown,
     };
@@ -50,6 +79,7 @@ class MaintenanceReceipt {
     return MaintenanceReceipt(
       action,
       state,
+      revision: data['revision'] is String ? data['revision'] as String : null,
       pid: data['pid'] is int && (data['pid'] as int) > 1
           ? data['pid'] as int
           : null,
@@ -119,7 +149,7 @@ class MaintenanceSsh implements MaintenanceChannel {
       check();
       session.write(Uint8List.fromList(runner));
       session.stdin.close();
-      final bytes = await output.timeout(const Duration(minutes: 3));
+      final bytes = await output.timeout(const Duration(minutes: 8));
       check();
       return utf8.decode(bytes).trim();
     } finally {
@@ -228,11 +258,25 @@ class ServerMaintenanceController {
       } else {
         if (prior == null) throw StateError('missing_action');
         action = prior['action'] as String;
-        if (operation != MaintenanceOperation.receipt) {
+        if (operation == MaintenanceOperation.renew) {
+          if (prior['uncertain'] == true ||
+              ![
+                MaintenanceState.ready.name,
+                MaintenanceState.rolledBackRunning.name,
+              ].contains(prior['state'])) {
+            throw StateError('not_verified_terminal');
+          }
+        } else if (operation != MaintenanceOperation.receipt) {
+          if (prior['source'] != maintenanceSource ||
+              prior['payload'] != maintenancePayloadSha256) {
+            throw StateError('different_release_read_receipt_only');
+          }
           final expected = switch (operation) {
             MaintenanceOperation.apply => MaintenanceState.staged.name,
             MaintenanceOperation.activate || MaintenanceOperation.rollback =>
               MaintenanceState.appliedAwaitingActivation.name,
+            MaintenanceOperation.activateRollback =>
+              MaintenanceState.rolledBackStopped.name,
             _ => '',
           };
           if (prior['state'] != expected || prior['uncertain'] == true) {
@@ -245,12 +289,17 @@ class ServerMaintenanceController {
       if (sha256.convert(bytes).toString() != _digest) {
         throw const FormatException('digest_mismatch');
       }
-      final mutating = operation != MaintenanceOperation.receipt;
+      final mutating =
+          operation != MaintenanceOperation.receipt &&
+          operation != MaintenanceOperation.renew;
       final ledger = <String, dynamic>{
         'identity': host.identity,
         'action': action,
-        'source': maintenanceSource,
-        'payload': maintenancePayloadSha256,
+        'source': mutating ? maintenanceSource : prior!['source'],
+        'payload': mutating ? maintenancePayloadSha256 : prior!['payload'],
+        'base': mutating
+            ? maintenanceBase
+            : (prior!['base'] ?? maintenanceBase),
         'state': mutating ? MaintenanceState.unknown.name : prior!['state'],
         'uncertain': mutating || prior?['uncertain'] == true,
         'operation': mutating ? operation.name : prior!['operation'],
@@ -274,7 +323,60 @@ class ServerMaintenanceController {
         admitted = mutating;
         final text = await channel.execute(operation, action, bytes, check);
         check();
-        var receipt = MaintenanceReceipt.parse(text, action);
+        final readingPrior =
+            operation == MaintenanceOperation.receipt ||
+            operation == MaintenanceOperation.renew;
+        var receipt = MaintenanceReceipt.parse(
+          text,
+          action,
+          expectedSource: readingPrior
+              ? prior!['source'] as String
+              : maintenanceSource,
+          expectedPayload: readingPrior
+              ? prior!['payload'] as String
+              : maintenancePayloadSha256,
+          expectedBase: readingPrior
+              ? (prior!['base'] as String? ?? maintenanceBase)
+              : maintenanceBase,
+        );
+        if (operation == MaintenanceOperation.renew) {
+          final revision =
+              prior!['state'] == MaintenanceState.rolledBackRunning.name
+              ? 'old'
+              : 'new';
+          final pid = receipt.pid;
+          if (receipt.state != MaintenanceState.terminalVerified ||
+              receipt.revision != revision ||
+              pid == null ||
+              !await verifyRuntime(
+                pid,
+                revision == 'new' && prior['source'] == maintenanceSource,
+              )) {
+            throw StateError('terminal_readback_failed');
+          }
+          check();
+          await prefs.reload();
+          check();
+          if (prefs.getString(_key) != saved) {
+            throw StateError('ledger_mismatch');
+          }
+          if (!await prefs.remove(_key)) throw StateError('ledger_failed');
+          check();
+          await prefs.reload();
+          check();
+          if (prefs.containsKey(_key)) throw StateError('ledger_failed');
+          return MaintenanceReceipt(action, MaintenanceState.newActionReady);
+        }
+        if (receipt.state == MaintenanceState.terminalVerified) {
+          throw const FormatException('unexpected_terminal_receipt');
+        }
+        if (receipt.state == MaintenanceState.rolledBackRunning) {
+          final pid = receipt.pid;
+          if (pid == null || !await verifyRuntime(pid, false)) {
+            throw StateError('rollback_process_unverified');
+          }
+          check();
+        }
         if (receipt.state == MaintenanceState.staged) {
           final pid = receipt.pid;
           check();
@@ -292,9 +394,19 @@ class ServerMaintenanceController {
           'activate' =>
             receipt.state == MaintenanceState.activatedAwaitingFeature,
           'rollback' => receipt.state == MaintenanceState.rolledBackStopped,
+          'activateRollback' =>
+            receipt.state == MaintenanceState.rolledBackRunning,
           _ => false,
         };
         if (completed) ledger['uncertain'] = false;
+        if (ledger['uncertain'] == true &&
+            receipt.state != MaintenanceState.refused) {
+          receipt = MaintenanceReceipt(
+            action,
+            MaintenanceState.unknown,
+            reason: 'read_receipt_no_retry',
+          );
+        }
         if (receipt.state == MaintenanceState.activatedAwaitingFeature) {
           // Authenticated, selected-account gateway readback, not SSH stdout or
           // a plugin listing. Failure remains unverified and never restarts.
