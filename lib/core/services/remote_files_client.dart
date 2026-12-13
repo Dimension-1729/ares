@@ -27,9 +27,6 @@ const _urlTrailingPunctuation = '.,;:!?';
 int _normalizedUriPort(Uri uri) =>
     uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80);
 
-bool _isLoopbackHost(String host) =>
-    const {'127.0.0.1', '::1', 'localhost'}.contains(host.toLowerCase());
-
 /// A validated same-origin `/api/plugins/kanban/attachments/{id}` reference
 /// bound to the owning dashboard's exact origin, port, path prefix, and
 /// authorized profile/board query scope.
@@ -89,7 +86,10 @@ TrustedKanbanAttachmentRef? parseTrustedKanbanAttachmentUrl(
   final scheme = candidate.scheme.toLowerCase();
   final baseScheme = base.scheme.toLowerCase();
   if (scheme != baseScheme) return null;
-  if (scheme != 'https' && !(scheme == 'http' && _isLoopbackHost(candidate.host))) {
+  // A saved LAN dashboard may intentionally use HTTP. Keep its exact origin
+  // rather than disabling authenticated cards or downgrading an HTTPS target.
+  // This exception is only for the configured dashboard, never foreign URLs.
+  if (scheme != 'https' && scheme != 'http') {
     return null;
   }
   if (candidate.host.toLowerCase() != base.host.toLowerCase()) return null;
@@ -489,7 +489,9 @@ class RemoteFilesClient
   }) async {
     _checkActive();
     bool cancelled() =>
-        _closed || !(isCurrent?.call() ?? true) || (isCancelled?.call() ?? false);
+        _closed ||
+        !(isCurrent?.call() ?? true) ||
+        (isCancelled?.call() ?? false);
     if (RegExp(r'^https?://', caseSensitive: false).hasMatch(path)) {
       final kanban = _trustedKanban(path);
       if (kanban != null) {
@@ -585,7 +587,9 @@ class RemoteFilesClient
       final response = await client
           .send(request)
           .timeout(ApiClient.requestTimeout);
-      if (_closed || !(isCurrent?.call() ?? true) || isCancelled?.call() == true) {
+      if (_closed ||
+          !(isCurrent?.call() ?? true) ||
+          isCancelled?.call() == true) {
         await response.stream.listen((_) {}).cancel();
         throw StateError('Download cancelled');
       }
