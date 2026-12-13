@@ -597,8 +597,7 @@ extension KanbanDashboardTransport on DashboardClient {
   }) async {
     check();
     final length = await file.length();
-    final resolvedName =
-        filename ?? file.path.split(RegExp(r'[/\\]')).last;
+    final resolvedName = filename ?? file.path.split(RegExp(r'[/\\]')).last;
     return uploadKanbanAttachmentStream(
       taskId: taskId,
       board: board,
@@ -677,8 +676,7 @@ extension KanbanDashboardTransport on DashboardClient {
     // Avoid unhandled async error if the upload stream aborts before awaiting.
     unawaited(responseFuture.then<void>((_) {}, onError: (Object _) {}));
     var sent = 0;
-    try {
-      request.sink.add(head);
+    Stream<List<int>> boundedBody() async* {
       await for (final chunk in stream) {
         check();
         sent += chunk.length;
@@ -688,12 +686,21 @@ extension KanbanDashboardTransport on DashboardClient {
             maxBytes: maxKanbanAttachmentUploadBytes,
           );
         }
-        request.sink.add(chunk);
         onProgress?.call(sent, length);
+        yield chunk;
       }
       if (sent != length) {
         throw const FormatException('Attachment stream length mismatch');
       }
+    }
+
+    try {
+      request.sink.add(head);
+      // addStream propagates a paused HTTP consumer upstream. Calling add for
+      // each file chunk instead would queue the entire file behind a slow
+      // socket, defeating the disk-streaming memory budget.
+      await request.sink.addStream(boundedBody());
+      check();
       request.sink.add(tail);
     } finally {
       await request.sink.close();
