@@ -10,6 +10,48 @@ import '../l10n/l10n.dart';
 import '../services/remote_workspace.dart';
 import 'room_message_body.dart';
 
+/// Authentic sender classification derived strictly from event `actor`/source
+/// metadata and the current room roster — never guessed from message text.
+enum RoomSenderRole {
+  localUser,
+  member,
+  automated,
+  externalUser,
+  externalMember,
+  system,
+}
+
+final class RoomEventSender {
+  const RoomEventSender({
+    required this.role,
+    this.member,
+    this.displayName = '',
+  });
+
+  final RoomSenderRole role;
+  final RoomMember? member;
+  final String displayName;
+
+  bool get isLocalUser => role == RoomSenderRole.localUser;
+
+  bool get isVerifiedLocalMember =>
+      role == RoomSenderRole.member && member != null && !member!.isPeer;
+
+  String label(BuildContext context) {
+    final l = context.sharedL10n;
+    return switch (role) {
+      RoomSenderRole.localUser => l.ng_release_signed_in_you,
+      RoomSenderRole.member => member!.title,
+      RoomSenderRole.automated =>
+        displayName.isNotEmpty ? displayName : l.ng_room_sender_automated,
+      RoomSenderRole.externalUser || RoomSenderRole.externalMember =>
+        displayName.isNotEmpty ? displayName : l.ng_room_sender_unknown,
+      RoomSenderRole.system =>
+        member?.title ?? (displayName.isNotEmpty ? displayName : l.activity),
+    };
+  }
+}
+
 /// Public room messages/activity only. Never renders raw task arguments,
 /// results, exception bodies, hidden reasoning or another chat's activity.
 class RoomConversationPresentation {
@@ -33,7 +75,24 @@ class RoomConversationPresentation {
   final bool fresh;
   final bool authoritativeObservation;
 
+  static const _localHumanActorIds = <String>{
+    'desktop',
+    'viewer',
+    'user',
+    'self',
+    'local',
+    'ares',
+    'mobile',
+    'client',
+  };
+
+  static String _cleanActorLabel(String raw) =>
+      raw.replaceAll(RegExp(r'[\x00-\x1f\x7f]'), ' ').trim();
+
   RoomMember? memberFor(RoomLogEvent event) {
+    // A `message.user` event (human, scheduled/cron, or external user) never
+    // fabricates a roster member identity or avatar.
+    if (event.kind == 'message.user') return null;
     final id = event.payload['member_id'];
     for (final member in room.members) {
       if (member.memberId == id || member.memberId == event.actor) {
@@ -52,6 +111,64 @@ class RoomConversationPresentation {
       }
     }
     return null;
+  }
+
+  RoomEventSender senderFor(RoomLogEvent event) {
+    final cleanDisplay = _cleanActorLabel(event.actorDisplayName);
+    final cleanProfile = _cleanActorLabel(event.actorProfile);
+    if (event.kind == 'message.user') {
+      final actorLower = event.actor.trim().toLowerCase();
+      final scheduled =
+          actorLower.startsWith('cron:') ||
+          actorLower.startsWith('cron-notice:') ||
+          event.eventId.startsWith('cron-post:');
+      final nonUserKind =
+          event.actorKind.isNotEmpty && event.actorKind != 'user';
+      if (scheduled || nonUserKind) {
+        return RoomEventSender(
+          role: RoomSenderRole.automated,
+          displayName: cleanDisplay,
+        );
+      }
+      final defensibleLocalHuman =
+          (event.actorKind == 'user' || event.actorKind.isEmpty) &&
+          _localHumanActorIds.contains(actorLower) &&
+          cleanDisplay.isEmpty &&
+          cleanProfile.isEmpty &&
+          event.actorConnectionId.isEmpty;
+      if (defensibleLocalHuman) {
+        return const RoomEventSender(role: RoomSenderRole.localUser);
+      }
+      return RoomEventSender(
+        role: RoomSenderRole.externalUser,
+        displayName: cleanDisplay,
+      );
+    }
+    final member = memberFor(event);
+    if (event.kind == 'message.member') {
+      if (member != null) {
+        return RoomEventSender(
+          role: RoomSenderRole.member,
+          member: member,
+          displayName: member.title,
+        );
+      }
+      return RoomEventSender(
+        role: RoomSenderRole.externalMember,
+        displayName: cleanDisplay.isNotEmpty ? cleanDisplay : cleanProfile,
+      );
+    }
+    if (member != null) {
+      return RoomEventSender(
+        role: RoomSenderRole.member,
+        member: member,
+        displayName: member.title,
+      );
+    }
+    return RoomEventSender(
+      role: RoomSenderRole.system,
+      displayName: cleanDisplay.isNotEmpty ? cleanDisplay : cleanProfile,
+    );
   }
 
   AgentActivity activity(RoomMember member) {
@@ -367,25 +484,22 @@ class RoomConversationEvent extends StatelessWidget {
     super.key,
     required this.event,
     required this.presentation,
+    this.mediaContext,
   });
   final RoomLogEvent event;
   final RoomConversationPresentation presentation;
+  final RoomMessageMediaContext? mediaContext;
 
   @override
   Widget build(BuildContext context) {
     final l = context.sharedL10n;
     final c = NgColors.of(context);
-    final member = presentation.memberFor(event);
-    final user = event.kind == 'message.user';
-    final message = user || event.kind == 'message.member';
-    final name = user
-        ? l.ng_release_signed_in_you
-        : member?.title ??
-              (event.actorDisplayName.isNotEmpty
-                  ? event.actorDisplayName
-                  : event.actorProfile.isNotEmpty
-                  ? event.actorProfile
-                  : l.activity);
+    final sender = presentation.senderFor(event);
+    final member = sender.member;
+    final localUser = sender.isLocalUser;
+    final message =
+        event.kind == 'message.user' || event.kind == 'message.member';
+    final name = sender.label(context);
     final timestamp = event.createdAt;
     final time =
         timestamp == null ||
@@ -426,16 +540,24 @@ class RoomConversationEvent extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (user) const Spacer(flex: 1),
-          if (!user) ...[
+          if (localUser) const Spacer(flex: 1),
+          if (!localUser) ...[
             if (member != null)
               presentation.face(context, member)
             else
               CircleAvatar(
+                key: ValueKey(
+                  'room-sender-avatar-${sender.role.name}-${event.seq}',
+                ),
                 radius: 20,
                 backgroundColor: c.surface3,
                 child: Icon(
-                  message ? Icons.smart_toy_outlined : Icons.info_outline,
+                  switch (sender.role) {
+                    RoomSenderRole.automated => Icons.schedule_outlined,
+                    RoomSenderRole.externalUser => Icons.person_outline,
+                    RoomSenderRole.externalMember => Icons.smart_toy_outlined,
+                    _ => message ? Icons.smart_toy_outlined : Icons.info_outline,
+                  },
                   color: c.text2,
                   size: 20,
                 ),
@@ -447,7 +569,7 @@ class RoomConversationEvent extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: user ? c.accent.withValues(alpha: .12) : c.surface2,
+                color: localUser ? c.accent.withValues(alpha: .12) : c.surface2,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: c.stroke),
               ),
@@ -459,7 +581,11 @@ class RoomConversationEvent extends StatelessWidget {
                     runSpacing: 3,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Text(name, style: NgType.label.copyWith(color: c.text)),
+                      Text(
+                        name,
+                        key: ValueKey('room-event-sender-${event.seq}'),
+                        style: NgType.label.copyWith(color: c.text),
+                      ),
                       if (member != null)
                         Text(
                           presentation.status(context, member),
@@ -479,6 +605,7 @@ class RoomConversationEvent extends StatelessWidget {
                     RoomMessageBody(
                       key: ValueKey(('room-public-message', event.eventId)),
                       text: event.text,
+                      mediaContext: mediaContext,
                     )
                   else
                     Text(
@@ -523,15 +650,16 @@ class RoomConversationEvent extends StatelessWidget {
               ),
             ),
           ),
-          if (user) ...[
+          if (localUser) ...[
             const SizedBox(width: 8),
             CircleAvatar(
+              key: ValueKey('room-sender-avatar-localUser-${event.seq}'),
               radius: 18,
               backgroundColor: c.surface3,
               child: Icon(Icons.person_outline, size: 20, color: c.text2),
             ),
           ],
-          if (!user) const Spacer(flex: 1),
+          if (!localUser) const Spacer(flex: 1),
         ],
       ),
     );

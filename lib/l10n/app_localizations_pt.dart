@@ -21908,6 +21908,50 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Atualização cancelada antes de aplicar ao Core. O Core anterior e o serviço Voice verificado estão em execução.';
+
+  @override
+  String get ng_room_sender_automated => 'Atualização automática';
+
+  @override
+  String get ng_room_sender_unknown => 'Remetente desconhecido';
+
+  @override
+  String get ng_room_media_unavailable => 'Ficheiro indisponível';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Ficheiro indisponível deste remetente neste gateway.';
+
+  @override
+  String get attachment_unauthorized =>
+      'Sem autorização para transferir este ficheiro.';
+
+  @override
+  String get attachment_not_found => 'Ficheiro não encontrado no gateway.';
+
+  @override
+  String get attachment_download_cancelled => 'Transferência cancelada.';
+
+  @override
+  String get attachment_cancel_download => 'Cancelar transferência';
+
+  @override
+  String get attachment_save_file => 'Guardar ficheiro';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Anexo Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'O ficheiro excede o limite de envio de $limitMb MB.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Este navegador só pode enviar ficheiros até $limitMb MB em memória.';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43786,4 +43830,48 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Atualização cancelada antes de aplicar ao Core. O Core anterior e o serviço Voice verificado estão em execução.';
+
+  @override
+  String get ng_room_sender_automated => 'Atualização automática';
+
+  @override
+  String get ng_room_sender_unknown => 'Remetente desconhecido';
+
+  @override
+  String get ng_room_media_unavailable => 'Arquivo indisponível';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Arquivo indisponível deste remetente neste gateway.';
+
+  @override
+  String get attachment_unauthorized =>
+      'Sem autorização para baixar este arquivo.';
+
+  @override
+  String get attachment_not_found => 'Arquivo não encontrado no gateway.';
+
+  @override
+  String get attachment_download_cancelled => 'Download cancelado.';
+
+  @override
+  String get attachment_cancel_download => 'Cancelar download';
+
+  @override
+  String get attachment_save_file => 'Salvar arquivo';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Anexo do Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'O arquivo excede o limite de envio de $limitMb MB.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Este navegador só pode enviar arquivos de até $limitMb MB em memória.';
+  }
 }

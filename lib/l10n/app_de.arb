@@ -9964,5 +9964,17 @@
   "maintenance_restore_voice_consent": "Nur den verifizierten eigenständigen Voice-Dienst nach Bestätigung der Core-Dateien und des laufenden Servers starten? Ares prüft den neuen Voice-Prozess und dessen Aktualität. Keine automatischen Wiederholungen.",
   "maintenance_cancel_restore_voice": "Update abbrechen und Voice wiederherstellen",
   "maintenance_cancel_restore_voice_consent": "Ohne Änderung an Core abbrechen und nur den verifizierten eigenständigen Voice-Dienst wiederherstellen? Der gespeicherte Wartungsbeleg bleibt zur Prüfung im Protokoll.",
-  "maintenance_cancelled_voice_restored": "Update vor dem Anwenden auf Core abgebrochen. Alter Core und der verifizierte Voice-Dienst laufen."
+  "maintenance_cancelled_voice_restored": "Update vor dem Anwenden auf Core abgebrochen. Alter Core und der verifizierte Voice-Dienst laufen.",
+  "ng_room_sender_automated": "Automatisches Update",
+  "ng_room_sender_unknown": "Unbekannter Absender",
+  "ng_room_media_unavailable": "Datei nicht verfügbar",
+  "ng_room_media_unavailable_origin": "Datei von diesem Absender auf diesem Gateway nicht verfügbar.",
+  "attachment_unauthorized": "Keine Berechtigung zum Herunterladen dieser Datei.",
+  "attachment_not_found": "Datei auf dem Gateway nicht gefunden.",
+  "attachment_download_cancelled": "Download abgebrochen.",
+  "attachment_cancel_download": "Download abbrechen",
+  "attachment_save_file": "Datei speichern",
+  "attachment_kanban_label": "Kanban-Anhang #{id}",
+  "ng_board_upload_too_large": "Die Datei überschreitet das Upload-Limit von {limitMb} MB.",
+  "ng_board_upload_memory_limit": "Dieser Browser kann Dateien nur bis zu {limitMb} MB im Arbeitsspeicher hochladen."
 }

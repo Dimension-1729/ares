@@ -9964,5 +9964,17 @@
   "maintenance_restore_voice_consent": "在确认 Core 文件和运行中的服务器后，仅启动已验证的独立 Voice 服务？Ares 会验证新的 Voice 进程和状态新鲜度，不会自动重试。",
   "maintenance_cancel_restore_voice": "取消更新并恢复 Voice",
   "maintenance_cancel_restore_voice_consent": "取消而不修改 Core，并仅恢复已验证的独立 Voice 服务？已保存的维护回执会保留在记录中供核查。",
-  "maintenance_cancelled_voice_restored": "已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。"
+  "maintenance_cancelled_voice_restored": "已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。",
+  "ng_room_sender_automated": "自动更新",
+  "ng_room_sender_unknown": "未知发送者",
+  "ng_room_media_unavailable": "文件不可用",
+  "ng_room_media_unavailable_origin": "此发送者的文件在当前网关上不可用。",
+  "attachment_unauthorized": "无权下载此文件。",
+  "attachment_not_found": "在网关上未找到该文件。",
+  "attachment_download_cancelled": "已取消下载。",
+  "attachment_cancel_download": "取消下载",
+  "attachment_save_file": "保存文件",
+  "attachment_kanban_label": "看板附件 #{id}",
+  "ng_board_upload_too_large": "文件超过了 {limitMb} MB 的上传限制。",
+  "ng_board_upload_memory_limit": "此浏览器仅支持在内存中上传不超过 {limitMb} MB 的文件。"
 }

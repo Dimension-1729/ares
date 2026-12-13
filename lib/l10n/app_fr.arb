@@ -9964,5 +9964,17 @@
   "maintenance_restore_voice_consent": "Démarrer uniquement le service Voice autonome vérifié après confirmation des fichiers Core et du serveur actif ? Ares vérifie le nouveau processus Voice et sa fraîcheur. Aucune nouvelle tentative automatique.",
   "maintenance_cancel_restore_voice": "Annuler la mise à jour et restaurer Voice",
   "maintenance_cancel_restore_voice_consent": "Annuler sans modifier Core et restaurer uniquement le service Voice autonome vérifié ? Le reçu de maintenance reste enregistré pour vérification.",
-  "maintenance_cancelled_voice_restored": "Mise à jour annulée avant l’application sur Core. L’ancien Core et le service Voice vérifié sont en cours d’exécution."
+  "maintenance_cancelled_voice_restored": "Mise à jour annulée avant l’application sur Core. L’ancien Core et le service Voice vérifié sont en cours d’exécution.",
+  "ng_room_sender_automated": "Mise à jour automatique",
+  "ng_room_sender_unknown": "Expéditeur inconnu",
+  "ng_room_media_unavailable": "Fichier indisponible",
+  "ng_room_media_unavailable_origin": "Fichier indisponible depuis cet expéditeur sur cette passerelle.",
+  "attachment_unauthorized": "Non autorisé à télécharger ce fichier.",
+  "attachment_not_found": "Fichier introuvable sur la passerelle.",
+  "attachment_download_cancelled": "Téléchargement annulé.",
+  "attachment_cancel_download": "Annuler le téléchargement",
+  "attachment_save_file": "Enregistrer le fichier",
+  "attachment_kanban_label": "Pièce jointe Kanban #{id}",
+  "ng_board_upload_too_large": "Le fichier dépasse la limite d’envoi de {limitMb} Mo.",
+  "ng_board_upload_memory_limit": "Ce navigateur ne peut envoyer en mémoire que des fichiers jusqu’à {limitMb} Mo."
 }

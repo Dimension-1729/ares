@@ -25,6 +25,7 @@ import '../services/bot_sections.dart';
 import '../services/cross_machine_rooms.dart';
 import '../services/live_change_refresher.dart';
 import '../services/profile_file_save.dart';
+import '../services/remote_files_client.dart';
 import '../services/remote_workspace.dart';
 import '../theme/hermes_theme.dart';
 import '../widgets/bot_desktop_viewer.dart';
@@ -45,6 +46,7 @@ import 'bots_roster_widgets.dart';
 import 'cross_machine_room_widgets.dart';
 import 'room_settings_screen.dart';
 import 'room_conversation_widgets.dart';
+import 'room_message_body.dart';
 import 'room_working_agents.dart';
 import 'room_execution_feedback.dart';
 import 'room_kanban_dock.dart';
@@ -4471,6 +4473,7 @@ class BotRoomScreen extends StatefulWidget {
     this.initialBanner,
     this.openWorkingSession,
     this.kanbanSource,
+    this.roomFilesClient,
     this.onOpenChats,
     this.onDisbanded,
   });
@@ -4505,6 +4508,13 @@ class BotRoomScreen extends StatefulWidget {
   openWorkingSession;
   @visibleForTesting
   final ChatKanbanSource? Function()? kanbanSource;
+  @visibleForTesting
+  final RemoteFilesDataSource Function({
+    required String profile,
+    required Set<String> allowedKanbanProfiles,
+    required bool Function() isCurrent,
+  })?
+  roomFilesClient;
 
   @override
   State<BotRoomScreen> createState() => _BotRoomScreenState();
@@ -4579,6 +4589,111 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   String? _migrationOriginalCheckError;
   String? _migrationActionError;
   RoomMigrationRecord? _outgoingMigrationRecord;
+  ValueNotifier<bool> _mediaOwnerValidity = ValueNotifier<bool>(true);
+
+  void _invalidateMediaOwner({bool recreate = false}) {
+    final previous = _mediaOwnerValidity;
+    previous.value = false;
+    if (recreate) {
+      _mediaOwnerValidity = ValueNotifier<bool>(true);
+    }
+    previous.dispose();
+  }
+
+  RoomMessageMediaContext _mediaContextFor(
+    RoomLogEvent ev,
+    RoomConversationPresentation presentation,
+  ) {
+    final owner = widget.owner;
+    final connection = widget.connection;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    final validity = _mediaOwnerValidity;
+    final target = _target;
+    final dashboardBaseUrl = owner.expectedBaseUrl;
+    final connectionOrigin = DashboardClient.baseUrlForConnection(connection);
+    final originMatches =
+        dashboardBaseUrl.isNotEmpty && connectionOrigin == dashboardBaseUrl;
+    final sender = presentation.senderFor(ev);
+    final member = sender.member;
+    final isLocalMember =
+        ev.kind == 'message.member' &&
+        sender.isVerifiedLocalMember &&
+        member != null &&
+        member.profile.isNotEmpty &&
+        ev.actorConnectionId.isEmpty &&
+        (ev.actorProfile.isEmpty || ev.actorProfile == member.profile);
+    final isLocalOriginEvent =
+        ev.actorConnectionId.isEmpty && member?.isPeer != true;
+    final defaultKanbanProfile = owner.profile?.isNotEmpty == true
+        ? owner.profile!
+        : (connection.gatewayProfile?.isNotEmpty == true
+              ? connection.gatewayProfile!
+              : 'default');
+    final allowedKanbanProfiles = <String>{
+      defaultKanbanProfile,
+      if (isLocalMember) member.profile,
+    };
+
+    bool current() =>
+        mounted &&
+        validity.value &&
+        identical(owner, widget.owner) &&
+        roomId == widget.room.roomId &&
+        ConnectionMutationBarrier.isCurrent(owner.connectionId, account) &&
+        (target == null || _owns(target));
+
+    RemoteFilesDataSource openClient(String profile) {
+      if (!current()) {
+        throw const WorkspaceException(WorkspaceFailure.stale);
+      }
+      final override = widget.roomFilesClient;
+      if (override != null) {
+        return override(
+          profile: profile,
+          allowedKanbanProfiles: allowedKanbanProfiles,
+          isCurrent: current,
+        );
+      }
+      return RemoteFilesClient.fromConnection(
+        connection,
+        profile: profile,
+        maxDownloadBytes: maxAttachmentDownloadBytes,
+        isCurrent: current,
+        allowedKanbanProfiles: allowedKanbanProfiles,
+      );
+    }
+
+    final memberFilesClient = originMatches && isLocalMember
+        ? () => openClient(member.profile)
+        : null;
+    final kanbanFilesClient = originMatches && isLocalOriginEvent
+        ? () => openClient(defaultKanbanProfile)
+        : null;
+
+    return RoomMessageMediaContext(
+      sourceIdentity: (
+        owner,
+        connection.id,
+        roomId,
+        ev.eventId,
+        sender.role,
+        member?.memberId,
+        member?.profile,
+        validity,
+      ),
+      dashboardBaseUrl: originMatches ? dashboardBaseUrl : '',
+      memberFilesClient: memberFilesClient,
+      kanbanFilesClient: kanbanFilesClient,
+      kanbanDefaultProfile: defaultKanbanProfile,
+      allowedKanbanProfiles: allowedKanbanProfiles,
+      ownerValidity: validity,
+      isOwnerCurrent: current,
+      unavailableReason: memberFilesClient == null
+          ? context.sharedL10n.ng_room_media_unavailable_origin
+          : null,
+    );
+  }
 
   Future<List<SavedConnection>> _loadPeerConnections() async {
     final override = widget.peerConnectionsLoader;
@@ -5660,6 +5775,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       _migrationOriginalCheckError = null;
       _migrationActionError = null;
       _outgoingMigrationRecord = null;
+      _invalidateMediaOwner(recreate: true);
       _resetRoomKanban();
       unawaited(_loadDeviceState());
       unawaited(_load());
@@ -5698,6 +5814,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _roomStateVersion++;
     _roomKanban?.dispose();
     _roomKanban = null;
+    _invalidateMediaOwner();
     _conversationScroll.dispose();
     _workingAgentsScroll.dispose();
     _activeTasksScroll.dispose();
@@ -5757,6 +5874,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _roomTaskReferences = const RoomKanbanReferences();
     _roomKanban?.dispose();
     _roomKanban = null;
+    _mediaOwnerValidity.value = false;
     if (mounted) {
       setState(() {
         _loading = false;
@@ -6872,6 +6990,10 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                               RoomConversationEvent(
                                 event: ev,
                                 presentation: presentation,
+                                mediaContext: _mediaContextFor(
+                                  ev,
+                                  presentation,
+                                ),
                               ),
                             if (ev.attachments.isNotEmpty)
                               RoomAttachmentStrip(

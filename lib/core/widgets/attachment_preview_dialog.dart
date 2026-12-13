@@ -90,14 +90,23 @@ String? attachmentFeedbackText(
 ) => switch (feedback) {
   AttachmentFeedback.downloadedTooLarge =>
     (isDesktopOs
-        ? context.l10n.attachment_preview_too_large_desktop(desktopDeviceName)
-        : context.l10n.attachment_preview_too_large),
-  AttachmentFeedback.overPhoneLimit => context.l10n.attachment_over_phone_limit,
-  AttachmentFeedback.downloadFailed => context.l10n.attachment_download_failed,
-  AttachmentFeedback.saved => context.l10n.attachment_saved,
-  AttachmentFeedback.saveCancelled => context.l10n.attachment_save_cancelled,
-  AttachmentFeedback.saveFailed => context.l10n.attachment_save_failed,
-  AttachmentFeedback.shareFailed => context.l10n.attachment_share_failed,
+        ? context.sharedL10n.attachment_preview_too_large_desktop(
+            desktopDeviceName,
+          )
+        : context.sharedL10n.attachment_preview_too_large),
+  AttachmentFeedback.overPhoneLimit =>
+    context.sharedL10n.attachment_over_phone_limit,
+  AttachmentFeedback.unauthorized => context.sharedL10n.attachment_unauthorized,
+  AttachmentFeedback.notFound => context.sharedL10n.attachment_not_found,
+  AttachmentFeedback.cancelled =>
+    context.sharedL10n.attachment_download_cancelled,
+  AttachmentFeedback.downloadFailed =>
+    context.sharedL10n.attachment_download_failed,
+  AttachmentFeedback.saved => context.sharedL10n.attachment_saved,
+  AttachmentFeedback.saveCancelled =>
+    context.sharedL10n.attachment_save_cancelled,
+  AttachmentFeedback.saveFailed => context.sharedL10n.attachment_save_failed,
+  AttachmentFeedback.shareFailed => context.sharedL10n.attachment_share_failed,
   null => null,
 };
 
@@ -116,16 +125,24 @@ class AttachmentActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = controller.active && !controller.acting;
-    final l10n = context.l10n;
+    final l10n = context.sharedL10n;
     void save() => unawaited(
       controller.save(
-        dialogTitle: l10n.save_2(controller.ref.filename),
+        dialogTitle: l10n.save_2(controller.effectiveFilename),
         isOwnerCurrent: () => context.mounted,
       ),
     );
     void share() =>
         unawaited(controller.share(isOwnerCurrent: () => context.mounted));
     if (card) {
+      if (controller.loading || controller.streamingLarge) {
+        return IconButton(
+          key: Key('media-card-cancel-${controller.ref.path}'),
+          tooltip: l10n.attachment_cancel_download,
+          icon: const Icon(Icons.close),
+          onPressed: controller.active ? controller.cancel : null,
+        );
+      }
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -243,7 +260,7 @@ class AttachmentPreviewDialog extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            controller.ref.filename,
+                            controller.effectiveFilename,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(color: foreground),
                             maxLines: 2,

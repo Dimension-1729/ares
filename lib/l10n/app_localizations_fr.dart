@@ -21976,4 +21976,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Mise à jour annulée avant l’application sur Core. L’ancien Core et le service Voice vérifié sont en cours d’exécution.';
+
+  @override
+  String get ng_room_sender_automated => 'Mise à jour automatique';
+
+  @override
+  String get ng_room_sender_unknown => 'Expéditeur inconnu';
+
+  @override
+  String get ng_room_media_unavailable => 'Fichier indisponible';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Fichier indisponible depuis cet expéditeur sur cette passerelle.';
+
+  @override
+  String get attachment_unauthorized =>
+      'Non autorisé à télécharger ce fichier.';
+
+  @override
+  String get attachment_not_found => 'Fichier introuvable sur la passerelle.';
+
+  @override
+  String get attachment_download_cancelled => 'Téléchargement annulé.';
+
+  @override
+  String get attachment_cancel_download => 'Annuler le téléchargement';
+
+  @override
+  String get attachment_save_file => 'Enregistrer le fichier';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Pièce jointe Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'Le fichier dépasse la limite d’envoi de $limitMb Mo.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Ce navigateur ne peut envoyer en mémoire que des fichiers jusqu’à $limitMb Mo.';
+  }
 }

@@ -10910,5 +10910,17 @@
   "maintenance_restore_voice_consent": "هل تريد بدء خدمة Voice المستقلة المُتحقق منها فقط بعد تأكيد ملفات Core والخادم العامل؟ يتحقق Ares من العملية الجديدة والحداثة دون إعادة محاولة تلقائية.",
   "maintenance_cancel_restore_voice": "إلغاء التحديث واستعادة Voice",
   "maintenance_cancel_restore_voice_consent": "هل تريد الإلغاء دون تغيير Core واستعادة خدمة Voice المستقلة المُتحقق منها فقط؟ يبقى إيصال الصيانة محفوظاً للمراجعة.",
-  "maintenance_cancelled_voice_restored": "تم إلغاء التحديث قبل تطبيق Core. يعمل Core القديم وخدمة Voice المُتحقق منها."
+  "maintenance_cancelled_voice_restored": "تم إلغاء التحديث قبل تطبيق Core. يعمل Core القديم وخدمة Voice المُتحقق منها.",
+  "ng_room_sender_automated": "تحديث تلقائي",
+  "ng_room_sender_unknown": "مرسل غير معروف",
+  "ng_room_media_unavailable": "الملف غير متاح",
+  "ng_room_media_unavailable_origin": "الملف غير متاح من هذا المرسل على هذه البوابة.",
+  "attachment_unauthorized": "غير مصرح بتنزيل هذا الملف.",
+  "attachment_not_found": "الملف غير موجود على البوابة.",
+  "attachment_download_cancelled": "تم إلغاء التنزيل.",
+  "attachment_cancel_download": "إلغاء التنزيل",
+  "attachment_save_file": "حفظ الملف",
+  "attachment_kanban_label": "مرفق كانبان #{id}",
+  "ng_board_upload_too_large": "يتجاوز الملف حد الرفع البالغ {limitMb} ميغابايت.",
+  "ng_board_upload_memory_limit": "يمكن لهذا المتصفح رفع ملفات تصل إلى {limitMb} ميغابايت فقط في الذاكرة."
 }

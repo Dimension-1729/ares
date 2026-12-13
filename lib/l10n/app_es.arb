@@ -9964,5 +9964,17 @@
   "maintenance_restore_voice_consent": "¿Iniciar solo el servicio Voice independiente verificado tras confirmar los archivos de Core y el servidor en ejecución? Ares verifica el nuevo proceso de Voice y su frescura. Sin reintentos automáticos.",
   "maintenance_cancel_restore_voice": "Cancelar actualización y restaurar Voice",
   "maintenance_cancel_restore_voice_consent": "¿Cancelar sin cambiar Core y restaurar solo el servicio Voice independiente verificado? El recibo de mantenimiento guardado permanece en el registro para revisión.",
-  "maintenance_cancelled_voice_restored": "Actualización cancelada antes de aplicar cambios en Core. El Core anterior y el servicio Voice verificado están en ejecución."
+  "maintenance_cancelled_voice_restored": "Actualización cancelada antes de aplicar cambios en Core. El Core anterior y el servicio Voice verificado están en ejecución.",
+  "ng_room_sender_automated": "Actualización automática",
+  "ng_room_sender_unknown": "Remitente desconocido",
+  "ng_room_media_unavailable": "Archivo no disponible",
+  "ng_room_media_unavailable_origin": "Archivo no disponible para este remitente en esta puerta de enlace.",
+  "attachment_unauthorized": "Sin autorización para descargar este archivo.",
+  "attachment_not_found": "Archivo no encontrado en la puerta de enlace.",
+  "attachment_download_cancelled": "Descarga cancelada.",
+  "attachment_cancel_download": "Cancelar descarga",
+  "attachment_save_file": "Guardar archivo",
+  "attachment_kanban_label": "Adjunto de Kanban #{id}",
+  "ng_board_upload_too_large": "El archivo supera el límite de carga de {limitMb} MB.",
+  "ng_board_upload_memory_limit": "Este navegador solo puede subir archivos de hasta {limitMb} MB en memoria."
 }

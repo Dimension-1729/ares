@@ -16707,5 +16707,17 @@
   "maintenance_restore_voice_consent": "Uruchomić wyłącznie zweryfikowaną niezależną usługę Voice po potwierdzeniu plików Core i działającego serwera? Ares sprawdza nowy proces Voice i jego świeżość. Bez automatycznych ponowień.",
   "maintenance_cancel_restore_voice": "Anuluj aktualizację i przywróć Voice",
   "maintenance_cancel_restore_voice_consent": "Anulować bez zmieniania Core i przywrócić wyłącznie zweryfikowaną niezależną usługę Voice? Zapisane potwierdzenie konserwacji pozostaje w rejestrze do wglądu.",
-  "maintenance_cancelled_voice_restored": "Aktualizacja anulowana przed zastosowaniem w Core. Stary Core i zweryfikowana usługa Voice działają."
+  "maintenance_cancelled_voice_restored": "Aktualizacja anulowana przed zastosowaniem w Core. Stary Core i zweryfikowana usługa Voice działają.",
+  "ng_room_sender_automated": "Automatyczna aktualizacja",
+  "ng_room_sender_unknown": "Nieznany nadawca",
+  "ng_room_media_unavailable": "Plik niedostępny",
+  "ng_room_media_unavailable_origin": "Plik od tego nadawcy jest niedostępny w tej bramce.",
+  "attachment_unauthorized": "Brak uprawnień do pobrania tego pliku.",
+  "attachment_not_found": "Nie znaleziono pliku w bramce.",
+  "attachment_download_cancelled": "Anulowano pobieranie.",
+  "attachment_cancel_download": "Anuluj pobieranie",
+  "attachment_save_file": "Zapisz plik",
+  "attachment_kanban_label": "Załącznik Kanban #{id}",
+  "ng_board_upload_too_large": "Plik przekracza limit wysyłania {limitMb} MB.",
+  "ng_board_upload_memory_limit": "Ta przeglądarka może wysyłać w pamięci tylko pliki do {limitMb} MB."
 }

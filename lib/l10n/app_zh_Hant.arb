@@ -10922,5 +10922,17 @@
   "maintenance_restore_voice_consent": "在確認 Core 檔案與執行中的伺服器後，僅啟動已驗證的獨立 Voice 服務？Ares 會驗證新的 Voice 程序與狀態新鮮度，不會自動重試。",
   "maintenance_cancel_restore_voice": "取消更新並恢復 Voice",
   "maintenance_cancel_restore_voice_consent": "取消而不修改 Core，並僅恢復已驗證的獨立 Voice 服務？已儲存的維護收據會保留在記錄中供檢視。",
-  "maintenance_cancelled_voice_restored": "已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。"
+  "maintenance_cancelled_voice_restored": "已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。",
+  "ng_room_sender_automated": "自動更新",
+  "ng_room_sender_unknown": "未知傳送者",
+  "ng_room_media_unavailable": "檔案無法使用",
+  "ng_room_media_unavailable_origin": "此傳送者的檔案在目前閘道上無法使用。",
+  "attachment_unauthorized": "無權下載此檔案。",
+  "attachment_not_found": "在閘道上找不到此檔案。",
+  "attachment_download_cancelled": "已取消下載。",
+  "attachment_cancel_download": "取消下載",
+  "attachment_save_file": "儲存檔案",
+  "attachment_kanban_label": "看板附件 #{id}",
+  "ng_board_upload_too_large": "檔案超過 {limitMb} MB 的上傳上限。",
+  "ng_board_upload_memory_limit": "此瀏覽器僅支援在記憶體中上傳不超過 {limitMb} MB 的檔案。"
 }

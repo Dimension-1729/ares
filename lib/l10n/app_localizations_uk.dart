@@ -21840,4 +21840,48 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Оновлення скасовано до застосування змін Core. Попередній Core і перевірена служба Voice працюють.';
+
+  @override
+  String get ng_room_sender_automated => 'Автоматичне оновлення';
+
+  @override
+  String get ng_room_sender_unknown => 'Невідомий відправник';
+
+  @override
+  String get ng_room_media_unavailable => 'Файл недоступний';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Файл від цього відправника недоступний на цьому шлюзі.';
+
+  @override
+  String get attachment_unauthorized =>
+      'Немає дозволу на завантаження цього файлу.';
+
+  @override
+  String get attachment_not_found => 'Файл не знайдено на шлюзі.';
+
+  @override
+  String get attachment_download_cancelled => 'Завантаження скасовано.';
+
+  @override
+  String get attachment_cancel_download => 'Скасувати завантаження';
+
+  @override
+  String get attachment_save_file => 'Зберегти файл';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Вкладення Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'Файл перевищує ліміт завантаження $limitMb МБ.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Цей браузер може завантажувати в пам’яті лише файли до $limitMb МБ.';
+  }
 }

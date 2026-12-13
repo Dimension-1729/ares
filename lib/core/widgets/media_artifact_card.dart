@@ -294,7 +294,7 @@ class _MediaArtifactCardState extends State<MediaArtifactCard> {
   }
 
   IconData get _icon {
-    final extension = widget.ref.extension;
+    final extension = _controller.effectiveRef.extension;
     if (attachmentIsImageAsset(extension)) return Icons.image_outlined;
     if (attachmentIsVideo(extension)) return Icons.movie_outlined;
     if (attachmentIsAudio(extension)) return Icons.audio_file_outlined;
@@ -303,15 +303,24 @@ class _MediaArtifactCardState extends State<MediaArtifactCard> {
         : Icons.insert_drive_file_outlined;
   }
 
+  String _metadataPrefix() {
+    final parts = <String>[];
+    final ext = _controller.effectiveRef.extension;
+    if (ext.isNotEmpty) parts.add(ext.toUpperCase());
+    final size = widget.ref.byteSize;
+    if (size != null && size > 0) parts.add(formatAttachmentByteSize(size));
+    return parts.join(' · ');
+  }
+
   String? _largeProgressText(BuildContext context) {
     final controller = _controller;
     if (!controller.streamingLarge) return null;
     if (controller.largeProgress case final progress?) {
-      return context.l10n.attachment_downloading_percent(
+      return context.sharedL10n.attachment_downloading_percent(
         (progress * 100).round(),
       );
     }
-    return context.l10n.attachment_downloading_mb(
+    return context.sharedL10n.attachment_downloading_mb(
       (controller.largeReceived ?? 0) ~/ (1024 * 1024),
     );
   }
@@ -322,6 +331,17 @@ class _MediaArtifactCardState extends State<MediaArtifactCard> {
     final controller = _controller;
     final bytes = controller.bytes;
     final feedback = attachmentFeedbackText(context, controller.feedback);
+    final meta = _metadataPrefix();
+    final defaultStatus = bytes == null
+        ? context.sharedL10n.media_card_tap_to_download
+        : context.sharedL10n.attachment_tap_to_preview;
+    final statusLine =
+        _largeProgressText(context) ??
+        feedback ??
+        (meta.isNotEmpty ? '$meta · $defaultStatus' : defaultStatus);
+    final showOversizedSave =
+        controller.feedback == AttachmentFeedback.downloadedTooLarge &&
+        !controller.streamingLarge;
     return Material(
       type: MaterialType.transparency,
       child: Container(
@@ -336,7 +356,8 @@ class _MediaArtifactCardState extends State<MediaArtifactCard> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (attachmentIsImage(widget.ref.extension) && bytes != null)
+            if (attachmentIsImage(controller.effectiveRef.extension) &&
+                bytes != null)
               InkWell(
                 onTap: _openingPreview ? null : () => unawaited(_openPreview()),
                 child: SizedBox(
@@ -344,10 +365,10 @@ class _MediaArtifactCardState extends State<MediaArtifactCard> {
                   child: attachmentImage(context, bytes, thumbnail: true),
                 ),
               ),
-            if (attachmentIsAudio(widget.ref.extension))
+            if (attachmentIsAudio(controller.effectiveRef.extension))
               AttachmentAudioPreview(
                 sourceIdentity: _controller,
-                extension: widget.ref.extension,
+                extension: controller.effectiveRef.extension,
                 loadBytes: _controller.ensureBytes,
                 ownerValidity: widget.ownerValidity,
               ),
@@ -368,16 +389,12 @@ class _MediaArtifactCardState extends State<MediaArtifactCard> {
                       )
                     : Icon(_icon, color: theme.colorScheme.primary),
                 title: Text(
-                  widget.ref.filename,
+                  controller.effectiveFilename,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: Text(
-                  _largeProgressText(context) ??
-                      feedback ??
-                      (bytes == null
-                          ? context.l10n.media_card_tap_to_download
-                          : context.l10n.attachment_tap_to_preview),
+                  statusLine,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -385,7 +402,106 @@ class _MediaArtifactCardState extends State<MediaArtifactCard> {
                 onTap: _openingPreview ? null : () => unawaited(_openPreview()),
               ),
             ),
+            if (showOversizedSave)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 10),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    FilledButton.tonalIcon(
+                      key: Key('media-card-save-large-${widget.ref.path}'),
+                      onPressed: controller.active && !controller.acting
+                          ? () => unawaited(
+                              controller.save(
+                                dialogTitle: context.sharedL10n.save_2(
+                                  controller.effectiveFilename,
+                                ),
+                                isOwnerCurrent: () => context.mounted,
+                              ),
+                            )
+                          : null,
+                      icon: const Icon(Icons.download_outlined, size: 18),
+                      label: Text(context.sharedL10n.attachment_save_file),
+                    ),
+                  ],
+                ),
+              ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+String formatAttachmentByteSize(int bytes) {
+  if (bytes < 1024) return '$bytes B';
+  if (bytes < 1024 * 1024) {
+    return '${(bytes / 1024).toStringAsFixed(1)} KB';
+  }
+  if (bytes < 1024 * 1024 * 1024) {
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+  return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
+}
+
+/// Fail-closed file card shown when a `MEDIA:` or attachment reference cannot
+/// be fetched in the current sender/gateway scope (e.g. peer, unknown, or
+/// non-roster actor). Renders basename and reason without raw `MEDIA:` syntax
+/// or any network request.
+class UnavailableMediaCard extends StatelessWidget {
+  const UnavailableMediaCard({
+    super.key,
+    required this.ref,
+    this.reason,
+  });
+
+  final MediaTagRef ref;
+  final String? reason;
+
+  IconData get _icon {
+    final extension = ref.extension;
+    if (attachmentIsImageAsset(extension)) return Icons.image_outlined;
+    if (attachmentIsVideo(extension)) return Icons.movie_outlined;
+    if (attachmentIsAudio(extension)) return Icons.audio_file_outlined;
+    return extension == 'pdf'
+        ? Icons.picture_as_pdf_outlined
+        : Icons.insert_drive_file_outlined;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = context.sharedL10n;
+    final parts = <String>[
+      if (ref.extension.isNotEmpty) ref.extension.toUpperCase(),
+      if (ref.byteSize != null && ref.byteSize! > 0)
+        formatAttachmentByteSize(ref.byteSize!),
+      reason ?? l.ng_room_media_unavailable,
+    ];
+    return Material(
+      type: MaterialType.transparency,
+      child: Container(
+        key: Key('unavailable-media-card-${ref.path}'),
+        margin: const EdgeInsets.symmetric(vertical: 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: theme.colorScheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          dense: true,
+          leading: Icon(_icon, color: theme.colorScheme.onSurfaceVariant),
+          title: Text(
+            ref.filename,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          subtitle: Text(
+            parts.join(' · '),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ),
     );

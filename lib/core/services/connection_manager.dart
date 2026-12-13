@@ -3192,6 +3192,18 @@ class DashboardClient {
          httpClient ?? tlsClientFactory.createRestClient(clientCertificate),
        );
 
+  /// Pure base URL calculation matching [DashboardClient.fromConnection]
+  /// without allocating an [http.Client].
+  static String baseUrlForConnection(SavedConnection connection) {
+    final origin = Uri.parse(
+      DesktopGatewayClient.normalizedGatewayBaseUrl(connection),
+    );
+    return SavedConnection.joinBaseUrl(
+      '${Uri(scheme: origin.scheme, host: origin.host)}:${origin.port}',
+      origin.path == '/' ? '' : origin.path,
+    );
+  }
+
   /// Builds every dashboard consumer from the same origin as the WebSocket.
   /// API-server Bearer credentials are deliberately not part of this client.
   factory DashboardClient.fromConnection(
@@ -3942,11 +3954,18 @@ class DashboardClient {
     ).replace(queryParameters: queryParameters);
     final http.Response res;
     if (maxBytes == null) {
-      res = await _http
-          .get(uri, headers: headers)
+      final request = http.Request('GET', uri)
+        ..followRedirects = false
+        ..headers.addAll(headers);
+      final streamed = await _http
+          .send(request)
+          .timeout(ApiClient.requestTimeout);
+      res = await http.Response.fromStream(streamed)
           .timeout(ApiClient.requestTimeout);
     } else {
-      final request = http.Request('GET', uri)..headers.addAll(headers);
+      final request = http.Request('GET', uri)
+        ..followRedirects = false
+        ..headers.addAll(headers);
       final response = await _http
           .send(request)
           .timeout(ApiClient.requestTimeout);
@@ -4080,15 +4099,27 @@ class DashboardClient {
     if (maxBytes <= 0) {
       throw ArgumentError.value(maxBytes, 'maxBytes', 'must be positive');
     }
+    if (isCancelled?.call() == true) {
+      throw StateError('Download cancelled');
+    }
     final authGeneration = _authGeneration;
     final headers = await _authHeaders();
+    if (isCancelled?.call() == true) {
+      throw StateError('Download cancelled');
+    }
     final uri = Uri.parse(
       '$_baseUrl/api/$endpoint',
     ).replace(queryParameters: queryParameters);
-    final request = http.Request('GET', uri)..headers.addAll(headers);
+    final request = http.Request('GET', uri)
+      ..followRedirects = false
+      ..headers.addAll(headers);
     final response = await _http
         .send(request)
         .timeout(ApiClient.requestTimeout);
+    if (isCancelled?.call() == true) {
+      await response.stream.listen((_) {}).cancel();
+      throw StateError('Download cancelled');
+    }
     if (response.statusCode != 200) {
       await response.stream.listen((_) {}).cancel();
       if (response.statusCode == 401 && !retried && _deploymentToken == null) {

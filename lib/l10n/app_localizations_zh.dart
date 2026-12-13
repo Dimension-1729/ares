@@ -20530,6 +20530,48 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
+
+  @override
+  String get ng_room_sender_automated => '自动更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知发送者';
+
+  @override
+  String get ng_room_media_unavailable => '文件不可用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此发送者的文件在当前网关上不可用。';
+
+  @override
+  String get attachment_unauthorized => '无权下载此文件。';
+
+  @override
+  String get attachment_not_found => '在网关上未找到该文件。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下载。';
+
+  @override
+  String get attachment_cancel_download => '取消下载';
+
+  @override
+  String get attachment_save_file => '保存文件';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '文件超过了 $limitMb MB 的上传限制。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -41058,6 +41100,48 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get maintenance_cancelled_voice_restored =>
       '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
+
+  @override
+  String get ng_room_sender_automated => '自动更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知发送者';
+
+  @override
+  String get ng_room_media_unavailable => '文件不可用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此发送者的文件在当前网关上不可用。';
+
+  @override
+  String get attachment_unauthorized => '无权下载此文件。';
+
+  @override
+  String get attachment_not_found => '在网关上未找到该文件。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下载。';
+
+  @override
+  String get attachment_cancel_download => '取消下载';
+
+  @override
+  String get attachment_save_file => '保存文件';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '文件超过了 $limitMb MB 的上传限制。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -61600,4 +61684,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get maintenance_cancelled_voice_restored =>
       '已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。';
+
+  @override
+  String get ng_room_sender_automated => '自動更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知傳送者';
+
+  @override
+  String get ng_room_media_unavailable => '檔案無法使用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此傳送者的檔案在目前閘道上無法使用。';
+
+  @override
+  String get attachment_unauthorized => '無權下載此檔案。';
+
+  @override
+  String get attachment_not_found => '在閘道上找不到此檔案。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下載。';
+
+  @override
+  String get attachment_cancel_download => '取消下載';
+
+  @override
+  String get attachment_save_file => '儲存檔案';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '檔案超過 $limitMb MB 的上傳上限。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此瀏覽器僅支援在記憶體中上傳不超過 $limitMb MB 的檔案。';
+  }
 }

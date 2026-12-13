@@ -9964,5 +9964,17 @@
   "maintenance_restore_voice_consent": "Coreファイルと稼働中サーバーを確認した後、検証済みの独立Voiceサービスのみを起動しますか？Aresは新しいVoiceプロセスと鮮度を検証します。自動再試行は行いません。",
   "maintenance_cancel_restore_voice": "更新をキャンセルしてVoiceを復元",
   "maintenance_cancel_restore_voice_consent": "Coreを変更せずにキャンセルし、検証済みの独立Voiceサービスのみを復元しますか？保存されたメンテナンス記録は確認のため台帳に残ります。",
-  "maintenance_cancelled_voice_restored": "Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。"
+  "maintenance_cancelled_voice_restored": "Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。",
+  "ng_room_sender_automated": "自動更新",
+  "ng_room_sender_unknown": "不明な送信者",
+  "ng_room_media_unavailable": "ファイルを利用できません",
+  "ng_room_media_unavailable_origin": "この送信者のファイルはこのゲートウェイでは利用できません。",
+  "attachment_unauthorized": "このファイルをダウンロードする権限がありません。",
+  "attachment_not_found": "ゲートウェイ上にファイルが見つかりません。",
+  "attachment_download_cancelled": "ダウンロードをキャンセルしました。",
+  "attachment_cancel_download": "ダウンロードをキャンセル",
+  "attachment_save_file": "ファイルを保存",
+  "attachment_kanban_label": "カンバン添付ファイル #{id}",
+  "ng_board_upload_too_large": "ファイルがアップロード上限（{limitMb} MB）を超えています。",
+  "ng_board_upload_memory_limit": "このブラウザではメモリ上で最大 {limitMb} MB のファイルのみアップロードできます。"
 }

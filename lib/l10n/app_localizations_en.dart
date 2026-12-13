@@ -21593,4 +21593,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Update cancelled before applying Core. Old Core and the verified Voice service are running.';
+
+  @override
+  String get ng_room_sender_automated => 'Automated update';
+
+  @override
+  String get ng_room_sender_unknown => 'Unknown sender';
+
+  @override
+  String get ng_room_media_unavailable => 'File unavailable';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'File unavailable from this sender on this gateway.';
+
+  @override
+  String get attachment_unauthorized => 'Not authorized to download this file.';
+
+  @override
+  String get attachment_not_found => 'File not found on the gateway.';
+
+  @override
+  String get attachment_download_cancelled => 'Download cancelled.';
+
+  @override
+  String get attachment_cancel_download => 'Cancel download';
+
+  @override
+  String get attachment_save_file => 'Save file';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Kanban attachment #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'File exceeds the $limitMb MB upload limit.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'This browser can only upload files up to $limitMb MB in memory.';
+  }
 }

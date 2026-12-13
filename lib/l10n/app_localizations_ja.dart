@@ -20977,4 +20977,47 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get maintenance_cancelled_voice_restored =>
       'Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。';
+
+  @override
+  String get ng_room_sender_automated => '自動更新';
+
+  @override
+  String get ng_room_sender_unknown => '不明な送信者';
+
+  @override
+  String get ng_room_media_unavailable => 'ファイルを利用できません';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'この送信者のファイルはこのゲートウェイでは利用できません。';
+
+  @override
+  String get attachment_unauthorized => 'このファイルをダウンロードする権限がありません。';
+
+  @override
+  String get attachment_not_found => 'ゲートウェイ上にファイルが見つかりません。';
+
+  @override
+  String get attachment_download_cancelled => 'ダウンロードをキャンセルしました。';
+
+  @override
+  String get attachment_cancel_download => 'ダウンロードをキャンセル';
+
+  @override
+  String get attachment_save_file => 'ファイルを保存';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'カンバン添付ファイル #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'ファイルがアップロード上限（$limitMb MB）を超えています。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'このブラウザではメモリ上で最大 $limitMb MB のファイルのみアップロードできます。';
+  }
 }

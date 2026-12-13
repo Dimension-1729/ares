@@ -9964,5 +9964,17 @@
   "maintenance_restore_voice_consent": "Запустить только проверенную отдельную службу Voice после подтверждения файлов Core и работающего сервера? Ares проверяет новый процесс Voice и его свежесть. Без автоматических повторов.",
   "maintenance_cancel_restore_voice": "Отменить обновление и восстановить Voice",
   "maintenance_cancel_restore_voice_consent": "Отменить без изменения Core и восстановить только проверенную отдельную службу Voice? Сохранённая квитанция обслуживания останется в журнале для проверки.",
-  "maintenance_cancelled_voice_restored": "Обновление отменено до применения к Core. Прежний Core и проверенная служба Voice работают."
+  "maintenance_cancelled_voice_restored": "Обновление отменено до применения к Core. Прежний Core и проверенная служба Voice работают.",
+  "ng_room_sender_automated": "Автоматическое обновление",
+  "ng_room_sender_unknown": "Неизвестный отправитель",
+  "ng_room_media_unavailable": "Файл недоступен",
+  "ng_room_media_unavailable_origin": "Файл от этого отправителя недоступен на этом шлюзе.",
+  "attachment_unauthorized": "Нет прав для загрузки этого файла.",
+  "attachment_not_found": "Файл не найден на шлюзе.",
+  "attachment_download_cancelled": "Загрузка отменена.",
+  "attachment_cancel_download": "Отменить загрузку",
+  "attachment_save_file": "Сохранить файл",
+  "attachment_kanban_label": "Вложение Kanban #{id}",
+  "ng_board_upload_too_large": "Файл превышает лимит отправки ({limitMb} МБ).",
+  "ng_board_upload_memory_limit": "Этот браузер может загружать в памяти только файлы до {limitMb} МБ."
 }
