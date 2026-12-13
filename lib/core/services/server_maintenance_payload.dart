@@ -56,6 +56,38 @@ def source(argv):
     exact = {str(core / 'venv/bin/hermes'), str(core / '.hermes/bin/hermes'),
              str(core / 'hermes_cli/main.py'), str(core / 'gateway/run.py')}
     return any(a in exact or ("sys.path.insert(0, " + repr(str(core))) in a for a in argv)
+def running_backend_process(pid):
+    if type(pid) is not int or pid <= 1:
+        return None, False
+    try:
+        birth = get_process_start_time(pid)
+        if birth is None:
+            return None, False
+        p = psutil.Process(pid)
+        if p.status() == psutil.STATUS_ZOMBIE:
+            return None, False
+        uids = p.uids()
+        uid = uids.real
+        same_uid = uid == os.getuid() and uids.effective == os.getuid()
+        parents = [a.pid for a in p.parents()]
+        argv = None
+        if same_uid:
+            try:
+                raw = p.cmdline()
+                if isinstance(raw, list) and raw and all(isinstance(a, str) for a in raw):
+                    argv = raw
+            except Exception:
+                argv = None
+        after_uids = p.uids()
+        if (not p.is_running() or p.status() == psutil.STATUS_ZOMBIE
+                or after_uids.real != uid or after_uids.effective != uids.effective
+                or get_process_start_time(pid) != birth):
+            return None, False
+        return {'pid': pid, 'uid': uid, 'birth': birth, 'parents': parents}, (
+            same_uid and argv is not None and source(argv)
+        )
+    except Exception:
+        return None, False
 result = {'gateway': None, 'backends': [], 'others': []}
 path = home / 'gateway_state.json'
 record = json.loads(path.read_text()) if path.exists() else {}
@@ -73,16 +105,23 @@ if type(pid) is int and psutil.pid_exists(pid) and psutil.Process(pid).status() 
                                               and record.get('active_agents') == 0 else None))
         result['gateway'] = p
 for item in collect_backends():
-    src = source(item.argv)
     same = item.hermes_home == str(home)
-    if not (src or same): continue
+    display_src = source(item.argv or [])
+    if item.running:
+        p, src = running_backend_process(item.pid)
+    else:
+        p, src = None, False
+    if not (same or src or display_src): continue
     entry = {'supervisor': item.supervisor, 'unit': item.unit, 'scope': item.scope,
              'unit_path': item.unit_path, 'running': item.running,
              'home_matches': same, 'source_matches': src}
-    if item.running:
-        p = process(item.pid)
-        p['turns'] = host.running_turns(item.pid, p['birth'])
-        entry.update(p)
+    if item.running and p is not None:
+        turns = host.running_turns(item.pid, p['birth'])
+        if get_process_start_time(item.pid) == p['birth']:
+            p['turns'] = turns
+            entry.update(p)
+        else:
+            entry['source_matches'] = False
     result['backends'].append(entry)
 for directory in [home, *home.glob('profiles/*')]:
     path = directory / 'gateway.pid'
