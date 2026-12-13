@@ -42,6 +42,8 @@
   "whats_new_530_models": "Explorez les modèles gratuits et surveillez leur disponibilité ; les modèles locaux dépendent toujours de l’appareil et de la version.",
   "whats_new_530_tailnet": "Configurez une connexion Tailscale intégrée lorsque le composant natif est disponible.",
   "attachment_audio_failed": "Impossible de lire cet audio. Le format ou le codec peut être incompatible, ou la taille limite de l’aperçu a été dépassée. Réessayez, enregistrez ou partagez le fichier original.",
+  "ng_chat_toolbar_actions": "Actions de la barre de discussion",
+  "ng_chat_toolbar_actions_hint": "Choisissez les icônes de la barre. Les autres outils disponibles restent dans le menu.",
   "attachment_audio_seek": "Position audio",
   "@@locale": "fr",
   "maintenance_core_verified_awaiting_voice": "Core mis à jour et vérifié. Voice est encore en pause ; restaurez-le explicitement pour terminer.",

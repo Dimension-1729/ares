@@ -77,6 +77,17 @@ Future<void> _tap(WidgetTester tester, Finder match) async {
   await tester.pump(const Duration(milliseconds: 300));
 }
 
+Future<void> _tapSessionFiles(WidgetTester tester) async {
+  final icon = find.byTooltip('Session files');
+  if (icon.evaluate().isNotEmpty) {
+    await _tap(tester, icon);
+  } else {
+    await _tap(tester, find.byKey(const ValueKey('chat-tools-menu')));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Session files'));
+  }
+}
+
 Future<void> _withChat(
   WidgetTester tester,
   Future<void> Function(SessionFilesGateway wire) exercise, {
@@ -161,7 +172,7 @@ Future<void> _withChat(
 }
 
 Future<void> _openFolder(WidgetTester tester) async {
-  await _tap(tester, find.byTooltip('Session files'));
+  await _tapSessionFiles(tester);
   await _tap(tester, _inside(find.text('docs')));
   await _wait(tester, _file);
 }
@@ -175,7 +186,7 @@ List<String> _gatewayRefs(String text) =>
     _gatewayReference.allMatches(text).map((match) => match.group(0)!).toList();
 
 Future<void> _openNamed(WidgetTester tester, String name) async {
-  await _tap(tester, find.byTooltip('Session files'));
+  await _tapSessionFiles(tester);
   await _tap(tester, _inside(find.text(name)));
 }
 
@@ -320,7 +331,7 @@ void main() {
           extentOffset: markdownFixture.indexOf('- Gamma'),
         );
         await _tap(tester, _inside(find.text('Attach selected lines')));
-        await _wait(tester, find.byTooltip('Session files'));
+        await _waitCondition(tester, () => _pane.evaluate().isEmpty);
         expect(_pane, findsNothing);
         expect(tester.widget<TextField>(composer).controller, same(draft));
         expect(
@@ -459,12 +470,12 @@ void main() {
         extentOffset: markdownFixture.indexOf('- Gamma'),
       );
       await _tap(tester, _inside(find.text('Attach selected lines')));
-      await _wait(tester, find.byTooltip('Session files'));
+      await _waitCondition(tester, () => _pane.evaluate().isEmpty);
       expect(
         _gatewayRefs(tester.widget<TextField>(composer).controller!.text),
         ['@file:${SessionFilesGateway.path}:3-5'],
       );
-      await _tap(tester, find.byTooltip('Session files'));
+      await _tapSessionFiles(tester);
       final spaced = _inside(find.text(SessionFilesGateway.spaced));
       await _wait(tester, spaced);
       await tester.ensureVisible(spaced);
@@ -473,7 +484,7 @@ void main() {
         find.byTooltip('Actions for ${SessionFilesGateway.spaced}'),
       );
       await _tap(tester, find.text('Attach file reference'));
-      await _wait(tester, find.byTooltip('Session files'));
+      await _waitCondition(tester, () => _pane.evaluate().isEmpty);
       expect(
         _gatewayRefs(tester.widget<TextField>(composer).controller!.text),
         [
@@ -488,7 +499,7 @@ void main() {
     'nextGen: review: a confirmed directory change reloads the tree',
     (tester) async {
       await _withChat(tester, (wire) async {
-        await _tap(tester, find.byTooltip('Session files'));
+        await _tapSessionFiles(tester);
         await _wait(tester, _inside(find.text('docs')));
         await _tap(tester, find.byTooltip('Change working directory'));
         final field = find.descendant(

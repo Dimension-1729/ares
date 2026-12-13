@@ -171,6 +171,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de lire cet audio. Le format ou le codec peut être incompatible, ou la taille limite de l’aperçu a été dépassée. Réessayez, enregistrez ou partagez le fichier original.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Actions de la barre de discussion';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Choisissez les icônes de la barre. Les autres outils disponibles restent dans le menu.';
+
+  @override
   String get attachment_audio_seek => 'Position audio';
 
   @override

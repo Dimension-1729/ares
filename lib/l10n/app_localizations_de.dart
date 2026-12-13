@@ -172,6 +172,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Audio konnte nicht abgespielt werden. Format oder Codec werden möglicherweise nicht unterstützt oder die Vorschau ist zu groß. Erneut versuchen oder die Originaldatei speichern oder teilen.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Chat-Symbolleiste';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Wähle die Symbole für die Chat-Leiste. Weitere verfügbare Werkzeuge bleiben im Menü.';
+
+  @override
   String get attachment_audio_seek => 'Audioposition';
 
   @override

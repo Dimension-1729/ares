@@ -168,6 +168,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'This audio could not be played. Its format or codec may not be supported, or the preview size limit was exceeded. Retry, or save or share the original file.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Chat toolbar actions';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Choose which chat tools appear as icons. Other available tools remain in More chat tools.';
+
+  @override
   String get attachment_audio_seek => 'Audio position';
 
   @override

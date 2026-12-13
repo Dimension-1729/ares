@@ -168,6 +168,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تشغيل هذا الصوت. قد يكون التنسيق أو الترميز غير مدعوم، أو تم تجاوز حد حجم المعاينة. أعد المحاولة أو احفظ الملف الأصلي أو شاركه.';
 
   @override
+  String get ng_chat_toolbar_actions => 'أدوات شريط المحادثة';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'اختر الأدوات التي تظهر كأيقونات. تبقى الأدوات الأخرى المتاحة في القائمة.';
+
+  @override
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override

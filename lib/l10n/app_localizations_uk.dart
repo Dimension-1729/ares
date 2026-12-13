@@ -170,6 +170,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося відтворити аудіо. Можливо, формат або кодек не підтримується чи перевищено розмір попереднього перегляду. Спробуйте ще раз, збережіть оригінальний файл або поділіться ним.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Кнопки панелі чату';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Виберіть кнопки панелі чату. Інші доступні інструменти залишаються в меню.';
+
+  @override
   String get attachment_audio_seek => 'Позиція аудіо';
 
   @override

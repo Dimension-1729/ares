@@ -425,17 +425,33 @@ void main() {
     });
   });
 
-  testWidgets('NextGen wide app bar: Session history has its own icon, not '
-      'the tree Session files uses', (tester) async {
-    await _pumpNextGen(tester, authority: true);
-    final history = tester.widget<IconButton>(
-      find.byKey(const ValueKey('session-history')),
-    );
-    final icon = (history.icon as Icon).icon;
-    expect(icon, Icons.manage_history);
-    expect(icon, isNot(Icons.account_tree_outlined));
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+  testWidgets(
+    'NextGen wide app bar: Session history is not the tree Session files uses',
+    (tester) async {
+      await _pumpNextGen(tester, authority: true);
+      final history = find.byKey(const ValueKey('session-history'));
+      IconData? icon;
+      if (history.evaluate().isNotEmpty) {
+        icon = (tester.widget<IconButton>(history).icon as Icon).icon;
+      } else {
+        await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+        await tester.pump();
+        icon = tester
+            .widget<Icon>(
+              find
+                  .descendant(
+                    of: find.widgetWithText(ListTile, 'Session history'),
+                    matching: find.byType(Icon),
+                  )
+                  .first,
+            )
+            .icon;
+      }
+      expect(icon, Icons.manage_history);
+      expect(icon, isNot(Icons.account_tree_outlined));
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 
   const unsaved =
       'This message is not saved yet. Wait for it to settle, then edit it '

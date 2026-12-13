@@ -42,6 +42,8 @@
   "whats_new_530_models": "Durchsuche kostenlose Modelle und überwache ihre Verfügbarkeit; lokale Modelle hängen weiterhin von Gerät und Build ab.",
   "whats_new_530_tailnet": "Richte eine eingebettete Tailscale-Verbindung ein, wenn die native Komponente verfügbar ist.",
   "attachment_audio_failed": "Dieses Audio konnte nicht abgespielt werden. Format oder Codec werden möglicherweise nicht unterstützt oder die Vorschau ist zu groß. Erneut versuchen oder die Originaldatei speichern oder teilen.",
+  "ng_chat_toolbar_actions": "Chat-Symbolleiste",
+  "ng_chat_toolbar_actions_hint": "Wähle die Symbole für die Chat-Leiste. Weitere verfügbare Werkzeuge bleiben im Menü.",
   "attachment_audio_seek": "Audioposition",
   "@@locale": "de",
   "maintenance_core_verified_awaiting_voice": "Core aktualisiert und geprüft. Voice ist noch pausiert; zum Abschluss ausdrücklich wiederherstellen.",

@@ -167,6 +167,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 오디오를 재생할 수 없습니다. 형식 또는 코덱이 지원되지 않거나 미리 보기 크기 제한을 초과했을 수 있습니다. 다시 시도하거나 원본 파일을 저장 또는 공유하세요.';
 
   @override
+  String get ng_chat_toolbar_actions => '채팅 도구 모음';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      '표시할 아이콘을 선택하세요. 나머지 사용 가능한 도구는 메뉴에 남습니다.';
+
+  @override
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override

@@ -153,6 +153,12 @@ class AppLocalizationsZh extends AppLocalizations {
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
+  String get ng_chat_toolbar_actions => '聊天工具栏';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -21648,6 +21654,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
+  String get ng_chat_toolbar_actions => '聊天工具栏';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -43141,6 +43153,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get attachment_audio_failed =>
       '無法播放此音訊。格式或編解碼器可能不受支援，或超出了預覽大小限制。請重試，或儲存、分享原始檔案。';
+
+  @override
+  String get ng_chat_toolbar_actions => '聊天工具列';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '選擇要顯示的圖示。其他可用工具仍在選單中。';
 
   @override
   String get attachment_audio_seek => '音訊位置';

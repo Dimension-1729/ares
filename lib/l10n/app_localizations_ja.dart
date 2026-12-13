@@ -163,6 +163,13 @@ class AppLocalizationsJa extends AppLocalizations {
       'この音声を再生できませんでした。形式やコーデックが非対応か、プレビューのサイズ制限を超えています。再試行するか、元のファイルを保存または共有してください。';
 
   @override
+  String get ng_chat_toolbar_actions => 'チャットのツールバー';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      '表示するアイコンを選択します。その他の利用可能なツールはメニューに残ります。';
+
+  @override
   String get attachment_audio_seek => '音声の再生位置';
 
   @override

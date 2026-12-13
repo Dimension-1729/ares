@@ -42,6 +42,8 @@
   "whats_new_530_models": "無料モデルの一覧と利用可否の監視を利用できます。端末内モデルの対応は引き続き端末とビルドに依存します。",
   "whats_new_530_tailnet": "ネイティブコンポーネントが利用可能な場合、組み込みTailscale接続を設定できます。",
   "attachment_audio_failed": "この音声を再生できませんでした。形式やコーデックが非対応か、プレビューのサイズ制限を超えています。再試行するか、元のファイルを保存または共有してください。",
+  "ng_chat_toolbar_actions": "チャットのツールバー",
+  "ng_chat_toolbar_actions_hint": "表示するアイコンを選択します。その他の利用可能なツールはメニューに残ります。",
   "attachment_audio_seek": "音声の再生位置",
   "@@locale": "ja",
   "maintenance_core_verified_awaiting_voice": "Core の更新と検証が完了しました。Voice は一時停止中です。明示的に復元して完了してください。",

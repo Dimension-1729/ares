@@ -174,6 +174,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo reproducir este audio. Puede que el formato o códec no sea compatible o que se haya superado el límite de tamaño de la vista previa. Reintenta, guarda o comparte el archivo original.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Acciones de la barra del chat';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Elige los iconos de la barra. Las demás herramientas disponibles siguen en el menú.';
+
+  @override
   String get attachment_audio_seek => 'Posición del audio';
 
   @override

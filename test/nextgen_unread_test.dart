@@ -267,7 +267,16 @@ void main() {
     expect(find.text('Highlight chats with replies'), findsWidgets);
     expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
 
-    await tester.ensureVisible(toggle);
+    await tester.scrollUntilVisible(
+      toggle,
+      180,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('settings-list-chat')),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(toggle.hitTestable(), findsOneWidget);
     await tester.tap(toggle);
     await tester.pump();
     expect(prefs.getBool(NextGenPreferences.highlightRepliesKey), isFalse);

@@ -42,6 +42,8 @@
   "whats_new_530_models": "浏览免费模型并监测可用性；设备端模型仍取决于设备和构建版本。",
   "whats_new_530_tailnet": "原生组件可用时，可设置内嵌 Tailscale 连接。",
   "attachment_audio_failed": "无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。",
+  "ng_chat_toolbar_actions": "聊天工具栏",
+  "ng_chat_toolbar_actions_hint": "选择要显示的图标。其他可用工具仍在菜单中。",
   "attachment_audio_seek": "音频位置",
   "@@locale": "zh",
   "maintenance_core_verified_awaiting_voice": "Core 已更新并验证。Voice 仍处于暂停状态；请明确恢复它以完成操作。",
