@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/managed_server_installer.dart';
 import 'package:hermes_android/core/services/server_maintenance.dart';
+import 'package:hermes_android/core/services/server_maintenance_payload.dart';
 
 void main() {
   test(
@@ -55,7 +56,7 @@ void main() {
           final result = await channel.execute(
             MaintenanceOperation.stage,
             'af162d62-046a-411c-b55f-a96cc969a5ef',
-            File('assets/ares-maintenance.py').readAsBytesSync(),
+            utf8.encode(maintenanceRunnerPython),
             () {},
           );
           final receipt = jsonDecode(result) as Map<String, dynamic>;

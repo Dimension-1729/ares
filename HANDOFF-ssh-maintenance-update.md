@@ -24,10 +24,14 @@ acceptance and final cross-platform release builds are separate gates.
 - Reviewed delta origin: `564bda68b45727d59f9aff3aab05787b59f43994`.
 - Exactly seventeen runtime paths, each old/new hash and reviewed bytes in
   `server/maintenance/source-manifest.json`.
-- Embedded runner `assets/ares-maintenance.py` SHA-256:
+- Remote runner source `server/maintenance/embedded-runner.py` SHA-256:
   `0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30`.
 - MIT licence with full credential/fork exception and notices retained in both
   server and separately readable app assets. No provider-default audit bypass.
+- Apple-safe transport packaging: the exact remote-only Python bytes are compiled
+  into a generated Dart constant, not shipped as an executable asset/code object.
+  The unchanged Apple export guard, byte/SHA equality and real SSH tests pass;
+  the helper is never executed locally. Canonical source remains outside assets.
 
 ## Real evidence
 

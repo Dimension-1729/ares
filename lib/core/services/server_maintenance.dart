@@ -3,12 +3,12 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import 'managed_server_installer.dart';
 import 'server_maintenance_release.dart';
+import 'server_maintenance_payload.dart';
 
 enum MaintenanceOperation {
   stage,
@@ -216,9 +216,8 @@ class ServerMaintenanceController {
   String get _key =>
       'ares_maintenance_v1:${sha256.convert(utf8.encode(scope))}';
 
-  static Future<List<int>> _asset() async => (await rootBundle.load(
-    'assets/ares-maintenance.py',
-  )).buffer.asUint8List();
+  static Future<List<int>> _asset() async =>
+      utf8.encode(maintenanceRunnerPython);
 
   void check() {
     if (_closed || !isCurrent()) throw StateError('stale_admission');

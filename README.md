@@ -185,9 +185,9 @@ that actually exist; historical fixture/native probe receipts are not final-buil
 
 Official Android splits from base `6045` use `60451`/`60452`/`60453`;
 the Play bundle uses `60459` (reserved suffix 9), and the full-profile ARM64
-candidate uses **60446**, all above delivered **60445**. Do not distribute an
+candidate uses **60447**, all above delivered **60445**. Do not distribute an
 unsplit installed code `6045` as an upgrade from those installs. The full-profile
-candidate explicitly uses `60446` without ABI splitting. Windows identity stays
+candidate explicitly uses `60447` without ABI splitting. Windows identity stays
 `5.3.1.0`; Apple uses marketing version `5.3.1` and its recorded build number.
 Linux remains a later distribution target.
 The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)

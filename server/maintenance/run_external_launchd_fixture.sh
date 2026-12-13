@@ -45,4 +45,4 @@ exec /Users/sam.russell/.hermes/hermes-agent/venv/bin/python -E -B \
   --scratch "$FIXTURE_BASE" \
   --core /Volumes/Storage/Hermes/workspace/hermes-group-completion-wake \
   --python /Users/sam.russell/.hermes/hermes-agent/venv/bin/python \
-  --artifact "$REPO/assets/ares-maintenance.py"
+  --artifact "$REPO/server/maintenance/embedded-runner.py"

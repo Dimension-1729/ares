@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/managed_server_installer.dart';
 import 'package:hermes_android/core/services/server_maintenance.dart';
 import 'package:hermes_android/core/services/server_maintenance_release.dart';
+import 'package:hermes_android/core/services/server_maintenance_payload.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const host = ManagedServerHost(
@@ -559,7 +560,12 @@ void main() {
           expect(values[key], isA<String>(), reason: '${file.path}:$key');
         }
       }
-      final asset = File('assets/ares-maintenance.py').readAsBytesSync();
+      final source = File(
+        'server/maintenance/embedded-runner.py',
+      ).readAsBytesSync();
+      final asset = utf8.encode(maintenanceRunnerPython);
+      expect(asset, orderedEquals(source));
+      expect(File('assets/ares-maintenance.py').existsSync(), isFalse);
       expect(sha256.convert(asset).toString(), maintenanceRunnerSha256);
       expect(utf8.decode(asset), contains(maintenancePayloadSha256));
     },

@@ -16,10 +16,10 @@ void main() {
       final baseCode = int.parse(match.group(2)!);
       expect(baseCode, 6045);
       expect(baseCode, greaterThan(6044));
-      // The final full-profile candidate is 60446; official splits and the
+      // The final full-profile candidate is 60447; official splits and the
       // Play bundle must also upgrade every previously delivered full 60445.
       const deliveredFloor = 60445;
-      const fullCandidateCode = 60446;
+      const fullCandidateCode = 60447;
       expect(fullCandidateCode, greaterThan(deliveredFloor));
       expect(baseCode * 10, greaterThan(fullCandidateCode));
       for (final abiCode in [1, 2, 3]) {

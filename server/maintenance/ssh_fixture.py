@@ -74,7 +74,7 @@ def main():
     stop = threading.Event()
     workers = []
     trusted = (
-        Path(__file__).resolve().parents[2] / "assets/ares-maintenance.py"
+        Path(__file__).resolve().parents[2] / "server/maintenance/embedded-runner.py"
     ).read_bytes()
 
     def handle(connection):

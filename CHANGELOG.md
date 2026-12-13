@@ -5,7 +5,7 @@
 - Existing baseline-750 servers can install the completion-handoff fix from Settings through verified SSH with separate stage, stop/apply, restart and rollback approvals. Real isolated macOS manual/dual-launchd update, rollback and recovery passed; no live user installation was changed.
 - Rendered HTML previews with Source; browser trackpad and exact tap coordinates with the updated browser plugin.
 
-Source identity `5.3.1+6045`: official splits `60451`/`60452`/`60453`, Play bundle `60459`, full-profile ARM64 candidate `60446`, all above delivered `60445`. Windows remains `5.3.1.0`. Fresh separate-server and browser-plugin packages require independent publication/readback. Earlier source-only candidate notes below are historical, not current artifact receipts.
+Source identity `5.3.1+6045`: official splits `60451`/`60452`/`60453`, Play bundle `60459`, full-profile ARM64 candidate `60447`, all above delivered `60445`. Windows remains `5.3.1.0`. Fresh separate-server and browser-plugin packages require independent publication/readback. Earlier source-only candidate notes below are historical, not current artifact receipts.
 
 ## Historical private recut — base 6044
 
