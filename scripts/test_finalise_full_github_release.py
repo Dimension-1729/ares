@@ -65,6 +65,45 @@ class FullReleaseGateTest(unittest.TestCase):
             self.assertNotIn('--draft=false', command)
             self.assertNotIn('--clobber', command)
 
+    def test_current_candidate_reaches_payload_verifier(self):
+        with mock.patch.object(gate, 'committed_identity', return_value=('5.3.1', 6045)), \
+             mock.patch.object(gate, 'verify_full', side_effect=RuntimeError('payload-verifier-reached')):
+            with self.assertRaisesRegex(RuntimeError, 'payload-verifier-reached'):
+                gate.verify_payloads(self.root, self.target, Path('fixture'))
+
+    def test_predecessor_identity_refused_before_reading_payload(self):
+        with mock.patch.object(gate, 'committed_identity', return_value=('5.3.0', 6041)), \
+             mock.patch.object(gate, 'verify_full') as payload:
+            with self.assertRaisesRegex(ValueError, 'reserved'):
+                gate.verify_payloads(self.root, self.target, Path('fixture'))
+            payload.assert_not_called()
+
+    def test_only_new_full_code_passes_badging_before_signer(self):
+        report = {'verified_python_requirements': 84, 'verified_elf_count': 92,
+                  'compiled_contract': {'fullPrivateCandidate': True, 'localRuntime': True,
+                      'embeddedTailscale': True, 'play': False, 'parked': False, 'githubUpgrade': True}}
+        for code in (60447, 60448, 60452, 60454):
+            metadata = (f"package: name='com.hermesagent.hermes_android' versionCode='{code}' "
+                        "versionName='5.3.1'\nnative-code: 'arm64-v8a'\n")
+            with self.subTest(code=code), \
+                 mock.patch.object(gate, 'committed_identity', return_value=('5.3.1', 6045)), \
+                 mock.patch.object(gate, 'verify_full', return_value=report), \
+                 mock.patch.object(gate, 'sdk_tools', return_value=(Path('aapt'), Path('signer'))), \
+                 mock.patch.object(gate, 'tool_output', return_value=metadata), \
+                 mock.patch.object(gate, 'verify_signer', side_effect=RuntimeError('badging-passed')) as signer:
+                if code == 60454:
+                    with self.assertRaisesRegex(RuntimeError, 'badging-passed'):
+                        gate.verify_payloads(self.root, self.target, Path('fixture'))
+                else:
+                    with self.assertRaisesRegex(ValueError, 'versionCode'):
+                        gate.verify_payloads(self.root, self.target, Path('fixture'))
+                    signer.assert_not_called()
+
+    def test_linux_assets_match_current_marketing_version(self):
+        self.assertIn('ares-5.3.1-linux-x86_64.tar.gz', gate.REQUIRED)
+        self.assertIn('Ares-5.3.1-x86_64.AppImage', gate.REQUIRED)
+        self.assertNotIn('ares-5.3.0-linux-x86_64.tar.gz', gate.REQUIRED)
+
     def test_inventory_accepts_only_actual_hashes(self):
         gate.verify_inventory(self.root, self.inventory())
 
@@ -176,7 +215,7 @@ class FullReleaseGateTest(unittest.TestCase):
                 self.root = Path(tmp)
                 receipt = self.inventory()
                 names = sorted(p.name for p in self.root.iterdir())
-                before = {'isDraft': True, 'isPrerelease': False, 'tagName': 'v5.3.0', 'assets': [{'name': n} for n in names]}
+                before = {'isDraft': True, 'isPrerelease': False, 'tagName': 'v5.3.1', 'assets': [{'name': n} for n in names]}
                 after = dict(before, isDraft=False)
                 def run(command, **kwargs):
                     if command[:3] == ['gh', 'release', 'download']:
