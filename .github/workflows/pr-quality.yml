@@ -28,7 +28,7 @@ jobs:
 
       - name: Verify README release window
         run: |
-          python3 -m unittest scripts.test_check_readme_release_window scripts.test_publish_github_release scripts.test_native_ci_config scripts.test_verify_release_apks tools.test_full_android_candidate scripts.test_licence_evidence scripts.test_release_candidate_materials scripts.test_apk_update_guardrails scripts.test_notification_icons scripts.test_verify_play_bundle
+          python3 -m unittest scripts.test_check_readme_release_window scripts.test_publish_github_release scripts.test_native_ci_config scripts.test_verify_release_apks tools.test_full_android_candidate scripts.test_licence_evidence scripts.test_release_candidate_materials scripts.test_apk_update_guardrails scripts.test_notification_icons scripts.test_verify_play_bundle scripts.test_finalise_full_github_release scripts.test_store_policy_sources scripts.test_apple_privacy_manifest
           python3 -m unittest discover -s tools -p test_embedded_push_materials.py
           python3 scripts/check_readme_release_window.py
 
