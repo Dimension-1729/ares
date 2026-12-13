@@ -16723,5 +16723,7 @@
   "maintenance_rolled_back_running": "Restored Core is running and verified. It is not marked ready for the new feature.",
   "maintenance_rolled_back_stopped": "Old files restored and verified. The server remains offline; restarting old Core needs separate approval.",
   "maintenance_new_action": "Verify completed action and allow a new request",
-  "maintenance_new_action_consent": "Recheck the terminal receipt, current file hashes and running server before retiring this completed action. This does not stop, apply or restart anything. Unknown or unfinished mutations remain fenced. A new request needs its own approval."
+  "maintenance_new_action_consent": "Recheck the terminal receipt, current file hashes and running server before retiring this completed action. This does not stop, apply or restart anything. Unknown or unfinished mutations remain fenced. A new request needs its own approval.",
+  "whats_new_532_kanban_bar": "Group chats now show a persistent yellow active or red blocked Kanban bar that expands with tasks and agents, and opens verified worker chats when supported by a compatible gateway.",
+  "whats_new_532_group_activity": "Group activity expansion now lists all working agents, with improved keyboard layout and safer navigation fencing."
 }

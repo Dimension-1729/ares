@@ -20903,4 +20903,12 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       '완료된 작업을 종료하기 전에 최종 기록, 현재 파일 해시 및 실행 중인 서버를 다시 확인합니다. 중지, 적용 또는 재시작하지 않습니다. 알 수 없거나 미완료된 변경은 계속 차단됩니다. 새 요청에는 별도 승인이 필요합니다.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '그룹 채팅에 진행 중(노란색) 또는 차단됨(빨간색) 상태의 상시 칸반 바를 추가했습니다. 펼치면 작업과 에이전트를 확인할 수 있으며, 호환 게이트웨이가 지원하면 검증된 워커 채팅을 열 수 있습니다.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '그룹 활동 펼침 목록에 작업 중인 모든 에이전트가 표시되며, 키보드 레이아웃과 탐색 보호가 개선되었습니다.';
 }

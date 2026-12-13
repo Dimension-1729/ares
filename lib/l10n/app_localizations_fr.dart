@@ -21890,4 +21890,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       'Revérifier le reçu final, les empreintes actuelles et le serveur actif avant de clôturer cette action terminée. Rien n’est arrêté, appliqué ou redémarré. Les modifications inconnues ou inachevées restent bloquées. Chaque nouvelle demande exige son propre accord.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Les discussions de groupe affichent désormais une barre Kanban persistante jaune (actives) ou rouge (bloquées) qui se déplie avec les tâches et les agents, et ouvre les discussions vérifiées des agents de travail si une passerelle compatible le prend en charge.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'Le volet d’activité du groupe liste désormais tous les agents au travail, avec une meilleure gestion du clavier et un cloisonnement de navigation plus sûr.';
 }

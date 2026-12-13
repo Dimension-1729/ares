@@ -9942,5 +9942,7 @@
   "maintenance_rolled_back_running": "已恢复的 Core 正在运行且已验证。不会标记为新功能已就绪。",
   "maintenance_rolled_back_stopped": "旧文件已恢复并验证。服务器仍离线；重启旧 Core 需要单独批准。",
   "maintenance_new_action": "验证已完成操作并允许新请求",
-  "maintenance_new_action_consent": "结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。"
+  "maintenance_new_action_consent": "结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。",
+  "whats_new_532_kanban_bar": "群聊现已显示常驻看板条（黄色表示进行中，红色表示已阻塞），展开可查看任务与智能体，并在兼容网关支持时打开经验证的工作会话。",
+  "whats_new_532_group_activity": "群组活动展开列表现可显示所有运行中的智能体，并改进了键盘布局与导航隔离保护。"
 }

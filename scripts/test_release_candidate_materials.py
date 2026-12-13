@@ -24,15 +24,30 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         notes = (directory / f"{self.base}.txt").read_text()
         self.assertTrue(notes.strip())
         self.assertLessEqual(len(notes), 500)
-        # Published ABI splits and the reserved universal Play suffix.
-        for abi in (1, 2, 3, 9):
-            self.assertEqual(
-                (directory / f"{self.base * 10 + abi}.txt").read_text(), notes
-            )
+        # Published ABI splits, full ARM64 profile, universal Play suffix, and Automotive offset.
+        for code in (
+            self.base * 10 + 1,
+            self.base * 10 + 2,
+            self.base * 10 + 3,
+            self.base * 10 + 4,
+            self.base * 10 + 9,
+            self.base + 1_000_000_000,
+        ):
+            self.assertEqual((directory / f"{code}.txt").read_text(), notes)
+        forbidden = re.compile(
+            r"\b(android|ios|iphone|ipad|macos|mac|windows|linux|"
+            r"google play|play store|app store|microsoft store|"
+            r"f-droid|fdroid|github|apple|google|microsoft)\b",
+            re.IGNORECASE,
+        )
+        self.assertIsNone(forbidden.search(notes))
         for platform in ("play", "ios", "macos", "windows"):
             surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
             self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
             self.assertEqual(surface.read_text(), notes)
+        # Historical 6045 store notes stay intact.
+        for historical in (6045, 60451, 60452, 60453, 60459):
+            self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
         self.assertTrue(self.version)  # dynamic current version
@@ -42,10 +57,22 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn("base build", readme)
         self.assertIn("Hermes Agent", readme)
         self.assertIn("simplaerai-sv", readme)
+        self.assertIn("f-droid.org", readme.lower())
+        self.assertIn(f"docs/releases/{self.version}.md", readme)
+        self.assertIn(f"## What's new in v{self.version}", readme)
+        self.assertIn("## What's new in v5.3.1", readme)
+        self.assertIn("## What's new in v5.3.0", readme)
         patch_notes_path = ROOT / f"docs/releases/{self.version}.md"
-        if patch_notes_path.exists():
-            patch_notes = patch_notes_path.read_text()
-            self.assertTrue(patch_notes.strip())
+        self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
+        patch_notes = patch_notes_path.read_text()
+        self.assertTrue(patch_notes.strip())
+        self.assertIn("60454", patch_notes)
+        self.assertIn(str(self.base * 10 + 4), patch_notes)
+        self.assertIn(str(self.base * 10 + 9), patch_notes)
+        self.assertIn(str(self.base + 1_000_000_000), patch_notes)
+        self.assertIn(f"{self.version}.0", patch_notes)
+        self.assertIn("5.3.1", patch_notes)
+        self.assertIn("5.3.0", patch_notes)
         prev = re.findall(r"^## \[([^\]]+)\]", (ROOT / "CHANGELOG.md").read_text(), re.M)
         if prev and len(prev) > 1:
             prev_path = ROOT / f"docs/releases/{prev[1]}.md"
@@ -124,7 +151,13 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn(f"expect(baseCode, {self.base})", dart)
         splits = [self.base * 10 + abi for abi in (1, 2, 3)]
         self.assertIn(str(splits), dart)
-        self.assertGreater(min(splits), 60424)
+        self.assertGreater(min(splits), 60454)
+        self.assertGreater(self.base * 10 + 4, 60454)
+        self.assertGreater(self.base * 10 + 9, self.base * 10 + 4)
+        self.assertGreater(self.base + 1_000_000_000, 60454)
+        self.assertIn(str(self.base * 10 + 4), dart)
+        self.assertIn(str(self.base * 10 + 9), dart)
+        self.assertIn(str(self.base + 1_000_000_000), dart)
         gradle = (ROOT / "android/app/build.gradle.kts").read_text()
         self.assertIn("minimumInstalledVersionCode = 2127", gradle)
         release = (ROOT / ".github/workflows/release.yml").read_text()

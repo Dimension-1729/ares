@@ -21784,4 +21784,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       'Przed zamknięciem zakończonej operacji ponownie sprawdź końcowe potwierdzenie, aktualne skróty plików i działający serwer. Nie powoduje to zatrzymania, zastosowania zmian ani ponownego uruchomienia. Nieznane lub niedokończone zmiany stanu pozostają zablokowane. Nowe żądanie wymaga osobnej zgody.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Czaty grupowe wyświetlają teraz stały pasek Kanban — żółty dla aktywnych lub czerwony dla zablokowanych zadań — który rozwija listę zadań i agentów oraz otwiera zweryfikowane czaty pracowników, jeśli obsługuje to zgodna brama.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'Rozwinięty widok aktywności grupy wyświetla teraz wszystkich pracujących agentów, a układ klawiatury i zabezpieczenia nawigacji zostały ulepszone.';
 }

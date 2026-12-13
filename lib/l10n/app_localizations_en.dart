@@ -21509,4 +21509,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       'Recheck the terminal receipt, current file hashes and running server before retiring this completed action. This does not stop, apply or restart anything. Unknown or unfinished mutations remain fenced. A new request needs its own approval.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Group chats now show a persistent yellow active or red blocked Kanban bar that expands with tasks and agents, and opens verified worker chats when supported by a compatible gateway.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'Group activity expansion now lists all working agents, with improved keyboard layout and safer navigation fencing.';
 }

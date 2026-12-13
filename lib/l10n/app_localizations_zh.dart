@@ -20448,6 +20448,14 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       '结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '群聊现已显示常驻看板条（黄色表示进行中，红色表示已阻塞），展开可查看任务与智能体，并在兼容网关支持时打开经验证的工作会话。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '群组活动展开列表现可显示所有运行中的智能体，并改进了键盘布局与导航隔离保护。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -40894,6 +40902,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get maintenance_new_action_consent =>
       '结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '群聊现已显示常驻看板条（黄色表示进行中，红色表示已阻塞），展开可查看任务与智能体，并在兼容网关支持时打开经验证的工作会话。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '群组活动展开列表现可显示所有运行中的智能体，并改进了键盘布局与导航隔离保护。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -61354,4 +61370,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get maintenance_new_action_consent =>
       '結束此已完成操作前，重新檢查最終回執、目前檔案雜湊與執行中的伺服器。不會停止、套用或重新啟動任何內容。未知或未完成的修改仍保持封鎖。新請求需要另外核准。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '群組聊天現已顯示常駐看板列（黃色表示進行中，紅色表示已封鎖），展開可檢視任務與代理，並在相容閘道支援時開啟經查驗的工作者聊天。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '群組活動展開清單現可列出所有運作中的代理，並改善鍵盤版面與更安全的導覽隔離。';
 }

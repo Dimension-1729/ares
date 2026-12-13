@@ -21800,4 +21800,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       'Abschlussbeleg, aktuelle Datei-Hashes und laufenden Server erneut prüfen, bevor diese abgeschlossene Aktion freigegeben wird. Es wird nichts gestoppt, angewendet oder neu gestartet. Unbekannte oder unfertige Änderungen bleiben gesperrt. Eine neue Anfrage benötigt eine eigene Freigabe.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Gruppenchats zeigen nun eine dauerhafte gelbe aktive oder rote blockierte Kanban-Leiste, die Aufgaben und Agenten aufklappt und verifizierte Worker-Chats öffnet, sofern ein kompatibles Gateway dies unterstützt.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'Die erweiterte Gruppenaktivität listet nun alle arbeitenden Agenten auf, mit verbessertem Tastaturlayout und sichererer Navigationsabgrenzung.';
 }

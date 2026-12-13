@@ -1,4 +1,5 @@
 // "What's new" after an update: which releases are shown, once, and to whom.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -59,7 +60,7 @@ void main() {
       final en = lookupAppLocalizations(const Locale('en'));
       for (final platform in TargetPlatform.values) {
         final pending = pendingReleaseNotes(prefs, platform: platform);
-        expect(_versions(pending), ['5.3.1', '5.3.0']);
+        expect(_versions(pending), ['5.3.2', '5.3.1', '5.3.0']);
         final texts = [
           for (final item
               in pending.singleWhere((n) => n.version == '5.3.0').items)
@@ -95,10 +96,9 @@ void main() {
         final l = lookupAppLocalizations(locale);
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
-          expect(_versions(pending), ['5.3.1']);
-          final texts = pending.single.items
-              .map((item) => item.text(l))
-              .toList();
+          expect(_versions(pending), ['5.3.2', '5.3.1']);
+          final note531 = pending.singleWhere((n) => n.version == '5.3.1');
+          final texts = note531.items.map((item) => item.text(l)).toList();
           expect(texts.take(3), [
             l.whats_new_531_managed_server,
             l.whats_new_531_inline_bots,
@@ -155,6 +155,82 @@ void main() {
     },
   );
 
+  test(
+    '5.3.2 notes show after 5.3.1 in every locale with source-ordered ARB entries',
+    () async {
+      final prefs = await _prefs({
+        ..._upgraded,
+        whatsNewSeenVersionKey: '5.3.1',
+      });
+      final en = lookupAppLocalizations(const Locale('en'));
+      final forbidden = RegExp(
+        r'\b(android|ios|iphone|ipad|macos|mac|windows|linux|google play|play store|app store|microsoft store|f-droid|fdroid|github|apple|google|microsoft)\b',
+        caseSensitive: false,
+      );
+      expect(en.whats_new_532_kanban_bar, contains('Kanban'));
+      expect(en.whats_new_532_kanban_bar, contains('verified worker'));
+      expect(en.whats_new_532_kanban_bar, contains('compatible gateway'));
+      expect(en.whats_new_532_group_activity, contains('all working agents'));
+      expect(en.whats_new_532_group_activity, contains('navigation'));
+
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l = lookupAppLocalizations(locale);
+        for (final platform in TargetPlatform.values) {
+          final pending = pendingReleaseNotes(prefs, platform: platform);
+          expect(_versions(pending), ['5.3.2'], reason: '$locale / $platform');
+          final note532 = pending.singleWhere((n) => n.version == '5.3.2');
+          final texts = note532.items.map((item) => item.text(l)).toList();
+          expect(texts, [
+            l.whats_new_532_kanban_bar,
+            l.whats_new_532_group_activity,
+          ]);
+          for (final text in texts) {
+            expect(text.trim(), isNotEmpty, reason: '$locale');
+            expect(forbidden.hasMatch(text), isFalse, reason: '$locale: $text');
+          }
+        }
+        if (locale.languageCode != 'en') {
+          expect(
+            l.whats_new_532_kanban_bar,
+            isNot(en.whats_new_532_kanban_bar),
+            reason: '$locale must translate whats_new_532_kanban_bar',
+          );
+          expect(
+            l.whats_new_532_group_activity,
+            isNot(en.whats_new_532_group_activity),
+            reason: '$locale must translate whats_new_532_group_activity',
+          );
+        }
+      }
+
+      // Every shipped ARB file explicitly carries both keys in English order.
+      final arbs = Directory('lib/l10n')
+          .listSync()
+          .whereType<File>()
+          .where((f) => RegExp(r'app_[\w]+\.arb$').hasMatch(f.path))
+          .toList();
+      expect(arbs, hasLength(15));
+      final enKeys =
+          (jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+                  as Map<String, dynamic>)
+              .keys
+              .where((k) => !k.startsWith('@'))
+              .toList();
+      expect(
+        enKeys,
+        containsAllInOrder([
+          'whats_new_532_kanban_bar',
+          'whats_new_532_group_activity',
+        ]),
+      );
+      for (final arb in arbs) {
+        final data = jsonDecode(arb.readAsStringSync()) as Map<String, dynamic>;
+        final keys = data.keys.where((k) => !k.startsWith('@')).toList();
+        expect(keys, enKeys, reason: '${arb.path} key order');
+      }
+    },
+  );
+
   test('version comparison is numeric', () {
     expect(compareReleaseVersions('5.0.10', '5.0.9'), greaterThan(0));
     expect(compareReleaseVersions('5.0.1', '5.0.1'), 0);
@@ -183,6 +259,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen500, platform: TargetPlatform.android)),
       [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -208,6 +285,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen501, platform: TargetPlatform.android)),
       [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -232,6 +310,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen502, platform: TargetPlatform.android)),
       [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -255,6 +334,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen503, platform: TargetPlatform.android)),
       [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -277,6 +357,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen504, platform: TargetPlatform.android)),
       [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -317,6 +398,7 @@ void main() {
           _versions(pending),
           platform == TargetPlatform.android
               ? [
+                  '5.3.2',
                   '5.3.1',
                   '5.3.0',
                   '5.2.4',
@@ -330,6 +412,7 @@ void main() {
                   '5.0.6',
                 ]
               : [
+                  '5.3.2',
                   '5.3.1',
                   '5.3.0',
                   '5.2.4',
@@ -468,6 +551,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -488,6 +572,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -509,6 +594,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',
@@ -531,6 +617,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        '5.3.2',
         '5.3.1',
         '5.3.0',
         '5.2.4',

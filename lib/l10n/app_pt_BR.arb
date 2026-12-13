@@ -9942,5 +9942,7 @@
   "maintenance_rolled_back_running": "O Core restaurado está em execução e verificado. Não é marcado como pronto para o novo recurso.",
   "maintenance_rolled_back_stopped": "Arquivos antigos restaurados e verificados. O servidor continua offline; reiniciar o Core antigo exige aprovação separada.",
   "maintenance_new_action": "Verificar ação concluída e permitir nova solicitação",
-  "maintenance_new_action_consent": "Verificar novamente o recibo final, os hashes atuais e o servidor ativo antes de encerrar esta ação concluída. Não para, aplica nem reinicia nada. Alterações desconhecidas ou incompletas continuam bloqueadas. Cada nova solicitação exige aprovação própria."
+  "maintenance_new_action_consent": "Verificar novamente o recibo final, os hashes atuais e o servidor ativo antes de encerrar esta ação concluída. Não para, aplica nem reinicia nada. Alterações desconhecidas ou incompletas continuam bloqueadas. Cada nova solicitação exige aprovação própria.",
+  "whats_new_532_kanban_bar": "Os chats em grupo agora mostram uma barra Kanban persistente amarela (ativas) ou vermelha (bloqueadas) que se expande com tarefas e agentes, e abre chats verificados de workers quando suportado por um gateway compatível.",
+  "whats_new_532_group_activity": "A expansão de atividade do grupo agora lista todos os agentes trabalhando, com layout de teclado aprimorado e isolamento de navegação mais seguro."
 }

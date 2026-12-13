@@ -21823,6 +21823,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       'Voltar a verificar o recibo final, os hashes atuais e o servidor ativo antes de encerrar esta ação concluída. Não para, aplica nem reinicia nada. Alterações desconhecidas ou incompletas continuam bloqueadas. Cada novo pedido exige aprovação própria.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Os chats de grupo mostram agora uma barra Kanban persistente amarela (ativas) ou vermelha (bloqueadas) que se expande com tarefas e agentes, e abre chats verificados de trabalhadores quando suportado por um gateway compatível.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'A expansão de atividade do grupo lista agora todos os agentes a trabalhar, com layout de teclado melhorado e isolamento de navegação mais seguro.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -43616,4 +43624,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get maintenance_new_action_consent =>
       'Verificar novamente o recibo final, os hashes atuais e o servidor ativo antes de encerrar esta ação concluída. Não para, aplica nem reinicia nada. Alterações desconhecidas ou incompletas continuam bloqueadas. Cada nova solicitação exige aprovação própria.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Os chats em grupo agora mostram uma barra Kanban persistente amarela (ativas) ou vermelha (bloqueadas) que se expande com tarefas e agentes, e abre chats verificados de workers quando suportado por um gateway compatível.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'A expansão de atividade do grupo agora lista todos os agentes trabalhando, com layout de teclado aprimorado e isolamento de navegação mais seguro.';
 }

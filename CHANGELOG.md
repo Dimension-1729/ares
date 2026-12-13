@@ -1,3 +1,9 @@
+## 5.3.2 patch release metadata — base 6046 (draft; publication held)
+
+- Persistent yellow active / red blocked group Kanban strip that expands with associated tasks and agents, opening verified Core-attested local worker chats on compatible gateways (server completion capability does not imply worker-link support).
+- Group activity expansion now lists all working agents, with improved mobile keyboard layout and hardened navigation fencing.
+- Cumulatively carries all 5.3.1 and 5.3.0 features for users upgrading from public stable 5.2.4. Source identity `5.3.2+6046`: official splits `60461`/`60462`/`60463`, full-runtime ARM64 `60464`, Play phone bundle `60469`, Play Automotive bundle `1000006046`, Apple `5.3.2` / `6046`, Windows `5.3.2.0` — all above delivered immutable private 5.3.1 full ARM64 `60454`. Publication remains held pending parallel Core final proof, native payload retargeting, full-suite acceptance and signed builds.
+
 ## 5.3.1 final integrated candidate — base 6045
 
 - All four selected PRs: catalogue/cache cleanup (#506/#507), model-picker accessibility (#504) and Polish (#489), preserving original authorship.
@@ -39,6 +45,43 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.2] - 2026-12-13
+
+Draft release metadata prepared for `5.3.2+6046` across Android, iOS, iPadOS,
+macOS and Windows, with Linux source support retained. Windows uses `5.3.2.0`;
+Apple inherits marketing version `5.3.2` and base build `6046` (per-platform
+App Store Connect build numbers selected separately). Android splits
+`60461`/`60462`/`60463`, full-runtime ARM64 `60464`, Play phone bundle `60469`
+and Play Automotive bundle `1000006046` all upgrade the already delivered
+immutable private 5.3.1 full ARM64 build `60454`. Public stable GitHub remains
+`v5.2.4` (`5.3.1` was never publicly app- or store-tagged); existing public
+server release `ares-shared-context-v1.0.0` is unrelated and immutable. This is
+unpublished draft source preparation, not a store release, hardware acceptance
+claim or final build receipt.
+
+### Added and improved
+- **Persistent group Kanban bar and verified worker links:** group chats display
+  a persistent yellow active or red blocked Kanban strip (red precedence when
+  blocked) that expands with tasks and agents and opens Core-attested direct
+  local worker chats when supported by a compatible gateway. Server completion
+  capability does not imply worker-link support; older or unadvertised gateways
+  do not receive guessed links.
+- **All-agent group activity and navigation fencing:** group activity expansion
+  lists all working agents, with improved keyboard layout and hardened
+  navigation fencing across owner, route and generation changes.
+- **Cumulative 5.3.1 and 5.3.0 baseline:** retains inline tagged bots (local-only
+  and opt-in shared mode with compatible server support and consent), opt-in SSH
+  Core maintenance with manual in-app consent (separate from the fresh
+  side-by-side managed-server installer, which does not upgrade existing
+  servers), group workspace/floating Latest/task assignment, Discover
+  responsiveness, HTML previews with Source toggle, browser trackpad, Polish (15
+  languages), accessible model picker and all 5.3.0 capabilities with their
+  existing platform limits.
+
+Publication remains held pending parallel Core final worker proof, native
+maintenance payload retargeting, full-suite verification, signed native builds
+and store/privacy review. Full details: [docs/releases/5.3.2.md](docs/releases/5.3.2.md).
 
 ## [5.3.1] - 2026-12-12
 

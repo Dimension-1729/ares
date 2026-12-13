@@ -21828,4 +21828,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       'Volver a comprobar el recibo terminal, los hashes actuales y el servidor activo antes de cerrar esta acción terminada. No detiene, aplica ni reinicia nada. Las modificaciones desconocidas o incompletas siguen bloqueadas. Cada solicitud nueva requiere su propia aprobación.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Los chats de grupo muestran ahora una barra Kanban persistente amarilla para tareas activas o roja para bloqueadas, que se despliega con tareas y agentes y abre chats verificados de trabajadores cuando una pasarela compatible lo admite.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'La expansión de actividad del grupo lista ahora a todos los agentes activos, con una mejor disposición del teclado y límites de navegación más seguros.';
 }

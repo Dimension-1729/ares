@@ -157,48 +157,59 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.1** (base build **6045**) is prepared for Android, iPhone, iPad,
-Mac and Windows. Tagged bots keep their own models and normal usage alongside
-the main model's response. Legacy local-only turns retain their text-only,
-this-device limits; **opt-in shared mode** can share public history, images and
-UTF-8 text/Markdown/CSV/JSON and restore server-owned links across devices.
-Shared mode needs a compatible **published** server, explicit consent and extra
-model usage; PDF, Office, audio and video are refused. Existing baseline-750
-servers can install the reviewed embedded completion-handoff delta through
-Settings over verified SSH, with separate staging, stop/apply and restart
-approval. This is Core maintenance, not a plugin. A fresh separate managed
-server still needs its independently published installer assets. Bot replies
-are not automatically fed back to the main model.
+**5.3.2** (base build **6046**) is draft release metadata prepared for Android,
+iPhone, iPad, Mac and Windows (public stable GitHub remains **v5.2.4**; **5.3.1**
+was never publicly app- or store-tagged, and the existing public server release
+`ares-shared-context-v1.0.0` is unrelated and immutable). Group chats add a
+persistent yellow active or red blocked Kanban strip that expands with tasks and
+agents and opens verified direct worker chats when supported by a compatible
+gateway (**server completion capability does not imply worker-link support**;
+older gateways do not get guessed links). Group activity expansion now lists all
+working agents, with improved keyboard layout and hardened navigation fencing.
 
-Group chats gain sidebar sections, rich text, a unified composer and current-agent
-feedback; exact session/task links require compatible server capabilities.
-Settled discussion is **not** project completion. Discover improves catalogue
-responsiveness and exposes install/update progress, verification, setup/restart
-needs and unknown outcomes. See [cumulative notes and platform limits](docs/releases/5.3.1.md).
+Cumulatively since **5.2.4**, tagged bots keep their own models and normal usage
+alongside the main model's response. Legacy local-only turns retain their
+text-only, this-device limits; **opt-in shared mode** can share public history,
+images and UTF-8 text/Markdown/CSV/JSON and restore server-owned links across
+devices with a compatible **published** server, explicit consent and extra model
+usage (PDF, Office, audio and video are refused; bot replies are not
+automatically fed back to the main model). Existing compatible servers can
+install reviewed Core maintenance deltas over verified SSH with manual in-app
+consent (separate staging, stop/apply, restart and rollback approval); this is
+Core maintenance, not a plugin, and the separate fresh side-by-side managed
+server installer does **not** upgrade existing servers. Group chats also retain
+sidebar sections, inline chat, floating Latest, rich text, unified composer,
+idle/pass controls, task assignment and current-agent feedback (**settled
+discussion is not project completion**), alongside HTML previews with Source,
+browser trackpad, Discover responsiveness/feedback, Polish (15 languages) and
+accessible model-picker controls. See
+[cumulative notes and platform limits](docs/releases/5.3.2.md).
 
-Final full-suite/build/signing gates remain parent-owned. Shared-mode public
-privacy copy, server-side history/attachment forwarding and cross-device sync
-need privacy/store review before submission; this hold is not solved by consent
-or release notes. Preparation is not publication. Use the stores above or the
+Publication remains held pending parallel Core final worker proof, native
+maintenance payload retargeting, full-suite verification, signed native builds
+and privacy/store review. Native worker and hardware acceptance are not yet
+proven or live. Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
-that actually exist; historical fixture/native probe receipts are not final-build proof.
+that actually exist; historical fixture, `60454` and native probe receipts are
+not `5.3.2` final-build proof.
 
-Official Android splits from base `6045` use `60451`/`60452`/`60453`;
-the Play bundle uses `60459` (reserved suffix 9), and the full-profile ARM64
-candidate uses **60447**, all above delivered **60445**. Do not distribute an
-unsplit installed code `6045` as an upgrade from those installs. The full-profile
-candidate explicitly uses `60447` without ABI splitting. Windows identity stays
-`5.3.1.0`; Apple uses marketing version `5.3.1` and its recorded build number.
-Linux remains a later distribution target.
+Official Android splits from base `6046` use `60461`/`60462`/`60463`; the
+full-runtime ARM64 build uses `60464`, the Play phone bundle uses `60469`
+(reserved suffix 9), and the Play Automotive bundle uses `1000006046` — all
+above the already delivered immutable private `5.3.1` full ARM64 build
+**60454**. Do not distribute an unsplit installed code `6046` as an upgrade from
+those installs, and do not reuse `60454`. Windows uses `5.3.2.0`; Apple uses
+marketing version `5.3.2` and base build `6046` (per-platform App Store Connect
+build numbers selected separately). Linux direct assets use `5.3.2` filenames.
 The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
-is not a 5.3.1 publication tool or approval.
+is not a 5.3.2 publication tool or approval.
 
-Private recut 6044 adds the [optional separate Ares-managed server installer](docs/managed-server-installer.md)
+The earlier private 5.3.1 recut added the [optional separate Ares-managed server installer](docs/managed-server-installer.md)
 from shared bot setup and Host operations. It uses verified SSH, pinned full source,
 separate install/start consent and authenticated native readbacks. Existing servers,
-provider credentials and history are not migrated. V1 is loopback-only, with no
-automatic connection, in-place update, public listener or service registration.
-Server artifacts are published separately from private client delivery by the parent.
+provider credentials and history are not migrated or upgraded. V1 is loopback-only,
+with no automatic connection, in-place update, public listener or service registration.
+Server artefacts are published separately from client delivery by the parent.
 
 The Android package `com.hermesagent.hermes_android` and its signing key are unchanged since Hermes Android, so every update installs over the existing app. Do not uninstall or clear app data first.
 
@@ -421,6 +432,25 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.3.2
+
+- **Persistent group Kanban bar:** group chats show a persistent yellow active or
+  red blocked Kanban strip (red precedence when blocked) that expands with tasks
+  and agents, opening Core-attested direct worker chats when supported by a
+  compatible gateway. Server completion capability does not imply worker-link
+  support.
+- **All-agent activity and fenced navigation:** group activity expansion now
+  lists all working agents, with improved keyboard layout and hardened navigation
+  fencing.
+- **Cumulative release preparation:** `5.3.2+6046` (`60461`–`60464`, Play
+  `60469`, Automotive `1000006046`, Apple `5.3.2`/`6046`, Windows `5.3.2.0`)
+  upgrades delivered private `5.3.1` (`60454`) and carries all 5.3.1 and 5.3.0
+  features for users upgrading from public stable `5.2.4`. Publication remains
+  held pending parallel Core final proof, native payload retargeting, full-suite
+  verification and signed builds.
+
+See [5.3.2 release notes](docs/releases/5.3.2.md).
+
 ## What's new in v5.3.1
 
 - **Inline tagged bots:** each uses its own model and normal usage alongside the
@@ -456,16 +486,6 @@ See [5.3.1 release notes](docs/releases/5.3.1.md).
   Keyboard, maths, clarification attachments and recovery also improve.
 
 See [5.3.0 release notes](docs/releases/5.3.0.md).
-
-## What's new in v5.2.4
-
-- **Questions stay on screen.** A question or approval from an agent now shows
-  when it arrives while Ares is in the background, and no longer disappears
-  when you come back to the app.
-- **Readable options.** Long answer options wrap onto several lines, and Skip
-  and Answer stay in view.
-
-See [5.2.4 release notes](docs/releases/5.2.4.md).
 
 ## Features
 

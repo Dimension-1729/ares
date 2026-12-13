@@ -20895,4 +20895,12 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get maintenance_new_action_consent =>
       '完了した操作を閉じる前に、最終記録、現在のファイルハッシュ、稼働サーバーを再確認します。停止・適用・再起動は行いません。不明または未完了の変更は引き続き禁止されます。新しい要求には別の承認が必要です。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'グループチャットに、進行中（黄）またはブロック中（赤）の常時表示カンバンバーを追加しました。展開してタスクとエージェントを確認でき、対応ゲートウェイでは検証済みのワーカーチャットを開けます。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'グループアクティビティの展開表示で稼働中のすべてのエージェントを一覧できるようになり、キーボード表示とナビゲーション保護も改善されました。';
 }

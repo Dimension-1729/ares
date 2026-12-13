@@ -103,6 +103,8 @@ class VerifyPlayBundleTest(unittest.TestCase):
     def test_mobile_bundle_upgrades_private_and_all_official_abi_codes(self):
         self.assertEqual(v._expected_code(6045, False), 60459)
         self.assertEqual(v._expected_code(6045, True), 1_000_006_045)
+        self.assertEqual(v._expected_code(6046, False), 60469)
+        self.assertEqual(v._expected_code(6046, True), 1_000_006_046)
         expected = self.base * 10 + 9
         for stale in (self.base, self.base * 10 + 1, self.base * 10 + 2,
                       self.base * 10 + 3, expected - 1):

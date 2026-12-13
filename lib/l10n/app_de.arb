@@ -9942,5 +9942,7 @@
   "maintenance_rolled_back_running": "Der wiederhergestellte Core läuft und ist verifiziert. Die neue Funktion wird nicht als bereit markiert.",
   "maintenance_rolled_back_stopped": "Alte Dateien wiederhergestellt und verifiziert. Der Server bleibt offline; der Start des alten Core benötigt eine separate Freigabe.",
   "maintenance_new_action": "Abgeschlossene Aktion prüfen und neue Anfrage zulassen",
-  "maintenance_new_action_consent": "Abschlussbeleg, aktuelle Datei-Hashes und laufenden Server erneut prüfen, bevor diese abgeschlossene Aktion freigegeben wird. Es wird nichts gestoppt, angewendet oder neu gestartet. Unbekannte oder unfertige Änderungen bleiben gesperrt. Eine neue Anfrage benötigt eine eigene Freigabe."
+  "maintenance_new_action_consent": "Abschlussbeleg, aktuelle Datei-Hashes und laufenden Server erneut prüfen, bevor diese abgeschlossene Aktion freigegeben wird. Es wird nichts gestoppt, angewendet oder neu gestartet. Unbekannte oder unfertige Änderungen bleiben gesperrt. Eine neue Anfrage benötigt eine eigene Freigabe.",
+  "whats_new_532_kanban_bar": "Gruppenchats zeigen nun eine dauerhafte gelbe aktive oder rote blockierte Kanban-Leiste, die Aufgaben und Agenten aufklappt und verifizierte Worker-Chats öffnet, sofern ein kompatibles Gateway dies unterstützt.",
+  "whats_new_532_group_activity": "Die erweiterte Gruppenaktivität listet nun alle arbeitenden Agenten auf, mit verbessertem Tastaturlayout und sichererer Navigationsabgrenzung."
 }

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'Stable 5.3.1 has the exact identity and upgrades every published split',
+    'Stable 5.3.2 has the exact identity and upgrades delivered 60454 and every split',
     () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
       final match = RegExp(
@@ -12,16 +12,22 @@ void main() {
         multiLine: true,
       ).firstMatch(pubspec);
       expect(match, isNotNull);
-      expect(match!.group(1), '5.3.1');
+      expect(match!.group(1), '5.3.2');
       final baseCode = int.parse(match.group(2)!);
-      expect(baseCode, 6045);
-      expect(baseCode, greaterThan(6044));
-      // The final full-profile candidate is 60447; official splits and the
-      // Play bundle must also upgrade every previously delivered full 60445.
-      const deliveredFloor = 60445;
-      const fullCandidateCode = 60447;
+      expect(baseCode, 6046);
+      expect(baseCode, greaterThan(6045));
+      // Sam already received production-signed private 5.3.1 full ARM64 60454;
+      // every 5.3.2 split, full ARM64, Play and Automotive code must exceed it.
+      const deliveredFloor = 60454;
+      final fullCandidateCode = baseCode * 10 + 4;
+      final playBundleCode = baseCode * 10 + 9;
+      final automotiveBundleCode = baseCode + 1000000000;
+      expect(fullCandidateCode, 60464);
+      expect(playBundleCode, 60469);
+      expect(automotiveBundleCode, 1000006046);
       expect(fullCandidateCode, greaterThan(deliveredFloor));
-      expect(baseCode * 10, greaterThan(fullCandidateCode));
+      expect(playBundleCode, greaterThan(fullCandidateCode));
+      expect(automotiveBundleCode, greaterThan(deliveredFloor));
       for (final abiCode in [1, 2, 3]) {
         expect(baseCode * 10 + abiCode, greaterThan(deliveredFloor));
       }
@@ -29,7 +35,7 @@ void main() {
         [
           for (final abiCode in [1, 2, 3]) baseCode * 10 + abiCode,
         ],
-        [60451, 60452, 60453],
+        [60461, 60462, 60463],
       );
     },
   );
@@ -54,7 +60,7 @@ void main() {
     );
     expect(gradle, contains('variant.versionCode * 10 + abiVersionCode'));
     expect(releaseWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6045'"));
+    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6046'"));
     expect(releaseWorkflow, contains("ARM64_ABI_CODE: '2'"));
     expect(
       releaseWorkflow,
@@ -79,10 +85,10 @@ void main() {
     );
     expect(releaseWorkflow, contains('if certs != {expected_cert}:'));
     expect(qualityWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6045'"));
+    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6046'"));
     expect(qualityWorkflow, contains('scripts.test_verify_release_apks'));
     expect(releaseWorkflow, contains('scripts.test_verify_play_bundle'));
-    expect(releaseWorkflow, contains('--build-number=60459'));
+    expect(releaseWorkflow, contains('--build-number=60469'));
     expect(
       releaseWorkflow,
       contains('flutter build appbundle --release --no-pub'),
@@ -94,8 +100,8 @@ void main() {
   test('Desktop package and installer share the stable marketing version', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final installer = File('windows/installer/ares.iss').readAsStringSync();
-    expect(pubspec, contains('msix_version: 5.3.1.0'));
-    expect(installer, contains('#define MyAppVersion "5.3.1"'));
+    expect(pubspec, contains('msix_version: 5.3.2.0'));
+    expect(installer, contains('#define MyAppVersion "5.3.2"'));
   });
 
   test(
@@ -117,14 +123,38 @@ void main() {
   );
 
   test(
-    'Store notes cover the base, every exact ABI split and full-private code',
+    'Store notes cover base, splits, full ARM64, Play, Automotive and store rules',
     () {
       const directory = 'fastlane/metadata/android/en-US/changelogs';
-      final notes = File('$directory/6044.txt').readAsStringSync();
+      final notes = File('$directory/6046.txt').readAsStringSync();
       expect(notes.trim(), isNotEmpty);
       expect(notes.runes.length, lessThanOrEqualTo(500));
-      for (final splitCode in [60441, 60442, 60443, 60444]) {
-        expect(File('$directory/$splitCode.txt').readAsStringSync(), notes);
+      for (final derivedCode in [
+        60461,
+        60462,
+        60463,
+        60464,
+        60469,
+        1000006046,
+      ]) {
+        expect(File('$directory/$derivedCode.txt').readAsStringSync(), notes);
+      }
+      for (final platform in ['play', 'ios', 'macos', 'windows']) {
+        expect(
+          File(
+            'docs/releases/5.3.2-store-notes/$platform.txt',
+          ).readAsStringSync(),
+          notes,
+        );
+      }
+      final forbidden = RegExp(
+        r'\b(android|ios|iphone|ipad|macos|mac|windows|linux|google play|play store|app store|microsoft store|f-droid|fdroid|github|apple|google|microsoft)\b',
+        caseSensitive: false,
+      );
+      expect(forbidden.hasMatch(notes), isFalse);
+      // Historical 6045 notes remain preserved.
+      for (final oldCode in [6045, 60451, 60452, 60453, 60459]) {
+        expect(File('$directory/$oldCode.txt').existsSync(), isTrue);
       }
     },
   );
