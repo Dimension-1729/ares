@@ -174,6 +174,7 @@ bool _unclosedInlineCodeBefore(String text, int offset) {
 /// Fast ASCII check for `MEDIA:` (any case) so text with no media markers
 /// skips the 58-extension alternation regex completely.
 bool _containsMediaPrefix(String text) {
+  if (text.length < 'MEDIA:'.length) return false;
   var colon = text.indexOf(':', 5);
   while (colon >= 5) {
     if ((text.codeUnitAt(colon - 5) | 0x20) == 0x6d /* m */ &&
