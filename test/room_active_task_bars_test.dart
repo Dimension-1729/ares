@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter/services.dart' show FontLoader, MethodCall, SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/screens/bots_screen.dart';
 import 'package:hermes_android/core/services/connection_mutation_barrier.dart';
@@ -114,6 +114,22 @@ Map<String, dynamic> _member(
       'profile': profile,
       'installation_id': 'peer-inst-1',
     },
+};
+
+Map<String, dynamic> _kanbanTaskRef({
+  String board = 'default',
+  required String taskId,
+  String? memberId,
+  int? executionGeneration,
+  String? sessionId,
+  String? sessionProfile,
+}) => {
+  'board': board,
+  'task_id': taskId,
+  'member_id': ?memberId,
+  'execution_generation': ?executionGeneration,
+  'session_id': ?sessionId,
+  'session_profile': ?sessionProfile,
 };
 
 Map<String, dynamic> _activityRow({
@@ -575,9 +591,18 @@ void main() {
           'sess-hermes-1': (profile: 'reviewer', title: 'Hermes Blocked Work'),
         });
         // Associated tasks only: t_active_1, t_active_2. Board also has t_global (unrelated).
+        // Updated from former Path B creator-Task.session_id fallback (bug):
+        // positive navigation requires a Core-attested direct worker tuple on
+        // groups.state.kanban_tasks[]. Synthetic UI DTO double (not native capture).
         gateway.state['kanban_tasks'] = [
-          {'board': 'default', 'task_id': 't_active_1'},
-          {'board': 'default', 'task_id': 't_active_2'},
+          _kanbanTaskRef(
+            taskId: 't_active_1',
+            memberId: 'm-one',
+            executionGeneration: 1,
+            sessionId: 'sess-athena-1',
+            sessionProfile: 'default',
+          ),
+          _kanbanTaskRef(taskId: 't_active_2'),
         ];
         final http = _MultiCardRoomHttp(fixture)
           ..setTasks([
@@ -654,7 +679,24 @@ void main() {
         await botsStep(tester, 4);
 
         // 2. Metadata-only refresh (no new chat messages) switches to MIXED (1 blocked + 1 active) -> RED precedence!
+        // Synthetic UI DTO double: Core emits attested direct worker tuple for blocked t_active_2.
         final logBefore = cloneRoomJson(gateway.log);
+        gateway.state['kanban_tasks'] = [
+          _kanbanTaskRef(
+            taskId: 't_active_1',
+            memberId: 'm-one',
+            executionGeneration: 1,
+            sessionId: 'sess-athena-1',
+            sessionProfile: 'default',
+          ),
+          _kanbanTaskRef(
+            taskId: 't_active_2',
+            memberId: 'm-two',
+            executionGeneration: 1,
+            sessionId: 'sess-hermes-1',
+            sessionProfile: 'reviewer',
+          ),
+        ];
         http.setTasks([
           {
             'id': 't_active_1',
@@ -755,6 +797,25 @@ void main() {
           ),
           findsOneWidget,
         );
+
+        // Verify AppBar Info/settings buttons are unobstructed and non-overlapping
+        // with the expanded dark/light mixed red strip and composer.
+        final infoBtn = find.byKey(const Key('room-conversation-info'));
+        final settingsBtn = find.byKey(const Key('room-settings-button'));
+        expect(infoBtn.hitTestable(), findsOneWidget);
+        expect(settingsBtn.hitTestable(), findsOneWidget);
+        final infoBounds = tester.getRect(infoBtn);
+        final settingsBounds = tester.getRect(settingsBtn);
+        final barBounds = tester.getRect(bar);
+        final composerBounds = tester.getRect(
+          find.byKey(const Key('room-pinned-composer')),
+        );
+        expect(infoBounds.overlaps(settingsBounds), isFalse);
+        expect(infoBounds.overlaps(barBounds), isFalse);
+        expect(settingsBounds.overlaps(barBounds), isFalse);
+        expect(barBounds.top, greaterThanOrEqualTo(infoBounds.bottom));
+        expect(barBounds.top, greaterThanOrEqualTo(settingsBounds.bottom));
+        expect(barBounds.bottom, lessThanOrEqualTo(composerBounds.top + 1));
 
         if (brightness == Brightness.dark) {
           await _capture(tester, boundary, 'kanban-bar-mixed-red-expanded-dark');
@@ -869,8 +930,18 @@ void main() {
           title: 'Synthetic Run $i',
         );
       }
+      // Updated from former Path B creator-Task.session_id fallback (bug):
+      // positive navigation requires explicit Core-attested direct worker tuples.
+      // Synthetic UI DTO double (not a production native capture claim).
       gateway.state['kanban_tasks'] = [
-        for (var i = 1; i <= 5; i++) {'board': 'default', 'task_id': 't_s_$i'},
+        for (var i = 1; i <= 5; i++)
+          _kanbanTaskRef(
+            taskId: 't_s_$i',
+            memberId: 'm-$i',
+            executionGeneration: 1,
+            sessionId: 'sess-p-$i',
+            sessionProfile: 'p$i',
+          ),
       ];
       final http = _MultiCardRoomHttp(fixture)
         ..setTasks([
@@ -1064,9 +1135,24 @@ void main() {
     (tester) async {
       final fixture = RoomContractFixture();
 
+      // Updated from former Path B creator-Task.session_id fallback (bug):
+      // positive fencing controls use synthetic Core-attested direct worker tuples
+      // on groups.state.kanban_tasks[] (not a production native capture claim).
+      List<Map<String, dynamic>> directFixtureTasks({int generation = 1}) => [
+        _kanbanTaskRef(
+          board: fixture.boardName,
+          taskId: fixture.taskId,
+          memberId: fixture.memberId,
+          executionGeneration: generation,
+          sessionId: fixture.sessionId,
+          sessionProfile: fixture.profile,
+        ),
+      ];
+
       // 1. Execution generation changes between tap and preflight confirm -> aborts without opening!
       {
         final gateway = _MultiSessionRoomGateway(fixture);
+        gateway.state['kanban_tasks'] = directFixtureTasks(generation: 1);
         final http = _MultiCardRoomHttp(fixture)
           ..setTasks([
             {
@@ -1085,8 +1171,7 @@ void main() {
         await botsStep(tester, 6);
 
         // Bump execution_generation on server right before user taps cached UI row.
-        ((gateway.state['driver_status'] as Map)['member_activity'][0]
-            as Map)['execution_generation'] = 2;
+        gateway.state['kanban_tasks'] = directFixtureTasks(generation: 2);
         await tester.tap(
           find.byKey(
             ValueKey('room-active-task-open-default/${fixture.taskId}'),
@@ -1101,6 +1186,7 @@ void main() {
       // 2. Owner switch while session.resume is held -> late authorized reply discarded!
       {
         final first = _MultiSessionRoomGateway(fixture);
+        first.state['kanban_tasks'] = directFixtureTasks(generation: 1);
         final held = first.resumeHold = Completer<Map<String, dynamic>>();
         final http = _MultiCardRoomHttp(fixture)
           ..setTasks([
@@ -1140,6 +1226,7 @@ void main() {
       // 3. Account mutation while session.resume is held -> discarded!
       {
         final gateway = _MultiSessionRoomGateway(fixture);
+        gateway.state['kanban_tasks'] = directFixtureTasks(generation: 1);
         final held = gateway.resumeHold = Completer<Map<String, dynamic>>();
         final http = _MultiCardRoomHttp(fixture)
           ..setTasks([
@@ -1179,6 +1266,7 @@ void main() {
       // 4. Room switch while session.resume is held -> discarded!
       {
         final gateway = _MultiSessionRoomGateway(fixture);
+        gateway.state['kanban_tasks'] = directFixtureTasks(generation: 1);
         final held = gateway.resumeHold = Completer<Map<String, dynamic>>();
         final http = _MultiCardRoomHttp(fixture)
           ..setTasks([
@@ -1223,6 +1311,905 @@ void main() {
         expect(opened, isEmpty);
         await _close(tester, owner);
       }
+    },
+  );
+
+  testWidgets(
+    'creator Task.session_id must NEVER open same-profile creator or unassigned never-started card; attested direct worker tuple opens worker',
+    (tester) async {
+      // Synthetic UI DTO double (not a production native capture claim).
+      final fixture = RoomContractFixture();
+      final gateway = _MultiSessionRoomGateway(fixture);
+      (gateway.state['room'] as Map)['name'] = 'Synthetic Creator Guard Room';
+      (gateway.state['room'] as Map)['members'] = [
+        _member('m-coord', 'default', 'Synthetic Coordinator'),
+      ];
+      // Same-profile coordinator is STILL actively running in the room.
+      (gateway.state['driver_status'] as Map)['member_activity'] = [
+        _activityRow(
+          memberId: 'm-coord',
+          status: 'running',
+          taskId: 'dtask:coord-live',
+          sessionId: 'sess-creator-live',
+          sessionProfile: 'default',
+          tool: 'terminal',
+        ),
+      ];
+      gateway.validSessions.addAll({
+        'sess-creator-live': (profile: 'default', title: 'Creator Session'),
+        'sess-worker-actual': (profile: 'default', title: 'Actual Worker Run'),
+      });
+
+      // Card 1: same-profile assignee, creator Task.session_id set, NO worker tuple yet.
+      // Card 2: unassigned never-started card, creator Task.session_id set, NO worker tuple.
+      // Card 3: same-profile separate worker accepted card -> explicit direct worker tuple
+      //         while board Task.session_id STILL records the originating creator session.
+      gateway.state['kanban_tasks'] = [
+        _kanbanTaskRef(taskId: 't_same_prof_no_worker'),
+        _kanbanTaskRef(taskId: 't_unassigned_never_started'),
+        _kanbanTaskRef(
+          taskId: 't_separate_worker_attested',
+          memberId: 'm-coord',
+          executionGeneration: 2,
+          sessionId: 'sess-worker-actual',
+          sessionProfile: 'default',
+        ),
+      ];
+      final http = _MultiCardRoomHttp(fixture)
+        ..setTasks([
+          {
+            'id': 't_same_prof_no_worker',
+            'title': 'Same-Profile Assigned Before Worker Attestation',
+            'status': 'running',
+            'assignee': 'default',
+            'session_id': 'sess-creator-live',
+          },
+          {
+            'id': 't_unassigned_never_started',
+            'title': 'Unassigned Never Started Card',
+            'status': 'ready',
+            'assignee': null,
+            'session_id': 'sess-creator-live',
+          },
+          {
+            'id': 't_separate_worker_attested',
+            'title': 'Separate Worker Accepted Card',
+            'status': 'running',
+            'assignee': 'default',
+            'session_id': 'sess-creator-live',
+          },
+        ]);
+      final owner = roomContractOwner(gateway, http);
+      final opened = <BotChatPage>[];
+
+      await tester.pumpWidget(_buildRoomApp(owner, gateway, opened));
+      await _ready(tester);
+      await tester.tap(find.byKey(const Key('room-active-tasks-toggle')));
+      await botsStep(tester, 6);
+
+      // 1 & 2: Both cards MUST remain visible in the active bar, but DISABLED (never open creator!).
+      for (final id in [
+        't_same_prof_no_worker',
+        't_unassigned_never_started',
+      ]) {
+        final row = find.byKey(ValueKey('room-active-task-row-default/$id'));
+        expect(row, findsOneWidget, reason: '$id must stay visible');
+        final ink = find.byKey(ValueKey('room-active-task-open-default/$id'));
+        expect(
+          tester.widget<InkWell>(ink).onTap,
+          isNull,
+          reason: '$id must NOT fall back to creator Task.session_id',
+        );
+        expect(
+          find.descendant(
+            of: ink,
+            matching: find.text('Current chat unavailable'),
+          ),
+          findsOneWidget,
+        );
+      }
+      expect(gateway.named('session.resume'), isEmpty);
+
+      // 3: Card with explicit direct worker tuple opens the WORKER session, NEVER creator!
+      final workerOpen = find.byKey(
+        const ValueKey(
+          'room-active-task-open-default/t_separate_worker_attested',
+        ),
+      );
+      expect(tester.widget<InkWell>(workerOpen).onTap, isNotNull);
+      await tester.scrollUntilVisible(
+        workerOpen,
+        60,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('room-active-tasks-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await botsStep(tester, 3);
+      await tester.tap(workerOpen);
+      await botsStep(tester, 12);
+      expect(opened, hasLength(1));
+      expect(opened.single.storedId, 'sess-worker-actual');
+      expect(opened.single.profile, 'default');
+      expect(opened.single.storedId, isNot('sess-creator-live'));
+      expect(gateway.named('session.resume'), hasLength(1));
+      expect(
+        gateway.named('session.resume').single.params['session_id'],
+        'sess-worker-actual',
+      );
+
+      expect(tester.takeException(), isNull);
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets(
+    'partial or malformed optional worker tuples stay visible, disable open, and NEVER downgrade to creator fallback',
+    (tester) async {
+      // Synthetic UI DTO double (not a production native capture claim).
+      final fixture = RoomContractFixture();
+      final gateway = _MultiSessionRoomGateway(fixture);
+      (gateway.state['room'] as Map)['members'] = [
+        _member('m-coord', 'default', 'Synthetic Coordinator'),
+      ];
+      (gateway.state['driver_status'] as Map)['member_activity'] = [
+        _activityRow(
+          memberId: 'm-coord',
+          status: 'running',
+          taskId: 'dtask:coord-live',
+          sessionId: 'sess-creator-live',
+          sessionProfile: 'default',
+          tool: 'terminal',
+        ),
+      ];
+      gateway.validSessions['sess-creator-live'] = (
+        profile: 'default',
+        title: 'Creator Live',
+      );
+      gateway.state['kanban_tasks'] = [
+        // Missing execution_generation
+        {
+          'board': 'default',
+          'task_id': 't_partial_no_gen',
+          'member_id': 'm-coord',
+          'session_id': 'sess-worker-1',
+          'session_profile': 'default',
+        },
+        // Invalid execution_generation < 1
+        {
+          'board': 'default',
+          'task_id': 't_bad_gen_zero',
+          'member_id': 'm-coord',
+          'execution_generation': 0,
+          'session_id': 'sess-worker-2',
+          'session_profile': 'default',
+        },
+        // Malformed session_profile
+        {
+          'board': 'default',
+          'task_id': 't_bad_profile',
+          'member_id': 'm-coord',
+          'execution_generation': 1,
+          'session_id': 'sess-worker-3',
+          'session_profile': '../bad',
+        },
+      ];
+      final http = _MultiCardRoomHttp(fixture)
+        ..setTasks([
+          {
+            'id': 't_partial_no_gen',
+            'title': 'Partial Missing Generation',
+            'status': 'blocked',
+            'assignee': 'default',
+            'session_id': 'sess-creator-live',
+          },
+          {
+            'id': 't_bad_gen_zero',
+            'title': 'Zero Generation Tuple',
+            'status': 'running',
+            'assignee': 'default',
+            'session_id': 'sess-creator-live',
+          },
+          {
+            'id': 't_bad_profile',
+            'title': 'Malformed Profile Tuple',
+            'status': 'running',
+            'assignee': 'default',
+            'session_id': 'sess-creator-live',
+          },
+        ]);
+      final owner = roomContractOwner(gateway, http);
+      final opened = <BotChatPage>[];
+
+      await tester.pumpWidget(_buildRoomApp(owner, gateway, opened));
+      await _ready(tester);
+      await tester.tap(find.byKey(const Key('room-active-tasks-toggle')));
+      await botsStep(tester, 6);
+
+      for (final id in ['t_partial_no_gen', 't_bad_gen_zero', 't_bad_profile']) {
+        expect(
+          find.byKey(ValueKey('room-active-task-row-default/$id')),
+          findsOneWidget,
+          reason: '$id has valid board/task association and must remain visible',
+        );
+        final ink = find.byKey(ValueKey('room-active-task-open-default/$id'));
+        expect(
+          tester.widget<InkWell>(ink).onTap,
+          isNull,
+          reason: '$id malformed tuple must fail closed and never fallback',
+        );
+        expect(
+          find.descendant(
+            of: ink,
+            matching: find.text('Current chat unavailable'),
+          ),
+          findsOneWidget,
+        );
+      }
+      expect(opened, isEmpty);
+      expect(gateway.named('session.resume'), isEmpty);
+      expect(tester.takeException(), isNull);
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets(
+    'conflicting duplicate board/task generation tuples keep card visible but disabled; identical duplicates dedupe and open exact session',
+    (tester) async {
+      // Synthetic UI DTO double (not a production native capture claim).
+      final fixture = RoomContractFixture();
+      final gateway = _MultiSessionRoomGateway(fixture);
+      (gateway.state['room'] as Map)['members'] = [
+        _member('m-one', 'default', 'Synthetic Worker One'),
+      ];
+      (gateway.state['driver_status'] as Map)['member_activity'] = [];
+      gateway.validSessions.addAll({
+        'sess-gen-1': (profile: 'default', title: 'Stale Gen 1'),
+        'sess-gen-2': (profile: 'default', title: 'New Gen 2'),
+        'sess-dup-ok': (profile: 'default', title: 'Identical Dedupe Run'),
+      });
+      gateway.state['kanban_tasks'] = [
+        // Conflicting generation duplicates -> MUST NOT head-first open sess-gen-1!
+        _kanbanTaskRef(
+          taskId: 't_conflict_gen',
+          memberId: 'm-one',
+          executionGeneration: 1,
+          sessionId: 'sess-gen-1',
+          sessionProfile: 'default',
+        ),
+        _kanbanTaskRef(
+          taskId: 't_conflict_gen',
+          memberId: 'm-one',
+          executionGeneration: 2,
+          sessionId: 'sess-gen-2',
+          sessionProfile: 'default',
+        ),
+        // Conflicting attested vs legacy duplicate -> fail closed, keep visible!
+        _kanbanTaskRef(
+          taskId: 't_conflict_legacy',
+          memberId: 'm-one',
+          executionGeneration: 1,
+          sessionId: 'sess-gen-1',
+          sessionProfile: 'default',
+        ),
+        _kanbanTaskRef(taskId: 't_conflict_legacy'),
+        // Identical duplicates -> dedupe and allow open!
+        _kanbanTaskRef(
+          taskId: 't_identical_dup',
+          memberId: 'm-one',
+          executionGeneration: 1,
+          sessionId: 'sess-dup-ok',
+          sessionProfile: 'default',
+        ),
+        _kanbanTaskRef(
+          taskId: 't_identical_dup',
+          memberId: 'm-one',
+          executionGeneration: 1,
+          sessionId: 'sess-dup-ok',
+          sessionProfile: 'default',
+        ),
+      ];
+      final http = _MultiCardRoomHttp(fixture)
+        ..setTasks([
+          {
+            'id': 't_conflict_gen',
+            'title': 'Conflicting Generation Card',
+            'status': 'blocked',
+            'assignee': 'default',
+            'session_id': null,
+          },
+          {
+            'id': 't_conflict_legacy',
+            'title': 'Conflicting Legacy vs Attested Card',
+            'status': 'running',
+            'assignee': 'default',
+            'session_id': null,
+          },
+          {
+            'id': 't_identical_dup',
+            'title': 'Identical Duplicate Tuple Card',
+            'status': 'running',
+            'assignee': 'default',
+            'session_id': null,
+          },
+        ]);
+      final owner = roomContractOwner(gateway, http);
+      final opened = <BotChatPage>[];
+
+      await tester.pumpWidget(_buildRoomApp(owner, gateway, opened));
+      await _ready(tester);
+      await tester.tap(find.byKey(const Key('room-active-tasks-toggle')));
+      await botsStep(tester, 6);
+
+      for (final id in ['t_conflict_gen', 't_conflict_legacy']) {
+        expect(
+          find.byKey(ValueKey('room-active-task-row-default/$id')),
+          findsOneWidget,
+          reason: '$id must remain visible when board/task association confirmed',
+        );
+        final ink = find.byKey(ValueKey('room-active-task-open-default/$id'));
+        expect(
+          tester.widget<InkWell>(ink).onTap,
+          isNull,
+          reason: '$id conflicting duplicate must NOT head-first open',
+        );
+      }
+
+      // Identical duplicate deduplicates to a single row and opens sess-dup-ok.
+      final okRow = find.byKey(
+        const ValueKey('room-active-task-row-default/t_identical_dup'),
+      );
+      expect(okRow, findsOneWidget);
+      final okOpen = find.byKey(
+        const ValueKey('room-active-task-open-default/t_identical_dup'),
+      );
+      expect(tester.widget<InkWell>(okOpen).onTap, isNotNull);
+      await tester.scrollUntilVisible(
+        okOpen,
+        60,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('room-active-tasks-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await botsStep(tester, 3);
+      await tester.tap(okOpen);
+      await botsStep(tester, 12);
+      expect(opened, hasLength(1));
+      expect(opened.single.storedId, 'sess-dup-ok');
+      expect(opened.single.profile, 'default');
+      expect(gateway.named('session.resume'), hasLength(1));
+
+      expect(tester.takeException(), isNull);
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets(
+    'blocked card opens retained attested last worker session after ordinary room discussion settled',
+    (tester) async {
+      // Synthetic UI DTO double (not a production native capture claim).
+      final fixture = RoomContractFixture();
+      final gateway = _MultiSessionRoomGateway(fixture)
+        ..state = fixture.settled
+        ..log = fixture.settledLog;
+      (gateway.state['room'] as Map)['name'] = 'Synthetic Settled Blocked Room';
+      (gateway.state['room'] as Map)['members'] = [
+        _member('m-coord', 'default', 'Synthetic Athena'),
+        _member('m-worker', 'reviewer', 'Synthetic Hermes'),
+      ];
+      // Ordinary discussion has settled (running=false, empty member_activity).
+      (gateway.state['driver_status'] as Map)['running'] = false;
+      (gateway.state['driver_status'] as Map)['member_activity'] = [];
+      gateway.validSessions['sess-worker-blocked-last'] = (
+        profile: 'reviewer',
+        title: 'Hermes Blocked Attempt 3',
+      );
+      gateway.state['kanban_tasks'] = [
+        _kanbanTaskRef(
+          taskId: 't_blocked_after_settle',
+          memberId: 'm-worker',
+          executionGeneration: 3,
+          sessionId: 'sess-worker-blocked-last',
+          sessionProfile: 'reviewer',
+        ),
+      ];
+      final http = _MultiCardRoomHttp(fixture)
+        ..setTasks([
+          {
+            'id': 't_blocked_after_settle',
+            'title': 'Blocked Task Retained After Settled',
+            'status': 'blocked',
+            'assignee': 'reviewer',
+            'session_id': 'sess-creator-originating',
+          },
+        ]);
+      final owner = roomContractOwner(gateway, http);
+      final opened = <BotChatPage>[];
+
+      await tester.pumpWidget(_buildRoomApp(owner, gateway, opened));
+      await _ready(tester);
+
+      final bar = find.byKey(const Key('room-active-tasks-bar'));
+      expect(bar.hitTestable(), findsOneWidget);
+      expect(
+        find.descendant(of: bar, matching: find.textContaining('1 blocked')),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(const Key('room-active-tasks-toggle')));
+      await botsStep(tester, 6);
+      final openFinder = find.byKey(
+        const ValueKey(
+          'room-active-task-open-default/t_blocked_after_settle',
+        ),
+      );
+      expect(tester.widget<InkWell>(openFinder).onTap, isNotNull);
+      await tester.tap(openFinder);
+      await botsStep(tester, 12);
+
+      expect(opened, hasLength(1));
+      expect(opened.single.storedId, 'sess-worker-blocked-last');
+      expect(opened.single.profile, 'reviewer');
+      expect(gateway.named('session.resume'), hasLength(1));
+      expect(
+        gateway.named('session.resume').single.params['session_id'],
+        'sess-worker-blocked-last',
+      );
+
+      expect(tester.takeException(), isNull);
+      await _close(tester, owner);
+    },
+  );
+
+  testWidgets(
+    'direct-tuple Kanban navigation rejects generation bump or capability revocation while session.resume await is in flight',
+    (tester) async {
+      // Synthetic UI DTO double (not a production native capture claim).
+      final fixture = RoomContractFixture();
+
+      // 1. Generation changes around await session.resume -> post-resume recheck rejects!
+      {
+        final gateway = _MultiSessionRoomGateway(fixture);
+        final held = gateway.resumeHold = Completer<Map<String, dynamic>>();
+        (gateway.state['room'] as Map)['members'] = [
+          _member('m-one', 'default', 'Synthetic Worker'),
+        ];
+        gateway.validSessions['sess-direct-g1'] = (
+          profile: 'default',
+          title: 'Worker Gen 1',
+        );
+        gateway.state['kanban_tasks'] = [
+          _kanbanTaskRef(
+            taskId: 't_gen_inflight',
+            memberId: 'm-one',
+            executionGeneration: 1,
+            sessionId: 'sess-direct-g1',
+            sessionProfile: 'default',
+          ),
+        ];
+        final http = _MultiCardRoomHttp(fixture)
+          ..setTasks([
+            {
+              'id': 't_gen_inflight',
+              'title': 'Inflight Generation Drift Task',
+              'status': 'running',
+              'assignee': 'default',
+              'session_id': null,
+            },
+          ]);
+        final owner = roomContractOwner(gateway, http);
+        final opened = <BotChatPage>[];
+        await tester.pumpWidget(_buildRoomApp(owner, gateway, opened));
+        await _ready(tester);
+        await tester.tap(find.byKey(const Key('room-active-tasks-toggle')));
+        await botsStep(tester, 6);
+        await tester.tap(
+          find.byKey(
+            const ValueKey('room-active-task-open-default/t_gen_inflight'),
+          ),
+        );
+        await botsStep(tester, 8);
+        expect(gateway.named('session.resume'), hasLength(1));
+
+        // Server advances card attempt to generation 2 before session.resume returns.
+        gateway.state['kanban_tasks'] = [
+          _kanbanTaskRef(
+            taskId: 't_gen_inflight',
+            memberId: 'm-one',
+            executionGeneration: 2,
+            sessionId: 'sess-direct-g2',
+            sessionProfile: 'default',
+          ),
+        ];
+        final reply = fixture.resume;
+        reply['session_id'] = 'sess-direct-g1';
+        reply['stored_session_id'] = 'sess-direct-g1';
+        (reply['info'] as Map)['profile_name'] = 'default';
+        held.complete({'result': reply});
+        await botsStep(tester, 12);
+        expect(opened, isEmpty);
+        await _close(tester, owner);
+      }
+
+      // 2. Navigation capability revoked while session.resume await is in flight -> rejects!
+      {
+        final gateway = _MultiSessionRoomGateway(fixture);
+        final held = gateway.resumeHold = Completer<Map<String, dynamic>>();
+        (gateway.state['room'] as Map)['members'] = [
+          _member('m-one', 'default', 'Synthetic Worker'),
+        ];
+        gateway.validSessions['sess-direct-cap'] = (
+          profile: 'default',
+          title: 'Worker Cap Check',
+        );
+        gateway.state['kanban_tasks'] = [
+          _kanbanTaskRef(
+            taskId: 't_cap_inflight',
+            memberId: 'm-one',
+            executionGeneration: 1,
+            sessionId: 'sess-direct-cap',
+            sessionProfile: 'default',
+          ),
+        ];
+        final http = _MultiCardRoomHttp(fixture)
+          ..setTasks([
+            {
+              'id': 't_cap_inflight',
+              'title': 'Inflight Capability Revoke Task',
+              'status': 'blocked',
+              'assignee': 'default',
+              'session_id': null,
+            },
+          ]);
+        final owner = roomContractOwner(gateway, http);
+        final opened = <BotChatPage>[];
+        await tester.pumpWidget(_buildRoomApp(owner, gateway, opened));
+        await _ready(tester);
+        await tester.tap(find.byKey(const Key('room-active-tasks-toggle')));
+        await botsStep(tester, 6);
+        await tester.tap(
+          find.byKey(
+            const ValueKey('room-active-task-open-default/t_cap_inflight'),
+          ),
+        );
+        await botsStep(tester, 8);
+        expect(gateway.named('session.resume'), hasLength(1));
+
+        // Revoke navigation capability before session.resume returns.
+        (gateway.caps['features'] as List).remove(
+          RoomObservationFeatures.navigation,
+        );
+        final reply = fixture.resume;
+        reply['session_id'] = 'sess-direct-cap';
+        reply['stored_session_id'] = 'sess-direct-cap';
+        (reply['info'] as Map)['profile_name'] = 'default';
+        held.complete({'result': reply});
+        await botsStep(tester, 12);
+        expect(opened, isEmpty);
+        await _close(tester, owner);
+      }
+    },
+  );
+
+  testWidgets(
+    'normal phone height multi-agent expansion shows 2+ rows simultaneously, dismisses keyboard via TextInput.hide, hits all 4 agents, and keeps AppBar Info/settings bounds unobstructed',
+    (tester) async {
+      // Synthetic UI DTO double (not a production native capture claim).
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final textInputMethods = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.textInput,
+        (MethodCall call) async {
+          textInputMethods.add(call.method);
+          return null;
+        },
+      );
+      addTearDown(() {
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.textInput,
+          null,
+        );
+        // Restore default testTextInput handler.
+        tester.testTextInput.register();
+      });
+
+      final fixture = RoomContractFixture();
+      final gateway = _MultiSessionRoomGateway(fixture);
+      final members = [
+        _member('ag-1', 'alpha', 'Synthetic Alpha'),
+        _member('ag-2', 'beta', 'Synthetic Beta'),
+        _member('ag-3', 'gamma', 'Synthetic Gamma'),
+        _member('ag-4', 'delta', 'Synthetic Delta'),
+      ];
+      (gateway.state['room'] as Map)['name'] = 'Synthetic Group Ops';
+      (gateway.state['room'] as Map)['members'] = members;
+      (gateway.state['driver_status'] as Map)['member_activity'] = [
+        _activityRow(
+          memberId: 'ag-1',
+          status: 'running',
+          taskId: 'dtask:alpha-1',
+          sessionId: 'sess-alpha-1',
+          sessionProfile: 'alpha',
+          tool: 'terminal',
+        ),
+        _activityRow(
+          memberId: 'ag-2',
+          status: 'running',
+          taskId: 'dtask:beta-1',
+          sessionId: 'sess-beta-1',
+          sessionProfile: 'beta',
+          tool: 'search_files',
+        ),
+        _activityRow(
+          memberId: 'ag-3',
+          status: 'running',
+          taskId: 'dtask:gamma-1',
+          sessionId: 'sess-gamma-1',
+          sessionProfile: 'gamma',
+          tool: 'read_file',
+        ),
+        _activityRow(
+          memberId: 'ag-4',
+          status: 'queued',
+          taskId: 'dtask:delta-1',
+          sessionId: 'sess-delta-1',
+          sessionProfile: 'delta',
+          tool: 'patch',
+        ),
+      ];
+      gateway.validSessions.addAll({
+        'sess-alpha-1': (profile: 'alpha', title: 'Synthetic Alpha Run'),
+        'sess-beta-1': (profile: 'beta', title: 'Synthetic Beta Run'),
+        'sess-gamma-1': (profile: 'gamma', title: 'Synthetic Gamma Run'),
+        'sess-delta-1': (profile: 'delta', title: 'Synthetic Delta Run'),
+      });
+      gateway.state['kanban_tasks'] = [
+        _kanbanTaskRef(
+          taskId: 't_blk_1',
+          memberId: 'ag-1',
+          executionGeneration: 1,
+          sessionId: 'sess-alpha-1',
+          sessionProfile: 'alpha',
+        ),
+      ];
+      final http = _MultiCardRoomHttp(fixture)
+        ..setTasks([
+          {
+            'id': 't_blk_1',
+            'title': 'Synthetic Blocked Card',
+            'status': 'blocked',
+            'assignee': 'alpha',
+            'session_id': null,
+          },
+        ]);
+      final owner = roomContractOwner(gateway, http);
+      final opened = <BotChatPage>[];
+      final boundary = GlobalKey();
+
+      await tester.pumpWidget(
+        _buildRoomApp(owner, gateway, opened, boundary: boundary),
+      );
+      await _ready(tester);
+
+      // Focus composer first, then expand working-agents panel and verify keyboard dismiss.
+      await tester.tap(find.byKey(const Key('room-message-input')));
+      await botsStep(tester, 4);
+      textInputMethods.clear();
+
+      await tester.tap(find.byKey(const Key('room-working-agents-toggle')));
+      await botsStep(tester, 6);
+      expect(
+        textInputMethods,
+        contains('TextInput.hide'),
+        reason: 'Expanding working agents must invoke TextInput.hide',
+      );
+
+      final scrollFinder = find.byKey(const Key('room-working-agents-scroll'));
+      expect(scrollFinder, findsOneWidget);
+      final viewport = tester.getRect(scrollFinder);
+
+      // Normal phone height (390x844, keyboard dismissed): at least 2 agent rows
+      // must be simultaneously fully visible and hittable without scrolling!
+      var simultaneouslyVisible = 0;
+      for (final memberId in ['ag-1', 'ag-2', 'ag-3', 'ag-4']) {
+        final f = find.byKey(ValueKey('room-open-agent-$memberId'));
+        final r = tester.getRect(f);
+        if (r.top >= viewport.top - 0.5 &&
+            r.bottom <= viewport.bottom + 0.5 &&
+            f.hitTestable().evaluate().length == 1) {
+          simultaneouslyVisible++;
+        }
+      }
+      expect(
+        simultaneouslyVisible,
+        greaterThanOrEqualTo(2),
+        reason: 'Normal phone height must show 2+ working-agent rows at once',
+      );
+
+      // Verify AppBar Info/settings buttons are unobstructed and non-overlapping.
+      final infoFinder = find.byKey(const Key('room-conversation-info'));
+      final settingsFinder = find.byKey(const Key('room-settings-button'));
+      final barFinder = find.byKey(const Key('room-active-tasks-bar'));
+      expect(infoFinder.hitTestable(), findsOneWidget);
+      expect(settingsFinder.hitTestable(), findsOneWidget);
+      final infoRect = tester.getRect(infoFinder);
+      final settingsRect = tester.getRect(settingsFinder);
+      final barRect = tester.getRect(barFinder);
+      expect(infoRect.overlaps(settingsRect), isFalse);
+      expect(infoRect.overlaps(barRect), isFalse);
+      expect(settingsRect.overlaps(barRect), isFalse);
+      expect(barRect.top, greaterThanOrEqualTo(infoRect.bottom));
+      expect(barRect.top, greaterThanOrEqualTo(settingsRect.bottom));
+
+      await _capture(tester, boundary, 'working-agents-4-normal-height');
+
+      // Every agent must be reachable/hittable through scroll and open its exact session.
+      final scrollable = find
+          .descendant(of: scrollFinder, matching: find.byType(Scrollable))
+          .first;
+      for (final (memberId, expectedSession, expectedProfile) in [
+        ('ag-1', 'sess-alpha-1', 'alpha'),
+        ('ag-2', 'sess-beta-1', 'beta'),
+        ('ag-3', 'sess-gamma-1', 'gamma'),
+        ('ag-4', 'sess-delta-1', 'delta'),
+      ]) {
+        final openFinder = find.byKey(ValueKey('room-open-agent-$memberId'));
+        await tester.scrollUntilVisible(
+          openFinder,
+          60,
+          scrollable: scrollable,
+        );
+        await botsStep(tester, 3);
+        _expectVisibleInViewport(tester, openFinder, viewport);
+        opened.clear();
+        await tester.tap(openFinder);
+        await botsStep(tester, 12);
+        expect(opened, hasLength(1));
+        expect(opened.single.storedId, expectedSession);
+        expect(opened.single.profile, expectedProfile);
+      }
+
+      // Also verify expanding active-tasks bar dismisses keyboard via TextInput.hide
+      // and keeps Info/settings unobstructed!
+      await tester.tap(find.byKey(const Key('room-message-input')));
+      await botsStep(tester, 4);
+      textInputMethods.clear();
+      await tester.tap(find.byKey(const Key('room-active-tasks-toggle')));
+      await botsStep(tester, 6);
+      expect(
+        textInputMethods,
+        contains('TextInput.hide'),
+        reason: 'Expanding active tasks bar must invoke TextInput.hide',
+      );
+      expect(infoFinder.hitTestable(), findsOneWidget);
+      expect(settingsFinder.hitTestable(), findsOneWidget);
+      expect(
+        tester.getRect(barFinder).overlaps(tester.getRect(infoFinder)),
+        isFalse,
+      );
+      expect(
+        tester.getRect(barFinder).overlaps(tester.getRect(settingsFinder)),
+        isFalse,
+      );
+
+      expect(tester.takeException(), isNull);
+      await _close(tester, owner);
+    },
+  );
+
+  test(
+    'RoomKanbanReferences.parse classifies absent, attested, malformed and conflicting tuples and currentRoomKanbanTaskSession rejects member_activity generation drift',
+    () {
+      final parsed = RoomKanbanReferences.parse({
+        'kanban_tasks': [
+          {'board': 'default', 'task_id': 't_legacy'},
+          {'board': 'default', 'task_id': 't_legacy'},
+          {
+            'board': 'default',
+            'task_id': 't_ok',
+            'member_id': 'm-1',
+            'execution_generation': 2,
+            'session_id': 'sess-ok',
+            'session_profile': 'alpha',
+          },
+          {
+            'board': 'default',
+            'task_id': 't_ok',
+            'member_id': 'm-1',
+            'execution_generation': 2,
+            'session_id': 'sess-ok',
+            'session_profile': 'alpha',
+          },
+          {
+            'board': 'default',
+            'task_id': 't_malformed',
+            'member_id': 'm-1',
+            'session_id': 'sess-partial',
+          },
+          {
+            'board': 'default',
+            'task_id': 't_conflict',
+            'member_id': 'm-1',
+            'execution_generation': 1,
+            'session_id': 'sess-1',
+            'session_profile': 'alpha',
+          },
+          {
+            'board': 'default',
+            'task_id': 't_conflict',
+            'member_id': 'm-1',
+            'execution_generation': 2,
+            'session_id': 'sess-2',
+            'session_profile': 'alpha',
+          },
+        ],
+      });
+      expect(parsed.status, RoomKanbanReferenceStatus.ready);
+      expect(parsed.cards.map((c) => c.taskId).toList(), [
+        't_legacy',
+        't_ok',
+        't_malformed',
+        't_conflict',
+      ]);
+      final byId = {for (final c in parsed.cards) c.taskId: c};
+      expect(byId['t_legacy']!.sessionStatus, RoomKanbanSessionStatus.absent);
+      expect(byId['t_legacy']!.sessionReference, isNull);
+      expect(byId['t_ok']!.sessionStatus, RoomKanbanSessionStatus.attested);
+      expect(byId['t_ok']!.sessionReference?.sessionId, 'sess-ok');
+      expect(
+        byId['t_malformed']!.sessionStatus,
+        RoomKanbanSessionStatus.malformed,
+      );
+      expect(byId['t_malformed']!.sessionReference, isNull);
+      expect(
+        byId['t_conflict']!.sessionStatus,
+        RoomKanbanSessionStatus.conflicting,
+      );
+      expect(byId['t_conflict']!.sessionReference, isNull);
+
+      final fixture = RoomContractFixture();
+      final caps = RoomCapabilities.fromJson(fixture.capabilities);
+      final room = RoomSummary.fromJson({
+        ...(fixture.active['room'] as Map),
+        'members': [_member('m-1', 'alpha', 'Alpha')],
+      });
+      final contradictingDriver = RoomDriverStatus.fromJson({
+        ...(fixture.active['driver_status'] as Map),
+        'member_activity': [
+          _activityRow(
+            memberId: 'm-1',
+            status: 'running',
+            taskId: 't_ok',
+            executionGeneration: 3,
+            sessionId: 'sess-new',
+            sessionProfile: 'alpha',
+          ),
+        ],
+      });
+      expect(
+        currentRoomKanbanTaskSession(
+          room: room,
+          driver: contradictingDriver,
+          capabilities: caps,
+          references: parsed,
+          board: 'default',
+          taskId: 't_ok',
+          status: 'running',
+          confirmed: true,
+          archived: false,
+          assignee: 'alpha',
+        ),
+        isNull,
+      );
     },
   );
 

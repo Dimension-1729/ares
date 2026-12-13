@@ -5283,7 +5283,6 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           confirmed: card.confirmed,
           archived: card.archived,
           assignee: card.assignee,
-          sessionId: card.sessionId,
         )
       : null;
 
@@ -5305,7 +5304,6 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       confirmed: card.confirmed,
       archived: card.archived,
       assignee: card.assignee,
-      sessionId: card.sessionId,
     );
     if (resolved != null) return resolved.member;
     final assignee = card.assignee;
@@ -5314,6 +5312,12 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         .where((m) => !m.isPeer && m.profile == assignee)
         .toList();
     return localMatches.length == 1 ? localMatches.single : null;
+  }
+
+  void _dismissComposerKeyboard() {
+    _messageFocus.unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
+    unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.hide'));
   }
 
   Future<void> _openWorkingReference({
@@ -5344,13 +5348,26 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         roomId == widget.room.roomId &&
         _owns(target);
     try {
-      final capabilities = await target.roomCapabilities();
+      var capabilities = await target.roomCapabilities();
       if (!current()) return;
       setState(() {
         _caps = capabilities;
         _syncRoomKanban();
       });
-      Future<bool> confirm() async {
+      Future<bool> confirm({bool refreshCapabilities = false}) async {
+        if (refreshCapabilities) {
+          capabilities = await target.roomCapabilities();
+          if (!current()) return false;
+          setState(() {
+            _caps = capabilities;
+            _syncRoomKanban();
+          });
+          if (!capabilities.features.contains(
+            RoomObservationFeatures.navigation,
+          )) {
+            return false;
+          }
+        }
         final version = ++_roomStateVersion;
         final state = await target.roomState(roomId);
         if (!current() || version != _roomStateVersion) return false;
@@ -5368,7 +5385,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         return;
       }
       final receipt = await target.resumeRoomMemberSession(shown);
-      if (!current() || !await confirm() || !current()) return;
+      if (!current() ||
+          !await confirm(refreshCapabilities: true) ||
+          !current()) {
+        return;
+      }
       if (!mounted) return;
       if (!current() || !confirmLive()) {
         return;
@@ -5486,7 +5507,6 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           confirmed: live.confirmed,
           archived: live.archived,
           assignee: live.assignee,
-          sessionId: live.sessionId,
         );
         return resolved?.member.memberId == member.memberId &&
             resolved?.reference.identity == shown.identity;
@@ -6509,7 +6529,6 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       confirmed: card.confirmed,
       archived: card.archived,
       assignee: card.assignee,
-      sessionId: card.sessionId,
     );
 
     bool canOpenDisplayedKanbanTask(ChatKanbanCard card) {
@@ -6984,7 +7003,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                               scrollController: _activeTasksScroll,
                               onToggle: () {
                                 final opening = !_activeTasksExpanded;
-                                if (opening) _messageFocus.unfocus();
+                                if (opening) _dismissComposerKeyboard();
                                 setState(() {
                                   _activeTasksExpanded = opening;
                                   if (opening) _workingAgentsExpanded = false;
@@ -7269,7 +7288,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                             final opening =
                                                 !_workingAgentsExpanded;
                                             if (opening) {
-                                              _messageFocus.unfocus();
+                                              _dismissComposerKeyboard();
                                             }
                                             setState(() {
                                               _workingAgentsExpanded = opening;

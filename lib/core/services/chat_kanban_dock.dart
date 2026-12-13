@@ -224,8 +224,9 @@ class ChatKanbanCard {
   /// what the tool call said.
   final bool confirmed;
 
-  /// Canonical session ID reported by the board card (`Task.session_id`), when
-  /// present. Never guessed or synthesized.
+  /// Originating creation-scope session ID reported by the board card
+  /// (`Task.session_id`), when present. Ordinary dock metadata only — never
+  /// worker-navigation authority.
   final String? sessionId;
 
   /// Finished work: drawn dimmed, and the only rows that can be dismissed.

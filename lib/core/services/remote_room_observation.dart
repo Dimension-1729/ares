@@ -227,9 +227,12 @@ RoomMemberSessionReference? currentRoomMemberTaskSession({
   return current;
 }
 
-/// Resolve the exact attested current local working session for a confirmed
-/// active/blocked room-associated Kanban card. Never guesses from title,
-/// assignee alone, canonical chat, or unlinked board cards.
+/// Resolve the exact Core-attested direct local worker session for a
+/// confirmed active/blocked room-associated Kanban card.
+///
+/// Never uses board `Task.session_id` (originating creator session), never
+/// downgrades partial/malformed or conflicting tuples, and never guesses from
+/// title, assignee alone, canonical chat, or unlinked board cards.
 ({RoomMember member, RoomMemberSessionReference reference})?
 currentRoomKanbanTaskSession({
   required RoomSummary room,
@@ -242,7 +245,6 @@ currentRoomKanbanTaskSession({
   required bool confirmed,
   required bool archived,
   required String? assignee,
-  required String? sessionId,
 }) {
   if (room.disbanded ||
       board == null ||
@@ -260,52 +262,34 @@ currentRoomKanbanTaskSession({
       .toList();
   if (linked.length != 1) return null;
 
-  // Path A: explicit attested session reference carried directly on the room's
-  // authoritative `kanban_tasks` entry.
-  final direct = linked.single.sessionReference;
-  if (direct != null) {
-    if (direct.taskId != taskId) return null;
-    final local = _uniqueLocalRoomMember(room, direct.memberId);
-    if (local == null || local.profile != direct.profile) return null;
-    if (assignee != null && assignee != direct.profile) return null;
-    return (member: local, reference: direct);
-  }
-
-  // Path B: exact canonical `Task.session_id` matched to a unique current
-  // attested local `member_activity` row for the matching profile.
-  final canonicalSession = _roomReferenceToken(sessionId);
-  if (canonicalSession == null ||
-      !_roomObservationAllowsNavigation(
-        driver: driver,
-        capabilities: capabilities,
-      )) {
+  final entry = linked.single;
+  if (entry.sessionStatus != RoomKanbanSessionStatus.attested) return null;
+  final direct = entry.sessionReference;
+  if (direct == null || direct.taskId != taskId) return null;
+  final local = _uniqueLocalRoomMember(room, direct.memberId);
+  if (local == null || local.profile != direct.profile) return null;
+  if (assignee != null && assignee.isNotEmpty && assignee != direct.profile) {
     return null;
   }
-  final matches = <({RoomMember member, RoomMemberSessionReference reference})>[];
-  final seenIdentities = <(String, String, int, String, String)>{};
-  for (final row in driver!.memberActivity) {
-    if (!isCurrentRoomMemberActivityStatus(row.status)) continue;
-    final ref = row.sessionReference;
-    if (ref == null || ref.sessionId != canonicalSession) continue;
-    final local = _uniqueLocalRoomMember(room, ref.memberId);
-    if (local == null || local.profile != ref.profile) continue;
-    if (assignee != null && assignee != ref.profile) continue;
-    if (seenIdentities.add(ref.identity)) {
-      matches.add((member: local, reference: ref));
+  // Fail closed if live member_activity contradicts the same member and card
+  // task with a different generation or session identity.
+  if (driver != null && driver.memberActivityAvailable) {
+    for (final row in driver.memberActivity) {
+      if (!isCurrentRoomMemberActivityStatus(row.status)) continue;
+      if (row.memberId != direct.memberId || row.taskId != direct.taskId) {
+        continue;
+      }
+      if (row.executionGeneration != null &&
+          row.executionGeneration != direct.executionGeneration) {
+        return null;
+      }
+      final activityRef = row.sessionReference;
+      if (activityRef != null && activityRef.identity != direct.identity) {
+        return null;
+      }
     }
   }
-  if (matches.length != 1) return null;
-  final chosen = matches.single;
-  // Also reject conflicting generations for the same task on that member.
-  final verified = currentRoomMemberTaskSession(
-    room: room,
-    driver: driver,
-    capabilities: capabilities,
-    member: chosen.member,
-    reference: chosen.reference,
-  );
-  if (verified == null) return null;
-  return (member: chosen.member, reference: verified);
+  return (member: local, reference: direct);
 }
 
 enum RoomObservationStatus {
@@ -375,15 +359,35 @@ final class RoomDiscussionObservation {
 
 enum RoomKanbanReferenceStatus { unsupported, failed, ready }
 
+enum RoomKanbanSessionStatus {
+  /// Valid legacy `{board, task_id}` reference with no worker tuple present.
+  absent,
+
+  /// Complete, valid, unambiguous Core-attested direct worker tuple.
+  attested,
+
+  /// Explicit optional worker tuple fields were present, but partial/malformed.
+  malformed,
+
+  /// Duplicate `(board, task_id)` rows disagreed on worker session/generation.
+  conflicting,
+}
+
 final class RoomKanbanReference {
   const RoomKanbanReference({
     required this.board,
     required this.taskId,
     this.sessionReference,
-  });
+    RoomKanbanSessionStatus? sessionStatus,
+  }) : sessionStatus =
+           sessionStatus ??
+           (sessionReference != null
+               ? RoomKanbanSessionStatus.attested
+               : RoomKanbanSessionStatus.absent);
   final String board;
   final String taskId;
   final RoomMemberSessionReference? sessionReference;
+  final RoomKanbanSessionStatus sessionStatus;
   (String, String) get identity => (board, taskId);
 }
 
@@ -397,6 +401,13 @@ final class RoomKanbanReferences {
   // Match the existing dock's bounded entry budget; never silently truncate.
   static const maxReferences = 200;
 
+  static const _optionalWorkerTupleKeys = [
+    'member_id',
+    'execution_generation',
+    'session_id',
+    'session_profile',
+  ];
+
   static RoomKanbanReferences parse(Map raw) {
     if (!raw.containsKey('kanban_tasks')) return const RoomKanbanReferences();
     final value = raw['kanban_tasks'];
@@ -406,7 +417,7 @@ final class RoomKanbanReferences {
       );
     }
     final references = <RoomKanbanReference>[];
-    final seen = <(String, String)>{};
+    final indexByKey = <(String, String), int>{};
     for (final row in value) {
       if (row is! Map) {
         return const RoomKanbanReferences(
@@ -423,17 +434,52 @@ final class RoomKanbanReferences {
           status: RoomKanbanReferenceStatus.failed,
         );
       }
-      if (seen.add((board, id))) {
+      final hasTupleField = _optionalWorkerTupleKeys.any(row.containsKey);
+      late final RoomKanbanSessionStatus rowStatus;
+      RoomMemberSessionReference? rowRef;
+      if (!hasTupleField) {
+        rowStatus = RoomKanbanSessionStatus.absent;
+      } else {
         final directRef = RoomMemberSessionReference.parse(row);
+        if (directRef != null && directRef.taskId == id) {
+          rowStatus = RoomKanbanSessionStatus.attested;
+          rowRef = directRef;
+        } else {
+          rowStatus = RoomKanbanSessionStatus.malformed;
+        }
+      }
+      final key = (board, id);
+      final existingIndex = indexByKey[key];
+      if (existingIndex == null) {
+        indexByKey[key] = references.length;
         references.add(
           RoomKanbanReference(
             board: board,
             taskId: id,
-            sessionReference: directRef != null && directRef.taskId == id
-                ? directRef
-                : null,
+            sessionReference: rowRef,
+            sessionStatus: rowStatus,
           ),
         );
+      } else {
+        final existing = references[existingIndex];
+        final identicalAbsent =
+            existing.sessionStatus == RoomKanbanSessionStatus.absent &&
+            rowStatus == RoomKanbanSessionStatus.absent;
+        final identicalAttested =
+            existing.sessionStatus == RoomKanbanSessionStatus.attested &&
+            rowStatus == RoomKanbanSessionStatus.attested &&
+            existing.sessionReference!.identity == rowRef!.identity;
+        final identicalMalformed =
+            existing.sessionStatus == RoomKanbanSessionStatus.malformed &&
+            rowStatus == RoomKanbanSessionStatus.malformed;
+        if (!identicalAbsent && !identicalAttested && !identicalMalformed) {
+          references[existingIndex] = RoomKanbanReference(
+            board: board,
+            taskId: id,
+            sessionReference: null,
+            sessionStatus: RoomKanbanSessionStatus.conflicting,
+          );
+        }
       }
     }
     return RoomKanbanReferences(
