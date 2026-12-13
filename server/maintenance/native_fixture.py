@@ -74,6 +74,16 @@ class Model(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+def prepare_dashboard_dist(core):
+    """Provide only the fixture page at native --skip-build's canonical path."""
+    web = core / "hermes_cli/web_dist"
+    web.mkdir(parents=True, exist_ok=True)
+    (web / "index.html").write_text(
+        "<!doctype html><title>Synthetic static page; native backend APIs are real</title>"
+    )
+    return web
+
+
 def fixture(args):
     if getattr(args, "launchd_external", False):
         if os.environ.get('HERMES_DELEGATED_CHILD_CONTEXT') or not sys.stdin.isatty() or not sys.stdout.isatty():
@@ -190,11 +200,7 @@ def fixture(args):
             + ' -B -m hermes_cli.main "$@"\n'
         )
         entry.chmod(0o700)
-        web = core / "web/dist"
-        web.mkdir(parents=True, exist_ok=True)
-        (web / "index.html").write_text(
-            "<!doctype html><title>Synthetic static page; native backend APIs are real</title>"
-        )
+        prepare_dashboard_dist(core)
         agents = user / "Library/LaunchAgents"
         agents.mkdir(parents=True)
         definitions = []
@@ -215,7 +221,7 @@ def fixture(args):
             )
             commands = (
                 launchd_program_arguments(
-                    commands, Path("/dev/null"), Path("/dev/null")
+                    commands, root / "gateway.stdout.log", root / "gateway.stderr.log"
                 )
                 if role == "gateway"
                 else commands
@@ -228,6 +234,8 @@ def fixture(args):
                         "ProgramArguments": commands,
                         "KeepAlive": True,
                         "RunAtLoad": True,
+                        "StandardOutPath": str(root / (role + ".stdout.log")),
+                        "StandardErrorPath": str(root / (role + ".stderr.log")),
                         "EnvironmentVariables": {
                             "HOME": str(user),
                             "HERMES_HOME": str(home),
