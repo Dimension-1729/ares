@@ -23,7 +23,7 @@ void main() {
               .where((f) => f.path.endsWith('.arb'))
               .toList()
             ..sort((a, b) => a.path.compareTo(b.path));
-      expect(arbs.length, 14);
+      expect(arbs.length, 15);
 
       for (final file in arbs) {
         if (file.path.endsWith('app_en.arb')) continue;

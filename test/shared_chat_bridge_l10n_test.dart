@@ -12,7 +12,7 @@ void main() {
           .whereType<File>()
           .where((f) => f.path.endsWith('.arb'))
           .toList();
-      expect(files, hasLength(14));
+      expect(files, hasLength(15));
       final template =
           jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map;
       final keys = template.keys

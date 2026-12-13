@@ -1,8 +1,22 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 
 void main() {
+  test(
+    'provider identity badges retain readable contrast-paired theme tokens',
+    () {
+      final ink = ngProviderBadgeInk.computeLuminance();
+      for (final swatch in ngProviderBadgeSwatches) {
+        final fill = swatch.computeLuminance();
+        final contrast =
+            (math.max(ink, fill) + 0.05) / (math.min(ink, fill) + 0.05);
+        expect(contrast, greaterThanOrEqualTo(4.5));
+      }
+    },
+  );
   test('UI colours come from active tokens, not fixed branding or brightness', () {
     // Palette seeds and semantic ramps belong in the single design-system root.
     const themeRoot = 'lib/core/theme/hermes_theme.dart';

@@ -6,6 +6,20 @@ import 'package:flutter/material.dart';
 import '../../core/theme/hermes_theme.dart';
 import '../nextgen_preferences.dart';
 
+/// Stable identity colours for unknown-provider badges, not app surfaces.
+/// Keep their contrast-paired ink in the design-system root with the palette.
+const ngProviderBadgeSwatches = [
+  Color(0xFF0F766E),
+  Color(0xFF4338CA),
+  Color(0xFF047857),
+  Color(0xFFB45309),
+  Color(0xFFBE123C),
+  Color(0xFF6D28D9),
+  Color(0xFF1D4ED8),
+  Color(0xFF9D174D),
+];
+const ngProviderBadgeInk = Color(0xFFFFFFFF);
+
 class _AccentColors {
   final Color accent;
   final Color onAccent;

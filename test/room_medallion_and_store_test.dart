@@ -273,7 +273,7 @@ void main() {
               .where((f) => f.path.endsWith('.arb'))
               .toList()
             ..sort((a, b) => a.path.compareTo(b.path));
-      expect(arbFiles, hasLength(14));
+      expect(arbFiles, hasLength(15));
 
       final enMap =
           jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())

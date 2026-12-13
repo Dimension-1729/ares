@@ -966,7 +966,7 @@ void main() {
             .whereType<File>()
             .where((f) => f.path.endsWith('.arb'))
             .toList();
-        expect(arbFiles.length, 14);
+        expect(arbFiles.length, 15);
         for (final file in arbFiles) {
           final catalog = jsonDecode(file.readAsStringSync()) as Map;
           for (final key in keys) {

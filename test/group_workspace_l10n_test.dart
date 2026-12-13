@@ -10,7 +10,7 @@ void main() {
         .whereType<File>()
         .where((file) => file.path.endsWith('.arb'))
         .toList();
-    expect(files, hasLength(14));
+    expect(files, hasLength(15));
     const keys = [
       'ng_group_workspace_no_rooms',
       'ng_group_workspace_rooms_unsupported',

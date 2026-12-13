@@ -61,23 +61,12 @@ const _monochromeLogos = {
   'hermes',
 };
 
-const _fallbackSwatches = [
-  Color(0xFF0F766E),
-  Color(0xFF4338CA),
-  Color(0xFF047857),
-  Color(0xFFB45309),
-  Color(0xFFBE123C),
-  Color(0xFF6D28D9),
-  Color(0xFF1D4ED8),
-  Color(0xFF9D174D),
-];
-
 int _fallbackSwatchIndex(String normalized) {
   var hash = 0x811C9DC5;
   for (final unit in normalized.codeUnits) {
     hash = ((hash ^ unit) * 0x01000193) & 0x7FFFFFFF;
   }
-  return hash % _fallbackSwatches.length;
+  return hash % ngProviderBadgeSwatches.length;
 }
 
 /// Short badge text that disambiguates colliding brand aliases (e.g.
@@ -138,7 +127,7 @@ class NgProviderLogo extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: _fallbackSwatches[_fallbackSwatchIndex(normalized)],
+            color: ngProviderBadgeSwatches[_fallbackSwatchIndex(normalized)],
             borderRadius: BorderRadius.circular(size * 0.28),
             border: Border.all(
               color: colors.strokeStrong,
@@ -151,7 +140,7 @@ class NgProviderLogo extends StatelessWidget {
             textScaler: TextScaler.noScaling,
             style: TextStyle(
               fontFamily: NgType.family,
-              color: Colors.white,
+              color: ngProviderBadgeInk,
               fontSize: math.max(7.0, size * 0.43),
               fontWeight: FontWeight.w700,
               height: 1.0,

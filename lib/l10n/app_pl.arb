@@ -14042,16 +14042,6 @@
   "ng_room_send_unknown_kept": "Dostarczenie nie zostało potwierdzone. Zachowano szkic i pliki. Ponowna próba użyje tego samego identyfikatora wiadomości, a nie nowej wiadomości.",
   "ng_room_send_rpc_code": "{explanation} (RPC {code})",
   "ng_room_execution_problem": "Wykonywanie w pokoju zgłosiło problem. Sprawdź ponownie stan pokoju.",
-  "@ng_room_send_rpc_code": {
-    "placeholders": {
-      "explanation": {
-        "type": "String"
-      },
-      "code": {
-        "type": "int"
-      }
-    }
-  },
   "ng_host_browser_zoom_in": "Powiększ",
   "ng_host_browser_zoom_out": "Pomniejsz",
   "ng_host_browser_zoom_reset": "Dopasuj do widoku",
@@ -14301,13 +14291,6 @@
   "ng_room_context_save": "Zapisz kontekst",
   "ng_room_context_saved": "Zapisano kontekst pokoju.",
   "ng_room_context_create_failed": "Utworzono pokój, ale nie udało się zapisać jego kontekstu: {error}",
-  "@ng_room_context_create_failed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "ng_room_members_section": "Członkowie",
   "ng_room_members_idle_note": "Członków można zmieniać tylko wtedy, gdy pokój jest bezczynny.",
   "ng_room_members_peer_locked": "Agenci z innych bram pozostają w tym pokoju.",
@@ -14318,23 +14301,9 @@
   "ng_room_disband": "Rozwiąż pokój",
   "ng_room_disband_hint": "Rozwiązanie trwale zamyka ten pokój i zatrzymuje jego pracę.",
   "ng_room_disband_confirm_title": "Rozwiązać {name}?",
-  "@ng_room_disband_confirm_title": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "ng_room_disband_confirm_body": "Ta operacja jest trwała i nie można jej cofnąć. Cała trwająca praca w tym pokoju zostanie zatrzymana.",
   "ng_room_disbanded": "Pokój rozwiązany.",
   "ng_room_options": "Opcje pokoju {name}",
-  "@ng_room_options": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "ng_room_no_server_settings": "Ten serwer Hermes nie obsługuje zmiany ustawień pokoju z Ares.",
   "ng_h1se_inbox_title": "Skrzynka odbiorcza",
   "ng_h1se_inbox_running": "W toku",

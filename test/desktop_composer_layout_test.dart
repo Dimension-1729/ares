@@ -83,9 +83,17 @@ Finder _iconButtonWithIcon(IconData icon) => find.ancestor(
   matching: find.byWidgetPredicate((w) => w is IconButton),
 );
 
-/// The nearest Row that holds [child]: the composer's control row.
-Finder _rowOf(Finder child) =>
-    find.ancestor(of: child, matching: find.byType(Row)).first;
+/// The nearest common Row of [child] and the model picker. Send/mic now
+/// have their own nested Row, whose 80dp bounds are not the whole composer.
+Finder _rowOf(Finder child) => find
+    .ancestor(
+      of: child,
+      matching: find.ancestor(
+        of: find.byKey(const ValueKey('ng-model-picker')),
+        matching: find.byType(Row),
+      ),
+    )
+    .first;
 
 String _r(Rect r) =>
     'L${r.left.toStringAsFixed(1)} T${r.top.toStringAsFixed(1)} '

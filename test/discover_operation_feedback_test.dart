@@ -755,7 +755,7 @@ void main() {
           .whereType<File>()
           .where((file) => file.path.endsWith('.arb'))
           .toList();
-      expect(files, hasLength(14));
+      expect(files, hasLength(15));
       for (final file in files) {
         final values =
             jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;

@@ -244,7 +244,7 @@ void main() {
           .whereType<File>()
           .where((f) => f.path.endsWith('.arb'))
           .toList();
-      expect(arbs.length, 14);
+      expect(arbs.length, 15);
 
       final en =
           jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())

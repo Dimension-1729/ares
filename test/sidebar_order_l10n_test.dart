@@ -10,7 +10,7 @@ void main() {
         .whereType<File>()
         .where((f) => f.path.endsWith('.arb'))
         .toList();
-    expect(arbs, hasLength(14));
+    expect(arbs, hasLength(15));
     const keys = [
       'ng_sidebar_order',
       'ng_sidebar_groups_first',
