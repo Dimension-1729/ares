@@ -22,6 +22,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		A150A11A0000000000000002 /* ares_mail.wav in Resources */ = {isa = PBXBuildFile; fileRef = A150A11A0000000000000001 /* ares_mail.wav */; };
 		A150BEE00000000000000002 /* ares_reminder.wav in Resources */ = {isa = PBXBuildFile; fileRef = A150BEE00000000000000001 /* ares_reminder.wav */; };
+		A150CAFE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A150CAFE0000000000000001 /* PrivacyInfo.xcprivacy */; };
 		A51000010000000000000002 /* PhoneUseCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51000010000000000000001 /* PhoneUseCore.swift */; };
 		A51000020000000000000002 /* IOSPhoneDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51000020000000000000001 /* IOSPhoneDevice.swift */; };
 		A51000030000000000000002 /* PhoneUsePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51000030000000000000001 /* PhoneUsePlugin.swift */; };
@@ -89,6 +90,7 @@
 		9F56CA347054254E3FFC8117 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		A150A11A0000000000000001 /* ares_mail.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ares_mail.wav; sourceTree = "<group>"; };
 		A150BEE00000000000000001 /* ares_reminder.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ares_reminder.wav; sourceTree = "<group>"; };
+		A150CAFE0000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A1D00F480C83B90521D3C15F /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A51000010000000000000001 /* PhoneUseCore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PhoneUseCore.swift; sourceTree = "<group>"; };
 		A51000020000000000000001 /* IOSPhoneDevice.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IOSPhoneDevice.swift; sourceTree = "<group>"; };
@@ -214,6 +216,7 @@
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
 				97C147021CF9000F007C117D /* Info.plist */,
+				A150CAFE0000000000000001 /* PrivacyInfo.xcprivacy */,
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
@@ -359,6 +362,7 @@
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				A150A11A0000000000000002 /* ares_mail.wav in Resources */,
 				A150BEE00000000000000002 /* ares_reminder.wav in Resources */,
+				A150CAFE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
