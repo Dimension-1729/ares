@@ -9880,6 +9880,7 @@
   "ng_group_feedback_quiet_short": "실행 가능한 차례 없음",
   "ng_room_tasks_empty": "확인된 방 작업 없음",
   "ng_room_tasks_failed": "방 작업 링크 또는 세부 정보를 읽을 수 없습니다",
+  "ng_room_tasks_blocked": "{count}개 차단됨",
   "managed_server_title": "별도의 Ares 관리 서버",
   "managed_server_existing_core": "기존 호스트 업데이트는 설치된 원본을 따르므로 Ares 공유 컨텍스트 코어를 설치할 수 없습니다. 별도의 관리 서버를 선택적으로 설치할 수 있으며 원래 연결은 유지됩니다.",
   "managed_server_body": "호스트 키를 검증한 SSH를 통한 선택적 설치입니다. Python 3.11+, Git, Bash, Curl을 갖춘 Linux/macOS의 비루트 계정이 필요합니다. 독립된 실행 환경과 데이터 디렉터리를 만들며 기존 Hermes, 공급자 자격 증명, 기록, 프로필, 서비스는 복사하거나 변경하지 않습니다. 공급자는 별도로 설정하세요. 내장 Android, Docker/시스템 설치, 공개 수신은 지원하지 않습니다. 버전 1은 루프백에서만 시작하며 원격 접근에는 별도의 보안 터널이 필요합니다. 연결은 자동으로 추가되지 않습니다. 기존 관리 버전과 사용 중이거나 상태를 알 수 없는 작업은 덮어쓰지 않고 거부합니다.",

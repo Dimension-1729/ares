@@ -21553,6 +21553,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się odczytać powiązań lub szczegółów zadań pokoju';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count zablokowanych';
+  }
+
+  @override
   String get managed_server_title => 'Osobny serwer zarządzany przez Ares';
 
   @override

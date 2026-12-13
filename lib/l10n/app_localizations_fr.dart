@@ -21659,6 +21659,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de lire les liens ou les détails des tâches de la salle';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return 'Bloquées : $count';
+  }
+
+  @override
   String get managed_server_title => 'Serveur distinct géré par Ares';
 
   @override

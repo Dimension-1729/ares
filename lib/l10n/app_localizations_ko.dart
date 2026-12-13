@@ -20682,6 +20682,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_room_tasks_failed => '방 작업 링크 또는 세부 정보를 읽을 수 없습니다';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count개 차단됨';
+  }
+
+  @override
   String get managed_server_title => '별도의 Ares 관리 서버';
 
   @override

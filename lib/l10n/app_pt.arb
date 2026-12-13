@@ -9880,6 +9880,7 @@
   "ng_group_feedback_quiet_short": "Sem turnos executáveis",
   "ng_room_tasks_empty": "Sem tarefas confirmadas da sala",
   "ng_room_tasks_failed": "Não foi possível ler os links ou detalhes das tarefas da sala",
+  "ng_room_tasks_blocked": "{count} bloqueadas",
   "managed_server_title": "Servidor separado gerenciado pelo Ares",
   "managed_server_existing_core": "O atualizador do host segue a origem instalada e não pode instalar o núcleo de contexto compartilhado do Ares. Você pode optar por um servidor gerenciado separado. A conexão original é mantida.",
   "managed_server_body": "Instalação opcional via SSH com chave do host verificada, para contas Linux/macOS sem root com Python 3.11+, Git, Bash e Curl. Cria ambiente e diretório de dados separados. Não copia nem altera credenciais, histórico, perfis, serviços ou instalações existentes do Hermes. Configure os provedores separadamente. Não suporta Android integrado, Docker/instalações de sistema ou escuta pública. A versão 1 inicia apenas em loopback; acesso remoto exige um túnel seguro configurado à parte. Nenhuma conexão é adicionada automaticamente. Versões gerenciadas existentes e operações ocupadas ou desconhecidas são recusadas, não sobrescritas.",

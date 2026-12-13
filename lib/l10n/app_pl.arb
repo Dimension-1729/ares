@@ -16547,6 +16547,7 @@
   "ng_group_feedback_quiet_short": "Brak tur gotowych do wykonania",
   "ng_room_tasks_empty": "Brak potwierdzonych zadań pokoju",
   "ng_room_tasks_failed": "Nie udało się odczytać powiązań lub szczegółów zadań pokoju",
+  "ng_room_tasks_blocked": "{count} zablokowanych",
   "managed_server_title": "Osobny serwer zarządzany przez Ares",
   "@managed_server_title": {
     "description": "Opt-in separate managed-server installer. No migration or automatic activation."

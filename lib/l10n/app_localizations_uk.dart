@@ -21527,6 +21527,11 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося прочитати посилання або відомості про завдання кімнати';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return 'заблоковано: $count';
+  }
+
+  @override
   String get managed_server_title => 'Окремий сервер під керуванням Ares';
 
   @override

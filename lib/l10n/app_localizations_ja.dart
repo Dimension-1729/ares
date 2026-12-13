@@ -20675,6 +20675,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_room_tasks_failed => 'ルームタスクのリンクまたは詳細を読み取れませんでした';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 件ブロック中';
+  }
+
+  @override
   String get managed_server_title => 'Ares 管理の独立サーバー';
 
   @override

@@ -21537,6 +21537,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось прочитать ссылки или сведения о задачах комнаты';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return 'заблокировано: $count';
+  }
+
+  @override
   String get managed_server_title => 'Отдельный сервер под управлением Ares';
 
   @override

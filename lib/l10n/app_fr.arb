@@ -9880,6 +9880,7 @@
   "ng_group_feedback_quiet_short": "Aucun tour exécutable",
   "ng_room_tasks_empty": "Aucune tâche de salle confirmée",
   "ng_room_tasks_failed": "Impossible de lire les liens ou les détails des tâches de la salle",
+  "ng_room_tasks_blocked": "Bloquées : {count}",
   "managed_server_title": "Serveur distinct géré par Ares",
   "managed_server_existing_core": "La mise à jour de cet hôte suit son origine installée et ne peut pas installer le cœur Ares à contexte partagé. Vous pouvez choisir un serveur géré distinct. La connexion initiale est conservée.",
   "managed_server_body": "Installation facultative par SSH avec clé d’hôte vérifiée, pour un compte Linux/macOS non root disposant de Python 3.11+, Git, Bash et Curl. Crée un environnement et un dossier de données distincts. Aucun identifiant fournisseur, historique, profil, service ou Hermes existant n’est copié ou modifié. Configurez les fournisseurs séparément. Android intégré, Docker/installations système et écoute publique ne sont pas pris en charge. La version 1 démarre uniquement en boucle locale ; l’accès distant nécessite un tunnel sécurisé configuré séparément. Aucune connexion ajoutée automatiquement. Les versions gérées existantes et les opérations occupées ou inconnues sont refusées, jamais écrasées.",

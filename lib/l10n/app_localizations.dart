@@ -34762,6 +34762,12 @@ abstract class AppLocalizations {
   /// **'Room task links or details could not be read'**
   String get ng_room_tasks_failed;
 
+  /// No description provided for @ng_room_tasks_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} blocked'**
+  String ng_room_tasks_blocked(int count);
+
   /// Opt-in separate managed-server installer. No migration or automatic activation.
   ///
   /// In en, this message translates to:

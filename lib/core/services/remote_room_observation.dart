@@ -61,6 +61,104 @@ final class RoomMemberSessionReference {
   }
 }
 
+const Set<String> _activeMemberTaskStatuses = {
+  'queued',
+  'running',
+  'working',
+  'starting',
+  'stopping',
+};
+
+const Set<String> _blockedMemberTaskStatuses = {
+  'waiting',
+  'blocked',
+  'awaiting_approval',
+};
+
+const Set<String> _activeKanbanTaskStatuses = {
+  'triage',
+  'todo',
+  'scheduled',
+  'ready',
+  'running',
+  'review',
+};
+
+bool isBlockedRoomMemberActivityStatus(String status) =>
+    _blockedMemberTaskStatuses.contains(status);
+
+bool isCurrentRoomMemberActivityStatus(String status) =>
+    _activeMemberTaskStatuses.contains(status) ||
+    _blockedMemberTaskStatuses.contains(status);
+
+int roomMemberActivityPriority(String status) => switch (status) {
+  'blocked' => 0,
+  'awaiting_approval' || 'waiting' => 1,
+  'running' || 'working' || 'starting' => 2,
+  'stopping' => 3,
+  'queued' => 4,
+  _ => 5,
+};
+
+bool isRoomBlockedKanbanStatus(String status) => status == 'blocked';
+
+bool isRoomActiveKanbanStatus(String status) =>
+    _activeKanbanTaskStatuses.contains(status);
+
+bool isRoomActiveOrBlockedKanbanStatus(String status) =>
+    isRoomBlockedKanbanStatus(status) || isRoomActiveKanbanStatus(status);
+
+bool _roomObservationAllowsNavigation({
+  required RoomDriverStatus? driver,
+  required RoomCapabilities? capabilities,
+}) {
+  if (driver == null ||
+      capabilities?.features.contains(RoomObservationFeatures.navigation) !=
+          true) {
+    return false;
+  }
+  if (capabilities!.features.contains(RoomObservationFeatures.discussion)) {
+    return const [
+      RoomObservationStatus.queued,
+      RoomObservationStatus.running,
+      RoomObservationStatus.stopping,
+      RoomObservationStatus.waitingForApproval,
+      RoomObservationStatus.blocked,
+    ].contains(driver.observation?.status);
+  }
+  return driver.running;
+}
+
+RoomMember? _uniqueLocalRoomMember(RoomSummary room, String memberId) {
+  final members = room.members
+      .where((row) => row.memberId == memberId)
+      .toList();
+  if (members.length != 1 || members.single.isPeer) return null;
+  return members.single;
+}
+
+/// All current active/blocked task rows for [member], ordered so blocked and
+/// running work always precedes queued siblings; idle/settled siblings are
+/// excluded so they cannot mask active work.
+List<RoomMemberActivity> currentRoomMemberTaskRows({
+  required RoomDriverStatus? driver,
+  required RoomMember member,
+}) {
+  if (driver == null || !driver.memberActivityAvailable) return const [];
+  final rows = [
+    for (final row in driver.memberActivity)
+      if (row.memberId == member.memberId &&
+          isCurrentRoomMemberActivityStatus(row.status))
+        row,
+  ];
+  rows.sort(
+    (a, b) => roomMemberActivityPriority(
+      a.status,
+    ).compareTo(roomMemberActivityPriority(b.status)),
+  );
+  return List.unmodifiable(rows);
+}
+
 /// Resolve only an unambiguous current local member/attempt reference. The
 /// ordinary session-read RPC still decides whether this viewer may attach.
 RoomMemberSessionReference? currentRoomMemberSession({
@@ -71,44 +169,143 @@ RoomMemberSessionReference? currentRoomMemberSession({
 }) {
   if (room.disbanded ||
       member.isPeer ||
-      driver == null ||
-      capabilities?.features.contains(RoomObservationFeatures.navigation) !=
-          true) {
+      !_roomObservationAllowsNavigation(
+        driver: driver,
+        capabilities: capabilities,
+      )) {
     return null;
   }
-  final members = room.members
-      .where((row) => row.memberId == member.memberId)
-      .toList();
-  if (members.length != 1 ||
-      members.single.isPeer ||
-      members.single.profile != member.profile) {
-    return null;
-  }
-  if (capabilities!.features.contains(RoomObservationFeatures.discussion)) {
-    if (!const [
-      RoomObservationStatus.queued,
-      RoomObservationStatus.running,
-      RoomObservationStatus.stopping,
-      RoomObservationStatus.waitingForApproval,
-      RoomObservationStatus.blocked,
-    ].contains(driver.observation?.status)) {
-      return null;
-    }
-  } else if (!driver.running) {
-    return null;
-  }
-  final rows = driver.memberActivity
-      .where((row) => row.memberId == member.memberId)
-      .toList();
-  if (rows.length != 1 ||
-      !const ['queued', 'running', 'stopping'].contains(rows.single.status)) {
-    return null;
-  }
+  final local = _uniqueLocalRoomMember(room, member.memberId);
+  if (local == null || local.profile != member.profile) return null;
+  final rows = currentRoomMemberTaskRows(driver: driver, member: local);
+  // Multi-task members must expand exact task rows instead of ambiguous one-tap;
+  // non-active (e.g. idle) siblings are excluded above so they cannot mask active work.
+  if (rows.length != 1) return null;
   final reference = rows.single.sessionReference;
-  if (reference == null || reference.profile != members.single.profile) {
+  if (reference == null || reference.profile != local.profile) return null;
+  return reference;
+}
+
+/// Resolve a specific attested task row for a member (including when the
+/// member owns several simultaneous tasks). Fails closed on conflicting rows
+/// or generation drift.
+RoomMemberSessionReference? currentRoomMemberTaskSession({
+  required RoomSummary room,
+  required RoomDriverStatus? driver,
+  required RoomCapabilities? capabilities,
+  required RoomMember member,
+  required RoomMemberSessionReference reference,
+}) {
+  if (room.disbanded ||
+      member.isPeer ||
+      reference.memberId != member.memberId ||
+      !_roomObservationAllowsNavigation(
+        driver: driver,
+        capabilities: capabilities,
+      )) {
     return null;
   }
-  return reference;
+  final local = _uniqueLocalRoomMember(room, member.memberId);
+  if (local == null ||
+      local.profile != member.profile ||
+      reference.profile != local.profile) {
+    return null;
+  }
+  final matchingTaskRows = currentRoomMemberTaskRows(
+    driver: driver,
+    member: local,
+  )
+      .where(
+        (row) =>
+            row.taskId == reference.taskId ||
+            row.sessionReference?.taskId == reference.taskId,
+      )
+      .toList();
+  if (matchingTaskRows.length != 1) return null;
+  final current = matchingTaskRows.single.sessionReference;
+  if (current == null || current.identity != reference.identity) return null;
+  return current;
+}
+
+/// Resolve the exact attested current local working session for a confirmed
+/// active/blocked room-associated Kanban card. Never guesses from title,
+/// assignee alone, canonical chat, or unlinked board cards.
+({RoomMember member, RoomMemberSessionReference reference})?
+currentRoomKanbanTaskSession({
+  required RoomSummary room,
+  required RoomDriverStatus? driver,
+  required RoomCapabilities? capabilities,
+  required RoomKanbanReferences references,
+  required String? board,
+  required String taskId,
+  required String status,
+  required bool confirmed,
+  required bool archived,
+  required String? assignee,
+  required String? sessionId,
+}) {
+  if (room.disbanded ||
+      board == null ||
+      !confirmed ||
+      archived ||
+      !isRoomActiveOrBlockedKanbanStatus(status) ||
+      capabilities?.features.contains(RoomObservationFeatures.kanban) != true ||
+      capabilities?.features.contains(RoomObservationFeatures.navigation) !=
+          true ||
+      references.status != RoomKanbanReferenceStatus.ready) {
+    return null;
+  }
+  final linked = references.cards
+      .where((ref) => ref.board == board && ref.taskId == taskId)
+      .toList();
+  if (linked.length != 1) return null;
+
+  // Path A: explicit attested session reference carried directly on the room's
+  // authoritative `kanban_tasks` entry.
+  final direct = linked.single.sessionReference;
+  if (direct != null) {
+    if (direct.taskId != taskId) return null;
+    final local = _uniqueLocalRoomMember(room, direct.memberId);
+    if (local == null || local.profile != direct.profile) return null;
+    if (assignee != null && assignee != direct.profile) return null;
+    return (member: local, reference: direct);
+  }
+
+  // Path B: exact canonical `Task.session_id` matched to a unique current
+  // attested local `member_activity` row for the matching profile.
+  final canonicalSession = _roomReferenceToken(sessionId);
+  if (canonicalSession == null ||
+      !_roomObservationAllowsNavigation(
+        driver: driver,
+        capabilities: capabilities,
+      )) {
+    return null;
+  }
+  final matches = <({RoomMember member, RoomMemberSessionReference reference})>[];
+  final seenIdentities = <(String, String, int, String, String)>{};
+  for (final row in driver!.memberActivity) {
+    if (!isCurrentRoomMemberActivityStatus(row.status)) continue;
+    final ref = row.sessionReference;
+    if (ref == null || ref.sessionId != canonicalSession) continue;
+    final local = _uniqueLocalRoomMember(room, ref.memberId);
+    if (local == null || local.profile != ref.profile) continue;
+    if (assignee != null && assignee != ref.profile) continue;
+    if (seenIdentities.add(ref.identity)) {
+      matches.add((member: local, reference: ref));
+    }
+  }
+  if (matches.length != 1) return null;
+  final chosen = matches.single;
+  // Also reject conflicting generations for the same task on that member.
+  final verified = currentRoomMemberTaskSession(
+    room: room,
+    driver: driver,
+    capabilities: capabilities,
+    member: chosen.member,
+    reference: chosen.reference,
+  );
+  if (verified == null) return null;
+  return (member: chosen.member, reference: verified);
 }
 
 enum RoomObservationStatus {
@@ -179,9 +376,14 @@ final class RoomDiscussionObservation {
 enum RoomKanbanReferenceStatus { unsupported, failed, ready }
 
 final class RoomKanbanReference {
-  const RoomKanbanReference({required this.board, required this.taskId});
+  const RoomKanbanReference({
+    required this.board,
+    required this.taskId,
+    this.sessionReference,
+  });
   final String board;
   final String taskId;
+  final RoomMemberSessionReference? sessionReference;
   (String, String) get identity => (board, taskId);
 }
 
@@ -222,7 +424,16 @@ final class RoomKanbanReferences {
         );
       }
       if (seen.add((board, id))) {
-        references.add(RoomKanbanReference(board: board, taskId: id));
+        final directRef = RoomMemberSessionReference.parse(row);
+        references.add(
+          RoomKanbanReference(
+            board: board,
+            taskId: id,
+            sessionReference: directRef != null && directRef.taskId == id
+                ? directRef
+                : null,
+          ),
+        );
       }
     }
     return RoomKanbanReferences(

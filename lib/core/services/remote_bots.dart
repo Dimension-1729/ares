@@ -1002,6 +1002,8 @@ final class RoomMemberActivity {
   const RoomMemberActivity({
     required this.memberId,
     required this.status,
+    this.taskId,
+    this.executionGeneration,
     this.threadId,
     this.roundIndex,
     this.startedAt,
@@ -1012,6 +1014,8 @@ final class RoomMemberActivity {
 
   final String memberId;
   final String status;
+  final String? taskId;
+  final int? executionGeneration;
   final String? threadId;
   final int? roundIndex;
   final double? startedAt;
@@ -1023,6 +1027,12 @@ final class RoomMemberActivity {
     sessionReference: RoomMemberSessionReference.parse(raw),
     memberId: raw['member_id'] as String? ?? '',
     status: raw['status'] as String? ?? '',
+    taskId: _roomReferenceToken(raw['task_id'], max: 512),
+    executionGeneration:
+        raw['execution_generation'] is int &&
+            (raw['execution_generation'] as int) >= 1
+        ? raw['execution_generation'] as int
+        : null,
     threadId: raw['thread_id'] as String?,
     roundIndex: (raw['round_index'] as num?)?.toInt(),
     startedAt: (raw['started_at'] as num?)?.toDouble(),

@@ -21266,6 +21266,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذرت قراءة روابط مهام الغرفة أو تفاصيلها';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return 'المحظورة: $count';
+  }
+
+  @override
   String get managed_server_title => 'خادم مستقل تديره Ares';
 
   @override

@@ -203,6 +203,7 @@ class ChatKanbanCard {
     required this.archived,
     required this.linked,
     required this.confirmed,
+    this.sessionId,
   });
 
   final String id;
@@ -222,6 +223,10 @@ class ChatKanbanCard {
   /// The board itself has reported this card; otherwise the row still shows
   /// what the tool call said.
   final bool confirmed;
+
+  /// Canonical session ID reported by the board card (`Task.session_id`), when
+  /// present. Never guessed or synthesized.
+  final String? sessionId;
 
   /// Finished work: drawn dimmed, and the only rows that can be dismissed.
   bool get settled => archived || status == 'done';
@@ -347,6 +352,7 @@ class _Entry {
   String title = '';
   String status = '';
   String? assignee;
+  String? sessionId;
   bool archived = false;
   bool linked = false;
   bool confirmed = false;
@@ -365,6 +371,7 @@ class _Entry {
     archived: archived,
     linked: linked,
     confirmed: confirmed,
+    sessionId: sessionId,
   );
 }
 
@@ -1022,6 +1029,7 @@ class ChatKanbanDockController extends ChangeNotifier {
       ..title = task.title
       ..status = task.status
       ..assignee = task.assignee
+      ..sessionId = task.sessionId
       ..archived = task.archived
       ..confirmed = true
       ..misses = 0;

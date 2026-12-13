@@ -10838,6 +10838,7 @@
   "ng_group_feedback_quiet_short": "沒有可執行的回合",
   "ng_room_tasks_empty": "沒有已確認的房間任務",
   "ng_room_tasks_failed": "無法讀取房間任務連結或詳細資料",
+  "ng_room_tasks_blocked": "{count} 個已封鎖",
   "managed_server_title": "獨立的 Ares 託管伺服器",
   "managed_server_existing_core": "現有主機更新器遵循已安裝的來源，無法安裝 Ares 共用內容脈絡核心。你可以自願安裝獨立的託管伺服器，原連線將保留。",
   "managed_server_body": "透過已驗證主機金鑰的 SSH 自願安裝。需要非 root 的 Linux/macOS 帳號，以及 Python 3.11+、Git、Bash 和 Curl。建立獨立的執行環境和資料目錄，不複製或修改現有 Hermes、供應商憑證、歷史紀錄、設定檔或服務。供應商需另行設定。不支援內建 Android、Docker/系統安裝或公開接聽。版本 1 僅在回環位址啟動；遠端存取需要另行設定安全通道。不會自動新增連線。現有託管版本以及忙碌或狀態不明的交易將被拒絕，不會覆寫。",

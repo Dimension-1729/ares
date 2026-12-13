@@ -9880,6 +9880,7 @@
   "ng_group_feedback_quiet_short": "没有可执行的回合",
   "ng_room_tasks_empty": "没有已确认的房间任务",
   "ng_room_tasks_failed": "无法读取房间任务链接或详情",
+  "ng_room_tasks_blocked": "{count} 个已阻塞",
   "managed_server_title": "独立的 Ares 托管服务器",
   "managed_server_existing_core": "现有主机更新器遵循已安装的来源，无法安装 Ares 共享上下文核心。你可以自愿安装独立的托管服务器，原连接将保留。",
   "managed_server_body": "通过已验证主机密钥的 SSH 自愿安装。需要非 root 的 Linux/macOS 账户以及 Python 3.11+、Git、Bash 和 Curl。创建独立的运行环境和数据目录，不复制或修改现有 Hermes、提供商凭据、历史记录、配置档案或服务。提供商需另行设置。不支持内置 Android、Docker/系统安装或公共监听。版本 1 仅在回环地址启动；远程访问需要另行配置安全隧道。不会自动添加连接。现有托管版本以及繁忙或状态未知的事务将被拒绝，不会覆盖。",

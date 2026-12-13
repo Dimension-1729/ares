@@ -158,6 +158,36 @@ class RoomConversationPresentation {
     return tools.join(' · ');
   }
 
+  List<RoomMemberActivity> activeTasksFor(RoomMember member) => activityKnown
+      ? currentRoomMemberTaskRows(driver: driver, member: member)
+      : const [];
+
+  String taskStatusLabel(BuildContext context, String rawStatus) {
+    final l = context.sharedL10n;
+    return switch (rawStatus) {
+      'blocked' => l.ng_kanban_status_blocked,
+      'waiting' || 'awaiting_approval' => l.ng_agent_status_waiting,
+      'running' || 'working' || 'starting' => l.ng_agent_status_working,
+      'stopping' => l.ng_group_feedback_stopping,
+      'queued' => l.ng_subagent_queued,
+      _ => l.ng_bots_room_unknown,
+    };
+  }
+
+  Color taskStatusColor(BuildContext context, String rawStatus) {
+    final c = NgColors.of(context);
+    return switch (rawStatus) {
+      'blocked' => c.danger,
+      'waiting' || 'awaiting_approval' => c.warning,
+      'running' ||
+      'working' ||
+      'starting' ||
+      'stopping' ||
+      'queued' => c.success,
+      _ => c.text3,
+    };
+  }
+
   String status(BuildContext context, RoomMember member) {
     if (fresh &&
         authoritativeObservation &&
@@ -186,6 +216,20 @@ class RoomConversationPresentation {
       }
       if (rows.any((row) => row.status == 'queued')) {
         return context.sharedL10n.ng_subagent_queued;
+      }
+    }
+    if (activity(member) == AgentActivity.waiting) {
+      final hasPendingApproval = driver!.pendingActions.any(
+        (a) =>
+            a.memberId == member.memberId &&
+            const ['approval', 'question'].contains(a.kind),
+      );
+      if (!hasPendingApproval &&
+          rows.any((row) => row.status == 'blocked') &&
+          !rows.any(
+            (row) => const ['waiting', 'awaiting_approval'].contains(row.status),
+          )) {
+        return context.sharedL10n.ng_kanban_status_blocked;
       }
     }
     return switch (activity(member)) {

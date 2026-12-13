@@ -4554,6 +4554,8 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   int _conversationRequest = 0;
   bool _workingAgentsExpanded = false;
   final _workingAgentsScroll = ScrollController(keepScrollOffset: false);
+  bool _activeTasksExpanded = false;
+  final _activeTasksScroll = ScrollController(keepScrollOffset: false);
   bool _historyHasOlder = false;
   bool _historyHasNewer = false;
   bool _loadingOlder = false;
@@ -5254,15 +5256,78 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         )
       : null;
 
-  Future<void> _openWorkingMember(
+  RoomMemberSessionReference? _workingTaskReference(
     RoomMember member,
-    RoomMemberSessionReference shown,
-  ) async {
+    RoomMemberSessionReference reference,
+  ) => _roomObservationFresh && _target != null && _owns(_target!)
+      ? currentRoomMemberTaskSession(
+          room: _room,
+          driver: _driver,
+          capabilities: _caps,
+          member: member,
+          reference: reference,
+        )
+      : null;
+
+  ({RoomMember member, RoomMemberSessionReference reference})?
+  _workingKanbanSession(ChatKanbanCard card) =>
+      _roomObservationFresh && _target != null && _owns(_target!)
+      ? currentRoomKanbanTaskSession(
+          room: _room,
+          driver: _driver,
+          capabilities: _caps,
+          references: _roomTaskReferences,
+          board: card.board,
+          taskId: card.id,
+          status: card.status,
+          confirmed: card.confirmed,
+          archived: card.archived,
+          assignee: card.assignee,
+          sessionId: card.sessionId,
+        )
+      : null;
+
+  RoomMember? _kanbanCardOwnerMember(
+    ChatKanbanCard card, {
+    required RoomSummary room,
+    required RoomDriverStatus? driver,
+    required RoomCapabilities? capabilities,
+    required RoomKanbanReferences references,
+  }) {
+    final resolved = currentRoomKanbanTaskSession(
+      room: room,
+      driver: driver,
+      capabilities: capabilities,
+      references: references,
+      board: card.board,
+      taskId: card.id,
+      status: card.status,
+      confirmed: card.confirmed,
+      archived: card.archived,
+      assignee: card.assignee,
+      sessionId: card.sessionId,
+    );
+    if (resolved != null) return resolved.member;
+    final assignee = card.assignee;
+    if (assignee == null || assignee.isEmpty) return null;
+    final localMatches = room.members
+        .where((m) => !m.isPeer && m.profile == assignee)
+        .toList();
+    return localMatches.length == 1 ? localMatches.single : null;
+  }
+
+  Future<void> _openWorkingReference({
+    required RoomMember member,
+    required RoomMemberSessionReference shown,
+    required bool Function(RoomReadResult state, RoomCapabilities caps)
+    confirmState,
+    required bool Function() confirmLive,
+  }) async {
     final target = _target;
     if (_roomNavigation != null ||
         target == null ||
         !_owns(target) ||
-        _workingReference(member)?.identity != shown.identity) {
+        !confirmLive()) {
       return;
     }
     final token = _roomNavigation = Object();
@@ -5292,13 +5357,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         setState(() => _takeRoomObservation(state));
         return (state.room.authorityGatewayId, state.room.authorityEpoch) ==
                 authority &&
-            currentRoomMemberSession(
-                  room: state.room,
-                  driver: state.driverStatus,
-                  capabilities: capabilities,
-                  member: member,
-                )?.identity ==
-                shown.identity;
+            confirmState(state, capabilities);
       }
 
       if (!capabilities.features.contains(RoomObservationFeatures.navigation) ||
@@ -5311,7 +5370,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       final receipt = await target.resumeRoomMemberSession(shown);
       if (!current() || !await confirm() || !current()) return;
       if (!mounted) return;
-      if (!current() || _workingReference(member)?.identity != shown.identity) {
+      if (!current() || !confirmLive()) {
         return;
       }
       final presentation = RoomConversationPresentation(
@@ -5358,6 +5417,88 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         _roomRefresher?.notify();
       }
     }
+  }
+
+  Future<void> _openWorkingMember(
+    RoomMember member,
+    RoomMemberSessionReference shown,
+  ) => _openWorkingReference(
+    member: member,
+    shown: shown,
+    confirmState: (state, capabilities) =>
+        currentRoomMemberSession(
+          room: state.room,
+          driver: state.driverStatus,
+          capabilities: capabilities,
+          member: member,
+        )?.identity ==
+        shown.identity,
+    confirmLive: () => _workingReference(member)?.identity == shown.identity,
+  );
+
+  Future<void> _openWorkingMemberTask(
+    RoomMember member,
+    RoomMemberSessionReference shown,
+  ) => _openWorkingReference(
+    member: member,
+    shown: shown,
+    confirmState: (state, capabilities) =>
+        currentRoomMemberTaskSession(
+          room: state.room,
+          driver: state.driverStatus,
+          capabilities: capabilities,
+          member: member,
+          reference: shown,
+        )?.identity ==
+        shown.identity,
+    confirmLive: () =>
+        _workingTaskReference(member, shown)?.identity == shown.identity,
+  );
+
+  Future<void> _openWorkingKanbanTask(
+    ChatKanbanCard card,
+    RoomMember member,
+    RoomMemberSessionReference shown,
+  ) {
+    final dock = _roomKanban;
+    ChatKanbanCard? latestCard() {
+      if (dock == null || !identical(dock, _roomKanban)) return null;
+      for (final item in dock.cards) {
+        if (item.board == card.board && item.id == card.id) return item;
+      }
+      return null;
+    }
+
+    return _openWorkingReference(
+      member: member,
+      shown: shown,
+      confirmState: (state, capabilities) {
+        final live = latestCard();
+        if (live == null) return false;
+        final resolved = currentRoomKanbanTaskSession(
+          room: state.room,
+          driver: state.driverStatus,
+          capabilities: capabilities,
+          references: state.kanbanReferences,
+          board: live.board,
+          taskId: live.id,
+          status: live.status,
+          confirmed: live.confirmed,
+          archived: live.archived,
+          assignee: live.assignee,
+          sessionId: live.sessionId,
+        );
+        return resolved?.member.memberId == member.memberId &&
+            resolved?.reference.identity == shown.identity;
+      },
+      confirmLive: () {
+        final live = latestCard();
+        if (live == null) return false;
+        final resolved = _workingKanbanSession(live);
+        return resolved?.member.memberId == member.memberId &&
+            resolved?.reference.identity == shown.identity;
+      },
+    );
   }
 
   Future<void> _openRoomKanban([ChatKanbanCard? card]) async {
@@ -5470,6 +5611,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       _lastRoomObservation = null;
       _roomObservationFailed = false;
       _workingAgentsExpanded = false;
+      _activeTasksExpanded = false;
       _groupsBroadcasts.clear();
       _conversationRequest++;
       _log = const [];
@@ -5538,6 +5680,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     _roomKanban = null;
     _conversationScroll.dispose();
     _workingAgentsScroll.dispose();
+    _activeTasksScroll.dispose();
     _roomDetailsController.dispose();
     _conversationRequest++;
     _messageInput.dispose();
@@ -6317,6 +6460,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         feedbackTarget != null &&
         _owns(feedbackTarget);
     final displayedCapabilities = _caps;
+    final displayedReferences = _roomTaskReferences;
     RoomMemberSessionReference? displayedReference(RoomMember member) =>
         currentRoomMemberSession(
           room: room,
@@ -6332,6 +6476,53 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           identical(_target, feedbackTarget) &&
           shown != null &&
           _workingReference(member)?.identity == shown.identity;
+    }
+
+    bool canOpenDisplayedMemberTask(
+      RoomMember member,
+      RoomMemberSessionReference reference,
+    ) {
+      final shown = currentRoomMemberTaskSession(
+        room: room,
+        driver: driver,
+        capabilities: displayedCapabilities,
+        member: member,
+        reference: reference,
+      );
+      return mounted &&
+          identical(widget.owner, feedbackOwner) &&
+          widget.room.roomId == room.roomId &&
+          identical(_target, feedbackTarget) &&
+          shown != null &&
+          _workingTaskReference(member, shown)?.identity == shown.identity;
+    }
+
+    ({RoomMember member, RoomMemberSessionReference reference})?
+    displayedKanbanSession(ChatKanbanCard card) => currentRoomKanbanTaskSession(
+      room: room,
+      driver: driver,
+      capabilities: displayedCapabilities,
+      references: displayedReferences,
+      board: card.board,
+      taskId: card.id,
+      status: card.status,
+      confirmed: card.confirmed,
+      archived: card.archived,
+      assignee: card.assignee,
+      sessionId: card.sessionId,
+    );
+
+    bool canOpenDisplayedKanbanTask(ChatKanbanCard card) {
+      final shown = displayedKanbanSession(card);
+      final live = _workingKanbanSession(card);
+      return mounted &&
+          identical(widget.owner, feedbackOwner) &&
+          widget.room.roomId == room.roomId &&
+          identical(_target, feedbackTarget) &&
+          shown != null &&
+          live != null &&
+          live.member.memberId == shown.member.memberId &&
+          live.reference.identity == shown.reference.identity;
     }
 
     final visibleEvents = _log
@@ -6755,276 +6946,367 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                       ),
                     ),
                   ),
-                  NgComposerSurface(
-                    child: SafeArea(
-                      top: false,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          // Reserve a real history viewport even with the
-                          // keyboard, expanded activity and Latest control.
-                          maxHeight:
-                              ((constraints.maxHeight -
-                                              MediaQuery.paddingOf(
-                                                context,
-                                              ).bottom -
-                                              10)
-                                          .clamp(0.0, double.infinity)
-                                          .toDouble() *
-                                      .60)
-                                  .floorToDouble(),
-                        ),
+                  Builder(
+                    builder: (context) {
+                      final availableBottom =
+                          (constraints.maxHeight -
+                                  MediaQuery.paddingOf(context).bottom -
+                                  10)
+                              .clamp(0.0, double.infinity)
+                              .toDouble();
+                      final surfaceMaxHeight =
+                          (availableBottom * 0.65).floorToDouble();
+                      final remainingAfterActions = (surfaceMaxHeight - 64.0)
+                          .clamp(0.0, surfaceMaxHeight);
+                      final anyPanelExpanded =
+                          _workingAgentsExpanded || _activeTasksExpanded;
+                      final composerCap = anyPanelExpanded
+                          ? (remainingAfterActions * 0.30).clamp(0.0, 120.0)
+                          : (remainingAfterActions * 0.48).clamp(0.0, 180.0);
+                      final kanbanCap = anyPanelExpanded
+                          ? (remainingAfterActions * 0.22).clamp(0.0, 56.0)
+                          : (remainingAfterActions * 0.50).clamp(0.0, 240.0);
+                      final activeStripCap =
+                          (remainingAfterActions * 0.28).clamp(0.0, 56.0);
+                      final kanbanSupported =
+                          _caps?.features.contains(
+                            RoomObservationFeatures.kanban,
+                          ) ==
+                          true;
+                      final dock = _roomKanban;
+                      final activeTasksBar = kanbanSupported && dock != null
+                          ? RoomActiveTasksBar(
+                              dock: dock,
+                              references: _roomTaskReferences,
+                              supported: kanbanSupported,
+                              presentation: presentation,
+                              expanded: _activeTasksExpanded,
+                              scrollController: _activeTasksScroll,
+                              onToggle: () {
+                                final opening = !_activeTasksExpanded;
+                                if (opening) _messageFocus.unfocus();
+                                setState(() {
+                                  _activeTasksExpanded = opening;
+                                  if (opening) _workingAgentsExpanded = false;
+                                });
+                                if (opening) {
+                                  WidgetsBinding.instance.addPostFrameCallback((
+                                    _,
+                                  ) {
+                                    if (mounted &&
+                                        _activeTasksScroll.hasClients) {
+                                      _activeTasksScroll.jumpTo(0);
+                                    }
+                                  });
+                                }
+                              },
+                              resolveOwnerMember: (card) =>
+                                  _kanbanCardOwnerMember(
+                                    card,
+                                    room: room,
+                                    driver: driver,
+                                    capabilities: displayedCapabilities,
+                                    references: displayedReferences,
+                                  ),
+                              canOpenTaskSession: canOpenDisplayedKanbanTask,
+                              onOpenTaskSession: (card) {
+                                final shown = displayedKanbanSession(card);
+                                if (shown != null &&
+                                    canOpenDisplayedKanbanTask(card)) {
+                                  unawaited(
+                                    _openWorkingKanbanTask(
+                                      card,
+                                      shown.member,
+                                      shown.reference,
+                                    ),
+                                  );
+                                }
+                              },
+                            )
+                          : null;
+                      final composerScroll = SingleChildScrollView(
+                        key: const Key('room-pinned-composer'),
+                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            if (_caps?.features.contains(
-                                  RoomObservationFeatures.kanban,
-                                ) ==
-                                true)
-                              if (_roomKanban case final dock?)
-                                Flexible(
-                                  fit: FlexFit.loose,
-                                  child: TickerMode(
-                                    enabled: _appActive,
-                                    child: RoomKanbanDock(
-                                      dock: dock,
-                                      references: _roomTaskReferences,
-                                      supported:
-                                          _caps?.features.contains(
-                                            RoomObservationFeatures.kanban,
-                                          ) ==
-                                          true,
-                                      available: constraints.maxHeight,
-                                      onOpenCard: (card) =>
-                                          unawaited(_openRoomKanban(card)),
-                                      onShowAll: () =>
-                                          unawaited(_openRoomKanban()),
-                                    ),
-                                  ),
-                                ),
-                            if (_workingAgentsExpanded)
-                              Flexible(
-                                flex: 2,
-                                fit: FlexFit.loose,
-                                child: ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    maxHeight: constraints.maxHeight * .5,
-                                  ),
-                                  child: Scrollbar(
-                                    controller: _workingAgentsScroll,
-                                    thumbVisibility: true,
-                                    child: SingleChildScrollView(
-                                      key: const Key(
-                                        'room-working-agents-scroll',
-                                      ),
-                                      controller: _workingAgentsScroll,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                      ),
-                                      child: RoomWorkingAgentsPanel(
-                                        presentation: presentation,
-                                        feedback: feedback,
-                                        taskDock:
-                                            _caps?.features.contains(
-                                                  RoomObservationFeatures
-                                                      .kanban,
-                                                ) ==
-                                                true
-                                            ? const SizedBox.shrink()
-                                            : null,
-                                        canOpenMember: canOpenDisplayedMember,
-                                        onOpenMember: (member) {
-                                          final shown = displayedReference(
-                                            member,
-                                          );
-                                          if (shown != null &&
-                                              canOpenDisplayedMember(member)) {
-                                            unawaited(
-                                              _openWorkingMember(member, shown),
-                                            );
-                                          }
-                                        },
-                                        onContinue:
-                                            feedback.fresh &&
-                                                feedbackPause != null &&
-                                                pauses[feedbackPause.seq]
-                                                        ?.actionable ==
-                                                    true &&
-                                                _canContinue &&
-                                                !_acting &&
-                                                !_sending
-                                            ? () {
-                                                if (!ownsFeedback()) return;
-                                                unawaited(
-                                                  _continueDiscussion(
-                                                    feedbackPause
-                                                        .discussionEventId,
-                                                  ),
-                                                );
-                                              }
-                                            : null,
-                                      ),
-                                    ),
-                                  ),
+                            if (_hasPendingApproval) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                l.ng_h1mg_room_approval_blocks_send,
+                                key: const Key('room-approval-blocks-send'),
+                                style: NgType.caption.copyWith(
+                                  color: c.warning,
                                 ),
                               ),
-                            Flexible(
-                              fit: FlexFit.loose,
-                              child: SingleChildScrollView(
-                                key: const Key('room-pinned-composer'),
-                                padding: const EdgeInsets.fromLTRB(
-                                  12,
-                                  8,
-                                  12,
-                                  4,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    if (_hasPendingApproval) ...[
-                                      const SizedBox(height: 6),
-                                      Text(
-                                        l.ng_h1mg_room_approval_blocks_send,
-                                        key: const Key(
-                                          'room-approval-blocks-send',
-                                        ),
-                                        style: NgType.caption.copyWith(
-                                          color: c.warning,
-                                        ),
-                                      ),
-                                    ],
-                                    const SizedBox(height: 8),
-                                    if (_sendFailure != null ||
-                                        _sendCapabilityBlocked) ...[
-                                      Text(
-                                        _sendFailure?.localize(l) ??
-                                            localizedRoomSendExplanation(
-                                              l,
-                                              _caps!.supports('groups.send')
-                                                  ? 4123
-                                                  : -32601,
-                                              null,
-                                            ),
-                                        key: const Key('room-send-error'),
-                                        style: NgType.bodySmall.copyWith(
-                                          color: c.danger,
-                                        ),
-                                      ),
-                                      TextButton(
-                                        key: const Key('room-send-recheck'),
-                                        onPressed: _sending
-                                            ? null
-                                            : _recheckSend,
-                                        child: Text(l.refresh),
-                                      ),
-                                    ],
-                                    RoomMentionInput(
-                                      key: ValueKey((
-                                        widget.owner,
-                                        widget.route,
-                                        widget.connection,
-                                        room.roomId,
-                                      )),
-                                      controller: _messageInput,
-                                      focusNode: _messageFocus,
-                                      enabled:
-                                          !room.disbanded &&
-                                          !_hasPendingApproval,
-                                      readOnly: _sending || _sendUnknown,
-                                      canMention: !sendBlocked && !_sendUnknown,
-                                      isCurrent: () =>
-                                          _target != null && _owns(_target!),
-                                      presentation: presentation,
-                                      pickerHeight: (constraints.maxHeight * .2)
-                                          .clamp(48.0, 180.0),
+                            ],
+                            const SizedBox(height: 8),
+                            if (_sendFailure != null ||
+                                _sendCapabilityBlocked) ...[
+                              Text(
+                                _sendFailure?.localize(l) ??
+                                    localizedRoomSendExplanation(
+                                      l,
+                                      _caps!.supports('groups.send')
+                                          ? 4123
+                                          : -32601,
+                                      null,
                                     ),
-                                    if (_uploading) ...[
-                                      const SizedBox(height: 8),
-                                      Text(
-                                        l.ng_h1mg_room_uploading_attachment,
-                                        style: NgType.caption.copyWith(
-                                          color: c.text2,
-                                        ),
-                                      ),
-                                    ],
-                                    if (_stagedAttachments.isNotEmpty) ...[
-                                      const SizedBox(height: 8),
-                                      RoomAttachmentStrip(
-                                        attachments: _stagedAttachments,
-                                        busy:
-                                            _sending ||
-                                            _uploading ||
-                                            _sendUnknown,
-                                        onRemove: (item) => setState(() {
-                                          _stagedAttachments = [
-                                            for (final a in _stagedAttachments)
-                                              if (a.attachmentId !=
-                                                  item.attachmentId)
-                                                a,
-                                          ];
-                                        }),
-                                      ),
-                                    ],
-                                  ],
+                                key: const Key('room-send-error'),
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.danger,
                                 ),
+                              ),
+                              TextButton(
+                                key: const Key('room-send-recheck'),
+                                onPressed: _sending ? null : _recheckSend,
+                                child: Text(l.refresh),
+                              ),
+                            ],
+                            RoomMentionInput(
+                              key: ValueKey((
+                                widget.owner,
+                                widget.route,
+                                widget.connection,
+                                room.roomId,
+                              )),
+                              controller: _messageInput,
+                              focusNode: _messageFocus,
+                              enabled: !room.disbanded && !_hasPendingApproval,
+                              readOnly: _sending || _sendUnknown,
+                              canMention: !sendBlocked && !_sendUnknown,
+                              isCurrent: () =>
+                                  _target != null && _owns(_target!),
+                              presentation: presentation,
+                              pickerHeight: (constraints.maxHeight * .2).clamp(
+                                48.0,
+                                180.0,
                               ),
                             ),
-                            Padding(
-                              key: const Key('room-composer-actions'),
-                              padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-                              child: Row(
-                                children: [
-                                  NgComposerAttachButton(
-                                    key: const Key('room-attach-button'),
-                                    label: l.ng_h1mg_room_attach_file,
-                                    onPressed:
-                                        !_canUploadAttachment ||
-                                            sendBlocked ||
-                                            _sendUnknown
-                                        ? null
-                                        : () => unawaited(_attachFile()),
-                                  ),
-                                  Expanded(
-                                    child: RoomWorkingAgentsButton(
-                                      presentation: presentation,
-                                      feedback: feedback,
-                                      expanded: _workingAgentsExpanded,
-                                      onPressed: () {
-                                        final opening = !_workingAgentsExpanded;
-                                        if (opening) _messageFocus.unfocus();
-                                        setState(
-                                          () =>
-                                              _workingAgentsExpanded = opening,
-                                        );
-                                        if (opening) {
-                                          WidgetsBinding.instance
-                                              .addPostFrameCallback((_) {
-                                                if (mounted &&
-                                                    _workingAgentsScroll
-                                                        .hasClients) {
-                                                  _workingAgentsScroll.jumpTo(
-                                                    0,
-                                                  );
-                                                }
-                                              });
-                                        }
-                                      },
-                                    ),
-                                  ),
-                                  NgComposerSendButton(
-                                    key: const Key('room-send-button'),
-                                    label: _sendEventId == null
-                                        ? l.send
-                                        : l.retry,
-                                    onPressed: sendBlocked ? null : _send,
-                                  ),
-                                ],
+                            if (_uploading) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                l.ng_h1mg_room_uploading_attachment,
+                                style: NgType.caption.copyWith(color: c.text2),
                               ),
-                            ),
+                            ],
+                            if (_stagedAttachments.isNotEmpty) ...[
+                              const SizedBox(height: 8),
+                              RoomAttachmentStrip(
+                                attachments: _stagedAttachments,
+                                busy: _sending || _uploading || _sendUnknown,
+                                onRemove: (item) => setState(() {
+                                  _stagedAttachments = [
+                                    for (final a in _stagedAttachments)
+                                      if (a.attachmentId != item.attachmentId)
+                                        a,
+                                  ];
+                                }),
+                              ),
+                            ],
                           ],
                         ),
-                      ),
-                    ),
+                      );
+                      return NgComposerSurface(
+                        child: SafeArea(
+                          top: false,
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              // Reserve a real history viewport even with the
+                              // keyboard, expanded panels and Latest control.
+                              maxHeight: surfaceMaxHeight,
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (activeTasksBar != null)
+                                  if (_activeTasksExpanded)
+                                    Flexible(
+                                      fit: FlexFit.loose,
+                                      child: activeTasksBar,
+                                    )
+                                  else
+                                    ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxHeight: activeStripCap,
+                                      ),
+                                      child: activeTasksBar,
+                                    ),
+                                if (kanbanSupported && dock != null)
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxHeight: kanbanCap,
+                                    ),
+                                    child: TickerMode(
+                                      enabled: _appActive,
+                                      child: RoomKanbanDock(
+                                        dock: dock,
+                                        references: _roomTaskReferences,
+                                        supported: kanbanSupported,
+                                        available: constraints.maxHeight,
+                                        onOpenCard: (card) =>
+                                            unawaited(_openRoomKanban(card)),
+                                        onShowAll: () =>
+                                            unawaited(_openRoomKanban()),
+                                      ),
+                                    ),
+                                  ),
+                                if (_workingAgentsExpanded)
+                                  Flexible(
+                                    fit: FlexFit.loose,
+                                    child: Scrollbar(
+                                      controller: _workingAgentsScroll,
+                                      thumbVisibility: true,
+                                      child: SingleChildScrollView(
+                                        key: const Key(
+                                          'room-working-agents-scroll',
+                                        ),
+                                        controller: _workingAgentsScroll,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                        ),
+                                        child: RoomWorkingAgentsPanel(
+                                          presentation: presentation,
+                                          feedback: feedback,
+                                          taskDock: kanbanSupported
+                                              ? const SizedBox.shrink()
+                                              : null,
+                                          canOpenMember: canOpenDisplayedMember,
+                                          onOpenMember: (member) {
+                                            final shown = displayedReference(
+                                              member,
+                                            );
+                                            if (shown != null &&
+                                                canOpenDisplayedMember(
+                                                  member,
+                                                )) {
+                                              unawaited(
+                                                _openWorkingMember(
+                                                  member,
+                                                  shown,
+                                                ),
+                                              );
+                                            }
+                                          },
+                                          canOpenMemberTask:
+                                              canOpenDisplayedMemberTask,
+                                          onOpenMemberTask:
+                                              (member, reference) {
+                                                if (canOpenDisplayedMemberTask(
+                                                  member,
+                                                  reference,
+                                                )) {
+                                                  unawaited(
+                                                    _openWorkingMemberTask(
+                                                      member,
+                                                      reference,
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                          onContinue:
+                                              feedback.fresh &&
+                                                  feedbackPause != null &&
+                                                  pauses[feedbackPause.seq]
+                                                          ?.actionable ==
+                                                      true &&
+                                                  _canContinue &&
+                                                  !_acting &&
+                                                  !_sending
+                                              ? () {
+                                                  if (!ownsFeedback()) return;
+                                                  unawaited(
+                                                    _continueDiscussion(
+                                                      feedbackPause
+                                                          .discussionEventId,
+                                                    ),
+                                                  );
+                                                }
+                                              : null,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                if (anyPanelExpanded)
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxHeight: composerCap,
+                                    ),
+                                    child: composerScroll,
+                                  )
+                                else
+                                  Flexible(
+                                    fit: FlexFit.loose,
+                                    child: composerScroll,
+                                  ),
+                                Padding(
+                                  key: const Key('room-composer-actions'),
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    4,
+                                    12,
+                                    8,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      NgComposerAttachButton(
+                                        key: const Key('room-attach-button'),
+                                        label: l.ng_h1mg_room_attach_file,
+                                        onPressed:
+                                            !_canUploadAttachment ||
+                                                sendBlocked ||
+                                                _sendUnknown
+                                            ? null
+                                            : () => unawaited(_attachFile()),
+                                      ),
+                                      Expanded(
+                                        child: RoomWorkingAgentsButton(
+                                          presentation: presentation,
+                                          feedback: feedback,
+                                          expanded: _workingAgentsExpanded,
+                                          onPressed: () {
+                                            final opening =
+                                                !_workingAgentsExpanded;
+                                            if (opening) {
+                                              _messageFocus.unfocus();
+                                            }
+                                            setState(() {
+                                              _workingAgentsExpanded = opening;
+                                              if (opening) {
+                                                _activeTasksExpanded = false;
+                                              }
+                                            });
+                                            if (opening) {
+                                              WidgetsBinding.instance
+                                                  .addPostFrameCallback((_) {
+                                                    if (mounted &&
+                                                        _workingAgentsScroll
+                                                            .hasClients) {
+                                                      _workingAgentsScroll
+                                                          .jumpTo(0);
+                                                    }
+                                                  });
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                      NgComposerSendButton(
+                                        key: const Key('room-send-button'),
+                                        label: _sendEventId == null
+                                            ? l.send
+                                            : l.retry,
+                                        onPressed: sendBlocked ? null : _send,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),

@@ -20231,6 +20231,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 个已阻塞';
+  }
+
+  @override
   String get managed_server_title => '独立的 Ares 托管服务器';
 
   @override
@@ -40670,6 +40675,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 个已阻塞';
+  }
 
   @override
   String get managed_server_title => '独立的 Ares 托管服务器';
@@ -61125,6 +61135,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_room_tasks_failed => '無法讀取房間任務連結或詳細資料';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 個已封鎖';
+  }
 
   @override
   String get managed_server_title => '獨立的 Ares 託管伺服器';

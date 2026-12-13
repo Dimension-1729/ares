@@ -9880,6 +9880,7 @@
   "ng_group_feedback_quiet_short": "Keine ausführbaren Züge",
   "ng_room_tasks_empty": "Keine bestätigten Raumaufgaben",
   "ng_room_tasks_failed": "Aufgabenlinks oder Details des Raums konnten nicht gelesen werden",
+  "ng_room_tasks_blocked": "{count} blockiert",
   "managed_server_title": "Separater Ares-verwalteter Server",
   "managed_server_existing_core": "Der bisherige Host-Updater folgt seiner installierten Quelle und kann den Ares-Kern für gemeinsamen Kontext nicht installieren. Optional kann ein separater verwalteter Server eingerichtet werden. Die ursprüngliche Verbindung bleibt erhalten.",
   "managed_server_body": "Optionale Installation über SSH mit geprüftem Hostschlüssel für Linux/macOS-Konten ohne Root-Rechte, mit Python 3.11+, Git, Bash und Curl. Laufzeit und Datenverzeichnis sind getrennt. Bestehende Hermes-Installationen, Zugangsdaten, Verlauf, Profile und Dienste bleiben unverändert und werden nicht kopiert. Anbieter müssen separat eingerichtet werden. Eingebettetes Android, Docker/Systeminstallationen und öffentliche Listener werden nicht unterstützt. Version 1 startet nur auf Loopback; Fernzugriff benötigt einen separat eingerichteten sicheren Tunnel. Keine Verbindung wird automatisch hinzugefügt. Vorhandene verwaltete Versionen sowie unbekannte oder laufende Vorgänge werden nicht überschrieben.",

@@ -21593,6 +21593,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível ler os links ou detalhes das tarefas da sala';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count bloqueadas';
+  }
+
+  @override
   String get managed_server_title => 'Servidor separado gerenciado pelo Ares';
 
   @override
@@ -43379,6 +43384,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_room_tasks_failed =>
       'Não foi possível ler os links ou detalhes das tarefas da sala';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count bloqueadas';
+  }
 
   @override
   String get managed_server_title => 'Servidor separado gerenciado pelo Ares';

@@ -9880,6 +9880,7 @@
   "ng_group_feedback_quiet_short": "実行可能なターンなし",
   "ng_room_tasks_empty": "確認済みのルームタスクはありません",
   "ng_room_tasks_failed": "ルームタスクのリンクまたは詳細を読み取れませんでした",
+  "ng_room_tasks_blocked": "{count} 件ブロック中",
   "managed_server_title": "Ares 管理の独立サーバー",
   "managed_server_existing_core": "既存ホストの更新はインストール元に従うため、Ares の共有コンテキスト対応コアは導入できません。別の管理サーバーを任意で追加できます。元の接続は保持されます。",
   "managed_server_body": "ホスト鍵を検証した SSH による任意のインストールです。Python 3.11 以降、Git、Bash、Curl を備えた Linux/macOS の非 root アカウントが対象です。独立した実行環境とデータ領域を作成し、既存の Hermes、認証情報、履歴、プロファイル、サービスはコピーも変更もしません。プロバイダーは別途設定してください。組み込み Android、Docker/システム導入、公開リスナーには非対応です。バージョン 1 はループバックのみで起動します。リモート接続には別途安全なトンネルが必要です。接続は自動追加されません。既存の管理バージョン、不明または実行中の操作は上書きせず拒否します。",

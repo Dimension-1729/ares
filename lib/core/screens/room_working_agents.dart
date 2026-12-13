@@ -4,7 +4,8 @@ import '../../nextgen/theme/nextgen_theme.dart';
 import '../l10n/l10n.dart';
 import 'room_conversation_widgets.dart';
 import 'room_execution_feedback.dart';
-import '../services/remote_workspace.dart' show RoomMember;
+import '../services/remote_workspace.dart'
+    show RoomMember, RoomMemberActivity, RoomMemberSessionReference;
 
 /// Only the current room's public activity, never profiles.list's global
 /// activity or private tool payloads. Kept in the composer's model slot.
@@ -142,6 +143,8 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
     this.onContinue,
     this.canOpenMember,
     this.onOpenMember,
+    this.canOpenMemberTask,
+    this.onOpenMemberTask,
     this.taskDock,
   });
   final RoomConversationPresentation presentation;
@@ -151,7 +154,93 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
   // and task linkage. No profile-name/session or same-title task inference here.
   final bool Function(RoomMember member)? canOpenMember;
   final ValueChanged<RoomMember>? onOpenMember;
+  final bool Function(RoomMember member, RoomMemberSessionReference reference)?
+  canOpenMemberTask;
+  final void Function(RoomMember member, RoomMemberSessionReference reference)?
+  onOpenMemberTask;
   final Widget? taskDock;
+
+  IconData _taskIcon(String status) => switch (status) {
+    'blocked' => Icons.error_outline,
+    'waiting' || 'awaiting_approval' => Icons.hourglass_top_outlined,
+    'stopping' => Icons.stop_circle_outlined,
+    'queued' => Icons.schedule,
+    _ => Icons.play_circle_outline,
+  };
+
+  Widget _multiTaskRow(
+    BuildContext context,
+    NgColors c,
+    AppLocalizations l,
+    RoomMember member,
+    RoomMemberActivity task,
+    int index,
+  ) {
+    final taskKey = task.taskId ?? '$index';
+    final reference = task.sessionReference;
+    final openable =
+        !member.isPeer &&
+        reference != null &&
+        canOpenMemberTask?.call(member, reference) == true &&
+        onOpenMemberTask != null;
+    final statusColor = presentation.taskStatusColor(context, task.status);
+    final safeTool = RoomConversationPresentation.safeTool(task.tool);
+    final label = [
+      presentation.taskStatusLabel(context, task.status),
+      if (safeTool.isNotEmpty) safeTool,
+      if (task.taskId != null) task.taskId!,
+    ].join(' · ');
+    return Padding(
+      key: ValueKey('room-working-agent-task-${member.memberId}-$taskKey'),
+      padding: const EdgeInsetsDirectional.fromSTEB(36, 3, 0, 3),
+      child: InkWell(
+        key: ValueKey('room-open-agent-task-${member.memberId}-$taskKey'),
+        borderRadius: BorderRadius.circular(NgRadii.sm),
+        onTap: openable
+            ? () {
+                if (!member.isPeer &&
+                    canOpenMemberTask?.call(member, reference) == true) {
+                  onOpenMemberTask?.call(member, reference);
+                }
+              }
+            : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          child: Row(
+            children: [
+              Icon(_taskIcon(task.status), size: 15, color: statusColor),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: NgType.caption.copyWith(color: statusColor),
+                    ),
+                    if (!openable)
+                      Text(
+                        l.ng_group_workspace_chat_unavailable,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: NgType.caption.copyWith(color: c.text3),
+                      ),
+                  ],
+                ),
+              ),
+              if (openable)
+                Tooltip(
+                  message: l.history_open_chat,
+                  child: Icon(Icons.open_in_new, size: 16, color: c.accentText),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -184,70 +273,94 @@ class RoomWorkingAgentsPanel extends StatelessWidget {
             child: Text(l.ng_h1mg_room_continue_action),
           ),
         for (final member in members)
-          Padding(
-            key: ValueKey('room-working-agent-${member.memberId}'),
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: InkWell(
-              key: ValueKey('room-open-agent-${member.memberId}'),
-              onTap:
+          Builder(
+            builder: (context) {
+              final memberTasks = presentation.activeTasksFor(member);
+              final multiTask = memberTasks.length > 1;
+              final openableSingle =
+                  !multiTask &&
                   !member.isPeer &&
-                      canOpenMember?.call(member) == true &&
-                      onOpenMember != null
-                  ? () {
-                      if (!member.isPeer &&
-                          canOpenMember?.call(member) == true) {
-                        onOpenMember?.call(member);
-                      }
-                    }
-                  : null,
-              child: Row(
-                children: [
-                  presentation.face(context, member, size: 28),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          member.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: NgType.label.copyWith(color: c.text),
-                        ),
-                        Text(
-                          [
-                            presentation.status(context, member),
-                            if (presentation.tool(member).isNotEmpty)
-                              presentation.tool(member),
-                          ].join(' · '),
-                          style: NgType.caption.copyWith(color: c.text2),
-                        ),
-                        // Only a confirmed current local attempt can open.
-                        // Never substitute the profile's canonical/last chat.
-                        if (member.isPeer ||
-                            canOpenMember?.call(member) != true ||
-                            onOpenMember == null)
-                          Text(
-                            l.ng_group_workspace_chat_unavailable,
-                            style: NgType.caption.copyWith(color: c.text3),
+                  canOpenMember?.call(member) == true &&
+                  onOpenMember != null;
+              return Padding(
+                key: ValueKey('room-working-agent-${member.memberId}'),
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    InkWell(
+                      key: ValueKey('room-open-agent-${member.memberId}'),
+                      onTap: openableSingle
+                          ? () {
+                              if (!member.isPeer &&
+                                  canOpenMember?.call(member) == true) {
+                                onOpenMember?.call(member);
+                              }
+                            }
+                          : null,
+                      child: Row(
+                        children: [
+                          presentation.face(context, member, size: 28),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  member.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: NgType.label.copyWith(color: c.text),
+                                ),
+                                Text(
+                                  [
+                                    presentation.status(context, member),
+                                    if (presentation.tool(member).isNotEmpty)
+                                      presentation.tool(member),
+                                  ].join(' · '),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: NgType.caption.copyWith(color: c.text2),
+                                ),
+                                // Only a confirmed current local attempt can open.
+                                // Never substitute the profile's canonical/last chat.
+                                if (!multiTask && !openableSingle)
+                                  Text(
+                                    l.ng_group_workspace_chat_unavailable,
+                                    style: NgType.caption.copyWith(
+                                      color: c.text3,
+                                    ),
+                                  ),
+                              ],
+                            ),
                           ),
-                      ],
-                    ),
-                  ),
-                  if (!member.isPeer &&
-                      canOpenMember?.call(member) == true &&
-                      onOpenMember != null)
-                    Tooltip(
-                      message: l.history_open_chat,
-                      child: Icon(
-                        Icons.open_in_new,
-                        size: 18,
-                        color: c.accentText,
+                          if (openableSingle)
+                            Tooltip(
+                              message: l.history_open_chat,
+                              child: Icon(
+                                Icons.open_in_new,
+                                size: 18,
+                                color: c.accentText,
+                              ),
+                            ),
+                        ],
                       ),
                     ),
-                ],
-              ),
-            ),
+                    if (multiTask)
+                      for (var i = 0; i < memberTasks.length; i++)
+                        _multiTaskRow(
+                          context,
+                          c,
+                          l,
+                          member,
+                          memberTasks[i],
+                          i,
+                        ),
+                  ],
+                ),
+              );
+            },
           ),
         const Divider(),
         if (taskDock != null)

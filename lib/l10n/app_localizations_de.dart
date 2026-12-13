@@ -21569,6 +21569,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufgabenlinks oder Details des Raums konnten nicht gelesen werden';
 
   @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count blockiert';
+  }
+
+  @override
   String get managed_server_title => 'Separater Ares-verwalteter Server';
 
   @override

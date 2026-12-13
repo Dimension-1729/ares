@@ -16578,6 +16578,14 @@
   "ng_group_feedback_quiet_short": "No runnable turns",
   "ng_room_tasks_empty": "No confirmed room tasks",
   "ng_room_tasks_failed": "Room task links or details could not be read",
+  "ng_room_tasks_blocked": "{count} blocked",
+  "@ng_room_tasks_blocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "managed_server_title": "Separate Ares-managed server",
   "@managed_server_title": {
     "description": "Opt-in separate managed-server installer. No migration or automatic activation."
