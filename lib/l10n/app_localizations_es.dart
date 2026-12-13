@@ -21920,7 +21920,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Activa los enlaces y la finalización de tareas de grupo en tu servidor.';
+      'Añade enlaces de tareas de grupo, informes de finalización y subidas en flujo de hasta 256 MiB. Las subidas de más de 25 MiB requieren esta actualización del servidor.';
 
   @override
   String get maintenance_ux_target_label => 'Servidor de destino';

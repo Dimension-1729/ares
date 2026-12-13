@@ -9966,7 +9966,7 @@
   "maintenance_cancel_restore_voice_consent": "Core를 변경하지 않고 취소하며 검증된 독립 Voice 서비스만 복원할까요? 저장된 유지보수 영수증은 검토를 위해 원장에 유지됩니다.",
   "maintenance_cancelled_voice_restored": "Core 적용 전에 업데이트가 취소되었습니다. 기존 Core와 검증된 Voice 서비스가 실행 중입니다.",
   "maintenance_ux_title": "서버 업데이트",
-  "maintenance_ux_benefit": "서버에서 그룹 작업 링크 및 완료 기능을 활성화합니다.",
+  "maintenance_ux_benefit": "그룹 작업 링크, 완료 보고서 및 최대 256 MiB의 스트리밍 업로드를 추가합니다. 25 MiB를 초과하는 업로드에는 이 서버 업데이트가 필요합니다.",
   "maintenance_ux_target_label": "대상 서버",
   "maintenance_ux_not_checked": "아직 확인하지 않음",
   "maintenance_ux_not_checked_hint": "시작하려면 서버를 확인하세요. 확인은 읽기 전용이며 서비스를 중지하거나 파일을 변경하지 않습니다.",

@@ -9966,7 +9966,7 @@
   "maintenance_cancel_restore_voice_consent": "Annuler sans modifier Core et restaurer uniquement le service Voice autonome vérifié ? Le reçu de maintenance reste enregistré pour vérification.",
   "maintenance_cancelled_voice_restored": "Mise à jour annulée avant l’application sur Core. L’ancien Core et le service Voice vérifié sont en cours d’exécution.",
   "maintenance_ux_title": "Mettre à jour votre serveur",
-  "maintenance_ux_benefit": "Active les liens et la complétion des tâches de groupe sur votre serveur.",
+  "maintenance_ux_benefit": "Ajoute les liens de tâches de groupe, les rapports de fin et les envois en flux jusqu’à 256 MiB. Au-delà de 25 MiB, cette mise à jour du serveur est requise.",
   "maintenance_ux_target_label": "Serveur cible",
   "maintenance_ux_not_checked": "Pas encore vérifié",
   "maintenance_ux_not_checked_hint": "Vérifiez votre serveur pour commencer. Cette vérification est en lecture seule : rien ne sera arrêté ni modifié.",

@@ -21860,7 +21860,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Включает рабочие ссылки и завершение групповых задач на вашем сервере.';
+      'Добавляет ссылки на групповые задачи, отчёты о завершении и потоковую загрузку до 256 МиБ. Для загрузки файлов больше 25 МиБ нужно это обновление сервера.';
 
   @override
   String get maintenance_ux_target_label => 'Целевой сервер';

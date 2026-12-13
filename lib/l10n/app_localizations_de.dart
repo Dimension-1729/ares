@@ -21891,7 +21891,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Aktiviert funktionierende Gruppentask-Links und -Abschlüsse auf deinem Server.';
+      'Fügt Gruppentask-Links, Abschlussberichte und gestreamte Uploads bis 256 MiB hinzu. Uploads über 25 MiB benötigen dieses Serverupdate.';
 
   @override
   String get maintenance_ux_target_label => 'Zielserver';

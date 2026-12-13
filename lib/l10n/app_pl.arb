@@ -16709,7 +16709,7 @@
   "maintenance_cancel_restore_voice_consent": "Anulować bez zmieniania Core i przywrócić wyłącznie zweryfikowaną niezależną usługę Voice? Zapisane potwierdzenie konserwacji pozostaje w rejestrze do wglądu.",
   "maintenance_cancelled_voice_restored": "Aktualizacja anulowana przed zastosowaniem w Core. Stary Core i zweryfikowana usługa Voice działają.",
   "maintenance_ux_title": "Zaktualizuj serwer",
-  "maintenance_ux_benefit": "Włącza działające linki i kończenie zadań grupowych na Twoim serwerze.",
+  "maintenance_ux_benefit": "Dodaje linki zadań grupowych, raporty ukończenia i przesyłanie strumieniowe do 256 MiB. Pliki powyżej 25 MiB wymagają tej aktualizacji serwera.",
   "maintenance_ux_target_label": "Serwer docelowy",
   "maintenance_ux_not_checked": "Jeszcze niesprawdzono",
   "maintenance_ux_not_checked_hint": "Sprawdź serwer, aby rozpocząć. Sprawdzenie jest tylko do odczytu — nic nie zostanie zatrzymane ani zmienione.",

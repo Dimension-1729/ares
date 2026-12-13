@@ -16747,7 +16747,7 @@
   "maintenance_cancel_restore_voice_consent": "Cancel without changing Core and restore only the verified standalone Voice service? The saved maintenance receipt remains in the ledger for review.",
   "maintenance_cancelled_voice_restored": "Update cancelled before applying Core. Old Core and the verified Voice service are running.",
   "maintenance_ux_title": "Update your server",
-  "maintenance_ux_benefit": "Enables working group task links and completion on your server.",
+  "maintenance_ux_benefit": "Adds group task links, completion reports and streamed uploads up to 256 MiB. Uploads above 25 MiB need this server update.",
   "maintenance_ux_target_label": "Target server",
   "maintenance_ux_not_checked": "Not checked yet",
   "maintenance_ux_not_checked_hint": "Check your server to begin. Checking is read-only — nothing will be stopped or changed.",

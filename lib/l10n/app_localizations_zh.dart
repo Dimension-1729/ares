@@ -20535,7 +20535,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get maintenance_ux_title => '更新你的服务器';
 
   @override
-  String get maintenance_ux_benefit => '在你的服务器上启用可用的群组任务链接与完成功能。';
+  String get maintenance_ux_benefit =>
+      '添加群组任务链接、完成报告及最大 256 MiB 的流式上传。上传超过 25 MiB 的文件需要此服务器更新。';
 
   @override
   String get maintenance_ux_target_label => '目标服务器';
@@ -41549,7 +41550,8 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get maintenance_ux_title => '更新你的服务器';
 
   @override
-  String get maintenance_ux_benefit => '在你的服务器上启用可用的群组任务链接与完成功能。';
+  String get maintenance_ux_benefit =>
+      '添加群组任务链接、完成报告及最大 256 MiB 的流式上传。上传超过 25 MiB 的文件需要此服务器更新。';
 
   @override
   String get maintenance_ux_target_label => '目标服务器';
@@ -62577,7 +62579,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get maintenance_ux_title => '更新你的伺服器';
 
   @override
-  String get maintenance_ux_benefit => '在你的伺服器上啟用可用的群組任務連結與完成功能。';
+  String get maintenance_ux_benefit =>
+      '新增群組任務連結、完成報告及最大 256 MiB 的串流上傳。上傳超過 25 MiB 的檔案需要此伺服器更新。';
 
   @override
   String get maintenance_ux_target_label => '目標伺服器';

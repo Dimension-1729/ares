@@ -21599,7 +21599,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Enables working group task links and completion on your server.';
+      'Adds group task links, completion reports and streamed uploads up to 256 MiB. Uploads above 25 MiB need this server update.';
 
   @override
   String get maintenance_ux_target_label => 'Target server';

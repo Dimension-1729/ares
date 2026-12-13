@@ -10912,7 +10912,7 @@
   "maintenance_cancel_restore_voice_consent": "هل تريد الإلغاء دون تغيير Core واستعادة خدمة Voice المستقلة المُتحقق منها فقط؟ يبقى إيصال الصيانة محفوظاً للمراجعة.",
   "maintenance_cancelled_voice_restored": "تم إلغاء التحديث قبل تطبيق Core. يعمل Core القديم وخدمة Voice المُتحقق منها.",
   "maintenance_ux_title": "تحديث الخادم",
-  "maintenance_ux_benefit": "يفعّل روابط المهام الجماعية وإكمالها على خادمك.",
+  "maintenance_ux_benefit": "يضيف روابط المهام الجماعية وتقارير الإكمال والرفع المتدفق حتى 256 MiB. يتطلب رفع ملفات أكبر من 25 MiB تحديث الخادم هذا.",
   "maintenance_ux_target_label": "الخادم المستهدف",
   "maintenance_ux_not_checked": "لم يتم الفحص بعد",
   "maintenance_ux_not_checked_hint": "افحص خادمك للبدء. الفحص للقراءة فقط — لن يتوقف أي شيء ولن تتغير أي ملفات.",

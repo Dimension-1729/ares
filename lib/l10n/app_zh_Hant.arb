@@ -10924,7 +10924,7 @@
   "maintenance_cancel_restore_voice_consent": "取消而不修改 Core，並僅恢復已驗證的獨立 Voice 服務？已儲存的維護收據會保留在記錄中供檢視。",
   "maintenance_cancelled_voice_restored": "已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。",
   "maintenance_ux_title": "更新你的伺服器",
-  "maintenance_ux_benefit": "在你的伺服器上啟用可用的群組任務連結與完成功能。",
+  "maintenance_ux_benefit": "新增群組任務連結、完成報告及最大 256 MiB 的串流上傳。上傳超過 25 MiB 的檔案需要此伺服器更新。",
   "maintenance_ux_target_label": "目標伺服器",
   "maintenance_ux_not_checked": "尚未檢查",
   "maintenance_ux_not_checked_hint": "檢查你的伺服器以開始。檢查為唯讀操作，不會停止服務或變更檔案。",

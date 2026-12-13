@@ -21982,7 +21982,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Active les liens et la complétion des tâches de groupe sur votre serveur.';
+      'Ajoute les liens de tâches de groupe, les rapports de fin et les envois en flux jusqu’à 256 MiB. Au-delà de 25 MiB, cette mise à jour du serveur est requise.';
 
   @override
   String get maintenance_ux_target_label => 'Serveur cible';

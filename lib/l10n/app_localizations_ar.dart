@@ -21585,7 +21585,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'يفعّل روابط المهام الجماعية وإكمالها على خادمك.';
+      'يضيف روابط المهام الجماعية وتقارير الإكمال والرفع المتدفق حتى 256 MiB. يتطلب رفع ملفات أكبر من 25 MiB تحديث الخادم هذا.';
 
   @override
   String get maintenance_ux_target_label => 'الخادم المستهدف';

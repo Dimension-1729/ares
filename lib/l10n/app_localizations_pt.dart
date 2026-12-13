@@ -21914,7 +21914,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Ativa ligações e conclusão de tarefas de grupo no teu servidor.';
+      'Adiciona ligações de tarefas de grupo, relatórios de conclusão e carregamentos em fluxo até 256 MiB. Acima de 25 MiB, é necessária esta atualização do servidor.';
 
   @override
   String get maintenance_ux_target_label => 'Servidor de destino';
@@ -44317,7 +44317,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get maintenance_ux_benefit =>
-      'Ativa links e conclusão de tarefas de grupo no seu servidor.';
+      'Adiciona links de tarefas de grupo, relatórios de conclusão e uploads em fluxo de até 256 MiB. Acima de 25 MiB, é necessária esta atualização do servidor.';
 
   @override
   String get maintenance_ux_target_label => 'Servidor de destino';

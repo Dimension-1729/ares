@@ -21846,7 +21846,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Вмикає робочі посилання та завершення групових завдань на вашому сервері.';
+      'Додає посилання на групові завдання, звіти про завершення та потокове завантаження до 256 МіБ. Для файлів понад 25 МіБ потрібне це оновлення сервера.';
 
   @override
   String get maintenance_ux_target_label => 'Цільовий сервер';

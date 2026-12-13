@@ -9966,7 +9966,7 @@
   "maintenance_cancel_restore_voice_consent": "Cancelar sem alterar o Core e restaurar apenas o serviço Voice autónomo verificado? O recibo de manutenção guardado permanece no registo para revisão.",
   "maintenance_cancelled_voice_restored": "Atualização cancelada antes de aplicar ao Core. O Core anterior e o serviço Voice verificado estão em execução.",
   "maintenance_ux_title": "Atualizar o servidor",
-  "maintenance_ux_benefit": "Ativa ligações e conclusão de tarefas de grupo no teu servidor.",
+  "maintenance_ux_benefit": "Adiciona ligações de tarefas de grupo, relatórios de conclusão e carregamentos em fluxo até 256 MiB. Acima de 25 MiB, é necessária esta atualização do servidor.",
   "maintenance_ux_target_label": "Servidor de destino",
   "maintenance_ux_not_checked": "Ainda não verificado",
   "maintenance_ux_not_checked_hint": "Verifica o servidor para começar. A verificação é só de leitura — nada será parado nem alterado.",

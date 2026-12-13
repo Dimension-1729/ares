@@ -21875,7 +21875,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Włącza działające linki i kończenie zadań grupowych na Twoim serwerze.';
+      'Dodaje linki zadań grupowych, raporty ukończenia i przesyłanie strumieniowe do 256 MiB. Pliki powyżej 25 MiB wymagają tej aktualizacji serwera.';
 
   @override
   String get maintenance_ux_target_label => 'Serwer docelowy';

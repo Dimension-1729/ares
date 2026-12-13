@@ -20982,7 +20982,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get maintenance_ux_title => 'サーバーを更新';
 
   @override
-  String get maintenance_ux_benefit => 'サーバーでグループタスクのリンクと完了機能を有効にします。';
+  String get maintenance_ux_benefit =>
+      'グループタスクのリンク、完了レポート、最大256 MiBのストリーミングアップロードを追加します。25 MiBを超えるアップロードには、このサーバー更新が必要です。';
 
   @override
   String get maintenance_ux_target_label => '対象サーバー';

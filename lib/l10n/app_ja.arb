@@ -9966,7 +9966,7 @@
   "maintenance_cancel_restore_voice_consent": "Coreを変更せずにキャンセルし、検証済みの独立Voiceサービスのみを復元しますか？保存されたメンテナンス記録は確認のため台帳に残ります。",
   "maintenance_cancelled_voice_restored": "Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。",
   "maintenance_ux_title": "サーバーを更新",
-  "maintenance_ux_benefit": "サーバーでグループタスクのリンクと完了機能を有効にします。",
+  "maintenance_ux_benefit": "グループタスクのリンク、完了レポート、最大256 MiBのストリーミングアップロードを追加します。25 MiBを超えるアップロードには、このサーバー更新が必要です。",
   "maintenance_ux_target_label": "対象サーバー",
   "maintenance_ux_not_checked": "未確認",
   "maintenance_ux_not_checked_hint": "開始するにはサーバーを確認してください。確認は読み取り専用で、サービス停止やファイル変更は行いません。",

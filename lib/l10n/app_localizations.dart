@@ -35285,7 +35285,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenance_ux_benefit.
   ///
   /// In en, this message translates to:
-  /// **'Enables working group task links and completion on your server.'**
+  /// **'Adds group task links, completion reports and streamed uploads up to 256 MiB. Uploads above 25 MiB need this server update.'**
   String get maintenance_ux_benefit;
 
   /// No description provided for @maintenance_ux_target_label.

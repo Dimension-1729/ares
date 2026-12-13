@@ -9966,7 +9966,7 @@
   "maintenance_cancel_restore_voice_consent": "Ohne Änderung an Core abbrechen und nur den verifizierten eigenständigen Voice-Dienst wiederherstellen? Der gespeicherte Wartungsbeleg bleibt zur Prüfung im Protokoll.",
   "maintenance_cancelled_voice_restored": "Update vor dem Anwenden auf Core abgebrochen. Alter Core und der verifizierte Voice-Dienst laufen.",
   "maintenance_ux_title": "Server aktualisieren",
-  "maintenance_ux_benefit": "Aktiviert funktionierende Gruppentask-Links und -Abschlüsse auf deinem Server.",
+  "maintenance_ux_benefit": "Fügt Gruppentask-Links, Abschlussberichte und gestreamte Uploads bis 256 MiB hinzu. Uploads über 25 MiB benötigen dieses Serverupdate.",
   "maintenance_ux_target_label": "Zielserver",
   "maintenance_ux_not_checked": "Noch nicht geprüft",
   "maintenance_ux_not_checked_hint": "Prüfe deinen Server, um zu beginnen. Die Prüfung ist schreibgeschützt — nichts wird gestoppt oder geändert.",

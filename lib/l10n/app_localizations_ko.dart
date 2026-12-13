@@ -20991,7 +20991,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get maintenance_ux_title => '서버 업데이트';
 
   @override
-  String get maintenance_ux_benefit => '서버에서 그룹 작업 링크 및 완료 기능을 활성화합니다.';
+  String get maintenance_ux_benefit =>
+      '그룹 작업 링크, 완료 보고서 및 최대 256 MiB의 스트리밍 업로드를 추가합니다. 25 MiB를 초과하는 업로드에는 이 서버 업데이트가 필요합니다.';
 
   @override
   String get maintenance_ux_target_label => '대상 서버';
