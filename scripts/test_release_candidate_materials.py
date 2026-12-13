@@ -82,20 +82,20 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn("5.3.1", patch_notes)
         self.assertIn("5.3.0", patch_notes)
         self.assertIn("5.2.4", patch_notes)
-        # Existing pinned Core maintenance hashes remain untouched.
+        # Pinned Core maintenance hashes match the reviewed streamed-attachment target.
         manifest = json.loads(
             (ROOT / "server/maintenance/source-manifest.json").read_text()
         )
         self.assertEqual(
-            manifest["source"], "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
+            manifest["source"], "b51469e790f7e403f301aae4d77ab6b25d3eae18"
         )
         self.assertEqual(
             manifest["payload_sha256"],
-            "afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c",
+            "7bfd9f63cb4508d483a77eb98b3c99c19c61e275560c891900d022601d7aa43b",
         )
         self.assertEqual(
             manifest["runner_sha256"],
-            "3a85838376bf9a9223fed50b7a8463bc1e8f81eb35c072f7c23f6deaee679379",
+            "728794f54a41bceb40f04556bb412c8480cf4b387666fe7002b9d453dd1907c5",
         )
         prev = re.findall(r"^## \[([^\]]+)\]", (ROOT / "CHANGELOG.md").read_text(), re.M)
         if prev and len(prev) > 1:

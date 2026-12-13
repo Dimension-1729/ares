@@ -27,7 +27,7 @@ to the existing installation (completed action
 `46b6d44f-fc74-49ae-b6c2-a9381aa009be`), leaving Git HEAD at `750c82d8...` with
 those exact 17 files overlaid.
 
-### Incremental overlay successor (`750 + authenticated 564 overlay -> 7ea0a011`)
+### Incremental overlay successor (`750 + authenticated 564 overlay -> b51469e7`)
 
 This successor supports **only** the reviewed existing-Core upgrade path from a
 verified `750c82d8...` checkout carrying the authenticated `564bda68...`
@@ -36,11 +36,14 @@ overlay (`9133acad...`), proven by an immutable completed prior receipt under
 Pristine `750` checkouts without the verified `564` overlay refuse fail-closed
 without creating `.ares-maintenance/` or stopping services.
 
-The final reviewed worker-link Core is
-`7ea0a0119ba4102da3e38a081320c6c21e54ebab`. The parent independently ran the
-native worker-admission, delayed completion, owner/resume and contract suites:
-70 tests passed without skips. Its actual native producer captures are also
-checked byte-for-byte by the Dart consumer tests.
+The reviewed target Core is `b51469e790f7e403f301aae4d77ab6b25d3eae18`, a direct
+descendant of the reviewed worker-link Core
+`7ea0a0119ba4102da3e38a081320c6c21e54ebab`. All 14 prior `7ea0a011` worker-link
+runtime files are retained byte-for-byte unchanged, and the 2 added runtime
+changes (`hermes_cli/kanban_db.py` and `plugins/kanban/dashboard/plugin_api.py`)
+separate the 256 MiB disk-streamed kanban attachment upload and completion
+artifact staging cap (`KANBAN_STREAM_ATTACHMENT_MAX_BYTES`) from the preserved
+25 MiB in-memory/inline/URL/CLI cap (`KANBAN_ATTACHMENT_MAX_BYTES`).
 
 - Checkout base (real Git HEAD & running gateway `code_sha`):
   `750c82d8c6ea29fe0d431cd71d4baef86692eb64`
@@ -48,12 +51,14 @@ checked byte-for-byte by the Dart consumer tests.
   `564bda68b45727d59f9aff3aab05787b59f43994`
 - Prior payload SHA-256:
   `9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c`
-- Target source:
+- Prior reviewed worker-link ancestor:
   `7ea0a0119ba4102da3e38a081320c6c21e54ebab`
-- Payload SHA-256 (`schema: 2`, canonical manifest 700,425 bytes):
-  `afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c`
-- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 386,848 bytes):
-  `3a85838376bf9a9223fed50b7a8463bc1e8f81eb35c072f7c23f6deaee679379`
+- Target source:
+  `b51469e790f7e403f301aae4d77ab6b25d3eae18`
+- Payload SHA-256 (`schema: 2`, canonical manifest 1,072,434 bytes):
+  `7bfd9f63cb4508d483a77eb98b3c99c19c61e275560c891900d022601d7aa43b`
+- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 537,481 bytes):
+  `728794f54a41bceb40f04556bb412c8480cf4b387666fe7002b9d453dd1907c5`
 - Frozen embedded readiness checker (`server/maintenance/operator_readiness.py`):
   `eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e`
 
@@ -104,20 +109,22 @@ The compressed embedded manifest uses `schema: 2`:
 
 - `base` / `checkout_base`: `750c82d8c6ea29fe0d431cd71d4baef86692eb64` (actual Git HEAD)
 - `file_baseline_source`: `564bda68b45727d59f9aff3aab05787b59f43994` (overlaid disk baseline & rollback target)
-- `source`: reviewed target commit SHA (`7ea0a011...`)
+- `source`: reviewed target commit SHA (`b51469e7...`, descending from `7ea0a011...`)
 - `prior_overlay`:
   - `checkout_base`: `750c82d8...`
   - `source`: `564bda68...`
   - `payload_sha256`: `9133acad...`
   - `files`: all 17 prior overlay paths with `{checkout_old, expected}` hashes
-- `files`: exact 14 runtime Python paths changed between `564bda68...` and
-  `7ea0a011...` (`{old, new, bytes}` where `old` is the exact `564` SHA-256 or
+- `files`: exact 16 runtime Python paths changed between `564bda68...` and
+  `b51469e7...` (`{old, new, bytes}` where `old` is the exact `564` SHA-256 or
   `null` for new modules `gateway/hosted_room_observation.py`,
   `gateway/hosted_room_kanban_workers.py` and
-  `hermes_cli/kanban_source_provenance.py`).
-- Union allowlist (`ALLOWED`): 26 paths = 17 prior + 9 new (`5` overlapping
-  prior+delta, `12` unchanged prior-17 pinned preconditions, `6` tracked new
-  targets, `3` absent new targets).
+  `hermes_cli/kanban_source_provenance.py`, including updated
+  `hermes_cli/kanban_db.py` and `plugins/kanban/dashboard/plugin_api.py`).
+- Union allowlist (`ALLOWED`): 27 paths = 17 prior + 10 new (`6` overlapping
+  prior+delta including `hermes_cli/kanban_db.py`, `11` unchanged prior-17
+  pinned preconditions, `7` tracked new targets including
+  `plugins/kanban/dashboard/plugin_api.py`, `3` absent new targets).
 
 The on-disk receipt (`receipt.json`) preserves `schema: 1` for compatibility
 with the unmodified Flutter receipt parser while recording `checkout_base`,
@@ -148,17 +155,17 @@ set and preserved.
   The prior action directory is strictly immutable.
 - Exact Git status & hash proof: `baseline()` requires an owned real `.git`
   directory, `HEAD == 750c82d8...`, and exact NUL-delimited
-  `git status --porcelain -z --untracked-files=all -- <26 union paths>` where
+  `git status --porcelain -z --untracked-files=all -- <27 union paths>` where
   the 12 tracked prior-17 files have `" M"`, the 5 untracked prior-17 files
-  have `"??"`, and the 9 new paths are clean/absent. Any staged conflict
-  (`M `, `MM`, `A `), 1-byte drift on any of the 26 files (including the 12
+  have `"??"`, and the 10 new paths are clean/absent. Any staged conflict
+  (`M `, `MM`, `A `), 1-byte drift on any of the 27 files (including the 11
   unchanged prior-17 preconditions), symlink, or foreign pre-existing file at a
   new path refuses before any stop or write.
 - Running lifecycle attribution: Git HEAD remains `750c82d8...` even with the
   `564` overlay active, so `lifecycle.py` and `operator_readiness.py` retain
   the exact `code_sha == 750c82d8...` check without relaxation.
 - Producer-race fence: `apply` re-runs full `baseline()` (including prior
-  receipt, Git status, and all 26 hashes) and `preserved()` inside
+  receipt, Git status, and all 27 hashes) and `preserved()` inside
   `stopped_lock` (holding both `maintenance.lock` and `gateway.lock` after
   proving every consumer stopped) before transitioning to `applying` or writing
   any Core file.

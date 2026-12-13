@@ -24,9 +24,11 @@ PRIOR_SOURCE = FILE_BASELINE_SOURCE
 PRIOR_PAYLOAD_SHA256 = (
     "9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c"
 )
-# Reviewed final worker-link Core: native worker/owner/completion suite 70/70.
-# The final test-only commit repairs per-profile fake credentials/toolset setup.
-TARGET = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
+PRIOR_TARGET_ANCESTOR = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
+# Reviewed streamed-attachment successor over 7ea0a011: preserves all 14 prior
+# worker-link files unchanged and adds 256 MiB disk-streamed kanban attachment
+# upload & completion artifact staging (25 MiB in-memory cap preserved).
+TARGET = "b51469e790f7e403f301aae4d77ab6b25d3eae18"
 OPERATOR_READINESS_SHA256 = (
     "eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e"
 )
@@ -60,7 +62,9 @@ DELTA_PATHS = (
     "gateway/session_group_controls.py",
     "gateway/session_hosted_rpc.py",
     "gateway/session_kanban.py",
+    "hermes_cli/kanban_db.py",
     "hermes_cli/kanban_source_provenance.py",
+    "plugins/kanban/dashboard/plugin_api.py",
     "session_rules/hosted_rooms.py",
     "tools/kanban_tools.py",
     "tui_gateway/contracts/groups_bot_relay.py",
@@ -215,22 +219,28 @@ def build(core, output, *, baseline_core=None, target_sha=TARGET):
         raise ValueError("donor_head_mismatch")
     _verify_commit(target_repo, target_sha, "target")
     _verify_commit(target_repo, FILE_BASELINE_SOURCE, "file_baseline_source")
+    _verify_commit(target_repo, PRIOR_TARGET_ANCESTOR, "prior_target_ancestor")
 
-    # Confirm the reviewed target descends from the reviewed 564 file baseline.
-    ancestor = subprocess.run(
-        [
-            "git",
-            "-C",
-            str(target_repo),
-            "merge-base",
-            "--is-ancestor",
-            FILE_BASELINE_SOURCE,
-            target_sha,
-        ],
-        capture_output=True,
-    )
-    if ancestor.returncode != 0:
-        raise ValueError("target_not_descended_from_file_baseline")
+    # Confirm the reviewed target descends from the reviewed 564 file baseline
+    # and the reviewed 7ea worker-link target.
+    for ancestor_sha, err in (
+        (FILE_BASELINE_SOURCE, "target_not_descended_from_file_baseline"),
+        (PRIOR_TARGET_ANCESTOR, "target_not_descended_from_prior_target"),
+    ):
+        ancestor = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(target_repo),
+                "merge-base",
+                "--is-ancestor",
+                ancestor_sha,
+                target_sha,
+            ],
+            capture_output=True,
+        )
+        if ancestor.returncode != 0:
+            raise ValueError(err)
 
     # Fail closed if any unreviewed runtime file changed between 564 and target.
     changed_paths = [

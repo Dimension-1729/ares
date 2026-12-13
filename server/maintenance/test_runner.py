@@ -434,13 +434,15 @@ class MaintenanceFilesTest(unittest.TestCase):
             set(self.release["files"]) | set(self.release["prior_overlay"]["files"]),
             runner.ALLOWED,
         )
-        self.assertEqual(len(self.release["files"]), 14)
+        self.assertEqual(len(self.release["files"]), 16)
         self.assertEqual(len(self.release["prior_overlay"]["files"]), 17)
-        self.assertEqual(len(runner.ALLOWED), 26)
+        self.assertEqual(len(runner.ALLOWED), 27)
         self.assertTrue({
             "gateway/hosted_room_kanban_workers.py",
             "gateway/session_controls.py",
             "gateway/session_kanban.py",
+            "hermes_cli/kanban_db.py",
+            "plugins/kanban/dashboard/plugin_api.py",
         } <= set(self.release["files"]))
         self.assertIn(
             "Third-Party Credentials and Fork Notice", self.release["license"]
@@ -451,6 +453,66 @@ class MaintenanceFilesTest(unittest.TestCase):
             )
             self.assertNotIn("google", name)
             self.assertNotIn("auth.py", name)
+
+    def test_prior_14_worker_files_byte_identical_and_stream_limit_rollback_restores_564(self):
+        prior_14_worker_files = (
+            "gateway/hosted_room_context.py",
+            "gateway/hosted_room_kanban_workers.py",
+            "gateway/hosted_room_observation.py",
+            "gateway/hosted_rooms.py",
+            "gateway/session_controls.py",
+            "gateway/session_group_controls.py",
+            "gateway/session_hosted_rpc.py",
+            "gateway/session_kanban.py",
+            "hermes_cli/kanban_source_provenance.py",
+            "session_rules/hosted_rooms.py",
+            "tools/kanban_tools.py",
+            "tui_gateway/contracts/groups_bot_relay.py",
+            "tui_gateway/hosted_room_driver.py",
+            "tui_gateway/hosted_room_service.py",
+        )
+        ancestor = builder_module.PRIOR_TARGET_ANCESTOR
+        for path in prior_14_worker_files:
+            expected_7ea = subprocess.check_output(
+                ["git", "-C", str(TARGET_CORE), "show", f"{ancestor}:{path}"]
+            )
+            actual = base64.b64decode(self.release["files"][path]["bytes"])
+            self.assertEqual(actual, expected_7ea, f"prior 7ea worker file drifted: {path}")
+
+        db_bytes = base64.b64decode(self.release["files"]["hermes_cli/kanban_db.py"]["bytes"])
+        self.assertIn(b"KANBAN_ATTACHMENT_MAX_BYTES = 25 * 1024 * 1024", db_bytes)
+        self.assertIn(b"KANBAN_STREAM_ATTACHMENT_MAX_BYTES = 256 * 1024 * 1024", db_bytes)
+        plugin_bytes = base64.b64decode(
+            self.release["files"]["plugins/kanban/dashboard/plugin_api.py"]["bytes"]
+        )
+        self.assertIn(b"KANBAN_STREAM_ATTACHMENT_MAX_BYTES", plugin_bytes)
+
+        # Plugin route preimage must come from validated 750/564 baseline (identical in both).
+        plugin_750 = self.base_750["plugins/kanban/dashboard/plugin_api.py"]
+        plugin_564 = self.overlay_564["plugins/kanban/dashboard/plugin_api.py"]
+        self.assertEqual(plugin_750, plugin_564)
+        self.assertEqual(
+            self.release["files"]["plugins/kanban/dashboard/plugin_api.py"]["old"],
+            runner.digest(plugin_564),
+        )
+
+        # Apply then rollback must restore authenticated 564 bytes for both db and plugin route.
+        self.stage()
+        self.engine.run("apply", self.action)
+        self.assertEqual(
+            (self.core / "plugins/kanban/dashboard/plugin_api.py").read_bytes(),
+            plugin_bytes,
+        )
+        self.assertEqual((self.core / "hermes_cli/kanban_db.py").read_bytes(), db_bytes)
+        self.engine.run("rollback", self.action)
+        self.assertEqual(
+            (self.core / "plugins/kanban/dashboard/plugin_api.py").read_bytes(),
+            plugin_564,
+        )
+        self.assertEqual(
+            (self.core / "hermes_cli/kanban_db.py").read_bytes(),
+            self.overlay_564["hermes_cli/kanban_db.py"],
+        )
 
     def test_wrong_payload_digest(self):
         with patch.object(runner, "PAYLOAD_SHA256", "0" * 64):

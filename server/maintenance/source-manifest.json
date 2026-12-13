@@ -3,9 +3,9 @@
   "base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "checkout_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "file_baseline_source": "564bda68b45727d59f9aff3aab05787b59f43994",
-  "source": "7ea0a0119ba4102da3e38a081320c6c21e54ebab",
-  "payload_sha256": "afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c",
-  "runner_sha256": "3a85838376bf9a9223fed50b7a8463bc1e8f81eb35c072f7c23f6deaee679379",
+  "source": "b51469e790f7e403f301aae4d77ab6b25d3eae18",
+  "payload_sha256": "7bfd9f63cb4508d483a77eb98b3c99c19c61e275560c891900d022601d7aa43b",
+  "runner_sha256": "728794f54a41bceb40f04556bb412c8480cf4b387666fe7002b9d453dd1907c5",
   "published": false,
   "features": [
     "kanban_completion_handoff_v1",
@@ -121,9 +121,17 @@
       "old": "4d9d44e29b6e6f197aa8e483c2e3b1a401504fe301a7e099653914ccaa7136f0",
       "new": "d94dfd0ebf3e53845d5325d7b13b16805741763afbc8f2b91e2b5e0c8c3a9abf"
     },
+    "hermes_cli/kanban_db.py": {
+      "old": "59b08ff31f2c3fa5357b9514e56c510974760d5f4a835872a41ebbdf3854120a",
+      "new": "b7a0b71fb5b9829e014ff35e106b7a614c1f1e8ae082050aa977baf675753484"
+    },
     "hermes_cli/kanban_source_provenance.py": {
       "old": null,
       "new": "de71c1833cebb5cc76f3b82206a0510ab89a8856f8a8c4bb175f20f5cf178436"
+    },
+    "plugins/kanban/dashboard/plugin_api.py": {
+      "old": "e58883e245165da1187d2757b7190218418a919cae08f22cbd80c6a289ce518a",
+      "new": "497be7d957d44af17825ee7be167ec83960d82fbf564575c8ce8bbee75d0c34b"
     },
     "session_rules/hosted_rooms.py": {
       "old": "755c56d4c2e37ec7558be6c0503dbac352e51a823c7274e03f4d00adcbc0515c",
