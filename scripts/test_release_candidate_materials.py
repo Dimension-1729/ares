@@ -49,16 +49,17 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
             self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
             self.assertEqual(surface.read_bytes(), notes_bytes)
-        # Historical 6045 and 6046 store notes stay intact.
+        # Historical 6045, 6046 and 6047 store notes stay intact.
         for historical in (
             6045, 60451, 60452, 60453, 60459,
             6046, 60461, 60462, 60463, 60464, 60469, 1000006046,
+            6047, 60471, 60472, 60473, 60474, 60479, 1000006047,
         ):
             self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
         self.assertEqual(self.version, "5.3.3")
-        self.assertEqual(self.base, 6047)
+        self.assertEqual(self.base, 6048)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
@@ -73,6 +74,7 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
         patch_notes = patch_notes_path.read_text()
         self.assertTrue(patch_notes.strip())
+        self.assertIn("60474", patch_notes)
         self.assertIn("60464", patch_notes)
         self.assertIn(str(self.base * 10 + 4), patch_notes)
         self.assertIn(str(self.base * 10 + 9), patch_notes)
@@ -175,10 +177,10 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn(f"expect(baseCode, {self.base})", dart)
         splits = [self.base * 10 + abi for abi in (1, 2, 3)]
         self.assertIn(str(splits), dart)
-        self.assertGreater(min(splits), 60464)
-        self.assertGreater(self.base * 10 + 4, 60464)
+        self.assertGreater(min(splits), 60474)
+        self.assertGreater(self.base * 10 + 4, 60474)
         self.assertGreater(self.base * 10 + 9, self.base * 10 + 4)
-        self.assertGreater(self.base + 1_000_000_000, 60464)
+        self.assertGreater(self.base + 1_000_000_000, 60474)
         self.assertIn(str(self.base * 10 + 4), dart)
         self.assertIn(str(self.base * 10 + 9), dart)
         self.assertIn(str(self.base + 1_000_000_000), dart)

@@ -66,13 +66,13 @@ class FullReleaseGateTest(unittest.TestCase):
             self.assertNotIn('--clobber', command)
 
     def test_current_candidate_reaches_payload_verifier(self):
-        with mock.patch.object(gate, 'committed_identity', return_value=('5.3.3', 6047)), \
+        with mock.patch.object(gate, 'committed_identity', return_value=('5.3.3', 6048)), \
              mock.patch.object(gate, 'verify_full', side_effect=RuntimeError('payload-verifier-reached')):
             with self.assertRaisesRegex(RuntimeError, 'payload-verifier-reached'):
                 gate.verify_payloads(self.root, self.target, Path('fixture'))
 
     def test_predecessor_identity_refused_before_reading_payload(self):
-        for old_identity in (('5.3.0', 6041), ('5.3.1', 6045), ('5.3.2', 6046)):
+        for old_identity in (('5.3.0', 6041), ('5.3.1', 6045), ('5.3.2', 6046), ('5.3.3', 6047)):
             with self.subTest(old_identity=old_identity), \
                  mock.patch.object(gate, 'committed_identity', return_value=old_identity), \
                  mock.patch.object(gate, 'verify_full') as payload:
@@ -84,16 +84,16 @@ class FullReleaseGateTest(unittest.TestCase):
         report = {'verified_python_requirements': 84, 'verified_elf_count': 92,
                   'compiled_contract': {'fullPrivateCandidate': True, 'localRuntime': True,
                       'embeddedTailscale': True, 'play': False, 'parked': False, 'githubUpgrade': True}}
-        for code in (60447, 60454, 60464, 60472, 60474):
+        for code in (60447, 60454, 60464, 60474, 60482, 60484):
             metadata = (f"package: name='com.hermesagent.hermes_android' versionCode='{code}' "
                         "versionName='5.3.3'\nnative-code: 'arm64-v8a'\n")
             with self.subTest(code=code), \
-                 mock.patch.object(gate, 'committed_identity', return_value=('5.3.3', 6047)), \
+                 mock.patch.object(gate, 'committed_identity', return_value=('5.3.3', 6048)), \
                  mock.patch.object(gate, 'verify_full', return_value=report), \
                  mock.patch.object(gate, 'sdk_tools', return_value=(Path('aapt'), Path('signer'))), \
                  mock.patch.object(gate, 'tool_output', return_value=metadata), \
                  mock.patch.object(gate, 'verify_signer', side_effect=RuntimeError('badging-passed')) as signer:
-                if code == 60474:
+                if code == 60484:
                     with self.assertRaisesRegex(RuntimeError, 'badging-passed'):
                         gate.verify_payloads(self.root, self.target, Path('fixture'))
                 else:

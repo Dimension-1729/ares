@@ -157,61 +157,85 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.3** (base build **6047**) is draft release metadata prepared for Android,
-iPhone, iPad, Mac and Windows (remote published stable app remains **v5.2.4**;
-all **5.3.x** candidates are private and not store-live, and the existing public
-server release `ares-shared-context-v1.0.0` is unrelated and immutable). Guided
-SSH server maintenance replaces raw maintenance buttons with real step progress,
-clear error explanations and a safe next action while preserving explicit
-per-step approval (pinned Core maintenance hashes `3a858383`/`7ea0a011`/`afc3ea69`
-are unchanged; no live Core update, universal native 3-service control or
-managed `35c` coverage is claimed). Draft group-chat notes also cover accurate
-server-provided author labels and group file cards with Save and Share actions
-pending integration of the parallel group lane (**larger upload/download work
-remains pending producer proof; 256 MB uploads or server acceptance are not
-claimed**).
+**5.3.3** (base build **6048**) is prepared for public release (pending CI and
+store gates) across Android, iPhone, iPad, Mac and Windows (public stable app
+remains **v5.2.4** until parent publishes; earlier **5.3.x** candidates were
+private and not store-live, and the existing public server release
+`ares-shared-context-v1.0.0` is unrelated and immutable). Guided read-only-first
+SSH server maintenance replaces raw buttons with real step status and progress,
+plain-language error explanations, careful pre-connect intent checks and safe
+unknown-outcome journal reopen while preserving explicit per-step approval. The
+pinned production Core maintenance overlay (`3495ad50f2a15193cc81de0ad2e77ff4ead62062`,
+payload `b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6`,
+runner `dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6`) applies
+17 delta runtime writes across 28 union preimages over unchanged checkout base
+`750c82d8`, file baseline `564bda68` and prior `46b6d44f`/`9133acad` overlay
+with no auto-apply (current live Core `564` unchanged; fresh separate managed
+`35c` source installer unchanged; separate universal compatibility unproven;
+native OS 3-service full proof and hardware E2E not claimed). Group chats use
+explicit server/cron author labels (for example cron `Hera`, never `"you"` or
+forged roster attribution) and render group `MEDIA` and own-dashboard Kanban
+attachment cards via real SSH/authenticated same-origin HTTP (configured LAN
+origins allowed; peer local paths unavailable with no identity borrowing; code
+and directives inert). Streamed Save/Share remains up to 1 GiB separate from the
+25 MiB preview/inline budget, while new disk-streamed Kanban attachment uploads
+and completion artifact file copies up to 256 MiB require the consented Server
+Update (`3495ad50`, backed by unbuffered ASGI, paused-client caps, full multipart
+end and cancel-cleanup tests; neither 1 GiB all-uploads nor 256 MiB all-previews
+is claimed).
 
 Cumulatively since public stable **5.2.4**, group chats include a persistent
-yellow active or red blocked Kanban strip that expands with tasks and agents and
-opens verified direct worker chats when supported by a compatible gateway
-(**server completion capability does not imply worker-link support**; older
-gateways do not get guessed links), plus all-agent activity expansion, keyboard
-layout fixes and hardened navigation fencing. Tagged bots keep their own models
-and normal usage alongside the main model's response. Legacy local-only turns
-retain their text-only, this-device limits; **opt-in shared mode** can share
-public history, images and UTF-8 text/Markdown/CSV/JSON and restore server-owned
-links across devices with a compatible **published** server, explicit consent
-and extra model usage (PDF, Office, audio and video are refused; bot replies are
-not automatically fed back to the main model). Existing compatible servers can
-install reviewed Core maintenance deltas over verified SSH with manual in-app
-consent (separate staging, stop/apply, restart and rollback approval); this is
-Core maintenance, not a plugin, and the separate fresh side-by-side managed
-server installer does **not** upgrade existing servers. Group chats also retain
-sidebar sections, inline chat, floating Latest, rich text, unified composer,
-idle/pass controls, task assignment and current-agent feedback (**settled
-discussion is not project completion**), alongside HTML previews with Source,
-browser trackpad, Discover responsiveness/feedback, Polish (15 languages) and
-accessible model-picker controls. The existing `5.3.1` privacy header covers
-unchanged flows. See [cumulative notes and platform limits](docs/releases/5.3.3.md).
+yellow active or red blocked Kanban dock (red precedence when blocked) that
+expands with tasks and agents and opens verified direct worker chats when
+supported by a compatible gateway (**server completion capability does not imply
+worker-link support**; older gateways do not get guessed links), plus
+all-working-agent expansion, keyboard layout fixes and hardened navigation
+fencing. Tagged bots keep their own models and normal usage alongside the main
+model's response. Legacy local-only turns retain their text-only, this-device
+limits; **opt-in shared mode** can share public history, images and UTF-8
+text/Markdown/CSV/JSON and restore server-owned links across devices with a
+compatible **published** server, explicit consent and extra model usage (PDF,
+Office, audio and video are refused; bot replies are not automatically fed back
+to the main model). Existing compatible servers can install reviewed Core
+maintenance deltas over verified SSH with manual in-app consent (separate
+staging, stop/apply, restart and rollback approval); this is Core maintenance,
+not a plugin, and the separate fresh side-by-side managed server installer
+(`35c`) does **not** upgrade existing servers. Group chats also retain sidebar
+sections, inline chat, floating Latest, rich text, unified composer, idle/pass
+controls, task assignment and current-agent feedback (**settled discussion is
+not project completion**), alongside HTML previews with Source, precision
+browser trackpad, Discover responsiveness/install progress, Polish (15
+languages), accessible model-picker controls (#489/#504/#506/#507) and all 5.3.0
+room workspace, Pantheon avatar, `@` filtered mention, model wheel, free-model
+background monitoring, browser and voice features within their existing platform
+limits. The existing `5.3.1` privacy header covers unchanged flows. See
+[cumulative notes and platform limits](docs/releases/5.3.3.md).
 
-Publication remains held pending parent merge of functional lanes, producer
-proof, full-suite verification, signed native `60474` builds and privacy/store
-review. Neither user installation of prior private builds nor live Core updates
-are claimed. Preparation is not publication. Use the stores above or the
-[published releases page](https://github.com/rusty4444/ares/releases) for files
-that actually exist; historical fixture, `60464`, `60454` and native probe
-receipts are not `5.3.3` final-build proof.
+Parent-accepted private `60474` acceptance (`release-5.3.3-maintenance-ux/artifacts/60474-android-acceptance.json`,
+source `170b1822`, production-identical to `ff706096` except one Settings button
+inventory test expectation) recorded 8,417 passed / 17 skipped / 1 old Settings
+inventory failure on `170b1822` reconciled by `ff706096` (28/28 focused pass) to
+programmatic consolidated 8,418 passed / 17 skipped / 0 unresolved (not a single
+clean full run), plus 29 isolated perf, 163 native, 119 updater, 74 Core, real
+`60464 -> 60474` upgrade (`UID 10207`, no crash) and Apple DEBUG `5.3.3+6047`
+(existing Darwin Linux-only Core failures from `7ea0a011` base documented).
+Public `5.3.3+6048` CI, signed builds and store submissions remain parent-owned
+pending gates; private `60474` receipts stay bound to `170b1822` and do not
+claim public `60484` is already built. Preparation is not publication. Use the
+stores above or the [published releases page](https://github.com/rusty4444/ares/releases)
+for files that actually exist.
 
-Official Android splits from base `6047` use `60471`/`60472`/`60473`; the
-full-runtime ARM64 build uses **60474**, the Play phone bundle uses **60479**
-(reserved suffix 9), and the Play Automotive bundle uses `1000006047` — all
-above the last delivered immutable private `5.3.2` full ARM64 APK **60464**
-(source `1c3246d8`, SHA `5a74...`). Do not distribute an unsplit installed code
-`6047` as an upgrade from those installs, and do not reuse `60464` or `60454`.
-Windows uses `5.3.3.0`; Apple uses marketing version `5.3.3` and base build
-`6047` (per-platform App Store Connect build numbers selected separately). Linux
-direct assets use `5.3.3` filenames.
-The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
+Official Android splits from base `6048` use `60481`/`60482`/`60483`; the
+full-runtime ARM64 build uses **60484** (pending build/signing), the Play phone
+bundle uses **60489** (reserved suffix 9), and the Play Automotive bundle uses
+`1000006048` — all strictly above the highest delivered immutable private
+`5.3.3` full ARM64 APK **60474** (source `170b1822`; earlier delivered private
+`60464` and `60454` remain preserved). Do not distribute an unsplit installed
+code `6048` as an upgrade from those installs, and do not reuse or overwrite
+`60474`, `60464` or `60454`. Windows stays `5.3.3.0`; Apple uses marketing
+version `5.3.3` and base build `6048` (fresh App Store Connect build check and
+per-platform build numbers selected by parent). Linux direct assets use `5.3.3`
+filenames. The historical [5.3.0 publication gate](docs/releases/5.3-full-github-publication.md)
 is not a 5.3.3 publication tool or approval.
 
 The earlier private 5.3.1 recut added the [optional separate Ares-managed server installer](docs/managed-server-installer.md)
@@ -444,20 +468,24 @@ See [4.0.0 release notes](docs/releases/4.0.0.md).
 
 ## What's new in v5.3.3
 
-- **Guided SSH server maintenance:** opt-in SSH maintenance replaces raw
-  low-level buttons with a guided flow showing real step progress, clear error
-  explanations and a safe next action while preserving explicit per-step
-  approval.
-- **Group author labels and file cards (pending lane merge):** draft notes cover
-  accurate server-provided group author labels and group file cards with Save
-  and Share actions; larger upload/download work remains pending producer proof
-  (no 256 MB upload or server acceptance claimed).
-- **Cumulative release preparation:** `5.3.3+6047` (`60471`–`60474`, Play
-  `60479`, Automotive `1000006047`, Apple `5.3.3`/`6047`, Windows `5.3.3.0`)
-  upgrades delivered immutable private `5.3.2` (`60464`) and carries all 5.3.2,
-  5.3.1 and 5.3.0 features for users upgrading from public stable `5.2.4`.
-  Publication remains held pending parent integration, full-suite verification
-  and signed native builds.
+- **Guided read-only-first SSH server maintenance:** opt-in SSH maintenance
+  replaces raw low-level buttons with a guided flow showing real step
+  status/progress, plain-language error explanations, careful pre-connect intent
+  checks and safe unknown-outcome journal reopen while preserving explicit
+  per-step approval (pinned Core target `3495ad50`; no auto-apply, live Core
+  change or native 3-service full proof claimed).
+- **Group author labels, attachment cards and 256 MiB Kanban uploads:** explicit
+  server/cron author labels (such as cron `Hera`), group `MEDIA` and
+  own-dashboard Kanban attachment cards via real SSH/same-origin HTTP (peer
+  local paths unavailable; code/directives inert), streamed Save/Share up to
+  1 GiB separate from 25 MiB previews/inline, and new disk-streamed 256 MiB
+  Kanban uploads + completion file copies requiring the consented Server Update.
+- **Public release identity preparation:** `5.3.3+6048` (`60481`–`60484`, Play
+  `60489`, Automotive `1000006048`, Apple `5.3.3`/`6048`, Windows `5.3.3.0`)
+  strictly upgrades delivered immutable private `5.3.3` (`60474`) and
+  cumulatively carries all 5.3.2, 5.3.1 and 5.3.0 features for users upgrading
+  from public stable `5.2.4`. Prepared for release pending parent CI, signed
+  public builds and store gates.
 
 See [5.3.3 release notes](docs/releases/5.3.3.md).
 
