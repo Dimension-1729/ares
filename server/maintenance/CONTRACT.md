@@ -27,7 +27,7 @@ to the existing installation (completed action
 `46b6d44f-fc74-49ae-b6c2-a9381aa009be`), leaving Git HEAD at `750c82d8...` with
 those exact 17 files overlaid.
 
-### Incremental overlay successor (`750 + authenticated 564 overlay -> 18b1fff4` offline candidate)
+### Incremental overlay successor (`750 + authenticated 564 overlay -> 7ea0a011`)
 
 This successor supports **only** the reviewed existing-Core upgrade path from a
 verified `750c82d8...` checkout carrying the authenticated `564bda68...`
@@ -36,9 +36,11 @@ overlay (`9133acad...`), proven by an immutable completed prior receipt under
 Pristine `750` checkouts without the verified `564` overlay refuse fail-closed
 without creating `.ares-maintenance/` or stopping services.
 
-Current initial offline candidate (basic group observation snapshot
-`18b1fff45306c3b7aa7ac608655158dd81606a5d`, before parent retargeting to the
-final worker-link Core commit):
+The final reviewed worker-link Core is
+`7ea0a0119ba4102da3e38a081320c6c21e54ebab`. The parent independently ran the
+native worker-admission, delayed completion, owner/resume and contract suites:
+70 tests passed without skips. Its actual native producer captures are also
+checked byte-for-byte by the Dart consumer tests.
 
 - Checkout base (real Git HEAD & running gateway `code_sha`):
   `750c82d8c6ea29fe0d431cd71d4baef86692eb64`
@@ -47,20 +49,20 @@ final worker-link Core commit):
 - Prior payload SHA-256:
   `9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c`
 - Target source:
-  `18b1fff45306c3b7aa7ac608655158dd81606a5d`
-- Payload SHA-256 (`schema: 2`, canonical manifest 531,292 bytes):
-  `4748d36ef17ba0d6fde89c1424a34333c2aef296ad4f19ae1c9c0f79016beb3c`
-- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 269,553 bytes):
-  `75ed8a773d764b7362054ff39a2caf9546c26adaa134bdb360dd216fb13bd3ac`
+  `7ea0a0119ba4102da3e38a081320c6c21e54ebab`
+- Payload SHA-256 (`schema: 2`, canonical manifest 700,425 bytes):
+  `afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c`
+- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 334,078 bytes):
+  `84ff2bed6463cae8a58c3efcf98976da17ee52eeaa926debd83118f6abe9944b`
 
 **Evidence boundary:** the immutable manual and launchd synthetic lifecycle
 proofs (`native-manual-proof.json`, `native-launchd-proof.json`) remain
-unchanged from runner `0447fb...`. Offline Python tests use real immutable file
-bytes, real Git repositories, and real `flock` locks, with **explicit lifecycle
-doubles** (`LifecycleDouble`, mock `launchctl`/`systemctl`), NOT live or native
-3-service stop/apply/start proof. No live service has been stopped, updated,
-or restarted, no APK has been built or signed, and parent must re-freeze to the
-final Core commit and run its own final verification before release.
+unchanged from runner `0447fb...`. Maintenance Python tests use real immutable
+file bytes, Git repositories and `flock` locks, with **explicit lifecycle
+doubles** (`LifecycleDouble`, mock `launchctl`/`systemctl`), NOT a new native
+3-service stop/apply/start proof. The worker tests use isolated native daemons
+and loopback FakeLLM inference, not a real user group or paid model. No live
+Core install/restart or application publication is implied by these receipts.
 
 ## Authority and separation
 
@@ -94,19 +96,20 @@ The compressed embedded manifest uses `schema: 2`:
 
 - `base` / `checkout_base`: `750c82d8c6ea29fe0d431cd71d4baef86692eb64` (actual Git HEAD)
 - `file_baseline_source`: `564bda68b45727d59f9aff3aab05787b59f43994` (overlaid disk baseline & rollback target)
-- `source`: reviewed target commit SHA (`18b1fff4...`)
+- `source`: reviewed target commit SHA (`7ea0a011...`)
 - `prior_overlay`:
   - `checkout_base`: `750c82d8...`
   - `source`: `564bda68...`
   - `payload_sha256`: `9133acad...`
   - `files`: all 17 prior overlay paths with `{checkout_old, expected}` hashes
-- `files`: exact 11 runtime Python paths changed between `564bda68...` and
-  `18b1fff4...` (`{old, new, bytes}` where `old` is the exact `564` SHA-256 or
-  `null` for new modules `gateway/hosted_room_observation.py` and
+- `files`: exact 14 runtime Python paths changed between `564bda68...` and
+  `7ea0a011...` (`{old, new, bytes}` where `old` is the exact `564` SHA-256 or
+  `null` for new modules `gateway/hosted_room_observation.py`,
+  `gateway/hosted_room_kanban_workers.py` and
   `hermes_cli/kanban_source_provenance.py`).
-- Union allowlist (`ALLOWED`): 23 paths = 17 prior + 6 new (`5` overlapping
-  prior+delta, `12` unchanged prior-17 pinned preconditions, `4` tracked new
-  targets, `2` absent new targets).
+- Union allowlist (`ALLOWED`): 26 paths = 17 prior + 9 new (`5` overlapping
+  prior+delta, `12` unchanged prior-17 pinned preconditions, `6` tracked new
+  targets, `3` absent new targets).
 
 The on-disk receipt (`receipt.json`) preserves `schema: 1` for compatibility
 with the unmodified Flutter receipt parser while recording `checkout_base`,
@@ -137,22 +140,22 @@ set and preserved.
   The prior action directory is strictly immutable.
 - Exact Git status & hash proof: `baseline()` requires an owned real `.git`
   directory, `HEAD == 750c82d8...`, and exact NUL-delimited
-  `git status --porcelain -z --untracked-files=all -- <23 union paths>` where
+  `git status --porcelain -z --untracked-files=all -- <26 union paths>` where
   the 12 tracked prior-17 files have `" M"`, the 5 untracked prior-17 files
-  have `"??"`, and the 6 new paths are clean/absent. Any staged conflict
-  (`M `, `MM`, `A `), 1-byte drift on any of the 23 files (including the 12
+  have `"??"`, and the 9 new paths are clean/absent. Any staged conflict
+  (`M `, `MM`, `A `), 1-byte drift on any of the 26 files (including the 12
   unchanged prior-17 preconditions), symlink, or foreign pre-existing file at a
   new path refuses before any stop or write.
 - Running lifecycle attribution: Git HEAD remains `750c82d8...` even with the
   `564` overlay active, so `lifecycle.py` and `operator_readiness.py` retain
   the exact `code_sha == 750c82d8...` check without relaxation.
 - Producer-race fence: `apply` re-runs full `baseline()` (including prior
-  receipt, Git status, and all 23 hashes) and `preserved()` inside
+  receipt, Git status, and all 26 hashes) and `preserved()` inside
   `stopped_lock` (holding both `maintenance.lock` and `gateway.lock` after
   proving every consumer stopped) before transitioning to `applying` or writing
   any Core file.
 - Rollback restores exact `564` overlay bytes (using verified `backup-*`
-  snapshots and unlinking the 2 new files), never pristine `750`.
+  snapshots and unlinking the 3 new files), never pristine `750`.
 - `renew` verifies both schema-1 prior actions (allowing the successor runner
   to retire completed 43c action `46b6d44f-...` read-only) and schema-2
   successor actions.

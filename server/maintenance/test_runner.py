@@ -434,9 +434,14 @@ class MaintenanceFilesTest(unittest.TestCase):
             set(self.release["files"]) | set(self.release["prior_overlay"]["files"]),
             runner.ALLOWED,
         )
-        self.assertEqual(len(self.release["files"]), 11)
+        self.assertEqual(len(self.release["files"]), 14)
         self.assertEqual(len(self.release["prior_overlay"]["files"]), 17)
-        self.assertEqual(len(runner.ALLOWED), 23)
+        self.assertEqual(len(runner.ALLOWED), 26)
+        self.assertTrue({
+            "gateway/hosted_room_kanban_workers.py",
+            "gateway/session_controls.py",
+            "gateway/session_kanban.py",
+        } <= set(self.release["files"]))
         self.assertIn(
             "Third-Party Credentials and Fork Notice", self.release["license"]
         )

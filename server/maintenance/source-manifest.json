@@ -3,9 +3,9 @@
   "base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "checkout_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "file_baseline_source": "564bda68b45727d59f9aff3aab05787b59f43994",
-  "source": "18b1fff45306c3b7aa7ac608655158dd81606a5d",
-  "payload_sha256": "4748d36ef17ba0d6fde89c1424a34333c2aef296ad4f19ae1c9c0f79016beb3c",
-  "runner_sha256": "75ed8a773d764b7362054ff39a2caf9546c26adaa134bdb360dd216fb13bd3ac",
+  "source": "7ea0a0119ba4102da3e38a081320c6c21e54ebab",
+  "payload_sha256": "afc3ea69a4519dc628c6d90190e958490a3dc9664d758e3aea24496b9096be3c",
+  "runner_sha256": "84ff2bed6463cae8a58c3efcf98976da17ee52eeaa926debd83118f6abe9944b",
   "published": false,
   "features": [
     "kanban_completion_handoff_v1",
@@ -93,13 +93,21 @@
       "old": "dc79884045b080efb7c26ed2dbf52288b5711af0f7990a96650445441a7ba468",
       "new": "69f0819cac5664ca11a95c1cd00ecd296179e831a69b2a9a11d12b2f1bc54a0d"
     },
+    "gateway/hosted_room_kanban_workers.py": {
+      "old": null,
+      "new": "4bbc9f0fdac10e4438c098830d76f70827a473e36a37ffab711da0a8dd8209c5"
+    },
     "gateway/hosted_room_observation.py": {
       "old": null,
-      "new": "b31fae8608c91040fbef7a11d604e472b5aa8ace55c3e5340338d0c9afa83b12"
+      "new": "232918e291fa7904b8c576ea1c1e5fe73478aa8ebf4b7d9d69edfe58fbc4ad7f"
     },
     "gateway/hosted_rooms.py": {
       "old": "6737704b1d218e03b580ee3581ccaded9eb9d1ed2a66ff9db0eadb2193a39a67",
       "new": "69356bcd43cb903f711a5c98ad60bf0d3b9140ba685bb7a5da17aef9e3b6d333"
+    },
+    "gateway/session_controls.py": {
+      "old": "d69c7543baaf08d9c1977e0d01db1dd1778b542cdbda7be5193ab43570e69d18",
+      "new": "296066e395c923424ba06ff7df50ad5f85cca3f0945a0444bc7e2bace8bb4756"
     },
     "gateway/session_group_controls.py": {
       "old": "dd6c8ee9e8d5f041523947ded387852dd7c190eb53b792b21d5a9afce7a0500a",
@@ -108,6 +116,10 @@
     "gateway/session_hosted_rpc.py": {
       "old": "c116ac2ce6da531b65929735a17376a77cf7d218c2dfb3677affd046a59c0cc4",
       "new": "2f0b2acf30e8fa57333f0699035911fd513ea2cdd0b1bfef762320f8d2a05807"
+    },
+    "gateway/session_kanban.py": {
+      "old": "4d9d44e29b6e6f197aa8e483c2e3b1a401504fe301a7e099653914ccaa7136f0",
+      "new": "d94dfd0ebf3e53845d5325d7b13b16805741763afbc8f2b91e2b5e0c8c3a9abf"
     },
     "hermes_cli/kanban_source_provenance.py": {
       "old": null,
@@ -123,7 +135,7 @@
     },
     "tui_gateway/contracts/groups_bot_relay.py": {
       "old": "0d0a939ccb80e4f3354c6bb8d34d92186f981c6a8a2ab18358472cb76c4bc778",
-      "new": "005c8ce72f7a7be7943b591ab8e34c928d4784eb939351f99906d0d80ccdfb95"
+      "new": "26c5b8a288972bac3c305cd3818ce900619a4924654ceb68fb7ba0de30f509ff"
     },
     "tui_gateway/hosted_room_driver.py": {
       "old": "aef5a1f6458152925bf783957e02dc1fbacb4ff5f60cea5a5b94c62603879b62",
@@ -131,7 +143,7 @@
     },
     "tui_gateway/hosted_room_service.py": {
       "old": "feeec4f1ff4b022f1feaa73f014f16001f8f32c0f416e161e6c101dc9730504f",
-      "new": "546c0fa7d00b09d6456abe775a4530b647fec333e3eada149b5212e32c00a939"
+      "new": "0d9b76a90ac1f9b519bd089c99ee0ed1371780f26f6581baf05edca2a667d664"
     }
   }
 }

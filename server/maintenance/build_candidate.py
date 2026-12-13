@@ -24,9 +24,9 @@ PRIOR_SOURCE = FILE_BASELINE_SOURCE
 PRIOR_PAYLOAD_SHA256 = (
     "9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c"
 )
-# Reviewed literal target SHA for this build (initial offline observation snapshot;
-# parent re-reviews TARGET, DELTA_PATHS, and runner constants for the final Core commit).
-TARGET = "18b1fff45306c3b7aa7ac608655158dd81606a5d"
+# Reviewed final worker-link Core: native worker/owner/completion suite 70/70.
+# The final test-only commit repairs per-profile fake credentials/toolset setup.
+TARGET = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
 
 PRIOR_PATHS = (
     "gateway/hosted_room_discussion.py",
@@ -50,10 +50,13 @@ PRIOR_PATHS = (
 
 DELTA_PATHS = (
     "gateway/hosted_room_context.py",
+    "gateway/hosted_room_kanban_workers.py",
     "gateway/hosted_room_observation.py",
     "gateway/hosted_rooms.py",
+    "gateway/session_controls.py",
     "gateway/session_group_controls.py",
     "gateway/session_hosted_rpc.py",
+    "gateway/session_kanban.py",
     "hermes_cli/kanban_source_provenance.py",
     "session_rules/hosted_rooms.py",
     "tools/kanban_tools.py",

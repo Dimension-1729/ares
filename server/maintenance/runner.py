@@ -30,7 +30,7 @@ BASE = CHECKOUT_BASE
 FILE_BASELINE_SOURCE = "564bda68b45727d59f9aff3aab05787b59f43994"
 PRIOR_SOURCE = FILE_BASELINE_SOURCE
 PRIOR_PAYLOAD_SHA256 = "9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c"
-SOURCE = "18b1fff45306c3b7aa7ac608655158dd81606a5d"
+SOURCE = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
 
 PRIOR_ALLOWED = frozenset(
     (
@@ -56,10 +56,13 @@ PRIOR_ALLOWED = frozenset(
 DELTA_ALLOWED = frozenset(
     (
         "gateway/hosted_room_context.py",
+        "gateway/hosted_room_kanban_workers.py",
         "gateway/hosted_room_observation.py",
         "gateway/hosted_rooms.py",
+        "gateway/session_controls.py",
         "gateway/session_group_controls.py",
         "gateway/session_hosted_rpc.py",
+        "gateway/session_kanban.py",
         "hermes_cli/kanban_source_provenance.py",
         "session_rules/hosted_rooms.py",
         "tools/kanban_tools.py",
