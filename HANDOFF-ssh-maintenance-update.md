@@ -2,10 +2,27 @@
 
 ## Current result
 
-Existing-server maintenance has passed **real isolated macOS manual-daemon and
-launchd gateway/dashboard** update, rollback/restart and recovery acceptance using
-the final embedded artifact. Earlier Linux-only/refusal-only limitations in this
-handoff are superseded by the current implementation and recorded proof.
+Existing-server maintenance passed **real isolated macOS manual-daemon and
+launchd gateway/dashboard** update, rollback/restart and recovery acceptance
+using the original embedded runner (`0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30`).
+Earlier Linux-only/refusal-only limitations in this handoff are superseded by
+the current implementation and recorded proof.
+
+A subsequent read-side attribution fix (`817e0530`) updated only the running
+backend kernel-argv attribution guard in `server/maintenance/lifecycle.py` and
+regenerated `server/maintenance/embedded-runner.py` (new SHA-256
+`43c5990131629091a7aab0c36b9cc93ce58fa933da8bd2062df69876f9a3686e`, 398,033 bytes)
+plus its compiled Dart constant. Commit `6548702a` added the read-only operator
+readiness preview (`server/maintenance/operator_readiness.py`). The 17-file Core
+delta, baseline (`750c82d8...`), reviewed source (`564bda68...`), payload SHA-256
+(`9133acad...`), and MIT/fork-notice licences are unchanged.
+
+Parent independently verified 63 maintenance Python tests plus 25 operator
+readiness preview tests (88 PASS total) and live read-only recognition of the
+installed macOS launcher. Neither the new guard's live read-only preview nor
+mock/unit tests constitutes live stop/apply/start evidence, and the original
+manual + launchd synthetic lifecycle proofs were executed with runner `0447fb...`,
+not `43c599...`.
 
 The user's live server was not updated or restarted. No GitHub/store publication,
 APK signing or video generation is implied by this result. Native Linux service
@@ -17,14 +34,28 @@ acceptance and final cross-platform release builds are separate gates.
 - Subsequent fixture-only repairs culminate in `006607b6`: internal owned fixture
   storage, real native web-dist location, retained startup logs, faithful console
   launcher argv and read-only inspection/regression helpers.
-- Parent integrates this branch with the four selected PRs and the tested group
-  fixes, retaining all fifteen locale catalogues. Eighteen maintenance messages
-  are explicitly translated in Polish as well as the original fourteen ARBs.
+- Post-integration read-side guard and preview commits: `df67af7e` (Apple-safe
+  compiled Dart constant transport), `817e0530` (kernel-argv attribution guard
+  for running backends; read-side guard only, payload/delta/licences unchanged),
+  and `6548702a` (read-only operator readiness preview helper).
+- Parent integrated this branch with the four selected PRs (#507, #506, #504,
+  #489) and the tested group fixes, retaining all fifteen locale catalogues.
+  Eighteen maintenance messages are explicitly translated in Polish as well as
+  the original fourteen ARBs.
 - Baseline: `750c82d8c6ea29fe0d431cd71d4baef86692eb64`.
 - Reviewed delta origin: `564bda68b45727d59f9aff3aab05787b59f43994`.
+- Immutable payload SHA-256:
+  `9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c` (unchanged).
 - Exactly seventeen runtime paths, each old/new hash and reviewed bytes in
-  `server/maintenance/source-manifest.json`.
-- Remote runner source `server/maintenance/embedded-runner.py` SHA-256:
+  `server/maintenance/source-manifest.json` (unchanged).
+- Current candidate remote runner source `server/maintenance/embedded-runner.py`:
+  SHA-256 `43c5990131629091a7aab0c36b9cc93ce58fa933da8bd2062df69876f9a3686e`,
+  size `398033` bytes (updated by `817e0530` read-side kernel-argv attribution
+  fix; matches `server/maintenance/candidate-receipt.json`,
+  `server/maintenance/source-manifest.json`, and
+  `lib/core/services/server_maintenance_release.dart`).
+- Original proof runner SHA-256 (retained immutably in `native-manual-proof.json`
+  and `native-launchd-proof.json`):
   `0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30`.
 - MIT licence with full credential/fork exception and notices retained in both
   server and separately readable app assets. No provider-default audit bypass.
@@ -35,22 +66,28 @@ acceptance and final cross-platform release builds are separate gates.
 
 ## Real evidence
 
-### Manual native fixture
+### Manual native fixture (original runner `0447fb...`)
 
-`server/maintenance/native-manual-proof.json` is byte-identical to the retained
-`proof-final.json` from the owned old-native fixture. It records real public CLI
+`server/maintenance/native-manual-proof.json` is preserved immutably and is
+byte-identical to the retained `proof-final.json` from the owned old-native
+fixture. It ran with original runner SHA-256
+`0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30` (not the
+current `43c59901...` candidate). It records real public CLI
 stop, seventeen exact new hashes, rollback and separately approved old-code
 restart, new-action recovery, reapply and separately approved new-code restart.
 The authenticated feature was absent after rollback and present after update.
 Installation identity and protected configuration/provider-patch hashes matched.
 
-### External launchd fixture
+### External launchd fixture (original runner `0447fb...`)
 
-`server/maintenance/native-launchd-proof.json` is byte-identical to the retained
-human-run output. It records nine completed milestones, including old native
-readiness/idle proof, staged payload, public stop and applied delta, explicit
-rollback and old-code restart, renewed action, separate updated restart,
-authenticated capability/source preservation and final stopped cleanup.
+`server/maintenance/native-launchd-proof.json` is preserved immutably and is
+byte-identical to the retained human-run output. It ran with original runner
+SHA-256 `0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30` (not
+the current `43c59901...` candidate). It records nine completed milestones,
+including old native readiness/idle proof, staged payload, public stop and
+applied delta, explicit rollback and old-code restart, renewed action, separate
+updated restart, authenticated capability/source preservation and final stopped
+cleanup.
 
 The proof discriminator is `real_native_launchd_unique_fixture_not_live_services`.
 The helper retained a legacy status spelling `passed_manual_apply_start`; do not
@@ -58,18 +95,23 @@ mistake that spelling for the mode. Both uniquely named synthetic gateway and
 dashboard launchd jobs were independently confirmed absent after completion.
 No live `ai.hermes.gateway` or `ai.hermes.dashboard` job was targeted.
 
-### Automated regressions
+### Automated regressions and read-only preview (current runner `43c599...`)
 
-- Fifty-three maintenance Python tests passed with native offline resolver tests
-  enabled. The new launcher test checks actual OS argv against the unchanged
-  production source-attribution guard, retaining negative module-exec coverage.
-- Final-artifact parent Flutter subset: twenty-nine passed; the SSH opt-in case
-  was subsequently run separately with `ARES_RUN_REAL_SSH=1` and passed.
-- Real generated-key loopback SSH verifies actual dartssh2 callback semantics,
-  positive exec and wrong-key refusal without user host/key files.
-- Before maintenance integration, the four-PR/group release tree passed 8,315
-  non-perf Flutter tests, fatal analysis, locale structure/ICU and APK policy
-  tests. That result is **not** a substitute for the final combined suite.
+- Parent independently ran **63 maintenance Python tests + 25 operator readiness
+  preview tests = 88 PASS** on the current `43c59901...` candidate (`817e0530` +
+  `6548702a`). The kernel-argv attribution regression (`817e0530`) changed only
+  the read-side running-backend attribution guard; the 17-file delta, base,
+  source, payload SHA and licences did not change.
+- Live read-only inspection recognised the actual installed macOS launcher
+  without stopping, signalling or mutating the live server.
+- Neither the new guard's live read-only preview nor mock/unit tests constitutes
+  live stop/apply/start evidence, nor do they replace a fresh synthetic lifecycle
+  re-run if full end-to-end execution of `43c59901...` is required.
+- Earlier pre-`817e0530` checks retained as historical evidence: 29 Flutter
+  maintenance subset tests plus opt-in `ARES_RUN_REAL_SSH=1` loopback dartssh2
+  callback/key-refusal verification, and 8,333/17/0 full Flutter on `df67af7e`
+  (old private APK `60447`). The final `6548702a` tree requires its own full
+  Flutter acceptance run (tracked separately by parent).
 
 ## In-app flow
 

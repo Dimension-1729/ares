@@ -3,16 +3,33 @@
 ## Acceptance status
 
 Real isolated macOS manual-daemon **and dual-consumer launchd** stop/apply/restart,
-rollback/restart and new-action recovery have passed with the embedded artifact.
-See `native-manual-proof.json` and `native-launchd-proof.json`. The latter is the
-byte-identical retained output of the human-run external launchd fixture. Its
-legacy status spelling is `passed_manual_apply_start`; the proof discriminator
-`real_native_launchd_unique_fixture_not_live_services` and nine milestones identify
-its actual mode. Both uniquely named test jobs were confirmed unloaded afterwards.
+rollback/restart and new-action recovery passed with the original embedded
+runner (`0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30`).
+See the preserved immutable proofs `native-manual-proof.json` and
+`native-launchd-proof.json`. The latter is the byte-identical retained output of
+the human-run external launchd fixture. Its legacy status spelling is
+`passed_manual_apply_start`; the proof discriminator
+`real_native_launchd_unique_fixture_not_live_services` and nine milestones
+identify its actual mode. Both uniquely named test jobs were confirmed unloaded
+afterwards.
 
-These are isolated acceptance results, not a live update of the user's server,
-a native Linux service acceptance result or an all-platform app release receipt.
-The combined release still requires its own final tests, builds and signing.
+Commit `817e0530` subsequently fixed a read-side kernel-argv attribution
+regression for running backends (`running_backend_process` in `lifecycle.py`)
+and regenerated `embedded-runner.py` to SHA-256
+`43c5990131629091a7aab0c36b9cc93ce58fa933da8bd2062df69876f9a3686e` (398,033
+bytes). Commit `6548702a` added the read-only operator readiness preview
+(`operator_readiness.py`). The 17-file Core delta (`750c82d8... -> 564bda68...`),
+payload SHA-256 (`9133acad...`), and MIT/fork-notice licences did not change.
+Parent independently ran 63 maintenance Python tests plus 25 operator preview
+tests (88 PASS) and verified live read-only recognition of the installed macOS
+launcher.
+
+**Evidence boundary:** the immutable manual and launchd synthetic lifecycle
+proofs used runner `0447fb...`, not the current `43c599...` runner. Neither the
+new guard's live read-only preview nor mock/unit tests is live stop/apply/start
+evidence. The user's live server has not been updated or restarted, native Linux
+service acceptance has not been run here, and the combined release still
+requires its own final tests, builds and signing.
 
 ## Authority and separation
 
@@ -47,7 +64,15 @@ Dart bytes are tested equal to `server/maintenance/embedded-runner.py` and the
 same pinned SHA, including the actual SSH transport. No local interpreter or
 execution path is introduced; licence/notice text remains readable app assets.
 
-Embedded runner SHA-256:
+Current embedded runner (`server/maintenance/embedded-runner.py`, 398,033 bytes)
+SHA-256:
+`43c5990131629091a7aab0c36b9cc93ce58fa933da8bd2062df69876f9a3686e`
+(matches `candidate-receipt.json`, `source-manifest.json`, and
+`lib/core/services/server_maintenance_release.dart`; immutable payload SHA-256
+unchanged at `9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c`).
+
+Original synthetic-proof embedded runner SHA-256 (preserved immutably in
+`native-manual-proof.json` and `native-launchd-proof.json`):
 `0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30`.
 
 The writer neither moves Git HEAD nor claims a clean checkout at the delta origin.
@@ -129,11 +154,17 @@ uncertainty fences, not success. No automatic rollback or restart occurs.
 
 - Python tests use real immutable file bytes and filesystem transactions; their
   supervisor replies are explicitly doubles, not native acceptance evidence.
-- `native-manual-proof.json` records real old-Core stop, apply, old-code rollback
-  restart, subsequent new action, new-code restart and authenticated readback.
-- `native-launchd-proof.json` records the corresponding real external-Terminal
-  test with unique synthetic gateway/dashboard launchd labels, exact file hashes,
-  unchanged installation identity, protected-file hashes and final stopped cleanup.
+  Parent independently ran 63 maintenance tests + 25 operator readiness preview
+  tests (88 PASS) on the current `43c59901...` runner and verified actual live
+  read-only recognition of the installed macOS launcher. Neither that read-only
+  preview nor mock/unit tests constitutes live stop/apply/start evidence.
+- `native-manual-proof.json` (immutable, runner `0447fb...`, not `43c599...`)
+  records real old-Core stop, apply, old-code rollback restart, subsequent new
+  action, new-code restart and authenticated readback.
+- `native-launchd-proof.json` (immutable, runner `0447fb...`, not `43c599...`)
+  records the corresponding real external-Terminal test with unique synthetic
+  gateway/dashboard launchd labels, exact file hashes, unchanged installation
+  identity, protected-file hashes and final stopped cleanup.
 - Native fixture UI assets are explicitly synthetic static pages used only to
   exercise the real backend lifecycle. They are not app screenshots/trailer media.
 - `ARES_RUN_REAL_SSH=1` enables the separate actual dartssh2/SSHD transport test.
