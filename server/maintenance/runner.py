@@ -33,7 +33,7 @@ BASE = CHECKOUT_BASE
 FILE_BASELINE_SOURCE = "564bda68b45727d59f9aff3aab05787b59f43994"
 PRIOR_SOURCE = FILE_BASELINE_SOURCE
 PRIOR_PAYLOAD_SHA256 = "9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c"
-SOURCE = "b51469e790f7e403f301aae4d77ab6b25d3eae18"
+SOURCE = "3495ad50f2a15193cc81de0ad2e77ff4ead62062"
 
 PRIOR_ALLOWED = frozenset(
     (
@@ -68,6 +68,7 @@ DELTA_ALLOWED = frozenset(
         "gateway/session_kanban.py",
         "hermes_cli/kanban_db.py",
         "hermes_cli/kanban_source_provenance.py",
+        "plugins/kanban/dashboard/attachment_stream.py",
         "plugins/kanban/dashboard/plugin_api.py",
         "session_rules/hosted_rooms.py",
         "tools/kanban_tools.py",
@@ -789,7 +790,7 @@ class Maintenance:
             ):
                 reason = info["reasons"][0] if info["reasons"] else "voice_not_eligible"
                 raise Refused(reason)
-            # Recheck all 27 preimages + protected state right before recording intent.
+            # Recheck all 28 preimages + protected state right before recording intent.
             self.baseline(
                 host, current_action=action, expected_prior_action=prior_action
             )

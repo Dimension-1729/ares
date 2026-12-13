@@ -3,9 +3,9 @@
   "base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "checkout_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "file_baseline_source": "564bda68b45727d59f9aff3aab05787b59f43994",
-  "source": "b51469e790f7e403f301aae4d77ab6b25d3eae18",
-  "payload_sha256": "7bfd9f63cb4508d483a77eb98b3c99c19c61e275560c891900d022601d7aa43b",
-  "runner_sha256": "728794f54a41bceb40f04556bb412c8480cf4b387666fe7002b9d453dd1907c5",
+  "source": "3495ad50f2a15193cc81de0ad2e77ff4ead62062",
+  "payload_sha256": "b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6",
+  "runner_sha256": "dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6",
   "published": false,
   "features": [
     "kanban_completion_handoff_v1",
@@ -129,9 +129,13 @@
       "old": null,
       "new": "de71c1833cebb5cc76f3b82206a0510ab89a8856f8a8c4bb175f20f5cf178436"
     },
+    "plugins/kanban/dashboard/attachment_stream.py": {
+      "old": null,
+      "new": "64fb763798e70b7ead8f88909638dfb8f8ed95baabc501ea44040dcfaefbeb83"
+    },
     "plugins/kanban/dashboard/plugin_api.py": {
       "old": "e58883e245165da1187d2757b7190218418a919cae08f22cbd80c6a289ce518a",
-      "new": "497be7d957d44af17825ee7be167ec83960d82fbf564575c8ce8bbee75d0c34b"
+      "new": "5c7b5f498b9f8ab1b7d0f036a1d3d9a479461d679f11b3e6b2ab26debcaaeafb"
     },
     "session_rules/hosted_rooms.py": {
       "old": "755c56d4c2e37ec7558be6c0503dbac352e51a823c7274e03f4d00adcbc0515c",

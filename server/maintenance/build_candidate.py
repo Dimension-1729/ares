@@ -27,8 +27,10 @@ PRIOR_PAYLOAD_SHA256 = (
 PRIOR_TARGET_ANCESTOR = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
 # Reviewed streamed-attachment successor over 7ea0a011: preserves all 14 prior
 # worker-link files unchanged and adds 256 MiB disk-streamed kanban attachment
-# upload & completion artifact staging (25 MiB in-memory cap preserved).
-TARGET = "b51469e790f7e403f301aae4d77ab6b25d3eae18"
+# upload & completion artifact staging (25 MiB in-memory cap preserved), with
+# cancel-safe file handle ownership, bounded per-event parsing/flushes, and
+# full multipart completion checks in attachment_stream.py.
+TARGET = "3495ad50f2a15193cc81de0ad2e77ff4ead62062"
 OPERATOR_READINESS_SHA256 = (
     "eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e"
 )
@@ -64,6 +66,7 @@ DELTA_PATHS = (
     "gateway/session_kanban.py",
     "hermes_cli/kanban_db.py",
     "hermes_cli/kanban_source_provenance.py",
+    "plugins/kanban/dashboard/attachment_stream.py",
     "plugins/kanban/dashboard/plugin_api.py",
     "session_rules/hosted_rooms.py",
     "tools/kanban_tools.py",

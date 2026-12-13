@@ -434,14 +434,15 @@ class MaintenanceFilesTest(unittest.TestCase):
             set(self.release["files"]) | set(self.release["prior_overlay"]["files"]),
             runner.ALLOWED,
         )
-        self.assertEqual(len(self.release["files"]), 16)
+        self.assertEqual(len(self.release["files"]), 17)
         self.assertEqual(len(self.release["prior_overlay"]["files"]), 17)
-        self.assertEqual(len(runner.ALLOWED), 27)
+        self.assertEqual(len(runner.ALLOWED), 28)
         self.assertTrue({
             "gateway/hosted_room_kanban_workers.py",
             "gateway/session_controls.py",
             "gateway/session_kanban.py",
             "hermes_cli/kanban_db.py",
+            "plugins/kanban/dashboard/attachment_stream.py",
             "plugins/kanban/dashboard/plugin_api.py",
         } <= set(self.release["files"]))
         self.assertIn(
@@ -486,6 +487,17 @@ class MaintenanceFilesTest(unittest.TestCase):
             self.release["files"]["plugins/kanban/dashboard/plugin_api.py"]["bytes"]
         )
         self.assertIn(b"KANBAN_STREAM_ATTACHMENT_MAX_BYTES", plugin_bytes)
+        self.assertIn(b"plugins.kanban.dashboard.attachment_stream", plugin_bytes)
+
+        helper_path = "plugins/kanban/dashboard/attachment_stream.py"
+        helper_entry = self.release["files"][helper_path]
+        self.assertIsNone(helper_entry["old"])
+        self.assertNotIn(helper_path, self.base_750)
+        self.assertNotIn(helper_path, self.overlay_564)
+        helper_bytes = base64.b64decode(helper_entry["bytes"])
+        self.assertIn(b"class StreamingAttachmentSink", helper_bytes)
+        self.assertIn(b"class _OwnedAttachmentFile", helper_bytes)
+        self.assertIn(b'"on_end": self._on_end', helper_bytes)
 
         # Plugin route preimage must come from validated 750/564 baseline (identical in both).
         plugin_750 = self.base_750["plugins/kanban/dashboard/plugin_api.py"]
@@ -496,15 +508,18 @@ class MaintenanceFilesTest(unittest.TestCase):
             runner.digest(plugin_564),
         )
 
-        # Apply then rollback must restore authenticated 564 bytes for both db and plugin route.
+        # Apply then rollback must write and remove the new helper, and restore 564 bytes for db and plugin route.
+        self.assertFalse((self.core / helper_path).exists())
         self.stage()
         self.engine.run("apply", self.action)
         self.assertEqual(
             (self.core / "plugins/kanban/dashboard/plugin_api.py").read_bytes(),
             plugin_bytes,
         )
+        self.assertEqual((self.core / helper_path).read_bytes(), helper_bytes)
         self.assertEqual((self.core / "hermes_cli/kanban_db.py").read_bytes(), db_bytes)
         self.engine.run("rollback", self.action)
+        self.assertFalse((self.core / helper_path).exists())
         self.assertEqual(
             (self.core / "plugins/kanban/dashboard/plugin_api.py").read_bytes(),
             plugin_564,
