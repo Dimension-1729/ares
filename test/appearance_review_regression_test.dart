@@ -30,12 +30,23 @@ Map<String, Object> _reading({bool embeds = false, bool reactions = false}) => {
   }),
 };
 
-Finder get _thumbs => find.widgetWithText(ChoiceChip, '👍');
+Finder get _reactionAction => find.byIcon(Icons.add_reaction_outlined);
+Finder get _reactionBadge =>
+    find.byKey(const ValueKey('message-reaction-badge'));
+Finder get _reactionPicker =>
+    find.byKey(const ValueKey('message-reaction-picker'));
 
-List<bool> _thumbsSelected(WidgetTester tester) => [
-  for (final element in _thumbs.evaluate())
-    (element.widget as ChoiceChip).selected,
-];
+Future<void> _openReactions(WidgetTester tester) async {
+  await tester.tap(_reactionAction.first);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _chooseReaction(WidgetTester tester, String emoji) async {
+  await tester.tap(
+    find.descendant(of: _reactionPicker, matching: find.text(emoji)),
+  );
+  await tester.pumpAndSettle();
+}
 
 /// Records every request made through dart:io while installed, and fails
 /// it. Creating a client is allowed (a gateway object owns one); opening a
@@ -182,21 +193,104 @@ void main() {
       );
 
       await _pumpNg(tester, prefs, gateway, chatA);
-      await tester.tap(_thumbs.first);
-      await tester.pump();
-      expect(_thumbsSelected(tester), [true, false]);
+      await _openReactions(tester);
+      await _chooseReaction(tester, '👍');
+      expect(
+        find.descendant(of: _reactionBadge, matching: find.text('👍')),
+        findsOneWidget,
+      );
 
       await _pumpNg(tester, prefs, gateway, chatB);
       expect(find.text('Different question in chat B'), findsOneWidget);
       expect(
-        _thumbsSelected(tester),
-        [false, false],
-        reason: 'chat A reaction appeared on a chat B message',
+        _reactionBadge,
+        findsNothing,
+        reason: 'chat A reaction appeared on chat B',
       );
 
       await _pumpNg(tester, prefs, gateway, chatA);
       expect(find.text('Question in chat A'), findsOneWidget);
-      expect(_thumbsSelected(tester), [true, false]);
+      expect(
+        find.descendant(of: _reactionBadge, matching: find.text('👍')),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('assistant picker selects, replaces and removes a reaction', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues(_reading(reactions: true));
+      final prefs = await SharedPreferences.getInstance();
+      final gateway = _gateway();
+      final chat = _ngChat(gateway, 'picker', [
+        {'role': 'user', 'content': 'Question'},
+        {'role': 'assistant', 'content': 'Answer'},
+      ]);
+      addTearDown(() {
+        chat.dispose();
+        gateway.dispose();
+      });
+
+      await _pumpNg(tester, prefs, gateway, chat);
+      expect(_reactionAction, findsOneWidget);
+      expect(_reactionBadge, findsNothing);
+      expect(_reactionPicker, findsNothing);
+      expect(find.byType(ChoiceChip), findsNothing);
+
+      await _openReactions(tester);
+      for (final emoji in ['👍', '👎', '✅', '👀', '❓']) {
+        expect(
+          find.descendant(of: _reactionPicker, matching: find.text(emoji)),
+          findsOneWidget,
+        );
+      }
+      expect(
+        tester.getBottomLeft(_reactionPicker).dy,
+        lessThanOrEqualTo(
+          tester
+              .getTopLeft(find.byKey(const ValueKey('message-reaction-content')))
+              .dy,
+        ),
+      );
+      await _chooseReaction(tester, '👎');
+      expect(
+        find.descendant(of: _reactionBadge, matching: find.text('👎')),
+        findsOneWidget,
+      );
+
+      await _openReactions(tester);
+      await _chooseReaction(tester, '❓');
+      expect(
+        find.descendant(of: _reactionBadge, matching: find.text('❓')),
+        findsOneWidget,
+      );
+      await _openReactions(tester);
+      await tester.tap(
+        find.descendant(of: _reactionPicker, matching: find.text('Remove')),
+      );
+      await tester.pumpAndSettle();
+      expect(_reactionBadge, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('reactions are absent when disabled', (tester) async {
+      SharedPreferences.setMockInitialValues(_reading());
+      final prefs = await SharedPreferences.getInstance();
+      final gateway = _gateway();
+      final chat = _ngChat(gateway, 'disabled', [
+        {'role': 'user', 'content': 'Question'},
+        {'role': 'assistant', 'content': 'Answer'},
+      ]);
+      addTearDown(() {
+        chat.dispose();
+        gateway.dispose();
+      });
+
+      await _pumpNg(tester, prefs, gateway, chat);
+      expect(_reactionAction, findsNothing);
+      expect(_reactionBadge, findsNothing);
+      expect(find.byType(ChoiceChip), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
   });

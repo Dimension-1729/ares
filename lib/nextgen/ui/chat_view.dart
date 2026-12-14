@@ -5791,7 +5791,6 @@ class _UserBubble extends StatelessWidget {
                   ],
                 ),
               ),
-            MessageReaction(messageId: item.key),
             if (item.failure != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -6279,7 +6278,21 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     );
   }
 
-  Widget _build(BuildContext context) {
+  Widget Function(Widget) _reactionBubble = _noBubble;
+  VoidCallback? _onReact;
+  static Widget _noBubble(Widget child) => child;
+
+  Widget _build(BuildContext context) => MessageReaction(
+    messageId: widget.item.key,
+    removeLabel: ngL.ng_remove,
+    builder: (context, bubble, onReact) {
+      _reactionBubble = bubble;
+      _onReact = onReact;
+      return _buildReply(context);
+    },
+  );
+
+  Widget _buildReply(BuildContext context) {
     final c = NgColors.of(context);
     final item = widget.item;
     final tools = item.tools;
@@ -6374,11 +6387,14 @@ class _AssistantBlockState extends State<_AssistantBlock> {
               // One SelectionArea spans the whole reply so a single drag can
               // select across paragraphs, lists and code fences — as much of
               // the response as the user wants, not just one block.
-              TranscriptSelectionArea(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: _content(c, item),
+              _reactionBubble(
+                TranscriptSelectionArea(
+                  key: const ValueKey('message-reaction-content'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: _content(c, item),
+                  ),
                 ),
               ),
             if (widget.onShowAllAssistant != null)
@@ -6450,6 +6466,12 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                       tooltip: ngL.report_ai_output,
                       onTap: reportAresAiOutput,
                     ),
+                    if (_onReact != null)
+                      _ActionIcon(
+                        icon: Icons.add_reaction_outlined,
+                        tooltip: ngL.appearance_emoji_reactions,
+                        onTap: _onReact!,
+                      ),
                     if (widget.onRetry != null)
                       _ActionIcon(
                         icon: Icons.refresh_rounded,
@@ -6505,7 +6527,6 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ],
                 ),
               ),
-            MessageReaction(messageId: item.key),
           ],
         ),
       ),
