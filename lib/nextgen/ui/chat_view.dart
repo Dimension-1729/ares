@@ -6849,6 +6849,12 @@ class _InputPanelState extends State<_InputPanel> with WidgetsBindingObserver {
     } catch (_) {
       // Ignore failures from superseded work.
     } finally {
+      // Flutter can retain a file-backed decoder after the old image widget
+      // leaves the tree. Evict only this request's providers before unlinking
+      // their files; Windows otherwise rejects deletion of the mapped bytes.
+      for (final draft in drafts) {
+        await FileImage(File(draft.cachedPath)).evict();
+      }
       await service.removeAll(drafts);
     }
   }

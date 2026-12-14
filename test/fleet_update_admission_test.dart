@@ -33,9 +33,11 @@ final class _PlainIO extends IOOverrides {}
 /// Real file I/O; only the timing after the first create/open is stretched,
 /// as a slow disk or a second window would.
 class _SlowPin implements File {
-  _SlowPin(String path, this.gate) : _f = _PlainIO().createFile(path);
+  _SlowPin(String path, this.gate, this.opened)
+    : _f = _PlainIO().createFile(path);
   final File _f;
   final Future<void> gate;
+  final Completer<void> opened;
   @override
   String get path => _f.path;
   @override
@@ -54,6 +56,7 @@ class _SlowPin implements File {
   @override
   Future<RandomAccessFile> open({FileMode mode = FileMode.read}) async {
     final r = await _f.open(mode: mode);
+    if (!opened.isCompleted) opened.complete();
     await gate;
     return r;
   }
@@ -404,11 +407,14 @@ void main() {
         final slowRoot = Directory.fromUri(work.uri.resolve('slow/'));
         final slowDst = SshDestination('127.0.0.1', 2999, 'fixture');
         final gate = Completer<void>();
+        final firstOpened = Completer<void>();
         final slow = IOOverrides.runZoned(
           () => FleetSsh(slowRoot).enroll(slowDst, first),
-          createFile: (p) => _SlowPin(p, gate.future),
+          createFile: (p) => _SlowPin(p, gate.future, firstOpened),
         ).then((_) => 'ok', onError: (Object _) => 'refused');
-        await Future<void>.delayed(const Duration(milliseconds: 100));
+        // Establish the first enrollment's real I/O barrier, not a 100ms
+        // scheduling guess that lets Windows start the second writer first.
+        await firstOpened.future.timeout(const Duration(seconds: 5));
         var otherDone = false;
         final other = FleetSsh(slowRoot)
             .enroll(slowDst, second)

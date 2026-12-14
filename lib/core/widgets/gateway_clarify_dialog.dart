@@ -106,6 +106,9 @@ class _GatewayClarifyDialogState extends State<GatewayClarifyDialog> {
     } catch (_) {
       // Errors during disposal are harmless; still clean cached drafts.
     } finally {
+      for (final draft in _images) {
+        await FileImage(File(draft.cachedPath)).evict();
+      }
       await _draftService.removeAll(_images);
     }
   }
@@ -116,6 +119,9 @@ class _GatewayClarifyDialogState extends State<GatewayClarifyDialog> {
     } catch (_) {
       // Ignore failures from superseded work.
     } finally {
+      for (final draft in stale) {
+        await FileImage(File(draft.cachedPath)).evict();
+      }
       await _draftService.removeAll(stale);
     }
   }

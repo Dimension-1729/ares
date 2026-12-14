@@ -140,6 +140,19 @@ class _FakeLoopbackGateway {
     gatewayProfile: profile,
   );
 
+  void _reply(WebSocket socket, Map<String, dynamic> frame) {
+    if (socket.readyState != WebSocket.open) return;
+    // Encode outside the teardown guard: malformed fixture responses must
+    // still fail. Dart can close the sink before readyState reflects a peer
+    // close on Windows, so only that exact late-send condition is harmless.
+    final encoded = jsonEncode(frame);
+    try {
+      socket.add(encoded);
+    } on StateError catch (error) {
+      if (error.message != 'StreamSink is closed') rethrow;
+    }
+  }
+
   Future<void> _serve(HttpRequest request) async {
     final headers = <String, String>{};
     request.headers.forEach((name, values) {
@@ -203,14 +216,12 @@ class _FakeLoopbackGateway {
           await ws.close();
           return;
         }
-        if (ws.readyState != WebSocket.open) return;
-        if (answer.containsKey('error')) {
-          ws.add(
-            jsonEncode({'jsonrpc': '2.0', 'id': id, 'error': answer['error']}),
-          );
-        } else {
-          ws.add(jsonEncode({'jsonrpc': '2.0', 'id': id, 'result': answer}));
-        }
+        _reply(
+          ws,
+          answer.containsKey('error')
+              ? {'jsonrpc': '2.0', 'id': id, 'error': answer['error']}
+              : {'jsonrpc': '2.0', 'id': id, 'result': answer},
+        );
       });
       return;
     }
