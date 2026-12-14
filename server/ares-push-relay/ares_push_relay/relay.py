@@ -84,11 +84,17 @@ def compact_notify(install_id: str, envelope: dict) -> bytes:
         return data
     raw_hermes = envelope.get("hermes")
     hermes: dict = raw_hermes if isinstance(raw_hermes, dict) else {}
+    # The connector controls these fields, so bound them: an oversized kind or id
+    # would otherwise push the "fallback" past the Web Push record limit too.
+    kind = envelope.get("kind")
     fallback = {
         "title": "Hermes Agent",
         "body": "New activity. Open Ares to view.",
-        "kind": envelope.get("kind") or "delivery",
-        "hermes": {k: hermes[k] for k in ("session_id", "event_id") if k in hermes},
+        "kind": kind[:64] if isinstance(kind, str) and kind else "delivery",
+        "hermes": {
+            k: hermes[k] for k in ("session_id", "event_id")
+            if isinstance(hermes.get(k), str) and len(hermes[k]) <= 256
+        },
     }
     return json.dumps({"v": 1, "t": "notify", "i": install_id, "e": fallback}, separators=(",", ":")).encode()
 
@@ -164,7 +170,10 @@ def make_handler(relay: Relay):
             self.wfile.write(data)
 
         def _json_body(self):
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return None
             if length <= 0 or length > MAX_BODY:
                 return None
             try:

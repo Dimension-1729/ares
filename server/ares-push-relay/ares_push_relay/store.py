@@ -118,7 +118,10 @@ class DeviceStore:
             raw = json.loads(self.path.read_text("utf-8"))
         except (FileNotFoundError, ValueError):
             return {}
-        return raw if isinstance(raw, dict) else {}
+        if not isinstance(raw, dict):
+            return {}
+        # Drop hand-edited or damaged entries so one bad record cannot crash every request.
+        return {k: v for k, v in raw.items() if isinstance(v, dict)}
 
     def put(self, device_id: str, body: dict) -> dict:
         entry = validate_registration(device_id, body)
