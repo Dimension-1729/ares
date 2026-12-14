@@ -77,7 +77,7 @@ dependencies:
   audioplayers: 6.8.1
 
   # Notifications
-  flutter_local_notifications: ^18.0.0
+  flutter_local_notifications: ^23.0.4
   cryptography: ^2.7.0
   xterm: 4.0.0
   dartssh2: 4.1.0
