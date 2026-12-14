@@ -194,22 +194,120 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
   }
 }
 
-/// Splits a reply into context-sized segments so playback can start after the
-/// first segment instead of waiting for the whole reply to synthesize.
+/// Splits a reply into context-sized segments the way the Obsidian plugin does:
+/// whole short paragraphs are grouped up to [limit], an oversized paragraph is
+/// spoken as sentence-sized pieces, and a heading starts a new segment.
 List<String> splitForDirectTts(String text, {int limit = 300}) {
-  final words = text.trim().split(RegExp(r'\s+'));
+  final normalized = text.trim().replaceAll(RegExp(r'[ \t]+'), ' ');
+  if (normalized.isEmpty) return const [];
+
+  final units = <_TtsUnit>[];
+  for (final block in normalized.split(RegExp(r'\n\s*\n'))) {
+    final raw = block.trim();
+    if (raw.isEmpty) continue;
+    final heading = RegExp(r'^\s{0,3}#{1,6}\s').hasMatch(raw);
+    final prose = raw.replaceAll(RegExp(r'\s*\n\s*'), ' ').trim();
+    if (prose.length <= limit) {
+      units.add(_TtsUnit(prose, heading: heading));
+      continue;
+    }
+    for (final sentence in _sentences(prose)) {
+      if (sentence.length <= limit) {
+        units.add(_TtsUnit(sentence));
+      } else {
+        for (final part in _splitLongSentence(sentence, limit)) {
+          units.add(_TtsUnit(part));
+        }
+      }
+    }
+  }
+
   final segments = <String>[];
-  var current = '';
-  for (final word in words) {
-    if (word.isEmpty) continue;
-    final candidate = current.isEmpty ? word : '$current $word';
-    if (candidate.length > limit && current.isNotEmpty) {
+  String? current;
+  for (final unit in units) {
+    if (unit.heading && current != null) {
       segments.add(current);
-      current = word;
+      current = null;
+    }
+    if (current == null) {
+      current = unit.text;
+      continue;
+    }
+    final candidate = '$current\n\n${unit.text}';
+    if (candidate.length <= limit) {
+      current = candidate;
+    } else {
+      segments.add(current);
+      current = unit.text;
+    }
+  }
+  if (current != null) segments.add(current);
+  return segments;
+}
+
+class _TtsUnit {
+  const _TtsUnit(this.text, {this.heading = false});
+
+  final String text;
+  final bool heading;
+}
+
+List<String> _sentences(String text) {
+  final sentences = <String>[];
+  var start = 0;
+  for (var i = 0; i < text.length; i++) {
+    final char = text[i];
+    if (char != '.' && char != '!' && char != '?') continue;
+    var end = i + 1;
+    while (end < text.length && '"\')]'.contains(text[end])) {
+      end++;
+    }
+    if (end < text.length && text[end] != ' ') continue;
+    final sentence = text.substring(start, end).trim();
+    if (sentence.isNotEmpty) sentences.add(sentence);
+    start = end;
+    while (start < text.length && text[start] == ' ') {
+      start++;
+    }
+    i = start - 1;
+  }
+  final tail = text.substring(start).trim();
+  if (tail.isNotEmpty) sentences.add(tail);
+  return sentences;
+}
+
+List<String> _splitLongSentence(String sentence, int limit) {
+  final pieces = sentence.split(RegExp(r',\s*'));
+  final chunks = <String>[];
+  var current = '';
+  for (var i = 0; i < pieces.length; i++) {
+    final piece = i == pieces.length - 1 ? pieces[i] : '${pieces[i]},';
+    if (piece.length > limit) {
+      if (current.isNotEmpty) {
+        chunks.add(current);
+        current = '';
+      }
+      var wordLine = '';
+      for (final word in piece.split(RegExp(r'\s+'))) {
+        final candidate = wordLine.isEmpty ? word : '$wordLine $word';
+        if (candidate.length > limit && wordLine.isNotEmpty) {
+          chunks.add(wordLine);
+          wordLine = word;
+        } else {
+          wordLine = candidate;
+        }
+      }
+      if (wordLine.isNotEmpty) chunks.add(wordLine);
+      continue;
+    }
+    final candidate = current.isEmpty ? piece : '$current $piece';
+    if (candidate.length > limit && current.isNotEmpty) {
+      chunks.add(current);
+      current = piece;
     } else {
       current = candidate;
     }
   }
-  if (current.isNotEmpty) segments.add(current);
-  return segments;
+  if (current.isNotEmpty) chunks.add(current);
+  return chunks;
 }

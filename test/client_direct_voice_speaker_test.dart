@@ -160,4 +160,41 @@ void main() {
     expect(await future, HandsFreeSpeechOutcome.canceled);
     expect(fallback.stopped, 1);
   });
+
+  group('splitForDirectTts', () {
+    test('keeps sentence boundaries instead of cutting at the limit', () {
+      final segments = splitForDirectTts(
+        'First sentence. Second sentence! Third question?',
+        limit: 30,
+      );
+      expect(segments, [
+        'First sentence.',
+        'Second sentence!',
+        'Third question?',
+      ]);
+    });
+
+    test('groups short paragraphs and starts a new segment at a heading', () {
+      expect(splitForDirectTts('Alpha.\n\nBeta.', limit: 100), [
+        'Alpha.\n\nBeta.',
+      ]);
+      expect(splitForDirectTts('# One\nAlpha.\n\n# Two\nBeta.', limit: 100), [
+        '# One Alpha.',
+        '# Two Beta.',
+      ]);
+    });
+
+    test('splits an overlong sentence at commas before words', () {
+      final segments = splitForDirectTts(
+        'This clause is long enough, this clause is also long enough, and this tail is long too.',
+        limit: 45,
+      );
+      expect(segments.every((s) => s.length <= 45), isTrue);
+      expect(segments.first.endsWith(','), isTrue);
+    });
+
+    test('returns no empty segment for blank text', () {
+      expect(splitForDirectTts('   \n\n  '), isEmpty);
+    });
+  });
 }
