@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
@@ -74,6 +75,164 @@ class _SlowPin implements File {
     bool flush = false,
   }) =>
       _f.writeAsString(contents, mode: mode, encoding: encoding, flush: flush);
+  @override
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('$i');
+}
+
+/// Real file + real RandomAccessFile wrapper that simulates Windows mandatory
+/// byte-range lock contention immediately after the enrollment handle closes.
+/// Any post-unlock descriptor read during `enroll` fails with OS error 33.
+class _LockVerificationProbe {
+  bool lockHeld = false;
+  bool wrote = false;
+  bool verifiedUnderLock = false;
+  bool closed = false;
+  int postUnlockReads = 0;
+
+  void reset() {
+    lockHeld = false;
+    wrote = false;
+    verifiedUnderLock = false;
+    closed = false;
+    postUnlockReads = 0;
+  }
+}
+
+class _ProbedRaf implements RandomAccessFile {
+  _ProbedRaf(this._raf, this._probe);
+  final RandomAccessFile _raf;
+  final _LockVerificationProbe _probe;
+
+  @override
+  String get path => _raf.path;
+
+  @override
+  Future<RandomAccessFile> lock([
+    FileLock mode = FileLock.exclusive,
+    int start = 0,
+    int end = -1,
+  ]) async {
+    await _raf.lock(mode, start, end);
+    _probe.lockHeld = true;
+    return this;
+  }
+
+  @override
+  Future<RandomAccessFile> unlock([int start = 0, int end = -1]) async {
+    await _raf.unlock(start, end);
+    _probe.lockHeld = false;
+    return this;
+  }
+
+  @override
+  Future<int> length() => _raf.length();
+
+  @override
+  Future<RandomAccessFile> setPosition(int position) async {
+    await _raf.setPosition(position);
+    return this;
+  }
+
+  @override
+  Future<Uint8List> read(int count) async {
+    final bytes = await _raf.read(count);
+    if (_probe.lockHeld && bytes.isNotEmpty) {
+      _probe.verifiedUnderLock = true;
+    }
+    return bytes;
+  }
+
+  @override
+  Future<int> readInto(List<int> buffer, [int start = 0, int? end]) async {
+    final n = await _raf.readInto(buffer, start, end);
+    if (_probe.lockHeld && n > 0) {
+      _probe.verifiedUnderLock = true;
+    }
+    return n;
+  }
+
+  @override
+  Future<RandomAccessFile> writeString(
+    String string, {
+    Encoding encoding = utf8,
+  }) async {
+    await _raf.writeString(string, encoding: encoding);
+    _probe.wrote = true;
+    return this;
+  }
+
+  @override
+  Future<RandomAccessFile> flush() async {
+    await _raf.flush();
+    return this;
+  }
+
+  @override
+  Future<void> close() async {
+    await _raf.close();
+    _probe.lockHeld = false;
+    _probe.closed = true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('$i');
+}
+
+class _ProbedPinFile implements File {
+  _ProbedPinFile(String path, this._probe) : _f = _PlainIO().createFile(path);
+  final File _f;
+  final _LockVerificationProbe _probe;
+
+  bool get _isPin => _f.path.endsWith('host.pin');
+
+  Never _throwMandatoryLock() => throw FileSystemException(
+    'readInto failed',
+    _f.path,
+    const OSError(
+      'The process cannot access the file because another process has locked a portion of the file',
+      33,
+    ),
+  );
+
+  @override
+  String get path => _f.path;
+  @override
+  Uri get uri => _f.uri;
+  @override
+  File get absolute => _f.absolute;
+  @override
+  Future<bool> exists() => _f.exists();
+  @override
+  Future<int> length() => _f.length();
+
+  @override
+  Future<RandomAccessFile> open({FileMode mode = FileMode.read}) async {
+    if (_isPin && _probe.closed) {
+      _probe.postUnlockReads++;
+      _throwMandatoryLock();
+    }
+    final raf = await _f.open(mode: mode);
+    return _isPin ? _ProbedRaf(raf, _probe) : raf;
+  }
+
+  @override
+  Future<String> readAsString({Encoding encoding = utf8}) {
+    if (_isPin && _probe.closed) {
+      _probe.postUnlockReads++;
+      _throwMandatoryLock();
+    }
+    return _f.readAsString(encoding: encoding);
+  }
+
+  @override
+  Future<Uint8List> readAsBytes() {
+    if (_isPin && _probe.closed) {
+      _probe.postUnlockReads++;
+      _throwMandatoryLock();
+    }
+    return _f.readAsBytes();
+  }
+
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('$i');
 }
@@ -459,6 +618,103 @@ void main() {
             reason: '$round',
           );
         }
+      } finally {
+        await work.delete(recursive: true);
+      }
+    },
+  );
+
+  test(
+    'host-key enrollment verifies through the locked handle before unlock/close',
+    () async {
+      final work = await Directory.systemTemp.createTemp('ares-ssh-lock-');
+      try {
+        SshPublicKey syntheticKey(int seed) {
+          final raw = Uint8List(51);
+          final prefix = [
+            0,
+            0,
+            0,
+            11,
+            ...ascii.encode('ssh-ed25519'),
+            0,
+            0,
+            0,
+            32,
+          ];
+          raw.setRange(0, prefix.length, prefix);
+          for (var i = 0; i < 32; i++) {
+            raw[prefix.length + i] = (seed + i * 7) & 0xff;
+          }
+          return SshPublicKey.parse('ssh-ed25519 ${base64.encode(raw)}');
+        }
+
+        final first = syntheticKey(1);
+        final second = syntheticKey(2);
+        final root = Directory.fromUri(work.uri.resolve('pins/'));
+        final dst = SshDestination('127.0.0.1', 2444, 'fixture');
+        final probe = _LockVerificationProbe();
+
+        // First enrollment must write and verify under the same locked RAF
+        // without opening or reading a second descriptor after close/unlock.
+        await IOOverrides.runZoned(
+          () => FleetSsh(root).enroll(dst, first),
+          createFile: (p) => _ProbedPinFile(p, probe),
+        );
+        expect(probe.wrote, isTrue);
+        expect(probe.verifiedUnderLock, isTrue);
+        expect(probe.closed, isTrue);
+        expect(probe.postUnlockReads, 0);
+        expect((await FleetSsh(root).enrolled(dst))?.encoded, first.encoded);
+
+        // Second enrollment with a different key must refuse under the same
+        // locked RAF without overwriting or doing post-unlock reads.
+        probe.reset();
+        await expectLater(
+          IOOverrides.runZoned(
+            () => FleetSsh(root).enroll(dst, second),
+            createFile: (p) => _ProbedPinFile(p, probe),
+          ),
+          throwsA(
+            isA<FleetSshException>().having(
+              (e) => e.reason,
+              'reason',
+              FleetSshFailure.differentKeyPinned,
+            ),
+          ),
+        );
+        expect(probe.wrote, isFalse);
+        expect(probe.verifiedUnderLock, isTrue);
+        expect(probe.closed, isTrue);
+        expect(probe.postUnlockReads, 0);
+        expect((await FleetSsh(root).enrolled(dst))?.encoded, first.encoded);
+
+        // Oversized or corrupted saved pin must be refused without overwriting.
+        final badDst = SshDestination('127.0.0.1', 2445, 'fixture');
+        final badSsh = FleetSsh(root);
+        await badSsh.enroll(badDst, first);
+        final badPin = Directory.fromUri(
+          root.uri.resolve('${badDst.pinKey}/'),
+        ).listSync().whereType<File>().single;
+        await badPin.writeAsString('ares-pinned ${'x' * 512}\n');
+
+        probe.reset();
+        await expectLater(
+          IOOverrides.runZoned(
+            () => badSsh.enroll(badDst, second),
+            createFile: (p) => _ProbedPinFile(p, probe),
+          ),
+          throwsA(
+            isA<FleetSshException>().having(
+              (e) => e.reason,
+              'reason',
+              FleetSshFailure.invalidSavedKey,
+            ),
+          ),
+        );
+        expect(probe.wrote, isFalse);
+        expect(probe.verifiedUnderLock, isTrue);
+        expect(probe.postUnlockReads, 0);
       } finally {
         await work.delete(recursive: true);
       }

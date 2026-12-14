@@ -43,6 +43,7 @@ import '../../core/utils/delivered_files.dart';
 import '../../core/utils/media_tags.dart';
 import '../../core/widgets/chat_presence.dart';
 import '../../core/widgets/desktop_shortcuts.dart';
+import '../../core/widgets/draft_thumbnail_provider.dart';
 import '../../core/widgets/transcript_reader.dart';
 import '../../core/widgets/transcript_body.dart';
 import '../../core/services/chat_presentation_state.dart';
@@ -6843,20 +6844,14 @@ class _InputPanelState extends State<_InputPanel> with WidgetsBindingObserver {
     AttachmentDraftService service,
     List<AttachmentDraft> drafts,
     Future<void> pending,
-  ) async {
-    try {
-      await pending;
-    } catch (_) {
-      // Ignore failures from superseded work.
-    } finally {
-      // Flutter can retain a file-backed decoder after the old image widget
-      // leaves the tree. Evict only this request's providers before unlinking
-      // their files; Windows otherwise rejects deletion of the mapped bytes.
-      for (final draft in drafts) {
-        await FileImage(File(draft.cachedPath)).evict();
-      }
-      await service.removeAll(drafts);
-    }
+  ) {
+    return cleanupDraftThumbnails(
+      service: service,
+      drafts: drafts,
+      cacheWidth: ngClarifyThumbnailCacheExtent,
+      cacheHeight: ngClarifyThumbnailCacheExtent,
+      pendingWork: pending,
+    );
   }
 
   @override
@@ -6978,7 +6973,14 @@ class _InputPanelState extends State<_InputPanel> with WidgetsBindingObserver {
       bucket.remove(draft);
       _clarifyError = null;
     });
-    unawaited(widget.chat.attachmentService.removeCachedFile(draft));
+    unawaited(
+      cleanupDraftThumbnails(
+        service: widget.chat.attachmentService,
+        drafts: [draft],
+        cacheWidth: ngClarifyThumbnailCacheExtent,
+        cacheHeight: ngClarifyThumbnailCacheExtent,
+      ),
+    );
   }
 
   void _submitClarify(NgInputRequest r) {
@@ -7022,26 +7024,42 @@ class _InputPanelState extends State<_InputPanel> with WidgetsBindingObserver {
           continue;
         }
         late List<String> uploadedRefs;
-        await AttachmentDraftSendCoordinator(service).uploadThenSubmit(
-          drafts: images,
-          upload: ({required draft, required dataUrl}) {
-            if (!_stillOwnsClarify(target) ||
-                !ownerChat.canAttachToClarify(target)) {
-              throw StateError(ngL.ng_gap_clarify_request_expired);
-            }
-            return ownerChat.attachToClarify(
-              target: target,
-              draft: draft,
-              dataUrl: dataUrl,
+        try {
+          await AttachmentDraftSendCoordinator(service).uploadThenSubmit(
+            drafts: images,
+            retainUploadedFiles: true,
+            upload: ({required draft, required dataUrl}) {
+              if (!_stillOwnsClarify(target) ||
+                  !ownerChat.canAttachToClarify(target)) {
+                throw StateError(ngL.ng_gap_clarify_request_expired);
+              }
+              return ownerChat.attachToClarify(
+                target: target,
+                draft: draft,
+                dataUrl: dataUrl,
+              );
+            },
+            onChanged: (_) {
+              if (_stillOwnsClarify(target)) setState(() {});
+            },
+            submitPrompt: (refs) async {
+              uploadedRefs = refs;
+            },
+          );
+        } finally {
+          final uploaded = [
+            for (final draft in images)
+              if (draft.status == AttachmentDraftStatus.attached) draft,
+          ];
+          if (uploaded.isNotEmpty) {
+            await cleanupDraftThumbnails(
+              service: service,
+              drafts: uploaded,
+              cacheWidth: ngClarifyThumbnailCacheExtent,
+              cacheHeight: ngClarifyThumbnailCacheExtent,
             );
-          },
-          onChanged: (_) {
-            if (_stillOwnsClarify(target)) setState(() {});
-          },
-          submitPrompt: (refs) async {
-            uploadedRefs = refs;
-          },
-        );
+          }
+        }
         final textAnswer = typed.isNotEmpty ? typed : picked.join(', ');
         finalAnswers.add([
           [if (textAnswer.isNotEmpty) textAnswer, ...uploadedRefs].join('\n\n'),
@@ -7347,12 +7365,14 @@ class _InputPanelState extends State<_InputPanel> with WidgetsBindingObserver {
                     children: [
                       if (image.status == AttachmentDraftStatus.ready ||
                           image.status == AttachmentDraftStatus.failed)
-                        Image.file(
-                          File(image.cachedPath),
+                        Image(
+                          image: draftThumbnailImageProvider(
+                            image.cachedPath,
+                            cacheWidth: ngClarifyThumbnailCacheExtent,
+                            cacheHeight: ngClarifyThumbnailCacheExtent,
+                          ),
                           width: 36,
                           height: 36,
-                          cacheWidth: 96,
-                          cacheHeight: 96,
                           fit: BoxFit.cover,
                           errorBuilder: (_, _, _) =>
                               const Icon(Icons.image_outlined),

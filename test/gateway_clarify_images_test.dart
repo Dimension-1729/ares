@@ -501,6 +501,124 @@ void main() {
         expect(sentForNewRequest, 'Yes');
       },
     );
+
+    testWidgets(
+      'request switch and manual remove evict exact 112x112 resized thumbnail key',
+      (tester) async {
+        final pngSwitch = _writeTempPngSync(tempRoot, 'dialog-switch-112.png');
+        final pngRemove = _writeTempPngSync(tempRoot, 'dialog-remove-112.png');
+        final composerFile = _writeTempPngSync(
+          cacheDir,
+          'composer-sentinel.png',
+        );
+        var pickFile = pngSwitch;
+
+        Widget buildFor(GatewayClarifyRequest req) => _wrapClassicDialog(
+          GatewayClarifyDialog(
+            request: req,
+            attachmentDraftService: drafts,
+            imagePickerOwner: 'owner:${req.requestId}',
+            onUploadImage: ({required draft, required dataUrl}) async =>
+                const AttachmentUploadReceipt(refText: '@file:/srv/x.png'),
+            pickImages: ({required bool camera}) async => [
+              XFile(pickFile.path, name: pickFile.uri.pathSegments.last),
+            ],
+            onRespond: (_) async {},
+          ),
+        );
+
+        final reqOld = GatewayClarifyRequest.fromEventData({
+          'request_id': 'c-112-old',
+          'question': 'Old 112 question',
+        })!;
+        final reqNew = GatewayClarifyRequest.fromEventData({
+          'request_id': 'c-112-new',
+          'question': 'New 112 question',
+        })!;
+
+        await tester.pumpWidget(buildFor(reqOld));
+        await tester.tap(find.byKey(const Key('clarify-choose-images')));
+        await _pumpUntil(
+          tester,
+          () =>
+              cacheDir.listSync().whereType<File>().length == 2 &&
+              find.byType(Image).evaluate().isNotEmpty,
+        );
+
+        final switchCached = cacheDir.listSync().whereType<File>().firstWhere(
+          (f) => f.path != composerFile.path,
+        );
+        final switchProvider = tester.widget<Image>(find.byType(Image)).image;
+        expect(switchProvider, isA<ResizeImage>());
+        final resizedSwitch = switchProvider as ResizeImage;
+        expect(resizedSwitch.width, 112);
+        expect(resizedSwitch.height, 112);
+
+        final switchKey = await tester.runAsync(
+          () => ResizeImage(
+            FileImage(switchCached),
+            width: 112,
+            height: 112,
+          ).obtainKey(ImageConfiguration.empty),
+        );
+        await _pumpUntil(tester, () {
+          final st = PaintingBinding.instance.imageCache.statusForKey(
+            switchKey!,
+          );
+          return st.keepAlive || st.live || st.pending;
+        });
+
+        await tester.pumpWidget(buildFor(reqNew));
+        await _pumpUntil(tester, () => !switchCached.existsSync());
+
+        final switchStatusAfter = PaintingBinding.instance.imageCache
+            .statusForKey(switchKey!);
+        expect(switchStatusAfter.pending, isFalse);
+        expect(switchStatusAfter.live, isFalse);
+        expect(switchStatusAfter.keepAlive, isFalse);
+        expect(composerFile.existsSync(), isTrue);
+
+        // Manual remove on the replacement request must evict the same 112x112 key.
+        pickFile = pngRemove;
+        await tester.tap(find.byKey(const Key('clarify-choose-images')));
+        await _pumpUntil(
+          tester,
+          () =>
+              cacheDir.listSync().whereType<File>().length == 2 &&
+              find.byType(Image).evaluate().isNotEmpty,
+        );
+        final removeCached = cacheDir.listSync().whereType<File>().firstWhere(
+          (f) => f.path != composerFile.path,
+        );
+        final removeKey = await tester.runAsync(
+          () => ResizeImage(
+            FileImage(removeCached),
+            width: 112,
+            height: 112,
+          ).obtainKey(ImageConfiguration.empty),
+        );
+        await _pumpUntil(tester, () {
+          final st = PaintingBinding.instance.imageCache.statusForKey(
+            removeKey!,
+          );
+          return st.keepAlive || st.live || st.pending;
+        });
+
+        await tester.tap(
+          find.byWidgetPredicate(
+            (w) => w.key.toString().contains('clarify-remove-'),
+          ),
+        );
+        await _pumpUntil(tester, () => !removeCached.existsSync());
+
+        final removeStatusAfter = PaintingBinding.instance.imageCache
+            .statusForKey(removeKey!);
+        expect(removeStatusAfter.pending, isFalse);
+        expect(removeStatusAfter.live, isFalse);
+        expect(removeStatusAfter.keepAlive, isFalse);
+        expect(composerFile.existsSync(), isTrue);
+      },
+    );
   });
 
   group('NextGen NgChatView clarify images', () {
@@ -882,6 +1000,152 @@ void main() {
         final answerResp = responses.single;
         expect(answerResp.id, 'srv-new');
         expect(answerResp.result['answers'], {'q1': 'Proceed'});
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        chat.dispose();
+        gateway.dispose();
+        await tester.pump(const Duration(seconds: 21));
+      },
+    );
+
+    testWidgets(
+      'request switch and manual remove evict exact 96x96 resized thumbnail key',
+      (tester) async {
+        final prefs = await SharedPreferences.getInstance();
+        final manager = ConnectionManager(prefs);
+        final gateway = _FakeNextGenGateway(_connection());
+        final chat = NgChatController(gateway, attachmentService: drafts)
+          ..runtimeId = 'rt-ng-evict-96';
+        final pngSwitch = _writeTempPngSync(tempRoot, 'ng-switch-96.png');
+        final pngRemove = _writeTempPngSync(tempRoot, 'ng-remove-96.png');
+        final composerCached = _writeTempPngSync(
+          cacheDir,
+          'composer-draft.png',
+        );
+        final responses = <({String id, Map<String, dynamic> result})>[];
+        var pickFile = pngSwitch;
+
+        await tester.pumpWidget(
+          _wrapNg(
+            manager: manager,
+            gateway: gateway,
+            child: NgChatView(
+              chat: chat,
+              clarifyImagePicker: ({required bool camera}) async => [
+                XFile(pickFile.path, name: pickFile.uri.pathSegments.last),
+              ],
+            ),
+          ),
+        );
+        await tester.pump();
+
+        gateway.acceptServerRequest(
+          _serverClarifyRequest(
+            id: 'srv-evict-old',
+            sessionId: 'rt-ng-evict-96',
+            questions: [
+              {'qid': 'q1', 'question': 'Old 96 prompt'},
+            ],
+            responses: responses,
+          ),
+        );
+        await tester.pump();
+
+        await tester.tap(
+          find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+        );
+        await _pumpUntil(
+          tester,
+          () =>
+              cacheDir.listSync().whereType<File>().length == 2 &&
+              find.byType(Image).evaluate().isNotEmpty,
+        );
+
+        final composerPath = composerCached.absolute.uri.toFilePath();
+        final switchCached = cacheDir.listSync().whereType<File>().firstWhere(
+          (f) => f.absolute.uri.toFilePath() != composerPath,
+        );
+        final switchProvider = tester.widget<Image>(find.byType(Image)).image;
+        expect(switchProvider, isA<ResizeImage>());
+        final resizedSwitch = switchProvider as ResizeImage;
+        expect(resizedSwitch.width, 96);
+        expect(resizedSwitch.height, 96);
+
+        final switchKey = await tester.runAsync(
+          () => ResizeImage(
+            FileImage(switchCached),
+            width: 96,
+            height: 96,
+          ).obtainKey(ImageConfiguration.empty),
+        );
+        await _pumpUntil(tester, () {
+          final st = PaintingBinding.instance.imageCache.statusForKey(
+            switchKey!,
+          );
+          return st.keepAlive || st.live || st.pending;
+        });
+
+        gateway.acceptServerRequest(
+          _serverClarifyRequest(
+            id: 'srv-evict-new',
+            sessionId: 'rt-ng-evict-96',
+            questions: [
+              {'qid': 'q1', 'question': 'New 96 prompt'},
+            ],
+            responses: responses,
+          ),
+        );
+        await _pumpUntil(tester, () => !switchCached.existsSync());
+
+        final switchStatusAfter = PaintingBinding.instance.imageCache
+            .statusForKey(switchKey!);
+        expect(switchStatusAfter.pending, isFalse);
+        expect(switchStatusAfter.live, isFalse);
+        expect(switchStatusAfter.keepAlive, isFalse);
+        expect(composerCached.existsSync(), isTrue);
+
+        // Manual remove on replacement request must also evict the exact 96x96 key.
+        pickFile = pngRemove;
+        await tester.tap(
+          find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+        );
+        await _pumpUntil(
+          tester,
+          () =>
+              cacheDir.listSync().whereType<File>().length == 2 &&
+              find.byType(Image).evaluate().isNotEmpty,
+        );
+        final removeCached = cacheDir.listSync().whereType<File>().firstWhere(
+          (f) => f.absolute.uri.toFilePath() != composerPath,
+        );
+        final removeKey = await tester.runAsync(
+          () => ResizeImage(
+            FileImage(removeCached),
+            width: 96,
+            height: 96,
+          ).obtainKey(ImageConfiguration.empty),
+        );
+        await _pumpUntil(tester, () {
+          final st = PaintingBinding.instance.imageCache.statusForKey(
+            removeKey!,
+          );
+          return st.keepAlive || st.live || st.pending;
+        });
+
+        final removeButton = find.byWidgetPredicate(
+          (w) => w.key.toString().contains('ng-clarify-remove-0-'),
+        );
+        await tester.ensureVisible(removeButton);
+        await tester.pump();
+        await tester.tap(removeButton);
+        await _pumpUntil(tester, () => !removeCached.existsSync());
+
+        final removeStatusAfter = PaintingBinding.instance.imageCache
+            .statusForKey(removeKey!);
+        expect(removeStatusAfter.pending, isFalse);
+        expect(removeStatusAfter.live, isFalse);
+        expect(removeStatusAfter.keepAlive, isFalse);
+        expect(composerCached.existsSync(), isTrue);
 
         await tester.pumpWidget(const SizedBox.shrink());
         chat.dispose();

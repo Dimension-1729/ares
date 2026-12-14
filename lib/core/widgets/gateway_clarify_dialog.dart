@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,6 +7,7 @@ import '../models/attachment_draft.dart';
 import '../models/gateway_clarify.dart';
 import '../services/attachment_draft_service.dart';
 import '../services/image_picker_recovery_guard.dart';
+import 'draft_thumbnail_provider.dart';
 
 import 'package:hermes_android/core/l10n/l10n.dart';
 
@@ -86,7 +86,7 @@ class _GatewayClarifyDialogState extends State<GatewayClarifyDialog> {
       _preparing = false;
       _submitting = false;
       if (stale.isNotEmpty) {
-        unawaited(_cleanUpStaleImages(stale));
+        unawaited(_cleanUpImages(stale));
       }
     }
   }
@@ -96,34 +96,21 @@ class _GatewayClarifyDialogState extends State<GatewayClarifyDialog> {
     _otherController.dispose();
     // Let an accepted file read/upload finish before deleting its cache. A
     // picker returning after cancellation cleans its newly prepared file too.
-    unawaited(_cleanUpImages());
+    final stale = List<AttachmentDraft>.of(_images);
+    if (stale.isNotEmpty) {
+      unawaited(_cleanUpImages(stale));
+    }
     super.dispose();
   }
 
-  Future<void> _cleanUpImages() async {
-    try {
-      await _pendingWork;
-    } catch (_) {
-      // Errors during disposal are harmless; still clean cached drafts.
-    } finally {
-      for (final draft in _images) {
-        await FileImage(File(draft.cachedPath)).evict();
-      }
-      await _draftService.removeAll(_images);
-    }
-  }
-
-  Future<void> _cleanUpStaleImages(List<AttachmentDraft> stale) async {
-    try {
-      await _pendingWork;
-    } catch (_) {
-      // Ignore failures from superseded work.
-    } finally {
-      for (final draft in stale) {
-        await FileImage(File(draft.cachedPath)).evict();
-      }
-      await _draftService.removeAll(stale);
-    }
+  Future<void> _cleanUpImages(List<AttachmentDraft> stale) {
+    return cleanupDraftThumbnails(
+      service: _draftService,
+      drafts: stale,
+      cacheWidth: legacyClarifyThumbnailCacheExtent,
+      cacheHeight: legacyClarifyThumbnailCacheExtent,
+      pendingWork: _pendingWork,
+    );
   }
 
   void _pickImages({bool camera = false}) {
@@ -209,7 +196,14 @@ class _GatewayClarifyDialogState extends State<GatewayClarifyDialog> {
       _images.remove(draft);
       _error = null;
     });
-    unawaited(_draftService.removeCachedFile(draft));
+    unawaited(
+      cleanupDraftThumbnails(
+        service: _draftService,
+        drafts: [draft],
+        cacheWidth: legacyClarifyThumbnailCacheExtent,
+        cacheHeight: legacyClarifyThumbnailCacheExtent,
+      ),
+    );
   }
 
   String get _answer {
@@ -276,24 +270,41 @@ class _GatewayClarifyDialogState extends State<GatewayClarifyDialog> {
         if (upload == null) {
           throw StateError('Image attachments are unavailable');
         }
-        await AttachmentDraftSendCoordinator(_draftService).uploadThenSubmit(
-          drafts: _images,
-          upload: ({required draft, required dataUrl}) {
-            if (!stillCurrent()) {
-              throw StateError('Question is no longer open');
-            }
-            return upload(draft: draft, dataUrl: dataUrl);
-          },
-          onChanged: (_) {
-            if (stillCurrent()) setState(() {});
-          },
-          submitPrompt: (refs) async {
-            if (!stillCurrent()) return;
-            await widget.onRespond(
-              [if (answer.isNotEmpty) answer, ...refs].join('\n\n'),
+        final snapshot = List<AttachmentDraft>.of(_images);
+        try {
+          await AttachmentDraftSendCoordinator(_draftService).uploadThenSubmit(
+            drafts: snapshot,
+            retainUploadedFiles: true,
+            upload: ({required draft, required dataUrl}) {
+              if (!stillCurrent()) {
+                throw StateError('Question is no longer open');
+              }
+              return upload(draft: draft, dataUrl: dataUrl);
+            },
+            onChanged: (_) {
+              if (stillCurrent()) setState(() {});
+            },
+            submitPrompt: (refs) async {
+              if (!stillCurrent()) return;
+              await widget.onRespond(
+                [if (answer.isNotEmpty) answer, ...refs].join('\n\n'),
+              );
+            },
+          );
+        } finally {
+          final uploaded = [
+            for (final draft in snapshot)
+              if (draft.status == AttachmentDraftStatus.attached) draft,
+          ];
+          if (uploaded.isNotEmpty) {
+            await cleanupDraftThumbnails(
+              service: _draftService,
+              drafts: uploaded,
+              cacheWidth: legacyClarifyThumbnailCacheExtent,
+              cacheHeight: legacyClarifyThumbnailCacheExtent,
             );
-          },
-        );
+          }
+        }
       } else if (stillCurrent()) {
         await widget.onRespond(answer);
       }
@@ -447,12 +458,14 @@ class _GatewayClarifyDialogState extends State<GatewayClarifyDialog> {
                       children: [
                         if (image.status == AttachmentDraftStatus.ready ||
                             image.status == AttachmentDraftStatus.failed)
-                          Image.file(
-                            File(image.cachedPath),
+                          Image(
+                            image: draftThumbnailImageProvider(
+                              image.cachedPath,
+                              cacheWidth: legacyClarifyThumbnailCacheExtent,
+                              cacheHeight: legacyClarifyThumbnailCacheExtent,
+                            ),
                             width: 40,
                             height: 40,
-                            cacheWidth: 112,
-                            cacheHeight: 112,
                             fit: BoxFit.cover,
                             errorBuilder: (_, _, _) =>
                                 const Icon(Icons.image_outlined),
