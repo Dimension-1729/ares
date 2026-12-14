@@ -49,9 +49,7 @@ void main() {
     );
     backend = SetupBackend();
     directory = (await tester.runAsync(
-      () => Directory(
-        Platform.environment['TMPDIR']!,
-      ).createTemp('tailnet-widget-'),
+      () => Directory.systemTemp.createTemp('tailnet-widget-'),
     ))!;
     service = TailnetNodeService(
       backend: backend,

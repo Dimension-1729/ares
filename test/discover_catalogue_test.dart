@@ -477,6 +477,15 @@ Future<void> _scrollDiscoverTo(WidgetTester tester, Finder finder) async {
   await tester.pump();
 }
 
+Future<void> _settleWithIo(WidgetTester tester) async {
+  for (var i = 0; i < 12; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
 Future<void> _waitFor(WidgetTester tester, Finder finder) async {
   final clock = Stopwatch()..start();
   while (finder.evaluate().isEmpty &&
@@ -588,16 +597,16 @@ void main() {
         await tester.ensureVisible(
           find.byKey(const Key('discover-detail-install')),
         );
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         await tester.tap(find.byKey(const Key('discover-detail-install')));
         await _waitFor(
           tester,
           find.byKey(const Key('discover-confirm-install')),
         );
-        await tester.pump(const Duration(milliseconds: 300));
+        await _settleWithIo(tester);
         expect(find.textContaining('Fixture Gateway · work'), findsWidgets);
         await tester.tap(find.byKey(const Key('discover-confirm-cancel')));
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         expect(
           server.restRequests.where((r) => r.path == '/api/skills/hub/install'),
           isEmpty,
@@ -607,13 +616,13 @@ void main() {
         await tester.ensureVisible(
           find.byKey(const Key('discover-detail-install')),
         );
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         await tester.tap(find.byKey(const Key('discover-detail-install')));
         await _waitFor(
           tester,
           find.byKey(const Key('discover-confirm-install')),
         );
-        await tester.pump(const Duration(milliseconds: 300));
+        await _settleWithIo(tester);
         await tester.tap(find.byKey(const Key('discover-confirm-install')));
         await tester.pump();
         await _waitFor(tester, find.byKey(const Key('discover-detail-toggle')));
@@ -627,9 +636,9 @@ void main() {
         await tester.ensureVisible(
           find.byKey(const Key('discover-detail-close')),
         );
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         await tester.tap(find.byKey(const Key('discover-detail-close')));
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         expect(
           find.byKey(const Key('discover-skill-install-git-review')),
           findsNothing,
@@ -647,7 +656,7 @@ void main() {
         await tester.pump();
 
         await tester.tap(find.byKey(const Key('discover-filter-installed')));
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         // The installed card remains unique; pinned/list receipts also name it.
         expect(
           find.byKey(const Key('discover-skill-details-git-review')),
@@ -668,11 +677,11 @@ void main() {
 
         // 7. Reopen screen -> installed state persists from server inventory
         await tester.pageBack();
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         await tester.ensureVisible(
           find.byKey(const ValueKey('ng-more-discover')),
         );
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         await tester.tap(find.byKey(const ValueKey('ng-more-discover')));
         await tester.pump();
         await _waitFor(tester, find.text('git-review'));
@@ -693,20 +702,20 @@ void main() {
         await tester.tap(
           find.byKey(const Key('discover-plugin-details-kanban')),
         );
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         expect(find.textContaining(_shaAlpha), findsWidgets);
         expect(find.textContaining('KANBAN_TOKEN'), findsWidgets);
 
         await tester.ensureVisible(
           find.byKey(const Key('discover-detail-install')),
         );
-        await tester.pumpAndSettle();
+        await _settleWithIo(tester);
         await tester.tap(find.byKey(const Key('discover-detail-install')));
         await _waitFor(
           tester,
           find.byKey(const Key('discover-confirm-install')),
         );
-        await tester.pump(const Duration(milliseconds: 300));
+        await _settleWithIo(tester);
         expect(find.byKey(const Key('discover-confirm-sha')), findsOneWidget);
         expect(
           find.byKey(const Key('discover-confirm-code-warning')),

@@ -381,7 +381,7 @@ void main() {
         expect(Uri.parse(source.uri!).scheme, 'file');
         expect(
           Uri.parse(source.uri!).toFilePath(),
-          store.staged.single.file.absolute.path,
+          store.staged.single.file.absolute.uri.toFilePath(),
         );
         expect(source.httpHeaders, isEmpty);
         expect(log.where((entry) => entry.startsWith('play:')), isEmpty);

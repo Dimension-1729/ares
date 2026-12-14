@@ -533,17 +533,6 @@ class DesktopGatewayClient
         _reconnectAttempts = 0;
         _reconnectTimer?.cancel();
         _reconnectTimer = null;
-        // The drop cleared every runtime binding and the server forgot the
-        // old socket's sessions. Re-bind each stored session on this
-        // fresh socket immediately — a turn that completed detached during
-        // the outage must be addressable (and its history refetchable)
-        // without waiting for the next user action. Initial connects have
-        // no stored ids, so this is a no-op there. Individual resume
-        // failures are swallowed: a later explicit call retries the same
-        // single-flight path.
-        if (!_closed && _storedSessionIds.isNotEmpty) {
-          unawaited(_rebindStoredSessions(client));
-        }
         _connectionListener?.call(DesktopConnectionState.connected);
       } else if (identical(_ws, client)) {
         slashRefusals.reset();
@@ -578,6 +567,14 @@ class DesktopGatewayClient
       // behind it: close it and let the wake reconnect.
       _checkNotPaused();
       _ws = client;
+      // The drop cleared every runtime binding and the server forgot the
+      // old socket's sessions. Re-bind each stored session on this fresh
+      // socket immediately — only after gateway.ready and `_ws = client` so
+      // `_checkSocket(client)` and session-authority framing never race with
+      // connect() or an older replaced socket.
+      if (!_closed && _storedSessionIds.isNotEmpty) {
+        unawaited(_rebindStoredSessions(client));
+      }
       return client;
     } catch (_) {
       client.close();

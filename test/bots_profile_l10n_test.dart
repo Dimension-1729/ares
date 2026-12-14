@@ -55,7 +55,7 @@ void main() {
     expect(keys, contains('ng_bots_new_bot'));
     final locales = Directory('lib/l10n')
         .listSync()
-        .map((f) => f.path.split('/').last)
+        .map((f) => f.uri.pathSegments.where((s) => s.isNotEmpty).last)
         .where((n) => n.startsWith('app_') && n.endsWith('.arb'))
         .toList();
     expect(locales, hasLength(15));

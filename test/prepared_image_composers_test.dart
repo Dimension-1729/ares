@@ -89,9 +89,11 @@ void main() {
     HttpOverrides.global = null;
   });
   tearDown(() async {
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
     HttpOverrides.global = overrides;
     PathProviderPlatform.instance = old;
-    await root.delete(recursive: true);
+    if (await root.exists()) await root.delete(recursive: true);
   });
   for (final mode in ['nextgen-empty', 'nextgen-restore', 'nextgen-edited']) {
     testWidgets('$mode: real composer tap and stock submission identity', (
@@ -250,7 +252,12 @@ void main() {
         edited ? [prepared.id] : isEmpty,
       );
       await t.pumpWidget(const SizedBox());
+      PaintingBinding.instance.imageCache.clear();
+      PaintingBinding.instance.imageCache.clearLiveImages();
       await t.pump();
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
       await t.pump(const Duration(minutes: 1));
     });
   }

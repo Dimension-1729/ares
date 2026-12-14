@@ -143,7 +143,9 @@ class PreparedImageCapture {
   final List<Map<String, dynamic>> _metadata;
   Future<void> close() async {
     if (_publishedId != null) {
-      PreparedImageStore._preparing.remove(_staging.path);
+      PreparedImageStore._preparing.remove(
+        PreparedImageStore._pathKey(_staging.path),
+      );
       PreparedImageStore.changes.value++;
       return; // Recovery owns it until receipt/discard.
     }
@@ -163,11 +165,15 @@ class PreparedImageStore {
   // Fallback fence if storage will neither mark nor unpublish an admitted ID.
   static final _spent = <String>{};
   static final _preparing = <String>{};
-  static Future<bool> _available(Directory dir) async =>
-      !_spent.contains(dir.path) &&
-      !_preparing.contains(dir.path) &&
-      await dir.exists() &&
-      !await File('${dir.path}/spent').exists();
+  static String _pathKey(String path) => File(path).absolute.uri.toFilePath();
+  static Future<bool> _available(Directory dir) async {
+    final key = _pathKey(dir.path);
+    return !_spent.contains(key) &&
+        !_preparing.contains(key) &&
+        await dir.exists() &&
+        !await File('${dir.path}/spent').exists();
+  }
+
   static final _origin = Expando<({PreparedImageEntry entry, int index})>();
   static final _uuid = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
@@ -251,7 +257,7 @@ class PreparedImageStore {
           flush: true,
         );
         await staging.rename(published.path);
-        _preparing.add(published.path);
+        _preparing.add(_pathKey(published.path));
       }
       return PreparedImageCapture._(published, copies, images, id);
     } catch (_) {
@@ -277,7 +283,8 @@ class PreparedImageStore {
     final root = await _scope(target);
     await root.create(recursive: true);
     final staging = capture._staging;
-    if (capture._publishedId != null && staging.path != '${root.path}/$id') {
+    if (capture._publishedId != null &&
+        _pathKey(staging.path) != _pathKey('${root.path}/$id')) {
       throw const PreparedImageException();
     }
     final metadata = {
@@ -291,7 +298,7 @@ class PreparedImageStore {
     final tmp = File('${staging.path}/entry.pending');
     await tmp.writeAsString(jsonEncode(metadata), flush: true);
     await tmp.rename('${staging.path}/entry.json');
-    _preparing.remove(staging.path);
+    _preparing.remove(_pathKey(staging.path));
     final dir = capture._publishedId != null
         ? staging
         : await staging.rename('${root.path}/$id');
@@ -442,8 +449,9 @@ class PreparedImageStore {
   static Future<void> retire(PreparedImageEntry entry) async {
     final dir = entry._dir;
     if (!await dir.exists()) return;
+    final key = _pathKey(dir.path);
     try {
-      _spent.add(dir.path);
+      _spent.add(key);
       // Either marker or rename suffices: a deletion/rename failure must not
       // turn an acknowledged item into another adoptable admission on restart.
       try {
@@ -456,12 +464,12 @@ class PreparedImageStore {
         gone = await dir.rename('${dir.path}.retired');
       } on FileSystemException {
         if (!await dir.exists() || await File('${dir.path}/spent').exists()) {
-          _spent.remove(dir.path);
+          _spent.remove(key);
           return;
         }
         rethrow;
       }
-      _spent.remove(dir.path);
+      _spent.remove(key);
       try {
         await gone.delete(recursive: true);
       } on FileSystemException {

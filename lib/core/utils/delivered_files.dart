@@ -124,11 +124,26 @@ String _boundConsecutiveQuoteDepth(String line) {
   const retainedDepth = 64;
   if (!line.startsWith('>') || line.contains('\t')) return line;
   var end = 0;
-  while (end < line.length && line.codeUnitAt(end) == 0x3e) {
-    end++;
+  var markers = 0;
+  var retainedPrefixEnd = 0;
+  while (end < line.length) {
+    var probe = end;
+    while (probe < line.length && line.codeUnitAt(probe) == 0x20) {
+      probe++;
+    }
+    if (probe - end > 3 ||
+        probe >= line.length ||
+        line.codeUnitAt(probe) != 0x3e) {
+      break;
+    }
+    markers++;
+    end = probe + 1;
+    if (markers == retainedDepth) {
+      retainedPrefixEnd = end;
+    }
   }
-  if (end <= retainedDepth) return line;
-  return '${line.substring(0, retainedDepth)}${line.substring(end)}';
+  if (markers <= retainedDepth) return line;
+  return '${line.substring(0, retainedPrefixEnd)}${line.substring(end)}';
 }
 
 List<MediaTagRef> _parseMarkdownFileRefs(String text) {

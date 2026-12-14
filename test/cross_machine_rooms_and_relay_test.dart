@@ -178,20 +178,24 @@ class _FakeLoopbackGateway {
             ? Map<String, dynamic>.from(frame['params'] as Map)
             : <String, dynamic>{};
         if (method == 'gateway.ping') {
-          ws.add(
-            jsonEncode({
-              'jsonrpc': '2.0',
-              'id': id,
-              'result': {'ok': true},
-            }),
-          );
+          if (ws.readyState == WebSocket.open) {
+            ws.add(
+              jsonEncode({
+                'jsonrpc': '2.0',
+                'id': id,
+                'result': {'ok': true},
+              }),
+            );
+          }
           return;
         }
         calls.add((method: method, params: params));
         final refusal = strictAuthorityRefusal(method, params);
         if (refusal != null) {
           contractRefusals.add((method: method, refusal: refusal));
-          ws.add(jsonEncode({'jsonrpc': '2.0', 'id': id, 'error': refusal}));
+          if (ws.readyState == WebSocket.open) {
+            ws.add(jsonEncode({'jsonrpc': '2.0', 'id': id, 'error': refusal}));
+          }
           return;
         }
         final answer = await handler(method, params);
@@ -199,6 +203,7 @@ class _FakeLoopbackGateway {
           await ws.close();
           return;
         }
+        if (ws.readyState != WebSocket.open) return;
         if (answer.containsKey('error')) {
           ws.add(
             jsonEncode({'jsonrpc': '2.0', 'id': id, 'error': answer['error']}),

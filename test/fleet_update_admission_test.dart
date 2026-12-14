@@ -331,9 +331,35 @@ void main() {
     () async {
       final work = await Directory.systemTemp.createTemp('fleet-pin-');
       try {
+        String sshKeygenExecutable() {
+          if (!Platform.isWindows) {
+            if (File('/usr/bin/ssh-keygen').existsSync()) {
+              return '/usr/bin/ssh-keygen';
+            }
+            return 'ssh-keygen';
+          }
+          final sep = Platform.pathSeparator;
+          final systemRoot =
+              Platform.environment['SystemRoot'] ?? r'C:\Windows';
+          for (final candidate in [
+            '$systemRoot${sep}System32${sep}OpenSSH${sep}ssh-keygen.exe',
+            r'C:\dev\git\usr\bin\ssh-keygen.exe',
+          ]) {
+            if (File(candidate).existsSync()) return candidate;
+          }
+          final pathEnv = Platform.environment['PATH'] ?? '';
+          for (final entry in pathEnv.split(';')) {
+            if (entry.isEmpty) continue;
+            final candidate = '$entry${sep}ssh-keygen.exe';
+            if (File(candidate).existsSync()) return candidate;
+          }
+          return 'ssh-keygen';
+        }
+
+        final sshKeygen = sshKeygenExecutable();
         Future<SshPublicKey> key(String name) async {
           final path = File.fromUri(work.uri.resolve(name)).path;
-          final gen = await Process.run('/usr/bin/ssh-keygen', [
+          final gen = await Process.run(sshKeygen, [
             '-q',
             '-t',
             'ed25519',

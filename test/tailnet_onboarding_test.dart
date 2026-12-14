@@ -50,9 +50,7 @@ void main() {
       credentialStore: credentials,
     );
     backend = SetupBackend();
-    directory = await Directory(
-      Platform.environment['TMPDIR']!,
-    ).createTemp('tailnet-setup-');
+    directory = await Directory.systemTemp.createTemp('tailnet-setup-');
     service = TailnetNodeService(
       backend: backend,
       settingsStore: TailnetSettingsStore(credentials),

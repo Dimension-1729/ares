@@ -12,9 +12,7 @@ void main() {
   test(
     'real staging snapshots bounded audio bytes and removes only its owned directory',
     () async {
-      final root = Directory(
-        Platform.environment['TMPDIR']!,
-      ).createTempSync('ares-audio-store-');
+      final root = Directory.systemTemp.createTempSync('ares-audio-store-');
       addTearDown(() => root.deleteSync(recursive: true));
       final sentinel = File('${root.path}/unrelated')
         ..writeAsStringSync('keep');
@@ -26,7 +24,7 @@ void main() {
       bytes[0] = 99;
       final staged = await pending;
       expect(await staged.file.readAsBytes(), [1, 2, 3]);
-      expect(staged.file.path, endsWith('/attachment.wav'));
+      expect(staged.file.uri.pathSegments.last, 'attachment.wav');
       await staged.close();
       await staged.close();
       expect(await staged.file.exists(), false);
@@ -50,9 +48,7 @@ void main() {
   test(
     'local composer snapshot refuses over-budget files without unbounded buffering',
     () async {
-      final root = Directory(
-        Platform.environment['TMPDIR']!,
-      ).createTempSync('ares-audio-read-');
+      final root = Directory.systemTemp.createTempSync('ares-audio-read-');
       addTearDown(() => root.deleteSync(recursive: true));
       final file = File('${root.path}/synthetic.bin');
       final handle = file.openSync(mode: FileMode.write);

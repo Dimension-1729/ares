@@ -151,11 +151,7 @@ GatewayServerRequest _serverClarifyRequest({
 }) => GatewayServerRequest.forTesting(
   id: id,
   method: 'clarify',
-  params: {
-    'request_id': id,
-    'session_id': sessionId,
-    'questions': questions,
-  },
+  params: {'request_id': id, 'session_id': sessionId, 'questions': questions},
   respond: (result) {
     responses.add((id: id, result: Map<String, dynamic>.from(result)));
     return true;
@@ -179,7 +175,10 @@ void main() {
       );
       final ref = clarifyImageReference(attachment);
       expect(ref, contains('@file:/tmp/uploads/shot "1".png'));
-      expect(ref, contains(r'Attached image path: "/tmp/uploads/shot \"1\".png"'));
+      expect(
+        ref,
+        contains(r'Attached image path: "/tmp/uploads/shot \"1\".png"'),
+      );
       expect(ref, contains('Use vision_analyze with image_url'));
     });
 
@@ -205,11 +204,16 @@ void main() {
 
     setUp(() async {
       tempRoot = await Directory.systemTemp.createTemp('clarify_dialog_img_');
-      cacheDir = Directory('${tempRoot.path}/cache')..createSync();
-      drafts = AttachmentDraftService(cacheDirectoryProvider: () async => cacheDir);
+      cacheDir = Directory('${tempRoot.path}${Platform.pathSeparator}cache')
+        ..createSync();
+      drafts = AttachmentDraftService(
+        cacheDirectoryProvider: () async => cacheDir,
+      );
     });
 
     tearDown(() async {
+      PaintingBinding.instance.imageCache.clear();
+      PaintingBinding.instance.imageCache.clearLiveImages();
       if (await tempRoot.exists()) {
         await tempRoot.delete(recursive: true);
       }
@@ -247,7 +251,10 @@ void main() {
       'attaches image with fake picker, uploads on Continue, and cleans clarify cache',
       (tester) async {
         final png = _writeTempPngSync(tempRoot, 'dialog-shot.png');
-        final composerFile = _writeTempPngSync(cacheDir, 'unrelated-composer.png');
+        final composerFile = _writeTempPngSync(
+          cacheDir,
+          'unrelated-composer.png',
+        );
         String? sent;
         final uploads = <({String name, bool hasDataUrl})>[];
 
@@ -424,7 +431,9 @@ void main() {
                 attachmentDraftService: drafts,
                 imagePickerOwner: owner,
                 onUploadImage: ({required draft, required dataUrl}) async =>
-                    const AttachmentUploadReceipt(refText: '@file:/srv/late.png'),
+                    const AttachmentUploadReceipt(
+                      refText: '@file:/srv/late.png',
+                    ),
                 pickImages: ({required bool camera}) async {
                   if (triggerLatePick) return latePicker.future;
                   if (req.requestId == 'c-old') return [XFile(png.path)];
@@ -501,11 +510,16 @@ void main() {
 
     setUp(() async {
       tempRoot = await Directory.systemTemp.createTemp('ng_clarify_img_');
-      cacheDir = Directory('${tempRoot.path}/cache')..createSync();
-      drafts = AttachmentDraftService(cacheDirectoryProvider: () async => cacheDir);
+      cacheDir = Directory('${tempRoot.path}${Platform.pathSeparator}cache')
+        ..createSync();
+      drafts = AttachmentDraftService(
+        cacheDirectoryProvider: () async => cacheDir,
+      );
     });
 
     tearDown(() async {
+      PaintingBinding.instance.imageCache.clear();
+      PaintingBinding.instance.imageCache.clearLiveImages();
       if (await tempRoot.exists()) {
         await tempRoot.delete(recursive: true);
       }
@@ -568,7 +582,10 @@ void main() {
           ),
         );
         await tester.pump();
-        expect(find.byKey(const ValueKey('ng-clarify-choose-images-0')), findsNothing);
+        expect(
+          find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+          findsNothing,
+        );
         expect(chat.canAttachToClarify(chat.request!), isFalse);
 
         // Capability returns on a fresh request -> buttons appear, attach + answer uploads.
@@ -599,7 +616,9 @@ void main() {
           findsOneWidget,
         );
 
-        await tester.tap(find.byKey(const ValueKey('ng-clarify-choose-images-0')));
+        await tester.tap(
+          find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+        );
         await _pumpUntil(
           tester,
           () =>
@@ -611,7 +630,9 @@ void main() {
                   .isNotEmpty &&
               tester
                       .widget<TextButton>(
-                        find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+                        find.byKey(
+                          const ValueKey('ng-clarify-choose-images-0'),
+                        ),
                       )
                       .onPressed !=
                   null,
@@ -634,7 +655,9 @@ void main() {
           findsOneWidget,
         );
 
-        await tester.ensureVisible(find.byKey(const ValueKey('clarify-answer')));
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('clarify-answer')),
+        );
         await tester.tap(find.byKey(const ValueKey('clarify-answer')));
         await _pumpUntil(tester, () => responses.isNotEmpty);
 
@@ -707,7 +730,9 @@ void main() {
         );
         await tester.pump();
 
-        await tester.tap(find.byKey(const ValueKey('ng-clarify-choose-images-0')));
+        await tester.tap(
+          find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+        );
         await _pumpUntil(
           tester,
           () =>
@@ -719,7 +744,9 @@ void main() {
                   .isNotEmpty &&
               tester
                       .widget<TextButton>(
-                        find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+                        find.byKey(
+                          const ValueKey('ng-clarify-choose-images-0'),
+                        ),
                       )
                       .onPressed !=
                   null,
@@ -755,7 +782,10 @@ void main() {
         final chat = NgChatController(gateway, attachmentService: drafts)
           ..runtimeId = 'rt-ng-switch';
         final png = _writeTempPngSync(tempRoot, 'ng-old.png');
-        final composerCached = _writeTempPngSync(cacheDir, 'composer-draft.png');
+        final composerCached = _writeTempPngSync(
+          cacheDir,
+          'composer-draft.png',
+        );
         final responses = <({String id, Map<String, dynamic> result})>[];
 
         await tester.pumpWidget(
@@ -784,7 +814,9 @@ void main() {
         );
         await tester.pump();
 
-        await tester.tap(find.byKey(const ValueKey('ng-clarify-choose-images-0')));
+        await tester.tap(
+          find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+        );
         await _pumpUntil(
           tester,
           () =>
@@ -797,16 +829,22 @@ void main() {
                   .isNotEmpty &&
               tester
                       .widget<TextButton>(
-                        find.byKey(const ValueKey('ng-clarify-choose-images-0')),
+                        find.byKey(
+                          const ValueKey('ng-clarify-choose-images-0'),
+                        ),
                       )
                       .onPressed !=
                   null,
         );
 
-        final cachedBeforeSwitch = cacheDir.listSync().whereType<File>().toList();
+        final cachedBeforeSwitch = cacheDir
+            .listSync()
+            .whereType<File>()
+            .toList();
         expect(cachedBeforeSwitch.length, 2);
+        final composerPath = composerCached.absolute.uri.toFilePath();
         final clarifyCached = cachedBeforeSwitch.firstWhere(
-          (f) => f.path != composerCached.path,
+          (f) => f.absolute.uri.toFilePath() != composerPath,
         );
 
         // Gateway issues a new clarify request (different identity).

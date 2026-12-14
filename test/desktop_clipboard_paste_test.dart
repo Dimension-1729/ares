@@ -206,24 +206,26 @@ void main() {
             // The plugin returns encoded bytes on macOS/Linux and a temporary
             // BMP path on Windows (format normalization is tested separately).
             if (Platform.isWindows) {
-              final dir = await Directory.systemTemp.createTemp(
+              final dir = Directory.systemTemp.createTempSync(
                 'clipboard-channel-',
               );
-              addTearDown(() => dir.delete(recursive: true));
-              return (await File(
-                '${dir.path}/image.png',
-              ).writeAsBytes(bytes)).path;
+              addTearDown(() {
+                if (dir.existsSync()) dir.deleteSync(recursive: true);
+              });
+              final file = File('${dir.path}${Platform.pathSeparator}image.png')
+                ..writeAsBytesSync(bytes, flush: true);
+              return file.path;
             }
             return bytes;
           }
           return null;
         },
       );
-      final files = await readClipboardAttachment();
+      final files = await tester.runAsync(readClipboardAttachment);
       expect(files!.files, ['/fixture/a.png', '/fixture/b.jpg']);
       expect(methods, ['files']);
       paths = false;
-      final image = await readClipboardAttachment();
+      final image = await tester.runAsync(readClipboardAttachment);
       expect(image!.image, bytes);
       expect(methods, ['files', 'files', 'image']);
     },
