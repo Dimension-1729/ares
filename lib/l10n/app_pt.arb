@@ -10107,5 +10107,6 @@
   "attachment_kanban_label": "Anexo Kanban #{id}",
   "ng_board_upload_too_large": "O ficheiro excede o limite de envio de {limitMb} MB.",
   "ng_board_upload_memory_limit": "Este navegador só pode enviar ficheiros até {limitMb} MB em memória.",
-  "whats_new_534_free_models_deadline": "As verificações em segundo plano de modelos gratuitos param agora de forma limpa quando o limite de tempo expira, sem enviar pedidos adicionais de bots."
+  "whats_new_534_free_models_deadline": "As verificações em segundo plano de modelos gratuitos param agora de forma limpa quando o limite de tempo expira, sem enviar pedidos adicionais de bots.",
+  "whats_new_534_video_cleanup": "As pré-visualizações de vídeo limpam os ficheiros temporários em segurança."
 }

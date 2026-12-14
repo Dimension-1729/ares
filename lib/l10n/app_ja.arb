@@ -10107,5 +10107,6 @@
   "attachment_kanban_label": "カンバン添付ファイル #{id}",
   "ng_board_upload_too_large": "ファイルがアップロード上限（{limitMb} MB）を超えています。",
   "ng_board_upload_memory_limit": "このブラウザではメモリ上で最大 {limitMb} MB のファイルのみアップロードできます。",
-  "whats_new_534_free_models_deadline": "無料モデルのバックグラウンド確認で、制限時間に達した際に追加のボットリクエストを送らず確実に停止するようになりました。"
+  "whats_new_534_free_models_deadline": "無料モデルのバックグラウンド確認で、制限時間に達した際に追加のボットリクエストを送らず確実に停止するようになりました。",
+  "whats_new_534_video_cleanup": "動画プレビューが一時ファイルを安全にクリーンアップするようになりました。"
 }

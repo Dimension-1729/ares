@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'Stable 5.3.4 has the exact identity and upgrades delivered 60474 and prepared 6048*',
+    'Stable 5.3.4 has the exact identity and upgrades delivered 60474, prepared 6048* and held 6049*',
     () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
       final match = RegExp(
@@ -15,18 +15,19 @@ void main() {
       expect(match, isNotNull);
       expect(match!.group(1), '5.3.4');
       final baseCode = int.parse(match.group(2)!);
-      expect(baseCode, 6049);
-      expect(baseCode, greaterThan(6048));
-      // Delivered immutable private 5.3.3 full ARM64 APK is 60474 (and prior
-      // non-published prepared 5.3.3 base was 6048); every public 5.3.4 split,
-      // full ARM64, Play and Automotive code must exceed both.
+      expect(baseCode, 6050);
+      expect(baseCode, greaterThan(6049));
+      // Delivered immutable private 5.3.3 full ARM64 APK is 60474 (prior
+      // non-published prepared 5.3.3 base was 6048, held 5.3.4 baseline was
+      // 6049); every public 5.3.4 split, full ARM64, Play and Automotive code
+      // must exceed all of them.
       const deliveredFloor = 60474;
       final fullCandidateCode = baseCode * 10 + 4;
       final playBundleCode = baseCode * 10 + 9;
       final automotiveBundleCode = baseCode + 1000000000;
-      expect(fullCandidateCode, 60494);
-      expect(playBundleCode, 60499);
-      expect(automotiveBundleCode, 1000006049);
+      expect(fullCandidateCode, 60504);
+      expect(playBundleCode, 60509);
+      expect(automotiveBundleCode, 1000006050);
       expect(fullCandidateCode, greaterThan(deliveredFloor));
       expect(playBundleCode, greaterThan(fullCandidateCode));
       expect(automotiveBundleCode, greaterThan(deliveredFloor));
@@ -37,7 +38,7 @@ void main() {
         [
           for (final abiCode in [1, 2, 3]) baseCode * 10 + abiCode,
         ],
-        [60491, 60492, 60493],
+        [60501, 60502, 60503],
       );
     },
   );
@@ -62,7 +63,7 @@ void main() {
     );
     expect(gradle, contains('variant.versionCode * 10 + abiVersionCode'));
     expect(releaseWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6049'"));
+    expect(releaseWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6050'"));
     expect(releaseWorkflow, contains("ARM64_ABI_CODE: '2'"));
     expect(
       releaseWorkflow,
@@ -87,10 +88,10 @@ void main() {
     );
     expect(releaseWorkflow, contains('if certs != {expected_cert}:'));
     expect(qualityWorkflow, contains("MINIMUM_INSTALLED_VERSION_CODE: '2127'"));
-    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6049'"));
+    expect(qualityWorkflow, contains("REQUIRED_BASE_VERSION_CODE: '6050'"));
     expect(qualityWorkflow, contains('scripts.test_verify_release_apks'));
     expect(releaseWorkflow, contains('scripts.test_verify_play_bundle'));
-    expect(releaseWorkflow, contains('--build-number=60499'));
+    expect(releaseWorkflow, contains('--build-number=60509'));
     expect(
       releaseWorkflow,
       contains('flutter build appbundle --release --no-pub'),
@@ -128,19 +129,19 @@ void main() {
     'Store notes cover base, splits, full ARM64, Play, Automotive and store rules',
     () {
       const directory = 'fastlane/metadata/android/en-US/changelogs';
-      final notesBytes = File('$directory/6049.txt').readAsBytesSync();
+      final notesBytes = File('$directory/6050.txt').readAsBytesSync();
       final notes = utf8.decode(notesBytes);
       expect(notes.trim(), isNotEmpty);
       expect(notes.runes.length, lessThanOrEqualTo(500));
       expect(notesBytes.length, lessThanOrEqualTo(500));
       expect(notes, isNot(contains('256')));
       for (final derivedCode in [
-        60491,
-        60492,
-        60493,
-        60494,
-        60499,
-        1000006049,
+        60501,
+        60502,
+        60503,
+        60504,
+        60509,
+        1000006050,
       ]) {
         expect(
           File('$directory/$derivedCode.txt').readAsBytesSync(),
@@ -160,7 +161,7 @@ void main() {
         caseSensitive: false,
       );
       expect(forbidden.hasMatch(notes), isFalse);
-      // Historical 6045, 6046, 6047 and 6048 notes remain preserved.
+      // Historical 6045, 6046, 6047, 6048 and 6049 notes remain preserved.
       for (final oldCode in [
         6045,
         60451,
@@ -188,6 +189,13 @@ void main() {
         60484,
         60489,
         1000006048,
+        6049,
+        60491,
+        60492,
+        60493,
+        60494,
+        60499,
+        1000006049,
       ]) {
         expect(File('$directory/$oldCode.txt').existsSync(), isTrue);
       }

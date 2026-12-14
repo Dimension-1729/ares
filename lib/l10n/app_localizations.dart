@@ -36133,6 +36133,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free-model background checks now stop cleanly when their time budget expires without issuing extra bot requests.'**
   String get whats_new_534_free_models_deadline;
+
+  /// No description provided for @whats_new_534_video_cleanup.
+  ///
+  /// In en, this message translates to:
+  /// **'Video previews clean up their temporary files safely.'**
+  String get whats_new_534_video_cleanup;
 }
 
 class _AppLocalizationsDelegate

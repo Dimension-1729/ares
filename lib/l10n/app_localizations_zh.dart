@@ -21021,6 +21021,9 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       '免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。';
+
+  @override
+  String get whats_new_534_video_cleanup => '视频预览现在会安全清理其临时文件。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42040,6 +42043,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_534_free_models_deadline =>
       '免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。';
+
+  @override
+  String get whats_new_534_video_cleanup => '视频预览现在会安全清理其临时文件。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63070,4 +63076,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_534_free_models_deadline =>
       '免費模型背景檢查現在會在時間預算到期時確實停止，不再發出額外的機器人請求。';
+
+  @override
+  String get whats_new_534_video_cleanup => '影片預覽現在會安全清理其暫存檔案。';
 }

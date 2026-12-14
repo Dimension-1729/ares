@@ -49,18 +49,19 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
             self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
             self.assertEqual(surface.read_bytes(), notes_bytes)
-        # Historical 6045, 6046, 6047 and 6048 store notes stay intact.
+        # Historical 6045, 6046, 6047, 6048 and 6049 store notes stay intact.
         for historical in (
             6045, 60451, 60452, 60453, 60459,
             6046, 60461, 60462, 60463, 60464, 60469, 1000006046,
             6047, 60471, 60472, 60473, 60474, 60479, 1000006047,
             6048, 60481, 60482, 60483, 60484, 60489, 1000006048,
+            6049, 60491, 60492, 60493, 60494, 60499, 1000006049,
         ):
             self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
         self.assertEqual(self.version, "5.3.4")
-        self.assertEqual(self.base, 6049)
+        self.assertEqual(self.base, 6050)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
@@ -75,6 +76,7 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
         patch_notes = patch_notes_path.read_text()
         self.assertTrue(patch_notes.strip())
+        self.assertIn("6049", patch_notes)
         self.assertIn("6048", patch_notes)
         self.assertIn("60474", patch_notes)
         self.assertIn("60464", patch_notes)

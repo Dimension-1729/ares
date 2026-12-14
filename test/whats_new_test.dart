@@ -352,6 +352,11 @@ void main() {
       expect(en.whats_new_534_free_models_deadline, contains('time budget'));
       expect(en.whats_new_534_free_models_deadline, contains('bot requests'));
       expect(en.whats_new_534_free_models_deadline, isNot(contains('256')));
+      expect(
+        en.whats_new_534_video_cleanup,
+        'Video previews clean up their temporary files safely.',
+      );
+      expect(en.whats_new_534_video_cleanup, isNot(contains('256')));
 
       for (final locale in AppLocalizations.supportedLocales) {
         final l = lookupAppLocalizations(locale);
@@ -360,7 +365,10 @@ void main() {
           expect(_versions(pending), ['5.3.4'], reason: '$locale / $platform');
           final note534 = pending.singleWhere((n) => n.version == '5.3.4');
           final texts = note534.items.map((item) => item.text(l)).toList();
-          expect(texts, [l.whats_new_534_free_models_deadline]);
+          expect(texts, [
+            l.whats_new_534_free_models_deadline,
+            l.whats_new_534_video_cleanup,
+          ]);
           for (final text in texts) {
             expect(text.trim(), isNotEmpty, reason: '$locale');
             expect(forbidden.hasMatch(text), isFalse, reason: '$locale: $text');
@@ -373,10 +381,15 @@ void main() {
             isNot(en.whats_new_534_free_models_deadline),
             reason: '$locale must translate whats_new_534_free_models_deadline',
           );
+          expect(
+            l.whats_new_534_video_cleanup,
+            isNot(en.whats_new_534_video_cleanup),
+            reason: '$locale must translate whats_new_534_video_cleanup',
+          );
         }
       }
 
-      // Every shipped ARB file carries the 5.3.4 key in English order while
+      // Every shipped ARB file carries both 5.3.4 keys in English order while
       // preserving all 128 maintenance_ux keys and prior 5.3.3/5.3.2/5.3.1 keys.
       final arbs = Directory('lib/l10n')
           .listSync()
@@ -399,6 +412,7 @@ void main() {
           'whats_new_533_guided_maintenance',
           'whats_new_533_group_labels_files',
           'whats_new_534_free_models_deadline',
+          'whats_new_534_video_cleanup',
         ]),
       );
       for (final arb in arbs) {

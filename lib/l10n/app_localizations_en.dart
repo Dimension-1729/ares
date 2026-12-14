@@ -22115,4 +22115,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       'Free-model background checks now stop cleanly when their time budget expires without issuing extra bot requests.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'Video previews clean up their temporary files safely.';
 }
