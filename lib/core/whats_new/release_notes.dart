@@ -26,6 +26,7 @@ class ReleaseNote {
 
 String _freeModelsDeadline534(AppLocalizations l) =>
     l.whats_new_534_free_models_deadline;
+String _videoCleanup534(AppLocalizations l) => l.whats_new_534_video_cleanup;
 String _guidedMaintenance533(AppLocalizations l) =>
     l.whats_new_533_guided_maintenance;
 String _groupLabelsFiles533(AppLocalizations l) =>
@@ -101,7 +102,10 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
-  ReleaseNote('5.3.4', [ReleaseNoteItem(_freeModelsDeadline534)]),
+  ReleaseNote('5.3.4', [
+    ReleaseNoteItem(_freeModelsDeadline534),
+    ReleaseNoteItem(_videoCleanup534),
+  ]),
   ReleaseNote('5.3.3', [
     ReleaseNoteItem(_guidedMaintenance533),
     ReleaseNoteItem(_groupLabelsFiles533),

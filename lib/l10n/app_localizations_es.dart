@@ -22443,4 +22443,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       'Las comprobaciones en segundo plano de modelos gratuitos ahora se detienen limpiamente al vencer su límite de tiempo sin enviar solicitudes adicionales de bots.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'Las vistas previas de vídeo limpian sus archivos temporales de forma segura.';
 }

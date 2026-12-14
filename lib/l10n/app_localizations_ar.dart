@@ -22097,4 +22097,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       'تتوقف فحوصات النماذج المجانية في الخلفية الآن بشكل سليم عند انتهاء ميزانية الوقت دون إرسال طلبات إضافية للبوتات.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'تُنظّف معاينات الفيديو ملفاتها المؤقتة بأمان.';
 }

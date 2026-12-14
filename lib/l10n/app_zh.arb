@@ -10107,5 +10107,6 @@
   "attachment_kanban_label": "看板附件 #{id}",
   "ng_board_upload_too_large": "文件超过了 {limitMb} MB 的上传限制。",
   "ng_board_upload_memory_limit": "此浏览器仅支持在内存中上传不超过 {limitMb} MB 的文件。",
-  "whats_new_534_free_models_deadline": "免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。"
+  "whats_new_534_free_models_deadline": "免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。",
+  "whats_new_534_video_cleanup": "视频预览现在会安全清理其临时文件。"
 }

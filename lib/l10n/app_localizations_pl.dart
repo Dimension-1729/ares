@@ -22398,4 +22398,8 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       'Sprawdzanie bezpłatnych modeli w tle zatrzymuje się teraz czysto po upływie limitu czasu, bez wysyłania dodatkowych zapytań do botów.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'Podglądy wideo bezpiecznie usuwają swoje pliki tymczasowe.';
 }

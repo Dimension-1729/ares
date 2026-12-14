@@ -22437,6 +22437,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       'As verificações em segundo plano de modelos gratuitos param agora de forma limpa quando o limite de tempo expira, sem enviar pedidos adicionais de bots.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'As pré-visualizações de vídeo limpam os ficheiros temporários em segurança.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -44844,4 +44848,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_534_free_models_deadline =>
       'As verificações em segundo plano de modelos gratuitos agora param de forma limpa quando o limite de tempo expira, sem enviar solicitações extras de bots.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'As pré-visualizações de vídeo limpam seus arquivos temporários com segurança.';
 }

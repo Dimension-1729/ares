@@ -22418,4 +22418,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       'Hintergrundprüfungen für kostenlose Modelle stoppen nun sauber beim Ablauf ihres Zeitbudgets, ohne zusätzliche Bot-Anfragen zu senden.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'Videovorschauen bereinigen ihre temporären Dateien sicher.';
 }

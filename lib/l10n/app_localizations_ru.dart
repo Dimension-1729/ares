@@ -22381,4 +22381,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       'Фоновые проверки бесплатных моделей теперь корректно останавливаются по истечении лимита времени, не отправляя лишних запросов ботов.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'Предпросмотр видео теперь безопасно очищает свои временные файлы.';
 }

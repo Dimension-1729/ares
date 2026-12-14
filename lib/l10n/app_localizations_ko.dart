@@ -21494,4 +21494,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_534_free_models_deadline =>
       '무료 모델 백그라운드 확인이 제한 시간에 도달하면 추가 봇 요청을 보내지 않고 깔끔하게 중단됩니다.';
+
+  @override
+  String get whats_new_534_video_cleanup => '동영상 미리보기가 임시 파일을 안전하게 정리합니다.';
 }

@@ -1,9 +1,10 @@
-## 5.3.4 public release preparation — base 6049 (pending CI, builds and store gates)
+## 5.3.4 public release preparation — base 6050 (pending parent integration, fresh CI, builds and store gates)
 
-- Standing patch rule after delivered immutable private `5.3.3` (`60474`): shipping the `f7baeeb1` production fix requires patch version `5.3.4` (`5.3.4+6049`), not a different silent `5.3.3` APK.
-- **Free-model background check budget expiration fix (`f7baeeb1`):** free-model background checks (`FreeModelsAssignmentInventory.boundedBotRead`) now latch timeout expiration when the bot read time budget expires (or remaining time is non-positive), stopping cleanly without issuing extra bot requests (pre-deadline individual HTTP timeouts/errors remain unaffected). Portable screenshot temp output in `test/prompt_cache_screenshots_test.dart` is a CI test-portability fix, not a user-facing app feature.
+- Standing patch rule after delivered immutable private `5.3.3` (`60474`): shipping production fixes (`f7baeeb1` and the parallel Windows video-preview ownership repair) requires patch version `5.3.4` (`5.3.4+6050`), not a different silent `5.3.3` APK. Because no `5.3.4` build was ever tagged, uploaded, published or privately delivered, marketing version `5.3.4` stays unchanged while new build codes (`6050*`) supersede held `5.3.4+6049` (`2e066e51`) without reusing any `6049*` artifact.
+- **Free-model background check budget expiration fix (`f7baeeb1`):** free-model background checks (`FreeModelsAssignmentInventory.boundedBotRead`) latch timeout expiration when the bot read time budget expires (or remaining time is non-positive), stopping cleanly without issuing extra bot requests (pre-deadline individual HTTP timeouts/errors remain unaffected). Portable screenshot temp output in `test/prompt_cache_screenshots_test.dart` is a CI test-portability fix, not a user-facing app feature.
+- **Safe temporary-file cleanup for video previews:** video previews clean up their temporary files safely (fixing a production `AttachmentVideoDirectoryOwner` locked open-marker `Error 32` deletion bug on Windows during close/sweep, integrated by parent from the parallel Windows repair worktree alongside portable test fixes; localized What's New bullet `whats_new_534_video_cleanup` added second after `whats_new_534_free_models_deadline` across all 15 locales).
 - Cumulatively carries all 5.3.3, 5.3.2, 5.3.1 and 5.3.0 features for users upgrading from public stable `5.2.4` (public stable remains `v5.2.4` until parent publishes; no public store tag/publication of `5.3.3` exists; `ares-shared-context-v1` is unrelated and immutable). Pinned Core maintenance target (`3495ad50f2a15193cc81de0ad2e77ff4ead62062`, payload `b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6`, runner `dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6`, 17 delta writes / 28 preimages, no auto-apply), live Core (`564`), and fresh managed `35c` installer are unchanged.
-- Prepared public identity `5.3.4+6049`: official splits `60491`/`60492`/`60493`, full-runtime ARM64 `60494` (pending parent build/signing; never relabel `60474`), Play phone bundle `60499`, Play Automotive bundle `1000006049`, Apple `5.3.4` / `6049` (subject to parent unused-build check; prior iOS `5.3.3`/`6048` archive built and codesign-verified but not uploaded and held), Windows `5.3.4.0` (prior Windows `5.3.3` baseline failed before tests on GNU tar C-drive path shadow; parent fixes tooling outside this branch) — all strictly above delivered immutable private `60474` and earlier non-published prepared `6048*`. Gate log: `22b88199` CI failed 3 portable screenshot paths + 1 deadline (Native passed); `f7baeeb1` passed 22/22 targeted tests (4 capture + 18 FreeModels, deterministic RED 1/1 before fix, 10×30 deadline runs all pass; fresh full CI not run yet). Historical private `60474` proof remains scoped only to old `170b1822` source (8,417P/17S/1 old Settings failure -> `ff706096` 28P -> 8,418 verified / 17 skips). Trailer is one combined anime-first + 13 deduplicated features showcase (captures still from `60474`, disclosed; new singer/song asset not ready; no store/post claims).
+- Prepared public identity `5.3.4+6050`: official splits `60501`/`60502`/`60503`, full-runtime ARM64 `60504` (pending parent build/signing; never relabel `60474` or reuse `60494`), Play phone bundle `60509` (never reuse `60499`), Play Automotive bundle `1000006050`, Apple `5.3.4` / `6050` (subject to parent unused-build check), Windows `5.3.4.0` (unchanged, unbuilt) — all strictly above delivered immutable private `60474`, non-published prepared `6048*`, and held baseline `6049*`. Gate log: `2e066e51` (`6049`) passed Linux Quality/Native/Release CI with parent-verified `60491`–`60493`/`60499` and codesign/marker-audited iOS `6049` (macOS `6049` archiving), ALL HELD with zero upload/tag/store/delivery, because Windows full suite ran 8,353P/19S/67F (including production `AttachmentVideoDirectoryOwner` locked open-marker Error 32). This commit is metadata-only preparation (`6050`); parent combines parallel Windows repair then runs fresh exact-head CI, Windows full suite and new `6050*` builds. Historical private `60474` proof remains scoped only to old `170b1822` source (8,417P/17S/1 old Settings failure -> `ff706096` 28P -> 8,418 verified / 17 skips). Trailer is one combined anime-first + 13 deduplicated features showcase (captures still from `60474`, disclosed; new singer/song asset not ready; no store/post claims).
 
 ## 5.3.3 public release preparation — base 6048 (pending CI and store gates)
 
@@ -61,23 +62,28 @@ The paging change it names (#284) first ships in the published 4.0.7 APKs.
 
 ## [5.3.4] - 2026-12-14
 
-Prepared for public release (`5.3.4+6049`, pending parent CI, builds and store
-gates) across Android, iOS, iPadOS, macOS and Windows, with Linux source support
-retained. Per the standing release rule after delivered immutable private
-`5.3.3` (`60474`), shipping the `f7baeeb1` production fix requires patch version
-`5.3.4` (`5.3.4+6049`) rather than a different silent `5.3.3` APK. Windows uses
-`5.3.4.0` (`ares.iss` `5.3.4`); Apple inherits marketing version `5.3.4` and
-base build `6049` (subject to fresh App Store Connect unused-build check by
-parent; prior iOS `5.3.3`/`6048` archive was built and codesign-verified but not
-uploaded and is held with evidence preserved). Android splits
-`60491`/`60492`/`60493`, full-runtime ARM64 `60494` (pending build/signing;
-never relabel `60474`), Play phone bundle `60499` and Play Automotive bundle
-`1000006049` all strictly upgrade delivered immutable private `60474` and
-non-published prepared `6048*` (historical minimum `2127` and all prior
-`6048*`/`6047*`/`6046*`/`6045*` notes and artifacts remain untouched). No public
-store tag or publication of `5.3.3` exists; latest public stable GitHub and
-store release remains `v5.2.4` until parent publishes; `ares-shared-context-v1.0.0`
-is unrelated and immutable.
+Prepared for public release (`5.3.4+6050`, pending parent integration of parallel
+Windows repair, fresh CI, builds and store gates) across Android, iOS, iPadOS,
+macOS and Windows, with Linux source support retained. Per the standing release
+rule after delivered immutable private `5.3.3` (`60474`), shipping production
+fixes (`f7baeeb1` and the parallel Windows video-preview ownership repair)
+requires patch version `5.3.4` (`5.3.4+6050`) rather than a different silent
+`5.3.3` APK. Marketing version `5.3.4` remains unchanged because no `5.3.4`
+build was ever tagged, uploaded, published or privately delivered; new `6050*`
+build codes supersede held `5.3.4+6049` (`2e066e51`) without reusing any
+`6049*` artifact. Windows uses `5.3.4.0` unchanged/unbuilt (`ares.iss` `5.3.4`);
+Apple inherits marketing version `5.3.4` and base build `6050` (subject to fresh
+App Store Connect unused-build check by parent; prior `6049` iOS archive built
+and codesign/marker-audited and macOS `6049` archiving were held with zero
+upload/store submission). Android splits `60501`/`60502`/`60503`, full-runtime
+ARM64 `60504` (pending build/signing; never relabel `60474` or reuse `60494`),
+Play phone bundle `60509` (never reuse `60499`) and Play Automotive bundle
+`1000006050` all strictly upgrade delivered immutable private `60474`,
+non-published prepared `6048*` and held baseline `6049*` (historical minimum
+`2127` and all prior `6049*`/`6048*`/`6047*`/`6046*`/`6045*` notes and artifacts
+remain untouched). No public store tag or publication of `5.3.3` exists; latest
+public stable GitHub and store release remains `v5.2.4` until parent publishes;
+`ares-shared-context-v1.0.0` is unrelated and immutable.
 
 ### Fixed
 - **Free-model background check budget expiration (`f7baeeb1`):**
@@ -86,6 +92,11 @@ is unrelated and immutable.
   free-model background checks stop cleanly at time-budget expiry without
   issuing extra bot requests (pre-deadline individual HTTP timeouts and errors
   remain unaffected).
+- **Safe temporary-file cleanup for video previews:** video previews clean up
+  their temporary files safely (fixing a production
+  `AttachmentVideoDirectoryOwner` locked open-marker `Error 32` cleanup failure
+  on Windows during close/sweep; integrated by parent from the parallel Windows
+  repair worktree alongside test-portability fixes).
 
 ### Cumulative since public stable 5.2.4
 - Retains all **5.3.3**, **5.3.2**, **5.3.1** and **5.3.0** user-facing features
@@ -113,19 +124,24 @@ is unrelated and immutable.
   Tailnet/local-runtime, all-traffic encryption, Core auto-upgrade or native
   3-service E2E claims).
 
-Gate log and pending verification: `5.3.3+6048` (`22b88199`) GitHub Quality and
-Release workflows failed on 3 portable screenshot temp paths in
-`test/prompt_cache_screenshots_test.dart` and 1 free-model deadline test (Native
-passed); old Windows `5.3.3` baseline failed before tests due to GNU tar C-drive
-path shadow (parent fixes tooling outside this branch). `f7baeeb1` fixed the
-portable screenshot temp output (test-portability CI fix, not a user app
-feature) and the production budget-expiration latch, verified by parent on
-deterministic RED 1/1 before fix, 22/22 targeted tests (4 capture + 18
-FreeModels, zero waivers), and 10×30 deadline runs all passing (fresh full CI
-has not run yet). Historical private `60474` proof remains scoped only to old
-`170b1822` source (8,417P / 17S / 1 old Settings failure -> `ff706096` 28P ->
-8,418 verified / 17 skips, not a fresh clean full run). New `5.3.4` APKs, ABIs
-and store profiles are not built yet; trailer is one combined anime-first + 13
+Gate log and pending verification: historical `5.3.4+6049` baseline
+(`2e066e51`) passed Linux Quality, Native and Release workflows with
+parent-verified signed Android splits `60491`/`60492`/`60493`, Play AAB
+`60499` and codesign/marker-audited iOS `6049` (macOS `6049` archiving), ALL
+HELD with zero upload, tag, store submission or private `60494` delivery,
+because the Windows full suite ran 8,353P / 19S / 67F (root causes: `TMPDIR`
+null, `dart.bat`, path separators, CRLF test fixtures, loopback interleavings,
+and production `AttachmentVideoDirectoryOwner` deleting its own locked open
+marker file on Windows with `Error 32`). Earlier `5.3.3+6048` (`22b88199`) CI
+failed on 3 portable screenshot paths and 1 deadline test (fixed in `f7baeeb1`,
+22/22 targeted + 10×30 deadline runs passing). Historical private `60474` proof
+remains scoped only to old `170b1822` source (8,417P / 17S / 1 old Settings
+failure -> `ff706096` 28P -> 8,418 verified / 17 skips, not a fresh clean full
+run). This child commit qualifies `5.3.4+6050` metadata only (NOT Windows-fix
+proof or fresh full CI proof; `2e066e51` CI green is baseline only); parent
+combines the parallel Windows repair commit, runs fresh exact-head CI and
+Windows full suite, and builds/signs new `6050*` packages and `60504` private
+APK before any tag or publication. Trailer is one combined anime-first + 13
 deduplicated features showcase (captures still from `60474`, disclosed; new
 singer/song asset not ready; no store/post claims). Full details:
 [docs/releases/5.3.4.md](docs/releases/5.3.4.md).
