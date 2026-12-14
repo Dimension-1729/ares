@@ -211,9 +211,9 @@ class _ContextBarPainter extends CustomPainter {
       old.ratio != ratio || old.colors != colors;
 }
 
-/// Persistent live context meter and customisable status items. The context
-/// meter stays visible above the composer; optional diagnostic items stay off
-/// until chosen.
+/// Live context meter and customisable status items above the composer.
+/// Nothing renders when every item is hidden and the menu is not shown;
+/// with only diagnostic chips visible, just the chips render.
 ///
 /// It sits above the composer, so its height is bounded by [maxHeight]
 /// (the caller passes its keyboard-aware share) and it scrolls inside. With
@@ -518,14 +518,18 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
         ),
     ];
     const showBreakdown = true;
-    final expanded =
-        _expanded ??
-        (widget.layout.visible('context-usage') && !widget.compact);
+    // Every item off and no Status control (menu hidden) means no extra row.
+    final showMeter = widget.layout.visible('context-usage');
+    if (!showMeter && chips.isEmpty && !widget.showMenu) {
+      return const SizedBox.shrink();
+    }
+    final expanded = _expanded ?? (showMeter && !widget.compact);
     final bar = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        MergeSemantics(
+        if (showMeter)
+          MergeSemantics(
           child: Semantics(
             button: true,
             expanded: expanded,

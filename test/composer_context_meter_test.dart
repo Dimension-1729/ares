@@ -146,7 +146,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: StatusBarLayout.defaults().setVisible('context-usage', true),
             usage: reading,
             breakdown: breakdown,
             compact: true,
@@ -178,6 +178,40 @@ void main() {
     expect(find.text('System prompt 2000'), findsOneWidget);
   });
 
+  testWidgets('bar and meter disappear when every item is hidden', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'composer_status_hidden_v1': [
+        'cache-hit-rate',
+        'context-usage',
+        'running-timer',
+        'session-timer',
+        'tokens-per-second',
+      ],
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults(),
+            usage: const UsageReading(contextUsed: 100000, contextMax: 100000),
+            compact: true,
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const ValueKey('composer-context-meter')), findsNothing);
+    expect(find.text('Context'), findsNothing);
+  });
+
   testWidgets('context meter stays visible when usage is not reported', (
     tester,
   ) async {
@@ -188,7 +222,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: StatusBarLayout.defaults().setVisible('context-usage', true),
             usage: const UsageReading(),
             showMenu: false,
             maxHeight: 200,
@@ -226,7 +260,7 @@ void main() {
                 body: SizedBox(
                   width: 220,
                   child: ComposerContextStatus(
-                    layout: StatusBarLayout.defaults(),
+                    layout: StatusBarLayout.defaults().setVisible('context-usage', true),
                     usage: const UsageReading(
                       contextUsed: 100000,
                       contextMax: 100000,
@@ -316,6 +350,14 @@ void main() {
   testWidgets(
     'NextGen live session.usage updates meter over stale breakdown and ignores billing-only usage',
     (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       await tester.binding.setSurfaceSize(const Size(900, 800));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -409,6 +451,14 @@ void main() {
   testWidgets(
     'NextGen discards stale breakdown on chat swap, queues turn-end refresh while in-flight, and suppresses -32601 until reconnect',
     (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       await tester.binding.setSurfaceSize(const Size(900, 800));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -476,7 +526,7 @@ void main() {
       await _drainNg(tester);
       expect(find.text('25%'), findsOneWidget);
       expect(find.text('91%'), findsNothing);
-      expect(find.text('Chat B prompt 500'), findsNothing);
+      expect(find.text('Chat B prompt 500'), findsOneWidget);
 
       // Start a turn on chat B, let 5s poll go in flight, end turn mid-flight.
       gateway.debugEmit(
@@ -574,7 +624,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ComposerContextStatus(
-              layout: StatusBarLayout.defaults(),
+              layout: StatusBarLayout.defaults().setVisible('context-usage', true),
               usage: UsageReading(contextPercent: percent),
               showMenu: false,
               maxHeight: 200,
@@ -601,6 +651,14 @@ void main() {
   testWidgets(
     'late unsupported result from old socket cannot disable replacement',
     (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       await tester.binding.setSurfaceSize(const Size(900, 800));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final prefs = await SharedPreferences.getInstance();

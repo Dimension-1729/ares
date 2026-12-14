@@ -626,11 +626,11 @@ void main() {
       'context_max': 1000,
       'context_used': 10,
     };
-    // The context meter is always visible; other status items stay in the
-    // composer menu. The session timer is not reported by this gateway.
+    // The meter is hidden until context-usage is selected; other status
+    // items stay in the composer menu. The session timer is not reported.
     expect(
       find.byKey(const ValueKey('composer-context-meter')),
-      findsOneWidget,
+      findsNothing,
     );
     await tester.tap(find.byTooltip('Attach'));
     await _settle(tester);
