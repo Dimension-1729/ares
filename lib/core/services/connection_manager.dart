@@ -3299,6 +3299,7 @@ class DashboardClient {
       headers: {
         ..._customHeaders,
         'Content-Type': 'application/json',
+        ..._customHeaders,
         ...HermesSignInVault.instance.accessHeadersFor(Uri.parse(_baseUrl)),
       },
       body: jsonEncode({

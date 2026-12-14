@@ -657,6 +657,7 @@ class HermesSignInVault extends ChangeNotifier {
                 // refuse the refresh, which reads as an expired sign-in.
                 ...normalizeRemoteHeaders(customHeaders),
                 'Content-Type': 'application/json',
+                ...normalizeRemoteHeaders(customHeaders),
                 ...accessHeadersFor(Uri.parse(key)),
               },
               body: jsonEncode({
