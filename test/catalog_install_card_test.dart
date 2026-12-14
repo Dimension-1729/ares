@@ -176,6 +176,18 @@ void main() {
   });
 
   group('model', () {
+    test('a plain MCP target opens a card', () {
+      final operation = CatalogOperation.parse({
+        'op_id': 'op-m',
+        'seq': 1,
+        'targets': [
+          {'name': 'sculta-mcp', 'kind': 'mcp', 'state': 'pending'},
+        ],
+      })!;
+      expect(operation.rows.single.kind, 'mcp');
+      expect(operation.rows.single.title, 'sculta-mcp');
+    });
+
     test('only catalog rows open a card; frames only move forward', () {
       expect(
         CatalogOperation.parse({
@@ -214,6 +226,33 @@ void main() {
   });
 
   group('NextGen', () {
+    testWidgets('a plain MCP server row shows the Install/Skip card and '
+        'answers for its chat', (tester) async {
+      final gateway = _Gateway('c1');
+      addTearDown(gateway.dispose);
+      final chat = _ngChat(gateway, 'chat-a');
+      await _pumpNg(tester, gateway, chat);
+      gateway.frame(
+        'rt-chat-a',
+        'connection.request',
+        _frame(1, [
+          {'name': 'sculta-mcp', 'kind': 'mcp', 'state': 'pending'},
+        ]),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('sculta-mcp'), findsOneWidget);
+      expect(find.text('MCP server'), findsOneWidget);
+      await _tapKey(tester, 'catalog-install-sculta-mcp');
+      expect(gateway.calls.single.$1, 'connection.respond');
+      expect(gateway.calls.single.$2['result'], {
+        'targets': [
+          {'name': 'sculta-mcp', 'status': 'approved'},
+        ],
+      });
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('the card shows the host rows and answers for its chat', (
       tester,
     ) async {

@@ -2045,6 +2045,7 @@
   "setup_beat_not_waiting": "이 설정 카드는 더 이상 응답을 기다리지 않습니다.",
   "catalog_kind_plugin": "플러그인",
   "catalog_kind_skill": "스킬",
+  "catalog_kind_mcp": "MCP 서버",
   "catalog_tier_official": "공식",
   "catalog_tier_verified": "검증됨",
   "catalog_tier_community": "커뮤니티",

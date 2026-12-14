@@ -2970,6 +2970,7 @@
   "setup_beat_not_waiting": "لم تعد بطاقة الإعداد هذه تنتظر إجابة.",
   "catalog_kind_plugin": "إضافة",
   "catalog_kind_skill": "مهارة",
+  "catalog_kind_mcp": "خادم MCP",
   "catalog_tier_official": "رسمي",
   "catalog_tier_verified": "تم التحقق منه",
   "catalog_tier_community": "مجتمعي",

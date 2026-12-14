@@ -2045,6 +2045,7 @@
   "setup_beat_not_waiting": "Diese Einrichtungskarte wartet nicht mehr auf eine Antwort.",
   "catalog_kind_plugin": "Plugin",
   "catalog_kind_skill": "Skill",
+  "catalog_kind_mcp": "MCP-Server",
   "catalog_tier_official": "Offiziell",
   "catalog_tier_verified": "Geprüft",
   "catalog_tier_community": "Community",

@@ -2045,6 +2045,7 @@
   "setup_beat_not_waiting": "このセットアップカードはもう回答を待っていません。",
   "catalog_kind_plugin": "プラグイン",
   "catalog_kind_skill": "スキル",
+  "catalog_kind_mcp": "MCPサーバー",
   "catalog_tier_official": "公式",
   "catalog_tier_verified": "検証済み",
   "catalog_tier_community": "コミュニティ",

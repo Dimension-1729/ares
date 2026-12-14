@@ -6878,6 +6878,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalog_kind_skill => '스킬';
 
   @override
+  String get catalog_kind_mcp => 'MCP 서버';
+
+  @override
   String get catalog_tier_official => '공식';
 
   @override

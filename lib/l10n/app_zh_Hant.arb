@@ -2982,6 +2982,7 @@
   "setup_beat_not_waiting": "此設定卡片已不再等待回答。",
   "catalog_kind_plugin": "外掛程式",
   "catalog_kind_skill": "技能",
+  "catalog_kind_mcp": "MCP 伺服器",
   "catalog_tier_official": "官方",
   "catalog_tier_verified": "已驗證",
   "catalog_tier_community": "社群",

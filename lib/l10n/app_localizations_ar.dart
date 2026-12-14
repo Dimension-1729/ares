@@ -7032,6 +7032,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalog_kind_skill => 'مهارة';
 
   @override
+  String get catalog_kind_mcp => 'خادم MCP';
+
+  @override
   String get catalog_tier_official => 'رسمي';
 
   @override

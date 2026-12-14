@@ -7101,6 +7101,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalog_kind_skill => 'Skill';
 
   @override
+  String get catalog_kind_mcp => 'MCP-Server';
+
+  @override
   String get catalog_tier_official => 'Offiziell';
 
   @override

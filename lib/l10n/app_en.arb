@@ -3149,6 +3149,7 @@
   "setup_beat_not_waiting": "This setup card is no longer waiting for an answer.",
   "catalog_kind_plugin": "Plugin",
   "catalog_kind_skill": "Skill",
+  "catalog_kind_mcp": "MCP server",
   "catalog_tier_official": "Official",
   "catalog_tier_verified": "Verified",
   "catalog_tier_community": "Community",

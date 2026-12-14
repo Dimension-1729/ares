@@ -2045,6 +2045,7 @@
   "setup_beat_not_waiting": "Esta tarjeta de configuración ya no espera respuesta.",
   "catalog_kind_plugin": "Plugin",
   "catalog_kind_skill": "Habilidad",
+  "catalog_kind_mcp": "Servidor MCP",
   "catalog_tier_official": "Oficial",
   "catalog_tier_verified": "Verificado",
   "catalog_tier_community": "Comunidad",

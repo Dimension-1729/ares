@@ -6872,6 +6872,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalog_kind_skill => 'スキル';
 
   @override
+  String get catalog_kind_mcp => 'MCPサーバー';
+
+  @override
   String get catalog_tier_official => '公式';
 
   @override

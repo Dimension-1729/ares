@@ -2161,6 +2161,7 @@
   "setup_beat_not_waiting": "Ця картка налаштування більше не чекає на відповідь.",
   "catalog_kind_plugin": "Плагін",
   "catalog_kind_skill": "Навичка",
+  "catalog_kind_mcp": "MCP-сервер",
   "catalog_tier_official": "Офіційний",
   "catalog_tier_verified": "Перевірений",
   "catalog_tier_community": "Спільнота",

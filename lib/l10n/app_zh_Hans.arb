@@ -2045,6 +2045,7 @@
   "setup_beat_not_waiting": "此设置卡片已不再等待回答。",
   "catalog_kind_plugin": "插件",
   "catalog_kind_skill": "技能",
+  "catalog_kind_mcp": "MCP 服务器",
   "catalog_tier_official": "官方",
   "catalog_tier_verified": "已验证",
   "catalog_tier_community": "社区",

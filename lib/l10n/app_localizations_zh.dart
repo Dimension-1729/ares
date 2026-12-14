@@ -6751,6 +6751,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalog_kind_skill => '技能';
 
   @override
+  String get catalog_kind_mcp => 'MCP 服务器';
+
+  @override
   String get catalog_tier_official => '官方';
 
   @override
@@ -23288,6 +23291,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get catalog_kind_skill => '技能';
+
+  @override
+  String get catalog_kind_mcp => 'MCP 服务器';
 
   @override
   String get catalog_tier_official => '官方';
@@ -39831,6 +39837,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get catalog_kind_skill => '技能';
+
+  @override
+  String get catalog_kind_mcp => 'MCP 伺服器';
 
   @override
   String get catalog_tier_official => '官方';

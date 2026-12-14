@@ -2045,6 +2045,7 @@
   "setup_beat_not_waiting": "Эта карточка настройки больше не ждёт ответа.",
   "catalog_kind_plugin": "Плагин",
   "catalog_kind_skill": "Навык",
+  "catalog_kind_mcp": "MCP-сервер",
   "catalog_tier_official": "Официальный",
   "catalog_tier_verified": "Проверенный",
   "catalog_tier_community": "Сообщество",

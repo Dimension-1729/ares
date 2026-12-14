@@ -11851,6 +11851,12 @@ abstract class AppLocalizations {
   /// **'Skill'**
   String get catalog_kind_skill;
 
+  /// No description provided for @catalog_kind_mcp.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP server'**
+  String get catalog_kind_mcp;
+
   /// No description provided for @catalog_tier_official.
   ///
   /// In en, this message translates to:
