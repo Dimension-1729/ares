@@ -527,6 +527,13 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
         ),
     ];
     const showBreakdown = true;
+    final showMeter = widget.layout.visible('context-usage');
+    if (!showMeter && chips.isEmpty && !widget.showMenu) {
+      // Nothing in the bar is wanted. The Status sheet stays reachable from
+      // the + menu, which lives outside this widget, so hiding everything
+      // is never a dead end.
+      return const SizedBox.shrink();
+    }
     final expanded =
         _expanded ??
         (widget.layout.visible('context-usage') && !widget.compact);
@@ -543,86 +550,89 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ?above,
-        MergeSemantics(
-          child: Semantics(
-            button: true,
-            expanded: expanded,
-            child: Tooltip(
-              message: meterTooltip,
-              excludeFromSemantics: true,
-              child: InkWell(
-                key: const ValueKey('composer-context-breakdown-toggle'),
-                borderRadius: BorderRadius.circular(8),
-                onTap: () => setState(() => _expanded = !expanded),
-                child: Container(
-                  key: const ValueKey('composer-context-meter'),
-                  color: Colors.transparent,
-                  constraints: const BoxConstraints(minHeight: 48),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  // Context label + percentage + bar run from the start inset
-                  // up to the tok/s readout, which is end-aligned beside the
-                  // chevron. The readout always keeps its slot (even for
-                  // '— tok/s') and is capped so the bar keeps a usable width:
-                  // on narrow panes the label truncates first, then tok/s
-                  // ellipsizes.
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      const gap = 12.0, chevronGap = 4.0, chevron = 16.0;
-                      // Keep a usable bar, and never squeeze the percentage:
-                      // the tok/s readout gives way first.
-                      final minContext = math.max(
-                        96.0,
-                        ContextUsageBar.minWidthFor(context, percentText),
-                      );
-                      final speedMax =
-                          (constraints.maxWidth -
-                                  minContext -
-                                  gap -
-                                  chevronGap -
-                                  chevron)
-                              .clamp(0.0, double.infinity);
-                      return Row(
-                        children: [
-                          Expanded(
-                            // The label and the percentage live inside the
-                            // bar now; the bar is the whole meter.
-                            child: ContextUsageBar(
-                              value: percent == null ? 0 : percent / 100,
-                              color: meterColor,
-                              backgroundColor:
-                                  colorScheme.surfaceContainerHighest,
-                              label: l10n.composer_status_context,
-                              percent: percentText,
-                              animate: percent != null,
+        if (showMeter)
+          MergeSemantics(
+            child: Semantics(
+              button: true,
+              expanded: expanded,
+              child: Tooltip(
+                message: meterTooltip,
+                excludeFromSemantics: true,
+                child: InkWell(
+                  key: const ValueKey('composer-context-breakdown-toggle'),
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => setState(() => _expanded = !expanded),
+                  child: Container(
+                    key: const ValueKey('composer-context-meter'),
+                    color: Colors.transparent,
+                    constraints: const BoxConstraints(minHeight: 48),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    // Context label + percentage + bar run from the start inset
+                    // up to the tok/s readout, which is end-aligned beside the
+                    // chevron. The readout always keeps its slot (even for
+                    // '— tok/s') and is capped so the bar keeps a usable width:
+                    // on narrow panes the label truncates first, then tok/s
+                    // ellipsizes.
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        const gap = 12.0, chevronGap = 4.0, chevron = 16.0;
+                        // Keep a usable bar, and never squeeze the percentage:
+                        // the tok/s readout gives way first.
+                        final minContext = math.max(
+                          96.0,
+                          ContextUsageBar.minWidthFor(context, percentText),
+                        );
+                        final speedMax =
+                            (constraints.maxWidth -
+                                    minContext -
+                                    gap -
+                                    chevronGap -
+                                    chevron)
+                                .clamp(0.0, double.infinity);
+                        return Row(
+                          children: [
+                            Expanded(
+                              // The label and the percentage live inside the
+                              // bar now; the bar is the whole meter.
+                              child: ContextUsageBar(
+                                value: percent == null ? 0 : percent / 100,
+                                color: meterColor,
+                                backgroundColor:
+                                    colorScheme.surfaceContainerHighest,
+                                label: l10n.composer_status_context,
+                                percent: percentText,
+                                animate: percent != null,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: gap),
-                          ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: speedMax),
-                            child: GenerationSpeedLabel(
-                              speed: speed,
-                              averageTps: reading.avgTps,
+                            const SizedBox(width: gap),
+                            ConstrainedBox(
+                              constraints: BoxConstraints(maxWidth: speedMax),
+                              child: GenerationSpeedLabel(
+                                speed: speed,
+                                averageTps: reading.avgTps,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: chevronGap),
-                          ExcludeSemantics(
-                            child: Icon(
-                              expanded ? Icons.expand_less : Icons.expand_more,
-                              size: chevron,
+                            const SizedBox(width: chevronGap),
+                            ExcludeSemantics(
+                              child: Icon(
+                                expanded
+                                    ? Icons.expand_less
+                                    : Icons.expand_more,
+                                size: chevron,
+                              ),
                             ),
-                          ),
-                        ],
-                      );
-                    },
+                          ],
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
         ?widget.meterDetail,
         if (chips.isNotEmpty || widget.showMenu)
           Wrap(

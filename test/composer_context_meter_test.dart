@@ -146,7 +146,10 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              true,
+            ),
             usage: reading,
             breakdown: breakdown,
             compact: true,
@@ -188,7 +191,10 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              true,
+            ),
             usage: const UsageReading(),
             showMenu: false,
             maxHeight: 200,
@@ -204,6 +210,117 @@ void main() {
     );
     expect(find.text('Context'), findsOneWidget);
     expect(find.text('—'), findsOneWidget);
+  });
+
+  // Issue #519: the Status sheet offers a context-usage toggle, so hiding
+  // it must actually hide the meter — and hiding everything must collapse
+  // the bar. The re-entry point is the + sheet's Status entry, which lives
+  // outside this widget.
+  testWidgets('hiding context-usage hides the meter and collapses the bar', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults(),
+            usage: const UsageReading(
+              contextUsed: 20000,
+              contextMax: 100000,
+              contextPercent: 20,
+            ),
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.byKey(const ValueKey('composer-context-meter')),
+      findsNothing,
+      reason:
+          'context-usage is hidden by default, so the meter must not render',
+    );
+    expect(
+      find.byKey(const ValueKey('composer-context-status')),
+      findsNothing,
+      reason: 'with no meter, chips or menu the bar must collapse entirely',
+    );
+  });
+
+  testWidgets('showing context-usage brings the meter back', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              true,
+            ),
+            usage: const UsageReading(
+              contextUsed: 20000,
+              contextMax: 100000,
+              contextPercent: 20,
+            ),
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.byKey(const ValueKey('composer-context-meter')),
+      findsOneWidget,
+    );
+    expect(find.text('20%'), findsOneWidget);
+  });
+
+  testWidgets('hiding context-usage keeps the remaining status chips', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults().setVisible(
+              'session-timer',
+              true,
+            ),
+            usage: const UsageReading(
+              contextUsed: 20000,
+              contextMax: 100000,
+              contextPercent: 20,
+            ),
+            sessionSinceMs: 1_700_000_000_000,
+            nowMs: 1_700_000_061_000,
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const ValueKey('composer-context-meter')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('composer-context-status')),
+      findsOneWidget,
+      reason: 'a visible chip keeps the bar alive without the meter',
+    );
+    expect(find.textContaining('Session'), findsOneWidget);
   });
 
   testWidgets(
@@ -226,7 +343,10 @@ void main() {
                 body: SizedBox(
                   width: 220,
                   child: ComposerContextStatus(
-                    layout: StatusBarLayout.defaults(),
+                    layout: StatusBarLayout.defaults().setVisible(
+                      'context-usage',
+                      true,
+                    ),
                     usage: const UsageReading(
                       contextUsed: 100000,
                       contextMax: 100000,
@@ -317,6 +437,16 @@ void main() {
     'NextGen live session.usage updates meter over stale breakdown and ignores billing-only usage',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(900, 800));
+      // These tests drive the context meter, so seed the layout of a user
+      // who switched context-usage on (it is hidden by default, issue #519).
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
       final prefs = await SharedPreferences.getInstance();
@@ -410,6 +540,16 @@ void main() {
     'NextGen discards stale breakdown on chat swap, queues turn-end refresh while in-flight, and suppresses -32601 until reconnect',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(900, 800));
+      // These tests drive the context meter, so seed the layout of a user
+      // who switched context-usage on (it is hidden by default, issue #519).
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
       final prefs = await SharedPreferences.getInstance();
@@ -476,7 +616,10 @@ void main() {
       await _drainNg(tester);
       expect(find.text('25%'), findsOneWidget);
       expect(find.text('91%'), findsNothing);
-      expect(find.text('Chat B prompt 500'), findsNothing);
+      // With context-usage visible (seeded above) the wide-pane breakdown
+      // opens on the fresh chat, showing chat B's own breakdown — only
+      // chat A's late reply had to be dropped.
+      expect(find.text('Chat B prompt 500'), findsOneWidget);
 
       // Start a turn on chat B, let 5s poll go in flight, end turn mid-flight.
       gateway.debugEmit(
@@ -574,7 +717,10 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ComposerContextStatus(
-              layout: StatusBarLayout.defaults(),
+              layout: StatusBarLayout.defaults().setVisible(
+                'context-usage',
+                true,
+              ),
               usage: UsageReading(contextPercent: percent),
               showMenu: false,
               maxHeight: 200,
@@ -602,6 +748,16 @@ void main() {
     'late unsupported result from old socket cannot disable replacement',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(900, 800));
+      // These tests drive the context meter, so seed the layout of a user
+      // who switched context-usage on (it is hidden by default, issue #519).
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final prefs = await SharedPreferences.getInstance();
       final manager = ConnectionManager(prefs);

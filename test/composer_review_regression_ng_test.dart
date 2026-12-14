@@ -626,12 +626,9 @@ void main() {
       'context_max': 1000,
       'context_used': 10,
     };
-    // The context meter is always visible; other status items stay in the
-    // composer menu. The session timer is not reported by this gateway.
-    expect(
-      find.byKey(const ValueKey('composer-context-meter')),
-      findsOneWidget,
-    );
+    // Hiding every status item hides the meter too (issue #519), and this
+    // gateway reports no other visible item, so the bar starts collapsed.
+    expect(find.byKey(const ValueKey('composer-context-meter')), findsNothing);
     await tester.tap(find.byTooltip('Attach'));
     await _settle(tester);
     await tester.pump(const Duration(milliseconds: 400));
@@ -648,7 +645,12 @@ void main() {
     await _settle(tester);
     await tester.tapAt(const Offset(5, 5));
     await _settle(tester);
-    // A wide pane shows the breakdown open.
+    // Switching context-usage on brings the meter back…
+    expect(
+      find.byKey(const ValueKey('composer-context-meter')),
+      findsOneWidget,
+    );
+    // …and a wide pane shows the breakdown open.
     expect(
       find.byKey(const ValueKey('composer-context-breakdown')),
       findsOneWidget,
