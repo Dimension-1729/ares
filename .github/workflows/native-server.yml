@@ -22,7 +22,7 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version: '3.50.3'
           channel: stable
           cache: true
       - name: Install Flutter dependencies
@@ -121,7 +121,7 @@ jobs:
           python-version: '3.11'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version: '3.50.3'
           channel: stable
           cache: true
       - name: Install test dependencies
