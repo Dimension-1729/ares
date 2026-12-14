@@ -17,17 +17,26 @@ abstract interface class DirectVoiceAudioSink {
   Future<void> stop();
 }
 
+/// Optional capability for a sink backed by a player that can pause and resume
+/// without losing its position.
+abstract interface class PausableDirectVoiceAudioSink {
+  Future<void> pause();
+  Future<void> resume();
+}
+
 /// Plays through one audioplayers player, opened on the first playback and
 /// never before: a chat that is only shown (or a test platform without the
 /// plugin) has no player at all. Each sink's player has an id of its own, so
 /// two chats never drive the same native player.
-class FlutterDirectVoiceAudioSink implements DirectVoiceAudioSink {
+class FlutterDirectVoiceAudioSink
+    implements DirectVoiceAudioSink, PausableDirectVoiceAudioSink {
   FlutterDirectVoiceAudioSink({AudioPlayer Function(String playerId)? create})
     : _create = create ?? ((id) => AudioPlayer(playerId: id));
 
   final AudioPlayer Function(String playerId) _create;
   AudioPlayer? _player;
   bool _disposed = false;
+  bool _paused = false;
   Completer<HandsFreeSpeechOutcome>? _active;
   StreamSubscription<void>? _subscription;
 
@@ -38,6 +47,7 @@ class FlutterDirectVoiceAudioSink implements DirectVoiceAudioSink {
   Future<HandsFreeSpeechOutcome> play(Uint8List bytes) async {
     await stop();
     if (_disposed) return HandsFreeSpeechOutcome.canceled;
+    _paused = false;
     final player = _ensurePlayer();
     final completer = Completer<HandsFreeSpeechOutcome>();
     _active = completer;
@@ -51,7 +61,22 @@ class FlutterDirectVoiceAudioSink implements DirectVoiceAudioSink {
   }
 
   @override
+  Future<void> pause() async {
+    if (_disposed || _active == null || _paused) return;
+    _paused = true;
+    await _player?.pause();
+  }
+
+  @override
+  Future<void> resume() async {
+    if (_disposed || _active == null || !_paused) return;
+    _paused = false;
+    await _player?.resume();
+  }
+
+  @override
   Future<void> stop() async {
+    _paused = false;
     final active = _active;
     _active = null;
     await _subscription?.cancel();
@@ -105,6 +130,11 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
   /// in one request. Read at the start of every reply.
   final bool Function() segmented;
 
+  bool _paused = false;
+  Completer<void>? _resumeGate;
+
+  bool get supportsPause => _sink is PausableDirectVoiceAudioSink;
+
   /// The sink this speaker made, and so disposes. An injected sink belongs
   /// to whoever injected it.
   final FlutterDirectVoiceAudioSink? _ownedSink;
@@ -127,6 +157,7 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
   Future<HandsFreeSpeechOutcome> speak(
     String text, {
     required bool Function() isCurrent,
+    void Function(String segment, int index, int total)? onSegment,
   }) async {
     final voice = (await store.configFor(scopeKey))?.tts;
     if (voice == null) {
@@ -158,6 +189,9 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
     Future<Uint8List?>? pending = segments.length > 1 ? fetch(1) : null;
     for (var index = 0; index < segments.length; index++) {
       if (!isCurrent()) return HandsFreeSpeechOutcome.canceled;
+      onSegment?.call(segments[index], index, segments.length);
+      await _waitIfPaused();
+      if (!isCurrent()) return HandsFreeSpeechOutcome.canceled;
       try {
         final outcome = await _sink.play(bytes!);
         if (outcome != HandsFreeSpeechOutcome.completed) return outcome;
@@ -178,6 +212,34 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
     return HandsFreeSpeechOutcome.completed;
   }
 
+  Future<void> _waitIfPaused() async {
+    while (_paused) {
+      _resumeGate ??= Completer<void>();
+      await _resumeGate!.future;
+    }
+  }
+
+  Future<void> pause() async {
+    if (_paused) return;
+    _paused = true;
+    final sink = _sink;
+    if (sink is PausableDirectVoiceAudioSink) {
+      await (sink as PausableDirectVoiceAudioSink).pause();
+    }
+  }
+
+  Future<void> resume() async {
+    if (!_paused) return;
+    _paused = false;
+    final gate = _resumeGate;
+    _resumeGate = null;
+    gate?.complete();
+    final sink = _sink;
+    if (sink is PausableDirectVoiceAudioSink) {
+      await (sink as PausableDirectVoiceAudioSink).resume();
+    }
+  }
+
   @override
   Future<LiveSpeechStreamHandle?> openLiveStream({
     required bool Function() isCurrent,
@@ -193,6 +255,10 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
 
   @override
   Future<void> stop() async {
+    _paused = false;
+    final gate = _resumeGate;
+    _resumeGate = null;
+    gate?.complete();
     await _sink.stop();
     await fallback.stop();
   }

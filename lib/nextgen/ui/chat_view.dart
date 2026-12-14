@@ -6265,6 +6265,8 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final tools = item.tools;
     final runningTool = tools.where((t) => t.running).lastOrNull;
     final reading = widget.readAloud.isReading(item.key);
+    final paused = reading && widget.readAloud.paused;
+    final segment = reading ? widget.readAloud.segmentText : null;
     return transcriptDirection(
       context,
       Padding(
@@ -6387,6 +6389,34 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ],
                 ),
               ),
+            if (segment != null && segment.isNotEmpty)
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.only(top: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                decoration: BoxDecoration(
+                  color: c.accent.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(NgRadii.sm),
+                ),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text:
+                            '${widget.readAloud.segmentIndex + 1}/${widget.readAloud.segmentCount}  ',
+                        style: NgType.caption.copyWith(color: c.accentText),
+                      ),
+                      TextSpan(
+                        text: segment,
+                        style: NgType.body.copyWith(
+                          color: c.text,
+                          backgroundColor: c.accent.withValues(alpha: 0.18),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             if (!item.open && item.text.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -6401,20 +6431,35 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                         ngToast(context, ngL.ng_copied);
                       },
                     ),
-                    if (!isParkedAutomotive)
+                    if (!isParkedAutomotive && reading) ...[
+                      if (widget.readAloud.canPause)
+                        _ActionIcon(
+                          icon: paused
+                              ? Icons.play_arrow_rounded
+                              : Icons.pause_rounded,
+                          tooltip: paused ? ngL.ng_resume : ngL.ng_pause,
+                          onTap: () {
+                            if (paused) {
+                              unawaited(widget.readAloud.resume());
+                            } else {
+                              unawaited(widget.readAloud.pause());
+                            }
+                          },
+                        ),
                       _ActionIcon(
-                        icon: reading
-                            ? Icons.stop_circle_outlined
-                            : Icons.volume_up_outlined,
-                        tooltip: reading ? ngL.ng_stop : ngL.ng_read_aloud,
+                        icon: Icons.stop_circle_outlined,
+                        tooltip: ngL.ng_stop,
                         onTap: () {
-                          if (reading) {
-                            unawaited(widget.readAloud.stop());
-                          } else {
-                            unawaited(
-                              widget.readAloud.read(item.key, item.text),
-                            );
-                          }
+                          unawaited(widget.readAloud.stop());
+                        },
+                      ),
+                    ],
+                    if (!isParkedAutomotive && !reading)
+                      _ActionIcon(
+                        icon: Icons.volume_up_outlined,
+                        tooltip: ngL.ng_read_aloud,
+                        onTap: () {
+                          unawaited(widget.readAloud.read(item.key, item.text));
                         },
                       ),
                     _ActionIcon(
