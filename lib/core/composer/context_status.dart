@@ -1,11 +1,11 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Status items that stay hidden until the user turns them on. Matches the
-/// Desktop bar: cache, context, timers and throughput are diagnostics, not
-/// the default chrome.
+/// Status items that stay hidden until the user turns them on: cache, timers
+/// and throughput are diagnostics, not the default chrome. The context meter
+/// is shown by default (+ -> Status -> Context hides it, and that choice is
+/// kept).
 const kStatusHiddenByDefault = <String>{
   'cache-hit-rate',
-  'context-usage',
   'running-timer',
   'session-timer',
   'tokens-per-second',

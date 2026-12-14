@@ -188,6 +188,7 @@ void main() {
     WidgetTester tester, {
     double textScale = 1.0,
     bool running = false,
+    _Handler? breakdown,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     final httpClient = MockClient(
@@ -203,6 +204,10 @@ void main() {
     final chat = NgChatController(gateway, sessionId: 'stored-1')
       ..runtimeId = 'rt-1'
       ..running = running;
+    // Installed before the chat mounts: it reads the breakdown on open.
+    if (breakdown != null) {
+      gateway.handlers['session.context_breakdown'] = breakdown;
+    }
     addTearDown(() {
       chat.dispose();
       gateway.dispose();
@@ -502,24 +507,32 @@ void main() {
       tester.view.physicalSize = const Size(320, 640);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
-      final h = await pump(tester, textScale: 2.0);
-      h.gateway.handlers['session.context_breakdown'] = (p) => {
-        'categories': [
-          for (var i = 0; i < 20; i++)
-            {
-              'id': 'c$i',
-              'label': 'Category number $i',
-              'tokens': 900 * (i + 1),
-              'color': '#888888',
-            },
-        ],
-        'context_max': 200000,
-        'context_used': 189000,
-        'context_percent': 94,
-      };
+      final h = await pump(
+        tester,
+        textScale: 2.0,
+        breakdown: (p) => {
+          'categories': [
+            for (var i = 0; i < 20; i++)
+              {
+                'id': 'c$i',
+                'label': 'Category number $i',
+                'tokens': 900 * (i + 1),
+                'color': '#888888',
+              },
+          ],
+          'context_max': 200000,
+          'context_used': 189000,
+          'context_percent': 94,
+        },
+      );
       final status = !v.startsWith('V1');
       final long = v.contains('long');
-      if (status) {
+      // The meter is on by default; V1 hides it via + -> Status.
+      expect(
+        find.byKey(const ValueKey('composer-context-meter')),
+        findsOneWidget,
+      );
+      if (!status) {
         await tester.tap(find.byTooltip('Attach'));
         await _settle(tester);
         final st = find.byKey(const ValueKey('ng-composer-status'));
@@ -534,6 +547,12 @@ void main() {
         await _settle(tester);
         await tester.tapAt(const Offset(5, 5));
         await _settle(tester);
+        expect(
+          find.byKey(const ValueKey('composer-context-meter')),
+          findsNothing,
+        );
+      }
+      if (status) {
         if (v.contains('expanded')) {
           await tester.tap(
             find.byKey(const ValueKey('composer-context-breakdown-toggle')),

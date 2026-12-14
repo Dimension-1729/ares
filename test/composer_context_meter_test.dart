@@ -215,6 +215,67 @@ void main() {
     expect(find.text('—'), findsOneWidget);
   });
 
+  // 5.3.6: the context meter is part of the default chrome; only the
+  // diagnostics (cache, timers, throughput) start hidden.
+  test('the default layout shows the context meter and hides diagnostics', () {
+    final defaults = StatusBarLayout.defaults();
+    expect(defaults.visible('context-usage'), isTrue);
+    for (final id in const [
+      'cache-hit-rate',
+      'running-timer',
+      'session-timer',
+      'tokens-per-second',
+    ]) {
+      expect(defaults.visible(id), isFalse, reason: id);
+    }
+    expect(defaults.isDefault, isTrue);
+    final hidden = defaults.setVisible('context-usage', false);
+    expect(hidden.visible('context-usage'), isFalse);
+    expect(hidden.isDefault, isFalse);
+    expect(hidden.reset().visible('context-usage'), isTrue);
+  });
+
+  testWidgets('a fresh install shows the context meter by default', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final layout = await loadStatusLayout();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: layout,
+            usage: const UsageReading(
+              contextUsed: 20000,
+              contextMax: 100000,
+              contextPercent: 20,
+            ),
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+    expect(
+      find.byKey(const ValueKey('composer-context-meter')),
+      findsOneWidget,
+    );
+    expect(find.text('20%'), findsOneWidget);
+  });
+
+  test('switching the meter off is saved and survives a reload', () async {
+    SharedPreferences.setMockInitialValues({});
+    await saveStatusLayout(
+      StatusBarLayout.defaults().setVisible('context-usage', false),
+    );
+    final reloaded = await loadStatusLayout();
+    expect(reloaded.visible('context-usage'), isFalse);
+  });
+
   // Issue #519: the Status sheet offers a context-usage toggle, so hiding
   // it must actually hide the meter — and hiding everything must collapse
   // the bar. The re-entry point is the + sheet's Status entry, which lives
@@ -229,7 +290,10 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              false,
+            ),
             usage: const UsageReading(
               contextUsed: 20000,
               contextMax: 100000,
@@ -246,8 +310,7 @@ void main() {
     expect(
       find.byKey(const ValueKey('composer-context-meter')),
       findsNothing,
-      reason:
-          'context-usage is hidden by default, so the meter must not render',
+      reason: 'context-usage is switched off, so the meter must not render',
     );
     expect(
       find.byKey(const ValueKey('composer-context-status')),
@@ -298,10 +361,9 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults().setVisible(
-              'session-timer',
-              true,
-            ),
+            layout: StatusBarLayout.defaults()
+                .setVisible('context-usage', false)
+                .setVisible('session-timer', true),
             usage: const UsageReading(
               contextUsed: 20000,
               contextMax: 100000,
@@ -1080,7 +1142,9 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.pumpWidget(buildBar(StatusBarLayout.defaults()));
+      await tester.pumpWidget(
+        buildBar(StatusBarLayout.defaults().setVisible('context-usage', false)),
+      );
       expect(
         identical(tester.state(find.byType(ComposerContextStatus)), state),
         isTrue,
@@ -1128,7 +1192,10 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ComposerContextStatus(
-              layout: StatusBarLayout.defaults(),
+              layout: StatusBarLayout.defaults().setVisible(
+                'context-usage',
+                false,
+              ),
               usage: const UsageReading(
                 contextUsed: 20000,
                 contextMax: 100000,
@@ -1157,7 +1224,10 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ComposerContextStatus(
-              layout: StatusBarLayout.defaults(),
+              layout: StatusBarLayout.defaults().setVisible(
+                'context-usage',
+                false,
+              ),
               usage: const UsageReading(
                 contextUsed: 20000,
                 contextMax: 100000,
