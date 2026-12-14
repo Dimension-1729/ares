@@ -787,6 +787,29 @@ In the Android app connection dialog:
 
 If using Memory/Cron/Skills/Settings remotely, keep the dashboard reachable on the same Tailscale host at port `9119`.
 
+### Embedded Tailscale (no Android VPN)
+
+Builds that include embedded Tailscale can join your tailnet from inside Ares,
+without the Tailscale app or an Android VPN (#409). Only the saved Hermes host
+and port for that connection go through the in-app node; other apps, external
+links, browser sign-in, WebRTC and radio are not routed.
+
+1. Save the connection first (host and port as above).
+2. Open **Settings → Connections**. The **Embedded Tailscale** card appears
+   only in builds that include it, or when a connection already has it on.
+3. Turn on **Use embedded Tailscale for this connection** and paste a Tailscale
+   auth key (`tskey-…`). The key is needed for the first registration and is
+   cleared after it succeeds.
+4. Optional: set a **Control URL** for Headscale, a **Tailnet hostname**, or
+   make the node **Ephemeral** so it is removed after it goes offline.
+
+Use a tagged, reusable auth key restricted to this device, and make your
+tailnet ACL allow this node to reach only the Hermes host and port.
+**Forget node** logs the node out, disables the option and erases the saved
+key. Builds without embedded Tailscale leave the connection unchanged; use the
+Tailscale app steps above instead. Build details are in
+[`native/tailscale/README.md`](native/tailscale/README.md).
+
 ## Connect over HTTPS
 
 For hosted/reverse-proxy deployments (e.g., Hugging Face Spaces, VPS with nginx/Caddy), enter the full HTTPS URL in the **Host** field:
