@@ -132,6 +132,10 @@ jobs:
         run: >-
           python -m pytest -q -ra server/mobile-push/tests
           --ignore=server/mobile-push/tests/test_dart_contract_smoke.py
+      - name: Run push relay and phone plugin regressions
+        run: >-
+          python -m pytest -q -ra server/ares-push-relay/tests/test_relay.py
+          python_tests/test_ares_phone_plugin.py
       - name: Run required real Dart HTTP contract
         env:
           MOBILE_PUSH_DART_SMOKE: '1'

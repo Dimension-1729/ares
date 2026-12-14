@@ -69,6 +69,14 @@ class StoreTests(unittest.TestCase):
         with self.assertRaises(StoreError):
             self.store.put("x", registration())  # device id too short
 
+    def test_damaged_entries_are_ignored(self):
+        self.store.put("device-0001", registration())
+        devices = json.loads(self.store.path.read_text())
+        devices["broken"] = "not a dict"
+        self.store.path.write_text(json.dumps(devices))
+        self.assertEqual(self.store.install_ids(), {INSTALL_ID})
+        self.assertEqual([k for k, _ in self.store.for_install(INSTALL_ID)], ["device-0001"])
+
     def test_vapid_key_is_stable_uncompressed_p256(self):
         first = vapid_public_key(self.root)
         second = vapid_public_key(self.root)
@@ -151,6 +159,30 @@ class RelayHttpTests(unittest.TestCase):
         self.assertLessEqual(self.sent[0]["size"], relay_mod.MAX_PUSH_PLAINTEXT)
         self.assertNotIn("sealed", message["e"]["hermes"])
         self.assertEqual(message["e"]["hermes"]["session_id"], "s1")
+
+    def test_oversized_kind_and_ids_still_fit_one_record(self):
+        self.store.put("device-0001", registration())
+        big = self.sealed_envelope("x" * 9000)
+        big["hermes"]["session_id"] = "s" * 3000
+        self.post("/notify", big)
+        message = self.sent[0]["payload"]
+        self.assertLessEqual(self.sent[0]["size"], relay_mod.MAX_PUSH_PLAINTEXT)
+        self.assertEqual(len(message["e"]["kind"]), 64)
+        self.assertNotIn("session_id", message["e"]["hermes"])
+
+    def test_bad_content_length_is_rejected_cleanly(self):
+        import http.client
+
+        self.store.put("device-0001", registration())
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        conn.putrequest("POST", "/notify")
+        conn.putheader("Authorization", f"Bearer {INSTALL_KEY}")
+        conn.putheader("Content-Length", "abc")
+        conn.endheaders()
+        response = conn.getresponse()
+        self.assertEqual(response.status, 400)
+        self.assertEqual(json.loads(response.read()), {"error": "invalid_body"})
+        conn.close()
 
     def test_wake_and_activity(self):
         self.store.put("device-0001", registration())
