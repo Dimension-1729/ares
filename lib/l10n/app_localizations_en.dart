@@ -22131,4 +22131,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'Custom request headers you add for your gateway are now also sent when refreshing your sign-in token, on the fallback health check and on password sign-in.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'The context meter shows again by default. You can still hide it from Status in the + menu, and Ares remembers your choice.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'Status chips above the message box are no longer cut off when the keyboard is open. If there isn\'t room, a row hides until the keyboard closes.';
 }

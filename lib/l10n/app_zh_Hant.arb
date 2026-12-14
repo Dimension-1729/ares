@@ -11069,5 +11069,7 @@
   "whats_new_534_video_cleanup": "影片預覽現在會安全清理其暫存檔案。",
   "whats_new_535_gateway_html_preview": "代理程式在 Hermes 伺服器上建立的 HTML 檔案現在會在 Ares 的沙盒預覽中開啟，而不再顯示錯誤。",
   "whats_new_535_status_bar_collapse": "在狀態列設定中關閉內容用量後，現在會隱藏計量條與其明細。關閉所有狀態項目後，狀態列不再佔用空間。",
-  "whats_new_535_custom_headers_auth": "您為閘道新增的自訂要求標頭現在也會在重新整理登入權杖、執行備援健康檢查及密碼登入時一併傳送。"
+  "whats_new_535_custom_headers_auth": "您為閘道新增的自訂要求標頭現在也會在重新整理登入權杖、執行備援健康檢查及密碼登入時一併傳送。",
+  "whats_new_536_context_meter_default": "上下文用量條重新預設顯示。你仍可在 + 選單的「狀態」中隱藏它，Ares 會記住你的選擇。",
+  "whats_new_536_status_chips_keyboard": "鍵盤開啟時，訊息框上方的狀態標籤不再被截斷。空間不足時，該列會隱藏，直到鍵盤收起。"
 }

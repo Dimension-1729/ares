@@ -21036,6 +21036,14 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       '您为网关添加的自定义请求头现在也会在刷新登录令牌、执行备用健康检查以及密码登录时一并发送。';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      '上下文用量条重新默认显示。你仍可在 + 菜单的“状态”中隐藏它，Ares 会记住你的选择。';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      '键盘打开时，消息框上方的状态标签不再被截断。空间不足时，该行会隐藏，直到键盘收起。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42070,6 +42078,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_535_custom_headers_auth =>
       '您为网关添加的自定义请求头现在也会在刷新登录令牌、执行备用健康检查以及密码登录时一并发送。';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      '上下文用量条重新默认显示。你仍可在 + 菜单的“状态”中隐藏它，Ares 会记住你的选择。';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      '键盘打开时，消息框上方的状态标签不再被截断。空间不足时，该行会隐藏，直到键盘收起。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63115,4 +63131,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_535_custom_headers_auth =>
       '您為閘道新增的自訂要求標頭現在也會在重新整理登入權杖、執行備援健康檢查及密碼登入時一併傳送。';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      '上下文用量條重新預設顯示。你仍可在 + 選單的「狀態」中隱藏它，Ares 會記住你的選擇。';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      '鍵盤開啟時，訊息框上方的狀態標籤不再被截斷。空間不足時，該列會隱藏，直到鍵盤收起。';
 }

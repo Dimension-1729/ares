@@ -22434,4 +22434,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'Benutzerdefinierte Anfrage-Header für dein Gateway werden jetzt auch beim Aktualisieren des Anmelde-Tokens, bei der Ausweich-Zustandsprüfung und bei der Passwort-Anmeldung mitgesendet.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'Die Kontextanzeige ist standardmäßig wieder sichtbar. Du kannst sie weiterhin über Status im +-Menü ausblenden, und Ares merkt sich deine Wahl.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'Status-Chips über dem Nachrichtenfeld werden bei geöffneter Tastatur nicht mehr abgeschnitten. Fehlt der Platz, wird eine Zeile ausgeblendet, bis die Tastatur geschlossen wird.';
 }

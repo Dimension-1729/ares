@@ -157,27 +157,24 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.5** (base build **6052**) is prepared for release (pending CI, signed
+**5.3.6** (base build **6053**) is prepared for release (pending CI, signed
 builds and store gates) across Android, iPhone, iPad, Mac and Windows, with
-Linux source support retained. In **5.3.5**:
+Linux source support retained. In **5.3.6**:
 
-- HTML files your agent creates on your Hermes server now open in Ares's
-  sandboxed preview, instead of showing an error.
-- Turning off context usage in the status bar settings now hides the meter and
-  its breakdown. With every status item turned off, the status bar takes no space
-  (#519, PR #521 by Mastadon85).
-- Custom request headers you add for your gateway (for example for an access
-  proxy) are now also sent when Ares refreshes its sign-in token, on the
-  fallback health check and on password sign-in (#500).
+- The context meter shows again by default after updating (a 5.3.5
+  regression). You can still hide it from Status in the + menu, and Ares
+  remembers your choice.
+- Status chips above the message box are no longer cut off when the keyboard
+  is open. If there isn't room, a row hides until the keyboard closes.
 
-Official Android splits from base `6052` use `60521`/`60522`/`60523`; the
-full-runtime ARM64 build uses **60524**, the Play phone bundle uses **60529**
-(reserved suffix 9), and the Play Automotive bundle uses `1000006052` — all
-strictly above `5.3.4` (`6051*`) and earlier builds (historical minimum `2127`
-preserved). Do not distribute an unsplit installed code `6052` as an upgrade.
-Windows uses `5.3.5.0` (`ares.iss` `5.3.5`); Apple uses marketing version
-`5.3.5` and base build `6052`. Linux direct assets use `5.3.5` filenames. See
-[5.3.5 release notes](docs/releases/5.3.5.md).
+Official Android splits from base `6053` use `60531`/`60532`/`60533`; the
+full-runtime ARM64 build uses **60534**, the Play phone bundle uses **60539**
+(reserved suffix 9), and the Play Automotive bundle uses `1000006053` — all
+strictly above `5.3.5` (`6052*`) and earlier builds (historical minimum `2127`
+preserved). Do not distribute an unsplit installed code `6053` as an upgrade.
+Windows uses `5.3.6.0` (`ares.iss` `5.3.6`); Apple uses marketing version
+`5.3.6` and base build `6053`. Linux direct assets use `5.3.6` filenames. See
+[5.3.6 release notes](docs/releases/5.3.6.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -411,6 +408,17 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.3.6
+
+- **Context meter on by default again:** 5.3.5 hid the context meter for
+  everyone after updating; it shows by default again, and hiding it from + →
+  Status is still remembered.
+- **Status chips never cut off by the message box:** with the keyboard open,
+  the status bar shows only whole rows; a row that does not fit hides until
+  there is room.
+
+See [5.3.6 release notes](docs/releases/5.3.6.md).
+
 ## What's new in v5.3.5
 
 - **Gateway HTML file previews:** HTML files your agent creates on your Hermes
@@ -447,29 +455,6 @@ See [5.3.5 release notes](docs/releases/5.3.5.md).
   and store gates.
 
 See [5.3.4 release notes](docs/releases/5.3.4.md).
-
-## What's new in v5.3.3
-
-- **Guided read-only-first SSH server maintenance:** opt-in SSH maintenance
-  replaces raw low-level buttons with a guided flow showing real step
-  status/progress, plain-language error explanations, careful pre-connect intent
-  checks and safe unknown-outcome journal reopen while preserving explicit
-  per-step approval (pinned Core target `3495ad50`; no auto-apply, live Core
-  change or native 3-service full proof claimed).
-- **Group author labels, attachment cards and 256 MiB Kanban uploads:** explicit
-  server/cron author labels (such as cron `Hera`), group `MEDIA` and
-  own-dashboard Kanban attachment cards via real SSH/same-origin HTTP (peer
-  local paths unavailable; code/directives inert), streamed Save/Share up to
-  1 GiB separate from 25 MiB previews/inline, and new disk-streamed 256 MiB
-  Kanban uploads + completion file copies requiring the consented Server Update.
-- **Public release identity preparation:** `5.3.3+6048` (`60481`–`60484`, Play
-  `60489`, Automotive `1000006048`, Apple `5.3.3`/`6048`, Windows `5.3.3.0`)
-  strictly upgrades delivered immutable private `5.3.3` (`60474`) and
-  cumulatively carries all 5.3.2, 5.3.1 and 5.3.0 features for users upgrading
-  from public stable `5.2.4`. Prepared for release pending parent CI, signed
-  public builds and store gates.
-
-See [5.3.3 release notes](docs/releases/5.3.3.md).
 
 ## Features
 

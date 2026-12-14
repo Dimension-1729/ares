@@ -22459,4 +22459,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'Los encabezados de solicitud personalizados que añades para tu puerta de enlace ahora también se envían al renovar el token de inicio de sesión, en la comprobación de estado alternativa y al iniciar sesión con contraseña.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'El medidor de contexto vuelve a mostrarse de forma predeterminada. Puedes ocultarlo desde Estado en el menú +, y Ares recuerda tu elección.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'Las etiquetas de estado sobre el cuadro de mensaje ya no se cortan con el teclado abierto. Si no hay espacio, una fila se oculta hasta que se cierra el teclado.';
 }

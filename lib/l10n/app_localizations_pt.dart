@@ -22453,6 +22453,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'Os cabeçalhos de pedido personalizados adicionados para o gateway são agora também enviados ao atualizar o token de início de sessão, na verificação de estado alternativa e no início de sessão com palavra-passe.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'O medidor de contexto volta a aparecer por predefinição. Pode continuar a ocultá-lo em Estado no menu +, e o Ares memoriza a sua escolha.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'As etiquetas de estado acima da caixa de mensagem já não ficam cortadas com o teclado aberto. Se não houver espaço, uma linha fica oculta até o teclado fechar.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -44876,4 +44884,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_535_custom_headers_auth =>
       'Cabeçalhos de solicitação personalizados adicionados para seu gateway agora também são enviados ao atualizar o token de login, na verificação de integridade alternativa e no login com senha.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'O medidor de contexto volta a aparecer por padrão. Você ainda pode ocultá-lo em Status no menu +, e o Ares lembra sua escolha.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'Os chips de status acima da caixa de mensagem não ficam mais cortados com o teclado aberto. Se não houver espaço, uma linha fica oculta até o teclado fechar.';
 }

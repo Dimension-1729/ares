@@ -22414,4 +22414,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'Niestandardowe nagłówki żądań dodane dla bramy są teraz wysyłane także podczas odświeżania tokenu logowania, awaryjnego sprawdzania stanu oraz logowania hasłem.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'Wskaźnik kontekstu znów jest domyślnie widoczny. Nadal możesz go ukryć w Status w menu +, a Ares zapamięta Twój wybór.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'Etykiety stanu nad polem wiadomości nie są już ucinane przy otwartej klawiaturze. Gdy brakuje miejsca, wiersz jest ukrywany do czasu zamknięcia klawiatury.';
 }

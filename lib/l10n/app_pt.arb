@@ -10111,5 +10111,7 @@
   "whats_new_534_video_cleanup": "As pré-visualizações de vídeo limpam os ficheiros temporários em segurança.",
   "whats_new_535_gateway_html_preview": "Os ficheiros HTML que o seu agente cria no servidor Hermes abrem agora na pré-visualização isolada do Ares, em vez de mostrarem um erro.",
   "whats_new_535_status_bar_collapse": "Desativar a utilização de contexto nas definições da barra de estado oculta agora o medidor e o respetivo detalhe. Com todos os itens de estado desativados, a barra de estado não ocupa espaço.",
-  "whats_new_535_custom_headers_auth": "Os cabeçalhos de pedido personalizados adicionados para o gateway são agora também enviados ao atualizar o token de início de sessão, na verificação de estado alternativa e no início de sessão com palavra-passe."
+  "whats_new_535_custom_headers_auth": "Os cabeçalhos de pedido personalizados adicionados para o gateway são agora também enviados ao atualizar o token de início de sessão, na verificação de estado alternativa e no início de sessão com palavra-passe.",
+  "whats_new_536_context_meter_default": "O medidor de contexto volta a aparecer por predefinição. Pode continuar a ocultá-lo em Estado no menu +, e o Ares memoriza a sua escolha.",
+  "whats_new_536_status_chips_keyboard": "As etiquetas de estado acima da caixa de mensagem já não ficam cortadas com o teclado aberto. Se não houver espaço, uma linha fica oculta até o teclado fechar."
 }

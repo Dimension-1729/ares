@@ -16854,5 +16854,7 @@
   "whats_new_534_video_cleanup": "Podglądy wideo bezpiecznie usuwają swoje pliki tymczasowe.",
   "whats_new_535_gateway_html_preview": "Pliki HTML utworzone przez agenta na serwerze Hermes otwierają się teraz w izolowanym podglądzie Ares zamiast wyświetlać błąd.",
   "whats_new_535_status_bar_collapse": "Wyłączenie zużycia kontekstu w ustawieniach paska stanu ukrywa teraz wskaźnik i jego szczegóły. Gdy wszystkie elementy stanu są wyłączone, pasek stanu nie zajmuje miejsca.",
-  "whats_new_535_custom_headers_auth": "Niestandardowe nagłówki żądań dodane dla bramy są teraz wysyłane także podczas odświeżania tokenu logowania, awaryjnego sprawdzania stanu oraz logowania hasłem."
+  "whats_new_535_custom_headers_auth": "Niestandardowe nagłówki żądań dodane dla bramy są teraz wysyłane także podczas odświeżania tokenu logowania, awaryjnego sprawdzania stanu oraz logowania hasłem.",
+  "whats_new_536_context_meter_default": "Wskaźnik kontekstu znów jest domyślnie widoczny. Nadal możesz go ukryć w Status w menu +, a Ares zapamięta Twój wybór.",
+  "whats_new_536_status_chips_keyboard": "Etykiety stanu nad polem wiadomości nie są już ucinane przy otwartej klawiaturze. Gdy brakuje miejsca, wiersz jest ukrywany do czasu zamknięcia klawiatury."
 }

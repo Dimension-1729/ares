@@ -21501,4 +21501,12 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'ゲートウェイに追加したカスタムリクエストヘッダーが、サインイントークンの更新、フォールバックのヘルスチェック、パスワードサインイン時にも送信されるようになりました。';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'コンテキストメーターが再びデフォルトで表示されるようになりました。+ メニューのステータスから非表示にでき、その選択は保持されます。';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'キーボードを開いているときに、メッセージ欄の上のステータスチップが途中で切れなくなりました。スペースが足りない場合は、キーボードを閉じるまでその行が非表示になります。';
 }

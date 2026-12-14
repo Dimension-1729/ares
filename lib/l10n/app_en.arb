@@ -16967,5 +16967,13 @@
   "whats_new_535_custom_headers_auth": "Custom request headers you add for your gateway are now also sent when refreshing your sign-in token, on the fallback health check and on password sign-in.",
   "@whats_new_535_custom_headers_auth": {
     "description": "What's new item for 5.3.5 describing custom gateway request headers being sent on token refresh, fallback health check and password sign-in."
+  },
+  "whats_new_536_context_meter_default": "The context meter shows again by default. You can still hide it from Status in the + menu, and Ares remembers your choice.",
+  "@whats_new_536_context_meter_default": {
+    "description": "What's new item for 5.3.6: the context usage meter is shown by default again and hiding it is remembered."
+  },
+  "whats_new_536_status_chips_keyboard": "Status chips above the message box are no longer cut off when the keyboard is open. If there isn't room, a row hides until the keyboard closes.",
+  "@whats_new_536_status_chips_keyboard": {
+    "description": "What's new item for 5.3.6: status chips above the composer are never cut off when the keyboard is open."
   }
 }

@@ -22525,4 +22525,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'Les en-têtes de requête personnalisés ajoutés pour votre passerelle sont désormais aussi envoyés lors du renouvellement du jeton de connexion, lors du contrôle d’état de secours et lors de la connexion par mot de passe.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'La jauge de contexte s\'affiche de nouveau par défaut. Vous pouvez toujours la masquer depuis Statut dans le menu +, et Ares retient votre choix.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'Les puces d\'état au-dessus de la zone de message ne sont plus coupées lorsque le clavier est ouvert. Faute de place, une ligne est masquée jusqu\'à la fermeture du clavier.';
 }

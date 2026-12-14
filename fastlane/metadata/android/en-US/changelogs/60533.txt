@@ -1,0 +1,1 @@
+The context meter above the message box shows again by default; you can still hide it from Status in the + menu, and Ares remembers your choice. With the keyboard open, status chips above the message box are no longer cut off: if there isn't room, a row hides until the keyboard closes.

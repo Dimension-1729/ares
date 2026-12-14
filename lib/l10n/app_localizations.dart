@@ -36157,6 +36157,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom request headers you add for your gateway are now also sent when refreshing your sign-in token, on the fallback health check and on password sign-in.'**
   String get whats_new_535_custom_headers_auth;
+
+  /// What's new item for 5.3.6: the context usage meter is shown by default again and hiding it is remembered.
+  ///
+  /// In en, this message translates to:
+  /// **'The context meter shows again by default. You can still hide it from Status in the + menu, and Ares remembers your choice.'**
+  String get whats_new_536_context_meter_default;
+
+  /// What's new item for 5.3.6: status chips above the composer are never cut off when the keyboard is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Status chips above the message box are no longer cut off when the keyboard is open. If there isn\'t room, a row hides until the keyboard closes.'**
+  String get whats_new_536_status_chips_keyboard;
 }
 
 class _AppLocalizationsDelegate

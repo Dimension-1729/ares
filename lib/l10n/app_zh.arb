@@ -10111,5 +10111,7 @@
   "whats_new_534_video_cleanup": "视频预览现在会安全清理其临时文件。",
   "whats_new_535_gateway_html_preview": "智能体在 Hermes 服务器上创建的 HTML 文件现在会在 Ares 的沙盒预览中打开，而不再显示错误。",
   "whats_new_535_status_bar_collapse": "在状态栏设置中关闭上下文用量后，现在会隐藏计量条及其明细。关闭所有状态项后，状态栏不再占用空间。",
-  "whats_new_535_custom_headers_auth": "您为网关添加的自定义请求头现在也会在刷新登录令牌、执行备用健康检查以及密码登录时一并发送。"
+  "whats_new_535_custom_headers_auth": "您为网关添加的自定义请求头现在也会在刷新登录令牌、执行备用健康检查以及密码登录时一并发送。",
+  "whats_new_536_context_meter_default": "上下文用量条重新默认显示。你仍可在 + 菜单的“状态”中隐藏它，Ares 会记住你的选择。",
+  "whats_new_536_status_chips_keyboard": "键盘打开时，消息框上方的状态标签不再被截断。空间不足时，该行会隐藏，直到键盘收起。"
 }

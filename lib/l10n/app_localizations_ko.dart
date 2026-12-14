@@ -21509,4 +21509,12 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       '게이트웨이에 추가한 사용자 지정 요청 헤더가 이제 로그인 토큰 갱신, 대체 상태 확인 및 비밀번호 로그인 시에도 전송됩니다.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      '컨텍스트 미터가 다시 기본으로 표시됩니다. + 메뉴의 상태에서 숨길 수 있으며 Ares가 선택을 기억합니다.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      '키보드가 열려 있을 때 메시지 입력란 위의 상태 칩이 더 이상 잘리지 않습니다. 공간이 부족하면 키보드를 닫을 때까지 해당 줄이 숨겨집니다.';
 }

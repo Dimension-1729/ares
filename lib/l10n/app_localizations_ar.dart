@@ -22113,4 +22113,12 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_535_custom_headers_auth =>
       'رؤوس الطلبات المخصصة التي تضيفها للبوابة تُرسل الآن أيضاً عند تحديث رمز تسجيل الدخول وفي فحص الحالة الاحتياطي وعند تسجيل الدخول بكلمة المرور.';
+
+  @override
+  String get whats_new_536_context_meter_default =>
+      'يظهر مقياس السياق افتراضيًا من جديد. لا يزال بإمكانك إخفاؤه من الحالة في قائمة +، وسيتذكر Ares اختيارك.';
+
+  @override
+  String get whats_new_536_status_chips_keyboard =>
+      'لم تعد شارات الحالة فوق مربع الرسالة تُقتطع عندما تكون لوحة المفاتيح مفتوحة. إذا لم تتوفر مساحة كافية، يُخفى الصف حتى تُغلق لوحة المفاتيح.';
 }

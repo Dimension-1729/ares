@@ -1,3 +1,9 @@
+## 5.3.6 public release preparation — base 6053 (pending CI, builds and store gates)
+
+- **Context meter on by default again (5.3.5 regression):** `context-usage` is no longer in the hidden-by-default status set, so the meter shows after updating; + → Status → Context still hides it and the choice is kept. Cache, timers and throughput stay hidden until chosen.
+- **Status chips never cut off by the message box:** with the keyboard open, the folded status bar shows only whole rows (`ComposerWholeRows`); a row that does not fit drops out until there is room, instead of being cut in half by the composer field.
+- Prepared identity `5.3.6+6053`: official splits `60531`/`60532`/`60533`, full-runtime ARM64 `60534`, Play phone bundle `60539`, Play Automotive bundle `1000006053`, Apple `5.3.6` / `6053`, Windows `5.3.6.0` (`ares.iss` `5.3.6`), Linux `5.3.6` — all strictly above `5.3.5+6052` (`6052*`) and local test builds `60525`–`60528`. Replaces 5.3.5 in the Apple and Play queues.
+
 ## 5.3.5 public release preparation — base 6052 (pending CI, builds and store gates)
 
 - **Gateway HTML file previews:** HTML files your agent creates on your Hermes server now open in Ares's sandboxed preview, instead of showing an error (`lib/core/preview/gateway_html_preview_controller.dart`, `lib/nextgen/ui/gateway_html_preview_pane.dart`).
