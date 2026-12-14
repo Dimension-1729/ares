@@ -15,6 +15,7 @@ import '../../core/services/desktop_gateway_client.dart';
 import '../../core/services/desktop_local_runtime/desktop_local_runtime_config.dart';
 import '../../core/services/hermes_sign_in.dart';
 import '../../core/services/notification_prefs.dart';
+import '../../core/services/preview_peer.dart';
 import '../../core/services/remote_files_client.dart';
 import '../../core/services/remote_workspace.dart';
 import '../../core/services/chat_presentation_state.dart';
@@ -226,6 +227,127 @@ class NextGenGateway extends ChangeNotifier {
   /// Requests not yet answered, by id, so a chat opened later still sees them.
   final Map<String, NgServerRequest> openRequests = {};
 
+  /// Open `preview.read` / `preview.act` requests on the current socket. Kept
+  /// separate from [openRequests] so automatic browser bridges never trigger
+  /// `needsYou` badges or push notifications.
+  final Map<String, GatewayServerRequest> _openPreviewRequests = {};
+  final List<
+    bool Function(GatewayServerRequest request, {required bool fallbackOnly})
+  >
+  _previewHandlers = [];
+
+  /// Whether this Hermes can show its browser (the `ares_browser_view`
+  /// plugin over a reachable browser). Null until asked.
+  bool? hostBrowserAvailable;
+  Future<bool>? _hostBrowserProbe;
+  DateTime? _hostBrowserProbedAt;
+
+  /// How long a "no" stands before the server is asked again.
+  static const hostBrowserRetry = Duration(seconds: 60);
+
+  @visibleForTesting
+  Future<bool> Function()? debugHostBrowserProbe;
+
+  /// Asks once whether the host browser can be shown; a "no" is asked again
+  /// only after [hostBrowserRetry]. Never throws.
+  Future<bool> probeHostBrowser() {
+    if (hostBrowserAvailable == true) return Future.value(true);
+    final running = _hostBrowserProbe;
+    if (running != null) return running;
+    final last = _hostBrowserProbedAt;
+    if (hostBrowserAvailable == false &&
+        last != null &&
+        DateTime.now().difference(last) < hostBrowserRetry) {
+      return Future.value(false);
+    }
+    Future<bool> ask() async {
+      try {
+        final probe = debugHostBrowserProbe;
+        if (probe != null) return await probe();
+        final status = await dashboard.hostBrowserStatus(
+          check: () {
+            if (_disposed) throw StateError('closed');
+          },
+        );
+        return status.ready;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    return _hostBrowserProbe = ask().then((ok) {
+      _hostBrowserProbe = null;
+      _hostBrowserProbedAt = DateTime.now();
+      if (!_disposed) hostBrowserAvailable = ok;
+      return ok;
+    });
+  }
+
+  /// Registers a chat's handler for `preview.read` / `preview.act` requests.
+  /// Returns an idempotent unregister function.
+  void Function() registerPreviewRequestHandler(
+    bool Function(GatewayServerRequest request, {required bool fallbackOnly})
+    handler,
+  ) {
+    _previewHandlers.add(handler);
+    return () => _previewHandlers.remove(handler);
+  }
+
+  /// True while the exact [request] instance is still open on the current
+  /// socket (not cancelled, settled, or dropped).
+  bool isPreviewRequestOpen(GatewayServerRequest request) =>
+      !_disposed && identical(_openPreviewRequests[request.id], request);
+
+  /// Marks a preview request settled on the current socket.
+  void forgetPreviewRequest(String id) {
+    _openPreviewRequests.remove(id);
+  }
+
+  /// Dispatches a `preview.read` / `preview.act` request to the owning chat's
+  /// Agent Browser handler.
+  bool acceptPreviewRequest(
+    GatewayServerRequest request, {
+    required bool fallbackOnly,
+  }) {
+    if (_disposed) return false;
+    _openPreviewRequests[request.id] = request;
+    for (final handler in List.of(_previewHandlers)) {
+      try {
+        if (handler(request, fallbackOnly: fallbackOnly)) return true;
+      } catch (_) {}
+    }
+    if (identical(_openPreviewRequests[request.id], request)) {
+      _openPreviewRequests.remove(request.id);
+    }
+    return false;
+  }
+
+  /// Exercises the full `preview.read` / `preview.act` dispatch order (open
+  /// Agent Browser → synchronous [PreviewPeers] reader → disabled/unsupported
+  /// fallback → `-32601`) without needing a live WebSocket.
+  @visibleForTesting
+  bool debugPreviewRequest(
+    GatewayServerRequest request, {
+    PreviewPeers? readerPeers,
+  }) {
+    if (acceptPreviewRequest(request, fallbackOnly: false)) return true;
+    final readerAnswer = readerPeers?.answer(
+      request.method,
+      request.params,
+      replayed: request.replayed,
+    );
+    if (readerAnswer != null) {
+      request.respond(readerAnswer);
+      return true;
+    }
+    if (readerPeers?.shares(request.params['session_id']) != true &&
+        acceptPreviewRequest(request, fallbackOnly: true)) {
+      return true;
+    }
+    request.fail(-32601, 'No shared preview for this operation');
+    return false;
+  }
+
   /// Live session id → stored session id, for every chat opened on this
   /// socket, so the sidebar can tell which stored chats are waiting on you.
   final Map<String, String> _storedByRuntime = {};
@@ -257,6 +379,7 @@ class NextGenGateway extends ChangeNotifier {
     _ws = null;
     _rememberDropped();
     openRequests.clear();
+    _openPreviewRequests.clear();
     _storedByRuntime.clear();
   }
 
@@ -389,6 +512,7 @@ class NextGenGateway extends ChangeNotifier {
 
   /// Marks [id] answered (or cancelled) and tells listeners.
   void resolveRequest(String id) {
+    _openPreviewRequests.remove(id);
     final open = openRequests.remove(id) != null;
     final dropped = _dropped.remove(id) != null;
     if (!open && !dropped) return;
@@ -783,6 +907,7 @@ class NextGenGateway extends ChangeNotifier {
         final closed = Completer<void>();
         client.onStreamEvent = _onSocketEvent;
         client.onServerRequest = acceptServerRequest;
+        client.onAgentBrowserRequest = acceptPreviewRequest;
         client.onConnectionClosed = () {
           if (!closed.isCompleted) closed.complete();
         };
@@ -1017,6 +1142,8 @@ class NextGenGateway extends ChangeNotifier {
     _projects?.close();
     stop();
     _disposed = true;
+    _openPreviewRequests.clear();
+    _previewHandlers.clear();
     for (final timer in _activityProbes.values) {
       timer.cancel();
     }

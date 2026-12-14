@@ -67,6 +67,13 @@ arithmetic, and `dart run tool/generate_completion_sounds.dart` rewrites the
 bundled files byte for byte (`--check` reports drift). They are covered by the
 application's [MIT notice](LICENSE).
 
+The in-app Agent Browser (`lib/core/agent_browser/`) adapts the element
+ref-naming ladder, visibility checks, re-bind affinity scoring, inventory delta
+format and overlay concepts from Nous Research's Hermes Agent Desktop preview
+engine (`apps/desktop/src/lib/preview-act/`, Copyright (c) 2025 Nous Research,
+[MIT licence](third_party/licenses/hermes-agent-MIT.txt)), re-implemented in
+idiomatic Dart and ES5 JavaScript for Ares.
+
 Synthetic fixture credentials are test data only. No private gateway
 credentials, release signing keys, device profiles, or operator logs are part
 of the public source tree.

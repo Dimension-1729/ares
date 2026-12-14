@@ -17598,4 +17598,585 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0 после установки последней версии Hermes и его движка моделей.';
   }
+
+  @override
+  String get ng_host_browser_title => 'Браузер хоста';
+
+  @override
+  String get ng_host_browser_more_subtitle =>
+      'Смотрите браузер, которым Hermes пользуется на своём компьютере';
+
+  @override
+  String get ng_host_browser_not_installed_title =>
+      'Не настроено на этом Hermes';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      'Этому серверу Hermes нужен плагин ares_browser_view. Скопируйте его в папку плагинов сервера, включите и перезапустите панель.';
+
+  @override
+  String get ng_host_browser_open_guide => 'Открыть руководство по настройке';
+
+  @override
+  String get ng_host_browser_not_configured_title =>
+      'На этом Hermes нет браузера';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      'Для этого профиля Hermes не настроен браузер Camofox (CAMOFOX_URL).';
+
+  @override
+  String get ng_host_browser_unreachable_title => 'Браузер не отвечает';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes не может связаться со своим браузером Camofox. Проверьте, что он запущен на компьютере Hermes.';
+
+  @override
+  String get ng_host_browser_no_tabs_title => 'Ничего не открыто';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'Когда Hermes откроет страницу своими инструментами браузера, она появится здесь.';
+
+  @override
+  String get ng_host_browser_error_title =>
+      'Не удалось загрузить браузер хоста';
+
+  @override
+  String get ng_host_browser_untitled => 'Страница без названия';
+
+  @override
+  String get ng_host_browser_pages => 'Открытые страницы';
+
+  @override
+  String get ng_host_browser_control => 'Управление';
+
+  @override
+  String get ng_host_browser_control_off =>
+      'Только просмотр. Включите, чтобы нажимать, прокручивать и вводить текст на странице.';
+
+  @override
+  String get ng_host_browser_control_on =>
+      'Ваши нажатия и ввод отправляются в браузер на компьютере Hermes. Hermes может пользоваться им одновременно.';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return 'Живое изображение: $title';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => 'Веб-адрес';
+
+  @override
+  String get ng_host_browser_go => 'Перейти';
+
+  @override
+  String get ng_host_browser_type_hint => 'Ввести текст на странице';
+
+  @override
+  String get ng_host_browser_send_text => 'Отправить текст';
+
+  @override
+  String get ng_host_browser_back => 'Назад';
+
+  @override
+  String get ng_host_browser_forward => 'Вперёд';
+
+  @override
+  String get ng_host_browser_reload => 'Обновить';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return 'Нажать $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => 'Эта страница была закрыта.';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      'Открывать можно только веб-адреса (http или https).';
+
+  @override
+  String get ng_host_browser_input_refused => 'Браузер не принял это действие.';
+
+  @override
+  String get ng_sidebar_agents_setting_title =>
+      'Показывать агентов на боковой панели';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      'Показывать агентов, групповые чаты и сеансы агентов над недавними чатами';
+
+  @override
+  String get ng_sidebar_agents_expand => 'Развернуть раздел «Агенты»';
+
+  @override
+  String get ng_sidebar_agents_collapse => 'Свернуть раздел «Агенты»';
+
+  @override
+  String get ng_sidebar_agents_open_menu => 'Открыть «Агенты»';
+
+  @override
+  String get ng_sidebar_agents_group_chats => 'Групповые чаты';
+
+  @override
+  String get ng_sidebar_agents_sessions => 'Сеансы агентов';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return 'Показать все ($count)';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => 'Показать меньше';
+
+  @override
+  String get ng_sidebar_agents_loading => 'Загрузка агентов…';
+
+  @override
+  String get ng_sidebar_agents_empty => 'Агентов пока нет';
+
+  @override
+  String get ng_sidebar_agents_load_failed => 'Не удалось загрузить агентов';
+
+  @override
+  String get ng_agent_browser_title => 'Браузер агента';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      'Разрешить Hermes открывать и управлять веб-страницами внутри Ares у вас на глазах';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      'браузер агента webview предпросмотр клик ввод автоматизация';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes может открывать веб-страницы внутри Ares, читать их, нажимать на элементы и вводить текст, пока вы наблюдаете. Страницы работают в собственном хранилище браузера Ares на этом устройстве. Hermes никогда не видит пароли и поля карт, а вы можете перехватить управление в любой момент.';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Недоступно на Linux';
+
+  @override
+  String get ng_agent_browser_clear_data => 'Очистить данные браузера';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      'Удалить файлы cookie и хранилище сайтов браузера агента на этом устройстве';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      'Очистить данные браузера агента?';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      'Вы выйдете из сайтов, открытых в браузере агента, а их cookie и локальное хранилище на этом устройстве будут удалены.';
+
+  @override
+  String get ng_agent_browser_clear_data_done =>
+      'Данные браузера агента очищены';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Управляет Hermes';
+
+  @override
+  String get ng_agent_browser_user_control => 'Управляете вы';
+
+  @override
+  String get ng_agent_browser_take_over => 'Перехватить';
+
+  @override
+  String get ng_agent_browser_hand_back => 'Вернуть агенту';
+
+  @override
+  String get ng_agent_browser_take_over_hint =>
+      'Перехватите управление для взаимодействия';
+
+  @override
+  String get ng_agent_browser_back => 'Назад';
+
+  @override
+  String get ng_agent_browser_forward => 'Вперёд';
+
+  @override
+  String get ng_agent_browser_reload => 'Обновить';
+
+  @override
+  String get ng_agent_browser_stop => 'Остановить загрузку';
+
+  @override
+  String get ng_agent_browser_open_external => 'Открыть в системном браузере';
+
+  @override
+  String get ng_agent_browser_close => 'Закрыть браузер агента';
+
+  @override
+  String get ng_agent_browser_collapse => 'Свернуть браузер агента';
+
+  @override
+  String get ng_agent_browser_expand => 'Открыть браузер агента';
+
+  @override
+  String get ng_agent_browser_url_hint => 'Введите веб-адрес';
+
+  @override
+  String get ng_agent_browser_edit_url => 'Изменить адрес';
+
+  @override
+  String get ng_agent_browser_activity_title => 'Действия агента';
+
+  @override
+  String get ng_agent_browser_activity_empty =>
+      'На этой странице пока нет действий агента.';
+
+  @override
+  String get ng_agent_browser_consent_title =>
+      'Hermes хочет открыть страницу в Ares';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      'Включите браузер агента, чтобы Hermes мог открывать и управлять веб-страницами рядом с чатом. Пароли и поля карт остаются скрытыми, и вы можете перехватить управление в любой момент.';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => 'Включить браузер агента';
+
+  @override
+  String get ng_agent_browser_consent_not_now => 'Не сейчас';
+
+  @override
+  String get ng_agent_browser_linux_notice =>
+      'Браузер агента недоступен на Linux.';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      'Введите веб-адрес выше, чтобы войти или открыть сайт, затем верните управление Hermes.';
+
+  @override
+  String get ng_agent_browser_open_menu => 'Открыть браузер агента';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => 'Включить браузер агента?';
+
+  @override
+  String get ng_agent_browser_enable_and_open => 'Включить и открыть';
+
+  @override
+  String get ng_agent_browser_dismiss => 'Закрыть';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return 'Нажато «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return 'Ввод в «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return 'Наведение на «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return 'Нажата клавиша «$target»';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => 'Страница прокручена';
+
+  @override
+  String get ng_agent_browser_act_read => 'Страница прочитана';
+
+  @override
+  String get ng_host_browser_chat_setting_title =>
+      'Показывать браузер хоста в чатах';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Полоса над полем сообщения, пока Hermes пользуется браузером на своём компьютере. Нажмите на неё, чтобы наблюдать.';
+
+  @override
+  String get ng_host_browser_dock_open => 'Смотреть браузер хоста';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes использует браузер';
+
+  @override
+  String get ng_host_browser_install => 'Установить на этот сервер';
+
+  @override
+  String get ng_host_browser_install_confirm_title =>
+      'Установить плагин браузера хоста?';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares попросит этот сервер Hermes скачать плагин ares_browser_view с github.com/rusty4444/ares и включить его. Плагин добавляет страницы, с которых Ares читает изображение браузера, за входом самой панели управления. Он не добавляет инструментов и ничего не меняет для модели.';
+
+  @override
+  String get ng_host_browser_installing => 'Установка…';
+
+  @override
+  String get ng_host_browser_install_failed => 'Плагин не установлен.';
+
+  @override
+  String get ng_host_browser_restart_title =>
+      'Установлено. Перезапустите, чтобы завершить';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      'Плагин уже на сервере, но этот Hermes загружает его только при запуске. Перезапустите шлюз в разделе «Хост» и вернитесь сюда. Перезапуск прерывает идущие чаты.';
+
+  @override
+  String get ng_host_browser_open_host => 'Открыть «Хост»';
+
+  @override
+  String get ng_host_browser_setup_link => 'Настроить на сервере';
+
+  @override
+  String get ng_server_plugins_title => 'Плагины сервера';
+
+  @override
+  String get ng_server_plugins_more_subtitle =>
+      'Установите на Hermes то, что нужно функциям Ares';
+
+  @override
+  String get ng_server_plugins_intro =>
+      'Эти плагины работают на вашем сервере Hermes. Ares просит Hermes скачать плагин и включить его; без вашего подтверждения ничего не устанавливается.';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      'Если плагин не работает после установки, перезапустите шлюз в разделе «Хост». Перезапуск прерывает идущие чаты.';
+
+  @override
+  String get ng_server_plugins_state_on => 'Установлен';
+
+  @override
+  String get ng_server_plugins_state_off => 'Установлен, выключен';
+
+  @override
+  String get ng_server_plugins_state_missing => 'Не установлен';
+
+  @override
+  String get ng_server_plugins_enable => 'Включить';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return 'Установить $name?';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares попросит этот сервер Hermes скачать $name с $source и включить его.';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name установлен.';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      'Этот Hermes не позволяет просматривать и устанавливать плагины из Ares.';
+
+  @override
+  String get ng_server_plugins_also_needed => 'Также нужно';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      'Браузер хоста: показывает браузер, которым Hermes пользуется на своём компьютере.';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'Браузер, которым управляет Hermes и который показывает браузер хоста.';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'Сервер браузера Camofox и переменная CAMOFOX_URL на сервере Hermes.';
+
+  @override
+  String get ng_server_plugins_mobile_push_for =>
+      'Фоновые уведомления через UnifiedPush.';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      'Ключ подписи и настройки на сервере. См. руководство по настройке push.';
+
+  @override
+  String get ng_server_plugins_connector_for =>
+      'Связывает это устройство для push-уведомлений.';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      'Push-ретранслятор, доступный коннектору, например push-ретранслятор Ares.';
+
+  @override
+  String get ng_server_plugins_relay_for =>
+      'Доставляет уведомления коннектора в Ares.';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      'Сама служба ретранслятора, запускаемая на сервере скриптом install.sh из репозитория Ares.';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      'Управление телефоном, когда чат работает на этом сервере, а не на телефоне.';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      'Hermes с поддержкой клиентских инструментов. Старым серверам нужен патч из руководства по управлению телефоном.';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return 'Показать сессии агента $name';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return 'Скрыть сессии агента $name';
+  }
+
+  @override
+  String get ng_room_settings => 'Настройки комнаты';
+
+  @override
+  String get ng_room_image_section => 'Изображение комнаты';
+
+  @override
+  String get ng_room_image_choose => 'Выбрать изображение';
+
+  @override
+  String get ng_room_image_use_faces => 'Использовать аватары участников';
+
+  @override
+  String get ng_room_image_device_only =>
+      'Это изображение хранится только на этом устройстве.';
+
+  @override
+  String get ng_room_image_too_large =>
+      'Изображение слишком большое. Выберите файл меньше 15 МБ.';
+
+  @override
+  String get ng_room_image_unreadable =>
+      'Не удалось прочитать изображение. Выберите PNG, JPEG, WebP или GIF.';
+
+  @override
+  String get ng_room_image_save_failed =>
+      'Не удалось сохранить изображение комнаты.';
+
+  @override
+  String get ng_room_name_section => 'Название комнаты';
+
+  @override
+  String get ng_room_name_save => 'Сохранить название';
+
+  @override
+  String get ng_room_name_saved => 'Комната переименована.';
+
+  @override
+  String get ng_room_context_section => 'Контекст комнаты';
+
+  @override
+  String get ng_room_context_optional => 'Необязательно';
+
+  @override
+  String get ng_room_purpose_label => 'Назначение';
+
+  @override
+  String get ng_room_purpose_hint => 'Для чего нужна эта комната';
+
+  @override
+  String get ng_room_notes_label => 'Общие заметки';
+
+  @override
+  String get ng_room_notes_hint =>
+      'Контекст, который должен учитывать каждый участник';
+
+  @override
+  String get ng_room_who_replies => 'Кто отвечает';
+
+  @override
+  String get ng_room_routing_everyone => 'Все';
+
+  @override
+  String get ng_room_routing_lead => 'Ведущий';
+
+  @override
+  String get ng_room_routing_auto => 'Авто';
+
+  @override
+  String get ng_room_lead_label => 'Ведущий участник';
+
+  @override
+  String get ng_room_lead_required => 'Выберите ведущего участника.';
+
+  @override
+  String get ng_room_context_next_message =>
+      'Участники увидят эти изменения со следующего сообщения.';
+
+  @override
+  String get ng_room_context_save => 'Сохранить контекст';
+
+  @override
+  String get ng_room_context_saved => 'Контекст комнаты сохранён.';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return 'Комната создана, но не удалось сохранить её контекст: $error';
+  }
+
+  @override
+  String get ng_room_members_section => 'Участники';
+
+  @override
+  String get ng_room_members_idle_note =>
+      'Менять участников можно только пока комната не занята.';
+
+  @override
+  String get ng_room_members_peer_locked =>
+      'Агенты с других шлюзов остаются в этой комнате.';
+
+  @override
+  String get ng_room_members_save => 'Сохранить участников';
+
+  @override
+  String get ng_room_members_saved => 'Состав комнаты обновлён.';
+
+  @override
+  String get ng_room_changed_reloaded =>
+      'Эта комната изменилась. Загружены актуальные настройки.';
+
+  @override
+  String get ng_room_disband_section => 'Опасная зона';
+
+  @override
+  String get ng_room_disband => 'Распустить комнату';
+
+  @override
+  String get ng_room_disband_hint =>
+      'Роспуск навсегда закрывает эту комнату и останавливает её работу.';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return 'Распустить «$name»?';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      'Это действие необратимо. Вся текущая работа в этой комнате будет остановлена.';
+
+  @override
+  String get ng_room_disbanded => 'Комната распущена.';
+
+  @override
+  String ng_room_options(String name) {
+    return 'Параметры для «$name»';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      'Этот сервер Hermes не поддерживает изменение настроек комнаты из Ares.';
 }

@@ -41,6 +41,7 @@ part 'profile_dashboard_transport.dart';
 part 'host_dashboard_transport.dart';
 part 'host_terminal_socket.dart';
 part 'kanban_dashboard_transport.dart';
+part 'browser_view_dashboard_transport.dart';
 part 'genui_dashboard_transport.dart';
 
 /// The API server answered `session_not_found` for this exact stored id.

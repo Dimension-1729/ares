@@ -7,6 +7,7 @@ import '../../core/widgets/markdown_file_preview.dart';
 import '../../l10n/app_localizations.dart';
 import '../nextgen_l10n.dart';
 import '../theme/nextgen_theme.dart';
+import 'server_plugins_page.dart';
 
 /// The bundled "phone use on a remote Hermes server" guide, rendered offline
 /// from the app's own asset (no network, nothing published needed).
@@ -56,6 +57,16 @@ class _PhoneUseRemoteGuidePageState extends State<PhoneUseRemoteGuidePage> {
         surfaceTintColor: Colors.transparent,
         title: Text(l.ng_phone_use_remote_guide_title),
         actions: [
+          IconButton(
+            key: const ValueKey('phone-use-guide-server-plugins'),
+            tooltip: l.ng_server_plugins_title,
+            icon: const Icon(Icons.extension_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const NgServerPluginsPage(),
+              ),
+            ),
+          ),
           IconButton(
             key: const ValueKey('phone-use-guide-github'),
             tooltip: l.ng_phone_use_remote_guide_open_github,

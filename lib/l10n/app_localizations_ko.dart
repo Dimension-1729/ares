@@ -16891,4 +16891,559 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_host_browser_title => '호스트 브라우저';
+
+  @override
+  String get ng_host_browser_more_subtitle => 'Hermes가 자기 컴퓨터에서 쓰는 브라우저 보기';
+
+  @override
+  String get ng_host_browser_not_installed_title => '이 Hermes에는 설정되어 있지 않습니다';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '이 Hermes 서버에는 ares_browser_view 플러그인이 필요합니다. 서버의 플러그인 폴더에 복사하고 활성화한 뒤 대시보드를 다시 시작하세요.';
+
+  @override
+  String get ng_host_browser_open_guide => '설정 안내 열기';
+
+  @override
+  String get ng_host_browser_not_configured_title => '이 Hermes에는 브라우저가 없습니다';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '이 Hermes 프로필에는 Camofox 브라우저가 설정되어 있지 않습니다(CAMOFOX_URL).';
+
+  @override
+  String get ng_host_browser_unreachable_title => '브라우저가 응답하지 않습니다';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes가 Camofox 브라우저에 연결할 수 없습니다. Hermes 컴퓨터에서 실행 중인지 확인하세요.';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '열린 페이지 없음';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'Hermes가 브라우저 도구로 페이지를 열면 여기에 표시됩니다.';
+
+  @override
+  String get ng_host_browser_error_title => '호스트 브라우저를 불러오지 못했습니다';
+
+  @override
+  String get ng_host_browser_untitled => '제목 없는 페이지';
+
+  @override
+  String get ng_host_browser_pages => '열린 페이지';
+
+  @override
+  String get ng_host_browser_control => '제어';
+
+  @override
+  String get ng_host_browser_control_off =>
+      '보기 전용입니다. 켜면 페이지를 탭하고 스크롤하고 입력할 수 있습니다.';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '탭과 입력은 Hermes 컴퓨터의 브라우저로 전송됩니다. Hermes가 동시에 사용 중일 수 있습니다.';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title의 실시간 화면';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '웹 주소';
+
+  @override
+  String get ng_host_browser_go => '이동';
+
+  @override
+  String get ng_host_browser_type_hint => '페이지에 입력';
+
+  @override
+  String get ng_host_browser_send_text => '텍스트 보내기';
+
+  @override
+  String get ng_host_browser_back => '뒤로';
+
+  @override
+  String get ng_host_browser_forward => '앞으로';
+
+  @override
+  String get ng_host_browser_reload => '새로 고침';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '$key 누르기';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '해당 페이지가 닫혔습니다.';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      '웹 주소(http 또는 https)만 열 수 있습니다.';
+
+  @override
+  String get ng_host_browser_input_refused => '브라우저가 해당 동작을 받아들이지 않았습니다.';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '사이드바에 에이전트 표시';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      '최근 채팅 위에 에이전트, 그룹 채팅 및 에이전트 세션을 표시합니다';
+
+  @override
+  String get ng_sidebar_agents_expand => '에이전트 섹션 펼치기';
+
+  @override
+  String get ng_sidebar_agents_collapse => '에이전트 섹션 접기';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '에이전트 열기';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '그룹 채팅';
+
+  @override
+  String get ng_sidebar_agents_sessions => '에이전트 세션';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '모두 표시 ($count)';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '간략히 표시';
+
+  @override
+  String get ng_sidebar_agents_loading => '에이전트 불러오는 중…';
+
+  @override
+  String get ng_sidebar_agents_empty => '아직 에이전트가 없습니다';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '에이전트를 불러오지 못했습니다';
+
+  @override
+  String get ng_agent_browser_title => '에이전트 브라우저';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '지켜보는 가운데 Hermes가 Ares 안에서 웹 페이지를 열고 조작하도록 허용';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      '에이전트 브라우저 webview 미리보기 클릭 입력 자동화';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes가 지켜보는 가운데 Ares 안에서 웹 페이지를 열고 읽으며 클릭하거나 입력할 수 있습니다. 페이지는 이 기기의 Ares 전용 브라우저 저장소에서 실행됩니다. 비밀번호와 카드 필드는 Hermes에게 절대 노출되지 않으며 언제든 제어권을 가져올 수 있습니다.';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux에서는 사용할 수 없음';
+
+  @override
+  String get ng_agent_browser_clear_data => '브라우징 데이터 지우기';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '이 기기의 에이전트 브라우저에 저장된 쿠키 및 사이트 저장소 삭제';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      '에이전트 브라우저 데이터를 지울까요?';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '에이전트 브라우저에서 로그인한 웹사이트에서 로그아웃되며 이 기기의 쿠키와 로컬 저장소가 삭제됩니다.';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '에이전트 브라우저 데이터를 지웠습니다';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes가 조작 중';
+
+  @override
+  String get ng_agent_browser_user_control => '직접 제어 중';
+
+  @override
+  String get ng_agent_browser_take_over => '제어 가져오기';
+
+  @override
+  String get ng_agent_browser_hand_back => '제어 넘기기';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '상호작용하려면 제어를 가져오세요';
+
+  @override
+  String get ng_agent_browser_back => '뒤로';
+
+  @override
+  String get ng_agent_browser_forward => '앞으로';
+
+  @override
+  String get ng_agent_browser_reload => '새로고침';
+
+  @override
+  String get ng_agent_browser_stop => '불러오기 중지';
+
+  @override
+  String get ng_agent_browser_open_external => '시스템 브라우저에서 열기';
+
+  @override
+  String get ng_agent_browser_close => '에이전트 브라우저 닫기';
+
+  @override
+  String get ng_agent_browser_collapse => '에이전트 브라우저 접기';
+
+  @override
+  String get ng_agent_browser_expand => '에이전트 브라우저 열기';
+
+  @override
+  String get ng_agent_browser_url_hint => '웹 주소 입력';
+
+  @override
+  String get ng_agent_browser_edit_url => '주소 편집';
+
+  @override
+  String get ng_agent_browser_activity_title => '에이전트 활동';
+
+  @override
+  String get ng_agent_browser_activity_empty => '이 페이지에서 아직 에이전트 작업이 없습니다.';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes가 Ares에서 페이지를 열려고 합니다';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '에이전트 브라우저를 켜면 Hermes가 채팅 옆에서 웹 페이지를 열고 조작할 수 있습니다. 비밀번호와 카드 필드는 숨겨지며 언제든 제어권을 가져올 수 있습니다.';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '에이전트 브라우저 켜기';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '나중에';
+
+  @override
+  String get ng_agent_browser_linux_notice => '에이전트 브라우저는 Linux에서 사용할 수 없습니다.';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      '위에 웹 주소를 입력해 로그인하거나 탐색한 뒤 준비되면 Hermes에게 제어를 넘기세요.';
+
+  @override
+  String get ng_agent_browser_open_menu => '에이전트 브라우저 열기';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '에이전트 브라우저를 켤까요?';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '켜고 열기';
+
+  @override
+  String get ng_agent_browser_dismiss => '닫기';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '‘$target’ 클릭';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '‘$target’에 입력';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '‘$target’ 위에 올림';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '‘$target’ 누름';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '페이지 스크롤';
+
+  @override
+  String get ng_agent_browser_act_read => '페이지 읽기';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '채팅에 호스트 브라우저 표시';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes가 자기 컴퓨터의 브라우저를 쓰는 동안 메시지 입력란 위에 막대를 표시합니다. 누르면 지켜볼 수 있습니다.';
+
+  @override
+  String get ng_host_browser_dock_open => '호스트 브라우저 보기';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes가 브라우저를 사용 중';
+
+  @override
+  String get ng_host_browser_install => '이 서버에 설치';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '호스트 브라우저 플러그인을 설치할까요?';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares가 이 Hermes 서버에 github.com/rusty4444/ares에서 ares_browser_view 플러그인을 내려받아 켜 달라고 요청합니다. 이 플러그인은 Ares가 브라우저 화면을 읽는 페이지를 대시보드 자체 로그인 뒤에 추가합니다. 도구를 추가하지 않으며 모델에는 아무것도 바뀌지 않습니다.';
+
+  @override
+  String get ng_host_browser_installing => '설치 중…';
+
+  @override
+  String get ng_host_browser_install_failed => '플러그인이 설치되지 않았습니다.';
+
+  @override
+  String get ng_host_browser_restart_title => '설치됨. 다시 시작하면 완료됩니다';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '플러그인이 서버에 있지만 이 Hermes는 시작할 때만 불러옵니다. 호스트에서 게이트웨이를 다시 시작한 뒤 여기로 돌아오세요. 다시 시작하면 실행 중인 채팅이 중단됩니다.';
+
+  @override
+  String get ng_host_browser_open_host => '호스트 열기';
+
+  @override
+  String get ng_host_browser_setup_link => '서버에서 설정';
+
+  @override
+  String get ng_server_plugins_title => '서버 플러그인';
+
+  @override
+  String get ng_server_plugins_more_subtitle => 'Ares 기능에 필요한 것을 Hermes에 설치';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '이 플러그인들은 Hermes 서버에서 실행됩니다. Ares가 Hermes에 내려받아 켜 달라고 요청하며, 확인하기 전에는 아무것도 설치되지 않습니다.';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '설치 후 플러그인이 동작하지 않으면 호스트에서 게이트웨이를 다시 시작하세요. 다시 시작하면 실행 중인 채팅이 중단됩니다.';
+
+  @override
+  String get ng_server_plugins_state_on => '설치됨';
+
+  @override
+  String get ng_server_plugins_state_off => '설치됨, 꺼짐';
+
+  @override
+  String get ng_server_plugins_state_missing => '설치되지 않음';
+
+  @override
+  String get ng_server_plugins_enable => '켜기';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '$name을(를) 설치할까요?';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares가 이 Hermes 서버에 $source에서 $name을(를) 내려받아 켜 달라고 요청합니다.';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 설치 완료.';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      '이 Hermes에서는 Ares로 플러그인을 나열하거나 설치할 수 없습니다.';
+
+  @override
+  String get ng_server_plugins_also_needed => '추가로 필요';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '호스트 브라우저: Hermes가 자기 컴퓨터에서 쓰는 브라우저를 보여 줍니다.';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'Hermes가 조작하는 브라우저이며, 호스트 브라우저에 표시됩니다.';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'Camofox 브라우저 서버와 Hermes 서버의 CAMOFOX_URL 설정.';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => 'UnifiedPush를 통한 백그라운드 알림.';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      '서버의 서명 키와 설정. 푸시 설정 안내를 참고하세요.';
+
+  @override
+  String get ng_server_plugins_connector_for => '푸시 알림을 위해 이 기기를 페어링합니다.';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      '커넥터가 접근할 수 있는 푸시 릴레이(예: Ares 푸시 릴레이).';
+
+  @override
+  String get ng_server_plugins_relay_for => '커넥터의 알림을 Ares로 전달합니다.';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '릴레이 서비스 자체. 서버에서 Ares 저장소의 install.sh로 시작합니다.';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      '채팅이 휴대전화가 아니라 이 서버에서 실행될 때의 휴대전화 사용.';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '클라이언트 도구를 지원하는 Hermes. 오래된 서버에는 휴대전화 사용 안내의 패치가 필요합니다.';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '$name의 세션 보기';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '$name의 세션 숨기기';
+  }
+
+  @override
+  String get ng_room_settings => '룸 설정';
+
+  @override
+  String get ng_room_image_section => '룸 이미지';
+
+  @override
+  String get ng_room_image_choose => '이미지 선택';
+
+  @override
+  String get ng_room_image_use_faces => '멤버 얼굴 사용';
+
+  @override
+  String get ng_room_image_device_only => '이 이미지는 이 기기에만 저장됩니다.';
+
+  @override
+  String get ng_room_image_too_large => '이미지가 너무 큽니다. 15 MB 이하의 이미지를 선택하세요.';
+
+  @override
+  String get ng_room_image_unreadable =>
+      '이미지를 읽을 수 없습니다. PNG, JPEG, WebP 또는 GIF를 선택하세요.';
+
+  @override
+  String get ng_room_image_save_failed => '룸 이미지를 저장하지 못했습니다.';
+
+  @override
+  String get ng_room_name_section => '룸 이름';
+
+  @override
+  String get ng_room_name_save => '이름 저장';
+
+  @override
+  String get ng_room_name_saved => '룸 이름이 변경되었습니다.';
+
+  @override
+  String get ng_room_context_section => '룸 컨텍스트';
+
+  @override
+  String get ng_room_context_optional => '선택 사항';
+
+  @override
+  String get ng_room_purpose_label => '목적';
+
+  @override
+  String get ng_room_purpose_hint => '이 룸의 용도';
+
+  @override
+  String get ng_room_notes_label => '공유 메모';
+
+  @override
+  String get ng_room_notes_hint => '모든 멤버가 참고해야 할 배경 정보';
+
+  @override
+  String get ng_room_who_replies => '응답 주체';
+
+  @override
+  String get ng_room_routing_everyone => '모두';
+
+  @override
+  String get ng_room_routing_lead => '리드';
+
+  @override
+  String get ng_room_routing_auto => '자동';
+
+  @override
+  String get ng_room_lead_label => '리드 멤버';
+
+  @override
+  String get ng_room_lead_required => '리드 멤버를 선택하세요.';
+
+  @override
+  String get ng_room_context_next_message => '멤버들은 다음 메시지부터 이 변경 사항을 보게 됩니다.';
+
+  @override
+  String get ng_room_context_save => '컨텍스트 저장';
+
+  @override
+  String get ng_room_context_saved => '룸 컨텍스트가 저장되었습니다.';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '룸은 만들어졌지만 컨텍스트를 저장하지 못했습니다: $error';
+  }
+
+  @override
+  String get ng_room_members_section => '멤버';
+
+  @override
+  String get ng_room_members_idle_note => '룸이 유휴 상태일 때만 멤버를 변경할 수 있습니다.';
+
+  @override
+  String get ng_room_members_peer_locked => '다른 게이트웨이의 에이전트는 이 룸에 유지됩니다.';
+
+  @override
+  String get ng_room_members_save => '멤버 저장';
+
+  @override
+  String get ng_room_members_saved => '룸 멤버가 업데이트되었습니다.';
+
+  @override
+  String get ng_room_changed_reloaded => '이 룸이 변경되었습니다. 최신 설정을 다시 불러왔습니다.';
+
+  @override
+  String get ng_room_disband_section => '위험 구역';
+
+  @override
+  String get ng_room_disband => '룸 해산';
+
+  @override
+  String get ng_room_disband_hint => '해산하면 이 룸이 영구적으로 닫히고 진행 중인 작업이 중지됩니다.';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '$name을(를) 해산할까요?';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      '이 작업은 영구적이며 되돌릴 수 없습니다. 이 룸에서 실행 중인 작업은 모두 중지됩니다.';
+
+  @override
+  String get ng_room_disbanded => '룸이 해산되었습니다.';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 옵션';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      '이 Hermes 서버는 Ares에서 룸 설정 변경을 지원하지 않습니다.';
 }

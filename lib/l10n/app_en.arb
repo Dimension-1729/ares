@@ -13938,5 +13938,228 @@
         "type": "int"
       }
     }
-  }
+  },
+  "ng_host_browser_title": "Host browser",
+  "ng_host_browser_more_subtitle": "Watch the browser Hermes uses on its own computer",
+  "ng_host_browser_not_installed_title": "Not set up on this Hermes",
+  "ng_host_browser_not_installed_body": "This Hermes server needs the ares_browser_view plugin. Copy it into the server's plugins folder, enable it and restart the dashboard.",
+  "ng_host_browser_open_guide": "Open the setup guide",
+  "ng_host_browser_not_configured_title": "No browser on this Hermes",
+  "ng_host_browser_not_configured_body": "This Hermes profile has no Camofox browser configured (CAMOFOX_URL).",
+  "ng_host_browser_unreachable_title": "The browser isn't answering",
+  "ng_host_browser_unreachable_body": "Hermes can't reach its Camofox browser. Check that it is running on the Hermes computer.",
+  "ng_host_browser_no_tabs_title": "Nothing open",
+  "ng_host_browser_no_tabs_body": "When Hermes opens a page with its browser tools, it appears here.",
+  "ng_host_browser_error_title": "Couldn't load the host browser",
+  "ng_host_browser_untitled": "Untitled page",
+  "ng_host_browser_pages": "Open pages",
+  "ng_host_browser_control": "Control",
+  "ng_host_browser_control_off": "Watching only. Switch on to tap, scroll and type in the page.",
+  "ng_host_browser_control_on": "Your taps and typing go to the browser on the Hermes computer. Hermes may be using it at the same time.",
+  "ng_host_browser_picture_of": "Live picture of {title}",
+  "@ng_host_browser_picture_of": {
+    "description": "Accessibility label of the live picture of a web page; {title} is the page's title.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_host_browser_address_hint": "Web address",
+  "ng_host_browser_go": "Go",
+  "ng_host_browser_type_hint": "Type into the page",
+  "ng_host_browser_send_text": "Send text",
+  "ng_host_browser_back": "Back",
+  "ng_host_browser_forward": "Forward",
+  "ng_host_browser_reload": "Reload",
+  "ng_host_browser_press_key": "Press {key}",
+  "@ng_host_browser_press_key": {
+    "description": "Tooltip of a button that presses one keyboard key in the host's browser; {key} is the key's name, e.g. Enter.",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_host_browser_tab_closed": "That page was closed.",
+  "ng_host_browser_address_refused": "Only web addresses (http or https) can be opened.",
+  "ng_host_browser_input_refused": "The browser didn't accept that.",
+  "ng_sidebar_agents_setting_title": "Show agents in the sidebar",
+  "ng_sidebar_agents_setting_subtitle": "List agents, group chats and agent sessions above your recent chats",
+  "ng_sidebar_agents_expand": "Expand Agents section",
+  "ng_sidebar_agents_collapse": "Collapse Agents section",
+  "ng_sidebar_agents_open_menu": "Open Agents",
+  "ng_sidebar_agents_group_chats": "Group chats",
+  "ng_sidebar_agents_sessions": "Agent sessions",
+  "ng_sidebar_agents_show_all": "Show all ({count})",
+  "@ng_sidebar_agents_show_all": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_sidebar_agents_show_less": "Show fewer",
+  "ng_sidebar_agents_loading": "Loading agents…",
+  "ng_sidebar_agents_empty": "No agents yet",
+  "ng_sidebar_agents_load_failed": "Could not load agents",
+  "ng_agent_browser_title": "Agent browser",
+  "ng_agent_browser_settings_subtitle": "Let Hermes open and drive web pages inside Ares while you watch",
+  "ng_agent_browser_search_terms": "agent browser webview preview click type automate",
+  "ng_agent_browser_settings_desc": "Hermes can open web pages inside Ares, read them and click or type in them while you watch. Pages run in Ares’s own browser storage on this device. Hermes never sees passwords or card fields, and you can take over at any time.",
+  "ng_agent_browser_not_available_linux": "Not available on Linux",
+  "ng_agent_browser_clear_data": "Clear browsing data",
+  "ng_agent_browser_clear_data_subtitle": "Remove cookies and site storage kept by the Agent browser on this device",
+  "ng_agent_browser_clear_data_confirm_title": "Clear Agent browser data?",
+  "ng_agent_browser_clear_data_confirm_body": "This signs you out of websites open in the Agent browser and removes their cookies and local storage on this device.",
+  "ng_agent_browser_clear_data_done": "Agent browser data cleared",
+  "ng_agent_browser_hermes_driving": "Hermes is driving",
+  "ng_agent_browser_user_control": "You’re in control",
+  "ng_agent_browser_take_over": "Take over",
+  "ng_agent_browser_hand_back": "Hand back",
+  "ng_agent_browser_take_over_hint": "Take over to interact",
+  "ng_agent_browser_back": "Back",
+  "ng_agent_browser_forward": "Forward",
+  "ng_agent_browser_reload": "Reload",
+  "ng_agent_browser_stop": "Stop loading",
+  "ng_agent_browser_open_external": "Open in system browser",
+  "ng_agent_browser_close": "Close Agent browser",
+  "ng_agent_browser_collapse": "Minimise Agent browser",
+  "ng_agent_browser_expand": "Open Agent browser",
+  "ng_agent_browser_url_hint": "Enter a web address",
+  "ng_agent_browser_edit_url": "Edit address",
+  "ng_agent_browser_activity_title": "Agent activity",
+  "ng_agent_browser_activity_empty": "No agent actions yet on this page.",
+  "ng_agent_browser_consent_title": "Hermes wants to open a page in Ares",
+  "ng_agent_browser_consent_body": "Turn on the Agent browser so Hermes can open and drive web pages beside the chat. Passwords and card fields stay hidden, and you can take over any time.",
+  "ng_agent_browser_consent_turn_on": "Turn on Agent browser",
+  "ng_agent_browser_consent_not_now": "Not now",
+  "ng_agent_browser_linux_notice": "Agent browser is not available on Linux.",
+  "ng_agent_browser_empty_hint": "Enter a web address above to sign in or browse, then hand back to Hermes when ready.",
+  "ng_agent_browser_open_menu": "Open Agent browser",
+  "ng_agent_browser_enable_prompt_title": "Turn on Agent browser?",
+  "ng_agent_browser_enable_and_open": "Turn on & open",
+  "ng_agent_browser_dismiss": "Dismiss",
+  "ng_agent_browser_act_clicked": "Clicked ‘{target}’",
+  "@ng_agent_browser_act_clicked": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_agent_browser_act_typed": "Typed into ‘{target}’",
+  "@ng_agent_browser_act_typed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_agent_browser_act_hovered": "Hovered ‘{target}’",
+  "@ng_agent_browser_act_hovered": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_agent_browser_act_pressed": "Pressed ‘{target}’",
+  "@ng_agent_browser_act_pressed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_agent_browser_act_scrolled": "Scrolled page",
+  "ng_agent_browser_act_read": "Read page",
+  "ng_host_browser_chat_setting_title": "Show the host browser in chats",
+  "ng_host_browser_chat_setting_subtitle": "A bar above the message box while Hermes uses the browser on its own computer. Tap it to watch.",
+  "ng_host_browser_dock_open": "Watch the host browser",
+  "ng_host_browser_dock_using": "Hermes is using its browser",
+  "ng_host_browser_install": "Install on this server",
+  "ng_host_browser_install_confirm_title": "Install the Host browser plugin?",
+  "ng_host_browser_install_confirm_body": "Ares will ask this Hermes server to download the ares_browser_view plugin from github.com/rusty4444/ares and switch it on. The plugin adds the pages Ares reads the browser picture from, behind the dashboard's own sign-in. It adds no tools and changes nothing for the model.",
+  "ng_host_browser_installing": "Installing…",
+  "ng_host_browser_install_failed": "The plugin was not installed.",
+  "ng_host_browser_restart_title": "Installed. Restart to finish",
+  "ng_host_browser_restart_body": "The plugin is on the server, but this Hermes loads it only when it starts. Restart the gateway from Host, then come back here. A restart interrupts running chats.",
+  "ng_host_browser_open_host": "Open Host",
+  "ng_host_browser_setup_link": "Set up on the server",
+  "ng_server_plugins_title": "Server plugins",
+  "ng_server_plugins_more_subtitle": "Install what Ares features need on your Hermes",
+  "ng_server_plugins_intro": "These plugins run on your Hermes server. Ares asks Hermes to download one and switch it on; nothing is installed until you confirm.",
+  "ng_server_plugins_restart_note": "If a plugin does not work after installing, restart the gateway from Host. A restart interrupts running chats.",
+  "ng_server_plugins_state_on": "Installed",
+  "ng_server_plugins_state_off": "Installed, switched off",
+  "ng_server_plugins_state_missing": "Not installed",
+  "ng_server_plugins_enable": "Switch on",
+  "ng_server_plugins_confirm_title": "Install {name}?",
+  "@ng_server_plugins_confirm_title": {"placeholders": {"name": {"type": "String"}}},
+  "ng_server_plugins_confirm_body": "Ares will ask this Hermes server to download {name} from {source} and switch it on.",
+  "@ng_server_plugins_confirm_body": {"placeholders": {"name": {"type": "String"}, "source": {"type": "String"}}},
+  "ng_server_plugins_installed": "{name} is installed.",
+  "@ng_server_plugins_installed": {"placeholders": {"name": {"type": "String"}}},
+  "ng_server_plugins_unavailable": "This Hermes cannot list or install plugins from Ares.",
+  "ng_server_plugins_also_needed": "Also needed",
+  "ng_server_plugins_host_browser_for": "Host browser: shows the browser Hermes uses on its own computer.",
+  "ng_server_plugins_camofox_for": "The browser Hermes drives, which Host browser shows.",
+  "ng_server_plugins_camofox_note": "A Camofox browser server, with CAMOFOX_URL set on the Hermes server.",
+  "ng_server_plugins_mobile_push_for": "Background notifications over UnifiedPush.",
+  "ng_server_plugins_mobile_push_note": "A signing key and settings on the server. See the push setup guide.",
+  "ng_server_plugins_connector_for": "Pairs this device for push notifications.",
+  "ng_server_plugins_connector_note": "A push relay the connector can reach, such as the Ares push relay.",
+  "ng_server_plugins_relay_for": "Delivers the connector's notifications to Ares.",
+  "ng_server_plugins_relay_note": "The relay service itself, started on the server with install.sh from the Ares repository.",
+  "ng_server_plugins_phone_for": "Phone use when the chat runs on this server instead of on the phone.",
+  "ng_server_plugins_phone_note": "A Hermes with client tool support. Older servers need the patch in the phone use guide.",
+  "ng_sidebar_agent_sessions_show": "Show {name}'s sessions",
+  "@ng_sidebar_agent_sessions_show": {"placeholders": {"name": {"type": "String"}}},
+  "ng_sidebar_agent_sessions_hide": "Hide {name}'s sessions",
+  "@ng_sidebar_agent_sessions_hide": {"placeholders": {"name": {"type": "String"}}},
+  "ng_room_settings": "Room settings",
+  "ng_room_image_section": "Room image",
+  "ng_room_image_choose": "Choose image",
+  "ng_room_image_use_faces": "Use member faces",
+  "ng_room_image_device_only": "This image is kept on this device.",
+  "ng_room_image_too_large": "That image is too large. Choose one under 15 MB.",
+  "ng_room_image_unreadable": "Could not read that image. Choose a PNG, JPEG, WebP or GIF.",
+  "ng_room_image_save_failed": "Could not save that room image.",
+  "ng_room_name_section": "Room name",
+  "ng_room_name_save": "Save name",
+  "ng_room_name_saved": "Room renamed.",
+  "ng_room_context_section": "Room context",
+  "ng_room_context_optional": "Optional",
+  "ng_room_purpose_label": "Purpose",
+  "ng_room_purpose_hint": "What this room is for",
+  "ng_room_notes_label": "Shared notes",
+  "ng_room_notes_hint": "Background details every member should keep in mind",
+  "ng_room_who_replies": "Who replies",
+  "ng_room_routing_everyone": "Everyone",
+  "ng_room_routing_lead": "Lead",
+  "ng_room_routing_auto": "Auto",
+  "ng_room_lead_label": "Lead member",
+  "ng_room_lead_required": "Choose a lead member.",
+  "ng_room_context_next_message": "Members see these changes from the next message.",
+  "ng_room_context_save": "Save context",
+  "ng_room_context_saved": "Room context saved.",
+  "ng_room_context_create_failed": "Room created, but its context could not be saved: {error}",
+  "@ng_room_context_create_failed": {"placeholders": {"error": {"type": "String"}}},
+  "ng_room_members_section": "Members",
+  "ng_room_members_idle_note": "Members can only be changed while the room is idle.",
+  "ng_room_members_peer_locked": "Agents from other gateways stay in this room.",
+  "ng_room_members_save": "Save members",
+  "ng_room_members_saved": "Room members updated.",
+  "ng_room_changed_reloaded": "This room changed. Reloaded the latest settings.",
+  "ng_room_disband_section": "Danger zone",
+  "ng_room_disband": "Disband room",
+  "ng_room_disband_hint": "Disbanding permanently closes this room and stops its work.",
+  "ng_room_disband_confirm_title": "Disband {name}?",
+  "@ng_room_disband_confirm_title": {"placeholders": {"name": {"type": "String"}}},
+  "ng_room_disband_confirm_body": "This is permanent and cannot be undone. Any running work in this room will be stopped.",
+  "ng_room_disbanded": "Room disbanded.",
+  "ng_room_options": "Options for {name}",
+  "@ng_room_options": {"placeholders": {"name": {"type": "String"}}},
+  "ng_room_no_server_settings": "This Hermes server does not support changing room settings from Ares."
 }

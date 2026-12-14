@@ -4,6 +4,7 @@
 // notification routing signals, and idempotent one-time Classic preference
 // migration.
 import 'package:flutter/material.dart';
+import '../core/agent_browser/agent_browser_platform.dart';
 import '../core/services/notification_approval_authority.dart';
 import '../core/services/server_profile_switcher.dart';
 import '../core/services/theme_preference.dart';
@@ -111,6 +112,14 @@ bool routeNotificationAnswerToNextGen({
 /// ChatService does.
 final ValueNotifier<bool> nextGenTurnActive = ValueNotifier(false);
 
+/// Whether the collapsible Agents section is shown in the NextGen sessions
+/// sidebar. Default ON; loaded at startup by [NextGenPreferences.load].
+final ValueNotifier<bool> nextGenSidebarAgentsEnabled = ValueNotifier(true);
+
+/// Whether a chat shows the Host browser bar above the composer while Hermes
+/// uses the browser on its own computer. Default ON.
+final ValueNotifier<bool> nextGenHostBrowserInChat = ValueNotifier(true);
+
 /// The accents NextGen offers (Kyllene's palette: one blue, five others).
 enum NgAccent { blue, violet, green, orange, pink, teal }
 
@@ -145,6 +154,11 @@ abstract final class NextGenPreferences {
   static const pureBlackKey = 'nextgen_pure_black';
   static const glowKey = 'nextgen_glow';
   static const wheelModelPickerKey = 'nextgen_wheel_model_picker';
+  static const sidebarAgentsKey = 'nextgen_sidebar_agents';
+  static const hostBrowserInChatKey = 'nextgen_host_browser_in_chat';
+  static const sidebarAgentsCollapsedKey = 'nextgen_sidebar_agents_collapsed';
+  static const sidebarCollapsedAgentsKeyPrefix =
+      'nextgen_sidebar_agents_folded.';
   static const starredModelsKey = 'nextgen_starred_models';
   static const recentModelsKey = 'nextgen_recent_models';
   static const lastSessionKeyPrefix = 'nextgen_last_session.';
@@ -227,6 +241,9 @@ abstract final class NextGenPreferences {
     }
     look.pureBlack = prefs.getBool(pureBlackKey) ?? false;
     look.glow = prefs.getBool(glowKey) ?? true;
+    nextGenSidebarAgentsEnabled.value = showSidebarAgents(prefs);
+    nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
+    AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>
@@ -270,6 +287,57 @@ abstract final class NextGenPreferences {
     bool value,
   ) => prefs.setBool(wheelModelPickerKey, value);
 
+  static bool showSidebarAgents(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(sidebarAgentsKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> setShowSidebarAgents(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenSidebarAgentsEnabled.value = value;
+    await prefs.setBool(sidebarAgentsKey, value);
+  }
+
+  static bool hostBrowserInChat(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(hostBrowserInChatKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> setHostBrowserInChat(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenHostBrowserInChat.value = value;
+    await prefs.setBool(hostBrowserInChatKey, value);
+  }
+
+  static bool sidebarAgentsCollapsed(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(sidebarAgentsCollapsedKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> setSidebarAgentsCollapsed(
+    SharedPreferences prefs,
+    bool collapsed,
+  ) async {
+    try {
+      await prefs.setBool(sidebarAgentsCollapsedKey, collapsed);
+    } catch (_) {
+      // Collapse state still holds for this visit if storage fails.
+    }
+  }
+
   static List<String> starredModels(SharedPreferences prefs) =>
       prefs.getStringList(starredModelsKey) ?? const [];
 
@@ -292,6 +360,13 @@ abstract final class NextGenPreferences {
   static const highlightRepliesKey = 'nextgen_highlight_replies';
   static bool highlightReplies(SharedPreferences prefs) =>
       prefs.getBool(highlightRepliesKey) ?? true;
+  static const agentBrowserEnabledKey = AgentBrowserPlatform.enabledPrefKey;
+  static bool agentBrowserEnabled(SharedPreferences prefs) =>
+      prefs.getBool(agentBrowserEnabledKey) ?? false;
+  static Future<void> setAgentBrowserEnabled(
+    SharedPreferences prefs,
+    bool value,
+  ) => AgentBrowserPlatform.instance.setEnabled(value, prefs);
   static const _lastSessionOwnerPrefix = 'nextgen_last_session_owner.';
   static const _defaultProfileMarker = '__default__';
 

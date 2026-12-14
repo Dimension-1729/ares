@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 
+import '../../core/agent_browser/agent_browser_platform.dart';
 import '../../core/parked_automotive.dart';
 import '../../core/models/attachment_draft.dart';
 import '../../core/preview/chat_preview.dart';
@@ -113,6 +114,7 @@ import 'sessions_sidebar.dart';
 import 'slash_command_info.dart';
 import 'brand.dart';
 import 'slash_suggestions.dart';
+import 'agent_browser_pane.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
 import 'generation_speed_scope.dart';
@@ -764,18 +766,70 @@ class _NgChatViewState extends State<NgChatView>
       if (chat.running && mounted) setState(() {});
     });
     _bindLiveEngine();
+    chat.agentBrowser.setViewMounted(true);
+    chat.agentBrowser.addListener(_onAgentBrowserChanged);
     // A wake word routed here (a fresh chat, or this profile after a
     // switch) starts its voice once this view is showing.
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeTakeWakeVoice());
   }
 
+  void _onAgentBrowserChanged() {
+    if (!mounted) return;
+    if (chat.agentBrowser.isOpen && _preview.visible) {
+      setState(_preview.hide);
+    }
+  }
+
+  Future<void> _openAgentBrowserManually() async {
+    final platform = AgentBrowserPlatform.instance;
+    if (!platform.isSupportedPlatform) {
+      if (mounted) {
+        ngToast(
+          context,
+          platform.isLinux
+              ? ngL.ng_agent_browser_not_available_linux
+              : ngL.ng_agent_browser_title,
+        );
+      }
+      return;
+    }
+    if (!AgentBrowserPlatform.enabledNotifier.value) {
+      final enable = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(ngL.ng_agent_browser_enable_prompt_title),
+          content: Text(ngL.ng_agent_browser_settings_desc),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(ngL.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(ngL.ng_agent_browser_enable_and_open),
+            ),
+          ],
+        ),
+      );
+      if (enable != true || !mounted) return;
+      await platform.setEnabled(true);
+    }
+    if (!mounted) return;
+    setState(() {
+      _preview.hide();
+      chat.agentBrowser.openEmptyForUser();
+    });
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final isCurrent = ModalRoute.isCurrentOf(context) != false;
+    chat.agentBrowser.setViewMounted(isCurrent);
     // ModalRoute makes this depend on visibility. As Classic's _revokeVoice:
     // once another route covers the chat (a pushed page, a sheet, a dialog,
     // a menu), it may not keep a live microphone behind it.
-    if (ModalRoute.isCurrentOf(context) == false) {
+    if (!isCurrent) {
       _teardownLiveVoice('routeChanged');
       _cancelDictation();
     }
@@ -795,6 +849,8 @@ class _NgChatViewState extends State<NgChatView>
         unawaited(old.chat.attachmentService.removeAll(recovered));
       }
       old.chat.removeListener(_onChat);
+      old.chat.agentBrowser.removeListener(_onAgentBrowserChanged);
+      old.chat.agentBrowser.setViewMounted(false);
       _checkpoint?.cancel();
       unawaited(_draftWriter.close());
       _hydrating = true;
@@ -803,6 +859,8 @@ class _NgChatViewState extends State<NgChatView>
       _promptRecall.editorChanged();
       _openDraft();
       chat.addListener(_onChat);
+      chat.agentBrowser.addListener(_onAgentBrowserChanged);
+      chat.agentBrowser.setViewMounted(true);
       _breakdownPollTimer?.cancel();
       _breakdownPollTimer = null;
       _breakdownGeneration++;
@@ -1414,6 +1472,8 @@ class _NgChatViewState extends State<NgChatView>
     WidgetsBinding.instance.removeObserver(this);
     CompanionDraft.pending.removeListener(_applyCompanionDraft);
     chat.removeListener(_onChat);
+    chat.agentBrowser.removeListener(_onAgentBrowserChanged);
+    chat.agentBrowser.setViewMounted(false);
     _checkpoint?.cancel();
     unawaited(_draftWriter.close());
     _readAloud.removeListener(_onReadAloud);
@@ -1446,13 +1506,16 @@ class _NgChatViewState extends State<NgChatView>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _wake.setAppForeground(state == AppLifecycleState.resumed);
+    final backgrounded =
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached;
+    chat.agentBrowser.setAppForeground(!backgrounded);
     if (state != AppLifecycleState.resumed) {
       _checkpoint?.cancel();
       unawaited(_draftWriter.flush());
     }
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.hidden ||
-        state == AppLifecycleState.detached) {
+    if (backgrounded) {
       // The live session is tied to the foreground screen: close the peer
       // and stop the tracks on a real background. `inactive` alone is not
       // one: the OS microphone prompt on first use puts the app there while
@@ -2677,29 +2740,32 @@ class _NgChatViewState extends State<NgChatView>
   }
 
   Widget _buildScoped(NgColors c, NextGenGateway gateway) {
-    return _preview.layout(
-      chat: _buildChat(c, gateway),
-      storedId: chat.storedId,
-      service: chat.attachmentService,
-      existing: _drafts,
-      update: setState,
-      commit: (text, crops) {
-        if (_preparing || chat.running) {
-          throw AttachmentDraftException(
-            context.sharedL10n.release_chat_wait_for_composer,
+    return AgentBrowserLayout(
+      controller: chat.agentBrowser,
+      chat: _preview.layout(
+        chat: _buildChat(c, gateway),
+        storedId: chat.storedId,
+        service: chat.attachmentService,
+        existing: _drafts,
+        update: setState,
+        commit: (text, crops) {
+          if (_preparing || chat.running) {
+            throw AttachmentDraftException(
+              context.sharedL10n.release_chat_wait_for_composer,
+            );
+          }
+          // A drop or paste may have staged drafts while the crops prepared.
+          chat.attachmentService.validateRemoteDrafts(
+            [..._drafts, ...crops],
+            maxFileBytes: maxNextGenAttachmentBytes,
+            maxTotalBytes: maxNextGenAttachmentDraftBytes,
           );
-        }
-        // A drop or paste may have staged drafts while the crops prepared.
-        chat.attachmentService.validateRemoteDrafts(
-          [..._drafts, ...crops],
-          maxFileBytes: maxNextGenAttachmentBytes,
-          maxTotalBytes: maxNextGenAttachmentDraftBytes,
-        );
-        setState(() {
-          _drafts.addAll(crops);
-          appendPreviewText(_input, text);
-        });
-      },
+          setState(() {
+            _drafts.addAll(crops);
+            appendPreviewText(_input, text);
+          });
+        },
+      ),
     );
   }
 
@@ -2902,9 +2968,18 @@ class _NgChatViewState extends State<NgChatView>
                             .sharedL10n
                             .release_chat_open_browser_preview,
                         icon: const Icon(Icons.web_asset),
-                        onPressed: () => setState(
-                          () => _preview.open(chat.gateway.workspace, id),
-                        ),
+                        onPressed: () => setState(() {
+                          chat.agentBrowser.close();
+                          _preview.open(chat.gateway.workspace, id);
+                        }),
+                      ),
+                    if (!AgentBrowserPlatform.instance.isParkedBuild &&
+                        AgentBrowserPlatform.instance.isSupportedPlatform)
+                      IconButton(
+                        key: const ValueKey('open-agent-browser'),
+                        tooltip: ngL.ng_agent_browser_open_menu,
+                        icon: const Icon(Icons.public_rounded),
+                        onPressed: () => unawaited(_openAgentBrowserManually()),
                       ),
                     if (showQueue)
                       IconButton(
@@ -2973,9 +3048,13 @@ class _NgChatViewState extends State<NgChatView>
                           }
                           final id = chat.storedId;
                           if (tool == 'browser' && id != null) {
-                            setState(
-                              () => _preview.open(chat.gateway.workspace, id),
-                            );
+                            setState(() {
+                              chat.agentBrowser.close();
+                              _preview.open(chat.gateway.workspace, id);
+                            });
+                          }
+                          if (tool == 'agent-browser') {
+                            unawaited(_openAgentBrowserManually());
                           }
                           if (tool == 'queue' && showQueue) {
                             _openGatewayQueue(chat, parentId!);
@@ -3006,6 +3085,15 @@ class _NgChatViewState extends State<NgChatView>
                                       .sharedL10n
                                       .release_chat_open_browser_preview,
                                 ),
+                              ),
+                            ),
+                          if (!AgentBrowserPlatform.instance.isParkedBuild &&
+                              AgentBrowserPlatform.instance.isSupportedPlatform)
+                            PopupMenuItem(
+                              value: 'agent-browser',
+                              child: ListTile(
+                                leading: const Icon(Icons.public_rounded),
+                                title: Text(ngL.ng_agent_browser_open_menu),
                               ),
                             ),
                           if (showQueue)
@@ -3214,6 +3302,20 @@ class _NgChatViewState extends State<NgChatView>
             retry: _retryCatalogRow,
             onDismiss: () => chat.dismissCatalog(operation.opId),
           ),
+        if (chat.agentBrowserConsentPrompt case final prompt?)
+          AgentBrowserConsentCard(
+            url: prompt.url,
+            onTurnOn: () => unawaited(chat.acceptAgentBrowserConsent()),
+            onNotNow: chat.declineAgentBrowserConsent,
+          ),
+        if (chat.agentBrowserUnsupportedNotice case final notice?)
+          AgentBrowserLinuxNoticeCard(
+            url: notice.url,
+            onDismiss: chat.dismissAgentBrowserUnsupportedNotice,
+          ),
+        if (MediaQuery.sizeOf(context).width <
+            AgentBrowserLayout.wideBreakpoint)
+          AgentBrowserChip(controller: chat.agentBrowser),
         // The composer stays below a setup card: a message
         // sent instead of an answer closes the card.
         if (chat.request?.setupBeat case final card?)

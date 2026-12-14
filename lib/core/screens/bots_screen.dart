@@ -6,10 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 import '../bots/agent_activity.dart';
+import '../bots/bot_face_builder.dart';
 import '../bots/pantheon.dart';
 import '../bots/pantheon_picker.dart';
+import '../bots/room_image_store.dart';
+import '../bots/room_medallion.dart';
 import '../bubbles/agent_bubbles_controller.dart';
 import '../bubbles/agent_bubbles_prefs.dart';
 import '../l10n/l10n.dart';
@@ -30,6 +34,7 @@ import '../../nextgen/ui/nextgen_scope.dart';
 import '../../nextgen/ui/widgets.dart' show ngAgo;
 import 'bot_profile_forms.dart';
 import 'bots_roster_widgets.dart';
+import 'room_settings_screen.dart';
 
 /// Native Bot Mode workspace (`F11`): the bot roster, canonical bot chats,
 /// per-bot routines, multi-bot rooms and the Bot Desktop (status, start/stop,
@@ -161,6 +166,8 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     });
     unawaited(_load());
     unawaited(_loadLocalPantheon());
+    unawaited(_loadRoomImages());
+    RoomImageStore.revision.addListener(_onRoomImagesChanged);
     // Live agent activity for the avatars' halos, while the screen is up.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_pollActivity());
@@ -202,9 +209,6 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     _activityTimer = Timer(next, () => unawaited(_pollActivity()));
   }
 
-  AgentActivity _activityOf(BotRosterProfile bot) => AgentActivityBoard.instance
-      .of(bot.name, [bot.canonicalSessionId, bot.workerSessionId]);
-
   @override
   void didUpdateWidget(covariant BotsScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -224,12 +228,15 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       _panePage = null;
       _paneLoading = false;
       _paneError = null;
+      _roomImages = const {};
       unawaited(_load());
+      unawaited(_loadRoomImages());
     }
   }
 
   @override
   void dispose() {
+    RoomImageStore.revision.removeListener(_onRoomImagesChanged);
     _activityTimer?.cancel();
     ConnectionMutationBarrier.removeListener(_onAccountChanged);
     _cancelThumbnail();
@@ -430,31 +437,38 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// Picks kept on this device, for a gateway that cannot store them.
   Map<String, PantheonLook> _localPantheon = const {};
 
-  String get _pantheonPrefsKey => 'ares.pantheon.${widget.connection.id}';
+  /// Custom group room images kept on this device for [widget.connection].
+  Map<String, Uint8List> _roomImages = const {};
+
+  void _onRoomImagesChanged() {
+    unawaited(_loadRoomImages());
+  }
+
+  Future<void> _loadRoomImages() async {
+    final SharedPreferences prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } on Exception {
+      return;
+    }
+    if (!mounted) return;
+    final images = RoomImageStore.readAll(prefs, widget.connection.id);
+    setState(() => _roomImages = images);
+  }
+
+  String get _pantheonPrefsKey => botPantheonPrefsKey(widget.connection.id);
 
   Future<void> _loadLocalPantheon() async {
-    final String? raw;
+    final SharedPreferences prefs;
     try {
-      raw = (await SharedPreferences.getInstance()).getString(
-        _pantheonPrefsKey,
-      );
+      prefs = await SharedPreferences.getInstance();
     } on Exception {
       // No preference store (or it failed): only the gateway's picks show.
       return;
     }
-    if (raw == null || !mounted) return;
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) return;
-      final looks = <String, PantheonLook>{};
-      for (final entry in decoded.entries) {
-        final look = PantheonLook.fromMeta(entry.value);
-        if (look != null) looks['${entry.key}'] = look;
-      }
-      setState(() => _localPantheon = looks);
-    } on FormatException {
-      // A damaged entry is the same as none.
-    }
+    if (!mounted) return;
+    final looks = readLocalPantheonLooks(prefs, widget.connection.id);
+    if (looks.isNotEmpty) setState(() => _localPantheon = looks);
   }
 
   Future<void> _keepLocalPantheon(String name, PantheonLook look) async {
@@ -476,57 +490,20 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// The agent's god: the one stored on its profile, else the one kept on
   /// this device, else the one its title or name gives it.
   PantheonLook _pantheonOf(BotRosterProfile bot) =>
-      PantheonLook.fromMeta(bot.aresMeta) ??
-      _localPantheon[bot.name] ??
-      PantheonLook(god: defaultPantheonGod(bot.name, title: bot.title).id);
-
-  /// A picture wins over the god unless it is the copy Ares itself
-  /// published for other apps (its hash is in the record): then someone
-  /// uploading a different picture elsewhere shows up here too.
-  bool _showsPicture(BotRosterProfile bot, Uint8List? picture) {
-    if (picture == null) return false;
-    final published = bot.aresMeta['asset_sha'];
-    if (published is! String) return true;
-    return sha256.convert(picture).toString() != published;
-  }
+      botPantheonLook(bot, _localPantheon);
 
   /// The agent's face. Only the roster's own is [keyed]: the same agent is
   /// also drawn in rooms and in the overview.
   /// It wears the agent's live activity: a green, yellow or red halo, and
   /// moves while it works or waits.
-  Widget _face(BotRosterProfile bot, double size, {bool keyed = true}) {
-    final key = keyed ? Key('bots-face-${bot.name}') : null;
-    final picture = _avatarOf(bot);
-    return ListenableBuilder(
-      listenable: AgentActivityBoard.instance,
-      builder: (context, _) {
-        final activity = _activityOf(bot);
-        if (_showsPicture(bot, picture)) {
-          final look = botAppearance(bot.name, bot.look);
-          return AgentActivityHalo(
-            activity: activity,
-            size: size,
-            child: BotFace(
-              key: key,
-              name: bot.name,
-              shape: 'circle',
-              color: look.color,
-              image: picture,
-              size: size,
-            ),
-          );
-        }
-        final look = _pantheonOf(bot);
-        return PantheonMedallion(
-          key: key,
-          god: pantheonGod(look.god) ?? pantheonGods.first,
-          tone: look.tone,
-          size: size,
-          activity: activity,
-        );
-      },
-    );
-  }
+  Widget _face(BotRosterProfile bot, double size, {bool keyed = true}) =>
+      buildBotFace(
+        bot,
+        size,
+        picture: _avatarOf(bot),
+        localPantheon: _localPantheon,
+        faceKey: keyed ? Key('bots-face-${bot.name}') : null,
+      );
 
   /// Opens the picker and stores the choice on the agent's profile, so every
   /// device draws the same god. A gateway that cannot store it keeps the
@@ -1616,60 +1593,39 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
 
   /// What an agent is, in a line: its role when that is short, and its
   /// model.
-  String _agentLine(BotRosterProfile bot) {
-    final role = bot.description.trim();
-    return [
-      if (role.isNotEmpty && role.length <= 28) role,
-      bot.model.isNotEmpty ? bot.model : context.sharedL10n.ng_bots_no_model,
-    ].join(' · ');
-  }
+  String _agentLine(BotRosterProfile bot) =>
+      botAgentLine(bot, noModelLabel: context.sharedL10n.ng_bots_no_model);
 
   BotChatPage _chatPage(
     BotRosterProfile bot,
     CanonicalChat chat, {
     bool embedded = false,
-  }) => BotChatPage(
-    key: embedded ? ValueKey('pane-${chat.profile}-${chat.sessionId}') : null,
+  }) => buildBotChatPage(
     connection: widget.connection,
+    bot: bot,
     storedId: chat.sessionId,
     title: botCanonicalChatTitle,
-    profile: chat.profile,
-    name: bot.title,
     subtitle: _agentLine(bot),
-    face: _face(bot, 34, keyed: false),
     faceAt: (size) => _face(bot, size, keyed: false),
-    status: (_) => ListenableBuilder(
-      listenable: AgentActivityBoard.instance,
-      builder: (_, _) => AgentActivityLabel(activity: _activityOf(bot)),
-    ),
     embedded: embedded,
     gatewayFactory: widget.chatGatewayFactory,
   );
 
   void _openCanonicalChat(BotRosterProfile bot) {
     unawaited(() async {
-      try {
-        final target = await _bound();
-        final chat = await target.resolveCanonicalChat(bot.name);
-        // The connection or account changed while the chat was resolved.
-        if (!mounted || !_owns(target)) return;
-        final page = _chatPage(bot, chat);
-        final open = widget.openBotChat;
-        if (open != null) {
-          await open(context, page);
-        } else {
-          await Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => page));
-        }
-        if (mounted) setState(() {});
-      } on WorkspaceException catch (e) {
-        if (mounted) {
-          _toast(context.sharedL10n.ng_bots_chat_open_failed(e.reason.name));
-        }
-      } catch (e) {
-        if (mounted) _toast(context.sharedL10n.ng_bots_chat_open_failed('$e'));
-      }
+      final opened = await openBotCanonicalChat(
+        context: context,
+        resolveTarget: _bound,
+        stillCurrent: _owns,
+        connection: widget.connection,
+        bot: bot,
+        subtitle: _agentLine(bot),
+        faceAt: (size) => _face(bot, size, keyed: false),
+        openPage: widget.openBotChat,
+        gatewayFactory: widget.chatGatewayFactory,
+        onError: _toast,
+      );
+      if (opened && mounted) setState(() {});
     }());
   }
 
@@ -2052,39 +2008,47 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// A room in the roster: two of its members' faces, its name and size.
+  /// A room in the roster: its medallion (custom picture or members in a
+  /// circle), name, member count, and settings overflow / long-press.
   Widget _roomRow(RoomSummary room, {bool side = false}) {
+    final l10n = context.sharedL10n;
     final size = side ? 32.0 : 38.0;
-    final each = AgentFacePair.faceSize(size);
-    final faces = <Widget>[];
-    for (final member in room.members) {
-      if (faces.length == 2) break;
-      BotRosterProfile? bot;
-      for (final b in _roster) {
-        if (b.name == member.profile) bot = b;
-      }
-      faces.add(
-        bot != null
-            ? KeyedSubtree(
-                key: ValueKey('room-${room.roomId}-${member.memberId}'),
-                child: ExcludeSemantics(child: _face(bot, each, keyed: false)),
-              )
-            : PantheonMedallion(
-                god: defaultPantheonGod(member.profile),
-                size: each,
-              ),
-      );
-    }
     final updated = room.updatedAt;
     return AgentRow(
       key: Key('bots-roster-room-${room.roomId}'),
-      face: AgentFacePair(faces: faces, size: size),
+      face: RoomMedallion(
+        key: Key('bots-room-medallion-${room.roomId}'),
+        members: room.members,
+        roster: _roster,
+        avatarOf: _avatarOf,
+        localPantheon: _localPantheon,
+        customImage: _roomImages[room.roomId],
+        size: size,
+        semanticLabel: room.name,
+      ),
       name: room.name,
-      subtitle: context.sharedL10n.ng_bots_member_count(room.members.length),
+      subtitle: l10n.ng_bots_member_count(room.members.length),
       when: updated != null && updated > 0
           ? ngAgo(DateTime.fromMillisecondsSinceEpoch((updated * 1000).round()))
           : '',
       onTap: () => _openRoom(room),
+      onLongPress: () => unawaited(_openRoomSettings(room)),
+      trailing: PopupMenuButton<String>(
+        key: Key('bots-room-menu-${room.roomId}'),
+        tooltip: l10n.ng_room_options(room.name),
+        onSelected: (action) {
+          if (action == 'settings') {
+            unawaited(_openRoomSettings(room));
+          }
+        },
+        itemBuilder: (_) => [
+          PopupMenuItem<String>(
+            key: Key('bots-room-settings-${room.roomId}'),
+            value: 'settings',
+            child: Text(l10n.ng_room_settings),
+          ),
+        ],
+      ),
     );
   }
 
@@ -2307,7 +2271,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// What draws the agent's face: "Athena · Your theme"; null for a
   /// picture of its own.
   String? _avatarLine(BotRosterProfile bot) {
-    if (_showsPicture(bot, _avatarOf(bot))) return null;
+    if (botShowsPicture(bot, _avatarOf(bot))) return null;
     final look = _pantheonOf(bot);
     final l10n = context.sharedL10n;
     return [
@@ -2514,9 +2478,19 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
           Card(
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
-              leading: Icon(
-                room.disbanded ? Icons.block : Icons.groups_outlined,
-              ),
+              key: Key('bots-rooms-tile-${room.roomId}'),
+              leading: room.disbanded
+                  ? const Icon(Icons.block)
+                  : RoomMedallion(
+                      key: Key('bots-rooms-medallion-${room.roomId}'),
+                      members: room.members,
+                      roster: _roster,
+                      avatarOf: _avatarOf,
+                      localPantheon: _localPantheon,
+                      customImage: _roomImages[room.roomId],
+                      size: 40,
+                      semanticLabel: room.name,
+                    ),
               title: Text(room.name),
               subtitle: Text(
                 [
@@ -2525,8 +2499,24 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
                   if (room.adopted) context.sharedL10n.ng_bots_room_adopted,
                 ].join(' · '),
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: PopupMenuButton<String>(
+                key: Key('bots-rooms-tile-menu-${room.roomId}'),
+                tooltip: context.sharedL10n.ng_room_options(room.name),
+                onSelected: (action) {
+                  if (action == 'settings') {
+                    unawaited(_openRoomSettings(room));
+                  }
+                },
+                itemBuilder: (_) => [
+                  PopupMenuItem<String>(
+                    key: Key('bots-rooms-tile-settings-${room.roomId}'),
+                    value: 'settings',
+                    child: Text(context.sharedL10n.ng_room_settings),
+                  ),
+                ],
+              ),
               onTap: () => _openRoom(room),
+              onLongPress: () => unawaited(_openRoomSettings(room)),
             ),
           ),
       ],
@@ -2586,49 +2576,147 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (sheetContext) => _CreateRoomSheet(
+      builder: (_) => CreateRoomSheet(
         roster: _roster,
-        onCreate: (name, roomId, members) async {
-          final l10n = context.sharedL10n;
-          Navigator.of(sheetContext).pop();
-          final target = _target;
-          if (target == null) return;
-          setState(() {
-            _roomsLoading = true;
-          });
-          try {
-            await target.roomCreate(
-              roomId: roomId,
-              name: name,
-              members: members,
-            );
-            if (!_owns(target)) return;
-            _toast(l10n.ng_bots_room_created);
-            await _loadRooms(target);
-          } on WorkspaceException catch (e) {
-            if (!_owns(target)) return;
-            setState(() => _roomsLoading = false);
-            _toast(l10n.ng_bots_room_refused(e.reason.name));
-          } catch (e) {
-            if (!_owns(target)) return;
-            setState(() => _roomsLoading = false);
-            _toast(l10n.ng_bots_room_failed('$e'));
-          }
-        },
+        capabilities: _roomsCaps,
+        avatarOf: _avatarOf,
+        localPantheon: _localPantheon,
+        pickAvatarImage: widget.pickAvatarImage,
+        onCreate: _createRoom,
       ),
     );
   }
 
-  void _openRoom(RoomSummary room) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => BotRoomScreen(
+  Future<String?> _createRoom(CreateRoomDraft draft) async {
+    final l10n = context.sharedL10n;
+    final target = _target;
+    if (target == null || !_owns(target)) {
+      return l10n.ng_bots_room_refused(WorkspaceFailure.stale.name);
+    }
+    RoomSummary created;
+    try {
+      created = await target.roomCreate(
+        roomId: draft.roomId,
+        name: draft.name,
+        members: draft.members,
+      );
+    } on RoomRefusal catch (e) {
+      if (!_owns(target)) return null;
+      return e.message;
+    } on WorkspaceException catch (e) {
+      if (!_owns(target)) return null;
+      return l10n.ng_bots_room_refused(e.reason.name);
+    } catch (e) {
+      if (!_owns(target)) return null;
+      return l10n.ng_bots_room_failed('$e');
+    }
+    if (!_owns(target)) return null;
+
+    final customDataUrl = draft.customImageDataUrl;
+    if (customDataUrl != null) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await RoomImageStore.save(
+          prefs,
+          widget.connection.id,
+          created.roomId,
+          customDataUrl,
+        );
+      } catch (_) {
+        // The room is already created on the server; local image save failure
+        // should not lose it.
+      }
+      if (!_owns(target)) return null;
+    }
+
+    String? contextError;
+    if (draft.hasContext && (_roomsCaps?.supports('groups.context') ?? false)) {
+      try {
+        await target.roomContext(
+          created.roomId,
+          eventId: const Uuid().v4(),
+          purpose: draft.purpose.trim(),
+          notes: draft.notes.trim(),
+          routing: draft.routing,
+          leadMemberId: draft.routing == 'lead' ? draft.leadMemberId : '',
+        );
+      } on RoomRefusal catch (e) {
+        if (!_owns(target)) return null;
+        contextError = e.message;
+      } on WorkspaceException catch (e) {
+        if (!_owns(target)) return null;
+        contextError = l10n.ng_bots_room_refused(e.reason.name);
+      } catch (e) {
+        if (!_owns(target)) return null;
+        contextError = '$e';
+      }
+      if (!_owns(target)) return null;
+    }
+
+    unawaited(_loadRooms(target, quiet: true));
+    if (contextError != null) {
+      final banner = l10n.ng_room_context_create_failed(contextError);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_owns(target)) return;
+        _openRoom(created, initialBanner: banner);
+      });
+    } else {
+      _toast(l10n.ng_bots_room_created);
+    }
+    return null;
+  }
+
+  Future<void> _openRoomSettings(RoomSummary room) async {
+    final target = _target;
+    final result = await Navigator.of(context).push<RoomSettingsResult>(
+      MaterialPageRoute<RoomSettingsResult>(
+        builder: (_) => RoomSettingsScreen(
           owner: widget.owner,
           route: widget.route,
           connection: widget.connection,
           room: room,
+          initialCapabilities: _roomsCaps,
+          roster: _roster,
+          avatars: _avatars,
+          localPantheon: _localPantheon,
+          pickAvatarImage: widget.pickAvatarImage,
         ),
       ),
+    );
+    if (!mounted) return;
+    if (result?.disbanded == true) {
+      _toast(context.sharedL10n.ng_room_disbanded);
+    }
+    if (target != null && _owns(target)) {
+      unawaited(_loadRooms(target, quiet: true));
+    }
+    unawaited(_loadRoomImages());
+  }
+
+  void _openRoom(RoomSummary room, {String? initialBanner}) {
+    final target = _target;
+    unawaited(
+      openBotRoom(
+        context: context,
+        owner: widget.owner,
+        route: widget.route,
+        connection: widget.connection,
+        room: room,
+        roster: _roster,
+        avatars: _avatars,
+        localPantheon: _localPantheon,
+        pickAvatarImage: widget.pickAvatarImage,
+        initialBanner: initialBanner,
+      ).then((disbanded) {
+        if (!mounted) return;
+        if (disbanded == true) {
+          _toast(context.sharedL10n.ng_room_disbanded);
+        }
+        if (target != null && _owns(target)) {
+          unawaited(_loadRooms(target, quiet: true));
+        }
+        unawaited(_loadRoomImages());
+      }),
     );
   }
 
@@ -3328,148 +3416,6 @@ class _RosterDetailSheet extends StatelessWidget {
   }
 }
 
-class _CreateRoomSheet extends StatefulWidget {
-  const _CreateRoomSheet({required this.roster, required this.onCreate});
-
-  final List<BotRosterProfile> roster;
-  final Future<void> Function(
-    String name,
-    String roomId,
-    List<RoomMember> members,
-  )
-  onCreate;
-
-  @override
-  State<_CreateRoomSheet> createState() => _CreateRoomSheetState();
-}
-
-class _CreateRoomSheetState extends State<_CreateRoomSheet> {
-  final _nameInput = TextEditingController();
-  final Set<String> _selected = {};
-  bool _busy = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameInput.addListener(_onNameChanged);
-  }
-
-  void _onNameChanged() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void dispose() {
-    _nameInput.removeListener(_onNameChanged);
-    _nameInput.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final members = [
-      for (final p in widget.roster)
-        if (_selected.contains(p.name))
-          RoomMember(
-            memberId: p.name,
-            profile: p.name,
-            handle: p.handle,
-            displayName: p.displayName.isNotEmpty ? p.displayName : '',
-          ),
-    ];
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          20,
-          20,
-          20,
-          MediaQuery.of(context).padding.bottom + 20,
-        ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 480),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.sharedL10n.ng_bots_create_room,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: context.sharedL10n.close,
-                      icon: const Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _nameInput,
-                  decoration: InputDecoration(
-                    labelText: context.sharedL10n.ng_bots_room_name,
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final bot in widget.roster)
-                      FilterChip(
-                        label: Text(bot.title),
-                        selected: _selected.contains(bot.name),
-                        onSelected: (v) {
-                          setState(() {
-                            if (v) {
-                              _selected.add(bot.name);
-                            } else {
-                              _selected.remove(bot.name);
-                            }
-                          });
-                        },
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                if (members.isEmpty)
-                  Text(
-                    context.sharedL10n.ng_bots_select_member,
-                    style: TextStyle(color: HermesTokens.of(context).muted),
-                  ),
-                const SizedBox(height: 8),
-                FilledButton(
-                  onPressed:
-                      _busy || _nameInput.text.trim().isEmpty || members.isEmpty
-                      ? null
-                      : () async {
-                          setState(() => _busy = true);
-                          final roomId =
-                              'room-${_nameInput.text.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9_-]+'), '-')}';
-                          await widget.onCreate(
-                            _nameInput.text.trim(),
-                            roomId,
-                            members,
-                          );
-                          if (mounted) setState(() => _busy = false);
-                        },
-                  child: _busy
-                      ? const CircularProgressIndicator()
-                      : Text(context.sharedL10n.ng_bots_create_room),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// One package install on a bot's gateway host, as far as this screen has
 /// followed it.
 class _BotInstall {
@@ -3877,6 +3823,146 @@ class _RoutineDialogState extends State<_RoutineDialog> {
   }
 }
 
+/// Builds a [BotChatPage] for [bot] on its own profile for [storedId] with
+/// [title]. Shared by [BotsScreen] and the sessions sidebar so the canonical
+/// chat and arbitrary agent sessions use identical presentation and profile
+/// scoping.
+BotChatPage buildBotChatPage({
+  required SavedConnection connection,
+  required BotRosterProfile bot,
+  required String storedId,
+  required String title,
+  required String subtitle,
+  required Widget Function(double size) faceAt,
+  bool embedded = false,
+  NextGenGateway Function(SavedConnection connection)? gatewayFactory,
+}) => BotChatPage(
+  key: embedded ? ValueKey('pane-${bot.name}-$storedId') : null,
+  connection: connection,
+  storedId: storedId,
+  title: title,
+  profile: bot.name,
+  name: bot.title,
+  subtitle: subtitle,
+  face: faceAt(34),
+  faceAt: faceAt,
+  status: (_) => ListenableBuilder(
+    listenable: AgentActivityBoard.instance,
+    builder: (_, _) => AgentActivityLabel(activity: botActivityOf(bot)),
+  ),
+  embedded: embedded,
+  gatewayFactory: gatewayFactory,
+);
+
+/// Resolves [bot]'s canonical "Bot Chat" through [resolveTarget] (never
+/// minting a duplicate on probe failure) and opens its [BotChatPage].
+/// Returns true when the page was opened and closed normally.
+Future<bool> openBotCanonicalChat({
+  required BuildContext context,
+  required Future<WorkspaceTarget> Function() resolveTarget,
+  required bool Function(WorkspaceTarget target) stillCurrent,
+  required SavedConnection connection,
+  required BotRosterProfile bot,
+  required String subtitle,
+  required Widget Function(double size) faceAt,
+  Future<void> Function(BuildContext context, BotChatPage page)? openPage,
+  NextGenGateway Function(SavedConnection connection)? gatewayFactory,
+  void Function(String message)? onError,
+}) async {
+  final l10n = context.sharedL10n;
+  try {
+    final target = await resolveTarget();
+    final chat = await target.resolveCanonicalChat(bot.name);
+    if (!context.mounted || !stillCurrent(target)) return false;
+    final page = buildBotChatPage(
+      connection: connection,
+      bot: bot,
+      storedId: chat.sessionId,
+      title: botCanonicalChatTitle,
+      subtitle: subtitle,
+      faceAt: faceAt,
+      gatewayFactory: gatewayFactory,
+    );
+    if (openPage != null) {
+      await openPage(context, page);
+    } else {
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => page));
+    }
+    return true;
+  } on WorkspaceException catch (e) {
+    if (context.mounted) {
+      onError?.call(l10n.ng_bots_chat_open_failed(e.reason.name));
+    }
+    return false;
+  } catch (e) {
+    if (context.mounted) {
+      onError?.call(l10n.ng_bots_chat_open_failed('$e'));
+    }
+    return false;
+  }
+}
+
+/// Opens a specific [session] owned by [bot] in [BotChatPage] with the
+/// connection's `gatewayProfile` set to [bot.name].
+Future<void> openBotSession({
+  required BuildContext context,
+  required SavedConnection connection,
+  required BotRosterProfile bot,
+  required BotRosterSession session,
+  required String subtitle,
+  required Widget Function(double size) faceAt,
+  Future<void> Function(BuildContext context, BotChatPage page)? openPage,
+  NextGenGateway Function(SavedConnection connection)? gatewayFactory,
+}) async {
+  final page = buildBotChatPage(
+    connection: connection,
+    bot: bot,
+    storedId: session.id,
+    title: session.displayTitle,
+    subtitle: subtitle,
+    faceAt: faceAt,
+    gatewayFactory: gatewayFactory,
+  );
+  if (openPage != null) {
+    await openPage(context, page);
+  } else {
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => page));
+  }
+}
+
+/// Opens a multi-bot [room] in [BotRoomScreen]. Resolves to `true` when the
+/// room was disbanded from its settings screen.
+Future<bool?> openBotRoom({
+  required BuildContext context,
+  required RemoteWorkspaceOwner owner,
+  required WorkspaceRoute route,
+  required SavedConnection connection,
+  required RoomSummary room,
+  List<BotRosterProfile> roster = const [],
+  Map<String, String> avatars = const {},
+  Map<String, PantheonLook> localPantheon = const {},
+  Future<String?> Function()? pickAvatarImage,
+  String? initialBanner,
+}) => Navigator.of(context).push<bool>(
+  MaterialPageRoute<bool>(
+    builder: (_) => BotRoomScreen(
+      owner: owner,
+      route: route,
+      connection: connection,
+      room: room,
+      roster: roster,
+      avatars: avatars,
+      localPantheon: localPantheon,
+      pickAvatarImage: pickAvatarImage,
+      initialBanner: initialBanner,
+    ),
+  ),
+);
+
 /// Pushed page hosting a bot's canonical Bot Chat, on the bot's own profile.
 class BotChatPage extends StatefulWidget {
   const BotChatPage({
@@ -4081,12 +4167,22 @@ class BotRoomScreen extends StatefulWidget {
     required this.route,
     required this.connection,
     required this.room,
+    this.roster = const [],
+    this.avatars = const {},
+    this.localPantheon = const {},
+    this.pickAvatarImage,
+    this.initialBanner,
   });
 
   final RemoteWorkspaceOwner owner;
   final WorkspaceRoute route;
   final SavedConnection connection;
   final RoomSummary room;
+  final List<BotRosterProfile> roster;
+  final Map<String, String> avatars;
+  final Map<String, PantheonLook> localPantheon;
+  final Future<String?> Function()? pickAvatarImage;
+  final String? initialBanner;
 
   @override
   State<BotRoomScreen> createState() => _BotRoomScreenState();
@@ -4100,7 +4196,13 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
   RoomSummary _room = RoomSummary(roomId: '', name: '');
   RoomDriverStatus? _driver;
   RoomContext? _context;
+  RoomCapabilities? _caps;
   List<RoomLogEvent> _log = const [];
+  List<BotRosterProfile> _roster = const [];
+  Map<String, String> _avatars = const {};
+  Map<String, PantheonLook> _localPantheon = const {};
+  Uint8List? _customImage;
+  String? _banner;
   bool _loading = true;
   String? _error;
 
@@ -4111,17 +4213,50 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
   void initState() {
     super.initState();
     _room = widget.room;
+    _roster = widget.roster;
+    _avatars = widget.avatars;
+    _localPantheon = widget.localPantheon;
+    _banner = widget.initialBanner;
     _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
     ConnectionMutationBarrier.addListener(_onAccountChanged);
+    RoomImageStore.revision.addListener(_onRoomImagesChanged);
+    unawaited(_loadDeviceState());
     unawaited(_load());
   }
 
   @override
   void dispose() {
+    RoomImageStore.revision.removeListener(_onRoomImagesChanged);
     ConnectionMutationBarrier.removeListener(_onAccountChanged);
     _messageInput.dispose();
     _pane?.close();
     super.dispose();
+  }
+
+  void _onRoomImagesChanged() {
+    unawaited(_loadDeviceState());
+  }
+
+  Future<void> _loadDeviceState() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      final img = RoomImageStore.readBytes(
+        prefs,
+        widget.connection.id,
+        _room.roomId,
+      );
+      final looks = _localPantheon.isNotEmpty
+          ? _localPantheon
+          : readLocalPantheonLooks(prefs, widget.connection.id);
+      if (!mounted) return;
+      setState(() {
+        _customImage = img;
+        _localPantheon = looks;
+      });
+    } on Exception {
+      // Device prefs unavailable: stay on default member faces.
+    }
   }
 
   void _onAccountChanged() {
@@ -4141,6 +4276,12 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
     }
   }
 
+  bool _owns(WorkspaceTarget target) =>
+      mounted &&
+      identical(target, _target) &&
+      target.isCurrent &&
+      ConnectionMutationBarrier.isCurrent(widget.route.connectionId, _account);
+
   Future<WorkspaceTarget> _bound() async {
     final existing = _target;
     if (existing != null && existing.isCurrent) return existing;
@@ -4154,18 +4295,39 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
   Future<void> _load() async {
     try {
       final target = await _bound();
-      if (!mounted) return;
+      if (!_owns(target)) return;
       final state = await target.roomState(widget.room.roomId);
+      if (!_owns(target)) return;
       final log = await target.roomLog(widget.room.roomId, limit: 60);
-      if (!mounted) return;
+      if (!_owns(target)) return;
+      RoomCapabilities? caps = _caps;
+      try {
+        caps = await target.roomCapabilities();
+      } catch (_) {
+        // Optional here; settings screen reloads capabilities too.
+      }
+      if (!_owns(target)) return;
+      var roster = _roster;
+      if (roster.isEmpty) {
+        try {
+          final fetched = await target.botRoster(includeSessions: false);
+          if (_owns(target)) roster = fetched.profiles;
+        } catch (_) {
+          // Optional: unknown members fall back to default god medallion.
+        }
+      }
+      if (!_owns(target)) return;
       setState(() {
         _room = state.room;
         _driver = state.driverStatus;
         _context = state.context;
+        _caps = caps;
         _log = log.events;
+        _roster = roster;
         _loading = false;
         _error = null;
       });
+      unawaited(_loadAvatars(target, roster));
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -4175,6 +4337,60 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
     }
   }
 
+  Future<void> _loadAvatars(
+    WorkspaceTarget target,
+    List<BotRosterProfile> roster,
+  ) async {
+    for (final bot in roster) {
+      if (!bot.hasAvatar || _avatars.containsKey(bot.name)) continue;
+      if (!_owns(target)) return;
+      try {
+        final image = await target.botProfileAvatarUrl(bot.name);
+        if (!_owns(target)) return;
+        if (image != null) {
+          setState(() => _avatars = {..._avatars, bot.name: image});
+        }
+      } on WorkspaceException catch (e) {
+        if (!_owns(target) || e.reason == WorkspaceFailure.unsupported) return;
+      }
+    }
+  }
+
+  Uint8List? _avatarOf(BotRosterProfile bot) =>
+      bot.hasAvatar ? DisplayThumbnail.decode(_avatars[bot.name]) : null;
+
+  Future<void> _openSettings() async {
+    final result = await Navigator.of(context).push<RoomSettingsResult>(
+      MaterialPageRoute<RoomSettingsResult>(
+        builder: (_) => RoomSettingsScreen(
+          owner: widget.owner,
+          route: widget.route,
+          connection: widget.connection,
+          room: _room,
+          initialCapabilities: _caps,
+          initialContext: _context,
+          roster: _roster,
+          avatars: _avatars,
+          localPantheon: _localPantheon,
+          pickAvatarImage: widget.pickAvatarImage,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (result?.disbanded == true) {
+      Navigator.of(context).pop(true);
+      return;
+    }
+    if (result != null) {
+      setState(() {
+        _room = result.room;
+        if (result.context != null) _context = result.context;
+      });
+    }
+    unawaited(_loadDeviceState());
+    unawaited(_load());
+  }
+
   Future<void> _send() async {
     final text = _messageInput.text.trim();
     if (text.isEmpty) return;
@@ -4182,7 +4398,9 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
     if (target == null) return;
     setState(() => _sending = true);
     try {
-      await target.roomSend(widget.room.roomId, {'text': text});
+      await target.roomSend(widget.room.roomId, {
+        'text': text,
+      }, eventId: const Uuid().v4());
       if (!mounted) return;
       _messageInput.clear();
       await _load();
@@ -4225,10 +4443,17 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
   Widget build(BuildContext context) {
     final room = _room;
     final driver = _driver;
+    final c = NgColors.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(room.name.isNotEmpty ? room.name : room.roomId),
         actions: [
+          IconButton(
+            key: const Key('room-settings-button'),
+            tooltip: context.sharedL10n.ng_room_settings,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => unawaited(_openSettings()),
+          ),
           IconButton(
             tooltip: context.sharedL10n.refresh,
             icon: const Icon(Icons.refresh),
@@ -4253,6 +4478,37 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                if (_banner != null) ...[
+                  Container(
+                    key: const Key('room-initial-banner'),
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: c.dangerSoft,
+                      borderRadius: BorderRadius.circular(NgRadii.sm),
+                      border: Border.all(
+                        color: c.danger.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _banner!,
+                            style: NgType.bodySmall.copyWith(color: c.danger),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: context.sharedL10n.close,
+                          icon: Icon(Icons.close, size: 18, color: c.danger),
+                          onPressed: () => setState(() => _banner = null),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 _roomHeaderCard(room, driver),
                 const SizedBox(height: 12),
                 _membersCard(room),
@@ -4322,8 +4578,15 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
         : context.sharedL10n.ng_bots_room_idle;
     return Card(
       child: ListTile(
-        leading: Icon(
-          driver?.running == true ? Icons.sync : Icons.pause_circle_outline,
+        leading: RoomMedallion(
+          key: const Key('room-header-medallion'),
+          members: room.members,
+          roster: _roster,
+          avatarOf: _avatarOf,
+          localPantheon: _localPantheon,
+          customImage: _customImage,
+          size: 48,
+          semanticLabel: room.name,
         ),
         title: Text(
           '${room.name} — $status',

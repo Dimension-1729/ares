@@ -1,0 +1,10 @@
+{
+  "name": "ares_browser_view",
+  "label": "Ares browser view",
+  "description": "Lets the Ares app show and control the host's Camofox browser.",
+  "icon": "Globe",
+  "version": "1.0.0",
+  "tab": { "path": "/ares-browser-view", "hidden": true },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

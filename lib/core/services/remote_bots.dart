@@ -17,6 +17,57 @@ String botHandleFor(String name) => name == 'default' ? 'hermes' : name;
 String botDisplayViewerHash(String viewerId) =>
     sha256.convert(utf8.encode(viewerId)).toString().substring(0, 12);
 
+/// One session attached to a [BotRosterProfile] returned by `profiles.list`
+/// (`include_sessions: true`).
+final class BotRosterSession {
+  const BotRosterSession({
+    required this.id,
+    this.title = '',
+    this.preview = '',
+    this.lastActive = 0,
+    this.isCanonical = false,
+    this.isWorker = false,
+  });
+
+  final String id;
+  final String title;
+  final String preview;
+  final double lastActive;
+  final bool isCanonical;
+  final bool isWorker;
+
+  String get displayTitle {
+    final t = title.trim();
+    if (t.isNotEmpty) return t;
+    final p = preview.trim();
+    if (p.isNotEmpty) return p;
+    if (isCanonical) return botCanonicalChatTitle;
+    return id;
+  }
+
+  static BotRosterSession? tryFromJson(
+    Object? raw, {
+    bool isCanonical = false,
+    bool isWorker = false,
+  }) {
+    if (raw is! Map) return null;
+    final rawId = raw['id'] ?? raw['session_id'] ?? raw['resolved_id'];
+    final id = rawId is String ? rawId.trim() : '';
+    if (id.isEmpty) return null;
+    final title = (raw['title'] as String? ?? '').trim();
+    final preview = (raw['preview'] as String? ?? '').trim();
+    final lastActive = (raw['last_active'] as num?)?.toDouble() ?? 0;
+    return BotRosterSession(
+      id: id,
+      title: title,
+      preview: preview,
+      lastActive: lastActive,
+      isCanonical: isCanonical || raw['is_canonical'] == true,
+      isWorker: isWorker || raw['is_worker'] == true,
+    );
+  }
+}
+
 final class BotRosterProfile {
   const BotRosterProfile({
     required this.name,
@@ -32,6 +83,7 @@ final class BotRosterProfile {
     this.workerSessionId,
     this.lastSessionPreview,
     this.activityPreview,
+    this.sessions = const [],
     this.look = const {},
     this.lookRevision,
     this.aresMeta = const {},
@@ -55,6 +107,10 @@ final class BotRosterProfile {
   /// The preview of the bot's latest activity: the fresher of its Bot Chat
   /// and its last session (Desktop's `botActivitySession`).
   final String? activityPreview;
+
+  /// Sessions returned for this agent by `profiles.list` (`include_sessions: true`),
+  /// deduplicated by session id.
+  final List<BotRosterSession> sessions;
 
   /// Hermes Desktop's per-bot record, `ui_meta['hermes-bots']` in the
   /// profile's profile.yaml: title, avatar shape/colour, pin, section.
@@ -115,6 +171,7 @@ final class BotRosterProfile {
     workerSessionId: workerSessionId,
     lastSessionPreview: lastSessionPreview,
     activityPreview: activityPreview,
+    sessions: sessions,
     look: Map<String, dynamic>.unmodifiable(next),
     lookRevision: lookRevision,
     aresMeta: aresMeta,
@@ -138,6 +195,7 @@ final class BotRosterProfile {
     workerSessionId: workerSessionId,
     lastSessionPreview: lastSessionPreview,
     activityPreview: activityPreview,
+    sessions: sessions,
     look: look,
     lookRevision: lookRevision,
     aresMeta: Map<String, dynamic>.unmodifiable(next),
@@ -174,6 +232,36 @@ final class BotRosterProfile {
         : canonical is Map
         ? canonical
         : lastSession;
+    final sessionsById = <String, BotRosterSession>{};
+    void addSession(BotRosterSession? candidate) {
+      if (candidate == null) return;
+      final existing = sessionsById[candidate.id];
+      if (existing == null) {
+        sessionsById[candidate.id] = candidate;
+        return;
+      }
+      sessionsById[candidate.id] = BotRosterSession(
+        id: existing.id,
+        title: existing.title.isNotEmpty ? existing.title : candidate.title,
+        preview: existing.preview.isNotEmpty
+            ? existing.preview
+            : candidate.preview,
+        lastActive: existing.lastActive >= candidate.lastActive
+            ? existing.lastActive
+            : candidate.lastActive,
+        isCanonical: existing.isCanonical || candidate.isCanonical,
+        isWorker: existing.isWorker || candidate.isWorker,
+      );
+    }
+
+    if (raw['sessions'] is List) {
+      for (final item in raw['sessions'] as List) {
+        addSession(BotRosterSession.tryFromJson(item));
+      }
+    }
+    addSession(BotRosterSession.tryFromJson(lastSession));
+    addSession(BotRosterSession.tryFromJson(worker, isWorker: true));
+    addSession(BotRosterSession.tryFromJson(canonical, isCanonical: true));
     return BotRosterProfile(
       name: name,
       path: path is String ? path : '',
@@ -196,6 +284,7 @@ final class BotRosterProfile {
       activityPreview: activity is Map && activity['preview'] is String
           ? activity['preview'] as String
           : null,
+      sessions: List<BotRosterSession>.unmodifiable(sessionsById.values),
       look: bots is Map ? Map<String, dynamic>.unmodifiable(bots) : const {},
       lookRevision: revisions is Map
           ? switch (revisions['hermes-bots']) {
@@ -325,6 +414,24 @@ final class BotProfileRefusal extends WorkspaceException {
     : super(WorkspaceFailure.unavailable);
   final int code;
   final String message;
+}
+
+/// A `groups.*` room mutation the gateway refused, carrying its own message
+/// and optional structured `data.reason` (such as `room_membership_conflict`
+/// or `room_membership_busy`).
+final class RoomRefusal extends WorkspaceException {
+  const RoomRefusal(this.code, this.message, {this.reasonCode})
+    : super(WorkspaceFailure.unavailable);
+
+  final int code;
+  final String message;
+  final String? reasonCode;
+
+  /// True when the gateway refused because the room's revision changed behind
+  /// our back (`RoomMembershipConflictError`).
+  bool get isRevisionConflict =>
+      reasonCode == 'room_membership_conflict' ||
+      reasonCode == 'revision_conflict';
 }
 
 /// `profiles.create`'s reply.
@@ -705,6 +812,7 @@ final class RoomDriverStatus {
     this.blocked = false,
     this.counts = const {},
     this.lastError,
+    this.routingModes,
   });
 
   final bool running;
@@ -712,6 +820,7 @@ final class RoomDriverStatus {
   final bool blocked;
   final Map<String, int> counts;
   final String? lastError;
+  final List<String>? routingModes;
 
   factory RoomDriverStatus.fromJson(Map raw) {
     final counts = <String, int>{};
@@ -729,6 +838,38 @@ final class RoomDriverStatus {
       blocked: raw['blocked'] == true,
       counts: Map.unmodifiable(counts),
       lastError: raw['last_error'] as String?,
+      routingModes: raw['routing_modes'] is List
+          ? List<String>.unmodifiable(
+              (raw['routing_modes'] as List).whereType<String>(),
+            )
+          : null,
+    );
+  }
+}
+
+final class RoomTombstone {
+  const RoomTombstone({
+    required this.roomId,
+    required this.disbandedAt,
+    this.idempotent = false,
+    this.historyExpired,
+  });
+
+  final String roomId;
+  final double disbandedAt;
+  final bool idempotent;
+  final bool? historyExpired;
+
+  factory RoomTombstone.fromJson(Map raw) {
+    final roomId = raw['room_id'];
+    if (roomId is! String || roomId.isEmpty) _fail(WorkspaceFailure.invalid);
+    return RoomTombstone(
+      roomId: roomId,
+      disbandedAt: (raw['disbanded_at'] as num?)?.toDouble() ?? 0,
+      idempotent: raw['idempotent'] == true,
+      historyExpired: raw['history_expired'] is bool
+          ? raw['history_expired'] as bool
+          : null,
     );
   }
 }
@@ -1512,6 +1653,48 @@ extension WorkspaceBots on WorkspaceTarget {
 
   // ── Multi-bot rooms ──────────────────────────────────────────────────────
 
+  /// Launch-home scoped `groups.*` RPC that preserves the gateway's own
+  /// refusal text and optional `data.reason` in [RoomRefusal].
+  Future<Map<String, dynamic>> _rpcRoom(
+    String method,
+    Map<String, dynamic> params,
+  ) => _guard(checkCurrent, () async {
+    checkCurrent();
+    final response = await _socket.send(method, params, includeProfile: false);
+    checkCurrent();
+    final error = response['error'];
+    if (error != null) {
+      final code = error is Map ? error['code'] : null;
+      if (code == -32601) _fail(WorkspaceFailure.unsupported);
+      if (const {401, 403}.contains(code)) _fail(WorkspaceFailure.denied);
+      final message = error is Map ? error['message'] : null;
+      final data = error is Map ? error['data'] : null;
+      final reasonCode = data is Map && data['reason'] is String
+          ? data['reason'] as String
+          : null;
+      if (code is int && message is String && message.trim().isNotEmpty) {
+        throw RoomRefusal(code, message.trim(), reasonCode: reasonCode);
+      }
+      _fail(WorkspaceFailure.unavailable);
+    }
+    final result = response['result'];
+    if (result is! Map<String, dynamic>) _fail(WorkspaceFailure.invalid);
+    return result;
+  });
+
+  static List<Map<String, dynamic>> _encodeRoomMembers(
+    List<RoomMember> members,
+  ) => [
+    for (final m in members)
+      {
+        'member_id': m.memberId,
+        'profile': m.profile,
+        if (m.handle.isNotEmpty) 'handle': m.handle,
+        if (m.displayName.isNotEmpty) 'display_name': m.displayName,
+        'target': ?m.target,
+      },
+  ];
+
   Future<RoomCapabilities> roomCapabilities() async {
     final raw = await _rpcLaunch('groups.capabilities', {});
     return RoomCapabilities.fromJson(raw);
@@ -1542,19 +1725,10 @@ extension WorkspaceBots on WorkspaceTarget {
     required String name,
     required List<RoomMember> members,
   }) async {
-    final raw = await _rpcLaunch('groups.create', {
+    final raw = await _rpcRoom('groups.create', {
       'room_id': roomId,
       'name': name,
-      'members': [
-        for (final m in members)
-          {
-            'member_id': m.memberId,
-            'profile': m.profile,
-            if (m.handle.isNotEmpty) 'handle': m.handle,
-            if (m.displayName.isNotEmpty) 'display_name': m.displayName,
-            'target': ?m.target,
-          },
-      ],
+      'members': _encodeRoomMembers(members),
     });
     final room = raw['room'];
     if (room is! Map) _fail(WorkspaceFailure.invalid);
@@ -1566,10 +1740,27 @@ extension WorkspaceBots on WorkspaceTarget {
     String eventId,
     String name,
   ) async {
-    final raw = await _rpcLaunch('groups.rename', {
+    final raw = await _rpcRoom('groups.rename', {
       'room_id': roomId,
       'event_id': eventId,
       'name': name,
+    });
+    final room = raw['room'];
+    if (room is! Map) _fail(WorkspaceFailure.invalid);
+    return RoomSummary.fromJson(room);
+  }
+
+  Future<RoomSummary> roomMembersUpdate(
+    String roomId, {
+    required String eventId,
+    required int expectedRevision,
+    required List<RoomMember> members,
+  }) async {
+    final raw = await _rpcRoom('groups.members.update', {
+      'room_id': roomId,
+      'event_id': eventId,
+      'expected_revision': expectedRevision,
+      'members': _encodeRoomMembers(members),
     });
     final room = raw['room'];
     if (room is! Map) _fail(WorkspaceFailure.invalid);
@@ -1597,7 +1788,7 @@ extension WorkspaceBots on WorkspaceTarget {
     String routing = 'everyone',
     String leadMemberId = '',
   }) async {
-    final raw = await _rpcLaunch('groups.context', {
+    final raw = await _rpcRoom('groups.context', {
       'room_id': roomId,
       'event_id': eventId,
       'purpose': purpose,
@@ -1626,6 +1817,16 @@ extension WorkspaceBots on WorkspaceTarget {
   Future<int> roomStop(String roomId) async {
     final raw = await _rpcLaunch('groups.stop', {'room_id': roomId});
     return (raw['cancelled'] as num?)?.toInt() ?? 0;
+  }
+
+  Future<RoomTombstone> roomDisband(String roomId, {String? cancelId}) async {
+    final raw = await _rpcRoom('groups.disband', {
+      'room_id': roomId,
+      'cancel_id': ?cancelId,
+    });
+    final tombstone = raw['tombstone'];
+    if (tombstone is! Map) _fail(WorkspaceFailure.invalid);
+    return RoomTombstone.fromJson(tombstone);
   }
 
   // ── Bot Desktop ───────────────────────────────────────────────────────

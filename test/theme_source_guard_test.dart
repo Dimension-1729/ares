@@ -27,6 +27,14 @@ void main() {
         ': Border.all(color: const Color(0x2E0A0A1E), width: 1),',
         'color: Colors.black.withValues(alpha: 0.07),',
       },
+      'lib/core/agent_browser/agent_browser_script.dart': {
+        // JavaScript run inside the visited web page: the pin and hold marks
+        // Hermes draws over third-party sites. Not an Ares surface, so no
+        // app theme reaches it.
+        "'color': '#FFFFFF',",
+        "var m = buildMarkBox(el, label || '', '#3B82F6', false);",
+        "var m = buildMarkBox(el, label || '', '#EC008C', true);",
+      },
       'lib/core/presentation/imported_theme.dart': {
         // The one constructor for an imported VS Code theme's own colours.
         'Color _imported(int argb) => Color(argb);',

@@ -16887,4 +16887,562 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_host_browser_title => 'ホストのブラウザー';
+
+  @override
+  String get ng_host_browser_more_subtitle =>
+      'Hermes が自分のコンピューターで使っているブラウザーを見る';
+
+  @override
+  String get ng_host_browser_not_installed_title => 'この Hermes では設定されていません';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      'この Hermes サーバーには ares_browser_view プラグインが必要です。サーバーのプラグインフォルダーにコピーして有効にし、ダッシュボードを再起動してください。';
+
+  @override
+  String get ng_host_browser_open_guide => '設定ガイドを開く';
+
+  @override
+  String get ng_host_browser_not_configured_title => 'この Hermes にはブラウザーがありません';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      'この Hermes プロファイルには Camofox ブラウザーが設定されていません（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => 'ブラウザーが応答しません';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes が Camofox ブラウザーに接続できません。Hermes のコンピューターで動作しているか確認してください。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '開いているページはありません';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'Hermes がブラウザーツールでページを開くと、ここに表示されます。';
+
+  @override
+  String get ng_host_browser_error_title => 'ホストのブラウザーを読み込めませんでした';
+
+  @override
+  String get ng_host_browser_untitled => '無題のページ';
+
+  @override
+  String get ng_host_browser_pages => '開いているページ';
+
+  @override
+  String get ng_host_browser_control => '操作する';
+
+  @override
+  String get ng_host_browser_control_off =>
+      '表示のみです。オンにすると、ページをタップ、スクロール、入力できます。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      'タップや入力は Hermes のコンピューター上のブラウザーに送られます。Hermes が同時に使っていることがあります。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title のライブ画像';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => 'ウェブアドレス';
+
+  @override
+  String get ng_host_browser_go => '移動';
+
+  @override
+  String get ng_host_browser_type_hint => 'ページに入力';
+
+  @override
+  String get ng_host_browser_send_text => 'テキストを送信';
+
+  @override
+  String get ng_host_browser_back => '戻る';
+
+  @override
+  String get ng_host_browser_forward => '進む';
+
+  @override
+  String get ng_host_browser_reload => '再読み込み';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '$key を押す';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => 'そのページは閉じられました。';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      '開けるのはウェブアドレス（http または https）のみです。';
+
+  @override
+  String get ng_host_browser_input_refused => 'ブラウザーがその操作を受け付けませんでした。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => 'サイドバーにエージェントを表示';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      '最近のチャットの上にエージェント、グループチャット、エージェントセッションを表示します';
+
+  @override
+  String get ng_sidebar_agents_expand => 'エージェントセクションを展開';
+
+  @override
+  String get ng_sidebar_agents_collapse => 'エージェントセクションを折りたたむ';
+
+  @override
+  String get ng_sidebar_agents_open_menu => 'エージェントを開く';
+
+  @override
+  String get ng_sidebar_agents_group_chats => 'グループチャット';
+
+  @override
+  String get ng_sidebar_agents_sessions => 'エージェントセッション';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return 'すべて表示（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '表示を減らす';
+
+  @override
+  String get ng_sidebar_agents_loading => 'エージェントを読み込み中…';
+
+  @override
+  String get ng_sidebar_agents_empty => 'エージェントはまだありません';
+
+  @override
+  String get ng_sidebar_agents_load_failed => 'エージェントを読み込めませんでした';
+
+  @override
+  String get ng_agent_browser_title => 'エージェントブラウザー';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '見守りながら Hermes が Ares 内で Web ページを開いて操作できるようにします';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      'エージェント ブラウザー webview プレビュー クリック 入力 自動操作';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes は Ares 内で Web ページを開き、見守りながら閲覧・クリック・入力できます。ページはこの端末上の Ares 独自のブラウザー領域で動作します。パスワードやカード欄は Hermes に決して見えず、いつでも操作を引き継げます。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux では利用できません';
+
+  @override
+  String get ng_agent_browser_clear_data => '閲覧データを消去';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      'この端末のエージェントブラウザーが保持する Cookie とサイトストレージを削除します';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      'エージェントブラウザーのデータを消去しますか？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      'エージェントブラウザーで開いた Web サイトからサインアウトされ、この端末上の Cookie とローカルストレージが削除されます。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => 'エージェントブラウザーのデータを消去しました';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes が操作中';
+
+  @override
+  String get ng_agent_browser_user_control => 'あなたが操作中';
+
+  @override
+  String get ng_agent_browser_take_over => '操作を引き継ぐ';
+
+  @override
+  String get ng_agent_browser_hand_back => '操作を戻す';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '操作するには引き継いでください';
+
+  @override
+  String get ng_agent_browser_back => '戻る';
+
+  @override
+  String get ng_agent_browser_forward => '進む';
+
+  @override
+  String get ng_agent_browser_reload => '再読み込み';
+
+  @override
+  String get ng_agent_browser_stop => '読み込みを中止';
+
+  @override
+  String get ng_agent_browser_open_external => 'システムのブラウザーで開く';
+
+  @override
+  String get ng_agent_browser_close => 'エージェントブラウザーを閉じる';
+
+  @override
+  String get ng_agent_browser_collapse => 'エージェントブラウザーを最小化';
+
+  @override
+  String get ng_agent_browser_expand => 'エージェントブラウザーを開く';
+
+  @override
+  String get ng_agent_browser_url_hint => 'Web アドレスを入力';
+
+  @override
+  String get ng_agent_browser_edit_url => 'アドレスを編集';
+
+  @override
+  String get ng_agent_browser_activity_title => 'エージェントの操作履歴';
+
+  @override
+  String get ng_agent_browser_activity_empty => 'このページでのエージェント操作はまだありません。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes が Ares 内でページを開こうとしています';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      'エージェントブラウザーをオンにすると、Hermes がチャットの横で Web ページを開いて操作できます。パスワードやカード欄は保護され、いつでも操作を引き継げます。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => 'エージェントブラウザーをオンにする';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '今はしない';
+
+  @override
+  String get ng_agent_browser_linux_notice => 'エージェントブラウザーは Linux では利用できません。';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      '上に Web アドレスを入力してサインインや閲覧を行い、準備ができたら Hermes に戻してください。';
+
+  @override
+  String get ng_agent_browser_open_menu => 'エージェントブラウザーを開く';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => 'エージェントブラウザーをオンにしますか？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => 'オンにして開く';
+
+  @override
+  String get ng_agent_browser_dismiss => '閉じる';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '「$target」をクリック';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '「$target」に入力';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '「$target」にカーソル移動';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '「$target」を押下';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => 'ページをスクロール';
+
+  @override
+  String get ng_agent_browser_act_read => 'ページを読み取り';
+
+  @override
+  String get ng_host_browser_chat_setting_title => 'チャットにホストのブラウザーを表示';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes が自分のコンピューターのブラウザーを使っている間、メッセージ欄の上にバーを表示します。タップすると様子を見られます。';
+
+  @override
+  String get ng_host_browser_dock_open => 'ホストのブラウザーを見る';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes がブラウザーを使用中';
+
+  @override
+  String get ng_host_browser_install => 'このサーバーにインストール';
+
+  @override
+  String get ng_host_browser_install_confirm_title =>
+      'ホストのブラウザー用プラグインをインストールしますか？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares がこの Hermes サーバーに、github.com/rusty4444/ares から ares_browser_view プラグインをダウンロードして有効にするよう依頼します。このプラグインは、Ares がブラウザーの画像を読み取るページを、ダッシュボード自身のサインインの内側に追加します。ツールは追加されず、モデルには何も変わりません。';
+
+  @override
+  String get ng_host_browser_installing => 'インストール中…';
+
+  @override
+  String get ng_host_browser_install_failed => 'プラグインはインストールされませんでした。';
+
+  @override
+  String get ng_host_browser_restart_title => 'インストール済み。再起動で完了します';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      'プラグインはサーバーに入りましたが、この Hermes は起動時にしか読み込みません。「ホスト」からゲートウェイを再起動して、ここに戻ってください。再起動すると実行中のチャットは中断されます。';
+
+  @override
+  String get ng_host_browser_open_host => 'ホストを開く';
+
+  @override
+  String get ng_host_browser_setup_link => 'サーバーで設定する';
+
+  @override
+  String get ng_server_plugins_title => 'サーバープラグイン';
+
+  @override
+  String get ng_server_plugins_more_subtitle =>
+      'Ares の機能に必要なものを Hermes にインストール';
+
+  @override
+  String get ng_server_plugins_intro =>
+      'これらのプラグインは Hermes サーバー上で動作します。Ares が Hermes にダウンロードと有効化を依頼します。確認するまで何もインストールされません。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      'インストール後にプラグインが動かない場合は、「ホスト」からゲートウェイを再起動してください。再起動すると実行中のチャットは中断されます。';
+
+  @override
+  String get ng_server_plugins_state_on => 'インストール済み';
+
+  @override
+  String get ng_server_plugins_state_off => 'インストール済み（オフ）';
+
+  @override
+  String get ng_server_plugins_state_missing => '未インストール';
+
+  @override
+  String get ng_server_plugins_enable => 'オンにする';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '$name をインストールしますか？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares がこの Hermes サーバーに、$source から $name をダウンロードして有効にするよう依頼します。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name をインストールしました。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      'この Hermes では、Ares からプラグインの一覧表示やインストールができません。';
+
+  @override
+  String get ng_server_plugins_also_needed => 'ほかに必要なもの';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      'ホストのブラウザー：Hermes が自分のコンピューターで使うブラウザーを表示します。';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'Hermes が操作するブラウザーで、ホストのブラウザーに表示されます。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'Camofox ブラウザーサーバーと、Hermes サーバーでの CAMOFOX_URL の設定。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => 'UnifiedPush によるバックグラウンド通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      'サーバー上の署名鍵と設定。プッシュ設定ガイドをご覧ください。';
+
+  @override
+  String get ng_server_plugins_connector_for => 'プッシュ通知のためにこのデバイスをペアリングします。';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      'コネクターが到達できるプッシュリレー（Ares プッシュリレーなど）。';
+
+  @override
+  String get ng_server_plugins_relay_for => 'コネクターの通知を Ares に届けます。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      'リレーサービス本体。サーバー上で Ares リポジトリの install.sh により起動します。';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      'チャットがスマートフォンではなくこのサーバーで動くときのスマートフォン操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      'クライアントツールに対応した Hermes。古いサーバーには、スマートフォン操作ガイドのパッチが必要です。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '$name のセッションを表示';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '$name のセッションを隠す';
+  }
+
+  @override
+  String get ng_room_settings => 'ルーム設定';
+
+  @override
+  String get ng_room_image_section => 'ルーム画像';
+
+  @override
+  String get ng_room_image_choose => '画像を選択';
+
+  @override
+  String get ng_room_image_use_faces => 'メンバーのアイコンを使う';
+
+  @override
+  String get ng_room_image_device_only => 'この画像はこの端末に保存されます。';
+
+  @override
+  String get ng_room_image_too_large => '画像が大きすぎます。15 MB 未満の画像を選んでください。';
+
+  @override
+  String get ng_room_image_unreadable =>
+      '画像を読み込めませんでした。PNG、JPEG、WebP、または GIF を選んでください。';
+
+  @override
+  String get ng_room_image_save_failed => 'ルーム画像を保存できませんでした。';
+
+  @override
+  String get ng_room_name_section => 'ルーム名';
+
+  @override
+  String get ng_room_name_save => '名前を保存';
+
+  @override
+  String get ng_room_name_saved => 'ルーム名を変更しました。';
+
+  @override
+  String get ng_room_context_section => 'ルームのコンテキスト';
+
+  @override
+  String get ng_room_context_optional => '任意';
+
+  @override
+  String get ng_room_purpose_label => '目的';
+
+  @override
+  String get ng_room_purpose_hint => 'このルームの用途';
+
+  @override
+  String get ng_room_notes_label => '共有メモ';
+
+  @override
+  String get ng_room_notes_hint => '全メンバーが意識しておくべき前提情報';
+
+  @override
+  String get ng_room_who_replies => '返信するメンバー';
+
+  @override
+  String get ng_room_routing_everyone => '全員';
+
+  @override
+  String get ng_room_routing_lead => 'リード';
+
+  @override
+  String get ng_room_routing_auto => '自動';
+
+  @override
+  String get ng_room_lead_label => 'リードメンバー';
+
+  @override
+  String get ng_room_lead_required => 'リードメンバーを選択してください。';
+
+  @override
+  String get ng_room_context_next_message => '変更は次のメッセージからメンバーに反映されます。';
+
+  @override
+  String get ng_room_context_save => 'コンテキストを保存';
+
+  @override
+  String get ng_room_context_saved => 'ルームのコンテキストを保存しました。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return 'ルームは作成されましたが、コンテキストを保存できませんでした: $error';
+  }
+
+  @override
+  String get ng_room_members_section => 'メンバー';
+
+  @override
+  String get ng_room_members_idle_note => 'メンバーの変更はルームが待機中のときのみ行えます。';
+
+  @override
+  String get ng_room_members_peer_locked => '他のゲートウェイのエージェントはこのルームに残ります。';
+
+  @override
+  String get ng_room_members_save => 'メンバーを保存';
+
+  @override
+  String get ng_room_members_saved => 'ルームのメンバーを更新しました。';
+
+  @override
+  String get ng_room_changed_reloaded => 'このルームが変更されました。最新の設定を再読み込みしました。';
+
+  @override
+  String get ng_room_disband_section => '危険な操作';
+
+  @override
+  String get ng_room_disband => 'ルームを解散';
+
+  @override
+  String get ng_room_disband_hint => '解散するとこのルームは完全に閉じられ、進行中の処理が停止されます。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '$name を解散しますか？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      'この操作は取り消せません。このルームで実行中の処理はすべて停止されます。';
+
+  @override
+  String get ng_room_disbanded => 'ルームを解散しました。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name のオプション';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      'この Hermes サーバーは Ares からのルーム設定の変更に対応していません。';
 }

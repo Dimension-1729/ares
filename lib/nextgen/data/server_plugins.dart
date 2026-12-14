@@ -1,0 +1,174 @@
+// The Hermes server plugins Ares features rely on, and how the connected
+// Hermes is asked to install them (its own `plugins.manage` installer).
+import 'nextgen_gateway.dart';
+
+/// Commit of this repository the Ares-owned plugins are installed from. A
+/// moving branch is never installed; `test/server_plugins_test.dart` ties each
+/// pin to the plugin files this build ships.
+const aresServerPluginsRef = '3a32f2093b0d40c528a4f8270afa1c6cef3d13f6';
+const aresHostBrowserPluginRef = 'a3250b3823abcd783dec1764f8aa6d70f7ea5e9b';
+
+enum ServerPluginId {
+  hostBrowser,
+  camofox,
+  mobilePush,
+  mobileConnector,
+  pushRelay,
+  phone,
+}
+
+/// One plugin: its folder name on the server and where Hermes gets it.
+final class ServerPluginSpec {
+  const ServerPluginSpec({
+    required this.id,
+    required this.name,
+    this.catalogName,
+    this.identifier,
+    this.ref,
+    this.path,
+  }) : assert((catalogName == null) != (identifier == null));
+
+  final ServerPluginId id;
+
+  /// The plugin's own name, as Hermes lists it. Never translated.
+  final String name;
+
+  /// An entry of Hermes's curated catalog: Hermes resolves the repository
+  /// and the reviewed commit itself.
+  final String? catalogName;
+
+  /// `owner/repo#folder` for a plugin kept in the Ares repository, installed
+  /// at [ref] (a full commit id).
+  final String? identifier;
+  final String? ref;
+
+  /// The plugin's folder in this repository, for the pin test.
+  final String? path;
+
+  /// Where the download comes from, as shown before the user agrees.
+  String get source => catalogName != null
+      ? 'github.com/NousResearch/hermes-official-plugins'
+      : 'github.com/rusty4444/ares';
+
+  Map<String, dynamic> get installParams => {
+    'action': 'install',
+    'identifier': identifier ?? '',
+    'catalog_name': ?catalogName,
+    'ref': ?ref,
+    'enable': true,
+  };
+}
+
+const serverPlugins = <ServerPluginSpec>[
+  ServerPluginSpec(
+    id: ServerPluginId.hostBrowser,
+    name: 'ares_browser_view',
+    identifier: 'rusty4444/ares#hermes_plugins/ares_browser_view',
+    ref: aresHostBrowserPluginRef,
+    path: 'hermes_plugins/ares_browser_view',
+  ),
+  ServerPluginSpec(
+    id: ServerPluginId.camofox,
+    name: 'camofox',
+    catalogName: 'camofox',
+  ),
+  ServerPluginSpec(
+    id: ServerPluginId.mobilePush,
+    name: 'mobile-push',
+    identifier: 'rusty4444/ares#server/mobile-push',
+    ref: aresServerPluginsRef,
+    path: 'server/mobile-push',
+  ),
+  ServerPluginSpec(
+    id: ServerPluginId.mobileConnector,
+    name: 'hermes-mobile-app-connector',
+    catalogName: 'hermes-mobile-app-connector',
+  ),
+  ServerPluginSpec(
+    id: ServerPluginId.pushRelay,
+    name: 'ares-push-relay',
+    identifier: 'rusty4444/ares#server/ares-push-relay',
+    ref: aresServerPluginsRef,
+    path: 'server/ares-push-relay',
+  ),
+  ServerPluginSpec(
+    id: ServerPluginId.phone,
+    name: 'ares_phone',
+    identifier: 'rusty4444/ares#hermes_plugins/ares_phone',
+    ref: aresServerPluginsRef,
+    path: 'hermes_plugins/ares_phone',
+  ),
+];
+
+enum ServerPluginState { missing, off, on }
+
+/// What the server says about one plugin. [key] is what switching it on
+/// needs; empty when the server gave none.
+final class ServerPluginStatus {
+  const ServerPluginStatus(this.state, {this.key = ''});
+  static const missing = ServerPluginStatus(ServerPluginState.missing);
+  final ServerPluginState state;
+  final String key;
+}
+
+/// The connected Hermes's plugin installer. Tests supply a fake.
+abstract class ServerPluginHost {
+  /// Plugin name → status, for every plugin the server lists.
+  Future<Map<String, ServerPluginStatus>> list();
+
+  /// Completes when the server placed and enabled [spec]; throws with the
+  /// server's own reason otherwise.
+  Future<void> install(ServerPluginSpec spec);
+
+  Future<void> enable(String key);
+}
+
+final class GatewayServerPluginHost implements ServerPluginHost {
+  GatewayServerPluginHost(this._gateway);
+  final NextGenGateway _gateway;
+
+  @override
+  Future<Map<String, ServerPluginStatus>> list() async {
+    final result = await _gateway.call('plugins.manage', const {
+      'action': 'list',
+    });
+    final rows = result['plugins'];
+    return {
+      if (rows is List)
+        for (final row in rows)
+          if (row is Map && row['name'] is String)
+            row['name'] as String: ServerPluginStatus(
+              row['status'] == 'enabled'
+                  ? ServerPluginState.on
+                  : ServerPluginState.off,
+              key: '${row['key'] ?? ''}',
+            ),
+    };
+  }
+
+  @override
+  Future<void> install(ServerPluginSpec spec) async {
+    final result = await _gateway.call(
+      'plugins.manage',
+      spec.installParams,
+      timeout: const Duration(minutes: 3),
+    );
+    _requireOk(result);
+  }
+
+  @override
+  Future<void> enable(String key) async {
+    final result = await _gateway.call('plugins.manage', {
+      'action': 'toggle',
+      'key': key,
+      'enable': true,
+    }, timeout: const Duration(minutes: 3));
+    _requireOk(result);
+  }
+
+  void _requireOk(Map<String, dynamic> result) {
+    if (result['ok'] == false) {
+      throw StateError('${result['error'] ?? result['message'] ?? ''}');
+    }
+  }
+}

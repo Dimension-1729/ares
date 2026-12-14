@@ -6,6 +6,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../../core/bots/bot_face_builder.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/services/android_share_intent_service.dart';
 import '../../core/services/android_launch_intent_service.dart';
 import '../../core/models/hermes_project.dart';
@@ -13,6 +15,8 @@ import '../../core/models/session.dart';
 import '../../core/services/notification_approval_authority.dart';
 import '../../core/services/notification_prefs.dart';
 import '../../core/services/connection_mutation_barrier.dart';
+import '../../core/services/remote_workspace.dart'
+    show BotRosterProfile, BotRosterSession, RoomSummary;
 import '../../core/services/turn_notification_service.dart';
 import '../../core/utils/adaptive_layout.dart';
 import '../../core/utils/platform_capabilities.dart';
@@ -23,6 +27,7 @@ import '../../core/services/server_profile_switcher.dart';
 import '../../core/widgets/server_profile_sheet.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/chat_controller.dart';
+import '../data/sidebar_agents.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
 import 'capabilities_page.dart';
@@ -112,6 +117,7 @@ class _NgMainPageState extends State<_NgMainContent>
   VoidCallback? _quickEntryTargets;
 
   NgSessionsModel? _sessions;
+  NgSidebarAgentsModel? _sidebarAgents;
   NgChatController? _chat;
 
   /// The launch landing is dismissed permanently for this main-page visit
@@ -197,6 +203,7 @@ class _NgMainPageState extends State<_NgMainContent>
     }
     _sessions?.removeListener(_onSessionsChanged);
     _sessions?.dispose();
+    _sidebarAgents?.dispose();
     super.dispose();
   }
 
@@ -300,6 +307,7 @@ class _NgMainPageState extends State<_NgMainContent>
     final sessions = _sessions;
     if (sessions == null) {
       _sessions = NgSessionsModel(scope)..addListener(_onSessionsChanged);
+      _sidebarAgents = NgSidebarAgentsModel(scope);
       final parked = scope.gateway.takeParkedChats();
       for (final entry in parked.cached.entries) {
         final chat = entry.value;
@@ -367,6 +375,7 @@ class _NgMainPageState extends State<_NgMainContent>
       }
     } else {
       sessions.scope = scope;
+      _sidebarAgents?.scope = scope;
     }
   }
 
@@ -425,6 +434,7 @@ class _NgMainPageState extends State<_NgMainContent>
       final scope = NgScope.of(context);
       if (!scope.gateway.state.isConnected) scope.gateway.retry();
       unawaited(_sessions?.refresh());
+      _sidebarAgents?.onAppResumed();
     }
   }
 
@@ -1235,6 +1245,74 @@ class _NgMainPageState extends State<_NgMainContent>
     _openId(null, '', workingDirectory: cwd);
   }
 
+  Future<void> _openAgent(BotRosterProfile bot) async {
+    _scaffold.currentState?.closeDrawer();
+    final agents = _sidebarAgents;
+    if (agents == null || !mounted) return;
+    final scope = NgScope.of(context);
+    final noModel = context.sharedL10n.ng_bots_no_model;
+    await openBotCanonicalChat(
+      context: context,
+      resolveTarget: agents.resolveTarget,
+      stillCurrent: agents.ownsTarget,
+      connection: scope.connection,
+      bot: bot,
+      subtitle: botAgentLine(bot, noModelLabel: noModel),
+      faceAt: (size) => buildBotFace(
+        bot,
+        size,
+        picture: agents.avatarOf(bot),
+        localPantheon: agents.localPantheon,
+      ),
+      onError: (msg) {
+        if (mounted) ngToast(context, msg);
+      },
+    );
+  }
+
+  void _openRoom(RoomSummary room) {
+    _scaffold.currentState?.closeDrawer();
+    final agents = _sidebarAgents;
+    if (agents == null || !mounted) return;
+    final scope = NgScope.of(context);
+    unawaited(
+      openBotRoom(
+        context: context,
+        owner: agents.workspaceOwner,
+        route: agents.workspaceRoute,
+        connection: scope.connection,
+        room: room,
+        roster: agents.agents,
+        localPantheon: agents.localPantheon,
+      ).then((_) {
+        if (mounted) unawaited(agents.refresh());
+      }),
+    );
+  }
+
+  void _openAgentSession(BotRosterProfile bot, BotRosterSession session) {
+    _scaffold.currentState?.closeDrawer();
+    final agents = _sidebarAgents;
+    if (agents == null || !mounted) return;
+    final scope = NgScope.of(context);
+    final noModel = context.sharedL10n.ng_bots_no_model;
+    unawaited(
+      openBotSession(
+        context: context,
+        connection: scope.connection,
+        bot: bot,
+        session: session,
+        subtitle: botAgentLine(bot, noModelLabel: noModel),
+        faceAt: (size) => buildBotFace(
+          bot,
+          size,
+          picture: agents.avatarOf(bot),
+          localPantheon: agents.localPantheon,
+        ),
+      ),
+    );
+  }
+
   void _go(NgDestination d, {SettingsCategory? settingsCategory}) {
     _scaffold.currentState?.closeDrawer();
     final Widget page = switch (d) {
@@ -1258,11 +1336,11 @@ class _NgMainPageState extends State<_NgMainContent>
         initialCategory: settingsCategory,
       ),
     };
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => page))
-        .then((_) {
-          if (mounted && d == NgDestination.settings) setState(() {});
-        });
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => page)).then((_) {
+      if (mounted && d == NgDestination.settings) setState(() {});
+    });
   }
 
   @override
@@ -1279,10 +1357,14 @@ class _NgMainPageState extends State<_NgMainContent>
     final sidebar = NgSessionsSidebar(
       key: _sidebarKey,
       model: _sessions!,
+      agentsModel: _sidebarAgents,
       currentSessionId: chat?.storedId,
       onOpen: _open,
       onNewChat: _newChat,
       onDestination: _go,
+      onOpenAgent: _openAgent,
+      onOpenRoom: _openRoom,
+      onOpenAgentSession: _openAgentSession,
       docked: docked,
     );
 
@@ -1340,6 +1422,7 @@ class _NgMainPageState extends State<_NgMainContent>
         drawerEnableOpenDragGesture: !systemLeftBackGesture,
         onDrawerChanged: (open) {
           _sessions?.drawerOpen = open || docked;
+          _sidebarAgents?.setSidebarOpen(open || docked);
           if (open) {
             if (_focusDrawerSearch) _sidebarKey.currentState?.focusSearch();
             _focusDrawerSearch = false;

@@ -276,6 +276,58 @@ class BotsReviewGateway {
   /// Sections `profiles.configure` reports as not applied.
   final failSections = <String>{};
 
+  /// Methods advertised by `groups.capabilities`. Tests can remove entries to
+  /// exercise capability gating.
+  List<String> roomMethods = [
+    'groups.list',
+    'groups.create',
+    'groups.state',
+    'groups.send',
+    'groups.log',
+    'groups.stop',
+    'groups.rename',
+    'groups.context',
+    'groups.members.update',
+    'groups.disband',
+  ];
+
+  /// Optional override for `groups.capabilities.seatable_profiles`.
+  List<String>? seatableProfilesOverride;
+
+  /// Hosted rooms on this gateway, keyed by `room_id`.
+  late final Map<String, Map<String, dynamic>> rooms = {
+    'room-ops': _room('room-ops', 'Ops Room'),
+  };
+
+  /// Stored room contexts, keyed by `room_id`.
+  final Map<String, Map<String, dynamic>> roomContexts = {
+    'room-ops': {
+      'purpose': 'Ship v5',
+      'notes': '',
+      'routing': 'everyone',
+      'lead_member_id': '',
+    },
+  };
+
+  /// When true, `groups.members.update` refuses as busy (non-idle room).
+  bool roomBusy = false;
+
+  /// When non-null, the next `groups.context` call refuses with this message
+  /// (and clears itself).
+  String? failNextRoomContext;
+
+  /// Optional one-off override for any `groups.*` call.
+  Map<String, dynamic>? Function(String method, Map<String, dynamic> params)?
+  roomOverride;
+
+  /// Bumps a room's revision behind the client's back to test conflict reloads.
+  void bumpRoomRevision(String roomId, {String? name}) {
+    final room = rooms[roomId];
+    if (room == null) return;
+    room['revision'] = ((room['revision'] as int?) ?? 0) + 1;
+    if (name != null) room['name'] = name;
+  }
+
   /// Bumped behind the client's back: another Desktop wrote the record.
   void bumpRevision(String profile, Map<String, dynamic> meta) {
     uiMeta[profile] = {...?uiMeta[profile], 'hermes-bots': meta};
@@ -656,42 +708,205 @@ class BotsReviewGateway {
           'authority_gateway_id': 'fixture-gateway',
           'room_link': {'viewer_id': 'fixture-view'},
           'features': ['send', 'rename', 'context', 'stop'],
-          'methods': [
-            'groups.list',
-            'groups.create',
-            'groups.state',
-            'groups.send',
-            'groups.log',
-            'groups.stop',
-          ],
+          'methods': List<String>.of(roomMethods),
           'max_log_limit': 500,
-          'seatable_profiles': ['workbot', 'researchbot'],
+          'seatable_profiles':
+              seatableProfilesOverride ?? ['workbot', 'researchbot'],
         });
       case 'groups.list':
         return _ok({
-          'rooms': [_room('room-ops', 'Ops Room')],
+          'rooms': [
+            for (final room in rooms.values)
+              if (p['include_disbanded'] == true ||
+                  room['disbanded_at'] == null)
+                jsonDecode(jsonEncode(room)),
+          ],
           'next_offset': null,
         });
       case 'groups.state':
+        final stateId = p['room_id'] as String? ?? 'room-ops';
+        final stateRoom = rooms[stateId] ?? _room(stateId, stateId);
+        final stateCtx =
+            roomContexts[stateId] ??
+            {
+              'purpose': '',
+              'notes': '',
+              'routing': 'everyone',
+              'lead_member_id': '',
+            };
         return _ok({
-          'room': _room('room-ops', 'Ops Room'),
+          'room': jsonDecode(jsonEncode(stateRoom)),
           'driver_status': {
             'running': true,
-            'working': true,
-            'counts': {'active': 2},
+            'working': roomBusy,
+            'counts': {'active': (stateRoom['members'] as List).length},
           },
-          'context': {'purpose': 'Ship v5', 'routing': 'everyone'},
+          'context': Map<String, dynamic>.from(stateCtx),
         });
       case 'groups.create':
+        if (roomOverride != null) {
+          final overridden = roomOverride!(method, p);
+          if (overridden != null) return overridden;
+        }
         if (p['room_id'] is! String || p['name'] is! String) {
           return _error(-32602, 'invalid params');
         }
+        final createdId = p['room_id'] as String;
+        final createdRoom = <String, dynamic>{
+          'room_id': createdId,
+          'name': p['name'],
+          'members': jsonDecode(jsonEncode(p['members'])),
+          'revision': 1,
+        };
+        rooms[createdId] = createdRoom;
+        roomContexts.putIfAbsent(
+          createdId,
+          () => {
+            'purpose': '',
+            'notes': '',
+            'routing': 'everyone',
+            'lead_member_id': '',
+          },
+        );
+        return _ok({'room': jsonDecode(jsonEncode(createdRoom))});
+      case 'groups.rename':
+        if (roomOverride != null) {
+          final overridden = roomOverride!(method, p);
+          if (overridden != null) return overridden;
+        }
+        final renameRefused = _typed(p, {
+          'room_id': (v) => v is String && v.isNotEmpty,
+          'event_id': (v) => v is String && v.isNotEmpty,
+          'name': (v) => v is String && v.trim().isNotEmpty,
+        });
+        if (renameRefused != null) return renameRefused;
+        final renameId = p['room_id'] as String;
+        final renameRoom = rooms[renameId];
+        if (renameRoom == null) return _error(4117, 'room not found');
+        renameRoom['name'] = (p['name'] as String).trim();
+        renameRoom['revision'] = ((renameRoom['revision'] as int?) ?? 0) + 1;
+        return _ok({'room': jsonDecode(jsonEncode(renameRoom))});
+      case 'groups.context':
+        if (roomOverride != null) {
+          final overridden = roomOverride!(method, p);
+          if (overridden != null) return overridden;
+        }
+        final failMsg = failNextRoomContext;
+        if (failMsg != null) {
+          failNextRoomContext = null;
+          return _error(4125, failMsg);
+        }
+        final ctxRefused = _typed(p, {
+          'room_id': (v) => v is String && v.isNotEmpty,
+          'event_id': (v) => v is String && v.isNotEmpty,
+          'purpose': (v) => v is String,
+          'notes': (v) => v is String,
+          'routing': (v) =>
+              v == null || v == 'everyone' || v == 'lead' || v == 'auto',
+          'lead_member_id': _str,
+        });
+        if (ctxRefused != null) return ctxRefused;
+        final ctxId = p['room_id'] as String;
+        final ctxRoom = rooms[ctxId];
+        if (ctxRoom == null) return _error(4125, 'room not found');
+        final routing = (p['routing'] as String?) ?? 'everyone';
+        final lead = routing == 'lead'
+            ? ((p['lead_member_id'] as String?) ?? '').trim()
+            : '';
+        if (routing == 'lead') {
+          final seatedIds = {
+            for (final m in (ctxRoom['members'] as List).whereType<Map>())
+              m['member_id'],
+          };
+          if (lead.isEmpty || !seatedIds.contains(lead)) {
+            return _error(4125, 'the lead must be a member of this Group Chat');
+          }
+        }
+        final nextCtx = <String, dynamic>{
+          'purpose': (p['purpose'] as String).trim(),
+          'notes': (p['notes'] as String).trim(),
+          'routing': routing,
+          'lead_member_id': lead,
+        };
+        roomContexts[ctxId] = nextCtx;
         return _ok({
-          'room': {
-            'room_id': p['room_id'],
-            'name': p['name'],
-            'members': p['members'],
-            'revision': 1,
+          'context': Map<String, dynamic>.from(nextCtx),
+          'event': {
+            'room_id': ctxId,
+            'seq': 2,
+            'event_id': p['event_id'],
+            'kind': 'room.context_set',
+            'actor': {'kind': 'system', 'id': 'room-control'},
+            'payload': nextCtx,
+            'created_at': 1750000000.0,
+          },
+        });
+      case 'groups.members.update':
+        if (roomOverride != null) {
+          final overridden = roomOverride!(method, p);
+          if (overridden != null) return overridden;
+        }
+        final memRefused = _typed(p, {
+          'room_id': (v) => v is String && v.isNotEmpty,
+          'event_id': (v) => v is String && v.isNotEmpty,
+          'expected_revision': (v) => v is int && v >= 0,
+          'members': (v) => v is List && v.isNotEmpty,
+        });
+        if (memRefused != null) return memRefused;
+        final memId = p['room_id'] as String;
+        final memRoom = rooms[memId];
+        if (memRoom == null) return _error(4129, 'room not found');
+        final expectedRev = p['expected_revision'] as int;
+        if (memRoom['revision'] != expectedRev) {
+          return _error(
+            4129,
+            'This Group Chat changed. Reopen Manage members and try again.',
+            data: {'reason': 'room_membership_conflict'},
+          );
+        }
+        if (roomBusy) {
+          return _error(
+            4129,
+            'Finish the current Group Chat work before editing members.',
+            data: {'reason': 'room_membership_busy'},
+          );
+        }
+        final nextMembers = jsonDecode(jsonEncode(p['members'])) as List;
+        final curCtx = roomContexts[memId];
+        if (curCtx != null && curCtx['routing'] == 'lead') {
+          final nextIds = {
+            for (final m in nextMembers.whereType<Map>()) m['member_id'],
+          };
+          if (!nextIds.contains(curCtx['lead_member_id'])) {
+            return _error(
+              4129,
+              'Change the room\'s lead before removing it.',
+              data: {'reason': 'room_membership_lead'},
+            );
+          }
+        }
+        memRoom['members'] = nextMembers;
+        memRoom['revision'] = ((memRoom['revision'] as int?) ?? 0) + 1;
+        return _ok({'room': jsonDecode(jsonEncode(memRoom))});
+      case 'groups.disband':
+        if (roomOverride != null) {
+          final overridden = roomOverride!(method, p);
+          if (overridden != null) return overridden;
+        }
+        final disbandRefused = _typed(p, {
+          'room_id': (v) => v is String && v.isNotEmpty,
+          'cancel_id': _str,
+        });
+        if (disbandRefused != null) return disbandRefused;
+        final disbandId = p['room_id'] as String;
+        final disbandRoom = rooms[disbandId];
+        if (disbandRoom == null) return _error(4113, 'room not found');
+        disbandRoom['disbanded_at'] = 1750000100.0;
+        return _ok({
+          'tombstone': {
+            'room_id': disbandId,
+            'disbanded_at': 1750000100.0,
+            'idempotent': false,
           },
         });
       case 'groups.log':

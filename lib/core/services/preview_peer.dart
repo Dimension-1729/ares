@@ -19,6 +19,11 @@ class PreviewPeers {
   }
 
   void clear() => _entries.clear();
+
+  /// Whether a reader is shared for [runtime]. An operation that reader
+  /// declines stays a JSON-RPC error rather than a softer fallback answer.
+  bool shares(Object? runtime) => _entries.containsKey(runtime);
+
   Map<String, dynamic>? answer(
     String method,
     Map<String, dynamic> params, {

@@ -16544,6 +16544,546 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_host_browser_title => '主机浏览器';
+
+  @override
+  String get ng_host_browser_more_subtitle => '查看 Hermes 在自己电脑上使用的浏览器';
+
+  @override
+  String get ng_host_browser_not_installed_title => '此 Hermes 尚未设置';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '此 Hermes 服务器需要 ares_browser_view 插件。请将它复制到服务器的插件文件夹，启用后重启控制面板。';
+
+  @override
+  String get ng_host_browser_open_guide => '打开设置指南';
+
+  @override
+  String get ng_host_browser_not_configured_title => '此 Hermes 上没有浏览器';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '此 Hermes 配置文件未配置 Camofox 浏览器（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => '浏览器没有响应';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes 无法连接其 Camofox 浏览器。请确认它正在 Hermes 的电脑上运行。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '没有打开的页面';
+
+  @override
+  String get ng_host_browser_no_tabs_body => 'Hermes 用浏览器工具打开页面后，会显示在这里。';
+
+  @override
+  String get ng_host_browser_error_title => '无法加载主机浏览器';
+
+  @override
+  String get ng_host_browser_untitled => '无标题页面';
+
+  @override
+  String get ng_host_browser_pages => '打开的页面';
+
+  @override
+  String get ng_host_browser_control => '控制';
+
+  @override
+  String get ng_host_browser_control_off => '仅观看。开启后可在页面中点按、滚动和输入。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '你的点按和输入会发送到 Hermes 电脑上的浏览器。Hermes 可能同时在使用它。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title 的实时画面';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '网址';
+
+  @override
+  String get ng_host_browser_go => '前往';
+
+  @override
+  String get ng_host_browser_type_hint => '在页面中输入';
+
+  @override
+  String get ng_host_browser_send_text => '发送文字';
+
+  @override
+  String get ng_host_browser_back => '后退';
+
+  @override
+  String get ng_host_browser_forward => '前进';
+
+  @override
+  String get ng_host_browser_reload => '重新加载';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '按下 $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '该页面已关闭。';
+
+  @override
+  String get ng_host_browser_address_refused => '只能打开网址（http 或 https）。';
+
+  @override
+  String get ng_host_browser_input_refused => '浏览器未接受该操作。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '在侧边栏显示智能体';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle => '在最近聊天上方列出智能体、群聊和智能体会话';
+
+  @override
+  String get ng_sidebar_agents_expand => '展开智能体分区';
+
+  @override
+  String get ng_sidebar_agents_collapse => '收起智能体分区';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '打开智能体';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '群聊';
+
+  @override
+  String get ng_sidebar_agents_sessions => '智能体会话';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '显示全部（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '收起部分';
+
+  @override
+  String get ng_sidebar_agents_loading => '正在加载智能体…';
+
+  @override
+  String get ng_sidebar_agents_empty => '暂无智能体';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '无法加载智能体';
+
+  @override
+  String get ng_agent_browser_title => '智能体浏览器';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '允许 Hermes 在你观看的同时于 Ares 内打开并操作网页';
+
+  @override
+  String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes 可在你观看的同时于 Ares 内打开网页、读取内容并进行点击或输入。网页运行在此设备上 Ares 独立的浏览器存储中。Hermes 永远不会看到密码或银行卡字段，且你可随时接管。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux 上不可用';
+
+  @override
+  String get ng_agent_browser_clear_data => '清除浏览数据';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '移除此设备上智能体浏览器保存的 Cookie 与站点存储';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title => '清除智能体浏览器数据？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '这会退出你在智能体浏览器中登录的网站，并移除此设备上的 Cookie 和本地存储。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '已清除智能体浏览器数据';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes 正在操作';
+
+  @override
+  String get ng_agent_browser_user_control => '由你控制';
+
+  @override
+  String get ng_agent_browser_take_over => '接管';
+
+  @override
+  String get ng_agent_browser_hand_back => '交回控制';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '接管后即可交互';
+
+  @override
+  String get ng_agent_browser_back => '后退';
+
+  @override
+  String get ng_agent_browser_forward => '前进';
+
+  @override
+  String get ng_agent_browser_reload => '重新加载';
+
+  @override
+  String get ng_agent_browser_stop => '停止加载';
+
+  @override
+  String get ng_agent_browser_open_external => '在系统浏览器中打开';
+
+  @override
+  String get ng_agent_browser_close => '关闭智能体浏览器';
+
+  @override
+  String get ng_agent_browser_collapse => '最小化智能体浏览器';
+
+  @override
+  String get ng_agent_browser_expand => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_url_hint => '输入网址';
+
+  @override
+  String get ng_agent_browser_edit_url => '编辑地址';
+
+  @override
+  String get ng_agent_browser_activity_title => '智能体活动';
+
+  @override
+  String get ng_agent_browser_activity_empty => '此页面尚无智能体操作。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes 想在 Ares 中打开页面';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '开启智能体浏览器，让 Hermes 可以在聊天旁打开并操作网页。密码与银行卡字段保持隐藏，你可随时接管。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '开启智能体浏览器';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '暂不';
+
+  @override
+  String get ng_agent_browser_linux_notice => '智能体浏览器在 Linux 上不可用。';
+
+  @override
+  String get ng_agent_browser_empty_hint => '在上方输入网址以登录或浏览，准备好后再交回给 Hermes。';
+
+  @override
+  String get ng_agent_browser_open_menu => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '开启智能体浏览器？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '开启并打开';
+
+  @override
+  String get ng_agent_browser_dismiss => '关闭';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '点击了“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '输入到“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '悬停在“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '按下了“$target”';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '滚动了页面';
+
+  @override
+  String get ng_agent_browser_act_read => '读取了页面';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '在聊天中显示主机浏览器';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes 使用它自己电脑上的浏览器时，在消息框上方显示一个横条。轻点即可观看。';
+
+  @override
+  String get ng_host_browser_dock_open => '查看主机浏览器';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes 正在使用浏览器';
+
+  @override
+  String get ng_host_browser_install => '安装到此服务器';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '安装主机浏览器插件？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares 会请这台 Hermes 服务器从 github.com/rusty4444/ares 下载 ares_browser_view 插件并启用。该插件添加 Ares 读取浏览器画面的页面，位于仪表盘自身的登录之后。它不添加工具，也不会改变模型的任何行为。';
+
+  @override
+  String get ng_host_browser_installing => '正在安装…';
+
+  @override
+  String get ng_host_browser_install_failed => '插件未能安装。';
+
+  @override
+  String get ng_host_browser_restart_title => '已安装，重启后完成';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '插件已在服务器上，但这台 Hermes 只在启动时加载它。请在“主机”中重启网关，然后回到这里。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_host_browser_open_host => '打开“主机”';
+
+  @override
+  String get ng_host_browser_setup_link => '在服务器上设置';
+
+  @override
+  String get ng_server_plugins_title => '服务器插件';
+
+  @override
+  String get ng_server_plugins_more_subtitle => '在你的 Hermes 上安装 Ares 功能所需的插件';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '这些插件运行在你的 Hermes 服务器上。Ares 会请 Hermes 下载并启用插件；在你确认之前不会安装任何内容。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '如果插件安装后无法使用，请在“主机”中重启网关。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_server_plugins_state_on => '已安装';
+
+  @override
+  String get ng_server_plugins_state_off => '已安装，未启用';
+
+  @override
+  String get ng_server_plugins_state_missing => '未安装';
+
+  @override
+  String get ng_server_plugins_enable => '启用';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares 会请这台 Hermes 服务器从 $source 下载 $name 并启用。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 已安装。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable => '这台 Hermes 不支持从 Ares 列出或安装插件。';
+
+  @override
+  String get ng_server_plugins_also_needed => '还需要';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '主机浏览器：显示 Hermes 在它自己电脑上使用的浏览器。';
+
+  @override
+  String get ng_server_plugins_camofox_for => 'Hermes 操控的浏览器，主机浏览器显示的就是它。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      '一台 Camofox 浏览器服务器，并在 Hermes 服务器上设置 CAMOFOX_URL。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => '通过 UnifiedPush 发送后台通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note => '服务器上的签名密钥和设置。请参阅推送设置指南。';
+
+  @override
+  String get ng_server_plugins_connector_for => '为推送通知配对此设备。';
+
+  @override
+  String get ng_server_plugins_connector_note => '连接器可以访问的推送中继，例如 Ares 推送中继。';
+
+  @override
+  String get ng_server_plugins_relay_for => '把连接器的通知送到 Ares。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '中继服务本身，需在服务器上用 Ares 仓库中的 install.sh 启动。';
+
+  @override
+  String get ng_server_plugins_phone_for => '聊天在此服务器而非手机上运行时的手机操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '支持客户端工具的 Hermes。较旧的服务器需要手机操作指南中的补丁。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '显示 $name 的会话';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '隐藏 $name 的会话';
+  }
+
+  @override
+  String get ng_room_settings => '群聊设置';
+
+  @override
+  String get ng_room_image_section => '群聊头像';
+
+  @override
+  String get ng_room_image_choose => '选择图片';
+
+  @override
+  String get ng_room_image_use_faces => '使用成员头像';
+
+  @override
+  String get ng_room_image_device_only => '此图片仅保存在当前设备上。';
+
+  @override
+  String get ng_room_image_too_large => '图片过大，请选择小于 15 MB 的图片。';
+
+  @override
+  String get ng_room_image_unreadable => '无法读取该图片，请选择 PNG、JPEG、WebP 或 GIF。';
+
+  @override
+  String get ng_room_image_save_failed => '无法保存群聊头像。';
+
+  @override
+  String get ng_room_name_section => '群聊名称';
+
+  @override
+  String get ng_room_name_save => '保存名称';
+
+  @override
+  String get ng_room_name_saved => '群聊已重命名。';
+
+  @override
+  String get ng_room_context_section => '群聊上下文';
+
+  @override
+  String get ng_room_context_optional => '可选';
+
+  @override
+  String get ng_room_purpose_label => '用途';
+
+  @override
+  String get ng_room_purpose_hint => '这个群聊用于什么';
+
+  @override
+  String get ng_room_notes_label => '共享备注';
+
+  @override
+  String get ng_room_notes_hint => '每位成员都应了解的背景信息';
+
+  @override
+  String get ng_room_who_replies => '由谁回复';
+
+  @override
+  String get ng_room_routing_everyone => '所有人';
+
+  @override
+  String get ng_room_routing_lead => '负责人';
+
+  @override
+  String get ng_room_routing_auto => '自动';
+
+  @override
+  String get ng_room_lead_label => '负责成员';
+
+  @override
+  String get ng_room_lead_required => '请选择一位负责成员。';
+
+  @override
+  String get ng_room_context_next_message => '成员将从下一条消息开始看到这些更改。';
+
+  @override
+  String get ng_room_context_save => '保存上下文';
+
+  @override
+  String get ng_room_context_saved => '群聊上下文已保存。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '群聊已创建，但无法保存上下文：$error';
+  }
+
+  @override
+  String get ng_room_members_section => '成员';
+
+  @override
+  String get ng_room_members_idle_note => '仅当群聊空闲时才能更改成员。';
+
+  @override
+  String get ng_room_members_peer_locked => '来自其他网关的智能体将保留在此群聊中。';
+
+  @override
+  String get ng_room_members_save => '保存成员';
+
+  @override
+  String get ng_room_members_saved => '群聊成员已更新。';
+
+  @override
+  String get ng_room_changed_reloaded => '此群聊已发生变化，已重新加载最新设置。';
+
+  @override
+  String get ng_room_disband_section => '危险操作';
+
+  @override
+  String get ng_room_disband => '解散群聊';
+
+  @override
+  String get ng_room_disband_hint => '解散将永久关闭此群聊并停止其任务。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '解散“$name”？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body => '此操作永久生效且无法撤销，群聊中所有正在运行的任务都会被停止。';
+
+  @override
+  String get ng_room_disbanded => '群聊已解散。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 的选项';
+  }
+
+  @override
+  String get ng_room_no_server_settings => '此 Hermes 服务器不支持从 Ares 修改群聊设置。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -33086,6 +33626,546 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_host_browser_title => '主机浏览器';
+
+  @override
+  String get ng_host_browser_more_subtitle => '查看 Hermes 在自己电脑上使用的浏览器';
+
+  @override
+  String get ng_host_browser_not_installed_title => '此 Hermes 尚未设置';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '此 Hermes 服务器需要 ares_browser_view 插件。请将它复制到服务器的插件文件夹，启用后重启控制面板。';
+
+  @override
+  String get ng_host_browser_open_guide => '打开设置指南';
+
+  @override
+  String get ng_host_browser_not_configured_title => '此 Hermes 上没有浏览器';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '此 Hermes 配置文件未配置 Camofox 浏览器（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => '浏览器没有响应';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes 无法连接其 Camofox 浏览器。请确认它正在 Hermes 的电脑上运行。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '没有打开的页面';
+
+  @override
+  String get ng_host_browser_no_tabs_body => 'Hermes 用浏览器工具打开页面后，会显示在这里。';
+
+  @override
+  String get ng_host_browser_error_title => '无法加载主机浏览器';
+
+  @override
+  String get ng_host_browser_untitled => '无标题页面';
+
+  @override
+  String get ng_host_browser_pages => '打开的页面';
+
+  @override
+  String get ng_host_browser_control => '控制';
+
+  @override
+  String get ng_host_browser_control_off => '仅观看。开启后可在页面中点按、滚动和输入。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '你的点按和输入会发送到 Hermes 电脑上的浏览器。Hermes 可能同时在使用它。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title 的实时画面';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '网址';
+
+  @override
+  String get ng_host_browser_go => '前往';
+
+  @override
+  String get ng_host_browser_type_hint => '在页面中输入';
+
+  @override
+  String get ng_host_browser_send_text => '发送文字';
+
+  @override
+  String get ng_host_browser_back => '后退';
+
+  @override
+  String get ng_host_browser_forward => '前进';
+
+  @override
+  String get ng_host_browser_reload => '重新加载';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '按下 $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '该页面已关闭。';
+
+  @override
+  String get ng_host_browser_address_refused => '只能打开网址（http 或 https）。';
+
+  @override
+  String get ng_host_browser_input_refused => '浏览器未接受该操作。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '在侧边栏显示智能体';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle => '在最近聊天上方列出智能体、群聊和智能体会话';
+
+  @override
+  String get ng_sidebar_agents_expand => '展开智能体分区';
+
+  @override
+  String get ng_sidebar_agents_collapse => '收起智能体分区';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '打开智能体';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '群聊';
+
+  @override
+  String get ng_sidebar_agents_sessions => '智能体会话';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '显示全部（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '收起部分';
+
+  @override
+  String get ng_sidebar_agents_loading => '正在加载智能体…';
+
+  @override
+  String get ng_sidebar_agents_empty => '暂无智能体';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '无法加载智能体';
+
+  @override
+  String get ng_agent_browser_title => '智能体浏览器';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '允许 Hermes 在你观看的同时于 Ares 内打开并操作网页';
+
+  @override
+  String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes 可在你观看的同时于 Ares 内打开网页、读取内容并进行点击或输入。网页运行在此设备上 Ares 独立的浏览器存储中。Hermes 永远不会看到密码或银行卡字段，且你可随时接管。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux 上不可用';
+
+  @override
+  String get ng_agent_browser_clear_data => '清除浏览数据';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '移除此设备上智能体浏览器保存的 Cookie 与站点存储';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title => '清除智能体浏览器数据？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '这会退出你在智能体浏览器中登录的网站，并移除此设备上的 Cookie 和本地存储。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '已清除智能体浏览器数据';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes 正在操作';
+
+  @override
+  String get ng_agent_browser_user_control => '由你控制';
+
+  @override
+  String get ng_agent_browser_take_over => '接管';
+
+  @override
+  String get ng_agent_browser_hand_back => '交回控制';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '接管后即可交互';
+
+  @override
+  String get ng_agent_browser_back => '后退';
+
+  @override
+  String get ng_agent_browser_forward => '前进';
+
+  @override
+  String get ng_agent_browser_reload => '重新加载';
+
+  @override
+  String get ng_agent_browser_stop => '停止加载';
+
+  @override
+  String get ng_agent_browser_open_external => '在系统浏览器中打开';
+
+  @override
+  String get ng_agent_browser_close => '关闭智能体浏览器';
+
+  @override
+  String get ng_agent_browser_collapse => '最小化智能体浏览器';
+
+  @override
+  String get ng_agent_browser_expand => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_url_hint => '输入网址';
+
+  @override
+  String get ng_agent_browser_edit_url => '编辑地址';
+
+  @override
+  String get ng_agent_browser_activity_title => '智能体活动';
+
+  @override
+  String get ng_agent_browser_activity_empty => '此页面尚无智能体操作。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes 想在 Ares 中打开页面';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '开启智能体浏览器，让 Hermes 可以在聊天旁打开并操作网页。密码与银行卡字段保持隐藏，你可随时接管。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '开启智能体浏览器';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '暂不';
+
+  @override
+  String get ng_agent_browser_linux_notice => '智能体浏览器在 Linux 上不可用。';
+
+  @override
+  String get ng_agent_browser_empty_hint => '在上方输入网址以登录或浏览，准备好后再交回给 Hermes。';
+
+  @override
+  String get ng_agent_browser_open_menu => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '开启智能体浏览器？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '开启并打开';
+
+  @override
+  String get ng_agent_browser_dismiss => '关闭';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '点击了“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '输入到“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '悬停在“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '按下了“$target”';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '滚动了页面';
+
+  @override
+  String get ng_agent_browser_act_read => '读取了页面';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '在聊天中显示主机浏览器';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes 使用它自己电脑上的浏览器时，在消息框上方显示一个横条。轻点即可观看。';
+
+  @override
+  String get ng_host_browser_dock_open => '查看主机浏览器';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes 正在使用浏览器';
+
+  @override
+  String get ng_host_browser_install => '安装到此服务器';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '安装主机浏览器插件？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares 会请这台 Hermes 服务器从 github.com/rusty4444/ares 下载 ares_browser_view 插件并启用。该插件添加 Ares 读取浏览器画面的页面，位于仪表盘自身的登录之后。它不添加工具，也不会改变模型的任何行为。';
+
+  @override
+  String get ng_host_browser_installing => '正在安装…';
+
+  @override
+  String get ng_host_browser_install_failed => '插件未能安装。';
+
+  @override
+  String get ng_host_browser_restart_title => '已安装，重启后完成';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '插件已在服务器上，但这台 Hermes 只在启动时加载它。请在“主机”中重启网关，然后回到这里。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_host_browser_open_host => '打开“主机”';
+
+  @override
+  String get ng_host_browser_setup_link => '在服务器上设置';
+
+  @override
+  String get ng_server_plugins_title => '服务器插件';
+
+  @override
+  String get ng_server_plugins_more_subtitle => '在你的 Hermes 上安装 Ares 功能所需的插件';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '这些插件运行在你的 Hermes 服务器上。Ares 会请 Hermes 下载并启用插件；在你确认之前不会安装任何内容。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '如果插件安装后无法使用，请在“主机”中重启网关。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_server_plugins_state_on => '已安装';
+
+  @override
+  String get ng_server_plugins_state_off => '已安装，未启用';
+
+  @override
+  String get ng_server_plugins_state_missing => '未安装';
+
+  @override
+  String get ng_server_plugins_enable => '启用';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares 会请这台 Hermes 服务器从 $source 下载 $name 并启用。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 已安装。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable => '这台 Hermes 不支持从 Ares 列出或安装插件。';
+
+  @override
+  String get ng_server_plugins_also_needed => '还需要';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '主机浏览器：显示 Hermes 在它自己电脑上使用的浏览器。';
+
+  @override
+  String get ng_server_plugins_camofox_for => 'Hermes 操控的浏览器，主机浏览器显示的就是它。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      '一台 Camofox 浏览器服务器，并在 Hermes 服务器上设置 CAMOFOX_URL。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => '通过 UnifiedPush 发送后台通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note => '服务器上的签名密钥和设置。请参阅推送设置指南。';
+
+  @override
+  String get ng_server_plugins_connector_for => '为推送通知配对此设备。';
+
+  @override
+  String get ng_server_plugins_connector_note => '连接器可以访问的推送中继，例如 Ares 推送中继。';
+
+  @override
+  String get ng_server_plugins_relay_for => '把连接器的通知送到 Ares。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '中继服务本身，需在服务器上用 Ares 仓库中的 install.sh 启动。';
+
+  @override
+  String get ng_server_plugins_phone_for => '聊天在此服务器而非手机上运行时的手机操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '支持客户端工具的 Hermes。较旧的服务器需要手机操作指南中的补丁。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '显示 $name 的会话';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '隐藏 $name 的会话';
+  }
+
+  @override
+  String get ng_room_settings => '群聊设置';
+
+  @override
+  String get ng_room_image_section => '群聊头像';
+
+  @override
+  String get ng_room_image_choose => '选择图片';
+
+  @override
+  String get ng_room_image_use_faces => '使用成员头像';
+
+  @override
+  String get ng_room_image_device_only => '此图片仅保存在当前设备上。';
+
+  @override
+  String get ng_room_image_too_large => '图片过大，请选择小于 15 MB 的图片。';
+
+  @override
+  String get ng_room_image_unreadable => '无法读取该图片，请选择 PNG、JPEG、WebP 或 GIF。';
+
+  @override
+  String get ng_room_image_save_failed => '无法保存群聊头像。';
+
+  @override
+  String get ng_room_name_section => '群聊名称';
+
+  @override
+  String get ng_room_name_save => '保存名称';
+
+  @override
+  String get ng_room_name_saved => '群聊已重命名。';
+
+  @override
+  String get ng_room_context_section => '群聊上下文';
+
+  @override
+  String get ng_room_context_optional => '可选';
+
+  @override
+  String get ng_room_purpose_label => '用途';
+
+  @override
+  String get ng_room_purpose_hint => '这个群聊用于什么';
+
+  @override
+  String get ng_room_notes_label => '共享备注';
+
+  @override
+  String get ng_room_notes_hint => '每位成员都应了解的背景信息';
+
+  @override
+  String get ng_room_who_replies => '由谁回复';
+
+  @override
+  String get ng_room_routing_everyone => '所有人';
+
+  @override
+  String get ng_room_routing_lead => '负责人';
+
+  @override
+  String get ng_room_routing_auto => '自动';
+
+  @override
+  String get ng_room_lead_label => '负责成员';
+
+  @override
+  String get ng_room_lead_required => '请选择一位负责成员。';
+
+  @override
+  String get ng_room_context_next_message => '成员将从下一条消息开始看到这些更改。';
+
+  @override
+  String get ng_room_context_save => '保存上下文';
+
+  @override
+  String get ng_room_context_saved => '群聊上下文已保存。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '群聊已创建，但无法保存上下文：$error';
+  }
+
+  @override
+  String get ng_room_members_section => '成员';
+
+  @override
+  String get ng_room_members_idle_note => '仅当群聊空闲时才能更改成员。';
+
+  @override
+  String get ng_room_members_peer_locked => '来自其他网关的智能体将保留在此群聊中。';
+
+  @override
+  String get ng_room_members_save => '保存成员';
+
+  @override
+  String get ng_room_members_saved => '群聊成员已更新。';
+
+  @override
+  String get ng_room_changed_reloaded => '此群聊已发生变化，已重新加载最新设置。';
+
+  @override
+  String get ng_room_disband_section => '危险操作';
+
+  @override
+  String get ng_room_disband => '解散群聊';
+
+  @override
+  String get ng_room_disband_hint => '解散将永久关闭此群聊并停止其任务。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '解散“$name”？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body => '此操作永久生效且无法撤销，群聊中所有正在运行的任务都会被停止。';
+
+  @override
+  String get ng_room_disbanded => '群聊已解散。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 的选项';
+  }
+
+  @override
+  String get ng_room_no_server_settings => '此 Hermes 服务器不支持从 Ares 修改群聊设置。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -49637,4 +50717,544 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_host_browser_title => '主機瀏覽器';
+
+  @override
+  String get ng_host_browser_more_subtitle => '查看 Hermes 在自己電腦上使用的瀏覽器';
+
+  @override
+  String get ng_host_browser_not_installed_title => '此 Hermes 尚未設定';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '此 Hermes 伺服器需要 ares_browser_view 外掛程式。請將它複製到伺服器的外掛程式資料夾，啟用後重新啟動儀表板。';
+
+  @override
+  String get ng_host_browser_open_guide => '開啟設定指南';
+
+  @override
+  String get ng_host_browser_not_configured_title => '此 Hermes 上沒有瀏覽器';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '此 Hermes 設定檔未設定 Camofox 瀏覽器（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => '瀏覽器沒有回應';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes 無法連線到其 Camofox 瀏覽器。請確認它正在 Hermes 的電腦上執行。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '沒有開啟的頁面';
+
+  @override
+  String get ng_host_browser_no_tabs_body => 'Hermes 用瀏覽器工具開啟頁面後，會顯示在這裡。';
+
+  @override
+  String get ng_host_browser_error_title => '無法載入主機瀏覽器';
+
+  @override
+  String get ng_host_browser_untitled => '無標題頁面';
+
+  @override
+  String get ng_host_browser_pages => '開啟的頁面';
+
+  @override
+  String get ng_host_browser_control => '控制';
+
+  @override
+  String get ng_host_browser_control_off => '僅觀看。開啟後可在頁面中點按、捲動和輸入。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '你的點按和輸入會傳送到 Hermes 電腦上的瀏覽器。Hermes 可能同時在使用它。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title 的即時畫面';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '網址';
+
+  @override
+  String get ng_host_browser_go => '前往';
+
+  @override
+  String get ng_host_browser_type_hint => '在頁面中輸入';
+
+  @override
+  String get ng_host_browser_send_text => '傳送文字';
+
+  @override
+  String get ng_host_browser_back => '上一頁';
+
+  @override
+  String get ng_host_browser_forward => '下一頁';
+
+  @override
+  String get ng_host_browser_reload => '重新載入';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '按下 $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '該頁面已關閉。';
+
+  @override
+  String get ng_host_browser_address_refused => '只能開啟網址（http 或 https）。';
+
+  @override
+  String get ng_host_browser_input_refused => '瀏覽器未接受該操作。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '在側邊欄顯示智慧代理';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle => '在最近聊天上方列出智慧代理、群組聊天和代理工作階段';
+
+  @override
+  String get ng_sidebar_agents_expand => '展開智慧代理區塊';
+
+  @override
+  String get ng_sidebar_agents_collapse => '收合智慧代理區塊';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '開啟智慧代理';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '群組聊天';
+
+  @override
+  String get ng_sidebar_agents_sessions => '代理工作階段';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '顯示全部（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '顯示較少';
+
+  @override
+  String get ng_sidebar_agents_loading => '正在載入智慧代理…';
+
+  @override
+  String get ng_sidebar_agents_empty => '尚無智慧代理';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '無法載入智慧代理';
+
+  @override
+  String get ng_agent_browser_title => '代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '允許 Hermes 在你觀看的同時於 Ares 內開啟並操作網頁';
+
+  @override
+  String get ng_agent_browser_search_terms => '代理 瀏覽器 webview 預覽 點擊 輸入 自動化';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes 可在你觀看的同時於 Ares 內開啟網頁、讀取內容並點擊或輸入。網頁會執行於此裝置上 Ares 專屬的瀏覽器儲存空間。Hermes 永遠無法看到密碼或信用卡欄位，且你隨時都能接管。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => '不支援 Linux';
+
+  @override
+  String get ng_agent_browser_clear_data => '清除瀏覽資料';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '移除此裝置上代理瀏覽器保存的 Cookie 與網站儲存資料';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title => '清除代理瀏覽器資料？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '這會登出你在代理瀏覽器中開啟的網站，並移除此裝置上的 Cookie 與本機儲存資料。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '已清除代理瀏覽器資料';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes 正在操作';
+
+  @override
+  String get ng_agent_browser_user_control => '由你控制';
+
+  @override
+  String get ng_agent_browser_take_over => '接管';
+
+  @override
+  String get ng_agent_browser_hand_back => '交回控制';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '接管後即可互動';
+
+  @override
+  String get ng_agent_browser_back => '上一頁';
+
+  @override
+  String get ng_agent_browser_forward => '下一頁';
+
+  @override
+  String get ng_agent_browser_reload => '重新載入';
+
+  @override
+  String get ng_agent_browser_stop => '停止載入';
+
+  @override
+  String get ng_agent_browser_open_external => '在系統瀏覽器中開啟';
+
+  @override
+  String get ng_agent_browser_close => '關閉代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_collapse => '最小化代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_expand => '開啟代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_url_hint => '輸入網址';
+
+  @override
+  String get ng_agent_browser_edit_url => '編輯網址';
+
+  @override
+  String get ng_agent_browser_activity_title => '代理活動';
+
+  @override
+  String get ng_agent_browser_activity_empty => '此頁面尚無代理操作。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes 想在 Ares 中開啟頁面';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '開啟代理瀏覽器，讓 Hermes 可以在聊天旁開啟並操作網頁。密碼與信用卡欄位會保持隱藏，你隨時都能接管。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '開啟代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '暫時不要';
+
+  @override
+  String get ng_agent_browser_linux_notice => '代理瀏覽器在 Linux 上無法使用。';
+
+  @override
+  String get ng_agent_browser_empty_hint => '在上方輸入網址以登入或瀏覽，準備好後再交回給 Hermes。';
+
+  @override
+  String get ng_agent_browser_open_menu => '開啟代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '開啟代理瀏覽器？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '開啟並瀏覽';
+
+  @override
+  String get ng_agent_browser_dismiss => '關閉';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '點擊了「$target」';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '輸入到「$target」';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '停留在「$target」';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '按下了「$target」';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '捲動了頁面';
+
+  @override
+  String get ng_agent_browser_act_read => '讀取了頁面';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '在聊天中顯示主機瀏覽器';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes 使用它自己電腦上的瀏覽器時，在訊息框上方顯示一個橫條。點一下即可觀看。';
+
+  @override
+  String get ng_host_browser_dock_open => '查看主機瀏覽器';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes 正在使用瀏覽器';
+
+  @override
+  String get ng_host_browser_install => '安裝到此伺服器';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '安裝主機瀏覽器外掛？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares 會請這台 Hermes 伺服器從 github.com/rusty4444/ares 下載 ares_browser_view 外掛並啟用。該外掛新增 Ares 讀取瀏覽器畫面的頁面，位於儀表板本身的登入之後。它不新增工具，也不會改變模型的任何行為。';
+
+  @override
+  String get ng_host_browser_installing => '正在安裝…';
+
+  @override
+  String get ng_host_browser_install_failed => '外掛未能安裝。';
+
+  @override
+  String get ng_host_browser_restart_title => '已安裝，重新啟動後完成';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '外掛已在伺服器上，但這台 Hermes 只在啟動時載入它。請在「主機」中重新啟動閘道，然後回到這裡。重新啟動會中斷進行中的聊天。';
+
+  @override
+  String get ng_host_browser_open_host => '開啟「主機」';
+
+  @override
+  String get ng_host_browser_setup_link => '在伺服器上設定';
+
+  @override
+  String get ng_server_plugins_title => '伺服器外掛';
+
+  @override
+  String get ng_server_plugins_more_subtitle => '在你的 Hermes 上安裝 Ares 功能所需的外掛';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '這些外掛在你的 Hermes 伺服器上執行。Ares 會請 Hermes 下載並啟用外掛；在你確認之前不會安裝任何內容。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '如果外掛安裝後無法使用，請在「主機」中重新啟動閘道。重新啟動會中斷進行中的聊天。';
+
+  @override
+  String get ng_server_plugins_state_on => '已安裝';
+
+  @override
+  String get ng_server_plugins_state_off => '已安裝，未啟用';
+
+  @override
+  String get ng_server_plugins_state_missing => '未安裝';
+
+  @override
+  String get ng_server_plugins_enable => '啟用';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '安裝 $name？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares 會請這台 Hermes 伺服器從 $source 下載 $name 並啟用。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 已安裝。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable => '這台 Hermes 不支援從 Ares 列出或安裝外掛。';
+
+  @override
+  String get ng_server_plugins_also_needed => '還需要';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '主機瀏覽器：顯示 Hermes 在它自己電腦上使用的瀏覽器。';
+
+  @override
+  String get ng_server_plugins_camofox_for => 'Hermes 操控的瀏覽器，主機瀏覽器顯示的就是它。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      '一台 Camofox 瀏覽器伺服器，並在 Hermes 伺服器上設定 CAMOFOX_URL。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => '透過 UnifiedPush 傳送背景通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note => '伺服器上的簽署金鑰和設定。請參閱推播設定指南。';
+
+  @override
+  String get ng_server_plugins_connector_for => '為推播通知配對此裝置。';
+
+  @override
+  String get ng_server_plugins_connector_note => '連接器可以連上的推播中繼，例如 Ares 推播中繼。';
+
+  @override
+  String get ng_server_plugins_relay_for => '把連接器的通知送到 Ares。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '中繼服務本身，需在伺服器上用 Ares 儲存庫中的 install.sh 啟動。';
+
+  @override
+  String get ng_server_plugins_phone_for => '聊天在此伺服器而非手機上執行時的手機操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '支援用戶端工具的 Hermes。較舊的伺服器需要手機操作指南中的修補檔。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '顯示 $name 的工作階段';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '隱藏 $name 的工作階段';
+  }
+
+  @override
+  String get ng_room_settings => '群組設定';
+
+  @override
+  String get ng_room_image_section => '群組圖片';
+
+  @override
+  String get ng_room_image_choose => '選擇圖片';
+
+  @override
+  String get ng_room_image_use_faces => '使用成員頭像';
+
+  @override
+  String get ng_room_image_device_only => '此圖片僅保存在這部裝置上。';
+
+  @override
+  String get ng_room_image_too_large => '圖片過大，請選擇小於 15 MB 的圖片。';
+
+  @override
+  String get ng_room_image_unreadable => '無法讀取該圖片，請選擇 PNG、JPEG、WebP 或 GIF。';
+
+  @override
+  String get ng_room_image_save_failed => '無法儲存群組圖片。';
+
+  @override
+  String get ng_room_name_section => '群組名稱';
+
+  @override
+  String get ng_room_name_save => '儲存名稱';
+
+  @override
+  String get ng_room_name_saved => '已重新命名群組。';
+
+  @override
+  String get ng_room_context_section => '群組上下文';
+
+  @override
+  String get ng_room_context_optional => '選填';
+
+  @override
+  String get ng_room_purpose_label => '用途';
+
+  @override
+  String get ng_room_purpose_hint => '此群組的用途';
+
+  @override
+  String get ng_room_notes_label => '共享備註';
+
+  @override
+  String get ng_room_notes_hint => '每位成員都應留意的背景資訊';
+
+  @override
+  String get ng_room_who_replies => '由誰回覆';
+
+  @override
+  String get ng_room_routing_everyone => '所有人';
+
+  @override
+  String get ng_room_routing_lead => '負責人';
+
+  @override
+  String get ng_room_routing_auto => '自動';
+
+  @override
+  String get ng_room_lead_label => '負責成員';
+
+  @override
+  String get ng_room_lead_required => '請選擇一位負責成員。';
+
+  @override
+  String get ng_room_context_next_message => '成員將從下一則訊息開始看到這些變更。';
+
+  @override
+  String get ng_room_context_save => '儲存上下文';
+
+  @override
+  String get ng_room_context_saved => '已儲存群組上下文。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '已建立群組，但無法儲存上下文：$error';
+  }
+
+  @override
+  String get ng_room_members_section => '成員';
+
+  @override
+  String get ng_room_members_idle_note => '僅可在群組閒置時變更成員。';
+
+  @override
+  String get ng_room_members_peer_locked => '來自其他閘道的代理會保留在此群組中。';
+
+  @override
+  String get ng_room_members_save => '儲存成員';
+
+  @override
+  String get ng_room_members_saved => '已更新群組成員。';
+
+  @override
+  String get ng_room_changed_reloaded => '此群組已變更，已重新載入最新設定。';
+
+  @override
+  String get ng_room_disband_section => '危險操作';
+
+  @override
+  String get ng_room_disband => '解散群組';
+
+  @override
+  String get ng_room_disband_hint => '解散會永久關閉此群組並停止其工作。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '解散「$name」？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body => '此操作為永久性且無法復原，群組中所有進行中的工作都會停止。';
+
+  @override
+  String get ng_room_disbanded => '群組已解散。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 的選項';
+  }
+
+  @override
+  String get ng_room_no_server_settings => '此 Hermes 伺服器不支援從 Ares 變更群組設定。';
 }

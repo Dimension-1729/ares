@@ -17375,4 +17375,577 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0 بعد تثبيت أحدث إصدار من Hermes ومحرك النماذج الخاص به.';
   }
+
+  @override
+  String get ng_host_browser_title => 'متصفح المضيف';
+
+  @override
+  String get ng_host_browser_more_subtitle =>
+      'شاهد المتصفح الذي يستخدمه Hermes على حاسوبه';
+
+  @override
+  String get ng_host_browser_not_installed_title =>
+      'غير مُعدّ على خادم Hermes هذا';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      'يحتاج خادم Hermes هذا إلى إضافة ares_browser_view. انسخها إلى مجلد الإضافات في الخادم، ثم فعّلها وأعد تشغيل لوحة التحكم.';
+
+  @override
+  String get ng_host_browser_open_guide => 'فتح دليل الإعداد';
+
+  @override
+  String get ng_host_browser_not_configured_title =>
+      'لا يوجد متصفح على خادم Hermes هذا';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      'لم يُضبط متصفح Camofox لملف Hermes الشخصي هذا (CAMOFOX_URL).';
+
+  @override
+  String get ng_host_browser_unreachable_title => 'المتصفح لا يستجيب';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'تعذّر على Hermes الوصول إلى متصفح Camofox. تحقق من أنه يعمل على حاسوب Hermes.';
+
+  @override
+  String get ng_host_browser_no_tabs_title => 'لا توجد صفحات مفتوحة';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'عندما يفتح Hermes صفحة بأدوات المتصفح، ستظهر هنا.';
+
+  @override
+  String get ng_host_browser_error_title => 'تعذّر تحميل متصفح المضيف';
+
+  @override
+  String get ng_host_browser_untitled => 'صفحة بلا عنوان';
+
+  @override
+  String get ng_host_browser_pages => 'الصفحات المفتوحة';
+
+  @override
+  String get ng_host_browser_control => 'التحكم';
+
+  @override
+  String get ng_host_browser_control_off =>
+      'مشاهدة فقط. فعّل الخيار للنقر والتمرير والكتابة في الصفحة.';
+
+  @override
+  String get ng_host_browser_control_on =>
+      'تُرسَل نقراتك وكتابتك إلى المتصفح على حاسوب Hermes. قد يكون Hermes يستخدمه في الوقت نفسه.';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return 'صورة مباشرة لـ $title';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => 'عنوان الويب';
+
+  @override
+  String get ng_host_browser_go => 'انتقال';
+
+  @override
+  String get ng_host_browser_type_hint => 'اكتب في الصفحة';
+
+  @override
+  String get ng_host_browser_send_text => 'إرسال النص';
+
+  @override
+  String get ng_host_browser_back => 'رجوع';
+
+  @override
+  String get ng_host_browser_forward => 'تقدّم';
+
+  @override
+  String get ng_host_browser_reload => 'إعادة التحميل';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return 'اضغط $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => 'أُغلقت تلك الصفحة.';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      'يمكن فتح عناوين الويب فقط (http أو https).';
+
+  @override
+  String get ng_host_browser_input_refused => 'لم يقبل المتصفح ذلك.';
+
+  @override
+  String get ng_sidebar_agents_setting_title =>
+      'إظهار الوكلاء في الشريط الجانبي';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      'عرض الوكلاء والمحادثات الجماعية وجلسات الوكلاء أعلى المحادثات الأخيرة';
+
+  @override
+  String get ng_sidebar_agents_expand => 'توسيع قسم الوكلاء';
+
+  @override
+  String get ng_sidebar_agents_collapse => 'طي قسم الوكلاء';
+
+  @override
+  String get ng_sidebar_agents_open_menu => 'فتح الوكلاء';
+
+  @override
+  String get ng_sidebar_agents_group_chats => 'المحادثات الجماعية';
+
+  @override
+  String get ng_sidebar_agents_sessions => 'جلسات الوكلاء';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return 'إظهار الكل ($count)';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => 'إظهار أقل';
+
+  @override
+  String get ng_sidebar_agents_loading => 'جارٍ تحميل الوكلاء…';
+
+  @override
+  String get ng_sidebar_agents_empty => 'لا يوجد وكلاء بعد';
+
+  @override
+  String get ng_sidebar_agents_load_failed => 'تعذر تحميل الوكلاء';
+
+  @override
+  String get ng_agent_browser_title => 'متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      'السماح لـ Hermes بفتح صفحات الويب والتفاعل معها داخل Ares أثناء المشاهدة';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      'متصفح الوكيل webview معاينة نقر كتابة أتمتة';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'يمكن لـ Hermes فتح صفحات الويب داخل Ares وقراءتها والنقر أو الكتابة فيها أثناء مشاهدتك. تعمل الصفحات في مساحة تخزين المتصفح الخاصة بـ Ares على هذا الجهاز. لا يرى Hermes كلمات المرور أو حقول البطاقات أبدًا، ويمكنك تولي التحكم في أي وقت.';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'غير متاح على Linux';
+
+  @override
+  String get ng_agent_browser_clear_data => 'مسح بيانات التصفح';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      'إزالة ملفات تعريف الارتباط وتخزين المواقع المحفوظة في متصفح الوكيل على هذا الجهاز';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      'مسح بيانات متصفح الوكيل؟';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      'سيؤدي هذا إلى تسجيل خروجك من المواقع المفتوحة في متصفح الوكيل وإزالة ملفات تعريف الارتباط والتخزين المحلي الخاص بها على هذا الجهاز.';
+
+  @override
+  String get ng_agent_browser_clear_data_done => 'تم مسح بيانات متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes يتحكم بالصفحة';
+
+  @override
+  String get ng_agent_browser_user_control => 'أنت تتحكم بالصفحة';
+
+  @override
+  String get ng_agent_browser_take_over => 'تولي التحكم';
+
+  @override
+  String get ng_agent_browser_hand_back => 'إعادة التحكم';
+
+  @override
+  String get ng_agent_browser_take_over_hint => 'تولَّ التحكم للتفاعل';
+
+  @override
+  String get ng_agent_browser_back => 'رجوع';
+
+  @override
+  String get ng_agent_browser_forward => 'تقدم';
+
+  @override
+  String get ng_agent_browser_reload => 'إعادة تحميل';
+
+  @override
+  String get ng_agent_browser_stop => 'إيقاف التحميل';
+
+  @override
+  String get ng_agent_browser_open_external => 'فتح في متصفح النظام';
+
+  @override
+  String get ng_agent_browser_close => 'إغلاق متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_collapse => 'تصغير متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_expand => 'فتح متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_url_hint => 'أدخل عنوان ويب';
+
+  @override
+  String get ng_agent_browser_edit_url => 'تعديل العنوان';
+
+  @override
+  String get ng_agent_browser_activity_title => 'نشاط الوكيل';
+
+  @override
+  String get ng_agent_browser_activity_empty =>
+      'لا توجد إجراءات للوكيل في هذه الصفحة بعد.';
+
+  @override
+  String get ng_agent_browser_consent_title => 'يريد Hermes فتح صفحة في Ares';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      'فعّل متصفح الوكيل ليتمكن Hermes من فتح صفحات الويب والتفاعل معها بجانب المحادثة. تبقى كلمات المرور وحقول البطاقات مخفية، ويمكنك تولي التحكم في أي وقت.';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => 'تفعيل متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_consent_not_now => 'ليس الآن';
+
+  @override
+  String get ng_agent_browser_linux_notice =>
+      'متصفح الوكيل غير متاح على Linux.';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      'أدخل عنوان ويب أعلاه لتسجيل الدخول أو التصفح، ثم أعد التحكم إلى Hermes عندما تكون جاهزًا.';
+
+  @override
+  String get ng_agent_browser_open_menu => 'فتح متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => 'تفعيل متصفح الوكيل؟';
+
+  @override
+  String get ng_agent_browser_enable_and_open => 'تفعيل وفتح';
+
+  @override
+  String get ng_agent_browser_dismiss => 'إغلاق';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return 'نقر على «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return 'كتب في «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return 'مرّر المؤشر فوق «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return 'ضغط على «$target»';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => 'مرّر الصفحة';
+
+  @override
+  String get ng_agent_browser_act_read => 'قرأ الصفحة';
+
+  @override
+  String get ng_host_browser_chat_setting_title =>
+      'إظهار متصفح المضيف في المحادثات';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'شريط فوق مربع الرسالة أثناء استخدام Hermes للمتصفح على حاسوبه. اضغطه للمشاهدة.';
+
+  @override
+  String get ng_host_browser_dock_open => 'مشاهدة متصفح المضيف';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes يستخدم متصفحه';
+
+  @override
+  String get ng_host_browser_install => 'التثبيت على هذا الخادم';
+
+  @override
+  String get ng_host_browser_install_confirm_title =>
+      'تثبيت إضافة متصفح المضيف؟';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'سيطلب Ares من خادم Hermes هذا تنزيل إضافة ares_browser_view من github.com/rusty4444/ares وتفعيلها. تضيف الإضافة الصفحات التي يقرأ منها Ares صورة المتصفح، خلف تسجيل الدخول الخاص بلوحة التحكم. لا تضيف أدوات ولا تغيّر شيئًا للنموذج.';
+
+  @override
+  String get ng_host_browser_installing => 'جارٍ التثبيت…';
+
+  @override
+  String get ng_host_browser_install_failed => 'لم تُثبَّت الإضافة.';
+
+  @override
+  String get ng_host_browser_restart_title => 'تم التثبيت. أعد التشغيل للإكمال';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      'الإضافة موجودة على الخادم، لكن Hermes هذا لا يحمّلها إلا عند بدء التشغيل. أعد تشغيل البوابة من «المضيف» ثم عُد إلى هنا. إعادة التشغيل تقطع المحادثات الجارية.';
+
+  @override
+  String get ng_host_browser_open_host => 'فتح «المضيف»';
+
+  @override
+  String get ng_host_browser_setup_link => 'الإعداد على الخادم';
+
+  @override
+  String get ng_server_plugins_title => 'إضافات الخادم';
+
+  @override
+  String get ng_server_plugins_more_subtitle =>
+      'ثبّت ما تحتاجه ميزات Ares على Hermes';
+
+  @override
+  String get ng_server_plugins_intro =>
+      'تعمل هذه الإضافات على خادم Hermes لديك. يطلب Ares من Hermes تنزيل إحداها وتفعيلها، ولا يُثبَّت شيء قبل أن تؤكّد.';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      'إذا لم تعمل إضافة بعد تثبيتها، أعد تشغيل البوابة من «المضيف». إعادة التشغيل تقطع المحادثات الجارية.';
+
+  @override
+  String get ng_server_plugins_state_on => 'مثبّتة';
+
+  @override
+  String get ng_server_plugins_state_off => 'مثبّتة ومعطّلة';
+
+  @override
+  String get ng_server_plugins_state_missing => 'غير مثبّتة';
+
+  @override
+  String get ng_server_plugins_enable => 'تفعيل';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return 'تثبيت $name؟';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'سيطلب Ares من خادم Hermes هذا تنزيل $name من $source وتفعيلها.';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return 'تم تثبيت $name.';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      'لا يستطيع Hermes هذا عرض الإضافات أو تثبيتها من Ares.';
+
+  @override
+  String get ng_server_plugins_also_needed => 'مطلوب أيضًا';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      'متصفح المضيف: يعرض المتصفح الذي يستخدمه Hermes على حاسوبه.';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'المتصفح الذي يتحكم به Hermes ويعرضه متصفح المضيف.';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'خادم متصفح Camofox مع ضبط CAMOFOX_URL على خادم Hermes.';
+
+  @override
+  String get ng_server_plugins_mobile_push_for =>
+      'إشعارات في الخلفية عبر UnifiedPush.';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      'مفتاح توقيع وإعدادات على الخادم. راجع دليل إعداد الإشعارات.';
+
+  @override
+  String get ng_server_plugins_connector_for =>
+      'يقرن هذا الجهاز لإشعارات الدفع.';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      'مرحّل إشعارات يستطيع الموصّل الوصول إليه، مثل مرحّل إشعارات Ares.';
+
+  @override
+  String get ng_server_plugins_relay_for => 'يوصل إشعارات الموصّل إلى Ares.';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      'خدمة المرحّل نفسها، وتُشغَّل على الخادم عبر install.sh من مستودع Ares.';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      'استخدام الهاتف عندما تعمل المحادثة على هذا الخادم لا على الهاتف.';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      'Hermes يدعم أدوات العميل. الخوادم الأقدم تحتاج إلى الرقعة المذكورة في دليل استخدام الهاتف.';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return 'إظهار جلسات $name';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return 'إخفاء جلسات $name';
+  }
+
+  @override
+  String get ng_room_settings => 'إعدادات الغرفة';
+
+  @override
+  String get ng_room_image_section => 'صورة الغرفة';
+
+  @override
+  String get ng_room_image_choose => 'اختيار صورة';
+
+  @override
+  String get ng_room_image_use_faces => 'استخدام صور الأعضاء';
+
+  @override
+  String get ng_room_image_device_only =>
+      'تُحفظ هذه الصورة على هذا الجهاز فقط.';
+
+  @override
+  String get ng_room_image_too_large =>
+      'هذه الصورة كبيرة جدًا. اختر صورة أصغر من 15 ميجابايت.';
+
+  @override
+  String get ng_room_image_unreadable =>
+      'تعذّرت قراءة هذه الصورة. اختر ملف PNG أو JPEG أو WebP أو GIF.';
+
+  @override
+  String get ng_room_image_save_failed => 'تعذّر حفظ صورة الغرفة.';
+
+  @override
+  String get ng_room_name_section => 'اسم الغرفة';
+
+  @override
+  String get ng_room_name_save => 'حفظ الاسم';
+
+  @override
+  String get ng_room_name_saved => 'تمت إعادة تسمية الغرفة.';
+
+  @override
+  String get ng_room_context_section => 'سياق الغرفة';
+
+  @override
+  String get ng_room_context_optional => 'اختياري';
+
+  @override
+  String get ng_room_purpose_label => 'الغرض';
+
+  @override
+  String get ng_room_purpose_hint => 'الهدف من هذه الغرفة';
+
+  @override
+  String get ng_room_notes_label => 'ملاحظات مشتركة';
+
+  @override
+  String get ng_room_notes_hint => 'تفاصيل أساسية ينبغي لكل عضو تذكّرها';
+
+  @override
+  String get ng_room_who_replies => 'من يردّ';
+
+  @override
+  String get ng_room_routing_everyone => 'الجميع';
+
+  @override
+  String get ng_room_routing_lead => 'القائد';
+
+  @override
+  String get ng_room_routing_auto => 'تلقائي';
+
+  @override
+  String get ng_room_lead_label => 'العضو القائد';
+
+  @override
+  String get ng_room_lead_required => 'اختر عضوًا قائدًا.';
+
+  @override
+  String get ng_room_context_next_message =>
+      'يرى الأعضاء هذه التغييرات بدءًا من الرسالة التالية.';
+
+  @override
+  String get ng_room_context_save => 'حفظ السياق';
+
+  @override
+  String get ng_room_context_saved => 'تم حفظ سياق الغرفة.';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return 'تم إنشاء الغرفة، لكن تعذّر حفظ سياقها: $error';
+  }
+
+  @override
+  String get ng_room_members_section => 'الأعضاء';
+
+  @override
+  String get ng_room_members_idle_note =>
+      'يمكن تغيير الأعضاء فقط عندما تكون الغرفة خاملة.';
+
+  @override
+  String get ng_room_members_peer_locked =>
+      'يبقى الوكلاء من البوابات الأخرى في هذه الغرفة.';
+
+  @override
+  String get ng_room_members_save => 'حفظ الأعضاء';
+
+  @override
+  String get ng_room_members_saved => 'تم تحديث أعضاء الغرفة.';
+
+  @override
+  String get ng_room_changed_reloaded =>
+      'تغيّرت هذه الغرفة. أُعيد تحميل أحدث الإعدادات.';
+
+  @override
+  String get ng_room_disband_section => 'منطقة الخطر';
+
+  @override
+  String get ng_room_disband => 'حلّ الغرفة';
+
+  @override
+  String get ng_room_disband_hint =>
+      'يُغلق الحلّ هذه الغرفة نهائيًا ويوقف أعمالها.';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return 'هل تريد حلّ $name؟';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      'هذا الإجراء نهائي ولا يمكن التراجع عنه. سيتم إيقاف أي عمل جارٍ في هذه الغرفة.';
+
+  @override
+  String get ng_room_disbanded => 'تم حلّ الغرفة.';
+
+  @override
+  String ng_room_options(String name) {
+    return 'خيارات $name';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      'لا يدعم خادم Hermes هذا تغيير إعدادات الغرفة من Ares.';
 }

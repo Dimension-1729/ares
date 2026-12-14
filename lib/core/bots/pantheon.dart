@@ -527,16 +527,74 @@ class PantheonPainter extends CustomPainter {
   static final Map<PantheonRim, ({Path stroke, Path fill})> _rims = {};
 
   // The border band, in the 64-unit box.
-  static const double _rimOuter = 31;
-  static const double _rimInner = 24.6;
-  static const double _rimMid = (_rimOuter + _rimInner) / 2;
+  static const double rimOuter = 31;
+  static const double rimInner = 24.6;
+  static const double rimMid = (rimOuter + rimInner) / 2;
+
+  /// Paints the raised coin disc and bevelled border band in a 64 x 64
+  /// coordinate space. Shared by [PantheonPainter] and `RoomMedallion` so
+  /// agent and room medallions belong to the same visual family.
+  ///
+  /// When [paintDisc] is false, only the raised outer band and inner/outer
+  /// bevels are painted (useful for framing a circular picture inside the rim).
+  /// When [wellFill] is provided, the recessed inner circle inside [rimInner]
+  /// is painted with [wellFill].
+  static void paintCoinRim(
+    Canvas canvas,
+    Size size, {
+    required Color fill,
+    required Color ink,
+    bool paintDisc = true,
+    Color? wellFill,
+  }) {
+    canvas
+      ..save()
+      ..scale(size.width / 64, size.height / 64);
+    const centre = Offset(32, 32);
+    if (paintDisc) {
+      canvas.drawCircle(centre, rimOuter, Paint()..color = fill);
+    }
+    if (wellFill != null) {
+      canvas.drawCircle(centre, rimInner, Paint()..color = wellFill);
+    }
+
+    // The raised border. Light falls from the top left: the band's outer
+    // edge is lit there and shaded opposite, and its inner edge the other
+    // way round, which is what makes it read as standing proud of the face.
+    final lit = Color.lerp(fill, NgDepth.light, .5)!;
+    final shade = Color.lerp(fill, NgDepth.shade, .42)!;
+    canvas.drawCircle(
+      centre,
+      rimMid,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = rimOuter - rimInner
+        ..color = Color.lerp(fill, ink, .07)!,
+    );
+    void bevel(double radius, double width, Color topLeft, Color bottomRight) {
+      final rect = Rect.fromCircle(center: centre, radius: radius);
+      final edge = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..shader = SweepGradient(
+          transform: const GradientRotation(math.pi * .25),
+          colors: [bottomRight, bottomRight, topLeft, topLeft, bottomRight],
+          stops: const [0, .2, .5, .7, 1],
+        ).createShader(rect);
+      canvas.drawCircle(centre, radius, edge);
+    }
+
+    bevel(rimOuter - .7, 1.4, lit, shade);
+    bevel(rimInner + .5, 1.0, shade, lit);
+    canvas.restore();
+  }
 
   /// The motif for [rim], drawn around the origin: what is stroked and what
   /// is filled.
   static ({Path stroke, Path fill}) _rimPath(PantheonRim rim) {
     final stroke = Path();
     final fill = Path();
-    const r = _rimMid;
+    const r = rimMid;
     // Adds [shape], drawn around (0, 0) with "up" pointing away from the
     // centre, at [count] evenly spaced places on the band.
     void around(int count, Path shape, Path into, {double phase = 0}) {
@@ -694,44 +752,16 @@ class PantheonPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    paintCoinRim(canvas, size, fill: fill, ink: ink);
     canvas
       ..save()
       ..scale(size.width / 64, size.height / 64);
-    const centre = Offset(32, 32);
-    canvas.drawCircle(centre, 31, Paint()..color = fill);
-
-    // The raised border. Light falls from the top left: the band's outer
-    // edge is lit there and shaded opposite, and its inner edge the other
-    // way round, which is what makes it read as standing proud of the face.
-    final lit = Color.lerp(fill, NgDepth.light, .5)!;
-    final shade = Color.lerp(fill, NgDepth.shade, .42)!;
-    canvas.drawCircle(
-      centre,
-      _rimMid,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = _rimOuter - _rimInner
-        ..color = Color.lerp(fill, ink, .07)!,
-    );
-    void bevel(double radius, double width, Color topLeft, Color bottomRight) {
-      final rect = Rect.fromCircle(center: centre, radius: radius);
-      final edge = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width
-        ..shader = SweepGradient(
-          transform: const GradientRotation(math.pi * .25),
-          colors: [bottomRight, bottomRight, topLeft, topLeft, bottomRight],
-          stops: const [0, .2, .5, .7, 1],
-        ).createShader(rect);
-      canvas.drawCircle(centre, radius, edge);
-    }
-
-    bevel(_rimOuter - .7, 1.4, lit, shade);
-    bevel(_rimInner + .5, 1.0, shade, lit);
 
     // The god's own motif, pressed into the band: a shadow and a highlight
     // a fraction of a pixel apart, then the motif itself. While the agent
     // works the motif brightens and turns.
+    final lit = Color.lerp(fill, NgDepth.light, .5)!;
+    final shade = Color.lerp(fill, NgDepth.shade, .42)!;
     final motif = _rims[god.rim] ??= _rimPath(god.rim);
     void stamp(Offset offset, Color color) {
       canvas

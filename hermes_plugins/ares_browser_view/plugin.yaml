@@ -1,0 +1,5 @@
+name: ares_browser_view
+version: 1.0.0
+description: "Host browser live view for the Ares app: Ares shows what the agent's Camofox browser on this Hermes host displays, and can send taps, keys and scrolling back when the user takes control. Dashboard API only (/api/plugins/ares_browser_view/), behind the dashboard's own sign-in; adds no tools and changes nothing for the model."
+author: Ares
+provides_hooks: []

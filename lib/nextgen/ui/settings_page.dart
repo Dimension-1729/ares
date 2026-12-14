@@ -33,8 +33,10 @@ import '../../core/services/local_runtime_platform.dart';
 import '../../core/services/phone_use_platform.dart';
 import '../data/local_background_controller.dart';
 import 'cloud_providers_page.dart';
+import 'host_browser_page.dart';
 import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
+import 'agent_browser_settings.dart';
 import 'phone_use_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
@@ -312,6 +314,75 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
               ),
             ),
             SettingsItem(
+              id: 'ng.chat.hostBrowser',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_host_browser_chat_setting_title,
+              summary: (l) => l.ng_host_browser_chat_setting_subtitle,
+              terms: (l) =>
+                  '${l.ng_host_browser_title} ${l.ng_host_browser_chat_setting_title} camofox',
+              builder: (_) => ValueListenableBuilder<bool>(
+                valueListenable: nextGenHostBrowserInChat,
+                builder: (context, enabled, _) => Card(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SwitchListTile(
+                        key: const ValueKey('ng-host-browser-chat-setting'),
+                        title: Text(ngL.ng_host_browser_chat_setting_title),
+                        subtitle: Text(
+                          ngL.ng_host_browser_chat_setting_subtitle,
+                        ),
+                        value: enabled,
+                        onChanged: (value) async {
+                          await NextGenPreferences.setHostBrowserInChat(
+                            scope.prefs,
+                            value,
+                          );
+                        },
+                      ),
+                      // The page checks the server and offers the install;
+                      // this row itself asks the server nothing.
+                      ListTile(
+                        key: const ValueKey('ng-host-browser-setup-link'),
+                        title: Text(ngL.ng_host_browser_setup_link),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const NgHostBrowserPage(),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SettingsItem(
+              id: 'ng.chat.sidebarAgents',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_sidebar_agents_setting_title,
+              summary: (l) => l.ng_sidebar_agents_setting_subtitle,
+              terms: (l) =>
+                  '${l.ng_agents} ${l.ng_sidebar_agents_group_chats} ${l.ng_sidebar_agents_sessions} ${l.ng_sidebar_agents_setting_title}',
+              builder: (_) => ValueListenableBuilder<bool>(
+                valueListenable: nextGenSidebarAgentsEnabled,
+                builder: (context, enabled, _) => Card(
+                  child: SwitchListTile(
+                    key: const ValueKey('ng-sidebar-agents-setting'),
+                    title: Text(ngL.ng_sidebar_agents_setting_title),
+                    subtitle: Text(ngL.ng_sidebar_agents_setting_subtitle),
+                    value: enabled,
+                    onChanged: (value) async {
+                      await NextGenPreferences.setShowSidebarAgents(
+                        scope.prefs,
+                        value,
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+            SettingsItem(
               id: 'ng.chat.highlightReplies',
               category: SettingsCategory.chat,
               title: (l) => l.ng_highlight_replies,
@@ -359,7 +430,8 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 title: (_) => 'Agent bubbles',
                 summary: (_) =>
                     'Floating chat bubbles for pinned agents when minimised',
-                terms: (_) => 'bubble bubbles floating chat head minimised overlay',
+                terms: (_) =>
+                    'bubble bubbles floating chat head minimised overlay',
                 builder: (_) => const AgentBubblesSettingsCard(),
               ),
             SettingsItem(
@@ -393,6 +465,15 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                     ],
                   ),
                 ),
+              ),
+            if (!isParkedAutomotive)
+              SettingsItem(
+                id: 'ng.agent_browser',
+                category: SettingsCategory.device,
+                title: (l) => l.ng_agent_browser_title,
+                summary: (l) => l.ng_agent_browser_settings_subtitle,
+                terms: (l) => l.ng_agent_browser_search_terms,
+                builder: (_) => const AgentBrowserSettingsCard(),
               ),
             if (!isParkedAutomotive &&
                 PhoneUsePlatform.instance.isSupportedPlatform)

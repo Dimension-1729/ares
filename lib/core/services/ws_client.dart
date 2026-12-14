@@ -285,14 +285,16 @@ class GatewayServerRequest {
     required String id,
     required String method,
     Map<String, dynamic> params = const {},
+    bool replayed = false,
     bool Function(Map<String, dynamic> result)? respond,
+    bool Function(int code, String message)? fail,
   }) => GatewayServerRequest._(
     id: id,
     method: method,
     params: params,
-    replayed: false,
+    replayed: replayed,
     respond: respond ?? (_) => true,
-    fail: (_, _) => true,
+    fail: fail ?? (_, _) => true,
   );
 
   bool respond(Map<String, dynamic> result) {
@@ -465,6 +467,15 @@ class WsClient {
   /// Global stream listener (receives all untargeted events).
   StreamCallback? onStreamEvent;
   ServerRequestCallback? onServerRequest;
+
+  /// Optional async handler for `preview.read` / `preview.act` requests from
+  /// the NextGen Agent Browser. Called with `fallbackOnly: false` BEFORE
+  /// [previewPeers] so an open Agent Browser takes precedence over the manual
+  /// HTML reader, and with `fallbackOnly: true` AFTER [previewPeers] declines
+  /// so an owning chat can answer explicit disabled/unsupported errors instead
+  /// of returning `-32601`.
+  bool Function(GatewayServerRequest request, {required bool fallbackOnly})?
+  onAgentBrowserRequest;
 
   /// Extra observers of every pushed event, beside the one [onStreamEvent]
   /// slot its owner (the chat) holds. App-level events such as
@@ -955,29 +966,48 @@ class WsClient {
     // `clarify.respond`. It cannot be failed either: other viewers may still
     // answer it.
     final prompt = sessionAuthority && _canonical.holdsPrompt(id);
+    final generation = _connectionGeneration;
     final request = GatewayServerRequest._(
       id: id,
       method: method,
       params: Map<String, dynamic>.from(params),
       replayed: replayed,
       respond: prompt
-          ? (result) => _answerCanonicalPrompt(id, method, result)
-          : (result) => _sendServerResponse(id, result: result),
+          ? (result) =>
+                _connectionGeneration == generation &&
+                _answerCanonicalPrompt(id, method, result)
+          : (result) => _sendServerResponse(
+              id,
+              result: result,
+              expectedGeneration: generation,
+            ),
       fail: prompt
-          ? (_, _) => true
+          ? (_, _) => _connectionGeneration == generation
           : (code, message) => _sendServerResponse(
               id,
               error: {'code': code, 'message': message},
+              expectedGeneration: generation,
             ),
     );
     if (method == 'preview.read' || method == 'preview.act') {
       try {
+        // 1. Live Agent Browser for this session gets first refusal.
+        if (onAgentBrowserRequest?.call(request, fallbackOnly: false) == true) {
+          return true;
+        }
+        // 2. Existing synchronous reader path runs unchanged.
         final answer = previewPeers.answer(method, params, replayed: replayed);
         if (answer != null) {
           request.respond(answer);
-        } else {
-          request.fail(-32601, 'No shared preview for this operation');
+          return true;
         }
+        // 3. Owning chat answers explicit disabled/unsupported JSON errors,
+        //    unless a shared reader declined the operation.
+        if (!previewPeers.shares(params['session_id']) &&
+            onAgentBrowserRequest?.call(request, fallbackOnly: true) == true) {
+          return true;
+        }
+        request.fail(-32601, 'No shared preview for this operation');
       } catch (_) {
         request.fail(-32603, 'Preview unavailable');
       }
@@ -1064,7 +1094,12 @@ class WsClient {
     String id, {
     Map<String, dynamic>? result,
     Map<String, dynamic>? error,
+    int? expectedGeneration,
   }) {
+    if (expectedGeneration != null &&
+        expectedGeneration != _connectionGeneration) {
+      return false;
+    }
     final channel = _channel;
     if (channel == null || channel.closeCode != null) return false;
     channel.sink.add(

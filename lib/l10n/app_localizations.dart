@@ -28401,6 +28401,990 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 more model appears} other{{count} more models appear}} once the latest Hermes and its model engine are installed.'**
   String ng_desktop_local_catalog_engine_hint(int count);
+
+  /// No description provided for @ng_host_browser_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Host browser'**
+  String get ng_host_browser_title;
+
+  /// No description provided for @ng_host_browser_more_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the browser Hermes uses on its own computer'**
+  String get ng_host_browser_more_subtitle;
+
+  /// No description provided for @ng_host_browser_not_installed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set up on this Hermes'**
+  String get ng_host_browser_not_installed_title;
+
+  /// No description provided for @ng_host_browser_not_installed_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This Hermes server needs the ares_browser_view plugin. Copy it into the server\'s plugins folder, enable it and restart the dashboard.'**
+  String get ng_host_browser_not_installed_body;
+
+  /// No description provided for @ng_host_browser_open_guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the setup guide'**
+  String get ng_host_browser_open_guide;
+
+  /// No description provided for @ng_host_browser_not_configured_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No browser on this Hermes'**
+  String get ng_host_browser_not_configured_title;
+
+  /// No description provided for @ng_host_browser_not_configured_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This Hermes profile has no Camofox browser configured (CAMOFOX_URL).'**
+  String get ng_host_browser_not_configured_body;
+
+  /// No description provided for @ng_host_browser_unreachable_title.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser isn\'t answering'**
+  String get ng_host_browser_unreachable_title;
+
+  /// No description provided for @ng_host_browser_unreachable_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes can\'t reach its Camofox browser. Check that it is running on the Hermes computer.'**
+  String get ng_host_browser_unreachable_body;
+
+  /// No description provided for @ng_host_browser_no_tabs_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing open'**
+  String get ng_host_browser_no_tabs_title;
+
+  /// No description provided for @ng_host_browser_no_tabs_body.
+  ///
+  /// In en, this message translates to:
+  /// **'When Hermes opens a page with its browser tools, it appears here.'**
+  String get ng_host_browser_no_tabs_body;
+
+  /// No description provided for @ng_host_browser_error_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the host browser'**
+  String get ng_host_browser_error_title;
+
+  /// No description provided for @ng_host_browser_untitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled page'**
+  String get ng_host_browser_untitled;
+
+  /// No description provided for @ng_host_browser_pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Open pages'**
+  String get ng_host_browser_pages;
+
+  /// No description provided for @ng_host_browser_control.
+  ///
+  /// In en, this message translates to:
+  /// **'Control'**
+  String get ng_host_browser_control;
+
+  /// No description provided for @ng_host_browser_control_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching only. Switch on to tap, scroll and type in the page.'**
+  String get ng_host_browser_control_off;
+
+  /// No description provided for @ng_host_browser_control_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Your taps and typing go to the browser on the Hermes computer. Hermes may be using it at the same time.'**
+  String get ng_host_browser_control_on;
+
+  /// Accessibility label of the live picture of a web page; {title} is the page's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Live picture of {title}'**
+  String ng_host_browser_picture_of(String title);
+
+  /// No description provided for @ng_host_browser_address_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get ng_host_browser_address_hint;
+
+  /// No description provided for @ng_host_browser_go.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get ng_host_browser_go;
+
+  /// No description provided for @ng_host_browser_type_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type into the page'**
+  String get ng_host_browser_type_hint;
+
+  /// No description provided for @ng_host_browser_send_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Send text'**
+  String get ng_host_browser_send_text;
+
+  /// No description provided for @ng_host_browser_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get ng_host_browser_back;
+
+  /// No description provided for @ng_host_browser_forward.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get ng_host_browser_forward;
+
+  /// No description provided for @ng_host_browser_reload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get ng_host_browser_reload;
+
+  /// Tooltip of a button that presses one keyboard key in the host's browser; {key} is the key's name, e.g. Enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Press {key}'**
+  String ng_host_browser_press_key(String key);
+
+  /// No description provided for @ng_host_browser_tab_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'That page was closed.'**
+  String get ng_host_browser_tab_closed;
+
+  /// No description provided for @ng_host_browser_address_refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Only web addresses (http or https) can be opened.'**
+  String get ng_host_browser_address_refused;
+
+  /// No description provided for @ng_host_browser_input_refused.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser didn\'t accept that.'**
+  String get ng_host_browser_input_refused;
+
+  /// No description provided for @ng_sidebar_agents_setting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show agents in the sidebar'**
+  String get ng_sidebar_agents_setting_title;
+
+  /// No description provided for @ng_sidebar_agents_setting_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List agents, group chats and agent sessions above your recent chats'**
+  String get ng_sidebar_agents_setting_subtitle;
+
+  /// No description provided for @ng_sidebar_agents_expand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand Agents section'**
+  String get ng_sidebar_agents_expand;
+
+  /// No description provided for @ng_sidebar_agents_collapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse Agents section'**
+  String get ng_sidebar_agents_collapse;
+
+  /// No description provided for @ng_sidebar_agents_open_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Agents'**
+  String get ng_sidebar_agents_open_menu;
+
+  /// No description provided for @ng_sidebar_agents_group_chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats'**
+  String get ng_sidebar_agents_group_chats;
+
+  /// No description provided for @ng_sidebar_agents_sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent sessions'**
+  String get ng_sidebar_agents_sessions;
+
+  /// No description provided for @ng_sidebar_agents_show_all.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String ng_sidebar_agents_show_all(int count);
+
+  /// No description provided for @ng_sidebar_agents_show_less.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get ng_sidebar_agents_show_less;
+
+  /// No description provided for @ng_sidebar_agents_loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading agents…'**
+  String get ng_sidebar_agents_loading;
+
+  /// No description provided for @ng_sidebar_agents_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No agents yet'**
+  String get ng_sidebar_agents_empty;
+
+  /// No description provided for @ng_sidebar_agents_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load agents'**
+  String get ng_sidebar_agents_load_failed;
+
+  /// No description provided for @ng_agent_browser_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent browser'**
+  String get ng_agent_browser_title;
+
+  /// No description provided for @ng_agent_browser_settings_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Hermes open and drive web pages inside Ares while you watch'**
+  String get ng_agent_browser_settings_subtitle;
+
+  /// No description provided for @ng_agent_browser_search_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'agent browser webview preview click type automate'**
+  String get ng_agent_browser_search_terms;
+
+  /// No description provided for @ng_agent_browser_settings_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes can open web pages inside Ares, read them and click or type in them while you watch. Pages run in Ares’s own browser storage on this device. Hermes never sees passwords or card fields, and you can take over at any time.'**
+  String get ng_agent_browser_settings_desc;
+
+  /// No description provided for @ng_agent_browser_not_available_linux.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on Linux'**
+  String get ng_agent_browser_not_available_linux;
+
+  /// No description provided for @ng_agent_browser_clear_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear browsing data'**
+  String get ng_agent_browser_clear_data;
+
+  /// No description provided for @ng_agent_browser_clear_data_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove cookies and site storage kept by the Agent browser on this device'**
+  String get ng_agent_browser_clear_data_subtitle;
+
+  /// No description provided for @ng_agent_browser_clear_data_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Agent browser data?'**
+  String get ng_agent_browser_clear_data_confirm_title;
+
+  /// No description provided for @ng_agent_browser_clear_data_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This signs you out of websites open in the Agent browser and removes their cookies and local storage on this device.'**
+  String get ng_agent_browser_clear_data_confirm_body;
+
+  /// No description provided for @ng_agent_browser_clear_data_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent browser data cleared'**
+  String get ng_agent_browser_clear_data_done;
+
+  /// No description provided for @ng_agent_browser_hermes_driving.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is driving'**
+  String get ng_agent_browser_hermes_driving;
+
+  /// No description provided for @ng_agent_browser_user_control.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in control'**
+  String get ng_agent_browser_user_control;
+
+  /// No description provided for @ng_agent_browser_take_over.
+  ///
+  /// In en, this message translates to:
+  /// **'Take over'**
+  String get ng_agent_browser_take_over;
+
+  /// No description provided for @ng_agent_browser_hand_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand back'**
+  String get ng_agent_browser_hand_back;
+
+  /// No description provided for @ng_agent_browser_take_over_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take over to interact'**
+  String get ng_agent_browser_take_over_hint;
+
+  /// No description provided for @ng_agent_browser_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get ng_agent_browser_back;
+
+  /// No description provided for @ng_agent_browser_forward.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get ng_agent_browser_forward;
+
+  /// No description provided for @ng_agent_browser_reload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get ng_agent_browser_reload;
+
+  /// No description provided for @ng_agent_browser_stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop loading'**
+  String get ng_agent_browser_stop;
+
+  /// No description provided for @ng_agent_browser_open_external.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in system browser'**
+  String get ng_agent_browser_open_external;
+
+  /// No description provided for @ng_agent_browser_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Agent browser'**
+  String get ng_agent_browser_close;
+
+  /// No description provided for @ng_agent_browser_collapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimise Agent browser'**
+  String get ng_agent_browser_collapse;
+
+  /// No description provided for @ng_agent_browser_expand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Agent browser'**
+  String get ng_agent_browser_expand;
+
+  /// No description provided for @ng_agent_browser_url_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address'**
+  String get ng_agent_browser_url_hint;
+
+  /// No description provided for @ng_agent_browser_edit_url.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit address'**
+  String get ng_agent_browser_edit_url;
+
+  /// No description provided for @ng_agent_browser_activity_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent activity'**
+  String get ng_agent_browser_activity_title;
+
+  /// No description provided for @ng_agent_browser_activity_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No agent actions yet on this page.'**
+  String get ng_agent_browser_activity_empty;
+
+  /// No description provided for @ng_agent_browser_consent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes wants to open a page in Ares'**
+  String get ng_agent_browser_consent_title;
+
+  /// No description provided for @ng_agent_browser_consent_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the Agent browser so Hermes can open and drive web pages beside the chat. Passwords and card fields stay hidden, and you can take over any time.'**
+  String get ng_agent_browser_consent_body;
+
+  /// No description provided for @ng_agent_browser_consent_turn_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Agent browser'**
+  String get ng_agent_browser_consent_turn_on;
+
+  /// No description provided for @ng_agent_browser_consent_not_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get ng_agent_browser_consent_not_now;
+
+  /// No description provided for @ng_agent_browser_linux_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent browser is not available on Linux.'**
+  String get ng_agent_browser_linux_notice;
+
+  /// No description provided for @ng_agent_browser_empty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address above to sign in or browse, then hand back to Hermes when ready.'**
+  String get ng_agent_browser_empty_hint;
+
+  /// No description provided for @ng_agent_browser_open_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Agent browser'**
+  String get ng_agent_browser_open_menu;
+
+  /// No description provided for @ng_agent_browser_enable_prompt_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Agent browser?'**
+  String get ng_agent_browser_enable_prompt_title;
+
+  /// No description provided for @ng_agent_browser_enable_and_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on & open'**
+  String get ng_agent_browser_enable_and_open;
+
+  /// No description provided for @ng_agent_browser_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get ng_agent_browser_dismiss;
+
+  /// No description provided for @ng_agent_browser_act_clicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicked ‘{target}’'**
+  String ng_agent_browser_act_clicked(String target);
+
+  /// No description provided for @ng_agent_browser_act_typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed into ‘{target}’'**
+  String ng_agent_browser_act_typed(String target);
+
+  /// No description provided for @ng_agent_browser_act_hovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Hovered ‘{target}’'**
+  String ng_agent_browser_act_hovered(String target);
+
+  /// No description provided for @ng_agent_browser_act_pressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pressed ‘{target}’'**
+  String ng_agent_browser_act_pressed(String target);
+
+  /// No description provided for @ng_agent_browser_act_scrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrolled page'**
+  String get ng_agent_browser_act_scrolled;
+
+  /// No description provided for @ng_agent_browser_act_read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read page'**
+  String get ng_agent_browser_act_read;
+
+  /// No description provided for @ng_host_browser_chat_setting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the host browser in chats'**
+  String get ng_host_browser_chat_setting_title;
+
+  /// No description provided for @ng_host_browser_chat_setting_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A bar above the message box while Hermes uses the browser on its own computer. Tap it to watch.'**
+  String get ng_host_browser_chat_setting_subtitle;
+
+  /// No description provided for @ng_host_browser_dock_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the host browser'**
+  String get ng_host_browser_dock_open;
+
+  /// No description provided for @ng_host_browser_dock_using.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is using its browser'**
+  String get ng_host_browser_dock_using;
+
+  /// No description provided for @ng_host_browser_install.
+  ///
+  /// In en, this message translates to:
+  /// **'Install on this server'**
+  String get ng_host_browser_install;
+
+  /// No description provided for @ng_host_browser_install_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Install the Host browser plugin?'**
+  String get ng_host_browser_install_confirm_title;
+
+  /// No description provided for @ng_host_browser_install_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Ares will ask this Hermes server to download the ares_browser_view plugin from github.com/rusty4444/ares and switch it on. The plugin adds the pages Ares reads the browser picture from, behind the dashboard\'s own sign-in. It adds no tools and changes nothing for the model.'**
+  String get ng_host_browser_install_confirm_body;
+
+  /// No description provided for @ng_host_browser_installing.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing…'**
+  String get ng_host_browser_installing;
+
+  /// No description provided for @ng_host_browser_install_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin was not installed.'**
+  String get ng_host_browser_install_failed;
+
+  /// No description provided for @ng_host_browser_restart_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed. Restart to finish'**
+  String get ng_host_browser_restart_title;
+
+  /// No description provided for @ng_host_browser_restart_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin is on the server, but this Hermes loads it only when it starts. Restart the gateway from Host, then come back here. A restart interrupts running chats.'**
+  String get ng_host_browser_restart_body;
+
+  /// No description provided for @ng_host_browser_open_host.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Host'**
+  String get ng_host_browser_open_host;
+
+  /// No description provided for @ng_host_browser_setup_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up on the server'**
+  String get ng_host_browser_setup_link;
+
+  /// No description provided for @ng_server_plugins_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Server plugins'**
+  String get ng_server_plugins_title;
+
+  /// No description provided for @ng_server_plugins_more_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install what Ares features need on your Hermes'**
+  String get ng_server_plugins_more_subtitle;
+
+  /// No description provided for @ng_server_plugins_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'These plugins run on your Hermes server. Ares asks Hermes to download one and switch it on; nothing is installed until you confirm.'**
+  String get ng_server_plugins_intro;
+
+  /// No description provided for @ng_server_plugins_restart_note.
+  ///
+  /// In en, this message translates to:
+  /// **'If a plugin does not work after installing, restart the gateway from Host. A restart interrupts running chats.'**
+  String get ng_server_plugins_restart_note;
+
+  /// No description provided for @ng_server_plugins_state_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get ng_server_plugins_state_on;
+
+  /// No description provided for @ng_server_plugins_state_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed, switched off'**
+  String get ng_server_plugins_state_off;
+
+  /// No description provided for @ng_server_plugins_state_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed'**
+  String get ng_server_plugins_state_missing;
+
+  /// No description provided for @ng_server_plugins_enable.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on'**
+  String get ng_server_plugins_enable;
+
+  /// No description provided for @ng_server_plugins_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Install {name}?'**
+  String ng_server_plugins_confirm_title(String name);
+
+  /// No description provided for @ng_server_plugins_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Ares will ask this Hermes server to download {name} from {source} and switch it on.'**
+  String ng_server_plugins_confirm_body(String name, String source);
+
+  /// No description provided for @ng_server_plugins_installed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is installed.'**
+  String ng_server_plugins_installed(String name);
+
+  /// No description provided for @ng_server_plugins_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This Hermes cannot list or install plugins from Ares.'**
+  String get ng_server_plugins_unavailable;
+
+  /// No description provided for @ng_server_plugins_also_needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Also needed'**
+  String get ng_server_plugins_also_needed;
+
+  /// No description provided for @ng_server_plugins_host_browser_for.
+  ///
+  /// In en, this message translates to:
+  /// **'Host browser: shows the browser Hermes uses on its own computer.'**
+  String get ng_server_plugins_host_browser_for;
+
+  /// No description provided for @ng_server_plugins_camofox_for.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser Hermes drives, which Host browser shows.'**
+  String get ng_server_plugins_camofox_for;
+
+  /// No description provided for @ng_server_plugins_camofox_note.
+  ///
+  /// In en, this message translates to:
+  /// **'A Camofox browser server, with CAMOFOX_URL set on the Hermes server.'**
+  String get ng_server_plugins_camofox_note;
+
+  /// No description provided for @ng_server_plugins_mobile_push_for.
+  ///
+  /// In en, this message translates to:
+  /// **'Background notifications over UnifiedPush.'**
+  String get ng_server_plugins_mobile_push_for;
+
+  /// No description provided for @ng_server_plugins_mobile_push_note.
+  ///
+  /// In en, this message translates to:
+  /// **'A signing key and settings on the server. See the push setup guide.'**
+  String get ng_server_plugins_mobile_push_note;
+
+  /// No description provided for @ng_server_plugins_connector_for.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs this device for push notifications.'**
+  String get ng_server_plugins_connector_for;
+
+  /// No description provided for @ng_server_plugins_connector_note.
+  ///
+  /// In en, this message translates to:
+  /// **'A push relay the connector can reach, such as the Ares push relay.'**
+  String get ng_server_plugins_connector_note;
+
+  /// No description provided for @ng_server_plugins_relay_for.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivers the connector\'s notifications to Ares.'**
+  String get ng_server_plugins_relay_for;
+
+  /// No description provided for @ng_server_plugins_relay_note.
+  ///
+  /// In en, this message translates to:
+  /// **'The relay service itself, started on the server with install.sh from the Ares repository.'**
+  String get ng_server_plugins_relay_note;
+
+  /// No description provided for @ng_server_plugins_phone_for.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone use when the chat runs on this server instead of on the phone.'**
+  String get ng_server_plugins_phone_for;
+
+  /// No description provided for @ng_server_plugins_phone_note.
+  ///
+  /// In en, this message translates to:
+  /// **'A Hermes with client tool support. Older servers need the patch in the phone use guide.'**
+  String get ng_server_plugins_phone_note;
+
+  /// No description provided for @ng_sidebar_agent_sessions_show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name}\'s sessions'**
+  String ng_sidebar_agent_sessions_show(String name);
+
+  /// No description provided for @ng_sidebar_agent_sessions_hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide {name}\'s sessions'**
+  String ng_sidebar_agent_sessions_hide(String name);
+
+  /// No description provided for @ng_room_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Room settings'**
+  String get ng_room_settings;
+
+  /// No description provided for @ng_room_image_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Room image'**
+  String get ng_room_image_section;
+
+  /// No description provided for @ng_room_image_choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image'**
+  String get ng_room_image_choose;
+
+  /// No description provided for @ng_room_image_use_faces.
+  ///
+  /// In en, this message translates to:
+  /// **'Use member faces'**
+  String get ng_room_image_use_faces;
+
+  /// No description provided for @ng_room_image_device_only.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is kept on this device.'**
+  String get ng_room_image_device_only;
+
+  /// No description provided for @ng_room_image_too_large.
+  ///
+  /// In en, this message translates to:
+  /// **'That image is too large. Choose one under 15 MB.'**
+  String get ng_room_image_too_large;
+
+  /// No description provided for @ng_room_image_unreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read that image. Choose a PNG, JPEG, WebP or GIF.'**
+  String get ng_room_image_unreadable;
+
+  /// No description provided for @ng_room_image_save_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that room image.'**
+  String get ng_room_image_save_failed;
+
+  /// No description provided for @ng_room_name_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Room name'**
+  String get ng_room_name_section;
+
+  /// No description provided for @ng_room_name_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save name'**
+  String get ng_room_name_save;
+
+  /// No description provided for @ng_room_name_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Room renamed.'**
+  String get ng_room_name_saved;
+
+  /// No description provided for @ng_room_context_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Room context'**
+  String get ng_room_context_section;
+
+  /// No description provided for @ng_room_context_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get ng_room_context_optional;
+
+  /// No description provided for @ng_room_purpose_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get ng_room_purpose_label;
+
+  /// No description provided for @ng_room_purpose_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What this room is for'**
+  String get ng_room_purpose_hint;
+
+  /// No description provided for @ng_room_notes_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared notes'**
+  String get ng_room_notes_label;
+
+  /// No description provided for @ng_room_notes_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Background details every member should keep in mind'**
+  String get ng_room_notes_hint;
+
+  /// No description provided for @ng_room_who_replies.
+  ///
+  /// In en, this message translates to:
+  /// **'Who replies'**
+  String get ng_room_who_replies;
+
+  /// No description provided for @ng_room_routing_everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get ng_room_routing_everyone;
+
+  /// No description provided for @ng_room_routing_lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get ng_room_routing_lead;
+
+  /// No description provided for @ng_room_routing_auto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get ng_room_routing_auto;
+
+  /// No description provided for @ng_room_lead_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead member'**
+  String get ng_room_lead_label;
+
+  /// No description provided for @ng_room_lead_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a lead member.'**
+  String get ng_room_lead_required;
+
+  /// No description provided for @ng_room_context_next_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Members see these changes from the next message.'**
+  String get ng_room_context_next_message;
+
+  /// No description provided for @ng_room_context_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save context'**
+  String get ng_room_context_save;
+
+  /// No description provided for @ng_room_context_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Room context saved.'**
+  String get ng_room_context_saved;
+
+  /// No description provided for @ng_room_context_create_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Room created, but its context could not be saved: {error}'**
+  String ng_room_context_create_failed(String error);
+
+  /// No description provided for @ng_room_members_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get ng_room_members_section;
+
+  /// No description provided for @ng_room_members_idle_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Members can only be changed while the room is idle.'**
+  String get ng_room_members_idle_note;
+
+  /// No description provided for @ng_room_members_peer_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents from other gateways stay in this room.'**
+  String get ng_room_members_peer_locked;
+
+  /// No description provided for @ng_room_members_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save members'**
+  String get ng_room_members_save;
+
+  /// No description provided for @ng_room_members_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Room members updated.'**
+  String get ng_room_members_saved;
+
+  /// No description provided for @ng_room_changed_reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'This room changed. Reloaded the latest settings.'**
+  String get ng_room_changed_reloaded;
+
+  /// No description provided for @ng_room_disband_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get ng_room_disband_section;
+
+  /// No description provided for @ng_room_disband.
+  ///
+  /// In en, this message translates to:
+  /// **'Disband room'**
+  String get ng_room_disband;
+
+  /// No description provided for @ng_room_disband_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Disbanding permanently closes this room and stops its work.'**
+  String get ng_room_disband_hint;
+
+  /// No description provided for @ng_room_disband_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Disband {name}?'**
+  String ng_room_disband_confirm_title(String name);
+
+  /// No description provided for @ng_room_disband_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This is permanent and cannot be undone. Any running work in this room will be stopped.'**
+  String get ng_room_disband_confirm_body;
+
+  /// No description provided for @ng_room_disbanded.
+  ///
+  /// In en, this message translates to:
+  /// **'Room disbanded.'**
+  String get ng_room_disbanded;
+
+  /// No description provided for @ng_room_options.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String ng_room_options(String name);
+
+  /// No description provided for @ng_room_no_server_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'This Hermes server does not support changing room settings from Ares.'**
+  String get ng_room_no_server_settings;
 }
 
 class _AppLocalizationsDelegate
