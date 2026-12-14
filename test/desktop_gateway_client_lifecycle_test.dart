@@ -984,16 +984,27 @@ class _Rpc {
   Map<String, dynamic> get params =>
       Map<String, dynamic>.from(frame['params'] as Map);
 
-  void reply(Map<String, dynamic> result) => socket.add(
+  void reply(Map<String, dynamic> result) => _send(
     jsonEncode({'jsonrpc': '2.0', 'id': frame['id'], 'result': result}),
   );
+
+  // Tests may close the client inside a callback while this reply is in
+  // flight. On Windows the sink can close before readyState changes, so only
+  // that exact teardown race is ignored; encoding and other errors propagate.
+  void _send(String encoded) {
+    try {
+      socket.add(encoded);
+    } on StateError catch (error) {
+      if (error.message != 'StreamSink is closed') rethrow;
+    }
+  }
 
   void replyDefault() {
     switch (method) {
       case 'session.resume':
         final stored = params['session_id'] as String;
         if (gateway.missing.contains(stored)) {
-          socket.add(
+          _send(
             jsonEncode({
               'jsonrpc': '2.0',
               'id': frame['id'],
