@@ -21481,4 +21481,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return 'このブラウザではメモリ上で最大 $limitMb MB のファイルのみアップロードできます。';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '無料モデルのバックグラウンド確認で、制限時間に達した際に追加のボットリクエストを送らず確実に停止するようになりました。';
 }

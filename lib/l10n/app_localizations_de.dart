@@ -22414,4 +22414,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return 'Dieser Browser kann Dateien nur bis zu $limitMb MB im Arbeitsspeicher hochladen.';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'Hintergrundprüfungen für kostenlose Modelle stoppen nun sauber beim Ablauf ihres Zeitbudgets, ohne zusätzliche Bot-Anfragen zu senden.';
 }

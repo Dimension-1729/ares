@@ -36127,6 +36127,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This browser can only upload files up to {limitMb} MB in memory.'**
   String ng_board_upload_memory_limit(int limitMb);
+
+  /// No description provided for @whats_new_534_free_models_deadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Free-model background checks now stop cleanly when their time budget expires without issuing extra bot requests.'**
+  String get whats_new_534_free_models_deadline;
 }
 
 class _AppLocalizationsDelegate

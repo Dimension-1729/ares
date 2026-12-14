@@ -22433,6 +22433,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return 'Este navegador só pode enviar ficheiros até $limitMb MB em memória.';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'As verificações em segundo plano de modelos gratuitos param agora de forma limpa quando o limite de tempo expira, sem enviar pedidos adicionais de bots.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -44836,4 +44840,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String ng_board_upload_memory_limit(int limitMb) {
     return 'Este navegador só pode enviar arquivos de até $limitMb MB em memória.';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'As verificações em segundo plano de modelos gratuitos agora param de forma limpa quando o limite de tempo expira, sem enviar solicitações extras de bots.';
 }

@@ -22362,4 +22362,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return 'Цей браузер може завантажувати в пам’яті лише файли до $limitMb МБ.';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'Фонові перевірки безкоштовних моделей тепер коректно зупиняються після завершення ліміту часу без надсилання зайвих запитів ботів.';
 }

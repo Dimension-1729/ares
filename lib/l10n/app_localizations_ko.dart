@@ -21490,4 +21490,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return '이 브라우저에서는 메모리에서 최대 $limitMb MB 파일만 업로드할 수 있습니다.';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '무료 모델 백그라운드 확인이 제한 시간에 도달하면 추가 봇 요청을 보내지 않고 깔끔하게 중단됩니다.';
 }

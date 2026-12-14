@@ -22394,4 +22394,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return 'Ta przeglądarka może wysyłać w pamięci tylko pliki do $limitMb MB.';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'Sprawdzanie bezpłatnych modeli w tle zatrzymuje się teraz czysto po upływie limitu czasu, bez wysyłania dodatkowych zapytań do botów.';
 }

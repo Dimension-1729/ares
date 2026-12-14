@@ -109,6 +109,8 @@ class VerifyPlayBundleTest(unittest.TestCase):
         self.assertEqual(v._expected_code(6047, True), 1_000_006_047)
         self.assertEqual(v._expected_code(6048, False), 60489)
         self.assertEqual(v._expected_code(6048, True), 1_000_006_048)
+        self.assertEqual(v._expected_code(6049, False), 60499)
+        self.assertEqual(v._expected_code(6049, True), 1_000_006_049)
         expected = self.base * 10 + 9
         for stale in (self.base, self.base * 10 + 1, self.base * 10 + 2,
                       self.base * 10 + 3, expected - 1):

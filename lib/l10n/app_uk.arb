@@ -10222,5 +10222,6 @@
   "attachment_save_file": "Зберегти файл",
   "attachment_kanban_label": "Вкладення Kanban #{id}",
   "ng_board_upload_too_large": "Файл перевищує ліміт завантаження {limitMb} МБ.",
-  "ng_board_upload_memory_limit": "Цей браузер може завантажувати в пам’яті лише файли до {limitMb} МБ."
+  "ng_board_upload_memory_limit": "Цей браузер може завантажувати в пам’яті лише файли до {limitMb} МБ.",
+  "whats_new_534_free_models_deadline": "Фонові перевірки безкоштовних моделей тепер коректно зупиняються після завершення ліміту часу без надсилання зайвих запитів ботів."
 }

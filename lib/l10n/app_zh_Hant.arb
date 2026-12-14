@@ -11064,5 +11064,6 @@
   "attachment_save_file": "儲存檔案",
   "attachment_kanban_label": "看板附件 #{id}",
   "ng_board_upload_too_large": "檔案超過 {limitMb} MB 的上傳上限。",
-  "ng_board_upload_memory_limit": "此瀏覽器僅支援在記憶體中上傳不超過 {limitMb} MB 的檔案。"
+  "ng_board_upload_memory_limit": "此瀏覽器僅支援在記憶體中上傳不超過 {limitMb} MB 的檔案。",
+  "whats_new_534_free_models_deadline": "免費模型背景檢查現在會在時間預算到期時確實停止，不再發出額外的機器人請求。"
 }

@@ -21017,6 +21017,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42032,6 +42036,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String ng_board_upload_memory_limit(int limitMb) {
     return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63058,4 +63066,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String ng_board_upload_memory_limit(int limitMb) {
     return '此瀏覽器僅支援在記憶體中上傳不超過 $limitMb MB 的檔案。';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '免費模型背景檢查現在會在時間預算到期時確實停止，不再發出額外的機器人請求。';
 }

@@ -1,3 +1,10 @@
+## 5.3.4 public release preparation — base 6049 (pending CI, builds and store gates)
+
+- Standing patch rule after delivered immutable private `5.3.3` (`60474`): shipping the `f7baeeb1` production fix requires patch version `5.3.4` (`5.3.4+6049`), not a different silent `5.3.3` APK.
+- **Free-model background check budget expiration fix (`f7baeeb1`):** free-model background checks (`FreeModelsAssignmentInventory.boundedBotRead`) now latch timeout expiration when the bot read time budget expires (or remaining time is non-positive), stopping cleanly without issuing extra bot requests (pre-deadline individual HTTP timeouts/errors remain unaffected). Portable screenshot temp output in `test/prompt_cache_screenshots_test.dart` is a CI test-portability fix, not a user-facing app feature.
+- Cumulatively carries all 5.3.3, 5.3.2, 5.3.1 and 5.3.0 features for users upgrading from public stable `5.2.4` (public stable remains `v5.2.4` until parent publishes; no public store tag/publication of `5.3.3` exists; `ares-shared-context-v1` is unrelated and immutable). Pinned Core maintenance target (`3495ad50f2a15193cc81de0ad2e77ff4ead62062`, payload `b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6`, runner `dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6`, 17 delta writes / 28 preimages, no auto-apply), live Core (`564`), and fresh managed `35c` installer are unchanged.
+- Prepared public identity `5.3.4+6049`: official splits `60491`/`60492`/`60493`, full-runtime ARM64 `60494` (pending parent build/signing; never relabel `60474`), Play phone bundle `60499`, Play Automotive bundle `1000006049`, Apple `5.3.4` / `6049` (subject to parent unused-build check; prior iOS `5.3.3`/`6048` archive built and codesign-verified but not uploaded and held), Windows `5.3.4.0` (prior Windows `5.3.3` baseline failed before tests on GNU tar C-drive path shadow; parent fixes tooling outside this branch) — all strictly above delivered immutable private `60474` and earlier non-published prepared `6048*`. Gate log: `22b88199` CI failed 3 portable screenshot paths + 1 deadline (Native passed); `f7baeeb1` passed 22/22 targeted tests (4 capture + 18 FreeModels, deterministic RED 1/1 before fix, 10×30 deadline runs all pass; fresh full CI not run yet). Historical private `60474` proof remains scoped only to old `170b1822` source (8,417P/17S/1 old Settings failure -> `ff706096` 28P -> 8,418 verified / 17 skips). Trailer is one combined anime-first + 13 deduplicated features showcase (captures still from `60474`, disclosed; new singer/song asset not ready; no store/post claims).
+
 ## 5.3.3 public release preparation — base 6048 (pending CI and store gates)
 
 - Guided read-only-first SSH server maintenance replaces raw low-level controls with real step status/progress, plain-language error explanations, careful pre-connect intent checks and safe unknown-outcome journal reopen while preserving explicit per-step approval. Pinned production Core maintenance target `3495ad50f2a15193cc81de0ad2e77ff4ead62062` (payload `b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6`, runner `dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6`) applies 17 delta runtime writes across 28 union preimages over unchanged checkout base `750c82d8`, file baseline `564bda68` and prior `46b6d44f`/`9133acad` overlay with no auto-apply (current live Core `564` unchanged; fresh separate managed `35c` installer unchanged; separate universal compatibility unproven; native OS 3-service full proof and hardware E2E not claimed).
@@ -51,6 +58,77 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.4] - 2026-12-14
+
+Prepared for public release (`5.3.4+6049`, pending parent CI, builds and store
+gates) across Android, iOS, iPadOS, macOS and Windows, with Linux source support
+retained. Per the standing release rule after delivered immutable private
+`5.3.3` (`60474`), shipping the `f7baeeb1` production fix requires patch version
+`5.3.4` (`5.3.4+6049`) rather than a different silent `5.3.3` APK. Windows uses
+`5.3.4.0` (`ares.iss` `5.3.4`); Apple inherits marketing version `5.3.4` and
+base build `6049` (subject to fresh App Store Connect unused-build check by
+parent; prior iOS `5.3.3`/`6048` archive was built and codesign-verified but not
+uploaded and is held with evidence preserved). Android splits
+`60491`/`60492`/`60493`, full-runtime ARM64 `60494` (pending build/signing;
+never relabel `60474`), Play phone bundle `60499` and Play Automotive bundle
+`1000006049` all strictly upgrade delivered immutable private `60474` and
+non-published prepared `6048*` (historical minimum `2127` and all prior
+`6048*`/`6047*`/`6046*`/`6045*` notes and artifacts remain untouched). No public
+store tag or publication of `5.3.3` exists; latest public stable GitHub and
+store release remains `v5.2.4` until parent publishes; `ares-shared-context-v1.0.0`
+is unrelated and immutable.
+
+### Fixed
+- **Free-model background check budget expiration (`f7baeeb1`):**
+  `FreeModelsAssignmentInventory.boundedBotRead` now latches expiration when the
+  overall bot read budget times out (or remaining time is non-positive), so
+  free-model background checks stop cleanly at time-budget expiry without
+  issuing extra bot requests (pre-deadline individual HTTP timeouts and errors
+  remain unaffected).
+
+### Cumulative since public stable 5.2.4
+- Retains all **5.3.3**, **5.3.2**, **5.3.1** and **5.3.0** user-facing features
+  unchanged: guided read-only-first SSH server maintenance with pinned Core
+  target `3495ad50f2a15193cc81de0ad2e77ff4ead62062` (payload
+  `b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6`, runner
+  `dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6`, 17 delta
+  writes / 28 union preimages, no auto-apply; no real backend server mutations
+  rolled out; live Core `564` and fresh separate managed `35c` installer
+  unchanged); group author labels, attachment cards and strictly distinct file
+  limits (**25 MiB** preview/inline budget, **1 GiB** streamed Save/Share,
+  **256 MiB** disk-streamed Kanban uploads and completion artifact copies
+  requiring the consented Server Update — neither 1 GiB all-uploads nor 256 MiB
+  all-previews claimed); persistent active/blocked Kanban task dock with
+  verified worker links on compatible gateways (`kanban_completion_handoff_v1`
+  does not imply worker-link support) and all-agent activity; inline tagged bots
+  (own models; explicit legacy local-only vs opt-in shared mode requiring
+  compatible server and consent); group workspace, `@` mentions, model wheel,
+  Pantheon avatars, Host and Agent/Ares browsers (precision trackpad, local
+  zoom, annotations/pins), prompt-cache visibility (app cache warm/read stats
+  only, not a chat write counter or savings guarantee), Discover responsiveness
+  and install feedback, rendered HTML previews with Source toggle, Polish (`pl`,
+  15 languages) and community PRs #489/#504/#506/#507 (original authorship
+  ancestry preserved) within existing platform/store limits (no all-platform
+  Tailnet/local-runtime, all-traffic encryption, Core auto-upgrade or native
+  3-service E2E claims).
+
+Gate log and pending verification: `5.3.3+6048` (`22b88199`) GitHub Quality and
+Release workflows failed on 3 portable screenshot temp paths in
+`test/prompt_cache_screenshots_test.dart` and 1 free-model deadline test (Native
+passed); old Windows `5.3.3` baseline failed before tests due to GNU tar C-drive
+path shadow (parent fixes tooling outside this branch). `f7baeeb1` fixed the
+portable screenshot temp output (test-portability CI fix, not a user app
+feature) and the production budget-expiration latch, verified by parent on
+deterministic RED 1/1 before fix, 22/22 targeted tests (4 capture + 18
+FreeModels, zero waivers), and 10×30 deadline runs all passing (fresh full CI
+has not run yet). Historical private `60474` proof remains scoped only to old
+`170b1822` source (8,417P / 17S / 1 old Settings failure -> `ff706096` 28P ->
+8,418 verified / 17 skips, not a fresh clean full run). New `5.3.4` APKs, ABIs
+and store profiles are not built yet; trailer is one combined anime-first + 13
+deduplicated features showcase (captures still from `60474`, disclosed; new
+singer/song asset not ready; no store/post claims). Full details:
+[docs/releases/5.3.4.md](docs/releases/5.3.4.md).
 
 ## [5.3.3] - 2026-12-14
 

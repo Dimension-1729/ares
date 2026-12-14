@@ -16953,5 +16953,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "whats_new_534_free_models_deadline": "Free-model background checks now stop cleanly when their time budget expires without issuing extra bot requests."
 }

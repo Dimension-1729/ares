@@ -22439,4 +22439,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String ng_board_upload_memory_limit(int limitMb) {
     return 'Este navegador solo puede subir archivos de hasta $limitMb MB en memoria.';
   }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'Las comprobaciones en segundo plano de modelos gratuitos ahora se detienen limpiamente al vencer su límite de tiempo sin enviar solicitudes adicionales de bots.';
 }

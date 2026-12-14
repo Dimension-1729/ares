@@ -107,7 +107,7 @@ jobs:
       - name: Verify release identity and upgrade versionCode
         env:
           MINIMUM_INSTALLED_VERSION_CODE: '2127'
-          REQUIRED_BASE_VERSION_CODE: '6048'
+          REQUIRED_BASE_VERSION_CODE: '6049'
         run: |
           python3 - <<'PY'
           import os
@@ -192,7 +192,7 @@ jobs:
         if: env.HAS_RELEASE_KEYSTORE == 'true'
         env:
           ARES_PLAY_BUILD: 'true'
-        run: flutter build appbundle --release --no-pub --build-number=60489 --dart-define=ARES_PLAY_BUILD=true --dart-define=ARES_LOCAL_RUNTIME=false --dart-define=ARES_EMBEDDED_TAILSCALE=true --split-debug-info=symbols-play
+        run: flutter build appbundle --release --no-pub --build-number=60499 --dart-define=ARES_PLAY_BUILD=true --dart-define=ARES_LOCAL_RUNTIME=false --dart-define=ARES_EMBEDDED_TAILSCALE=true --split-debug-info=symbols-play
 
       - name: Verify Play app bundle
         if: env.HAS_RELEASE_KEYSTORE == 'true'

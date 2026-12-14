@@ -10106,5 +10106,6 @@
   "attachment_save_file": "Datei speichern",
   "attachment_kanban_label": "Kanban-Anhang #{id}",
   "ng_board_upload_too_large": "Die Datei überschreitet das Upload-Limit von {limitMb} MB.",
-  "ng_board_upload_memory_limit": "Dieser Browser kann Dateien nur bis zu {limitMb} MB im Arbeitsspeicher hochladen."
+  "ng_board_upload_memory_limit": "Dieser Browser kann Dateien nur bis zu {limitMb} MB im Arbeitsspeicher hochladen.",
+  "whats_new_534_free_models_deadline": "Hintergrundprüfungen für kostenlose Modelle stoppen nun sauber beim Ablauf ihres Zeitbudgets, ohne zusätzliche Bot-Anfragen zu senden."
 }

@@ -1,7 +1,7 @@
 name: hermes_android
 description: "Hermes Agent — chat with your Hermes Gateway API Server over LAN. SSE streaming, Bearer auth, session management."
 publish_to: 'none'
-version: 5.3.3+6048
+version: 5.3.4+6049
 
 environment:
   sdk: ^3.12.0
@@ -160,7 +160,7 @@ msix_config:
   publisher_display_name: Sam Russell
   identity_name: com.hermesagent.ares
   publisher: CN=Sam Russell
-  msix_version: 5.3.3.0
+  msix_version: 5.3.4.0
   logo_path: assets/icon/icon.png
   # Toast tickets, and hermes:// links (routed by the runner to the primary
   # window only, like the toast tickets).

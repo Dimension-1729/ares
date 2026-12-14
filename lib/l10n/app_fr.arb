@@ -10106,5 +10106,6 @@
   "attachment_save_file": "Enregistrer le fichier",
   "attachment_kanban_label": "Pièce jointe Kanban #{id}",
   "ng_board_upload_too_large": "Le fichier dépasse la limite d’envoi de {limitMb} Mo.",
-  "ng_board_upload_memory_limit": "Ce navigateur ne peut envoyer en mémoire que des fichiers jusqu’à {limitMb} Mo."
+  "ng_board_upload_memory_limit": "Ce navigateur ne peut envoyer en mémoire que des fichiers jusqu’à {limitMb} Mo.",
+  "whats_new_534_free_models_deadline": "Les vérifications en arrière-plan des modèles gratuits s’arrêtent désormais proprement à l’expiration de leur délai sans envoyer de requêtes de bot supplémentaires."
 }
