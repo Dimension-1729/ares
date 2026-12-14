@@ -125,18 +125,36 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
     if (voice == null) {
       return fallback.speak(text, isCurrent: isCurrent);
     }
-    final bytes = await store.synthesize(text);
+    final segments = splitForDirectTts(text);
+    if (segments.isEmpty) return HandsFreeSpeechOutcome.canceled;
+    Future<Uint8List?> fetch(int index) => store.synthesize(segments[index]);
+
+    var bytes = await fetch(0);
     if (bytes == null || bytes.isEmpty) {
       return fallback.speak(text, isCurrent: isCurrent);
     }
     if (!isCurrent()) {
       return HandsFreeSpeechOutcome.canceled;
     }
-    try {
-      return await _sink.play(bytes);
-    } catch (_) {
-      return HandsFreeSpeechOutcome.failed;
+
+    Future<Uint8List?>? pending = segments.length > 1 ? fetch(1) : null;
+    for (var index = 0; index < segments.length; index++) {
+      if (!isCurrent()) return HandsFreeSpeechOutcome.canceled;
+      try {
+        final outcome = await _sink.play(bytes!);
+        if (outcome != HandsFreeSpeechOutcome.completed) return outcome;
+      } catch (_) {
+        return HandsFreeSpeechOutcome.failed;
+      }
+      if (!isCurrent()) return HandsFreeSpeechOutcome.canceled;
+      if (index + 1 >= segments.length) break;
+      bytes = await (pending ?? fetch(index + 1));
+      if (bytes == null || bytes.isEmpty) {
+        return HandsFreeSpeechOutcome.failed;
+      }
+      pending = index + 2 < segments.length ? fetch(index + 2) : null;
     }
+    return HandsFreeSpeechOutcome.completed;
   }
 
   @override
@@ -174,4 +192,24 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
       } catch (_) {}
     }
   }
+}
+
+/// Splits a reply into context-sized segments so playback can start after the
+/// first segment instead of waiting for the whole reply to synthesize.
+List<String> splitForDirectTts(String text, {int limit = 300}) {
+  final words = text.trim().split(RegExp(r'\s+'));
+  final segments = <String>[];
+  var current = '';
+  for (final word in words) {
+    if (word.isEmpty) continue;
+    final candidate = current.isEmpty ? word : '$current $word';
+    if (candidate.length > limit && current.isNotEmpty) {
+      segments.add(current);
+      current = word;
+    } else {
+      current = candidate;
+    }
+  }
+  if (current.isNotEmpty) segments.add(current);
+  return segments;
 }
