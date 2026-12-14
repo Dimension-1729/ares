@@ -37,7 +37,10 @@ Widget app({
                 child: ComposerContextStatus(
                   compact: true,
                   showMenu: false,
-                  layout: StatusBarLayout.defaults(),
+                  layout: StatusBarLayout.defaults().setVisible(
+                    'context-usage',
+                    true,
+                  ),
                   usage: UsageReading(contextPercent: 25, avgTps: avgTps),
                   breakdown: const ContextReading(
                     usable: true,

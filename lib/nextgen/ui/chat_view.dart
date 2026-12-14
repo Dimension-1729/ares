@@ -139,6 +139,7 @@ import 'slash_command_info.dart';
 import 'brand.dart';
 import 'slash_suggestions.dart';
 import 'agent_browser_pane.dart';
+import 'gateway_html_preview_pane.dart';
 import 'sticky_prompt_header.dart';
 import '../nextgen_preferences.dart';
 import 'timeline_scrubber.dart';
@@ -1048,6 +1049,7 @@ class _NgChatViewState extends State<NgChatView>
     _bindLiveEngine();
     chat.agentBrowser.setViewMounted(true);
     chat.agentBrowser.addListener(_onAgentBrowserChanged);
+    chat.gatewayHtmlPreview.addListener(_onGatewayHtmlPreviewChanged);
     // A wake word routed here (a fresh chat, or this profile after a
     // switch) starts its voice once this view is showing.
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeTakeWakeVoice());
@@ -1056,6 +1058,13 @@ class _NgChatViewState extends State<NgChatView>
   void _onAgentBrowserChanged() {
     if (!mounted) return;
     if (chat.agentBrowser.isOpen && _preview.visible) {
+      setState(_preview.hide);
+    }
+  }
+
+  void _onGatewayHtmlPreviewChanged() {
+    if (!mounted) return;
+    if (chat.gatewayHtmlPreview.isOpen && _preview.visible) {
       setState(_preview.hide);
     }
   }
@@ -1097,6 +1106,7 @@ class _NgChatViewState extends State<NgChatView>
     if (!mounted) return;
     setState(() {
       _preview.hide();
+      chat.gatewayHtmlPreview.close();
       chat.agentBrowser.openEmptyForUser();
     });
   }
@@ -1163,6 +1173,7 @@ class _NgChatViewState extends State<NgChatView>
       }
       old.chat.removeListener(_onChat);
       old.chat.agentBrowser.removeListener(_onAgentBrowserChanged);
+      old.chat.gatewayHtmlPreview.removeListener(_onGatewayHtmlPreviewChanged);
       old.chat.agentBrowser.setViewMounted(false);
       unawaited(old.chat.agentBrowser.stopAnnotate());
       _checkpoint?.cancel();
@@ -1177,6 +1188,7 @@ class _NgChatViewState extends State<NgChatView>
       _openDraft();
       chat.addListener(_onChat);
       chat.agentBrowser.addListener(_onAgentBrowserChanged);
+      chat.gatewayHtmlPreview.addListener(_onGatewayHtmlPreviewChanged);
       chat.agentBrowser.setViewMounted(true);
       _breakdownPollTimer?.cancel();
       _breakdownPollTimer = null;
@@ -1905,6 +1917,7 @@ class _NgChatViewState extends State<NgChatView>
     CompanionDraft.pending.removeListener(_applyCompanionDraft);
     chat.removeListener(_onChat);
     chat.agentBrowser.removeListener(_onAgentBrowserChanged);
+    chat.gatewayHtmlPreview.removeListener(_onGatewayHtmlPreviewChanged);
     chat.agentBrowser.setViewMounted(false);
     _checkpoint?.cancel();
     unawaited(_draftWriter.close());
@@ -3339,29 +3352,32 @@ class _NgChatViewState extends State<NgChatView>
     return AgentBrowserLayout(
       controller: chat.agentBrowser,
       onAddAnnotationsToChat: _addAgentBrowserAnnotations,
-      chat: _preview.layout(
-        chat: _buildChat(c, gateway),
-        storedId: chat.storedId,
-        service: chat.attachmentService,
-        existing: _drafts,
-        update: setState,
-        commit: (text, crops) {
-          if (_preparing || chat.running) {
-            throw AttachmentDraftException(
-              context.sharedL10n.release_chat_wait_for_composer,
+      chat: GatewayHtmlPreviewLayout(
+        controller: chat.gatewayHtmlPreview,
+        chat: _preview.layout(
+          chat: _buildChat(c, gateway),
+          storedId: chat.storedId,
+          service: chat.attachmentService,
+          existing: _drafts,
+          update: setState,
+          commit: (text, crops) {
+            if (_preparing || chat.running) {
+              throw AttachmentDraftException(
+                context.sharedL10n.release_chat_wait_for_composer,
+              );
+            }
+            // A drop or paste may have staged drafts while the crops prepared.
+            chat.attachmentService.validateRemoteDrafts(
+              [..._drafts, ...crops],
+              maxFileBytes: maxNextGenAttachmentBytes,
+              maxTotalBytes: maxNextGenAttachmentDraftBytes,
             );
-          }
-          // A drop or paste may have staged drafts while the crops prepared.
-          chat.attachmentService.validateRemoteDrafts(
-            [..._drafts, ...crops],
-            maxFileBytes: maxNextGenAttachmentBytes,
-            maxTotalBytes: maxNextGenAttachmentDraftBytes,
-          );
-          setState(() {
-            _drafts.addAll(crops);
-            appendPreviewText(_input, text);
-          });
-        },
+            setState(() {
+              _drafts.addAll(crops);
+              appendPreviewText(_input, text);
+            });
+          },
+        ),
       ),
     );
   }
@@ -3557,6 +3573,7 @@ class _NgChatViewState extends State<NgChatView>
                           icon: const Icon(Icons.web_asset),
                           onPressed: () => setState(() {
                             chat.agentBrowser.close();
+                            chat.gatewayHtmlPreview.close();
                             _preview.open(chat.gateway.workspace, id);
                           }),
                         ),
@@ -3645,6 +3662,7 @@ class _NgChatViewState extends State<NgChatView>
                             if (tool == 'browser' && id != null) {
                               setState(() {
                                 chat.agentBrowser.close();
+                                chat.gatewayHtmlPreview.close();
                                 _preview.open(chat.gateway.workspace, id);
                               });
                             }
@@ -3935,8 +3953,10 @@ class _NgChatViewState extends State<NgChatView>
             onDismiss: chat.dismissAgentBrowserUnsupportedNotice,
           ),
         if (MediaQuery.sizeOf(context).width <
-            AgentBrowserLayout.wideBreakpoint)
+            AgentBrowserLayout.wideBreakpoint) ...[
           AgentBrowserChip(controller: chat.agentBrowser),
+          GatewayHtmlPreviewChip(controller: chat.gatewayHtmlPreview),
+        ],
         // The composer stays below a setup card: a message
         // sent instead of an answer closes the card.
         if (chat.request?.setupBeat case final card?)
@@ -4934,13 +4954,16 @@ class _NgChatViewState extends State<NgChatView>
                       key: ObjectKey(chat),
                       layout: _status,
                       usage: _usageReading,
-                      cacheStatus: PromptCacheStatus(
-                        until: chat.promptCacheWarmUntil,
-                        turnStartedAt:
-                            chat.running && !_status.visible('running-timer')
-                            ? chat.turnStartedAt
-                            : null,
-                      ),
+                      cacheStatus: chat.promptCacheWarmUntil != null
+                          ? PromptCacheStatus(
+                              until: chat.promptCacheWarmUntil,
+                              turnStartedAt:
+                                  chat.running &&
+                                      !_status.visible('running-timer')
+                                  ? chat.turnStartedAt
+                                  : null,
+                            )
+                          : null,
                       breakdown: _breakdown,
                       breakdownLoading: _breakdownLoading,
                       preferUsageContext:

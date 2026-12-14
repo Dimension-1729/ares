@@ -62,8 +62,12 @@ Widget _footerHarness({
   double? width,
   bool disableAnimations = false,
   bool tickerEnabled = true,
+  bool showContextMeter = false,
   GlobalKey<NavigatorState>? navigatorKey,
 }) {
+  final layout = showContextMeter
+      ? StatusBarLayout.defaults().setVisible('context-usage', true)
+      : StatusBarLayout.defaults();
   final content = Builder(
     builder: (context) => ColoredBox(
       color: Theme.of(context).colorScheme.surface,
@@ -72,7 +76,7 @@ Widget _footerHarness({
         child: SizedBox(
           width: width,
           child: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: layout,
             usage: const UsageReading(
               contextUsed: 42000,
               contextMax: 100000,
@@ -226,6 +230,7 @@ void main() {
             now: now,
             width: 390,
             locale: rtl ? const Locale('ar') : const Locale('en'),
+            showContextMeter: true,
           ),
         );
         final statusRect = tester.getRect(
@@ -265,7 +270,9 @@ void main() {
       final now = tester.binding.clock.now;
       final deadline = now().add(const Duration(minutes: 3));
 
-      await tester.pumpWidget(_footerHarness(until: deadline, now: now));
+      await tester.pumpWidget(
+        _footerHarness(until: deadline, now: now, showContextMeter: true),
+      );
       final containerBefore = tester.getRect(
         find.byKey(const ValueKey('composer-context-status')),
       );
@@ -447,6 +454,16 @@ void main() {
   testWidgets(
     'NgChatView preserves server deadline regardless of UI prefs and places cache row above meter with zero duplication',
     (tester) async {
+      // Opt into context-usage (hidden by default, #519) so this test can
+      // verify cache-row alignment above the visible context meter.
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       final prefs = await SharedPreferences.getInstance();
       final connection = SavedConnection(
         id: 'cache-ng-chat',
@@ -474,7 +491,9 @@ void main() {
       });
 
       final futureEpochSec =
-          DateTime.now().add(const Duration(minutes: 4)).millisecondsSinceEpoch /
+          DateTime.now()
+              .add(const Duration(minutes: 4))
+              .millisecondsSinceEpoch /
           1000.0;
       promptCacheStatusEnabled.value = false;
 
@@ -494,7 +513,11 @@ void main() {
             reload: () async {},
             signInAgain: () async {},
             child: Scaffold(
-              body: NgChatView(chat: chat, onOpenSidebar: () {}, onNewChat: () {}),
+              body: NgChatView(
+                chat: chat,
+                onOpenSidebar: () {},
+                onNewChat: () {},
+              ),
             ),
           ),
         ),
@@ -677,7 +700,9 @@ void main() {
               tester.view.devicePixelRatio = 1;
               addTearDown(tester.view.reset);
 
-              final deadline = now().add(const Duration(minutes: 4, seconds: 32));
+              final deadline = now().add(
+                const Duration(minutes: 4, seconds: 32),
+              );
               await tester.pumpWidget(
                 _footerHarness(
                   until: deadline,

@@ -5,10 +5,13 @@ import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/composer/context_status.dart';
+import 'package:hermes_android/core/composer/generation_speed.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
+import 'package:hermes_android/core/services/prompt_cache_ui_preference.dart';
 import 'package:hermes_android/core/services/ws_client.dart';
 import 'package:hermes_android/core/theme/hermes_theme.dart';
 import 'package:hermes_android/core/widgets/composer_context_status.dart';
+import 'package:hermes_android/core/widgets/generation_speed.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/data/chat_controller.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
@@ -146,7 +149,10 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              true,
+            ),
             usage: reading,
             breakdown: breakdown,
             compact: true,
@@ -188,7 +194,10 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ComposerContextStatus(
-            layout: StatusBarLayout.defaults(),
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              true,
+            ),
             usage: const UsageReading(),
             showMenu: false,
             maxHeight: 200,
@@ -204,6 +213,117 @@ void main() {
     );
     expect(find.text('Context'), findsOneWidget);
     expect(find.text('—'), findsOneWidget);
+  });
+
+  // Issue #519: the Status sheet offers a context-usage toggle, so hiding
+  // it must actually hide the meter — and hiding everything must collapse
+  // the bar. The re-entry point is the + sheet's Status entry, which lives
+  // outside this widget.
+  testWidgets('hiding context-usage hides the meter and collapses the bar', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults(),
+            usage: const UsageReading(
+              contextUsed: 20000,
+              contextMax: 100000,
+              contextPercent: 20,
+            ),
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.byKey(const ValueKey('composer-context-meter')),
+      findsNothing,
+      reason:
+          'context-usage is hidden by default, so the meter must not render',
+    );
+    expect(
+      find.byKey(const ValueKey('composer-context-status')),
+      findsNothing,
+      reason: 'with no meter, chips or menu the bar must collapse entirely',
+    );
+  });
+
+  testWidgets('showing context-usage brings the meter back', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              true,
+            ),
+            usage: const UsageReading(
+              contextUsed: 20000,
+              contextMax: 100000,
+              contextPercent: 20,
+            ),
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.byKey(const ValueKey('composer-context-meter')),
+      findsOneWidget,
+    );
+    expect(find.text('20%'), findsOneWidget);
+  });
+
+  testWidgets('hiding context-usage keeps the remaining status chips', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults().setVisible(
+              'session-timer',
+              true,
+            ),
+            usage: const UsageReading(
+              contextUsed: 20000,
+              contextMax: 100000,
+              contextPercent: 20,
+            ),
+            sessionSinceMs: 1_700_000_000_000,
+            nowMs: 1_700_000_061_000,
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const ValueKey('composer-context-meter')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('composer-context-status')),
+      findsOneWidget,
+      reason: 'a visible chip keeps the bar alive without the meter',
+    );
+    expect(find.textContaining('Session'), findsOneWidget);
   });
 
   testWidgets(
@@ -226,7 +346,10 @@ void main() {
                 body: SizedBox(
                   width: 220,
                   child: ComposerContextStatus(
-                    layout: StatusBarLayout.defaults(),
+                    layout: StatusBarLayout.defaults().setVisible(
+                      'context-usage',
+                      true,
+                    ),
                     usage: const UsageReading(
                       contextUsed: 100000,
                       contextMax: 100000,
@@ -317,6 +440,16 @@ void main() {
     'NextGen live session.usage updates meter over stale breakdown and ignores billing-only usage',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(900, 800));
+      // These tests drive the context meter, so seed the layout of a user
+      // who switched context-usage on (it is hidden by default, issue #519).
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
       final prefs = await SharedPreferences.getInstance();
@@ -410,6 +543,16 @@ void main() {
     'NextGen discards stale breakdown on chat swap, queues turn-end refresh while in-flight, and suppresses -32601 until reconnect',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(900, 800));
+      // These tests drive the context meter, so seed the layout of a user
+      // who switched context-usage on (it is hidden by default, issue #519).
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
       final prefs = await SharedPreferences.getInstance();
@@ -476,7 +619,10 @@ void main() {
       await _drainNg(tester);
       expect(find.text('25%'), findsOneWidget);
       expect(find.text('91%'), findsNothing);
-      expect(find.text('Chat B prompt 500'), findsNothing);
+      // With context-usage visible (seeded above) the wide-pane breakdown
+      // opens on the fresh chat, showing chat B's own breakdown — only
+      // chat A's late reply had to be dropped.
+      expect(find.text('Chat B prompt 500'), findsOneWidget);
 
       // Start a turn on chat B, let 5s poll go in flight, end turn mid-flight.
       gateway.debugEmit(
@@ -574,7 +720,10 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ComposerContextStatus(
-              layout: StatusBarLayout.defaults(),
+              layout: StatusBarLayout.defaults().setVisible(
+                'context-usage',
+                true,
+              ),
               usage: UsageReading(contextPercent: percent),
               showMenu: false,
               maxHeight: 200,
@@ -602,6 +751,16 @@ void main() {
     'late unsupported result from old socket cannot disable replacement',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(900, 800));
+      // These tests drive the context meter, so seed the layout of a user
+      // who switched context-usage on (it is hidden by default, issue #519).
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final prefs = await SharedPreferences.getInstance();
       final manager = ConnectionManager(prefs);
@@ -657,6 +816,383 @@ void main() {
       expect(isContextBreakdownUnsupported(gateway.current), isFalse);
       expect(reads, 2);
       expect(find.text('31%'), findsOneWidget);
+    },
+  );
+
+  // Issue #519 follow-up: same-State transitions when hiding context-usage
+  // while another chip keeps the widget mounted must tear down the breakdown,
+  // meter semantics and meter-owned speed widgets, preserve the independent
+  // tokens-per-second chip, and reset manual expansion on re-enable.
+  for (final compact in [true, false]) {
+    testWidgets(
+      'same-State visible-expanded -> hidden with remaining chip -> visible '
+      '(compact=$compact) removes breakdown/semantics/speed and keeps throughput chip',
+      (tester) async {
+        final semantics = tester.ensureSemantics();
+        try {
+          const speed = GenerationSpeed(
+            revision: 1,
+            models: [
+              GenerationSample(
+                provider: 'openai',
+                model: 'm',
+                outputTokens: 200,
+                duration: 10,
+                calls: 2,
+              ),
+            ],
+            latest: GenerationSample(
+              provider: 'openai',
+              model: 'm',
+              outputTokens: 300,
+              duration: 10,
+              calls: 1,
+            ),
+          );
+          const reading = UsageReading(
+            contextUsed: 25000,
+            contextMax: 100000,
+            contextPercent: 25,
+            avgTps: 42.0,
+          );
+          const breakdown = ContextReading(
+            usable: true,
+            contextUsed: 25000,
+            contextMax: 100000,
+            contextPercent: 25,
+            categories: [
+              ContextCategory(
+                id: 'system',
+                label: 'System prompt',
+                tokens: 2000,
+              ),
+            ],
+          );
+
+          Widget buildBar(StatusBarLayout layout) => MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: GenerationSpeedScope(
+                speed: speed,
+                child: ComposerContextStatus(
+                  layout: layout,
+                  usage: reading,
+                  breakdown: breakdown,
+                  compact: compact,
+                  showMenu: false,
+                  maxHeight: 300,
+                  onLayout: (_) {},
+                ),
+              ),
+            ),
+          );
+
+          final bothVisible = StatusBarLayout.defaults()
+              .setVisible('context-usage', true)
+              .setVisible('tokens-per-second', true);
+
+          await tester.pumpWidget(buildBar(bothVisible));
+          final initialState = tester.state(find.byType(ComposerContextStatus));
+
+          if (compact) {
+            expect(
+              find.byKey(const ValueKey('composer-context-breakdown')),
+              findsNothing,
+            );
+            await tester.tap(
+              find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+            );
+            await tester.pump();
+          }
+
+          // Visible + expanded: meter, breakdown, speed readout/breakdown and
+          // independent throughput chip all render.
+          expect(
+            find.byKey(const ValueKey('composer-context-meter')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const ValueKey('composer-context-breakdown')),
+            findsOneWidget,
+          );
+          expect(find.text('System prompt 2000'), findsOneWidget);
+          expect(
+            find.byKey(const ValueKey('composer-generation-speed')),
+            findsOneWidget,
+          );
+          expect(find.text('Last 30.0 tok/s'), findsOneWidget);
+          expect(find.text('Session avg · 20.0 tok/s'), findsOneWidget);
+          expect(find.text('Output tokens/sec 42 t/s'), findsOneWidget);
+          expect(
+            tester
+                .getSemantics(
+                  find.byKey(
+                    const ValueKey('composer-context-breakdown-toggle'),
+                  ),
+                )
+                .flagsCollection
+                .isExpanded,
+            Tristate.isTrue,
+          );
+
+          // Hide context-usage on the SAME State while tokens-per-second stays
+          // enabled so the widget remains mounted.
+          final hiddenWithChip = bothVisible.setVisible('context-usage', false);
+          await tester.pumpWidget(buildBar(hiddenWithChip));
+          expect(
+            identical(
+              tester.state(find.byType(ComposerContextStatus)),
+              initialState,
+            ),
+            isTrue,
+          );
+          expect(
+            find.byKey(const ValueKey('composer-context-meter')),
+            findsNothing,
+          );
+          expect(
+            find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+            findsNothing,
+          );
+          expect(
+            find.byKey(const ValueKey('composer-context-breakdown')),
+            findsNothing,
+          );
+          expect(find.byType(ContextUsageBar), findsNothing);
+          expect(find.text('Context'), findsNothing);
+          expect(find.text('System prompt 2000'), findsNothing);
+          expect(
+            find.byKey(const ValueKey('composer-generation-speed')),
+            findsNothing,
+          );
+          expect(find.text('Last 30.0 tok/s'), findsNothing);
+          expect(find.text('Session avg · 20.0 tok/s'), findsNothing);
+          expect(find.byType(GenerationSpeedLabel), findsNothing);
+          expect(find.byType(GenerationSpeedBreakdown), findsNothing);
+          // Independent tokens-per-second chip survives unchanged.
+          expect(find.text('Output tokens/sec 42 t/s'), findsOneWidget);
+          expect(
+            find.byKey(const ValueKey('composer-context-status')),
+            findsOneWidget,
+          );
+
+          // Re-enable context-usage on the SAME State.
+          await tester.pumpWidget(buildBar(bothVisible));
+          expect(
+            identical(
+              tester.state(find.byType(ComposerContextStatus)),
+              initialState,
+            ),
+            isTrue,
+          );
+          expect(
+            find.byKey(const ValueKey('composer-context-meter')),
+            findsOneWidget,
+          );
+          expect(find.text('Last 30.0 tok/s'), findsOneWidget);
+          expect(find.text('Output tokens/sec 42 t/s'), findsOneWidget);
+          if (compact) {
+            // Old manual expansion was cleared when hidden; starts folded again.
+            expect(
+              find.byKey(const ValueKey('composer-context-breakdown')),
+              findsNothing,
+            );
+            expect(
+              tester
+                  .getSemantics(
+                    find.byKey(
+                      const ValueKey('composer-context-breakdown-toggle'),
+                    ),
+                  )
+                  .flagsCollection
+                  .isExpanded,
+              Tristate.isFalse,
+            );
+            await tester.tap(
+              find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+            );
+            await tester.pump();
+            expect(
+              find.byKey(const ValueKey('composer-context-breakdown')),
+              findsOneWidget,
+            );
+          } else {
+            expect(
+              find.byKey(const ValueKey('composer-context-breakdown')),
+              findsOneWidget,
+            );
+          }
+        } finally {
+          semantics.dispose();
+        }
+      },
+    );
+  }
+
+  testWidgets(
+    'same-State visible-expanded -> hidden with showMenu true removes breakdown while keeping Status menu',
+    (tester) async {
+      const breakdown = ContextReading(
+        usable: true,
+        contextUsed: 25000,
+        contextMax: 100000,
+        contextPercent: 25,
+        categories: [
+          ContextCategory(id: 'system', label: 'System prompt', tokens: 2000),
+        ],
+      );
+
+      Widget buildBar(StatusBarLayout layout) => MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: layout,
+            usage: const UsageReading(
+              contextUsed: 25000,
+              contextMax: 100000,
+              contextPercent: 25,
+            ),
+            breakdown: breakdown,
+            compact: true,
+            showMenu: true,
+            maxHeight: 300,
+            onLayout: (_) {},
+          ),
+        ),
+      );
+
+      final visible = StatusBarLayout.defaults().setVisible(
+        'context-usage',
+        true,
+      );
+      await tester.pumpWidget(buildBar(visible));
+      final state = tester.state(find.byType(ComposerContextStatus));
+      await tester.tap(
+        find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+      );
+      await tester.pump();
+      expect(
+        find.byKey(const ValueKey('composer-context-breakdown')),
+        findsOneWidget,
+      );
+
+      await tester.pumpWidget(buildBar(StatusBarLayout.defaults()));
+      expect(
+        identical(tester.state(find.byType(ComposerContextStatus)), state),
+        isTrue,
+      );
+      expect(
+        find.byKey(const ValueKey('composer-context-meter')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey('composer-context-breakdown')),
+        findsNothing,
+      );
+      expect(find.text('System prompt 2000'), findsNothing);
+      expect(
+        find.byKey(const ValueKey('composer-status-menu')),
+        findsOneWidget,
+      );
+
+      await tester.pumpWidget(buildBar(visible));
+      expect(
+        identical(tester.state(find.byType(ComposerContextStatus)), state),
+        isTrue,
+      );
+      expect(
+        find.byKey(const ValueKey('composer-context-meter')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('composer-context-breakdown')),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets(
+    'all hidden and showMenu false gives exact zero height; independent cache row follows its own preference',
+    (tester) async {
+      promptCacheStatusEnabled.value = true;
+      addTearDown(() => promptCacheStatusEnabled.value = true);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ComposerContextStatus(
+              layout: StatusBarLayout.defaults(),
+              usage: const UsageReading(
+                contextUsed: 20000,
+                contextMax: 100000,
+                contextPercent: 20,
+              ),
+              showMenu: false,
+              maxHeight: 200,
+              onLayout: (_) {},
+            ),
+          ),
+        ),
+      );
+      expect(tester.getSize(find.byType(ComposerContextStatus)).height, 0.0);
+      expect(
+        find.byKey(const ValueKey('composer-context-status')),
+        findsNothing,
+      );
+
+      // Independent prompt cache row still honours its own setting even when
+      // all status items are hidden, and collapses to zero height when turned off.
+      final now = tester.binding.clock.now;
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ComposerContextStatus(
+              layout: StatusBarLayout.defaults(),
+              usage: const UsageReading(
+                contextUsed: 20000,
+                contextMax: 100000,
+                contextPercent: 20,
+              ),
+              promptCacheWarmUntil: now().add(const Duration(minutes: 3)),
+              cacheNow: now,
+              showMenu: false,
+              maxHeight: 200,
+              onLayout: (_) {},
+            ),
+          ),
+        ),
+      );
+      expect(
+        find.byKey(const ValueKey('composer-prompt-cache-status')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('composer-context-meter')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey('composer-context-status')),
+        findsNothing,
+      );
+
+      promptCacheStatusEnabled.value = false;
+      await tester.pump();
+      expect(
+        find.byKey(const ValueKey('composer-prompt-cache-status')),
+        findsNothing,
+      );
+      expect(tester.getSize(find.byType(ComposerContextStatus)).height, 0.0);
+      await tester.pumpWidget(const SizedBox.shrink());
     },
   );
 }

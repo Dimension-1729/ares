@@ -31,8 +31,8 @@ Ares implements the stock Hermes gateway events and server-to-client requests:
 
 | Wire frame | Direction | Behaviour in Ares |
 | --- | --- | --- |
-| `preview.open` `{url, label}` | Server → client event | Validates and normalises `url` (`http:`/`https:` only). On Linux, shows a small notice with **Open in system browser**. If the setting is off, shows a one-time in-chat consent card. If on, opens/navigates the chat's live WebView. |
-| `preview.close` `{url}` | Server → client event | Closes the chat's Agent browser when `url` is empty or matches the currently open page. |
+| `preview.open` `{url, label}` | Server → client event | Routes explicit gateway-host HTML paths (`.html`, `.htm`, `.xhtml` — POSIX `/…`, home-relative `~/…`, Windows `C:\…`, `file:///…` / `file://localhost/…`, and session-relative paths when the chat has a bound stored session) to the separate sandboxed **Local gateway HTML preview** pane without requiring Agent browser to be switched on. Web URLs (`http:`/`https:` only) continue through Agent browser validation: on Linux, shows a small notice with **Open in system browser**; if Agent browser is off, shows the one-time in-chat consent card; if on, opens/navigates the chat's live WebView. Parked-automotive builds ignore `preview.open`. |
+| `preview.close` `{url}` | Server → client event | Closes the chat's Agent browser or local gateway HTML preview when `url` is empty or matches the currently open web URL / local HTML path. |
 | `preview.read` `{session_id, start, count}` | Server → client request | Runs the injected reader in the owning chat's WebView and answers `{"value": "<json>"}` with `{kind, url, title, text, start, end, total_chars}` (capped at 24,000 characters per call). Allowed even while the user holds control. |
 | `preview.act` `{session_id, action, ref, selector, text, key, submit, full, to, amount, max, allow_shortcut, vault}` | Server → client request | Dispatches `elements`, `click`, `hover`, `type`, `press`, `scroll`, `back`, `forward`, `reload`, `pin`, `hold`, `unpin` and `strobe`, answering `{"value": "<json>"}`. Mutating actions settle briefly and attach a fresh inventory delta (`added`, `changed`, `removed`, `rebound`, `same`). |
 | `request.cancel` `{id}` | Server → client event | Withdraws any in-flight `preview.read` / `preview.act` request so no late answer is ever sent. |
@@ -41,15 +41,20 @@ Ares implements the stock Hermes gateway events and server-to-client requests:
 
 1. If the owning chat has an open Agent browser, it takes first refusal and
    answers asynchronously.
-2. Otherwise, the existing synchronous `PreviewPeers` HTML reader answers if
+2. Otherwise, if the owning chat has a **Local gateway HTML preview** open,
+   `preview.act` and `preview.read` answer honestly with
+   `{"success": false, "error": "local_html_preview_unsupported", ...}` rather
+   than faking interactive browser actions or claiming Agent browser is merely
+   switched off.
+3. Otherwise, the existing synchronous `PreviewPeers` HTML reader answers if
    the user explicitly shared a reader page. An operation that reader does not
    support (for example `click` or `vault`) stays a `-32601` error.
-3. Otherwise, with no reader shared, if the owning chat has Agent browser
+4. Otherwise, with no reader shared, if the owning chat has Agent browser
    switched off or runs on an
    unsupported platform (such as Linux), Ares answers a clear JSON error
    (`agent_browser_disabled` or `agent_browser_unsupported`) so Hermes stops
    retrying rather than waiting out the bridge timeout.
-4. Otherwise (setting on, platform supported, no Agent browser open and no
+5. Otherwise (setting on, platform supported, no Agent browser open and no
    reader shared), Ares returns `-32601` (`No shared preview for this
    operation`), preserving existing behaviour.
 
@@ -72,6 +77,49 @@ the current route and Ares is in the foreground**:
   composer so Hermes can keep working while you watch the chat. Leaving the
   chat route or backgrounding Ares (`paused` / `hidden` / `detached`) refuses
   actions with `{"success": false, "error": "app_backgrounded", ...}`.
+
+## Local gateway HTML previews
+
+When Hermes calls `desktop_preview(action="open", url=...)` with an HTML file on
+the Hermes host (such as `/path/to/template.html`, `~/reports/out.html`,
+`C:\work\page.html`, `file:///path/to/template.html`, or a session-relative
+path like `./template.html` when the chat is bound to a stored session), Ares
+opens a dedicated **sandboxed HTML preview pane** (beside the chat on wide
+windows ≥ 850 px, or a collapsible sheet with a chip on narrow screens):
+
+- **Authenticated host fetch, never phone-local:** Ares downloads the file from
+  the owning gateway's stock `/api/fs/download` endpoint scoped to the captured
+  connection, profile and stored `session_id`, preserving exact path characters
+  (including literal `%20`/`%25` in raw paths) and streaming under a strict
+  256 KiB byte cap. No backend patches or companion services are required, and
+  chat history is never scanned or downloaded eagerly.
+- **No Agent browser toggle required:** Because the document renders in Ares's
+  existing credential-free HTML sandbox (`DocumentFilePreview` /
+  `SandboxHtmlDocumentView`) with no live browsing, no network access and no
+  agent automation, viewing it does not require turning on **Agent browser**.
+  Parked-automotive builds still suppress `preview.open`.
+- **Sandbox and script boundaries:** Self-contained HTML templates with inline
+  CSS, inline JavaScript, SVG and `data:` images render visually inside the
+  sandboxed WebView (`default-src 'none'; style-src 'unsafe-inline';
+  script-src 'unsafe-inline'; img-src data:; connect-src 'none';
+  frame-src 'none'`), with external `<script src>`, `<iframe>`, external URLs
+  and inline `on*` attributes stripped and no gateway/credential/chat bridge.
+  On platforms without an inline WebView (such as Linux), Ares falls back to
+  sanitised text, raw **Source**, and **Open in browser** (which opens a
+  standalone sandboxed frame).
+- **Honest distinction from Agent browser:** The live Agent browser WebView
+  still strictly enforces `http:`/`https:` URLs only and never loads `file://`
+  or arbitrary host paths. `javascript:`, `data:`, `intent:` and other custom
+  schemes are never reinterpreted as filenames. While a local HTML preview is
+  open, `preview.act` and `preview.read` return
+  `local_html_preview_unsupported` rather than faking interactive actions.
+- **Refresh, errors and lifecycle fences:** Re-sending `preview.open` for a
+  regenerated same-path template or tapping **Reload** re-fetches fresh bytes.
+  Denied (401/403), missing (404), oversize (> 256 KiB), unreadable/binary and
+  network errors surface retryable localised messages. Active downloads are
+  cancelled and fenced across close (matching target or empty `url`), target
+  replacement, disposal, session/runtime rebinding (including A→B→A) and
+  account mutations.
 
 ## Safety model
 
