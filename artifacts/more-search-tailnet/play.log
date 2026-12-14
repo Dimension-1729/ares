@@ -1,0 +1,5 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/more-search-tailnet/test/more_search_tailnet_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: search keeps unavailable CLI disabled and does not bypass parked gates
+00:00 +1: (tearDownAll)
+00:00 +1: All tests passed!

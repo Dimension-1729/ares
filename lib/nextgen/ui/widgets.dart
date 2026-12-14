@@ -1,5 +1,7 @@
 // Small building blocks shared by the NextGen screens: cards, pills, section
 // labels, the top glow and a segmented control, all drawn from [NgColors].
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -892,6 +894,103 @@ class NgEmpty extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Bottom clearance (logical px) a modal bottom sheet's content must reserve
+/// so active controls stay above both the on-screen keyboard and any OS bottom
+/// navigation / gesture bar.
+///
+/// Accounts for `MediaQuery.padding.bottom`, preserves `viewPadding.bottom`
+/// when a route removed `padding.bottom` without lifting the enclosing
+/// `Navigator` above the navigation bar, avoids double-insetting when an
+/// ancestor `SafeArea` or resized `Scaffold` already cleared the bar, and
+/// avoids adding the navigation bar height on top of `viewInsets.bottom`.
+double ngSheetBottomClearance(BuildContext context) {
+  final media = MediaQuery.of(context);
+  final keyboard = media.viewInsets.bottom;
+  final viewBottom = media.viewPadding.bottom;
+  final padBottom = media.padding.bottom;
+
+  double safeBottom;
+  if (padBottom > 0) {
+    safeBottom = math.max(padBottom, viewBottom);
+  } else if (viewBottom > 0) {
+    final navRender = Navigator.maybeOf(context)?.context.findRenderObject();
+    if (navRender is RenderBox && navRender.hasSize) {
+      final navBottom = navRender
+          .localToGlobal(Offset(0, navRender.size.height))
+          .dy;
+      safeBottom = (navBottom - (media.size.height - viewBottom)).clamp(
+        0.0,
+        viewBottom,
+      );
+    } else {
+      safeBottom = viewBottom;
+    }
+  } else {
+    safeBottom = 0.0;
+  }
+
+  return math.max(keyboard, safeBottom);
+}
+
+/// Reserves [ngSheetBottomClearance] below [child] (or [builder]) once and
+/// strips `MediaQuery.padding.bottom` from descendants so inner scrollables
+/// never double-inset gesture or button navigation bars.
+class NgSheetInset extends StatefulWidget {
+  const NgSheetInset({super.key, this.child, this.builder})
+    : assert(child != null || builder != null);
+
+  final Widget? child;
+  final Widget Function(BuildContext context, double bottomClearance)? builder;
+
+  @override
+  State<NgSheetInset> createState() => _NgSheetInsetState();
+}
+
+class _NgSheetInsetState extends State<NgSheetInset> {
+  double _lastClearance = 0.0;
+  bool _postFrameScheduled = false;
+
+  void _syncAfterLayout() {
+    if (_postFrameScheduled) return;
+    _postFrameScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _postFrameScheduled = false;
+      if (!mounted) return;
+      final next = ngSheetBottomClearance(context);
+      if ((next - _lastClearance).abs() > 0.5) {
+        setState(() {});
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final clearance = ngSheetBottomClearance(context);
+    _lastClearance = clearance;
+    if (media.padding.bottom == 0 && media.viewPadding.bottom > 0) {
+      _syncAfterLayout();
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final effective = math.min(
+          clearance,
+          math.max(0.0, constraints.maxHeight),
+        );
+        final inner = MediaQuery.removePadding(
+          context: context,
+          removeBottom: true,
+          child: widget.builder?.call(context, effective) ?? widget.child!,
+        );
+        return Padding(
+          padding: EdgeInsets.only(bottom: effective),
+          child: inner,
+        );
+      },
     );
   }
 }

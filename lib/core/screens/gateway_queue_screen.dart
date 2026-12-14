@@ -341,6 +341,40 @@ class _GatewayQueueScreenState extends State<GatewayQueueScreen> {
                           .release_core_gateway_queue_screen_review_the_lost_admission_before_resuming_nothing_is,
                     ),
                   ),
+                if (q.held && !q.paused)
+                  Card(
+                    key: const ValueKey('gateway-queue-held-banner'),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            context.sharedL10n.ng_h1se_queue_held_banner,
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            context.sharedL10n.ng_h1se_queue_held_subtitle,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          const SizedBox(height: 8),
+                          FilledButton(
+                            key: const ValueKey('gateway-queue-resume-held'),
+                            onPressed: busy
+                                ? null
+                                : () => _perform(
+                                    q.resumeHeldQueue,
+                                    (l10n) => l10n.ng_h1se_queue_resumed,
+                                  ),
+                            child: Text(
+                              context.sharedL10n.ng_h1se_queue_resume,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 if (q.entries.isEmpty)
                   ListTile(
                     title: Text(

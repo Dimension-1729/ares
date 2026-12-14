@@ -259,7 +259,9 @@ void main() {
         final support = isolatedSupport();
         final picker = await _openClientCertificateSection(tester);
         final bytes = [...combined(), ...List<int>.filled(1024 * 1024, 32)];
-        final source = File('${support.path}/oversized.pem');
+        final source = File(
+          '${support.path}${Platform.pathSeparator}oversized.pem',
+        );
         if (cachedPath) source.writeAsBytesSync(bytes);
         picker.files.add(
           cachedPath
@@ -273,11 +275,12 @@ void main() {
           find.text('That certificate could not be loaded.'),
           findsOneWidget,
         );
+        final sourcePath = source.absolute.uri.toFilePath();
         expect(
           support
               .listSync(recursive: true)
               .whereType<File>()
-              .where((f) => f.path != source.path),
+              .where((f) => f.absolute.uri.toFilePath() != sourcePath),
           isEmpty,
         );
         await tester.pumpWidget(const SizedBox());

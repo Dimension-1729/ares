@@ -77,18 +77,20 @@ bool _tagNameChar(int c) =>
     _asciiLetter(c) || (c >= 0x30 && c <= 0x39) || c == 0x2d;
 
 /// The whitespace `\s` matched for these short markers.
-bool isMarkupSpace(int c) =>
-    c == 0x20 ||
-    (c >= 0x09 && c <= 0x0d) ||
-    c == 0xa0 ||
-    c == 0x1680 ||
-    (c >= 0x2000 && c <= 0x200a) ||
-    c == 0x2028 ||
-    c == 0x2029 ||
-    c == 0x202f ||
-    c == 0x205f ||
-    c == 0x3000 ||
-    c == 0xfeff;
+bool isMarkupSpace(int c) {
+  if (c > 0x20 && c < 0xa0) return false;
+  return c == 0x20 ||
+      (c >= 0x09 && c <= 0x0d) ||
+      c == 0xa0 ||
+      c == 0x1680 ||
+      (c >= 0x2000 && c <= 0x200a) ||
+      c == 0x2028 ||
+      c == 0x2029 ||
+      c == 0x202f ||
+      c == 0x205f ||
+      c == 0x3000 ||
+      c == 0xfeff;
+}
 
 enum GeneratedArtifactKind { code, html, svg }
 
@@ -164,6 +166,14 @@ final _codeSignal = RegExp(
   r'[;{}]|\b(def|class|function|import|const|let|var|fn|struct)\b',
 );
 final _wordGap = RegExp(r'\s+');
+final _singleWs = RegExp(r'\s');
+final _nonSlugChars = RegExp(r'[^a-z0-9]+');
+final _unsafeDownloadChars = RegExp(r'[^A-Za-z0-9._ -]+');
+final _downloadExtension = RegExp(r'\.[a-z0-9]{1,8}$', caseSensitive: false);
+final _screenshotPath = RegExp(
+  r'Screenshot path:\s*([^\r\n<>]+)',
+  caseSensitive: false,
+);
 final _filenameComment = RegExp(
   r'^\s*(?://|#|--|<!--|/\*)\s*([\w./-]+\.[a-z0-9]{1,8})\b',
   caseSensitive: false,
@@ -175,7 +185,7 @@ const _codeMinLines = 48;
 const _codeMinChars = 3000;
 
 String sanitizeLanguageTag(String? tag) {
-  final first = (tag ?? '').trim().split(RegExp(r'\s')).first;
+  final first = (tag ?? '').trim().split(_singleWs).first;
   if (first.isEmpty || first.length > 16 || !_languageTag.hasMatch(first)) {
     return '';
   }
@@ -421,7 +431,7 @@ String _trimRuns(String value, String chars) {
 
 String artifactSlug(GeneratedArtifact detection) {
   final title = _trimRuns(
-    detection.title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-'),
+    detection.title.toLowerCase().replaceAll(_nonSlugChars, '-'),
     '-',
   );
   final trimmed = title.length > 48 ? title.substring(0, 48) : title;
@@ -471,9 +481,9 @@ const _downloadExtensions = {
 String artifactDownloadName(GeneratedArtifact detection) {
   final base = _trimRuns(
     detection.title
-        .replaceAll(RegExp(r'[^A-Za-z0-9._ -]+'), '')
+        .replaceAll(_unsafeDownloadChars, '')
         .trim()
-        .replaceAll(RegExp(r'\s+'), '-'),
+        .replaceAll(_wordGap, '-'),
     '-',
   );
   var clipped = base.isEmpty
@@ -484,7 +494,7 @@ String artifactDownloadName(GeneratedArtifact detection) {
     end--;
   }
   clipped = clipped.substring(0, end);
-  if (RegExp(r'\.[a-z0-9]{1,8}$', caseSensitive: false).hasMatch(clipped)) {
+  if (_downloadExtension.hasMatch(clipped)) {
     return clipped;
   }
   final extension = switch (detection.kind) {
@@ -813,23 +823,29 @@ void _fromProse(
       timestamp: timestamp,
     );
   }
-  for (final match in _bareUrl.allMatches(text)) {
-    _pushIndexed(
-      into,
-      match.group(0) ?? '',
-      sessionId: sessionId,
-      sessionTitle: sessionTitle,
-      timestamp: timestamp,
-    );
+  if (text.contains('://')) {
+    for (final match in _bareUrl.allMatches(text)) {
+      if (match.end - match.start > indexedValueMaxChars) continue;
+      _pushIndexed(
+        into,
+        match.group(0) ?? '',
+        sessionId: sessionId,
+        sessionTitle: sessionTitle,
+        timestamp: timestamp,
+      );
+    }
   }
-  for (final match in _unixPath.allMatches(text)) {
-    _pushIndexed(
-      into,
-      match.group(2) ?? '',
-      sessionId: sessionId,
-      sessionTitle: sessionTitle,
-      timestamp: timestamp,
-    );
+  if (text.contains('/')) {
+    for (final match in _unixPath.allMatches(text)) {
+      if (match.end - match.start > indexedValueMaxChars + 1) continue;
+      _pushIndexed(
+        into,
+        match.group(2) ?? '',
+        sessionId: sessionId,
+        sessionTitle: sessionTitle,
+        timestamp: timestamp,
+      );
+    }
   }
 }
 
@@ -885,10 +901,7 @@ List<IndexedArtifact> indexArtifactsFromMessages({
       );
     }
     if (name == 'browser_vision' || name == 'vision_analyze') {
-      for (final match in RegExp(
-        r'Screenshot path:\s*([^\r\n<>]+)',
-        caseSensitive: false,
-      ).allMatches(text)) {
+      for (final match in _screenshotPath.allMatches(text)) {
         _pushIndexed(
           found,
           match.group(1) ?? '',

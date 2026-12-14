@@ -32,7 +32,15 @@ def test_requires_verified_session_not_client_headers(env):
 
 def test_capabilities_default_deny_and_explicit_enable(env):
     response = env.client.get(PREFIX + "/capabilities")
-    assert response.json() == {
+    capability = response.json()
+    groups = capability.pop("group_push", None)
+    if groups is not None:
+        assert groups == {
+            "schema": 1,
+            "placement": "profile",
+            "kinds": ["group_message", "group_idle"],
+        }
+    assert capability == {
         "schema": 1,
         "registration_fence": 1,
         "session_scope_modes": ["explicit", "authorized"],

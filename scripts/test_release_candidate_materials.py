@@ -1,5 +1,6 @@
 """Local-only release identity/material gates; no SDK or network required."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -21,26 +22,88 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
 
     def test_store_notes_cover_base_and_every_split(self):
         directory = ROOT / "fastlane/metadata/android/en-US/changelogs"
-        notes = (directory / f"{self.base}.txt").read_text()
+        notes_bytes = (directory / f"{self.base}.txt").read_bytes()
+        notes = notes_bytes.decode("utf-8")
         self.assertTrue(notes.strip())
         self.assertLessEqual(len(notes), 500)
-        for abi in (1, 2, 3):
-            self.assertEqual(
-                (directory / f"{self.base * 10 + abi}.txt").read_text(), notes
-            )
+        self.assertLessEqual(len(notes_bytes), 500)
+        # Published ABI splits, full ARM64 profile, universal Play suffix, and Automotive offset.
+        for code in (
+            self.base * 10 + 1,
+            self.base * 10 + 2,
+            self.base * 10 + 3,
+            self.base * 10 + 4,
+            self.base * 10 + 9,
+            self.base + 1_000_000_000,
+        ):
+            self.assertEqual((directory / f"{code}.txt").read_bytes(), notes_bytes)
+        forbidden = re.compile(
+            r"\b(android|ios|iphone|ipad|macos|mac|windows|linux|"
+            r"google play|play store|app store|microsoft store|"
+            r"f-droid|fdroid|github|apple|google|microsoft)\b",
+            re.IGNORECASE,
+        )
+        self.assertIsNone(forbidden.search(notes))
+        self.assertNotIn("256", notes)
+        for platform in ("play", "ios", "macos", "windows"):
+            surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
+            self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
+            self.assertEqual(surface.read_bytes(), notes_bytes)
+        # Historical 6045, 6046, 6047, 6048 and 6049 store notes stay intact.
+        for historical in (
+            6045, 60451, 60452, 60453, 60459,
+            6046, 60461, 60462, 60463, 60464, 60469, 1000006046,
+            6047, 60471, 60472, 60473, 60474, 60479, 1000006047,
+            6048, 60481, 60482, 60483, 60484, 60489, 1000006048,
+            6049, 60491, 60492, 60493, 60494, 60499, 1000006049,
+        ):
+            self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
-        self.assertTrue(self.version)  # dynamic current version
-        self.assertTrue(self.base > 3029)  # dynamic base
+        self.assertEqual(self.version, "5.3.4")
+        self.assertEqual(self.base, 6051)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
         self.assertIn("Hermes Agent", readme)
         self.assertIn("simplaerai-sv", readme)
+        self.assertIn("f-droid.org", readme.lower())
+        self.assertIn(f"docs/releases/{self.version}.md", readme)
+        self.assertIn(f"## What's new in v{self.version}", readme)
+        self.assertIn("## What's new in v5.3.3", readme)
+        self.assertIn("## What's new in v5.3.2", readme)
         patch_notes_path = ROOT / f"docs/releases/{self.version}.md"
-        if patch_notes_path.exists():
-            patch_notes = patch_notes_path.read_text()
-            self.assertTrue(patch_notes.strip())
+        self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
+        patch_notes = patch_notes_path.read_text()
+        self.assertTrue(patch_notes.strip())
+        self.assertIn("6049", patch_notes)
+        self.assertIn("6048", patch_notes)
+        self.assertIn("60474", patch_notes)
+        self.assertIn("60464", patch_notes)
+        self.assertIn(str(self.base * 10 + 4), patch_notes)
+        self.assertIn(str(self.base * 10 + 9), patch_notes)
+        self.assertIn(str(self.base + 1_000_000_000), patch_notes)
+        self.assertIn(f"{self.version}.0", patch_notes)
+        self.assertIn("5.3.3", patch_notes)
+        self.assertIn("5.3.2", patch_notes)
+        self.assertIn("5.3.1", patch_notes)
+        self.assertIn("5.3.0", patch_notes)
+        self.assertIn("5.2.4", patch_notes)
+        # Pinned Core maintenance hashes match the reviewed streamed-attachment target.
+        manifest = json.loads(
+            (ROOT / "server/maintenance/source-manifest.json").read_text()
+        )
+        self.assertEqual(
+            manifest["source"], "3495ad50f2a15193cc81de0ad2e77ff4ead62062"
+        )
+        self.assertEqual(
+            manifest["payload_sha256"],
+            "b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6",
+        )
+        self.assertEqual(
+            manifest["runner_sha256"],
+            "dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6",
+        )
         prev = re.findall(r"^## \[([^\]]+)\]", (ROOT / "CHANGELOG.md").read_text(), re.M)
         if prev and len(prev) > 1:
             prev_path = ROOT / f"docs/releases/{prev[1]}.md"
@@ -119,7 +182,13 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn(f"expect(baseCode, {self.base})", dart)
         splits = [self.base * 10 + abi for abi in (1, 2, 3)]
         self.assertIn(str(splits), dart)
-        self.assertGreater(min(splits), 30273)
+        self.assertGreater(min(splits), 60474)
+        self.assertGreater(self.base * 10 + 4, 60474)
+        self.assertGreater(self.base * 10 + 9, self.base * 10 + 4)
+        self.assertGreater(self.base + 1_000_000_000, 60474)
+        self.assertIn(str(self.base * 10 + 4), dart)
+        self.assertIn(str(self.base * 10 + 9), dart)
+        self.assertIn(str(self.base + 1_000_000_000), dart)
         gradle = (ROOT / "android/app/build.gradle.kts").read_text()
         self.assertIn("minimumInstalledVersionCode = 2127", gradle)
         release = (ROOT / ".github/workflows/release.yml").read_text()

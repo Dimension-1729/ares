@@ -327,6 +327,30 @@ class RemoteModelAdmin {
   Future<Map<String, dynamic>> subscriptionState() =>
       _call('subscription.state', {});
 
+  /// Two-bar dollar usage view (`usage.bars`, `hermes-agent/tui_gateway/
+  /// contracts/billing_delegation_pets.py:73`). Returns null quietly when an
+  /// older gateway lacks the method (-32601).
+  Future<BillingUsageModel?> usageBars() async {
+    try {
+      final result = await _call('usage.bars', {});
+      return BillingUsageModel.fromJson(result);
+    } on ModelAdminException catch (error) {
+      if (error.reason == ModelAdminFailure.operationUnavailable) {
+        return null;
+      }
+      rethrow;
+    }
+  }
+
+  /// Runs the `billing:manage` device-code step-up flow (`billing.step_up`,
+  /// `hermes-agent/tui_gateway/contracts/billing_delegation_pets.py:369`).
+  /// Verification URL and user code arrive separately via the
+  /// `billing.step_up.verification` server event.
+  Future<Map<String, dynamic>> billingStepUp({String? sessionId}) {
+    final id = sessionId?.trim() ?? '';
+    return _call('billing.step_up', {if (id.isNotEmpty) 'session_id': id});
+  }
+
   Future<Map<String, dynamic>> buyCredits(
     String amount, {
     String? idempotencyKey,
@@ -408,5 +432,31 @@ class RemoteModelAdmin {
       throw const ModelAdminException(ModelAdminFailure.planScheduledOnly);
     }
     return _call('subscription.change', {'subscription_type_id': tierId});
+  }
+
+  /// Clears a scheduled downgrade or period-end cancellation
+  /// (`subscription.resume`, `hermes-agent/tui_gateway/contracts/
+  /// billing_delegation_pets.py:276`).
+  Future<Map<String, dynamic>> resumeSubscription() =>
+      _call('subscription.resume', {});
+
+  /// Prorates, charges and switches immediately to [tierId]
+  /// (`subscription.upgrade`, `hermes-agent/tui_gateway/contracts/
+  /// billing_delegation_pets.py:297`). Echoes `idempotency_key` so retries
+  /// never start a second upgrade.
+  Future<Map<String, dynamic>> upgradePlan(
+    String tierId, {
+    String? idempotencyKey,
+  }) {
+    final id = tierId.trim();
+    if (id.isEmpty) {
+      throw const ModelAdminException(ModelAdminFailure.planRequired);
+    }
+    final supplied = idempotencyKey?.trim() ?? '';
+    final key = supplied.isEmpty ? newIdempotencyKey() : supplied;
+    return _call('subscription.upgrade', {
+      'subscription_type_id': id,
+      'idempotency_key': key,
+    }).then((result) => {...result, 'idempotency_key': key});
   }
 }

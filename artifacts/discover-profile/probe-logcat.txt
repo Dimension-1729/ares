@@ -1,0 +1,4 @@
+12-12 10:22:50.123  4200  4200 I flutter : DISCOVER_PROFILE {"event":"shell-painted","phase":"shell","atMs":0,"profileMode":true,"fixtureBytes":2393001,"fontFamily":"Geist"}
+12-12 10:22:50.442  4200  4200 I flutter : DISCOVER_PROFILE {"event":"open","phase":"cold-delayed","atMs":319,"cached":false,"reads":{}}
+12-12 10:22:50.476  4200  4200 I flutter : DISCOVER_PROFILE {"event":"first-route-frame","phase":"cold-delayed","atMs":352,"elapsedMs":33}
+12-12 10:22:50.690  4200  4200 I flutter : DISCOVER_PROFILE {"event":"catalogue-request-held","phase":"cold-delayed","atMs":567}

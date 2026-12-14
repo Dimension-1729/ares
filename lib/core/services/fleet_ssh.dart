@@ -98,10 +98,9 @@ class FleetSsh {
   Directory _dir(SshDestination d) =>
       Directory.fromUri(directory.uri.resolve('${d.pinKey}/'));
   File _pin(SshDestination d) => File.fromUri(_dir(d).uri.resolve('host.pin'));
-  Future<SshPublicKey?> enrolled(SshDestination d) async {
-    final f = _pin(d);
-    if (!await f.exists()) return null;
-    final s = await f.readAsString();
+  static const _maxPinBytes = 256;
+
+  static SshPublicKey? _parseSavedPin(String s) {
     // An empty pin is an enrollment interrupted between exclusive creation
     // and the write. It pins nothing, so the host is still unenrolled.
     if (s.isEmpty) return null;
@@ -111,14 +110,49 @@ class FleetSsh {
     return key;
   }
 
+  static Future<SshPublicKey?> _readPin(RandomAccessFile raf) async {
+    await raf.setPosition(0);
+    // Read at most one byte past the bound so oversized files are rejected
+    // without loading unbounded data into memory.
+    final builder = BytesBuilder(copy: false);
+    const limit = _maxPinBytes + 1;
+    while (builder.length < limit) {
+      final chunk = await raf.read(limit - builder.length);
+      if (chunk.isEmpty) break;
+      builder.add(chunk);
+    }
+    final bytes = builder.takeBytes();
+    if (bytes.isEmpty) return null;
+    if (bytes.length > _maxPinBytes) _refuse(FleetSshFailure.invalidSavedKey);
+    final String s;
+    try {
+      s = utf8.decode(bytes);
+    } on FormatException {
+      _refuse(FleetSshFailure.invalidSavedKey);
+    }
+    return _parseSavedPin(s);
+  }
+
+  Future<SshPublicKey?> enrolled(SshDestination d) async {
+    final f = _pin(d);
+    if (!await f.exists()) return null;
+    final raf = await f.open(mode: FileMode.read);
+    try {
+      return await _readPin(raf);
+    } finally {
+      await raf.close();
+    }
+  }
+
   static final _pinning = <String, Future<void>>{};
 
   /// Called only after the user compares the displayed fingerprint and agrees.
   /// No rotation-on-connect or overwrite-on-mismatch: a key is written only
-  /// into an empty pin, and the empty check and write happen together under
-  /// an in-process queue plus an OS file lock (other windows are other
-  /// processes). An empty pin left by an interrupted enrollment pins nothing,
-  /// so it may be completed; a written pin is never replaced.
+  /// into an empty pin, and the empty check, write and verification read
+  /// happen together under an in-process queue plus an OS file lock (other
+  /// windows are other processes). An empty pin left by an interrupted
+  /// enrollment pins nothing, so it may be completed; a written pin is never
+  /// replaced.
   Future<void> enroll(SshDestination d, SshPublicKey key) async {
     final dir = _dir(d);
     await dir.create(recursive: true);
@@ -127,9 +161,11 @@ class FleetSsh {
     final previous = _pinning[id];
     final mine = Completer<void>();
     _pinning[id] = mine.future;
+    final SshPublicKey? existing;
     try {
       await previous;
-      // Append mode creates without truncating an existing pin.
+      // Append mode creates without truncating an existing pin and allows
+      // reading back through the same locked handle before unlock/close.
       final raf = await f.open(mode: FileMode.append);
       try {
         await raf.lock(FileLock.blockingExclusive);
@@ -137,6 +173,7 @@ class FleetSsh {
           await raf.writeString(key.line);
           await raf.flush();
         }
+        existing = await _readPin(raf);
       } finally {
         await raf.close(); // Also releases the lock.
       }
@@ -144,7 +181,6 @@ class FleetSsh {
       mine.complete();
       if (identical(_pinning[id], mine.future)) _pinning.remove(id);
     }
-    final existing = await enrolled(d);
     if (existing?.encoded == key.encoded) return;
     if (existing == null) _refuse(FleetSshFailure.enrollmentUnverified);
     _refuse(FleetSshFailure.differentKeyPinned);

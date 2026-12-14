@@ -1,0 +1,25 @@
+Because l10n.yaml exists, the options defined there will be used instead.
+To use the command line arguments, delete the l10n.yaml file in the Flutter project.
+
+
+[app_ru.arb:ng_loop_runs] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{1 запуск} one{{count} запуск} few{{count} запуска} many{{count} запусков} other{{count} запуска}}
+                    ^
+[app_ru.arb:ng_dock_subagents] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{{count} субагент} one{{count} субагент} few{{count} субагента} many{{count} субагентов} other{{count} субагента}}
+                    ^
+[app_ru.arb:appearance_embeds_reset] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{Сбросить 1 разрешённый сервис} one{Сбросить {count} разрешённый сервис} few{Сбросить {count} разрешённых сервиса} many{Сбросить {count} разрешённых сервисов} other{Сбросить {count} разрешённого сервиса}}
+                    ^
+[app_uk.arb:ng_loop_runs] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{1 запуск} one{{count} запуск} few{{count} запуски} many{{count} запусків} other{{count} запуску}}
+                    ^
+[app_uk.arb:ng_subagent_tools] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{1 інструмент} one{{count} інструмент} few{{count} інструменти} many{{count} інструментів} other{{count} інструмента}}
+                    ^
+[app_uk.arb:ng_chats_unread] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{Чати: 1 непрочитаний чат} one{Чати: {count} непрочитаний чат} few{Чати: {count} непрочитані чати} many{Чати: {count} непрочитаних чатів} other{Чати: {count} непрочитаного чату}}
+                    ^
+[app_uk.arb:appearance_embeds_reset] ICU Syntax Warning: The plural part specified below is overridden by a later plural part.
+    {count, plural, =1{Скинути 1 дозволений сервіс} one{Скинути {count} дозволений сервіс} few{Скинути {count} дозволені сервіси} many{Скинути {count} дозволених сервісів} other{Скинути {count} дозволеного сервісу}}
+                    ^

@@ -4,7 +4,9 @@
 // notification routing signals, and idempotent one-time Classic preference
 // migration.
 import 'package:flutter/material.dart';
+import '../core/agent_browser/agent_browser_platform.dart';
 import '../core/services/notification_approval_authority.dart';
+import '../core/services/prompt_cache_ui_preference.dart';
 import '../core/services/server_profile_switcher.dart';
 import '../core/services/theme_preference.dart';
 import '../core/services/turn_notification_service.dart'
@@ -27,6 +29,49 @@ typedef NgOpenRequest = ({
 /// NextGen switches to the connection (and immutable origin profile), opens
 /// the chat and clears it.
 final ValueNotifier<NgOpenRequest?> nextGenOpenRequest = ValueNotifier(null);
+
+/// A Free Models monitor alert a notification tap asked NextGen to open,
+/// carrying its immutable origin connection, profile, and account provenance.
+typedef NgFreeModelsOpenRequest = ({
+  String connectionId,
+  String? profile,
+  bool hasProfile,
+  String? accountBinding,
+  String? originMutation,
+  String? provider,
+  String? modelId,
+  String? filter,
+});
+
+/// Set by the app root when a Free Models notification is tapped.
+final ValueNotifier<NgFreeModelsOpenRequest?> nextGenFreeModelsOpenRequest =
+    ValueNotifier(null);
+
+/// Routes a Free Models notification tap to NextGen without ever mutating
+/// gateway/profile configuration.
+bool routeFreeModelsNotificationToNextGen({
+  required String? connectionId,
+  String? profile,
+  bool hasProfile = false,
+  String? accountBinding,
+  String? originMutation,
+  String? provider,
+  String? modelId,
+  String? filter,
+}) {
+  if (connectionId == null || connectionId.isEmpty) return false;
+  nextGenFreeModelsOpenRequest.value = (
+    connectionId: connectionId,
+    profile: normalizeServerProfile(profile),
+    hasProfile: hasProfile,
+    accountBinding: accountBinding,
+    originMutation: originMutation,
+    provider: provider,
+    modelId: modelId,
+    filter: filter,
+  );
+  return true;
+}
 
 /// Set by the app root when something owned by a connection (a quick-entry
 /// hand-back waiting in the deep-link service or a connection-level
@@ -111,6 +156,27 @@ bool routeNotificationAnswerToNextGen({
 /// ChatService does.
 final ValueNotifier<bool> nextGenTurnActive = ValueNotifier(false);
 
+/// Whether the collapsible Agents section is shown in the NextGen sessions
+/// sidebar. Default ON; loaded at startup by [NextGenPreferences.load].
+final ValueNotifier<bool> nextGenSidebarAgentsEnabled = ValueNotifier(true);
+
+/// Device-local presentation order; does not change group membership.
+final ValueNotifier<bool> nextGenSidebarGroupsFirst = ValueNotifier(true);
+
+enum NgHistoryLinePosition { right, left, off }
+
+/// Physical side of the conversation history rail; presentation only.
+final ValueNotifier<NgHistoryLinePosition> nextGenHistoryLinePosition =
+    ValueNotifier(NgHistoryLinePosition.right);
+
+/// Whether a chat shows the Host browser bar above the composer while Hermes
+/// uses the browser on its own computer. Default ON.
+final ValueNotifier<bool> nextGenHostBrowserInChat = ValueNotifier(true);
+
+/// Whether the user has consented to Discover contacting public extension
+/// directories. Default OFF until the one-time notice is accepted.
+final ValueNotifier<bool> nextGenDiscoverNoticeAccepted = ValueNotifier(false);
+
 /// The accents NextGen offers (Kyllene's palette: one blue, five others).
 enum NgAccent { blue, violet, green, orange, pink, teal }
 
@@ -145,6 +211,12 @@ abstract final class NextGenPreferences {
   static const pureBlackKey = 'nextgen_pure_black';
   static const glowKey = 'nextgen_glow';
   static const wheelModelPickerKey = 'nextgen_wheel_model_picker';
+  static const sidebarAgentsKey = 'nextgen_sidebar_agents';
+  static const hostBrowserInChatKey = 'nextgen_host_browser_in_chat';
+  static const sidebarAgentsCollapsedKey = 'nextgen_sidebar_agents_collapsed';
+  static const sidebarCollapsedAgentsKeyPrefix =
+      'nextgen_sidebar_agents_folded.';
+  static const discoverNoticeAcceptedKey = 'nextgen_discover_notice_accepted';
   static const starredModelsKey = 'nextgen_starred_models';
   static const recentModelsKey = 'nextgen_recent_models';
   static const lastSessionKeyPrefix = 'nextgen_last_session.';
@@ -227,6 +299,13 @@ abstract final class NextGenPreferences {
     }
     look.pureBlack = prefs.getBool(pureBlackKey) ?? false;
     look.glow = prefs.getBool(glowKey) ?? true;
+    nextGenSidebarAgentsEnabled.value = showSidebarAgents(prefs);
+    nextGenSidebarGroupsFirst.value = sidebarGroupsFirst(prefs);
+    nextGenHistoryLinePosition.value = historyLinePosition(prefs);
+    nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
+    nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
+    AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
+    PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>
@@ -270,6 +349,110 @@ abstract final class NextGenPreferences {
     bool value,
   ) => prefs.setBool(wheelModelPickerKey, value);
 
+  static const historyLinePositionKey = 'nextgen_history_line_position';
+
+  static NgHistoryLinePosition historyLinePosition(SharedPreferences prefs) {
+    final raw = prefs.get(historyLinePositionKey);
+    return NgHistoryLinePosition.values
+            .where((position) => position.name == raw)
+            .firstOrNull ??
+        NgHistoryLinePosition.right;
+  }
+
+  static Future<void> setHistoryLinePosition(
+    SharedPreferences prefs,
+    NgHistoryLinePosition position,
+  ) async {
+    nextGenHistoryLinePosition.value = position;
+    await prefs.setString(historyLinePositionKey, position.name);
+  }
+
+  static const sidebarGroupsFirstKey = 'nextgen_sidebar_groups_first';
+
+  static bool sidebarGroupsFirst(SharedPreferences prefs) =>
+      prefs.get(sidebarGroupsFirstKey) is bool
+      ? prefs.get(sidebarGroupsFirstKey) as bool
+      : true;
+
+  static Future<void> setSidebarGroupsFirst(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenSidebarGroupsFirst.value = value;
+    await prefs.setBool(sidebarGroupsFirstKey, value);
+  }
+
+  static bool showSidebarAgents(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(sidebarAgentsKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> setShowSidebarAgents(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenSidebarAgentsEnabled.value = value;
+    await prefs.setBool(sidebarAgentsKey, value);
+  }
+
+  static bool hostBrowserInChat(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(hostBrowserInChatKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> setHostBrowserInChat(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenHostBrowserInChat.value = value;
+    await prefs.setBool(hostBrowserInChatKey, value);
+  }
+
+  static bool sidebarAgentsCollapsed(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(sidebarAgentsCollapsedKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> setSidebarAgentsCollapsed(
+    SharedPreferences prefs,
+    bool collapsed,
+  ) async {
+    try {
+      await prefs.setBool(sidebarAgentsCollapsedKey, collapsed);
+    } catch (_) {
+      // Collapse state still holds for this visit if storage fails.
+    }
+  }
+
+  static bool discoverNoticeAccepted(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(discoverNoticeAcceptedKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> setDiscoverNoticeAccepted(
+    SharedPreferences prefs,
+    bool accepted,
+  ) async {
+    nextGenDiscoverNoticeAccepted.value = accepted;
+    try {
+      await prefs.setBool(discoverNoticeAcceptedKey, accepted);
+    } catch (_) {
+      // Best-effort persistence; session state still holds.
+    }
+  }
+
   static List<String> starredModels(SharedPreferences prefs) =>
       prefs.getStringList(starredModelsKey) ?? const [];
 
@@ -292,6 +475,13 @@ abstract final class NextGenPreferences {
   static const highlightRepliesKey = 'nextgen_highlight_replies';
   static bool highlightReplies(SharedPreferences prefs) =>
       prefs.getBool(highlightRepliesKey) ?? true;
+  static const agentBrowserEnabledKey = AgentBrowserPlatform.enabledPrefKey;
+  static bool agentBrowserEnabled(SharedPreferences prefs) =>
+      prefs.getBool(agentBrowserEnabledKey) ?? false;
+  static Future<void> setAgentBrowserEnabled(
+    SharedPreferences prefs,
+    bool value,
+  ) => AgentBrowserPlatform.instance.setEnabled(value, prefs);
   static const _lastSessionOwnerPrefix = 'nextgen_last_session_owner.';
   static const _defaultProfileMarker = '__default__';
 

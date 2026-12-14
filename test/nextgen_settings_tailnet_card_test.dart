@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
-import 'package:hermes_android/core/services/tailnet_native.dart';
 import 'package:hermes_android/core/services/tailnet_runtime.dart';
 import 'package:hermes_android/core/services/tls_client_factory.dart';
 import 'package:hermes_android/core/services/ws_client.dart';
@@ -114,12 +113,14 @@ void main() {
       await _frames(tester, 20);
 
       final card = find.byKey(const ValueKey('ng-settings-tailnet-card'));
-      if (!tailnetNativeBuildEnabled &&
-          !TailnetRuntime.instance.nativeSupportPresent) {
-        // Play, standard and desktop builds have no embedded Tailscale: a card
-        // there could only report missing native support.
+      if (!TailnetRuntime.instance.nativeSupportPresent) {
+        // Compiled-in support alone is not proof of a loaded native bridge.
         expect(card, findsNothing);
         expect(find.byType(TailnetConnectionCard), findsNothing);
+        expect(
+          find.byKey(const ValueKey('ng-settings-tailnet-unavailable')),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         return;

@@ -77,7 +77,10 @@ class FakeDashboard extends DashboardClient {
     ],
   };
   @override
-  Future<Map<String, dynamic>> getAuxiliaryModels() async {
+  Future<Map<String, dynamic>> getAuxiliaryModels({
+    String? profile,
+    bool Function()? isCurrent,
+  }) async {
     taskReads++;
     return {
       'tasks': [Map<String, dynamic>.from(task)],

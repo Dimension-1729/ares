@@ -1,0 +1,153 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart
+00:00 +0: unknown plugin results do not claim everything is up to date
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-partial'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:235:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 235
+The test description was:
+  unknown plugin results do not claim everything is up to date
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: unknown plugin results do not claim everything is up to date [E]
+  Test failed. See exception logs above.
+  The test description was: unknown plugin results do not claim everything is up to date
+
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:01 +0 -1: server failure is inline, retryable and never exposes private error detail
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextContainingWidgetFinder:<Found 1 widget with text containing private.fixture.invalid:
+[
+            Text("Update check failed: Traceback at
+https://private.fixture.invalid/path?auth=fixture-value", inherit: true, color: Color(alpha: 1.0000,
+red: 0.9765, green: 0.4353, blue: 0.4078, colorSpace: ColorSpace.sRGB), family: Geist, size: 13.5,
+letterSpacing: -0.1, height: 1.4x, dependencies: [DefaultSelectionStyle, DefaultTextStyle,
+MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:252:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 252
+The test description was:
+  server failure is inline, retryable and never exposes private error detail
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -2: server failure is inline, retryable and never exposes private error detail [E]
+  Test failed. See exception logs above.
+  The test description was: server failure is inline, retryable and never exposes private error detail
+
+00:01 +0 -2: malformed skill update envelope is a recoverable error not fake up-to-date
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:279:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 279
+The test description was:
+  malformed skill update envelope is a recoverable error not fake up-to-date
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -3: malformed skill update envelope is a recoverable error not fake up-to-date [E]
+  Test failed. See exception logs above.
+  The test description was: malformed skill update envelope is a recoverable error not fake up-to-date
+
+00:01 +0 -3: plugin check stays single-flight while refreshing installed inventory
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <1>
+  Actual: <2>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:305:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 305
+The test description was:
+  plugin check stays single-flight while refreshing installed inventory
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -4: plugin check stays single-flight while refreshing installed inventory [E]
+  Test failed. See exception logs above.
+  The test description was: plugin check stays single-flight while refreshing installed inventory
+
+00:02 +0 -4: captured check callback cannot issue a request after controller disposal
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <1>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:326:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 326
+The test description was:
+  captured check callback cannot issue a request after controller disposal
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -5: captured check callback cannot issue a request after controller disposal [E]
+  Test failed. See exception logs above.
+  The test description was: captured check callback cannot issue a request after controller disposal
+
+00:02 +0 -5: actual all toolbar checks are read-only and keep cards lazy
+00:03 +1 -5: actual plugins toolbar checks are read-only and keep cards lazy
+00:03 +2 -5: actual tools toolbar checks are read-only and keep cards lazy
+00:03 +3 -5: actual skills toolbar checks are read-only and keep cards lazy
+00:03 +4 -5: Some tests failed.
+
+Failing tests:
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: captured check callback cannot issue a request after controller disposal
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: malformed skill update envelope is a recoverable error not fake up-to-date
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: plugin check stays single-flight while refreshing installed inventory
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: server failure is inline, retryable and never exposes private error detail
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: unknown plugin results do not claim everything is up to date

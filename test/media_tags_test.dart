@@ -9,6 +9,20 @@ List<String> render(List<MediaTextSegment> segments) =>
 
 void main() {
   group('splitMediaTags (cards only for standalone-line refs)', () {
+    test(
+      'empty and sub-marker-length text preserves prose without throwing',
+      () {
+        for (final text in ['', 'a', 'ok', 'abc', 'abcd', 'MEDIA', ':', 'a:']) {
+          expect(extractMediaTagRefs(text), isEmpty, reason: 'input: $text');
+          expect(
+            splitMediaTags(text).map((segment) => segment.text).join(),
+            text,
+            reason: 'input: $text',
+          );
+        }
+      },
+    );
+
     test('plain text passes through untouched', () {
       expect(render(splitMediaTags('nothing here')), ['nothing here']);
     });

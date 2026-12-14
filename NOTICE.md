@@ -67,6 +67,24 @@ arithmetic, and `dart run tool/generate_completion_sounds.dart` rewrites the
 bundled files byte for byte (`--check` reports drift). They are covered by the
 application's [MIT notice](LICENSE).
 
+The in-app Agent Browser (`lib/core/agent_browser/`) adapts the element
+ref-naming ladder, visibility checks, re-bind affinity scoring, inventory delta
+format and overlay concepts from Nous Research's Hermes Agent Desktop preview
+engine (`apps/desktop/src/lib/preview-act/`, Copyright (c) 2025 Nous Research,
+[MIT licence](third_party/licenses/hermes-agent-MIT.txt)), re-implemented in
+idiomatic Dart and ES5 JavaScript for Ares.
+
+Live sandboxed HTML widgets (`lib/core/render/sandbox_webview.dart`) render
+through `webview_flutter` 4.14.1 (`webview_flutter_android`,
+`webview_flutter_wkwebview`, `webview_flutter_platform_interface`; BSD-3-Clause,
+Copyright 2013 The Flutter Authors) on Android, iOS and macOS, and through
+`webview_windows` 0.4.0 (BSD-3-Clause, Copyright (c) 2021 Niklas Schulze) on
+Windows (whose CMake build fetches Microsoft.Web.WebView2 1.0.1210.39 and the
+Windows Implementation Library 1.0.220914.1 using a SHA-256-pinned `nuget.exe`
+and runs against the PC's installed WebView2 runtime). The `OrderedSet`
+CocoaPod and `flutter_inappwebview` plugin are not used in this build. Sandbox
+rules and limits are documented in [docs/live-widgets.md](docs/live-widgets.md).
+
 Synthetic fixture credentials are test data only. No private gateway
 credentials, release signing keys, device profiles, or operator logs are part
 of the public source tree.

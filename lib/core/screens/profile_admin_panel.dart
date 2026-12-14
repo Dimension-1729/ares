@@ -1,12 +1,17 @@
+import 'dart:async';
+
 import '../../l10n/app_localizations_en.dart';
 import '../l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import '../services/live_change_refresher.dart';
 import '../services/profile_file_save.dart';
 import 'package:qr/qr.dart';
 import '../services/remote_workspace.dart';
 import '../models/connection.dart';
+import 'messaging_setup_sections.dart';
 import 'profile_transfer_screen.dart';
 import 'profile_bundle_screen.dart';
+import 'whatsapp_qr_section.dart';
 
 /// English default preserves the caller outside this owned screen group.
 String profileError(Object e, [AppLocalizations? strings]) {
@@ -68,12 +73,18 @@ class ProfileAdminPanel extends StatefulWidget {
     required this.connection,
     required this.nextGen,
     required this.onRosterChanged,
+    this.launchExternalUrl,
+    this.relayPollInterval = const Duration(seconds: 3),
   });
   final RemoteProfileAdmin admin;
   final String label;
   final SavedConnection connection;
   final bool nextGen;
   final VoidCallback onRosterChanged;
+  @visibleForTesting
+  final MessagingExternalUrlLauncher? launchExternalUrl;
+  @visibleForTesting
+  final Duration relayPollInterval;
   @override
   State<ProfileAdminPanel> createState() => _ProfileAdminPanelState();
 }
@@ -99,7 +110,8 @@ class _Editor {
   final Future<void> Function(List<String>) submit;
 }
 
-class _ProfileAdminPanelState extends State<ProfileAdminPanel> {
+class _ProfileAdminPanelState extends State<ProfileAdminPanel>
+    with WidgetsBindingObserver {
   RemoteProfileAdmin get a => widget.admin;
   String get scope => '${widget.label} / ${a.name}';
   bool busy = false;
@@ -107,6 +119,11 @@ class _ProfileAdminPanelState extends State<ProfileAdminPanel> {
   _Editor? editor;
   List<String> values = [];
   List<ProfileChannel>? channels;
+  List<MessagingCatalogPlatform> availableCatalog = const [];
+  bool _channelTestSupported = true;
+  String? _testingChannelId;
+  final Map<String, MessagingPlatformTestResult> _channelTestResults = {};
+  final Map<String, String> _channelTestErrors = {};
   List<ProfilePair>? pairs;
   ({bool enabled, List<ProfileHook> entries})? hooks;
   TelegramSetup? setup;
@@ -115,6 +132,155 @@ class _ProfileAdminPanelState extends State<ProfileAdminPanel> {
   ProfileBackup? completedBackup;
   String? revealedSecret;
   bool showSecret = false;
+  void Function()? _unwatchEvents;
+  LiveChangeRefresher? _platformsRefresher;
+  LiveChangeRefresher? _pairingRefresher;
+  bool _appActive = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _platformsRefresher = LiveChangeRefresher(
+      refresh: _refreshChannelsQuietly,
+      isVisible: () =>
+          channels != null &&
+          !busy &&
+          editor == null &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: _appActive,
+          ),
+    );
+    _pairingRefresher = LiveChangeRefresher(
+      refresh: _refreshPairsQuietly,
+      isVisible: () =>
+          pairs != null &&
+          !busy &&
+          editor == null &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: _appActive,
+          ),
+    );
+    _attachWatch();
+  }
+
+  void _attachWatch() {
+    _unwatchEvents?.call();
+    _unwatchEvents = a.liveEventWatcher?.call(
+      const {'platforms.changed', 'pairing.changed'},
+      (event) {
+        if (event.type == 'platforms.changed') {
+          _platformsRefresher?.notify();
+        } else if (event.type == 'pairing.changed') {
+          _pairingRefresher?.notify();
+        }
+      },
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant ProfileAdminPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.admin, widget.admin)) {
+      _attachWatch();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) {
+      _platformsRefresher?.cancelPending();
+      _pairingRefresher?.cancelPending();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _unwatchEvents?.call();
+    _unwatchEvents = null;
+    _platformsRefresher?.dispose();
+    _pairingRefresher?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _refreshChannelsQuietly() async {
+    try {
+      final snapshot = await a.channelsSnapshot();
+      if (!mounted || channels == null) return;
+      setState(() {
+        channels = snapshot.platforms;
+        availableCatalog = snapshot.available;
+      });
+    } catch (_) {
+      // Live refresh stays silent; user-initiated reload reports errors.
+    }
+  }
+
+  Future<void> _loadChannelsSnapshot() async {
+    final snapshot = await a.channelsSnapshot();
+    if (!mounted) return;
+    setState(() {
+      channels = snapshot.platforms;
+      availableCatalog = snapshot.available;
+    });
+  }
+
+  Future<void> _testChannel(ProfileChannel channel) async {
+    if (busy || _testingChannelId != null || !_channelTestSupported) return;
+    setState(() {
+      _testingChannelId = channel.id;
+      _channelTestResults.remove(channel.id);
+      _channelTestErrors.remove(channel.id);
+    });
+    try {
+      final result = await a.testChannel(channel.id);
+      if (!mounted) return;
+      setState(() {
+        _testingChannelId = null;
+        _channelTestResults[channel.id] = result;
+      });
+    } on WorkspaceException catch (e) {
+      if (!mounted) return;
+      if (e.reason == WorkspaceFailure.unsupported) {
+        setState(() {
+          _testingChannelId = null;
+          _channelTestSupported = false;
+          _channelTestResults.clear();
+          _channelTestErrors.clear();
+        });
+        return;
+      }
+      setState(() {
+        _testingChannelId = null;
+        _channelTestErrors[channel.id] =
+            context.sharedL10n.ng_h1mg_channel_test_failed;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _testingChannelId = null;
+        _channelTestErrors[channel.id] =
+            context.sharedL10n.ng_h1mg_channel_test_failed;
+      });
+    }
+  }
+
+  Future<void> _refreshPairsQuietly() async {
+    try {
+      final updated = await a.pairs();
+      if (!mounted || pairs == null) return;
+      setState(() => pairs = updated);
+    } catch (_) {
+      // Live refresh stays silent; user-initiated reload reports errors.
+    }
+  }
+
   List<String> csv(String s) => s
       .split(',')
       .map((v) => v.trim())
@@ -489,14 +655,37 @@ class _ProfileAdminPanelState extends State<ProfileAdminPanel> {
             ),
           ),
           const Divider(),
-          action(l.rel_admin_messaging_channels, () async {
-            channels = await a.channels();
-          }),
-          for (final c in channels ?? <ProfileChannel>[])
+          action(l.rel_admin_messaging_channels, _loadChannelsSnapshot),
+          for (final c in channels ?? <ProfileChannel>[]) ...[
             action(
               c.name,
               () async => channelEditor(c),
               detail: '${c.id} · ${_channelState(c.state)}',
+            ),
+            MessagingChannelTestControls(
+              channelId: c.id,
+              busy: busy,
+              testing: _testingChannelId == c.id,
+              supported: _channelTestSupported,
+              disabledByRelay: c.disabledByRelay,
+              result: _channelTestResults[c.id],
+              error: _channelTestErrors[c.id],
+              onTest: () => unawaited(_testChannel(c)),
+            ),
+          ],
+          if (channels != null && availableCatalog.isNotEmpty)
+            MessagingCatalogSection(
+              admin: a,
+              scopeLabel: scope,
+              available: availableCatalog,
+              enabled: !busy,
+              onInstalled: (platform, result) async {
+                await _loadChannelsSnapshot();
+                if (!mounted) return;
+                setState(() {
+                  message = l.ng_h1mg_catalog_installed_success(platform.title);
+                });
+              },
             ),
           action(l.rel_admin_dm_pairing_requests, () async {
             pairs = await a.pairs();
@@ -596,6 +785,25 @@ class _ProfileAdminPanelState extends State<ProfileAdminPanel> {
               qr = null;
             }),
           ],
+          WhatsAppQrSection(
+            admin: a,
+            enabled: !busy,
+            onApplied: (updatedChannels, needsRestart) {
+              if (!mounted) return;
+              setState(() {
+                channels = updatedChannels;
+                message = needsRestart
+                    ? l.ng_h1mg_wa_saved_restart_required
+                    : l.ng_h1mg_wa_saved_restarting;
+              });
+            },
+          ),
+          MessagingRelaySection(
+            admin: a,
+            enabled: !busy,
+            pollInterval: widget.relayPollInterval,
+            launchExternalUrl: widget.launchExternalUrl,
+          ),
           const Divider(),
           action(l.rel_admin_inbound_webhooks, () async {
             hooks = await a.hooks();

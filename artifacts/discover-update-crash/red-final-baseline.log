@@ -1,0 +1,689 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: unknown plugin results do not claim everything is up to date
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-partial'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:267:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 267
+The test description was:
+  unknown plugin results do not claim everything is up to date
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: unknown plugin results do not claim everything is up to date [E]
+  Test failed. See exception logs above.
+  The test description was: unknown plugin results do not claim everything is up to date
+
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:01 +0 -1: server failure is inline, retryable and never exposes private error detail
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextContainingWidgetFinder:<Found 1 widget with text containing private.fixture.invalid:
+[
+            Text("Update check failed: Traceback at
+https://private.fixture.invalid/path?auth=fixture-value", inherit: true, color: Color(alpha: 1.0000,
+red: 0.9765, green: 0.4353, blue: 0.4078, colorSpace: ColorSpace.sRGB), family: Geist, size: 13.5,
+letterSpacing: -0.1, height: 1.4x, dependencies: [DefaultSelectionStyle, DefaultTextStyle,
+MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:284:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 284
+The test description was:
+  server failure is inline, retryable and never exposes private error detail
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -2: server failure is inline, retryable and never exposes private error detail [E]
+  Test failed. See exception logs above.
+  The test description was: server failure is inline, retryable and never exposes private error detail
+
+00:02 +0 -2: malformed skill update envelope is a recoverable error not fake up-to-date
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:311:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 311
+The test description was:
+  malformed skill update envelope is a recoverable error not fake up-to-date
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -3: malformed skill update envelope is a recoverable error not fake up-to-date [E]
+  Test failed. See exception logs above.
+  The test description was: malformed skill update envelope is a recoverable error not fake up-to-date
+
+00:02 +0 -3: plugin check stays single-flight while refreshing installed inventory
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <1>
+  Actual: <2>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:337:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 337
+The test description was:
+  plugin check stays single-flight while refreshing installed inventory
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +0 -4: plugin check stays single-flight while refreshing installed inventory [E]
+  Test failed. See exception logs above.
+  The test description was: plugin check stays single-flight while refreshing installed inventory
+
+00:03 +0 -4: captured check callback cannot issue a request after controller disposal
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <1>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:358:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 358
+The test description was:
+  captured check callback cannot issue a request after controller disposal
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +0 -5: captured check callback cannot issue a request after controller disposal [E]
+  Test failed. See exception logs above.
+  The test description was: captured check callback cannot issue a request after controller disposal
+
+00:03 +0 -5: skills: 401 is safe and never a fake successful check
+00:03 +1 -5: skills: 403 is safe and never a fake successful check
+00:03 +2 -5: skills: 404 is safe and never a fake successful check
+00:04 +3 -5: skills: 405 is safe and never a fake successful check
+00:04 +4 -5: skills: 500 is safe and never a fake successful check
+00:04 +5 -5: skills: 504 is safe and never a fake successful check
+00:04 +6 -5: skills: timeout is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextContainingWidgetFinder:<Found 1 widget with text containing private.fixture.invalid:
+[
+            Text("Update check failed: TimeoutException: https://private.fixture.invalid/timeout",
+inherit: true, color: Color(alpha: 1.0000, red: 0.9765, green: 0.4353, blue: 0.4078, colorSpace:
+ColorSpace.sRGB), family: Geist, size: 13.5, letterSpacing: -0.1, height: 1.4x, dependencies:
+[DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:466:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 466
+The test description was:
+  skills: timeout is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +6 -6: skills: timeout is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: skills: timeout is safe and never a fake successful check
+
+00:04 +6 -6: skills: disconnect is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextContainingWidgetFinder:<Found 1 widget with text containing private.fixture.invalid:
+[
+            Text("Update check failed: SocketException: private.fixture.invalid", inherit: true,
+color: Color(alpha: 1.0000, red: 0.9765, green: 0.4353, blue: 0.4078, colorSpace: ColorSpace.sRGB),
+family: Geist, size: 13.5, letterSpacing: -0.1, height: 1.4x, dependencies: [DefaultSelectionStyle,
+DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:466:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 466
+The test description was:
+  skills: disconnect is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +6 -7: skills: disconnect is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: skills: disconnect is safe and never a fake successful check
+
+00:05 +6 -7: skills: missing is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  skills: missing is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +6 -8: skills: missing is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: skills: missing is safe and never a fake successful check
+
+00:05 +6 -8: skills: null is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  skills: null is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +6 -9: skills: null is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: skills: null is safe and never a fake successful check
+
+00:05 +6 -9: skills: mixed is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  skills: mixed is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +6 -10: skills: mixed is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: skills: mixed is safe and never a fake successful check
+
+00:06 +6 -10: skills: bad-field is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  skills: bad-field is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +6 -11: skills: bad-field is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: skills: bad-field is safe and never a fake successful check
+
+00:06 +6 -11: plugins: 401 is safe and never a fake successful check
+00:06 +7 -11: plugins: 403 is safe and never a fake successful check
+00:06 +8 -11: plugins: 404 is safe and never a fake successful check
+00:06 +9 -11: plugins: 405 is safe and never a fake successful check
+00:06 +10 -11: plugins: 500 is safe and never a fake successful check
+00:07 +11 -11: plugins: 504 is safe and never a fake successful check
+00:07 +12 -11: plugins: timeout is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextContainingWidgetFinder:<Found 1 widget with text containing private.fixture.invalid:
+[
+            Text("Update check failed: TimeoutException: https://private.fixture.invalid/timeout",
+inherit: true, color: Color(alpha: 1.0000, red: 0.9765, green: 0.4353, blue: 0.4078, colorSpace:
+ColorSpace.sRGB), family: Geist, size: 13.5, letterSpacing: -0.1, height: 1.4x, dependencies:
+[DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:466:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 466
+The test description was:
+  plugins: timeout is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +12 -12: plugins: timeout is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: plugins: timeout is safe and never a fake successful check
+
+00:07 +12 -12: plugins: disconnect is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextContainingWidgetFinder:<Found 1 widget with text containing private.fixture.invalid:
+[
+            Text("Update check failed: SocketException: private.fixture.invalid", inherit: true,
+color: Color(alpha: 1.0000, red: 0.9765, green: 0.4353, blue: 0.4078, colorSpace: ColorSpace.sRGB),
+family: Geist, size: 13.5, letterSpacing: -0.1, height: 1.4x, dependencies: [DefaultSelectionStyle,
+DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:466:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 466
+The test description was:
+  plugins: disconnect is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +12 -13: plugins: disconnect is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: plugins: disconnect is safe and never a fake successful check
+
+00:07 +12 -13: plugins: missing is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  plugins: missing is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +12 -14: plugins: missing is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: plugins: missing is safe and never a fake successful check
+
+00:08 +12 -14: plugins: null is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  plugins: null is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +12 -15: plugins: null is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: plugins: null is safe and never a fake successful check
+
+00:08 +12 -15: plugins: mixed is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  plugins: mixed is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +12 -16: plugins: mixed is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: plugins: mixed is safe and never a fake successful check
+
+00:08 +12 -16: plugins: bad-field is safe and never a fake successful check
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-error'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:453:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 453
+The test description was:
+  plugins: bad-field is safe and never a fake successful check
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +12 -17: plugins: bad-field is safe and never a fake successful check [E]
+  Test failed. See exception logs above.
+  The test description was: plugins: bad-field is safe and never a fake successful check
+
+00:09 +12 -17: plugins: rpc-missing is safe and never a fake successful check
+00:09 +13 -17: plugins: rpc-old-action is safe and never a fake successful check
+00:09 +14 -17: plugins: rpc-denied is safe and never a fake successful check
+00:09 +15 -17: older bare skill lists remain supported and mixed plugin results stay truthful
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-partial'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:507:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 507
+The test description was:
+  older bare skill lists remain supported and mixed plugin results stay truthful
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +15 -18: older bare skill lists remain supported and mixed plugin results stay truthful [E]
+  Test failed. See exception logs above.
+  The test description was: older bare skill lists remain supported and mixed plugin results stay truthful
+
+00:09 +15 -18: legacy plugin inventory responses preserve explicit availability without inventing it
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discover-updates-available'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:530:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 530
+The test description was:
+  legacy plugin inventory responses preserve explicit availability without inventing it
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +15 -19: legacy plugin inventory responses preserve explicit availability without inventing it [E]
+  Test failed. See exception logs above.
+  The test description was: legacy plugin inventory responses preserve explicit availability without inventing it
+
+00:09 +15 -19: late owner replies cannot replace a new profile check or clear its busy state
+00:09 +16 -19: disconnection fences a captured check callback
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <1>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:604:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 604
+The test description was:
+  disconnection fences a captured check callback
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +16 -20: disconnection fences a captured check callback [E]
+  Test failed. See exception logs above.
+  The test description was: disconnection fences a captured check callback
+
+00:10 +16 -20: update check makes no new public requests consent=false and tolerates revoke/pop
+00:10 +17 -20: update check makes no new public requests consent=true and tolerates revoke/pop
+00:10 +18 -20: pending failure retry and success paint without losing filters or search draft
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 0 widgets with key [<'discover-updates-retry'>]: []" (used in a call to "tap()")
+could not find any matching widgets.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2095:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:665:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  pending failure retry and success paint without losing filters or search draft
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +18 -21: pending failure retry and success paint without losing filters or search draft [E]
+  Test failed. See exception logs above.
+  The test description was: pending failure retry and success paint without losing filters or search draft
+
+00:10 +18 -21: narrow RTL large text update errors remain usable
+00:10 +19 -21: owned view disposal also fences its captured toolbar callback
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <1>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:761:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 761
+The test description was:
+  owned view disposal also fences its captured toolbar callback
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +19 -22: owned view disposal also fences its captured toolbar callback [E]
+  Test failed. See exception logs above.
+  The test description was: owned view disposal also fences its captured toolbar callback
+
+00:10 +19 -22: unexpected programmer errors are reported without private detail and release busy state
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <Instance of 'StateError'>
+  Actual: <null>
+   Which: is not an instance of 'StateError'
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:775:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 775
+The test description was:
+  unexpected programmer errors are reported without private detail and release busy state
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +19 -23: unexpected programmer errors are reported without private detail and release busy state [E]
+  Test failed. See exception logs above.
+  The test description was: unexpected programmer errors are reported without private detail and release busy state
+
+00:11 +19 -23: update-check copy is translated in all 14 ARBs
+00:11 +20 -23: actual all toolbar checks are read-only and keep cards lazy
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: <Closure: () => void>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart:828:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart line 828
+The test description was:
+  actual all toolbar checks are read-only and keep cards lazy
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:12 +20 -24: actual all toolbar checks are read-only and keep cards lazy [E]
+  Test failed. See exception logs above.
+  The test description was: actual all toolbar checks are read-only and keep cards lazy
+
+00:12 +20 -24: actual plugins toolbar checks are read-only and keep cards lazy
+00:12 +21 -24: actual tools toolbar checks are read-only and keep cards lazy
+00:12 +22 -24: actual skills toolbar checks are read-only and keep cards lazy
+00:12 +23 -24: (tearDownAll)
+00:12 +23 -24: Some tests failed.
+
+Failing tests:
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: actual all toolbar checks are read-only and keep cards lazy
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: captured check callback cannot issue a request after controller disposal
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: disconnection fences a captured check callback
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart: legacy plugin inventory responses preserve explicit availability without inventing it
+  ... and 20 more

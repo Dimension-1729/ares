@@ -7,7 +7,7 @@ import '../composer/composer_drag.dart';
 import '../services/connection_mutation_barrier.dart';
 import '../services/remote_workspace.dart';
 import 'git_review_pane.dart';
-import 'markdown_file_preview.dart';
+import 'document_file_preview.dart';
 import 'media_artifact_card.dart';
 import '../services/remote_files_client.dart';
 import '../utils/attachment_types.dart';
@@ -359,7 +359,7 @@ class _FilesState extends State<SessionFilesView> {
     _source.text = file.text;
     _editing = false;
     _review = false;
-    _showSource = !isMarkdownFilename(file.entry.name);
+    _showSource = !isDocumentPreviewFilename(file.entry.name);
   }
 
   Future<void> _reference(
@@ -869,7 +869,8 @@ class _FilesState extends State<SessionFilesView> {
                 ),
               )
             : !_showSource
-            ? MarkdownFilePreview(
+            ? DocumentFilePreview(
+                filename: file.entry.name,
                 key: ValueKey(file.entry.path),
                 text: file.text,
               )

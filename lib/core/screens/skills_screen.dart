@@ -1,51 +1,95 @@
 // Skills browser — list installed skills with enabled/disabled status.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../services/connection_manager.dart';
+import '../services/live_change_refresher.dart';
+import '../services/ws_client.dart';
 import '../theme/hermes_theme.dart';
 
 import 'package:hermes_android/core/l10n/l10n.dart';
 
 class SkillsScreen extends StatefulWidget {
   final SavedConnection connection;
-  const SkillsScreen({required this.connection, super.key});
+  final Stream<StreamEvent>? events;
+  const SkillsScreen({required this.connection, this.events, super.key});
 
   @override
   State<SkillsScreen> createState() => _SkillsScreenState();
 }
 
-class _SkillsScreenState extends State<SkillsScreen> {
+class _SkillsScreenState extends State<SkillsScreen>
+    with WidgetsBindingObserver {
   late DashboardClient _client;
   List<Map<String, dynamic>> _skills = [];
   bool _loading = true;
   String? _error;
+  StreamSubscription<StreamEvent>? _eventsSub;
+  LiveChangeRefresher? _refresher;
+  bool _appActive = true;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _client = DashboardClient.fromConnection(widget.connection);
+    _refresher = LiveChangeRefresher(
+      refresh: () => _load(quiet: true),
+      isVisible: () => isWidgetRouteVisible(
+        context,
+        mounted: mounted,
+        appActive: _appActive,
+      ),
+    );
+    _eventsSub = widget.events?.listen((event) {
+      if (event.type == 'skills.changed') _refresher?.notify();
+    });
     _load();
   }
 
   @override
+  void didUpdateWidget(covariant SkillsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.events != widget.events) {
+      unawaited(_eventsSub?.cancel());
+      _eventsSub = widget.events?.listen((event) {
+        if (event.type == 'skills.changed') _refresher?.notify();
+      });
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) _refresher?.cancelPending();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_eventsSub?.cancel());
+    _refresher?.dispose();
     _client.close();
     super.dispose();
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  Future<void> _load({bool quiet = false}) async {
+    if (!quiet) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
     try {
       final raw = await _client.getSkills();
       if (!mounted) return;
       setState(() {
         _skills = raw.whereType<Map<String, dynamic>>().toList();
+        _error = null;
         _loading = false;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || quiet) return;
       setState(() {
         _error = e.toString();
         _loading = false;

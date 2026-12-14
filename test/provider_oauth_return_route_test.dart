@@ -203,7 +203,7 @@ class _Harness {
       400,
       scrollable: find
           .descendant(
-            of: find.byType(NgMorePage),
+            of: find.byKey(const ValueKey('ng-more-list')),
             matching: find.byType(Scrollable),
           )
           .first,

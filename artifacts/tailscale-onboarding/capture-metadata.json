@@ -1,0 +1,18 @@
+{
+  "source_commit": "b3eec71f2f9bd0fd841eac4fa031ed33bc98d31d",
+  "kind": "actual ConnectScreen widget viewport captures using synthetic backend/gateway fixtures",
+  "live_tailnet_registration": false,
+  "physical_device_changed": false,
+  "gateway": "http://first-gateway.invalid:9119",
+  "generator": "flutter test --no-pub test/tailnet_initial_setup_test.dart --plain-name 'capture light fresh options' --reporter expanded --dart-define=TAILNET_SETUP_CAPTURES=true",
+  "fonts": "Repository Geist/Cinzel plus SDK Roboto/MaterialIcons. Test-only SFArabic fallback on rich text replaces Ahem blocks; no production font changes.",
+  "viewport_notes": "The form is a vertical ListView. At 320px/2x text, separate top and actions viewports demonstrate scrolling. Single-line URL/key hints can truncate horizontally like ordinary editable fields.",
+  "captures": [
+    {"path": "fixture-light-fresh-options.png", "brightness": "light", "locale": "en", "width": 430, "height": 1100, "text_scale": 1, "state": "fresh; no enrollment or credentials staged", "sha256": "ad0bc3afc1d5afe4e49a7bd3b5283d19cf335b14979c59e0c2280b56aabc01dd"},
+    {"path": "fixture-light-form.png", "brightness": "light", "locale": "en", "width": 430, "height": 1100, "text_scale": 1, "state": "real fields selected; fixture key obscured; not submitted", "sha256": "fb90bffcddef654801cbcb97c984133b3f5e5fd97b56e837ed9e93b9b8dc454f"},
+    {"path": "fixture-light-error.png", "brightness": "light", "locale": "en", "width": 430, "height": 1100, "text_scale": 1, "state": "synthetic native failure; no saved gateway; retry and cancel usable", "sha256": "7223100c90e46ecc5cbf7b8b17977ef0287557306754345acc251b8438d6482f"},
+    {"path": "fixture-dark-pending.png", "brightness": "dark", "locale": "en", "width": 430, "height": 1100, "text_scale": 1, "state": "held synthetic native registration; Connecting live region; key controller cleared; cancel available", "sha256": "f15570579ee2154bd43b147a9f73a0ea3a9f266d4bbd2642e617646ae24a4758"},
+    {"path": "fixture-dark-rtl-narrow-2x-form-top.png", "brightness": "dark", "locale": "ar", "direction": "rtl", "width": 320, "height": 932, "text_scale": 2, "state": "form title and ACL guidance viewport", "sha256": "8551a4c693f7ab517aee48314868e2fa437f9a107cbf4d5cf9bdfc9bf38a5aa6"},
+    {"path": "fixture-dark-rtl-narrow-2x.png", "brightness": "dark", "locale": "ar", "direction": "rtl", "width": 320, "height": 932, "text_scale": 2, "state": "scrolled form fields and actions; Cancel subsequently exercised", "sha256": "bc9d350dbc41cdb3d8e8b005aaaf132237cb4a7edcc5fd7918f2fcc39b1a1cd0"}
+  ]
+}

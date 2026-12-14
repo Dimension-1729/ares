@@ -1,0 +1,11 @@
+{
+  "status": "atomic_translation_write_completed_before_ownership_handover",
+  "keys": {
+    "ng_discover_update_check_unavailable": "The check could not finish. Check the connection and try again.",
+    "ng_discover_update_check_partial": "Some installed plugins could not be checked. Try again later."
+  },
+  "translated_arb_count": 14,
+  "generated_localisations_already_updated": true,
+  "further_arb_or_gen_l10n_edits_planned": false,
+  "parent_action": "Semantically merge these two completed keys with the browser zoom lane and regenerate once at integration."
+}

@@ -167,6 +167,8 @@ void main() {
         ),
       );
       await tester.pump();
+      await tester.ensureVisible(find.text('Capabilities').first);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Capabilities').first);
       await tester.pump();
       await waitFor(find.text('fixture-skill'));

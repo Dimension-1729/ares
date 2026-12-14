@@ -1,7 +1,60 @@
 {
+  "ng_discover_operation_preparing": "正在準備操作…",
+  "ng_discover_operation_confirm": "檢查並確認",
+  "ng_discover_operation_updating": "正在閘道上更新…",
+  "ng_discover_operation_verifying": "正在檢查閘道狀態…",
+  "ng_discover_operation_ready": "已在閘道上就緒",
+  "ng_discover_operation_unknown": "結果未知。重試前請先檢查閘道。",
+  "ng_discover_operation_failed": "操作失敗",
+  "ng_discover_operation_check": "檢查閘道狀態",
+  "ng_discover_operation_setup_help": "請在閘道上設定所列金鑰或服務。如有需要，請啟用此項目或手動重新啟動閘道。",
+  "ng_discover_operation_no_percentage": "閘道未提供進度百分比。",
+  "ng_discover_operation_not_started": "操作尚未開始。請重新整理並檢查權限。",
+  "ng_discover_operation_confirm_update": "更新 {name}？",
+  "ng_discover_operation_update_ref_notice": "閘道會選擇更新版本。顯示的提交是目前目錄的參照；更新後請檢查已安裝的版本。",
+  "ng_shared_title": "機器人上下文與同步",
+  "ng_shared_legacy": "僅本機 · 文字、目前裝置",
+  "ng_shared_sync": "共用歷史與附件 · 同步關聯",
+  "ng_shared_scope": "共用回合可接收截至提及訊息的公開使用者／助理歷史、圖片及 UTF-8 文字、Markdown、CSV 或 JSON。每個機器人使用自己的模型、工具和正常額度。不匯入來源代理的憑證、系統原則或工具，回覆也不會自動寫入主聊天。請在上傳檔案前啟用；舊的未驗證檔案須重新附加。不支援 PDF、辦公文件、音訊或影片。",
+  "ng_shared_consent": "我同意向所選本機設定檔共用歷史及符合條件的附件、額外的正常模型用量，以及修改此伺服器的目標允許清單。",
+  "ng_shared_prerequisite": "需要相容的已發佈 Hermes 版本。主機更新遵循伺服器發佈管道，無法安裝此尚未發佈的功能提交。請使用現有維護檢查，審閱並確認更新；如提供重新啟動，請單獨確認，然後重新連線並在此複查。",
+  "ng_shared_maintenance": "伺服器更新與維護",
+  "ng_shared_enable": "啟用並使用共用機器人回合",
+  "ng_shared_disable": "停用伺服器共用",
+  "ng_shared_recheck": "複查伺服器與同步回合",
+  "ng_shared_targets": "允許的本機目標設定檔（最多 8 個）",
+  "ng_shared_enabled": "伺服器共用已啟用",
+  "ng_shared_disabled": "伺服器共用已停用",
+  "ng_shared_unavailable": "共用回合需要相容的伺服器更新。未啟動任何本機備援。",
+  "ng_shared_protocol_error": "伺服器傳回了不相容的共用回應。未啟動任何本機備援。",
+  "ng_shared_unknown": "無法確認共用狀態。請複查伺服器；本裝置不會自動重試機器人提交。",
+  "ng_shared_refused": "伺服器拒絕共用（{reason}）。未啟動任何本機備援。",
+  "ng_shared_pending": "正在等候來源或伺服器確認。不會自動重試機器人提交。",
+  "ng_shared_receipt": "來源快照：{rows} 個儲存列 · 估計約 {tokens} 個詞元 · {attachments} 個附件",
+  "ng_shared_truncated": "為符合來源快照限制，已省略較早的歷史。",
+  "ng_shared_omitted": "因上下文限制省略的公開訊息：{count}",
+  "ng_shared_preview_error": "無法讀取或驗證已授權附件。請複查伺服器存取權限。",
+  "whats_new_530_rooms": "房間以即時代理對話開啟，提供公開活動、固定輸入框、更早的歷史記錄和房間代理 @ 選擇器。",
+  "whats_new_530_browser": "使用代理瀏覽器瀏覽，將頁面標註加入聊天，並在本機縮放主機瀏覽器檢視。",
+  "whats_new_530_discover": "探索技能和外掛程式，管理 MCP 伺服器，並透過更清楚的重試提示檢查更新。",
+  "whats_new_530_workspace": "搜尋「更多」和設定，整理代理聊天，透過參照和時間軸瀏覽長對話。",
+  "whats_new_530_voice": "閘道支援時可使用串流聽寫和語音回覆，並提供語音播放備用方式。",
+  "whats_new_530_models": "瀏覽免費模型並監測可用性；裝置端模型仍取決於裝置和組建版本。",
+  "whats_new_530_tailnet": "原生元件可用時，可設定內嵌 Tailscale 連線。",
   "attachment_audio_failed": "無法播放此音訊。格式或編解碼器可能不受支援，或超出了預覽大小限制。請重試，或儲存、分享原始檔案。",
   "attachment_audio_seek": "音訊位置",
   "@@locale": "zh_Hant",
+  "maintenance_core_verified_awaiting_voice": "Core 已更新並驗證。Voice 仍處於暫停狀態；請明確還原它以完成操作。",
+  "maintenance_reconcile_voice": "驗證待定的 Voice 操作",
+  "maintenance_reconcile_voice_consent": "僅觀察待定的 Voice 停止或還原操作，不會重複執行。不會停止或啟動任何服務，也不會更改 Core 檔案。若驗證結果不確定，操作將保持封鎖狀態。",
+  "whats_new_531_inline_bots": "在一般聊天中標記機器人，即可由各自的模型獨立回覆並產生正常用量；主模型仍會回覆。",
+  "whats_new_531_bot_limits": "舊版本機專用模式不接收先前記錄或附件。其關聯僅儲存在此裝置，不進入來源聊天的伺服器記錄或匯出。",
+  "whats_new_531_shared_context": "使用相容的已發布伺服器並同意後，可向選定機器人分享公開記錄、圖片和 UTF-8 文字/Markdown/CSV/JSON，並跨裝置同步關聯。這會增加模型用量；PDF、Office、音訊和影片會被拒絕。",
+  "whats_new_531_group_feedback": "群組聊天新增側欄分區、豐富文字、統一輸入框和目前代理狀態；精確的工作階段/任務連結需要相容伺服器支援。討論暫時結束不代表專案完成。",
+  "whats_new_531_maintenance": "在設定中透過已驗證的 SSH 連線更新相容的現有伺服器。停止並套用、重新啟動及回復均需分別明確核准。",
+  "whats_new_531_picker_polish": "新增波蘭語翻譯、改善目錄快取，並提供更清楚、更容易操作的無障礙模型選擇控制項。",
+  "whats_new_531_discover_feedback": "Discover 改善目錄載入回應，並顯示安裝/更新進度、待設定事項及不確定結果。",
+  "ng_inline_bot_text_only": "獨立機器人回合 · 僅文字",
   "workspace_workers": "即時工作者",
   "workers_unattached": "僅顯示數量。若要引導工作者，請在其所屬的上層聊天中選擇「即時工作者」。",
   "slash_local_arguments": "此處的快捷指令不支援參數。請使用應用程式中的控制項；草稿已保留。",
@@ -2070,6 +2123,7 @@
   "ng_signing_in": "正在登入…",
   "ng_waiting_for_the_browser": "正在等待瀏覽器…",
   "ng_sign_in_with_browser": "使用瀏覽器登入",
+  "ng_sign_in_use_default_browser": "改用預設瀏覽器",
   "ng_finish_signing_in_on_the_page": "請在開啟的頁面上完成登入。完成後 Hermes 會自動返回。",
   "ng_use_a_different_gateway": "使用其他閘道",
   "ng_same_wi_fi_or_local_network": "同一 Wi-Fi 或區域網路",
@@ -2166,6 +2220,11 @@
   "ng_starred": "已加星號",
   "ng_recent": "最近",
   "ng_more": "更多",
+  "ng_more_search": "搜尋更多功能",
+  "ng_more_search_empty": "沒有符合的項目",
+  "ng_history_line": "歷史記錄線",
+  "ng_history_line_right": "右側",
+  "ng_history_line_left": "左側",
   "ng_archived_chats": "已封存聊天",
   "ng_projects": "專案",
   "ng_chats_grouped_by_project_and_workspace": "按專案和工作區分組的聊天",
@@ -2982,6 +3041,7 @@
   "setup_beat_not_waiting": "此設定卡片已不再等待回答。",
   "catalog_kind_plugin": "外掛程式",
   "catalog_kind_skill": "技能",
+  "catalog_kind_mcp": "MCP 伺服器",
   "catalog_tier_official": "官方",
   "catalog_tier_verified": "已驗證",
   "catalog_tier_community": "社群",
@@ -8795,5 +8855,2216 @@
   "ng_desktop_local_sideload_subtitle": "註冊此電腦上既有的 .gguf 檔案，盡可能不進行複製。",
   "ng_desktop_local_sideload_button": "匯入 GGUF",
   "ng_desktop_local_sideload_success": "已匯入 {model}",
-  "ng_desktop_local_catalog_engine_hint": "{count, plural, other{安裝最新版 Hermes 及其模型引擎後，將再顯示 {count} 個模型。}}"
+  "ng_desktop_local_catalog_engine_hint": "{count, plural, other{安裝最新版 Hermes 及其模型引擎後，將再顯示 {count} 個模型。}}",
+  "ng_room_send_unsupported": "此閘道不支援聊天室訊息。請更新閘道，然後重新檢查。",
+  "ng_room_send_denied": "閘道拒絕了這則聊天室訊息。請檢查連線權限，然後重新檢查。",
+  "ng_room_send_owner_unreachable": "管理此聊天室的閘道沒有回應。請檢查其可用狀態，然後重新檢查。",
+  "ng_room_send_worker_unavailable": "聊天室執行程序無法使用。請讓閘道管理員檢查該程序，然後重新檢查。聊天室的控制狀態並不代表執行程序已就緒。",
+  "ng_room_send_runtime_required": "聊天室執行程序無法使用。請讓閘道管理員檢查該程序，然後重新檢查。",
+  "ng_room_send_account_denied": "閘道拒絕了這則聊天室訊息。請檢查連線權限和所選帳號，然後重新檢查。",
+  "ng_room_send_approval_pending": "聊天室正在等待核准。請查看待處理操作，然後重新檢查。",
+  "ng_room_send_room_missing": "此聊天室已無法使用。請在傳送前重新檢查聊天室。",
+  "ng_room_send_unconfirmed": "閘道無法確認這則聊天室訊息。請在重試前重新檢查聊天室。",
+  "ng_room_send_not_admitted": "此次嘗試未被接收處理。草稿和檔案均已保留。",
+  "ng_room_send_unknown_kept": "尚未確認送達。草稿和檔案均已保留。重試會使用相同的訊息 ID，而不會建立新訊息。",
+  "ng_room_send_rpc_code": "{explanation}（RPC {code}）",
+  "ng_room_execution_problem": "聊天室執行時回報了問題。請重新檢查聊天室狀態。",
+  "ng_host_browser_zoom_in": "放大",
+  "ng_host_browser_zoom_out": "縮小",
+  "ng_host_browser_zoom_reset": "重設為完整顯示",
+  "ng_host_browser_title": "主機瀏覽器",
+  "ng_host_browser_more_subtitle": "查看 Hermes 在自己電腦上使用的瀏覽器",
+  "ng_host_browser_not_installed_title": "此 Hermes 尚未設定",
+  "ng_host_browser_not_installed_body": "此 Hermes 伺服器需要 ares_browser_view 外掛程式。請將它複製到伺服器的外掛程式資料夾，啟用後重新啟動儀表板。",
+  "ng_host_browser_open_guide": "開啟設定指南",
+  "ng_host_browser_not_configured_title": "此 Hermes 上沒有瀏覽器",
+  "ng_host_browser_not_configured_body": "此 Hermes 設定檔未設定 Camofox 瀏覽器（CAMOFOX_URL）。",
+  "ng_host_browser_unreachable_title": "瀏覽器沒有回應",
+  "ng_host_browser_unreachable_body": "Hermes 無法連線到其 Camofox 瀏覽器。請確認它正在 Hermes 的電腦上執行。",
+  "ng_host_browser_no_tabs_title": "沒有開啟的頁面",
+  "ng_host_browser_no_tabs_body": "Hermes 用瀏覽器工具開啟頁面後，會顯示在這裡。",
+  "ng_host_browser_error_title": "無法載入主機瀏覽器",
+  "ng_host_browser_untitled": "無標題頁面",
+  "ng_host_browser_pages": "開啟的頁面",
+  "ng_host_browser_control": "控制",
+  "ng_host_browser_control_off": "僅觀看。開啟後可在頁面中點按、捲動和輸入。",
+  "ng_host_browser_control_on": "你的點按和輸入會傳送到 Hermes 電腦上的瀏覽器。Hermes 可能同時在使用它。",
+  "ng_host_browser_picture_of": "{title} 的即時畫面",
+  "ng_host_browser_address_hint": "網址",
+  "ng_host_browser_go": "前往",
+  "ng_host_browser_type_hint": "在頁面中輸入",
+  "ng_host_browser_send_text": "傳送文字",
+  "ng_host_browser_back": "上一頁",
+  "ng_host_browser_forward": "下一頁",
+  "ng_host_browser_reload": "重新載入",
+  "ng_host_browser_press_key": "按下 {key}",
+  "ng_host_browser_tab_closed": "該頁面已關閉。",
+  "ng_host_browser_address_refused": "只能開啟網址（http 或 https）。",
+  "ng_host_browser_input_refused": "瀏覽器未接受該操作。",
+  "ng_sidebar_agents_setting_title": "在側邊欄顯示智慧代理",
+  "ng_sidebar_agents_setting_subtitle": "在最近聊天上方列出智慧代理、群組聊天和代理工作階段",
+  "ng_sidebar_agents_expand": "展開智慧代理區塊",
+  "ng_sidebar_agents_collapse": "收合智慧代理區塊",
+  "ng_sidebar_agents_open_menu": "開啟智慧代理",
+  "ng_sidebar_order": "側邊欄順序",
+  "ng_sidebar_groups_first": "群組優先",
+  "ng_sidebar_agents_first": "智慧體優先",
+  "ng_sidebar_agents_group_chats": "群組聊天",
+  "ng_sidebar_agents_sessions": "代理工作階段",
+  "ng_sidebar_agents_show_all": "顯示全部（{count}）",
+  "ng_sidebar_agents_show_less": "顯示較少",
+  "ng_sidebar_agents_loading": "正在載入智慧代理…",
+  "ng_sidebar_agents_empty": "尚無智慧代理",
+  "ng_sidebar_agents_load_failed": "無法載入智慧代理",
+  "ng_agent_browser_title": "代理瀏覽器",
+  "ng_agent_browser_settings_subtitle": "允許 Hermes 在你觀看的同時於 Ares 內開啟並操作網頁",
+  "ng_agent_browser_search_terms": "代理 瀏覽器 webview 預覽 點擊 輸入 自動化",
+  "ng_agent_browser_settings_desc": "Hermes 可在你觀看的同時於 Ares 內開啟網頁、讀取內容並點擊或輸入。網頁會執行於此裝置上 Ares 專屬的瀏覽器儲存空間。Hermes 永遠無法看到密碼或信用卡欄位，且你隨時都能接管。",
+  "ng_agent_browser_not_available_linux": "不支援 Linux",
+  "ng_agent_browser_clear_data": "清除瀏覽資料",
+  "ng_agent_browser_clear_data_subtitle": "移除此裝置上代理瀏覽器保存的 Cookie 與網站儲存資料",
+  "ng_agent_browser_clear_data_confirm_title": "清除代理瀏覽器資料？",
+  "ng_agent_browser_clear_data_confirm_body": "這會登出你在代理瀏覽器中開啟的網站，並移除此裝置上的 Cookie 與本機儲存資料。",
+  "ng_agent_browser_clear_data_done": "已清除代理瀏覽器資料",
+  "ng_agent_browser_hermes_driving": "Hermes 正在操作",
+  "ng_agent_browser_user_control": "由你控制",
+  "ng_agent_browser_take_over": "接管",
+  "ng_agent_browser_hand_back": "交回控制",
+  "ng_agent_browser_take_over_hint": "接管後即可互動",
+  "ng_agent_browser_back": "上一頁",
+  "ng_agent_browser_forward": "下一頁",
+  "ng_agent_browser_reload": "重新載入",
+  "ng_agent_browser_stop": "停止載入",
+  "ng_agent_browser_open_external": "在系統瀏覽器中開啟",
+  "ng_agent_browser_close": "關閉代理瀏覽器",
+  "ng_agent_browser_collapse": "最小化代理瀏覽器",
+  "ng_agent_browser_expand": "開啟代理瀏覽器",
+  "ng_agent_browser_url_hint": "輸入網址",
+  "ng_agent_browser_edit_url": "編輯網址",
+  "ng_agent_browser_activity_title": "代理活動",
+  "ng_agent_browser_activity_empty": "此頁面尚無代理操作。",
+  "ng_agent_browser_consent_title": "Hermes 想在 Ares 中開啟頁面",
+  "ng_agent_browser_consent_body": "開啟代理瀏覽器，讓 Hermes 可以在聊天旁開啟並操作網頁。密碼與信用卡欄位會保持隱藏，你隨時都能接管。",
+  "ng_agent_browser_consent_turn_on": "開啟代理瀏覽器",
+  "ng_agent_browser_consent_not_now": "暫時不要",
+  "ng_agent_browser_linux_notice": "代理瀏覽器在 Linux 上無法使用。",
+  "ng_agent_browser_empty_hint": "在上方輸入網址以登入或瀏覽，準備好後再交回給 Hermes。",
+  "ng_agent_browser_open_menu": "開啟代理瀏覽器",
+  "ng_agent_browser_enable_prompt_title": "開啟代理瀏覽器？",
+  "ng_agent_browser_enable_and_open": "開啟並瀏覽",
+  "ng_agent_browser_dismiss": "關閉",
+  "ng_agent_browser_act_clicked": "點擊了「{target}」",
+  "ng_agent_browser_act_typed": "輸入到「{target}」",
+  "ng_agent_browser_act_hovered": "停留在「{target}」",
+  "ng_agent_browser_act_pressed": "按下了「{target}」",
+  "ng_agent_browser_act_scrolled": "捲動了頁面",
+  "ng_agent_browser_act_read": "讀取了頁面",
+  "ng_host_browser_chat_setting_title": "在聊天中顯示主機瀏覽器",
+  "ng_host_browser_chat_setting_subtitle": "Hermes 使用它自己電腦上的瀏覽器時，在訊息框上方顯示一個橫條。點一下即可觀看。",
+  "ng_host_browser_dock_open": "查看主機瀏覽器",
+  "ng_host_browser_dock_using": "Hermes 正在使用瀏覽器",
+  "ng_host_browser_install": "安裝到此伺服器",
+  "ng_host_browser_install_confirm_title": "安裝主機瀏覽器外掛？",
+  "ng_host_browser_install_confirm_body": "Ares 會請這台 Hermes 伺服器從 github.com/rusty4444/ares 下載 ares_browser_view 外掛並啟用。該外掛新增 Ares 讀取瀏覽器畫面的頁面，位於儀表板本身的登入之後。它不新增工具，也不會改變模型的任何行為。",
+  "ng_host_browser_installing": "正在安裝…",
+  "ng_host_browser_install_failed": "外掛未能安裝。",
+  "ng_host_browser_restart_title": "已安裝，重新啟動後完成",
+  "ng_host_browser_restart_body": "外掛已在伺服器上，但這台 Hermes 只在啟動時載入它。請在「主機」中重新啟動閘道，然後回到這裡。重新啟動會中斷進行中的聊天。",
+  "ng_host_browser_open_host": "開啟「主機」",
+  "ng_host_browser_setup_link": "在伺服器上設定",
+  "ng_core_handoff_title": "群組任務完成",
+  "ng_core_handoff_supported": "目前連線的伺服器支援群組任務完成交接。",
+  "ng_core_handoff_update": "缺少 Core 支援。請使用下方 SSH 維護，檢查能否安全更新此伺服器。外掛無法新增此 Core 功能。",
+  "ng_core_handoff_unknown": "無法驗證此伺服器的 Core 功能。未嘗試更新。",
+  "ng_server_plugins_title": "伺服器外掛",
+  "ng_server_plugins_more_subtitle": "在你的 Hermes 上安裝 Ares 功能所需的外掛",
+  "ng_server_plugins_intro": "這些外掛在你的 Hermes 伺服器上執行。Ares 會請 Hermes 下載並啟用外掛；在你確認之前不會安裝任何內容。",
+  "ng_server_plugins_restart_note": "如果外掛安裝後無法使用，請在「主機」中重新啟動閘道。重新啟動會中斷進行中的聊天。",
+  "ng_server_plugins_state_on": "已安裝",
+  "ng_server_plugins_state_off": "已安裝，未啟用",
+  "ng_server_plugins_state_missing": "未安裝",
+  "ng_server_plugins_enable": "啟用",
+  "ng_server_plugins_confirm_title": "安裝 {name}？",
+  "ng_server_plugins_confirm_body": "Ares 會請這台 Hermes 伺服器從 {source} 下載 {name} 並啟用。",
+  "ng_server_plugins_installed": "{name} 已安裝。",
+  "ng_server_plugins_unavailable": "這台 Hermes 不支援從 Ares 列出或安裝外掛。",
+  "ng_server_plugins_also_needed": "還需要",
+  "ng_server_plugins_host_browser_for": "主機瀏覽器：顯示 Hermes 在它自己電腦上使用的瀏覽器。",
+  "ng_server_plugins_camofox_for": "Hermes 操控的瀏覽器，主機瀏覽器顯示的就是它。",
+  "ng_server_plugins_camofox_note": "一台 Camofox 瀏覽器伺服器，並在 Hermes 伺服器上設定 CAMOFOX_URL。",
+  "ng_server_plugins_mobile_push_for": "透過 UnifiedPush 傳送背景通知。",
+  "ng_server_plugins_mobile_push_note": "伺服器上的簽署金鑰和設定。請參閱推播設定指南。",
+  "ng_server_plugins_connector_for": "為推播通知配對此裝置。",
+  "ng_server_plugins_connector_note": "連接器可以連上的推播中繼，例如 Ares 推播中繼。",
+  "ng_server_plugins_relay_for": "把連接器的通知送到 Ares。",
+  "ng_server_plugins_relay_note": "中繼服務本身，需在伺服器上用 Ares 儲存庫中的 install.sh 啟動。",
+  "ng_server_plugins_phone_for": "聊天在此伺服器而非手機上執行時的手機操作。",
+  "ng_server_plugins_phone_note": "支援用戶端工具的 Hermes。較舊的伺服器需要手機操作指南中的修補檔。",
+  "ng_sidebar_agent_sessions_show": "顯示 {name} 的工作階段",
+  "ng_sidebar_agent_sessions_hide": "隱藏 {name} 的工作階段",
+  "ng_room_settings": "群組設定",
+  "ng_room_image_section": "群組圖片",
+  "ng_room_image_choose": "選擇圖片",
+  "ng_room_image_use_faces": "使用成員頭像",
+  "ng_room_image_device_only": "此圖片僅保存在這部裝置上。",
+  "ng_room_image_too_large": "圖片過大，請選擇小於 15 MB 的圖片。",
+  "ng_room_image_unreadable": "無法讀取該圖片，請選擇 PNG、JPEG、WebP 或 GIF。",
+  "ng_room_image_save_failed": "無法儲存群組圖片。",
+  "ng_room_name_section": "群組名稱",
+  "ng_room_name_save": "儲存名稱",
+  "ng_room_name_saved": "已重新命名群組。",
+  "ng_room_context_section": "群組上下文",
+  "ng_room_context_optional": "選填",
+  "ng_room_purpose_label": "用途",
+  "ng_room_purpose_hint": "此群組的用途",
+  "ng_room_notes_label": "共享備註",
+  "ng_room_notes_hint": "每位成員都應留意的背景資訊",
+  "ng_room_who_replies": "由誰回覆",
+  "ng_room_routing_everyone": "所有人",
+  "ng_room_routing_lead": "負責人",
+  "ng_room_routing_auto": "自動",
+  "ng_room_lead_label": "負責成員",
+  "ng_room_lead_required": "請選擇一位負責成員。",
+  "ng_room_context_next_message": "成員將從下一則訊息開始看到這些變更。",
+  "ng_room_context_save": "儲存上下文",
+  "ng_room_context_saved": "已儲存群組上下文。",
+  "ng_room_context_create_failed": "已建立群組，但無法儲存上下文：{error}",
+  "ng_room_members_section": "成員",
+  "ng_room_members_idle_note": "僅可在群組閒置時變更成員。",
+  "ng_room_members_peer_locked": "來自其他閘道的代理會保留在此群組中。",
+  "ng_room_members_save": "儲存成員",
+  "ng_room_members_saved": "已更新群組成員。",
+  "ng_room_changed_reloaded": "此群組已變更，已重新載入最新設定。",
+  "ng_room_disband_section": "危險操作",
+  "ng_room_disband": "解散群組",
+  "ng_room_disband_hint": "解散會永久關閉此群組並停止其工作。",
+  "ng_room_disband_confirm_title": "解散「{name}」？",
+  "ng_room_disband_confirm_body": "此操作為永久性且無法復原，群組中所有進行中的工作都會停止。",
+  "ng_room_disbanded": "群組已解散。",
+  "ng_room_options": "{name} 的選項",
+  "ng_room_no_server_settings": "此 Hermes 伺服器不支援從 Ares 變更群組設定。",
+  "ng_h1se_inbox_title": "收件匣",
+  "ng_h1se_inbox_running": "執行中",
+  "ng_h1se_inbox_unread": "未讀",
+  "ng_h1se_inbox_unread_count": "{count} 則未讀",
+  "@ng_h1se_inbox_unread_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_inbox_no_preview": "尚無預覽",
+  "ng_h1se_inbox_empty_title": "收件匣是空的",
+  "ng_h1se_inbox_empty_body": "設定為傳送至收件匣的排程工作執行結果會顯示在這裡。",
+  "ng_h1se_inbox_load_failed": "無法載入收件匣",
+  "ng_h1se_inbox_mark_read": "標示為已讀",
+  "ng_h1se_inbox_mark_unread": "標示為未讀",
+  "ng_h1se_inbox_mark_read_failed": "無法更新已讀狀態",
+  "ng_h1se_inbox_search_hint": "篩選收件匣執行",
+  "ng_h1se_inbox_refresh": "重新整理收件匣",
+  "ng_h1se_hk_title": "工作階段整理",
+  "ng_h1se_hk_subtitle": "統計、批次刪除、依時間清理、匯出與匯入",
+  "ng_h1se_hk_stats_section": "儲存統計",
+  "ng_h1se_hk_stat_total": "總計",
+  "ng_h1se_hk_stat_active": "作用中",
+  "ng_h1se_hk_stat_archived": "已封存",
+  "ng_h1se_hk_stat_messages": "訊息數",
+  "ng_h1se_hk_actions_section": "維護作業",
+  "ng_h1se_hk_delete_empty": "刪除空白聊天（{count}）",
+  "@ng_h1se_hk_delete_empty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_none": "沒有可刪除的空白聊天",
+  "ng_h1se_hk_delete_empty_confirm_title": "刪除 {count} 個空白聊天？",
+  "@ng_h1se_hk_delete_empty_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_confirm_body": "這將永久移除 {count} 個已結束的空白聊天。作用中與已封存的聊天會保留。",
+  "@ng_h1se_hk_delete_empty_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_deleted_empty_result": "已刪除 {count} 個空白聊天。",
+  "@ng_h1se_hk_deleted_empty_result": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune": "清理舊聊天",
+  "ng_h1se_hk_prune_subtitle": "移除早於指定天數的已結束聊天",
+  "ng_h1se_hk_prune_days_label": "早於（天）",
+  "ng_h1se_hk_prune_include_archived": "包含已封存聊天",
+  "ng_h1se_hk_prune_preview": "查看符合數量",
+  "ng_h1se_hk_prune_invalid_days": "請輸入至少 1 天。",
+  "ng_h1se_hk_prune_none_matched": "沒有符合該期限的已結束聊天。",
+  "ng_h1se_hk_prune_confirm_title": "清理 {count} 個聊天？",
+  "@ng_h1se_hk_prune_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_body": "將永久刪除 {count} 個早於 {days} 天的已結束聊天。",
+  "@ng_h1se_hk_prune_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_skipped": "將略過 {skipped} 個作用中聊天。",
+  "@ng_h1se_hk_prune_confirm_skipped": {
+    "placeholders": {
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_done": "已清理 {count} 個聊天。",
+  "@ng_h1se_hk_prune_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import": "匯入聊天（JSON）",
+  "ng_h1se_hk_import_subtitle": "將匯出的工作階段 JSON 檔案還原至此設定檔",
+  "ng_h1se_hk_import_done": "已匯入 {imported} 個聊天（略過 {skipped} 個）。",
+  "@ng_h1se_hk_import_done": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import_invalid": "該檔案不是有效的工作階段 JSON 匯出檔。",
+  "ng_h1se_hk_export_chat": "將聊天匯出為 JSON",
+  "ng_h1se_hk_export_saved": "已將聊天匯出為 JSON。",
+  "ng_h1se_hk_chats_section": "聊天",
+  "ng_h1se_hk_select_all": "全選",
+  "ng_h1se_hk_clear_selection": "清除",
+  "ng_h1se_hk_delete_selected": "刪除所選（{count}）",
+  "@ng_h1se_hk_delete_selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_title": "刪除 {count} 個聊天？",
+  "@ng_h1se_hk_bulk_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_body": "將永久刪除所選的 {count} 個聊天。",
+  "@ng_h1se_hk_bulk_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted": "已刪除 {count} 個聊天。",
+  "@ng_h1se_hk_bulk_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted_with_skipped": "已刪除 {deleted} 個聊天（略過 {skipped} 個作用中聊天）。",
+  "@ng_h1se_hk_bulk_deleted_with_skipped": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_unavailable": "工作階段整理無法使用",
+  "ng_h1se_hk_unavailable_body": "此 Hermes 伺服器不支援工作階段整理端點。",
+  "ng_h1se_hk_load_failed": "無法載入工作階段整理資料",
+  "ng_h1se_undo_last_turn": "復原上一輪",
+  "ng_h1se_undo_done": "已復原上一輪（移除 {count} 則訊息）。",
+  "@ng_h1se_undo_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_undo_nothing": "沒有可復原的內容。",
+  "ng_h1se_undo_usage": "用法：/undo [N]（正整數輪數）。",
+  "ng_h1se_undo_busy_running": "請先停止目前回覆，再執行復原。",
+  "ng_h1se_undo_busy_compressing": "正在執行 /compress，請在完成後再復原。",
+  "ng_h1se_queue_held_banner": "停止後佇列已暫停",
+  "ng_h1se_queue_held_count": "停止後佇列已暫停（{count} 則等待中）",
+  "@ng_h1se_queue_held_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_queue_resume": "恢復佇列",
+  "ng_h1se_queue_resumed": "佇列已恢復。",
+  "ng_h1se_queue_held_subtitle": "排隊中的訊息將維持暫停，直到您恢復佇列或傳送新訊息。",
+  "ng_h1tt_show_all": "顯示全部",
+  "ng_h1tt_show_all_with_size": "顯示全部 ({size})",
+  "@ng_h1tt_show_all_with_size": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_loading_full_message": "正在載入完整訊息…",
+  "ng_h1tt_full_message_failed": "無法載入完整訊息",
+  "ng_h1tt_retry": "重試",
+  "ng_h1tt_load_more_prompts": "載入更多提問",
+  "ng_h1tt_viewing_earlier_history": "正在檢視較早紀錄",
+  "ng_h1tt_jump_to_latest": "跳至最新",
+  "ng_h1tt_timeline_count": "已載入 {loaded}/{total} 則提問",
+  "@ng_h1tt_timeline_count": {
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1tt_timeline_loading_page": "正在跳轉至提問…",
+  "ng_h1tt_timeline_jump_failed": "無法載入該段對話紀錄",
+  "ng_h1tt_sticky_prompt_label": "跳轉至提問：{preview}",
+  "@ng_h1tt_sticky_prompt_label": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_rail_label": "對話時間軸",
+  "ng_h1tt_timeline_marker_label": "第 {index}/{total} 則提問：{preview}",
+  "@ng_h1tt_timeline_marker_label": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_position": "{index} / {total}",
+  "@ng_h1tt_timeline_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1pa_search_hint": "搜尋指令或貼上工作階段 ID",
+  "ng_h1pa_cache_warm": "提示詞快取有效：剩餘 {time}",
+  "@ng_h1pa_cache_warm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1pa_cache_cold": "提示詞快取已失效",
+  "ng_h1pa_turn_time": "本輪耗時：{time}",
+  "@ng_h1pa_turn_time": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_title": "移除 {name}？",
+  "@ng_h1ad_mcp_remove_server_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_body": "這將從此設定檔的 MCP 伺服器中移除 {name}。",
+  "@ng_h1ad_mcp_remove_server_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_sign_in": "登入",
+  "ng_h1ad_mcp_oauth_title": "登入至 {name}",
+  "@ng_h1ad_mcp_oauth_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_starting": "正在啟動 OAuth 登入...",
+  "ng_h1ad_mcp_oauth_waiting": "請在瀏覽器中完成登入，然後返回此處。",
+  "ng_h1ad_mcp_oauth_open_browser": "在瀏覽器中開啟",
+  "ng_h1ad_mcp_oauth_browser_failed": "無法自動開啟瀏覽器。請手動開啟此連結：",
+  "ng_h1ad_mcp_oauth_approved": "已登入至 {name}。",
+  "@ng_h1ad_mcp_oauth_approved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_approved_tools": "已登入至 {name}（可用 {count} 個工具）。",
+  "@ng_h1ad_mcp_oauth_approved_tools": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_failed": "登入失敗：{error}",
+  "@ng_h1ad_mcp_oauth_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_timeout": "等待瀏覽器授權逾時。",
+  "ng_h1ad_mcp_oauth_cancelled": "已取消登入。",
+  "ng_h1ad_mcp_tool_filter": "工具篩選",
+  "ng_h1ad_mcp_tool_filter_title": "{name} 的工具篩選",
+  "@ng_h1ad_mcp_tool_filter_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_mode": "篩選模式",
+  "ng_h1ad_mcp_filter_all": "所有工具",
+  "ng_h1ad_mcp_filter_include": "僅包含列出的工具",
+  "ng_h1ad_mcp_filter_exclude": "排除列出的工具",
+  "ng_h1ad_mcp_filter_names_label": "工具名稱（每行一個或以逗號分隔）",
+  "ng_h1ad_mcp_filter_load_tools": "載入伺服器工具",
+  "ng_h1ad_mcp_filter_summary_include": "包含：{count}",
+  "@ng_h1ad_mcp_filter_summary_include": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_summary_exclude": "排除：{count}",
+  "@ng_h1ad_mcp_filter_summary_exclude": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_plugin_badge": "外掛：{plugin}",
+  "@ng_h1ad_mcp_plugin_badge": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_badge": "OAuth",
+  "ng_h1ad_mcp_error_not_removed": "未能移除伺服器。",
+  "ng_h1ad_mcp_error_oauth_missing": "閘道未傳回 OAuth 流程。",
+  "ng_h1ad_mcp_error_invalid_auth_url": "閘道傳回了無效的授權連結。",
+  "ng_h1ad_mcp_error_filter_not_saved": "未能儲存工具篩選設定。",
+  "ng_h1ad_ts_api_keys": "API 金鑰",
+  "ng_h1ad_ts_api_keys_note": "金鑰僅供寫入，絕不會讀回應用程式中。",
+  "ng_h1ad_ts_key_set": "已設定",
+  "ng_h1ad_ts_key_not_set": "未設定",
+  "ng_h1ad_ts_key_hint_replace": "輸入新值以取代",
+  "ng_h1ad_ts_key_hint_enter": "輸入 API 金鑰",
+  "ng_h1ad_ts_save_keys": "儲存 API 金鑰",
+  "ng_h1ad_ts_keys_saved": "已儲存 API 金鑰。",
+  "ng_h1ad_ts_model_section": "模型",
+  "ng_h1ad_ts_model_label": "生成模型",
+  "ng_h1ad_ts_model_saved": "模型已更新。",
+  "ng_h1ad_ts_error_enter_key": "請至少輸入一個 API 金鑰。",
+  "ng_h1ad_ts_error_toggle_failed": "未能更新工具組。",
+  "ng_h1ad_ts_error_keys_not_saved": "未能儲存 API 金鑰。",
+  "ng_h1ad_ts_error_choose_model": "請選擇一個模型。",
+  "ng_h1ad_ts_error_model_not_saved": "未能儲存模型。",
+  "ng_h1ad_hub_check_updates": "檢查更新",
+  "ng_h1ad_hub_checking_updates": "正在檢查更新...",
+  "ng_h1ad_hub_updates_available": "有 {count} 個技能更新可用",
+  "@ng_h1ad_hub_updates_available": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_no_updates": "所有技能中心技能均為最新版本。",
+  "ng_h1ad_hub_update_badge": "有可用更新",
+  "ng_h1ad_hub_section_title": "Skills Hub",
+  "ng_h1ad_hub_tab_official": "官方目錄",
+  "ng_h1ad_hub_tab_search": "搜尋技能中心",
+  "ng_h1ad_hub_source_label": "來源",
+  "ng_h1ad_hub_source_all": "所有來源",
+  "ng_h1ad_hub_source_rate_limited": "{label}（受速率限制）",
+  "@ng_h1ad_hub_source_rate_limited": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_search_label": "搜尋技能",
+  "ng_h1ad_hub_search_button": "搜尋",
+  "ng_h1ad_hub_featured": "精選",
+  "ng_h1ad_hub_no_results": "找不到相符的技能。",
+  "ng_h1ad_hub_empty_official": "找不到官方可選技能。",
+  "ng_h1ad_hub_timed_out": "部分來源逾時：{sources}",
+  "@ng_h1ad_hub_timed_out": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview": "預覽",
+  "ng_h1ad_hub_preview_loading": "正在載入技能預覽...",
+  "ng_h1ad_hub_preview_files": "檔案（{count}）",
+  "@ng_h1ad_hub_preview_files": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview_empty_md": "此技能沒有 SKILL.md 內容。",
+  "ng_h1ad_hub_installed": "已安裝",
+  "ng_h1ad_hub_uninstall_title": "解除安裝 {name}？",
+  "@ng_h1ad_hub_uninstall_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall_body": "這將從此設定檔中移除技能中心技能 {name}。",
+  "@ng_h1ad_hub_uninstall_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall": "解除安裝",
+  "ng_h1ad_hub_error_preview_missing": "未傳回技能預覽。",
+  "ng_h1ad_mcp_edit_config": "編輯設定",
+  "ng_h1ad_mcp_config_title": "MCP 設定",
+  "ng_h1ad_mcp_config_hint": "編輯 config.yaml 中的 mcp_servers 區段。外掛提供的伺服器會分開管理。",
+  "ng_h1ad_mcp_config_loading": "正在載入設定...",
+  "ng_h1ad_mcp_config_save": "儲存",
+  "ng_h1ad_mcp_config_saving": "正在儲存...",
+  "ng_h1ad_mcp_config_discard_title": "捨棄未儲存的變更？",
+  "ng_h1ad_mcp_config_discard_body": "你對 MCP 設定的編輯尚未儲存。",
+  "ng_h1ad_mcp_config_keep_editing": "繼續編輯",
+  "ng_h1ad_mcp_config_discard": "捨棄",
+  "ng_h1ad_mcp_config_parse_error": "第 {line} 行第 {column} 欄的 JSON 無效：{error}",
+  "@ng_h1ad_mcp_config_parse_error": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_root_object": "設定必須是 JSON 物件。",
+  "ng_h1ad_mcp_config_wrap_server": "請將伺服器項目放入 mcpServers 底下並提供伺服器名稱。",
+  "ng_h1ad_mcp_config_wrapper_object": "mcpServers 必須是將伺服器名稱對應到設定的 JSON 物件。",
+  "ng_h1ad_mcp_config_entry_name_empty": "每個 MCP 伺服器都必須有非空名稱。",
+  "ng_h1ad_mcp_config_entry_object": "伺服器「{name}」必須是 JSON 物件。",
+  "@ng_h1ad_mcp_config_entry_object": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_notice": "載入時部分憑證值已遮罩（{fields}）。儲存前請將每個遮罩值替換為真實金鑰或環境變數參照。",
+  "@ng_h1ad_mcp_config_redacted_notice": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_refuse": "無法儲存已遮罩的憑證值（{fields}）。請替換為真實金鑰或環境變數參照。",
+  "@ng_h1ad_mcp_config_redacted_refuse": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_error_config_not_saved": "無法儲存 MCP 設定。",
+  "ng_h1ad_mcp_error_redacted_credentials": "無法儲存已遮罩的憑證值。請替換為真實金鑰或環境變數參照。",
+  "ng_h1ad_skill_new": "新增技能",
+  "ng_h1ad_skill_create_title": "新增技能",
+  "ng_h1ad_skill_create_hint": "為此設定檔建立本機 SKILL.md。",
+  "ng_h1ad_skill_name_label": "名稱",
+  "ng_h1ad_skill_name_hint": "my-skill",
+  "ng_h1ad_skill_category_label": "分類（選填）",
+  "ng_h1ad_skill_category_hint": "devops",
+  "ng_h1ad_skill_description_label": "描述",
+  "ng_h1ad_skill_description_helper": "簡短的觸發說明（預設索引上限 60 個字元，最多 1024 個字元）。",
+  "ng_h1ad_skill_body_label": "指示（SKILL.md 內容）",
+  "ng_h1ad_skill_create_button": "建立技能",
+  "ng_h1ad_skill_creating": "正在建立...",
+  "ng_h1ad_skill_discard_title": "捨棄新技能？",
+  "ng_h1ad_skill_discard_body": "你的技能草稿尚未建立。",
+  "ng_h1ad_skill_err_name_required": "必須填寫技能名稱。",
+  "ng_h1ad_skill_err_name_too_long": "技能名稱最多 {max} 個字元。",
+  "@ng_h1ad_skill_err_name_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_name_invalid": "請使用小寫字母、數字、連字號、點號和底線，並以字母或數字開頭。",
+  "ng_h1ad_skill_err_category_too_long": "分類最多 {max} 個字元。",
+  "@ng_h1ad_skill_err_category_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_category_invalid": "分類必須是由小寫字母、數字、連字號、點號和底線組成的單一名稱。",
+  "ng_h1ad_skill_err_description_required": "必須填寫描述。",
+  "ng_h1ad_skill_err_description_too_long": "描述最多 {max} 個字元。",
+  "@ng_h1ad_skill_err_description_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_body_required": "必須填寫技能指示。",
+  "ng_h1ad_skill_err_content_too_long": "SKILL.md 內容超過 {max} 個字元。",
+  "@ng_h1ad_skill_err_content_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_error_not_created": "無法建立技能。",
+  "ng_h1cr_remove_reference": "移除 {label}",
+  "@ng_h1cr_remove_reference": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cr_mention_session_meta": "連結先前的對話",
+  "ng_h1cr_no_matching_sessions": "沒有符合的對話",
+  "ng_h1cr_untitled_chat": "未命名對話",
+  "ng_h1cr_add_to_chat": "新增至對話",
+  "ng_h1ev_restoring_history": "正在還原聊天記錄…",
+  "ng_h1ev_restore_history_failed": "無法還原聊天記錄。",
+  "ng_h1vs_streaming_dictation_live": "即時轉寫",
+  "ng_h1vs_streaming_tts_speaking": "正在即時朗讀",
+  "ng_h1vs_stop_speaking": "停止朗讀",
+  "ng_h1ba_annotate_button": "標註",
+  "ng_h1ba_annotate_stop": "停止標註",
+  "ng_h1ba_annotate_banner_hint": "點按元素或拖曳選框以新增標記",
+  "ng_h1ba_annotate_add_to_chat": "加入聊天 ({count})",
+  "@ng_h1ba_annotate_add_to_chat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_area": "區域 ({width}×{height})",
+  "@ng_h1ba_annotate_pin_area": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_remove_pin": "移除標記 {number}",
+  "@ng_h1ba_annotate_remove_pin": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_dialog_title": "標記 {number}",
+  "@ng_h1ba_annotate_pin_dialog_title": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_note_hint": "為 Hermes 新增標註說明…",
+  "ng_h1ba_annotate_save_note": "儲存",
+  "ng_h1ba_annotate_cap_reached": "已達標記上限 ({max})",
+  "@ng_h1ba_annotate_cap_reached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_no_screenshot_platform": "此平台不支援區域截圖",
+  "ng_h1ba_annotate_no_screenshot_secret": "已略過截圖（含敏感欄位）",
+  "ng_h1ba_annotate_no_screenshot_failed": "無法取得截圖",
+  "ng_h1ba_annotate_added_to_chat": "已加入聊天草稿",
+  "ng_h1ba_annotate_failed": "無法啟動標註模式",
+  "ng_h1ba_annotate_done": "完成",
+  "ng_h1ba_annotate_no_screenshot_zoom": "已略過截圖（頁面縮放或檢視區不符）",
+  "ng_h1mg_wa_setup_title": "透過 QR 碼連結 WhatsApp",
+  "ng_h1mg_wa_setup_subtitle": "在此設定檔中使用 QR 碼配對 WhatsApp",
+  "ng_h1mg_wa_mode_label": "WhatsApp 模式",
+  "ng_h1mg_wa_mode_bot": "專用機器人",
+  "ng_h1mg_wa_mode_self_chat": "自我對話",
+  "ng_h1mg_wa_allowed_users_label": "允許的電話號碼（選填，以逗號分隔）",
+  "ng_h1mg_wa_reset_session": "取代現有的 WhatsApp 工作階段",
+  "ng_h1mg_wa_start": "開始 QR 配對",
+  "ng_h1mg_wa_cancel": "取消配對",
+  "ng_h1mg_wa_starting": "正在啟動 WhatsApp 配對…",
+  "ng_h1mg_wa_installing": "正在安裝 WhatsApp 橋接元件…",
+  "ng_h1mg_wa_scan_hint": "在手機上開啟 WhatsApp，點選「已連結裝置」，然後掃描此 QR 碼。",
+  "ng_h1mg_wa_qr_semantics": "WhatsApp 配對 QR 碼",
+  "ng_h1mg_wa_connected": "WhatsApp 已連結",
+  "ng_h1mg_wa_linked_account": "已連結帳號：{account}",
+  "@ng_h1mg_wa_linked_account": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_wa_apply": "儲存並啟用 WhatsApp",
+  "ng_h1mg_wa_expired": "此 WhatsApp QR 碼已過期。請重新開始配對。",
+  "ng_h1mg_wa_start_again": "重新開始",
+  "ng_h1mg_wa_busy": "另一個 WhatsApp 設定正在進行中，或 WhatsApp 目前正在使用。",
+  "ng_h1mg_wa_not_ready": "WhatsApp 仍在完成配對。請稍候片刻再試著儲存。",
+  "ng_h1mg_wa_failed": "WhatsApp 配對失敗。請重新開始配對。",
+  "ng_h1mg_wa_saved_restarting": "已儲存並啟用 WhatsApp。已要求重新啟動閘道。",
+  "ng_h1mg_wa_saved_restart_required": "已儲存並啟用 WhatsApp。仍需重新啟動閘道。",
+  "ng_h1mg_wa_cancelled": "已取消 WhatsApp 配對。",
+  "ng_h1mg_wa_poll_retrying": "仍在等待 WhatsApp。正在重試…",
+  "ng_h1mg_wa_close": "關閉",
+  "ng_h1mg_room_members_range_note": "群組聊天室可容納 2 至 6 名成員。",
+  "ng_h1mg_room_members_max_reached": "已選取最多 6 名成員。",
+  "ng_h1mg_room_pending_actions_title": "待處理的聊天室操作",
+  "ng_h1mg_room_approval_prompt": "{name} 需要核准",
+  "@ng_h1mg_room_approval_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_approval_action_label": "操作",
+  "ng_h1mg_room_approval_command_label": "指令",
+  "ng_h1mg_room_approval_details_missing": "核准詳細資訊不完整。請先重新整理再允許。",
+  "ng_h1mg_room_approval_allow_once": "允許一次",
+  "ng_h1mg_room_approval_deny": "拒絕",
+  "ng_h1mg_room_approval_blocks_send": "傳送新訊息前，請先處理待處理的核准。",
+  "ng_h1mg_room_retry_prompt": "{name} 需要確認以重試",
+  "@ng_h1mg_room_retry_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_retry_action": "重試",
+  "ng_h1mg_room_discard_prompt": "{name} 有狀態不確定的回合",
+  "@ng_h1mg_room_discard_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_discard_action": "捨棄",
+  "ng_h1mg_room_discard_confirm_title": "捨棄不確定的回合？",
+  "ng_h1mg_room_discard_confirm_body": "{name} 的回合可能已經開始。捨棄會將其從此聊天室移除。",
+  "@ng_h1mg_room_discard_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_paused": "傳送 {count} 則訊息後已暫停",
+  "@ng_h1mg_room_continue_paused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_action": "繼續",
+  "ng_h1mg_room_continued_notice": "討論已繼續",
+  "ng_h1mg_room_attach_file": "附加檔案",
+  "ng_h1mg_room_uploading_attachment": "正在上傳附件…",
+  "ng_h1mg_room_attachment_too_large": "附件超過 15 MB 上限。",
+  "ng_h1mg_room_attachment_limit_reached": "每則訊息最多可附加 8 個檔案。",
+  "ng_h1mg_room_attachment_upload_failed": "無法上傳附件。",
+  "ng_h1mg_room_attachment_download": "下載 {name}",
+  "@ng_h1mg_room_attachment_download": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_saved": "已儲存 {name}。",
+  "@ng_h1mg_room_attachment_saved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_download_failed": "無法下載附件。",
+  "ng_h1mg_room_remove_attachment": "移除 {name}",
+  "@ng_h1mg_room_remove_attachment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_action_failed": "聊天室操作失敗：{detail}",
+  "@ng_h1mg_room_action_failed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_disbanded_notice": "此聊天室已解散，目前為唯讀狀態。",
+  "ng_h1mg_channel_test_action": "測試連線",
+  "ng_h1mg_channel_testing": "測試中…",
+  "ng_h1mg_channel_test_unsupported": "此閘道不支援連線測試。",
+  "ng_h1mg_channel_test_failed": "無法測試連線。",
+  "ng_h1mg_channel_relay_managed_badge": "共享機器人中繼",
+  "ng_h1mg_catalog_section_title": "可用的訊息平台",
+  "ng_h1mg_catalog_badge_official": "官方",
+  "ng_h1mg_catalog_badge_verified": "已驗證",
+  "ng_h1mg_catalog_disclosure_label": "備註",
+  "ng_h1mg_catalog_install_action": "安裝",
+  "ng_h1mg_catalog_installing": "安裝中…",
+  "ng_h1mg_catalog_install_confirm_title": "安裝 {title}？",
+  "@ng_h1mg_catalog_install_confirm_title": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_confirm_body": "要在 {scope} 上安裝並啟用 {title} 訊息外掛嗎？",
+  "@ng_h1mg_catalog_install_confirm_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_blocked_command": "從終端機安裝：{command}",
+  "@ng_h1mg_catalog_blocked_command": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_installed_success": "已安裝並啟用 {title}。",
+  "@ng_h1mg_catalog_installed_success": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_failed": "無法安裝 {title}。",
+  "@ng_h1mg_catalog_install_failed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_section_title": "Messaging Relay",
+  "ng_h1mg_relay_section_subtitle": "將聊天帳號連結到此閘道的共享機器人。",
+  "ng_h1mg_relay_not_ready": "Messaging Relay 尚未就緒。請確認閘道正在執行後再試。",
+  "ng_h1mg_relay_not_configured": "此執行個體上沒有啟用的共享機器人中繼平台。",
+  "ng_h1mg_relay_portal_managed": "此代理的帳號透過 Nous Portal 進行連結。",
+  "ng_h1mg_relay_open_portal": "開啟 Portal",
+  "ng_h1mg_relay_linked_accounts": "已連結帳號",
+  "ng_h1mg_relay_no_linked_accounts": "尚未連結任何帳號。",
+  "ng_h1mg_relay_link_action": "連結 {platform}",
+  "@ng_h1mg_relay_link_action": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_another": "連結另一個 {platform} 帳號",
+  "@ng_h1mg_relay_link_another": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_send_command_hint": "將此一次性指令傳送給共享機器人：",
+  "ng_h1mg_relay_copy_command": "複製指令",
+  "ng_h1mg_relay_copied": "已複製指令。",
+  "ng_h1mg_relay_open_bot": "開啟共享機器人",
+  "ng_h1mg_relay_qr_semantics": "開啟 {platform} 共享機器人的 QR 碼",
+  "@ng_h1mg_relay_qr_semantics": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_waiting": "正在等待連結確認…",
+  "ng_h1mg_relay_linked_success": "已連結 {platform} 帳號。",
+  "@ng_h1mg_relay_linked_success": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_expired": "連結碼已過期。請重新開始以取得新代碼。",
+  "ng_h1mg_relay_link_refused": "連結請求遭到拒絕。",
+  "ng_h1mg_relay_link_no_new_account": "未連結新的 {platform} 帳號。",
+  "@ng_h1mg_relay_link_no_new_account": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_cancel_link": "取消連結",
+  "ng_h1mg_relay_unlink_action": "取消連結",
+  "ng_h1mg_relay_unlink_confirm_title": "取消連結帳號？",
+  "ng_h1mg_relay_unlink_confirm_body": "要從 {platform} 移除 {account} 嗎？重新連結前，該帳號將無法聯繫此代理。",
+  "@ng_h1mg_relay_unlink_confirm_body": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_unlinked_success": "已取消帳號連結。",
+  "ng_h1mg_relay_open_url_failed": "無法在瀏覽器中開啟連結。",
+  "ng_h1mg_relay_request_failed": "無法完成中繼操作。",
+  "ng_h1cp_cloud_machines_title": "雲端機器",
+  "ng_h1cp_cloud_refresh": "重新整理",
+  "ng_h1cp_cloud_no_accounts": "讓 Hermes 登入 Nous Portal 後即可在此檢視你的雲端機器。",
+  "ng_h1cp_cloud_no_machines": "此團隊尚未有雲端機器。",
+  "ng_h1cp_cloud_scope_required": "此登入早於 Hermes Cloud 權限。請重新登入 Nous 以管理雲端機器。",
+  "ng_h1cp_cloud_list_stale": "無法重新整理機器清單，目前顯示上次快取的清單。",
+  "ng_h1cp_cloud_load_failed": "無法載入 Hermes Cloud 機器。",
+  "ng_h1cp_cloud_status_running": "執行中",
+  "ng_h1cp_cloud_status_sleeping": "休眠中",
+  "ng_h1cp_cloud_status_starting": "啟動中",
+  "ng_h1cp_cloud_status_stopped": "已停止",
+  "ng_h1cp_cloud_status_error": "錯誤",
+  "ng_h1cp_cloud_health_degraded": "效能下降",
+  "ng_h1cp_cloud_health_unhealthy": "異常",
+  "ng_h1cp_cloud_this_device": "此裝置",
+  "ng_h1cp_cloud_this_device_desc": "你目前連線的閘道器。",
+  "ng_h1cp_cloud_missing": "已不在此團隊中",
+  "ng_h1cp_cloud_disconnected": "已中斷連線",
+  "ng_h1cp_cloud_connect": "連線",
+  "ng_h1cp_cloud_start": "啟動",
+  "ng_h1cp_cloud_reconnect": "重新連線",
+  "ng_h1cp_cloud_start_confirm_title": "啟動雲端機器？",
+  "ng_h1cp_cloud_start_confirm_body": "啟動 {name} 會在 Hermes Cloud 上喚醒它，並在執行期間消耗你的 Nous Cloud 餘額。",
+  "@ng_h1cp_cloud_start_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_start_min_balance": "伺服器回報的最低所需餘額：{amount}。",
+  "@ng_h1cp_cloud_start_min_balance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_started": "{name} 已在執行。",
+  "@ng_h1cp_cloud_started": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_starting_notice": "{name} 正在啟動。請稍後重新整理並在就緒後連線。",
+  "@ng_h1cp_cloud_starting_notice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_connected": "已儲存並授權 {name}。",
+  "@ng_h1cp_cloud_connected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_reconnected": "已重新連線 {name}。",
+  "@ng_h1cp_cloud_reconnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_insufficient_balance": "餘額不足，無法啟動此機器。請至 Nous Portal 加值後再試。",
+  "ng_h1cp_cloud_err_insufficient_balance_min": "啟動此機器至少需要 {amount} 餘額。請至 Nous Portal 加值後再試。",
+  "@ng_h1cp_cloud_err_insufficient_balance_min": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_rate_limited": "向 Hermes Cloud 發送的請求過多，請稍後再試。",
+  "ng_h1cp_cloud_err_rate_limited_wait": "Hermes Cloud 正在限流，請於 {seconds} 秒後再試。",
+  "@ng_h1cp_cloud_err_rate_limited_wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_signin_required": "你的 Nous Portal 登入已過期，請在閘道器上重新登入。",
+  "ng_h1cp_cloud_err_forbidden": "你的帳戶無權對此機器執行此操作。",
+  "ng_h1cp_cloud_err_not_ready": "此機器尚未就緒，請重新整理清單後再試。",
+  "ng_h1cp_cloud_err_not_found": "此機器已不在此團隊中，請重新整理清單。",
+  "ng_h1cp_cloud_err_busy": "此機器正在處理另一項變更，請稍後再試。",
+  "ng_h1cp_cloud_err_unreachable": "無法連線至 Nous Portal，請檢查閘道器連線後再試。",
+  "ng_h1cp_billing_usage_title": "用量",
+  "ng_h1cp_billing_usage_plan": "方案",
+  "ng_h1cp_billing_usage_topup": "加值餘額",
+  "ng_h1cp_billing_usage_bar_summary": "剩餘 {remaining} / 共 {total}（已用 {spent}）",
+  "@ng_h1cp_billing_usage_bar_summary": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_pct_used": "已使用 {pct}%",
+  "@ng_h1cp_billing_usage_pct_used": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_total_spendable": "可用總額：{amount}",
+  "@ng_h1cp_billing_usage_total_spendable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_renews": "續訂日期：{when}",
+  "@ng_h1cp_billing_usage_renews": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_load": "查看用量",
+  "ng_h1cp_billing_usage_refresh": "重新整理用量",
+  "ng_h1cp_billing_step_up_title": "授權遠端消費",
+  "ng_h1cp_billing_step_up_needed": "此操作需要先在 Nous Portal 完成計費授權。",
+  "ng_h1cp_billing_step_up_start": "在瀏覽器中授權",
+  "ng_h1cp_billing_step_up_waiting": "正在等待閘道傳回驗證碼…",
+  "ng_h1cp_billing_step_up_enter_code": "請開啟 Nous Portal 並輸入驗證碼 {code} 以核准計費存取權限。",
+  "@ng_h1cp_billing_step_up_enter_code": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_step_up_open": "開啟授權頁面",
+  "ng_h1cp_billing_step_up_copy_code": "複製驗證碼",
+  "ng_h1cp_billing_step_up_code_copied": "已複製驗證碼。",
+  "ng_h1cp_billing_step_up_cancel": "取消授權",
+  "ng_h1cp_billing_step_up_granted": "已核准遠端消費。現在可以重試變更。",
+  "ng_h1cp_billing_step_up_denied": "未取得遠端消費授權。請確認你是管理員並在 Nous Portal 中允許遠端消費。",
+  "ng_h1cp_billing_step_up_expired": "授權碼在確認前已過期。請重新開始授權。",
+  "ng_h1cp_billing_step_up_cancelled": "已取消遠端消費授權。",
+  "ng_h1cp_billing_step_up_unsupported": "此閘道不支援在應用程式內授權計費。請前往 Nous Portal 管理計費。",
+  "ng_h1cp_billing_upgrade_ready": "此次升級會立即從你的卡片扣款。確認前請先核對金額。",
+  "ng_h1cp_billing_upgrade_action": "立即升級方案",
+  "ng_h1cp_billing_upgrade_confirm_title": "確認升級方案",
+  "ng_h1cp_billing_upgrade_confirm_amount": "確認升級至 {plan}（{price}/月）並立即從已綁定卡片扣款 {amount}？",
+  "@ng_h1cp_billing_upgrade_confirm_amount": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated": "確認升級至 {plan}（{price}/月）並立即從已綁定卡片按比例扣款？",
+  "@ng_h1cp_billing_upgrade_confirm_prorated": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_amount_no_price": "確認升級至 {plan} 並立即從已綁定卡片扣款 {amount}？",
+  "@ng_h1cp_billing_upgrade_confirm_amount_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated_no_price": "確認升級至 {plan} 並立即從已綁定卡片按比例扣款？",
+  "@ng_h1cp_billing_upgrade_confirm_prorated_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_credits_delta": "每月額度變更：{delta}",
+  "@ng_h1cp_billing_upgrade_credits_delta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_done": "已升級至 {plan}。",
+  "@ng_h1cp_billing_upgrade_done": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_already": "目前已使用 {plan}。",
+  "@ng_h1cp_billing_upgrade_already": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_requires_action": "需要在瀏覽器中完成額外付款驗證才能完成升級。",
+  "ng_h1cp_billing_upgrade_open_recovery": "在瀏覽器中完成驗證",
+  "ng_h1cp_billing_upgrade_payment_failed": "升級扣款失敗。請在 Nous Portal 更新付款方式後再試一次。",
+  "ng_h1cp_billing_upgrade_unknown": "無法確認升級狀態。請先重新整理狀態再重試，以免重複扣款。",
+  "ng_h1cp_billing_upgrade_retry": "重試同一升級請求",
+  "ng_h1cp_billing_upgrade_retry_body": "使用相同的冪等金鑰重試此升級請求？這不會啟動第二次升級。",
+  "ng_h1cp_billing_upgrade_unsupported": "此閘道不支援在應用程式內升級方案。請在 Nous Portal 完成升級。",
+  "ng_h1cp_billing_pending_cancel": "你的 {plan} 方案預計於 {when} 取消。",
+  "@ng_h1cp_billing_pending_cancel": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_pending_downgrade": "你的方案預計於 {when} 切換為 {plan}。",
+  "@ng_h1cp_billing_pending_downgrade": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_action": "恢復訂閱",
+  "ng_h1cp_billing_keep_plan_action": "保留目前方案",
+  "ng_h1cp_billing_resume_confirm_title": "恢復訂閱？",
+  "ng_h1cp_billing_resume_confirm_price": "取消排定的變更並維持 {plan}（{price}/月）自動續訂？",
+  "@ng_h1cp_billing_resume_confirm_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_confirm": "取消排定的變更並維持 {plan} 自動續訂？",
+  "@ng_h1cp_billing_resume_confirm": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_done": "訂閱已恢復。目前方案維持有效。",
+  "ng_h1cp_billing_auth_expired": "你的 Nous Portal 計費工作階段已過期或遭到撤銷。請在 Nous Portal 重新連線後重新整理。",
+  "ng_h1cp_billing_open_portal": "開啟 Nous Portal",
+  "ng_h1cp_billing_recheck_status": "重新整理狀態",
+  "ng_h1xm_peer_bots_section": "其他閘道器上的機器人",
+  "ng_h1xm_peer_bots_hint": "選擇已儲存的閘道器以探索可加入此房間的對端機器人。目前作用中的聊天連線不會被切換。",
+  "ng_h1xm_peer_gateway_label": "對端閘道器",
+  "ng_h1xm_peer_discover_action": "探索對端機器人",
+  "ng_h1xm_peer_discovering": "正在檢查對端閘道器能力…",
+  "ng_h1xm_peer_discover_failed": "無法檢查 {gateway}：{reason}",
+  "@ng_h1xm_peer_discover_failed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_no_bots": "在 {gateway} 上找不到機器人。",
+  "@ng_h1xm_peer_no_bots": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_ready_badge": "就緒",
+  "ng_h1xm_peer_setup_needed": "{gateway} 尚無法借出此機器人：{reason}",
+  "@ng_h1xm_peer_setup_needed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_setup_api_server": "請在該主機啟用 API 伺服器（gateway.platforms.api_server）並重新啟動 Hermes。",
+  "ng_h1xm_peer_setup_run_storage": "請確保 Hermes 可在該主機寫入持久化執行紀錄並重新啟動。",
+  "ng_h1xm_peer_setup_room_key": "請確保 Hermes 可在該主機建立 RoomLink 授權金鑰。",
+  "ng_h1xm_peer_setup_approvals": "請在該主機啟用手動或智慧核准（approvals.mode）。",
+  "ng_h1xm_peer_setup_address": "請在該主機設定可連線的 HTTPS 或迴路位址 gateway.room_link_url。",
+  "ng_h1xm_peer_setup_background": "請在該主機執行常駐閘道器（hermes gateway run 或系統服務）。",
+  "ng_h1xm_peer_setup_update": "請更新該主機上的 Hermes 後重新檢查。",
+  "ng_h1xm_peer_setup_generic": "請更新該主機上的 Hermes，啟用附帶 gateway.room_link_url 的 API 伺服器，並保持核准開啟。",
+  "ng_h1xm_peer_grant_confirm_title": "授權跨機房間存取？",
+  "ng_h1xm_peer_grant_confirm_body": "在所選對端閘道器上核發房間限定 RoomLink 授權並註冊至 {home}：{targets}",
+  "@ng_h1xm_peer_grant_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "targets": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_grant_confirm_action": "授權並加入",
+  "ng_h1xm_peer_created_unjoined": "房間已建立，但 {names} 尚未完成加入。請在房間內使用「重新加入對端」。",
+  "@ng_h1xm_peer_created_unjoined": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_room_authority_line": "主控閘道器：{gateway} · 紀元 {epoch}",
+  "@ng_h1xm_room_authority_line": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "epoch": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_badge_ready": "已連線",
+  "ng_h1xm_peer_badge_missing": "未加入",
+  "ng_h1xm_peer_badge_reauth": "授權已過期",
+  "ng_h1xm_peer_badge_offline": "離線",
+  "ng_h1xm_peer_join_section": "跨機成員",
+  "ng_h1xm_peer_status_missing": "{name} 尚未加入此房間。",
+  "@ng_h1xm_peer_status_missing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_reauth": "{name} 的存取授權已過期。請選擇其閘道器並確認以核發新授權。",
+  "@ng_h1xm_peer_status_reauth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_offline": "無法連線到 {name} 的閘道器。下一則訊息會自動重試，您也可以手動重新加入。",
+  "@ng_h1xm_peer_status_offline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_action": "重新加入對端",
+  "ng_h1xm_peer_rejoin_select_gateway": "為 {name} 選擇已儲存的閘道器",
+  "@ng_h1xm_peer_rejoin_select_gateway": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_no_saved": "請先新增並登入此成員所在的閘道器，然後重試。",
+  "ng_h1xm_peer_rejoin_failed": "無法加入 {name}：{reason}",
+  "@ng_h1xm_peer_rejoin_failed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_success": "{name} 已加入房間。",
+  "@ng_h1xm_peer_rejoin_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_action": "建立不含 {name} 的新房間",
+  "@ng_h1xm_peer_start_without_action": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_title": "建立不含 {name} 的新房間？",
+  "@ng_h1xm_peer_start_without_confirm_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_body": "將使用其餘成員建立新房間。只有在所有剩餘對端成員加入並確認停止與撤銷授權後，原房間才會解散。歷史訊息不會被複製。",
+  "ng_h1xm_peer_start_without_confirm_button": "建立新房間",
+  "ng_h1xm_peer_start_without_kept": "已建立新房間，但因部分成員未能完成遷移，原房間已保留。",
+  "ng_h1xm_room_authority_lost": "房間主控權已變更",
+  "ng_h1xm_room_authority_claimed": "已接管房間主控權",
+  "ng_h1xm_bots_relay_action": "跨閘道器中繼與投遞",
+  "ng_h1xm_relay_sheet_title": "跨閘道器中繼與投遞",
+  "ng_h1xm_waits_title": "等待隊友",
+  "ng_h1xm_waits_empty": "目前沒有未完成的隊友投遞。",
+  "ng_h1xm_waits_queued": "排隊中",
+  "ng_h1xm_waits_claimed": "已接收",
+  "ng_h1xm_waits_working": "處理中",
+  "ng_h1xm_waits_approval": "等待你 — 請核准或拒絕",
+  "ng_h1xm_waits_clarify": "等待你 — 請回答它的問題",
+  "ng_h1xm_waits_failed": "失敗：{reason}",
+  "@ng_h1xm_waits_failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_waits_unknown_outcome": "結果未知",
+  "ng_h1xm_waits_never_resent": "這裡的請求永遠不會自動重送。結果未知表示隊友可能已經執行——再次請求前請先開啟它的聊天查看。",
+  "ng_h1xm_waits_stale": "無法重新整理——顯示的是上次已知的狀態。",
+  "ng_h1xm_waits_open": "開啟",
+  "ng_h1xm_waits_dismiss": "忽略",
+  "ng_h1xm_waits_unsupported": "此閘道器不支援隊友投遞狀態查詢。",
+  "ng_h1xm_dm_section": "跨閘道器機器人私訊",
+  "ng_h1xm_dm_target_bot": "目標機器人",
+  "ng_h1xm_dm_message_label": "訊息",
+  "ng_h1xm_dm_message_hint": "從 @{sender} 向所選對端閘道器上的機器人發送私訊",
+  "@ng_h1xm_dm_message_hint": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_send_action": "發送跨閘道器私訊",
+  "ng_h1xm_dm_confirm_title": "發送跨閘道器機器人私訊？",
+  "ng_h1xm_dm_confirm_body": "確認將此訊息從 @{sender}（{home}）投遞至 {peer} 上的 @{target}？",
+  "@ng_h1xm_dm_confirm_body": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "home": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_settled": "已投遞給 @{target}：{reply}",
+  "@ng_h1xm_dm_settled": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_in_progress": "@{target} 已接收（{status}）。請在其聊天中查看回覆。",
+  "@ng_h1xm_dm_in_progress": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_failed": "投遞給 @{target} 失敗：{reason}",
+  "@ng_h1xm_dm_failed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_unknown": "投遞給 @{target} 的結果未知。請勿自動重送，先檢查目標機器人的聊天紀錄。",
+  "@ng_h1xm_dm_unknown": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_ops_section": "對端名冊同步與寄件匣中繼",
+  "ng_h1xm_relay_sync_action": "同步對端名冊",
+  "ng_h1xm_relay_sync_confirm_title": "在閘道器間同步代理名冊？",
+  "ng_h1xm_relay_sync_confirm_body": "在 {home} 與 {peer} 之間共享代理識別與名稱，讓機器人可跨閘道器互相通訊？",
+  "@ng_h1xm_relay_sync_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_sync_done": "已同步 {homeCount} 個本機代理與 {peerCount} 個對端代理。",
+  "@ng_h1xm_relay_sync_done": {
+    "placeholders": {
+      "homeCount": {
+        "type": "String"
+      },
+      "peerCount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_drain_action": "中繼待寄信箱",
+  "ng_h1xm_relay_outbox_pending_badge": "有待寄訊息",
+  "ng_h1xm_relay_drain_empty": "寄件匣中沒有待處理的跨閘道器信封。",
+  "ng_h1xm_relay_drain_summary": "已處理 {count} 個寄件匣信封。",
+  "@ng_h1xm_relay_drain_summary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_no_peers": "請先新增另一個已登入的閘道器連線，以使用跨閘道器房間與機器人中繼。",
+  "ng_h1xm_peer_changed_refresh": "已儲存的對等連線已變更。請重新選擇並確認重新整理後的對等節點。",
+  "ng_h1xm_relay_sync_unavailable": "已停用成對名冊同步，因為閘道器在同步時會取代整個遠端名冊，導致遺失其他對等節點。",
+  "ng_h1mg_room_migration_title_pending": "遷移進行中",
+  "ng_h1mg_room_migration_title_ready": "可以完成遷移",
+  "ng_h1mg_room_migration_title_uncertain": "正在確認遷移完成",
+  "ng_h1mg_room_migration_title_blocked": "遷移需要注意",
+  "ng_h1mg_room_migration_original_line": "原房間：{room}（{status}）",
+  "ng_h1mg_room_migration_status_active": "活躍 · 修訂 {revision}",
+  "ng_h1mg_room_migration_status_disbanded": "已解散",
+  "ng_h1mg_room_migration_status_drifted": "已在伺服器上變更",
+  "ng_h1mg_room_migration_status_unknown": "狀態未驗證",
+  "ng_h1mg_room_migration_waiting_peers": "完成遷移前請重新加入所有保留的 peer 機器人（{peers}）。僅重新加入不會結束原房間。",
+  "ng_h1mg_room_migration_missing_members": "此替代房間不再包含所有保留的 peer 機器人（{peers}）。原房間已保留。",
+  "ng_h1mg_room_migration_ready_hint": "所有保留的 peer 機器人都已連線。準備好結束原房間時，請確認並完成遷移。",
+  "ng_h1mg_room_migration_finish_action": "完成遷移",
+  "ng_h1mg_room_migration_retry_finish_action": "重試完成遷移",
+  "ng_h1mg_room_migration_recheck_action": "檢查原房間",
+  "ng_h1mg_room_migration_open_original_action": "開啟原房間",
+  "ng_h1mg_room_migration_abandon_action": "忽略遷移",
+  "ng_h1mg_room_migration_finish_confirm_title": "完成遷移並結束原房間？",
+  "ng_h1mg_room_migration_finish_confirm_body": "替代房間 {replacement} 已連線所有保留的 peer。結束原房間 {original} 將停止其任務、撤銷 peer 存取權限並永久解散該房間。",
+  "ng_h1mg_room_migration_finish_confirm_button": "結束原房間",
+  "ng_h1mg_room_migration_abandon_confirm_title": "忽略遷移追蹤？",
+  "ng_h1mg_room_migration_abandon_confirm_body": "原房間 {original} 不會被結束，仍將在伺服器上保持原樣。要從此裝置清除此遷移提示嗎？",
+  "ng_h1mg_room_migration_abandon_confirm_button": "忽略",
+  "ng_h1mg_room_migration_completed_banner": "遷移已完成 — 原房間 {original} 已結束。",
+  "ng_h1mg_room_migration_source_drifted": "自遷移開始以來原房間 {original} 已發生變化（{detail}）。遷移已安全中止，不會結束已變更的房間。請開啟原房間查看或忽略此提示。",
+  "ng_h1mg_room_migration_source_already_disbanded": "原房間 {original} 已解散，無需進一步操作。",
+  "ng_h1mg_room_migration_uncertain_disband": "無法確認 {original} 是否已完成結束。請重試以先安全檢查原房間狀態，再繼續操作。",
+  "ng_h1mg_room_migration_drift_authority": "權威閘道已變更",
+  "ng_h1mg_room_migration_drift_epoch": "權威紀元已變更",
+  "ng_h1mg_room_migration_drift_revision": "修訂版本已變更",
+  "ng_h1mg_room_migration_drift_members": "成員已變更",
+  "ng_h1mg_room_migration_disband_refused": "無法結束原房間 {original}：{reason}。原房間仍已保留；準備好後請重試。",
+  "ng_h1mg_room_migration_owner_switched": "連線或帳號已切換。請在所屬帳號下重新開啟該房間以管理遷移。",
+  "ng_h1mg_room_migration_replacement_disbanded": "此替代房間已解散，無法從此處完成遷移。",
+  "ng_h1mg_room_migration_original_probe_failed": "無法驗證原房間 {original}：{reason}。請重試檢查狀態。",
+  "ng_h1mg_room_migration_outgoing_banner": "已為此房間建立替代房間（{replacement}，已移除 {removed}）。",
+  "ng_h1mg_room_migration_open_replacement_action": "開啟替代房間",
+  "ng_h1mg_room_migration_storage_failed": "無法在此裝置上儲存群聊遷移狀態。請在裝置儲存空間可用時重試。",
+  "ng_h1mg_room_migration_identity_unavailable": "無法驗證此連線的用戶端憑證或憑證身分以進行群聊遷移。",
+  "ng_cacheui_warm": "快取預熱 · {time}",
+  "ng_cacheui_cold": "快取已冷",
+  "ng_cacheui_warm_semantics": "提示詞快取預熱中，剩餘 {time}",
+  "ng_cacheui_cold_semantics": "提示詞快取已冷",
+  "ng_cacheui_setting_status_title": "提示詞快取狀態",
+  "ng_cacheui_setting_status_subtitle": "在上下文用量條上方顯示提示詞快取的預熱或冷卻狀態",
+  "ng_cacheui_setting_animate_title": "快取圖示動畫",
+  "ng_cacheui_setting_animate_subtitle": "為快取圖示播放柔和的火焰與雪花動畫",
+  "ng_cacheui_setting_animate_disabled_hint": "開啟提示詞快取狀態以啟用圖示動畫",
+  "ng_discover_title": "探索",
+  "ng_discover_more_subtitle": "瀏覽並安裝外掛、工具與技能",
+  "ng_discover_skills_tab": "技能",
+  "ng_discover_plugins_tab": "外掛",
+  "ng_discover_filter_all": "全部",
+  "ng_discover_filter_available": "可用",
+  "ng_discover_filter_installed": "已安裝",
+  "ng_discover_search_skills_hint": "搜尋技能",
+  "ng_discover_search_plugins_hint": "搜尋外掛",
+  "ng_discover_source_filter_label": "來源",
+  "ng_discover_source_all": "所有來源",
+  "ng_discover_tier_filter_label": "層級",
+  "ng_discover_tier_all": "所有層級",
+  "ng_discover_category_filter_label": "分類",
+  "ng_discover_category_all": "所有分類",
+  "ng_discover_status_installed": "已安裝",
+  "ng_discover_status_enabled": "已啟用",
+  "ng_discover_status_disabled": "已停用",
+  "ng_discover_status_needs_setup": "需要設定",
+  "ng_discover_status_restart_required": "需要重新啟動",
+  "ng_discover_status_update_available": "有可用更新",
+  "ng_discover_badge_featured": "精選",
+  "ng_discover_source_gateway": "閘道目錄",
+  "ng_discover_source_public_feed": "Hermes 官方目錄",
+  "ng_discover_check_updates": "檢查更新",
+  "ng_discover_checking_updates": "正在檢查更新…",
+  "ng_discover_no_updates": "皆已是最新版本。",
+  "ng_discover_updates_found": "{count, plural, other{{count} 個可用更新}}",
+  "ng_discover_update_check_failed": "檢查更新失敗：{error}",
+  "ng_discover_update_check_unavailable": "無法完成檢查。請檢查連線後重試。",
+  "ng_discover_update_check_partial": "部分已安裝外掛程式無法檢查。請稍後重試。",
+  "ng_discover_empty_title": "尚無內容",
+  "ng_discover_empty_filtered": "沒有符合目前搜尋或篩選條件的項目。",
+  "ng_discover_clear_filters": "清除篩選",
+  "ng_discover_error_title": "無法載入目錄",
+  "ng_discover_permission_denied_title": "權限遭拒",
+  "ng_discover_permission_denied_body": "此閘道拒絕存取目錄。請檢查您的帳戶權限後重試。",
+  "ng_discover_unsupported_skills": "此閘道不支援技能探索中心。已安裝的技能仍可使用。",
+  "ng_discover_unsupported_plugins": "無法從此閘道或官方外掛來源載入目錄（{detail}）。您仍可透過受信任的 Git 儲存庫安裝或在下方管理已安裝的外掛。",
+  "ng_discover_retry": "重試",
+  "ng_discover_refresh": "重新整理",
+  "ng_discover_details": "詳情",
+  "ng_discover_install": "安裝",
+  "ng_discover_installing": "正在安裝…",
+  "ng_discover_enable": "啟用",
+  "ng_discover_disable": "停用",
+  "ng_discover_update": "更新",
+  "ng_discover_remove": "移除",
+  "ng_discover_install_from_git": "從 Git 安裝",
+  "ng_discover_git_source_label": "儲存庫位址或 owner/repo",
+  "ng_discover_git_source_hint": "https://github.com/owner/repo 或 owner/repo#subdir",
+  "ng_discover_git_ref_label": "固定提交 SHA（選填 40 位十六進位）",
+  "ng_discover_git_ref_hint": "留空將先解析精確提交。不允許填寫分支名稱。",
+  "ng_discover_git_ref_invalid": "提交參照必須是完整的 40 位十六進位 SHA。不允許使用分支名稱。",
+  "ng_discover_inspect_action": "檢查來源",
+  "ng_discover_inspecting": "正在檢查來源…",
+  "ng_discover_insecure_scheme_warning": "此 URL 使用未加密或本機協定。建議使用 https:// 或 git@。",
+  "ng_discover_detail_origin": "來源",
+  "ng_discover_detail_version": "版本",
+  "ng_discover_detail_commit_ref": "固定提交",
+  "ng_discover_detail_installed_ref": "已安裝提交",
+  "ng_discover_detail_platforms": "平台",
+  "ng_discover_detail_requires_hermes": "需要 Hermes",
+  "ng_discover_detail_permissions": "能力與權限",
+  "ng_discover_detail_setup_env": "需要設定（環境變數）",
+  "ng_discover_detail_known_issues": "設定與已知說明",
+  "ng_discover_detail_instructions": "技能說明（唯讀預覽）",
+  "ng_discover_detail_files": "檔案（{count}）",
+  "ng_discover_detail_docs": "開啟文件",
+  "ng_discover_detail_components": "偵測到的元件",
+  "ng_discover_detail_component_agent": "代理外掛",
+  "ng_discover_detail_component_desktop": "桌面端 UI 部分（不在行動裝置執行）",
+  "ng_discover_plugin_code_warning": "外掛會在閘道主機上執行程式碼，可能需要手動重新啟動閘道才能啟用。",
+  "ng_discover_not_running_note": "已安裝不代表已執行，需先啟用並完成所需的閘道重新啟動。",
+  "ng_discover_confirm_install_title": "安裝 {name}？",
+  "ng_discover_confirm_install_body": "目標閘道：{target}\n來源：{source}",
+  "ng_discover_confirm_install_commit": "固定提交：{sha}",
+  "ng_discover_confirm_remove_title": "移除 {name}？",
+  "ng_discover_confirm_remove_body": "這將從 {target} 移除 {name}。閘道上此項目的已安裝檔案與設定可能會被刪除或停用。",
+  "ng_discover_install_outcome_unknown": "安裝結果未知（連線中斷或逾時）。請先重新整理清單再決定是否重試。",
+  "ng_discover_install_spawned": "已在 {target} 上啟動安裝。請重新整理以確認完成。",
+  "ng_discover_install_success": "{name} 已安裝到 {target}。",
+  "ng_discover_restart_banner": "需要重新啟動閘道才能使變更生效。準備好後請在主機操作中手動重新啟動閘道。",
+  "ng_discover_setup_banner": "{name} 需要設定：請設定 {items}。",
+  "ng_discover_removed_blocked": "已被目錄封鎖：{reason}",
+  "ng_discover_owner_changed": "所選閘道或帳戶已變更，已關閉待處理詳情。",
+  "ng_discover_skill_scan_caution_title": "{name} 的安全提示",
+  "ng_discover_skill_scan_caution_body": "目標閘道：{target}\n檢查結果：{findings}\n\n仍要安裝嗎？",
+  "ng_discover_pending_install": "等待中…",
+  "ng_discover_outcome_unknown_button": "結果未知",
+  "ng_discover_install_spawned_pending": "正在 {target} 上執行安裝。重新整理以確認完成。",
+  "ng_discover_install_failed": "安裝失敗：{detail}",
+  "ng_discover_skill_caution_unavailable": "此閘道不支援帶風險提示的強制安裝（遠端 --yes 不會傳遞 --force）。\n\n請在閘道主機上審查掃描結果，確認可信後手動執行：\n{command}",
+  "ng_discover_disable_still_running": "已在設定中停用 {name}；在手動重啟閘道之前，活動處理常式仍會繼續執行。",
+  "ng_discover_disabled_still_running_note": "設定已停用；活動處理常式在手動重啟閘道前仍會執行。",
+  "ng_discover_missing_deps_banner": "{name} 已寫入磁碟，但缺少相依套件，需要手動重啟閘道：{deps}",
+  "ng_discover_update_restart_banner": "{name} 已在磁碟更新。準備好後請手動重啟閘道以啟用。",
+  "ng_discover_source_drifted": "{name} 的目錄來源在傳送前已變更。請重新整理並再次確認。",
+  "ng_discover_notice_title": "瀏覽公開目錄？",
+  "ng_discover_notice_body": "「探索」會連線至 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 以及 GitHub 和媒體主機以載入圖片與示範影片。僅會傳送您的搜尋查詢，絕不傳送憑證、Cookie、對話內容或裝置 ID。",
+  "ng_discover_notice_continue": "繼續",
+  "ng_discover_notice_not_now": "暫時不要",
+  "ng_discover_installs_go_to": "將安裝至 {target}",
+  "ng_discover_switch_target": "切換",
+  "ng_discover_disconnected_banner": "未連線至 Hermes。你可以瀏覽目錄，但目前無法安裝。",
+  "ng_discover_disconnected_reason": "連線至 Hermes 後即可安裝",
+  "ng_discover_search_hint": "搜尋外掛、工具與技能",
+  "ng_discover_kind_all": "全部",
+  "ng_discover_kind_plugins": "外掛",
+  "ng_discover_kind_tools": "工具",
+  "ng_discover_kind_skills": "技能",
+  "ng_discover_kind_plugin_singular": "外掛",
+  "ng_discover_kind_tool_singular": "工具",
+  "ng_discover_kind_skill_singular": "技能",
+  "ng_discover_cat_browser": "瀏覽器",
+  "ng_discover_cat_writing": "寫作",
+  "ng_discover_cat_design": "設計",
+  "ng_discover_cat_coding": "程式開發",
+  "ng_discover_cat_research": "研究",
+  "ng_discover_cat_data": "資料",
+  "ng_discover_cat_productivity": "生產力",
+  "ng_discover_cat_media": "媒體",
+  "ng_discover_cat_voice": "語音",
+  "ng_discover_cat_memory": "記憶",
+  "ng_discover_cat_automation": "自動化",
+  "ng_discover_cat_models": "模型",
+  "ng_discover_cat_messaging": "訊息",
+  "ng_discover_cat_desktop": "桌面",
+  "ng_discover_section_for_you": "為你推薦",
+  "ng_discover_section_popular": "熱門",
+  "ng_discover_section_official_verified": "官方與已驗證",
+  "ng_discover_section_new": "最新",
+  "ng_discover_section_new_catalogue": "自上次造訪以來新增",
+  "ng_discover_section_browse_sh": "網站技能 (browse.sh)",
+  "ng_discover_section_hub": "Hermes 技能中心",
+  "ng_discover_section_search_results": "搜尋結果",
+  "ng_discover_tier_official": "官方",
+  "ng_discover_tier_verified": "已驗證",
+  "ng_discover_tier_community": "社群",
+  "ng_discover_tier_unknown": "未驗證",
+  "ng_discover_tier_official_desc": "由 Nous Research 維護，並固定於已審核的提交版本。",
+  "ng_discover_tier_verified_desc": "已由 Nous Research 審核或由所屬目錄驗證。",
+  "ng_discover_tier_community_desc": "由社群發布。Hermes 會在安裝前進行掃描。",
+  "ng_discover_tier_unknown_desc": "目錄未提供信任層級。Hermes 會在安裝前進行掃描。",
+  "ng_discover_dir_hermes_catalogue": "Hermes 目錄",
+  "ng_discover_dir_clawhub": "ClawHub",
+  "ng_discover_dir_browse_sh": "browse.sh",
+  "ng_discover_dir_hermes_hub": "Hermes 中心",
+  "ng_discover_stat_downloads": "{count} 次下載",
+  "ng_discover_stat_installs": "{count} 次安裝",
+  "ng_discover_stat_stars": "{count} 顆星",
+  "ng_discover_stale_cache": "離線複本",
+  "ng_discover_section_error": "無法載入此目錄。",
+  "ng_discover_no_results": "沒有符合的外掛、工具或技能。",
+  "ng_discover_by_maintainer": "作者：{maintainer}",
+  "ng_discover_version": "版本 {version}",
+  "ng_discover_what_it_adds": "新增項目",
+  "ng_discover_adds_tools": "工具",
+  "ng_discover_adds_hooks": "掛鉤",
+  "ng_discover_adds_middleware": "中介軟體",
+  "ng_discover_requires_env": "所需環境變數",
+  "ng_discover_known_issues": "已知問題",
+  "ng_discover_screenshots": "螢幕截圖",
+  "ng_discover_demo": "示範",
+  "ng_discover_play_demo": "播放示範",
+  "ng_discover_open_external_video": "在外部開啟影片",
+  "ng_discover_open_docs": "開啟文件",
+  "ng_discover_skill_preview": "SKILL.md 預覽",
+  "ng_discover_installed": "已安裝",
+  "ng_discover_confirm_title": "安裝 {name}？",
+  "ng_discover_confirm_body": "將從 {directory}（{tier}）把 {name} 安裝至 {target}。",
+  "ng_discover_community_warning": "未經 Nous 審核；Hermes 會在安裝前進行掃描。",
+  "ng_discover_install_refused": "安裝遭拒",
+  "ng_discover_scan_blocked": "已被安全掃描封鎖",
+  "ng_discover_consent_title": "需要額外功能權限",
+  "ng_discover_consent_accept": "接受並安裝",
+  "ng_discover_close": "關閉",
+  "ng_discover_setting_title": "探索公開目錄",
+  "ng_discover_setting_subtitle": "允許「探索」連線至 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 及 GitHub/媒體主機。關閉後將立即停止外部目錄請求。",
+  "ng_gap_verbose_in_tokens": "輸入 {count}",
+  "@ng_gap_verbose_in_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_out_tokens": "輸出 {count}",
+  "@ng_gap_verbose_out_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_tools_count": "{count, plural, other{{count} 個工具}}",
+  "@ng_gap_verbose_tools_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_gap_clarify_images_unsupported": "附加圖片需要作用中的閘道工作階段。",
+  "ng_gap_clarify_image_upload_failed": "無法上傳圖片。請移除或重試。",
+  "ng_gap_clarify_request_expired": "此問題已不再有效。",
+  "ng_gap_clarify_picker_busy": "請先完成目前的圖片選取，再開啟另一個。",
+  "ng_free_models_title": "免費模型",
+  "ng_free_models_subtitle": "監控已設定供應商的免費模型與分配狀態",
+  "ng_free_models_notify_new_title": "新免費模型",
+  "ng_free_models_notify_new_hint": "當已設定的供應商上架新的免費模型時通知",
+  "ng_free_models_notify_unavailable_title": "已分配的免費模型不可用",
+  "ng_free_models_notify_unavailable_hint": "當已分配的免費模型被移除或轉為付費時通知",
+  "ng_free_models_consent_title": "直接檢查供應商目錄",
+  "ng_free_models_consent_body": "Ares 僅向供應商的公開模型目錄發送未驗證的 GET 請求。不會傳送任何對話、查詢、API 金鑰、閘道權杖或 Cookie。",
+  "ng_free_models_consent_accept": "繼續並載入目錄",
+  "ng_free_models_consent_enable": "允許並啟用",
+  "ng_free_models_automotive_blocked": "在駐停車載模式下無法瀏覽免費模型目錄或進行背景輪詢。",
+  "ng_free_models_refresh": "重新整理目錄",
+  "ng_free_models_last_checked": "上次檢查：{time}",
+  "ng_free_models_never_checked": "尚未檢查",
+  "ng_free_models_checking": "正在檢查目錄…",
+  "ng_free_models_stale": "已過期",
+  "ng_free_models_search_hint": "搜尋模型、ID 或供應商",
+  "ng_free_models_filter_all_providers": "所有供應商",
+  "ng_free_models_filter_all": "全部可用",
+  "ng_free_models_filter_new": "新增",
+  "ng_free_models_filter_assigned": "已分配",
+  "ng_free_models_filter_removed": "已移除",
+  "ng_free_models_filter_paid": "不再免費",
+  "ng_free_models_providers_heading": "已設定的供應商",
+  "ng_free_models_no_providers": "此閘道設定檔中找不到已設定的供應商。",
+  "ng_free_models_unsupported_pricing": "不支援價格目錄",
+  "ng_free_models_provider_error": "檢查失敗 — 顯示上次有效快照",
+  "ng_free_models_assigned_heading": "已分配的免費模型",
+  "ng_free_models_available_heading": "可用的免費模型",
+  "ng_free_models_empty_models": "找不到符合的免費模型。",
+  "ng_free_models_status_free": "免費",
+  "ng_free_models_status_new": "新免費",
+  "ng_free_models_status_removed": "已移除",
+  "ng_free_models_status_paid": "不再免費",
+  "ng_free_models_status_rate_limited": "有速率限制",
+  "ng_free_models_status_unknown": "價格未知",
+  "ng_free_models_context_tokens": "{count} 上下文",
+  "ng_free_models_tools": "工具",
+  "ng_free_models_reasoning": "推理",
+  "ng_free_models_allocations_heading": "Ares 分配",
+  "ng_free_models_coverage_partial": "部分清查：{reasons}",
+  "ng_free_models_open_pricing": "開啟供應商定價頁",
+  "ng_free_models_open_models": "開啟模型管理",
+  "ng_free_models_open_agents": "開啟代理人",
+  "ng_free_models_open_providers": "開啟供應商",
+  "ng_free_models_master_off_hint": "裝置通知已在「設定 → 通知」中關閉。",
+  "ng_free_models_open_settings": "通知設定",
+  "ng_free_models_permission_denied_hint": "系統已拒絕通知權限。",
+  "ng_free_models_grant_permission": "允許通知",
+  "ng_free_models_schedule_note": "檢查約每 60 分鐘執行一次（依系統盡力排程；強制停止或電池限制會暫停），並在資料過期恢復前景時檢查。公開限制不保證帳號額度。",
+  "ng_free_models_batch_new_title": "{provider} 新增 {count} 個免費模型",
+  "ng_free_models_single_new_title": "{provider} 有新免費模型",
+  "ng_free_models_removed_alert_title": "已分配的免費模型已移除",
+  "ng_free_models_paid_alert_title": "已分配的免費模型已轉為付費",
+  "ng_free_models_alert_affected": "{model} ({provider}) — 使用於：{targets}",
+  "ng_free_models_tap_wrong_account": "請切換回原來的閘道與設定檔以查看此通知。",
+  "ng_free_models_alias_mapping": "別名 {alias} → {canonical}",
+  "ng_free_models_open_monitor": "瀏覽免費模型",
+  "ng_group_workspace_no_rooms": "沒有符合的群組聊天。使用 + 建立或加入。",
+  "ng_group_workspace_rooms_unsupported": "此閘道不支援群組聊天。",
+  "ng_group_workspace_expand": "顯示工作中的代理",
+  "ng_group_workspace_collapse": "隱藏工作中的代理",
+  "ng_group_workspace_no_active": "沒有工作中的代理",
+  "ng_group_workspace_chat_unavailable": "目前的聊天無法使用",
+  "ng_group_workspace_kanban_unavailable": "此閘道不提供房間任務連結。",
+  "ng_group_workspace_active": "{count} 個活躍代理",
+  "ng_group_workspace_expand_groups": "展開群組聊天",
+  "ng_group_workspace_collapse_groups": "收合群組聊天",
+  "ng_group_feedback_checking": "正在檢查執行狀態",
+  "ng_group_feedback_unavailable": "更新無法取得 · 正在重試",
+  "ng_group_feedback_stopping": "正在停止",
+  "ng_group_feedback_attention": "需要處理",
+  "ng_group_feedback_round_limit": "已暫停 · 達到輪次上限",
+  "ng_group_feedback_message_limit": "已暫停 · 達到訊息上限",
+  "ng_group_feedback_time_limit": "已暫停 · 達到時間上限",
+  "ng_group_feedback_provider_limit": "已暫停 · 達到供應商限制",
+  "ng_group_feedback_quiescent": "沒有可執行的回合 · 尚未確認完成",
+  "ng_group_feedback_checked": "檢查時間 {time}",
+  "ng_group_feedback_last_activity": "最近活動：{activity}",
+  "ng_group_feedback_quiet_short": "沒有可執行的回合",
+  "ng_room_tasks_empty": "沒有已確認的房間任務",
+  "ng_room_tasks_failed": "無法讀取房間任務連結或詳細資料",
+  "ng_room_tasks_blocked": "{count} 個已封鎖",
+  "managed_server_title": "獨立的 Ares 託管伺服器",
+  "managed_server_existing_core": "現有主機更新器遵循已安裝的來源，無法安裝 Ares 共用內容脈絡核心。你可以自願安裝獨立的託管伺服器，原連線將保留。",
+  "managed_server_body": "透過已驗證主機金鑰的 SSH 自願安裝。需要非 root 的 Linux/macOS 帳號，以及 Python 3.11+、Git、Bash 和 Curl。建立獨立的執行環境和資料目錄，不複製或修改現有 Hermes、供應商憑證、歷史紀錄、設定檔或服務。供應商需另行設定。不支援內建 Android、Docker/系統安裝或公開接聽。版本 1 僅在回環位址啟動；遠端存取需要另行設定安全通道。不會自動新增連線。現有託管版本以及忙碌或狀態不明的交易將被拒絕，不會覆寫。",
+  "managed_server_install": "安裝獨立伺服器",
+  "managed_server_start": "在回環位址啟動（另行同意）",
+  "managed_server_receipt": "讀取現有操作回執",
+  "managed_server_consent": "請確認 SSH 帳號 {identity} 及透過獨立管道驗證的主機金鑰：\n{fingerprint}\n\n僅在 ~/.local/share/ares-server 中安裝 {release}。下載和相依項目也使用該專用目錄。不使用 root/sudo 安裝，不自動移轉。關閉介面後，已獲准的遠端步驟仍可能完成；請讀取回執，不要重試安裝。安裝不會啟動伺服器。",
+  "managed_server_start_consent": "僅在經過身分驗證的回環位址啟動已暫存並驗證的 Ares 託管伺服器。不重新啟動原伺服器，不開放公開/LAN 接聽，不設定供應商、不啟用共用，也不新增連線。新工作階段並非原聊天。若回應遺失，請讀取操作回執，不要啟動第二個副本。",
+  "managed_server_progress": "操作已獲准。正在等待持久回執及原生介面核驗…",
+  "managed_server_staged": "獨立伺服器已暫存。在臨時資料目錄中，經過身分驗證的 runtime.describe 和 chat.bridge.describe 核驗已通過。託管執行個體尚未啟動，啟動需要另行同意。",
+  "managed_server_ready": "託管執行個體已在回環位址啟動。原生身分核驗已通過，共用仍然關閉。供應商和安全通道需要另行設定。原連線未改變。",
+  "managed_server_unknown": "沒有經過驗證的結果。主機、金鑰、下載或回執可能無法使用，或帳號已變更。請勿重新安裝或啟動第二個副本。請使用同一個已驗證 SSH 帳號讀取現有回執。",
+  "managed_server_refused": "託管操作遭拒：{reason}。尚未確認相容性或連線。",
+  "whats_new_531_managed_server": "可自願透過已驗證的 SSH 安裝獨立的 Ares 共用內容脈絡伺服器。現有伺服器、供應商和歷史紀錄保持不變。安裝和回環啟動分別需要同意；不會自動移轉或開放公開接聽。",
+  "ng_host_browser_trackpad": "觸控板",
+  "ng_host_browser_trackpad_hint": "拖曳以移動游標，輕觸以點擊。",
+  "ng_host_browser_click": "點擊",
+  "whats_new_531_html_files": "HTML 檔案現在以算繪後的預覽開啟，並可切換檢視原始碼。",
+  "whats_new_531_group_completion": "在設有組長的群組中，已完成的工作會在聊天室限制內自動返回組長。需要更新後的伺服器。",
+  "whats_new_531_browser_precision": "遠端瀏覽器控制現已加入觸控板。更新後的瀏覽器外掛可保留準確的點擊位置。",
+  "group_hide_idle": "隱藏閒置/跳過紀錄",
+  "group_push_messages": "背景群組訊息",
+  "group_push_idle": "通知跳過事件（所有已訂閱群組）",
+  "group_push_disclosure": "請先在設定中啟用背景通知。需要更新後的伺服器，以及操作員對此房間的明確授權。更改選擇會更新加密同意，並捨棄先前的通知。",
+  "group_task_actions": "任務",
+  "group_task_create": "建立任務",
+  "group_task_assign": "分配 / 重新分配任務",
+  "group_task_board": "看板",
+  "group_task_card": "任務",
+  "group_task_title": "標題",
+  "group_task_description": "描述",
+  "group_task_agent": "智慧代理",
+  "group_task_close": "關閉",
+  "group_task_scheduling": "伺服器會排程已分配的任務。重新分配可能停止目前的執行者。儲存不表示智慧代理已開始執行。",
+  "group_task_board_only": "僅建立看板任務：此伺服器無法將手動建立的任務連結到此群組。看板和任務 ID 將顯示至此對話框關閉。",
+  "group_task_peer": "此伺服器的本機 Kanban API 不支援分配遠端智慧代理。",
+  "group_task_saved": "已儲存並驗證",
+  "group_task_failed": "無法使用或已變更。請關閉後重新開啟以更新權限和目標。",
+  "group_task_unverified": "無法驗證寫入結果。建立其他任務前請先檢查看板。",
+  "group_task_open_board": "開啟看板任務",
+  "ng_wheel_list_view": "列表檢視",
+  "ng_wheel_picker_view": "滾輪檢視",
+  "ng_wheel_previous": "上一個",
+  "ng_wheel_next": "下一個",
+  "maintenance_title": "透過 SSH 維護伺服器",
+  "maintenance_body": "更新現有伺服器，而非另建伺服器。已審核增量保留無關的供應商修改與設定。支援探索屬於您的 macOS launchd gateway 與 dashboard、正常的 Linux 使用者級 systemd 服務，以及經過驗證的手動原生 gateway。拒絕 Windows 伺服器以及未知或忙碌的程序。僅接受 ~/.hermes/hermes-agent 中的 750c82d8 基準。請使用此連線的主機名稱。暫存不會變更 Core。停止並套用與重新啟動需要分別核准。",
+  "maintenance_stage": "暫存已驗證增量",
+  "maintenance_stop_apply": "停止伺服器並套用",
+  "maintenance_activate": "核准重新啟動",
+  "maintenance_rollback": "還原已驗證檔案；保持伺服器停止",
+  "maintenance_staged": "已暫存。Core 未變更，伺服器未停止。",
+  "maintenance_applied": "已套用。伺服器已離線。重新啟動需要另外核准。",
+  "maintenance_activated": "已啟動，但尚未驗證已通過身分驗證的執行功能。請讀取回執，不要再次重新啟動。",
+  "maintenance_unknown": "結果不確定。請讀取已儲存的回執。不要重複執行修改操作。部分修改將維持停止狀態，需要擁有者審核。",
+  "maintenance_apply_consent": "這會讓 gateway、屬於您的 dashboard 與所有服務中的設定檔離線。使用原生停止命令，不核准中斷，也不變更程序管理器的關閉原則。僅在證明所有已知程序皆已停止後套用增量。忙碌、未知或衝突狀態皆會被拒絕。不自動重新啟動。核准停止並套用嗎？",
+  "maintenance_activate_consent": "以已驗證檔案重新啟動原來屬於您的服務嗎？Ares 將檢查實際執行程序與已通過身分驗證的 Core 功能。不會變更模型、供應商、設定或聊天室。",
+  "maintenance_restart_old": "核准重新啟動已還原的 Core",
+  "maintenance_restart_old_consent": "以精確還原的舊檔案重新啟動原來的服務嗎？Ares 將驗證舊雜湊與實際執行程序。這是還原操作，不代表新的 Core 功能已就緒。",
+  "maintenance_rolled_back_running": "已還原的 Core 正在執行且已驗證。不會標記為新功能已就緒。",
+  "maintenance_rolled_back_stopped": "舊檔案已還原並驗證。伺服器仍離線；重新啟動舊 Core 需要另外核准。",
+  "maintenance_new_action": "驗證已完成操作並允許新請求",
+  "maintenance_new_action_consent": "結束此已完成操作前，重新檢查最終回執、目前檔案雜湊與執行中的伺服器。不會停止、套用或重新啟動任何內容。未知或未完成的修改仍保持封鎖。新請求需要另外核准。",
+  "whats_new_532_kanban_bar": "群組聊天現已顯示常駐看板列（黃色表示進行中，紅色表示已封鎖），展開可檢視任務與代理，並在相容閘道支援時開啟經查驗的工作者聊天。",
+  "whats_new_532_group_activity": "群組活動展開清單現可列出所有運作中的代理，並改善鍵盤版面與更安全的導覽隔離。",
+  "maintenance_inspect": "檢查就緒狀態",
+  "maintenance_inspect_consent": "透過 SSH 執行唯讀就緒檢查？不會停止任何服務，也不會修改任何檔案。",
+  "maintenance_voice_not_needed": "就緒檢查通過。沒有獨立執行的 Voice 服務；請使用標準更新流程。",
+  "maintenance_voice_available": "就緒檢查通過。已知的閒置 Voice 服務可在維護期間暫時暫停，並在驗證啟用或回復後恢復。",
+  "maintenance_voice_busy": "就緒檢查發現伺服器或 Voice 服務正在處理工作。請等待閒置；未停止任何服務。",
+  "maintenance_voice_unsupported": "就緒檢查已封鎖。未知、外部或未驗證的服務或檔案無法使用 Voice 協作。",
+  "maintenance_voice_consent_checkbox": "在暫存前暫時暫停已驗證的 Voice 服務，並在驗證完成或取消後恢復",
+  "maintenance_stage_voice": "暫停 Voice 並暫存已驗證增量",
+  "maintenance_stage_voice_consent": "重新檢查所有基準檔案、擁有者綁定與閒置狀態，然後僅透過公開 CLI 停止已驗證的獨立 Voice 服務，再暫存備份。此步驟不會修改 Core 檔案。確認核准？",
+  "maintenance_voice_paused": "已驗證的 Voice 服務已為此維護操作暫停。請在驗證 Core 啟用、回復或取消後恢復。",
+  "maintenance_voice_restored": "已驗證的 Voice 服務已恢復並確認正在執行。",
+  "maintenance_voice_stopped_staging": "Voice 已停止，但在修改任何 Core 檔案前暫存遭到拒絕。Core 未變更；請使用恢復 Voice 進行復原。",
+  "maintenance_restore_voice": "恢復 Voice 服務",
+  "maintenance_restore_voice_consent": "在確認 Core 檔案與執行中的伺服器後，僅啟動已驗證的獨立 Voice 服務？Ares 會驗證新的 Voice 程序與狀態新鮮度，不會自動重試。",
+  "maintenance_cancel_restore_voice": "取消更新並恢復 Voice",
+  "maintenance_cancel_restore_voice_consent": "取消而不修改 Core，並僅恢復已驗證的獨立 Voice 服務？已儲存的維護收據會保留在記錄中供檢視。",
+  "maintenance_cancelled_voice_restored": "已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。",
+  "maintenance_ux_title": "更新你的伺服器",
+  "maintenance_ux_benefit": "新增群組任務連結、完成報告及最大 256 MiB 的串流上傳。上傳超過 25 MiB 的檔案需要此伺服器更新。",
+  "maintenance_ux_target_label": "目標伺服器",
+  "maintenance_ux_not_checked": "尚未檢查",
+  "maintenance_ux_not_checked_hint": "檢查你的伺服器以開始。檢查為唯讀操作，不會停止服務或變更檔案。",
+  "maintenance_ux_last_checked": "上次檢查時間：{time}",
+  "maintenance_ux_saved_record_banner": "來自上次工作階段的本機紀錄 — 請重新檢查以確認伺服器目前狀態。",
+  "maintenance_ux_badge_not_checked": "尚未檢查",
+  "maintenance_ux_badge_checking": "進行中",
+  "maintenance_ux_badge_ready_to_prepare": "可以準備",
+  "maintenance_ux_badge_busy": "伺服器忙碌",
+  "maintenance_ux_badge_blocked": "未就緒",
+  "maintenance_ux_badge_prepared": "檔案已準備",
+  "maintenance_ux_badge_restart_required": "需要重新啟動",
+  "maintenance_ux_badge_awaiting_verify": "等待驗證",
+  "maintenance_ux_badge_voice_paused": "Voice 已暫停",
+  "maintenance_ux_badge_updated": "已更新",
+  "maintenance_ux_badge_rolled_back": "已還原舊版本",
+  "maintenance_ux_badge_cancelled": "已取消更新",
+  "maintenance_ux_badge_uncertain": "需要檢查狀態",
+  "maintenance_ux_steps_heading": "更新步驟",
+  "maintenance_ux_step_check": "檢查",
+  "maintenance_ux_step_prepare": "準備",
+  "maintenance_ux_step_install": "安裝",
+  "maintenance_ux_step_restart": "重啟並驗證",
+  "maintenance_ux_step_restore_voice": "還原 Voice",
+  "maintenance_ux_phase_preparing": "正在準備驗證檢查...",
+  "maintenance_ux_phase_connecting": "正在透過 SSH 連線...",
+  "maintenance_ux_phase_sending": "正在傳送請求至伺服器...",
+  "maintenance_ux_phase_waiting": "正在等待伺服器結果...",
+  "maintenance_ux_phase_verifying": "正在驗證已認證的伺服器執行狀態...",
+  "maintenance_ux_elapsed_seconds": "已用時：{seconds}秒",
+  "maintenance_ux_cta_check": "檢查伺服器",
+  "maintenance_ux_cta_check_again": "重新檢查伺服器",
+  "maintenance_ux_cta_prepare": "準備更新",
+  "maintenance_ux_cta_prepare_voice": "暫停 Voice 並準備",
+  "maintenance_ux_cta_install": "停止伺服器並安裝",
+  "maintenance_ux_cta_restart": "重啟並驗證伺服器",
+  "maintenance_ux_cta_restore_voice": "還原 Voice 服務",
+  "maintenance_ux_cta_cancel_voice": "取消更新並還原 Voice",
+  "maintenance_ux_cta_check_status": "檢查更新狀態",
+  "maintenance_ux_cta_reconcile_voice": "檢查待處理的 Voice 狀態",
+  "maintenance_ux_cta_rollback": "還原至舊檔案",
+  "maintenance_ux_cta_restart_old": "重啟舊版本伺服器",
+  "maintenance_ux_cta_finish": "驗證並允許後續更新",
+  "maintenance_ux_cta_recheck": "重新檢查",
+  "maintenance_ux_state_ready_prepare_body": "伺服器檢查通過。現在可準備更新備份，此步驟不會停止伺服器或修改 Core 檔案。",
+  "maintenance_ux_state_ready_prepare_voice_body": "伺服器檢查通過。獨立 Voice 服務目前閒置，可在更新期間安全暫停。準備階段不會修改 Core 檔案。",
+  "maintenance_ux_state_busy_body": "伺服器或 Voice 服務忙碌中。請等工作完成後再檢查。未停止任何服務或修改檔案。",
+  "maintenance_ux_state_unsupported_body": "此伺服器設定目前不支援自動更新。未停止任何服務或修改檔案。",
+  "maintenance_ux_state_staged_body": "更新檔案已準備完成。伺服器仍維持舊版本運行。安裝會短暫停止伺服器，重啟需要另外確認。",
+  "maintenance_ux_state_staged_voice_note": "Voice 服務已為此更新暫停。你可以立即安裝，或取消並還原 Voice（不修改 Core）。",
+  "maintenance_ux_state_voice_stopped_body": "Voice 已暫停，但在修改 Core 前準備遭到拒絕。Core 未變更，請立即還原 Voice。",
+  "maintenance_ux_state_applied_body": "更新檔案已安裝，伺服器目前離線。請批准重新啟動以恢復上線並驗證功能。",
+  "maintenance_ux_state_activated_body": "伺服器已重新啟動，但新功能尚未確認。請檢查更新狀態，切勿再次重啟。",
+  "maintenance_ux_state_core_verified_voice_body": "伺服器更新已驗證，但 Voice 仍處於暫停狀態。請還原 Voice 以完成更新。",
+  "maintenance_ux_state_ready_body": "你的伺服器已更新並驗證通過。群組任務連結與完成功能現已可用。",
+  "maintenance_ux_state_ready_voice_note": "你的 Voice 服務也已還原並確認執行中。",
+  "maintenance_ux_state_rolled_back_stopped_body": "舊版伺服器檔案已還原並驗證。伺服器目前離線且未更新。準備好後請重啟舊版本伺服器。",
+  "maintenance_ux_state_rolled_back_running_body": "伺服器正在執行已還原的舊版本。新更新尚未安裝。",
+  "maintenance_ux_state_cancelled_body": "更新已在修改 Core 前取消。舊版伺服器與 Voice 服務皆在執行。",
+  "maintenance_ux_state_pending_local_body": "在此裝置發現先前的更新紀錄。這是本機紀錄而非即時狀態 — 請先檢查更新狀態。",
+  "maintenance_ux_state_unknown_body": "無法確認上一步結果。請勿重複操作，先檢查伺服器保存的回執。",
+  "maintenance_ux_state_refused_body": "為保護你的安裝，伺服器拒絕了此步驟。請檢視下方原因。",
+  "maintenance_ux_ssh_body": "透過 SSH 登入 {host}。你的密碼僅使用一次，絕不儲存。",
+  "maintenance_ux_ssh_host_helper": "必須符合此伺服器主機：{host}",
+  "maintenance_ux_confirm_target": "目標：{target}",
+  "maintenance_ux_confirm_inspect": "對此伺服器執行唯讀檢查？不會停止服務或修改檔案。",
+  "maintenance_ux_confirm_stage": "在此伺服器準備已驗證的更新備份？伺服器保持上線且 Core 檔案不變。",
+  "maintenance_ux_confirm_stage_voice": "暫停閒置的 Voice 服務並準備更新備份？此步驟不修改 Core 檔案。",
+  "maintenance_ux_confirm_apply": "暫時停止伺服器與控制台以安裝更新檔案？設定、模型與房間會保留。重啟需另外確認。",
+  "maintenance_ux_confirm_activate": "使用更新檔案重啟伺服器並驗證群組任務功能？設定、模型與房間維持不變。",
+  "maintenance_ux_confirm_restore_voice": "重新啟動獨立 Voice 服務並驗證運作？",
+  "maintenance_ux_confirm_cancel_voice": "不修改 Core 檔案，取消更新並重啟 Voice 服務？",
+  "maintenance_ux_confirm_receipt": "讀取伺服器保存的更新回執？此為唯讀操作，不會變更任何內容。",
+  "maintenance_ux_confirm_reconcile_voice": "在不重複執行的情況下檢查待處理的 Voice 步驟？不會停止或啟動任何服務。",
+  "maintenance_ux_confirm_rollback": "還原舊版 Core 檔案並維持伺服器離線？重啟需另外確認。",
+  "maintenance_ux_confirm_restart_old": "使用還原的舊版本重啟伺服器？新更新不會啟用。",
+  "maintenance_ux_confirm_renew": "驗證已完成的更新並清除此紀錄？不會停止或重啟任何服務。",
+  "maintenance_ux_err_wrong_host_title": "輸入的伺服器主機不正確",
+  "maintenance_ux_err_wrong_host_body": "此連線需要確切主機 {host}。請在 SSH 對話框輸入 {host}。未做任何變更。",
+  "maintenance_ux_err_invalid_ssh_title": "SSH 資訊無效",
+  "maintenance_ux_err_invalid_ssh_body": "請檢查主機、連接埠、使用者名稱與 SHA256 指紋格式後重試。未做任何變更。",
+  "maintenance_ux_err_missing_password_title": "需要 SSH 密碼",
+  "maintenance_ux_err_missing_password_body": "請輸入 SSH 密碼以連線。密碼絕不儲存。未做任何變更。",
+  "maintenance_ux_err_host_key_title": "SSH 主機金鑰指紋不符",
+  "maintenance_ux_err_host_key_body": "伺服器金鑰與輸入的指紋不符。請核實後重試。未做任何變更。",
+  "maintenance_ux_err_auth_title": "SSH 登入失敗",
+  "maintenance_ux_err_auth_body": "請檢查 SSH 使用者名稱與密碼後重試。未做任何變更。",
+  "maintenance_ux_err_connection_title": "無法連線至伺服器",
+  "maintenance_ux_err_connection_body_readonly": "請確認伺服器在線上且網路可達後重試。未做任何變更。",
+  "maintenance_ux_err_connection_body_uncertain": "送出更新步驟後連線中斷。切勿假設伺服器未變 — 請先檢查更新狀態。",
+  "maintenance_ux_err_timeout_title": "伺服器回應逾時",
+  "maintenance_ux_err_timeout_body_readonly": "檢查逾時未完成。請檢查網路後重試。未做任何變更。",
+  "maintenance_ux_err_timeout_body_uncertain": "請求送出後逾時。繼續前請先檢查更新狀態。",
+  "maintenance_ux_err_target_changed_title": "SSH 目標或紀錄已變更",
+  "maintenance_ux_err_target_changed_body": "請使用開始更新時的同一 SSH 主機、連接埠、使用者與指紋，或先重新檢查。",
+  "maintenance_ux_err_diff_release_title": "有其他版本的未完成更新",
+  "maintenance_ux_err_diff_release_body": "開始新更新前，請先檢查更新狀態以完成先前紀錄。",
+  "maintenance_ux_err_blocked_title": "已封鎖操作以保護伺服器",
+  "maintenance_ux_err_blocked_body": "已有未完成的更新紀錄。請檢查更新狀態而非重複執行。",
+  "maintenance_ux_err_voice_not_restored_title": "必須先還原 Voice 服務",
+  "maintenance_ux_err_voice_not_restored_body": "結束此更新紀錄前，請先還原暫停的 Voice 服務。",
+  "maintenance_ux_err_unverified_title": "無法驗證執行中的伺服器",
+  "maintenance_ux_err_unverified_body": "無法透過認證連線確認伺服器程序。請待啟動完成後檢查更新狀態。",
+  "maintenance_ux_err_malformed_title": "無法驗證伺服器回應",
+  "maintenance_ux_err_malformed_body_readonly": "伺服器回傳了無法讀取或不符的回執。未做任何變更。",
+  "maintenance_ux_err_malformed_body_uncertain": "步驟送出後回傳了無法讀取的回執。繼續前請檢查更新狀態。",
+  "maintenance_ux_err_stale_title": "活動伺服器連線已切換",
+  "maintenance_ux_err_stale_body": "請返回「伺服器外掛」並為目前伺服器重新開啟此畫面。",
+  "maintenance_ux_err_unknown_title": "發生錯誤",
+  "maintenance_ux_err_unknown_body_readonly": "無法完成檢查。未對伺服器做任何變更。你可在下方複製安全的診斷報告。",
+  "maintenance_ux_err_unknown_body_uncertain": "在收到確認前步驟已結束。繼續前請檢查更新狀態。",
+  "maintenance_ux_reason_busy": "伺服器或 Voice 服務正在執行活動任務。",
+  "maintenance_ux_reason_other_gateway": "此伺服器上正執行另一個閘道程序。",
+  "maintenance_ux_reason_unsupported_env": "此伺服器安裝或服務管理員不支援自動更新。",
+  "maintenance_ux_reason_baseline": "伺服器目前檔案與預期基準版本不符。",
+  "maintenance_ux_reason_lifecycle": "伺服器未確認正常停止或啟動。",
+  "maintenance_ux_reason_voice_unavail": "無法自動控制獨立 Voice 服務。",
+  "maintenance_ux_reason_generic": "為保護你的設定，伺服器拒絕了此步驟。",
+  "maintenance_ux_details_title": "技術詳情與還原",
+  "maintenance_ux_copy_diagnostic": "複製診斷報告",
+  "maintenance_ux_diagnostic_copied": "已複製診斷報告（不含密碼）。",
+  "maintenance_ux_details_version": "更新版本",
+  "maintenance_ux_details_action_id": "操作 ID",
+  "maintenance_ux_details_raw_state": "原始狀態",
+  "maintenance_ux_details_raw_code": "診斷代碼",
+  "maintenance_ux_details_recovery": "還原操作",
+  "whats_new_533_guided_maintenance": "透過經查驗的 SSH 進行引導式伺服器維護時，現可顯示真實步驟進度、清楚的錯誤說明與安全的下一步操作，並持續為每個步驟保留明確核准。",
+  "whats_new_533_group_labels_files": "群組聊天現可準確顯示伺服器提供的作者標籤，並將群組檔案顯示為附帶儲存與分享操作的卡片。",
+  "ng_room_sender_automated": "自動更新",
+  "ng_room_sender_unknown": "未知傳送者",
+  "ng_room_media_unavailable": "檔案無法使用",
+  "ng_room_media_unavailable_origin": "此傳送者的檔案在目前閘道上無法使用。",
+  "attachment_unauthorized": "無權下載此檔案。",
+  "attachment_not_found": "在閘道上找不到此檔案。",
+  "attachment_download_cancelled": "已取消下載。",
+  "attachment_cancel_download": "取消下載",
+  "attachment_save_file": "儲存檔案",
+  "attachment_kanban_label": "看板附件 #{id}",
+  "ng_board_upload_too_large": "檔案超過 {limitMb} MB 的上傳上限。",
+  "ng_board_upload_memory_limit": "此瀏覽器僅支援在記憶體中上傳不超過 {limitMb} MB 的檔案。",
+  "whats_new_534_free_models_deadline": "免費模型背景檢查現在會在時間預算到期時確實停止，不再發出額外的機器人請求。",
+  "whats_new_534_video_cleanup": "影片預覽現在會安全清理其暫存檔案。"
 }

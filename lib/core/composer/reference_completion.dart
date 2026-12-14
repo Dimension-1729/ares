@@ -2,6 +2,17 @@ import '../../l10n/app_localizations.dart';
 import '../l10n/service_strings.dart';
 
 const kReferenceKinds = ['file', 'folder', 'url', 'image', 'tool', 'git'];
+const kAllReferenceKinds = [
+  'file',
+  'folder',
+  'url',
+  'image',
+  'tool',
+  'line',
+  'terminal',
+  'session',
+  'git',
+];
 const kSimpleReferences = ['diff', 'staged'];
 
 Map<String, String> _referenceMeta(AppLocalizations l) => {
@@ -131,7 +142,7 @@ List<ReferenceSuggestion> parseReferenceCompletions(Object? result) {
 
 ReferenceSuggestion _classify(String text) {
   final match = RegExp(
-    r'^@(file|folder|url|image|tool|git):(.*)$',
+    r'^@(file|folder|url|image|tool|line|terminal|session|git):(.*)$',
   ).firstMatch(text);
   if (match != null) {
     final kind = match.group(1)!;
@@ -185,7 +196,7 @@ ReferenceChip? _chipAt(String text, int at) {
       value: simple,
     );
   }
-  for (final kind in kReferenceKinds) {
+  for (final kind in kAllReferenceKinds) {
     final prefix = '$kind:';
     if (!rest.startsWith(prefix)) continue;
     final valueStart = at + 1 + prefix.length;

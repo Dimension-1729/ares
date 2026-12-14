@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../services/connection_manager.dart';
 import '../services/remote_workspace.dart';
+import 'managed_server_installer_screen.dart';
 
 /// Remote-host logs, health, maintenance, Curator and update. This is not the
 /// Ares client update check and it does not operate this device.
@@ -75,15 +76,34 @@ class _HostOperationsScreenState extends State<HostOperationsScreen> {
     });
     try {
       final target = await _bound();
-      final status = await target.hostStatus();
-      final logs = await target.hostLogs(
-        file: _file,
-        level: _level,
-        search: search.isEmpty ? null : search,
-      );
-      final eligibility = await target.updateEligibility();
-      final computer = await target.computerUse();
-      final curator = await target.curatorStatus();
+      late final RemoteHostStatus status;
+      late final RemoteHostLogs logs;
+      late final HostUpdateEligibility eligibility;
+      late final RemoteComputerUse computer;
+      late final RemoteCuratorStatus curator;
+      await Future.wait([
+        target.hostStatus().then((v) {
+          status = v;
+        }),
+        target
+            .hostLogs(
+              file: _file,
+              level: _level,
+              search: search.isEmpty ? null : search,
+            )
+            .then((v) {
+              logs = v;
+            }),
+        target.updateEligibility().then((v) {
+          eligibility = v;
+        }),
+        target.computerUse().then((v) {
+          computer = v;
+        }),
+        target.curatorStatus().then((v) {
+          curator = v;
+        }),
+      ]);
       if (!mounted) return;
       setState(() {
         _status = status;
@@ -330,6 +350,33 @@ class _HostOperationsScreenState extends State<HostOperationsScreen> {
             ),
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
+          OutlinedButton.icon(
+            key: const Key('host-managed-server'),
+            icon: const Icon(Icons.add_home_work_outlined),
+            label: Text(l.managed_server_title),
+            onPressed: _busy
+                ? null
+                : () async {
+                    try {
+                      final target = await _bound();
+                      if (!context.mounted || !target.isCurrent) return;
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ManagedServerInstallerScreen(
+                            scope: widget.connection.id,
+                            isCurrent: () => target.isCurrent,
+                          ),
+                        ),
+                      );
+                    } catch (_) {
+                      if (mounted) {
+                        setState(
+                          () => _error = const FormatException('unavailable'),
+                        );
+                      }
+                    }
+                  },
+          ),
           if (_error != null)
             Text(_errorText(l, _error!), key: const Key('host-error')),
           if (_status != null)
@@ -490,6 +537,8 @@ class _HostOperationsScreenState extends State<HostOperationsScreen> {
             onPressed: _busy || !_consent ? null : _share,
             child: Text(l.rel_ops_host_share),
           ),
+          const SizedBox(height: 16),
+          Text(l.managed_server_existing_core),
         ],
       ),
     );

@@ -48,6 +48,23 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('tool calls', () {
+    test(
+      'empty dock follows real provenance for a later background-created card',
+      () async {
+        final source = FakeKanbanSource();
+        final dock = _dock(source);
+        dock.attach();
+        await dock.refresh();
+        expect(source.watching, contains('default'));
+        source.put('default', _task('t_later', session: 'chat-a'));
+        dock.turnEnded();
+        await dock.refresh();
+        expect(_ids(dock), ['t_later']);
+        dock.detach();
+        expect(dock.debugWatching, isFalse);
+      },
+    );
+
     test('kanban_create yields the card the gateway answered with', () {
       final event = kanbanCreateEvent(
         toolId: 'call-1',
@@ -286,7 +303,7 @@ void main() {
       await pumpEventQueue();
       expect(dock.cards.single.board, 'ops-board');
       expect(dock.cards.single.status, 'running');
-      expect(source.watching, {'ops-board'});
+      expect(source.watching, {'default', 'ops-board'});
       expect(dock.boardFor(dock.cards.single), 'ops-board');
     });
 
@@ -378,7 +395,7 @@ void main() {
       ]);
       await pumpEventQueue();
       expect(dock.cards, isEmpty);
-      expect(source.watching, isEmpty);
+      expect(source.watching, {'default'});
 
       // The transcript still names it on every reload: it stays gone, and
       // nothing more is asked of the board for it.
@@ -640,17 +657,20 @@ void main() {
     expect(source.count('board:default'), reads + 1);
     expect(dock.cards.single.status, 'done');
 
-    // Nothing unfinished is left: the poll stops.
+    // Discovery must continue even after all current cards settle; otherwise
+    // a later background-created card can never appear without reopening.
     await tester.pump(const Duration(seconds: 60));
-    expect(source.count('board:default'), reads + 1);
-    expect(dock.debugWatching, isFalse);
-
-    // A turn that ends with no stream reads once.
+    expect(source.count('board:default'), reads + 5);
+    expect(dock.debugWatching, isTrue);
     source.put('default', _task('t_1', status: 'todo', session: 'chat-a'));
     dock.turnEnded();
     await tester.pump();
     await tester.pump();
-    expect(source.count('board:default'), reads + 1, reason: 'all settled');
+    expect(source.count('board:default'), reads + 6);
+    dock.detach();
+    await tester.pump(const Duration(seconds: 60));
+    expect(source.count('board:default'), reads + 6);
+    expect(dock.debugWatching, isFalse);
     dock.dispose();
   });
 

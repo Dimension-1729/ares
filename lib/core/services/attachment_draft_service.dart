@@ -254,6 +254,8 @@ class AttachmentDraftService {
     required Uint8List png,
     required int pin,
     required Iterable<AttachmentDraft> existingDrafts,
+    String? displayName,
+    int maxTotalBytes = maxRemoteAttachmentDraftBytes,
   }) async {
     if (png.isEmpty || png.length > 4 * 1024 * 1024) {
       throw const AttachmentDraftException('Preview crop exceeds its limit.');
@@ -263,9 +265,10 @@ class AttachmentDraftService {
       await _cacheFileWriter(source, png);
       return await prepareImage(
         sourcePath: source.path,
-        displayName: 'preview-$pin.png',
+        displayName: displayName ?? 'preview-$pin.png',
         existingDrafts: existingDrafts,
         mode: AttachmentDraftMode.remoteGateway,
+        maxTotalBytes: maxTotalBytes,
       );
     } finally {
       await _deleteIfPresent(source);

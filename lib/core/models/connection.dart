@@ -1,3 +1,4 @@
+import '../services/connection_mutation_barrier.dart';
 import 'client_certificate.dart';
 
 /// Connection model for remote Hermes Gateway API Server.
@@ -90,7 +91,46 @@ class SavedConnection {
   /// [toMap] boundary; it is held in the platform secure store.
   final String? deploymentToken;
 
+  /// Mutation-barrier epoch captured when this snapshot was constructed/loaded.
+  /// Bound at construction so retained or copied snapshots cannot silently
+  /// adopt a post-mutation epoch.
+  final Object? _snapshotEpoch;
+
+  /// Mutation-barrier epoch active when this snapshot was constructed/loaded.
+  Object? get snapshotEpoch => _snapshotEpoch;
+
+  /// Whether this snapshot is still in the same [ConnectionMutationBarrier]
+  /// epoch as when it was constructed/loaded and no mutation is pending.
+  bool get isSnapshotCurrent =>
+      ConnectionMutationBarrier.isCurrent(id, _snapshotEpoch);
+
   SavedConnection({
+    required this.id,
+    required this.label,
+    required this.host,
+    required this.port,
+    required this.apiKey,
+    this.useHttps = false,
+    this.gatewayPrefix,
+    this.dashboardPrefix,
+    this.dashboardProxied = false,
+    this.desktopGatewayUrl,
+    this.dashboardPortOverride,
+    this.dashboardUsername,
+    this.dashboardPassword,
+    this.gatewayProfile,
+    this.clientCertificate,
+    this.singleLogin = false,
+    this.signInMethod,
+    this.fleetKind,
+    this.fleetReconnect = false,
+    this.tailnetEnabled = false,
+    this.customHeaders = const <String, String>{},
+    this.deploymentToken,
+  }) : _snapshotEpoch = ConnectionMutationBarrier.capture(id);
+
+  const SavedConnection._withEpoch(
+    this._snapshotEpoch, {
     required this.id,
     required this.label,
     required this.host,
@@ -322,7 +362,8 @@ class SavedConnection {
     Map<String, String>? customHeaders,
     String? deploymentToken,
   }) {
-    return SavedConnection(
+    return SavedConnection._withEpoch(
+      _snapshotEpoch,
       id: id,
       label: label ?? this.label,
       host: host ?? this.host,

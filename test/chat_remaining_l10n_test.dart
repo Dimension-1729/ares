@@ -51,7 +51,7 @@ void main() {
   test('remaining chat templates have explicit values in every catalogue', () {
     final english =
         jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map;
-    expect(AppLocalizations.supportedLocales, hasLength(14));
+    expect(AppLocalizations.supportedLocales, hasLength(15));
     for (final locale in AppLocalizations.supportedLocales) {
       final id = [
         locale.languageCode,

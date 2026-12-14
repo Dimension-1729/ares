@@ -1,4 +1,5 @@
 """Distribution gates, using a text-XML stand-in for bundletool in unit tests."""
+import json
 import os
 import re
 import subprocess
@@ -48,7 +49,7 @@ class VerifyPlayBundleTest(unittest.TestCase):
     def manifest(self, car):
         a = v.A
         root = ET.Element('manifest', {'package': v.PLAY_PACKAGE, a+'versionName': self.version,
-                                       a+'versionCode': str(self.base + (v.AUTOMOTIVE_OFFSET if car else 0))})
+                                       a+'versionCode': str(self.base + v.AUTOMOTIVE_OFFSET if car else self.base * 10 + 9)})
         ET.SubElement(root, 'uses-sdk', {a+'minSdkVersion': '33' if car else '24', a+'targetSdkVersion': '36'})
         app = ET.SubElement(root, 'application', {a+'label': 'Ares'})
         if car:
@@ -75,6 +76,16 @@ class VerifyPlayBundleTest(unittest.TestCase):
         with zipfile.ZipFile(self.bundle, 'w') as z:
             z.writestr(v.BASE_MANIFEST, ET.tostring(root))
             z.writestr('base/dex/classes.dex', b'unittest')
+            # Synthetic ZIP payload only; no claim that this fixture is installable.
+            car = int(root.get(v.A + 'versionCode')) >= v.AUTOMOTIVE_OFFSET
+            z.writestr('base/assets/ares-build-contract.json', json.dumps(dict(
+                schema=1, fullPrivateCandidate=False, localRuntime=False,
+                embeddedTailscale=True, githubUpgrade=False, play=True, parked=car)))
+            for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):
+                z.writestr(f'base/lib/{abi}/libares_tailscale.so', b'\x7fELFfixture')
+            for relative in ('licenses/tailscale-BSD-3-Clause.txt', 'tailscale-linked-notices.txt'):
+                z.writestr('base/assets/third_party/' + relative,
+                           (ROOT / 'third_party' / relative).read_bytes())
 
     def verify(self, car, extra_manifest=None):
         return v.verify(self.bundle, extra_manifest, allow_unsigned=True, automotive=car)
@@ -84,10 +95,35 @@ class VerifyPlayBundleTest(unittest.TestCase):
             self.pack(self.manifest(car))
             result = self.verify(car)
             self.assertEqual(result['package'], v.PLAY_PACKAGE)
-            self.assertEqual(result['version_code'], self.base + (1_000_000_000 if car else 0))
+            self.assertEqual(result['version_code'], self.base + 1_000_000_000 if car else self.base * 10 + 9)
             self.assertFalse(result['signed'])
             with self.assertRaisesRegex(ValueError, 'unsigned'):
                 v.verify(self.bundle, automotive=car)
+
+    def test_mobile_bundle_upgrades_private_and_all_official_abi_codes(self):
+        self.assertEqual(v._expected_code(6045, False), 60459)
+        self.assertEqual(v._expected_code(6045, True), 1_000_006_045)
+        self.assertEqual(v._expected_code(6046, False), 60469)
+        self.assertEqual(v._expected_code(6046, True), 1_000_006_046)
+        self.assertEqual(v._expected_code(6047, False), 60479)
+        self.assertEqual(v._expected_code(6047, True), 1_000_006_047)
+        self.assertEqual(v._expected_code(6048, False), 60489)
+        self.assertEqual(v._expected_code(6048, True), 1_000_006_048)
+        self.assertEqual(v._expected_code(6049, False), 60499)
+        self.assertEqual(v._expected_code(6049, True), 1_000_006_049)
+        self.assertEqual(v._expected_code(6050, False), 60509)
+        self.assertEqual(v._expected_code(6050, True), 1_000_006_050)
+        self.assertEqual(v._expected_code(6051, False), 60519)
+        self.assertEqual(v._expected_code(6051, True), 1_000_006_051)
+        expected = self.base * 10 + 9
+        for stale in (self.base, self.base * 10 + 1, self.base * 10 + 2,
+                      self.base * 10 + 3, expected - 1):
+            with self.subTest(code=stale):
+                root = self.manifest(False)
+                root.set(v.A + 'versionCode', str(stale))
+                self.pack(root)
+                with self.assertRaisesRegex(ValueError, 'versionCode'):
+                    self.verify(False)
 
     def test_external_xml_cannot_swap_tracks(self):
         for car in (True, False):
@@ -289,6 +325,49 @@ class VerifyPlayBundleTest(unittest.TestCase):
         self.assertEqual(v._expected_code(1_100_000_000, True), 2_100_000_000)
         for base, car in ((0,True),(1_000_000_000,False),(1_100_000_001,True)):
             with self.assertRaises(ValueError): v._expected_code(base, car)
+
+    def test_payload_rejects_profile_drift_and_missing_tailnet(self):
+        contract_path = 'base/assets/ares-build-contract.json'
+        for car in (False, True):
+            for bad in ('missing-contract', 'localRuntime', 'embeddedTailscale',
+                        'githubUpgrade', 'play', 'parked', 'fullPrivateCandidate',
+                        'missing-abi', 'notice', 'private-runtime', 'non-elf'):
+                with self.subTest(car=car, bad=bad):
+                    self.pack(self.manifest(car))
+                    with zipfile.ZipFile(self.bundle) as z:
+                        entries = {n: z.read(n) for n in z.namelist()}
+                    if bad == 'missing-contract':
+                        del entries[contract_path]
+                    elif bad in ('localRuntime', 'embeddedTailscale', 'githubUpgrade', 'play', 'parked', 'fullPrivateCandidate'):
+                        contract = json.loads(entries[contract_path])
+                        contract[bad] = not contract[bad]
+                        entries[contract_path] = json.dumps(contract).encode()
+                    elif bad == 'missing-abi':
+                        del entries['base/lib/x86_64/libares_tailscale.so']
+                    elif bad == 'notice':
+                        entries['base/assets/third_party/tailscale-linked-notices.txt'] = b'stale'
+                    elif bad == 'private-runtime':
+                        entries['feature/lib/arm64-v8a/libpython3.14.so'] = b'private'
+                    elif bad == 'non-elf':
+                        entries['base/lib/arm64-v8a/libares_tailscale.so'] = b'not ELF'
+                    with zipfile.ZipFile(self.bundle, 'w') as z:
+                        for name, data in entries.items():
+                            z.writestr(name, data)
+                    with self.assertRaises(ValueError):
+                        self.verify(car)
+
+    def test_no_system_vpn_on_either_track(self):
+        for car in (False, True):
+            for by_action in (False, True):
+                root = self.manifest(car)
+                svc = ET.SubElement(child(root, 'application'), 'service', {v.A+'name': '.UnexpectedVpn'})
+                if by_action:
+                    ET.SubElement(ET.SubElement(svc, 'intent-filter'), 'action', {v.A+'name': 'android.net.VpnService'})
+                else:
+                    svc.set(v.A+'permission', 'android.permission.BIND_VPN_SERVICE')
+                self.pack(root)
+                with self.assertRaisesRegex(ValueError, 'system VPN'):
+                    self.verify(car)
 
     def test_signature_integrity_and_pin_are_independent(self):
         ok = subprocess.CompletedProcess([], 4, stdout='jar verified, with signer errors.', stderr='')

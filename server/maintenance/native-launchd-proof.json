@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "artifact_sha256": "0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30",
+  "root": "/Users/sam.russell/.hermes/scripts/ares-launchd-fixtures/ares-native-maintenance-3hdd9l0t",
+  "source_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "delegated_marker_preserved": false,
+  "proof": "real_native_launchd_unique_fixture_not_live_services",
+  "status": "passed_manual_apply_start",
+  "milestones": [
+    "real_old_native_running_and_idle",
+    "staged_final_immutable_payload",
+    "public_native_stop_exact_process_gone_and_real_delta_applied",
+    "explicit_real_rollback_restart_old_hashes_no_new_feature_and_terminal_proof",
+    "future_new_action_real_apply_after_verified_terminal_rollback",
+    "separately_approved_public_native_start_new_pid",
+    "authenticated_native_feature_exact_new_hashes_and_preservation",
+    "terminal_proof_allows_future_new_action_without_reapply",
+    "native_cleanup_stopped_without_force"
+  ],
+  "protected_before": {
+    "user/.hermes/config.yaml": "3849e5689cd5b9977ef43493d9a5d75c2c267711e5b569492a6f6f211e242080",
+    "user/.hermes/.env": "00258e26d1f4c18902d3c6c50893f78cb530bad7b969c2e208211ff05394c93e",
+    "user/.hermes/profiles/synthetic/config.yaml": "3849e5689cd5b9977ef43493d9a5d75c2c267711e5b569492a6f6f211e242080",
+    "user/.hermes/profiles/synthetic/.env": "f20fe44df8a67f6678c080807872897f61c93d9e1a27884cf98ef56e03383547",
+    "user/.hermes/history/synthetic.json": "adeda1b8023a90e51c958cf1e38aa4c3dead6efc1be32824565ad6f8d6b11d81",
+    "user/.hermes/hermes-agent/hermes_cli/auth.py": "66bfa2d9a0c84bc9a00820c55a06297a43595499e5e803e586bdb37999afc957"
+  },
+  "actual_rollback_capabilities": {
+    "protocol_version": 2,
+    "driver": true,
+    "persistent_process": true,
+    "authority_gateway_id": "install:196444053c254f9ba2ac54b906a0689f",
+    "room_link": {
+      "enabled": false,
+      "reason": "api_server_required"
+    },
+    "features": [
+      "room_identity",
+      "monotonic_log",
+      "replayable_disband",
+      "peer_renewal_horizon"
+    ],
+    "methods": [
+      "groups.capabilities",
+      "groups.list",
+      "groups.state",
+      "groups.log",
+      "groups.create",
+      "groups.rename",
+      "groups.members.update",
+      "groups.context",
+      "groups.disband",
+      "groups.send",
+      "groups.attachment.upload",
+      "groups.attachment.download",
+      "groups.stop",
+      "groups.continue",
+      "groups.retry",
+      "groups.discard",
+      "groups.approve",
+      "groups.peer.register",
+      "groups.peer.invite",
+      "groups.peer.revoke"
+    ],
+    "max_log_limit": 500,
+    "seatable_profiles": [
+      "default"
+    ]
+  },
+  "actual_capabilities": {
+    "protocol_version": 2,
+    "driver": true,
+    "persistent_process": true,
+    "authority_gateway_id": "install:196444053c254f9ba2ac54b906a0689f",
+    "room_link": {
+      "enabled": false,
+      "reason": "api_server_required"
+    },
+    "features": [
+      "room_identity",
+      "monotonic_log",
+      "replayable_disband",
+      "peer_renewal_horizon",
+      "kanban_completion_handoff_v1"
+    ],
+    "methods": [
+      "groups.capabilities",
+      "groups.list",
+      "groups.state",
+      "groups.log",
+      "groups.create",
+      "groups.rename",
+      "groups.members.update",
+      "groups.context",
+      "groups.disband",
+      "groups.send",
+      "groups.attachment.upload",
+      "groups.attachment.download",
+      "groups.stop",
+      "groups.continue",
+      "groups.retry",
+      "groups.discard",
+      "groups.approve",
+      "groups.peer.register",
+      "groups.peer.invite",
+      "groups.peer.revoke"
+    ],
+    "max_log_limit": 500,
+    "seatable_profiles": [
+      "default"
+    ]
+  },
+  "protected_after": {
+    "user/.hermes/config.yaml": "3849e5689cd5b9977ef43493d9a5d75c2c267711e5b569492a6f6f211e242080",
+    "user/.hermes/.env": "00258e26d1f4c18902d3c6c50893f78cb530bad7b969c2e208211ff05394c93e",
+    "user/.hermes/profiles/synthetic/config.yaml": "3849e5689cd5b9977ef43493d9a5d75c2c267711e5b569492a6f6f211e242080",
+    "user/.hermes/profiles/synthetic/.env": "f20fe44df8a67f6678c080807872897f61c93d9e1a27884cf98ef56e03383547",
+    "user/.hermes/history/synthetic.json": "adeda1b8023a90e51c958cf1e38aa4c3dead6efc1be32824565ad6f8d6b11d81",
+    "user/.hermes/hermes-agent/hermes_cli/auth.py": "66bfa2d9a0c84bc9a00820c55a06297a43595499e5e803e586bdb37999afc957"
+  },
+  "rollback_proof": "real rollback, separate old-code restart, exact old hashes and native feature absence verified"
+}

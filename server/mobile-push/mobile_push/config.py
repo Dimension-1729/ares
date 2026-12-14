@@ -11,7 +11,7 @@ import re
 import sqlite3
 import stat
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from types import MappingProxyType
 
@@ -79,6 +79,8 @@ class Policy:
     max_events: int = 10000
     max_registrations: int = 256
     max_attempts: int = 5
+    room_grants: Mapping[tuple[str, str], frozenset[str]] = field(default_factory=dict)
+    room_revision: str = ""
 
     def __post_init__(self):
         # A frozen dataclass alone does not freeze a caller-owned grants mapping.
@@ -91,6 +93,17 @@ class Policy:
             ),
         )
         object.__setattr__(self, "owner_grants", frozenset(self.owner_grants))
+        object.__setattr__(
+            self,
+            "room_grants",
+            MappingProxyType(
+                {principal: frozenset(rooms) for principal, rooms in self.room_grants.items()}
+            ),
+        )
+
+    def room_allowed(self, principal: tuple[str, str], room_id: str) -> bool:
+        # Session owner grants NEVER imply access to a public room.
+        return room_id in self.room_grants.get(principal, ())
 
     def allowed(self, principal: tuple[str, str], session_id: str) -> bool:
         return principal in self.owner_grants or session_id in self.grants.get(principal, ())
@@ -126,12 +139,23 @@ class Profile:
 
     def policy(self) -> Policy:
         try:
-            raw = json.loads(private_file(self.directory / "config.json"))
+            config_path = self.directory / "config.json"
+            before = config_path.stat()
+            raw = json.loads(private_file(config_path))
+            after = config_path.stat()
+            if (before.st_ino, before.st_mtime_ns, before.st_ctime_ns) != (
+                after.st_ino,
+                after.st_mtime_ns,
+                after.st_ctime_ns,
+            ):
+                raise ValueError("Operator config changed during admission")
+            room_revision = f"{after.st_dev}:{after.st_ino}:{after.st_mtime_ns}:{after.st_ctime_ns}"
         except FileNotFoundError:
             return Policy(False, {}, frozenset())
         if not isinstance(raw, dict) or not isinstance(raw.get("principals", []), list):
             raise ValueError("Invalid operator config")
         grants = {}
+        room_grants = {}
         owners = set()
         for grant in raw.get("principals", []):
             if not isinstance(grant, dict) or not all(
@@ -144,6 +168,14 @@ class Profile:
             sessions = grant.get("session_ids", [])
             if not isinstance(sessions, list) or not all(identifier(item) for item in sessions):
                 raise ValueError("Only explicit durable session IDs are permitted")
+            rooms = grant.get("room_ids", [])
+            if (
+                not isinstance(rooms, list)
+                or len(rooms) > 128
+                or not all(identifier(item) and len(item) <= 128 for item in rooms)
+            ):
+                raise ValueError("Only explicit public room IDs are permitted")
+            room_grants[principal] = frozenset(rooms)
             grants[principal] = frozenset(sessions)
             if grant.get("owner_all_sessions") is True:
                 owners.add(principal)
@@ -168,7 +200,16 @@ class Profile:
             ips = frozenset(str(ipaddress.ip_address(address)) for address in entry["ips"])
             allowed.append((entry["host"], ips))
         allowed = tuple(allowed)
-        return Policy(enabled, grants, frozenset(owners), key, subject, allowed)
+        return Policy(
+            enabled,
+            grants,
+            frozenset(owners),
+            key,
+            subject,
+            allowed,
+            room_grants=room_grants,
+            room_revision=room_revision,
+        )
 
     def durable(self, session_id: str) -> bool:
         # Never create/open the live state DB for writing, and never infer an alias or parent.

@@ -10,9 +10,11 @@ import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/data/chat_controller.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
+import 'package:hermes_android/nextgen/nextgen_l10n.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 import 'package:hermes_android/nextgen/ui/chat_view.dart';
+import 'package:hermes_android/nextgen/ui/model_sheet.dart';
 import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
 import 'package:hermes_android/nextgen/ui/provider_logos.dart';
 import 'package:hermes_android/nextgen/ui/settings_page.dart';
@@ -132,12 +134,49 @@ Widget _app({
   required ConnectionManager connections,
   Widget? home,
   Brightness brightness = Brightness.dark,
+  Locale? locale,
+  double? textScale,
 }) => RepaintBoundary(
   key: const ValueKey('wheel-preview-root'),
   child: MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    theme: nextGenTheme(brightness, NextGenLook.instance),
+    theme: nextGenTheme(brightness, NextGenLook.instance).copyWith(
+      chipTheme: nextGenTheme(brightness, NextGenLook.instance).chipTheme
+          .copyWith(
+            labelStyle: NgType.label.copyWith(
+              fontFamilyFallback: const ['AresTestArabic'],
+            ),
+            secondaryLabelStyle: NgType.label.copyWith(
+              fontFamilyFallback: const ['AresTestArabic'],
+            ),
+          ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: nextGenTheme(brightness, NextGenLook.instance)
+            .outlinedButtonTheme
+            .style
+            ?.copyWith(
+              textStyle: WidgetStatePropertyAll(
+                NgType.label.copyWith(
+                  fontFamilyFallback: const ['AresTestArabic'],
+                ),
+              ),
+            ),
+      ),
+      textTheme: nextGenTheme(
+        brightness,
+        NextGenLook.instance,
+      ).textTheme.apply(fontFamilyFallback: const ['AresTestArabic']),
+    ),
+    locale: locale,
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: textScale == null
+            ? MediaQuery.textScalerOf(context)
+            : TextScaler.linear(textScale),
+      ),
+      child: NgLocalizationScope(child: child!),
+    ),
     home: NgScope(
       connManager: connections,
       gateway: gateway,
@@ -261,6 +300,14 @@ void main() {
         ),
       );
     await fonts.load();
+    // Widget-test engines do not inherit the OS font fallback list. Load a
+    // real Arabic face for the RTL proof instead of accepting tofu glyphs.
+    final arabicFontPath = Platform.environment['ARES_ARABIC_FONT'];
+    if (arabicFontPath != null) {
+      final arabicFont = File(arabicFontPath);
+      final bytes = arabicFont.readAsBytesSync().buffer.asByteData();
+      await (FontLoader('AresTestArabic')..addFont(Future.value(bytes))).load();
+    }
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
@@ -751,15 +798,38 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final chat = NgChatController(gateway)
       ..provider = 'anthropic'
-      ..model = _longModel;
+      ..model = 'short';
     await tester.pumpWidget(
       _app(chat: chat, gateway: gateway, connections: ConnectionManager(prefs)),
     );
     await _frames(tester, 5);
-    final width = tester
-        .getSize(find.byKey(const ValueKey('ng-model-picker')))
-        .width;
-    expect(width, greaterThan(180));
+    final picker = find.byKey(const ValueKey('ng-model-picker'));
+    final shortWidth = tester.getSize(picker).width;
+    chat.model = _longModel;
+    chat.notifyListeners();
+    await _frames(tester, 5);
+    final pill = tester.getRect(picker);
+    final setup = find.byKey(const ValueKey('shared-bot-setup'));
+    expect(setup, findsOneWidget);
+    final preceding = tester.getRect(setup);
+    final mic = find.ancestor(
+      of: find.byIcon(Icons.mic_none),
+      matching: find.byType(IconButton),
+    );
+    expect(mic, findsOneWidget);
+    final trailing = tester.getRect(mic);
+    final remaining = trailing.left - preceding.right;
+    expect(pill.width, greaterThan(shortWidth));
+    // Measure the entire mic touch target, not its inset Tooltip child:
+    // the long pill must use exactly the bounded remaining control-row width.
+    expect(
+      tester.renderObject<RenderBox>(picker).constraints.maxWidth,
+      closeTo(remaining, 0.5),
+    );
+    expect(pill.width, closeTo(remaining, 0.5));
+    expect(pill.left, closeTo(preceding.right, 0.5));
+    expect(pill.right, closeTo(trailing.left, 0.5));
+    expect(picker.hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     chat.dispose();
@@ -883,6 +953,278 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('ng-model-search')), findsOneWidget);
       expect(find.byKey(const ValueKey('ng-model-wheel')), findsNothing);
+
+      await tester.pumpWidget(const SizedBox());
+      chat.dispose();
+      gateway.dispose();
+      client.close();
+    },
+  );
+
+  testWidgets('provider logos distinguish aliases and fallback providers', (
+    tester,
+  ) async {
+    expect(providerLogoBadge('openai'), isNull);
+    expect(providerLogoBadge('openai-codex'), 'CX');
+    expect(providerLogoBadge('azure-openai'), 'AZ');
+    expect(providerLogoBadge('cursor'), 'CR');
+    expect(providerLogoBadge('opencode-go'), 'OG');
+    expect(providerLogoBadge('opencode-zen'), 'OZ');
+    expect(providerLogoBadge('local'), 'LO');
+    expect(providerLogoBadge('opencode'), 'OP');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
+        home: const Scaffold(
+          body: Row(
+            children: [
+              NgProviderLogo(provider: 'openai', size: 24),
+              NgProviderLogo(provider: 'openai-codex', size: 24),
+              NgProviderLogo(provider: 'opencode-go', size: 24),
+              NgProviderLogo(provider: 'opencode-zen', size: 24),
+              NgProviderLogo(provider: 'local', size: 24),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('CX'), findsOneWidget);
+    expect(find.text('OG'), findsOneWidget);
+    expect(find.text('OZ'), findsOneWidget);
+    expect(find.text('LO'), findsOneWidget);
+
+    Color boxColor(String badge) =>
+        ((tester
+                    .widget<Container>(
+                      find
+                          .ancestor(
+                            of: find.text(badge),
+                            matching: find.byType(Container),
+                          )
+                          .first,
+                    )
+                    .decoration
+                as BoxDecoration)
+            .color)!;
+
+    expect(boxColor('OG'), isNot(equals(boxColor('OZ'))));
+  });
+
+  testWidgets(
+    'wheel step controls move one item at a time and keep header in sync',
+    (tester) async {
+      final opened = await _openWheel(tester);
+
+      expect(find.text('1 / 3'), findsOneWidget);
+      expect(find.text('Anthropic'), findsWidgets);
+
+      await tester.tap(find.byKey(const ValueKey('ng-wheel-next')));
+      await _frames(tester, 25);
+
+      expect(find.text('2 / 3'), findsOneWidget);
+      expect(find.text('OpenAI'), findsWidgets);
+      expect(find.text('2 MODELS'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('ng-wheel-prev')));
+      await _frames(tester, 25);
+
+      expect(find.text('1 / 3'), findsOneWidget);
+      expect(find.text('Anthropic'), findsWidgets);
+
+      await tester.tap(
+        find.byKey(const ValueKey('ng-wheel-provider-anthropic')),
+      );
+      await _frames(tester, 30);
+      expect(find.byKey(const ValueKey('ng-wheel-back')), findsOneWidget);
+      expect(find.text('1 / 3'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('ng-wheel-next')));
+      await _frames(tester, 25);
+      expect(find.text('2 / 3'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('ng-wheel-hub')),
+          matching: find.textContaining('Opus'),
+        ),
+        findsOneWidget,
+      );
+
+      await _dispose(tester, opened);
+    },
+  );
+
+  testWidgets(
+    'picker switches in-place between wheel and classic list and persists choice',
+    (tester) async {
+      final prefs = await SharedPreferences.getInstance();
+      final opened = await _openWheel(tester);
+      expect(find.byKey(const ValueKey('ng-model-wheel')), findsOneWidget);
+      expect(find.byKey(const ValueKey('ng-wheel-list-mode')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('ng-wheel-list-mode')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('ng-model-wheel')), findsNothing);
+      expect(find.byKey(const ValueKey('ng-model-search')), findsOneWidget);
+      expect(prefs.getBool(NextGenPreferences.wheelModelPickerKey), isFalse);
+
+      await tester.tap(find.byKey(const ValueKey('ng-model-wheel-mode')));
+      await _frames(tester, 15);
+
+      expect(find.byKey(const ValueKey('ng-model-wheel')), findsOneWidget);
+      expect(find.byKey(const ValueKey('ng-model-search')), findsNothing);
+      expect(prefs.getBool(NextGenPreferences.wheelModelPickerKey), isTrue);
+
+      await _dispose(tester, opened);
+    },
+  );
+
+  testWidgets(
+    'plain picker respects list preference and returns selected choice',
+    (tester) async {
+      final client = _client(3);
+      final gateway = NextGenGateway(
+        _connection(),
+        dashboard: DashboardClient(
+          host: '10.0.0.5',
+          proxied: true,
+          httpClient: client,
+        ),
+      );
+      final prefs = await SharedPreferences.getInstance();
+      final connections = ConnectionManager(prefs);
+      final chat = NgChatController(gateway);
+      NgModelChoice? picked;
+      late NgScope scope;
+
+      await tester.pumpWidget(
+        _app(
+          chat: chat,
+          gateway: gateway,
+          connections: connections,
+          home: Builder(
+            builder: (context) {
+              scope = NgScope.of(context);
+              return Scaffold(
+                body: TextButton(
+                  key: const ValueKey('open-plain-picker'),
+                  onPressed: () async {
+                    picked = await showNgModelWheelPicker(
+                      context,
+                      scope: scope,
+                    );
+                  },
+                  child: const Text('Pick'),
+                ),
+              );
+            },
+          ),
+        ),
+      );
+
+      await tester.tap(find.byKey(const ValueKey('open-plain-picker')));
+      await _frames(tester, 15);
+      await tester.tap(find.byKey(const ValueKey('ng-wheel-list-mode')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ng-model-search')), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('ng-model-search')),
+        'codex',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('gpt-5.2-codex'));
+      await tester.pumpAndSettle();
+      expect(picked?.provider, 'openai');
+      expect(picked?.model, 'gpt-5.2-codex');
+
+      // Re-opening remembers the classic list preference.
+      await tester.tap(find.byKey(const ValueKey('open-plain-picker')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ng-model-search')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('ng-model-wheel-mode')));
+      await _frames(tester, 15);
+      expect(find.byKey(const ValueKey('ng-model-wheel')), findsOneWidget);
+      expect(prefs.getBool(NextGenPreferences.wheelModelPickerKey), isTrue);
+
+      await tester.pumpWidget(const SizedBox());
+      chat.dispose();
+      gateway.dispose();
+      client.close();
+    },
+  );
+
+  testWidgets(
+    'wheel and list pickers lay out without overflow at 320dp and 2x text scale',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final client = _client(3);
+      final gateway = NextGenGateway(
+        _connection(),
+        dashboard: DashboardClient(
+          host: '10.0.0.5',
+          proxied: true,
+          httpClient: client,
+        ),
+      );
+      final prefs = await SharedPreferences.getInstance();
+      final chat = NgChatController(gateway);
+
+      await tester.pumpWidget(
+        _app(
+          chat: chat,
+          gateway: gateway,
+          connections: ConnectionManager(prefs),
+          locale: const Locale('ar'),
+          textScale: 2,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  key: const ValueKey('open-accessible-model-picker'),
+                  onPressed: () => showNgModelSheet(context, chat),
+                  child: const Text('Open picker'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(
+        find.byKey(const ValueKey('open-accessible-model-picker')),
+      );
+      await _frames(tester, 20);
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('ng-model-wheel')), findsOneWidget);
+      final wheelContext = tester.element(
+        find.byKey(const ValueKey('ng-model-wheel')),
+      );
+      expect(Directionality.of(wheelContext), TextDirection.rtl);
+      expect(MediaQuery.textScalerOf(wheelContext).scale(12), 24);
+      await _capture(tester, 'phone-rtl-2x-wheel');
+
+      await tester.tap(find.byKey(const ValueKey('ng-wheel-list-mode')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('ng-model-search')), findsOneWidget);
+      final title = tester.renderObject<RenderParagraph>(
+        find.text(ngL.ng_model),
+      );
+      final titleLines = title.getBoxesForSelection(
+        TextSelection(baseOffset: 0, extentOffset: ngL.ng_model.length),
+      );
+      expect(titleLines.map((box) => box.top).toSet(), hasLength(1));
+      await _capture(tester, 'phone-rtl-2x-list');
 
       await tester.pumpWidget(const SizedBox());
       chat.dispose();

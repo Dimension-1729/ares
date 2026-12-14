@@ -3,6 +3,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/free_models/free_models_monitor_service.dart';
 import '../../core/services/connection_manager.dart';
 import '../../core/services/local_runtime_platform.dart';
 import '../../core/widgets/server_profile_sheet.dart';
@@ -24,6 +25,7 @@ class NgScope extends InheritedWidget {
     this.onTurnActivityChanged,
     this.localRuntime,
     this.useLocalConnection,
+    this.freeModelsMonitor,
     required super.child,
   });
 
@@ -32,6 +34,7 @@ class NgScope extends InheritedWidget {
   final List<SavedConnection> connections;
   final LocalRuntimeController? localRuntime;
   final Future<void> Function(SavedConnection connection)? useLocalConnection;
+  final FreeModelsMonitorService? freeModelsMonitor;
 
   /// Switches NextGen to another saved gateway.
   final Future<void> Function(String connectionId) switchTo;

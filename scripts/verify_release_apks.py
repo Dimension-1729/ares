@@ -51,6 +51,8 @@ FLUTTER_SOURCES = (
     "third_party/licenses/gradle-NOTICE.txt",
 )
 ASSET_SOURCES = {
+    "assets/third_party/licenses/tailscale-BSD-3-Clause.txt": "third_party/licenses/tailscale-BSD-3-Clause.txt",
+    "assets/third_party/tailscale-linked-notices.txt": "third_party/tailscale-linked-notices.txt",
     **{
         f"assets/{source}" + (".bin" if source.endswith(".tar.gz") else ""): source
         for source in NATIVE_SOURCES

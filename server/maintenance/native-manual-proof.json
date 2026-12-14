@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "root": "/Volumes/Storage/Hermes/scratch/ares-native-maintenance-hgdhbnck",
+  "status": "passed",
+  "proof": "real_native_manual_not_launchd",
+  "source_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "artifact_sha256": "0447fb471813306c8ed501c33b302bf3ffe4b5d49bc22bbc335350a262d59f30",
+  "delegated_marker_preserved": true,
+  "cli_target_plan": {
+    "home": "/Volumes/Storage/Hermes/scratch/ares-native-maintenance-hgdhbnck/user/.hermes",
+    "core": "/Volumes/Storage/Hermes/scratch/ares-native-maintenance-hgdhbnck/user/.hermes/hermes-agent",
+    "kind": null,
+    "path": null,
+    "label": null,
+    "scope": null,
+    "pid": 61598,
+    "birth": 179712284933
+  },
+  "pids": {
+    "old": 61598,
+    "rollback": 69426,
+    "updated": 69806
+  },
+  "milestones": [
+    "actual_750_native_idle_and_scoped_cli_target_verified_no_global_service",
+    "actual_public_noninterrupting_stop_pid_gone_and_17_exact_new_hashes",
+    "actual_rollback_old_hashes_separate_restart_old_feature_absence_and_terminal_proof",
+    "new_action_apply_separate_start_real_authenticated_feature_same_gateway_identity_and_preservation",
+    "actual_public_cli_cleanup_stopped_no_force_no_bootstrap"
+  ],
+  "protected_before": {
+    "user/.hermes/config.yaml": "1c8bb1c74cb20c55e8d4fc28b6d16601e10f6425d0dec9c4cb82fb07333ea58c",
+    "user/.hermes/.env": "00258e26d1f4c18902d3c6c50893f78cb530bad7b969c2e208211ff05394c93e",
+    "user/.hermes/history/synthetic.json": "adeda1b8023a90e51c958cf1e38aa4c3dead6efc1be32824565ad6f8d6b11d81",
+    "user/.hermes/profiles/synthetic/config.yaml": "1c8bb1c74cb20c55e8d4fc28b6d16601e10f6425d0dec9c4cb82fb07333ea58c",
+    "user/.hermes/profiles/synthetic/.env": "f20fe44df8a67f6678c080807872897f61c93d9e1a27884cf98ef56e03383547",
+    "user/.hermes/hermes-agent/hermes_cli/auth.py": "66bfa2d9a0c84bc9a00820c55a06297a43595499e5e803e586bdb37999afc957"
+  },
+  "old_capabilities": {
+    "protocol_version": 2,
+    "driver": true,
+    "persistent_process": true,
+    "authority_gateway_id": "install:7265c71047b0467bb3b77c572622854f",
+    "room_link": {
+      "enabled": false,
+      "reason": "api_server_required"
+    },
+    "features": [
+      "room_identity",
+      "monotonic_log",
+      "replayable_disband",
+      "peer_renewal_horizon"
+    ],
+    "methods": [
+      "groups.capabilities",
+      "groups.list",
+      "groups.state",
+      "groups.log",
+      "groups.create",
+      "groups.rename",
+      "groups.members.update",
+      "groups.context",
+      "groups.disband",
+      "groups.send",
+      "groups.attachment.upload",
+      "groups.attachment.download",
+      "groups.stop",
+      "groups.continue",
+      "groups.retry",
+      "groups.discard",
+      "groups.approve",
+      "groups.peer.register",
+      "groups.peer.invite",
+      "groups.peer.revoke"
+    ],
+    "max_log_limit": 500,
+    "seatable_profiles": [
+      "default"
+    ]
+  },
+  "rollback_capabilities": {
+    "protocol_version": 2,
+    "driver": true,
+    "persistent_process": true,
+    "authority_gateway_id": "install:7265c71047b0467bb3b77c572622854f",
+    "room_link": {
+      "enabled": false,
+      "reason": "api_server_required"
+    },
+    "features": [
+      "room_identity",
+      "monotonic_log",
+      "replayable_disband",
+      "peer_renewal_horizon"
+    ],
+    "methods": [
+      "groups.capabilities",
+      "groups.list",
+      "groups.state",
+      "groups.log",
+      "groups.create",
+      "groups.rename",
+      "groups.members.update",
+      "groups.context",
+      "groups.disband",
+      "groups.send",
+      "groups.attachment.upload",
+      "groups.attachment.download",
+      "groups.stop",
+      "groups.continue",
+      "groups.retry",
+      "groups.discard",
+      "groups.approve",
+      "groups.peer.register",
+      "groups.peer.invite",
+      "groups.peer.revoke"
+    ],
+    "max_log_limit": 500,
+    "seatable_profiles": [
+      "default"
+    ]
+  },
+  "new_capabilities": {
+    "protocol_version": 2,
+    "driver": true,
+    "persistent_process": true,
+    "authority_gateway_id": "install:7265c71047b0467bb3b77c572622854f",
+    "room_link": {
+      "enabled": false,
+      "reason": "api_server_required"
+    },
+    "features": [
+      "room_identity",
+      "monotonic_log",
+      "replayable_disband",
+      "peer_renewal_horizon",
+      "kanban_completion_handoff_v1"
+    ],
+    "methods": [
+      "groups.capabilities",
+      "groups.list",
+      "groups.state",
+      "groups.log",
+      "groups.create",
+      "groups.rename",
+      "groups.members.update",
+      "groups.context",
+      "groups.disband",
+      "groups.send",
+      "groups.attachment.upload",
+      "groups.attachment.download",
+      "groups.stop",
+      "groups.continue",
+      "groups.retry",
+      "groups.discard",
+      "groups.approve",
+      "groups.peer.register",
+      "groups.peer.invite",
+      "groups.peer.revoke"
+    ],
+    "max_log_limit": 500,
+    "seatable_profiles": [
+      "default"
+    ]
+  },
+  "protected_after": {
+    "user/.hermes/config.yaml": "1c8bb1c74cb20c55e8d4fc28b6d16601e10f6425d0dec9c4cb82fb07333ea58c",
+    "user/.hermes/.env": "00258e26d1f4c18902d3c6c50893f78cb530bad7b969c2e208211ff05394c93e",
+    "user/.hermes/history/synthetic.json": "adeda1b8023a90e51c958cf1e38aa4c3dead6efc1be32824565ad6f8d6b11d81",
+    "user/.hermes/profiles/synthetic/config.yaml": "1c8bb1c74cb20c55e8d4fc28b6d16601e10f6425d0dec9c4cb82fb07333ea58c",
+    "user/.hermes/profiles/synthetic/.env": "f20fe44df8a67f6678c080807872897f61c93d9e1a27884cf98ef56e03383547",
+    "user/.hermes/hermes-agent/hermes_cli/auth.py": "66bfa2d9a0c84bc9a00820c55a06297a43595499e5e803e586bdb37999afc957"
+  }
+}

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hermes_android/core/services/tailnet_native.dart';
+import 'package:hermes_android/core/services/local_runtime_platform.dart';
 import 'package:hermes_android/core/screens/settings_screen.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/phone_use_platform.dart';
@@ -18,6 +20,11 @@ void main() {
     // This opt-in suite intentionally lives outside test/ so the ordinary
     // suite runs it only with ARES_PLAY_BUILD=true.
     expect(const bool.fromEnvironment('ARES_PLAY_BUILD'), isTrue);
+  });
+
+  test('Play keeps embedded Tailnet but excludes the private local runtime', () {
+    expect(tailnetNativeBuildEnabled, isTrue);
+    expect(isLocalRuntimeBuild, isFalse);
   });
 
   test('the Play build has no screen reading or control', () {

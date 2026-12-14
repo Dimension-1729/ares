@@ -103,6 +103,8 @@ class CanonicalSessionRevisions {
 
   int? of(String sessionId) => _revisions[sessionId];
 
+  void forget(String sessionId) => _revisions.remove(sessionId);
+
   void clear() => _revisions.clear();
 
   /// `session.info` states the revision; `session.updated` (another

@@ -6,6 +6,7 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import '../controllers/delegated_task_controller.dart';
 import '../services/delegated_task_history.dart';
 import '../l10n/l10n.dart';
+import '../render/latex_math.dart';
 import '../render/rich_transcript.dart';
 import 'markdown_code_block.dart';
 import 'background_report_card.dart';
@@ -321,6 +322,9 @@ class _TranscriptRow extends StatelessWidget {
                 MarkdownBody(
                   data: row.text,
                   selectable: true,
+                  blockSyntaxes: latexMarkdownBlockSyntaxes(),
+                  inlineSyntaxes: latexMarkdownInlineSyntaxes(),
+                  builders: latexMarkdownBuilders(),
                   onTapLink: (_, href, _) =>
                       unawaited(openMarkdownWebLink(context, href)),
                   sizedImageBuilder: (config) =>
@@ -344,6 +348,9 @@ class _TranscriptRow extends StatelessWidget {
                             markdown: (text) => MarkdownBody(
                               data: text,
                               selectable: false,
+                              blockSyntaxes: latexMarkdownBlockSyntaxes(),
+                              inlineSyntaxes: latexMarkdownInlineSyntaxes(),
+                              builders: latexMarkdownBuilders(),
                               onTapLink: (_, href, _) =>
                                   unawaited(openMarkdownWebLink(context, href)),
                               sizedImageBuilder: (config) => Text(

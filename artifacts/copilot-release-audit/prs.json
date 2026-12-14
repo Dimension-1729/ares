@@ -1,0 +1,170 @@
+{
+  "audit_base_sha": "1a55532d",
+  "branch": "h1/copilot-release-fixes",
+  "repo": "rusty4444/ares",
+  "audited_at": "2026-12-11T10:55:00+11:00",
+  "open_copilot_prs": [
+    {
+      "pr": 502,
+      "title": "Open workstream sessions from bot chat",
+      "head_ref": "copilot/support-open-workstream-session-links",
+      "head_sha": "ba52d307e1b52100765806a36a51974df52630a4",
+      "linked_issue": 498,
+      "state": "OPEN",
+      "is_draft": true,
+      "has_code_changes": true,
+      "pr_diff_files": [
+        "lib/core/screens/bots_screen.dart",
+        "lib/nextgen/ui/chat_view.dart",
+        "lib/nextgen/ui/parallel_chat_pane.dart",
+        "test/rich_render_test.dart"
+      ],
+      "disposition": "integrated_adapted",
+      "reason": "Valid missing feature fixing #498. Adapted onto 1a55532d with tryMatch() in _SessionChipSyntax (preventing InlineParser infinite loop on rejected @session tokens like person@session:not-a-chip), safe empty-profile title formatting in BotChatPage, reportActivity=false on pushed workstream BotChatPage, strict conduit://session/<id>[?profile=<p>] validation, and same-connection credential provenance.",
+      "security_and_contract": "Uses NgScope.of(context).connection only (no cross-host credentials); rejects .., /, extra query params, userinfo, port, fragment, and foreign hosts; does not clobber AgentActivityBoard.",
+      "test_evidence": "test/rich_render_test.dart ('workstream links and chips open stored session ids')"
+    },
+    {
+      "pr": 501,
+      "title": "Keep NextGen replies readable from the start",
+      "head_ref": "copilot/nextgen-android-fix-scroll-behavior",
+      "head_sha": "9c5099c0961eb251334c371b30a9d6097f73af4a",
+      "linked_issue": 494,
+      "state": "OPEN",
+      "is_draft": true,
+      "has_code_changes": true,
+      "pr_diff_files": [
+        "lib/core/widgets/transcript_reader.dart",
+        "lib/nextgen/ui/chat_view.dart",
+        "test/nextgen_reply_scroll_test.dart"
+      ],
+      "disposition": "integrated_adapted",
+      "reason": "Valid missing fix for #494. Adapted onto 1a55532d preserving TranscriptReader._reveal alignment parameter, NgHistoryWindowBanner + chat.returnToLatest() on onLatest, NgStickyPromptOverlay + NgTimelineScrubber layout, attached/hasSize RenderBox guards for offstage/hidden routes, viewingHistoryWindow guard against jumping to live tail, mid-drag ScrollUpdateNotification invalidation, and tailGrew guard so loadOlder() prepends never trigger preserveEntry.",
+      "regression_evidence": "New regression test test/nextgen_reply_scroll_test.dart failed 7/9 assertions on unpatched base (only history-displacement and history-window/offstage passed) and passed 9/9 after integration; test/nextgen_long_chat_test.dart (22/22) and timeline/sticky/scrubber tests all pass.",
+      "test_evidence": "test/nextgen_reply_scroll_test.dart (9/9), test/nextgen_long_chat_test.dart (22/22), test/nextgen_server_timeline_test.dart, test/nextgen_sticky_prompt_header_test.dart, test/nextgen_timeline_scrubber_test.dart, test/transcript_timeline_ownership_test.dart"
+    },
+    {
+      "pr": 454,
+      "title": "Investigate Live workers gateway failure",
+      "head_ref": "copilot/fix-live-workers-screen-issue",
+      "head_sha": "0139642cd1e4d360411d58a5d852258d8f3b73c3",
+      "linked_issue": 451,
+      "state": "OPEN",
+      "is_draft": true,
+      "has_code_changes": false,
+      "pr_diff_files": [],
+      "disposition": "empty_investigative_blocked",
+      "reason": "Empty PR (single 'Initial plan' commit, 0 files changed). Root cause in issue #451 (reported on Ares 5.0.x e648a02 + #448) remains unconfirmed without the reporter's Hermes revision and connection settings. Current codebase has full Classic+NextGen worker roster/list/steer wire and navigation coverage.",
+      "test_evidence": "test/workspace_workers_wire_test.dart and test/workspace_workers_navigation_test.dart pass on base tree."
+    },
+    {
+      "pr": 427,
+      "title": "Add LaTeX math rendering to chat replies",
+      "head_ref": "copilot/render-latex-math-in-chat-replies",
+      "head_sha": "4402b469f821863340ef034ebe3bd53a3a88621d",
+      "linked_issue": 418,
+      "state": "OPEN",
+      "is_draft": true,
+      "has_code_changes": false,
+      "pr_diff_files": [],
+      "disposition": "implemented_clean_room",
+      "reason": "PR #427 itself was empty (single 'Initial plan' commit, 0 files changed), but auditing the codebase confirmed a genuine math rendering gap: lib/core/render/rich_transcript.dart MathBlock explicitly left expressions untypeset ('Maths source' / 'Inline maths source') and rich_blocks.dart split inline $...$ even inside backtick code spans. Implemented zero-dependency pure-Flutter LaTeX math parser and renderer in lib/core/render/latex_math.dart and wired it into NextGen chat MarkdownBody, MarkdownFilePreview, DelegatedTaskTimeline, and MathBlock without altering pubspec.yaml or pubspec.lock.",
+      "dependency_impact": "None (0 new packages, 0 lockfile changes, MIT project code only).",
+      "regression_evidence": "test/latex_math_render_test.dart failed on unpatched base (raw \\lambda / \\frac and code-span mis-splitting) and passes after integration.",
+      "test_evidence": "test/latex_math_render_test.dart (2/2), test/render_strings_l10n_test.dart, test/render_recheck_blockers_test.dart"
+    },
+    {
+      "pr": 426,
+      "title": "Investigate Android user-installed CA trust",
+      "head_ref": "copilot/fix-ca-not-trusted-android",
+      "head_sha": "8d0fb67c684edb405fde2b10c22038dd4a8c7a1e",
+      "linked_issue": 417,
+      "state": "OPEN",
+      "is_draft": true,
+      "has_code_changes": false,
+      "pr_diff_files": [],
+      "disposition": "already_resolved_in_ares",
+      "reason": "Empty investigative PR (0 files changed). Linked issue #417 was closed by rusty4444 on 2026-12-10 after reporter confirmed fixed in 5.2.4. Ares already implements AndroidUserCaStore (Android user:* CA store via bounded platform channel) + TlsClientFactory with SecurityContext(withTrustedRoots: true) and no badCertificateCallback.",
+      "test_evidence": "test/android_user_ca_tls_test.dart passes on base tree."
+    },
+    {
+      "pr": 421,
+      "title": "Explore built-in Tailscale support for Android",
+      "head_ref": "copilot/refs-409-builtin-tailscale-support-android",
+      "head_sha": "333509d53f2bcc82c32ef964528974f4293b1b8d",
+      "linked_issue": 409,
+      "state": "OPEN",
+      "is_draft": true,
+      "has_code_changes": false,
+      "pr_diff_files": [],
+      "disposition": "exploratory_blocked",
+      "reason": "Empty exploratory PR (0 files changed). Embedded tsnet architecture/packaging requires explicit owner approval; note that Ares already contains origin-restricted TailnetDialer foundation in lib/core/services/tailnet_transport.dart.",
+      "test_evidence": "N/A (no PR diff)"
+    },
+    {
+      "pr": 420,
+      "title": "Assess Android Auto support and remaining scope",
+      "head_ref": "copilot/feature-first-class-android-auto-support",
+      "head_sha": "b087cd59b7fa1c4edb68c172ad535a866e7a51aa",
+      "linked_issue": 252,
+      "state": "OPEN",
+      "is_draft": true,
+      "has_code_changes": false,
+      "pr_diff_files": [],
+      "disposition": "exploratory_blocked",
+      "reason": "Empty assessment PR (0 files changed). Default Android build already provides MessagingStyle notifications and reply routing; cold-process reply delivery and Play Store distribution policy remain unresolved and require owner direction.",
+      "test_evidence": "N/A (no PR diff)"
+    }
+  ],
+  "merged_copilot_prs": [
+    {
+      "pr": 485,
+      "head_ref": "copilot/nextgen-fix-unread-chat-highlighting",
+      "head_sha": "3132a381e2042e1960d4f76a56250c119782eb68",
+      "state": "MERGED",
+      "ancestor_of_base": true,
+      "disposition": "already_merged"
+    },
+    {
+      "pr": 447,
+      "head_ref": "copilot/fix-chat-return-key-behavior",
+      "local_branch": "pr-447",
+      "head_sha": "91cb856cbe7781d4666dbff5353bd1ee97d3d5d3",
+      "state": "MERGED",
+      "ancestor_of_base": true,
+      "disposition": "already_merged"
+    },
+    {
+      "pr": 425,
+      "head_ref": "copilot/support-hermes-genui-cards",
+      "head_sha": "203d9f137df4253f5b84902ab808152c4e14331a",
+      "state": "MERGED",
+      "ancestor_of_base": true,
+      "disposition": "already_merged"
+    },
+    {
+      "pr": 424,
+      "head_ref": "copilot/refs-415-add-nanobot-support",
+      "head_sha": "f0fa406e0e55bef13fdde6a42d4f410d7dcef37b",
+      "state": "MERGED",
+      "ancestor_of_base": true,
+      "disposition": "already_merged"
+    },
+    {
+      "pr": 419,
+      "head_ref": "copilot/fix-android-app-session-persistence",
+      "head_sha": "f451f40beb4e5845a8d9d95af80335183e0a60b0",
+      "state": "MERGED",
+      "ancestor_of_base": true,
+      "disposition": "already_merged"
+    },
+    {
+      "pr": 412,
+      "head_ref": "copilot/always-on-context-meter",
+      "head_sha": "ea758422de91bc30144b8b5f7d03a2af0dc04ff8",
+      "state": "MERGED",
+      "ancestor_of_base": true,
+      "disposition": "already_merged"
+    }
+  ]
+}

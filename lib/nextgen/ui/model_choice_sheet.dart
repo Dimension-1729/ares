@@ -1,6 +1,8 @@
 // The gateway's models as a searchable list, each with its price and what it
 // can do. The Models page uses it to choose a default, a fallback or a
 // helper-task model, and to look through one provider's models.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../data/model_catalog.dart';
@@ -193,160 +195,163 @@ class _ModelChoiceSheetState extends State<_ModelChoiceSheet> {
     }
 
     final anyMatch = visible.any((p) => p.models.any((m) => matches(p, m)));
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.8,
-      maxChildSize: 0.95,
-      builder: (context, scroll) => ListView(
-        controller: scroll,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
-            child: Text(
-              widget.title,
-              style: NgType.title.copyWith(color: c.text),
-            ),
-          ),
-          if (widget.subtitle != null && widget.subtitle!.isNotEmpty)
+    return NgSheetInset(
+      child: DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.8,
+        maxChildSize: 0.95,
+        builder: (context, scroll) => ListView(
+          controller: scroll,
+          children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
               child: Text(
-                widget.subtitle!,
-                style: NgType.bodySmall.copyWith(color: c.text3),
+                widget.title,
+                style: NgType.title.copyWith(color: c.text),
               ),
             ),
-          if (widget.offerDefault)
-            ListTile(
-              key: const ValueKey('ng-choice-default'),
-              dense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-              leading: Icon(
-                widget.selectedModel == null
-                    ? Icons.check_circle
-                    : Icons.circle_outlined,
-                size: 20,
-                color: widget.selectedModel == null ? c.accent : c.text3,
+            if (widget.subtitle != null && widget.subtitle!.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  widget.subtitle!,
+                  style: NgType.bodySmall.copyWith(color: c.text3),
+                ),
               ),
-              title: Text(
-                ngL.ng_models_uses_default,
-                style: NgType.label.copyWith(color: c.text),
+            if (widget.offerDefault)
+              ListTile(
+                key: const ValueKey('ng-choice-default'),
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                leading: Icon(
+                  widget.selectedModel == null
+                      ? Icons.check_circle
+                      : Icons.circle_outlined,
+                  size: 20,
+                  color: widget.selectedModel == null ? c.accent : c.text3,
+                ),
+                title: Text(
+                  ngL.ng_models_uses_default,
+                  style: NgType.label.copyWith(color: c.text),
+                ),
+                onTap: () => Navigator.pop(context, const NgPickDefault()),
               ),
-              onTap: () => Navigator.pop(context, const NgPickDefault()),
-            ),
-          if (widget.offerEffort) ...[
+            if (widget.offerEffort) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: NgSectionLabel(ngL.ng_models_thinking_level),
+              ),
+              SizedBox(
+                height: math.max(40.0, 40.0 * MediaQuery.textScalerOf(context).scale(1.0)),
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  children: [
+                    for (final (wire, label) in <(String?, String)>[
+                      (null, ngL.ng_default),
+                      ...ngEfforts,
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          key: ValueKey('ng-choice-effort-${wire ?? 'default'}'),
+                          label: Text(label),
+                          selected: widget.effort == wire,
+                          showCheckmark: false,
+                          shape: const StadiumBorder(),
+                          onSelected: (_) =>
+                              Navigator.pop(context, NgPickEffort(wire)),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: NgSectionLabel(ngL.ng_models_thinking_level),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
+              child: TextField(
+                key: const ValueKey('ng-choice-search'),
+                onChanged: (v) => setState(() => _query = v.trim()),
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: true,
+                  fillColor: c.input,
+                  prefixIcon: const Icon(Icons.search, size: 20),
+                  hintText: ngL.ng_search_models,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(NgRadii.full),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
             ),
-            SizedBox(
-              height: 40,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                children: [
-                  for (final (wire, label) in <(String?, String)>[
-                    (null, ngL.ng_default),
-                    ...ngEfforts,
-                  ])
+            if (providers.length > 1)
+              SizedBox(
+                height: math.max(44.0, 44.0 * MediaQuery.textScalerOf(context).scale(1.0)),
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 2),
+                  children: [
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: ChoiceChip(
-                        key: ValueKey('ng-choice-effort-${wire ?? 'default'}'),
-                        label: Text(label),
-                        selected: widget.effort == wire,
+                        key: const ValueKey('ng-choice-provider-all'),
+                        label: Text(ngL.ng_all),
+                        selected: _providerFilter == null,
                         showCheckmark: false,
                         shape: const StadiumBorder(),
                         onSelected: (_) =>
-                            Navigator.pop(context, NgPickEffort(wire)),
+                            setState(() => _providerFilter = null),
                       ),
                     ),
-                ],
-              ),
-            ),
-          ],
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
-            child: TextField(
-              key: const ValueKey('ng-choice-search'),
-              onChanged: (v) => setState(() => _query = v.trim()),
-              decoration: InputDecoration(
-                isDense: true,
-                filled: true,
-                fillColor: c.input,
-                prefixIcon: const Icon(Icons.search, size: 20),
-                hintText: ngL.ng_search_models,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(NgRadii.full),
-                  borderSide: BorderSide.none,
+                    for (final p in providers)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          key: ValueKey('ng-choice-provider-${p.slug}'),
+                          label: Text(p.name),
+                          selected: _providerFilter == p.slug,
+                          showCheckmark: false,
+                          shape: const StadiumBorder(),
+                          onSelected: (_) => setState(() {
+                            _providerFilter = _providerFilter == p.slug
+                                ? null
+                                : p.slug;
+                          }),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-            ),
-          ),
-          if (providers.length > 1)
-            SizedBox(
-              height: 44,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(18, 6, 18, 2),
-                children: [
+            if (providers.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Text(
+                  ngL.ng_no_providers_are_set_up_on,
+                  style: NgType.bodySmall.copyWith(color: c.text3),
+                ),
+              )
+            else if (!anyMatch)
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Text(
+                  ngL.ng_no_models_match,
+                  style: NgType.bodySmall.copyWith(color: c.text3),
+                ),
+              ),
+            for (final p in visible)
+              if (p.models.any((m) => matches(p, m))) ...[
+                if (providers.length > 1)
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(
-                      key: const ValueKey('ng-choice-provider-all'),
-                      label: Text(ngL.ng_all),
-                      selected: _providerFilter == null,
-                      showCheckmark: false,
-                      shape: const StadiumBorder(),
-                      onSelected: (_) => setState(() => _providerFilter = null),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: NgSectionLabel(p.name),
                   ),
-                  for (final p in providers)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: ChoiceChip(
-                        key: ValueKey('ng-choice-provider-${p.slug}'),
-                        label: Text(p.name),
-                        selected: _providerFilter == p.slug,
-                        showCheckmark: false,
-                        shape: const StadiumBorder(),
-                        onSelected: (_) => setState(() {
-                          _providerFilter = _providerFilter == p.slug
-                              ? null
-                              : p.slug;
-                        }),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          if (providers.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Text(
-                ngL.ng_no_providers_are_set_up_on,
-                style: NgType.bodySmall.copyWith(color: c.text3),
-              ),
-            )
-          else if (!anyMatch)
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Text(
-                ngL.ng_no_models_match,
-                style: NgType.bodySmall.copyWith(color: c.text3),
-              ),
-            ),
-          for (final p in visible)
-            if (p.models.any((m) => matches(p, m))) ...[
-              if (providers.length > 1)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: NgSectionLabel(p.name),
-                ),
-              for (final m in p.models)
-                if (matches(p, m)) tile(p, m),
-            ],
-          const SizedBox(height: 24),
-        ],
+                for (final m in p.models)
+                  if (matches(p, m)) tile(p, m),
+              ],
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }

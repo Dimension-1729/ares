@@ -44,8 +44,10 @@ void main() {
           '620e35bd6e6066ee0376391296ff595459584fe135853d8f60434d38693f06cb',
       'test/fixtures/internal_background_messages.json':
           '2fc48814c1cd7b62e9c07fce9356b97163fe63d39ff6de2be04acf7f9411d04a',
+      // Intentional local change: register the Free Models BG scheduler;
+      // the three added registration lines do not alter upstream licence bytes.
       'ios/Runner/AppDelegate.swift':
-          'a0412eaae369caa211d04002bf2b44d75b140a6dc0d69471cd274490b77ba06f',
+          'c30f3c5f8e6fc3145467c6eca9210fedbd6ccf43ef2d432dbdfd15cce9dabfe3',
     };
     for (final entry in hashes.entries) {
       expect(

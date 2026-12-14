@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../core/models/slash_command.dart';
+import '../../core/services/live_change_refresher.dart';
 import '../../core/widgets/slash_command_highlight.dart';
 import 'nextgen_gateway.dart';
 import 'slash_exec.dart';
@@ -32,21 +33,31 @@ class NgSlashCatalog extends ChangeNotifier {
     'nextgen slash catalogue reconnects',
   );
 
+  static final Expando<StreamSubscription<dynamic>> _skillChanges = Expando(
+    'nextgen slash catalogue skills.changed',
+  );
+
   /// Forgets every cached answer for [gateway].
   @visibleForTesting
   static void clearCache(NextGenGateway gateway) => _cache[gateway] = null;
 
-  /// The cache for [gateway]. A (re)connection may be a restarted gateway
-  /// with new plugins or skills, so each one marks that gateway's answers
-  /// stale: they keep highlighting until the next typed slash refetches.
+  static void _markGatewayStale(NextGenGateway gateway) {
+    for (final entry in _cache[gateway]?.values ?? const <_NgCatalogEntry>[]) {
+      entry
+        ..stale = true
+        ..failedAt = null;
+    }
+  }
+
+  /// The cache for [gateway]. A (re)connection or `skills.changed` broadcast
+  /// may mean new plugins or skills on disk, so each one marks that gateway's
+  /// answers stale: they keep highlighting until the next refetch completes.
   static Map<String, _NgCatalogEntry> _entriesFor(NextGenGateway gateway) {
     _reconnects[gateway] ??= gateway.reconnected.listen((_) {
-      for (final entry
-          in _cache[gateway]?.values ?? const <_NgCatalogEntry>[]) {
-        entry
-          ..stale = true
-          ..failedAt = null;
-      }
+      _markGatewayStale(gateway);
+    });
+    _skillChanges[gateway] ??= gateway.events.listen((event) {
+      if (event.type == 'skills.changed') _markGatewayStale(gateway);
     });
     return _cache[gateway] ??= <String, _NgCatalogEntry>{};
   }
@@ -55,6 +66,8 @@ class NgSlashCatalog extends ChangeNotifier {
   String? _sessionId;
   String _key = '';
   bool _disposed = false;
+  StreamSubscription<dynamic>? _skillsSub;
+  LiveChangeRefresher? _skillsRefresher;
 
   /// The loaded lookup for the current scope, or null.
   SlashCommandLookup? get lookup => _entry?.lookup;
@@ -78,10 +91,25 @@ class NgSlashCatalog extends ChangeNotifier {
   void scopeTo(NextGenGateway gateway, {String? sessionId}) {
     final key = '${gateway.profile ?? ''}\u0000${sessionId ?? ''}';
     if (identical(gateway, _gateway) && key == _key) return;
+    final gatewayChanged = !identical(gateway, _gateway);
     final before = lookup;
     _gateway = gateway;
     _sessionId = sessionId;
     _key = key;
+    if (gatewayChanged) {
+      unawaited(_skillsSub?.cancel());
+      _skillsRefresher?.dispose();
+      _skillsRefresher = LiveChangeRefresher(
+        refresh: ensureLoaded,
+        isVisible: () =>
+            !_disposed && hasListeners && gateway.state.isConnected,
+      );
+      _skillsSub = gateway.events.listen((event) {
+        if (event.type != 'skills.changed') return;
+        _markGatewayStale(gateway);
+        if (_entry?.lookup != null) _skillsRefresher?.notify();
+      });
+    }
     if (!identical(before, lookup)) _notify();
   }
 
@@ -216,6 +244,8 @@ class NgSlashCatalog extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    unawaited(_skillsSub?.cancel());
+    _skillsRefresher?.dispose();
     super.dispose();
   }
 }

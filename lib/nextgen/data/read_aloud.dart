@@ -22,6 +22,7 @@ import '../../core/services/barge_in_monitor.dart';
 import '../../core/services/barge_in_preference.dart';
 import '../../core/services/client_direct_voice_speaker.dart';
 import '../../core/services/hands_free_speech.dart';
+import '../../core/services/streaming_tts_speaker.dart';
 
 class NgReadAloud extends ChangeNotifier {
   NgReadAloud({
@@ -46,8 +47,12 @@ class NgReadAloud extends ChangeNotifier {
     final direct = speaker == null && directSpeakerFactory != null
         ? directSpeakerFactory(relaySpeaker)
         : null;
-    // A client-direct speaker made here is this controller's to release.
-    if (direct is ClientDirectVoiceReplySpeaker) _ownedDirect = direct;
+    // A client-direct or streaming speaker made here is this controller's to release.
+    if (direct is ClientDirectVoiceReplySpeaker) {
+      _ownedDirect = direct;
+    } else if (direct is StreamingReplySpeaker) {
+      _ownedStreaming = direct;
+    }
     _speaker =
         speaker ??
         (directSpeakerFactory != null
@@ -70,6 +75,15 @@ class NgReadAloud extends ChangeNotifier {
   final bool _android;
   late final VoiceReplySpeaker? _speaker;
   ClientDirectVoiceReplySpeaker? _ownedDirect;
+  StreamingReplySpeaker? _ownedStreaming;
+  LiveSpeechStreamHandle? _liveStream;
+  String? _liveStreamKey;
+  bool _liveStreamOpening = false;
+  final List<String> _pendingStreamDeltas = <String>[];
+  int _pendingStreamChars = 0;
+  String? _streamFallbackText;
+  bool _streamFinishRequested = false;
+  BargeInMonitor? _streamMonitor;
   bool _prepared = false;
   bool _disposed = false;
   int _generation = 0;
@@ -92,9 +106,151 @@ class NgReadAloud extends ChangeNotifier {
   /// The barge-in monitor whose microphone is open for the current read.
   BargeInMonitor? _liveMonitor;
 
+  /// True while an incremental streaming speech session is active.
+  bool get isStreaming => _liveStream != null || _liveStreamOpening;
+
   /// True while barge-in listens over a read: the microphone is on, and the
   /// view shows that it is.
   bool get bargeInListening => _liveMonitor != null;
+
+  /// Upper bound on text buffered while `/api/audio/speak-stream` is opening.
+  static const _maxPendingStreamChars = 64 * 1024;
+
+  /// Opens an incremental streaming speech session for [key] so playback can
+  /// overlap reply generation. Returns `false` silently when the speaker or
+  /// gateway does not support streaming TTS.
+  Future<bool> beginStream(String key, {String? initialText}) async {
+    if (isParkedAutomotive || _disposed) return false;
+    final speaker = _speaker;
+    if (speaker is! StreamingReplySpeaker) return false;
+    final intent = await _claim(key);
+    if (intent == null || _disposed) return false;
+
+    _liveStreamKey = key;
+    _liveStreamOpening = true;
+    _pendingStreamDeltas.clear();
+    _pendingStreamChars = 0;
+    _streamFallbackText = null;
+    _streamFinishRequested = false;
+    if (initialText != null && initialText.isNotEmpty) {
+      appendStream(key, initialText);
+    }
+
+    final handle = await speaker.openLiveStream(
+      isCurrent: () => !_disposed && intent == _generation,
+    );
+    if (_disposed || intent != _generation) {
+      await handle?.stop();
+      return false;
+    }
+    _liveStreamOpening = false;
+    if (handle == null) {
+      _clearLiveStreamState();
+      _readingKey = null;
+      notifyListeners();
+      return false;
+    }
+
+    _liveStream = handle;
+    if (bargeInEnabled.value) {
+      final listening = _streamMonitor = _bargeInMonitor();
+      unawaited(
+        listening
+            .start(
+              onInterrupt: () => unawaited(stop()),
+              isCurrent: () => !_disposed && intent == _generation,
+            )
+            .then((opened) {
+              if (opened &&
+                  !_disposed &&
+                  intent == _generation &&
+                  identical(_streamMonitor, listening)) {
+                _setBargeInMonitor(listening);
+              }
+            }, onError: (Object _) {}),
+      );
+    }
+
+    for (final delta in _pendingStreamDeltas) {
+      handle.append(delta);
+    }
+    _pendingStreamDeltas.clear();
+    _pendingStreamChars = 0;
+    if (_streamFinishRequested) {
+      handle.finish();
+    }
+    notifyListeners();
+
+    unawaited(_observeLiveStream(handle, key, intent));
+    return true;
+  }
+
+  /// Appends a reply text delta to an active streaming speech session for [key].
+  void appendStream(String key, String delta) {
+    if (_disposed || delta.isEmpty || _liveStreamKey != key) return;
+    final handle = _liveStream;
+    if (handle != null) {
+      handle.append(delta);
+      return;
+    }
+    if (_liveStreamOpening && _pendingStreamChars < _maxPendingStreamChars) {
+      final room = _maxPendingStreamChars - _pendingStreamChars;
+      final clipped = delta.length <= room ? delta : delta.substring(0, room);
+      _pendingStreamDeltas.add(clipped);
+      _pendingStreamChars += clipped.length;
+    }
+  }
+
+  /// Signals that generation finished for [key]. If the stream produces no
+  /// audio and falls back, [fallbackText] is read through the fallback path.
+  void finishStream(String key, {String? fallbackText}) {
+    if (_disposed || _liveStreamKey != key) return;
+    _streamFinishRequested = true;
+    final trimmed = fallbackText?.trim();
+    if (trimmed != null && trimmed.isNotEmpty) {
+      _streamFallbackText = trimmed;
+    }
+    _liveStream?.finish();
+  }
+
+  Future<void> _observeLiveStream(
+    LiveSpeechStreamHandle handle,
+    String key,
+    int intent,
+  ) async {
+    HandsFreeSpeechOutcome outcome;
+    try {
+      outcome = await handle.done;
+    } catch (_) {
+      outcome = HandsFreeSpeechOutcome.failed;
+    }
+    final monitor = _streamMonitor;
+    _streamMonitor = null;
+    await monitor?.stop();
+    if (monitor != null && identical(_liveMonitor, monitor)) {
+      _setBargeInMonitor(null);
+    }
+    if (_disposed || intent != _generation) return;
+    final fallbackText = _streamFallbackText;
+    _clearLiveStreamState();
+    _readingKey = null;
+    notifyListeners();
+    if (outcome == HandsFreeSpeechOutcome.unavailable &&
+        fallbackText != null &&
+        fallbackText.isNotEmpty) {
+      unawaited(read(key, fallbackText));
+    }
+  }
+
+  void _clearLiveStreamState() {
+    _liveStream = null;
+    _liveStreamKey = null;
+    _liveStreamOpening = false;
+    _pendingStreamDeltas.clear();
+    _pendingStreamChars = 0;
+    _streamFallbackText = null;
+    _streamFinishRequested = false;
+  }
 
   void _setBargeInMonitor(BargeInMonitor? monitor) {
     if (identical(_liveMonitor, monitor)) return;
@@ -171,8 +327,21 @@ class NgReadAloud extends ChangeNotifier {
     _generation++;
     final had = _readingKey;
     _readingKey = null;
-    if (had != null && !_disposed) notifyListeners();
+    final liveStream = _liveStream;
+    final streamMonitor = _streamMonitor;
+    _streamMonitor = null;
+    _clearLiveStreamState();
+    if (streamMonitor != null && identical(_liveMonitor, streamMonitor)) {
+      _liveMonitor = null;
+    }
+    if ((had != null || liveStream != null) && !_disposed) notifyListeners();
     try {
+      if (streamMonitor != null) {
+        await streamMonitor.stop();
+      }
+      if (liveStream != null) {
+        await liveStream.stop();
+      }
       final speaker = _speaker;
       if (speaker != null) {
         await speaker.stop();
@@ -269,17 +438,32 @@ class NgReadAloud extends ChangeNotifier {
     _disposed = true;
     _generation++;
     _readingKey = null;
+    final streamMonitor = _streamMonitor;
+    _streamMonitor = null;
     _liveMonitor = null;
+    final liveStream = _liveStream;
+    _clearLiveStreamState();
     final speaker = _speaker;
     final owned = _ownedDirect;
     _ownedDirect = null;
+    final ownedStreaming = _ownedStreaming;
+    _ownedStreaming = null;
     final stopping = isParkedAutomotive
         ? Future<void>.value()
-        : speaker != null
-        ? speaker.stop()
-        : _tts.stop();
+        : Future.wait<void>([
+            if (streamMonitor != null)
+              streamMonitor.stop().catchError((Object _) {}),
+            if (liveStream != null) liveStream.stop().catchError((Object _) {}),
+            if (speaker != null)
+              speaker.stop().catchError((Object _) {})
+            else
+              _tts.stop().then<void>((_) {}, onError: (Object _) {}),
+          ]).then((_) {});
     unawaited(
-      stopping.catchError((Object _) {}).whenComplete(() => owned?.dispose()),
+      stopping.catchError((Object _) {}).whenComplete(() async {
+        await owned?.dispose();
+        await ownedStreaming?.dispose();
+      }),
     );
     super.dispose();
   }

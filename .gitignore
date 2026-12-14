@@ -1,4 +1,6 @@
 # Miscellaneous
+/native/tailscale/build/
+/.go-toolchain/
 *.class
 *.log
 *.pyc

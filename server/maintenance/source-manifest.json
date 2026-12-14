@@ -1,0 +1,161 @@
+{
+  "schema": 2,
+  "base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "checkout_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "file_baseline_source": "564bda68b45727d59f9aff3aab05787b59f43994",
+  "source": "3495ad50f2a15193cc81de0ad2e77ff4ead62062",
+  "payload_sha256": "b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6",
+  "runner_sha256": "dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6",
+  "published": false,
+  "features": [
+    "kanban_completion_handoff_v1",
+    "member_session_navigation_v1",
+    "room_kanban_provenance_v1",
+    "discussion_observation_v1"
+  ],
+  "prior_overlay": {
+    "checkout_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "source": "564bda68b45727d59f9aff3aab05787b59f43994",
+    "payload_sha256": "9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c",
+    "files": {
+      "gateway/hosted_room_discussion.py": {
+        "checkout_old": "461064964a56da62284171fa7bfdeb817d5ac2bed0087b93730cf85602742e3f",
+        "expected": "b23f9252669fff62f2542d10344643c99dcf762d90c6b3cdf53e736cdfc5cf64"
+      },
+      "gateway/hosted_rooms.py": {
+        "checkout_old": "8ec7c4ba624f4072e0fae818cf765608ed37957ea699e3355c6ecf25387b64e4",
+        "expected": "6737704b1d218e03b580ee3581ccaded9eb9d1ed2a66ff9db0eadb2193a39a67"
+      },
+      "gateway/kanban_watchers_notifier.py": {
+        "checkout_old": "ca9bbf2cf069773909cb70a69a4ed77994d59e6d84eeca29dc32ce5829c89ff1",
+        "expected": "7eee088a17e5c119ff24b7b376a742293217ae0cb2bebd0ece431c91d0634cff"
+      },
+      "gateway/room_work/__init__.py": {
+        "checkout_old": null,
+        "expected": "a420644da7a0c4bd642796eeb65b2e7109bb977dad0213e7e4c2b1f7b8c3b828"
+      },
+      "gateway/room_work/admission.py": {
+        "checkout_old": null,
+        "expected": "919fa55c62d8affedcd049900c08f8e67ce7a25f20a9aa6d0bc1c1d8852fc3c0"
+      },
+      "gateway/room_work/context.py": {
+        "checkout_old": null,
+        "expected": "f4dc676ac8032cf22a35a5c4f7d8ea3e9776212c454fc05fb44d7551c1e7ee30"
+      },
+      "gateway/room_work/notifications.py": {
+        "checkout_old": null,
+        "expected": "3915735cb149ad7a4abad3ad666e409f848d706ce0bd8cc307e0bf2febcb0cb7"
+      },
+      "gateway/room_work/policy.py": {
+        "checkout_old": null,
+        "expected": "197c7ba9e0676825403607d30294824f58e4f5ee169e77aaf6b9d49b87b5ca05"
+      },
+      "gateway/session_group_controls.py": {
+        "checkout_old": "107769552b255f63ef813a752e8d2fcd823cec80a25eb9b69009955e4154d69f",
+        "expected": "dd6c8ee9e8d5f041523947ded387852dd7c190eb53b792b21d5a9afce7a0500a"
+      },
+      "gateway/session_hosted_service.py": {
+        "checkout_old": "b8ac59301f3c04fa388b5a35be24d6298e80839727da34922422316d9d12f095",
+        "expected": "3fc95b7588ebcb967d87ab3fe2cb69c5dedd77fec4960b37841072d7112ec4ce"
+      },
+      "gateway/session_ingress.py": {
+        "checkout_old": "1ef49e28cb5a215ae3144148e4d15faf32d3cf1aed41a79e4407f1b6bd906ab4",
+        "expected": "d664a771e7772c37b918b01e1938cbc7773cac4239b13051182711d1bfd07b42"
+      },
+      "hermes_cli/kanban_db.py": {
+        "checkout_old": "77c7d73d4c791d6d1a6f787b183349e6cb164c0db4b1a5fa8eb335af40d2f56e",
+        "expected": "59b08ff31f2c3fa5357b9514e56c510974760d5f4a835872a41ebbdf3854120a"
+      },
+      "hermes_cli/kanban_db_graph.py": {
+        "checkout_old": "b3aada2c8ec77fa0b4bcdcd6be084e2e91b9c9d57c68f7200b872232b94360ed",
+        "expected": "271b71b59574ac697ff4e4013aae471a1ceaf6a52c26d4de480cdccf3c4c322b"
+      },
+      "hermes_cli/kanban_db_notify.py": {
+        "checkout_old": "b3771c5e6a9e6a46a884e1ddd5d556b3160af78eabbe0ebdeeb558684356bfd9",
+        "expected": "5e94f91c1f903cd993f59bc3793d41adf98f2a4b85d08f485f1c8079395396a2"
+      },
+      "session_rules/hosted_rooms.py": {
+        "checkout_old": "b27dba43df672f77c7f9cf1ed553a5b9fac10d1e4681c47c5b923bb47da0fcb7",
+        "expected": "755c56d4c2e37ec7558be6c0503dbac352e51a823c7274e03f4d00adcbc0515c"
+      },
+      "tools/kanban_tools.py": {
+        "checkout_old": "ba251f249deabaf653b1a8784817e6b79c055afa41c85e869ac5c7e791f055bc",
+        "expected": "95eb87569faa5564f834b5280e901db84cbe0f4c9ff297f1a7e116ba97a27612"
+      },
+      "tui_gateway/hosted_room_service.py": {
+        "checkout_old": "d4f273292173e443856328b3a5ba728c8014be40cdc13a56e51c7916c0dbf22c",
+        "expected": "feeec4f1ff4b022f1feaa73f014f16001f8f32c0f416e161e6c101dc9730504f"
+      }
+    }
+  },
+  "files": {
+    "gateway/hosted_room_context.py": {
+      "old": "dc79884045b080efb7c26ed2dbf52288b5711af0f7990a96650445441a7ba468",
+      "new": "69f0819cac5664ca11a95c1cd00ecd296179e831a69b2a9a11d12b2f1bc54a0d"
+    },
+    "gateway/hosted_room_kanban_workers.py": {
+      "old": null,
+      "new": "4bbc9f0fdac10e4438c098830d76f70827a473e36a37ffab711da0a8dd8209c5"
+    },
+    "gateway/hosted_room_observation.py": {
+      "old": null,
+      "new": "232918e291fa7904b8c576ea1c1e5fe73478aa8ebf4b7d9d69edfe58fbc4ad7f"
+    },
+    "gateway/hosted_rooms.py": {
+      "old": "6737704b1d218e03b580ee3581ccaded9eb9d1ed2a66ff9db0eadb2193a39a67",
+      "new": "69356bcd43cb903f711a5c98ad60bf0d3b9140ba685bb7a5da17aef9e3b6d333"
+    },
+    "gateway/session_controls.py": {
+      "old": "d69c7543baaf08d9c1977e0d01db1dd1778b542cdbda7be5193ab43570e69d18",
+      "new": "296066e395c923424ba06ff7df50ad5f85cca3f0945a0444bc7e2bace8bb4756"
+    },
+    "gateway/session_group_controls.py": {
+      "old": "dd6c8ee9e8d5f041523947ded387852dd7c190eb53b792b21d5a9afce7a0500a",
+      "new": "c6091492ae3ff36fa819841f4007aa53ab0c2be94d2b0340ebdb5ab640dedfc4"
+    },
+    "gateway/session_hosted_rpc.py": {
+      "old": "c116ac2ce6da531b65929735a17376a77cf7d218c2dfb3677affd046a59c0cc4",
+      "new": "2f0b2acf30e8fa57333f0699035911fd513ea2cdd0b1bfef762320f8d2a05807"
+    },
+    "gateway/session_kanban.py": {
+      "old": "4d9d44e29b6e6f197aa8e483c2e3b1a401504fe301a7e099653914ccaa7136f0",
+      "new": "d94dfd0ebf3e53845d5325d7b13b16805741763afbc8f2b91e2b5e0c8c3a9abf"
+    },
+    "hermes_cli/kanban_db.py": {
+      "old": "59b08ff31f2c3fa5357b9514e56c510974760d5f4a835872a41ebbdf3854120a",
+      "new": "b7a0b71fb5b9829e014ff35e106b7a614c1f1e8ae082050aa977baf675753484"
+    },
+    "hermes_cli/kanban_source_provenance.py": {
+      "old": null,
+      "new": "de71c1833cebb5cc76f3b82206a0510ab89a8856f8a8c4bb175f20f5cf178436"
+    },
+    "plugins/kanban/dashboard/attachment_stream.py": {
+      "old": null,
+      "new": "64fb763798e70b7ead8f88909638dfb8f8ed95baabc501ea44040dcfaefbeb83"
+    },
+    "plugins/kanban/dashboard/plugin_api.py": {
+      "old": "e58883e245165da1187d2757b7190218418a919cae08f22cbd80c6a289ce518a",
+      "new": "5c7b5f498b9f8ab1b7d0f036a1d3d9a479461d679f11b3e6b2ab26debcaaeafb"
+    },
+    "session_rules/hosted_rooms.py": {
+      "old": "755c56d4c2e37ec7558be6c0503dbac352e51a823c7274e03f4d00adcbc0515c",
+      "new": "65a42df4b7713ca0e2c4c47ecf3501e99ba16f4e2ff40587964dd204397afb64"
+    },
+    "tools/kanban_tools.py": {
+      "old": "95eb87569faa5564f834b5280e901db84cbe0f4c9ff297f1a7e116ba97a27612",
+      "new": "409c0fd44315a67b2f6082673046e3bbc7071499ccb483d5d0592c03160b48de"
+    },
+    "tui_gateway/contracts/groups_bot_relay.py": {
+      "old": "0d0a939ccb80e4f3354c6bb8d34d92186f981c6a8a2ab18358472cb76c4bc778",
+      "new": "26c5b8a288972bac3c305cd3818ce900619a4924654ceb68fb7ba0de30f509ff"
+    },
+    "tui_gateway/hosted_room_driver.py": {
+      "old": "aef5a1f6458152925bf783957e02dc1fbacb4ff5f60cea5a5b94c62603879b62",
+      "new": "b5a6fc4e06ac8352d952bd6f0137e563c1e34df132da5f35a006e012c34242a4"
+    },
+    "tui_gateway/hosted_room_service.py": {
+      "old": "feeec4f1ff4b022f1feaa73f014f16001f8f32c0f416e161e6c101dc9730504f",
+      "new": "0d9b76a90ac1f9b519bd089c99ee0ed1371780f26f6581baf05edca2a667d664"
+    }
+  }
+}

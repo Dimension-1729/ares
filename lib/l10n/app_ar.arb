@@ -1,7 +1,60 @@
 {
+  "ng_discover_operation_preparing": "جارٍ تحضير الإجراء…",
+  "ng_discover_operation_confirm": "مراجعة وتأكيد",
+  "ng_discover_operation_updating": "جارٍ التحديث على البوابة…",
+  "ng_discover_operation_verifying": "جارٍ التحقق من حالة البوابة…",
+  "ng_discover_operation_ready": "جاهز على البوابة",
+  "ng_discover_operation_unknown": "النتيجة غير معروفة. تحقّق من البوابة قبل إعادة المحاولة.",
+  "ng_discover_operation_failed": "فشل الإجراء",
+  "ng_discover_operation_check": "التحقق من حالة البوابة",
+  "ng_discover_operation_setup_help": "اضبط المفاتيح أو الخدمات المدرجة على البوابة. فعّل العنصر أو أعد التشغيل يدويًا عند الحاجة.",
+  "ng_discover_operation_no_percentage": "لا تعرض البوابة نسبة مئوية للتقدم.",
+  "ng_discover_operation_not_started": "لم يبدأ الإجراء. حدّث البيانات وتحقّق من الأذونات.",
+  "ng_discover_operation_confirm_update": "تحديث {name}؟",
+  "ng_discover_operation_update_ref_notice": "تختار البوابة مراجعة التحديث. الالتزام المعروض هو مرجع الكتالوج الحالي؛ تحقّق من الإصدار المثبّت بعد التحديث.",
+  "ng_shared_title": "سياق الروبوتات والمزامنة",
+  "ng_shared_legacy": "محلي فقط · نص، هذا الجهاز",
+  "ng_shared_sync": "سجل ومرفقات مشتركة · روابط متزامنة",
+  "ng_shared_scope": "تتلقى الجولات المشتركة سجل المستخدم والمساعد العام حتى رسالة الإشارة، والصور ونصوص UTF-8 وMarkdown وCSV أو JSON. يستخدم كل روبوت نموذجه وأدواته وحصته العادية. لا تُستورد بيانات اعتماد المصدر أو سياسات نظامه أو أدواته، ولا تُضاف الردود إلى المحادثة الرئيسية تلقائيًا. فعّل المشاركة قبل رفع الملفات؛ أعد إرفاق الملفات القديمة غير المتحقق منها. ملفات PDF والمستندات المكتبية والصوت والفيديو غير مدعومة.",
+  "ng_shared_consent": "أوافق على مشاركة السجل والمرفقات المؤهلة مع الملفات الشخصية المحلية المختارة، والاستخدام العادي الإضافي للنموذج، وتغيير قائمة الأهداف المسموح بها على هذا الخادم.",
+  "ng_shared_prerequisite": "يلزم إصدار منشور متوافق من Hermes. تتبع تحديثات المضيف قناة إصدار الخادم ولا يمكنها تثبيت هذا الالتزام غير المنشور. استخدم فحوص الصيانة الموجودة، وراجع التحديث وأكّده، وأكّد إعادة التشغيل بشكل منفصل إن عُرضت، ثم أعد الاتصال والتحقق هنا.",
+  "ng_shared_maintenance": "تحديث الخادم وصيانته",
+  "ng_shared_enable": "تفعيل جولات الروبوت المشتركة واستخدامها",
+  "ng_shared_disable": "تعطيل مشاركة الخادم",
+  "ng_shared_recheck": "إعادة فحص الخادم والجولات المتزامنة",
+  "ng_shared_targets": "الملفات الشخصية المحلية المسموح بها (حتى 8)",
+  "ng_shared_enabled": "مشاركة الخادم مفعّلة",
+  "ng_shared_disabled": "مشاركة الخادم معطّلة",
+  "ng_shared_unavailable": "تحتاج الجولات المشتركة إلى تحديث خادم متوافق. لم يبدأ أي بديل محلي.",
+  "ng_shared_protocol_error": "أعاد الخادم استجابة مشاركة غير متوافقة. لم يبدأ أي بديل محلي.",
+  "ng_shared_unknown": "تأكيد المشاركة غير متاح. أعد فحص الخادم؛ لن يعيد هذا الجهاز إرسال طلبات الروبوت تلقائيًا.",
+  "ng_shared_refused": "رفض الخادم المشاركة ({reason}). لم يبدأ أي بديل محلي.",
+  "ng_shared_pending": "بانتظار تأكيد المصدر أو الخادم. لن تُعاد طلبات الروبوت تلقائيًا.",
+  "ng_shared_receipt": "لقطة المصدر: {rows} صفوف محفوظة · نحو {tokens} رمزًا تقديريًا · {attachments} مرفقات",
+  "ng_shared_truncated": "حُذف السجل الأقدم للالتزام بحد لقطة المصدر.",
+  "ng_shared_omitted": "الرسائل العامة المحذوفة بسبب حدود السياق: {count}",
+  "ng_shared_preview_error": "تعذرت قراءة المرفق المصرّح به أو التحقق منه. أعد فحص الوصول إلى الخادم.",
+  "whats_new_530_rooms": "تفتح الغرف كمحادثات مباشرة مع الوكلاء، مع نشاط عام ومحرر ثابت وسجل أقدم وقائمة @ لوكلاء الغرفة.",
+  "whats_new_530_browser": "تصفح باستخدام متصفح الوكيل وأضف تعليقات الصفحات إلى المحادثة وكبّر عرض متصفح المضيف محليًا.",
+  "whats_new_530_discover": "اكتشف المهارات والإضافات وأدر خوادم MCP وتحقق من التحديثات مع إرشادات أوضح لإعادة المحاولة.",
+  "whats_new_530_workspace": "ابحث في المزيد والإعدادات ونظّم محادثات الوكلاء وتنقل في المحادثات الطويلة بالمراجع والخط الزمني.",
+  "whats_new_530_voice": "استخدم الإملاء والردود الصوتية المتدفقة إذا كانت بوابتك تدعمها، مع بديل لتشغيل الصوت.",
+  "whats_new_530_models": "تصفح النماذج المجانية وراقب توفرها؛ تظل النماذج على الجهاز مرتبطة بالجهاز وإصدار التطبيق.",
+  "whats_new_530_tailnet": "أعد اتصال Tailscale المدمج عندما يكون المكوّن الأصلي متاحًا.",
   "attachment_audio_failed": "تعذر تشغيل هذا الصوت. قد يكون التنسيق أو الترميز غير مدعوم، أو تم تجاوز حد حجم المعاينة. أعد المحاولة أو احفظ الملف الأصلي أو شاركه.",
   "attachment_audio_seek": "موضع الصوت",
   "@@locale": "ar",
+  "maintenance_core_verified_awaiting_voice": "تم تحديث Core والتحقق منه. لا يزال Voice متوقفًا مؤقتًا؛ استعده صراحةً للإكمال.",
+  "maintenance_reconcile_voice": "التحقق من إجراء Voice المعلق",
+  "maintenance_reconcile_voice_consent": "راقب إيقاف Voice أو استعادته المعلقة دون تكرارها. لن يتم إيقاف أي خدمة أو تشغيلها ولن تتغير ملفات Core. إذا كان التحقق غير مؤكد، يبقى الإجراء محظورًا.",
+  "whats_new_531_inline_bots": "أشر إلى البوتات في المحادثات العادية للحصول على ردود منفصلة بنموذج كل بوت واستهلاكه المعتاد؛ ويظل النموذج الرئيسي يرد.",
+  "whats_new_531_bot_limits": "الوضع المحلي القديم لا يتلقى السجل السابق أو المرفقات. تبقى روابطه على هذا الجهاز فقط، خارج سجل الخادم الأصلي والصادرات.",
+  "whats_new_531_shared_context": "مع خادم متوافق منشور والموافقة، شارك السجل العام والصور ونصوص UTF-8 وMarkdown وCSV وJSON مع البوتات المحددة وزامن الروابط بين الأجهزة. يُحتسب استهلاك إضافي؛ تُرفض ملفات PDF وOffice والصوت والفيديو.",
+  "whats_new_531_group_feedback": "تضيف المجموعات أقسامًا جانبية ونصًا منسقًا ومحررًا موحدًا وحالة الوكيل الحالي. تتطلب روابط الجلسات والمهام الدقيقة خادمًا متوافقًا. توقف النقاش لا يعني اكتمال المشروع.",
+  "whats_new_531_maintenance": "حدّث الخوادم الحالية المتوافقة من الإعدادات عبر اتصال SSH موثّق. يتطلب الإيقاف وتطبيق التغييرات وإعادة التشغيل والتراجع موافقات صريحة منفصلة.",
+  "whats_new_531_picker_polish": "ترجمات بولندية، وتحسينات في التخزين المؤقت للفهرس، وعناصر تحكم أوضح وأسهل وصولاً لاختيار النموذج.",
+  "whats_new_531_discover_feedback": "يحسّن Discover استجابة الكتالوج ويعرض تقدم التثبيت والتحديث والإعداد المطلوب والنتائج غير المؤكدة.",
+  "ng_inline_bot_text_only": "دور مستقل للبوت · نص فقط",
   "workspace_workers": "العمّال النشطون",
   "workers_unattached": "أعداد فقط. لتوجيه عامل، اختر «العمّال النشطون» في المحادثة الأم المرتبط بها.",
   "slash_local_arguments": "لا يقبل هذا الاختصار معاملات هنا. استخدم عناصر التحكم في التطبيق. لم تتغير مسودتك.",
@@ -2058,6 +2111,7 @@
   "ng_signing_in": "جارٍ تسجيل الدخول…",
   "ng_waiting_for_the_browser": "بانتظار المتصفح…",
   "ng_sign_in_with_browser": "تسجيل الدخول عبر المتصفح",
+  "ng_sign_in_use_default_browser": "استخدم متصفحك الافتراضي بدلاً من ذلك",
   "ng_finish_signing_in_on_the_page": "أكمل تسجيل الدخول في الصفحة التي فُتحت. ستعود تلقائيًا إلى Hermes عند الانتهاء.",
   "ng_use_a_different_gateway": "استخدام بوابة أخرى",
   "ng_same_wi_fi_or_local_network": "شبكة Wi-Fi نفسها أو الشبكة المحلية نفسها",
@@ -2154,6 +2208,11 @@
   "ng_starred": "المميّزة بنجمة",
   "ng_recent": "الأخيرة",
   "ng_more": "المزيد",
+  "ng_more_search": "البحث في المزيد",
+  "ng_more_search_empty": "لا توجد عناصر مطابقة",
+  "ng_history_line": "خط السجل",
+  "ng_history_line_right": "اليمين",
+  "ng_history_line_left": "اليسار",
   "ng_archived_chats": "المحادثات المؤرشفة",
   "ng_projects": "المشاريع",
   "ng_chats_grouped_by_project_and_workspace": "المحادثات مرتبة حسب المشروع ومساحة العمل",
@@ -2970,6 +3029,7 @@
   "setup_beat_not_waiting": "لم تعد بطاقة الإعداد هذه تنتظر إجابة.",
   "catalog_kind_plugin": "إضافة",
   "catalog_kind_skill": "مهارة",
+  "catalog_kind_mcp": "خادم MCP",
   "catalog_tier_official": "رسمي",
   "catalog_tier_verified": "تم التحقق منه",
   "catalog_tier_community": "مجتمعي",
@@ -8783,5 +8843,2216 @@
   "ng_desktop_local_sideload_subtitle": "تسجيل ملف .gguf موجود بالفعل على هذا الكمبيوتر دون نسخه إن أمكن.",
   "ng_desktop_local_sideload_button": "استيراد GGUF",
   "ng_desktop_local_sideload_success": "تم استيراد {model}",
-  "ng_desktop_local_catalog_engine_hint": "{count, plural, zero{لن تظهر نماذج إضافية} one{سيظهر نموذج واحد إضافي} two{سيظهر نموذجان إضافيان} few{ستظهر {count} نماذج إضافية} many{سيظهر {count} نموذجًا إضافيًا} other{سيظهر {count} نموذج إضافي}} بعد تثبيت أحدث إصدار من Hermes ومحرك النماذج الخاص به."
+  "ng_desktop_local_catalog_engine_hint": "{count, plural, zero{لن تظهر نماذج إضافية} one{سيظهر نموذج واحد إضافي} two{سيظهر نموذجان إضافيان} few{ستظهر {count} نماذج إضافية} many{سيظهر {count} نموذجًا إضافيًا} other{سيظهر {count} نموذج إضافي}} بعد تثبيت أحدث إصدار من Hermes ومحرك النماذج الخاص به.",
+  "ng_room_send_unsupported": "هذه البوابة لا تدعم رسائل الغرف. حدّث البوابة، ثم أعد التحقق.",
+  "ng_room_send_denied": "رفضت البوابة رسالة الغرفة هذه. تحقق من أذونات الاتصال، ثم أعد التحقق.",
+  "ng_room_send_owner_unreachable": "لم تستجب البوابة المالكة لهذه الغرفة. تحقق من توفرها، ثم أعد التحقق.",
+  "ng_room_send_worker_unavailable": "عامل تنفيذ الغرفة غير متاح. اطلب من مشغّل البوابة فحصه، ثم أعد التحقق. حالة التحكم بالغرفة لا تعني أن عامل التنفيذ جاهز.",
+  "ng_room_send_runtime_required": "عامل تنفيذ الغرفة غير متاح. اطلب من مشغّل البوابة فحصه، ثم أعد التحقق.",
+  "ng_room_send_account_denied": "رفضت البوابة رسالة الغرفة هذه. تحقق من أذونات الاتصال والحساب المحدد، ثم أعد التحقق.",
+  "ng_room_send_approval_pending": "تنتظر الغرفة موافقة. راجع الإجراءات المعلقة، ثم أعد التحقق.",
+  "ng_room_send_room_missing": "لم تعد هذه الغرفة متاحة. أعد التحقق من الغرفة قبل الإرسال.",
+  "ng_room_send_unconfirmed": "لم تتمكن البوابة من تأكيد رسالة الغرفة هذه. أعد التحقق من الغرفة قبل إعادة المحاولة.",
+  "ng_room_send_not_admitted": "لم تُقبل هذه المحاولة للمعالجة. تم الاحتفاظ بالمسودة والملفات.",
+  "ng_room_send_unknown_kept": "لم يتم تأكيد التسليم. تم الاحتفاظ بالمسودة والملفات. تستخدم إعادة المحاولة معرّف الرسالة نفسه، ولا تنشئ رسالة جديدة.",
+  "ng_room_send_rpc_code": "{explanation} (RPC {code})",
+  "ng_room_execution_problem": "أبلغ تنفيذ الغرفة عن مشكلة. أعد التحقق من حالة الغرفة.",
+  "ng_host_browser_zoom_in": "تكبير العرض",
+  "ng_host_browser_zoom_out": "تصغير العرض",
+  "ng_host_browser_zoom_reset": "إعادة الضبط لملاءمة الصورة",
+  "ng_host_browser_title": "متصفح المضيف",
+  "ng_host_browser_more_subtitle": "شاهد المتصفح الذي يستخدمه Hermes على حاسوبه",
+  "ng_host_browser_not_installed_title": "غير مُعدّ على خادم Hermes هذا",
+  "ng_host_browser_not_installed_body": "يحتاج خادم Hermes هذا إلى إضافة ares_browser_view. انسخها إلى مجلد الإضافات في الخادم، ثم فعّلها وأعد تشغيل لوحة التحكم.",
+  "ng_host_browser_open_guide": "فتح دليل الإعداد",
+  "ng_host_browser_not_configured_title": "لا يوجد متصفح على خادم Hermes هذا",
+  "ng_host_browser_not_configured_body": "لم يُضبط متصفح Camofox لملف Hermes الشخصي هذا (CAMOFOX_URL).",
+  "ng_host_browser_unreachable_title": "المتصفح لا يستجيب",
+  "ng_host_browser_unreachable_body": "تعذّر على Hermes الوصول إلى متصفح Camofox. تحقق من أنه يعمل على حاسوب Hermes.",
+  "ng_host_browser_no_tabs_title": "لا توجد صفحات مفتوحة",
+  "ng_host_browser_no_tabs_body": "عندما يفتح Hermes صفحة بأدوات المتصفح، ستظهر هنا.",
+  "ng_host_browser_error_title": "تعذّر تحميل متصفح المضيف",
+  "ng_host_browser_untitled": "صفحة بلا عنوان",
+  "ng_host_browser_pages": "الصفحات المفتوحة",
+  "ng_host_browser_control": "التحكم",
+  "ng_host_browser_control_off": "مشاهدة فقط. فعّل الخيار للنقر والتمرير والكتابة في الصفحة.",
+  "ng_host_browser_control_on": "تُرسَل نقراتك وكتابتك إلى المتصفح على حاسوب Hermes. قد يكون Hermes يستخدمه في الوقت نفسه.",
+  "ng_host_browser_picture_of": "صورة مباشرة لـ {title}",
+  "ng_host_browser_address_hint": "عنوان الويب",
+  "ng_host_browser_go": "انتقال",
+  "ng_host_browser_type_hint": "اكتب في الصفحة",
+  "ng_host_browser_send_text": "إرسال النص",
+  "ng_host_browser_back": "رجوع",
+  "ng_host_browser_forward": "تقدّم",
+  "ng_host_browser_reload": "إعادة التحميل",
+  "ng_host_browser_press_key": "اضغط {key}",
+  "ng_host_browser_tab_closed": "أُغلقت تلك الصفحة.",
+  "ng_host_browser_address_refused": "يمكن فتح عناوين الويب فقط (http أو https).",
+  "ng_host_browser_input_refused": "لم يقبل المتصفح ذلك.",
+  "ng_sidebar_agents_setting_title": "إظهار الوكلاء في الشريط الجانبي",
+  "ng_sidebar_agents_setting_subtitle": "عرض الوكلاء والمحادثات الجماعية وجلسات الوكلاء أعلى المحادثات الأخيرة",
+  "ng_sidebar_agents_expand": "توسيع قسم الوكلاء",
+  "ng_sidebar_agents_collapse": "طي قسم الوكلاء",
+  "ng_sidebar_agents_open_menu": "فتح الوكلاء",
+  "ng_sidebar_order": "ترتيب الشريط الجانبي",
+  "ng_sidebar_groups_first": "المجموعات أولاً",
+  "ng_sidebar_agents_first": "الوكلاء أولاً",
+  "ng_sidebar_agents_group_chats": "المحادثات الجماعية",
+  "ng_sidebar_agents_sessions": "جلسات الوكلاء",
+  "ng_sidebar_agents_show_all": "إظهار الكل ({count})",
+  "ng_sidebar_agents_show_less": "إظهار أقل",
+  "ng_sidebar_agents_loading": "جارٍ تحميل الوكلاء…",
+  "ng_sidebar_agents_empty": "لا يوجد وكلاء بعد",
+  "ng_sidebar_agents_load_failed": "تعذر تحميل الوكلاء",
+  "ng_agent_browser_title": "متصفح الوكيل",
+  "ng_agent_browser_settings_subtitle": "السماح لـ Hermes بفتح صفحات الويب والتفاعل معها داخل Ares أثناء المشاهدة",
+  "ng_agent_browser_search_terms": "متصفح الوكيل webview معاينة نقر كتابة أتمتة",
+  "ng_agent_browser_settings_desc": "يمكن لـ Hermes فتح صفحات الويب داخل Ares وقراءتها والنقر أو الكتابة فيها أثناء مشاهدتك. تعمل الصفحات في مساحة تخزين المتصفح الخاصة بـ Ares على هذا الجهاز. لا يرى Hermes كلمات المرور أو حقول البطاقات أبدًا، ويمكنك تولي التحكم في أي وقت.",
+  "ng_agent_browser_not_available_linux": "غير متاح على Linux",
+  "ng_agent_browser_clear_data": "مسح بيانات التصفح",
+  "ng_agent_browser_clear_data_subtitle": "إزالة ملفات تعريف الارتباط وتخزين المواقع المحفوظة في متصفح الوكيل على هذا الجهاز",
+  "ng_agent_browser_clear_data_confirm_title": "مسح بيانات متصفح الوكيل؟",
+  "ng_agent_browser_clear_data_confirm_body": "سيؤدي هذا إلى تسجيل خروجك من المواقع المفتوحة في متصفح الوكيل وإزالة ملفات تعريف الارتباط والتخزين المحلي الخاص بها على هذا الجهاز.",
+  "ng_agent_browser_clear_data_done": "تم مسح بيانات متصفح الوكيل",
+  "ng_agent_browser_hermes_driving": "Hermes يتحكم بالصفحة",
+  "ng_agent_browser_user_control": "أنت تتحكم بالصفحة",
+  "ng_agent_browser_take_over": "تولي التحكم",
+  "ng_agent_browser_hand_back": "إعادة التحكم",
+  "ng_agent_browser_take_over_hint": "تولَّ التحكم للتفاعل",
+  "ng_agent_browser_back": "رجوع",
+  "ng_agent_browser_forward": "تقدم",
+  "ng_agent_browser_reload": "إعادة تحميل",
+  "ng_agent_browser_stop": "إيقاف التحميل",
+  "ng_agent_browser_open_external": "فتح في متصفح النظام",
+  "ng_agent_browser_close": "إغلاق متصفح الوكيل",
+  "ng_agent_browser_collapse": "تصغير متصفح الوكيل",
+  "ng_agent_browser_expand": "فتح متصفح الوكيل",
+  "ng_agent_browser_url_hint": "أدخل عنوان ويب",
+  "ng_agent_browser_edit_url": "تعديل العنوان",
+  "ng_agent_browser_activity_title": "نشاط الوكيل",
+  "ng_agent_browser_activity_empty": "لا توجد إجراءات للوكيل في هذه الصفحة بعد.",
+  "ng_agent_browser_consent_title": "يريد Hermes فتح صفحة في Ares",
+  "ng_agent_browser_consent_body": "فعّل متصفح الوكيل ليتمكن Hermes من فتح صفحات الويب والتفاعل معها بجانب المحادثة. تبقى كلمات المرور وحقول البطاقات مخفية، ويمكنك تولي التحكم في أي وقت.",
+  "ng_agent_browser_consent_turn_on": "تفعيل متصفح الوكيل",
+  "ng_agent_browser_consent_not_now": "ليس الآن",
+  "ng_agent_browser_linux_notice": "متصفح الوكيل غير متاح على Linux.",
+  "ng_agent_browser_empty_hint": "أدخل عنوان ويب أعلاه لتسجيل الدخول أو التصفح، ثم أعد التحكم إلى Hermes عندما تكون جاهزًا.",
+  "ng_agent_browser_open_menu": "فتح متصفح الوكيل",
+  "ng_agent_browser_enable_prompt_title": "تفعيل متصفح الوكيل؟",
+  "ng_agent_browser_enable_and_open": "تفعيل وفتح",
+  "ng_agent_browser_dismiss": "إغلاق",
+  "ng_agent_browser_act_clicked": "نقر على «{target}»",
+  "ng_agent_browser_act_typed": "كتب في «{target}»",
+  "ng_agent_browser_act_hovered": "مرّر المؤشر فوق «{target}»",
+  "ng_agent_browser_act_pressed": "ضغط على «{target}»",
+  "ng_agent_browser_act_scrolled": "مرّر الصفحة",
+  "ng_agent_browser_act_read": "قرأ الصفحة",
+  "ng_host_browser_chat_setting_title": "إظهار متصفح المضيف في المحادثات",
+  "ng_host_browser_chat_setting_subtitle": "شريط فوق مربع الرسالة أثناء استخدام Hermes للمتصفح على حاسوبه. اضغطه للمشاهدة.",
+  "ng_host_browser_dock_open": "مشاهدة متصفح المضيف",
+  "ng_host_browser_dock_using": "Hermes يستخدم متصفحه",
+  "ng_host_browser_install": "التثبيت على هذا الخادم",
+  "ng_host_browser_install_confirm_title": "تثبيت إضافة متصفح المضيف؟",
+  "ng_host_browser_install_confirm_body": "سيطلب Ares من خادم Hermes هذا تنزيل إضافة ares_browser_view من github.com/rusty4444/ares وتفعيلها. تضيف الإضافة الصفحات التي يقرأ منها Ares صورة المتصفح، خلف تسجيل الدخول الخاص بلوحة التحكم. لا تضيف أدوات ولا تغيّر شيئًا للنموذج.",
+  "ng_host_browser_installing": "جارٍ التثبيت…",
+  "ng_host_browser_install_failed": "لم تُثبَّت الإضافة.",
+  "ng_host_browser_restart_title": "تم التثبيت. أعد التشغيل للإكمال",
+  "ng_host_browser_restart_body": "الإضافة موجودة على الخادم، لكن Hermes هذا لا يحمّلها إلا عند بدء التشغيل. أعد تشغيل البوابة من «المضيف» ثم عُد إلى هنا. إعادة التشغيل تقطع المحادثات الجارية.",
+  "ng_host_browser_open_host": "فتح «المضيف»",
+  "ng_host_browser_setup_link": "الإعداد على الخادم",
+  "ng_core_handoff_title": "إكمال مهام المجموعة",
+  "ng_core_handoff_supported": "يدعم هذا الخادم المتصل تسليم نتائج مهام المجموعة.",
+  "ng_core_handoff_update": "دعم Core مفقود. استخدم صيانة SSH أدناه للتحقق من إمكانية تحديث هذا الخادم بأمان. لا تضيف الإضافات ميزة Core هذه.",
+  "ng_core_handoff_unknown": "تعذر التحقق من إمكانية Core في هذا الخادم. لم تتم محاولة أي تحديث.",
+  "ng_server_plugins_title": "إضافات الخادم",
+  "ng_server_plugins_more_subtitle": "ثبّت ما تحتاجه ميزات Ares على Hermes",
+  "ng_server_plugins_intro": "تعمل هذه الإضافات على خادم Hermes لديك. يطلب Ares من Hermes تنزيل إحداها وتفعيلها، ولا يُثبَّت شيء قبل أن تؤكّد.",
+  "ng_server_plugins_restart_note": "إذا لم تعمل إضافة بعد تثبيتها، أعد تشغيل البوابة من «المضيف». إعادة التشغيل تقطع المحادثات الجارية.",
+  "ng_server_plugins_state_on": "مثبّتة",
+  "ng_server_plugins_state_off": "مثبّتة ومعطّلة",
+  "ng_server_plugins_state_missing": "غير مثبّتة",
+  "ng_server_plugins_enable": "تفعيل",
+  "ng_server_plugins_confirm_title": "تثبيت {name}؟",
+  "ng_server_plugins_confirm_body": "سيطلب Ares من خادم Hermes هذا تنزيل {name} من {source} وتفعيلها.",
+  "ng_server_plugins_installed": "تم تثبيت {name}.",
+  "ng_server_plugins_unavailable": "لا يستطيع Hermes هذا عرض الإضافات أو تثبيتها من Ares.",
+  "ng_server_plugins_also_needed": "مطلوب أيضًا",
+  "ng_server_plugins_host_browser_for": "متصفح المضيف: يعرض المتصفح الذي يستخدمه Hermes على حاسوبه.",
+  "ng_server_plugins_camofox_for": "المتصفح الذي يتحكم به Hermes ويعرضه متصفح المضيف.",
+  "ng_server_plugins_camofox_note": "خادم متصفح Camofox مع ضبط CAMOFOX_URL على خادم Hermes.",
+  "ng_server_plugins_mobile_push_for": "إشعارات في الخلفية عبر UnifiedPush.",
+  "ng_server_plugins_mobile_push_note": "مفتاح توقيع وإعدادات على الخادم. راجع دليل إعداد الإشعارات.",
+  "ng_server_plugins_connector_for": "يقرن هذا الجهاز لإشعارات الدفع.",
+  "ng_server_plugins_connector_note": "مرحّل إشعارات يستطيع الموصّل الوصول إليه، مثل مرحّل إشعارات Ares.",
+  "ng_server_plugins_relay_for": "يوصل إشعارات الموصّل إلى Ares.",
+  "ng_server_plugins_relay_note": "خدمة المرحّل نفسها، وتُشغَّل على الخادم عبر install.sh من مستودع Ares.",
+  "ng_server_plugins_phone_for": "استخدام الهاتف عندما تعمل المحادثة على هذا الخادم لا على الهاتف.",
+  "ng_server_plugins_phone_note": "Hermes يدعم أدوات العميل. الخوادم الأقدم تحتاج إلى الرقعة المذكورة في دليل استخدام الهاتف.",
+  "ng_sidebar_agent_sessions_show": "إظهار جلسات {name}",
+  "ng_sidebar_agent_sessions_hide": "إخفاء جلسات {name}",
+  "ng_room_settings": "إعدادات الغرفة",
+  "ng_room_image_section": "صورة الغرفة",
+  "ng_room_image_choose": "اختيار صورة",
+  "ng_room_image_use_faces": "استخدام صور الأعضاء",
+  "ng_room_image_device_only": "تُحفظ هذه الصورة على هذا الجهاز فقط.",
+  "ng_room_image_too_large": "هذه الصورة كبيرة جدًا. اختر صورة أصغر من 15 ميجابايت.",
+  "ng_room_image_unreadable": "تعذّرت قراءة هذه الصورة. اختر ملف PNG أو JPEG أو WebP أو GIF.",
+  "ng_room_image_save_failed": "تعذّر حفظ صورة الغرفة.",
+  "ng_room_name_section": "اسم الغرفة",
+  "ng_room_name_save": "حفظ الاسم",
+  "ng_room_name_saved": "تمت إعادة تسمية الغرفة.",
+  "ng_room_context_section": "سياق الغرفة",
+  "ng_room_context_optional": "اختياري",
+  "ng_room_purpose_label": "الغرض",
+  "ng_room_purpose_hint": "الهدف من هذه الغرفة",
+  "ng_room_notes_label": "ملاحظات مشتركة",
+  "ng_room_notes_hint": "تفاصيل أساسية ينبغي لكل عضو تذكّرها",
+  "ng_room_who_replies": "من يردّ",
+  "ng_room_routing_everyone": "الجميع",
+  "ng_room_routing_lead": "القائد",
+  "ng_room_routing_auto": "تلقائي",
+  "ng_room_lead_label": "العضو القائد",
+  "ng_room_lead_required": "اختر عضوًا قائدًا.",
+  "ng_room_context_next_message": "يرى الأعضاء هذه التغييرات بدءًا من الرسالة التالية.",
+  "ng_room_context_save": "حفظ السياق",
+  "ng_room_context_saved": "تم حفظ سياق الغرفة.",
+  "ng_room_context_create_failed": "تم إنشاء الغرفة، لكن تعذّر حفظ سياقها: {error}",
+  "ng_room_members_section": "الأعضاء",
+  "ng_room_members_idle_note": "يمكن تغيير الأعضاء فقط عندما تكون الغرفة خاملة.",
+  "ng_room_members_peer_locked": "يبقى الوكلاء من البوابات الأخرى في هذه الغرفة.",
+  "ng_room_members_save": "حفظ الأعضاء",
+  "ng_room_members_saved": "تم تحديث أعضاء الغرفة.",
+  "ng_room_changed_reloaded": "تغيّرت هذه الغرفة. أُعيد تحميل أحدث الإعدادات.",
+  "ng_room_disband_section": "منطقة الخطر",
+  "ng_room_disband": "حلّ الغرفة",
+  "ng_room_disband_hint": "يُغلق الحلّ هذه الغرفة نهائيًا ويوقف أعمالها.",
+  "ng_room_disband_confirm_title": "هل تريد حلّ {name}؟",
+  "ng_room_disband_confirm_body": "هذا الإجراء نهائي ولا يمكن التراجع عنه. سيتم إيقاف أي عمل جارٍ في هذه الغرفة.",
+  "ng_room_disbanded": "تم حلّ الغرفة.",
+  "ng_room_options": "خيارات {name}",
+  "ng_room_no_server_settings": "لا يدعم خادم Hermes هذا تغيير إعدادات الغرفة من Ares.",
+  "ng_h1se_inbox_title": "البريد الوارد",
+  "ng_h1se_inbox_running": "قيد التشغيل",
+  "ng_h1se_inbox_unread": "غير مقروء",
+  "ng_h1se_inbox_unread_count": "{count} غير مقروء",
+  "@ng_h1se_inbox_unread_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_inbox_no_preview": "لا توجد معاينة متاحة",
+  "ng_h1se_inbox_empty_title": "البريد الوارد فارغ",
+  "ng_h1se_inbox_empty_body": "ستظهر هنا المهام المجدولة المضبوطة للتسليم إلى البريد الوارد.",
+  "ng_h1se_inbox_load_failed": "تعذّر تحميل البريد الوارد",
+  "ng_h1se_inbox_mark_read": "تحديد كمقروء",
+  "ng_h1se_inbox_mark_unread": "تحديد كغير مقروء",
+  "ng_h1se_inbox_mark_read_failed": "تعذّر تحديث حالة القراءة",
+  "ng_h1se_inbox_search_hint": "تصفية عمليات البريد الوارد",
+  "ng_h1se_inbox_refresh": "تحديث البريد الوارد",
+  "ng_h1se_hk_title": "صيانة الجلسات",
+  "ng_h1se_hk_subtitle": "الإحصاءات، الحذف الجماعي، التنظيف، التصدير والاستيراد",
+  "ng_h1se_hk_stats_section": "إحصاءات المخزن",
+  "ng_h1se_hk_stat_total": "الإجمالي",
+  "ng_h1se_hk_stat_active": "نشطة",
+  "ng_h1se_hk_stat_archived": "مؤرشفة",
+  "ng_h1se_hk_stat_messages": "الرسائل",
+  "ng_h1se_hk_actions_section": "الصيانة",
+  "ng_h1se_hk_delete_empty": "حذف المحادثات الفارغة ({count})",
+  "@ng_h1se_hk_delete_empty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_none": "لا توجد محادثات فارغة للحذف",
+  "ng_h1se_hk_delete_empty_confirm_title": "حذف {count} محادثات فارغة؟",
+  "@ng_h1se_hk_delete_empty_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_confirm_body": "سيؤدي هذا إلى إزالة {count} محادثات فارغة منتهية نهائياً. تبقى المحادثات النشطة والمؤرشفة.",
+  "@ng_h1se_hk_delete_empty_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_deleted_empty_result": "تم حذف {count} محادثات فارغة.",
+  "@ng_h1se_hk_deleted_empty_result": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune": "تنظيف المحادثات القديمة",
+  "ng_h1se_hk_prune_subtitle": "إزالة المحادثات المنتهية الأقدم من عدد أيام محدد",
+  "ng_h1se_hk_prune_days_label": "أقدم من (أيام)",
+  "ng_h1se_hk_prune_include_archived": "تضمين المحادثات المؤرشفة",
+  "ng_h1se_hk_prune_preview": "التحقق من العدد المطابق",
+  "ng_h1se_hk_prune_invalid_days": "أدخل يوماً واحداً على الأقل.",
+  "ng_h1se_hk_prune_none_matched": "لا توجد محادثات منتهية تطابق هذا الحد.",
+  "ng_h1se_hk_prune_confirm_title": "تنظيف {count} محادثات؟",
+  "@ng_h1se_hk_prune_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_body": "سيتم حذف {count} محادثات منتهية أقدم من {days} يوماً نهائياً.",
+  "@ng_h1se_hk_prune_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_skipped": "سيتم تخطي {skipped} محادثات نشطة.",
+  "@ng_h1se_hk_prune_confirm_skipped": {
+    "placeholders": {
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_done": "تم تنظيف {count} محادثات.",
+  "@ng_h1se_hk_prune_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import": "استيراد المحادثات (JSON)",
+  "ng_h1se_hk_import_subtitle": "استعادة ملفات JSON المصدرة إلى هذا الملف الشخصي",
+  "ng_h1se_hk_import_done": "تم استيراد {imported} محادثات (تم تخطي {skipped}).",
+  "@ng_h1se_hk_import_done": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import_invalid": "هذا الملف ليس تصدير JSON صالحاً للجلسات.",
+  "ng_h1se_hk_export_chat": "تصدير المحادثة بصيغة JSON",
+  "ng_h1se_hk_export_saved": "تم تصدير المحادثة بصيغة JSON.",
+  "ng_h1se_hk_chats_section": "المحادثات",
+  "ng_h1se_hk_select_all": "تحديد الكل",
+  "ng_h1se_hk_clear_selection": "مسح",
+  "ng_h1se_hk_delete_selected": "حذف المحدد ({count})",
+  "@ng_h1se_hk_delete_selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_title": "حذف {count} محادثات؟",
+  "@ng_h1se_hk_bulk_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_body": "سيتم حذف {count} محادثات محددة نهائياً.",
+  "@ng_h1se_hk_bulk_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted": "تم حذف {count} محادثات.",
+  "@ng_h1se_hk_bulk_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted_with_skipped": "تم حذف {deleted} محادثات (تم تخطي {skipped} نشطة).",
+  "@ng_h1se_hk_bulk_deleted_with_skipped": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_unavailable": "صيانة الجلسات غير متوفرة",
+  "ng_h1se_hk_unavailable_body": "لا يدعم خادم Hermes هذا مسارات صيانة الجلسات.",
+  "ng_h1se_hk_load_failed": "تعذّر تحميل بيانات صيانة الجلسات",
+  "ng_h1se_undo_last_turn": "التراجع عن آخر دور",
+  "ng_h1se_undo_done": "تم التراجع عن آخر دور (أُزيلت {count} رسائل).",
+  "@ng_h1se_undo_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_undo_nothing": "لا يوجد ما يمكن التراجع عنه.",
+  "ng_h1se_undo_usage": "الاستخدام: /undo [N] (عدد صحيح موجب من الأدوار).",
+  "ng_h1se_undo_busy_running": "أوقف الرد الحالي أولاً، ثم تراجع.",
+  "ng_h1se_undo_busy_compressing": "عملية /compress قيد التشغيل؛ جرّب التراجع بعد انتهائها.",
+  "ng_h1se_queue_held_banner": "قائمة الانتظار معلّقة بعد الإيقاف",
+  "ng_h1se_queue_held_count": "قائمة الانتظار معلّقة بعد الإيقاف ({count} بالانتظار)",
+  "@ng_h1se_queue_held_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_queue_resume": "استئناف القائمة",
+  "ng_h1se_queue_resumed": "تم استئناف قائمة الانتظار.",
+  "ng_h1se_queue_held_subtitle": "تبقى الرسائل المنتظرة متوقفة مؤقتاً حتى تستأنف أو ترسل رسالة جديدة.",
+  "ng_h1tt_show_all": "عرض الكل",
+  "ng_h1tt_show_all_with_size": "عرض الكل ({size})",
+  "@ng_h1tt_show_all_with_size": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_loading_full_message": "جارٍ تحميل الرسالة الكاملة…",
+  "ng_h1tt_full_message_failed": "تعذّر تحميل الرسالة الكاملة",
+  "ng_h1tt_retry": "إعادة المحاولة",
+  "ng_h1tt_load_more_prompts": "تحميل المزيد من المطالبات",
+  "ng_h1tt_viewing_earlier_history": "عرض السجل السابق",
+  "ng_h1tt_jump_to_latest": "الانتقال إلى الأحدث",
+  "ng_h1tt_timeline_count": "{loaded} من {total} مطالبة",
+  "@ng_h1tt_timeline_count": {
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1tt_timeline_loading_page": "جارٍ الانتقال إلى المطالبة…",
+  "ng_h1tt_timeline_jump_failed": "تعذّر تحميل هذا الجزء من النص",
+  "ng_h1tt_sticky_prompt_label": "الانتقال إلى المطالبة: {preview}",
+  "@ng_h1tt_sticky_prompt_label": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_rail_label": "الجدول الزمني للمحادثة",
+  "ng_h1tt_timeline_marker_label": "المطالبة {index} من {total}: {preview}",
+  "@ng_h1tt_timeline_marker_label": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_position": "{index} / {total}",
+  "@ng_h1tt_timeline_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1pa_search_hint": "ابحث عن أمر أو الصق معرّف جلسة",
+  "ng_h1pa_cache_warm": "ذاكرة تخزين المطالبة جاهزة لمدة {time}",
+  "@ng_h1pa_cache_warm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1pa_cache_cold": "انتهت صلاحية ذاكرة تخزين المطالبة",
+  "ng_h1pa_turn_time": "مدة الدور: {time}",
+  "@ng_h1pa_turn_time": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_title": "إزالة {name}؟",
+  "@ng_h1ad_mcp_remove_server_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_body": "سيؤدي هذا إلى إزالة {name} من خوادم MCP لهذا الملف الشخصي.",
+  "@ng_h1ad_mcp_remove_server_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_sign_in": "تسجيل الدخول",
+  "ng_h1ad_mcp_oauth_title": "تسجيل الدخول إلى {name}",
+  "@ng_h1ad_mcp_oauth_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_starting": "جارٍ بدء تسجيل الدخول عبر OAuth...",
+  "ng_h1ad_mcp_oauth_waiting": "أكمل تسجيل الدخول باستخدام متصفحك، ثم عد إلى هنا.",
+  "ng_h1ad_mcp_oauth_open_browser": "فتح في المتصفح",
+  "ng_h1ad_mcp_oauth_browser_failed": "تعذر فتح المتصفح تلقائياً. افتح هذا الرابط يدوياً:",
+  "ng_h1ad_mcp_oauth_approved": "تم تسجيل الدخول إلى {name}.",
+  "@ng_h1ad_mcp_oauth_approved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_approved_tools": "تم تسجيل الدخول إلى {name} (تتوفر {count} أدوات).",
+  "@ng_h1ad_mcp_oauth_approved_tools": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_failed": "فشل تسجيل الدخول: {error}",
+  "@ng_h1ad_mcp_oauth_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_timeout": "انتهت مهلة انتظار التفويض في المتصفح.",
+  "ng_h1ad_mcp_oauth_cancelled": "تم إلغاء تسجيل الدخول.",
+  "ng_h1ad_mcp_tool_filter": "مرشح الأدوات",
+  "ng_h1ad_mcp_tool_filter_title": "مرشح الأدوات لـ {name}",
+  "@ng_h1ad_mcp_tool_filter_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_mode": "وضع التصفية",
+  "ng_h1ad_mcp_filter_all": "كل الأدوات",
+  "ng_h1ad_mcp_filter_include": "تضمين الأدوات المدرجة فقط",
+  "ng_h1ad_mcp_filter_exclude": "استبعاد الأدوات المدرجة",
+  "ng_h1ad_mcp_filter_names_label": "أسماء الأدوات (اسم في كل سطر أو مفصولة بفواصل)",
+  "ng_h1ad_mcp_filter_load_tools": "تحميل أدوات الخادم",
+  "ng_h1ad_mcp_filter_summary_include": "تضمين: {count}",
+  "@ng_h1ad_mcp_filter_summary_include": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_summary_exclude": "استبعاد: {count}",
+  "@ng_h1ad_mcp_filter_summary_exclude": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_plugin_badge": "إضافة: {plugin}",
+  "@ng_h1ad_mcp_plugin_badge": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_badge": "OAuth",
+  "ng_h1ad_mcp_error_not_removed": "لم تتم إزالة الخادم.",
+  "ng_h1ad_mcp_error_oauth_missing": "لم تُرجع البوابة مسار OAuth.",
+  "ng_h1ad_mcp_error_invalid_auth_url": "أرجعت البوابة رابط تفويض غير صالح.",
+  "ng_h1ad_mcp_error_filter_not_saved": "لم يتم حفظ مرشح الأدوات.",
+  "ng_h1ad_ts_api_keys": "مفاتيح API",
+  "ng_h1ad_ts_api_keys_note": "المفاتيح للكتابة فقط ولا تتم قراءتها مجدداً داخل التطبيق.",
+  "ng_h1ad_ts_key_set": "مُعَدّ",
+  "ng_h1ad_ts_key_not_set": "غير محدد",
+  "ng_h1ad_ts_key_hint_replace": "أدخل قيمة جديدة للاستبدال",
+  "ng_h1ad_ts_key_hint_enter": "أدخل مفتاح API",
+  "ng_h1ad_ts_save_keys": "حفظ مفاتيح API",
+  "ng_h1ad_ts_keys_saved": "تم حفظ مفاتيح API.",
+  "ng_h1ad_ts_model_section": "النموذج",
+  "ng_h1ad_ts_model_label": "نموذج التوليد",
+  "ng_h1ad_ts_model_saved": "تم تحديث النموذج.",
+  "ng_h1ad_ts_error_enter_key": "أدخل مفتاح API واحداً على الأقل.",
+  "ng_h1ad_ts_error_toggle_failed": "تعذر تحديث مجموعة الأدوات.",
+  "ng_h1ad_ts_error_keys_not_saved": "لم يتم حفظ مفاتيح API.",
+  "ng_h1ad_ts_error_choose_model": "اختر نموذجاً.",
+  "ng_h1ad_ts_error_model_not_saved": "لم يتم حفظ النموذج.",
+  "ng_h1ad_hub_check_updates": "التحقق من التحديثات",
+  "ng_h1ad_hub_checking_updates": "جارٍ التحقق من التحديثات...",
+  "ng_h1ad_hub_updates_available": "تتوفر {count} تحديثات للمهارات",
+  "@ng_h1ad_hub_updates_available": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_no_updates": "جميع مهارات المركز محدّثة.",
+  "ng_h1ad_hub_update_badge": "يتوفر تحديث",
+  "ng_h1ad_hub_section_title": "مركز المهارات",
+  "ng_h1ad_hub_tab_official": "الدليل الرسمي",
+  "ng_h1ad_hub_tab_search": "البحث في المركز",
+  "ng_h1ad_hub_source_label": "المصدر",
+  "ng_h1ad_hub_source_all": "كل المصادر",
+  "ng_h1ad_hub_source_rate_limited": "{label} (مقيد بمعدل الطلبات)",
+  "@ng_h1ad_hub_source_rate_limited": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_search_label": "ابحث عن المهارات",
+  "ng_h1ad_hub_search_button": "بحث",
+  "ng_h1ad_hub_featured": "مميز",
+  "ng_h1ad_hub_no_results": "لم يتم العثور على مهارات مطابقة.",
+  "ng_h1ad_hub_empty_official": "لم يتم العثور على مهارات رسمية اختيارية.",
+  "ng_h1ad_hub_timed_out": "انتهت مهلة بعض المصادر: {sources}",
+  "@ng_h1ad_hub_timed_out": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview": "معاينة",
+  "ng_h1ad_hub_preview_loading": "جارٍ تحميل معاينة المهارة...",
+  "ng_h1ad_hub_preview_files": "الملفات ({count})",
+  "@ng_h1ad_hub_preview_files": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview_empty_md": "لا تحتوي هذه المهارة على محتوى SKILL.md.",
+  "ng_h1ad_hub_installed": "مثبّت",
+  "ng_h1ad_hub_uninstall_title": "إلغاء تثبيت {name}؟",
+  "@ng_h1ad_hub_uninstall_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall_body": "سيؤدي هذا إلى إزالة مهارة المركز {name} من هذا الملف الشخصي.",
+  "@ng_h1ad_hub_uninstall_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall": "إلغاء التثبيت",
+  "ng_h1ad_hub_error_preview_missing": "لم يتم إرجاع معاينة المهارة.",
+  "ng_h1ad_mcp_edit_config": "تعديل الإعدادات",
+  "ng_h1ad_mcp_config_title": "إعدادات MCP",
+  "ng_h1ad_mcp_config_hint": "يعدّل قسم mcp_servers في config.yaml. تتم إدارة الخوادم الموفَّرة من الإضافات بشكل منفصل.",
+  "ng_h1ad_mcp_config_loading": "جارٍ تحميل الإعدادات...",
+  "ng_h1ad_mcp_config_save": "حفظ",
+  "ng_h1ad_mcp_config_saving": "جارٍ الحفظ...",
+  "ng_h1ad_mcp_config_discard_title": "تجاهل التغييرات غير المحفوظة؟",
+  "ng_h1ad_mcp_config_discard_body": "لم يتم حفظ تعديلاتك على إعدادات MCP.",
+  "ng_h1ad_mcp_config_keep_editing": "متابعة التعديل",
+  "ng_h1ad_mcp_config_discard": "تجاهل",
+  "ng_h1ad_mcp_config_parse_error": "JSON غير صالح في السطر {line}، العمود {column}: {error}",
+  "@ng_h1ad_mcp_config_parse_error": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_root_object": "يجب أن تكون الإعدادات كائن JSON.",
+  "ng_h1ad_mcp_config_wrap_server": "ضع إدخال الخادم داخل mcpServers مع اسم للخادم.",
+  "ng_h1ad_mcp_config_wrapper_object": "يجب أن يكون mcpServers كائن JSON يربط أسماء الخوادم بإعداداتها.",
+  "ng_h1ad_mcp_config_entry_name_empty": "يجب أن يكون لكل خادم MCP اسم غير فارغ.",
+  "ng_h1ad_mcp_config_entry_object": "يجب أن يكون الخادم '{name}' كائن JSON.",
+  "@ng_h1ad_mcp_config_entry_object": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_notice": "تم إخفاء بعض قيم بيانات الاعتماد عند التحميل ({fields}). استبدل كل قيمة مخفية بالسر الحقيقي أو بمرجع متغير بيئة قبل الحفظ.",
+  "@ng_h1ad_mcp_config_redacted_notice": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_refuse": "لا يمكن حفظ قيم بيانات اعتماد مخفية ({fields}). استبدلها بالسر الحقيقي أو بمرجع متغير بيئة.",
+  "@ng_h1ad_mcp_config_redacted_refuse": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_error_config_not_saved": "لم يتم حفظ إعدادات MCP.",
+  "ng_h1ad_mcp_error_redacted_credentials": "لا يمكن حفظ قيم بيانات اعتماد مخفية. استبدلها بالسر الحقيقي أو بمرجع متغير بيئة.",
+  "ng_h1ad_skill_new": "مهارة جديدة",
+  "ng_h1ad_skill_create_title": "مهارة جديدة",
+  "ng_h1ad_skill_create_hint": "ينشئ ملف SKILL.md محلياً لهذا الملف الشخصي.",
+  "ng_h1ad_skill_name_label": "الاسم",
+  "ng_h1ad_skill_name_hint": "my-skill",
+  "ng_h1ad_skill_category_label": "الفئة (اختياري)",
+  "ng_h1ad_skill_category_hint": "devops",
+  "ng_h1ad_skill_description_label": "الوصف",
+  "ng_h1ad_skill_description_helper": "جملة تشغيل قصيرة (الحد الافتراضي للفهرس 60 حرفاً، وبحد أقصى 1024 حرفاً).",
+  "ng_h1ad_skill_body_label": "التعليمات (محتوى SKILL.md)",
+  "ng_h1ad_skill_create_button": "إنشاء مهارة",
+  "ng_h1ad_skill_creating": "جارٍ الإنشاء...",
+  "ng_h1ad_skill_discard_title": "تجاهل المهارة الجديدة؟",
+  "ng_h1ad_skill_discard_body": "لم يتم إنشاء مسودة المهارة.",
+  "ng_h1ad_skill_err_name_required": "اسم المهارة مطلوب.",
+  "ng_h1ad_skill_err_name_too_long": "يجب ألا يتجاوز اسم المهارة {max} حرفاً.",
+  "@ng_h1ad_skill_err_name_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_name_invalid": "استخدم أحرفاً صغيرة وأرقاماً وشرطات ونقاطاً وشرطات سفلية، على أن يبدأ بحرف أو رقم.",
+  "ng_h1ad_skill_err_category_too_long": "يجب ألا تتجاوز الفئة {max} حرفاً.",
+  "@ng_h1ad_skill_err_category_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_category_invalid": "يجب أن تكون الفئة اسماً واحداً بأحرف صغيرة وأرقام وشرطات ونقاط وشرطات سفلية.",
+  "ng_h1ad_skill_err_description_required": "الوصف مطلوب.",
+  "ng_h1ad_skill_err_description_too_long": "يجب ألا يتجاوز الوصف {max} حرفاً.",
+  "@ng_h1ad_skill_err_description_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_body_required": "تعليمات المهارة مطلوبة.",
+  "ng_h1ad_skill_err_content_too_long": "يتجاوز محتوى SKILL.md الحد الأقصى البالغ {max} حرف.",
+  "@ng_h1ad_skill_err_content_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_error_not_created": "لم يتم إنشاء المهارة.",
+  "ng_h1cr_remove_reference": "إزالة {label}",
+  "@ng_h1cr_remove_reference": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cr_mention_session_meta": "ربط محادثة سابقة",
+  "ng_h1cr_no_matching_sessions": "لا توجد محادثات مطابقة",
+  "ng_h1cr_untitled_chat": "محادثة بدون عنوان",
+  "ng_h1cr_add_to_chat": "إضافة للمحادثة",
+  "ng_h1ev_restoring_history": "جارٍ استعادة سجل المحادثة…",
+  "ng_h1ev_restore_history_failed": "تعذّرت استعادة سجل المحادثة.",
+  "ng_h1vs_streaming_dictation_live": "النسخ المباشر",
+  "ng_h1vs_streaming_tts_speaking": "يتحدث مباشرة",
+  "ng_h1vs_stop_speaking": "إيقاف التحدث",
+  "ng_h1ba_annotate_button": "تعليق توضيحي",
+  "ng_h1ba_annotate_stop": "إيقاف التعليقات",
+  "ng_h1ba_annotate_banner_hint": "انقر على عنصر أو اسحب مربعاً لتثبيته",
+  "ng_h1ba_annotate_add_to_chat": "إضافة إلى المحادثة ({count})",
+  "@ng_h1ba_annotate_add_to_chat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_area": "منطقة ({width}×{height})",
+  "@ng_h1ba_annotate_pin_area": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_remove_pin": "إزالة الدبوس {number}",
+  "@ng_h1ba_annotate_remove_pin": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_dialog_title": "دبوس {number}",
+  "@ng_h1ba_annotate_pin_dialog_title": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_note_hint": "أضف تعليقاً إلى Hermes…",
+  "ng_h1ba_annotate_save_note": "حفظ",
+  "ng_h1ba_annotate_cap_reached": "تم الوصول إلى الحد الأقصى للدبابيس ({max})",
+  "@ng_h1ba_annotate_cap_reached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_no_screenshot_platform": "لا تتوفر لقطة شاشة على هذه المنصة",
+  "ng_h1ba_annotate_no_screenshot_secret": "تم تخطي لقطة الشاشة (حقل حساس)",
+  "ng_h1ba_annotate_no_screenshot_failed": "لقطة الشاشة غير متوفرة",
+  "ng_h1ba_annotate_added_to_chat": "تمت الإضافة إلى مسودة المحادثة",
+  "ng_h1ba_annotate_failed": "تعذر بدء وضع التعليقات",
+  "ng_h1ba_annotate_done": "تم",
+  "ng_h1ba_annotate_no_screenshot_zoom": "تم تخطي لقطة الشاشة (عدم تطابق التكبير أو إطار العرض)",
+  "ng_h1mg_wa_setup_title": "ربط WhatsApp عبر رمز QR",
+  "ng_h1mg_wa_setup_subtitle": "إقران WhatsApp برمز QR على هذا الملف الشخصي",
+  "ng_h1mg_wa_mode_label": "وضع WhatsApp",
+  "ng_h1mg_wa_mode_bot": "بوت مخصص",
+  "ng_h1mg_wa_mode_self_chat": "المحادثة الذاتية",
+  "ng_h1mg_wa_allowed_users_label": "أرقام الهواتف المسموح بها (اختياري، مفصولة بفواصل)",
+  "ng_h1mg_wa_reset_session": "استبدال جلسة WhatsApp الحالية",
+  "ng_h1mg_wa_start": "بدء الإقران برمز QR",
+  "ng_h1mg_wa_cancel": "إلغاء الإقران",
+  "ng_h1mg_wa_starting": "جارٍ بدء إقران WhatsApp…",
+  "ng_h1mg_wa_installing": "جارٍ تثبيت جسر WhatsApp…",
+  "ng_h1mg_wa_scan_hint": "افتح WhatsApp على هاتفك، واضغط على الأجهزة المرتبطة، وامسح هذا الرمز.",
+  "ng_h1mg_wa_qr_semantics": "رمز QR لإقران WhatsApp",
+  "ng_h1mg_wa_connected": "تم ربط WhatsApp",
+  "ng_h1mg_wa_linked_account": "الحساب المرتبط: {account}",
+  "@ng_h1mg_wa_linked_account": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_wa_apply": "حفظ وتفعيل WhatsApp",
+  "ng_h1mg_wa_expired": "انتهت صلاحية رمز QR لـ WhatsApp. ابدأ إقراناً جديداً للمحاولة مرة أخرى.",
+  "ng_h1mg_wa_start_again": "البدء من جديد",
+  "ng_h1mg_wa_busy": "هناك إعداد WhatsApp آخر نشط أو أن WhatsApp قيد الاستخدام حالياً.",
+  "ng_h1mg_wa_not_ready": "لا يزال WhatsApp يُنهي الإقران. انتظر لحظة وحاول الحفظ مجدداً.",
+  "ng_h1mg_wa_failed": "فشل إقران WhatsApp. ابدأ إقراناً جديداً للمحاولة مرة أخرى.",
+  "ng_h1mg_wa_saved_restarting": "تم حفظ WhatsApp وتفعيله. طُلب إعادة تشغيل البوابة.",
+  "ng_h1mg_wa_saved_restart_required": "تم حفظ WhatsApp وتفعيله. لا تزال إعادة تشغيل البوابة مطلوبة.",
+  "ng_h1mg_wa_cancelled": "تم إلغاء إقران WhatsApp.",
+  "ng_h1mg_wa_poll_retrying": "لا يزال بانتظار WhatsApp. جارٍ إعادة المحاولة…",
+  "ng_h1mg_wa_close": "إغلاق",
+  "ng_h1mg_room_members_range_note": "تتسع الغرف من 2 إلى 6 أعضاء.",
+  "ng_h1mg_room_members_max_reached": "تم اختيار الحد الأقصى وهو 6 أعضاء.",
+  "ng_h1mg_room_pending_actions_title": "إجراءات الغرفة المعلّقة",
+  "ng_h1mg_room_approval_prompt": "{name} يحتاج إلى موافقة",
+  "@ng_h1mg_room_approval_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_approval_action_label": "الإجراء",
+  "ng_h1mg_room_approval_command_label": "الأمر",
+  "ng_h1mg_room_approval_details_missing": "تفاصيل الموافقة غير مكتملة. حدّث قبل السماح.",
+  "ng_h1mg_room_approval_allow_once": "السماح مرة واحدة",
+  "ng_h1mg_room_approval_deny": "رفض",
+  "ng_h1mg_room_approval_blocks_send": "حسم الموافقة المعلّقة مطلوب قبل إرسال رسالة جديدة.",
+  "ng_h1mg_room_retry_prompt": "{name} يحتاج إلى تأكيد لإعادة المحاولة",
+  "@ng_h1mg_room_retry_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_retry_action": "إعادة المحاولة",
+  "ng_h1mg_room_discard_prompt": "لدى {name} دور غير مؤكد",
+  "@ng_h1mg_room_discard_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_discard_action": "تجاهل",
+  "ng_h1mg_room_discard_confirm_title": "تجاهل الدور غير المؤكد؟",
+  "ng_h1mg_room_discard_confirm_body": "قد يكون الدور الخاص بـ {name} قد بدأ بالفعل. يؤدي التجاهل إلى إزالته من هذه الغرفة.",
+  "@ng_h1mg_room_discard_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_paused": "توقفت مؤقتاً بعد {count} رسالة",
+  "@ng_h1mg_room_continue_paused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_action": "متابعة",
+  "ng_h1mg_room_continued_notice": "استؤنفت المناقشة",
+  "ng_h1mg_room_attach_file": "إرفاق ملف",
+  "ng_h1mg_room_uploading_attachment": "جارٍ رفع المرفق…",
+  "ng_h1mg_room_attachment_too_large": "يتجاوز المرفق حد 15 ميغابايت.",
+  "ng_h1mg_room_attachment_limit_reached": "بحد أقصى 8 مرفقات لكل رسالة.",
+  "ng_h1mg_room_attachment_upload_failed": "تعذر رفع المرفق.",
+  "ng_h1mg_room_attachment_download": "تنزيل {name}",
+  "@ng_h1mg_room_attachment_download": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_saved": "تم حفظ {name}.",
+  "@ng_h1mg_room_attachment_saved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_download_failed": "تعذر تنزيل المرفق.",
+  "ng_h1mg_room_remove_attachment": "إزالة {name}",
+  "@ng_h1mg_room_remove_attachment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_action_failed": "فشل إجراء الغرفة: {detail}",
+  "@ng_h1mg_room_action_failed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_disbanded_notice": "تم حل هذه الغرفة وهي للقراءة فقط.",
+  "ng_h1mg_channel_test_action": "اختبار الاتصال",
+  "ng_h1mg_channel_testing": "جارٍ الاختبار…",
+  "ng_h1mg_channel_test_unsupported": "اختبار الاتصال غير مدعوم على هذه البوابة.",
+  "ng_h1mg_channel_test_failed": "تعذّر اختبار الاتصال.",
+  "ng_h1mg_channel_relay_managed_badge": "مرحل البوت المشترك",
+  "ng_h1mg_catalog_section_title": "منصات المراسلة المتاحة",
+  "ng_h1mg_catalog_badge_official": "رسمي",
+  "ng_h1mg_catalog_badge_verified": "موثّق",
+  "ng_h1mg_catalog_disclosure_label": "ملاحظة",
+  "ng_h1mg_catalog_install_action": "تثبيت",
+  "ng_h1mg_catalog_installing": "جارٍ التثبيت…",
+  "ng_h1mg_catalog_install_confirm_title": "تثبيت {title}؟",
+  "@ng_h1mg_catalog_install_confirm_title": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_confirm_body": "هل تريد تثبيت وتفعيل إضافة المراسلة {title} على {scope}؟",
+  "@ng_h1mg_catalog_install_confirm_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_blocked_command": "التثبيت من الطرفية: {command}",
+  "@ng_h1mg_catalog_blocked_command": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_installed_success": "تم تثبيت {title} وتفعيله.",
+  "@ng_h1mg_catalog_installed_success": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_failed": "تعذّر تثبيت {title}.",
+  "@ng_h1mg_catalog_install_failed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_section_title": "مرحل المراسلة",
+  "ng_h1mg_relay_section_subtitle": "اربط حسابات الدردشة بالبوت المشترك لهذه البوابة.",
+  "ng_h1mg_relay_not_ready": "مرحل المراسلة غير جاهز بعد. تأكد من تشغيل البوابة وحاول مجدداً.",
+  "ng_h1mg_relay_not_configured": "لا توجد منصات مرحل نشطة على هذا المثيل.",
+  "ng_h1mg_relay_portal_managed": "يتم ربط الحسابات لهذا الوكيل عبر Nous Portal.",
+  "ng_h1mg_relay_open_portal": "فتح Portal",
+  "ng_h1mg_relay_linked_accounts": "الحسابات المرتبطة",
+  "ng_h1mg_relay_no_linked_accounts": "لا توجد حسابات مرتبطة بعد.",
+  "ng_h1mg_relay_link_action": "ربط {platform}",
+  "@ng_h1mg_relay_link_action": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_another": "ربط حساب {platform} آخر",
+  "@ng_h1mg_relay_link_another": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_send_command_hint": "أرسل هذا الأمر لمرة واحدة إلى البوت المشترك:",
+  "ng_h1mg_relay_copy_command": "نسخ الأمر",
+  "ng_h1mg_relay_copied": "تم نسخ الأمر.",
+  "ng_h1mg_relay_open_bot": "فتح البوت المشترك",
+  "ng_h1mg_relay_qr_semantics": "رمز QR لفتح البوت المشترك لمنصة {platform}",
+  "@ng_h1mg_relay_qr_semantics": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_waiting": "بانتظار تأكيد الربط…",
+  "ng_h1mg_relay_linked_success": "تم ربط حساب {platform}.",
+  "@ng_h1mg_relay_linked_success": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_expired": "انتهت صلاحية رمز الربط. ابدأ من جديد للحصول على رمز جديد.",
+  "ng_h1mg_relay_link_refused": "تم رفض طلب الربط.",
+  "ng_h1mg_relay_link_no_new_account": "لم يتم ربط أي حساب {platform} جديد.",
+  "@ng_h1mg_relay_link_no_new_account": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_cancel_link": "إلغاء الربط",
+  "ng_h1mg_relay_unlink_action": "إلغاء الربط",
+  "ng_h1mg_relay_unlink_confirm_title": "إلغاء ربط الحساب؟",
+  "ng_h1mg_relay_unlink_confirm_body": "إزالة {account} من {platform}؟ سيتوقف عن الوصول إلى هذا الوكيل حتى تتم إعادة ربطه.",
+  "@ng_h1mg_relay_unlink_confirm_body": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_unlinked_success": "تم إلغاء ربط الحساب.",
+  "ng_h1mg_relay_open_url_failed": "تعذّر فتح الرابط في المتصفح.",
+  "ng_h1mg_relay_request_failed": "تعذّر إتمام إجراء المرحل.",
+  "ng_h1cp_cloud_machines_title": "أجهزة السحابة",
+  "ng_h1cp_cloud_refresh": "تحديث",
+  "ng_h1cp_cloud_no_accounts": "سجّل دخول Hermes إلى Nous Portal لعرض أجهزتك السحابية هنا.",
+  "ng_h1cp_cloud_no_machines": "لا توجد أجهزة سحابية في هذا الفريق بعد.",
+  "ng_h1cp_cloud_scope_required": "تسجيل الدخول هذا يسبق صلاحية Hermes Cloud. أعد تسجيل الدخول إلى Nous لإدارة الأجهزة السحابية.",
+  "ng_h1cp_cloud_list_stale": "تعذّر تحديث قائمة الأجهزة. يتم عرض آخر قائمة محفوظة.",
+  "ng_h1cp_cloud_load_failed": "تعذّر تحميل أجهزة Hermes Cloud.",
+  "ng_h1cp_cloud_status_running": "قيد التشغيل",
+  "ng_h1cp_cloud_status_sleeping": "في وضع السكون",
+  "ng_h1cp_cloud_status_starting": "جارٍ التشغيل",
+  "ng_h1cp_cloud_status_stopped": "متوقف",
+  "ng_h1cp_cloud_status_error": "خطأ",
+  "ng_h1cp_cloud_health_degraded": "أداء منخفض",
+  "ng_h1cp_cloud_health_unhealthy": "غير سليم",
+  "ng_h1cp_cloud_this_device": "هذا الجهاز",
+  "ng_h1cp_cloud_this_device_desc": "البوابة المتصل بها حالياً.",
+  "ng_h1cp_cloud_missing": "لم يعد في هذا الفريق",
+  "ng_h1cp_cloud_disconnected": "غير متصل",
+  "ng_h1cp_cloud_connect": "اتصال",
+  "ng_h1cp_cloud_start": "تشغيل",
+  "ng_h1cp_cloud_reconnect": "إعادة الاتصال",
+  "ng_h1cp_cloud_start_confirm_title": "تشغيل الجهاز السحابي؟",
+  "ng_h1cp_cloud_start_confirm_body": "سيؤدي تشغيل {name} إلى إيقاظه على Hermes Cloud واستهلاك رصيد Nous Cloud أثناء تشغيله.",
+  "@ng_h1cp_cloud_start_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_start_min_balance": "الحد الأدنى للرصيد المطلوب من الخادم: {amount}.",
+  "@ng_h1cp_cloud_start_min_balance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_started": "{name} قيد التشغيل الآن.",
+  "@ng_h1cp_cloud_started": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_starting_notice": "جارٍ تشغيل {name}. حدّث القائمة قريباً للاتصال عندما يصبح جاهزاً.",
+  "@ng_h1cp_cloud_starting_notice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_connected": "تم حفظ وتخويل {name}.",
+  "@ng_h1cp_cloud_connected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_reconnected": "تمت إعادة اتصال {name}.",
+  "@ng_h1cp_cloud_reconnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_insufficient_balance": "رصيدك منخفض جداً لتشغيل هذا الجهاز. أضف رصيداً في Nous Portal ثم أعد المحاولة.",
+  "ng_h1cp_cloud_err_insufficient_balance_min": "يتطلب تشغيل هذا الجهاز رصيداً لا يقل عن {amount}. أضف رصيداً في Nous Portal ثم أعد المحاولة.",
+  "@ng_h1cp_cloud_err_insufficient_balance_min": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_rate_limited": "طلبات كثيرة جداً إلى Hermes Cloud. انتظر لحظة ثم أعد المحاولة.",
+  "ng_h1cp_cloud_err_rate_limited_wait": "يقوم Hermes Cloud بتقييد الطلبات مؤقتاً. أعد المحاولة بعد {seconds} ثانية.",
+  "@ng_h1cp_cloud_err_rate_limited_wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_signin_required": "انتهت صلاحية تسجيل الدخول إلى Nous Portal. أعد تسجيل الدخول على البوابة.",
+  "ng_h1cp_cloud_err_forbidden": "لا يملك حسابك صلاحية تنفيذ هذا الإجراء على هذا الجهاز.",
+  "ng_h1cp_cloud_err_not_ready": "هذا الجهاز ليس جاهزاً بعد. حدّث القائمة وأعد المحاولة.",
+  "ng_h1cp_cloud_err_not_found": "لم يعد هذا الجهاز في هذا الفريق. حدّث القائمة.",
+  "ng_h1cp_cloud_err_busy": "هذا الجهاز مشغول بتغيير آخر. أعد المحاولة قريباً.",
+  "ng_h1cp_cloud_err_unreachable": "تعذّر الوصول إلى Nous Portal. تحقّق من اتصال البوابة ثم أعد المحاولة.",
+  "ng_h1cp_billing_usage_title": "الاستخدام",
+  "ng_h1cp_billing_usage_plan": "الخطة",
+  "ng_h1cp_billing_usage_topup": "الشحن الإضافي",
+  "ng_h1cp_billing_usage_bar_summary": "المتبقي {remaining} من {total} (المُنفق {spent})",
+  "@ng_h1cp_billing_usage_bar_summary": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_pct_used": "تم استخدام {pct}%",
+  "@ng_h1cp_billing_usage_pct_used": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_total_spendable": "إجمالي الرصيد المتاح للإنفاق: {amount}",
+  "@ng_h1cp_billing_usage_total_spendable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_renews": "يتجدد في {when}",
+  "@ng_h1cp_billing_usage_renews": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_load": "التحقق من الاستخدام",
+  "ng_h1cp_billing_usage_refresh": "تحديث الاستخدام",
+  "ng_h1cp_billing_step_up_title": "الموافقة على الإنفاق عن بُعد",
+  "ng_h1cp_billing_step_up_needed": "يتطلب هذا الإجراء موافقة الفوترة في Nous Portal قبل تنفيذه.",
+  "ng_h1cp_billing_step_up_start": "الموافقة في المتصفح",
+  "ng_h1cp_billing_step_up_waiting": "بانتظار رمز التحقق من البوابة…",
+  "ng_h1cp_billing_step_up_enter_code": "افتح Nous Portal وأدخل الرمز {code} للموافقة على الوصول إلى الفوترة.",
+  "@ng_h1cp_billing_step_up_enter_code": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_step_up_open": "فتح صفحة الموافقة",
+  "ng_h1cp_billing_step_up_copy_code": "نسخ الرمز",
+  "ng_h1cp_billing_step_up_code_copied": "تم نسخ رمز التحقق.",
+  "ng_h1cp_billing_step_up_cancel": "إلغاء الموافقة",
+  "ng_h1cp_billing_step_up_granted": "تمت الموافقة على الإنفاق عن بُعد. يمكنك الآن إعادة محاولة التغيير.",
+  "ng_h1cp_billing_step_up_denied": "لم تُمنح موافقة الإنفاق عن بُعد. تأكد أنك مسؤول وفعّل الإنفاق عن بُعد في Nous Portal.",
+  "ng_h1cp_billing_step_up_expired": "انتهت صلاحية رمز الموافقة قبل تأكيده. ابدأ الموافقة مجدداً.",
+  "ng_h1cp_billing_step_up_cancelled": "تم إلغاء موافقة الإنفاق عن بُعد.",
+  "ng_h1cp_billing_step_up_unsupported": "لا تدعم هذه البوابة موافقة الفوترة داخل التطبيق. أدر الفوترة في Nous Portal.",
+  "ng_h1cp_billing_upgrade_ready": "تُحصَّل هذه الترقية من بطاقتك فوراً. راجع المبلغ قبل التأكيد.",
+  "ng_h1cp_billing_upgrade_action": "ترقية الخطة الآن",
+  "ng_h1cp_billing_upgrade_confirm_title": "تأكيد ترقية الخطة",
+  "ng_h1cp_billing_upgrade_confirm_amount": "الترقية إلى {plan} ({price}/شهرياً) وتحصيل {amount} الآن من بطاقتك المحفوظة؟",
+  "@ng_h1cp_billing_upgrade_confirm_amount": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated": "الترقية إلى {plan} ({price}/شهرياً) وتحصيل المبلغ النسبي الآن من بطاقتك المحفوظة؟",
+  "@ng_h1cp_billing_upgrade_confirm_prorated": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_amount_no_price": "الترقية إلى {plan} وتحصيل {amount} الآن من بطاقتك المحفوظة؟",
+  "@ng_h1cp_billing_upgrade_confirm_amount_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated_no_price": "الترقية إلى {plan} وتحصيل المبلغ النسبي الآن من بطاقتك المحفوظة؟",
+  "@ng_h1cp_billing_upgrade_confirm_prorated_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_credits_delta": "تغيير الرصيد الشهري: {delta}",
+  "@ng_h1cp_billing_upgrade_credits_delta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_done": "تمت الترقية إلى {plan}.",
+  "@ng_h1cp_billing_upgrade_done": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_already": "أنت بالفعل على خطة {plan}.",
+  "@ng_h1cp_billing_upgrade_already": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_requires_action": "يلزم تأكيد دفع إضافي في المتصفح لإتمام الترقية.",
+  "ng_h1cp_billing_upgrade_open_recovery": "إكمال التأكيد في المتصفح",
+  "ng_h1cp_billing_upgrade_payment_failed": "فشل دفع الترقية. حدّث طريقة الدفع في Nous Portal وحاول مجدداً.",
+  "ng_h1cp_billing_upgrade_unknown": "تعذر تأكيد حالة الترقية. حدّث الحالة قبل إعادة المحاولة حتى لا يُخصم المبلغ مرتين.",
+  "ng_h1cp_billing_upgrade_retry": "إعادة محاولة نفس الترقية",
+  "ng_h1cp_billing_upgrade_retry_body": "إعادة محاولة نفس طلب الترقية باستخدام نفس مفتاح عدم التكرار؟ لن يبدأ هذا ترقية ثانية.",
+  "ng_h1cp_billing_upgrade_unsupported": "لا تدعم هذه البوابة ترقية الخطط داخل التطبيق. قم بالترقية في Nous Portal.",
+  "ng_h1cp_billing_pending_cancel": "من المقرر إلغاء خطتك {plan} في {when}.",
+  "@ng_h1cp_billing_pending_cancel": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_pending_downgrade": "من المقرر تبديل خطتك إلى {plan} في {when}.",
+  "@ng_h1cp_billing_pending_downgrade": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_action": "استئناف الاشتراك",
+  "ng_h1cp_billing_keep_plan_action": "الاحتفاظ بالخطة الحالية",
+  "ng_h1cp_billing_resume_confirm_title": "استئناف الاشتراك؟",
+  "ng_h1cp_billing_resume_confirm_price": "إلغاء التغيير المجدول وإبقاء خطة {plan} ({price}/شهرياً) تتجدد تلقائياً؟",
+  "@ng_h1cp_billing_resume_confirm_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_confirm": "إلغاء التغيير المجدول وإبقاء خطة {plan} تتجدد تلقائياً؟",
+  "@ng_h1cp_billing_resume_confirm": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_done": "تم استئناف الاشتراك. تظل خطتك الحالية نشطة.",
+  "ng_h1cp_billing_auth_expired": "انتهت صلاحية جلسة الفوترة في Nous Portal أو تم إبطالها. أعد الربط في Nous Portal ثم حدّث.",
+  "ng_h1cp_billing_open_portal": "فتح Nous Portal",
+  "ng_h1cp_billing_recheck_status": "تحديث الحالة",
+  "ng_h1xm_peer_bots_section": "روبوتات على بوابات أخرى",
+  "ng_h1xm_peer_bots_hint": "اختر بوابة محفوظة لاكتشاف الروبوتات النظيرة لهذه الغرفة. يبقى اتصال الدردشة النشط دون تغيير.",
+  "ng_h1xm_peer_gateway_label": "البوابة النظيرة",
+  "ng_h1xm_peer_discover_action": "اكتشاف الروبوتات النظيرة",
+  "ng_h1xm_peer_discovering": "جارٍ فحص قدرات البوابة النظيرة…",
+  "ng_h1xm_peer_discover_failed": "تعذر فحص {gateway}: {reason}",
+  "@ng_h1xm_peer_discover_failed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_no_bots": "لم يتم العثور على روبوتات على {gateway}.",
+  "@ng_h1xm_peer_no_bots": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_ready_badge": "جاهز",
+  "ng_h1xm_peer_setup_needed": "لا يمكن لـ {gateway} إقراض هذا الروبوت بعد: {reason}",
+  "@ng_h1xm_peer_setup_needed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_setup_api_server": "فعّل خادم API هناك (gateway.platforms.api_server) وأعد تشغيل Hermes.",
+  "ng_h1xm_peer_setup_run_storage": "تأكد من أن Hermes يستطيع كتابة سجلات التشغيل الدائمة هناك ثم أعد تشغيله.",
+  "ng_h1xm_peer_setup_room_key": "تأكد من أن Hermes يستطيع إنشاء مفتاح RoomLink هناك.",
+  "ng_h1xm_peer_setup_approvals": "فعّل موافقات الأوامر اليدوية أو الذكية (approvals.mode) على ذلك الجهاز.",
+  "ng_h1xm_peer_setup_address": "اضبط عنوان HTTPS أو عنوان محلي قابل للوصول في gateway.room_link_url هناك.",
+  "ng_h1xm_peer_setup_background": "شغّل بوابة مستمرة هناك (hermes gateway run أو كخدمة).",
+  "ng_h1xm_peer_setup_update": "حدّث Hermes على ذلك الجهاز وحاول مرة أخرى.",
+  "ng_h1xm_peer_setup_generic": "حدّث Hermes هناك، وفعّل خادم API مع gateway.room_link_url، وأبقِ الموافقات مفعّلة.",
+  "ng_h1xm_peer_grant_confirm_title": "تفويض منحة غرفة عبر الأجهزة؟",
+  "ng_h1xm_peer_grant_confirm_body": "إصدار منح RoomLink محددة النطاق على البوابات النظيرة المختارة وتسجيلها على {home}: {targets}",
+  "@ng_h1xm_peer_grant_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "targets": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_grant_confirm_action": "تفويض وإضافة",
+  "ng_h1xm_peer_created_unjoined": "تم إنشاء الغرفة، لكن {names} لم ينضم بعد. استخدم إعادة الانضمام داخل الغرفة.",
+  "@ng_h1xm_peer_created_unjoined": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_room_authority_line": "الجهة المالكة: {gateway} · الحقبة {epoch}",
+  "@ng_h1xm_room_authority_line": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "epoch": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_badge_ready": "متصل",
+  "ng_h1xm_peer_badge_missing": "لم ينضم",
+  "ng_h1xm_peer_badge_reauth": "انتهت الصلاحية",
+  "ng_h1xm_peer_badge_offline": "غير متصل",
+  "ng_h1xm_peer_join_section": "أعضاء عبر الأجهزة",
+  "ng_h1xm_peer_status_missing": "لم ينضم {name} إلى هذه الغرفة بعد.",
+  "@ng_h1xm_peer_status_missing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_reauth": "انتهت صلاحية وصول {name}. اختر بوابته وأكّد لإصدار منحة جديدة.",
+  "@ng_h1xm_peer_status_reauth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_offline": "تعذر الوصول إلى بوابة {name}. ستتم المحاولة مجدداً في الرسالة التالية أو يمكنك إعادة ربطه.",
+  "@ng_h1xm_peer_status_offline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_action": "إعادة ضم النظير",
+  "ng_h1xm_peer_rejoin_select_gateway": "اختر البوابة المحفوظة لـ {name}",
+  "@ng_h1xm_peer_rejoin_select_gateway": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_no_saved": "أضف بوابة هذا العضو وسجّل الدخول إليها أولاً ثم أعد المحاولة.",
+  "ng_h1xm_peer_rejoin_failed": "تعذر ضم {name}: {reason}",
+  "@ng_h1xm_peer_rejoin_failed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_success": "انضم {name} إلى الغرفة.",
+  "@ng_h1xm_peer_rejoin_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_action": "بدء غرفة جديدة بدون {name}",
+  "@ng_h1xm_peer_start_without_action": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_title": "بدء غرفة جديدة بدون {name}؟",
+  "@ng_h1xm_peer_start_without_confirm_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_body": "تُنشئ غرفة جديدة ببقية الأعضاء. لا تُحل الغرفة الأصلية إلا بعد انضمام جميع النظراء المتبقين وتأكيد الإيقاف والإلغاء. لا تُنسخ الرسائل السابقة.",
+  "ng_h1xm_peer_start_without_confirm_button": "بدء غرفة جديدة",
+  "ng_h1xm_peer_start_without_kept": "تم إنشاء الغرفة الجديدة، لكن تم الإبقاء على الأصلية لأن بعض الأعضاء لم يكملوا النقل.",
+  "ng_h1xm_room_authority_lost": "تغيّرت ملكية الغرفة",
+  "ng_h1xm_room_authority_claimed": "تمت المطالبة بملكية الغرفة",
+  "ng_h1xm_bots_relay_action": "عبر البوابات والتسليمات",
+  "ng_h1xm_relay_sheet_title": "عبر البوابات والتسليمات",
+  "ng_h1xm_waits_title": "بانتظار الزملاء",
+  "ng_h1xm_waits_empty": "لا توجد تسليمات معلّقة للزملاء.",
+  "ng_h1xm_waits_queued": "في الانتظار",
+  "ng_h1xm_waits_claimed": "تم الاستلام",
+  "ng_h1xm_waits_working": "قيد المعالجة",
+  "ng_h1xm_waits_approval": "بانتظارك — وافق أو ارفض",
+  "ng_h1xm_waits_clarify": "بانتظارك — أجب عن سؤاله",
+  "ng_h1xm_waits_failed": "فشل: {reason}",
+  "@ng_h1xm_waits_failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_waits_unknown_outcome": "النتيجة غير معروفة",
+  "ng_h1xm_waits_never_resent": "لا يُعاد إرسال أي شيء هنا تلقائياً. النتيجة غير المعروفة تعني أن الزميل ربما نفّذ الطلب بالفعل — افتح محادثته قبل الطلب مجدداً.",
+  "ng_h1xm_waits_stale": "تعذر التحديث — يتم عرض آخر حالة معروفة.",
+  "ng_h1xm_waits_open": "فتح",
+  "ng_h1xm_waits_dismiss": "تجاهل",
+  "ng_h1xm_waits_unsupported": "لا تعرض هذه البوابة حالة تسليمات الزملاء.",
+  "ng_h1xm_dm_section": "رسالة مباشرة عبر البوابات",
+  "ng_h1xm_dm_target_bot": "الروبوت المستهدف",
+  "ng_h1xm_dm_message_label": "الرسالة",
+  "ng_h1xm_dm_message_hint": "أرسل رسالة مباشرة من @{sender} إلى روبوت على البوابة النظيرة المختارة",
+  "@ng_h1xm_dm_message_hint": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_send_action": "إرسال رسالة عبر البوابة",
+  "ng_h1xm_dm_confirm_title": "إرسال رسالة مباشرة عبر البوابات؟",
+  "ng_h1xm_dm_confirm_body": "تسليم هذه الرسالة من @{sender} ({home}) إلى @{target} على {peer}؟",
+  "@ng_h1xm_dm_confirm_body": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "home": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_settled": "تم التسليم إلى @{target}: {reply}",
+  "@ng_h1xm_dm_settled": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_in_progress": "تم القبول لدى @{target} ({status}). راجع محادثته للرد.",
+  "@ng_h1xm_dm_in_progress": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_failed": "فشل التسليم إلى @{target}: {reason}",
+  "@ng_h1xm_dm_failed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_unknown": "نتيجة التسليم إلى @{target} غير معروفة. لا تُعد الإرسال تلقائياً — راجع محادثة الروبوت المستهدف أولاً.",
+  "@ng_h1xm_dm_unknown": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_ops_section": "مزامنة القوائم وترحيل الصادر",
+  "ng_h1xm_relay_sync_action": "مزامنة قوائم النظراء",
+  "ng_h1xm_relay_sync_confirm_title": "مزامنة قوائم الوكلاء عبر البوابات؟",
+  "ng_h1xm_relay_sync_confirm_body": "مشاركة معرّفات وعناوين الوكلاء بين {home} و{peer} ليتمكن الروبوتات من مخاطبة بعضهم عبر البوابات؟",
+  "@ng_h1xm_relay_sync_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_sync_done": "تمت مزامنة {homeCount} وكيل محلي و{peerCount} وكيل نظير.",
+  "@ng_h1xm_relay_sync_done": {
+    "placeholders": {
+      "homeCount": {
+        "type": "String"
+      },
+      "peerCount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_drain_action": "ترحيل الصادر المعلّق",
+  "ng_h1xm_relay_outbox_pending_badge": "رسائل صادرة معلّقة",
+  "ng_h1xm_relay_drain_empty": "لا توجد رسائل معلّقة عبر البوابات في الصادر.",
+  "ng_h1xm_relay_drain_summary": "تمت معالجة {count} رسائل صادرة.",
+  "@ng_h1xm_relay_drain_summary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_no_peers": "أضف اتصال بوابة آخر مسجّل الدخول لاستخدام الغرف والترحيل عبر البوابات.",
+  "ng_h1xm_peer_changed_refresh": "تغيّرت اتصالات الأقران المحفوظة. اختر القرين المحدَّث وأكّده مجددًا.",
+  "ng_h1xm_relay_sync_unavailable": "مزامنة قوائم الأقران الثنائية معطّلة لأن البوابات تستبدل القائمة البعيدة كاملةً عند المزامنة، مما قد يحذف أقرانًا آخرين.",
+  "ng_h1mg_room_migration_title_pending": "الترحيل قيد التقدم",
+  "ng_h1mg_room_migration_title_ready": "جاهز لإتمام الترحيل",
+  "ng_h1mg_room_migration_title_uncertain": "جارٍ تأكيد إتمام الترحيل",
+  "ng_h1mg_room_migration_title_blocked": "يحتاج الترحيل إلى مراجعة",
+  "ng_h1mg_room_migration_original_line": "الغرفة الأصلية: {room} ({status})",
+  "ng_h1mg_room_migration_status_active": "نشطة · المراجعة {revision}",
+  "ng_h1mg_room_migration_status_disbanded": "تم حلها",
+  "ng_h1mg_room_migration_status_drifted": "تغيّرت على الخادم",
+  "ng_h1mg_room_migration_status_unknown": "الحالة غير مؤكدة",
+  "ng_h1mg_room_migration_waiting_peers": "أعد انضمام جميع البوتات النظيرة المتبقية ({peers}) قبل إنهاء الترحيل. إعادة الانضمام وحدها لا تنهي الغرفة الأصلية.",
+  "ng_h1mg_room_migration_missing_members": "لم تعد الغرفة البديلة تضم جميع البوتات النظيرة المتبقية ({peers}). تم الإبقاء على الغرفة الأصلية.",
+  "ng_h1mg_room_migration_ready_hint": "جميع البوتات النظيرة المتبقية متصلة. راجع وأتمّ الترحيل عندما تكون مستعدًا لإنهاء الغرفة الأصلية.",
+  "ng_h1mg_room_migration_finish_action": "إتمام الترحيل",
+  "ng_h1mg_room_migration_retry_finish_action": "إعادة محاولة إتمام الترحيل",
+  "ng_h1mg_room_migration_recheck_action": "فحص الغرفة الأصلية",
+  "ng_h1mg_room_migration_open_original_action": "فتح الغرفة الأصلية",
+  "ng_h1mg_room_migration_abandon_action": "تجاهل الترحيل",
+  "ng_h1mg_room_migration_finish_confirm_title": "إتمام الترحيل وإنهاء الغرفة الأصلية؟",
+  "ng_h1mg_room_migration_finish_confirm_body": "الغرفة البديلة {replacement} متصلة بجميع النظراء المتبقين. إنهاء الغرفة الأصلية {original} سيوقف عملها ويسحب وصول النظراء ويحلها نهائيًا.",
+  "ng_h1mg_room_migration_finish_confirm_button": "إنهاء الغرفة الأصلية",
+  "ng_h1mg_room_migration_abandon_confirm_title": "تجاهل تتبّع الترحيل؟",
+  "ng_h1mg_room_migration_abandon_confirm_body": "لن يتم إنهاء الغرفة الأصلية {original} وستبقى كما هي على الخادم. هل تريد مسح إشعار الترحيل من هذا الجهاز؟",
+  "ng_h1mg_room_migration_abandon_confirm_button": "تجاهل",
+  "ng_h1mg_room_migration_completed_banner": "اكتمل الترحيل — تم إنهاء الغرفة الأصلية {original}.",
+  "ng_h1mg_room_migration_source_drifted": "تغيّرت الغرفة الأصلية {original} منذ بدء الترحيل ({detail}). تم إلغاء الترحيل بأمان لعدم إنهاء الغرفة المتغيرة. افتح الغرفة الأصلية لمراجعتها أو تجاهل هذا الإشعار.",
+  "ng_h1mg_room_migration_source_already_disbanded": "الغرفة الأصلية {original} محلولة بالفعل. لا يلزم اتخاذ إجراء آخر بشأنها.",
+  "ng_h1mg_room_migration_uncertain_disband": "تعذر تأكيد ما إذا كان قد اكتمل إنهاء {original}. أعد المحاولة للتحقق بأمان من حالة الغرفة الأصلية قبل التصرف مرة أخرى.",
+  "ng_h1mg_room_migration_drift_authority": "تغيّرت بوابة الصلاحية",
+  "ng_h1mg_room_migration_drift_epoch": "تغيّر عصر الصلاحية",
+  "ng_h1mg_room_migration_drift_revision": "تغيّرت المراجعة",
+  "ng_h1mg_room_migration_drift_members": "تغيّرت العضوية",
+  "ng_h1mg_room_migration_disband_refused": "تعذر إنهاء الغرفة الأصلية {original}: {reason}. لا تزال الغرفة الأصلية محفوظة؛ أعد المحاولة عندما تكون جاهزًا.",
+  "ng_h1mg_room_migration_owner_switched": "تغيّر الاتصال أو الحساب. أعد فتح الغرفة ضمن الحساب المالك لإدارة الترحيل.",
+  "ng_h1mg_room_migration_replacement_disbanded": "تم حل هذه الغرفة البديلة، لذا لا يمكن إتمام الترحيل من هنا.",
+  "ng_h1mg_room_migration_original_probe_failed": "تعذر التحقق من الغرفة الأصلية {original}: {reason}. أعد المحاولة لفحص الحالة.",
+  "ng_h1mg_room_migration_outgoing_banner": "تم إنشاء غرفة بديلة ({replacement}) لهذه الغرفة (مع إزالة {removed}).",
+  "ng_h1mg_room_migration_open_replacement_action": "فتح البديلة",
+  "ng_h1mg_room_migration_storage_failed": "تعذر حفظ حالة ترحيل الغرفة على هذا الجهاز. أعد المحاولة عندما تتوفر مساحة تخزين الجهاز.",
+  "ng_h1mg_room_migration_identity_unavailable": "تعذر التحقق من شهادة العميل أو هوية بيانات الاعتماد لهذا الاتصال من أجل ترحيل الغرفة.",
+  "ng_cacheui_warm": "التخزين المؤقت جاهز · {time}",
+  "ng_cacheui_cold": "التخزين المؤقت بارد",
+  "ng_cacheui_warm_semantics": "ذاكرة التخزين المؤقت للمطالبة دافئة، المتبقي {time}",
+  "ng_cacheui_cold_semantics": "ذاكرة التخزين المؤقت للمطالبة باردة",
+  "ng_cacheui_setting_status_title": "حالة ذاكرة التخزين المؤقت للمطالبة",
+  "ng_cacheui_setting_status_subtitle": "عرض ما إذا كانت ذاكرة التخزين المؤقت جاهزة أم باردة أعلى مقياس السياق",
+  "ng_cacheui_setting_animate_title": "تحريك أيقونة التخزين المؤقت",
+  "ng_cacheui_setting_animate_subtitle": "تشغيل حركة خفيفة للهب وندفة الثلج على أيقونة التخزين المؤقت",
+  "ng_cacheui_setting_animate_disabled_hint": "شغّل حالة ذاكرة التخزين المؤقت للمطالبة لتحريك الأيقونة",
+  "ng_discover_title": "استكشاف",
+  "ng_discover_more_subtitle": "تصفح الإضافات والأدوات والمهارات وتثبيتها",
+  "ng_discover_skills_tab": "المهارات",
+  "ng_discover_plugins_tab": "الإضافات",
+  "ng_discover_filter_all": "الكل",
+  "ng_discover_filter_available": "المتاح",
+  "ng_discover_filter_installed": "المثبت",
+  "ng_discover_search_skills_hint": "ابحث عن المهارات",
+  "ng_discover_search_plugins_hint": "ابحث عن الإضافات",
+  "ng_discover_source_filter_label": "المصدر",
+  "ng_discover_source_all": "كل المصادر",
+  "ng_discover_tier_filter_label": "الفئة",
+  "ng_discover_tier_all": "كل الفئات",
+  "ng_discover_category_filter_label": "التصنيف",
+  "ng_discover_category_all": "كل التصنيفات",
+  "ng_discover_status_installed": "مثبت",
+  "ng_discover_status_enabled": "مفعل",
+  "ng_discover_status_disabled": "معطل",
+  "ng_discover_status_needs_setup": "يتطلب إعدادًا",
+  "ng_discover_status_restart_required": "يلزم إعادة التشغيل",
+  "ng_discover_status_update_available": "يتوفر تحديث",
+  "ng_discover_badge_featured": "مميز",
+  "ng_discover_source_gateway": "دليل البوابة",
+  "ng_discover_source_public_feed": "دليل Hermes الرسمي",
+  "ng_discover_check_updates": "التحقق من التحديثات",
+  "ng_discover_checking_updates": "جارٍ التحقق من التحديثات…",
+  "ng_discover_no_updates": "كل شيء محدّث.",
+  "ng_discover_updates_found": "{count, plural, =0{لا توجد تحديثات} =1{تحديث واحد متاح} =2{تحديثان متاحان} few{{count} تحديثات متاحة} many{{count} تحديثًا متاحًا} other{{count} تحديث متاح}}",
+  "ng_discover_update_check_failed": "فشل التحقق من التحديثات: {error}",
+  "ng_discover_update_check_unavailable": "تعذر إكمال التحقق. تحقق من الاتصال وحاول مجددًا.",
+  "ng_discover_update_check_partial": "تعذر التحقق من بعض الإضافات المثبتة. حاول مجددًا لاحقًا.",
+  "ng_discover_empty_title": "لا يوجد شيء هنا بعد",
+  "ng_discover_empty_filtered": "لا توجد عناصر تطابق البحث أو عوامل التصفية الحالية.",
+  "ng_discover_clear_filters": "مسح عوامل التصفية",
+  "ng_discover_error_title": "تعذر تحميل الدليل",
+  "ng_discover_permission_denied_title": "تم رفض الإذن",
+  "ng_discover_permission_denied_body": "رفضت هذه البوابة الوصول إلى الدليل. تحقق من أذونات حسابك وأعد المحاولة.",
+  "ng_discover_unsupported_skills": "لا تدعم هذه البوابة مركز استكشاف المهارات. تظل المهارات المثبتة متاحة.",
+  "ng_discover_unsupported_plugins": "تعذر تحميل دليل البوابة أو خلاصة الإضافات الرسمية ({detail}). لا يزال بإمكانك التثبيت من مستودع Git موثوق أو إدارة الإضافات المثبتة أدناه.",
+  "ng_discover_retry": "إعادة المحاولة",
+  "ng_discover_refresh": "تحديث",
+  "ng_discover_details": "التفاصيل",
+  "ng_discover_install": "تثبيت",
+  "ng_discover_installing": "جارٍ التثبيت…",
+  "ng_discover_enable": "تفعيل",
+  "ng_discover_disable": "تعطيل",
+  "ng_discover_update": "تحديث",
+  "ng_discover_remove": "إزالة",
+  "ng_discover_install_from_git": "التثبيت من Git",
+  "ng_discover_git_source_label": "المستودع أو owner/repo",
+  "ng_discover_git_source_hint": "https://github.com/owner/repo أو owner/repo#subdir",
+  "ng_discover_git_ref_label": "تجزئة الالتزام المثبتة (40 محرفًا ست عشريًا اختياريًا)",
+  "ng_discover_git_ref_hint": "اتركه فارغًا لحل الالتزام الدقيق أولًا. أسماء الفروع غير مسموح بها.",
+  "ng_discover_git_ref_invalid": "يجب أن يكون مرجع الالتزام SHA سداسي عشري كاملًا من 40 محرفًا. أسماء الفروع غير مسموح بها.",
+  "ng_discover_inspect_action": "فحص المصدر",
+  "ng_discover_inspecting": "جارٍ فحص المصدر…",
+  "ng_discover_insecure_scheme_warning": "يستخدم هذا الرابط مخططًا غير مشفر أو محليًا. يُفضّل استخدام https:// أو git@.",
+  "ng_discover_detail_origin": "أصل المصدر",
+  "ng_discover_detail_version": "الإصدار",
+  "ng_discover_detail_commit_ref": "الالتزام المثبت",
+  "ng_discover_detail_installed_ref": "الالتزام المثبت حاليًا",
+  "ng_discover_detail_platforms": "المنصات",
+  "ng_discover_detail_requires_hermes": "يتطلب Hermes",
+  "ng_discover_detail_permissions": "القدرات والأذونات",
+  "ng_discover_detail_setup_env": "الإعداد مطلوب (متغيرات البيئة)",
+  "ng_discover_detail_known_issues": "ملاحظات الإعداد والقيود المعروفة",
+  "ng_discover_detail_instructions": "تعليمات المهارة (معاينة للقراءة فقط)",
+  "ng_discover_detail_files": "الملفات ({count})",
+  "ng_discover_detail_docs": "فتح التوثيق",
+  "ng_discover_detail_components": "المكونات المكتشفة",
+  "ng_discover_detail_component_agent": "إضافة الوكيل",
+  "ng_discover_detail_component_desktop": "نصف واجهة سطح المكتب (لا يعمل على الجوال)",
+  "ng_discover_plugin_code_warning": "تقوم الإضافات بتشغيل تعليمات برمجية على مضيف البوابة وقد تتطلب إعادة تشغيل البوابة يدويًا للتفعيل.",
+  "ng_discover_not_running_note": "التثبيت لا يعني أن الإضافة نشطة حتى يتم تفعيلها وإكمال أي إعادة تشغيل مطلوبة للبوابة.",
+  "ng_discover_confirm_install_title": "تثبيت {name}؟",
+  "ng_discover_confirm_install_body": "البوابة المستهدفة: {target}\nالمصدر: {source}",
+  "ng_discover_confirm_install_commit": "الالتزام المثبت: {sha}",
+  "ng_discover_confirm_remove_title": "إزالة {name}؟",
+  "ng_discover_confirm_remove_body": "سيؤدي هذا إلى إزالة {name} من {target}. قد يتم حذف أو تعطيل الملفات والإعدادات المثبتة لهذا العنصر على البوابة.",
+  "ng_discover_install_outcome_unknown": "نتيجة التثبيت غير معروفة (فُقد الاتصال أو انتهت المهلة). حدّث القائمة أولًا قبل المحاولة مجددًا.",
+  "ng_discover_install_spawned": "بدأ التثبيت على {target}. حدّث لتأكيد الاكتمال.",
+  "ng_discover_install_success": "تم تثبيت {name} على {target}.",
+  "ng_discover_restart_banner": "يلزم إعادة تشغيل البوابة لتفعيل التغييرات. أعد تشغيل البوابة يدويًا من عمليات المضيف عندما تكون جاهزًا.",
+  "ng_discover_setup_banner": "يلزم إعداد {name}: قم بتكوين {items}.",
+  "ng_discover_removed_blocked": "محظور من الدليل: {reason}",
+  "ng_discover_owner_changed": "تغيرت البوابة أو الحساب المحدد. تم إغلاق التفاصيل المعلقة.",
+  "ng_discover_skill_scan_caution_title": "تنبيه أمني للمهارة {name}",
+  "ng_discover_skill_scan_caution_body": "البوابة المستهدفة: {target}\nالنتائج: {findings}\n\nهل تريد التثبيت على أي حال؟",
+  "ng_discover_pending_install": "قيد الانتظار…",
+  "ng_discover_outcome_unknown_button": "النتيجة غير معروفة",
+  "ng_discover_install_spawned_pending": "التثبيت قيد التشغيل على {target}. حدّث للتحقق من الاكتمال.",
+  "ng_discover_install_failed": "فشل التثبيت: {detail}",
+  "ng_discover_skill_caution_unavailable": "التثبيت مع التحذير غير متاح عبر هذه البوابة (التثبيت عن بُعد يمرر --yes بدون --force).\n\nراجع النتائج وشغّل الأمر يدويًا على المضيف إذا كنت تثق به:\n{command}",
+  "ng_discover_disable_still_running": "تم تعطيل {name} في الإعدادات؛ تستمر المعالجات النشطة بالعمل حتى تعيد تشغيل البوابة يدويًا.",
+  "ng_discover_disabled_still_running_note": "معطّل في الإعدادات؛ المعالجات النشطة لا تزال تعمل حتى إعادة تشغيل البوابة يدويًا.",
+  "ng_discover_missing_deps_banner": "المكوّن {name} على القرص، لكن التبعيات المفقودة تتطلب إعادة تشغيل البوابة يدويًا: {deps}",
+  "ng_discover_update_restart_banner": "تم تحديث {name} على القرص. أعد تشغيل البوابة يدويًا لتفعيله.",
+  "ng_discover_source_drifted": "تغيّر مصدر الفهرس للمكوّن {name} قبل الإرسال. حدّث وأكّد المصدر الجديد.",
+  "ng_discover_notice_title": "تصفح الأدلة العامة؟",
+  "ng_discover_notice_body": "يتصل الاستكشاف بالمضيفات hermes-agent.nousresearch.com وnousresearch.github.io وclawhub.ai وbrowse.sh وGitHub ومضيفي الوسائط لعرض الصور ومقاطع الفيديو. يتم إرسال استعلام البحث فقط — ولا تُرسل بيانات الاعتماد أو ملفات تعريف الارتباط أو المحادثات أو معرّف الجهاز أبدًا.",
+  "ng_discover_notice_continue": "متابعة",
+  "ng_discover_notice_not_now": "ليس الآن",
+  "ng_discover_installs_go_to": "تذهب عمليات التثبيت إلى {target}",
+  "ng_discover_switch_target": "تبديل",
+  "ng_discover_disconnected_banner": "غير متصل بـ Hermes. يمكنك التصفح، لكن التثبيت غير متاح.",
+  "ng_discover_disconnected_reason": "اتصل بـ Hermes للتثبيت",
+  "ng_discover_search_hint": "ابحث في الإضافات والأدوات والمهارات",
+  "ng_discover_kind_all": "الكل",
+  "ng_discover_kind_plugins": "الإضافات",
+  "ng_discover_kind_tools": "الأدوات",
+  "ng_discover_kind_skills": "المهارات",
+  "ng_discover_kind_plugin_singular": "إضافة",
+  "ng_discover_kind_tool_singular": "أداة",
+  "ng_discover_kind_skill_singular": "مهارة",
+  "ng_discover_cat_browser": "المتصفح",
+  "ng_discover_cat_writing": "الكتابة",
+  "ng_discover_cat_design": "التصميم",
+  "ng_discover_cat_coding": "البرمجة",
+  "ng_discover_cat_research": "البحث",
+  "ng_discover_cat_data": "البيانات",
+  "ng_discover_cat_productivity": "الإنتاجية",
+  "ng_discover_cat_media": "الوسائط",
+  "ng_discover_cat_voice": "الصوت",
+  "ng_discover_cat_memory": "الذاكرة",
+  "ng_discover_cat_automation": "الأتمتة",
+  "ng_discover_cat_models": "النماذج",
+  "ng_discover_cat_messaging": "المراسلة",
+  "ng_discover_cat_desktop": "سطح المكتب",
+  "ng_discover_section_for_you": "مقترح لك",
+  "ng_discover_section_popular": "الشائع",
+  "ng_discover_section_official_verified": "رسمي وموثّق",
+  "ng_discover_section_new": "جديد",
+  "ng_discover_section_new_catalogue": "جديد منذ آخر زيارة",
+  "ng_discover_section_browse_sh": "مهارات المواقع (browse.sh)",
+  "ng_discover_section_hub": "مركز مهارات Hermes",
+  "ng_discover_section_search_results": "نتائج البحث",
+  "ng_discover_tier_official": "رسمي",
+  "ng_discover_tier_verified": "موثّق",
+  "ng_discover_tier_community": "مجتمعي",
+  "ng_discover_tier_unknown": "غير موثّق",
+  "ng_discover_tier_official_desc": "ترعاه Nous Research ومثبّت على إيداع مُراجَع.",
+  "ng_discover_tier_verified_desc": "راجعته Nous Research أو وثّقه دليله.",
+  "ng_discover_tier_community_desc": "نشره المجتمع. يفحصه Hermes قبل التثبيت.",
+  "ng_discover_tier_unknown_desc": "لم يُبلغ الدليل عن مستوى الثقة. يفحصه Hermes قبل التثبيت.",
+  "ng_discover_dir_hermes_catalogue": "دليل Hermes",
+  "ng_discover_dir_clawhub": "ClawHub",
+  "ng_discover_dir_browse_sh": "browse.sh",
+  "ng_discover_dir_hermes_hub": "مركز Hermes",
+  "ng_discover_stat_downloads": "{count} تنزيل",
+  "ng_discover_stat_installs": "{count} تثبيت",
+  "ng_discover_stat_stars": "{count} نجمة",
+  "ng_discover_stale_cache": "نسخة دون اتصال",
+  "ng_discover_section_error": "تعذّر تحميل هذا الدليل.",
+  "ng_discover_no_results": "لا توجد إضافات أو أدوات أو مهارات مطابقة.",
+  "ng_discover_by_maintainer": "بواسطة {maintainer}",
+  "ng_discover_version": "الإصدار {version}",
+  "ng_discover_what_it_adds": "ما الذي يضيفه",
+  "ng_discover_adds_tools": "الأدوات",
+  "ng_discover_adds_hooks": "الخطافات",
+  "ng_discover_adds_middleware": "البرمجيات الوسيطة",
+  "ng_discover_requires_env": "متغيرات البيئة المطلوبة",
+  "ng_discover_known_issues": "المشكلات المعروفة",
+  "ng_discover_screenshots": "لقطات الشاشة",
+  "ng_discover_demo": "عرض تجريبي",
+  "ng_discover_play_demo": "تشغيل العرض",
+  "ng_discover_open_external_video": "فتح الفيديو خارجياً",
+  "ng_discover_open_docs": "فتح التوثيق",
+  "ng_discover_skill_preview": "معاينة SKILL.md",
+  "ng_discover_installed": "مثبّت",
+  "ng_discover_confirm_title": "تثبيت {name}؟",
+  "ng_discover_confirm_body": "تثبيت {name} من {directory} ({tier}) على {target}.",
+  "ng_discover_community_warning": "لم تراجعه Nous؛ يفحصه Hermes قبل التثبيت.",
+  "ng_discover_install_refused": "رُفض التثبيت",
+  "ng_discover_scan_blocked": "حُظر بواسطة فحص الأمان",
+  "ng_discover_consent_title": "مطلوب إمكانات إضافية",
+  "ng_discover_consent_accept": "قبول وتثبيت",
+  "ng_discover_close": "إغلاق",
+  "ng_discover_setting_title": "أدلة الاستكشاف العامة",
+  "ng_discover_setting_subtitle": "السماح لقسم الاستكشاف بالاتصال بـ hermes-agent.nousresearch.com وnousresearch.github.io وclawhub.ai وbrowse.sh وGitHub ومضيفي الوسائط. يؤدي إيقاف هذا الخيار إلى إيقاف الطلبات الخارجية فورًا.",
+  "ng_gap_verbose_in_tokens": "إدخال {count}",
+  "@ng_gap_verbose_in_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_out_tokens": "إخراج {count}",
+  "@ng_gap_verbose_out_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_tools_count": "{count, plural, zero{0 أداة} one{أداة واحدة} two{أداتان} few{{count} أدوات} many{{count} أداة} other{{count} أداة}}",
+  "@ng_gap_verbose_tools_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_gap_clarify_images_unsupported": "تتطلب مرفقات الصور جلسة بوابة نشطة.",
+  "ng_gap_clarify_image_upload_failed": "تعذر رفع الصورة. أزلها أو حاول مجددًا.",
+  "ng_gap_clarify_request_expired": "لم يعد هذا السؤال نشطًا.",
+  "ng_gap_clarify_picker_busy": "أكمل اختيار الصورة النشط قبل فتح اختيار آخر.",
+  "ng_free_models_title": "النماذج المجانية",
+  "ng_free_models_subtitle": "مراقبة النماذج المجانية لدى مزوديك وتخصيصاتك",
+  "ng_free_models_notify_new_title": "نماذج مجانية جديدة",
+  "ng_free_models_notify_new_hint": "تنبيه عند ظهور نموذج مجاني جديد لدى مزوديك المهيئين",
+  "ng_free_models_notify_unavailable_title": "النموذج المجاني المخصص غير متاح",
+  "ng_free_models_notify_unavailable_hint": "تنبيه عند إزالة نموذج مجاني مخصص أو تحوله إلى مدفوع",
+  "ng_free_models_consent_title": "فحص فهارس المزودين مباشرة",
+  "ng_free_models_consent_body": "يرسل Ares طلبات GET غير مصادقة فقط إلى فهارس النماذج العامة للمزودين. لا يتم إرسال أي محادثات أو استعلامات أو مفاتيح API أو رموز بوابة أو ملفات تعريف ارتباط.",
+  "ng_free_models_consent_accept": "متابعة وتحميل الفهارس",
+  "ng_free_models_consent_enable": "السماح والتفعيل",
+  "ng_free_models_automotive_blocked": "تصفح فهرس النماذج المجانية والفحص الدوري غير متاحين في وضع السيارة المتوقفة.",
+  "ng_free_models_refresh": "تحديث الفهارس",
+  "ng_free_models_last_checked": "آخر فحص: {time}",
+  "ng_free_models_never_checked": "لم يُفحص بعد",
+  "ng_free_models_checking": "جارٍ فحص الفهارس…",
+  "ng_free_models_stale": "قديم",
+  "ng_free_models_search_hint": "ابحث عن النماذج أو المعرفات أو المزودين",
+  "ng_free_models_filter_all_providers": "كل المزودين",
+  "ng_free_models_filter_all": "كل المتاح",
+  "ng_free_models_filter_new": "جديد",
+  "ng_free_models_filter_assigned": "مخصص",
+  "ng_free_models_filter_removed": "مُزال",
+  "ng_free_models_filter_paid": "لم يعد مجانياً",
+  "ng_free_models_providers_heading": "المزودون المهيؤون",
+  "ng_free_models_no_providers": "لم يتم العثور على مزودين مهيئين في ملف البوابة هذا.",
+  "ng_free_models_unsupported_pricing": "فهرس التسعير غير مدعوم",
+  "ng_free_models_provider_error": "فشل الفحص — عرض آخر لقطة صالحة",
+  "ng_free_models_assigned_heading": "النماذج المجانية المخصصة",
+  "ng_free_models_available_heading": "النماذج المجانية المتاحة",
+  "ng_free_models_empty_models": "لم يتم العثور على نماذج مجانية مطابقة.",
+  "ng_free_models_status_free": "مجاني",
+  "ng_free_models_status_new": "مجاني جديد",
+  "ng_free_models_status_removed": "مُزال",
+  "ng_free_models_status_paid": "لم يعد مجانياً",
+  "ng_free_models_status_rate_limited": "مقيد بالمعدل",
+  "ng_free_models_status_unknown": "سعر غير معروف",
+  "ng_free_models_context_tokens": "سياق {count}",
+  "ng_free_models_tools": "الأدوات",
+  "ng_free_models_reasoning": "الاستدلال",
+  "ng_free_models_allocations_heading": "تخصيصات Ares",
+  "ng_free_models_coverage_partial": "جرد جزئي: {reasons}",
+  "ng_free_models_open_pricing": "فتح تسعير المزود",
+  "ng_free_models_open_models": "فتح إدارة النماذج",
+  "ng_free_models_open_agents": "فتح الوكلاء",
+  "ng_free_models_open_providers": "فتح المزودين",
+  "ng_free_models_master_off_hint": "إشعارات الجهاز متوقفة في الإعدادات ← الإشعارات.",
+  "ng_free_models_open_settings": "إعدادات الإشعارات",
+  "ng_free_models_permission_denied_hint": "تم رفض إذن الإشعارات من نظام التشغيل.",
+  "ng_free_models_grant_permission": "السماح بالإشعارات",
+  "ng_free_models_schedule_note": "تعمل الفحوصات كل 60 دقيقة تقريباً (بأفضل جهد للنظام؛ تتوقف عند الإيقاف الإجباري أو قيود البطارية) وعند استئناف التطبيق إذا كانت قديمة. حدود الفهرس العام لا تضمن حصة الحساب.",
+  "ng_free_models_batch_new_title": "{count} نماذج مجانية جديدة على {provider}",
+  "ng_free_models_single_new_title": "نموذج مجاني جديد على {provider}",
+  "ng_free_models_removed_alert_title": "تمت إزالة نموذج مجاني مخصص",
+  "ng_free_models_paid_alert_title": "النموذج المجاني المخصص أصبح مدفوعاً",
+  "ng_free_models_alert_affected": "{model} ({provider}) — مستخدم بواسطة: {targets}",
+  "ng_free_models_tap_wrong_account": "عُد إلى تلك البوابة وملفها الشخصي لعرض هذا التنبيه.",
+  "ng_free_models_alias_mapping": "الاسم المستعار {alias} ← {canonical}",
+  "ng_free_models_open_monitor": "تصفح النماذج المجانية",
+  "ng_group_workspace_no_rooms": "لا توجد محادثات جماعية مطابقة. استخدم + للإنشاء أو الانضمام.",
+  "ng_group_workspace_rooms_unsupported": "هذه البوابة لا تدعم المحادثات الجماعية.",
+  "ng_group_workspace_expand": "عرض الوكلاء العاملين",
+  "ng_group_workspace_collapse": "إخفاء الوكلاء العاملين",
+  "ng_group_workspace_no_active": "لا يوجد وكلاء يعملون",
+  "ng_group_workspace_chat_unavailable": "المحادثة الحالية غير متاحة",
+  "ng_group_workspace_kanban_unavailable": "روابط مهام الغرفة غير متاحة على هذه البوابة.",
+  "ng_group_workspace_active": "{count} وكلاء نشطين",
+  "ng_group_workspace_expand_groups": "توسيع المحادثات الجماعية",
+  "ng_group_workspace_collapse_groups": "طي المحادثات الجماعية",
+  "ng_group_feedback_checking": "جارٍ التحقق من التنفيذ",
+  "ng_group_feedback_unavailable": "التحديثات غير متاحة · إعادة المحاولة",
+  "ng_group_feedback_stopping": "جارٍ الإيقاف",
+  "ng_group_feedback_attention": "يحتاج إلى انتباه",
+  "ng_group_feedback_round_limit": "متوقف مؤقتًا · حد الجولات",
+  "ng_group_feedback_message_limit": "متوقف مؤقتًا · حد الرسائل",
+  "ng_group_feedback_time_limit": "متوقف مؤقتًا · حد الوقت",
+  "ng_group_feedback_provider_limit": "متوقف مؤقتًا · حد المزود",
+  "ng_group_feedback_quiescent": "لا توجد أدوار قابلة للتنفيذ · لم يُؤكد الاكتمال",
+  "ng_group_feedback_checked": "تم التحقق {time}",
+  "ng_group_feedback_last_activity": "آخر نشاط: {activity}",
+  "ng_group_feedback_quiet_short": "لا توجد أدوار قابلة للتنفيذ",
+  "ng_room_tasks_empty": "لا توجد مهام غرفة مؤكدة",
+  "ng_room_tasks_failed": "تعذرت قراءة روابط مهام الغرفة أو تفاصيلها",
+  "ng_room_tasks_blocked": "المحظورة: {count}",
+  "managed_server_title": "خادم مستقل تديره Ares",
+  "managed_server_existing_core": "يتبع محدّث المضيف مصدر التثبيت الحالي ولا يمكنه تثبيت نواة السياق المشترك في Ares. يمكنك اختيار خادم مستقل مُدار مع الاحتفاظ بالاتصال الأصلي.",
+  "managed_server_body": "تثبيت اختياري عبر SSH مع التحقق من مفتاح المضيف، لحساب Linux/macOS غير جذري مع Python 3.11+ وGit وBash وCurl. ينشئ بيئة تشغيل ومجلد بيانات مستقلين. لا ينسخ أو يغيّر بيانات اعتماد المزوّدين أو السجل أو الملفات الشخصية أو الخدمات أو تثبيتات Hermes الحالية. يجب إعداد المزوّدين بشكل منفصل. لا يدعم Android المضمّن أو تثبيتات Docker/النظام أو الاستماع العام. يبدأ الإصدار 1 على العنوان المحلي loopback فقط؛ ويتطلب الوصول عن بُعد نفقًا آمنًا يُعدّ بشكل منفصل. لا يضيف اتصالًا تلقائيًا. يرفض الإصدارات المُدارة الموجودة والعمليات المشغولة أو مجهولة الحالة دون الكتابة فوقها.",
+  "managed_server_install": "تثبيت خادم مستقل",
+  "managed_server_start": "بدء على loopback (موافقة منفصلة)",
+  "managed_server_receipt": "قراءة إيصال العملية الحالية",
+  "managed_server_consent": "أكّد حساب SSH ‏{identity} ومفتاح المضيف المتحقق منه عبر قناة مستقلة:\n{fingerprint}\n\nتثبيت {release} داخل ~/.local/share/ares-server فقط. تستخدم التنزيلات والاعتماديات هذا المسار المستقل. لا تثبيت بصلاحيات root/sudo ولا ترحيل تلقائي. بعد إغلاق الشاشة قد تنتهي خطوة بعيدة سبق السماح بها؛ اقرأ الإيصال بدلًا من إعادة المحاولة. التثبيت لا يبدأ الخادم.",
+  "managed_server_start_consent": "بدء خادم Ares المُدار الذي جرى تجهيزه والتحقق منه فقط على loopback مع المصادقة. لا يعيد تشغيل الخادم الأصلي ولا يفتح استماعًا عامًا/LAN ولا يُعدّ مزوّدًا أو يفعّل المشاركة أو يضيف اتصالًا. الجلسة الجديدة ليست المحادثة الأصلية. عند فقدان الرد اقرأ الإيصال ولا تبدأ نسخة ثانية.",
+  "managed_server_progress": "تم السماح بالعملية. بانتظار الإيصال الدائم المحدد والتحقق عبر الواجهات الأصلية…",
+  "managed_server_staged": "تم تجهيز الخادم المستقل. نجح التحقق من runtime.describe وchat.bridge.describe مع المصادقة في مجلد بيانات مؤقت. لم يبدأ الخادم المُدار بعد؛ ويتطلب البدء موافقة منفصلة.",
+  "managed_server_ready": "بدأ الخادم المُدار على loopback. نجح التحقق من الواجهات الأصلية مع المصادقة؛ وتبقى المشاركة معطّلة. إعداد المزوّد والنفق الآمن منفصلان. لم يتغير الاتصال الأصلي.",
+  "managed_server_unknown": "لا توجد نتيجة متحقق منها. قد يتعذر الوصول إلى المضيف أو المفتاح أو التنزيل أو الإيصال، أو ربما تغير الحساب. لا تعِد التثبيت ولا تبدأ نسخة ثانية. اقرأ الإيصال الحالي باستخدام حساب SSH المتحقق منه نفسه.",
+  "managed_server_refused": "رُفضت العملية المُدارة: {reason}. لم يتم تأكيد التوافق أو الاتصال.",
+  "whats_new_531_managed_server": "تثبيت اختياري لخادم Ares مستقل للسياق المشترك عبر SSH متحقق منه. تبقى الخوادم والمزوّدون والسجل الحالي دون تغيير. يتطلب التثبيت والبدء على loopback موافقتين منفصلتين؛ بلا ترحيل تلقائي أو استماع عام.",
+  "ng_host_browser_trackpad": "لوحة اللمس",
+  "ng_host_browser_trackpad_hint": "اسحب لتحريك المؤشر. المس للنقر.",
+  "ng_host_browser_click": "نقر",
+  "whats_new_531_html_files": "تُفتح ملفات HTML الآن كمعاينات معروضة، مع خيار لعرض المصدر.",
+  "whats_new_531_group_completion": "في المجموعات التي يديرها قائد، تعود نتائج العمل إليه تلقائياً ضمن حدود الغرفة. يتطلب ذلك الخادم المحدّث.",
+  "whats_new_531_browser_precision": "يتضمن التحكم بالمتصفح البعيد الآن لوحة لمس. تحافظ إضافة المتصفح المحدّثة على موضع النقر.",
+  "group_hide_idle": "إخفاء إدخالات الخمول وتجاوز الدور",
+  "group_push_messages": "رسائل المجموعة في الخلفية",
+  "group_push_idle": "الإشعار بتجاوز الأدوار (كل المجموعات المشترك بها)",
+  "group_push_disclosure": "فعّل إشعارات الخلفية في الإعدادات أولاً. يلزم خادم محدّث وإذن صريح من المشغّل لهذه الغرفة. يؤدي تغيير الاختيار إلى تجديد الموافقة المشفّرة وحذف الإشعارات السابقة.",
+  "group_task_actions": "المهام",
+  "group_task_create": "إنشاء مهمة",
+  "group_task_assign": "تعيين / إعادة تعيين مهمة",
+  "group_task_board": "اللوحة",
+  "group_task_card": "المهمة",
+  "group_task_title": "العنوان",
+  "group_task_description": "الوصف",
+  "group_task_agent": "الوكيل",
+  "group_task_close": "إغلاق",
+  "group_task_scheduling": "يجدول الخادم المهام المعينة. قد تؤدي إعادة التعيين إلى إيقاف العامل الحالي. الحفظ لا يؤكد بدء الوكيل.",
+  "group_task_board_only": "مهمة في اللوحة فقط: لا يدعم هذا الخادم ربط المهام المنشأة يدويًا بهذه المجموعة. تبقى اللوحة ومعرف المهمة ظاهرين حتى إغلاق الحوار.",
+  "group_task_peer": "لا يمكن تعيين الوكلاء البعيدين عبر واجهة كانبان المحلية لهذا الخادم.",
+  "group_task_saved": "تم الحفظ والتحقق",
+  "group_task_failed": "غير متاح أو تغير. أغلق ثم أعد الفتح لتحديث الأذونات والأهداف.",
+  "group_task_unverified": "تعذر التحقق من نتيجة الكتابة. راجع اللوحة قبل إنشاء مهمة أخرى.",
+  "group_task_open_board": "فتح مهمة اللوحة",
+  "ng_wheel_list_view": "عرض القائمة",
+  "ng_wheel_picker_view": "عرض العجلة",
+  "ng_wheel_previous": "السابق",
+  "ng_wheel_next": "التالي",
+  "maintenance_title": "صيانة الخادم عبر SSH",
+  "maintenance_body": "يُحدَّث الخادم الحالي، لا خادم ثانٍ. تحافظ الحزمة المُراجَعة على تعديلات المزوّدين المستقلة والإعدادات. يشمل الاكتشاف gateway وdashboard المملوكين عبر launchd في macOS وخدمات systemd العادية لمستخدم Linux وgateways الأصلية اليدوية المتحقق منها. تُرفض خوادم Windows والعمليات المشغولة أو المجهولة. لا يُقبل إلا الأساس 750c82d8 في ~/.hermes/hermes-agent. استخدم اسم مضيف هذا الاتصال. التجهيز لا يغيّر Core. يتطلب الإيقاف والتطبيق وإعادة التشغيل موافقتين منفصلتين.",
+  "maintenance_stage": "تجهيز الحزمة التفاضلية المتحقق منها",
+  "maintenance_stop_apply": "إيقاف الخادم والتطبيق",
+  "maintenance_activate": "الموافقة على إعادة التشغيل",
+  "maintenance_rollback": "استعادة الملفات المتحقق منها وإبقاء الخادم متوقفًا",
+  "maintenance_staged": "تم التجهيز. لم يتغيّر Core ولم يتوقف الخادم.",
+  "maintenance_applied": "تم التطبيق. الخادم غير متصل. تتطلب إعادة التشغيل موافقة منفصلة.",
+  "maintenance_activated": "بدأ التشغيل، لكن الميزة الفعلية المصادق عليها لم تُتحقق بعد. اقرأ الإيصال ولا تُعد التشغيل مجددًا.",
+  "maintenance_unknown": "النتيجة غير مؤكدة. اقرأ الإيصال المحفوظ. لا تكرر عملية تعديل. تبقى التغييرات الجزئية متوقفة وتحتاج مراجعة المالك.",
+  "maintenance_apply_consent": "سيصبح gateway وdashboard المملوك وكل الملفات الشخصية المخدومة غير متصلة. يُستخدم الإيقاف الأصلي دون الموافقة على المقاطعة وتبقى سياسة إيقاف المشرف كما هي. لا تُطبَّق الحزمة إلا بعد إثبات توقف جميع العمليات المعروفة. تُرفض الحالات المشغولة أو المجهولة أو المتعارضة. لا إعادة تشغيل تلقائية. هل توافق على الإيقاف والتطبيق؟",
+  "maintenance_activate_consent": "هل تريد إعادة تشغيل الخدمات المملوكة نفسها بالملفات المتحقق منها؟ يتحقق Ares من العمليات الفعلية وميزة Core المصادق عليها. لا يتغيّر النموذج أو المزوّدون أو الإعدادات أو الغرف.",
+  "maintenance_restart_old": "الموافقة على إعادة تشغيل Core المستعاد",
+  "maintenance_restart_old_consent": "هل تريد إعادة تشغيل الخدمات نفسها بالملفات القديمة المستعادة بدقة؟ يتحقق Ares من بصمات الملفات القديمة والعملية الفعلية. هذا تراجع وليس تأكيدًا لجاهزية ميزة Core الجديدة.",
+  "maintenance_rolled_back_running": "يعمل Core المستعاد وقد تم التحقق منه. لا يُعلَّم بأنه جاهز للميزة الجديدة.",
+  "maintenance_rolled_back_stopped": "استُعيدت الملفات القديمة وتم التحقق منها. يبقى الخادم غير متصل؛ تتطلب إعادة تشغيل Core القديم موافقة منفصلة.",
+  "maintenance_new_action": "التحقق من العملية المكتملة والسماح بطلب جديد",
+  "maintenance_new_action_consent": "أعد التحقق من الإيصال النهائي وبصمات الملفات الحالية والخادم الفعلي قبل إغلاق العملية المكتملة. لا يُوقف أو يُطبَّق أو يُعاد تشغيل أي شيء. تبقى التعديلات المجهولة أو غير المكتملة محظورة. يتطلب الطلب الجديد موافقة مستقلة.",
+  "whats_new_532_kanban_bar": "تعرض محادثات المجموعات الآن شريط كانبان ثابتًا باللون الأصفر للمهام النشطة أو الأحمر للمحظورة، ويتوسع لعرض المهام والوكلاء ويفتح محادثات العمال الموثّقة عند دعم ذلك عبر بوابة متوافقة.",
+  "whats_new_532_group_activity": "يعرض توسيع نشاط المجموعة الآن جميع الوكلاء العاملين، مع تحسين تخطيط لوحة المفاتيح وحماية أدق للتنقل.",
+  "maintenance_inspect": "التحقق من الجاهزية",
+  "maintenance_inspect_consent": "هل تريد تشغيل فحص جاهزية للقراءة فقط عبر SSH؟ لن يتم إيقاف أي خدمات ولن يتم تغيير أي ملفات.",
+  "maintenance_voice_not_needed": "نجح فحص الجاهزية. لا تعمل خدمة Voice مستقلة؛ استخدم مسار التحديث القياسي.",
+  "maintenance_voice_available": "نجح فحص الجاهزية. يمكن إيقاف خدمة Voice الخاملة المعروفة مؤقتاً واستعادتها بعد التفعيل أو التراجع المُتحقق منه.",
+  "maintenance_voice_busy": "وجد فحص الجاهزية عملاً نشطاً على الخادم أو خدمة Voice. انتظر حتى الخمول؛ لم يتم إيقاف أي خدمات.",
+  "maintenance_voice_unsupported": "تم حظر فحص الجاهزية. لا يمكن استخدام تعاون Voice مع خدمات أو ملفات غير معروفة أو أجنبية أو غير مُتحقق منها.",
+  "maintenance_voice_consent_checkbox": "إيقاف خدمة Voice المُتحقق منها مؤقتاً قبل التحضير واستعادتها بعد الإكمال المُتحقق منه أو الإلغاء",
+  "maintenance_stage_voice": "إيقاف Voice مؤقتاً وتحضير التحديث المُتحقق منه",
+  "maintenance_stage_voice_consent": "إعادة فحص جميع ملفات الأساس وربط المالك وحالة الخمول، ثم إيقاف خدمة Voice المستقلة المُتحقق منها فقط عبر CLI العام قبل تحضير النسخ الاحتياطية. لا تتغير ملفات Core في هذه الخطوة. هل توافق؟",
+  "maintenance_voice_paused": "خدمة Voice المُتحقق منها متوقفة مؤقتاً لإجراء الصيانة هذا. استعدها بعد تفعيل Core أو التراجع أو الإلغاء.",
+  "maintenance_voice_restored": "تمت استعادة خدمة Voice المُتحقق منها وتأكيد تشغيلها.",
+  "maintenance_voice_stopped_staging": "تم إيقاف Voice، لكن رُفض التحضير قبل تغيير أي ملف Core. Core لم يتغير؛ استخدم استعادة Voice للاسترداد.",
+  "maintenance_restore_voice": "استعادة خدمة Voice",
+  "maintenance_restore_voice_consent": "هل تريد بدء خدمة Voice المستقلة المُتحقق منها فقط بعد تأكيد ملفات Core والخادم العامل؟ يتحقق Ares من العملية الجديدة والحداثة دون إعادة محاولة تلقائية.",
+  "maintenance_cancel_restore_voice": "إلغاء التحديث واستعادة Voice",
+  "maintenance_cancel_restore_voice_consent": "هل تريد الإلغاء دون تغيير Core واستعادة خدمة Voice المستقلة المُتحقق منها فقط؟ يبقى إيصال الصيانة محفوظاً للمراجعة.",
+  "maintenance_cancelled_voice_restored": "تم إلغاء التحديث قبل تطبيق Core. يعمل Core القديم وخدمة Voice المُتحقق منها.",
+  "maintenance_ux_title": "تحديث الخادم",
+  "maintenance_ux_benefit": "يضيف روابط المهام الجماعية وتقارير الإكمال والرفع المتدفق حتى 256 MiB. يتطلب رفع ملفات أكبر من 25 MiB تحديث الخادم هذا.",
+  "maintenance_ux_target_label": "الخادم المستهدف",
+  "maintenance_ux_not_checked": "لم يتم الفحص بعد",
+  "maintenance_ux_not_checked_hint": "افحص خادمك للبدء. الفحص للقراءة فقط — لن يتوقف أي شيء ولن تتغير أي ملفات.",
+  "maintenance_ux_last_checked": "آخر فحص في {time}",
+  "maintenance_ux_saved_record_banner": "محفوظ من جلسة سابقة — يلزم إعادة الفحص لمعرفة حالة الخادم الحالية.",
+  "maintenance_ux_badge_not_checked": "لم يتم الفحص بعد",
+  "maintenance_ux_badge_checking": "جارٍ التنفيذ",
+  "maintenance_ux_badge_ready_to_prepare": "جاهز للتحضير",
+  "maintenance_ux_badge_busy": "الخادم مشغول",
+  "maintenance_ux_badge_blocked": "غير جاهز",
+  "maintenance_ux_badge_prepared": "تم تحضير الملفات",
+  "maintenance_ux_badge_restart_required": "يلزم إعادة التشغيل",
+  "maintenance_ux_badge_awaiting_verify": "بانتظار التحقق",
+  "maintenance_ux_badge_voice_paused": "الصوت متوقف مؤقتًا",
+  "maintenance_ux_badge_updated": "تم التحديث",
+  "maintenance_ux_badge_rolled_back": "تمت استعادة الإصدار السابق",
+  "maintenance_ux_badge_cancelled": "تم إلغاء التحديث",
+  "maintenance_ux_badge_uncertain": "يلزم فحص الحالة",
+  "maintenance_ux_steps_heading": "خطوات التحديث",
+  "maintenance_ux_step_check": "الفحص",
+  "maintenance_ux_step_prepare": "التحضير",
+  "maintenance_ux_step_install": "التثبيت",
+  "maintenance_ux_step_restart": "إعادة التشغيل والتحقق",
+  "maintenance_ux_step_restore_voice": "استعادة الصوت",
+  "maintenance_ux_phase_preparing": "جارٍ تجهيز فحص التحديث...",
+  "maintenance_ux_phase_connecting": "جارٍ الاتصال عبر SSH...",
+  "maintenance_ux_phase_sending": "جارٍ إرسال الطلب إلى الخادم...",
+  "maintenance_ux_phase_waiting": "بانتظار نتيجة الخادم...",
+  "maintenance_ux_phase_verifying": "جارٍ التحقق من تشغيل الخادم...",
+  "maintenance_ux_elapsed_seconds": "المنقضي: {seconds} ث",
+  "maintenance_ux_cta_check": "فحص الخادم",
+  "maintenance_ux_cta_check_again": "إعادة فحص الخادم",
+  "maintenance_ux_cta_prepare": "تحضير التحديث",
+  "maintenance_ux_cta_prepare_voice": "إيقاف الصوت مؤقتًا والتحضير",
+  "maintenance_ux_cta_install": "إيقاف الخادم والتثبيت",
+  "maintenance_ux_cta_restart": "إعادة التشغيل والتحقق",
+  "maintenance_ux_cta_restore_voice": "استعادة خدمة الصوت",
+  "maintenance_ux_cta_cancel_voice": "إلغاء التحديث واستعادة الصوت",
+  "maintenance_ux_cta_check_status": "فحص حالة التحديث",
+  "maintenance_ux_cta_reconcile_voice": "فحص حالة الصوت المعلّقة",
+  "maintenance_ux_cta_rollback": "العودة إلى الملفات السابقة",
+  "maintenance_ux_cta_restart_old": "تشغيل الخادم السابق",
+  "maintenance_ux_cta_finish": "التحقق والسماح بتحديثات لاحقة",
+  "maintenance_ux_cta_recheck": "إعادة فحص الخادم",
+  "maintenance_ux_state_ready_prepare_body": "نجح فحص الخادم. خادمك جاهز لتحضير التحديث دون إيقاف الخادم أو تعديل ملفات النواة.",
+  "maintenance_ux_state_ready_prepare_voice_body": "نجح فحص الخادم. خدمة الصوت خاملة ويمكن إيقافها مؤقتًا بأمان أثناء التحديث دون تعديل ملفات النواة الآن.",
+  "maintenance_ux_state_busy_body": "الخادم أو خدمة الصوت مشغولان حاليًا. انتظر حتى ينتهي العمل ثم افحص مجددًا. لم يتغير شيء.",
+  "maintenance_ux_state_unsupported_body": "إعداد الخادم غير جاهز للتحديث التلقائي الآن. لم يتوقف أي شيء ولم تتغير الملفات.",
+  "maintenance_ux_state_staged_body": "تم تحضير ملفات التحديث. خادمك لم يتغير وما زال يعمل بالإصدار السابق. التثبيت سيوقف الخادم مؤقتًا ويتطلب إعادة التشغيل موافقة منفصلة.",
+  "maintenance_ux_state_staged_voice_note": "خدمة الصوت متوقفة مؤقتًا لهذا التحديث. يمكنك التثبيت الآن أو الإلغاء واستعادة الصوت دون تغيير النواة.",
+  "maintenance_ux_state_voice_stopped_body": "تم إيقاف الصوت مؤقتًا، لكن تم رفض التحضير قبل تغيير أي ملف نواة. استعد الصوت الآن.",
+  "maintenance_ux_state_applied_body": "تم تثبيت ملفات التحديث والخادم غير متصل حاليًا. وافق على إعادة التشغيل لتشغيله والتحقق من الميزة.",
+  "maintenance_ux_state_activated_body": "تمت إعادة تشغيل الخادم لكن لم يتم تأكيد الميزة بعد. افحص حالة التحديث ولا تُعد التشغيل مجددًا.",
+  "maintenance_ux_state_core_verified_voice_body": "تم التحقق من تحديث الخادم، لكن خدمة الصوت ما زالت متوقفة مؤقتًا. استعد الصوت لإتمام التحديث.",
+  "maintenance_ux_state_ready_body": "تم تحديث خادمك والتحقق منه بنجاح. روابط المهام الجماعية جاهزة للاستخدام.",
+  "maintenance_ux_state_ready_voice_note": "تمت استعادة خدمة الصوت والتأكد من تشغيلها.",
+  "maintenance_ux_state_rolled_back_stopped_body": "تمت استعادة الملفات السابقة والتحقق منها. الخادم متوقف حاليًا ولم يتم تحديثه. أعد تشغيل الخادم السابق عند الجاهزية.",
+  "maintenance_ux_state_rolled_back_running_body": "خادمك يعمل بالإصدار السابق المستعاد. التحديث الجديد غير مثبّت.",
+  "maintenance_ux_state_cancelled_body": "تم إلغاء التحديث قبل تغيير ملفات النواة. الخادم السابق وخدمة الصوت يعملان.",
+  "maintenance_ux_state_pending_local_body": "تم العثور على سجل تحديث سابق على هذا الجهاز. هذا سجل محلي وليس فحصًا حيًا — افحص حالة التحديث قبل أي خطوة أخرى.",
+  "maintenance_ux_state_unknown_body": "تعذر تأكيد الخطوة الأخيرة. لا تكررها. افحص الإيصال المحفوظ على الخادم لمعرفة حالته الفعلية.",
+  "maintenance_ux_state_refused_body": "رفض الخادم هذه الخطوة لحماية التثبيت. راجع السبب أدناه قبل المتابعة.",
+  "maintenance_ux_ssh_body": "سجّل الدخول عبر SSH إلى {host}. تُستخدم كلمة المرور مرة واحدة ولا تُحفظ أبدًا.",
+  "maintenance_ux_ssh_host_helper": "يجب أن يطابق مضيف الخادم: {host}",
+  "maintenance_ux_confirm_target": "الهدف: {target}",
+  "maintenance_ux_confirm_inspect": "إجراء فحص للقراءة فقط على هذا الخادم؟ لن يتوقف أي شيء ولن تتغير الملفات.",
+  "maintenance_ux_confirm_stage": "تحضير نسخ التحديث الاحتياطية على هذا الخادم؟ يبقى الخادم متصلًا ولا تتغير ملفات النواة.",
+  "maintenance_ux_confirm_stage_voice": "إيقاف خدمة الصوت الخاملة مؤقتًا وتحضير ملفات التحديث؟ لن تتغير ملفات النواة في هذه الخطوة.",
+  "maintenance_ux_confirm_apply": "إيقاف الخادم ولوحة التحكم مؤقتًا لتثبيت ملفات التحديث؟ تبقى الإعدادات والنماذج والغرف محفوظة. إعادة التشغيل تتطلب موافقة منفصلة.",
+  "maintenance_ux_confirm_activate": "إعادة تشغيل الخادم بالملفات المحدثة والتحقق من إكمال المهام الجماعية؟ تبقى الإعدادات والنماذج والغرف كما هي.",
+  "maintenance_ux_confirm_restore_voice": "إعادة تشغيل خدمة الصوت المستقلة والتحقق من عملها؟",
+  "maintenance_ux_confirm_cancel_voice": "إلغاء التحديث دون تغيير ملفات النواة وإعادة تشغيل خدمة الصوت؟",
+  "maintenance_ux_confirm_receipt": "قراءة إيصال التحديث المحفوظ على الخادم؟ هذه العملية للقراءة فقط ولن توقف أو تغيّر أي شيء.",
+  "maintenance_ux_confirm_reconcile_voice": "فحص خطوة الصوت المعلّقة دون تكرارها؟ لن يتم إيقاف أو تشغيل أي خدمة.",
+  "maintenance_ux_confirm_rollback": "استعادة ملفات النواة السابقة وإبقاء الخادم متوقفًا؟ إعادة التشغيل تتطلب موافقة منفصلة.",
+  "maintenance_ux_confirm_restart_old": "إعادة تشغيل الخادم بالإصدار السابق المستعاد؟ لن يكون التحديث الجديد نشطًا.",
+  "maintenance_ux_confirm_renew": "التحقق من التحديث المكتمل ومسح هذا السجل المنتهي؟ لن يتوقف أو يُعاد تشغيل أي شيء.",
+  "maintenance_ux_err_wrong_host_title": "تم إدخال مضيف خادم خاطئ",
+  "maintenance_ux_err_wrong_host_body": "يتطلب هذا الاتصال المضيف {host} بالضبط. أدخل {host} في نافذة SSH. لم يتم إجراء أي تغييرات على خادمك.",
+  "maintenance_ux_err_invalid_ssh_title": "بيانات SSH غير صالحة",
+  "maintenance_ux_err_invalid_ssh_body": "تحقق من المضيف والمنفذ واسم المستخدم وبصمة SHA256 وحاول مجددًا. لم يتم تغيير شيء.",
+  "maintenance_ux_err_missing_password_title": "كلمة مرور SSH مطلوبة",
+  "maintenance_ux_err_missing_password_body": "أدخل كلمة مرور SSH للاتصال. لا يتم حفظ كلمات المرور أبدًا. لم يتم تغيير شيء.",
+  "maintenance_ux_err_host_key_title": "بصمة مفتاح مضيف SSH غير مطابقة",
+  "maintenance_ux_err_host_key_body": "لم تطابق بصمة مفتاح الخادم البصمة التي أدخلتها. تحقق منها قبل المحاولة مجددًا. لم يتم تغيير شيء.",
+  "maintenance_ux_err_auth_title": "فشل تسجيل الدخول عبر SSH",
+  "maintenance_ux_err_auth_body": "تحقق من اسم المستخدم وكلمة مرور SSH وحاول مجددًا. لم يتم تغيير شيء.",
+  "maintenance_ux_err_connection_title": "تعذر الوصول إلى الخادم",
+  "maintenance_ux_err_connection_body_readonly": "تأكد من أن الخادم متصل بالشبكة ثم حاول مجددًا. لم يتم إجراء أي تغييرات.",
+  "maintenance_ux_err_connection_body_uncertain": "انقطع الاتصال بعد إرسال هذه الخطوة. لا تفترض أن الخادم لم يتغير — افحص حالة التحديث أولًا.",
+  "maintenance_ux_err_timeout_title": "لم يستجب الخادم في الوقت المحدد",
+  "maintenance_ux_err_timeout_body_readonly": "انتهت مهلة الفحص قبل الاكتمال. تحقق من الشبكة وحاول مجددًا. لم يتم تغيير شيء.",
+  "maintenance_ux_err_timeout_body_uncertain": "انتهت مهلة الطلب بعد إرساله. افحص حالة التحديث قبل أي إجراء آخر.",
+  "maintenance_ux_err_target_changed_title": "تغيّر هدف SSH أو السجل المحفوظ",
+  "maintenance_ux_err_target_changed_body": "استخدم نفس مضيف ومنفذ ومستخدم وبصمة SSH التي بدأت هذا التحديث، أو أعد الفحص أولًا.",
+  "maintenance_ux_err_diff_release_title": "يوجد تحديث معلق من إصدار آخر",
+  "maintenance_ux_err_diff_release_body": "افحص حالة التحديث أولًا لإتمام السجل السابق قبل بدء تحديث جديد.",
+  "maintenance_ux_err_blocked_title": "تم حظر الإجراء لحماية خادمك",
+  "maintenance_ux_err_blocked_body": "يوجد تحديث غير مكتمل مسجل بالفعل. افحص حالة التحديث بدلًا من تكرار الخطوة.",
+  "maintenance_ux_err_voice_not_restored_title": "يجب استعادة خدمة الصوت أولًا",
+  "maintenance_ux_err_voice_not_restored_body": "استعد خدمة الصوت المتوقفة مؤقتًا قبل إنهاء هذا السجل.",
+  "maintenance_ux_err_unverified_title": "تعذر التحقق من الخادم العامل",
+  "maintenance_ux_err_unverified_body": "تعذر تأكيد عملية الخادم عبر الاتصال الموثق. افحص حالة التحديث بعد اكتمال التشغيل.",
+  "maintenance_ux_err_malformed_title": "تعذر التحقق من استجابة الخادم",
+  "maintenance_ux_err_malformed_body_readonly": "أعاد الخادم إيصالًا غير مقروء أو غير مطابق. لم يتم تغيير شيء.",
+  "maintenance_ux_err_malformed_body_uncertain": "أعاد الخادم إيصالًا غير مقروء بعد إرسال الخطوة. افحص حالة التحديث قبل المتابعة.",
+  "maintenance_ux_err_stale_title": "تغيّر اتصال الخادم النشط",
+  "maintenance_ux_err_stale_body": "عد إلى إضافات الخادم وأعد فتح هذه الشاشة لخادمك الحالي.",
+  "maintenance_ux_err_unknown_title": "حدث خطأ ما",
+  "maintenance_ux_err_unknown_body_readonly": "تعذر إكمال الفحص. لم يتم تغيير شيء على خادمك. يمكنك نسخ تقرير تشخيص آمن أدناه.",
+  "maintenance_ux_err_unknown_body_uncertain": "انتهت الخطوة قبل تلقي التأكيد. افحص حالة التحديث قبل المتابعة.",
+  "maintenance_ux_reason_busy": "يوجد عمل نشط على الخادم أو خدمة الصوت.",
+  "maintenance_ux_reason_other_gateway": "تعمل عملية بوابة أخرى على هذا الخادم.",
+  "maintenance_ux_reason_unsupported_env": "تثبيت هذا الخادم أو مدير الخدمة غير مدعوم للتحديث التلقائي.",
+  "maintenance_ux_reason_baseline": "ملفات الخادم الحالية لا تطابق الإصدار الأساسي المتوقع.",
+  "maintenance_ux_reason_lifecycle": "لم يؤكد الخادم الإيقاف أو التشغيل بشكل سليم.",
+  "maintenance_ux_reason_voice_unavail": "تعذر التحكم في خدمة الصوت المستقلة تلقائيًا.",
+  "maintenance_ux_reason_generic": "رفض الخادم هذه الخطوة للحفاظ على أمان إعدادك.",
+  "maintenance_ux_details_title": "التفاصيل التقنية والاسترداد",
+  "maintenance_ux_copy_diagnostic": "نسخ تقرير التشخيص",
+  "maintenance_ux_diagnostic_copied": "تم نسخ تقرير التشخيص (بدون أي كلمات مرور).",
+  "maintenance_ux_details_version": "إصدار التحديث",
+  "maintenance_ux_details_action_id": "معرّف الإجراء",
+  "maintenance_ux_details_raw_state": "الحالة الخام",
+  "maintenance_ux_details_raw_code": "رمز التشخيص",
+  "maintenance_ux_details_recovery": "إجراءات الاسترداد",
+  "whats_new_533_guided_maintenance": "تعرض صيانة الخادم الموجّهة عبر SSH الموثّق الآن تقدّمًا حقيقيًا للخطوات وتوضيحات واضحة للأخطاء وإجراءً تاليًا آمنًا، مع الإبقاء على الموافقة الصريحة لكل خطوة.",
+  "whats_new_533_group_labels_files": "تعرض محادثات المجموعات الآن تسميات المؤلفين المقدّمة من الخادم بدقة، وتعرض ملفات المجموعة كبطاقات مع إجراءات الحفظ والمشاركة.",
+  "ng_room_sender_automated": "تحديث تلقائي",
+  "ng_room_sender_unknown": "مرسل غير معروف",
+  "ng_room_media_unavailable": "الملف غير متاح",
+  "ng_room_media_unavailable_origin": "الملف غير متاح من هذا المرسل على هذه البوابة.",
+  "attachment_unauthorized": "غير مصرح بتنزيل هذا الملف.",
+  "attachment_not_found": "الملف غير موجود على البوابة.",
+  "attachment_download_cancelled": "تم إلغاء التنزيل.",
+  "attachment_cancel_download": "إلغاء التنزيل",
+  "attachment_save_file": "حفظ الملف",
+  "attachment_kanban_label": "مرفق كانبان #{id}",
+  "ng_board_upload_too_large": "يتجاوز الملف حد الرفع البالغ {limitMb} ميغابايت.",
+  "ng_board_upload_memory_limit": "يمكن لهذا المتصفح رفع ملفات تصل إلى {limitMb} ميغابايت فقط في الذاكرة.",
+  "whats_new_534_free_models_deadline": "تتوقف فحوصات النماذج المجانية في الخلفية الآن بشكل سليم عند انتهاء ميزانية الوقت دون إرسال طلبات إضافية للبوتات.",
+  "whats_new_534_video_cleanup": "تُنظّف معاينات الفيديو ملفاتها المؤقتة بأمان."
 }

@@ -9,11 +9,207 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => '작업 준비 중…';
+
+  @override
+  String get ng_discover_operation_confirm => '검토 및 확인';
+
+  @override
+  String get ng_discover_operation_updating => '게이트웨이에서 업데이트 중…';
+
+  @override
+  String get ng_discover_operation_verifying => '게이트웨이 상태 확인 중…';
+
+  @override
+  String get ng_discover_operation_ready => '게이트웨이에서 사용 가능';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      '결과를 알 수 없습니다. 다시 시도하기 전에 게이트웨이를 확인하세요.';
+
+  @override
+  String get ng_discover_operation_failed => '작업 실패';
+
+  @override
+  String get ng_discover_operation_check => '게이트웨이 상태 확인';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '표시된 키 또는 서비스를 게이트웨이에서 설정하세요. 필요한 경우 항목을 활성화하거나 수동으로 다시 시작하세요.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      '게이트웨이는 진행률을 백분율로 보고하지 않습니다.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      '작업이 시작되지 않았습니다. 새로고침하고 권한을 확인하세요.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '$name을(를) 업데이트할까요?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '게이트웨이가 업데이트 리비전을 선택합니다. 표시된 커밋은 현재 카탈로그의 참조입니다. 업데이트 후 설치된 버전을 확인하세요.';
+
+  @override
+  String get ng_shared_title => '봇 컨텍스트 및 동기화';
+
+  @override
+  String get ng_shared_legacy => '로컬 전용 · 텍스트, 이 기기';
+
+  @override
+  String get ng_shared_sync => '기록 및 첨부 공유 · 연결 동기화';
+
+  @override
+  String get ng_shared_scope =>
+      '공유 턴은 멘션한 메시지까지의 공개 사용자/어시스턴트 기록, 이미지, UTF-8 텍스트, Markdown, CSV 또는 JSON을 받습니다. 각 봇은 자신의 모델과 도구를 사용하며 일반 사용량이 발생합니다. 원본의 자격 증명, 시스템 정책과 도구는 가져오지 않으며 답변은 기본 채팅에 자동 삽입되지 않습니다. 파일 업로드 전에 활성화하세요. 검증되지 않은 이전 파일은 다시 첨부해야 합니다. PDF, 오피스 파일, 오디오와 동영상은 지원하지 않습니다.';
+
+  @override
+  String get ng_shared_consent =>
+      '선택한 로컬 프로필과 기록 및 지원 첨부 파일을 공유하고, 추가 일반 모델 사용량과 이 서버의 대상 허용 목록 변경에 동의합니다.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '호환되는 정식 Hermes 버전이 필요합니다. 호스트 업데이트는 서버의 릴리스 채널을 따르므로 이 미공개 기능 커밋은 설치할 수 없습니다. 기존 유지 관리 검사를 사용하고, 업데이트를 검토 및 확인하고, 재시작이 제공되면 별도로 확인한 다음 다시 연결하여 여기서 재확인하세요.';
+
+  @override
+  String get ng_shared_maintenance => '서버 업데이트 및 유지 관리';
+
+  @override
+  String get ng_shared_enable => '공유 봇 턴 활성화 및 사용';
+
+  @override
+  String get ng_shared_disable => '서버 공유 비활성화';
+
+  @override
+  String get ng_shared_recheck => '서버 및 동기화된 턴 재확인';
+
+  @override
+  String get ng_shared_targets => '허용된 로컬 대상 프로필(최대 8개)';
+
+  @override
+  String get ng_shared_enabled => '서버 공유 활성화됨';
+
+  @override
+  String get ng_shared_disabled => '서버 공유 비활성화됨';
+
+  @override
+  String get ng_shared_unavailable =>
+      '호환되는 서버 업데이트가 필요합니다. 로컬 대체 실행은 시작하지 않았습니다.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      '서버가 호환되지 않는 공유 응답을 반환했습니다. 로컬 대체 실행은 시작하지 않았습니다.';
+
+  @override
+  String get ng_shared_unknown =>
+      '공유를 확인할 수 없습니다. 서버를 재확인하세요. 이 기기는 봇 제출을 자동으로 재시도하지 않습니다.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '서버가 공유를 거부했습니다($reason). 로컬 대체 실행은 시작하지 않았습니다.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      '원본 또는 서버 확인을 기다리는 중입니다. 봇 제출을 자동 재시도하지 않습니다.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '원본 스냅샷: 저장 행 $rows개 · 추정 약 $tokens 토큰 · 첨부 $attachments개';
+  }
+
+  @override
+  String get ng_shared_truncated => '원본 스냅샷 제한에 맞추기 위해 이전 기록이 생략되었습니다.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '컨텍스트 제한으로 생략된 공개 메시지: $count개';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      '허가된 첨부 파일을 읽거나 검증할 수 없습니다. 서버 접근 권한을 재확인하세요.';
+
+  @override
+  String get whats_new_530_rooms =>
+      '대화방이 실시간 에이전트 대화로 열리며 공개 활동, 고정 입력창, 이전 기록, 대화방 에이전트 @ 선택기를 제공합니다.';
+
+  @override
+  String get whats_new_530_browser =>
+      '에이전트 브라우저로 탐색하고 페이지 주석을 채팅에 추가하며 호스트 브라우저 화면을 로컬에서 확대하세요.';
+
+  @override
+  String get whats_new_530_discover =>
+      '스킬과 플러그인을 찾고 MCP 서버를 관리하며 더 명확한 재시도 안내로 업데이트를 확인하세요.';
+
+  @override
+  String get whats_new_530_workspace =>
+      '더 보기와 설정을 검색하고 에이전트 채팅을 정리하며 참조와 타임라인으로 긴 대화를 탐색하세요.';
+
+  @override
+  String get whats_new_530_voice =>
+      '게이트웨이가 지원하면 스트리밍 받아쓰기와 음성 답변을 사용하고 음성 재생 대체 방식도 이용하세요.';
+
+  @override
+  String get whats_new_530_models =>
+      '무료 모델을 살펴보고 가용성을 확인하세요. 기기 내 모델은 여전히 기기와 빌드에 따라 달라집니다.';
+
+  @override
+  String get whats_new_530_tailnet =>
+      '네이티브 구성 요소를 사용할 수 있으면 내장 Tailscale 연결을 설정하세요.';
+
+  @override
   String get attachment_audio_failed =>
       '이 오디오를 재생할 수 없습니다. 형식 또는 코덱이 지원되지 않거나 미리 보기 크기 제한을 초과했을 수 있습니다. 다시 시도하거나 원본 파일을 저장 또는 공유하세요.';
 
   @override
   String get attachment_audio_seek => '오디오 재생 위치';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 업데이트와 검증이 완료되었습니다. Voice는 아직 일시 중지 상태입니다. 명시적으로 복원하여 완료하세요.';
+
+  @override
+  String get maintenance_reconcile_voice => '대기 중인 Voice 작업 검증';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '대기 중인 Voice 중지 또는 복원을 반복하지 않고 관찰합니다. 서비스를 중지하거나 시작하지 않으며 Core 파일도 변경하지 않습니다. 검증이 불확실하면 작업은 차단된 상태로 유지됩니다.';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      '일반 채팅에서 봇을 태그하면 각 봇의 자체 모델과 일반 사용량으로 별도 답변을 받습니다. 기본 모델도 계속 응답합니다.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '기존 로컬 전용 모드는 이전 기록이나 첨부 파일을 받지 않습니다. 연결 정보는 이 기기에만 남으며 원본 서버 기록과 내보내기에 포함되지 않습니다.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '호환되는 정식 배포 서버와 동의가 있으면 공개 기록, 이미지 및 UTF-8 텍스트/Markdown/CSV/JSON을 선택한 봇과 공유하고 기기 간 연결 정보를 동기화할 수 있습니다. 모델 사용량이 추가되며 PDF, Office, 오디오, 동영상은 거부됩니다.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '그룹 채팅에 사이드바 구역, 서식 있는 텍스트, 통합 입력창, 현재 에이전트 상태를 추가했습니다. 정확한 세션/작업 링크는 호환 서버가 필요합니다. 대화가 멈췄다고 프로젝트가 완료된 것은 아닙니다.';
+
+  @override
+  String get whats_new_531_maintenance =>
+      '설정에서 검증된 SSH 연결로 호환되는 기존 서버를 업데이트할 수 있습니다. 중지 및 적용, 다시 시작, 롤백에는 각각 명시적인 승인이 필요합니다.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '폴란드어 번역, 카탈로그 캐시 개선, 더 명확하고 접근성이 향상된 모델 선택 컨트롤을 제공합니다.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover의 카탈로그 응답성을 개선하고 설치/업데이트 진행, 필요한 설정, 불확실한 결과를 표시합니다.';
+
+  @override
+  String get ng_inline_bot_text_only => '별도 봇 턴 · 텍스트만';
 
   @override
   String get workspace_workers => '실행 중인 하위 에이전트';
@@ -5221,6 +5417,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_sign_in_with_browser => '브라우저로 로그인';
 
   @override
+  String get ng_sign_in_use_default_browser => '대신 기본 브라우저 사용';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       '열린 페이지에서 로그인을 완료하세요. 완료되면 Hermes가 자동으로 돌아옵니다.';
 
@@ -5476,6 +5675,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_more => '더 보기';
+
+  @override
+  String get ng_more_search => '더보기 검색';
+
+  @override
+  String get ng_more_search_empty => '일치하는 항목이 없습니다';
+
+  @override
+  String get ng_history_line => '기록 표시줄';
+
+  @override
+  String get ng_history_line_right => '오른쪽';
+
+  @override
+  String get ng_history_line_left => '왼쪽';
 
   @override
   String get ng_archived_chats => '보관된 채팅';
@@ -6876,6 +7090,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get catalog_kind_skill => '스킬';
+
+  @override
+  String get catalog_kind_mcp => 'MCP 서버';
 
   @override
   String get catalog_tier_official => '공식';
@@ -16888,4 +17105,4396 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_room_send_unsupported =>
+      '이 게이트웨이는 방 메시지를 지원하지 않습니다. 게이트웨이를 업데이트한 뒤 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_denied =>
+      '게이트웨이가 이 방 메시지를 거부했습니다. 연결 권한을 확인한 뒤 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_owner_unreachable =>
+      '이 방을 소유한 게이트웨이가 응답하지 않았습니다. 사용 가능한 상태인지 확인한 뒤 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      '방 실행 작업자를 사용할 수 없습니다. 게이트웨이 운영자에게 작업자 점검을 요청한 뒤 다시 확인하세요. 방의 제어 상태가 작업자의 준비 상태를 의미하지는 않습니다.';
+
+  @override
+  String get ng_room_send_runtime_required =>
+      '방 실행 작업자를 사용할 수 없습니다. 게이트웨이 운영자에게 작업자 점검을 요청한 뒤 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_account_denied =>
+      '게이트웨이가 이 방 메시지를 거부했습니다. 연결 권한과 선택한 계정을 확인한 뒤 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_approval_pending =>
+      '방이 승인을 기다리고 있습니다. 대기 중인 작업을 검토한 뒤 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_room_missing =>
+      '이 방은 더 이상 사용할 수 없습니다. 보내기 전에 방을 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_unconfirmed =>
+      '게이트웨이가 이 방 메시지를 확인하지 못했습니다. 재시도하기 전에 방을 다시 확인하세요.';
+
+  @override
+  String get ng_room_send_not_admitted =>
+      '이 시도는 처리 대상으로 접수되지 않았습니다. 초안과 파일이 보관됩니다.';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      '전달 여부가 확인되지 않았습니다. 초안과 파일이 보관됩니다. 재시도는 새 메시지를 만들지 않고 같은 메시지 ID를 사용합니다.';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation (RPC $code)';
+  }
+
+  @override
+  String get ng_room_execution_problem => '방 실행 중 문제가 보고되었습니다. 방 상태를 다시 확인하세요.';
+
+  @override
+  String get ng_host_browser_zoom_in => '확대';
+
+  @override
+  String get ng_host_browser_zoom_out => '축소';
+
+  @override
+  String get ng_host_browser_zoom_reset => '화면에 맞게 초기화';
+
+  @override
+  String get ng_host_browser_title => '호스트 브라우저';
+
+  @override
+  String get ng_host_browser_more_subtitle => 'Hermes가 자기 컴퓨터에서 쓰는 브라우저 보기';
+
+  @override
+  String get ng_host_browser_not_installed_title => '이 Hermes에는 설정되어 있지 않습니다';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '이 Hermes 서버에는 ares_browser_view 플러그인이 필요합니다. 서버의 플러그인 폴더에 복사하고 활성화한 뒤 대시보드를 다시 시작하세요.';
+
+  @override
+  String get ng_host_browser_open_guide => '설정 안내 열기';
+
+  @override
+  String get ng_host_browser_not_configured_title => '이 Hermes에는 브라우저가 없습니다';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '이 Hermes 프로필에는 Camofox 브라우저가 설정되어 있지 않습니다(CAMOFOX_URL).';
+
+  @override
+  String get ng_host_browser_unreachable_title => '브라우저가 응답하지 않습니다';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes가 Camofox 브라우저에 연결할 수 없습니다. Hermes 컴퓨터에서 실행 중인지 확인하세요.';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '열린 페이지 없음';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'Hermes가 브라우저 도구로 페이지를 열면 여기에 표시됩니다.';
+
+  @override
+  String get ng_host_browser_error_title => '호스트 브라우저를 불러오지 못했습니다';
+
+  @override
+  String get ng_host_browser_untitled => '제목 없는 페이지';
+
+  @override
+  String get ng_host_browser_pages => '열린 페이지';
+
+  @override
+  String get ng_host_browser_control => '제어';
+
+  @override
+  String get ng_host_browser_control_off =>
+      '보기 전용입니다. 켜면 페이지를 탭하고 스크롤하고 입력할 수 있습니다.';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '탭과 입력은 Hermes 컴퓨터의 브라우저로 전송됩니다. Hermes가 동시에 사용 중일 수 있습니다.';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title의 실시간 화면';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '웹 주소';
+
+  @override
+  String get ng_host_browser_go => '이동';
+
+  @override
+  String get ng_host_browser_type_hint => '페이지에 입력';
+
+  @override
+  String get ng_host_browser_send_text => '텍스트 보내기';
+
+  @override
+  String get ng_host_browser_back => '뒤로';
+
+  @override
+  String get ng_host_browser_forward => '앞으로';
+
+  @override
+  String get ng_host_browser_reload => '새로 고침';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '$key 누르기';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '해당 페이지가 닫혔습니다.';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      '웹 주소(http 또는 https)만 열 수 있습니다.';
+
+  @override
+  String get ng_host_browser_input_refused => '브라우저가 해당 동작을 받아들이지 않았습니다.';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '사이드바에 에이전트 표시';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      '최근 채팅 위에 에이전트, 그룹 채팅 및 에이전트 세션을 표시합니다';
+
+  @override
+  String get ng_sidebar_agents_expand => '에이전트 섹션 펼치기';
+
+  @override
+  String get ng_sidebar_agents_collapse => '에이전트 섹션 접기';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '에이전트 열기';
+
+  @override
+  String get ng_sidebar_order => '사이드바 순서';
+
+  @override
+  String get ng_sidebar_groups_first => '그룹 먼저';
+
+  @override
+  String get ng_sidebar_agents_first => '에이전트 먼저';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '그룹 채팅';
+
+  @override
+  String get ng_sidebar_agents_sessions => '에이전트 세션';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '모두 표시 ($count)';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '간략히 표시';
+
+  @override
+  String get ng_sidebar_agents_loading => '에이전트 불러오는 중…';
+
+  @override
+  String get ng_sidebar_agents_empty => '아직 에이전트가 없습니다';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '에이전트를 불러오지 못했습니다';
+
+  @override
+  String get ng_agent_browser_title => '에이전트 브라우저';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '지켜보는 가운데 Hermes가 Ares 안에서 웹 페이지를 열고 조작하도록 허용';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      '에이전트 브라우저 webview 미리보기 클릭 입력 자동화';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes가 지켜보는 가운데 Ares 안에서 웹 페이지를 열고 읽으며 클릭하거나 입력할 수 있습니다. 페이지는 이 기기의 Ares 전용 브라우저 저장소에서 실행됩니다. 비밀번호와 카드 필드는 Hermes에게 절대 노출되지 않으며 언제든 제어권을 가져올 수 있습니다.';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux에서는 사용할 수 없음';
+
+  @override
+  String get ng_agent_browser_clear_data => '브라우징 데이터 지우기';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '이 기기의 에이전트 브라우저에 저장된 쿠키 및 사이트 저장소 삭제';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      '에이전트 브라우저 데이터를 지울까요?';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '에이전트 브라우저에서 로그인한 웹사이트에서 로그아웃되며 이 기기의 쿠키와 로컬 저장소가 삭제됩니다.';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '에이전트 브라우저 데이터를 지웠습니다';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes가 조작 중';
+
+  @override
+  String get ng_agent_browser_user_control => '직접 제어 중';
+
+  @override
+  String get ng_agent_browser_take_over => '제어 가져오기';
+
+  @override
+  String get ng_agent_browser_hand_back => '제어 넘기기';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '상호작용하려면 제어를 가져오세요';
+
+  @override
+  String get ng_agent_browser_back => '뒤로';
+
+  @override
+  String get ng_agent_browser_forward => '앞으로';
+
+  @override
+  String get ng_agent_browser_reload => '새로고침';
+
+  @override
+  String get ng_agent_browser_stop => '불러오기 중지';
+
+  @override
+  String get ng_agent_browser_open_external => '시스템 브라우저에서 열기';
+
+  @override
+  String get ng_agent_browser_close => '에이전트 브라우저 닫기';
+
+  @override
+  String get ng_agent_browser_collapse => '에이전트 브라우저 접기';
+
+  @override
+  String get ng_agent_browser_expand => '에이전트 브라우저 열기';
+
+  @override
+  String get ng_agent_browser_url_hint => '웹 주소 입력';
+
+  @override
+  String get ng_agent_browser_edit_url => '주소 편집';
+
+  @override
+  String get ng_agent_browser_activity_title => '에이전트 활동';
+
+  @override
+  String get ng_agent_browser_activity_empty => '이 페이지에서 아직 에이전트 작업이 없습니다.';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes가 Ares에서 페이지를 열려고 합니다';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '에이전트 브라우저를 켜면 Hermes가 채팅 옆에서 웹 페이지를 열고 조작할 수 있습니다. 비밀번호와 카드 필드는 숨겨지며 언제든 제어권을 가져올 수 있습니다.';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '에이전트 브라우저 켜기';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '나중에';
+
+  @override
+  String get ng_agent_browser_linux_notice => '에이전트 브라우저는 Linux에서 사용할 수 없습니다.';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      '위에 웹 주소를 입력해 로그인하거나 탐색한 뒤 준비되면 Hermes에게 제어를 넘기세요.';
+
+  @override
+  String get ng_agent_browser_open_menu => '에이전트 브라우저 열기';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '에이전트 브라우저를 켤까요?';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '켜고 열기';
+
+  @override
+  String get ng_agent_browser_dismiss => '닫기';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '‘$target’ 클릭';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '‘$target’에 입력';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '‘$target’ 위에 올림';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '‘$target’ 누름';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '페이지 스크롤';
+
+  @override
+  String get ng_agent_browser_act_read => '페이지 읽기';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '채팅에 호스트 브라우저 표시';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes가 자기 컴퓨터의 브라우저를 쓰는 동안 메시지 입력란 위에 막대를 표시합니다. 누르면 지켜볼 수 있습니다.';
+
+  @override
+  String get ng_host_browser_dock_open => '호스트 브라우저 보기';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes가 브라우저를 사용 중';
+
+  @override
+  String get ng_host_browser_install => '이 서버에 설치';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '호스트 브라우저 플러그인을 설치할까요?';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares가 이 Hermes 서버에 github.com/rusty4444/ares에서 ares_browser_view 플러그인을 내려받아 켜 달라고 요청합니다. 이 플러그인은 Ares가 브라우저 화면을 읽는 페이지를 대시보드 자체 로그인 뒤에 추가합니다. 도구를 추가하지 않으며 모델에는 아무것도 바뀌지 않습니다.';
+
+  @override
+  String get ng_host_browser_installing => '설치 중…';
+
+  @override
+  String get ng_host_browser_install_failed => '플러그인이 설치되지 않았습니다.';
+
+  @override
+  String get ng_host_browser_restart_title => '설치됨. 다시 시작하면 완료됩니다';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '플러그인이 서버에 있지만 이 Hermes는 시작할 때만 불러옵니다. 호스트에서 게이트웨이를 다시 시작한 뒤 여기로 돌아오세요. 다시 시작하면 실행 중인 채팅이 중단됩니다.';
+
+  @override
+  String get ng_host_browser_open_host => '호스트 열기';
+
+  @override
+  String get ng_host_browser_setup_link => '서버에서 설정';
+
+  @override
+  String get ng_core_handoff_title => '그룹 작업 완료';
+
+  @override
+  String get ng_core_handoff_supported => '연결된 서버는 그룹 작업 완료 인계를 지원합니다.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Core 지원이 없습니다. 아래 SSH 유지보수에서 이 서버를 안전하게 업데이트할 수 있는지 확인하세요. 플러그인은 이 Core 기능을 추가할 수 없습니다.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      '이 서버의 Core 기능을 확인할 수 없습니다. 업데이트는 시도되지 않았습니다.';
+
+  @override
+  String get ng_server_plugins_title => '서버 플러그인';
+
+  @override
+  String get ng_server_plugins_more_subtitle => 'Ares 기능에 필요한 것을 Hermes에 설치';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '이 플러그인들은 Hermes 서버에서 실행됩니다. Ares가 Hermes에 내려받아 켜 달라고 요청하며, 확인하기 전에는 아무것도 설치되지 않습니다.';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '설치 후 플러그인이 동작하지 않으면 호스트에서 게이트웨이를 다시 시작하세요. 다시 시작하면 실행 중인 채팅이 중단됩니다.';
+
+  @override
+  String get ng_server_plugins_state_on => '설치됨';
+
+  @override
+  String get ng_server_plugins_state_off => '설치됨, 꺼짐';
+
+  @override
+  String get ng_server_plugins_state_missing => '설치되지 않음';
+
+  @override
+  String get ng_server_plugins_enable => '켜기';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '$name을(를) 설치할까요?';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares가 이 Hermes 서버에 $source에서 $name을(를) 내려받아 켜 달라고 요청합니다.';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 설치 완료.';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      '이 Hermes에서는 Ares로 플러그인을 나열하거나 설치할 수 없습니다.';
+
+  @override
+  String get ng_server_plugins_also_needed => '추가로 필요';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '호스트 브라우저: Hermes가 자기 컴퓨터에서 쓰는 브라우저를 보여 줍니다.';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'Hermes가 조작하는 브라우저이며, 호스트 브라우저에 표시됩니다.';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'Camofox 브라우저 서버와 Hermes 서버의 CAMOFOX_URL 설정.';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => 'UnifiedPush를 통한 백그라운드 알림.';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      '서버의 서명 키와 설정. 푸시 설정 안내를 참고하세요.';
+
+  @override
+  String get ng_server_plugins_connector_for => '푸시 알림을 위해 이 기기를 페어링합니다.';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      '커넥터가 접근할 수 있는 푸시 릴레이(예: Ares 푸시 릴레이).';
+
+  @override
+  String get ng_server_plugins_relay_for => '커넥터의 알림을 Ares로 전달합니다.';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '릴레이 서비스 자체. 서버에서 Ares 저장소의 install.sh로 시작합니다.';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      '채팅이 휴대전화가 아니라 이 서버에서 실행될 때의 휴대전화 사용.';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '클라이언트 도구를 지원하는 Hermes. 오래된 서버에는 휴대전화 사용 안내의 패치가 필요합니다.';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '$name의 세션 보기';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '$name의 세션 숨기기';
+  }
+
+  @override
+  String get ng_room_settings => '룸 설정';
+
+  @override
+  String get ng_room_image_section => '룸 이미지';
+
+  @override
+  String get ng_room_image_choose => '이미지 선택';
+
+  @override
+  String get ng_room_image_use_faces => '멤버 얼굴 사용';
+
+  @override
+  String get ng_room_image_device_only => '이 이미지는 이 기기에만 저장됩니다.';
+
+  @override
+  String get ng_room_image_too_large => '이미지가 너무 큽니다. 15 MB 이하의 이미지를 선택하세요.';
+
+  @override
+  String get ng_room_image_unreadable =>
+      '이미지를 읽을 수 없습니다. PNG, JPEG, WebP 또는 GIF를 선택하세요.';
+
+  @override
+  String get ng_room_image_save_failed => '룸 이미지를 저장하지 못했습니다.';
+
+  @override
+  String get ng_room_name_section => '룸 이름';
+
+  @override
+  String get ng_room_name_save => '이름 저장';
+
+  @override
+  String get ng_room_name_saved => '룸 이름이 변경되었습니다.';
+
+  @override
+  String get ng_room_context_section => '룸 컨텍스트';
+
+  @override
+  String get ng_room_context_optional => '선택 사항';
+
+  @override
+  String get ng_room_purpose_label => '목적';
+
+  @override
+  String get ng_room_purpose_hint => '이 룸의 용도';
+
+  @override
+  String get ng_room_notes_label => '공유 메모';
+
+  @override
+  String get ng_room_notes_hint => '모든 멤버가 참고해야 할 배경 정보';
+
+  @override
+  String get ng_room_who_replies => '응답 주체';
+
+  @override
+  String get ng_room_routing_everyone => '모두';
+
+  @override
+  String get ng_room_routing_lead => '리드';
+
+  @override
+  String get ng_room_routing_auto => '자동';
+
+  @override
+  String get ng_room_lead_label => '리드 멤버';
+
+  @override
+  String get ng_room_lead_required => '리드 멤버를 선택하세요.';
+
+  @override
+  String get ng_room_context_next_message => '멤버들은 다음 메시지부터 이 변경 사항을 보게 됩니다.';
+
+  @override
+  String get ng_room_context_save => '컨텍스트 저장';
+
+  @override
+  String get ng_room_context_saved => '룸 컨텍스트가 저장되었습니다.';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '룸은 만들어졌지만 컨텍스트를 저장하지 못했습니다: $error';
+  }
+
+  @override
+  String get ng_room_members_section => '멤버';
+
+  @override
+  String get ng_room_members_idle_note => '룸이 유휴 상태일 때만 멤버를 변경할 수 있습니다.';
+
+  @override
+  String get ng_room_members_peer_locked => '다른 게이트웨이의 에이전트는 이 룸에 유지됩니다.';
+
+  @override
+  String get ng_room_members_save => '멤버 저장';
+
+  @override
+  String get ng_room_members_saved => '룸 멤버가 업데이트되었습니다.';
+
+  @override
+  String get ng_room_changed_reloaded => '이 룸이 변경되었습니다. 최신 설정을 다시 불러왔습니다.';
+
+  @override
+  String get ng_room_disband_section => '위험 구역';
+
+  @override
+  String get ng_room_disband => '룸 해산';
+
+  @override
+  String get ng_room_disband_hint => '해산하면 이 룸이 영구적으로 닫히고 진행 중인 작업이 중지됩니다.';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '$name을(를) 해산할까요?';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      '이 작업은 영구적이며 되돌릴 수 없습니다. 이 룸에서 실행 중인 작업은 모두 중지됩니다.';
+
+  @override
+  String get ng_room_disbanded => '룸이 해산되었습니다.';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 옵션';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      '이 Hermes 서버는 Ares에서 룸 설정 변경을 지원하지 않습니다.';
+
+  @override
+  String get ng_h1se_inbox_title => '받은편지함';
+
+  @override
+  String get ng_h1se_inbox_running => '실행 중';
+
+  @override
+  String get ng_h1se_inbox_unread => '읽지 않음';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return '읽지 않음 $count개';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => '미리 보기가 없습니다';
+
+  @override
+  String get ng_h1se_inbox_empty_title => '받은편지함이 비어 있습니다';
+
+  @override
+  String get ng_h1se_inbox_empty_body => '받은편지함으로 전달되도록 설정된 예약 작업이 여기에 표시됩니다.';
+
+  @override
+  String get ng_h1se_inbox_load_failed => '받은편지함을 불러오지 못했습니다';
+
+  @override
+  String get ng_h1se_inbox_mark_read => '읽음으로 표시';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => '읽지 않음으로 표시';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed => '읽음 상태를 업데이트하지 못했습니다';
+
+  @override
+  String get ng_h1se_inbox_search_hint => '받은편지함 필터링';
+
+  @override
+  String get ng_h1se_inbox_refresh => '받은편지함 새로고침';
+
+  @override
+  String get ng_h1se_hk_title => '세션 정리';
+
+  @override
+  String get ng_h1se_hk_subtitle => '통계, 일괄 삭제, 오래된 채팅 정리, 내보내기 및 가져오기';
+
+  @override
+  String get ng_h1se_hk_stats_section => '저장소 통계';
+
+  @override
+  String get ng_h1se_hk_stat_total => '전체';
+
+  @override
+  String get ng_h1se_hk_stat_active => '활성';
+
+  @override
+  String get ng_h1se_hk_stat_archived => '보관됨';
+
+  @override
+  String get ng_h1se_hk_stat_messages => '메시지';
+
+  @override
+  String get ng_h1se_hk_actions_section => '유지 관리';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return '빈 채팅 삭제 ($count)';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => '삭제할 빈 채팅이 없습니다';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return '빈 채팅 $count개를 삭제할까요?';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return '종료된 빈 채팅 $count개를 영구 삭제합니다. 활성 및 보관된 채팅은 유지됩니다.';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return '빈 채팅 $count개를 삭제했습니다.';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => '오래된 채팅 정리';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle => '지정한 일수보다 오래된 종료 채팅 제거';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => '기준 일수(일 이상)';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => '보관된 채팅 포함';
+
+  @override
+  String get ng_h1se_hk_prune_preview => '대상 개수 확인';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => '1일 이상을 입력하세요.';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched => '조건에 맞는 종료된 채팅이 없습니다.';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return '채팅 $count개를 정리할까요?';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return '$days일보다 오래된 종료 채팅 $count개가 영구 삭제됩니다.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return '활성 채팅 $skipped개는 건너뜁니다.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return '채팅 $count개를 정리했습니다.';
+  }
+
+  @override
+  String get ng_h1se_hk_import => '채팅 가져오기 (JSON)';
+
+  @override
+  String get ng_h1se_hk_import_subtitle => '내보낸 세션 JSON 파일을 이 프로필로 복원';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return '$imported개 가져옴($skipped개 건너뜀).';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid => '올바른 세션 JSON 내보내기 파일이 아닙니다.';
+
+  @override
+  String get ng_h1se_hk_export_chat => '채팅을 JSON으로 내보내기';
+
+  @override
+  String get ng_h1se_hk_export_saved => '채팅을 JSON으로 내보냈습니다.';
+
+  @override
+  String get ng_h1se_hk_chats_section => '채팅';
+
+  @override
+  String get ng_h1se_hk_select_all => '모두 선택';
+
+  @override
+  String get ng_h1se_hk_clear_selection => '지우기';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return '선택 삭제 ($count)';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return '채팅 $count개를 삭제할까요?';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return '선택한 채팅 $count개가 영구 삭제됩니다.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return '채팅 $count개를 삭제했습니다.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return '$deleted개 삭제됨(활성 $skipped개 건너뜀).';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable => '세션 정리를 사용할 수 없음';
+
+  @override
+  String get ng_h1se_hk_unavailable_body =>
+      '이 Hermes 서버는 세션 정리 엔드포인트를 지원하지 않습니다.';
+
+  @override
+  String get ng_h1se_hk_load_failed => '세션 정리 데이터를 불러오지 못했습니다';
+
+  @override
+  String get ng_h1se_undo_last_turn => '마지막 턴 실행 취소';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return '마지막 턴을 취소했습니다(메시지 $count개 제거).';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => '실행 취소할 내용이 없습니다.';
+
+  @override
+  String get ng_h1se_undo_usage => '사용법: /undo [N] (양의 정수 턴 수).';
+
+  @override
+  String get ng_h1se_undo_busy_running => '먼저 현재 응답을 중지한 다음 실행 취소하세요.';
+
+  @override
+  String get ng_h1se_undo_busy_compressing =>
+      '/compress 실행 중입니다. 완료된 후 다시 시도하세요.';
+
+  @override
+  String get ng_h1se_queue_held_banner => '중지 후 대기열이 보류됨';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return '중지 후 대기열이 보류됨 ($count개 대기)';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => '대기열 재개';
+
+  @override
+  String get ng_h1se_queue_resumed => '대기열을 재개했습니다.';
+
+  @override
+  String get ng_h1se_queue_held_subtitle =>
+      '재개하거나 새 메시지를 보낼 때까지 대기 중인 메시지가 일시 중지됩니다.';
+
+  @override
+  String get ng_h1tt_show_all => '모두 보기';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return '모두 보기 ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => '전체 메시지를 불러오는 중…';
+
+  @override
+  String get ng_h1tt_full_message_failed => '전체 메시지를 불러올 수 없습니다';
+
+  @override
+  String get ng_h1tt_retry => '다시 시도';
+
+  @override
+  String get ng_h1tt_load_more_prompts => '프롬프트 더 불러오기';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => '이전 기록 보는 중';
+
+  @override
+  String get ng_h1tt_jump_to_latest => '최신으로 이동';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '프롬프트 $loaded/$total개';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => '프롬프트로 이동하는 중…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed => '대화 기록의 해당 부분을 불러올 수 없습니다';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return '프롬프트로 이동: $preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => '대화 타임라인';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return '프롬프트 $index/$total: $preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint => '명령을 검색하거나 세션 ID를 붙여넣으세요';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return '프롬프트 캐시 유효: $time 남음';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => '프롬프트 캐시 만료';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return '턴 경과 시간: $time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return '$name을(를) 제거할까요?';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return '이 프로필의 MCP 서버 목록에서 $name을(를) 제거합니다.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => '로그인';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return '$name에 로그인';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => 'OAuth 로그인을 시작하는 중...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting => '브라우저에서 로그인을 완료한 뒤 여기로 돌아오세요.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => '브라우저에서 열기';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed =>
+      '브라우저를 자동으로 열 수 없습니다. 아래 링크를 직접 여세요:';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return '$name에 로그인되었습니다.';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return '$name에 로그인되었습니다(도구 $count개 사용 가능).';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return '로그인 실패: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout => '브라우저 인증 대기 시간이 초과되었습니다.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => '로그인이 취소되었습니다.';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => '도구 필터';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return '$name의 도구 필터';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => '필터 모드';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => '모든 도구';
+
+  @override
+  String get ng_h1ad_mcp_filter_include => '지정한 도구만 포함';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => '지정한 도구 제외';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label => '도구 이름(줄당 하나 또는 쉼표로 구분)';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools => '서버 도구 불러오기';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return '포함: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return '제외: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return '플러그인: $plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => '서버가 제거되지 않았습니다.';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing => '게이트웨이에서 OAuth 흐름을 반환하지 않았습니다.';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url => '게이트웨이가 잘못된 인증 URL을 반환했습니다.';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved => '도구 필터가 저장되지 않았습니다.';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'API 키';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note => '키는 쓰기 전용이며 앱으로 다시 읽혀 오지 않습니다.';
+
+  @override
+  String get ng_h1ad_ts_key_set => '설정됨';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => '설정되지 않음';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace => '교체할 새 값 입력';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => 'API 키 입력';
+
+  @override
+  String get ng_h1ad_ts_save_keys => 'API 키 저장';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => 'API 키가 저장되었습니다.';
+
+  @override
+  String get ng_h1ad_ts_model_section => '모델';
+
+  @override
+  String get ng_h1ad_ts_model_label => '생성 모델';
+
+  @override
+  String get ng_h1ad_ts_model_saved => '모델이 업데이트되었습니다.';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key => 'API 키를 하나 이상 입력하세요.';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed => '도구 세트를 업데이트할 수 없습니다.';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved => 'API 키가 저장되지 않았습니다.';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => '모델을 선택하세요.';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => '모델이 저장되지 않았습니다.';
+
+  @override
+  String get ng_h1ad_hub_check_updates => '업데이트 확인';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => '업데이트를 확인하는 중...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return '스킬 업데이트 $count개 사용 가능';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates => '모든 허브 스킬이 최신 상태입니다.';
+
+  @override
+  String get ng_h1ad_hub_update_badge => '업데이트 가능';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'Skills Hub';
+
+  @override
+  String get ng_h1ad_hub_tab_official => '공식 카탈로그';
+
+  @override
+  String get ng_h1ad_hub_tab_search => '허브 검색';
+
+  @override
+  String get ng_h1ad_hub_source_label => '소스';
+
+  @override
+  String get ng_h1ad_hub_source_all => '모든 소스';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label (요청 한도 초과)';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => '스킬 검색';
+
+  @override
+  String get ng_h1ad_hub_search_button => '검색';
+
+  @override
+  String get ng_h1ad_hub_featured => '추천';
+
+  @override
+  String get ng_h1ad_hub_no_results => '일치하는 스킬을 찾을 수 없습니다.';
+
+  @override
+  String get ng_h1ad_hub_empty_official => '공식 선택 스킬을 찾을 수 없습니다.';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return '일부 소스에서 시간이 초과되었습니다: $sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => '미리보기';
+
+  @override
+  String get ng_h1ad_hub_preview_loading => '스킬 미리보기를 불러오는 중...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return '파일 ($count)';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md => '이 스킬에는 SKILL.md 내용이 없습니다.';
+
+  @override
+  String get ng_h1ad_hub_installed => '설치됨';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return '$name을(를) 제거할까요?';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return '이 프로필에서 허브 스킬 $name을(를) 제거합니다.';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => '제거';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing => '스킬 미리보기가 반환되지 않았습니다.';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => '설정 편집';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'MCP 설정';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      'config.yaml의 mcp_servers 섹션을 편집합니다. 플러그인에서 제공하는 서버는 별도로 관리됩니다.';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => '설정을 불러오는 중...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => '저장';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => '저장 중...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title => '저장하지 않은 변경 사항을 버릴까요?';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body => 'MCP 설정에 대한 변경 사항이 저장되지 않았습니다.';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => '계속 편집';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => '버리기';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return '$line행 $column열의 JSON이 올바르지 않습니다: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object => '설정은 JSON 객체여야 합니다.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      '서버 항목을 서버 이름과 함께 mcpServers 아래에 넣어 주세요.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'mcpServers는 서버 이름과 설정을 매핑하는 JSON 객체여야 합니다.';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty =>
+      '각 MCP 서버에는 비어 있지 않은 이름이 필요합니다.';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return '서버 \'$name\'은(는) JSON 객체여야 합니다.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return '불러오는 중 일부 자격 증명 값이 가려졌습니다($fields). 저장하기 전에 실제 시크릿이나 환경 변수 참조로 교체하세요.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return '가려진 자격 증명 값은 저장할 수 없습니다($fields). 실제 시크릿이나 환경 변수 참조로 교체하세요.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved => 'MCP 설정을 저장하지 못했습니다.';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      '가려진 자격 증명 값은 저장할 수 없습니다. 실제 시크릿이나 환경 변수 참조로 교체하세요.';
+
+  @override
+  String get ng_h1ad_skill_new => '새 스킬';
+
+  @override
+  String get ng_h1ad_skill_create_title => '새 스킬';
+
+  @override
+  String get ng_h1ad_skill_create_hint => '이 프로필에 로컬 SKILL.md를 생성합니다.';
+
+  @override
+  String get ng_h1ad_skill_name_label => '이름';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => '카테고리(선택 사항)';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => '설명';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      '짧은 트리거 문장(기본 인덱스 한도 60자, 최대 1024자).';
+
+  @override
+  String get ng_h1ad_skill_body_label => '지침(SKILL.md 본문)';
+
+  @override
+  String get ng_h1ad_skill_create_button => '스킬 생성';
+
+  @override
+  String get ng_h1ad_skill_creating => '생성 중...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => '새 스킬을 버릴까요?';
+
+  @override
+  String get ng_h1ad_skill_discard_body => '작성 중인 스킬이 아직 생성되지 않았습니다.';
+
+  @override
+  String get ng_h1ad_skill_err_name_required => '스킬 이름은 필수입니다.';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return '스킬 이름은 최대 $max자까지 입력할 수 있습니다.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      '소문자, 숫자, 하이픈, 마침표, 밑줄만 사용하고 문자나 숫자로 시작하세요.';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return '카테고리는 최대 $max자까지 입력할 수 있습니다.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      '카테고리는 소문자, 숫자, 하이픈, 마침표, 밑줄로 이루어진 단일 이름이어야 합니다.';
+
+  @override
+  String get ng_h1ad_skill_err_description_required => '설명은 필수입니다.';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return '설명은 최대 $max자까지 입력할 수 있습니다.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required => '스킬 지침은 필수입니다.';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'SKILL.md 내용이 $max자를 초과했습니다.';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => '스킬을 생성하지 못했습니다.';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return '$label 제거';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => '이전 채팅 연결';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => '일치하는 채팅이 없습니다';
+
+  @override
+  String get ng_h1cr_untitled_chat => '제목 없는 채팅';
+
+  @override
+  String get ng_h1cr_add_to_chat => '채팅에 추가';
+
+  @override
+  String get ng_h1ev_restoring_history => '채팅 기록을 복원하는 중…';
+
+  @override
+  String get ng_h1ev_restore_history_failed => '채팅 기록을 복원하지 못했습니다.';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => '실시간 받아쓰기';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => '실시간 읽기 중';
+
+  @override
+  String get ng_h1vs_stop_speaking => '읽기 중지';
+
+  @override
+  String get ng_h1ba_annotate_button => '주석';
+
+  @override
+  String get ng_h1ba_annotate_stop => '주석 중지';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint => '요소를 탭하거나 영역을 드래그해 핀을 추가하세요';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return '채팅에 추가 ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return '영역 ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return '핀 $number 제거';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return '핀 $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => 'Hermes에게 남길 메모를 입력하세요…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => '저장';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return '핀 한도에 도달했습니다 ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform =>
+      '이 플랫폼에서는 스크린샷을 지원하지 않습니다';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret => '민감한 필드로 인해 스크린샷 생략됨';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed => '스크린샷을 사용할 수 없음';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => '채팅 초안에 추가됨';
+
+  @override
+  String get ng_h1ba_annotate_failed => '주석 모드를 시작할 수 없습니다';
+
+  @override
+  String get ng_h1ba_annotate_done => '완료';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom =>
+      '페이지 확대/축소 또는 뷰포트 불일치로 스크린샷 생략됨';
+
+  @override
+  String get ng_h1mg_wa_setup_title => 'QR 코드로 WhatsApp 연결';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle => '이 프로필에서 QR 코드로 WhatsApp을 페어링합니다';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'WhatsApp 모드';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => '전용 봇';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => '셀프 채팅';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label => '허용된 전화번호(선택 사항, 쉼표로 구분)';
+
+  @override
+  String get ng_h1mg_wa_reset_session => '기존 WhatsApp 세션 교체';
+
+  @override
+  String get ng_h1mg_wa_start => 'QR 페어링 시작';
+
+  @override
+  String get ng_h1mg_wa_cancel => '페어링 취소';
+
+  @override
+  String get ng_h1mg_wa_starting => 'WhatsApp 페어링을 시작하는 중…';
+
+  @override
+  String get ng_h1mg_wa_installing => 'WhatsApp 브리지를 설치하는 중…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint =>
+      '휴대전화에서 WhatsApp을 열고 연결된 기기를 탭한 뒤 이 코드를 스캔하세요.';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics => 'WhatsApp 페어링 QR 코드';
+
+  @override
+  String get ng_h1mg_wa_connected => 'WhatsApp 연결됨';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return '연결된 계정: $account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => 'WhatsApp 저장 및 활성화';
+
+  @override
+  String get ng_h1mg_wa_expired =>
+      '이 WhatsApp QR 코드가 만료되었습니다. 새 페어링을 시작해 다시 시도하세요.';
+
+  @override
+  String get ng_h1mg_wa_start_again => '다시 시작';
+
+  @override
+  String get ng_h1mg_wa_busy => '다른 WhatsApp 설정이 진행 중이거나 WhatsApp이 현재 사용 중입니다.';
+
+  @override
+  String get ng_h1mg_wa_not_ready =>
+      'WhatsApp이 페어링을 마무리하는 중입니다. 잠시 후 다시 저장해 보세요.';
+
+  @override
+  String get ng_h1mg_wa_failed => 'WhatsApp 페어링에 실패했습니다. 새 페어링을 시작해 다시 시도하세요.';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting =>
+      'WhatsApp이 저장되고 활성화되었습니다. 게이트웨이 재시작을 요청했습니다.';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required =>
+      'WhatsApp이 저장되고 활성화되었습니다. 게이트웨이 재시작이 여전히 필요합니다.';
+
+  @override
+  String get ng_h1mg_wa_cancelled => 'WhatsApp 페어링이 취소되었습니다.';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying => 'WhatsApp을 계속 기다리는 중입니다. 다시 시도 중…';
+
+  @override
+  String get ng_h1mg_wa_close => '닫기';
+
+  @override
+  String get ng_h1mg_room_members_range_note => '대화방에는 2~6명의 멤버를 둘 수 있습니다.';
+
+  @override
+  String get ng_h1mg_room_members_max_reached => '최대 6명의 멤버가 선택되었습니다.';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title => '대기 중인 대화방 작업';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name의 승인이 필요합니다';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => '작업';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => '명령어';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing =>
+      '승인 세부 정보가 불완전합니다. 허용하기 전에 새로고침하세요.';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => '한 번 허용';
+
+  @override
+  String get ng_h1mg_room_approval_deny => '거부';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send =>
+      '새 메시지를 보내기 전에 대기 중인 승인을 처리하세요.';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name의 재시도 확인이 필요합니다';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => '다시 시도';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return '$name에 상태가 불확실한 턴이 있습니다';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => '버리기';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title => '불확실한 턴을 버릴까요?';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return '$name의 턴이 이미 시작되었을 수 있습니다. 버리면 이 대화방에서 제거됩니다.';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return '메시지 $count개 후 일시 중지됨';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => '계속';
+
+  @override
+  String get ng_h1mg_room_continued_notice => '토론을 계속합니다';
+
+  @override
+  String get ng_h1mg_room_attach_file => '파일 첨부';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => '첨부 파일 업로드 중…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large => '첨부 파일이 15MB 제한을 초과합니다.';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached =>
+      '메시지당 최대 8개의 첨부 파일까지 가능합니다.';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed => '첨부 파일을 업로드할 수 없습니다.';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return '$name 다운로드';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return '$name을(를) 저장했습니다.';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed => '첨부 파일을 다운로드할 수 없습니다.';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return '$name 제거';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return '대화방 작업 실패: $detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice => '이 대화방은 해산되어 읽기 전용입니다.';
+
+  @override
+  String get ng_h1mg_channel_test_action => '연결 테스트';
+
+  @override
+  String get ng_h1mg_channel_testing => '테스트 중…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported =>
+      '이 게이트웨이에서는 연결 테스트를 지원하지 않습니다.';
+
+  @override
+  String get ng_h1mg_channel_test_failed => '연결을 테스트할 수 없습니다.';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => '공유 봇 릴레이';
+
+  @override
+  String get ng_h1mg_catalog_section_title => '사용 가능한 메시징 플랫폼';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => '공식';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => '검증됨';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => '참고';
+
+  @override
+  String get ng_h1mg_catalog_install_action => '설치';
+
+  @override
+  String get ng_h1mg_catalog_installing => '설치 중…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return '$title을(를) 설치할까요?';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return '$scope에 $title 메시징 플러그인을 설치하고 활성화할까요?';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return '터미널에서 설치: $command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return '$title을(를) 설치하고 활성화했습니다.';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return '$title을(를) 설치할 수 없습니다.';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'Messaging Relay';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle => '이 게이트웨이의 공유 봇에 채팅 계정을 연결합니다.';
+
+  @override
+  String get ng_h1mg_relay_not_ready =>
+      'Messaging Relay가 아직 준비되지 않았습니다. 게이트웨이가 실행 중인지 확인한 뒤 다시 시도하세요.';
+
+  @override
+  String get ng_h1mg_relay_not_configured => '이 인스턴스에 활성화된 공유 봇 릴레이 플랫폼이 없습니다.';
+
+  @override
+  String get ng_h1mg_relay_portal_managed => '이 에이전트의 계정은 Nous Portal에서 연결됩니다.';
+
+  @override
+  String get ng_h1mg_relay_open_portal => 'Portal 열기';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => '연결된 계정';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts => '아직 연결된 계정이 없습니다.';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return '$platform 연결';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return '다른 $platform 계정 연결';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint => '이 일회용 명령어를 공유 봇에 보내세요:';
+
+  @override
+  String get ng_h1mg_relay_copy_command => '명령어 복사';
+
+  @override
+  String get ng_h1mg_relay_copied => '명령어가 복사되었습니다.';
+
+  @override
+  String get ng_h1mg_relay_open_bot => '공유 봇 열기';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return '$platform 공유 봇을 여는 QR 코드';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => '연결 확인 대기 중…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return '$platform 계정이 연결되었습니다.';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired =>
+      '연결 코드가 만료되었습니다. 새 코드를 받으려면 다시 시작하세요.';
+
+  @override
+  String get ng_h1mg_relay_link_refused => '연결 요청이 거부되었습니다.';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return '새 $platform 계정이 연결되지 않았습니다.';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => '연결 취소';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => '연결 해제';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => '계정 연결을 해제할까요?';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return '$platform에서 $account을(를) 제거할까요? 다시 연결하기 전까지 이 에이전트에 도달하지 않습니다.';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => '계정 연결이 해제되었습니다.';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed => '브라우저에서 링크를 열 수 없습니다.';
+
+  @override
+  String get ng_h1mg_relay_request_failed => '릴레이 작업을 완료할 수 없습니다.';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => '클라우드 머신';
+
+  @override
+  String get ng_h1cp_cloud_refresh => '새로고침';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      '여기에 클라우드 머신을 표시하려면 Hermes에서 Nous Portal에 로그인하세요.';
+
+  @override
+  String get ng_h1cp_cloud_no_machines => '이 팀에는 아직 클라우드 머신이 없습니다.';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      '이 로그인은 Hermes Cloud 권한 이전의 세션입니다. 클라우드 머신을 관리하려면 Nous에 다시 로그인하세요.';
+
+  @override
+  String get ng_h1cp_cloud_list_stale =>
+      '머신 목록을 새로고침하지 못했습니다. 마지막 캐시 목록을 표시합니다.';
+
+  @override
+  String get ng_h1cp_cloud_load_failed => 'Hermes Cloud 머신을 불러오지 못했습니다.';
+
+  @override
+  String get ng_h1cp_cloud_status_running => '실행 중';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => '절전 중';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => '시작 중';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => '중지됨';
+
+  @override
+  String get ng_h1cp_cloud_status_error => '오류';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => '성능 저하';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => '비정상';
+
+  @override
+  String get ng_h1cp_cloud_this_device => '이 기기';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc => '현재 연결된 게이트웨이입니다.';
+
+  @override
+  String get ng_h1cp_cloud_missing => '더 이상 이 팀에 없음';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => '연결 해제됨';
+
+  @override
+  String get ng_h1cp_cloud_connect => '연결';
+
+  @override
+  String get ng_h1cp_cloud_start => '시작';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => '다시 연결';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title => '클라우드 머신을 시작할까요?';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return '$name을(를) 시작하면 Hermes Cloud에서 깨어나며 실행되는 동안 Nous Cloud 잔액을 사용합니다.';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return '서버가 알린 최소 필요 잔액: $amount.';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name이(가) 실행 중입니다.';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return '$name을(를) 시작하는 중입니다. 준비되면 잠시 후 새로고침하여 연결하세요.';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return '$name을(를) 저장하고 인증했습니다.';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return '$name을(를) 다시 연결했습니다.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      '잔액이 부족해 이 머신을 시작할 수 없습니다. Nous Portal에서 크레딧을 충전한 뒤 다시 시도하세요.';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return '이 머신을 시작하려면 최소 $amount 이상의 잔액이 필요합니다. Nous Portal에서 크레딧을 충전한 뒤 다시 시도하세요.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited =>
+      'Hermes Cloud 요청이 너무 많습니다. 잠시 후 다시 시도하세요.';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'Hermes Cloud 요청이 제한되었습니다. $seconds초 후에 다시 시도하세요.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      'Nous Portal 로그인이 만료되었습니다. 게이트웨이에서 다시 로그인하세요.';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden =>
+      '이 계정에는 이 머신에서 해당 작업을 수행할 권한이 없습니다.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready =>
+      '이 머신이 아직 준비되지 않았습니다. 목록을 새로고침하고 다시 시도하세요.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found =>
+      '이 머신은 더 이상 이 팀에 없습니다. 목록을 새로고침하세요.';
+
+  @override
+  String get ng_h1cp_cloud_err_busy =>
+      '이 머신은 다른 변경 작업을 처리 중입니다. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable =>
+      'Nous Portal에 연결할 수 없습니다. 게이트웨이 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get ng_h1cp_billing_usage_title => '사용량';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => '요금제';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => '충전 크레딧';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return '총 $total 중 $remaining 남음 ($spent 사용)';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return '$pct% 사용됨';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return '총 사용 가능액: $amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return '$when 갱신';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => '사용량 확인';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => '사용량 새로고침';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => '원격 결제 승인';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed =>
+      '이 작업을 실행하려면 먼저 Nous Portal에서 결제 승인이 필요합니다.';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => '브라우저에서 승인';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting => '게이트웨이의 인증 코드를 기다리는 중…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return 'Nous Portal을 열고 코드 $code을(를) 입력해 결제 권한을 승인하세요.';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => '승인 페이지 열기';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => '코드 복사';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied => '인증 코드를 복사했습니다.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => '승인 취소';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted =>
+      '원격 결제가 승인되었습니다. 이제 변경을 다시 시도할 수 있습니다.';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      '원격 결제 승인이 부여되지 않았습니다. 관리자 권한이 있는지 확인하고 Nous Portal에서 원격 결제를 허용하세요.';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired =>
+      '확인 전에 승인 코드가 만료되었습니다. 승인을 다시 시작하세요.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled => '원격 결제 승인이 취소되었습니다.';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      '이 게이트웨이는 앱 내 결제 승인을 지원하지 않습니다. Nous Portal에서 결제를 관리하세요.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready =>
+      '이 업그레이드는 등록된 카드에 즉시 청구됩니다. 확인 전에 금액을 검토하세요.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => '지금 요금제 업그레이드';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title => '요금제 업그레이드 확인';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return '$plan($price/월)(으)로 업그레이드하고 등록된 카드에서 지금 $amount을(를) 결제할까요?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return '$plan($price/월)(으)로 업그레이드하고 등록된 카드에서 지금 일할 계산 금액을 결제할까요?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return '$plan(으)로 업그레이드하고 등록된 카드에서 지금 $amount을(를) 결제할까요?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return '$plan(으)로 업그레이드하고 등록된 카드에서 지금 일할 계산 금액을 결제할까요?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return '월간 크레딧 변경: $delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return '$plan(으)로 업그레이드되었습니다.';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return '이미 $plan 요금제를 사용 중입니다.';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      '업그레이드를 완료하려면 브라우저에서 추가 결제 확인이 필요합니다.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery => '브라우저에서 확인 완료';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      '업그레이드 결제에 실패했습니다. Nous Portal에서 결제 수단을 업데이트하고 다시 시도하세요.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown =>
+      '업그레이드 상태를 확인할 수 없습니다. 중복 결제를 방지하려면 다시 시도하기 전에 상태를 새로고침하세요.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => '동일 업그레이드 다시 시도';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      '동일한 멱등성 키로 같은 업그레이드 요청을 다시 시도할까요? 두 번째 업그레이드가 시작되지 않습니다.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      '이 게이트웨이는 앱 내 요금제 업그레이드를 지원하지 않습니다. Nous Portal에서 업그레이드하세요.';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return '$plan 요금제가 $when에 해지될 예정입니다.';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return '요금제가 $when에 $plan(으)로 변경될 예정입니다.';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => '구독 재개';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => '현재 요금제 유지';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => '구독을 재개할까요?';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return '예정된 변경을 취소하고 $plan($price/월)의 자동 갱신을 유지할까요?';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return '예정된 변경을 취소하고 $plan의 자동 갱신을 유지할까요?';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done => '구독이 재개되었습니다. 현재 요금제가 계속 유지됩니다.';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      'Nous Portal 결제 세션이 만료되었거나 철회되었습니다. Nous Portal에서 다시 연결한 뒤 새로고침하세요.';
+
+  @override
+  String get ng_h1cp_billing_open_portal => 'Nous Portal 열기';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => '상태 새로고침';
+
+  @override
+  String get ng_h1xm_peer_bots_section => '다른 게이트웨이의 봇';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      '저장된 게이트웨이를 선택해 이 방에 참여할 피어 봇을 검색하세요. 활성 채팅 연결은 유지됩니다.';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => '피어 게이트웨이';
+
+  @override
+  String get ng_h1xm_peer_discover_action => '피어 봇 검색';
+
+  @override
+  String get ng_h1xm_peer_discovering => '피어 게이트웨이 기능 확인 중…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return '$gateway 확인 실패: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return '$gateway에서 봇을 찾지 못했습니다.';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => '준비됨';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return '$gateway에서 아직 이 봇을 제공할 수 없습니다: $reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      'API 서버(gateway.platforms.api_server)를 켜고 해당 기기의 Hermes를 재시작하세요.';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage =>
+      '해당 기기에서 실행 기록을 영구 저장할 수 있는지 확인하고 재시작하세요.';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key =>
+      '해당 기기에서 RoomLink 권한 키를 생성할 수 있는지 확인하세요.';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals =>
+      '해당 기기에서 수동 또는 스마트 승인(approvals.mode)을 활성화하세요.';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      '해당 기기에서 도달 가능한 HTTPS 또는 루프백 gateway.room_link_url을 설정하세요.';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      '해당 기기에서 상주 게이트웨이(hermes gateway run 또는 서비스)를 실행하세요.';
+
+  @override
+  String get ng_h1xm_peer_setup_update => '해당 기기의 Hermes를 업데이트하고 다시 확인하세요.';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      '해당 기기의 Hermes를 업데이트하고 gateway.room_link_url과 API 서버 및 승인을 활성화하세요.';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title => '기기 간 방 권한을 승인할까요?';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return '선택한 피어 게이트웨이에서 방 범위 RoomLink 권한을 발급하고 $home에 등록합니다: $targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => '승인 및 참여';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return '방이 생성되었지만 $names이(가) 아직 참여하지 못했습니다. 방에서 다시 참여를 사용하세요.';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return '권한 호스트: $gateway · 에포크 $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => '연결됨';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => '미참여';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => '권한 만료';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => '오프라인';
+
+  @override
+  String get ng_h1xm_peer_join_section => '원격 기기 멤버';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return '$name이(가) 아직 이 방에 참여하지 않았습니다.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return '$name의 접근 권한이 만료되었습니다. 게이트웨이를 선택하고 확인해 새 권한을 발급하세요.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return '$name의 게이트웨이에 연결할 수 없습니다. 다음 메시지에서 다시 시도하거나 재연결할 수 있습니다.';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => '피어 다시 참여';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return '$name의 저장된 게이트웨이 선택';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved =>
+      '먼저 이 멤버의 게이트웨이를 추가하고 로그인한 뒤 다시 시도하세요.';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return '$name 참여 실패: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return '$name이(가) 방에 참여했습니다.';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return '$name 없이 새 방 시작';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return '$name 없이 새 방을 시작할까요?';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      '남은 멤버로 새 방을 만듭니다. 기존 방은 남은 피어가 모두 참여하고 중지 및 권한 철회를 확인한 뒤에만 해산됩니다. 이전 메시지는 복사되지 않습니다.';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button => '새 방 시작';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept =>
+      '새 방을 만들었지만 일부 멤버 이전을 완료하지 못해 기존 방을 유지했습니다.';
+
+  @override
+  String get ng_h1xm_room_authority_lost => '방 소유권이 변경되었습니다';
+
+  @override
+  String get ng_h1xm_room_authority_claimed => '방 소유권을 인수했습니다';
+
+  @override
+  String get ng_h1xm_bots_relay_action => '게이트웨이 릴레이 및 전달';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => '게이트웨이 릴레이 및 전달';
+
+  @override
+  String get ng_h1xm_waits_title => '팀원 응답 대기 중';
+
+  @override
+  String get ng_h1xm_waits_empty => '미완료 팀원 전달 항목이 없습니다.';
+
+  @override
+  String get ng_h1xm_waits_queued => '대기열';
+
+  @override
+  String get ng_h1xm_waits_claimed => '접수됨';
+
+  @override
+  String get ng_h1xm_waits_working => '처리 중';
+
+  @override
+  String get ng_h1xm_waits_approval => '승인 대기 중 — 허용 또는 거부';
+
+  @override
+  String get ng_h1xm_waits_clarify => '답변 대기 중 — 질문에 답하세요';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return '실패: $reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => '결과 알 수 없음';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      '여기 항목은 자동으로 재전송되지 않습니다. 결과가 불명확하면 상대가 이미 실행했을 수 있으니 다시 요청하기 전에 채팅을 확인하세요.';
+
+  @override
+  String get ng_h1xm_waits_stale => '새로고침하지 못했습니다 — 마지막 확인 상태를 표시합니다.';
+
+  @override
+  String get ng_h1xm_waits_open => '열기';
+
+  @override
+  String get ng_h1xm_waits_dismiss => '닫기';
+
+  @override
+  String get ng_h1xm_waits_unsupported => '이 게이트웨이는 팀원 전달 상태를 지원하지 않습니다.';
+
+  @override
+  String get ng_h1xm_dm_section => '게이트웨이 간 봇 DM';
+
+  @override
+  String get ng_h1xm_dm_target_bot => '대상 봇';
+
+  @override
+  String get ng_h1xm_dm_message_label => '메시지';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return '@$sender에서 선택한 피어 게이트웨이의 봇으로 직접 메시지 보내기';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => '피어 DM 보내기';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => '게이트웨이 간 봇 DM을 보낼까요?';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return '@$sender($home)에서 $peer의 @$target에게 이 메시지를 전달할까요?';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return '@$target에게 전달됨: $reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return '@$target에 접수됨($status). 응답은 해당 채팅에서 확인하세요.';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return '@$target 전달 실패: $reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return '@$target 전달 결과를 알 수 없습니다. 자동으로 재전송하지 말고 대상 봇 채팅을 먼저 확인하세요.';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section => '피어 명단 동기화 및 발신함 릴레이';
+
+  @override
+  String get ng_h1xm_relay_sync_action => '피어 명단 동기화';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title => '게이트웨이 간 에이전트 명단을 동기화할까요?';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return '$home과(와) $peer 사이에 에이전트 핸들과 이름을 공유해 봇들이 게이트웨이 간에 대화할 수 있게 할까요?';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return '로컬 $homeCount개, 피어 $peerCount개 에이전트를 동기화했습니다.';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => '대기 발신함 릴레이';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge => '발신 대기 있음';
+
+  @override
+  String get ng_h1xm_relay_drain_empty => '발신함에 대기 중인 게이트웨이 간 메시지가 없습니다.';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return '발신함 메시지 $count건을 처리했습니다.';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers =>
+      '게이트웨이 간 방과 봇 릴레이를 사용하려면 로그인된 다른 게이트웨이 연결을 추가하세요.';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh =>
+      '저장된 피어 연결이 변경되었습니다. 새로 고침된 피어를 다시 선택하고 확인하세요.';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      '게이트웨이가 동기화 시 전체 원격 명단을 교체하여 다른 피어가 사라질 수 있으므로 1:1 명단 동기화가 비활성화되었습니다.';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => '마이그레이션 진행 중';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready => '마이그레이션 완료 준비됨';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain => '마이그레이션 완료 확인 중';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked => '마이그레이션 확인 필요';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return '원본 방: $room ($status)';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return '활성 · rev $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => '해산됨';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => '서버에서 변경됨';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => '상태 미확인';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return '마이그레이션을 마치기 전에 유지된 피어 봇($peers)을 모두 다시 참여시키세요. 재참여만으로는 원본 방이 종료되지 않습니다.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return '이 대체 방에 유지된 피어 봇($peers)이 모두 포함되어 있지 않습니다. 원본 방이 유지되었습니다.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      '유지된 피어 봇이 모두 연결되었습니다. 원본 방을 종료할 준비가 되면 마이그레이션을 완료하세요.';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => '마이그레이션 완료';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action => '마이그레이션 완료 재시도';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action => '원본 방 확인';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action => '원본 방 열기';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => '마이그레이션 닫기';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title =>
+      '마이그레이션을 완료하고 원본 방을 종료할까요?';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return '대체 방 $replacement에 유지된 모든 피어가 연결되었습니다. 원본 방 $original을(를) 종료하면 작업이 중지되고 피어 접근 권한이 철회되며 영구적으로 해산됩니다.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button => '원본 방 종료';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title =>
+      '마이그레이션 추적을 해제할까요?';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return '원본 방 $original은(는) 종료되지 않고 서버에 그대로 남습니다. 이 기기에서 마이그레이션 안내를 지울까요?';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => '해제';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return '마이그레이션 완료 — 원본 방 $original이(가) 종료되었습니다.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return '마이그레이션 시작 후 원본 방 $original이(가) 변경되었습니다($detail). 변경된 방을 실수로 종료하지 않도록 안전하게 중단했습니다. 원본 방을 열어 확인하거나 이 안내를 닫으세요.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return '원본 방 $original은(는) 이미 해산되었습니다. 추가 조치가 필요하지 않습니다.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return '$original의 종료 완료 여부를 확인하지 못했습니다. 다시 시도하기 전에 원본 방 상태를 안전하게 확인하세요.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority => '권한 게이트웨이 변경됨';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch => '권한 에포크 변경됨';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => '리비전 변경됨';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => '멤버십 변경됨';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return '원본 방 $original을(를) 종료할 수 없습니다: $reason. 원본 방은 유지됩니다. 준비되면 다시 시도하세요.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      '연결 또는 계정이 변경되었습니다. 마이그레이션을 관리하려면 소유 계정으로 방을 다시 여세요.';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      '이 대체 방이 해산되어 여기에서 마이그레이션을 완료할 수 없습니다.';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return '원본 방 $original을(를) 확인하지 못했습니다: $reason. 상태를 다시 확인하세요.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return '이 방의 대체 방($replacement)이 시작되었습니다($removed 제외).';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action => '대체 방 열기';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      '이 기기에 룸 마이그레이션 상태를 저장하지 못했습니다. 기기 저장소를 사용할 수 있을 때 다시 시도하세요.';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      '룸 마이그레이션을 위해 이 연결의 클라이언트 인증서 또는 자격 증명 ID를 확인할 수 없습니다.';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return '캐시 활성 · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => '캐시 만료';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return '프롬프트 캐시 활성, $time 남음';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => '프롬프트 캐시 만료';
+
+  @override
+  String get ng_cacheui_setting_status_title => '프롬프트 캐시 상태';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle =>
+      '컨텍스트 미터 위에 프롬프트 캐시 활성 또는 만료 상태를 표시합니다';
+
+  @override
+  String get ng_cacheui_setting_animate_title => '캐시 아이콘 애니메이션';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle =>
+      '캐시 아이콘에 은은한 불꽃과 눈꽃 움직임을 표시합니다';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint =>
+      '아이콘을 애니메이션하려면 프롬프트 캐시 상태를 켜세요';
+
+  @override
+  String get ng_discover_title => '탐색';
+
+  @override
+  String get ng_discover_more_subtitle => '플러그인, 도구 및 스킬 찾아보기 및 설치';
+
+  @override
+  String get ng_discover_skills_tab => '스킬';
+
+  @override
+  String get ng_discover_plugins_tab => '플러그인';
+
+  @override
+  String get ng_discover_filter_all => '전체';
+
+  @override
+  String get ng_discover_filter_available => '설치 가능';
+
+  @override
+  String get ng_discover_filter_installed => '설치됨';
+
+  @override
+  String get ng_discover_search_skills_hint => '스킬 검색';
+
+  @override
+  String get ng_discover_search_plugins_hint => '플러그인 검색';
+
+  @override
+  String get ng_discover_source_filter_label => '소스';
+
+  @override
+  String get ng_discover_source_all => '모든 소스';
+
+  @override
+  String get ng_discover_tier_filter_label => '등급';
+
+  @override
+  String get ng_discover_tier_all => '모든 등급';
+
+  @override
+  String get ng_discover_category_filter_label => '카테고리';
+
+  @override
+  String get ng_discover_category_all => '모든 카테고리';
+
+  @override
+  String get ng_discover_status_installed => '설치됨';
+
+  @override
+  String get ng_discover_status_enabled => '활성화됨';
+
+  @override
+  String get ng_discover_status_disabled => '비활성화됨';
+
+  @override
+  String get ng_discover_status_needs_setup => '설정 필요';
+
+  @override
+  String get ng_discover_status_restart_required => '재시작 필요';
+
+  @override
+  String get ng_discover_status_update_available => '업데이트 가능';
+
+  @override
+  String get ng_discover_badge_featured => '추천';
+
+  @override
+  String get ng_discover_source_gateway => '게이트웨이 카탈로그';
+
+  @override
+  String get ng_discover_source_public_feed => '공식 Hermes 카탈로그';
+
+  @override
+  String get ng_discover_check_updates => '업데이트 확인';
+
+  @override
+  String get ng_discover_checking_updates => '업데이트 확인 중…';
+
+  @override
+  String get ng_discover_no_updates => '모두 최신 상태입니다.';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '업데이트 $count개 가능',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return '업데이트 확인 실패: $error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable =>
+      '확인을 완료하지 못했습니다. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get ng_discover_update_check_partial =>
+      '설치된 일부 플러그인을 확인하지 못했습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get ng_discover_empty_title => '아직 항목이 없습니다';
+
+  @override
+  String get ng_discover_empty_filtered => '현재 검색 또는 필터와 일치하는 항목이 없습니다.';
+
+  @override
+  String get ng_discover_clear_filters => '필터 초기화';
+
+  @override
+  String get ng_discover_error_title => '카탈로그를 불러올 수 없습니다';
+
+  @override
+  String get ng_discover_permission_denied_title => '권한이 거부되었습니다';
+
+  @override
+  String get ng_discover_permission_denied_body =>
+      '이 게이트웨이가 카탈로그 접근을 거부했습니다. 계정 권한을 확인한 후 다시 시도하세요.';
+
+  @override
+  String get ng_discover_unsupported_skills =>
+      '이 게이트웨이는 스킬 탐색 허브를 지원하지 않습니다. 설치된 스킬은 계속 사용할 수 있습니다.';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return '이 게이트웨이와 공식 플러그인 피드를 모두 불러올 수 없습니다 ($detail). 아래에서 검증된 Git 저장소로 설치하거나 설치된 플러그인을 관리할 수 있습니다.';
+  }
+
+  @override
+  String get ng_discover_retry => '다시 시도';
+
+  @override
+  String get ng_discover_refresh => '새로고침';
+
+  @override
+  String get ng_discover_details => '세부 정보';
+
+  @override
+  String get ng_discover_install => '설치';
+
+  @override
+  String get ng_discover_installing => '설치 중…';
+
+  @override
+  String get ng_discover_enable => '활성화';
+
+  @override
+  String get ng_discover_disable => '비활성화';
+
+  @override
+  String get ng_discover_update => '업데이트';
+
+  @override
+  String get ng_discover_remove => '제거';
+
+  @override
+  String get ng_discover_install_from_git => 'Git에서 설치';
+
+  @override
+  String get ng_discover_git_source_label => '저장소 또는 owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo 또는 owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label => '고정 커밋 SHA(선택 사항, 40자 16진수)';
+
+  @override
+  String get ng_discover_git_ref_hint =>
+      '비워 두면 먼저 정확한 커밋을 확인합니다. 브랜치 이름은 허용되지 않습니다.';
+
+  @override
+  String get ng_discover_git_ref_invalid =>
+      '커밋 참조는 40자 16진수 SHA여야 합니다. 브랜치 이름은 허용되지 않습니다.';
+
+  @override
+  String get ng_discover_inspect_action => '소스 검사';
+
+  @override
+  String get ng_discover_inspecting => '소스 검사 중…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      '이 URL은 암호화되지 않았거나 로컬 스킴을 사용합니다. https:// 또는 git@를 권장합니다.';
+
+  @override
+  String get ng_discover_detail_origin => '소스 출처';
+
+  @override
+  String get ng_discover_detail_version => '버전';
+
+  @override
+  String get ng_discover_detail_commit_ref => '고정 커밋';
+
+  @override
+  String get ng_discover_detail_installed_ref => '설치된 커밋';
+
+  @override
+  String get ng_discover_detail_platforms => '플랫폼';
+
+  @override
+  String get ng_discover_detail_requires_hermes => '필요한 Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => '기능 및 권한';
+
+  @override
+  String get ng_discover_detail_setup_env => '설정 필요(환경 변수)';
+
+  @override
+  String get ng_discover_detail_known_issues => '설정 및 알려진 주의사항';
+
+  @override
+  String get ng_discover_detail_instructions => '스킬 지침(읽기 전용 미리보기)';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return '파일 ($count)';
+  }
+
+  @override
+  String get ng_discover_detail_docs => '문서 열기';
+
+  @override
+  String get ng_discover_detail_components => '감지된 구성 요소';
+
+  @override
+  String get ng_discover_detail_component_agent => '에이전트 플러그인';
+
+  @override
+  String get ng_discover_detail_component_desktop =>
+      '데스크톱 UI 구성(모바일에서는 실행되지 않음)';
+
+  @override
+  String get ng_discover_plugin_code_warning =>
+      '플러그인은 게이트웨이 호스트에서 코드를 실행하며 활성화하려면 수동 게이트웨이 재시작이 필요할 수 있습니다.';
+
+  @override
+  String get ng_discover_not_running_note =>
+      '설치됨 상태는 활성화 및 필요한 게이트웨이 재시작이 완료되기 전까지 실행 중임을 의미하지 않습니다.';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return '$name을(를) 설치할까요?';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return '대상 게이트웨이: $target\n소스: $source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return '고정 커밋: $sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return '$name을(를) 제거할까요?';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return '$target에서 $name을(를) 제거합니다. 게이트웨이의 설치 파일과 설정이 삭제되거나 비활성화될 수 있습니다.';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      '설치 결과를 알 수 없습니다(연결 끊김 또는 시간 초과). 다시 시도하기 전에 목록을 새로고침하세요.';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return '$target에서 설치가 시작되었습니다. 새로고침하여 완료를 확인하세요.';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return '$name이(가) $target에 설치되었습니다.';
+  }
+
+  @override
+  String get ng_discover_restart_banner =>
+      '변경 사항을 활성화하려면 게이트웨이 재시작이 필요합니다. 준비되면 호스트 작업에서 수동으로 재시작하세요.';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return '$name 설정 필요: $items을(를) 구성하세요.';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return '카탈로그에서 차단됨: $reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed =>
+      '선택한 게이트웨이 또는 계정이 변경되어 대기 중인 세부 정보를 닫았습니다.';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return '$name 보안 주의';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return '대상 게이트웨이: $target\n탐지 내용: $findings\n\n그래도 설치할까요?';
+  }
+
+  @override
+  String get ng_discover_pending_install => '대기 중…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => '결과 알 수 없음';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return '$target에서 설치가 실행 중입니다. 새로고침하여 완료를 확인하세요.';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return '설치 실패: $detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return '이 게이트웨이에서는 주의 강제 설치를 지원하지 않습니다(--yes는 --force를 전달하지 않음).\n\n호스트에서 결과를 검토한 후 신뢰할 수 있는 경우 직접 실행하세요:\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return '설정에서 $name을(를) 비활성화했지만 게이트웨이를 수동으로 재시작할 때까지 활성 핸들러가 계속 실행됩니다.';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      '설정에서 비활성화됨; 수동 게이트웨이 재시작 전까지 활성 핸들러가 계속 실행됩니다.';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return '$name이(가) 디스크에 있지만 누락된 종속성 때문에 수동 게이트웨이 재시작이 필요합니다: $deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return '$name이(가) 디스크에 업데이트되었습니다. 활성화하려면 게이트웨이를 수동으로 재시작하세요.';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return '전송 전 $name의 카탈로그 소스가 변경되었습니다. 새로고침 후 다시 확인하세요.';
+  }
+
+  @override
+  String get ng_discover_notice_title => '공개 디렉터리를 탐색할까요?';
+
+  @override
+  String get ng_discover_notice_body =>
+      '둘러보기에서는 이미지 및 데모 동영상을 위해 hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh 및 GitHub와 미디어 호스트에 연결합니다. 검색어만 전송되며 자격 증명, 쿠키, 대화 내용 또는 기기 ID는 전송되지 않습니다.';
+
+  @override
+  String get ng_discover_notice_continue => '계속';
+
+  @override
+  String get ng_discover_notice_not_now => '나중에';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return '설치 대상: $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => '전환';
+
+  @override
+  String get ng_discover_disconnected_banner =>
+      'Hermes에 연결되어 있지 않습니다. 둘러보기는 가능하지만 설치는 사용할 수 없습니다.';
+
+  @override
+  String get ng_discover_disconnected_reason => '설치하려면 Hermes에 연결하세요';
+
+  @override
+  String get ng_discover_search_hint => '플러그인, 도구 및 스킬 검색';
+
+  @override
+  String get ng_discover_kind_all => '전체';
+
+  @override
+  String get ng_discover_kind_plugins => '플러그인';
+
+  @override
+  String get ng_discover_kind_tools => '도구';
+
+  @override
+  String get ng_discover_kind_skills => '스킬';
+
+  @override
+  String get ng_discover_kind_plugin_singular => '플러그인';
+
+  @override
+  String get ng_discover_kind_tool_singular => '도구';
+
+  @override
+  String get ng_discover_kind_skill_singular => '스킬';
+
+  @override
+  String get ng_discover_cat_browser => '브라우저';
+
+  @override
+  String get ng_discover_cat_writing => '글쓰기';
+
+  @override
+  String get ng_discover_cat_design => '디자인';
+
+  @override
+  String get ng_discover_cat_coding => '코딩';
+
+  @override
+  String get ng_discover_cat_research => '리서치';
+
+  @override
+  String get ng_discover_cat_data => '데이터';
+
+  @override
+  String get ng_discover_cat_productivity => '생산성';
+
+  @override
+  String get ng_discover_cat_media => '미디어';
+
+  @override
+  String get ng_discover_cat_voice => '음성';
+
+  @override
+  String get ng_discover_cat_memory => '메모리';
+
+  @override
+  String get ng_discover_cat_automation => '자동화';
+
+  @override
+  String get ng_discover_cat_models => '모델';
+
+  @override
+  String get ng_discover_cat_messaging => '메시징';
+
+  @override
+  String get ng_discover_cat_desktop => '데스크톱';
+
+  @override
+  String get ng_discover_section_for_you => '추천';
+
+  @override
+  String get ng_discover_section_popular => '인기';
+
+  @override
+  String get ng_discover_section_official_verified => '공식 및 검증됨';
+
+  @override
+  String get ng_discover_section_new => '신규';
+
+  @override
+  String get ng_discover_section_new_catalogue => '마지막 방문 이후 신규';
+
+  @override
+  String get ng_discover_section_browse_sh => '사이트 스킬 (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'Hermes 스킬 허브';
+
+  @override
+  String get ng_discover_section_search_results => '검색 결과';
+
+  @override
+  String get ng_discover_tier_official => '공식';
+
+  @override
+  String get ng_discover_tier_verified => '검증됨';
+
+  @override
+  String get ng_discover_tier_community => '커뮤니티';
+
+  @override
+  String get ng_discover_tier_unknown => '미검증';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      'Nous Research가 관리하며 검토된 커밋에 고정되어 있습니다.';
+
+  @override
+  String get ng_discover_tier_verified_desc =>
+      'Nous Research가 검토했거나 디렉터리에서 검증했습니다.';
+
+  @override
+  String get ng_discover_tier_community_desc =>
+      '커뮤니티에서 게시했습니다. Hermes가 설치 전에 검사합니다.';
+
+  @override
+  String get ng_discover_tier_unknown_desc =>
+      '디렉터리에서 신뢰 수준을 제공하지 않았습니다. Hermes가 설치 전에 검사합니다.';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'Hermes 카탈로그';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'Hermes 허브';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '다운로드 $count회';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '설치 $count회';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '스타 $count개';
+  }
+
+  @override
+  String get ng_discover_stale_cache => '오프라인 사본';
+
+  @override
+  String get ng_discover_section_error => '이 디렉터리를 불러올 수 없습니다.';
+
+  @override
+  String get ng_discover_no_results => '일치하는 플러그인, 도구 또는 스킬이 없습니다.';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return '제작: $maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return '버전 $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => '추가되는 항목';
+
+  @override
+  String get ng_discover_adds_tools => '도구';
+
+  @override
+  String get ng_discover_adds_hooks => '훅';
+
+  @override
+  String get ng_discover_adds_middleware => '미들웨어';
+
+  @override
+  String get ng_discover_requires_env => '필수 환경 변수';
+
+  @override
+  String get ng_discover_known_issues => '알려진 문제';
+
+  @override
+  String get ng_discover_screenshots => '스크린샷';
+
+  @override
+  String get ng_discover_demo => '데모';
+
+  @override
+  String get ng_discover_play_demo => '데모 재생';
+
+  @override
+  String get ng_discover_open_external_video => '외부에서 동영상 열기';
+
+  @override
+  String get ng_discover_open_docs => '문서 열기';
+
+  @override
+  String get ng_discover_skill_preview => 'SKILL.md 미리 보기';
+
+  @override
+  String get ng_discover_installed => '설치됨';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return '$name을(를) 설치할까요?';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return '$directory($tier)에서 $name을(를) $target에 설치합니다.';
+  }
+
+  @override
+  String get ng_discover_community_warning =>
+      'Nous가 검토하지 않았습니다. Hermes가 설치 전에 검사합니다.';
+
+  @override
+  String get ng_discover_install_refused => '설치가 거부됨';
+
+  @override
+  String get ng_discover_scan_blocked => '보안 검사에 의해 차단됨';
+
+  @override
+  String get ng_discover_consent_title => '추가 기능 권한 필요';
+
+  @override
+  String get ng_discover_consent_accept => '수락 및 설치';
+
+  @override
+  String get ng_discover_close => '닫기';
+
+  @override
+  String get ng_discover_setting_title => '둘러보기 공개 디렉터리';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      '둘러보기가 hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh 및 GitHub/미디어 호스트에 연결하도록 허용합니다. 끄면 외부 디렉터리 요청이 즉시 중단됩니다.';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return '입력 $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return '출력 $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '도구 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported =>
+      '이미지 첨부에는 활성 게이트웨이 세션이 필요합니다.';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed =>
+      '이미지를 업로드하지 못했습니다. 제거하거나 다시 시도하세요.';
+
+  @override
+  String get ng_gap_clarify_request_expired => '이 질문은 더 이상 활성 상태가 아닙니다.';
+
+  @override
+  String get ng_gap_clarify_picker_busy => '다른 이미지 선택을 열기 전에 현재 선택을 완료하세요.';
+
+  @override
+  String get ng_free_models_title => '무료 모델';
+
+  @override
+  String get ng_free_models_subtitle => '설정된 공급자의 무료 모델과 할당 상태를 모니터링합니다';
+
+  @override
+  String get ng_free_models_notify_new_title => '새 무료 모델';
+
+  @override
+  String get ng_free_models_notify_new_hint => '설정된 공급자에 새 무료 모델이 등록되면 알림';
+
+  @override
+  String get ng_free_models_notify_unavailable_title => '할당된 무료 모델 사용 불가';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint =>
+      '할당된 무료 모델이 제거되거나 유료로 전환되면 알림';
+
+  @override
+  String get ng_free_models_consent_title => '공급자 카탈로그 직접 확인';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'Ares는 공개 공급자 모델 카탈로그에만 비인증 GET 요청을 보냅니다. 채팅 내용, 쿼리, API 키, 게이트웨이 토큰, 쿠키는 전송되지 않습니다.';
+
+  @override
+  String get ng_free_models_consent_accept => '계속하고 카탈로그 불러오기';
+
+  @override
+  String get ng_free_models_consent_enable => '허용 및 활성화';
+
+  @override
+  String get ng_free_models_automotive_blocked =>
+      '주차된 차량용 모드에서는 무료 모델 카탈로그 탐색과 백그라운드 확인을 사용할 수 없습니다.';
+
+  @override
+  String get ng_free_models_refresh => '카탈로그 새로고침';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return '마지막 확인: $time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => '아직 확인 안 됨';
+
+  @override
+  String get ng_free_models_checking => '카탈로그 확인 중…';
+
+  @override
+  String get ng_free_models_stale => '오래됨';
+
+  @override
+  String get ng_free_models_search_hint => '모델, ID 또는 공급자 검색';
+
+  @override
+  String get ng_free_models_filter_all_providers => '모든 공급자';
+
+  @override
+  String get ng_free_models_filter_all => '사용 가능 전체';
+
+  @override
+  String get ng_free_models_filter_new => '신규';
+
+  @override
+  String get ng_free_models_filter_assigned => '할당됨';
+
+  @override
+  String get ng_free_models_filter_removed => '제거됨';
+
+  @override
+  String get ng_free_models_filter_paid => '유료 전환';
+
+  @override
+  String get ng_free_models_providers_heading => '설정된 공급자';
+
+  @override
+  String get ng_free_models_no_providers => '이 게이트웨이 프로필에 설정된 공급자가 없습니다.';
+
+  @override
+  String get ng_free_models_unsupported_pricing => '가격 카탈로그 미지원';
+
+  @override
+  String get ng_free_models_provider_error => '확인 실패 — 마지막 유효 스냅샷 표시 중';
+
+  @override
+  String get ng_free_models_assigned_heading => '할당된 무료 모델';
+
+  @override
+  String get ng_free_models_available_heading => '사용 가능한 무료 모델';
+
+  @override
+  String get ng_free_models_empty_models => '일치하는 무료 모델이 없습니다.';
+
+  @override
+  String get ng_free_models_status_free => '무료';
+
+  @override
+  String get ng_free_models_status_new => '신규 무료';
+
+  @override
+  String get ng_free_models_status_removed => '제거됨';
+
+  @override
+  String get ng_free_models_status_paid => '유료 전환';
+
+  @override
+  String get ng_free_models_status_rate_limited => '속도 제한';
+
+  @override
+  String get ng_free_models_status_unknown => '가격 알 수 없음';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return '컨텍스트 $count';
+  }
+
+  @override
+  String get ng_free_models_tools => '도구';
+
+  @override
+  String get ng_free_models_reasoning => '추론';
+
+  @override
+  String get ng_free_models_allocations_heading => 'Ares 할당';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return '부분 목록: $reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => '공급자 가격 페이지 열기';
+
+  @override
+  String get ng_free_models_open_models => '모델 관리 열기';
+
+  @override
+  String get ng_free_models_open_agents => '에이전트 열기';
+
+  @override
+  String get ng_free_models_open_providers => '공급자 열기';
+
+  @override
+  String get ng_free_models_master_off_hint => '기기 알림이 설정 → 알림에서 꺼져 있습니다.';
+
+  @override
+  String get ng_free_models_open_settings => '알림 설정';
+
+  @override
+  String get ng_free_models_permission_denied_hint => 'OS에서 알림 권한이 거부되었습니다.';
+
+  @override
+  String get ng_free_models_grant_permission => '알림 허용';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      '약 60분마다(OS 최선 노력; 강제 종료 또는 배터리 제한 시 일시 중지) 및 오래된 경우 앱 재개 시 확인합니다. 공개 제한은 계정 할당량을 보장하지 않습니다.';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$provider의 새 무료 모델 $count개';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return '$provider의 새 무료 모델';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title => '할당된 무료 모델이 제거됨';
+
+  @override
+  String get ng_free_models_paid_alert_title => '할당된 무료 모델이 유료로 전환됨';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — 사용 중: $targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account =>
+      '이 알림을 보려면 해당 게이트웨이와 프로필로 다시 전환하세요.';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return '별칭 $alias → $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => '무료 모델 보기';
+
+  @override
+  String get ng_group_workspace_no_rooms => '일치하는 그룹 채팅이 없습니다. +로 만들거나 참여하세요.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      '이 게이트웨이는 그룹 채팅을 지원하지 않습니다.';
+
+  @override
+  String get ng_group_workspace_expand => '작업 중인 에이전트 표시';
+
+  @override
+  String get ng_group_workspace_collapse => '작업 중인 에이전트 숨기기';
+
+  @override
+  String get ng_group_workspace_no_active => '작업 중인 에이전트 없음';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '현재 채팅을 사용할 수 없음';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      '이 게이트웨이에서는 방 작업 링크를 사용할 수 없습니다.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '활성 에이전트 $count명';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '그룹 채팅 펼치기';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '그룹 채팅 접기';
+
+  @override
+  String get ng_group_feedback_checking => '실행 상태 확인 중';
+
+  @override
+  String get ng_group_feedback_unavailable => '업데이트 불가 · 재시도 중';
+
+  @override
+  String get ng_group_feedback_stopping => '중지 중';
+
+  @override
+  String get ng_group_feedback_attention => '주의 필요';
+
+  @override
+  String get ng_group_feedback_round_limit => '일시 중지 · 라운드 제한';
+
+  @override
+  String get ng_group_feedback_message_limit => '일시 중지 · 메시지 제한';
+
+  @override
+  String get ng_group_feedback_time_limit => '일시 중지 · 시간 제한';
+
+  @override
+  String get ng_group_feedback_provider_limit => '일시 중지 · 제공업체 제한';
+
+  @override
+  String get ng_group_feedback_quiescent => '실행 가능한 차례 없음 · 완료 미확인';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '확인 시각 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '최근 활동: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '실행 가능한 차례 없음';
+
+  @override
+  String get ng_room_tasks_empty => '확인된 방 작업 없음';
+
+  @override
+  String get ng_room_tasks_failed => '방 작업 링크 또는 세부 정보를 읽을 수 없습니다';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count개 차단됨';
+  }
+
+  @override
+  String get managed_server_title => '별도의 Ares 관리 서버';
+
+  @override
+  String get managed_server_existing_core =>
+      '기존 호스트 업데이트는 설치된 원본을 따르므로 Ares 공유 컨텍스트 코어를 설치할 수 없습니다. 별도의 관리 서버를 선택적으로 설치할 수 있으며 원래 연결은 유지됩니다.';
+
+  @override
+  String get managed_server_body =>
+      '호스트 키를 검증한 SSH를 통한 선택적 설치입니다. Python 3.11+, Git, Bash, Curl을 갖춘 Linux/macOS의 비루트 계정이 필요합니다. 독립된 실행 환경과 데이터 디렉터리를 만들며 기존 Hermes, 공급자 자격 증명, 기록, 프로필, 서비스는 복사하거나 변경하지 않습니다. 공급자는 별도로 설정하세요. 내장 Android, Docker/시스템 설치, 공개 수신은 지원하지 않습니다. 버전 1은 루프백에서만 시작하며 원격 접근에는 별도의 보안 터널이 필요합니다. 연결은 자동으로 추가되지 않습니다. 기존 관리 버전과 사용 중이거나 상태를 알 수 없는 작업은 덮어쓰지 않고 거부합니다.';
+
+  @override
+  String get managed_server_install => '별도 서버 설치';
+
+  @override
+  String get managed_server_start => '루프백에서 시작 (별도 동의)';
+
+  @override
+  String get managed_server_receipt => '기존 작업 영수증 확인';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'SSH 계정 $identity 및 별도 경로로 검증한 호스트 키를 확인하세요:\n$fingerprint\n\n$release를 ~/.local/share/ares-server 안에만 설치합니다. 다운로드와 종속성도 전용 경로를 사용합니다. root/sudo 설치나 자동 이전은 없습니다. 화면을 닫아도 이미 허용된 원격 단계는 완료될 수 있습니다. 재시도 대신 영수증을 확인하세요. 설치만으로 서버가 시작되지는 않습니다.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '준비 및 검증된 Ares 관리 서버만 인증된 루프백에서 시작합니다. 원래 서버 재시작, 공개/LAN 수신, 공급자 설정, 공유 활성화, 연결 추가는 하지 않습니다. 새 세션은 원래 채팅과 별개입니다. 응답을 잃으면 영수증을 확인하고 다른 인스턴스를 시작하지 마세요.';
+
+  @override
+  String get managed_server_progress => '작업이 허용되었습니다. 영구 영수증과 네이티브 확인을 기다리는 중…';
+
+  @override
+  String get managed_server_staged =>
+      '별도 서버를 준비했습니다. 임시 데이터 디렉터리에서 인증된 runtime.describe 및 chat.bridge.describe 확인을 통과했습니다. 관리 인스턴스는 아직 시작되지 않았습니다. 시작에는 별도 동의가 필요합니다.';
+
+  @override
+  String get managed_server_ready =>
+      '관리 인스턴스를 루프백에서 시작했습니다. 인증된 네이티브 확인에 성공했으며 공유는 꺼져 있습니다. 공급자와 보안 터널은 별도로 설정하세요. 원래 연결은 변경되지 않았습니다.';
+
+  @override
+  String get managed_server_unknown =>
+      '검증된 결과가 없습니다. 호스트, 키, 다운로드 또는 영수증을 사용할 수 없거나 계정이 변경되었습니다. 재설치하거나 다른 인스턴스를 시작하지 마세요. 동일한 검증된 SSH 계정에서 기존 영수증을 확인하세요.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '관리 작업 거부: $reason. 호환성이나 연결을 확인할 수 없습니다.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '검증된 SSH를 통해 별도의 Ares 공유 컨텍스트 서버를 선택적으로 설치할 수 있습니다. 기존 서버, 공급자, 기록은 변경하지 않습니다. 설치와 루프백 시작에는 각각 동의가 필요하며 자동 이전이나 공개 수신은 없습니다.';
+
+  @override
+  String get ng_host_browser_trackpad => '트랙패드';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '드래그하여 커서를 이동하고 탭하여 클릭하세요.';
+
+  @override
+  String get ng_host_browser_click => '클릭';
+
+  @override
+  String get whats_new_531_html_files =>
+      'HTML 파일을 렌더링된 미리보기로 열고 소스 보기로 전환할 수 있습니다.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '리더가 있는 그룹에서는 완료된 작업이 방의 제한 내에서 자동으로 리더에게 돌아갑니다. 업데이트된 서버가 필요합니다.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '원격 브라우저 제어에 트랙패드가 추가되었습니다. 업데이트된 브라우저 플러그인은 탭한 위치를 정확하게 유지합니다.';
+
+  @override
+  String get group_hide_idle => '대기/패스 항목 숨기기';
+
+  @override
+  String get group_push_messages => '백그라운드 그룹 메시지';
+
+  @override
+  String get group_push_idle => '패스 알림 (구독한 모든 그룹)';
+
+  @override
+  String get group_push_disclosure =>
+      '먼저 설정에서 백그라운드 알림을 켜세요. 업데이트된 서버와 이 방에 대한 운영자의 명시적 허가가 필요합니다. 선택을 변경하면 암호화된 동의가 갱신되고 이전 알림은 삭제됩니다.';
+
+  @override
+  String get group_task_actions => '작업';
+
+  @override
+  String get group_task_create => '작업 만들기';
+
+  @override
+  String get group_task_assign => '작업 할당 / 재할당';
+
+  @override
+  String get group_task_board => '보드';
+
+  @override
+  String get group_task_card => '작업';
+
+  @override
+  String get group_task_title => '제목';
+
+  @override
+  String get group_task_description => '설명';
+
+  @override
+  String get group_task_agent => '에이전트';
+
+  @override
+  String get group_task_close => '닫기';
+
+  @override
+  String get group_task_scheduling =>
+      '할당된 작업은 서버가 예약합니다. 재할당하면 현재 작업자가 중지될 수 있습니다. 저장은 에이전트 시작을 확인하는 것이 아닙니다.';
+
+  @override
+  String get group_task_board_only =>
+      '보드 작업만 생성: 이 서버는 수동으로 만든 작업을 이 그룹에 연결할 수 없습니다. 보드와 작업 ID는 대화 상자를 닫을 때까지 표시됩니다.';
+
+  @override
+  String get group_task_peer => '이 서버의 로컬 Kanban API로는 피어 에이전트를 할당할 수 없습니다.';
+
+  @override
+  String get group_task_saved => '저장 및 확인 완료';
+
+  @override
+  String get group_task_failed =>
+      '사용할 수 없거나 변경되었습니다. 닫고 다시 열어 권한과 대상을 새로 고치세요.';
+
+  @override
+  String get group_task_unverified =>
+      '쓰기 결과를 확인할 수 없습니다. 다른 작업을 만들기 전에 보드를 확인하세요.';
+
+  @override
+  String get group_task_open_board => '보드 작업 열기';
+
+  @override
+  String get ng_wheel_list_view => '목록 보기';
+
+  @override
+  String get ng_wheel_picker_view => '휠 보기';
+
+  @override
+  String get ng_wheel_previous => '이전';
+
+  @override
+  String get ng_wheel_next => '다음';
+
+  @override
+  String get maintenance_title => 'SSH 서버 유지보수';
+
+  @override
+  String get maintenance_body =>
+      '두 번째 서버가 아닌 기존 서버를 업데이트합니다. 검토한 델타는 관련 없는 공급자 변경과 설정을 보존합니다. 소유한 macOS launchd gateway 및 dashboard, 일반 Linux 사용자 systemd 서비스와 검증된 수동 네이티브 gateway를 검색합니다. Windows 서버와 알 수 없거나 사용 중인 프로세스는 거부합니다. ~/.hermes/hermes-agent의 750c82d8 기준만 허용합니다. 이 연결의 호스트 이름을 사용하세요. 준비는 Core를 변경하지 않습니다. 중지/적용과 재시작은 각각 승인이 필요합니다.';
+
+  @override
+  String get maintenance_stage => '검증된 델타 준비';
+
+  @override
+  String get maintenance_stop_apply => '서버 중지 후 적용';
+
+  @override
+  String get maintenance_activate => '재시작 승인';
+
+  @override
+  String get maintenance_rollback => '검증된 파일 복원; 서버 중지 유지';
+
+  @override
+  String get maintenance_staged => '준비됨. Core는 변경되지 않았고 서버도 중지되지 않았습니다.';
+
+  @override
+  String get maintenance_applied => '적용됨. 서버가 오프라인입니다. 재시작에는 별도 승인이 필요합니다.';
+
+  @override
+  String get maintenance_activated =>
+      '시작되었지만 인증된 실행 기능이 아직 검증되지 않았습니다. 기록을 읽고 다시 재시작하지 마세요.';
+
+  @override
+  String get maintenance_unknown =>
+      '결과가 불확실합니다. 저장된 기록을 읽으세요. 변경 작업을 반복하지 마세요. 부분 변경은 중지 상태를 유지하며 소유자 검토가 필요합니다.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'gateway, 소유한 dashboard 및 모든 프로필이 오프라인이 됩니다. 중단 승인 없이 네이티브 중지를 사용하고 감독 서비스의 종료 정책은 변경하지 않습니다. 모든 알려진 프로세스의 중지가 확인된 후 델타를 적용합니다. 사용 중, 알 수 없음 또는 충돌 상태는 거부합니다. 자동 재시작은 없습니다. 중지 및 적용을 승인할까요?';
+
+  @override
+  String get maintenance_activate_consent =>
+      '검증된 파일로 동일한 소유 서비스들을 재시작할까요? Ares가 실제 실행 프로세스와 인증된 Core 기능을 확인합니다. 모델, 공급자, 설정 및 방은 변경하지 않습니다.';
+
+  @override
+  String get maintenance_restart_old => '복원된 Core 재시작 승인';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '정확히 복원된 이전 파일로 동일한 서비스들을 재시작할까요? Ares가 이전 해시와 실행 프로세스를 검증합니다. 이는 롤백이며 새 Core 기능이 준비되었다는 확인이 아닙니다.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '복원된 Core가 실행 중이며 검증되었습니다. 새 기능은 준비 완료로 표시하지 않습니다.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '이전 파일을 복원하고 검증했습니다. 서버는 오프라인 상태로 유지됩니다. 이전 Core 재시작은 별도 승인이 필요합니다.';
+
+  @override
+  String get maintenance_new_action => '완료된 작업 검증 후 새 요청 허용';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '완료된 작업을 종료하기 전에 최종 기록, 현재 파일 해시 및 실행 중인 서버를 다시 확인합니다. 중지, 적용 또는 재시작하지 않습니다. 알 수 없거나 미완료된 변경은 계속 차단됩니다. 새 요청에는 별도 승인이 필요합니다.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '그룹 채팅에 진행 중(노란색) 또는 차단됨(빨간색) 상태의 상시 칸반 바를 추가했습니다. 펼치면 작업과 에이전트를 확인할 수 있으며, 호환 게이트웨이가 지원하면 검증된 워커 채팅을 열 수 있습니다.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '그룹 활동 펼침 목록에 작업 중인 모든 에이전트가 표시되며, 키보드 레이아웃과 탐색 보호가 개선되었습니다.';
+
+  @override
+  String get maintenance_inspect => '준비 상태 확인';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'SSH를 통해 읽기 전용 준비 상태 확인을 실행할까요? 서비스는 중지되지 않으며 파일도 변경되지 않습니다.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '준비 확인을 통과했습니다. 독립 실행 중인 Voice 서비스가 없으므로 표준 업데이트 절차를 사용하세요.';
+
+  @override
+  String get maintenance_voice_available =>
+      '준비 확인을 통과했습니다. 알려진 유휴 Voice 서비스를 일시 중지했다가 검증된 활성화 또는 롤백 후 복원할 수 있습니다.';
+
+  @override
+  String get maintenance_voice_busy =>
+      '서버 또는 Voice 서비스에서 활성 작업이 감지되었습니다. 유휴 상태가 될 때까지 기다리세요. 어떤 서비스도 중지되지 않았습니다.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '준비 확인이 차단되었습니다. 알 수 없거나 외부이거나 검증되지 않은 서비스나 파일에서는 Voice 협업을 사용할 수 없습니다.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '스테이징 전에 검증된 Voice 서비스를 일시 중지하고 검증된 완료 또는 취소 후 복원';
+
+  @override
+  String get maintenance_stage_voice => 'Voice 일시 중지 및 검증된 델타 스테이징';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '모든 기준 파일, 소유자 바인딩 및 유휴 상태를 다시 확인한 뒤 백업 스테이징 전에 공개 CLI로 검증된 독립 Voice 서비스만 중지합니다. 이 단계에서는 Core 파일이 변경되지 않습니다. 승인할까요?';
+
+  @override
+  String get maintenance_voice_paused =>
+      '이 유지보수 작업을 위해 검증된 Voice 서비스가 일시 중지되었습니다. 검증된 Core 활성화, 롤백 또는 취소 후 복원하세요.';
+
+  @override
+  String get maintenance_voice_restored =>
+      '검증된 Voice 서비스가 복원되어 실행 중임이 확인되었습니다.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice는 중지되었지만 Core 파일이 변경되기 전에 스테이징이 거부되었습니다. Core는 변경되지 않았습니다. Voice 복원으로 회복하세요.';
+
+  @override
+  String get maintenance_restore_voice => 'Voice 서비스 복원';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Core 파일과 실행 중인 서버를 확인한 후 검증된 독립 Voice 서비스만 시작할까요? Ares는 새 Voice 프로세스와 최신 상태를 검증하며 자동 재시도를 하지 않습니다.';
+
+  @override
+  String get maintenance_cancel_restore_voice => '업데이트 취소 및 Voice 복원';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Core를 변경하지 않고 취소하며 검증된 독립 Voice 서비스만 복원할까요? 저장된 유지보수 영수증은 검토를 위해 원장에 유지됩니다.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Core 적용 전에 업데이트가 취소되었습니다. 기존 Core와 검증된 Voice 서비스가 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_title => '서버 업데이트';
+
+  @override
+  String get maintenance_ux_benefit =>
+      '그룹 작업 링크, 완료 보고서 및 최대 256 MiB의 스트리밍 업로드를 추가합니다. 25 MiB를 초과하는 업로드에는 이 서버 업데이트가 필요합니다.';
+
+  @override
+  String get maintenance_ux_target_label => '대상 서버';
+
+  @override
+  String get maintenance_ux_not_checked => '아직 확인하지 않음';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '시작하려면 서버를 확인하세요. 확인은 읽기 전용이며 서비스를 중지하거나 파일을 변경하지 않습니다.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '마지막 확인: $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '이전 세션에서 저장된 기록입니다 — 현재 서버 상태를 다시 확인하세요.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '아직 확인하지 않음';
+
+  @override
+  String get maintenance_ux_badge_checking => '진행 중';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '준비 가능';
+
+  @override
+  String get maintenance_ux_badge_busy => '서버 사용 중';
+
+  @override
+  String get maintenance_ux_badge_blocked => '준비되지 않음';
+
+  @override
+  String get maintenance_ux_badge_prepared => '파일 준비됨';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '재시작 필요';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '검증 대기 중';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 일시 중지됨';
+
+  @override
+  String get maintenance_ux_badge_updated => '업데이트 완료';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '이전 버전 복원됨';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '업데이트 취소됨';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '상태 확인 필요';
+
+  @override
+  String get maintenance_ux_steps_heading => '업데이트 단계';
+
+  @override
+  String get maintenance_ux_step_check => '확인';
+
+  @override
+  String get maintenance_ux_step_prepare => '준비';
+
+  @override
+  String get maintenance_ux_step_install => '설치';
+
+  @override
+  String get maintenance_ux_step_restart => '재시작 및 검증';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Voice 복원';
+
+  @override
+  String get maintenance_ux_phase_preparing => '검증된 업데이트 확인 준비 중...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'SSH 연결 중...';
+
+  @override
+  String get maintenance_ux_phase_sending => '서버에 요청 전송 중...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '서버 결과 대기 중...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '인증된 서버 런타임 검증 중...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '경과: $seconds초';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '서버 확인';
+
+  @override
+  String get maintenance_ux_cta_check_again => '서버 다시 확인';
+
+  @override
+  String get maintenance_ux_cta_prepare => '업데이트 준비';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'Voice 일시 중지 및 준비';
+
+  @override
+  String get maintenance_ux_cta_install => '서버 중지 및 설치';
+
+  @override
+  String get maintenance_ux_cta_restart => '재시작 및 검증';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Voice 서비스 복원';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '업데이트 취소 및 Voice 복원';
+
+  @override
+  String get maintenance_ux_cta_check_status => '업데이트 상태 확인';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '보류 중인 Voice 상태 확인';
+
+  @override
+  String get maintenance_ux_cta_rollback => '이전 파일로 되돌리기';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '이전 서버 재시작';
+
+  @override
+  String get maintenance_ux_cta_finish => '검증 및 다음 업데이트 허용';
+
+  @override
+  String get maintenance_ux_cta_recheck => '다시 확인';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '서버 확인을 통과했습니다. 서버를 중지하거나 Core 파일을 변경하지 않고 업데이트 파일을 준비할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '서버 확인을 통과했습니다. Voice 서비스가 유휴 상태이므로 업데이트 중 안전하게 일시 중지할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '서버 또는 Voice 서비스가 현재 작업 중입니다. 완료 후 다시 확인하세요. 아무것도 중지되거나 변경되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '현재 서버 구성은 자동 업데이트를 지원하지 않습니다. 아무것도 중지되거나 변경되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '업데이트 파일이 준비되었습니다. 서버는 이전 버전으로 계속 실행 중입니다. 설치 시 잠시 중지되며 재시작은 별도 승인이 필요합니다.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      '이 업데이트를 위해 Voice가 일시 중지되었습니다. 지금 설치하거나 Core를 변경하지 않고 취소하여 복원할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice가 일시 중지되었지만 Core 파일 변경 전에 준비가 거부되었습니다. 지금 Voice를 복원하세요.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '업데이트 파일이 설치되었으며 서버가 현재 오프라인입니다. 재시작을 승인하여 온라인으로 복구하고 검증하세요.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '서버가 재시작되었지만 새 기능이 아직 확인되지 않았습니다. 다시 재시작하지 말고 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '서버 업데이트가 검증되었지만 Voice가 아직 일시 중지되어 있습니다. Voice를 복원하여 완료하세요.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '서버가 업데이트되고 검증되었습니다. 그룹 작업 링크 및 완료 기능을 사용할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Voice 서비스도 복원되어 정상 실행이 확인되었습니다.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '이전 서버 파일이 복원되었습니다. 서버는 오프라인이며 업데이트되지 않았습니다. 준비되면 이전 서버를 재시작하세요.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '서버가 복원된 이전 버전으로 실행 중입니다. 새 업데이트는 설치되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'Core 파일 변경 전에 업데이트가 취소되었습니다. 이전 서버와 Voice 서비스가 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '이 기기에서 이전 업데이트 기록이 발견되었습니다. 실시간 상태가 아니므로 다음 단계 전에 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '마지막 단계를 확인할 수 없습니다. 반복하지 말고 서버에 저장된 영수증을 확인하세요.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      '설치 보호를 위해 서버가 이 단계를 거부했습니다. 아래 이유를 확인하세요.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '$host에 SSH로 로그인합니다. 비밀번호는 한 번만 사용되며 절대 저장되지 않습니다.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '정확히 이 서버 호스트와 일치해야 합니다: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '대상: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      '이 서버에서 읽기 전용 확인을 실행할까요? 아무것도 중지되거나 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '검증된 업데이트 백업을 준비할까요? 서버는 계속 온라인이며 Core 파일은 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '유휴 Voice 서비스를 일시 중지하고 백업을 준비할까요? 이 단계에서는 Core 파일이 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '업데이트 파일을 설치하기 위해 서버와 대시보드를 잠시 중지할까요? 설정, 모델, 방은 유지됩니다. 재시작은 별도 확인이 필요합니다.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '업데이트된 파일로 서버를 재시작하고 그룹 작업 완료 기능을 검증할까요? 설정, 모델, 방은 변경되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      '독립 Voice 서비스를 다시 시작하고 실행 여부를 검증할까요?';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'Core 파일을 변경하지 않고 업데이트를 취소한 뒤 Voice를 다시 시작할까요?';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      '서버에 저장된 업데이트 영수증을 읽을까요? 읽기 전용이며 아무것도 변경하지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '보류 중인 Voice 단계를 반복하지 않고 확인할까요? 아무것도 중지하거나 시작하지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      '이전 검증된 Core 파일을 복원하고 서버를 오프라인 상태로 둘까요? 재시작은 별도 확인이 필요합니다.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      '복원된 이전 버전으로 서버를 재시작할까요? 새 업데이트는 활성화되지 않습니다.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      '완료된 업데이트를 검증하고 이 기록을 정리할까요? 아무것도 중지하거나 재시작하지 않습니다.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '잘못된 서버 호스트 입력';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '이 연결에는 정확한 호스트 $host가 필요합니다. SSH 창에 $host를 입력하세요. 서버는 변경되지 않았습니다.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => '잘못된 SSH 정보';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '호스트, 포트, 사용자 이름, SHA256 지문 형식을 확인하고 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => 'SSH 비밀번호 필요';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '연결하려면 SSH 비밀번호를 입력하세요. 비밀번호는 저장되지 않습니다. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 호스트 키 지문 불일치';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      '서버의 SSH 키가 입력한 지문과 일치하지 않습니다. 확인 후 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 로그인 실패';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'SSH 사용자 이름과 비밀번호를 확인하고 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_connection_title => '서버에 연결할 수 없음';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '서버가 온라인 상태이고 네트워크에서 접근 가능한지 확인한 후 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '업데이트 단계 전송 후 연결이 끊겼습니다. 서버가 변경되지 않았다고 가정하지 말고 먼저 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '서버 응답 시간 초과';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '확인이 시간 내에 완료되지 않았습니다. 네트워크를 확인하고 다시 시도하세요. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '전송 후 요청 시간이 초과되었습니다. 다음 작업 전에 업데이트 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 대상 또는 저장 기록이 변경됨';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '시작할 때 사용한 것과 동일한 SSH 호스트, 포트, 사용자, 지문을 사용하거나 다시 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '다른 버전의 보류 중인 업데이트가 있음';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      '새 업데이트를 시작하기 전에 먼저 상태를 확인해 이전 기록을 마무리하세요.';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '서버 보호를 위해 작업이 차단됨';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      '완료되지 않은 업데이트가 이미 기록되어 있습니다. 단계를 반복하지 말고 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      '먼저 Voice 서비스를 복원해야 함';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '이 업데이트 기록을 마치기 전에 일시 중지된 Voice 서비스를 복원하세요.';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '실행 중인 서버를 검증할 수 없음';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '인증된 연결로 서버 프로세스를 확인할 수 없습니다. 서버 시작이 끝난 뒤 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '서버 응답을 검증할 수 없음';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '서버가 읽을 수 없거나 일치하지 않는 영수증을 반환했습니다. 변경 사항이 없습니다.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '전송 후 읽을 수 없는 영수증이 반환되었습니다. 계속하기 전에 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_err_stale_title => '활성 서버 연결이 변경됨';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      '서버 플러그인으로 돌아가 현재 서버에 대해 이 화면을 다시 여세요.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '문제가 발생했습니다';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '확인을 완료할 수 없습니다. 서버는 변경되지 않았습니다. 아래에서 안전한 진단 보고서를 복사할 수 있습니다.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '확인을 받기 전에 단계가 종료되었습니다. 계속하기 전에 상태를 확인하세요.';
+
+  @override
+  String get maintenance_ux_reason_busy => '서버 또는 Voice 서비스에서 작업이 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      '이 서버에서 다른 게이트웨이 프로세스가 실행 중입니다.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      '이 서버 설치 또는 서비스 관리자는 자동 업데이트를 지원하지 않습니다.';
+
+  @override
+  String get maintenance_ux_reason_baseline => '현재 서버 파일이 예상 기준 버전과 일치하지 않습니다.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      '서버의 중지 또는 시작이 정상적으로 확인되지 않았습니다.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      '독립 Voice 서비스를 자동으로 제어할 수 없습니다.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      '설정을 안전하게 유지하기 위해 서버가 이 단계를 거부했습니다.';
+
+  @override
+  String get maintenance_ux_details_title => '기술 세부정보 및 복구';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '진단 보고서 복사';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '진단 보고서가 복사되었습니다(비밀번호 제외).';
+
+  @override
+  String get maintenance_ux_details_version => '업데이트 버전';
+
+  @override
+  String get maintenance_ux_details_action_id => '작업 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '원시 상태';
+
+  @override
+  String get maintenance_ux_details_raw_code => '진단 코드';
+
+  @override
+  String get maintenance_ux_details_recovery => '복구 작업';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '검증된 SSH 기반 안내형 서버 유지 관리에서 실제 단계별 진행 상황, 명확한 오류 설명, 안전한 다음 작업을 표시하며, 각 단계의 명시적 승인은 그대로 유지됩니다.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '그룹 채팅에서 서버가 제공한 작성자 레이블을 정확히 표시하고, 그룹 파일을 저장 및 공유 작업이 포함된 카드로 표시합니다.';
+
+  @override
+  String get ng_room_sender_automated => '자동 업데이트';
+
+  @override
+  String get ng_room_sender_unknown => '알 수 없는 발신자';
+
+  @override
+  String get ng_room_media_unavailable => '파일을 사용할 수 없음';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      '이 게이트웨이에서는 이 발신자의 파일을 사용할 수 없습니다.';
+
+  @override
+  String get attachment_unauthorized => '이 파일을 다운로드할 권한이 없습니다.';
+
+  @override
+  String get attachment_not_found => '게이트웨이에서 파일을 찾을 수 없습니다.';
+
+  @override
+  String get attachment_download_cancelled => '다운로드가 취소되었습니다.';
+
+  @override
+  String get attachment_cancel_download => '다운로드 취소';
+
+  @override
+  String get attachment_save_file => '파일 저장';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '칸반 첨부 파일 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '파일이 업로드 제한($limitMb MB)을 초과합니다.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '이 브라우저에서는 메모리에서 최대 $limitMb MB 파일만 업로드할 수 있습니다.';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '무료 모델 백그라운드 확인이 제한 시간에 도달하면 추가 봇 요청을 보내지 않고 깔끔하게 중단됩니다.';
+
+  @override
+  String get whats_new_534_video_cleanup => '동영상 미리보기가 임시 파일을 안전하게 정리합니다.';
 }

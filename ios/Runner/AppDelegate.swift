@@ -14,6 +14,9 @@ import UserNotifications
     // but stayed on whatever chat was last on screen. Set it before launch
     // finishes so a cold-start tap is not delivered to a missing delegate.
     UNUserNotificationCenter.current().delegate = self
+    FreeModelsBackgroundScheduler.shared.register { registry in
+      GeneratedPluginRegistrant.register(with: registry)
+    }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

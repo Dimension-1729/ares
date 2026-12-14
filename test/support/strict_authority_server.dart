@@ -404,7 +404,13 @@ class StrictAuthorityGateway {
       }
       void reply(Map<String, dynamic> body) {
         if (socket.readyState != WebSocket.open) return;
-        socket.add(jsonEncode({'jsonrpc': '2.0', 'id': id, ...body}));
+        try {
+          socket.add(jsonEncode({'jsonrpc': '2.0', 'id': id, ...body}));
+        } on StateError catch (error) {
+          // A disposed viewer can close its sink before readyState changes.
+          // Late read replies during teardown are not new requests or failures.
+          if (error.message != 'StreamSink is closed') rethrow;
+        }
       }
 
       if (refusal != null) {

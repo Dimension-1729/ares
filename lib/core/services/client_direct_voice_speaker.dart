@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 import 'client_direct_voice.dart';
 import '../controllers/hands_free_conversation_controller.dart';
 import 'hands_free_speech.dart';
+import 'streaming_tts_speaker.dart';
 
 /// Playback boundary for provider-synthesised MP3 bytes. Kept injectable so a
 /// test can prove start/stop/cancel without a platform audio device.
@@ -82,18 +83,20 @@ class FlutterDirectVoiceAudioSink implements DirectVoiceAudioSink {
 /// otherwise delegates to the existing flutter_tts relay speaker. Provider
 /// rejections throw to the caller; they are never silently replayed through
 /// the gateway with a different provider.
-class ClientDirectVoiceReplySpeaker implements VoiceReplySpeaker {
+class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
   ClientDirectVoiceReplySpeaker({
     required this.store,
     required this.scopeKey,
     required this.fallback,
     DirectVoiceAudioSink? sink,
+    this.ownsFallback = false,
   }) : _ownedSink = sink == null ? FlutterDirectVoiceAudioSink() : null,
        _injectedSink = sink;
 
   final VoiceClientConfigStore store;
   final String scopeKey;
   final VoiceReplySpeaker fallback;
+  final bool ownsFallback;
 
   /// The sink this speaker made, and so disposes. An injected sink belongs
   /// to whoever injected it.
@@ -137,18 +140,38 @@ class ClientDirectVoiceReplySpeaker implements VoiceReplySpeaker {
   }
 
   @override
+  Future<LiveSpeechStreamHandle?> openLiveStream({
+    required bool Function() isCurrent,
+  }) async {
+    final streaming = fallback;
+    if (streaming is! StreamingReplySpeaker) return null;
+    final voice = (await store.configFor(scopeKey))?.tts;
+    // When client-direct TTS is active, keep client-direct synthesis rather
+    // than opening a gateway PCM relay socket.
+    if (voice != null || !isCurrent()) return null;
+    return streaming.openLiveStream(isCurrent: isCurrent);
+  }
+
+  @override
   Future<void> stop() async {
     await _sink.stop();
     await fallback.stop();
   }
 
-  /// Ends playback and releases the player this speaker opened. The relay
-  /// fallback is the caller's: its flutter_tts engine outlives this speaker.
+  /// Ends playback and releases the player this speaker opened. When
+  /// [ownsFallback] is true and [fallback] is a [StreamingReplySpeaker], it is
+  /// disposed too. The underlying flutter_tts engine outlives this speaker.
+  @override
   Future<void> dispose() async {
     try {
       await _ownedSink?.dispose();
     } catch (_) {
       // Releasing a player that never finished opening is best effort.
+    }
+    if (ownsFallback && fallback is StreamingReplySpeaker) {
+      try {
+        await (fallback as StreamingReplySpeaker).dispose();
+      } catch (_) {}
     }
   }
 }

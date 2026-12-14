@@ -6,20 +6,31 @@ import 'package:flutter/material.dart';
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 import '../bots/agent_activity.dart';
+import '../bots/bot_face_builder.dart';
 import '../bots/pantheon.dart';
 import '../bots/pantheon_picker.dart';
+import '../bots/room_image_store.dart';
+import '../bots/room_medallion.dart';
 import '../bubbles/agent_bubbles_controller.dart';
 import '../bubbles/agent_bubbles_prefs.dart';
 import '../l10n/l10n.dart';
+import '../l10n/room_send_l10n.dart';
 import '../services/connection_manager.dart';
 import '../services/connection_mutation_barrier.dart';
 import '../services/bot_desktop_session.dart';
 import '../services/bot_sections.dart';
+import '../services/cross_machine_rooms.dart';
+import '../services/live_change_refresher.dart';
+import '../services/profile_file_save.dart';
+import '../services/remote_files_client.dart';
 import '../services/remote_workspace.dart';
 import '../theme/hermes_theme.dart';
 import '../widgets/bot_desktop_viewer.dart';
+import '../widgets/group_conversation_options.dart';
+import '../widgets/group_task_actions.dart';
 import '../../nextgen/data/chat_controller.dart';
 import '../../nextgen/data/nextgen_gateway.dart';
 import '../../nextgen/nextgen_preferences.dart';
@@ -29,7 +40,24 @@ import '../../nextgen/ui/model_sheet.dart' show showNgModelWheelPicker;
 import '../../nextgen/ui/nextgen_scope.dart';
 import '../../nextgen/ui/widgets.dart' show ngAgo;
 import 'bot_profile_forms.dart';
+import 'bot_relay_widgets.dart';
+import 'bot_room_widgets.dart';
 import 'bots_roster_widgets.dart';
+import 'cross_machine_room_widgets.dart';
+import 'room_settings_screen.dart';
+import 'room_conversation_widgets.dart';
+import 'room_message_body.dart';
+import 'room_working_agents.dart';
+import 'room_execution_feedback.dart';
+import 'room_kanban_dock.dart';
+import '../services/chat_kanban_dock.dart';
+import '../widgets/kanban_dock.dart' show openChatKanban;
+import '../../nextgen/ui/composer_primitives.dart';
+import '../../nextgen/data/agent_activity_feed.dart';
+import 'room_transcript_overlay.dart';
+import 'room_agent_mentions.dart';
+import '../widgets/slash_command_highlight.dart';
+import 'room_conversation_history.dart';
 
 /// Native Bot Mode workspace (`F11`): the bot roster, canonical bot chats,
 /// per-bot routines, multi-bot rooms and the Bot Desktop (status, start/stop,
@@ -46,12 +74,28 @@ class BotsScreen extends StatefulWidget {
     this.openBotChat,
     this.pickAvatarImage,
     this.chatGatewayFactory,
+    this.peerConnectionsLoader,
+    this.openPeerSession,
+    this.onOpenRoom,
   });
+
+  /// Main-shell hosts select rooms inline; isolated hosts keep the route.
+  final void Function(RoomSummary room, {String? initialBanner})? onOpenRoom;
 
   /// Builds the gateway of a chat opened beside the roster. Tests supply
   /// one; production lets the chat build its own.
   @visibleForTesting
   final NextGenGateway Function(SavedConnection connection)? chatGatewayFactory;
+
+  /// Loads other saved gateway connections for cross-machine rooms / bot relay.
+  /// Production reads them from [NgScope.connManager]; tests inject fakes.
+  @visibleForTesting
+  final PeerConnectionsLoader? peerConnectionsLoader;
+
+  /// Opens an isolated short-lived peer gateway client. Production uses
+  /// [DesktopPeerGatewaySession]; tests inject loopback or fake clients.
+  @visibleForTesting
+  final PeerGatewaySessionOpener? openPeerSession;
 
   final RemoteWorkspaceOwner owner;
   final WorkspaceRoute route;
@@ -126,6 +170,15 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   RoomCapabilities? _roomsCaps;
   List<RoomSummary> _rooms = const [];
   bool _roomsLoading = false;
+  final _peerCreateIntent = CrossMachineRoomCreationIntent();
+
+  Future<List<SavedConnection>> _loadPeerConnections() async {
+    final override = widget.peerConnectionsLoader;
+    if (override != null) return override();
+    final manager = mounted ? NgScope.maybeOf(context)?.connManager : null;
+    if (manager == null) return const [];
+    return loadEligiblePeerConnections(manager, widget.connection);
+  }
 
   // Screen
   String? _screenProfile; // null = current row in roster
@@ -155,55 +208,91 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
     ConnectionMutationBarrier.addListener(_onAccountChanged);
     WidgetsBinding.instance.addObserver(this);
+    _roomsRefresher = LiveChangeRefresher(
+      refresh: () async {
+        final target = _target;
+        if (target == null || !_owns(target)) return;
+        await _loadRooms(target, quiet: true);
+      },
+      isVisible: () =>
+          _tab == _BotsTab.rooms &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: !_activityPaused,
+          ),
+    );
+    _routinesRefresher = LiveChangeRefresher(
+      refresh: () async {
+        final target = _target;
+        if (target == null || !_owns(target)) return;
+        await _loadRoutines(target, quiet: true);
+      },
+      isVisible: () =>
+          _tab == _BotsTab.routines &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: !_activityPaused,
+          ),
+    );
+    _screenRefresher = LiveChangeRefresher(
+      refresh: () async {
+        final target = _target;
+        if (target == null || !_owns(target)) return;
+        await _loadScreen(target);
+      },
+      isVisible: () =>
+          _tab == _BotsTab.screen &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: !_activityPaused,
+          ),
+    );
     _searchController.addListener(() {
       final next = _searchController.text.trim();
       if (next != _search && mounted) setState(() => _search = next);
     });
     unawaited(_load());
     unawaited(_loadLocalPantheon());
+    unawaited(_loadRoomImages());
+    RoomImageStore.revision.addListener(_onRoomImagesChanged);
     // Live agent activity for the avatars' halos, while the screen is up.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_pollActivity());
     });
   }
 
-  Timer? _activityTimer;
+  NgAgentActivityFeed? _activityFeed;
   bool _activityPaused = false;
-  int _activityFailures = 0;
+  void Function()? _unwatchLiveEvents;
+  final _groupsBroadcasts = BroadcastIdDeduper();
+  LiveChangeRefresher? _roomsRefresher;
+  LiveChangeRefresher? _routinesRefresher;
+  LiveChangeRefresher? _screenRefresher;
 
   /// Reads Hermes's live sessions (`session.active_list`) for the halos:
   /// every few seconds while this screen is up and the app is in front.
   /// A gateway without the method is asked again only rarely.
-  Future<void> _pollActivity() async {
-    _activityTimer?.cancel();
-    if (!mounted) return;
-    var next = const Duration(seconds: 3);
-    final gateway = context.getInheritedWidgetOfExactType<NgScope>()?.gateway;
-    if (!_activityPaused &&
-        gateway != null &&
-        gateway.connection.id == widget.connection.id &&
-        gateway.state.isConnected) {
-      try {
-        final result = await gateway.call(
-          'session.active_list',
-          const {},
-          timeout: const Duration(seconds: 5),
-        );
-        _activityFailures = 0;
-        AgentActivityBoard.instance.setLiveSessions(
-          AgentActivityBoard.parseActiveList(result),
-        );
-      } catch (_) {
-        _activityFailures++;
-        if (_activityFailures >= 3) next = const Duration(seconds: 60);
-      }
-    }
-    if (!mounted) return;
-    _activityTimer = Timer(next, () => unawaited(_pollActivity()));
+  void _activityChanged() {
+    if (mounted) setState(() {});
   }
 
-  AgentActivity _activityOf(BotRosterProfile bot) => AgentActivityBoard.instance
-      .of(bot.name, [bot.canonicalSessionId, bot.workerSessionId]);
+  Future<void> _pollActivity() async {
+    if (!mounted) return;
+    final gateway = context.getInheritedWidgetOfExactType<NgScope>()?.gateway;
+    if (gateway == null || gateway.connection.id != widget.connection.id) {
+      return;
+    }
+    final feed = NgAgentActivityFeed.forGateway(gateway);
+    if (identical(feed, _activityFeed)) return;
+    _activityFeed?.removeListener(_activityChanged);
+    _activityFeed?.release();
+    _activityFeed = feed;
+    feed.addListener(_activityChanged);
+    feed.retain();
+  }
 
   @override
   void didUpdateWidget(covariant BotsScreen oldWidget) {
@@ -215,6 +304,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
       _cancelThumbnail();
       // Sections are this connection's: the next roster reads its own.
+      unawaited(_pollActivity());
       _sectionsScope = null;
       _sections = const [];
       _sectionDeletes.clear();
@@ -224,13 +314,22 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       _panePage = null;
       _paneLoading = false;
       _paneError = null;
+      _roomImages = const {};
       unawaited(_load());
+      unawaited(_loadRoomImages());
     }
   }
 
   @override
   void dispose() {
-    _activityTimer?.cancel();
+    RoomImageStore.revision.removeListener(_onRoomImagesChanged);
+    _activityFeed?.removeListener(_activityChanged);
+    _activityFeed?.release();
+    _unwatchLiveEvents?.call();
+    _unwatchLiveEvents = null;
+    _roomsRefresher?.dispose();
+    _routinesRefresher?.dispose();
+    _screenRefresher?.dispose();
     ConnectionMutationBarrier.removeListener(_onAccountChanged);
     _cancelThumbnail();
     _thumbnailImage?.evict();
@@ -258,6 +357,11 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _activityPaused = state != AppLifecycleState.resumed;
+    if (_activityPaused) {
+      _roomsRefresher?.cancelPending();
+      _routinesRefresher?.cancelPending();
+      _screenRefresher?.cancelPending();
+    }
     // In the background the user can neither see nor drive the screen.
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden ||
@@ -330,10 +434,35 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   Future<WorkspaceTarget> _bound() async {
     final existing = _target;
     if (existing != null && existing.isCurrent) return existing;
+    _unwatchLiveEvents?.call();
+    _unwatchLiveEvents = null;
     _pane?.close();
     final pane = _pane = widget.owner.pane();
     final bound = await pane.bind(widget.route);
+    if (!mounted || !identical(pane, _pane)) return bound;
     _target = bound;
+    _unwatchLiveEvents = bound.liveEventWatcher?.call(
+      const {
+        'groups.changed',
+        'cron.changed',
+        'display.status',
+        'display.lease',
+      },
+      (event) {
+        switch (event.type) {
+          case 'groups.changed':
+            if (_groupsBroadcasts.accept(event.data['broadcast_id'])) {
+              _roomsRefresher?.notify();
+            }
+          case 'cron.changed':
+            _routinesRefresher?.notify();
+          case 'display.status' || 'display.lease':
+            if (matchesDisplayProfile(event.data, profileKey: _screenProfile)) {
+              _screenRefresher?.notify();
+            }
+        }
+      },
+    );
     return bound;
   }
 
@@ -430,31 +559,38 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// Picks kept on this device, for a gateway that cannot store them.
   Map<String, PantheonLook> _localPantheon = const {};
 
-  String get _pantheonPrefsKey => 'ares.pantheon.${widget.connection.id}';
+  /// Custom group room images kept on this device for [widget.connection].
+  Map<String, Uint8List> _roomImages = const {};
+
+  void _onRoomImagesChanged() {
+    unawaited(_loadRoomImages());
+  }
+
+  Future<void> _loadRoomImages() async {
+    final SharedPreferences prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } on Exception {
+      return;
+    }
+    if (!mounted) return;
+    final images = RoomImageStore.readAll(prefs, widget.connection.id);
+    setState(() => _roomImages = images);
+  }
+
+  String get _pantheonPrefsKey => botPantheonPrefsKey(widget.connection.id);
 
   Future<void> _loadLocalPantheon() async {
-    final String? raw;
+    final SharedPreferences prefs;
     try {
-      raw = (await SharedPreferences.getInstance()).getString(
-        _pantheonPrefsKey,
-      );
+      prefs = await SharedPreferences.getInstance();
     } on Exception {
       // No preference store (or it failed): only the gateway's picks show.
       return;
     }
-    if (raw == null || !mounted) return;
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) return;
-      final looks = <String, PantheonLook>{};
-      for (final entry in decoded.entries) {
-        final look = PantheonLook.fromMeta(entry.value);
-        if (look != null) looks['${entry.key}'] = look;
-      }
-      setState(() => _localPantheon = looks);
-    } on FormatException {
-      // A damaged entry is the same as none.
-    }
+    if (!mounted) return;
+    final looks = readLocalPantheonLooks(prefs, widget.connection.id);
+    if (looks.isNotEmpty) setState(() => _localPantheon = looks);
   }
 
   Future<void> _keepLocalPantheon(String name, PantheonLook look) async {
@@ -476,57 +612,23 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// The agent's god: the one stored on its profile, else the one kept on
   /// this device, else the one its title or name gives it.
   PantheonLook _pantheonOf(BotRosterProfile bot) =>
-      PantheonLook.fromMeta(bot.aresMeta) ??
-      _localPantheon[bot.name] ??
-      PantheonLook(god: defaultPantheonGod(bot.name, title: bot.title).id);
-
-  /// A picture wins over the god unless it is the copy Ares itself
-  /// published for other apps (its hash is in the record): then someone
-  /// uploading a different picture elsewhere shows up here too.
-  bool _showsPicture(BotRosterProfile bot, Uint8List? picture) {
-    if (picture == null) return false;
-    final published = bot.aresMeta['asset_sha'];
-    if (published is! String) return true;
-    return sha256.convert(picture).toString() != published;
-  }
+      botPantheonLook(bot, _localPantheon);
 
   /// The agent's face. Only the roster's own is [keyed]: the same agent is
   /// also drawn in rooms and in the overview.
   /// It wears the agent's live activity: a green, yellow or red halo, and
   /// moves while it works or waits.
-  Widget _face(BotRosterProfile bot, double size, {bool keyed = true}) {
-    final key = keyed ? Key('bots-face-${bot.name}') : null;
-    final picture = _avatarOf(bot);
-    return ListenableBuilder(
-      listenable: AgentActivityBoard.instance,
-      builder: (context, _) {
-        final activity = _activityOf(bot);
-        if (_showsPicture(bot, picture)) {
-          final look = botAppearance(bot.name, bot.look);
-          return AgentActivityHalo(
-            activity: activity,
-            size: size,
-            child: BotFace(
-              key: key,
-              name: bot.name,
-              shape: 'circle',
-              color: look.color,
-              image: picture,
-              size: size,
-            ),
-          );
-        }
-        final look = _pantheonOf(bot);
-        return PantheonMedallion(
-          key: key,
-          god: pantheonGod(look.god) ?? pantheonGods.first,
-          tone: look.tone,
-          size: size,
-          activity: activity,
-        );
-      },
-    );
-  }
+  Widget _face(BotRosterProfile bot, double size, {bool keyed = true}) =>
+      buildBotFace(
+        bot,
+        size,
+        picture: _avatarOf(bot),
+        localPantheon: _localPantheon,
+        faceKey: keyed ? Key('bots-face-${bot.name}') : null,
+        activityBoard: NgAgentActivityFeed.boardForConnection(
+          widget.connection,
+        ),
+      );
 
   /// Opens the picker and stores the choice on the agent's profile, so every
   /// device draws the same god. A gateway that cannot store it keeps the
@@ -1616,60 +1718,39 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
 
   /// What an agent is, in a line: its role when that is short, and its
   /// model.
-  String _agentLine(BotRosterProfile bot) {
-    final role = bot.description.trim();
-    return [
-      if (role.isNotEmpty && role.length <= 28) role,
-      bot.model.isNotEmpty ? bot.model : context.sharedL10n.ng_bots_no_model,
-    ].join(' · ');
-  }
+  String _agentLine(BotRosterProfile bot) =>
+      botAgentLine(bot, noModelLabel: context.sharedL10n.ng_bots_no_model);
 
   BotChatPage _chatPage(
     BotRosterProfile bot,
     CanonicalChat chat, {
     bool embedded = false,
-  }) => BotChatPage(
-    key: embedded ? ValueKey('pane-${chat.profile}-${chat.sessionId}') : null,
+  }) => buildBotChatPage(
     connection: widget.connection,
+    bot: bot,
     storedId: chat.sessionId,
     title: botCanonicalChatTitle,
-    profile: chat.profile,
-    name: bot.title,
     subtitle: _agentLine(bot),
-    face: _face(bot, 34, keyed: false),
     faceAt: (size) => _face(bot, size, keyed: false),
-    status: (_) => ListenableBuilder(
-      listenable: AgentActivityBoard.instance,
-      builder: (_, _) => AgentActivityLabel(activity: _activityOf(bot)),
-    ),
     embedded: embedded,
     gatewayFactory: widget.chatGatewayFactory,
   );
 
   void _openCanonicalChat(BotRosterProfile bot) {
     unawaited(() async {
-      try {
-        final target = await _bound();
-        final chat = await target.resolveCanonicalChat(bot.name);
-        // The connection or account changed while the chat was resolved.
-        if (!mounted || !_owns(target)) return;
-        final page = _chatPage(bot, chat);
-        final open = widget.openBotChat;
-        if (open != null) {
-          await open(context, page);
-        } else {
-          await Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => page));
-        }
-        if (mounted) setState(() {});
-      } on WorkspaceException catch (e) {
-        if (mounted) {
-          _toast(context.sharedL10n.ng_bots_chat_open_failed(e.reason.name));
-        }
-      } catch (e) {
-        if (mounted) _toast(context.sharedL10n.ng_bots_chat_open_failed('$e'));
-      }
+      final opened = await openBotCanonicalChat(
+        context: context,
+        resolveTarget: _bound,
+        stillCurrent: _owns,
+        connection: widget.connection,
+        bot: bot,
+        subtitle: _agentLine(bot),
+        faceAt: (size) => _face(bot, size, keyed: false),
+        openPage: widget.openBotChat,
+        gatewayFactory: widget.chatGatewayFactory,
+        onError: _toast,
+      );
+      if (opened && mounted) setState(() {});
     }());
   }
 
@@ -1797,6 +1878,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
 
   Widget _header() {
     final l10n = context.sharedL10n;
+    final taskTarget = _target;
     return AgentsHeader(
       title: l10n.ng_agents,
       subtitle: [
@@ -1807,6 +1889,12 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
           ? () => Navigator.of(context).maybePop()
           : null,
       actions: [
+        if (taskTarget != null)
+          GroupTaskActions(
+            connectionId: widget.connection.id,
+            resolveTarget: () async => taskTarget,
+            isCurrent: (target) => !_activityPaused && _owns(target),
+          ),
         if (_botModeProtocol)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -2052,39 +2140,47 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// A room in the roster: two of its members' faces, its name and size.
+  /// A room in the roster: its medallion (custom picture or members in a
+  /// circle), name, member count, and settings overflow / long-press.
   Widget _roomRow(RoomSummary room, {bool side = false}) {
+    final l10n = context.sharedL10n;
     final size = side ? 32.0 : 38.0;
-    final each = AgentFacePair.faceSize(size);
-    final faces = <Widget>[];
-    for (final member in room.members) {
-      if (faces.length == 2) break;
-      BotRosterProfile? bot;
-      for (final b in _roster) {
-        if (b.name == member.profile) bot = b;
-      }
-      faces.add(
-        bot != null
-            ? KeyedSubtree(
-                key: ValueKey('room-${room.roomId}-${member.memberId}'),
-                child: ExcludeSemantics(child: _face(bot, each, keyed: false)),
-              )
-            : PantheonMedallion(
-                god: defaultPantheonGod(member.profile),
-                size: each,
-              ),
-      );
-    }
     final updated = room.updatedAt;
     return AgentRow(
       key: Key('bots-roster-room-${room.roomId}'),
-      face: AgentFacePair(faces: faces, size: size),
+      face: RoomMedallion(
+        key: Key('bots-room-medallion-${room.roomId}'),
+        members: room.members,
+        roster: _roster,
+        avatarOf: _avatarOf,
+        localPantheon: _localPantheon,
+        customImage: _roomImages[room.roomId],
+        size: size,
+        semanticLabel: room.name,
+      ),
       name: room.name,
-      subtitle: context.sharedL10n.ng_bots_member_count(room.members.length),
+      subtitle: l10n.ng_bots_member_count(room.members.length),
       when: updated != null && updated > 0
           ? ngAgo(DateTime.fromMillisecondsSinceEpoch((updated * 1000).round()))
           : '',
       onTap: () => _openRoom(room),
+      onLongPress: () => unawaited(_openRoomSettings(room)),
+      trailing: PopupMenuButton<String>(
+        key: Key('bots-room-menu-${room.roomId}'),
+        tooltip: l10n.ng_room_options(room.name),
+        onSelected: (action) {
+          if (action == 'settings') {
+            unawaited(_openRoomSettings(room));
+          }
+        },
+        itemBuilder: (_) => [
+          PopupMenuItem<String>(
+            key: Key('bots-room-settings-${room.roomId}'),
+            value: 'settings',
+            child: Text(l10n.ng_room_settings),
+          ),
+        ],
+      ),
     );
   }
 
@@ -2307,7 +2403,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// What draws the agent's face: "Athena · Your theme"; null for a
   /// picture of its own.
   String? _avatarLine(BotRosterProfile bot) {
-    if (_showsPicture(bot, _avatarOf(bot))) return null;
+    if (botShowsPicture(bot, _avatarOf(bot))) return null;
     final look = _pantheonOf(bot);
     final l10n = context.sharedL10n;
     return [
@@ -2450,7 +2546,39 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
             label: Text(l10n.ng_bots_desktop),
             onPressed: () => _showScreenOf(bot),
           ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const Key('bots-cross-gateway-relay'),
+            icon: const Icon(Icons.hub_outlined),
+            label: Text(l10n.ng_h1xm_bots_relay_action),
+            onPressed: () => _openCrossGatewayRelaySheet(bot),
+          ),
         ],
+      ),
+    );
+  }
+
+  void _openCrossGatewayRelaySheet(BotRosterProfile bot) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: NgColors.of(context).sheet,
+      builder: (_) => CrossGatewayBotRelaySheet(
+        homeOwner: widget.owner,
+        homeRoute: widget.route,
+        homeConnection: widget.connection,
+        senderBot: bot,
+        peerConnectionsLoader: _loadPeerConnections,
+        openPeerSession: widget.openPeerSession,
+        onOpenLocalTeammate: (targetProfile) {
+          final match = _roster
+              .where((b) => b.name == targetProfile)
+              .firstOrNull;
+          if (match != null) {
+            Navigator.of(context).pop();
+            _openCanonicalChat(match);
+          }
+        },
       ),
     );
   }
@@ -2490,6 +2618,10 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
           Navigator.of(sheetContext).pop();
           _showScreenOf(bot);
         },
+        onOpenCrossGatewayRelay: () {
+          Navigator.of(sheetContext).pop();
+          _openCrossGatewayRelaySheet(bot);
+        },
       ),
     );
   }
@@ -2514,9 +2646,19 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
           Card(
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
-              leading: Icon(
-                room.disbanded ? Icons.block : Icons.groups_outlined,
-              ),
+              key: Key('bots-rooms-tile-${room.roomId}'),
+              leading: room.disbanded
+                  ? const Icon(Icons.block)
+                  : RoomMedallion(
+                      key: Key('bots-rooms-medallion-${room.roomId}'),
+                      members: room.members,
+                      roster: _roster,
+                      avatarOf: _avatarOf,
+                      localPantheon: _localPantheon,
+                      customImage: _roomImages[room.roomId],
+                      size: 40,
+                      semanticLabel: room.name,
+                    ),
               title: Text(room.name),
               subtitle: Text(
                 [
@@ -2525,8 +2667,24 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
                   if (room.adopted) context.sharedL10n.ng_bots_room_adopted,
                 ].join(' · '),
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: PopupMenuButton<String>(
+                key: Key('bots-rooms-tile-menu-${room.roomId}'),
+                tooltip: context.sharedL10n.ng_room_options(room.name),
+                onSelected: (action) {
+                  if (action == 'settings') {
+                    unawaited(_openRoomSettings(room));
+                  }
+                },
+                itemBuilder: (_) => [
+                  PopupMenuItem<String>(
+                    key: Key('bots-rooms-tile-settings-${room.roomId}'),
+                    value: 'settings',
+                    child: Text(context.sharedL10n.ng_room_settings),
+                  ),
+                ],
+              ),
               onTap: () => _openRoom(room),
+              onLongPress: () => unawaited(_openRoomSettings(room)),
             ),
           ),
       ],
@@ -2586,49 +2744,182 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (sheetContext) => _CreateRoomSheet(
+      builder: (_) => CreateRoomSheet(
         roster: _roster,
-        onCreate: (name, roomId, members) async {
-          final l10n = context.sharedL10n;
-          Navigator.of(sheetContext).pop();
-          final target = _target;
-          if (target == null) return;
-          setState(() {
-            _roomsLoading = true;
-          });
-          try {
-            await target.roomCreate(
-              roomId: roomId,
-              name: name,
-              members: members,
-            );
-            if (!_owns(target)) return;
-            _toast(l10n.ng_bots_room_created);
-            await _loadRooms(target);
-          } on WorkspaceException catch (e) {
-            if (!_owns(target)) return;
-            setState(() => _roomsLoading = false);
-            _toast(l10n.ng_bots_room_refused(e.reason.name));
-          } catch (e) {
-            if (!_owns(target)) return;
-            setState(() => _roomsLoading = false);
-            _toast(l10n.ng_bots_room_failed('$e'));
-          }
-        },
+        capabilities: _roomsCaps,
+        avatarOf: _avatarOf,
+        localPantheon: _localPantheon,
+        pickAvatarImage: widget.pickAvatarImage,
+        homeConnection: widget.connection,
+        peerConnectionsLoader: _loadPeerConnections,
+        openPeerSession: widget.openPeerSession,
+        onCreate: _createRoom,
       ),
     );
   }
 
-  void _openRoom(RoomSummary room) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => BotRoomScreen(
+  Future<String?> _createRoom(CreateRoomDraft draft) async {
+    final l10n = context.sharedL10n;
+    final target = _target;
+    if (target == null || !_owns(target)) {
+      return l10n.ng_bots_room_refused(WorkspaceFailure.stale.name);
+    }
+    RoomSummary created;
+    var unjoinedPeers = const <UnjoinedPeerFailure>[];
+    try {
+      if (draft.peerBots.isNotEmpty) {
+        final coordinator = CrossMachineRoomCoordinator(
+          homeConnection: widget.connection,
+          openPeerSession: widget.openPeerSession,
+        );
+        final res = await coordinator.createRoomWithPeers(
+          homeTarget: target,
+          name: draft.name,
+          localMembers: draft.members,
+          peerBots: draft.peerBots,
+          intent: _peerCreateIntent,
+        );
+        created = res.room;
+        unjoinedPeers = res.unjoined;
+      } else {
+        created = await target.roomCreate(
+          roomId: draft.roomId,
+          name: draft.name,
+          members: draft.members,
+        );
+      }
+    } on RoomRefusal catch (e) {
+      if (!_owns(target)) return null;
+      return e.message;
+    } on WorkspaceException catch (e) {
+      if (!_owns(target)) return null;
+      return l10n.ng_bots_room_refused(e.reason.name);
+    } catch (e) {
+      if (!_owns(target)) return null;
+      return l10n.ng_bots_room_failed('$e');
+    }
+    if (!_owns(target)) return null;
+
+    final customDataUrl = draft.customImageDataUrl;
+    if (customDataUrl != null) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await RoomImageStore.save(
+          prefs,
+          widget.connection.id,
+          created.roomId,
+          customDataUrl,
+        );
+      } catch (_) {
+        // The room is already created on the server; local image save failure
+        // should not lose it.
+      }
+      if (!_owns(target)) return null;
+    }
+
+    String? contextError;
+    if (draft.hasContext && (_roomsCaps?.supports('groups.context') ?? false)) {
+      try {
+        await target.roomContext(
+          created.roomId,
+          eventId: const Uuid().v4(),
+          purpose: draft.purpose.trim(),
+          notes: draft.notes.trim(),
+          routing: draft.routing,
+          leadMemberId: draft.routing == 'lead' ? draft.leadMemberId : '',
+        );
+      } on RoomRefusal catch (e) {
+        if (!_owns(target)) return null;
+        contextError = e.message;
+      } on WorkspaceException catch (e) {
+        if (!_owns(target)) return null;
+        contextError = l10n.ng_bots_room_refused(e.reason.name);
+      } catch (e) {
+        if (!_owns(target)) return null;
+        contextError = '$e';
+      }
+      if (!_owns(target)) return null;
+    }
+
+    unawaited(_loadRooms(target, quiet: true));
+    final unjoinedBanner = unjoinedPeers.isEmpty
+        ? null
+        : l10n.ng_h1xm_peer_created_unjoined(
+            unjoinedPeers.map((u) => u.member.title).join(', '),
+          );
+    final banner = [
+      ?unjoinedBanner,
+      if (contextError != null)
+        l10n.ng_room_context_create_failed(contextError),
+    ].join(' ');
+    if (banner.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_owns(target)) return;
+        _openRoom(created, initialBanner: banner);
+      });
+    } else {
+      _toast(l10n.ng_bots_room_created);
+    }
+    return null;
+  }
+
+  Future<void> _openRoomSettings(RoomSummary room) async {
+    final target = _target;
+    final result = await Navigator.of(context).push<RoomSettingsResult>(
+      MaterialPageRoute<RoomSettingsResult>(
+        builder: (_) => RoomSettingsScreen(
           owner: widget.owner,
           route: widget.route,
           connection: widget.connection,
           room: room,
+          initialCapabilities: _roomsCaps,
+          roster: _roster,
+          avatars: _avatars,
+          localPantheon: _localPantheon,
+          pickAvatarImage: widget.pickAvatarImage,
         ),
       ),
+    );
+    if (!mounted) return;
+    if (result?.disbanded == true) {
+      _toast(context.sharedL10n.ng_room_disbanded);
+    }
+    if (target != null && _owns(target)) {
+      unawaited(_loadRooms(target, quiet: true));
+    }
+    unawaited(_loadRoomImages());
+  }
+
+  void _openRoom(RoomSummary room, {String? initialBanner}) {
+    if (widget.onOpenRoom != null) {
+      widget.onOpenRoom!(room, initialBanner: initialBanner);
+      return;
+    }
+    final target = _target;
+    unawaited(
+      openBotRoom(
+        context: context,
+        owner: widget.owner,
+        route: widget.route,
+        connection: widget.connection,
+        room: room,
+        roster: _roster,
+        avatars: _avatars,
+        localPantheon: _localPantheon,
+        pickAvatarImage: widget.pickAvatarImage,
+        peerConnectionsLoader: _loadPeerConnections,
+        openPeerSession: widget.openPeerSession,
+        initialBanner: initialBanner,
+      ).then((disbanded) {
+        if (!mounted) return;
+        if (disbanded == true) {
+          _toast(context.sharedL10n.ng_room_disbanded);
+        }
+        if (target != null && _owns(target)) {
+          unawaited(_loadRooms(target, quiet: true));
+        }
+        unawaited(_loadRoomImages());
+      }),
     );
   }
 
@@ -3240,6 +3531,7 @@ class _RosterDetailSheet extends StatelessWidget {
     required this.onOpenChat,
     required this.onOpenRoutines,
     required this.onOpenScreen,
+    required this.onOpenCrossGatewayRelay,
   });
 
   final BotRosterProfile bot;
@@ -3251,6 +3543,7 @@ class _RosterDetailSheet extends StatelessWidget {
   final VoidCallback onOpenChat;
   final VoidCallback onOpenRoutines;
   final VoidCallback onOpenScreen;
+  final VoidCallback onOpenCrossGatewayRelay;
 
   @override
   Widget build(BuildContext context) {
@@ -3308,6 +3601,12 @@ class _RosterDetailSheet extends StatelessWidget {
                       label: Text(l10n.ng_bots_desktop),
                       onPressed: onOpenScreen,
                     ),
+                    OutlinedButton.icon(
+                      key: const Key('bots-cross-gateway-relay'),
+                      icon: const Icon(Icons.hub_outlined),
+                      label: Text(l10n.ng_h1xm_bots_relay_action),
+                      onPressed: onOpenCrossGatewayRelay,
+                    ),
                   ],
                 ),
               ],
@@ -3322,148 +3621,6 @@ class _RosterDetailSheet extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CreateRoomSheet extends StatefulWidget {
-  const _CreateRoomSheet({required this.roster, required this.onCreate});
-
-  final List<BotRosterProfile> roster;
-  final Future<void> Function(
-    String name,
-    String roomId,
-    List<RoomMember> members,
-  )
-  onCreate;
-
-  @override
-  State<_CreateRoomSheet> createState() => _CreateRoomSheetState();
-}
-
-class _CreateRoomSheetState extends State<_CreateRoomSheet> {
-  final _nameInput = TextEditingController();
-  final Set<String> _selected = {};
-  bool _busy = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameInput.addListener(_onNameChanged);
-  }
-
-  void _onNameChanged() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void dispose() {
-    _nameInput.removeListener(_onNameChanged);
-    _nameInput.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final members = [
-      for (final p in widget.roster)
-        if (_selected.contains(p.name))
-          RoomMember(
-            memberId: p.name,
-            profile: p.name,
-            handle: p.handle,
-            displayName: p.displayName.isNotEmpty ? p.displayName : '',
-          ),
-    ];
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          20,
-          20,
-          20,
-          MediaQuery.of(context).padding.bottom + 20,
-        ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 480),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.sharedL10n.ng_bots_create_room,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: context.sharedL10n.close,
-                      icon: const Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _nameInput,
-                  decoration: InputDecoration(
-                    labelText: context.sharedL10n.ng_bots_room_name,
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final bot in widget.roster)
-                      FilterChip(
-                        label: Text(bot.title),
-                        selected: _selected.contains(bot.name),
-                        onSelected: (v) {
-                          setState(() {
-                            if (v) {
-                              _selected.add(bot.name);
-                            } else {
-                              _selected.remove(bot.name);
-                            }
-                          });
-                        },
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                if (members.isEmpty)
-                  Text(
-                    context.sharedL10n.ng_bots_select_member,
-                    style: TextStyle(color: HermesTokens.of(context).muted),
-                  ),
-                const SizedBox(height: 8),
-                FilledButton(
-                  onPressed:
-                      _busy || _nameInput.text.trim().isEmpty || members.isEmpty
-                      ? null
-                      : () async {
-                          setState(() => _busy = true);
-                          final roomId =
-                              'room-${_nameInput.text.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9_-]+'), '-')}';
-                          await widget.onCreate(
-                            _nameInput.text.trim(),
-                            roomId,
-                            members,
-                          );
-                          if (mounted) setState(() => _busy = false);
-                        },
-                  child: _busy
-                      ? const CircularProgressIndicator()
-                      : Text(context.sharedL10n.ng_bots_create_room),
-                ),
-              ],
-            ),
-          ),
         ),
       ),
     );
@@ -3877,6 +4034,155 @@ class _RoutineDialogState extends State<_RoutineDialog> {
   }
 }
 
+/// Builds a [BotChatPage] for [bot] on its own profile for [storedId] with
+/// [title]. Shared by [BotsScreen] and the sessions sidebar so the canonical
+/// chat and arbitrary agent sessions use identical presentation and profile
+/// scoping.
+BotChatPage buildBotChatPage({
+  required SavedConnection connection,
+  required BotRosterProfile bot,
+  required String storedId,
+  required String title,
+  required String subtitle,
+  required Widget Function(double size) faceAt,
+  bool embedded = false,
+  NextGenGateway Function(SavedConnection connection)? gatewayFactory,
+}) => BotChatPage(
+  key: embedded ? ValueKey('pane-${bot.name}-$storedId') : null,
+  connection: connection,
+  storedId: storedId,
+  title: title,
+  profile: bot.name,
+  name: bot.title,
+  subtitle: subtitle,
+  face: faceAt(34),
+  faceAt: faceAt,
+  status: (_) => ListenableBuilder(
+    listenable: NgAgentActivityFeed.boardForConnection(connection),
+    builder: (_, _) => AgentActivityLabel(
+      activity: botActivityOf(
+        bot,
+        board: NgAgentActivityFeed.boardForConnection(connection),
+      ),
+    ),
+  ),
+  embedded: embedded,
+  gatewayFactory: gatewayFactory,
+);
+
+/// Resolves [bot]'s canonical "Bot Chat" through [resolveTarget] (never
+/// minting a duplicate on probe failure) and opens its [BotChatPage].
+/// Returns true when the page was opened and closed normally.
+Future<bool> openBotCanonicalChat({
+  required BuildContext context,
+  required Future<WorkspaceTarget> Function() resolveTarget,
+  required bool Function(WorkspaceTarget target) stillCurrent,
+  required SavedConnection connection,
+  required BotRosterProfile bot,
+  required String subtitle,
+  required Widget Function(double size) faceAt,
+  Future<void> Function(BuildContext context, BotChatPage page)? openPage,
+  NextGenGateway Function(SavedConnection connection)? gatewayFactory,
+  void Function(String message)? onError,
+}) async {
+  final l10n = context.sharedL10n;
+  try {
+    final target = await resolveTarget();
+    final chat = await target.resolveCanonicalChat(bot.name);
+    if (!context.mounted || !stillCurrent(target)) return false;
+    final page = buildBotChatPage(
+      connection: connection,
+      bot: bot,
+      storedId: chat.sessionId,
+      title: botCanonicalChatTitle,
+      subtitle: subtitle,
+      faceAt: faceAt,
+      gatewayFactory: gatewayFactory,
+    );
+    if (openPage != null) {
+      await openPage(context, page);
+    } else {
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => page));
+    }
+    return true;
+  } on WorkspaceException catch (e) {
+    if (context.mounted) {
+      onError?.call(l10n.ng_bots_chat_open_failed(e.reason.name));
+    }
+    return false;
+  } catch (e) {
+    if (context.mounted) {
+      onError?.call(l10n.ng_bots_chat_open_failed('$e'));
+    }
+    return false;
+  }
+}
+
+/// Opens a specific [session] owned by [bot] in [BotChatPage] with the
+/// connection's `gatewayProfile` set to [bot.name].
+Future<void> openBotSession({
+  required BuildContext context,
+  required SavedConnection connection,
+  required BotRosterProfile bot,
+  required BotRosterSession session,
+  required String subtitle,
+  required Widget Function(double size) faceAt,
+  Future<void> Function(BuildContext context, BotChatPage page)? openPage,
+  NextGenGateway Function(SavedConnection connection)? gatewayFactory,
+}) async {
+  final page = buildBotChatPage(
+    connection: connection,
+    bot: bot,
+    storedId: session.id,
+    title: session.displayTitle,
+    subtitle: subtitle,
+    faceAt: faceAt,
+    gatewayFactory: gatewayFactory,
+  );
+  if (openPage != null) {
+    await openPage(context, page);
+  } else {
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => page));
+  }
+}
+
+/// Opens a multi-bot [room] in [BotRoomScreen]. Resolves to `true` when the
+/// room was disbanded from its settings screen.
+Future<bool?> openBotRoom({
+  required BuildContext context,
+  required RemoteWorkspaceOwner owner,
+  required WorkspaceRoute route,
+  required SavedConnection connection,
+  required RoomSummary room,
+  List<BotRosterProfile> roster = const [],
+  Map<String, String> avatars = const {},
+  Map<String, PantheonLook> localPantheon = const {},
+  Future<String?> Function()? pickAvatarImage,
+  PeerConnectionsLoader? peerConnectionsLoader,
+  PeerGatewaySessionOpener? openPeerSession,
+  String? initialBanner,
+}) => Navigator.of(context).push<bool>(
+  MaterialPageRoute<bool>(
+    builder: (_) => BotRoomScreen(
+      owner: owner,
+      route: route,
+      connection: connection,
+      room: room,
+      roster: roster,
+      avatars: avatars,
+      localPantheon: localPantheon,
+      pickAvatarImage: pickAvatarImage,
+      peerConnectionsLoader: peerConnectionsLoader,
+      openPeerSession: openPeerSession,
+      initialBanner: initialBanner,
+    ),
+  ),
+);
+
 /// Pushed page hosting a bot's canonical Bot Chat, on the bot's own profile.
 class BotChatPage extends StatefulWidget {
   const BotChatPage({
@@ -3892,6 +4198,7 @@ class BotChatPage extends StatefulWidget {
     this.faceAt,
     this.status,
     this.embedded = false,
+    this.reportActivity = true,
   });
 
   /// The agent as the roster shows it: its name, what it is, and its face.
@@ -3908,6 +4215,9 @@ class BotChatPage extends StatefulWidget {
   /// True beside the roster on a wide screen: no page chrome, only the
   /// chat's own header.
   final bool embedded;
+
+  /// Whether this page represents the bot's own canonical chat.
+  final bool reportActivity;
 
   /// The connection the roster was read on.
   final SavedConnection connection;
@@ -3960,6 +4270,7 @@ class _BotChatPageState extends State<BotChatPage> {
         gateway,
         sessionId: widget.storedId,
         title: widget.title,
+        dispatchInlineBotMentions: false,
       );
       _chat = chat;
       chat.addListener(_reportActivity);
@@ -3975,12 +4286,19 @@ class _BotChatPageState extends State<BotChatPage> {
     }
   }
 
+  AgentActivityBoard? _reportedActivityBoard;
+
   /// Tells the Agents screen what this agent's chat is doing.
   void _reportActivity() {
+    if (!widget.reportActivity) return;
     final chat = _chat;
-    if (chat == null) return;
-    AgentActivityBoard.instance.reportChat(
+    if (chat == null || !chat.draftOwnerCurrent) return;
+    _reportedActivityBoard = NgAgentActivityFeed.boardForConnection(
+      widget.connection,
+    );
+    _reportedActivityBoard!.reportSource(
       widget.profile,
+      source: this,
       running: chat.running,
       waiting: chat.hasOpenRequest,
       failed: chat.lastTurnFailed,
@@ -3990,7 +4308,9 @@ class _BotChatPageState extends State<BotChatPage> {
   @override
   void dispose() {
     _chat?.removeListener(_reportActivity);
-    AgentActivityBoard.instance.chatClosed(widget.profile);
+    if (widget.reportActivity) {
+      _reportedActivityBoard?.closeSource(widget.profile, source: this);
+    }
     _chat?.dispose();
     _gateway?.dispose();
     super.dispose();
@@ -4003,7 +4323,11 @@ class _BotChatPageState extends State<BotChatPage> {
     final gateway = _gateway;
     final face = widget.face;
     final Widget title = face == null
-        ? Text('${widget.title} · ${widget.profile}')
+        ? Text(
+            widget.profile.trim().isEmpty
+                ? widget.title
+                : '${widget.title} · ${widget.profile}',
+          )
         : BotChatHeader(
             face: face,
             name: widget.name ?? widget.profile,
@@ -4035,7 +4359,21 @@ class _BotChatPageState extends State<BotChatPage> {
             ),
           )
         : nextGen == null
-        ? NgChatView(key: ObjectKey(chat), chat: chat, agent: agent)
+        ? Column(
+            children: [
+              LiveTeammateWaitsBanner(
+                owner: gateway.workspace,
+                profile: widget.profile,
+              ),
+              Expanded(
+                child: NgChatView(
+                  key: ObjectKey(chat),
+                  chat: chat,
+                  agent: agent,
+                ),
+              ),
+            ],
+          )
         // The chat view reads its gateway from the scope: give it the
         // bot's, so nothing in it reaches the connection's own profile.
         : NgScope(
@@ -4047,7 +4385,21 @@ class _BotChatPageState extends State<BotChatPage> {
             signOut: nextGen.signOut,
             reload: nextGen.reload,
             signInAgain: nextGen.signInAgain,
-            child: NgChatView(key: ObjectKey(chat), chat: chat, agent: agent),
+            child: Column(
+              children: [
+                LiveTeammateWaitsBanner(
+                  owner: gateway.workspace,
+                  profile: widget.profile,
+                ),
+                Expanded(
+                  child: NgChatView(
+                    key: ObjectKey(chat),
+                    chat: chat,
+                    agent: agent,
+                  ),
+                ),
+              ],
+            ),
           );
     // The chat's own bar shows the agent: no second header above it.
     if (ready && agent != null) return body;
@@ -4073,7 +4425,36 @@ class _BotChatPageState extends State<BotChatPage> {
   }
 }
 
-/// Full-page room view: members, driver status, send form, history.
+/// The same authoritative room content either owns a standalone route or
+/// lives inside the main shell. Embedded mode must not introduce a second
+/// Scaffold, drawer, keyboard inset, or navigation stack.
+class _BotRoomLayout extends StatelessWidget {
+  const _BotRoomLayout({
+    required this.embedded,
+    required this.appBar,
+    required this.body,
+  });
+  final bool embedded;
+  final PreferredSizeWidget appBar;
+  final Widget body;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!embedded) return Scaffold(appBar: appBar, body: body);
+    return Column(
+      children: [
+        SizedBox(
+          height:
+              MediaQuery.paddingOf(context).top + appBar.preferredSize.height,
+          child: appBar,
+        ),
+        Expanded(child: body),
+      ],
+    );
+  }
+}
+
+/// Room view: members, driver status, send form, history.
 class BotRoomScreen extends StatefulWidget {
   const BotRoomScreen({
     super.key,
@@ -4081,47 +4462,1397 @@ class BotRoomScreen extends StatefulWidget {
     required this.route,
     required this.connection,
     required this.room,
+    this.roster = const [],
+    this.avatars = const {},
+    this.localPantheon = const {},
+    this.pickAvatarImage,
+    this.pickRoomAttachment,
+    this.saveRoomAttachment,
+    this.peerConnectionsLoader,
+    this.openPeerSession,
+    this.initialBanner,
+    this.openWorkingSession,
+    this.kanbanSource,
+    this.roomFilesClient,
+    this.onOpenChats,
+    this.onDisbanded,
   });
+
+  /// When hosted in the main pane, render chrome without another Scaffold.
+  final VoidCallback? onOpenChats;
+  final VoidCallback? onDisbanded;
 
   final RemoteWorkspaceOwner owner;
   final WorkspaceRoute route;
   final SavedConnection connection;
   final RoomSummary room;
+  final List<BotRosterProfile> roster;
+  final Map<String, String> avatars;
+  final Map<String, PantheonLook> localPantheon;
+  final Future<String?> Function()? pickAvatarImage;
+  @visibleForTesting
+  final Future<PickedRoomAttachment?> Function()? pickRoomAttachment;
+  @visibleForTesting
+  final Future<String?> Function({
+    required String filename,
+    required Uint8List bytes,
+  })?
+  saveRoomAttachment;
+  @visibleForTesting
+  final PeerConnectionsLoader? peerConnectionsLoader;
+  @visibleForTesting
+  final PeerGatewaySessionOpener? openPeerSession;
+  final String? initialBanner;
+  @visibleForTesting
+  final Future<void> Function(BuildContext context, BotChatPage page)?
+  openWorkingSession;
+  @visibleForTesting
+  final ChatKanbanSource? Function()? kanbanSource;
+  @visibleForTesting
+  final RemoteFilesDataSource Function({
+    required String profile,
+    required Set<String> allowedKanbanProfiles,
+    required bool Function() isCurrent,
+  })?
+  roomFilesClient;
 
   @override
   State<BotRoomScreen> createState() => _BotRoomScreenState();
 }
 
-class _BotRoomScreenState extends State<BotRoomScreen> {
+class _BotRoomScreenState extends State<BotRoomScreen>
+    with WidgetsBindingObserver {
   WorkspacePane? _pane;
   WorkspaceTarget? _target;
   Object? _account;
+  void Function()? _unwatchGroups;
+  final _groupsBroadcasts = BroadcastIdDeduper();
+  LiveChangeRefresher? _roomRefresher;
+  bool _appActive = true;
 
+  bool _hideIdle = false;
   RoomSummary _room = RoomSummary(roomId: '', name: '');
   RoomDriverStatus? _driver;
+  RoomKanbanReferences _roomTaskReferences = const RoomKanbanReferences();
+  ChatKanbanDockController? _roomKanban;
+  Object? _roomNavigation;
+  int _roomStateVersion = 0;
   RoomContext? _context;
+  RoomCapabilities? _caps;
   List<RoomLogEvent> _log = const [];
+  List<BotRosterProfile> _roster = const [];
+  Map<String, String> _avatars = const {};
+  Map<String, PantheonLook> _localPantheon = const {};
+  Uint8List? _customImage;
+  String? _banner;
   bool _loading = true;
   String? _error;
 
-  final _messageInput = TextEditingController();
+  final _messageInput = SlashCommandHighlightController();
+  final _messageFocus = FocusNode();
+  final _conversationScroll = ScrollController();
+  final _roomDetailsController = ExpansibleController();
+  Timer? _conversationPoll;
+  DateTime? _lastRoomObservation;
+  bool _roomObservationFailed = false;
+  bool get _roomObservationFresh =>
+      _appActive &&
+      !_roomObservationFailed &&
+      _lastRoomObservation != null &&
+      DateTime.now().difference(_lastRoomObservation!) <=
+          const Duration(seconds: 12);
+  int _conversationRequest = 0;
+  bool _workingAgentsExpanded = false;
+  final _workingAgentsScroll = ScrollController(keepScrollOffset: false);
+  bool _activeTasksExpanded = false;
+  final _activeTasksScroll = ScrollController(keepScrollOffset: false);
+  bool _historyHasOlder = false;
+  bool _historyHasNewer = false;
+  bool _loadingOlder = false;
+  bool _historyBeginningReached = false;
+  bool _followConversation = true;
+  String? _sendEventId;
+  String? _sendPayloadKey;
+  RoomSendFailurePresentation? _sendFailure;
+  bool _sendUnknown = false;
+  bool _sendNeedsRecheck = false;
   bool _sending = false;
+  bool _acting = false;
+  bool _uploading = false;
+  bool _downloading = false;
+  List<RoomAttachment> _stagedAttachments = const [];
+  String? _actionError;
+  final Map<String, String> _peerErrors = {};
+  RoomMigrationRecord? _migrationRecord;
+  MigrationReplacementReadiness? _migrationReadiness;
+  MigrationOriginalCheck? _migrationOriginalCheck;
+  String? _migrationOriginalCheckError;
+  String? _migrationActionError;
+  RoomMigrationRecord? _outgoingMigrationRecord;
+  ValueNotifier<bool> _mediaOwnerValidity = ValueNotifier<bool>(true);
+
+  void _invalidateMediaOwner({bool recreate = false}) {
+    final previous = _mediaOwnerValidity;
+    previous.value = false;
+    if (recreate) {
+      _mediaOwnerValidity = ValueNotifier<bool>(true);
+    }
+    previous.dispose();
+  }
+
+  RoomMessageMediaContext _mediaContextFor(
+    RoomLogEvent ev,
+    RoomConversationPresentation presentation,
+  ) {
+    final owner = widget.owner;
+    final connection = widget.connection;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    final validity = _mediaOwnerValidity;
+    final target = _target;
+    final dashboardBaseUrl = owner.expectedBaseUrl;
+    final connectionOrigin = DashboardClient.baseUrlForConnection(connection);
+    final originMatches =
+        dashboardBaseUrl.isNotEmpty && connectionOrigin == dashboardBaseUrl;
+    final sender = presentation.senderFor(ev);
+    final member = sender.member;
+    final isLocalMember =
+        ev.kind == 'message.member' &&
+        sender.isVerifiedLocalMember &&
+        member != null &&
+        member.profile.isNotEmpty &&
+        ev.actorConnectionId.isEmpty &&
+        (ev.actorProfile.isEmpty || ev.actorProfile == member.profile);
+    final isLocalOriginEvent =
+        ev.actorConnectionId.isEmpty && member?.isPeer != true;
+    final defaultKanbanProfile = owner.profile?.isNotEmpty == true
+        ? owner.profile!
+        : (connection.gatewayProfile?.isNotEmpty == true
+              ? connection.gatewayProfile!
+              : 'default');
+    final allowedKanbanProfiles = <String>{
+      defaultKanbanProfile,
+      if (isLocalMember) member.profile,
+    };
+
+    bool current() =>
+        mounted &&
+        validity.value &&
+        identical(owner, widget.owner) &&
+        roomId == widget.room.roomId &&
+        ConnectionMutationBarrier.isCurrent(owner.connectionId, account) &&
+        (target == null || _owns(target));
+
+    RemoteFilesDataSource openClient(String profile) {
+      if (!current()) {
+        throw const WorkspaceException(WorkspaceFailure.stale);
+      }
+      final override = widget.roomFilesClient;
+      if (override != null) {
+        return override(
+          profile: profile,
+          allowedKanbanProfiles: allowedKanbanProfiles,
+          isCurrent: current,
+        );
+      }
+      return RemoteFilesClient.fromConnection(
+        connection,
+        profile: profile,
+        maxDownloadBytes: maxAttachmentDownloadBytes,
+        isCurrent: current,
+        allowedKanbanProfiles: allowedKanbanProfiles,
+      );
+    }
+
+    final memberFilesClient = originMatches && isLocalMember
+        ? () => openClient(member.profile)
+        : null;
+    final kanbanFilesClient = originMatches && isLocalOriginEvent
+        ? () => openClient(defaultKanbanProfile)
+        : null;
+
+    return RoomMessageMediaContext(
+      sourceIdentity: (
+        owner,
+        connection.id,
+        roomId,
+        ev.eventId,
+        sender.role,
+        member?.memberId,
+        member?.profile,
+        validity,
+      ),
+      dashboardBaseUrl: originMatches ? dashboardBaseUrl : '',
+      memberFilesClient: memberFilesClient,
+      kanbanFilesClient: kanbanFilesClient,
+      kanbanDefaultProfile: defaultKanbanProfile,
+      allowedKanbanProfiles: allowedKanbanProfiles,
+      ownerValidity: validity,
+      isOwnerCurrent: current,
+      unavailableReason: memberFilesClient == null
+          ? context.sharedL10n.ng_room_media_unavailable_origin
+          : null,
+    );
+  }
+
+  Future<List<SavedConnection>> _loadPeerConnections() async {
+    final override = widget.peerConnectionsLoader;
+    if (override != null) return override();
+    final manager = mounted ? NgScope.maybeOf(context)?.connManager : null;
+    if (manager == null) return const [];
+    return loadEligiblePeerConnections(manager, widget.connection);
+  }
+
+  bool _jumpingLatest = false;
+
+  Future<void> _jumpToLatest() async {
+    final target = _target;
+    if (_jumpingLatest || !_appActive || target == null || !_owns(target)) {
+      return;
+    }
+    final request = ++_conversationRequest;
+    final owner = widget.owner;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    bool current() =>
+        mounted &&
+        _appActive &&
+        request == _conversationRequest &&
+        identical(owner, widget.owner) &&
+        roomId == widget.room.roomId &&
+        identical(account, _account) &&
+        _owns(target);
+    setState(() {
+      _jumpingLatest = true;
+      _loadingOlder = false;
+    });
+    try {
+      // A fresh bounded tail, not the bottom of a potentially old window.
+      final log = await readRoomConversation(
+        read: (since, limit) =>
+            target.roomLog(roomId, sinceSeq: since, limit: limit),
+        isCurrent: current,
+      );
+      if (!current()) return;
+      setState(() {
+        _log = log.events;
+        _historyBeginningReached = _log.isNotEmpty && _log.first.seq <= 1;
+        _historyHasOlder = _log.isNotEmpty && !_historyBeginningReached;
+        _historyHasNewer = log.hasMore;
+        _followConversation = true;
+      });
+      _explicitLatestLayoutRequest = request;
+      _followLatest();
+    } catch (_) {
+      if (!current()) return;
+      setState(() {
+        _actionError = context.sharedL10n.ng_bots_room_load_failed(
+          context.sharedL10n.ng_bots_room_unknown,
+        );
+      });
+    } finally {
+      if (current()) setState(() => _jumpingLatest = false);
+    }
+  }
+
+  int? _followingLayoutRequest;
+  int? _explicitLatestLayoutRequest;
+
+  void _followLatest() {
+    final target = _target;
+    final request = _conversationRequest;
+    _followingLayoutRequest = request;
+    void settle(int remaining, double? previousExtent) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted ||
+            !_appActive ||
+            target == null ||
+            !_owns(target) ||
+            request != _conversationRequest ||
+            !_followConversation ||
+            !_conversationScroll.hasClients) {
+          if (_followingLayoutRequest == request) {
+            _followingLayoutRequest = null;
+          }
+          if (_explicitLatestLayoutRequest == request) {
+            _explicitLatestLayoutRequest = null;
+          }
+          return;
+        }
+        final position = _conversationScroll.position;
+        final extent = position.maxScrollExtent;
+        _conversationScroll.jumpTo(extent);
+        // Sliver estimates change as a distant tail is laid out. Recheck after
+        // layout, rather than treating the first estimated extent as the end.
+        if (remaining > 0 &&
+            (previousExtent != extent || position.extentAfter > 0)) {
+          settle(remaining - 1, extent);
+          WidgetsBinding.instance.scheduleFrame();
+        } else {
+          _followingLayoutRequest = null;
+          if (_explicitLatestLayoutRequest == request) {
+            _explicitLatestLayoutRequest = null;
+          }
+        }
+      });
+    }
+
+    settle(12, null);
+  }
+
+  Future<void> _loadOlder() async {
+    final target = _target;
+    if (_jumpingLatest ||
+        !_appActive ||
+        _loadingOlder ||
+        _log.isEmpty ||
+        target == null ||
+        !_owns(target)) {
+      return;
+    }
+    final request = ++_conversationRequest;
+    final first = _log.first.seq;
+    final oldExtent = _conversationScroll.hasClients
+        ? _conversationScroll.position.maxScrollExtent
+        : 0.0;
+    final oldOffset = _conversationScroll.hasClients
+        ? _conversationScroll.offset
+        : 0.0;
+    setState(() {
+      _loadingOlder = true;
+      _followConversation = false;
+    });
+    try {
+      final page = await target.roomLog(
+        widget.room.roomId,
+        sinceSeq: first > 61 ? first - 61 : 0,
+        limit: 60,
+      );
+      if (!_owns(target) || request != _conversationRequest) return;
+      final older = page.events.where((event) => event.seq < first).toList();
+      final merged = {
+        for (final event in [...older, ..._log]) event.seq: event,
+      };
+      final events = merged.values.toList()
+        ..sort((a, b) => a.seq.compareTo(b.seq));
+      setState(() {
+        _log = events;
+        _historyBeginningReached = older.isEmpty || events.first.seq <= 1;
+        _historyHasOlder = !_historyBeginningReached;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted ||
+            request != _conversationRequest ||
+            !_conversationScroll.hasClients) {
+          return;
+        }
+        final pos = _conversationScroll.position;
+        _conversationScroll.jumpTo(
+          (oldOffset + pos.maxScrollExtent - oldExtent).clamp(
+            pos.minScrollExtent,
+            pos.maxScrollExtent,
+          ),
+        );
+      });
+    } catch (_) {
+      if (_owns(target) && request == _conversationRequest) {
+        setState(
+          () => _actionError = context.sharedL10n.ng_bots_room_load_failed(
+            context.sharedL10n.ng_bots_room_unknown,
+          ),
+        );
+      }
+    } finally {
+      if (_owns(target) && request == _conversationRequest) {
+        setState(() => _loadingOlder = false);
+      }
+    }
+  }
+
+  Future<void> _rejoinPeer(RoomMember member, String status) async {
+    if (_acting || _sending) return;
+    final target = _target;
+    if (target == null || !_owns(target)) return;
+    final l = context.sharedL10n;
+    final peers = await _loadPeerConnections();
+    if (!mounted || !_owns(target)) return;
+    final chosen = await showSelectPeerGatewayDialog(
+      context,
+      member: member,
+      peerConnections: peers,
+    );
+    if (chosen == null || !mounted || !_owns(target)) return;
+    if (!chosen.isSnapshotCurrent) {
+      setState(() {
+        _peerErrors[member.memberId] = l.ng_h1xm_peer_changed_refresh;
+      });
+      return;
+    }
+    final confirmed = await showPeerGrantConfirmationDialog(
+      context,
+      homeLabel: widget.connection.label,
+      targets: ['@${member.handle} (${chosen.label})'],
+    );
+    if (!confirmed || !mounted || !_owns(target)) return;
+    if (!chosen.isSnapshotCurrent) {
+      setState(() {
+        _peerErrors[member.memberId] = l.ng_h1xm_peer_changed_refresh;
+      });
+      return;
+    }
+
+    setState(() {
+      _acting = true;
+      _actionError = null;
+      _peerErrors.remove(member.memberId);
+    });
+    try {
+      final coordinator = CrossMachineRoomCoordinator(
+        homeConnection: widget.connection,
+        openPeerSession: widget.openPeerSession,
+      );
+      await coordinator.seatPeerMember(
+        homeTarget: target,
+        room: _room,
+        member: member,
+        peerConnection: chosen,
+        alreadyJoined: status != 'missing',
+      );
+      if (!mounted || !_owns(target)) return;
+      _showSnack(l.ng_h1xm_peer_rejoin_success(member.title));
+      await _load();
+    } on PeerJoinException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _peerErrors[member.memberId] = l.ng_h1xm_peer_rejoin_failed(
+          member.title,
+          peerSetupGuidanceText(l, e.reason),
+        );
+      });
+    } on RoomRefusal catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _peerErrors[member.memberId] = l.ng_h1xm_peer_rejoin_failed(
+          member.title,
+          e.message,
+        );
+      });
+    } on WorkspaceException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _peerErrors[member.memberId] =
+            e.reason == WorkspaceFailure.stale && !chosen.isSnapshotCurrent
+            ? l.ng_h1xm_peer_changed_refresh
+            : l.ng_h1xm_peer_rejoin_failed(member.title, e.reason.name);
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _peerErrors[member.memberId] = l.ng_h1xm_peer_rejoin_failed(
+          member.title,
+          '$e',
+        );
+      });
+    } finally {
+      if (mounted) setState(() => _acting = false);
+    }
+  }
+
+  Future<void> _confirmAndStartWithoutPeer(RoomMember member) async {
+    if (_acting || _sending) return;
+    final target = _target;
+    if (target == null || !_owns(target)) return;
+    final l = context.sharedL10n;
+    final c = NgColors.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        key: const Key('room-peer-without-confirm-dialog'),
+        title: Text(l.ng_h1xm_peer_start_without_confirm_title(member.title)),
+        content: Text(l.ng_h1xm_peer_start_without_confirm_body),
+        actions: [
+          TextButton(
+            key: const Key('room-peer-without-cancel'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            key: const Key('room-peer-without-confirm'),
+            style: FilledButton.styleFrom(
+              backgroundColor: c.danger,
+              foregroundColor: c.onAccent,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l.ng_h1xm_peer_start_without_confirm_button),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted || !_owns(target)) return;
+
+    setState(() {
+      _acting = true;
+      _actionError = null;
+    });
+    try {
+      final coordinator = CrossMachineRoomCoordinator(
+        homeConnection: widget.connection,
+        openPeerSession: widget.openPeerSession,
+      );
+      final res = await coordinator.startAgainWithoutPeer(
+        homeTarget: target,
+        room: _room,
+        removedMemberId: member.memberId,
+        peerConnectionsByInstallation: const {},
+      );
+      if (!mounted || !_owns(target)) return;
+      final bannerParts = <String>[
+        if (res.unjoined.isNotEmpty)
+          l.ng_h1xm_peer_created_unjoined(
+            res.unjoined.map((u) => u.member.title).join(', '),
+          ),
+        if (!res.originalDisbanded) l.ng_h1xm_peer_start_without_kept,
+      ];
+      final nextBanner = bannerParts.isEmpty ? null : bannerParts.join(' ');
+      if (mounted) setState(() => _acting = false);
+      unawaited(
+        Navigator.of(context).pushReplacement<bool, void>(
+          MaterialPageRoute<bool>(
+            builder: (_) => BotRoomScreen(
+              owner: widget.owner,
+              route: widget.route,
+              connection: widget.connection,
+              room: res.replacementRoom,
+              roster: _roster,
+              avatars: _avatars,
+              localPantheon: _localPantheon,
+              pickAvatarImage: widget.pickAvatarImage,
+              pickRoomAttachment: widget.pickRoomAttachment,
+              saveRoomAttachment: widget.saveRoomAttachment,
+              peerConnectionsLoader: widget.peerConnectionsLoader,
+              openPeerSession: widget.openPeerSession,
+              initialBanner: nextBanner,
+            ),
+          ),
+        ),
+      );
+    } on RoomMigrationStorageException {
+      if (mounted) {
+        setState(() => _actionError = l.ng_h1mg_room_migration_storage_failed);
+      }
+    } on RoomMigrationCredentialIdentityException {
+      if (mounted) {
+        setState(
+          () => _actionError = l.ng_h1mg_room_migration_identity_unavailable,
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _actionError = l.ng_h1mg_room_action_failed('$e'));
+      }
+    } finally {
+      if (mounted) setState(() => _acting = false);
+    }
+  }
+
+  Future<void> _recheckMigration() async {
+    if (_acting || _sending) return;
+    setState(() => _migrationActionError = null);
+    await _load();
+  }
+
+  Future<void> _confirmAndFinishMigration() async {
+    if (_acting || _sending) return;
+    final target = _target;
+    final record = _migrationRecord;
+    if (target == null || !_owns(target) || record == null) return;
+    final l = context.sharedL10n;
+    final replacementName = _room.name.isNotEmpty ? _room.name : _room.roomId;
+    final confirmed = await showFinishMigrationConfirmationDialog(
+      context,
+      originalRoomName: record.originalRoomName,
+      replacementRoomName: replacementName,
+    );
+    if (!confirmed || !mounted || !_owns(target)) return;
+
+    setState(() {
+      _acting = true;
+      _migrationActionError = null;
+      _actionError = null;
+    });
+    try {
+      final coordinator = CrossMachineRoomCoordinator(
+        homeConnection: widget.connection,
+        openPeerSession: widget.openPeerSession,
+      );
+      final res = await coordinator.completeRoomMigration(
+        homeTarget: target,
+        record: record,
+      );
+      if (!mounted) return;
+      if (!_owns(target) ||
+          res.status == MigrationCompletionStatus.abortedOwnerChanged) {
+        setState(() {
+          _migrationActionError = l.ng_h1mg_room_migration_owner_switched;
+        });
+        return;
+      }
+      switch (res.status) {
+        case MigrationCompletionStatus.completed:
+        case MigrationCompletionStatus.completedIdempotently:
+          setState(() {
+            _banner = null;
+            _migrationActionError = null;
+          });
+          _showSnack(
+            l.ng_h1mg_room_migration_completed_banner(record.originalRoomName),
+          );
+          await _load();
+        case MigrationCompletionStatus.abortedReplacementDisbanded:
+          setState(() {
+            _migrationReadiness = res.readiness;
+            _migrationActionError =
+                l.ng_h1mg_room_migration_replacement_disbanded;
+          });
+          await _load();
+        case MigrationCompletionStatus.abortedReplacementNotReady:
+          final missing = res.readiness?.missingMembers ?? const [];
+          final unready = res.readiness?.unreadyPeers ?? const [];
+          setState(() {
+            _migrationReadiness = res.readiness;
+            _migrationActionError = missing.isNotEmpty
+                ? l.ng_h1mg_room_migration_missing_members(
+                    missing.map((m) => m.displayLabel).join(', '),
+                  )
+                : l.ng_h1mg_room_migration_waiting_peers(
+                    unready.map((u) => u.peer.displayLabel).join(', '),
+                  );
+          });
+          await _load();
+        case MigrationCompletionStatus.abortedOriginalAlreadyDisbanded:
+          setState(() {
+            _migrationOriginalCheck = res.originalCheck;
+            _migrationActionError = l
+                .ng_h1mg_room_migration_source_already_disbanded(
+                  record.originalRoomName,
+                );
+          });
+          await _load();
+        case MigrationCompletionStatus.abortedOriginalDrifted:
+          setState(() {
+            _migrationOriginalCheck = res.originalCheck;
+            _migrationActionError = l.ng_h1mg_room_migration_source_drifted(
+              record.originalRoomName,
+              migrationDriftSummaryText(
+                l,
+                res.originalCheck?.driftReasons ?? const {},
+              ),
+            );
+          });
+          await _load();
+        case MigrationCompletionStatus.abortedOwnerChanged:
+          setState(() {
+            _migrationActionError = l.ng_h1mg_room_migration_owner_switched;
+          });
+        case MigrationCompletionStatus.abortedPersistenceFailed:
+          setState(() {
+            _migrationActionError = l.ng_h1mg_room_migration_storage_failed;
+          });
+          await _load();
+        case MigrationCompletionStatus.refused:
+          final reason = res.error is RoomRefusal
+              ? (res.error as RoomRefusal).message
+              : (res.reasonCode ?? '${res.error}');
+          setState(() {
+            _migrationActionError = l.ng_h1mg_room_migration_disband_refused(
+              record.originalRoomName,
+              reason,
+            );
+          });
+          await _load();
+        case MigrationCompletionStatus.uncertain:
+          setState(() {
+            _migrationActionError = res.error is RoomMigrationStorageException
+                ? l.ng_h1mg_room_migration_storage_failed
+                : l.ng_h1mg_room_migration_uncertain_disband(
+                    record.originalRoomName,
+                  );
+          });
+          await _load();
+      }
+    } on RoomMigrationStorageException {
+      if (mounted) {
+        setState(() {
+          _migrationActionError = l.ng_h1mg_room_migration_storage_failed;
+        });
+      }
+    } on RoomMigrationCredentialIdentityException {
+      if (mounted) {
+        setState(() {
+          _migrationActionError = l.ng_h1mg_room_migration_identity_unavailable;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _migrationActionError = l.ng_h1mg_room_migration_uncertain_disband(
+            record.originalRoomName,
+          );
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _acting = false);
+    }
+  }
+
+  Future<void> _openMigrationRoom(RoomSummary room) async {
+    if (_acting || _sending) return;
+    final target = _target;
+    if (target == null || !_owns(target)) return;
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => BotRoomScreen(
+          owner: widget.owner,
+          route: widget.route,
+          connection: widget.connection,
+          room: room,
+          roster: _roster,
+          avatars: _avatars,
+          localPantheon: _localPantheon,
+          pickAvatarImage: widget.pickAvatarImage,
+          pickRoomAttachment: widget.pickRoomAttachment,
+          saveRoomAttachment: widget.saveRoomAttachment,
+          peerConnectionsLoader: widget.peerConnectionsLoader,
+          openPeerSession: widget.openPeerSession,
+        ),
+      ),
+    );
+    if (!mounted || !_owns(target)) return;
+    await _load();
+  }
+
+  Future<void> _openOriginalMigrationRoom() async {
+    final record = _migrationRecord;
+    if (record == null) return;
+    final room =
+        _migrationOriginalCheck?.room ??
+        RoomSummary(
+          roomId: record.originalRoomId,
+          name: record.originalRoomName,
+          authorityGatewayId: record.originalAuthorityGatewayId,
+          authorityEpoch: record.originalAuthorityEpoch,
+          revision: record.originalRevision,
+        );
+    await _openMigrationRoom(room);
+  }
+
+  Future<void> _openOutgoingReplacementRoom() async {
+    final record = _outgoingMigrationRecord;
+    if (record == null) return;
+    await _openMigrationRoom(
+      RoomSummary(
+        roomId: record.replacementRoomId,
+        name: record.replacementRoomName,
+      ),
+    );
+  }
+
+  Future<void> _abandonMigration() async {
+    if (_acting || _sending) return;
+    final target = _target;
+    final record = _migrationRecord;
+    if (target == null || !_owns(target) || record == null) return;
+    final needsConfirm =
+        _migrationOriginalCheck?.isAlreadyDisbanded != true &&
+        _migrationReadiness?.replacementDisbanded != true;
+    if (needsConfirm) {
+      final confirmed = await showAbandonMigrationConfirmationDialog(
+        context,
+        originalRoomName: record.originalRoomName,
+      );
+      if (!confirmed || !mounted || !_owns(target)) return;
+    }
+    setState(() {
+      _acting = true;
+      _migrationActionError = null;
+    });
+    try {
+      final coordinator = CrossMachineRoomCoordinator(
+        homeConnection: widget.connection,
+        openPeerSession: widget.openPeerSession,
+      );
+      await coordinator.abandonRoomMigration(
+        homeTarget: target,
+        record: record,
+      );
+      if (!mounted || !_owns(target)) return;
+      await _load();
+    } on RoomMigrationStorageException {
+      if (mounted) {
+        setState(
+          () => _migrationActionError =
+              context.sharedL10n.ng_h1mg_room_migration_storage_failed,
+        );
+      }
+    } on RoomMigrationCredentialIdentityException {
+      if (mounted) {
+        setState(
+          () => _migrationActionError =
+              context.sharedL10n.ng_h1mg_room_migration_identity_unavailable,
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(
+          () => _actionError = context.sharedL10n.ng_h1mg_room_action_failed(
+            '$e',
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _acting = false);
+    }
+  }
+
+  void _resetRoomKanban() {
+    _roomNavigation = null;
+    _roomStateVersion++;
+    _roomTaskReferences = const RoomKanbanReferences();
+    _roomKanban?.dispose();
+    final owner = widget.owner;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    final factory = widget.kanbanSource;
+    _roomKanban = ChatKanbanDockController(
+      connectionId: widget.connection.id,
+      profile: owner.profile,
+      onlyLinkedCards: true,
+      openSource: factory ?? () => WorkspaceChatKanbanSource(owner),
+      online: () =>
+          mounted &&
+          _appActive &&
+          identical(owner, widget.owner) &&
+          roomId == widget.room.roomId &&
+          ConnectionMutationBarrier.isCurrent(owner.connectionId, account),
+    );
+  }
+
+  void _syncRoomKanban() {
+    final allowed =
+        _caps?.features.contains(RoomObservationFeatures.kanban) == true &&
+        _roomTaskReferences.status == RoomKanbanReferenceStatus.ready;
+    _roomKanban?.replaceLinkedCards([
+      if (allowed)
+        for (final reference in _roomTaskReferences.cards)
+          ChatKanbanSeed(
+            board: reference.board,
+            taskId: reference.taskId,
+            linked: true,
+          ),
+    ]);
+  }
+
+  void _takeRoomObservation(RoomReadResult state) {
+    _room = state.room;
+    _driver = state.driverStatus;
+    _roomTaskReferences = state.kanbanReferences;
+    _lastRoomObservation = DateTime.now();
+    _roomObservationFailed = false;
+    _syncRoomKanban();
+  }
+
+  RoomMemberSessionReference? _workingReference(RoomMember member) =>
+      _roomObservationFresh && _target != null && _owns(_target!)
+      ? currentRoomMemberSession(
+          room: _room,
+          driver: _driver,
+          capabilities: _caps,
+          member: member,
+        )
+      : null;
+
+  RoomMemberSessionReference? _workingTaskReference(
+    RoomMember member,
+    RoomMemberSessionReference reference,
+  ) => _roomObservationFresh && _target != null && _owns(_target!)
+      ? currentRoomMemberTaskSession(
+          room: _room,
+          driver: _driver,
+          capabilities: _caps,
+          member: member,
+          reference: reference,
+        )
+      : null;
+
+  ({RoomMember member, RoomMemberSessionReference reference})?
+  _workingKanbanSession(ChatKanbanCard card) =>
+      _roomObservationFresh && _target != null && _owns(_target!)
+      ? currentRoomKanbanTaskSession(
+          room: _room,
+          driver: _driver,
+          capabilities: _caps,
+          references: _roomTaskReferences,
+          board: card.board,
+          taskId: card.id,
+          status: card.status,
+          confirmed: card.confirmed,
+          archived: card.archived,
+          assignee: card.assignee,
+        )
+      : null;
+
+  RoomMember? _kanbanCardOwnerMember(
+    ChatKanbanCard card, {
+    required RoomSummary room,
+    required RoomDriverStatus? driver,
+    required RoomCapabilities? capabilities,
+    required RoomKanbanReferences references,
+  }) {
+    final resolved = currentRoomKanbanTaskSession(
+      room: room,
+      driver: driver,
+      capabilities: capabilities,
+      references: references,
+      board: card.board,
+      taskId: card.id,
+      status: card.status,
+      confirmed: card.confirmed,
+      archived: card.archived,
+      assignee: card.assignee,
+    );
+    if (resolved != null) return resolved.member;
+    final assignee = card.assignee;
+    if (assignee == null || assignee.isEmpty) return null;
+    final localMatches = room.members
+        .where((m) => !m.isPeer && m.profile == assignee)
+        .toList();
+    return localMatches.length == 1 ? localMatches.single : null;
+  }
+
+  void _dismissComposerKeyboard() {
+    _messageFocus.unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
+    unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.hide'));
+  }
+
+  Future<void> _openWorkingReference({
+    required RoomMember member,
+    required RoomMemberSessionReference shown,
+    required bool Function(RoomReadResult state, RoomCapabilities caps)
+    confirmState,
+    required bool Function() confirmLive,
+  }) async {
+    final target = _target;
+    if (_roomNavigation != null ||
+        target == null ||
+        !_owns(target) ||
+        !confirmLive()) {
+      return;
+    }
+    final token = _roomNavigation = Object();
+    final owner = widget.owner;
+    final connection = widget.connection;
+    final roomId = widget.room.roomId;
+    final authority = (_room.authorityGatewayId, _room.authorityEpoch);
+    bool current() =>
+        mounted &&
+        _appActive &&
+        identical(_roomNavigation, token) &&
+        identical(owner, widget.owner) &&
+        identical(connection, widget.connection) &&
+        roomId == widget.room.roomId &&
+        _owns(target);
+    try {
+      var capabilities = await target.roomCapabilities();
+      if (!current()) return;
+      setState(() {
+        _caps = capabilities;
+        _syncRoomKanban();
+      });
+      Future<bool> confirm({bool refreshCapabilities = false}) async {
+        if (refreshCapabilities) {
+          capabilities = await target.roomCapabilities();
+          if (!current()) return false;
+          setState(() {
+            _caps = capabilities;
+            _syncRoomKanban();
+          });
+          if (!capabilities.features.contains(
+            RoomObservationFeatures.navigation,
+          )) {
+            return false;
+          }
+        }
+        final version = ++_roomStateVersion;
+        final state = await target.roomState(roomId);
+        if (!current() || version != _roomStateVersion) return false;
+        setState(() => _takeRoomObservation(state));
+        return (state.room.authorityGatewayId, state.room.authorityEpoch) ==
+                authority &&
+            confirmState(state, capabilities);
+      }
+
+      if (!capabilities.features.contains(RoomObservationFeatures.navigation) ||
+          !await confirm()) {
+        if (mounted && current()) {
+          _showSnack(context.sharedL10n.ng_group_workspace_chat_unavailable);
+        }
+        return;
+      }
+      final receipt = await target.resumeRoomMemberSession(shown);
+      if (!current() ||
+          !await confirm(refreshCapabilities: true) ||
+          !current()) {
+        return;
+      }
+      if (!mounted) return;
+      if (!current() || !confirmLive()) {
+        return;
+      }
+      final presentation = RoomConversationPresentation(
+        room: _room,
+        driver: _driver,
+        events: _log,
+        roster: _roster,
+        avatars: const {},
+        looks: _localPantheon,
+        fresh: _roomObservationFresh,
+        authoritativeObservation: capabilities.features.contains(
+          RoomObservationFeatures.discussion,
+        ),
+      );
+      final face = presentation.face(context, member, size: 36);
+      final page = BotChatPage(
+        connection: connection,
+        profile: receipt.profile,
+        storedId: receipt.sessionId,
+        title: receipt.title.isEmpty ? member.title : receipt.title,
+        name: member.title,
+        reportActivity: false,
+        face: face,
+        faceAt: (size) => SizedBox.square(
+          dimension: size,
+          child: FittedBox(child: face),
+        ),
+      );
+      final open = widget.openWorkingSession;
+      if (open != null) {
+        await open(context, page);
+      } else {
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => page));
+      }
+    } catch (_) {
+      if (mounted && current()) {
+        _showSnack(context.sharedL10n.ng_group_workspace_chat_unavailable);
+      }
+    } finally {
+      if (mounted && identical(_roomNavigation, token)) {
+        setState(() => _roomNavigation = null);
+        _roomRefresher?.notify();
+      }
+    }
+  }
+
+  Future<void> _openWorkingMember(
+    RoomMember member,
+    RoomMemberSessionReference shown,
+  ) => _openWorkingReference(
+    member: member,
+    shown: shown,
+    confirmState: (state, capabilities) =>
+        currentRoomMemberSession(
+          room: state.room,
+          driver: state.driverStatus,
+          capabilities: capabilities,
+          member: member,
+        )?.identity ==
+        shown.identity,
+    confirmLive: () => _workingReference(member)?.identity == shown.identity,
+  );
+
+  Future<void> _openWorkingMemberTask(
+    RoomMember member,
+    RoomMemberSessionReference shown,
+  ) => _openWorkingReference(
+    member: member,
+    shown: shown,
+    confirmState: (state, capabilities) =>
+        currentRoomMemberTaskSession(
+          room: state.room,
+          driver: state.driverStatus,
+          capabilities: capabilities,
+          member: member,
+          reference: shown,
+        )?.identity ==
+        shown.identity,
+    confirmLive: () =>
+        _workingTaskReference(member, shown)?.identity == shown.identity,
+  );
+
+  Future<void> _openWorkingKanbanTask(
+    ChatKanbanCard card,
+    RoomMember member,
+    RoomMemberSessionReference shown,
+  ) {
+    final dock = _roomKanban;
+    ChatKanbanCard? latestCard() {
+      if (dock == null || !identical(dock, _roomKanban)) return null;
+      for (final item in dock.cards) {
+        if (item.board == card.board && item.id == card.id) return item;
+      }
+      return null;
+    }
+
+    return _openWorkingReference(
+      member: member,
+      shown: shown,
+      confirmState: (state, capabilities) {
+        final live = latestCard();
+        if (live == null) return false;
+        final resolved = currentRoomKanbanTaskSession(
+          room: state.room,
+          driver: state.driverStatus,
+          capabilities: capabilities,
+          references: state.kanbanReferences,
+          board: live.board,
+          taskId: live.id,
+          status: live.status,
+          confirmed: live.confirmed,
+          archived: live.archived,
+          assignee: live.assignee,
+        );
+        return resolved?.member.memberId == member.memberId &&
+            resolved?.reference.identity == shown.identity;
+      },
+      confirmLive: () {
+        final live = latestCard();
+        if (live == null) return false;
+        final resolved = _workingKanbanSession(live);
+        return resolved?.member.memberId == member.memberId &&
+            resolved?.reference.identity == shown.identity;
+      },
+    );
+  }
+
+  Future<void> _openRoomKanban([ChatKanbanCard? card]) async {
+    final dock = _roomKanban;
+    final owner = widget.owner;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    if (dock == null) return;
+    bool current() =>
+        mounted &&
+        identical(dock, _roomKanban) &&
+        identical(owner, widget.owner) &&
+        roomId == widget.room.roomId &&
+        ConnectionMutationBarrier.isCurrent(widget.connection.id, account) &&
+        _caps?.features.contains(RoomObservationFeatures.kanban) == true &&
+        _roomTaskReferences.status == RoomKanbanReferenceStatus.ready &&
+        (card == null ||
+            _roomTaskReferences.cards.any(
+              (reference) =>
+                  reference.board == card.board && reference.taskId == card.id,
+            ));
+    if (!current()) return;
+    await openChatKanban(
+      context,
+      dock: dock,
+      owner: owner,
+      connection: widget.connection,
+      card: card,
+      isCurrent: current,
+      explain: _showSnack,
+    );
+  }
+
+  void _bindRoomRefresher() {
+    _roomRefresher?.dispose();
+    _roomRefresher = LiveChangeRefresher(
+      refresh: _load,
+      isVisible: () =>
+          !_sending &&
+          !_acting &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: _appActive,
+          ),
+    );
+  }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _appActive =
+        WidgetsBinding.instance.lifecycleState == null ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     _room = widget.room;
+    _roster = widget.roster;
+    _avatars = widget.avatars;
+    _localPantheon = widget.localPantheon;
+    _banner = widget.initialBanner;
     _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
     ConnectionMutationBarrier.addListener(_onAccountChanged);
+    RoomImageStore.revision.addListener(_onRoomImagesChanged);
+    _resetRoomKanban();
+    _bindRoomRefresher();
+    _conversationScroll.addListener(() {
+      if (_conversationScroll.hasClients) {
+        if (_followingLayoutRequest == _conversationRequest &&
+            !_conversationScroll.position.isScrollingNotifier.value) {
+          return;
+        }
+        final follow = _conversationScroll.position.extentAfter < 100;
+        if (follow != _followConversation) {
+          setState(() => _followConversation = follow);
+        }
+      }
+    });
+    _conversationPoll = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted || !_appActive) return;
+      if (_lastRoomObservation != null && !_roomObservationFresh) {
+        setState(() {});
+      }
+      // Poll independently of transcript changes and push-event availability:
+      // a quiet turn, absent groups.changed or socket replay must not stop reads.
+      if (!_loadingOlder) _roomRefresher?.notify();
+    });
+    unawaited(_loadDeviceState());
     unawaited(_load());
   }
 
   @override
+  void didUpdateWidget(covariant BotRoomScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.owner != widget.owner ||
+        oldWidget.route != widget.route ||
+        oldWidget.connection != widget.connection ||
+        oldWidget.room.roomId != widget.room.roomId) {
+      _unwatchGroups?.call();
+      _unwatchGroups = null;
+      _pane?.close();
+      _pane = null;
+      _target = null;
+      _account = ConnectionMutationBarrier.capture(widget.route.connectionId);
+      _room = widget.room;
+      _driver = null;
+      _context = null;
+      _roster = widget.roster;
+      _avatars = widget.avatars;
+      _localPantheon = widget.localPantheon;
+      _lastRoomObservation = null;
+      _roomObservationFailed = false;
+      _workingAgentsExpanded = false;
+      _activeTasksExpanded = false;
+      _groupsBroadcasts.clear();
+      _conversationRequest++;
+      _log = const [];
+      _historyBeginningReached = false;
+      _historyHasOlder = false;
+      _historyHasNewer = false;
+      _jumpingLatest = false;
+      _loadingOlder = false;
+      _followConversation = true;
+      _caps = null;
+      _sending = false;
+      _sendEventId = null;
+      _sendPayloadKey = null;
+      _sendFailure = null;
+      _sendUnknown = false;
+      _sendNeedsRecheck = false;
+      _messageInput.clear();
+      _stagedAttachments = const [];
+      _loading = true;
+      _error = null;
+      _actionError = null;
+      _peerErrors.clear();
+      _migrationRecord = null;
+      _migrationReadiness = null;
+      _migrationOriginalCheck = null;
+      _migrationOriginalCheckError = null;
+      _migrationActionError = null;
+      _outgoingMigrationRecord = null;
+      _invalidateMediaOwner(recreate: true);
+      _resetRoomKanban();
+      unawaited(_loadDeviceState());
+      unawaited(_load());
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) {
+      _conversationRequest++;
+      _jumpingLatest = false;
+      _loadingOlder = false;
+      _roomObservationFailed = true;
+      _roomRefresher?.dispose();
+      _roomRefresher = null;
+    } else {
+      // Do not let a pre-background read hold the refresh scheduler until its
+      // socket timeout. Its response is fenced; the new scheduler can observe.
+      _bindRoomRefresher();
+      _roomRefresher?.notify();
+    }
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _unwatchGroups?.call();
+    _unwatchGroups = null;
+    _roomRefresher?.dispose();
+    RoomImageStore.revision.removeListener(_onRoomImagesChanged);
     ConnectionMutationBarrier.removeListener(_onAccountChanged);
+    _conversationPoll?.cancel();
+    _roomNavigation = null;
+    _roomStateVersion++;
+    _roomKanban?.dispose();
+    _roomKanban = null;
+    _invalidateMediaOwner();
+    _conversationScroll.dispose();
+    _workingAgentsScroll.dispose();
+    _activeTasksScroll.dispose();
+    _roomDetailsController.dispose();
+    _conversationRequest++;
     _messageInput.dispose();
+    _messageFocus.dispose();
     _pane?.close();
     super.dispose();
+  }
+
+  void _onRoomImagesChanged() {
+    unawaited(_loadDeviceState());
+  }
+
+  Future<void> _loadDeviceState() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      final img = RoomImageStore.readBytes(
+        prefs,
+        widget.connection.id,
+        _room.roomId,
+      );
+      final looks = _localPantheon.isNotEmpty
+          ? _localPantheon
+          : readLocalPantheonLooks(prefs, widget.connection.id);
+      if (!mounted) return;
+      setState(() {
+        _customImage = img;
+        _localPantheon = looks;
+        _hideIdle =
+            prefs.getBool(GroupConversationOptions.hideIdlePreferenceKey) ??
+            false;
+      });
+    } on Exception {
+      // Device prefs unavailable: stay on default member faces.
+    }
   }
 
   void _onAccountChanged() {
@@ -4133,91 +5864,685 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
     }
     _pane?.invalidate();
     _target = null;
+    _conversationRequest++;
+    _jumpingLatest = false;
+    _lastRoomObservation = null;
+    _roomObservationFailed = true;
+    _driver = null;
+    _roomNavigation = null;
+    _roomStateVersion++;
+    _roomTaskReferences = const RoomKanbanReferences();
+    _roomKanban?.dispose();
+    _roomKanban = null;
+    _mediaOwnerValidity.value = false;
     if (mounted) {
       setState(() {
         _loading = false;
+        _migrationRecord = null;
+        _migrationReadiness = null;
+        _migrationOriginalCheck = null;
+        _migrationOriginalCheckError = null;
+        _migrationActionError = null;
+        _outgoingMigrationRecord = null;
         _error = context.sharedL10n.ng_bots_account_changed_refresh;
       });
     }
   }
 
+  bool _owns(WorkspaceTarget target) =>
+      mounted &&
+      identical(target, _target) &&
+      target.isCurrent &&
+      ConnectionMutationBarrier.isCurrent(widget.route.connectionId, _account);
+
   Future<WorkspaceTarget> _bound() async {
     final existing = _target;
     if (existing != null && existing.isCurrent) return existing;
+    _caps = null;
+    _driver = null;
+    _roomNavigation = null;
+    _roomTaskReferences = const RoomKanbanReferences();
+    _syncRoomKanban();
+    _unwatchGroups?.call();
+    _unwatchGroups = null;
     _pane?.close();
     final pane = _pane = widget.owner.pane();
     final bound = await pane.bind(widget.route);
+    if (!mounted || !identical(pane, _pane)) return bound;
     _target = bound;
+    final roomId = widget.room.roomId;
+    _unwatchGroups = bound.liveEventWatcher?.call(const {'groups.changed'}, (
+      event,
+    ) {
+      if (!_owns(bound) || roomId != widget.room.roomId || !_appActive) return;
+      if (!_groupsBroadcasts.accept(event.data['broadcast_id'])) return;
+      if (!matchesGroupsChanged(event.data, roomId: _room.roomId)) return;
+      _roomRefresher?.notify();
+    });
     return bound;
   }
 
   Future<void> _load() async {
+    if (_jumpingLatest ||
+        _explicitLatestLayoutRequest == _conversationRequest ||
+        _loadingOlder ||
+        !mounted ||
+        !_appActive) {
+      return;
+    }
+    final request = ++_conversationRequest;
+    final owner = widget.owner;
+    final roomId = widget.room.roomId;
+    final account = _account;
+    int? stateVersion;
+    bool current() =>
+        mounted &&
+        _appActive &&
+        request == _conversationRequest &&
+        (stateVersion == null || stateVersion == _roomStateVersion) &&
+        identical(owner, widget.owner) &&
+        roomId == widget.room.roomId &&
+        ConnectionMutationBarrier.isCurrent(widget.route.connectionId, account);
+    var observedState = false;
+    final follow = _followConversation;
     try {
       final target = await _bound();
-      if (!mounted) return;
-      final state = await target.roomState(widget.room.roomId);
-      final log = await target.roomLog(widget.room.roomId, limit: 60);
-      if (!mounted) return;
+      if (!current() || !_owns(target)) return;
+      stateVersion = ++_roomStateVersion;
+      final state = await target.roomState(
+        widget.room.roomId,
+        includeDisbanded: widget.room.disbanded,
+      );
+      if (!current() || !_owns(target)) return;
+      observedState = true;
+      setState(() => _takeRoomObservation(state));
+      final log = await readRoomConversation(
+        read: (since, limit) =>
+            target.roomLog(widget.room.roomId, sinceSeq: since, limit: limit),
+        isCurrent: () => current() && _owns(target),
+        previous: _log,
+      );
+      if (!current() || !_owns(target)) return;
+      RoomCapabilities? caps = _caps;
+      try {
+        caps = await target.roomCapabilities();
+      } catch (_) {
+        // Optional here; settings screen reloads capabilities too.
+      }
+      if (!current() || !_owns(target)) return;
+      var roster = _roster;
+      if (roster.isEmpty) {
+        try {
+          final fetched = await target.botRoster(includeSessions: false);
+          if (_owns(target)) roster = fetched.profiles;
+        } catch (_) {
+          // Optional: unknown members fall back to default god medallion.
+        }
+      }
+      if (!current() || !_owns(target)) return;
+      final coordinator = CrossMachineRoomCoordinator(
+        homeConnection: widget.connection,
+        openPeerSession: widget.openPeerSession,
+      );
+      RoomMigrationRecord? migrationRecord;
+      String? migrationLoadError;
+      try {
+        migrationRecord = await coordinator.loadMigrationForReplacementRoom(
+          homeTarget: target,
+          replacementRoomId: state.room.roomId,
+        );
+      } on RoomMigrationStorageException {
+        if (mounted) {
+          migrationLoadError =
+              context.sharedL10n.ng_h1mg_room_migration_storage_failed;
+        }
+      } on RoomMigrationCredentialIdentityException {
+        if (mounted) {
+          migrationLoadError =
+              context.sharedL10n.ng_h1mg_room_migration_identity_unavailable;
+        }
+      }
+      if (!current() || !_owns(target)) return;
+      MigrationReplacementReadiness? migrationReadiness;
+      MigrationOriginalCheck? migrationOriginalCheck;
+      String? migrationOriginalError;
+      String? completedMigrationBanner;
+      if (migrationRecord != null) {
+        final loadedMigration = migrationRecord;
+        migrationReadiness = evaluateReplacementReadiness(
+          loadedMigration,
+          state,
+        );
+        try {
+          final reconciled = await coordinator.reconcileMigrationOnLoad(
+            homeTarget: target,
+            replacementState: state,
+            record: loadedMigration,
+          );
+          if (!current() || !_owns(target)) return;
+          if (reconciled.reconciledCompleted) {
+            if (mounted) {
+              completedMigrationBanner = context.sharedL10n
+                  .ng_h1mg_room_migration_completed_banner(
+                    loadedMigration.originalRoomName,
+                  );
+            }
+            migrationRecord = null;
+            migrationReadiness = null;
+            migrationOriginalCheck = null;
+          } else {
+            migrationRecord = reconciled.record ?? loadedMigration;
+            migrationOriginalCheck = reconciled.originalCheck;
+          }
+        } on RoomMigrationStorageException {
+          if (!current() || !_owns(target)) return;
+          if (mounted) {
+            migrationOriginalError =
+                context.sharedL10n.ng_h1mg_room_migration_storage_failed;
+          }
+        } on RoomMigrationCredentialIdentityException {
+          if (!current() || !_owns(target)) return;
+          if (mounted) {
+            migrationOriginalError =
+                context.sharedL10n.ng_h1mg_room_migration_identity_unavailable;
+          }
+        } on WorkspaceException catch (e) {
+          if (!current() || !_owns(target)) return;
+          if (mounted) {
+            migrationOriginalError = context.sharedL10n
+                .ng_h1mg_room_migration_original_probe_failed(
+                  loadedMigration.originalRoomName,
+                  e.reason.name,
+                );
+          }
+        } catch (e) {
+          if (!current() || !_owns(target)) return;
+          if (mounted) {
+            migrationOriginalError = context.sharedL10n
+                .ng_h1mg_room_migration_original_probe_failed(
+                  loadedMigration.originalRoomName,
+                  '$e',
+                );
+          }
+        }
+      }
+      RoomMigrationRecord? outgoingMigration;
+      if (migrationRecord == null && migrationLoadError == null) {
+        try {
+          outgoingMigration = await coordinator.loadMigrationForOriginalRoom(
+            homeTarget: target,
+            originalRoomId: state.room.roomId,
+          );
+        } on RoomMigrationStorageException {
+          if (mounted) {
+            migrationLoadError =
+                context.sharedL10n.ng_h1mg_room_migration_storage_failed;
+          }
+        } on RoomMigrationCredentialIdentityException {
+          if (mounted) {
+            migrationLoadError =
+                context.sharedL10n.ng_h1mg_room_migration_identity_unavailable;
+          }
+        }
+        if (!current() || !_owns(target)) return;
+      }
+      if (!current() || !_owns(target)) return;
       setState(() {
-        _room = state.room;
-        _driver = state.driverStatus;
         _context = state.context;
+        _caps = caps;
+        _syncRoomKanban();
         _log = log.events;
+        _historyHasOlder =
+            !_historyBeginningReached && _log.isNotEmpty && _log.first.seq > 1;
+        _historyHasNewer = log.hasMore;
+        _roster = roster;
+        _migrationRecord = migrationRecord;
+        _migrationReadiness = migrationReadiness;
+        _migrationOriginalCheck = migrationOriginalCheck;
+        _migrationOriginalCheckError = migrationOriginalError;
+        _outgoingMigrationRecord = outgoingMigration;
+        if (migrationLoadError != null) {
+          _actionError = migrationLoadError;
+        }
+        if (completedMigrationBanner != null) {
+          _banner = completedMigrationBanner;
+          _migrationActionError = null;
+        } else if (migrationRecord == null) {
+          _migrationActionError = null;
+        }
         _loading = false;
         _error = null;
       });
+      if (follow) _followLatest();
+      unawaited(_loadAvatars(target, roster));
     } catch (e) {
-      if (!mounted) return;
+      if (!current()) return;
       setState(() {
+        if (!observedState) _roomObservationFailed = true;
         _loading = false;
-        _error = context.sharedL10n.ng_bots_room_load_failed('$e');
+        _error = context.sharedL10n.ng_bots_room_load_failed(
+          context.sharedL10n.ng_bots_room_unknown,
+        );
       });
     }
   }
 
-  Future<void> _send() async {
-    final text = _messageInput.text.trim();
-    if (text.isEmpty) return;
+  Future<void> _loadAvatars(
+    WorkspaceTarget target,
+    List<BotRosterProfile> roster,
+  ) async {
+    for (final bot in roster) {
+      if (!bot.hasAvatar || _avatars.containsKey(bot.name)) continue;
+      if (!_owns(target)) return;
+      try {
+        final image = await target.botProfileAvatarUrl(bot.name);
+        if (!_owns(target)) return;
+        if (image != null) {
+          setState(() => _avatars = {..._avatars, bot.name: image});
+        }
+      } on WorkspaceException catch (e) {
+        if (!_owns(target) || e.reason == WorkspaceFailure.unsupported) return;
+      }
+    }
+  }
+
+  Uint8List? _avatarOf(BotRosterProfile bot) =>
+      bot.hasAvatar ? DisplayThumbnail.decode(_avatars[bot.name]) : null;
+
+  Future<void> _openSettings() async {
+    final result = await Navigator.of(context).push<RoomSettingsResult>(
+      MaterialPageRoute<RoomSettingsResult>(
+        builder: (_) => RoomSettingsScreen(
+          owner: widget.owner,
+          route: widget.route,
+          connection: widget.connection,
+          room: _room,
+          initialCapabilities: _caps,
+          initialContext: _context,
+          roster: _roster,
+          avatars: _avatars,
+          localPantheon: _localPantheon,
+          pickAvatarImage: widget.pickAvatarImage,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (result?.disbanded == true) {
+      if (widget.onDisbanded != null) {
+        widget.onDisbanded!();
+        return;
+      }
+      Navigator.of(context).pop(true);
+      return;
+    }
+    if (result != null) {
+      setState(() {
+        _room = result.room;
+        if (result.context != null) _context = result.context;
+      });
+    }
+    unawaited(_loadDeviceState());
+    unawaited(_load());
+  }
+
+  bool get _hasPendingApproval => _driver?.hasPendingApproval == true;
+
+  bool get _canUploadAttachment =>
+      !_room.disbanded && _caps?.supports('groups.attachment.upload') == true;
+
+  bool get _canDownloadAttachment =>
+      _caps?.supports('groups.attachment.download') == true;
+
+  bool get _canApprove => _caps?.supports('groups.approve') == true;
+
+  bool get _canDenyApproval => _caps?.supports('groups.approve') == true;
+
+  bool get _canRetry => _caps?.supports('groups.retry') == true;
+
+  bool get _canDiscard => _caps?.supports('groups.discard') == true;
+
+  bool get _canContinue =>
+      !_room.disbanded &&
+      _driver?.maxContinues != null &&
+      _caps?.supports('groups.continue') == true;
+
+  String _memberDisplayName(String memberId) {
+    for (final m in _room.members) {
+      if (m.memberId == memberId) {
+        return m.title;
+      }
+    }
+    return memberId;
+  }
+
+  void _showSnack(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<void> _attachFile() async {
+    if (_uploading ||
+        _sending ||
+        _sendUnknown ||
+        _acting ||
+        !_canUploadAttachment) {
+      return;
+    }
     final target = _target;
-    if (target == null) return;
-    setState(() => _sending = true);
+    if (target == null || !_owns(target)) return;
+    final l = context.sharedL10n;
+    if (_stagedAttachments.length >= roomMaxAttachmentsPerMessage) {
+      _showSnack(l.ng_h1mg_room_attachment_limit_reached);
+      return;
+    }
+    setState(() {
+      _uploading = true;
+      _actionError = null;
+    });
     try {
-      await target.roomSend(widget.room.roomId, {'text': text});
+      final picker = widget.pickRoomAttachment ?? pickRoomAttachmentFile;
+      final picked = await picker();
+      if (!mounted || !_owns(target)) return;
+      if (picked == null) {
+        setState(() => _uploading = false);
+        return;
+      }
+      if (picked.bytes.length > roomMaxAttachmentBytes) {
+        setState(() {
+          _uploading = false;
+          _actionError = l.ng_h1mg_room_attachment_too_large;
+        });
+        return;
+      }
+      final uploaded = await target.roomAttachmentUpload(
+        _room.roomId,
+        uploadId: const Uuid().v4(),
+        kind: roomAttachmentKindForMime(picked.mime),
+        name: picked.name,
+        mime: picked.mime,
+        bytes: picked.bytes,
+      );
+      if (!mounted || !_owns(target)) return;
+      setState(() {
+        _stagedAttachments = [..._stagedAttachments, uploaded];
+        _uploading = false;
+      });
+    } on RoomAttachmentTooLargeException {
       if (!mounted) return;
-      _messageInput.clear();
+      setState(() {
+        _uploading = false;
+        _actionError = l.ng_h1mg_room_attachment_too_large;
+      });
+    } on RoomRefusal catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _uploading = false;
+        _actionError = e.message;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _uploading = false;
+        _actionError = l.ng_h1mg_room_attachment_upload_failed;
+      });
+    }
+  }
+
+  Future<void> _downloadAttachment(RoomAttachment item) async {
+    final eventId = item.eventId;
+    if (_downloading || !_canDownloadAttachment || eventId == null) return;
+    final target = _target;
+    if (target == null || !_owns(target)) return;
+    final l = context.sharedL10n;
+    setState(() {
+      _downloading = true;
+      _actionError = null;
+    });
+    try {
+      final downloaded = await target.roomAttachmentDownload(
+        _room.roomId,
+        eventId: eventId,
+        attachmentId: item.attachmentId,
+      );
+      if (!mounted || !_owns(target)) return;
+      final savedPath = widget.saveRoomAttachment != null
+          ? await widget.saveRoomAttachment!(
+              filename: downloaded.attachment.name,
+              bytes: downloaded.bytes,
+            )
+          : await saveProfileFile(
+              title: l.ng_h1mg_room_attachment_download(
+                downloaded.attachment.name,
+              ),
+              filename: downloaded.attachment.name,
+              bytes: downloaded.bytes,
+              check: () {
+                if (!_owns(target)) {
+                  throw const WorkspaceException(WorkspaceFailure.stale);
+                }
+              },
+            );
+      if (!mounted) return;
+      setState(() => _downloading = false);
+      if (savedPath != null) {
+        _showSnack(l.ng_h1mg_room_attachment_saved(downloaded.attachment.name));
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _downloading = false;
+        _actionError = l.ng_h1mg_room_attachment_download_failed;
+      });
+    }
+  }
+
+  Future<void> _runRoomAction(
+    Future<void> Function(WorkspaceTarget) work,
+  ) async {
+    if (_acting || _sending) return;
+    final target = _target;
+    if (target == null || !_owns(target)) return;
+    final l = context.sharedL10n;
+    setState(() {
+      _acting = true;
+      _actionError = null;
+    });
+    try {
+      await work(target);
+      if (!mounted || !_owns(target)) return;
       await _load();
+    } on RoomRefusal catch (e) {
+      if (mounted) setState(() => _actionError = e.message);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(context.sharedL10n.ng_bots_send_failed('$e')),
-            ),
-          );
+        setState(() => _actionError = l.ng_h1mg_room_action_failed('$e'));
       }
     } finally {
-      if (mounted) setState(() => _sending = false);
+      if (mounted) setState(() => _acting = false);
+    }
+  }
+
+  Future<void> _resolveApproval(RoomPendingAction action, String choice) async {
+    final reqId = action.requestId;
+    if (reqId == null || reqId.isEmpty) return;
+    if (choice == 'once' && !action.approvalPreview.reviewable) return;
+    await _runRoomAction(
+      (target) => target.roomApprove(
+        _room.roomId,
+        memberId: action.memberId,
+        taskId: action.taskId,
+        executionGeneration: action.executionGeneration,
+        choice: choice,
+        requestId: reqId,
+      ),
+    );
+  }
+
+  Future<void> _retryAction(RoomPendingAction action) => _runRoomAction(
+    (target) => target.roomRetry(
+      _room.roomId,
+      taskId: action.taskId,
+      memberId: action.memberId,
+      executionGeneration: action.executionGeneration,
+    ),
+  );
+
+  Future<void> _confirmAndDiscard(RoomPendingAction action) async {
+    if (_acting || _sending) return;
+    final l = context.sharedL10n;
+    final c = NgColors.of(context);
+    final label = _memberDisplayName(action.memberId);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        key: const Key('room-discard-dialog'),
+        title: Text(l.ng_h1mg_room_discard_confirm_title),
+        content: Text(l.ng_h1mg_room_discard_confirm_body(label)),
+        actions: [
+          TextButton(
+            key: const Key('room-discard-cancel'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            key: const Key('room-discard-confirm'),
+            style: FilledButton.styleFrom(
+              backgroundColor: c.danger,
+              foregroundColor: c.onAccent,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l.ng_h1mg_room_discard_action),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await _runRoomAction(
+      (target) => target.roomDiscard(
+        _room.roomId,
+        memberId: action.memberId,
+        taskId: action.taskId,
+        executionGeneration: action.executionGeneration,
+      ),
+    );
+  }
+
+  Future<void> _continueDiscussion(String discussionEventId) => _runRoomAction(
+    (target) =>
+        target.roomContinue(_room.roomId, discussionEventId: discussionEventId),
+  );
+
+  bool get _sendCapabilityBlocked =>
+      _caps != null && (!_caps!.driver || !_caps!.supports('groups.send'));
+
+  Future<void> _recheckSend() async {
+    final target = _target;
+    if (target == null || !_owns(target) || _sending) return;
+    await _load(); // Read only. Absence from a log page never proves non-admission.
+    if (!_owns(target)) return;
+    setState(() => _sendNeedsRecheck = false);
+  }
+
+  Future<void> _send() async {
+    if (_sending ||
+        _acting ||
+        _uploading ||
+        _room.disbanded ||
+        _hasPendingApproval ||
+        _sendCapabilityBlocked ||
+        _sendNeedsRecheck) {
+      return;
+    }
+    final text = _messageInput.text.trim();
+    if (text.isEmpty && _stagedAttachments.isEmpty) return;
+    final target = _target;
+    if (target == null || !_owns(target)) return;
+    final roomId = widget.room.roomId;
+    final payload = <String, dynamic>{
+      'text': text,
+      if (_stagedAttachments.isNotEmpty)
+        'attachments': [for (final a in _stagedAttachments) a.toSendManifest()],
+    };
+    final payloadKey = jsonEncode(payload);
+    if (_sendPayloadKey != payloadKey) {
+      // An unknown intent is locked in the UI until its exact receipt is recovered.
+      if (_sendUnknown) return;
+      _sendEventId = const Uuid().v4();
+      _sendPayloadKey = payloadKey;
+    }
+    final eventId = _sendEventId!;
+    final focusLease = ComposerSendFocusLease(_messageFocus);
+    bool current() =>
+        _owns(target) &&
+        widget.room.roomId == roomId &&
+        _sendEventId == eventId;
+    setState(() {
+      _sending = true;
+      _sendFailure = null;
+    });
+    try {
+      await target.roomSend(roomId, payload, eventId: eventId);
+      if (!current()) return;
+      // Also compare content, protecting programmatic edits while a reply is held.
+      if (_messageInput.text.trim() == text &&
+          jsonEncode(<String, dynamic>{
+                'text': text,
+                if (_stagedAttachments.isNotEmpty)
+                  'attachments': [
+                    for (final a in _stagedAttachments) a.toSendManifest(),
+                  ],
+              }) ==
+              payloadKey) {
+        focusLease.accepted(isCurrent: current);
+        _messageInput.clear();
+        _stagedAttachments = const [];
+      }
+      setState(() {
+        _sendUnknown = false;
+        _sendEventId = null;
+        _sendPayloadKey = null;
+        _sending = false;
+      });
+      _followConversation = true;
+      await _load();
+    } catch (e) {
+      if (!current()) return;
+      final refusal = e is RoomRefusal ? e : null;
+      final knownNotAdmitted = refusal?.admitted == false;
+      setState(() {
+        _sendUnknown = !knownNotAdmitted;
+        _sendNeedsRecheck = refusal != null;
+        _sendFailure = RoomSendFailurePresentation(
+          code: refusal?.code,
+          reason: refusal?.reasonCode,
+          admitted: refusal?.admitted,
+        );
+      });
+    } finally {
+      if (current()) setState(() => _sending = false);
     }
   }
 
   Future<void> _stop() async {
+    if (_acting || _room.disbanded) return;
     final target = _target;
-    if (target == null) return;
+    if (target == null || !_owns(target)) return;
+    setState(() {
+      _acting = true;
+      _actionError = null;
+    });
     try {
-      await target.roomStop(widget.room.roomId);
+      await target.roomStop(widget.room.roomId, cancelId: const Uuid().v4());
       if (!mounted) return;
       await _load();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(context.sharedL10n.ng_bots_stop_failed('$e')),
-            ),
-          );
+        _showSnack(context.sharedL10n.ng_bots_stop_failed('$e'));
       }
+    } finally {
+      if (mounted) setState(() => _acting = false);
     }
   }
 
@@ -4225,87 +6550,907 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
   Widget build(BuildContext context) {
     final room = _room;
     final driver = _driver;
-    return Scaffold(
+    final c = NgColors.of(context);
+    final l = context.sharedL10n;
+    final pendingActions =
+        driver?.pendingActions ?? const <RoomPendingAction>[];
+    final pauses = driver?.maxContinues != null
+        ? pausedRoomDiscussions(_log, driver!.maxContinues!)
+        : const <int, PausedRoomDiscussion>{};
+    final sendBlocked =
+        _sending ||
+        _acting ||
+        _uploading ||
+        room.disbanded ||
+        _hasPendingApproval ||
+        _sendCapabilityBlocked ||
+        _sendNeedsRecheck ||
+        _error != null;
+    final presentation = RoomConversationPresentation(
+      room: room,
+      driver: driver,
+      events: _log,
+      roster: _roster,
+      avatars: {
+        for (final bot in _roster)
+          if (_avatarOf(bot) != null) bot.name: _avatarOf(bot)!,
+      },
+      looks: _localPantheon,
+      fresh: _roomObservationFresh,
+      authoritativeObservation:
+          _caps?.features.contains(RoomObservationFeatures.discussion) == true,
+    );
+    final feedback = RoomExecutionFeedback(
+      presentation: presentation,
+      observedAt: _lastRoomObservation,
+      observationFailed: _roomObservationFailed,
+      foreground: _appActive,
+    );
+    final feedbackPause = feedback.pauseEvent;
+    final feedbackTarget = _target;
+    final feedbackRequest = _conversationRequest;
+    final feedbackOwner = widget.owner;
+    bool ownsFeedback() =>
+        mounted &&
+        identical(widget.owner, feedbackOwner) &&
+        widget.room.roomId == room.roomId &&
+        feedbackRequest == _conversationRequest &&
+        feedbackTarget != null &&
+        _owns(feedbackTarget);
+    final displayedCapabilities = _caps;
+    final displayedReferences = _roomTaskReferences;
+    RoomMemberSessionReference? displayedReference(RoomMember member) =>
+        currentRoomMemberSession(
+          room: room,
+          driver: driver,
+          capabilities: displayedCapabilities,
+          member: member,
+        );
+    bool canOpenDisplayedMember(RoomMember member) {
+      final shown = displayedReference(member);
+      return mounted &&
+          identical(widget.owner, feedbackOwner) &&
+          widget.room.roomId == room.roomId &&
+          identical(_target, feedbackTarget) &&
+          shown != null &&
+          _workingReference(member)?.identity == shown.identity;
+    }
+
+    bool canOpenDisplayedMemberTask(
+      RoomMember member,
+      RoomMemberSessionReference reference,
+    ) {
+      final shown = currentRoomMemberTaskSession(
+        room: room,
+        driver: driver,
+        capabilities: displayedCapabilities,
+        member: member,
+        reference: reference,
+      );
+      return mounted &&
+          identical(widget.owner, feedbackOwner) &&
+          widget.room.roomId == room.roomId &&
+          identical(_target, feedbackTarget) &&
+          shown != null &&
+          _workingTaskReference(member, shown)?.identity == shown.identity;
+    }
+
+    ({RoomMember member, RoomMemberSessionReference reference})?
+    displayedKanbanSession(ChatKanbanCard card) => currentRoomKanbanTaskSession(
+      room: room,
+      driver: driver,
+      capabilities: displayedCapabilities,
+      references: displayedReferences,
+      board: card.board,
+      taskId: card.id,
+      status: card.status,
+      confirmed: card.confirmed,
+      archived: card.archived,
+      assignee: card.assignee,
+    );
+
+    bool canOpenDisplayedKanbanTask(ChatKanbanCard card) {
+      final shown = displayedKanbanSession(card);
+      final live = _workingKanbanSession(card);
+      return mounted &&
+          identical(widget.owner, feedbackOwner) &&
+          widget.room.roomId == room.roomId &&
+          identical(_target, feedbackTarget) &&
+          shown != null &&
+          live != null &&
+          live.member.memberId == shown.member.memberId &&
+          live.reference.identity == shown.reference.identity;
+    }
+
+    final visibleEvents = _log
+        .where((event) => !_hideIdle || !isGroupIdleEvent(event))
+        .where(
+          (ev) =>
+              ev.kind == 'message.user' ||
+              ev.kind == 'message.member' ||
+              ev.kind.startsWith('turn.') ||
+              ev.isBoundedActivity ||
+              ev.isContinued ||
+              ev.kind == 'authority.lost' ||
+              ev.kind == 'authority.claimed',
+        )
+        .toList();
+    return _BotRoomLayout(
+      embedded: widget.onOpenChats != null,
       appBar: AppBar(
-        title: Text(room.name.isNotEmpty ? room.name : room.roomId),
+        titleSpacing: widget.onOpenChats == null ? null : 8,
+        leadingWidth: widget.onOpenChats == null ? null : 48,
+        automaticallyImplyLeading: widget.onOpenChats == null,
+        leading: widget.onOpenChats == null
+            ? null
+            : IconButton(
+                key: const Key('room-open-chats'),
+                tooltip: l.ng_chats,
+                icon: const Icon(Icons.menu),
+                onPressed: widget.onOpenChats,
+              ),
+        title: Row(
+          children: [
+            RoomMedallion(
+              key: const Key('room-header-medallion'),
+              members: room.members,
+              roster: _roster,
+              avatarOf: _avatarOf,
+              localPantheon: _localPantheon,
+              customImage: _customImage,
+              size: 34,
+              semanticLabel: room.name,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                room.name.isNotEmpty ? room.name : room.roomId,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
         actions: [
+          if (feedbackTarget != null && !room.disbanded)
+            GroupTaskActions(
+              connectionId: widget.connection.id,
+              room: room,
+              resolveTarget: () async => feedbackTarget,
+              isCurrent: (target) =>
+                  _appActive &&
+                  _owns(target) &&
+                  _room.roomId == room.roomId &&
+                  _room.revision == room.revision &&
+                  _room.authorityEpoch == room.authorityEpoch &&
+                  _room.authorityGatewayId == room.authorityGatewayId &&
+                  !_room.disbanded,
+            ),
           IconButton(
-            tooltip: context.sharedL10n.refresh,
-            icon: const Icon(Icons.refresh),
-            onPressed: () => unawaited(_load()),
+            key: const Key('room-conversation-info'),
+            tooltip: l.ng_bots_members,
+            icon: const Icon(Icons.people_outline),
+            onPressed: () {
+              _followConversation = false;
+              if (_conversationScroll.hasClients) _conversationScroll.jumpTo(0);
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _roomDetailsController.expand();
+              });
+            },
           ),
           IconButton(
-            tooltip: context.sharedL10n.ng_bots_stop_room,
+            key: const Key('room-settings-button'),
+            tooltip: l.ng_room_settings,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => unawaited(_openSettings()),
+          ),
+          if (MediaQuery.sizeOf(context).width >=
+              (widget.onOpenChats == null ? 360 : 600))
+            IconButton(
+              tooltip: l.refresh,
+              icon: const Icon(Icons.refresh),
+              onPressed: () => unawaited(_load()),
+            ),
+          IconButton(
+            tooltip: l.ng_bots_stop_room,
             icon: const Icon(Icons.stop_circle_outlined),
-            onPressed: _stop,
+            onPressed: room.disbanded || _acting ? null : _stop,
           ),
         ],
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(_error!, textAlign: TextAlign.center),
-              ),
-            )
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _roomHeaderCard(room, driver),
-                const SizedBox(height: 12),
-                _membersCard(room),
-                const SizedBox(height: 12),
-                _contextCard(),
-                const SizedBox(height: 16),
-                Text(
-                  context.sharedL10n.ng_bots_send_message,
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: _messageInput,
-                  maxLines: 4,
-                  maxLength: 65536,
-                  decoration: InputDecoration(
-                    hintText: context.sharedL10n.ng_bots_room_hint,
-                    border: OutlineInputBorder(),
-                    alignLabelWithHint: true,
-                    counterText: '',
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: _sending ? null : _send,
-                        icon: const Icon(Icons.send),
-                        label: Text(context.sharedL10n.send),
+          : LayoutBuilder(
+              builder: (context, constraints) => Column(
+                children: [
+                  Expanded(
+                    child: RoomTranscriptOverlay(
+                      key: const Key('room-transcript-overlay'),
+                      transcript: ListView(
+                        key: const Key('room-conversation-list'),
+                        controller: _conversationScroll,
+                        padding: EdgeInsets.fromLTRB(
+                          12,
+                          8,
+                          12,
+                          (!_followConversation ||
+                                  _historyHasNewer ||
+                                  _jumpingLatest)
+                              ? 80
+                              : 12,
+                        ),
+                        children: [
+                          if (_banner != null) ...[
+                            Container(
+                              key: const Key('room-initial-banner'),
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: c.dangerSoft,
+                                borderRadius: BorderRadius.circular(NgRadii.sm),
+                                border: Border.all(
+                                  color: c.danger.withValues(alpha: 0.4),
+                                ),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      _banner!,
+                                      style: NgType.bodySmall.copyWith(
+                                        color: c.danger,
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    tooltip: l.close,
+                                    icon: Icon(
+                                      Icons.close,
+                                      size: 18,
+                                      color: c.danger,
+                                    ),
+                                    onPressed: () =>
+                                        setState(() => _banner = null),
+                                    visualDensity: VisualDensity.compact,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          if (room.disbanded) ...[
+                            Container(
+                              key: const Key('room-disbanded-banner'),
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: c.surface2,
+                                borderRadius: BorderRadius.circular(NgRadii.sm),
+                                border: Border.all(color: c.stroke),
+                              ),
+                              child: Text(
+                                l.ng_h1mg_room_disbanded_notice,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.text2,
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (_actionError != null) ...[
+                            Container(
+                              key: const Key('room-action-error'),
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: c.dangerSoft,
+                                borderRadius: BorderRadius.circular(NgRadii.sm),
+                              ),
+                              child: Text(
+                                _actionError!,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.danger,
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (_error != null)
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                _error!,
+                                style: NgType.caption.copyWith(color: c.danger),
+                              ),
+                            ),
+                          ExpansionTile(
+                            key: const Key('room-conversation-details'),
+                            controller: _roomDetailsController,
+                            title: Text(l.ng_room_settings),
+                            onExpansionChanged: (expanded) {
+                              if (expanded) _followConversation = false;
+                            },
+                            initiallyExpanded:
+                                _migrationRecord != null ||
+                                _outgoingMigrationRecord != null ||
+                                room.members.any((m) => m.isPeer),
+                            children: [
+                              GroupConversationOptions(
+                                connection: widget.connection,
+                                roomId: room.roomId,
+                                onHideIdle: (value) {
+                                  if (mounted && value != _hideIdle) {
+                                    setState(() => _hideIdle = value);
+                                  }
+                                },
+                              ),
+                              _roomHeaderCard(room, driver),
+                              const SizedBox(height: 12),
+                              _membersCard(room, driver),
+                              if (_migrationRecord != null) ...[
+                                const SizedBox(height: 12),
+                                RoomMigrationStatusCard(
+                                  record: _migrationRecord!,
+                                  readiness: _migrationReadiness,
+                                  originalCheck: _migrationOriginalCheck,
+                                  originalCheckError:
+                                      _migrationOriginalCheckError,
+                                  actionError: _migrationActionError,
+                                  canDisband:
+                                      _caps?.supports('groups.disband') == true,
+                                  busy: _acting || _sending,
+                                  onFinishMigration: () =>
+                                      unawaited(_confirmAndFinishMigration()),
+                                  onRecheckStatus: () =>
+                                      unawaited(_recheckMigration()),
+                                  onOpenOriginalRoom: () =>
+                                      unawaited(_openOriginalMigrationRoom()),
+                                  onAbandonMigration: () =>
+                                      unawaited(_abandonMigration()),
+                                ),
+                              ] else if (_outgoingMigrationRecord != null) ...[
+                                const SizedBox(height: 12),
+                                OutgoingRoomMigrationBanner(
+                                  record: _outgoingMigrationRecord!,
+                                  busy: _acting || _sending,
+                                  onOpenReplacement: () =>
+                                      unawaited(_openOutgoingReplacementRoom()),
+                                ),
+                              ],
+                              if (!room.disbanded &&
+                                  _caps?.supports('groups.peer.register') ==
+                                      true &&
+                                  room.members.any((m) => m.isPeer)) ...[
+                                const SizedBox(height: 12),
+                                RoomPeerJoinSection(
+                                  peerViews: peerMemberStates(
+                                    room.members,
+                                    driver?.peerRoutes ?? const [],
+                                  ),
+                                  peerErrors: _peerErrors,
+                                  busy: _acting || _sending,
+                                  canStartWithout:
+                                      room.members.length > roomMinMembers &&
+                                      _caps?.supports('groups.create') ==
+                                          true &&
+                                      _caps?.supports('groups.disband') == true,
+                                  onRejoin: (member, status) =>
+                                      unawaited(_rejoinPeer(member, status)),
+                                  onStartWithout: (member) => unawaited(
+                                    _confirmAndStartWithoutPeer(member),
+                                  ),
+                                ),
+                              ],
+                              const SizedBox(height: 12),
+                              _contextCard(),
+                            ],
+                          ),
+                          if (_historyHasOlder)
+                            Center(
+                              child: TextButton.icon(
+                                key: const Key('room-load-older'),
+                                onPressed: _loadingOlder ? null : _loadOlder,
+                                icon: const Icon(Icons.history),
+                                label: Text(l.load_more),
+                              ),
+                            ),
+                          if (visibleEvents.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 24),
+                              child: Text(
+                                l.ng_bots_room_hint,
+                                textAlign: TextAlign.center,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.text3,
+                                ),
+                              ),
+                            ),
+                          for (final ev in visibleEvents) ...[
+                            if (ev.isBoundedActivity &&
+                                pauses.containsKey(ev.seq))
+                              RoomPausedDiscussionCard(
+                                seq: ev.seq,
+                                paused: pauses[ev.seq]!,
+                                canContinue: _canContinue,
+                                busy: _acting || _sending,
+                                onContinue: () => unawaited(
+                                  _continueDiscussion(ev.discussionEventId),
+                                ),
+                                onStop: () => unawaited(_stop()),
+                              )
+                            else if (ev.isContinued)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
+                                child: Text(
+                                  l.ng_h1mg_room_continued_notice,
+                                  key: Key('room-continued-${ev.seq}'),
+                                ),
+                              )
+                            else
+                              RoomConversationEvent(
+                                event: ev,
+                                presentation: presentation,
+                                mediaContext: _mediaContextFor(
+                                  ev,
+                                  presentation,
+                                ),
+                              ),
+                            if (ev.attachments.isNotEmpty)
+                              RoomAttachmentStrip(
+                                attachments: ev.attachments,
+                                busy: _downloading,
+                                canDownload: _canDownloadAttachment,
+                                onDownload: (item) =>
+                                    unawaited(_downloadAttachment(item)),
+                              ),
+                          ],
+                          if (_historyHasNewer)
+                            TextButton.icon(
+                              key: const Key('room-load-newer'),
+                              onPressed: _load,
+                              icon: const Icon(Icons.arrow_downward),
+                              label: Text(l.load_more),
+                            ),
+                          if (pendingActions.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              l.ng_h1mg_room_pending_actions_title,
+                              key: const Key('room-pending-actions-header'),
+                              style: NgType.label.copyWith(color: c.text2),
+                            ),
+                            const SizedBox(height: 8),
+                            for (final action in pendingActions)
+                              RoomPendingActionCard(
+                                action: action,
+                                memberLabel: _memberDisplayName(
+                                  action.memberId,
+                                ),
+                                busy: _acting || _sending,
+                                canApprove: _canApprove,
+                                canDeny: _canDenyApproval,
+                                canRetry: _canRetry,
+                                canDiscard: _canDiscard,
+                                onApprove: () =>
+                                    unawaited(_resolveApproval(action, 'once')),
+                                onDeny: () =>
+                                    unawaited(_resolveApproval(action, 'deny')),
+                                onRetry: () => unawaited(_retryAction(action)),
+                                onDiscard: () =>
+                                    unawaited(_confirmAndDiscard(action)),
+                                onRefresh: () => unawaited(_load()),
+                              ),
+                          ],
+                          if (driver?.lastError != null)
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                l.ng_room_execution_problem,
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.danger,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      overlay: Offstage(
+                        offstage:
+                            _followConversation &&
+                            !_historyHasNewer &&
+                            !_jumpingLatest,
+                        child: Center(
+                          child: FilledButton.icon(
+                            key: const Key('room-jump-to-latest'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: c.accent,
+                              foregroundColor: c.onAccent,
+                              elevation: 3,
+                              minimumSize: const Size(48, 48),
+                            ),
+                            onPressed: _jumpingLatest || !_appActive
+                                ? null
+                                : _jumpToLatest,
+                            icon: _jumpingLatest
+                                ? const SizedBox.square(
+                                    dimension: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Icon(Icons.arrow_downward, size: 18),
+                            label: Text(
+                              l.release_core_transcript_reader_jump_to_latest,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  context.sharedL10n.ng_bots_history,
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 8),
-                for (final ev in _log)
-                  ListTile(
-                    dense: true,
-                    leading: Icon(
-                      ev.kind.startsWith('message')
-                          ? Icons.chat_bubble_outline
-                          : Icons.circle_outlined,
-                      size: 18,
-                    ),
-                    title: Text(ev.kind),
-                    subtitle: Text('#${ev.seq} · ${ev.actor}'),
                   ),
-              ],
+                  Builder(
+                    builder: (context) {
+                      final availableBottom =
+                          (constraints.maxHeight -
+                                  MediaQuery.paddingOf(context).bottom -
+                                  10)
+                              .clamp(0.0, double.infinity)
+                              .toDouble();
+                      final surfaceMaxHeight =
+                          (availableBottom * 0.65).floorToDouble();
+                      final remainingAfterActions = (surfaceMaxHeight - 64.0)
+                          .clamp(0.0, surfaceMaxHeight);
+                      final anyPanelExpanded =
+                          _workingAgentsExpanded || _activeTasksExpanded;
+                      final composerCap = anyPanelExpanded
+                          ? (remainingAfterActions * 0.30).clamp(0.0, 120.0)
+                          : (remainingAfterActions * 0.48).clamp(0.0, 180.0);
+                      final kanbanCap = anyPanelExpanded
+                          ? (remainingAfterActions * 0.22).clamp(0.0, 56.0)
+                          : (remainingAfterActions * 0.50).clamp(0.0, 240.0);
+                      final activeStripCap =
+                          (remainingAfterActions * 0.28).clamp(0.0, 56.0);
+                      final kanbanSupported =
+                          _caps?.features.contains(
+                            RoomObservationFeatures.kanban,
+                          ) ==
+                          true;
+                      final dock = _roomKanban;
+                      final activeTasksBar = kanbanSupported && dock != null
+                          ? RoomActiveTasksBar(
+                              dock: dock,
+                              references: _roomTaskReferences,
+                              supported: kanbanSupported,
+                              presentation: presentation,
+                              expanded: _activeTasksExpanded,
+                              scrollController: _activeTasksScroll,
+                              onToggle: () {
+                                final opening = !_activeTasksExpanded;
+                                if (opening) _dismissComposerKeyboard();
+                                setState(() {
+                                  _activeTasksExpanded = opening;
+                                  if (opening) _workingAgentsExpanded = false;
+                                });
+                                if (opening) {
+                                  WidgetsBinding.instance.addPostFrameCallback((
+                                    _,
+                                  ) {
+                                    if (mounted &&
+                                        _activeTasksScroll.hasClients) {
+                                      _activeTasksScroll.jumpTo(0);
+                                    }
+                                  });
+                                }
+                              },
+                              resolveOwnerMember: (card) =>
+                                  _kanbanCardOwnerMember(
+                                    card,
+                                    room: room,
+                                    driver: driver,
+                                    capabilities: displayedCapabilities,
+                                    references: displayedReferences,
+                                  ),
+                              canOpenTaskSession: canOpenDisplayedKanbanTask,
+                              onOpenTaskSession: (card) {
+                                final shown = displayedKanbanSession(card);
+                                if (shown != null &&
+                                    canOpenDisplayedKanbanTask(card)) {
+                                  unawaited(
+                                    _openWorkingKanbanTask(
+                                      card,
+                                      shown.member,
+                                      shown.reference,
+                                    ),
+                                  );
+                                }
+                              },
+                            )
+                          : null;
+                      final composerScroll = SingleChildScrollView(
+                        key: const Key('room-pinned-composer'),
+                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (_hasPendingApproval) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                l.ng_h1mg_room_approval_blocks_send,
+                                key: const Key('room-approval-blocks-send'),
+                                style: NgType.caption.copyWith(
+                                  color: c.warning,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 8),
+                            if (_sendFailure != null ||
+                                _sendCapabilityBlocked) ...[
+                              Text(
+                                _sendFailure?.localize(l) ??
+                                    localizedRoomSendExplanation(
+                                      l,
+                                      _caps!.supports('groups.send')
+                                          ? 4123
+                                          : -32601,
+                                      null,
+                                    ),
+                                key: const Key('room-send-error'),
+                                style: NgType.bodySmall.copyWith(
+                                  color: c.danger,
+                                ),
+                              ),
+                              TextButton(
+                                key: const Key('room-send-recheck'),
+                                onPressed: _sending ? null : _recheckSend,
+                                child: Text(l.refresh),
+                              ),
+                            ],
+                            RoomMentionInput(
+                              key: ValueKey((
+                                widget.owner,
+                                widget.route,
+                                widget.connection,
+                                room.roomId,
+                              )),
+                              controller: _messageInput,
+                              focusNode: _messageFocus,
+                              enabled: !room.disbanded && !_hasPendingApproval,
+                              readOnly: _sending || _sendUnknown,
+                              canMention: !sendBlocked && !_sendUnknown,
+                              isCurrent: () =>
+                                  _target != null && _owns(_target!),
+                              presentation: presentation,
+                              pickerHeight: (constraints.maxHeight * .2).clamp(
+                                48.0,
+                                180.0,
+                              ),
+                            ),
+                            if (_uploading) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                l.ng_h1mg_room_uploading_attachment,
+                                style: NgType.caption.copyWith(color: c.text2),
+                              ),
+                            ],
+                            if (_stagedAttachments.isNotEmpty) ...[
+                              const SizedBox(height: 8),
+                              RoomAttachmentStrip(
+                                attachments: _stagedAttachments,
+                                busy: _sending || _uploading || _sendUnknown,
+                                onRemove: (item) => setState(() {
+                                  _stagedAttachments = [
+                                    for (final a in _stagedAttachments)
+                                      if (a.attachmentId != item.attachmentId)
+                                        a,
+                                  ];
+                                }),
+                              ),
+                            ],
+                          ],
+                        ),
+                      );
+                      return NgComposerSurface(
+                        child: SafeArea(
+                          top: false,
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              // Reserve a real history viewport even with the
+                              // keyboard, expanded panels and Latest control.
+                              maxHeight: surfaceMaxHeight,
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (activeTasksBar != null)
+                                  if (_activeTasksExpanded)
+                                    Flexible(
+                                      fit: FlexFit.loose,
+                                      child: activeTasksBar,
+                                    )
+                                  else
+                                    ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxHeight: activeStripCap,
+                                      ),
+                                      child: activeTasksBar,
+                                    ),
+                                if (kanbanSupported && dock != null)
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxHeight: kanbanCap,
+                                    ),
+                                    child: TickerMode(
+                                      enabled: _appActive,
+                                      child: RoomKanbanDock(
+                                        dock: dock,
+                                        references: _roomTaskReferences,
+                                        supported: kanbanSupported,
+                                        available: constraints.maxHeight,
+                                        onOpenCard: (card) =>
+                                            unawaited(_openRoomKanban(card)),
+                                        onShowAll: () =>
+                                            unawaited(_openRoomKanban()),
+                                      ),
+                                    ),
+                                  ),
+                                if (_workingAgentsExpanded)
+                                  Flexible(
+                                    fit: FlexFit.loose,
+                                    child: Scrollbar(
+                                      controller: _workingAgentsScroll,
+                                      thumbVisibility: true,
+                                      child: SingleChildScrollView(
+                                        key: const Key(
+                                          'room-working-agents-scroll',
+                                        ),
+                                        controller: _workingAgentsScroll,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                        ),
+                                        child: RoomWorkingAgentsPanel(
+                                          presentation: presentation,
+                                          feedback: feedback,
+                                          taskDock: kanbanSupported
+                                              ? const SizedBox.shrink()
+                                              : null,
+                                          canOpenMember: canOpenDisplayedMember,
+                                          onOpenMember: (member) {
+                                            final shown = displayedReference(
+                                              member,
+                                            );
+                                            if (shown != null &&
+                                                canOpenDisplayedMember(
+                                                  member,
+                                                )) {
+                                              unawaited(
+                                                _openWorkingMember(
+                                                  member,
+                                                  shown,
+                                                ),
+                                              );
+                                            }
+                                          },
+                                          canOpenMemberTask:
+                                              canOpenDisplayedMemberTask,
+                                          onOpenMemberTask:
+                                              (member, reference) {
+                                                if (canOpenDisplayedMemberTask(
+                                                  member,
+                                                  reference,
+                                                )) {
+                                                  unawaited(
+                                                    _openWorkingMemberTask(
+                                                      member,
+                                                      reference,
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                          onContinue:
+                                              feedback.fresh &&
+                                                  feedbackPause != null &&
+                                                  pauses[feedbackPause.seq]
+                                                          ?.actionable ==
+                                                      true &&
+                                                  _canContinue &&
+                                                  !_acting &&
+                                                  !_sending
+                                              ? () {
+                                                  if (!ownsFeedback()) return;
+                                                  unawaited(
+                                                    _continueDiscussion(
+                                                      feedbackPause
+                                                          .discussionEventId,
+                                                    ),
+                                                  );
+                                                }
+                                              : null,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                if (anyPanelExpanded)
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxHeight: composerCap,
+                                    ),
+                                    child: composerScroll,
+                                  )
+                                else
+                                  Flexible(
+                                    fit: FlexFit.loose,
+                                    child: composerScroll,
+                                  ),
+                                Padding(
+                                  key: const Key('room-composer-actions'),
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    4,
+                                    12,
+                                    8,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      NgComposerAttachButton(
+                                        key: const Key('room-attach-button'),
+                                        label: l.ng_h1mg_room_attach_file,
+                                        onPressed:
+                                            !_canUploadAttachment ||
+                                                sendBlocked ||
+                                                _sendUnknown
+                                            ? null
+                                            : () => unawaited(_attachFile()),
+                                      ),
+                                      Expanded(
+                                        child: RoomWorkingAgentsButton(
+                                          presentation: presentation,
+                                          feedback: feedback,
+                                          expanded: _workingAgentsExpanded,
+                                          onPressed: () {
+                                            final opening =
+                                                !_workingAgentsExpanded;
+                                            if (opening) {
+                                              _dismissComposerKeyboard();
+                                            }
+                                            setState(() {
+                                              _workingAgentsExpanded = opening;
+                                              if (opening) {
+                                                _activeTasksExpanded = false;
+                                              }
+                                            });
+                                            if (opening) {
+                                              WidgetsBinding.instance
+                                                  .addPostFrameCallback((_) {
+                                                    if (mounted &&
+                                                        _workingAgentsScroll
+                                                            .hasClients) {
+                                                      _workingAgentsScroll
+                                                          .jumpTo(0);
+                                                    }
+                                                  });
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                      NgComposerSendButton(
+                                        key: const Key('room-send-button'),
+                                        label: _sendEventId == null
+                                            ? l.send
+                                            : l.retry,
+                                        onPressed: sendBlocked ? null : _send,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
     );
   }
@@ -4322,8 +7467,15 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
         : context.sharedL10n.ng_bots_room_idle;
     return Card(
       child: ListTile(
-        leading: Icon(
-          driver?.running == true ? Icons.sync : Icons.pause_circle_outline,
+        leading: RoomMedallion(
+          key: const Key('room-details-medallion'),
+          members: room.members,
+          roster: _roster,
+          avatarOf: _avatarOf,
+          localPantheon: _localPantheon,
+          customImage: _customImage,
+          size: 48,
+          semanticLabel: room.name,
         ),
         title: Text(
           '${room.name} — $status',
@@ -4332,12 +7484,17 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
         subtitle: Text(
           [
             context.sharedL10n.ng_bots_revision('${room.revision}'),
+            if (room.members.any((m) => m.isPeer) &&
+                room.authorityGatewayId.isNotEmpty)
+              context.sharedL10n.ng_h1xm_room_authority_line(
+                room.authorityGatewayId,
+                '${room.authorityEpoch}',
+              ),
             if (driver != null && driver.counts.isNotEmpty)
               driver.counts.entries
                   .map((e) => '${e.key}: ${e.value}')
                   .join(', '),
-            if (driver?.lastError != null)
-              context.sharedL10n.ng_bots_last_error(driver!.lastError!),
+
             if (room.disbanded) context.sharedL10n.ng_bots_room_disbanded,
           ].join(' · '),
         ),
@@ -4345,7 +7502,15 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
     );
   }
 
-  Widget _membersCard(RoomSummary room) {
+  Widget _membersCard(RoomSummary room, RoomDriverStatus? driver) {
+    final l = context.sharedL10n;
+    final peerStatuses = <String, String>{
+      for (final view in peerMemberStates(
+        room.members,
+        driver?.peerRoutes ?? const [],
+      ))
+        view.member.memberId: view.status,
+    };
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -4353,7 +7518,7 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              context.sharedL10n.ng_bots_members,
+              l.ng_bots_members,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 8),
@@ -4363,8 +7528,16 @@ class _BotRoomScreenState extends State<BotRoomScreen> {
               children: [
                 for (final m in room.members)
                   Chip(
-                    avatar: const Icon(Icons.person, size: 16),
-                    label: Text(m.handle.isNotEmpty ? '@${m.handle}' : m.title),
+                    key: Key('room-member-chip-view-${m.memberId}'),
+                    avatar: Icon(
+                      m.isPeer ? Icons.hub_outlined : Icons.person,
+                      size: 16,
+                    ),
+                    label: Text(
+                      m.isPeer
+                          ? '${m.handle.isNotEmpty ? '@${m.handle}' : m.title} · ${peerStatusBadgeText(l, peerStatuses[m.memberId] ?? 'missing')}'
+                          : (m.handle.isNotEmpty ? '@${m.handle}' : m.title),
+                    ),
                   ),
               ],
             ),

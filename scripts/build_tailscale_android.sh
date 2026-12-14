@@ -87,5 +87,5 @@ if $VERIFY; then
   done
 fi
 
-echo "Built disabled-by-default native artifacts under $OUT"
-echo "Gradle packaging is intentionally not enabled until Android/device validation lands."
+echo "Built pinned embedded Tailscale Android artifacts under $OUT"
+echo "Inclusion is enabled by default; node registration and connection remain user opt-in."

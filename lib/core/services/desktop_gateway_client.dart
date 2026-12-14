@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 import '../models/client_certificate.dart';
 import '../models/slash_command.dart';
 import 'capability_registry.dart';
+import 'clarify_attachment_owner.dart';
 import 'composer_session_rpc.dart';
 import 'connection_manager.dart';
 import 'gateway_turn_coordinator.dart';
@@ -62,7 +63,8 @@ extension DesktopGatewayVoice on DesktopGatewayClient {
 /// The mobile OpenAI-compatible endpoint remains available for legacy
 /// profiles. When a connection supplies [SavedConnection.desktopGatewayUrl],
 /// chat writes and interactive events use this one Desktop session transport.
-class DesktopGatewayClient implements SlashCommandGateway, ComposerSessionRpc {
+class DesktopGatewayClient
+    implements SlashCommandGateway, ComposerSessionRpc, ClarifyAttachmentOwner {
   /// How long a new socket waits for `gateway.ready` before its first
   /// request. Every current gateway greets at once.
   static const gatewayReadyGrace = Duration(seconds: 3);
@@ -531,17 +533,6 @@ class DesktopGatewayClient implements SlashCommandGateway, ComposerSessionRpc {
         _reconnectAttempts = 0;
         _reconnectTimer?.cancel();
         _reconnectTimer = null;
-        // The drop cleared every runtime binding and the server forgot the
-        // old socket's sessions. Re-bind each stored session on this
-        // fresh socket immediately — a turn that completed detached during
-        // the outage must be addressable (and its history refetchable)
-        // without waiting for the next user action. Initial connects have
-        // no stored ids, so this is a no-op there. Individual resume
-        // failures are swallowed: a later explicit call retries the same
-        // single-flight path.
-        if (!_closed && _storedSessionIds.isNotEmpty) {
-          unawaited(_rebindStoredSessions(client));
-        }
         _connectionListener?.call(DesktopConnectionState.connected);
       } else if (identical(_ws, client)) {
         slashRefusals.reset();
@@ -576,6 +567,14 @@ class DesktopGatewayClient implements SlashCommandGateway, ComposerSessionRpc {
       // behind it: close it and let the wake reconnect.
       _checkNotPaused();
       _ws = client;
+      // The drop cleared every runtime binding and the server forgot the
+      // old socket's sessions. Re-bind each stored session on this fresh
+      // socket immediately — only after gateway.ready and `_ws = client` so
+      // `_checkSocket(client)` and session-authority framing never race with
+      // connect() or an older replaced socket.
+      if (!_closed && _storedSessionIds.isNotEmpty) {
+        unawaited(_rebindStoredSessions(client));
+      }
       return client;
     } catch (_) {
       client.close();
@@ -1749,6 +1748,46 @@ class DesktopGatewayClient implements SlashCommandGateway, ComposerSessionRpc {
     }
     final client = _connectedClient();
     await client.respondToSecret(requestId: requestId, value: value);
+  }
+
+  @override
+  bool canAttachToClarify({
+    required String requestId,
+    required String questionId,
+  }) {
+    final request = _serverRequests[requestId];
+    return !_closed &&
+        request?.method == 'clarify' &&
+        _serverRequestClients[requestId]?.isConnected == true &&
+        (request!.params['session_id']?.toString().isNotEmpty ?? false) &&
+        _serverClarifyRemaining[requestId]?.contains(questionId) == true;
+  }
+
+  @override
+  Future<RemoteFileAttachment> attachToClarify({
+    required String requestId,
+    required String questionId,
+    required String name,
+    required String dataUrl,
+  }) async {
+    if (!canAttachToClarify(requestId: requestId, questionId: questionId)) {
+      throw StateError('The clarification is no longer active');
+    }
+    final request = _serverRequests[requestId]!;
+    final client = _serverRequestClients[requestId]!;
+    // Deliberately bypass _callSessionScoped: a reconnect/resume/create could
+    // upload into a different runtime from the question the user is answering.
+    final attachment = await client.attachFile(
+      sessionId: request.params['session_id'].toString(),
+      name: name,
+      dataUrl: dataUrl,
+    );
+    if (!identical(_serverRequests[requestId], request) ||
+        !identical(_serverRequestClients[requestId], client) ||
+        !canAttachToClarify(requestId: requestId, questionId: questionId)) {
+      throw StateError('The clarification ended while the image was uploading');
+    }
+    return attachment;
   }
 
   Future<void> respondToClarify({

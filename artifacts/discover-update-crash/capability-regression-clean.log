@@ -1,0 +1,55 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart
+00:00 +0: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: a blocked skill scan is not installed
+00:00 +1: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: a caution scan refuses remote install even when force is requested
+00:00 +2: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: edit, lock and archive address the named skill
+00:00 +3: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: adding an MCP server is one POST and a duplicate is refused
+00:00 +4: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: MCP logs are redacted before they can be shown
+00:00 +5: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: tool grants use the member revision and do not invent one
+00:00 +6: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: vault secrets stay out of validation and echoed errors
+00:00 +7: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: policy writes only its fields and metrics cannot send while off
+00:00 +8: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_admin_test.dart: a plugin capability widening is not accepted automatically
+00:00 +9: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +10: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +11: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +12: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +13: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +14: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +15: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +16: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +17: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +18: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +19: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/theme_source_guard_test.dart: UI colours come from active tokens, not fixed branding or brightness
+00:00 +20: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a blocked scan shows the verdict and does not install
+00:01 +21: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a blocked scan shows the verdict and does not install
+00:01 +22: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Settings → Connection shows the Tailscale card only in Tailscale builds
+00:01 +23: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Settings → Connection shows the Tailscale card only in Tailscale builds
+00:01 +24: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Settings → Connection shows the Tailscale card only in Tailscale builds
+00:01 +25: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Settings → Connection shows the Tailscale card only in Tailscale builds
+00:01 +26: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: C2: Accept capabilities does not force a scan-blocked plugin
+00:01 +27: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: C2: Accept capabilities does not force a scan-blocked plugin
+00:01 +28: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/tailnet_connection_card_test.dart: enable starts the real node and clears the secure auth key
+00:01 +29: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:01 +30: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:01 +31: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:01 +32: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:01 +33: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:01 +34: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:02 +35: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:02 +36: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: Tailscale opt-in changes reload the root transport owner
+00:02 +37: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/tailnet_connection_card_test.dart: Forget requires confirmation and erases opt-in
+00:02 +38: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/tailnet_connection_card_test.dart: Forget requires confirmation and erases opt-in
+00:02 +39: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/tailnet_connection_card_test.dart: Forget requires confirmation and erases opt-in
+00:02 +40: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/tailnet_connection_card_test.dart: Forget requires confirmation and erases opt-in
+00:02 +41: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a plugin action error is shown
+00:02 +42: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a plugin action error is shown
+00:02 +43: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/nextgen_settings_tailnet_card_test.dart: NextGen Settings → Notifications shows the Mobile connector card
+00:02 +44: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: C3: tool grants stay on the connector they were loaded for
+00:02 +45: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: adding an MCP server uses one POST and does not rewrite the map
+00:02 +46: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a boolean false approval mode is off
+00:02 +47: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: C4: NextGen renders a sandbox folder request as its own card
+00:02 +48: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a NextGen website approval names the host
+00:02 +49: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: C5: Classic folder card does not call once this request only
+00:02 +50: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a website once grant lasts until the sandbox is switched off
+00:02 +51: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: the Classic REST fallback closes when its page is popped
+00:02 +52: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_review_blockers_test.dart: a shared dashboard stays open when the capability page closes
+00:02 +53: All tests passed!

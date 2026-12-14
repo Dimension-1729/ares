@@ -72,7 +72,9 @@ def _sha256(path: Path) -> str:
 def _expected_code(base: int, automotive: bool) -> int:
     if base <= 0 or (not automotive and base >= AUTOMOTIVE_OFFSET):
         raise ValueError("base versionCode is outside the mobile lane")
-    code = base + AUTOMOTIVE_OFFSET if automotive else base
+    # Reserve suffix 9 for the universal Play bundle, above every ABI split
+    # and full-profile test code from the same base release.
+    code = base + AUTOMOTIVE_OFFSET if automotive else base * 10 + 9
     if code > MAX_PLAY_CODE:
         raise ValueError("Automotive versionCode exceeds the Play limit")
     return code
@@ -97,6 +99,13 @@ def _manifest(root: ET.Element, version: str, code: int, automotive: bool) -> No
     app = root.find("application")
     if app is None or app.get(A + "label") != "Ares" or app.get(A + "debuggable", "false") != "false":
         raise ValueError("Play application must be a non-debuggable Ares release")
+    for service in app.findall('service'):
+        actions = {a.get(A + 'name') for a in service.findall('./intent-filter/action')}
+        if (service.get(A + 'permission') == 'android.permission.BIND_VPN_SERVICE'
+                or 'android.net.VpnService' in actions):
+            raise ValueError('Play AAB unexpectedly declares a system VPN service')
+    if 'android.permission.BIND_VPN_SERVICE' in permissions:
+        raise ValueError('Play AAB unexpectedly requests a system VPN permission')
     if automotive:
         check_manifest(root, play=True)
         return
@@ -148,6 +157,47 @@ def _manifest(root: ET.Element, version: str, code: int, automotive: bool) -> No
     if not any(item.get(A + "name") in (".PhoneMessageReceiver", PLAY_PACKAGE + ".PhoneMessageReceiver")
                and item.get(A + "exported") == "false" for item in app.findall("receiver")):
         raise ValueError("mobile Play manifest lost its private phone reply receiver")
+
+
+def _payload(path: Path, automotive: bool) -> dict:
+    """Inspect the delivered ZIP, not an intermediate or a developer's flags.
+
+    The generated contract records native configuration; it is not proof of Dart
+    AOT behaviour, which must also be tested with the exact build invocation.
+    """
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        contract_name = 'base/assets/ares-build-contract.json'
+        if contract_name not in names:
+            raise ValueError('Play AAB has no packaged build contract')
+        expected = dict(schema=1, fullPrivateCandidate=False, localRuntime=False,
+                        embeddedTailscale=True, githubUpgrade=False, play=True,
+                        parked=automotive)
+        contract = json.loads(archive.read(contract_name))
+        if (contract != expected or any(type(contract[k]) is not type(v) for k, v in expected.items())):
+            raise ValueError('Play AAB build contract is not the approved remote + Tailnet profile')
+        for name in names:
+            lower = name.lower()
+            if ('/local-runtime/' in lower or '/chaquopy/' in lower
+                    or re.search(r'/lib[^/]*(?:python|hermes_python|ares_llama)[^/]*\.so$', lower)):
+                raise ValueError(f'Play AAB contains private local runtime: {name}')
+        abis = {'arm64-v8a', 'armeabi-v7a', 'x86_64'}
+        expected_libs = {f'base/lib/{abi}/libares_tailscale.so' for abi in abis}
+        actual_libs = {n for n in names if n.endswith('/libares_tailscale.so')}
+        if actual_libs != expected_libs:
+            raise ValueError('Play AAB must package Tailscale for all three approved ABIs')
+        hashes = {}
+        for name in sorted(actual_libs):
+            data = archive.read(name)
+            if not data.startswith(b'\x7fELF'):
+                raise ValueError(f'Tailscale payload is not ELF: {name}')
+            hashes[name] = hashlib.sha256(data).hexdigest()
+        for relative in ('licenses/tailscale-BSD-3-Clause.txt', 'tailscale-linked-notices.txt'):
+            name = 'base/assets/third_party/' + relative
+            if name not in names or archive.read(name) != (Path('third_party') / relative).read_bytes():
+                raise ValueError(f'Play AAB missing or stale Tailscale notice: {relative}')
+        return {'build_contract': contract, 'tailscale_library_sha256': hashes,
+                'local_runtime_payload_absent': True}
 
 
 def _bundle(path: Path) -> bool:
@@ -234,9 +284,11 @@ def verify(bundle: Path, manifest: Path | None = None, allow_unsigned: bool = Fa
     _manifest(_packaged_manifest(bundle, bundletool), version, code, automotive)
     if manifest is not None:  # Additional check only; never a substitute for the packaged manifest.
         _manifest(ET.parse(manifest).getroot(), version, code, automotive)
+    payload = _payload(bundle, automotive)
     if signed:
         _verify_signer(bundle)
     return {
+        **payload,
         "bundle": bundle.name,
         "variant": "automotive" if automotive else "mobile",
         "version_name": version,

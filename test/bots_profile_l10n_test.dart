@@ -49,16 +49,16 @@ void _wide(WidgetTester tester) {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('every ng_bots_ key is in all 14 ARBs', () {
+  test('every ng_bots_ key is in all 15 ARBs', () {
     final en = _arb('en');
     final keys = en.keys.where((k) => k.startsWith('ng_bots_')).toList();
     expect(keys, contains('ng_bots_new_bot'));
     final locales = Directory('lib/l10n')
         .listSync()
-        .map((f) => f.path.split('/').last)
+        .map((f) => f.uri.pathSegments.where((s) => s.isNotEmpty).last)
         .where((n) => n.startsWith('app_') && n.endsWith('.arb'))
         .toList();
-    expect(locales, hasLength(14));
+    expect(locales, hasLength(15));
     for (final name in locales) {
       final arb = _arb(name.substring(4, name.length - 4));
       final missing = keys.where((k) => arb[k] is! String).toList();

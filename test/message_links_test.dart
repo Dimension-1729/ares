@@ -237,4 +237,74 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+
+  testWidgets(
+    'control characters in links are rejected before parsing without launching or showing error',
+    (tester) async {
+      late BuildContext context;
+      await tester.pumpWidget(
+        _app(
+          Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      for (final href in [
+        '',
+        'https://example.com/\x00evil',
+        'https://example.com/\nX-Header: 1',
+        'https://example.com/\r\nfoo',
+        'https://ex\tample.com/path',
+        'mailto:user@example.com\x1f',
+        'tel:+61400000000\x7f',
+      ]) {
+        await openMarkdownWebLink(context, href);
+      }
+      expect(launches, isEmpty);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'rapid failed links show one error dialog at a time and allow another after closing',
+    (tester) async {
+      launch = () async => false;
+      late BuildContext context;
+      await tester.pumpWidget(
+        _app(
+          Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      final first = openMarkdownWebLink(context, _releaseUrl);
+      final second = openMarkdownWebLink(context, 'https://example.com/other');
+      await tester.pumpAndSettle();
+
+      expect(launches, hasLength(2));
+      expect(find.byType(AlertDialog), findsOneWidget);
+
+      await tester.tap(find.text('Close'));
+      await Future.wait([first, second]);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+
+      // Closing resets the re-entrancy guard so subsequent failures still surface.
+      final third = openMarkdownWebLink(context, _releaseUrl);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.tap(find.text('Close'));
+      await third;
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

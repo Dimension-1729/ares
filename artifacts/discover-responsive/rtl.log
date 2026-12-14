@@ -1,0 +1,5 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-responsive-loader/test/nextgen_sidebar_agents_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: NgSessionsSidebar Agents section renders without overflow at 320 px wide with text scale 2.0 and in Arabic (RTL)
+00:00 +1: (tearDownAll)
+00:00 +1: All tests passed!

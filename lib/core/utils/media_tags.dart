@@ -171,7 +171,26 @@ bool _unclosedInlineCodeBefore(String text, int offset) {
 /// fence metadata and other non-prose syntax never produce an eligible node.
 /// All paths, quoting and rendering offsets still come from the original text,
 /// not normalized AST text (which strips container prefixes and encodes HTML).
+/// Fast ASCII check for `MEDIA:` (any case) so text with no media markers
+/// skips the 58-extension alternation regex completely.
+bool _containsMediaPrefix(String text) {
+  if (text.length < 'MEDIA:'.length) return false;
+  var colon = text.indexOf(':', 5);
+  while (colon >= 5) {
+    if ((text.codeUnitAt(colon - 5) | 0x20) == 0x6d /* m */ &&
+        (text.codeUnitAt(colon - 4) | 0x20) == 0x65 /* e */ &&
+        (text.codeUnitAt(colon - 3) | 0x20) == 0x64 /* d */ &&
+        (text.codeUnitAt(colon - 2) | 0x20) == 0x69 /* i */ &&
+        (text.codeUnitAt(colon - 1) | 0x20) == 0x61 /* a */ ) {
+      return true;
+    }
+    colon = text.indexOf(':', colon + 1);
+  }
+  return false;
+}
+
 List<RegExpMatch> _deliveryMatches(String text, {required bool isFinal}) {
+  if (!_containsMediaPrefix(text)) return const [];
   final matches = _mediaTagPattern.allMatches(text).toList();
   if (matches.isEmpty) return const [];
 
@@ -226,10 +245,14 @@ class MediaTagRef {
   /// Optional producer-provided name for image URLs without a file extension.
   final String? suggestedFilename;
 
+  /// Optional known byte size (e.g. from a Kanban attachment record).
+  final int? byteSize;
+
   const MediaTagRef({
     required this.path,
     this.quoted = false,
     this.suggestedFilename,
+    this.byteSize,
   });
 
   String get filename {

@@ -9,11 +9,211 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'Подготовка действия…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Проверить и подтвердить';
+
+  @override
+  String get ng_discover_operation_updating => 'Обновление на шлюзе…';
+
+  @override
+  String get ng_discover_operation_verifying => 'Проверка состояния шлюза…';
+
+  @override
+  String get ng_discover_operation_ready => 'Готово на шлюзе';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Результат неизвестен. Проверьте шлюз перед повторной попыткой.';
+
+  @override
+  String get ng_discover_operation_failed => 'Действие не выполнено';
+
+  @override
+  String get ng_discover_operation_check => 'Проверить состояние шлюза';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Настройте указанные ключи или службы на шлюзе. При необходимости включите компонент или перезапустите шлюз вручную.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'Шлюз не сообщает о ходе выполнения в процентах.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'Действие не запущено. Обновите данные и проверьте разрешения.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'Обновить $name?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'Шлюз выбирает ревизию обновления. Показанный коммит — текущая ссылка каталога; затем проверьте установленную версию.';
+
+  @override
+  String get ng_shared_title => 'Контекст и синхронизация ботов';
+
+  @override
+  String get ng_shared_legacy => 'Только локально · текст, это устройство';
+
+  @override
+  String get ng_shared_sync =>
+      'Общая история и вложения · синхронизация ссылок';
+
+  @override
+  String get ng_shared_scope =>
+      'Боты получают публичную историю пользователя и ассистента до сообщения с упоминанием, изображения и файлы UTF-8: текст, Markdown, CSV или JSON. Каждый бот использует свою модель, инструменты и обычную квоту. Учётные данные, системные правила и инструменты источника не импортируются. Ответы не передаются в основной чат. Включите перед загрузкой файлов; старые непроверенные файлы прикрепите заново. PDF, офисные документы, аудио и видео не поддерживаются.';
+
+  @override
+  String get ng_shared_consent =>
+      'Я согласен передать историю и допустимые вложения выбранным локальным профилям, на дополнительное обычное использование модели и изменение списка разрешённых целей этого сервера.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'Нужна совместимая опубликованная версия Hermes. Обновление следует каналу сервера и не установит этот неопубликованный коммит. Выполните имеющиеся проверки обслуживания, проверьте и подтвердите обновление, отдельно подтвердите перезапуск, если он предложен, затем подключитесь заново и повторите проверку здесь.';
+
+  @override
+  String get ng_shared_maintenance => 'Обновление и обслуживание сервера';
+
+  @override
+  String get ng_shared_enable => 'Включить и использовать общие запросы ботов';
+
+  @override
+  String get ng_shared_disable => 'Отключить общий доступ на сервере';
+
+  @override
+  String get ng_shared_recheck =>
+      'Проверить сервер и синхронизированные запросы';
+
+  @override
+  String get ng_shared_targets => 'Разрешённые локальные профили (до 8)';
+
+  @override
+  String get ng_shared_enabled => 'Общий доступ на сервере включён';
+
+  @override
+  String get ng_shared_disabled => 'Общий доступ на сервере выключен';
+
+  @override
+  String get ng_shared_unavailable =>
+      'Нужно совместимое обновление сервера. Локальный запасной режим не запущен.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'Сервер вернул несовместимый ответ. Локальный запасной режим не запущен.';
+
+  @override
+  String get ng_shared_unknown =>
+      'Подтверждение недоступно. Проверьте сервер; устройство не повторяет запросы к боту автоматически.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'Сервер отказал в общем доступе ($reason). Локальный запасной режим не запущен.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'Ожидание подтверждения источника или сервера. Запросы к боту не повторяются автоматически.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Снимок источника: строк — $rows · оценка токенов — ~$tokens · вложений — $attachments';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'Ранняя история пропущена из-за ограничения размера снимка.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Публичных сообщений пропущено из-за ограничений контекста: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'Не удалось прочитать или проверить разрешённое вложение. Проверьте доступ к серверу.';
+
+  @override
+  String get whats_new_530_rooms =>
+      'Комнаты открываются как живые беседы с агентами: общая активность, закреплённое поле ввода, ранняя история и выбор агентов комнаты через @.';
+
+  @override
+  String get whats_new_530_browser =>
+      'Используйте браузер агента, добавляйте отметки страниц в чат и локально меняйте масштаб вида браузера хоста.';
+
+  @override
+  String get whats_new_530_discover =>
+      'Находите навыки и плагины, управляйте серверами MCP и проверяйте обновления с более понятными подсказками повтора.';
+
+  @override
+  String get whats_new_530_workspace =>
+      'Ищите пункты «Ещё» и настройки, упорядочивайте чаты агентов и переходите по длинным беседам с помощью ссылок и шкалы времени.';
+
+  @override
+  String get whats_new_530_voice =>
+      'Используйте потоковую диктовку и озвучивание ответов, если шлюз их поддерживает, с запасным способом воспроизведения речи.';
+
+  @override
+  String get whats_new_530_models =>
+      'Просматривайте бесплатные модели и следите за доступностью; локальные модели по-прежнему зависят от устройства и сборки.';
+
+  @override
+  String get whats_new_530_tailnet =>
+      'Настройте встроенное подключение Tailscale, если доступен нативный компонент.';
+
+  @override
   String get attachment_audio_failed =>
       'Не удалось воспроизвести аудио. Возможно, формат или кодек не поддерживается либо превышен размер предпросмотра. Повторите попытку, сохраните исходный файл или поделитесь им.';
 
   @override
   String get attachment_audio_seek => 'Позиция аудио';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core обновлён и проверен. Voice всё ещё приостановлен; явно восстановите его для завершения.';
+
+  @override
+  String get maintenance_reconcile_voice =>
+      'Проверить ожидающее действие Voice';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Проверить ожидающую остановку или восстановление Voice без повторения. Службы не будут остановлены или запущены, файлы Core не изменятся. При неопределённом результате действие останется заблокированным.';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      'Упоминайте ботов в обычном чате для отдельных ответов с собственной моделью и обычным расходом каждого бота; основная модель продолжает отвечать.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'Прежний локальный режим не получает раннюю историю и вложения. Его связи остаются только на этом устройстве, вне серверной истории и экспорта.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'С совместимым опубликованным сервером и согласием можно передавать выбранным ботам публичную историю, изображения и UTF-8 текст/Markdown/CSV/JSON и синхронизировать связи между устройствами. Расход модели увеличивается; PDF, Office, аудио и видео отклоняются.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'В группах появились разделы боковой панели, форматированный текст, единое поле ввода и состояние текущего агента. Точные ссылки на сеансы/задачи требуют поддержки сервера. Отсутствие новых ходов не означает завершение проекта.';
+
+  @override
+  String get whats_new_531_maintenance =>
+      'Обновляйте совместимые существующие серверы из настроек через проверенное SSH-соединение. Остановка и применение, перезапуск и откат требуют отдельных явных подтверждений.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Польский перевод, улучшения кэша каталога и более понятные и доступные элементы выбора модели.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover быстрее реагирует при загрузке каталогов и показывает ход установки/обновления, необходимые настройки и неизвестные результаты.';
+
+  @override
+  String get ng_inline_bot_text_only => 'Отдельный ход бота · только текст';
 
   @override
   String get workspace_workers => 'Активные субагенты';
@@ -5383,6 +5583,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_sign_in_with_browser => 'Войти через браузер';
 
   @override
+  String get ng_sign_in_use_default_browser =>
+      'Открыть в браузере по умолчанию';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       'Завершите вход на открывшейся странице. Hermes вернётся автоматически.';
 
@@ -5642,6 +5846,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ng_more => 'Ещё';
+
+  @override
+  String get ng_more_search => 'Поиск в разделе «Ещё»';
+
+  @override
+  String get ng_more_search_empty => 'Нет подходящих элементов';
+
+  @override
+  String get ng_history_line => 'Линия истории';
+
+  @override
+  String get ng_history_line_right => 'Справа';
+
+  @override
+  String get ng_history_line_left => 'Слева';
 
   @override
   String get ng_archived_chats => 'Архивные чаты';
@@ -7089,6 +7308,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catalog_kind_skill => 'Навык';
+
+  @override
+  String get catalog_kind_mcp => 'MCP-сервер';
 
   @override
   String get catalog_tier_official => 'Официальный';
@@ -17595,4 +17817,4572 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0 после установки последней версии Hermes и его движка моделей.';
   }
+
+  @override
+  String get ng_room_send_unsupported =>
+      'Этот шлюз не поддерживает сообщения комнат. Обновите шлюз и проверьте снова.';
+
+  @override
+  String get ng_room_send_denied =>
+      'Шлюз отклонил это сообщение комнаты. Проверьте разрешения подключения и повторите проверку.';
+
+  @override
+  String get ng_room_send_owner_unreachable =>
+      'Шлюз, которому принадлежит комната, не ответил. Проверьте его доступность и повторите проверку.';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      'Рабочий процесс комнаты недоступен. Попросите оператора шлюза проверить его и повторите проверку. Состояние управления комнатой не означает готовность рабочего процесса.';
+
+  @override
+  String get ng_room_send_runtime_required =>
+      'Рабочий процесс комнаты недоступен. Попросите оператора шлюза проверить его и повторите проверку.';
+
+  @override
+  String get ng_room_send_account_denied =>
+      'Шлюз отклонил это сообщение комнаты. Проверьте разрешения подключения и выбранную учётную запись и повторите проверку.';
+
+  @override
+  String get ng_room_send_approval_pending =>
+      'Комната ожидает одобрения. Просмотрите ожидающие действия и повторите проверку.';
+
+  @override
+  String get ng_room_send_room_missing =>
+      'Эта комната больше недоступна. Проверьте комнату перед отправкой.';
+
+  @override
+  String get ng_room_send_unconfirmed =>
+      'Шлюз не смог подтвердить это сообщение комнаты. Проверьте комнату перед повторной попыткой.';
+
+  @override
+  String get ng_room_send_not_admitted =>
+      'Эта попытка не была принята в обработку. Черновик и файлы сохранены.';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      'Доставка не подтверждена. Черновик и файлы сохранены. При повторной попытке используется тот же идентификатор сообщения, а не новое сообщение.';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation (RPC $code)';
+  }
+
+  @override
+  String get ng_room_execution_problem =>
+      'При выполнении задач комнаты возникла проблема. Проверьте состояние комнаты снова.';
+
+  @override
+  String get ng_host_browser_zoom_in => 'Увеличить';
+
+  @override
+  String get ng_host_browser_zoom_out => 'Уменьшить';
+
+  @override
+  String get ng_host_browser_zoom_reset => 'Показать изображение целиком';
+
+  @override
+  String get ng_host_browser_title => 'Браузер хоста';
+
+  @override
+  String get ng_host_browser_more_subtitle =>
+      'Смотрите браузер, которым Hermes пользуется на своём компьютере';
+
+  @override
+  String get ng_host_browser_not_installed_title =>
+      'Не настроено на этом Hermes';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      'Этому серверу Hermes нужен плагин ares_browser_view. Скопируйте его в папку плагинов сервера, включите и перезапустите панель.';
+
+  @override
+  String get ng_host_browser_open_guide => 'Открыть руководство по настройке';
+
+  @override
+  String get ng_host_browser_not_configured_title =>
+      'На этом Hermes нет браузера';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      'Для этого профиля Hermes не настроен браузер Camofox (CAMOFOX_URL).';
+
+  @override
+  String get ng_host_browser_unreachable_title => 'Браузер не отвечает';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes не может связаться со своим браузером Camofox. Проверьте, что он запущен на компьютере Hermes.';
+
+  @override
+  String get ng_host_browser_no_tabs_title => 'Ничего не открыто';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'Когда Hermes откроет страницу своими инструментами браузера, она появится здесь.';
+
+  @override
+  String get ng_host_browser_error_title =>
+      'Не удалось загрузить браузер хоста';
+
+  @override
+  String get ng_host_browser_untitled => 'Страница без названия';
+
+  @override
+  String get ng_host_browser_pages => 'Открытые страницы';
+
+  @override
+  String get ng_host_browser_control => 'Управление';
+
+  @override
+  String get ng_host_browser_control_off =>
+      'Только просмотр. Включите, чтобы нажимать, прокручивать и вводить текст на странице.';
+
+  @override
+  String get ng_host_browser_control_on =>
+      'Ваши нажатия и ввод отправляются в браузер на компьютере Hermes. Hermes может пользоваться им одновременно.';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return 'Живое изображение: $title';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => 'Веб-адрес';
+
+  @override
+  String get ng_host_browser_go => 'Перейти';
+
+  @override
+  String get ng_host_browser_type_hint => 'Ввести текст на странице';
+
+  @override
+  String get ng_host_browser_send_text => 'Отправить текст';
+
+  @override
+  String get ng_host_browser_back => 'Назад';
+
+  @override
+  String get ng_host_browser_forward => 'Вперёд';
+
+  @override
+  String get ng_host_browser_reload => 'Обновить';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return 'Нажать $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => 'Эта страница была закрыта.';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      'Открывать можно только веб-адреса (http или https).';
+
+  @override
+  String get ng_host_browser_input_refused => 'Браузер не принял это действие.';
+
+  @override
+  String get ng_sidebar_agents_setting_title =>
+      'Показывать агентов на боковой панели';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      'Показывать агентов, групповые чаты и сеансы агентов над недавними чатами';
+
+  @override
+  String get ng_sidebar_agents_expand => 'Развернуть раздел «Агенты»';
+
+  @override
+  String get ng_sidebar_agents_collapse => 'Свернуть раздел «Агенты»';
+
+  @override
+  String get ng_sidebar_agents_open_menu => 'Открыть «Агенты»';
+
+  @override
+  String get ng_sidebar_order => 'Порядок боковой панели';
+
+  @override
+  String get ng_sidebar_groups_first => 'Сначала группы';
+
+  @override
+  String get ng_sidebar_agents_first => 'Сначала агенты';
+
+  @override
+  String get ng_sidebar_agents_group_chats => 'Групповые чаты';
+
+  @override
+  String get ng_sidebar_agents_sessions => 'Сеансы агентов';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return 'Показать все ($count)';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => 'Показать меньше';
+
+  @override
+  String get ng_sidebar_agents_loading => 'Загрузка агентов…';
+
+  @override
+  String get ng_sidebar_agents_empty => 'Агентов пока нет';
+
+  @override
+  String get ng_sidebar_agents_load_failed => 'Не удалось загрузить агентов';
+
+  @override
+  String get ng_agent_browser_title => 'Браузер агента';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      'Разрешить Hermes открывать и управлять веб-страницами внутри Ares у вас на глазах';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      'браузер агента webview предпросмотр клик ввод автоматизация';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes может открывать веб-страницы внутри Ares, читать их, нажимать на элементы и вводить текст, пока вы наблюдаете. Страницы работают в собственном хранилище браузера Ares на этом устройстве. Hermes никогда не видит пароли и поля карт, а вы можете перехватить управление в любой момент.';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Недоступно на Linux';
+
+  @override
+  String get ng_agent_browser_clear_data => 'Очистить данные браузера';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      'Удалить файлы cookie и хранилище сайтов браузера агента на этом устройстве';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      'Очистить данные браузера агента?';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      'Вы выйдете из сайтов, открытых в браузере агента, а их cookie и локальное хранилище на этом устройстве будут удалены.';
+
+  @override
+  String get ng_agent_browser_clear_data_done =>
+      'Данные браузера агента очищены';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Управляет Hermes';
+
+  @override
+  String get ng_agent_browser_user_control => 'Управляете вы';
+
+  @override
+  String get ng_agent_browser_take_over => 'Перехватить';
+
+  @override
+  String get ng_agent_browser_hand_back => 'Вернуть агенту';
+
+  @override
+  String get ng_agent_browser_take_over_hint =>
+      'Перехватите управление для взаимодействия';
+
+  @override
+  String get ng_agent_browser_back => 'Назад';
+
+  @override
+  String get ng_agent_browser_forward => 'Вперёд';
+
+  @override
+  String get ng_agent_browser_reload => 'Обновить';
+
+  @override
+  String get ng_agent_browser_stop => 'Остановить загрузку';
+
+  @override
+  String get ng_agent_browser_open_external => 'Открыть в системном браузере';
+
+  @override
+  String get ng_agent_browser_close => 'Закрыть браузер агента';
+
+  @override
+  String get ng_agent_browser_collapse => 'Свернуть браузер агента';
+
+  @override
+  String get ng_agent_browser_expand => 'Открыть браузер агента';
+
+  @override
+  String get ng_agent_browser_url_hint => 'Введите веб-адрес';
+
+  @override
+  String get ng_agent_browser_edit_url => 'Изменить адрес';
+
+  @override
+  String get ng_agent_browser_activity_title => 'Действия агента';
+
+  @override
+  String get ng_agent_browser_activity_empty =>
+      'На этой странице пока нет действий агента.';
+
+  @override
+  String get ng_agent_browser_consent_title =>
+      'Hermes хочет открыть страницу в Ares';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      'Включите браузер агента, чтобы Hermes мог открывать и управлять веб-страницами рядом с чатом. Пароли и поля карт остаются скрытыми, и вы можете перехватить управление в любой момент.';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => 'Включить браузер агента';
+
+  @override
+  String get ng_agent_browser_consent_not_now => 'Не сейчас';
+
+  @override
+  String get ng_agent_browser_linux_notice =>
+      'Браузер агента недоступен на Linux.';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      'Введите веб-адрес выше, чтобы войти или открыть сайт, затем верните управление Hermes.';
+
+  @override
+  String get ng_agent_browser_open_menu => 'Открыть браузер агента';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => 'Включить браузер агента?';
+
+  @override
+  String get ng_agent_browser_enable_and_open => 'Включить и открыть';
+
+  @override
+  String get ng_agent_browser_dismiss => 'Закрыть';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return 'Нажато «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return 'Ввод в «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return 'Наведение на «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return 'Нажата клавиша «$target»';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => 'Страница прокручена';
+
+  @override
+  String get ng_agent_browser_act_read => 'Страница прочитана';
+
+  @override
+  String get ng_host_browser_chat_setting_title =>
+      'Показывать браузер хоста в чатах';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Полоса над полем сообщения, пока Hermes пользуется браузером на своём компьютере. Нажмите на неё, чтобы наблюдать.';
+
+  @override
+  String get ng_host_browser_dock_open => 'Смотреть браузер хоста';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes использует браузер';
+
+  @override
+  String get ng_host_browser_install => 'Установить на этот сервер';
+
+  @override
+  String get ng_host_browser_install_confirm_title =>
+      'Установить плагин браузера хоста?';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares попросит этот сервер Hermes скачать плагин ares_browser_view с github.com/rusty4444/ares и включить его. Плагин добавляет страницы, с которых Ares читает изображение браузера, за входом самой панели управления. Он не добавляет инструментов и ничего не меняет для модели.';
+
+  @override
+  String get ng_host_browser_installing => 'Установка…';
+
+  @override
+  String get ng_host_browser_install_failed => 'Плагин не установлен.';
+
+  @override
+  String get ng_host_browser_restart_title =>
+      'Установлено. Перезапустите, чтобы завершить';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      'Плагин уже на сервере, но этот Hermes загружает его только при запуске. Перезапустите шлюз в разделе «Хост» и вернитесь сюда. Перезапуск прерывает идущие чаты.';
+
+  @override
+  String get ng_host_browser_open_host => 'Открыть «Хост»';
+
+  @override
+  String get ng_host_browser_setup_link => 'Настроить на сервере';
+
+  @override
+  String get ng_core_handoff_title => 'Завершение задач группы';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'Подключённый сервер поддерживает передачу результатов завершённых задач группы.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Отсутствует поддержка Core. Обслуживание по SSH ниже проверит возможность безопасного обновления этого сервера. Плагины не добавляют эту функцию Core.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'Не удалось проверить возможность Core этого сервера. Попыток обновления не было.';
+
+  @override
+  String get ng_server_plugins_title => 'Плагины сервера';
+
+  @override
+  String get ng_server_plugins_more_subtitle =>
+      'Установите на Hermes то, что нужно функциям Ares';
+
+  @override
+  String get ng_server_plugins_intro =>
+      'Эти плагины работают на вашем сервере Hermes. Ares просит Hermes скачать плагин и включить его; без вашего подтверждения ничего не устанавливается.';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      'Если плагин не работает после установки, перезапустите шлюз в разделе «Хост». Перезапуск прерывает идущие чаты.';
+
+  @override
+  String get ng_server_plugins_state_on => 'Установлен';
+
+  @override
+  String get ng_server_plugins_state_off => 'Установлен, выключен';
+
+  @override
+  String get ng_server_plugins_state_missing => 'Не установлен';
+
+  @override
+  String get ng_server_plugins_enable => 'Включить';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return 'Установить $name?';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares попросит этот сервер Hermes скачать $name с $source и включить его.';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name установлен.';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      'Этот Hermes не позволяет просматривать и устанавливать плагины из Ares.';
+
+  @override
+  String get ng_server_plugins_also_needed => 'Также нужно';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      'Браузер хоста: показывает браузер, которым Hermes пользуется на своём компьютере.';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'Браузер, которым управляет Hermes и который показывает браузер хоста.';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'Сервер браузера Camofox и переменная CAMOFOX_URL на сервере Hermes.';
+
+  @override
+  String get ng_server_plugins_mobile_push_for =>
+      'Фоновые уведомления через UnifiedPush.';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      'Ключ подписи и настройки на сервере. См. руководство по настройке push.';
+
+  @override
+  String get ng_server_plugins_connector_for =>
+      'Связывает это устройство для push-уведомлений.';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      'Push-ретранслятор, доступный коннектору, например push-ретранслятор Ares.';
+
+  @override
+  String get ng_server_plugins_relay_for =>
+      'Доставляет уведомления коннектора в Ares.';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      'Сама служба ретранслятора, запускаемая на сервере скриптом install.sh из репозитория Ares.';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      'Управление телефоном, когда чат работает на этом сервере, а не на телефоне.';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      'Hermes с поддержкой клиентских инструментов. Старым серверам нужен патч из руководства по управлению телефоном.';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return 'Показать сессии агента $name';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return 'Скрыть сессии агента $name';
+  }
+
+  @override
+  String get ng_room_settings => 'Настройки комнаты';
+
+  @override
+  String get ng_room_image_section => 'Изображение комнаты';
+
+  @override
+  String get ng_room_image_choose => 'Выбрать изображение';
+
+  @override
+  String get ng_room_image_use_faces => 'Использовать аватары участников';
+
+  @override
+  String get ng_room_image_device_only =>
+      'Это изображение хранится только на этом устройстве.';
+
+  @override
+  String get ng_room_image_too_large =>
+      'Изображение слишком большое. Выберите файл меньше 15 МБ.';
+
+  @override
+  String get ng_room_image_unreadable =>
+      'Не удалось прочитать изображение. Выберите PNG, JPEG, WebP или GIF.';
+
+  @override
+  String get ng_room_image_save_failed =>
+      'Не удалось сохранить изображение комнаты.';
+
+  @override
+  String get ng_room_name_section => 'Название комнаты';
+
+  @override
+  String get ng_room_name_save => 'Сохранить название';
+
+  @override
+  String get ng_room_name_saved => 'Комната переименована.';
+
+  @override
+  String get ng_room_context_section => 'Контекст комнаты';
+
+  @override
+  String get ng_room_context_optional => 'Необязательно';
+
+  @override
+  String get ng_room_purpose_label => 'Назначение';
+
+  @override
+  String get ng_room_purpose_hint => 'Для чего нужна эта комната';
+
+  @override
+  String get ng_room_notes_label => 'Общие заметки';
+
+  @override
+  String get ng_room_notes_hint =>
+      'Контекст, который должен учитывать каждый участник';
+
+  @override
+  String get ng_room_who_replies => 'Кто отвечает';
+
+  @override
+  String get ng_room_routing_everyone => 'Все';
+
+  @override
+  String get ng_room_routing_lead => 'Ведущий';
+
+  @override
+  String get ng_room_routing_auto => 'Авто';
+
+  @override
+  String get ng_room_lead_label => 'Ведущий участник';
+
+  @override
+  String get ng_room_lead_required => 'Выберите ведущего участника.';
+
+  @override
+  String get ng_room_context_next_message =>
+      'Участники увидят эти изменения со следующего сообщения.';
+
+  @override
+  String get ng_room_context_save => 'Сохранить контекст';
+
+  @override
+  String get ng_room_context_saved => 'Контекст комнаты сохранён.';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return 'Комната создана, но не удалось сохранить её контекст: $error';
+  }
+
+  @override
+  String get ng_room_members_section => 'Участники';
+
+  @override
+  String get ng_room_members_idle_note =>
+      'Менять участников можно только пока комната не занята.';
+
+  @override
+  String get ng_room_members_peer_locked =>
+      'Агенты с других шлюзов остаются в этой комнате.';
+
+  @override
+  String get ng_room_members_save => 'Сохранить участников';
+
+  @override
+  String get ng_room_members_saved => 'Состав комнаты обновлён.';
+
+  @override
+  String get ng_room_changed_reloaded =>
+      'Эта комната изменилась. Загружены актуальные настройки.';
+
+  @override
+  String get ng_room_disband_section => 'Опасная зона';
+
+  @override
+  String get ng_room_disband => 'Распустить комнату';
+
+  @override
+  String get ng_room_disband_hint =>
+      'Роспуск навсегда закрывает эту комнату и останавливает её работу.';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return 'Распустить «$name»?';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      'Это действие необратимо. Вся текущая работа в этой комнате будет остановлена.';
+
+  @override
+  String get ng_room_disbanded => 'Комната распущена.';
+
+  @override
+  String ng_room_options(String name) {
+    return 'Параметры для «$name»';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      'Этот сервер Hermes не поддерживает изменение настроек комнаты из Ares.';
+
+  @override
+  String get ng_h1se_inbox_title => 'Входящие';
+
+  @override
+  String get ng_h1se_inbox_running => 'Выполняется';
+
+  @override
+  String get ng_h1se_inbox_unread => 'Непрочитано';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return 'Непрочитано: $count';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => 'Предпросмотр недоступен';
+
+  @override
+  String get ng_h1se_inbox_empty_title => 'Входящие пусты';
+
+  @override
+  String get ng_h1se_inbox_empty_body =>
+      'Здесь появятся запланированные задачи с доставкой во входящие.';
+
+  @override
+  String get ng_h1se_inbox_load_failed => 'Не удалось загрузить входящие';
+
+  @override
+  String get ng_h1se_inbox_mark_read => 'Отметить как прочитанное';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => 'Отметить как непрочитанное';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed =>
+      'Не удалось обновить статус прочтения';
+
+  @override
+  String get ng_h1se_inbox_search_hint => 'Фильтр входящих';
+
+  @override
+  String get ng_h1se_inbox_refresh => 'Обновить входящие';
+
+  @override
+  String get ng_h1se_hk_title => 'Обслуживание сессий';
+
+  @override
+  String get ng_h1se_hk_subtitle =>
+      'Статистика, массовое удаление, очистка, экспорт и импорт';
+
+  @override
+  String get ng_h1se_hk_stats_section => 'Статистика хранилища';
+
+  @override
+  String get ng_h1se_hk_stat_total => 'Всего';
+
+  @override
+  String get ng_h1se_hk_stat_active => 'Активные';
+
+  @override
+  String get ng_h1se_hk_stat_archived => 'В архиве';
+
+  @override
+  String get ng_h1se_hk_stat_messages => 'Сообщения';
+
+  @override
+  String get ng_h1se_hk_actions_section => 'Обслуживание';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return 'Удалить пустые чаты ($count)';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => 'Нет пустых чатов для удаления';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return 'Удалить пустые чаты ($count)?';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return 'Будет безвозвратно удалено завершённых пустых чатов: $count. Активные и архивные чаты сохранятся.';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return 'Удалено пустых чатов: $count.';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => 'Очистить старые чаты';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle =>
+      'Удалить завершённые чаты старше указанного числа дней';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => 'Старше (дней)';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => 'Включать архивные чаты';
+
+  @override
+  String get ng_h1se_hk_prune_preview => 'Проверить количество';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => 'Укажите минимум 1 день.';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched =>
+      'Нет завершённых чатов старше указанного срока.';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return 'Очистить чаты ($count)?';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return 'Завершённых чатов старше $days дн. будет удалено безвозвратно: $count.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return 'Активных чатов будет пропущено: $skipped.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return 'Очищено чатов: $count.';
+  }
+
+  @override
+  String get ng_h1se_hk_import => 'Импорт чатов (JSON)';
+
+  @override
+  String get ng_h1se_hk_import_subtitle =>
+      'Восстановить экспортированные JSON-файлы сессий в этот профиль';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return 'Импортировано чатов: $imported (пропущено: $skipped).';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid =>
+      'Этот файл не является корректным JSON-экспортом сессии.';
+
+  @override
+  String get ng_h1se_hk_export_chat => 'Экспортировать чат в JSON';
+
+  @override
+  String get ng_h1se_hk_export_saved => 'Чат экспортирован в JSON.';
+
+  @override
+  String get ng_h1se_hk_chats_section => 'Чаты';
+
+  @override
+  String get ng_h1se_hk_select_all => 'Выбрать все';
+
+  @override
+  String get ng_h1se_hk_clear_selection => 'Сбросить';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return 'Удалить выбранные ($count)';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return 'Удалить чаты ($count)?';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return 'Выбранных чатов будет удалено безвозвратно: $count.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return 'Удалено чатов: $count.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return 'Удалено чатов: $deleted (активных пропущено: $skipped).';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable => 'Обслуживание сессий недоступно';
+
+  @override
+  String get ng_h1se_hk_unavailable_body =>
+      'Этот сервер Hermes не поддерживает маршруты обслуживания сессий.';
+
+  @override
+  String get ng_h1se_hk_load_failed =>
+      'Не удалось загрузить данные обслуживания сессий';
+
+  @override
+  String get ng_h1se_undo_last_turn => 'Отменить последний шаг';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return 'Последний шаг отменён (удалено сообщений: $count).';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => 'Нечего отменять.';
+
+  @override
+  String get ng_h1se_undo_usage =>
+      'Использование: /undo [N] (положительное целое число шагов).';
+
+  @override
+  String get ng_h1se_undo_busy_running =>
+      'Сначала остановите текущий ответ, затем отмените.';
+
+  @override
+  String get ng_h1se_undo_busy_compressing =>
+      'Выполняется /compress; попробуйте отменить после завершения.';
+
+  @override
+  String get ng_h1se_queue_held_banner =>
+      'Очередь приостановлена после остановки';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return 'Очередь приостановлена после остановки (ожидает: $count)';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => 'Возобновить очередь';
+
+  @override
+  String get ng_h1se_queue_resumed => 'Очередь возобновлена.';
+
+  @override
+  String get ng_h1se_queue_held_subtitle =>
+      'Сообщения в очереди останутся на паузе, пока вы не возобновите её или не отправите новое сообщение.';
+
+  @override
+  String get ng_h1tt_show_all => 'Показать всё';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return 'Показать всё ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => 'Загрузка полного сообщения…';
+
+  @override
+  String get ng_h1tt_full_message_failed =>
+      'Не удалось загрузить полное сообщение';
+
+  @override
+  String get ng_h1tt_retry => 'Повторить';
+
+  @override
+  String get ng_h1tt_load_more_prompts => 'Загрузить ещё запросы';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => 'Просмотр более ранней истории';
+
+  @override
+  String get ng_h1tt_jump_to_latest => 'Перейти к последнему';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '$loaded из $total запросов';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => 'Переход к запросу…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed =>
+      'Не удалось загрузить эту часть переписки';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return 'Перейти к запросу: $preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => 'Лента разговора';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return 'Запрос $index из $total: $preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint =>
+      'Найдите команду или вставьте идентификатор сеанса';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return 'Кеш запроса активен ещё $time';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => 'Кеш запроса устарел';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return 'Время хода: $time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return 'Это удалит $name из списка MCP-серверов этого профиля.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => 'Войти';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return 'Вход в $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => 'Запуск входа через OAuth...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting =>
+      'Завершите вход в браузере, затем вернитесь сюда.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => 'Открыть в браузере';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed =>
+      'Не удалось автоматически открыть браузер. Откройте эту ссылку вручную:';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return 'Выполнен вход в $name.';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return 'Выполнен вход в $name (доступно инструментов: $count).';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return 'Ошибка входа: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout =>
+      'Истекло время ожидания авторизации в браузере.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => 'Вход отменён.';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => 'Фильтр инструментов';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return 'Фильтр инструментов для $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => 'Режим фильтрации';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => 'Все инструменты';
+
+  @override
+  String get ng_h1ad_mcp_filter_include =>
+      'Включить только указанные инструменты';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => 'Исключить указанные инструменты';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label =>
+      'Имена инструментов (по одному на строку или через запятую)';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools => 'Загрузить инструменты сервера';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return 'Включено: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return 'Исключено: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return 'Плагин: $plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => 'Сервер не был удалён.';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing => 'Шлюз не вернул поток OAuth.';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url =>
+      'Шлюз вернул недопустимый URL авторизации.';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved =>
+      'Фильтр инструментов не был сохранён.';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'API-ключи';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note =>
+      'Ключи доступны только для записи и никогда не считываются обратно в приложение.';
+
+  @override
+  String get ng_h1ad_ts_key_set => 'Настроен';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => 'Не задан';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace => 'Введите новое значение для замены';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => 'Введите API-ключ';
+
+  @override
+  String get ng_h1ad_ts_save_keys => 'Сохранить API-ключи';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => 'API-ключи сохранены.';
+
+  @override
+  String get ng_h1ad_ts_model_section => 'Модель';
+
+  @override
+  String get ng_h1ad_ts_model_label => 'Модель генерации';
+
+  @override
+  String get ng_h1ad_ts_model_saved => 'Модель обновлена.';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key => 'Введите хотя бы один API-ключ.';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed =>
+      'Не удалось обновить набор инструментов.';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved => 'API-ключи не были сохранены.';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => 'Выберите модель.';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => 'Модель не была сохранена.';
+
+  @override
+  String get ng_h1ad_hub_check_updates => 'Проверить обновления';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => 'Проверка обновлений...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return 'Доступно обновлений навыков: $count';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates => 'Все навыки из хаба актуальны.';
+
+  @override
+  String get ng_h1ad_hub_update_badge => 'Доступно обновление';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'Skills Hub';
+
+  @override
+  String get ng_h1ad_hub_tab_official => 'Официальный каталог';
+
+  @override
+  String get ng_h1ad_hub_tab_search => 'Поиск в хабе';
+
+  @override
+  String get ng_h1ad_hub_source_label => 'Источник';
+
+  @override
+  String get ng_h1ad_hub_source_all => 'Все источники';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label (ограничение запросов)';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => 'Поиск навыков';
+
+  @override
+  String get ng_h1ad_hub_search_button => 'Найти';
+
+  @override
+  String get ng_h1ad_hub_featured => 'Рекомендуемые';
+
+  @override
+  String get ng_h1ad_hub_no_results => 'Подходящие навыки не найдены.';
+
+  @override
+  String get ng_h1ad_hub_empty_official =>
+      'Официальные дополнительные навыки не найдены.';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return 'Превышено время ожидания источников: $sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => 'Предпросмотр';
+
+  @override
+  String get ng_h1ad_hub_preview_loading => 'Загрузка предпросмотра навыка...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return 'Файлы ($count)';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md =>
+      'У этого навыка нет содержимого SKILL.md.';
+
+  @override
+  String get ng_h1ad_hub_installed => 'Установлен';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return 'Это удалит навык из хаба $name из этого профиля.';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => 'Удалить';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing =>
+      'Предпросмотр навыка не был возвращён.';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => 'Редактировать конфигурацию';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'Конфигурация MCP';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      'Редактирует раздел mcp_servers в config.yaml. Серверы из плагинов управляются отдельно.';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => 'Загрузка конфигурации...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => 'Сохранить';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => 'Сохранение...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title =>
+      'Отменить несохранённые изменения?';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body =>
+      'Ваши изменения конфигурации MCP не были сохранены.';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => 'Продолжить редактирование';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => 'Отменить изменения';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return 'Некорректный JSON в строке $line, столбце $column: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object =>
+      'Конфигурация должна быть JSON-объектом.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      'Поместите запись сервера внутрь mcpServers с именем сервера.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'mcpServers должен быть JSON-объектом, сопоставляющим имена серверов их настройкам.';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty =>
+      'У каждого сервера MCP должно быть непустое имя.';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return 'Сервер \'$name\' должен быть JSON-объектом.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return 'Некоторые значения учётных данных были скрыты при загрузке ($fields). Перед сохранением замените каждое скрытое значение реальным секретом или ссылкой на переменную окружения.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return 'Нельзя сохранить скрытые учётные данные ($fields). Замените их реальным секретом или ссылкой на переменную окружения.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved =>
+      'Конфигурация MCP не была сохранена.';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      'Нельзя сохранить скрытые учётные данные. Замените их реальным секретом или ссылкой на переменную окружения.';
+
+  @override
+  String get ng_h1ad_skill_new => 'Новый навык';
+
+  @override
+  String get ng_h1ad_skill_create_title => 'Новый навык';
+
+  @override
+  String get ng_h1ad_skill_create_hint =>
+      'Создаёт локальный файл SKILL.md для этого профиля.';
+
+  @override
+  String get ng_h1ad_skill_name_label => 'Имя';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => 'Категория (необязательно)';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => 'Описание';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      'Короткая фраза-триггер (лимит индекса по умолчанию 60 символов, максимум 1024 символа).';
+
+  @override
+  String get ng_h1ad_skill_body_label => 'Инструкции (содержимое SKILL.md)';
+
+  @override
+  String get ng_h1ad_skill_create_button => 'Создать навык';
+
+  @override
+  String get ng_h1ad_skill_creating => 'Создание...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => 'Отменить создание навыка?';
+
+  @override
+  String get ng_h1ad_skill_discard_body => 'Черновик навыка ещё не создан.';
+
+  @override
+  String get ng_h1ad_skill_err_name_required => 'Укажите имя навыка.';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return 'Имя навыка не должно превышать $max символов.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      'Используйте строчные латинские буквы, цифры, дефисы, точки и подчёркивания; имя должно начинаться с буквы или цифры.';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return 'Категория не должна превышать $max символов.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      'Категория должна быть одним именем из строчных букв, цифр, дефисов, точек и подчёркиваний.';
+
+  @override
+  String get ng_h1ad_skill_err_description_required => 'Укажите описание.';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return 'Описание не должно превышать $max символов.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required =>
+      'Введите инструкции для навыка.';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'Содержимое SKILL.md превышает $max символов.';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => 'Навык не был создан.';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return 'Удалить $label';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => 'Связать прошлый чат';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => 'Подходящих чатов нет';
+
+  @override
+  String get ng_h1cr_untitled_chat => 'Чат без названия';
+
+  @override
+  String get ng_h1cr_add_to_chat => 'Добавить в чат';
+
+  @override
+  String get ng_h1ev_restoring_history => 'Восстановление истории чата…';
+
+  @override
+  String get ng_h1ev_restore_history_failed =>
+      'Не удалось восстановить историю чата.';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => 'Живая транскрипция';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => 'Озвучивание в реальном времени';
+
+  @override
+  String get ng_h1vs_stop_speaking => 'Остановить озвучивание';
+
+  @override
+  String get ng_h1ba_annotate_button => 'Аннотировать';
+
+  @override
+  String get ng_h1ba_annotate_stop => 'Остановить аннотации';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint =>
+      'Нажмите на элемент или выделите область рамкой';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return 'Добавить в чат ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return 'Область ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return 'Удалить метку $number';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return 'Метка $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => 'Добавьте комментарий для Hermes…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => 'Сохранить';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return 'Достигнут лимит меток ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform =>
+      'Снимок экрана недоступен на этой платформе';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret =>
+      'Снимок пропущен (конфиденциальное поле)';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed =>
+      'Снимок экрана недоступен';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => 'Добавлено в черновик чата';
+
+  @override
+  String get ng_h1ba_annotate_failed => 'Не удалось запустить режим аннотаций';
+
+  @override
+  String get ng_h1ba_annotate_done => 'Готово';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom =>
+      'Снимок пропущен (масштаб страницы или несоответствие области просмотра)';
+
+  @override
+  String get ng_h1mg_wa_setup_title => 'Привязать WhatsApp по QR-коду';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle =>
+      'Привяжите WhatsApp с помощью QR-кода в этом профиле';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'Режим WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => 'Отдельный бот';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => 'Чат с собой';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label =>
+      'Разрешённые номера телефонов (необязательно, через запятую)';
+
+  @override
+  String get ng_h1mg_wa_reset_session =>
+      'Заменить существующую сессию WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_start => 'Начать привязку по QR';
+
+  @override
+  String get ng_h1mg_wa_cancel => 'Отменить привязку';
+
+  @override
+  String get ng_h1mg_wa_starting => 'Запуск привязки WhatsApp…';
+
+  @override
+  String get ng_h1mg_wa_installing => 'Установка моста WhatsApp…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint =>
+      'Откройте WhatsApp на телефоне, нажмите «Связанные устройства» и отсканируйте этот код.';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics => 'QR-код привязки WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_connected => 'WhatsApp привязан';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return 'Привязанный аккаунт: $account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => 'Сохранить и включить WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_expired =>
+      'Срок действия этого QR-кода WhatsApp истёк. Начните новую привязку, чтобы повторить попытку.';
+
+  @override
+  String get ng_h1mg_wa_start_again => 'Начать снова';
+
+  @override
+  String get ng_h1mg_wa_busy =>
+      'Другая настройка WhatsApp уже активна или WhatsApp сейчас используется.';
+
+  @override
+  String get ng_h1mg_wa_not_ready =>
+      'WhatsApp ещё завершает привязку. Подождите немного и попробуйте сохранить снова.';
+
+  @override
+  String get ng_h1mg_wa_failed =>
+      'Не удалось привязать WhatsApp. Начните новую привязку, чтобы повторить попытку.';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting =>
+      'WhatsApp сохранён и включён. Запрошен перезапуск шлюза.';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required =>
+      'WhatsApp сохранён и включён. Всё ещё требуется перезапуск шлюза.';
+
+  @override
+  String get ng_h1mg_wa_cancelled => 'Привязка WhatsApp отменена.';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying =>
+      'Всё ещё ожидаем WhatsApp. Повторная попытка…';
+
+  @override
+  String get ng_h1mg_wa_close => 'Закрыть';
+
+  @override
+  String get ng_h1mg_room_members_range_note =>
+      'В комнате может быть от 2 до 6 участников.';
+
+  @override
+  String get ng_h1mg_room_members_max_reached =>
+      'Выбрано максимум 6 участников.';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title => 'Ожидающие действия комнаты';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name запрашивает подтверждение';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => 'Действие';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => 'Команда';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing =>
+      'Сведения о подтверждении неполные. Обновите перед разрешением.';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => 'Разрешить один раз';
+
+  @override
+  String get ng_h1mg_room_approval_deny => 'Отклонить';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send =>
+      'Обработайте ожидающее подтверждение перед отправкой нового сообщения.';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name требует подтверждения для повтора';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => 'Повторить';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return 'У $name незавершённый ход с неизвестным результатом';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => 'Отбросить';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title =>
+      'Отбросить ход с неизвестным результатом?';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return 'Ход для $name, возможно, уже начался. Отбрасывание уберёт его из этой комнаты.';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return 'Пауза после $count сообщений';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => 'Продолжить';
+
+  @override
+  String get ng_h1mg_room_continued_notice => 'Обсуждение продолжено';
+
+  @override
+  String get ng_h1mg_room_attach_file => 'Прикрепить файл';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => 'Загрузка вложения…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large =>
+      'Вложение превышает ограничение в 15 МБ.';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached =>
+      'До 8 вложений в одном сообщении.';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed =>
+      'Не удалось загрузить вложение.';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return 'Скачать $name';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return 'Файл $name сохранён.';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed =>
+      'Не удалось скачать вложение.';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return 'Удалить $name';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return 'Ошибка действия комнаты: $detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice =>
+      'Эта комната расформирована и доступна только для чтения.';
+
+  @override
+  String get ng_h1mg_channel_test_action => 'Проверить подключение';
+
+  @override
+  String get ng_h1mg_channel_testing => 'Проверка…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported =>
+      'Проверка подключения не поддерживается этим шлюзом.';
+
+  @override
+  String get ng_h1mg_channel_test_failed => 'Не удалось проверить подключение.';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => 'Общий бот-ретранслятор';
+
+  @override
+  String get ng_h1mg_catalog_section_title => 'Доступные платформы сообщений';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => 'Официальный';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => 'Проверенный';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => 'Примечание';
+
+  @override
+  String get ng_h1mg_catalog_install_action => 'Установить';
+
+  @override
+  String get ng_h1mg_catalog_installing => 'Установка…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return 'Установить $title?';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return 'Установить и включить плагин сообщений $title в $scope?';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return 'Установите из терминала: $command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return 'Плагин $title установлен и включён.';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return 'Не удалось установить $title.';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'Messaging Relay';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle =>
+      'Привяжите учётные записи чата к общему боту этого шлюза.';
+
+  @override
+  String get ng_h1mg_relay_not_ready =>
+      'Messaging Relay ещё не готов. Убедитесь, что шлюз запущен, и повторите попытку.';
+
+  @override
+  String get ng_h1mg_relay_not_configured =>
+      'На этом экземпляре нет активных платформ ретрансляции.';
+
+  @override
+  String get ng_h1mg_relay_portal_managed =>
+      'Учётные записи для этого агента привязываются через Nous Portal.';
+
+  @override
+  String get ng_h1mg_relay_open_portal => 'Открыть Portal';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => 'Привязанные учётные записи';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts =>
+      'Привязанных учётных записей пока нет.';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return 'Привязать $platform';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return 'Привязать ещё один аккаунт $platform';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint =>
+      'Отправьте эту одноразовую команду общему боту:';
+
+  @override
+  String get ng_h1mg_relay_copy_command => 'Скопировать команду';
+
+  @override
+  String get ng_h1mg_relay_copied => 'Команда скопирована.';
+
+  @override
+  String get ng_h1mg_relay_open_bot => 'Открыть общего бота';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return 'QR-код для открытия общего бота $platform';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => 'Ожидание подтверждения привязки…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return 'Аккаунт $platform привязан.';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired =>
+      'Срок действия кода привязки истёк. Начните снова, чтобы получить новый код.';
+
+  @override
+  String get ng_h1mg_relay_link_refused => 'Запрос на привязку отклонён.';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return 'Новый аккаунт $platform не был привязан.';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => 'Отменить привязку';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => 'Отвязать';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => 'Отвязать аккаунт?';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return 'Удалить $account из $platform? Он перестанет доставлять сообщения этому агенту до повторной привязки.';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => 'Аккаунт отвязан.';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed =>
+      'Не удалось открыть ссылку в браузере.';
+
+  @override
+  String get ng_h1mg_relay_request_failed =>
+      'Не удалось выполнить операцию ретранслятора.';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => 'Облачные машины';
+
+  @override
+  String get ng_h1cp_cloud_refresh => 'Обновить';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      'Войдите в Nous Portal из Hermes, чтобы видеть здесь свои облачные машины.';
+
+  @override
+  String get ng_h1cp_cloud_no_machines =>
+      'В этой команде пока нет облачных машин.';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      'Этот вход выполнен до появления доступа к Hermes Cloud. Войдите в Nous снова, чтобы управлять облачными машинами.';
+
+  @override
+  String get ng_h1cp_cloud_list_stale =>
+      'Не удалось обновить список машин. Показан последний сохранённый список.';
+
+  @override
+  String get ng_h1cp_cloud_load_failed =>
+      'Не удалось загрузить облачные машины Hermes Cloud.';
+
+  @override
+  String get ng_h1cp_cloud_status_running => 'Работает';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => 'Спит';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => 'Запускается';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => 'Остановлена';
+
+  @override
+  String get ng_h1cp_cloud_status_error => 'Ошибка';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => 'Снижена';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => 'Неисправна';
+
+  @override
+  String get ng_h1cp_cloud_this_device => 'Это устройство';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc =>
+      'Шлюз, к которому вы сейчас подключены.';
+
+  @override
+  String get ng_h1cp_cloud_missing => 'Больше нет в этой команде';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => 'Отключена';
+
+  @override
+  String get ng_h1cp_cloud_connect => 'Подключиться';
+
+  @override
+  String get ng_h1cp_cloud_start => 'Запустить';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => 'Переподключить';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title => 'Запустить облачную машину?';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return 'Запуск пробудит $name в Hermes Cloud и будет расходовать баланс Nous Cloud во время работы.';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return 'Минимальный требуемый баланс по данным сервера: $amount.';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name работает.';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return '$name запускается. Обновите список чуть позже, чтобы подключиться, когда машина будет готова.';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return 'Машина $name сохранена и авторизована.';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return 'Машина $name переподключена.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      'Недостаточно средств для запуска этой машины. Пополните баланс на Nous Portal и повторите попытку.';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return 'Для запуска этой машины требуется баланс не менее $amount. Пополните баланс на Nous Portal и повторите попытку.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited =>
+      'Слишком много запросов к Hermes Cloud. Подождите немного и повторите попытку.';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'Hermes Cloud ограничивает частоту запросов. Повторите через $seconds с.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      'Срок входа в Nous Portal истёк. Войдите снова на шлюзе.';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden =>
+      'У вашей учётной записи нет прав на это действие с данной машиной.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready =>
+      'Эта машина ещё не готова. Обновите список и повторите попытку.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found =>
+      'Этой машины больше нет в команде. Обновите список.';
+
+  @override
+  String get ng_h1cp_cloud_err_busy =>
+      'Эта машина занята другим изменением. Повторите попытку чуть позже.';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable =>
+      'Не удалось связаться с Nous Portal. Проверьте подключение шлюза и повторите попытку.';
+
+  @override
+  String get ng_h1cp_billing_usage_title => 'Использование';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => 'Тариф';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => 'Пополнение';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return 'Осталось $remaining из $total (потрачено $spent)';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return 'Использовано $pct%';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return 'Всего доступно: $amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return 'Продление: $when';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => 'Проверить использование';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => 'Обновить использование';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => 'Подтвердить удалённые списания';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed =>
+      'Для этого действия сначала требуется подтверждение биллинга в Nous Portal.';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => 'Подтвердить в браузере';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting =>
+      'Ожидание кода подтверждения от шлюза…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return 'Откройте Nous Portal и введите код $code, чтобы разрешить доступ к биллингу.';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => 'Открыть страницу подтверждения';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => 'Копировать код';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied =>
+      'Код подтверждения скопирован.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => 'Отменить подтверждение';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted =>
+      'Удалённые списания разрешены. Теперь вы можете повторить изменение.';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      'Разрешение на удалённые списания не выдано. Убедитесь, что у вас права администратора, и разрешите удалённые списания в Nous Portal.';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired =>
+      'Срок действия кода истёк до подтверждения. Запустите подтверждение заново.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled =>
+      'Подтверждение удалённых списаний отменено.';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      'Этот шлюз не поддерживает подтверждение биллинга в приложении. Управляйте биллингом в Nous Portal.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready =>
+      'При этом переходе с карты сразу спишется оплата. Проверьте сумму перед подтверждением.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => 'Перейти на тариф сейчас';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title =>
+      'Подтвердить переход на тариф';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return 'Перейти на $plan ($price/мес.) и списать $amount сейчас с привязанной карты?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return 'Перейти на $plan ($price/мес.) и списать пропорциональную сумму сейчас с привязанной карты?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return 'Перейти на $plan и списать $amount сейчас с привязанной карты?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return 'Перейти на $plan и списать пропорциональную сумму сейчас с привязанной карты?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return 'Изменение ежемесячных кредитов: $delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return 'Выполнен переход на $plan.';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return 'Тариф $plan уже активен.';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      'Для завершения перехода требуется дополнительное подтверждение оплаты в браузере.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery =>
+      'Завершить подтверждение в браузере';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      'Оплата перехода не прошла. Обновите способ оплаты в Nous Portal и повторите попытку.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown =>
+      'Не удалось подтвердить статус перехода. Обновите статус перед повторной попыткой, чтобы избежать двойного списания.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => 'Повторить тот же переход';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      'Повторить тот же запрос на переход с тем же ключом идемпотентности? Новый переход создан не будет.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      'Этот шлюз не поддерживает смену тарифа с доплатой в приложении. Перейдите в Nous Portal.';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return 'Отмена вашего тарифа $plan запланирована на $when.';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return 'Переход вашего тарифа на $plan запланирован на $when.';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => 'Возобновить подписку';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => 'Оставить текущий тариф';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => 'Возобновить подписку?';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return 'Отменить запланированное изменение и оставить автоматическое продление $plan ($price/мес.)?';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return 'Отменить запланированное изменение и оставить автоматическое продление $plan?';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done =>
+      'Подписка возобновлена. Текущий тариф остаётся активным.';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      'Сеанс биллинга Nous Portal истёк или был отозван. Подключитесь повторно в Nous Portal и обновите.';
+
+  @override
+  String get ng_h1cp_billing_open_portal => 'Открыть Nous Portal';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => 'Обновить статус';
+
+  @override
+  String get ng_h1xm_peer_bots_section => 'Боты на других шлюзах';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      'Выберите сохранённый шлюз, чтобы найти ботов-участников для этой комнаты. Активное соединение чата не изменится.';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => 'Парный шлюз';
+
+  @override
+  String get ng_h1xm_peer_discover_action => 'Найти ботов на шлюзе';
+
+  @override
+  String get ng_h1xm_peer_discovering => 'Проверка возможностей парного шлюза…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return 'Не удалось проверить $gateway: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return 'На $gateway не найдено ботов.';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => 'Готов';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return '$gateway пока не может предоставить этого бота: $reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      'Включите API-сервер (gateway.platforms.api_server) и перезапустите Hermes там.';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage =>
+      'Убедитесь, что Hermes может сохранять журналы запусков на том компьютере, и перезапустите его.';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key =>
+      'Убедитесь, что Hermes может создать ключ RoomLink на том компьютере.';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals =>
+      'Включите ручные или умные подтверждения команд (approvals.mode) на том компьютере.';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      'Укажите доступный HTTPS или локальный gateway.room_link_url на том компьютере.';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      'Запустите постоянный шлюз там (hermes gateway run или как службу).';
+
+  @override
+  String get ng_h1xm_peer_setup_update =>
+      'Обновите Hermes на том компьютере и проверьте снова.';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      'Обновите Hermes там, включите API-сервер с gateway.room_link_url и оставьте подтверждения включёнными.';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title =>
+      'Авторизовать межмашинный доступ к комнате?';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return 'Выпустить ограниченные комнатой гранты RoomLink на выбранных парных шлюзах и зарегистрировать их на $home: $targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => 'Авторизовать и добавить';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return 'Комната создана, но $names ещё не присоединился. Используйте повторное подключение в комнате.';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return 'Владелец: $gateway · эпоха $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => 'подключён';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => 'не подключён';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => 'доступ истёк';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => 'офлайн';
+
+  @override
+  String get ng_h1xm_peer_join_section => 'Участники с других машин';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return '$name ещё не присоединился к этой комнате.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return 'Срок доступа $name истёк. Выберите его шлюз и подтвердите выпуск нового гранта.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return 'Шлюз $name недоступен. Следующее сообщение попробует снова, либо можно переподключить его вручную.';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => 'Переподключить участника';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return 'Выберите сохранённый шлюз для $name';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved =>
+      'Сначала добавьте шлюз этого участника и войдите в него, затем повторите.';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return 'Не удалось подключить $name: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return '$name присоединился к комнате.';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return 'Создать новую комнату без $name';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return 'Создать новую комнату без $name?';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      'Создаст новую комнату с оставшимися участниками. Исходная комната будет распущена только после того, как все оставшиеся участники подключатся и подтвердят остановку и отзыв доступа. Прежние сообщения не копируются.';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button =>
+      'Создать новую комнату';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept =>
+      'Новая комната создана, но исходная сохранена, так как не все участники завершили перенос.';
+
+  @override
+  String get ng_h1xm_room_authority_lost => 'Владелец комнаты изменился';
+
+  @override
+  String get ng_h1xm_room_authority_claimed => 'Владение комнатой принято';
+
+  @override
+  String get ng_h1xm_bots_relay_action => 'Межшлюзовой обмен и доставки';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => 'Межшлюзовой обмен и доставки';
+
+  @override
+  String get ng_h1xm_waits_title => 'Ожидание коллег';
+
+  @override
+  String get ng_h1xm_waits_empty => 'Нет незавершённых доставок коллегам.';
+
+  @override
+  String get ng_h1xm_waits_queued => 'В очереди';
+
+  @override
+  String get ng_h1xm_waits_claimed => 'Принято';
+
+  @override
+  String get ng_h1xm_waits_working => 'В работе';
+
+  @override
+  String get ng_h1xm_waits_approval => 'Ждёт вас — одобрите или отклоните';
+
+  @override
+  String get ng_h1xm_waits_clarify => 'Ждёт вас — ответьте на вопрос';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return 'Ошибка: $reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => 'Исход неизвестен';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      'Ничто отсюда не пересылается автоматически. Неизвестный исход означает, что коллега уже мог выполнить запрос — откройте его чат перед повторной просьбой.';
+
+  @override
+  String get ng_h1xm_waits_stale =>
+      'Не удалось обновить — показано последнее известное состояние.';
+
+  @override
+  String get ng_h1xm_waits_open => 'Открыть';
+
+  @override
+  String get ng_h1xm_waits_dismiss => 'Скрыть';
+
+  @override
+  String get ng_h1xm_waits_unsupported =>
+      'Этот шлюз не предоставляет статус доставок коллегам.';
+
+  @override
+  String get ng_h1xm_dm_section => 'Межшлюзовое ЛС боту';
+
+  @override
+  String get ng_h1xm_dm_target_bot => 'Целевой бот';
+
+  @override
+  String get ng_h1xm_dm_message_label => 'Сообщение';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return 'Отправить прямое сообщение от @$sender боту на выбранном парном шлюзе';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => 'Отправить межшлюзовое ЛС';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => 'Отправить межшлюзовое ЛС боту?';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return 'Доставить это сообщение от @$sender ($home) боту @$target на $peer?';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return 'Доставлено @$target: $reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return 'Принято @$target ($status). Проверьте его чат для ответа.';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return 'Доставка @$target не удалась: $reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return 'Исход доставки @$target неизвестен. Не отправляйте повторно автоматически — сначала проверьте чат целевого бота.';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section =>
+      'Синхронизация списков и ретрансляция исходящих';
+
+  @override
+  String get ng_h1xm_relay_sync_action => 'Синхронизировать списки';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title =>
+      'Синхронизировать списки агентов между шлюзами?';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return 'Обменяться хэндлами и именами агентов между $home и $peer, чтобы боты могли обращаться друг к другу через шлюзы?';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return 'Синхронизировано локальных агентов: $homeCount, парных: $peerCount.';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => 'Переслать исходящие';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge => 'Есть исходящие сообщения';
+
+  @override
+  String get ng_h1xm_relay_drain_empty =>
+      'В исходящих нет ожидающих межшлюзовых конвертов.';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return 'Обработано исходящих конвертов: $count.';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers =>
+      'Добавьте ещё одно авторизованное подключение шлюза, чтобы использовать межшлюзовые комнаты и ретрансляцию.';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh =>
+      'Сохранённые пир-подключения изменились. Выберите и подтвердите обновлённый пир снова.';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      'Попарная синхронизация списков отключена, так как при синхронизации шлюзы полностью перезаписывают удалённый список и удаляют других пиров.';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => 'Выполняется миграция';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready =>
+      'Готово к завершению миграции';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain =>
+      'Подтверждение завершения миграции';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked =>
+      'Миграция требует внимания';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return 'Исходная комната: $room ($status)';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return 'активна · рев. $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => 'распущена';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => 'изменена на сервере';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => 'статус не проверен';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return 'Повторно подключите всех оставшихся peer-ботов ($peers) перед завершением миграции. Само по себе переподключение не закрывает исходную комнату.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return 'Эта замещающая комната больше не содержит всех оставшихся peer-ботов ($peers). Исходная комната сохранена.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      'Все оставшиеся peer-боты подключены. Завершите миграцию, когда будете готовы закрыть исходную комнату.';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => 'Завершить миграцию';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action =>
+      'Повторить завершение';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action =>
+      'Проверить исходную комнату';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action =>
+      'Открыть исходную комнату';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => 'Скрыть миграцию';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title =>
+      'Завершить миграцию и закрыть исходную комнату?';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return 'К замещающей комнате $replacement подключены все оставшиеся peer-участники. Закрытие исходной комнаты $original остановит её работу, отзовёт доступ peer-ботов и навсегда распустит её.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button =>
+      'Закрыть исходную комнату';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title =>
+      'Скрыть отслеживание миграции?';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return 'Исходная комната $original не будет закрыта и останется на сервере без изменений. Удалить это напоминание с этого устройства?';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => 'Скрыть';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return 'Миграция завершена — исходная комната $original закрыта.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return 'Исходная комната $original изменилась после начала миграции ($detail). Миграция безопасно прервана, чтобы не закрыть изменённую комнату. Откройте исходную комнату для проверки или скройте это уведомление.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return 'Исходная комната $original уже распущена. Дополнительных действий не требуется.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return 'Не удалось подтвердить, завершилось ли закрытие $original. Повторите попытку, чтобы безопасно проверить состояние исходной комнаты.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority =>
+      'изменился шлюз полномочий';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch =>
+      'изменилась эпоха полномочий';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => 'изменилась ревизия';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => 'изменился состав';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return 'Не удалось закрыть исходную комнату $original: $reason. Исходная комната сохранена; повторите попытку позже.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      'Подключение или учётная запись изменились. Откройте комнату снова под учётной записью-владельцем для управления миграцией.';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      'Эта замещающая комната распущена, поэтому миграцию нельзя завершить отсюда.';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return 'Не удалось проверить исходную комнату $original: $reason. Повторите проверку.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return 'Для этой комнаты создана замещающая комната ($replacement, без $removed).';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action => 'Открыть замену';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      'Не удалось сохранить состояние переноса комнаты на этом устройстве. Повторите попытку, когда хранилище устройства станет доступно.';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      'Не удалось проверить клиентский сертификат или учетные данные этого подключения для переноса комнаты.';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return 'Кэш тёплый · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => 'Кэш холодный';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return 'Кэш промпта тёплый, осталось $time';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => 'Кэш промпта холодный';
+
+  @override
+  String get ng_cacheui_setting_status_title => 'Состояние кэша промпта';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle =>
+      'Показывать над шкалой контекста, тёплый кэш промпта или холодный';
+
+  @override
+  String get ng_cacheui_setting_animate_title => 'Анимация значка кэша';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle =>
+      'Плавная анимация пламени и снежинки на значке кэша';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint =>
+      'Включите состояние кэша промпта, чтобы анимировать значок';
+
+  @override
+  String get ng_discover_title => 'Обзор';
+
+  @override
+  String get ng_discover_more_subtitle =>
+      'Поиск и установка плагинов, инструментов и навыков';
+
+  @override
+  String get ng_discover_skills_tab => 'Навыки';
+
+  @override
+  String get ng_discover_plugins_tab => 'Плагины';
+
+  @override
+  String get ng_discover_filter_all => 'Все';
+
+  @override
+  String get ng_discover_filter_available => 'Доступные';
+
+  @override
+  String get ng_discover_filter_installed => 'Установленные';
+
+  @override
+  String get ng_discover_search_skills_hint => 'Поиск навыков';
+
+  @override
+  String get ng_discover_search_plugins_hint => 'Поиск плагинов';
+
+  @override
+  String get ng_discover_source_filter_label => 'Источник';
+
+  @override
+  String get ng_discover_source_all => 'Все источники';
+
+  @override
+  String get ng_discover_tier_filter_label => 'Уровень';
+
+  @override
+  String get ng_discover_tier_all => 'Все уровни';
+
+  @override
+  String get ng_discover_category_filter_label => 'Категория';
+
+  @override
+  String get ng_discover_category_all => 'Все категории';
+
+  @override
+  String get ng_discover_status_installed => 'Установлен';
+
+  @override
+  String get ng_discover_status_enabled => 'Включён';
+
+  @override
+  String get ng_discover_status_disabled => 'Отключён';
+
+  @override
+  String get ng_discover_status_needs_setup => 'Требуется настройка';
+
+  @override
+  String get ng_discover_status_restart_required => 'Требуется перезапуск';
+
+  @override
+  String get ng_discover_status_update_available => 'Доступно обновление';
+
+  @override
+  String get ng_discover_badge_featured => 'Рекомендуемое';
+
+  @override
+  String get ng_discover_source_gateway => 'Каталог шлюза';
+
+  @override
+  String get ng_discover_source_public_feed => 'Официальный каталог Hermes';
+
+  @override
+  String get ng_discover_check_updates => 'Проверить обновления';
+
+  @override
+  String get ng_discover_checking_updates => 'Проверка обновлений…';
+
+  @override
+  String get ng_discover_no_updates => 'Обновлений нет.';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count обновлений доступно',
+      many: '$count обновлений доступно',
+      few: '$count обновления доступно',
+      one: '$count обновление доступно',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return 'Ошибка проверки обновлений: $error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable =>
+      'Не удалось завершить проверку. Проверьте подключение и повторите попытку.';
+
+  @override
+  String get ng_discover_update_check_partial =>
+      'Не удалось проверить некоторые установленные плагины. Повторите попытку позже.';
+
+  @override
+  String get ng_discover_empty_title => 'Пока ничего нет';
+
+  @override
+  String get ng_discover_empty_filtered =>
+      'Нет элементов, соответствующих запросу или фильтрам.';
+
+  @override
+  String get ng_discover_clear_filters => 'Сбросить фильтры';
+
+  @override
+  String get ng_discover_error_title => 'Не удалось загрузить каталог';
+
+  @override
+  String get ng_discover_permission_denied_title => 'Доступ запрещён';
+
+  @override
+  String get ng_discover_permission_denied_body =>
+      'Шлюз запретил доступ к каталогу. Проверьте права учётной записи и повторите попытку.';
+
+  @override
+  String get ng_discover_unsupported_skills =>
+      'Этот шлюз не поддерживает каталог поиска навыков. Установленные навыки остаются доступны.';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return 'Не удалось загрузить каталог шлюза и официальную ленту плагинов ($detail). Вы можете установить плагин из проверенного Git-репозитория или управлять установленными ниже.';
+  }
+
+  @override
+  String get ng_discover_retry => 'Повторить';
+
+  @override
+  String get ng_discover_refresh => 'Обновить';
+
+  @override
+  String get ng_discover_details => 'Подробнее';
+
+  @override
+  String get ng_discover_install => 'Установить';
+
+  @override
+  String get ng_discover_installing => 'Установка…';
+
+  @override
+  String get ng_discover_enable => 'Включить';
+
+  @override
+  String get ng_discover_disable => 'Отключить';
+
+  @override
+  String get ng_discover_update => 'Обновить';
+
+  @override
+  String get ng_discover_remove => 'Удалить';
+
+  @override
+  String get ng_discover_install_from_git => 'Установить из Git';
+
+  @override
+  String get ng_discover_git_source_label => 'Репозиторий или owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo или owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label =>
+      'Закреплённый SHA коммита (40 hex, необязательно)';
+
+  @override
+  String get ng_discover_git_ref_hint =>
+      'Оставьте пустым, чтобы сначала определить точный коммит. Имена веток запрещены.';
+
+  @override
+  String get ng_discover_git_ref_invalid =>
+      'Ссылка на коммит должна быть полным 40-символьным hex SHA. Имена веток запрещены.';
+
+  @override
+  String get ng_discover_inspect_action => 'Проверить источник';
+
+  @override
+  String get ng_discover_inspecting => 'Проверка источника…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      'Этот URL использует незашифрованную или локальную схему. Предпочитайте https:// или git@.';
+
+  @override
+  String get ng_discover_detail_origin => 'Источник';
+
+  @override
+  String get ng_discover_detail_version => 'Версия';
+
+  @override
+  String get ng_discover_detail_commit_ref => 'Закреплённый коммит';
+
+  @override
+  String get ng_discover_detail_installed_ref => 'Установленный коммит';
+
+  @override
+  String get ng_discover_detail_platforms => 'Платформы';
+
+  @override
+  String get ng_discover_detail_requires_hermes => 'Требуется Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => 'Возможности и права';
+
+  @override
+  String get ng_discover_detail_setup_env =>
+      'Требуется настройка (переменные окружения)';
+
+  @override
+  String get ng_discover_detail_known_issues =>
+      'Настройка и известные ограничения';
+
+  @override
+  String get ng_discover_detail_instructions =>
+      'Инструкции навыка (только чтение)';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return 'Файлы ($count)';
+  }
+
+  @override
+  String get ng_discover_detail_docs => 'Открыть документацию';
+
+  @override
+  String get ng_discover_detail_components => 'Обнаруженные компоненты';
+
+  @override
+  String get ng_discover_detail_component_agent => 'Плагин агента';
+
+  @override
+  String get ng_discover_detail_component_desktop =>
+      'Десктопная часть UI (не запускается на телефоне)';
+
+  @override
+  String get ng_discover_plugin_code_warning =>
+      'Плагины выполняют код на хосте шлюза и могут потребовать ручного перезапуска шлюза для активации.';
+
+  @override
+  String get ng_discover_not_running_note =>
+      '«Установлен» не означает «работает», пока плагин не включён и не выполнен требуемый перезапуск.';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return 'Установить $name?';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return 'Целевой шлюз: $target\nИсточник: $source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return 'Закреплённый коммит: $sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return 'Это удалит $name с $target. Установленные файлы и конфигурация на шлюзе могут быть удалены или отключены.';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      'Результат установки неизвестен (потеряно соединение или истекло время ожидания). Сначала обновите список.';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return 'Установка запущена на $target. Обновите список для подтверждения.';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return '$name установлен на $target.';
+  }
+
+  @override
+  String get ng_discover_restart_banner =>
+      'Для активации изменений требуется перезапуск шлюза. Перезапустите его вручную в разделе операций хоста.';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return 'Требуется настройка $name: укажите $items.';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return 'Заблокировано в каталоге: $reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed =>
+      'Выбранный шлюз или учётная запись изменились. Открытые детали закрыты.';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return 'Предупреждение безопасности для $name';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return 'Целевой шлюз: $target\nЗамечания: $findings\n\nВсё равно установить?';
+  }
+
+  @override
+  String get ng_discover_pending_install => 'Ожидание…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => 'Результат неизвестен';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return 'Установка выполняется на $target. Обновите для проверки.';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return 'Ошибка установки: $detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return 'Установка при предупреждении недоступна через этот шлюз (--yes не передаёт --force).\n\nПроверьте результаты на хосте и при доверии выполните вручную:\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return '$name отключён в конфигурации; активные обработчики продолжат работу до ручного перезапуска шлюза.';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      'Отключён в конфигурации; активные обработчики работают до ручного перезапуска.';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return '$name на диске, но из-за отсутствующих зависимостей требуется ручной перезапуск шлюза: $deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return '$name обновлён на диске. Перезапустите шлюз вручную для активации.';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return 'Источник каталога для $name изменился до отправки. Обновите и подтвердите снова.';
+  }
+
+  @override
+  String get ng_discover_notice_title => 'Открыть публичные каталоги?';
+
+  @override
+  String get ng_discover_notice_body =>
+      'Раздел «Обзор» обращается к hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh, а также к GitHub и медиахостингам для показа изображений и демо-видео. Передаётся только поисковый запрос — учётные данные, cookie, чаты и ID устройства не отправляются.';
+
+  @override
+  String get ng_discover_notice_continue => 'Продолжить';
+
+  @override
+  String get ng_discover_notice_not_now => 'Не сейчас';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return 'Установка выполняется на $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => 'Сменить';
+
+  @override
+  String get ng_discover_disconnected_banner =>
+      'Нет подключения к Hermes. Вы можете просматривать каталоги, но установка недоступна.';
+
+  @override
+  String get ng_discover_disconnected_reason =>
+      'Подключитесь к Hermes для установки';
+
+  @override
+  String get ng_discover_search_hint =>
+      'Поиск плагинов, инструментов и навыков';
+
+  @override
+  String get ng_discover_kind_all => 'Все';
+
+  @override
+  String get ng_discover_kind_plugins => 'Плагины';
+
+  @override
+  String get ng_discover_kind_tools => 'Инструменты';
+
+  @override
+  String get ng_discover_kind_skills => 'Навыки';
+
+  @override
+  String get ng_discover_kind_plugin_singular => 'Плагин';
+
+  @override
+  String get ng_discover_kind_tool_singular => 'Инструмент';
+
+  @override
+  String get ng_discover_kind_skill_singular => 'Навык';
+
+  @override
+  String get ng_discover_cat_browser => 'Браузер';
+
+  @override
+  String get ng_discover_cat_writing => 'Тексты';
+
+  @override
+  String get ng_discover_cat_design => 'Дизайн';
+
+  @override
+  String get ng_discover_cat_coding => 'Код';
+
+  @override
+  String get ng_discover_cat_research => 'Исследования';
+
+  @override
+  String get ng_discover_cat_data => 'Данные';
+
+  @override
+  String get ng_discover_cat_productivity => 'Продуктивность';
+
+  @override
+  String get ng_discover_cat_media => 'Медиа';
+
+  @override
+  String get ng_discover_cat_voice => 'Голос';
+
+  @override
+  String get ng_discover_cat_memory => 'Память';
+
+  @override
+  String get ng_discover_cat_automation => 'Автоматизация';
+
+  @override
+  String get ng_discover_cat_models => 'Модели';
+
+  @override
+  String get ng_discover_cat_messaging => 'Мессенджеры';
+
+  @override
+  String get ng_discover_cat_desktop => 'Рабочий стол';
+
+  @override
+  String get ng_discover_section_for_you => 'Для вас';
+
+  @override
+  String get ng_discover_section_popular => 'Популярное';
+
+  @override
+  String get ng_discover_section_official_verified =>
+      'Официальные и проверенные';
+
+  @override
+  String get ng_discover_section_new => 'Новое';
+
+  @override
+  String get ng_discover_section_new_catalogue => 'Новое с последнего визита';
+
+  @override
+  String get ng_discover_section_browse_sh => 'Навыки для сайтов (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'Центр навыков Hermes';
+
+  @override
+  String get ng_discover_section_search_results => 'Результаты поиска';
+
+  @override
+  String get ng_discover_tier_official => 'Официальный';
+
+  @override
+  String get ng_discover_tier_verified => 'Проверенный';
+
+  @override
+  String get ng_discover_tier_community => 'Сообщество';
+
+  @override
+  String get ng_discover_tier_unknown => 'Не проверено';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      'Поддерживается Nous Research и закреплён за проверенным коммитом.';
+
+  @override
+  String get ng_discover_tier_verified_desc =>
+      'Проверен Nous Research или подтверждён каталогом.';
+
+  @override
+  String get ng_discover_tier_community_desc =>
+      'Опубликован сообществом. Hermes проверяет его перед установкой.';
+
+  @override
+  String get ng_discover_tier_unknown_desc =>
+      'Каталог не указал уровень доверия. Hermes проверяет его перед установкой.';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'Каталог Hermes';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'Центр Hermes';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '$count загрузок';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '$count установок';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '$count звёзд';
+  }
+
+  @override
+  String get ng_discover_stale_cache => 'Офлайн-копия';
+
+  @override
+  String get ng_discover_section_error => 'Не удалось загрузить этот каталог.';
+
+  @override
+  String get ng_discover_no_results =>
+      'Подходящие плагины, инструменты или навыки не найдены.';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return 'Автор: $maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => 'Что добавляется';
+
+  @override
+  String get ng_discover_adds_tools => 'Инструменты';
+
+  @override
+  String get ng_discover_adds_hooks => 'Хуки';
+
+  @override
+  String get ng_discover_adds_middleware => 'Промежуточное ПО';
+
+  @override
+  String get ng_discover_requires_env => 'Необходимые переменные среды';
+
+  @override
+  String get ng_discover_known_issues => 'Известные проблемы';
+
+  @override
+  String get ng_discover_screenshots => 'Снимки экрана';
+
+  @override
+  String get ng_discover_demo => 'Демо';
+
+  @override
+  String get ng_discover_play_demo => 'Воспроизвести демо';
+
+  @override
+  String get ng_discover_open_external_video =>
+      'Открыть видео во внешнем плеере';
+
+  @override
+  String get ng_discover_open_docs => 'Открыть документацию';
+
+  @override
+  String get ng_discover_skill_preview => 'Предпросмотр SKILL.md';
+
+  @override
+  String get ng_discover_installed => 'Установлено';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return 'Установить $name?';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return 'Установить $name из $directory ($tier) на $target.';
+  }
+
+  @override
+  String get ng_discover_community_warning =>
+      'Не проверено Nous; Hermes просканирует перед установкой.';
+
+  @override
+  String get ng_discover_install_refused => 'Установка отклонена';
+
+  @override
+  String get ng_discover_scan_blocked => 'Заблокировано проверкой безопасности';
+
+  @override
+  String get ng_discover_consent_title =>
+      'Требуются дополнительные возможности';
+
+  @override
+  String get ng_discover_consent_accept => 'Принять и установить';
+
+  @override
+  String get ng_discover_close => 'Закрыть';
+
+  @override
+  String get ng_discover_setting_title => 'Публичные каталоги «Обзора»';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      'Разрешить «Обзору» обращаться к hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh и GitHub/медиахостингам. Выключение немедленно прекращает внешние запросы.';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return 'вход $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return 'выход $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count инструмента',
+      many: '$count инструментов',
+      few: '$count инструмента',
+      one: '$count инструмент',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported =>
+      'Для вложения изображений требуется активная сессия шлюза.';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed =>
+      'Не удалось загрузить изображение. Удалите его или повторите попытку.';
+
+  @override
+  String get ng_gap_clarify_request_expired => 'Этот вопрос больше не активен.';
+
+  @override
+  String get ng_gap_clarify_picker_busy =>
+      'Завершите текущий выбор изображения перед открытием нового.';
+
+  @override
+  String get ng_free_models_title => 'Бесплатные модели';
+
+  @override
+  String get ng_free_models_subtitle =>
+      'Мониторинг бесплатных моделей ваших провайдеров и назначений';
+
+  @override
+  String get ng_free_models_notify_new_title => 'Новые бесплатные модели';
+
+  @override
+  String get ng_free_models_notify_new_hint =>
+      'Уведомлять о появлении новой бесплатной модели у настроенных провайдеров';
+
+  @override
+  String get ng_free_models_notify_unavailable_title =>
+      'Назначенная бесплатная модель недоступна';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint =>
+      'Уведомлять, если назначенная бесплатная модель удалена или стала платной';
+
+  @override
+  String get ng_free_models_consent_title =>
+      'Прямая проверка каталогов провайдеров';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'Ares отправляет только неаутентифицированные GET-запросы к публичным каталогам моделей провайдеров. Чаты, запросы, API-ключи, токены шлюза и cookie не передаются.';
+
+  @override
+  String get ng_free_models_consent_accept => 'Продолжить и загрузить каталоги';
+
+  @override
+  String get ng_free_models_consent_enable => 'Разрешить и включить';
+
+  @override
+  String get ng_free_models_automotive_blocked =>
+      'Просмотр каталога бесплатных моделей и фоновые проверки недоступны в припаркованном автомобильном режиме.';
+
+  @override
+  String get ng_free_models_refresh => 'Обновить каталоги';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return 'Последняя проверка: $time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => 'Ещё не проверялось';
+
+  @override
+  String get ng_free_models_checking => 'Проверка каталогов…';
+
+  @override
+  String get ng_free_models_stale => 'Устарело';
+
+  @override
+  String get ng_free_models_search_hint => 'Поиск моделей, ID или провайдеров';
+
+  @override
+  String get ng_free_models_filter_all_providers => 'Все провайдеры';
+
+  @override
+  String get ng_free_models_filter_all => 'Все доступные';
+
+  @override
+  String get ng_free_models_filter_new => 'Новые';
+
+  @override
+  String get ng_free_models_filter_assigned => 'Назначенные';
+
+  @override
+  String get ng_free_models_filter_removed => 'Удалённые';
+
+  @override
+  String get ng_free_models_filter_paid => 'Больше не бесплатная';
+
+  @override
+  String get ng_free_models_providers_heading => 'Настроенные провайдеры';
+
+  @override
+  String get ng_free_models_no_providers =>
+      'В этом профиле шлюза не найдено настроенных провайдеров.';
+
+  @override
+  String get ng_free_models_unsupported_pricing =>
+      'Каталог цен не поддерживается';
+
+  @override
+  String get ng_free_models_provider_error =>
+      'Ошибка проверки — показан последний корректный снимок';
+
+  @override
+  String get ng_free_models_assigned_heading => 'Назначенные бесплатные модели';
+
+  @override
+  String get ng_free_models_available_heading => 'Доступные бесплатные модели';
+
+  @override
+  String get ng_free_models_empty_models =>
+      'Подходящие бесплатные модели не найдены.';
+
+  @override
+  String get ng_free_models_status_free => 'Бесплатно';
+
+  @override
+  String get ng_free_models_status_new => 'Новая бесплатная';
+
+  @override
+  String get ng_free_models_status_removed => 'Удалена';
+
+  @override
+  String get ng_free_models_status_paid => 'Стала платной';
+
+  @override
+  String get ng_free_models_status_rate_limited => 'Ограничение частоты';
+
+  @override
+  String get ng_free_models_status_unknown => 'Цена неизвестна';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return 'Контекст $count';
+  }
+
+  @override
+  String get ng_free_models_tools => 'Инструменты';
+
+  @override
+  String get ng_free_models_reasoning => 'Рассуждение';
+
+  @override
+  String get ng_free_models_allocations_heading => 'Назначения в Ares';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return 'Частичный список: $reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => 'Открыть цены провайдера';
+
+  @override
+  String get ng_free_models_open_models => 'Открыть управление моделями';
+
+  @override
+  String get ng_free_models_open_agents => 'Открыть агентов';
+
+  @override
+  String get ng_free_models_open_providers => 'Открыть провайдеров';
+
+  @override
+  String get ng_free_models_master_off_hint =>
+      'Уведомления на устройстве отключены в Настройки → Уведомления.';
+
+  @override
+  String get ng_free_models_open_settings => 'Настройки уведомлений';
+
+  @override
+  String get ng_free_models_permission_denied_hint =>
+      'ОС отклонила разрешение на уведомления.';
+
+  @override
+  String get ng_free_models_grant_permission => 'Разрешить уведомления';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      'Проверки выполняются примерно каждые 60 минут (по возможностям ОС; приостанавливаются при принудительной остановке или ограничениях батареи) и при возврате в приложение, если данные устарели. Публичные лимиты не гарантируют квоту аккаунта.';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$count новых бесплатных моделей на $provider';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return 'Новая бесплатная модель на $provider';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title =>
+      'Назначенная бесплатная модель удалена';
+
+  @override
+  String get ng_free_models_paid_alert_title =>
+      'Назначенная бесплатная модель стала платной';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — используется в: $targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account =>
+      'Переключитесь обратно на этот шлюз и профиль, чтобы открыть это уведомление.';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return 'Псевдоним $alias → $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => 'Обзор бесплатных моделей';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'Нет подходящих групповых чатов. Нажмите +, чтобы создать или присоединиться.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Этот шлюз не поддерживает групповые чаты.';
+
+  @override
+  String get ng_group_workspace_expand => 'Показать работающих агентов';
+
+  @override
+  String get ng_group_workspace_collapse => 'Скрыть работающих агентов';
+
+  @override
+  String get ng_group_workspace_no_active => 'Нет работающих агентов';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => 'Текущий чат недоступен';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Ссылки на задачи комнаты недоступны на этом шлюзе.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return 'Активных агентов: $count';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Развернуть групповые чаты';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Свернуть групповые чаты';
+
+  @override
+  String get ng_group_feedback_checking => 'Проверка состояния выполнения';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Обновления недоступны · повторная попытка';
+
+  @override
+  String get ng_group_feedback_stopping => 'Остановка';
+
+  @override
+  String get ng_group_feedback_attention => 'Требуется внимание';
+
+  @override
+  String get ng_group_feedback_round_limit => 'Пауза · лимит раундов';
+
+  @override
+  String get ng_group_feedback_message_limit => 'Пауза · лимит сообщений';
+
+  @override
+  String get ng_group_feedback_time_limit => 'Пауза · лимит времени';
+
+  @override
+  String get ng_group_feedback_provider_limit => 'Пауза · лимит провайдера';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Нет доступных ходов · завершение не подтверждено';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Проверено $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Последняя активность: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Нет доступных ходов';
+
+  @override
+  String get ng_room_tasks_empty => 'Нет подтверждённых задач комнаты';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'Не удалось прочитать ссылки или сведения о задачах комнаты';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return 'заблокировано: $count';
+  }
+
+  @override
+  String get managed_server_title => 'Отдельный сервер под управлением Ares';
+
+  @override
+  String get managed_server_existing_core =>
+      'Обновление этого хоста следует установленному источнику и не может установить ядро общего контекста Ares. Можно выбрать отдельный управляемый сервер. Исходное подключение сохранится.';
+
+  @override
+  String get managed_server_body =>
+      'Установка только по согласию через SSH с проверенным ключом хоста для обычных учётных записей Linux/macOS с Python 3.11+, Git, Bash и Curl. Создаёт отдельную среду и каталог данных. Не копирует и не меняет ключи провайдеров, историю, профили, службы и существующие установки Hermes. Провайдеры настраиваются отдельно. Встроенный Android, Docker/системные установки и публичные слушатели не поддерживаются. Версия 1 запускается только на loopback; для удалённого доступа нужен отдельно настроенный защищённый туннель. Подключение автоматически не добавляется. Существующие управляемые версии, занятые и неизвестные операции не перезаписываются.';
+
+  @override
+  String get managed_server_install => 'Установить отдельный сервер';
+
+  @override
+  String get managed_server_start =>
+      'Запустить на loopback (отдельное согласие)';
+
+  @override
+  String get managed_server_receipt =>
+      'Прочитать квитанцию существующей операции';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'Подтвердите учётную запись SSH $identity и независимо проверенный ключ хоста:\n$fingerprint\n\nУстановить $release только в ~/.local/share/ares-server. Загрузки и зависимости остаются в этом каталоге. Без root/sudo и автоматического переноса. После закрытия уже разрешённый удалённый шаг может завершиться; прочитайте квитанцию вместо повторной установки. Установка не запускает сервер.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      'Запустить только подготовленный и проверенный сервер Ares на аутентифицированном loopback. Исходный сервер не перезапускается; публичный/LAN-доступ, провайдеры, общий доступ и подключения не настраиваются. Новая сессия — не исходный чат. При потере ответа прочитайте квитанцию; не запускайте вторую копию.';
+
+  @override
+  String get managed_server_progress =>
+      'Операция допущена. Ожидание точной постоянной квитанции и нативной проверки…';
+
+  @override
+  String get managed_server_staged =>
+      'Отдельный сервер подготовлен. Аутентифицированные runtime.describe и chat.bridge.describe проверены во временном каталоге данных. Управляемая среда ещё не запущена. Для запуска нужно отдельное согласие.';
+
+  @override
+  String get managed_server_ready =>
+      'Управляемый сервер запущен на loopback. Нативные проверки с аутентификацией пройдены; общий доступ выключен. Провайдер и защищённый туннель настраиваются отдельно. Исходное подключение не изменено.';
+
+  @override
+  String get managed_server_unknown =>
+      'Проверенного результата нет. Хост, ключ, загрузка или квитанция могут быть недоступны либо учётная запись изменилась. Не переустанавливайте и не запускайте вторую копию. Прочитайте существующую квитанцию через ту же проверенную учётную запись SSH.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return 'Управляемая операция отклонена: $reason. Совместимость и подключение не подтверждены.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      'Отдельный сервер общего контекста Ares по согласию через проверенный SSH. Существующие серверы, провайдеры и история не меняются. Установка и запуск на loopback требуют отдельных согласий; без автоматического переноса и публичного слушателя.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Трекпад';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Перетаскивайте для перемещения курсора. Коснитесь для щелчка.';
+
+  @override
+  String get ng_host_browser_click => 'Нажать';
+
+  @override
+  String get whats_new_531_html_files =>
+      'HTML-файлы открываются как готовые страницы с переключателем просмотра исходного кода.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'В группах с ведущим результаты завершённой работы автоматически возвращаются ведущему в пределах лимитов комнаты. Требуется обновлённый сервер.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'В управлении удалённым браузером появилась сенсорная панель. Обновлённый плагин сохраняет точную точку нажатия.';
+
+  @override
+  String get group_hide_idle => 'Скрывать записи о пропуске хода';
+
+  @override
+  String get group_push_messages => 'Групповые сообщения в фоне';
+
+  @override
+  String get group_push_idle => 'Уведомлять о пропусках (все выбранные группы)';
+
+  @override
+  String get group_push_disclosure =>
+      'Сначала включите фоновые уведомления в настройках. Нужны обновлённый сервер и явное разрешение оператора для этой комнаты. При изменении выбора зашифрованное согласие обновляется, а старые уведомления удаляются.';
+
+  @override
+  String get group_task_actions => 'Задачи';
+
+  @override
+  String get group_task_create => 'Создать задачу';
+
+  @override
+  String get group_task_assign => 'Назначить / переназначить задачу';
+
+  @override
+  String get group_task_board => 'Доска';
+
+  @override
+  String get group_task_card => 'Задача';
+
+  @override
+  String get group_task_title => 'Название';
+
+  @override
+  String get group_task_description => 'Описание';
+
+  @override
+  String get group_task_agent => 'Агент';
+
+  @override
+  String get group_task_close => 'Закрыть';
+
+  @override
+  String get group_task_scheduling =>
+      'Сервер планирует назначенные задачи. Переназначение может остановить текущего исполнителя. Сохранение не подтверждает запуск агента.';
+
+  @override
+  String get group_task_board_only =>
+      'Только задача на доске: сервер не поддерживает привязку созданных вручную задач к группе. Доска и ID задачи видны до закрытия окна.';
+
+  @override
+  String get group_task_peer =>
+      'Локальный Kanban API этого сервера не поддерживает назначение удалённых агентов.';
+
+  @override
+  String get group_task_saved => 'Сохранено и проверено';
+
+  @override
+  String get group_task_failed =>
+      'Недоступно или изменено. Закройте и откройте снова для обновления прав и целей.';
+
+  @override
+  String get group_task_unverified =>
+      'Не удалось проверить результат записи. Проверьте доску перед созданием другой задачи.';
+
+  @override
+  String get group_task_open_board => 'Открыть задачу на доске';
+
+  @override
+  String get ng_wheel_list_view => 'Список';
+
+  @override
+  String get ng_wheel_picker_view => 'Колесо';
+
+  @override
+  String get ng_wheel_previous => 'Предыдущий';
+
+  @override
+  String get ng_wheel_next => 'Следующий';
+
+  @override
+  String get maintenance_title => 'Обслуживание сервера по SSH';
+
+  @override
+  String get maintenance_body =>
+      'Обновляется существующий сервер, а не второй. Проверенная дельта сохраняет независимые изменения провайдеров и настройки. Поддерживаются собственные gateway и dashboard launchd в macOS, обычные пользовательские службы systemd Linux и проверенные ручные нативные gateway. Серверы Windows, неизвестные и занятые процессы отклоняются. Принимается только база 750c82d8 в ~/.hermes/hermes-agent. Используйте имя узла этого подключения. Подготовка не меняет Core. Остановка/применение и запуск требуют отдельных согласий.';
+
+  @override
+  String get maintenance_stage => 'Подготовить проверенную дельту';
+
+  @override
+  String get maintenance_stop_apply => 'Остановить сервер и применить';
+
+  @override
+  String get maintenance_activate => 'Разрешить запуск';
+
+  @override
+  String get maintenance_rollback =>
+      'Восстановить проверенные файлы; оставить сервер остановленным';
+
+  @override
+  String get maintenance_staged =>
+      'Подготовлено. Core не изменён, сервер не остановлен.';
+
+  @override
+  String get maintenance_applied =>
+      'Применено. Сервер недоступен. Для запуска нужно отдельное согласие.';
+
+  @override
+  String get maintenance_activated =>
+      'Запущено, но аутентифицированная работающая функция ещё не проверена. Прочитайте квитанцию; не запускайте повторно.';
+
+  @override
+  String get maintenance_unknown =>
+      'Результат неизвестен. Прочитайте сохранённую квитанцию. Не повторяйте изменяющую операцию. При частичных изменениях сервер остаётся остановленным до проверки владельцем.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'Gateway, собственный dashboard и все профили станут недоступны. Используется нативная остановка без согласия на прерывание; политика завершения супервизора не меняется. Дельта применяется только после подтверждённой остановки всех известных процессов. Занятое, неизвестное или конфликтное состояние отклоняется. Без автоматического запуска. Разрешить остановку и применение?';
+
+  @override
+  String get maintenance_activate_consent =>
+      'Запустить те же собственные службы с проверенными файлами? Ares проверит работающие процессы и аутентифицированную функцию Core. Модель, провайдеры, настройки и комнаты не изменятся.';
+
+  @override
+  String get maintenance_restart_old =>
+      'Разрешить запуск восстановленного Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'Запустить те же службы с точно восстановленными старыми файлами? Ares проверит старые хеши и работающий процесс. Это откат, а не подтверждение готовности новой функции Core.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'Восстановленный Core работает и проверен. Готовность новой функции не заявляется.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Старые файлы восстановлены и проверены. Сервер остаётся недоступным; запуск старого Core требует отдельного согласия.';
+
+  @override
+  String get maintenance_new_action =>
+      'Проверить завершённое действие и разрешить новый запрос';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Повторно проверить итоговую квитанцию, текущие хеши файлов и работающий сервер перед закрытием завершённого действия. Ничего не останавливается, не применяется и не запускается. Неизвестные или незавершённые изменения остаются заблокированными. Новый запрос требует отдельного согласия.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'В групповых чатах появилась постоянная жёлтая (активные) или красная (заблокированные) полоса Канбан, которая раскрывает задачи и агентов и открывает проверенные чаты воркеров при поддержке совместимого шлюза.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'В раскрытой панели активности группы теперь отображаются все работающие агенты, а поведение клавиатуры и защита навигации улучшены.';
+
+  @override
+  String get maintenance_inspect => 'Проверить готовность';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'Выполнить проверку готовности только для чтения по SSH? Службы не останавливаются, файлы не изменяются.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Проверка готовности пройдена. Отдельная служба Voice не запущена; используйте стандартный порядок обновления.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Проверка готовности пройдена. Известную простаивающую службу Voice можно временно приостановить и восстановить после подтверждённой активации или отката.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'Проверка обнаружила активную работу на сервере или в службе Voice. Дождитесь простоя; ни одна служба не была остановлена.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Проверка готовности заблокирована. Неизвестные, сторонние или неподтверждённые службы и файлы не поддерживают координацию с Voice.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Временно остановить проверенную службу Voice перед подготовкой и восстановить её после подтверждённого завершения или отмены';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Приостановить Voice и подготовить проверенную дельту';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Повторно проверить все базовые файлы, привязку владельца и простой, затем остановить только проверенную отдельную службу Voice через публичный CLI перед созданием резервных копий. Файлы Core на этом шаге не изменяются. Подтвердить?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'Проверенная служба Voice приостановлена для этого действия обслуживания. Восстановите её после подтверждённой активации Core, отката или отмены.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'Проверенная служба Voice восстановлена и подтверждена работающей.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice остановлена, но подготовка отклонена до изменения каких-либо файлов Core. Core не изменён; используйте Восстановить Voice.';
+
+  @override
+  String get maintenance_restore_voice => 'Восстановить службу Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Запустить только проверенную отдельную службу Voice после подтверждения файлов Core и работающего сервера? Ares проверяет новый процесс Voice и его свежесть. Без автоматических повторов.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Отменить обновление и восстановить Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Отменить без изменения Core и восстановить только проверенную отдельную службу Voice? Сохранённая квитанция обслуживания останется в журнале для проверки.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Обновление отменено до применения к Core. Прежний Core и проверенная служба Voice работают.';
+
+  @override
+  String get maintenance_ux_title => 'Обновление сервера';
+
+  @override
+  String get maintenance_ux_benefit =>
+      'Добавляет ссылки на групповые задачи, отчёты о завершении и потоковую загрузку до 256 МиБ. Для загрузки файлов больше 25 МиБ нужно это обновление сервера.';
+
+  @override
+  String get maintenance_ux_target_label => 'Целевой сервер';
+
+  @override
+  String get maintenance_ux_not_checked => 'Ещё не проверено';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      'Проверьте сервер, чтобы начать. Проверка работает только на чтение — ничего не будет остановлено или изменено.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return 'Последняя проверка: $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      'Сохранено с прошлого сеанса — требуется повторная проверка текущего состояния сервера.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => 'Ещё не проверено';
+
+  @override
+  String get maintenance_ux_badge_checking => 'Выполняется';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => 'Готов к подготовке';
+
+  @override
+  String get maintenance_ux_badge_busy => 'Сервер занят';
+
+  @override
+  String get maintenance_ux_badge_blocked => 'Не готов';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'Файлы подготовлены';
+
+  @override
+  String get maintenance_ux_badge_restart_required => 'Нужен перезапуск';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => 'Ожидание проверки';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice на паузе';
+
+  @override
+  String get maintenance_ux_badge_updated => 'Обновлено';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => 'Восстановлена прежняя версия';
+
+  @override
+  String get maintenance_ux_badge_cancelled => 'Обновление отменено';
+
+  @override
+  String get maintenance_ux_badge_uncertain => 'Нужна проверка статуса';
+
+  @override
+  String get maintenance_ux_steps_heading => 'Этапы обновления';
+
+  @override
+  String get maintenance_ux_step_check => 'Проверка';
+
+  @override
+  String get maintenance_ux_step_prepare => 'Подготовка';
+
+  @override
+  String get maintenance_ux_step_install => 'Установка';
+
+  @override
+  String get maintenance_ux_step_restart => 'Перезапуск и проверка';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Восстановить Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing =>
+      'Подготовка проверки обновления...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'Подключение по SSH...';
+
+  @override
+  String get maintenance_ux_phase_sending => 'Отправка запроса на сервер...';
+
+  @override
+  String get maintenance_ux_phase_waiting => 'Ожидание ответа сервера...';
+
+  @override
+  String get maintenance_ux_phase_verifying =>
+      'Проверка запущенного сервера...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return 'Прошло: $secondsс';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'Проверить сервер';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'Проверить снова';
+
+  @override
+  String get maintenance_ux_cta_prepare => 'Подготовить обновление';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice =>
+      'Приостановить Voice и подготовить';
+
+  @override
+  String get maintenance_ux_cta_install => 'Остановить сервер и установить';
+
+  @override
+  String get maintenance_ux_cta_restart => 'Перезапустить и проверить';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Восстановить службу Voice';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => 'Отменить и восстановить Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => 'Проверить статус обновления';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice =>
+      'Проверить незавершённый статус Voice';
+
+  @override
+  String get maintenance_ux_cta_rollback => 'Откатить к прежним файлам';
+
+  @override
+  String get maintenance_ux_cta_restart_old => 'Запустить прежний сервер';
+
+  @override
+  String get maintenance_ux_cta_finish =>
+      'Проверить и разрешить будущие обновления';
+
+  @override
+  String get maintenance_ux_cta_recheck => 'Проверить снова';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'Проверка пройдена. Сервер готов к подготовке обновления без остановки и без изменения файлов Core.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'Проверка пройдена. Служба Voice простаивает и может быть безопасно приостановлена. Подготовка не меняет файлы Core.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'Сервер или служба Voice сейчас заняты. Дождитесь завершения работы и проверьте снова. Ничего не изменено.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'Текущая конфигурация сервера не готова к автоматическому обновлению. Ничего не остановлено и не изменено.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      'Файлы обновления подготовлены. Сервер работает без изменений на прежней версии. Установка ненадолго остановит сервер; перезапуск требует отдельного подтверждения.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Служба Voice приостановлена. Вы можете установить обновление или отменить и восстановить Voice без изменения Core.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice был приостановлен, но подготовка отклонена до изменения Core. Восстановите Voice сейчас.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      'Файлы установлены, сервер сейчас офлайн. Подтвердите перезапуск, чтобы вернуть его в сеть и проверить.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'Сервер перезапущен, но новая функция ещё не подтверждена. Проверьте статус обновления — не перезапускайте повторно.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'Обновление сервера подтверждено, но Voice всё ещё на паузе. Восстановите Voice для завершения.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'Сервер обновлён и проверен. Ссылки и завершение групповых задач готовы к работе.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Служба Voice также восстановлена и работает.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      'Прежние файлы восстановлены. Сервер сейчас офлайн и не обновлён. Перезапустите прежний сервер, когда будете готовы.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'Сервер работает на восстановленной прежней версии. Новое обновление не установлено.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'Обновление отменено до изменения Core. Прежний сервер и служба Voice работают.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'На этом устройстве найдена запись о предыдущем обновлении. Это локальная запись, а не текущее состояние — сначала проверьте статус.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      'Не удалось подтвердить последний шаг. Не повторяйте его. Проверьте сохранённую квитанцию на сервере.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'Сервер отклонил этот шаг для защиты установки. Смотрите причину ниже.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return 'Войдите по SSH на $host. Пароль используется один раз и никогда не сохраняется.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'Должен точно совпадать с хостом: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return 'Цель: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      'Выполнить проверку только на чтение? Ничего не будет остановлено или изменено.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      'Подготовить резервные копии обновления? Сервер останется онлайн, файлы Core не изменятся.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      'Приостановить простаивающий Voice и подготовить копии? Файлы Core на этом шаге не меняются.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      'Временно остановить сервер и панель для установки обновления? Настройки, модели и комнаты сохранятся. Перезапуск требует отдельного подтверждения.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      'Перезапустить сервер с новыми файлами и проверить групповые задачи? Настройки, модели и комнаты не изменятся.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      'Запустить службу Voice снова и проверить её работу?';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'Отменить обновление без изменения Core и перезапустить Voice?';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      'Прочитать сохранённую квитанцию обновления на сервере? Только чтение — ничего не изменится.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      'Проверить незавершённый шаг Voice без повтора? Ничего не будет остановлено или запущено.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      'Восстановить прежние файлы Core и оставить сервер остановленным? Перезапуск требует отдельного подтверждения.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      'Перезапустить сервер с прежней версией? Новое обновление не будет активно.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      'Проверить завершённое обновление и очистить эту запись? Ничего не будет остановлено или перезапущено.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title =>
+      'Указан неверный хост сервера';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'Для этого подключения требуется точный хост $host. Укажите $host в окне SSH. Изменения не вносились.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'Неверные данные SSH';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'Проверьте хост, порт, пользователя и формат отпечатка SHA256. Изменения не вносились.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title =>
+      'Требуется пароль SSH';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      'Введите пароль SSH для подключения. Пароли никогда не сохраняются. Изменения не вносились.';
+
+  @override
+  String get maintenance_ux_err_host_key_title =>
+      'Отпечаток ключа SSH не совпал';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'Ключ сервера не совпал с указанным отпечатком. Проверьте его перед повтором. Изменения не вносились.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'Ошибка входа по SSH';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'Проверьте логин и пароль SSH и попробуйте снова. Изменения не вносились.';
+
+  @override
+  String get maintenance_ux_err_connection_title =>
+      'Не удалось подключиться к серверу';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'Убедитесь, что сервер онлайн и доступен по сети, и повторите. Изменения не вносились.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      'Соединение прервалось после отправки шага. Не считайте, что ничего не изменилось — сначала проверьте статус.';
+
+  @override
+  String get maintenance_ux_err_timeout_title => 'Сервер не ответил вовремя';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      'Время проверки истекло. Проверьте сеть и попробуйте снова. Изменения не вносились.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      'Время ожидания истекло после отправки запроса. Проверьте статус перед дальнейшими действиями.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title =>
+      'Изменилась цель SSH или запись';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      'Используйте те же хост, порт, пользователя и отпечаток SSH, с которых началось обновление, или проверьте заново.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title =>
+      'Есть незавершённое обновление другой версии';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      'Сначала проверьте статус, чтобы завершить прежнюю запись.';
+
+  @override
+  String get maintenance_ux_err_blocked_title =>
+      'Действие заблокировано для защиты сервера';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      'Уже записано незавершённое обновление. Проверьте статус вместо повтора шага.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      'Сначала восстановите службу Voice';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'Восстановите приостановленную службу Voice перед завершением записи.';
+
+  @override
+  String get maintenance_ux_err_unverified_title =>
+      'Не удалось проверить работающий сервер';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      'Процесс сервера не подтверждён по аутентифицированному соединению. Проверьте статус после запуска.';
+
+  @override
+  String get maintenance_ux_err_malformed_title =>
+      'Не удалось проверить ответ сервера';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'Сервер вернул нечитаемую или несовпадающую квитанцию. Изменения не вносились.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      'После отправки получена нечитаемая квитанция. Проверьте статус перед продолжением.';
+
+  @override
+  String get maintenance_ux_err_stale_title =>
+      'Активное подключение сервера изменилось';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'Вернитесь в Плагины сервера и откройте этот экран снова для текущего сервера.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'Что-то пошло не так';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      'Не удалось завершить проверку. Изменения не вносились. Ниже можно скопировать безопасный отчёт диагностики.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      'Шаг завершился без подтверждения. Проверьте статус перед продолжением.';
+
+  @override
+  String get maintenance_ux_reason_busy =>
+      'На сервере или в службе Voice выполняются активные задачи.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'На этом сервере запущен другой процесс шлюза.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'Эта установка или менеджер служб не поддерживает автоматическое обновление.';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      'Текущие файлы сервера не соответствуют ожидаемой базовой версии.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      'Сервер не подтвердил корректную остановку или запуск.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      'Не удалось автоматически управлять службой Voice.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      'Сервер отклонил этот шаг для безопасности установки.';
+
+  @override
+  String get maintenance_ux_details_title =>
+      'Технические детали и восстановление';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => 'Копировать отчёт диагностики';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      'Отчёт диагностики скопирован (без паролей).';
+
+  @override
+  String get maintenance_ux_details_version => 'Версия обновления';
+
+  @override
+  String get maintenance_ux_details_action_id => 'ID действия';
+
+  @override
+  String get maintenance_ux_details_raw_state => 'Исходное состояние';
+
+  @override
+  String get maintenance_ux_details_raw_code => 'Код диагностики';
+
+  @override
+  String get maintenance_ux_details_recovery => 'Действия восстановления';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'Пошаговое обслуживание сервера по проверенному SSH теперь показывает реальный прогресс шагов, понятные объяснения ошибок и безопасное следующее действие, сохраняя явное подтверждение каждого шага.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'В групповых чатах теперь точно отображаются переданные сервером метки авторов, а файлы группы показываются в виде карточек с действиями сохранения и отправки.';
+
+  @override
+  String get ng_room_sender_automated => 'Автоматическое обновление';
+
+  @override
+  String get ng_room_sender_unknown => 'Неизвестный отправитель';
+
+  @override
+  String get ng_room_media_unavailable => 'Файл недоступен';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Файл от этого отправителя недоступен на этом шлюзе.';
+
+  @override
+  String get attachment_unauthorized => 'Нет прав для загрузки этого файла.';
+
+  @override
+  String get attachment_not_found => 'Файл не найден на шлюзе.';
+
+  @override
+  String get attachment_download_cancelled => 'Загрузка отменена.';
+
+  @override
+  String get attachment_cancel_download => 'Отменить загрузку';
+
+  @override
+  String get attachment_save_file => 'Сохранить файл';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Вложение Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'Файл превышает лимит отправки ($limitMb МБ).';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Этот браузер может загружать в памяти только файлы до $limitMb МБ.';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'Фоновые проверки бесплатных моделей теперь корректно останавливаются по истечении лимита времени, не отправляя лишних запросов ботов.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'Предпросмотр видео теперь безопасно очищает свои временные файлы.';
 }

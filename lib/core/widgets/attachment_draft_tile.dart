@@ -1,10 +1,9 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import '../theme/hermes_theme.dart';
 
 import '../models/attachment_draft.dart';
 import 'attachment_audio_preview.dart';
+import 'draft_thumbnail_provider.dart';
 
 import 'package:hermes_android/core/l10n/l10n.dart';
 
@@ -120,12 +119,14 @@ class AttachmentDraftTile extends StatelessWidget {
       ),
       AttachmentDraftStatus.ready when draft.isImage => ClipRRect(
         borderRadius: BorderRadius.circular(6),
-        child: Image.file(
-          File(draft.cachedPath),
+        child: Image(
+          image: draftThumbnailImageProvider(
+            draft.cachedPath,
+            cacheWidth: attachmentDraftTileThumbnailCacheExtent,
+            cacheHeight: attachmentDraftTileThumbnailCacheExtent,
+          ),
           width: 44,
           height: 44,
-          cacheWidth: 112,
-          cacheHeight: 112,
           fit: BoxFit.cover,
           errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
         ),

@@ -10,9 +10,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
+import '../../core/models/client_certificate.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/l10n.dart';
+import '../../core/services/tailnet_onboarding.dart';
+import '../../core/services/tailnet_runtime.dart';
+import '../../core/services/tailnet_settings.dart';
+import 'tailnet_setup_form.dart';
 import '../../core/services/connection_manager.dart';
 import '../../core/services/dashboard_api_client.dart';
 import '../../core/services/desktop_local_runtime/desktop_local_runtime_config.dart';
@@ -26,6 +32,7 @@ import 'brand.dart' show NgSetupBrandHeader;
 import 'certificate_picker.dart';
 import 'cloud_providers_page.dart';
 import 'local_runtime_screen.dart';
+import 'sign_in_web_page.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
 
@@ -77,6 +84,71 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   final _deploymentToken = TextEditingController();
   final _username = TextEditingController();
   final _password = TextEditingController();
+  final _tailnetKey = TextEditingController();
+  final _tailnetControl = TextEditingController();
+  final _tailnetHostname = TextEditingController(text: 'ares-android');
+  bool _showTailnet = false;
+  bool _tailnetEphemeral = true;
+  String? _tailnetError;
+  TailnetOnboarding? _tailnet;
+  int _operation = 0;
+
+  bool _current(int operation) =>
+      mounted &&
+      operation == _operation &&
+      (ModalRoute.of(context)?.isCurrent ?? true);
+
+  void _cancelTailnet({bool hide = true}) {
+    _operation++;
+    final lease = _tailnet;
+    _tailnet = null;
+    if (lease != null) unawaited(lease.cancel().catchError((Object _) {}));
+    _tailnetKey.clear();
+    if (!mounted) return;
+    setState(() {
+      if (hide) _showTailnet = false;
+      _testing = false;
+      _signingIn = false;
+      _signInStep = false;
+      _probe = null;
+      _tailnetError = null;
+      _clearPendingProfileChoice();
+    });
+  }
+
+  void _leaveSignIn() {
+    if (_showTailnet) {
+      _cancelTailnet(hide: false);
+    } else {
+      _operation++;
+      setState(() {
+        _signInStep = false;
+        _signingIn = false;
+        _clearPendingProfileChoice();
+      });
+    }
+  }
+
+  http.Client _gatewayClient(ClientCertificateConfig? certificate) {
+    if (_showTailnet) {
+      final lease = _tailnet;
+      if (lease == null) throw StateError('Tailscale setup is not ready');
+      return lease.createClient(certificate);
+    }
+    final existing = widget.existing;
+    if (existing != null && existing.tailnetEnabled) {
+      return TailnetRuntime.factoryForConnection(
+        existing,
+      ).createRestClient(certificate);
+    }
+    return signInHttpClient(certificate);
+  }
+
+  void _tailnetChanged() {
+    if (_showTailnet && (_tailnet != null || _testing)) {
+      _cancelTailnet(hide: false);
+    }
+  }
 
   bool _testing = false;
   ProbeResult? _probe;
@@ -106,6 +178,10 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   void initState() {
     super.initState();
     _certificate.addListener(_onCertificate);
+    _address.addListener(_tailnetChanged);
+    _tailnetControl.addListener(_tailnetChanged);
+    _tailnetHostname.addListener(_tailnetChanged);
+    TailnetRuntime.instance.addListener(_onTailnetAvailability);
     final localCtrl = widget.localRuntime ?? LocalRuntimeController.instance;
     if (isAnyLocalRuntimeEnabled || widget.localRuntime != null) {
       unawaited(localCtrl.refresh());
@@ -128,7 +204,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           existing.deploymentToken?.isNotEmpty == true;
       _showCertificate = existing.clientCertificate != null;
       _profile = existing.gatewayProfile;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _test());
+      WidgetsBinding.instance.addPostFrameCallback((_) => _signInAgain());
     }
   }
 
@@ -136,8 +212,22 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     if (mounted) setState(() {});
   }
 
+  void _onTailnetAvailability() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    _operation++;
+    TailnetRuntime.instance.removeListener(_onTailnetAvailability);
+    final lease = _tailnet;
+    if (lease != null) unawaited(lease.cancel().catchError((Object _) {}));
+    _address.removeListener(_tailnetChanged);
+    _tailnetControl.removeListener(_tailnetChanged);
+    _tailnetHostname.removeListener(_tailnetChanged);
+    _tailnetKey.dispose();
+    _tailnetControl.dispose();
+    _tailnetHostname.dispose();
     _certificate.removeListener(_onCertificate);
     for (final c in [
       _address,
@@ -173,7 +263,21 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     _signedInProfiles = const [];
   }
 
+  /// Signing in again to a saved gateway: once it answers, its address needs
+  /// no second look, so the sign-in is the first thing shown. An address that
+  /// no longer answers stays on screen to be corrected.
+  Future<void> _signInAgain() async {
+    await _test();
+    if (!mounted || _status == null) return;
+    setState(() {
+      _signInStep = true;
+      _signInError = null;
+    });
+  }
+
   Future<void> _test() async {
+    if (_testing || _signingIn) return;
+    final operation = ++_operation;
     FocusScope.of(context).unfocus();
     final GatewayUrl url;
     try {
@@ -207,15 +311,85 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     setState(() {
       _addressError = null;
       _testing = true;
+      _tailnetError = null;
       _probe = null;
       _clearPendingProfileChoice();
     });
-    final result = await GatewayProbe().probe(
-      url,
-      certificate: _certificate.config,
-      customHeaders: parsedHeaders.headers,
-    );
-    if (!mounted) return;
+    ProbeResult result;
+    try {
+      if (_showTailnet) {
+        final previous = _tailnet;
+        _tailnet = null;
+        if (previous != null) await previous.cancel();
+        if (!_current(operation)) return;
+        final settings = TailnetConnectionSettings(
+          enabled: true,
+          controlUrl: _tailnetControl.text.trim(),
+          hostname: _tailnetHostname.text.trim(),
+          ephemeral: _tailnetEphemeral,
+        );
+        settings.validate();
+        final key = _tailnetKey.text.trim();
+        if (key.isEmpty) throw const FormatException();
+        final owners = widget.connManager.getConnections();
+        final opening = TailnetOnboarding.open(
+          manager: widget.connManager,
+          url: url,
+          settings: settings,
+          authKey: key,
+          isCurrent: () =>
+              _current(operation) &&
+              _showTailnet &&
+              owners.every((owner) => owner.isSnapshotCurrent),
+          onStaged: (lease) => _tailnet = lease,
+        );
+        _tailnetKey.clear();
+        // Address edits revoke the operation through its controller listener.
+        _tailnet = await opening;
+        if (!_current(operation) ||
+            owners.any((owner) => !owner.isSnapshotCurrent)) {
+          await _tailnet!.cancel();
+          return;
+        }
+      }
+      final existing = widget.existing;
+      if (existing != null && existing.tailnetEnabled) {
+        final service = TailnetRuntime.instance.service;
+        if (service == null ||
+            url.host != existing.host ||
+            url.port != existing.port) {
+          throw StateError('Saved Tailscale gateway changed');
+        }
+        final native = await service.start(existing);
+        if (!_current(operation)) return;
+        if (!native.isRunning) throw StateError('Saved Tailscale node stopped');
+      }
+      result = await GatewayProbe(clientFactory: _gatewayClient).probe(
+        url,
+        certificate: _certificate.config,
+        customHeaders: parsedHeaders.headers,
+      );
+    } catch (error) {
+      if (!mounted || !_current(operation)) return;
+      final message = error is TailnetOnboardingBusy
+          ? context.l10n.ng_h1cp_cloud_err_busy
+          : error is FormatException
+          ? context.l10n.tailnet_validation
+          : context.l10n.tailnet_operation_failed;
+      setState(() {
+        _testing = false;
+        _tailnetError = message;
+        if (!_showTailnet) _addressError = message;
+      });
+      return;
+    }
+    if (!_current(operation)) return;
+    if (_showTailnet && result is! ProbeReachable) {
+      final lease = _tailnet;
+      _tailnet = null;
+      if (lease != null) await lease.cancel();
+      if (!_current(operation)) return;
+    }
     setState(() {
       _testing = false;
       _probe = result;
@@ -259,6 +433,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   }
 
   Future<void> _findOnNetwork() async {
+    if (_showTailnet) _cancelTailnet();
     final picked = await showNgSheet<DiscoveredHermesServer>(
       context,
       builder: (_) => _DiscoverySheet(
@@ -273,11 +448,25 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   Map<String, String> get _customHeadersMap =>
       parseRemoteHeadersBlock(_customHeaders.text).headers;
 
-  Future<void> _save(String method) async {
+  Future<void> _save(
+    String method, {
+    String? username,
+    String? password,
+    String? deploymentToken,
+  }) async {
+    final signedInUsername = username ?? _username.text;
+    final signedInPassword = password ?? _password.text;
+    final signedInToken = deploymentToken ?? _deploymentToken.text.trim();
+    final operation = _operation;
+    final lease = _tailnet;
+    if (!_current(operation) ||
+        (_showTailnet && (lease == null || !lease.isCurrent))) {
+      throw StateError('Connection setup expired');
+    }
     final url = _url!;
     final certificate = await _certificate.commit();
     final customHeaders = _customHeadersMap;
-    final token = _deploymentToken.text.trim();
+    final token = signedInToken;
     Future<SavedConnection> persist(String? profile) =>
         widget.connManager.saveSingleLoginConnection(
           url: url,
@@ -288,8 +477,8 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           label:
               widget.existing?.label ??
               (url.uri == widget.initialAddress ? widget.initialLabel : null),
-          username: method == 'password' ? _username.text : null,
-          password: method == 'password' ? _password.text : null,
+          username: method == 'password' ? signedInUsername : null,
+          password: method == 'password' ? signedInPassword : null,
           profile: profile,
           clientCertificate: certificate,
           clearClientCertificate: _certificate.cleared,
@@ -297,8 +486,11 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           clearDeploymentToken: method != 'token',
           customHeaders: customHeaders,
           clearCustomHeaders: customHeaders.isEmpty,
+          tailnetBootstrapId: lease?.provisionalId,
+          isCurrent: () => _current(operation) && (lease?.isCurrent ?? true),
         );
     var saved = await persist(_profile);
+    lease?.handOff(saved);
     // A multiplexed gateway answers a request without a profile from its
     // default store, so chats kept in another profile would never show. A
     // gated gateway hides its profiles from the status probe, so they are read
@@ -310,6 +502,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
       probed,
       countChats: _profile == null,
     );
+    if (!_current(operation)) return;
     if (_profile == null && owner != null) {
       _profile = owner;
       saved = await persist(owner);
@@ -317,7 +510,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     if (probed.isEmpty && profiles.length > 1) {
       // The chooser was not on the sign-in page: offer it now.
       unawaited(widget.connManager.cleanupUnreferencedCertificates());
-      if (!mounted) return;
+      if (!_current(operation)) return;
       setState(() {
         _signedInProfiles = profiles;
         _pendingProfileChoice = saved;
@@ -332,7 +525,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     }
     // A replaced or removed identity is no longer referenced.
     unawaited(widget.connManager.cleanupUnreferencedCertificates());
-    if (!mounted) return;
+    if (!_current(operation)) return;
     widget.onConnected(saved);
   }
 
@@ -392,7 +585,38 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     ],
   );
 
+  Future<void> _runSignIn(
+    Future<SignInResult> Function() authenticate,
+    String method,
+    int operation, {
+    String? username,
+    String? password,
+    String? token,
+  }) async {
+    try {
+      final result = await authenticate();
+      if (_current(operation)) {
+        await _handle(
+          result,
+          method,
+          username: username,
+          password: password,
+          token: token,
+        );
+      }
+    } catch (_) {
+      if (_current(operation)) {
+        setState(() {
+          _signingIn = false;
+          _waitingForBrowser = false;
+          _signInError = context.l10n.tailnet_operation_failed;
+        });
+      }
+    }
+  }
+
   Future<void> _passwordSignIn() async {
+    if (_signingIn) return;
     final user = _username.text.trim();
     final pass = _password.text;
     if (user.isEmpty || pass.isEmpty) {
@@ -403,18 +627,28 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
       _signingIn = true;
       _signInError = null;
     });
-    final result = await HermesSignIn().passwordSignIn(
-      _url!,
+    final operation = _operation;
+    await _runSignIn(
+      () =>
+          HermesSignIn(
+            clientFactory: _gatewayClient,
+            isCurrent: () => _current(operation),
+          ).passwordSignIn(
+            _url!,
+            username: user,
+            password: pass,
+            certificate: _certificate.config,
+            customHeaders: _customHeadersMap,
+          ),
+      'password',
+      operation,
       username: user,
       password: pass,
-      certificate: _certificate.config,
-      customHeaders: _customHeadersMap,
     );
-    if (!mounted) return;
-    await _handle(result, 'password');
   }
 
   Future<void> _tokenSignIn() async {
+    if (_signingIn) return;
     final token = _deploymentToken.text.trim();
     if (token.isEmpty) {
       setState(() => _signInError = ngL.ng_enter_a_deployment_token);
@@ -424,41 +658,82 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
       _signingIn = true;
       _signInError = null;
     });
-    final result = await HermesSignIn().tokenSignIn(
-      _url!,
+    final operation = _operation;
+    await _runSignIn(
+      () =>
+          HermesSignIn(
+            clientFactory: _gatewayClient,
+            isCurrent: () => _current(operation),
+          ).tokenSignIn(
+            _url!,
+            token: token,
+            certificate: _certificate.config,
+            customHeaders: _customHeadersMap,
+          ),
+      'token',
+      operation,
       token: token,
-      certificate: _certificate.config,
-      customHeaders: _customHeadersMap,
     );
-    if (!mounted) return;
-    await _handle(result, 'token');
   }
 
   Future<void> _browserSignIn() async {
+    if (_signingIn || _showTailnet || widget.existing?.tailnetEnabled == true) {
+      return;
+    }
+    final operation = _operation;
     setState(() {
       _signingIn = true;
       _waitingForBrowser = true;
       _signInError = null;
     });
-    final result = await HermesSignIn().browserSignIn(
-      _url!,
-      certificate: _certificate.config,
-      customHeaders: _customHeadersMap,
-      openBrowser: (uri) =>
-          launchUrl(uri, mode: LaunchMode.externalApplication),
-    );
-    if (!mounted) return;
+    // On a phone the sign-in page opens inside the app: in the system
+    // browser the app is suspended before the callback can reach it.
+    final navigator = Navigator.of(context);
+    final result =
+        await HermesSignIn(
+          isCurrent: () => mounted && operation == _operation,
+        ).browserSignIn(
+          _url!,
+          certificate: _certificate.config,
+          customHeaders: _customHeadersMap,
+          openBrowser: (uri) =>
+              launchUrl(uri, mode: LaunchMode.externalApplication),
+          page: NgSignInWebPage.supported
+              ? (authorize, isCallback) => NgSignInWebPage.show(
+                  navigator,
+                  authorize: authorize,
+                  isCallback: isCallback,
+                )
+              : null,
+        );
+    if (!_current(operation)) return;
     await _handle(result, 'browser');
   }
 
-  Future<void> _handle(SignInResult result, String method) async {
+  Future<void> _handle(
+    SignInResult result,
+    String method, {
+    String? username,
+    String? password,
+    String? token,
+  }) async {
+    final operation = _operation;
     switch (result) {
       case SignInOk():
         try {
-          await _save(method);
+          await _save(
+            method,
+            username: username,
+            password: password,
+            deploymentToken: token,
+          );
         } catch (e) {
-          if (mounted) {
-            setState(() => _signInError = ngL.ng_couldn_t_save_the_sign_in(e));
+          if (_current(operation)) {
+            setState(
+              () => _signInError = _showTailnet
+                  ? context.l10n.tailnet_operation_failed
+                  : ngL.ng_couldn_t_save_the_sign_in(e),
+            );
           }
         }
       case SignInInvalidCredentials():
@@ -469,8 +744,11 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
         _signInError = message;
       case SignInGatewayHasNoAuth():
         _signInError = ngL.ng_token_gateway_has_no_sign_in;
+      case SignInCancelled():
+        // Closed by the person: nothing went wrong.
+        break;
     }
-    if (mounted) {
+    if (_current(operation)) {
       setState(() {
         _signingIn = false;
         _waitingForBrowser = false;
@@ -583,13 +861,12 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
     return PopScope(
-      canPop: !_signInStep || _pendingProfileChoice != null,
+      canPop: !_showTailnet && (!_signInStep || _pendingProfileChoice != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && _signInStep) {
-          setState(() {
-            _signInStep = false;
-            _clearPendingProfileChoice();
-          });
+          _leaveSignIn();
+        } else if (_showTailnet) {
+          _cancelTailnet();
         }
       },
       child: Scaffold(
@@ -600,16 +877,16 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           leading: _signInStep
               ? IconButton(
                   icon: const Icon(Icons.arrow_back),
-                  onPressed: () => setState(() {
-                    _signInStep = false;
-                    _clearPendingProfileChoice();
-                  }),
+                  onPressed: _leaveSignIn,
                 )
               : widget.onCancel == null
               ? null
               : IconButton(
                   icon: const Icon(Icons.close),
-                  onPressed: widget.onCancel,
+                  onPressed: () {
+                    _cancelTailnet();
+                    widget.onCancel?.call();
+                  },
                 ),
           actions: [
             if (widget.firstRun && !_signInStep)
@@ -617,7 +894,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                 key: const Key('connect-appearance-button'),
                 tooltip: context.l10n.appearance,
                 icon: const Icon(Icons.palette_outlined),
-                onPressed: _showAppearance,
+                onPressed: _testing || _signingIn ? null : _showAppearance,
               ),
           ],
         ),
@@ -656,7 +933,9 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
         ),
         const SizedBox(height: 10),
         Text(
-          widget.firstRun
+          _showTailnet
+              ? context.l10n.tailnet_subtitle
+              : widget.firstRun
               ? ngL.ng_connect_to_your_hermes_agent_dashboard
               : ngL.ng_connect_to_another_hermes_agent_dashboard,
           textAlign: widget.firstRun ? TextAlign.center : null,
@@ -664,20 +943,25 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
         ),
         const SizedBox(height: 28),
         NgField(
+          key: const Key('ng-connect-address-field'),
           controller: _address,
           label: ngL.ng_dashboard_address,
           hint: '192.168.1.20:9119',
           keyboardType: TextInputType.url,
           textInputAction: TextInputAction.go,
-          onSubmitted: (_) => _test(),
+          onSubmitted: (_) {
+            if (!_showTailnet) unawaited(_test());
+          },
           errorText: _addressError,
-          suffix: Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: TextButton(
-              onPressed: _testing ? null : _test,
-              child: Text(_testing ? ngL.ng_testing : ngL.ng_test),
-            ),
-          ),
+          suffix: _showTailnet
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: TextButton(
+                    onPressed: _testing ? null : _test,
+                    child: Text(_testing ? ngL.ng_testing : ngL.ng_test),
+                  ),
+                ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
@@ -700,16 +984,40 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
             NgPill(
               ngL.ng_which_address_do_i_use,
               icon: Icons.help_outline,
-              onTap: () => showNgSheet<void>(
-                context,
-                builder: (_) => const _AddressGuide(),
-              ),
+              onTap: _testing
+                  ? null
+                  : () => showNgSheet<void>(
+                      context,
+                      builder: (_) => const _AddressGuide(),
+                    ),
             ),
             NgPill(
               ngL.ng_behind_cloudflare_access,
               icon: Icons.shield_outlined,
-              onTap: () => setState(() => _showAccess = !_showAccess),
+              onTap: () {
+                if (_showTailnet) _cancelTailnet();
+                setState(() => _showAccess = !_showAccess);
+              },
             ),
+            if (widget.existing == null)
+              NgPill(
+                context.l10n.tailnet_title,
+                icon: Icons.hub_outlined,
+                tone: _showTailnet ? NgTone.accent : NgTone.neutral,
+                onTap: () {
+                  if (_showTailnet) {
+                    _cancelTailnet();
+                    return;
+                  }
+                  _operation++;
+                  setState(() {
+                    _showTailnet = true;
+                    _showAccess = false;
+                    _probe = null;
+                    _testing = false;
+                  });
+                },
+              ),
             NgPill(
               ngL.ng_need_a_client_certificate,
               icon: Icons.badge_outlined,
@@ -729,6 +1037,24 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
             ),
           ],
         ),
+        if (_showTailnet) ...[
+          const SizedBox(height: 16),
+          NgTailnetSetupForm(
+            available: TailnetRuntime.instance.nativeSupportPresent,
+            authKey: _tailnetKey,
+            controlUrl: _tailnetControl,
+            hostname: _tailnetHostname,
+            ephemeral: _tailnetEphemeral,
+            onEphemeral: (value) {
+              if (_tailnet != null) _cancelTailnet(hide: false);
+              setState(() => _tailnetEphemeral = value);
+            },
+            busy: _testing,
+            error: _tailnetError,
+            onConnect: _test,
+            onCancel: _cancelTailnet,
+          ),
+        ],
         if (_showAccess) ...[const SizedBox(height: 16), _accessCard(c)],
         if (_showCustomHeaders) ...[
           const SizedBox(height: 16),
@@ -779,6 +1105,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   }
 
   Future<void> _probeLocalMacHermes() async {
+    if (_showTailnet) _cancelTailnet();
     if (_probingMacLoopback) return;
     setState(() {
       _probingMacLoopback = true;
@@ -886,6 +1213,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                     )
                   : NgPill(ngL.ng_local_badge_on_device, tone: NgTone.accent),
               onTap: () {
+                if (_showTailnet) _cancelTailnet();
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => NgLocalRuntimeScreen(
@@ -1175,8 +1503,16 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     final status = _status!;
     final url = _url!;
     final password = status.supportsPasswordLogin;
-    final browser = status.supportsNativeSignIn;
-    final detail = !status.authRequired
+    final usingTailnet =
+        _showTailnet || widget.existing?.tailnetEnabled == true;
+    final browser = status.supportsNativeSignIn && !usingTailnet;
+    final detail =
+        usingTailnet &&
+            status.authRequired &&
+            status.supportsNativeSignIn &&
+            !password
+        ? context.l10n.tailnet_acl_guidance
+        : !status.authRequired
         ? ngL.ng_this_dashboard_doesn_t_ask_for
         : password && browser
         ? ngL.ng_use_the_dashboard_username_and_password(url.display)
@@ -1192,7 +1528,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           child: NgPill(
             ngL.ng_gateway(url.display),
             icon: Icons.dns_outlined,
-            onTap: () => setState(() => _signInStep = false),
+            onTap: _leaveSignIn,
           ),
         ),
         const SizedBox(height: 18),
@@ -1210,10 +1546,17 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
             busy: _signingIn,
             onPressed: () async {
               setState(() => _signingIn = true);
+              final operation = _operation;
               try {
                 await _save('none');
+              } catch (_) {
+                if (_current(operation)) {
+                  setState(
+                    () => _signInError = context.l10n.tailnet_operation_failed,
+                  );
+                }
               } finally {
-                if (mounted) setState(() => _signingIn = false);
+                if (_current(operation)) setState(() => _signingIn = false);
               }
             },
           )
@@ -1345,7 +1688,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
         ],
         const SizedBox(height: 18),
         TextButton(
-          onPressed: () => setState(() => _signInStep = false),
+          onPressed: _leaveSignIn,
           child: Text(ngL.ng_use_a_different_gateway),
         ),
       ],

@@ -31,89 +31,129 @@ class _Gateway {
   Completer<void>? holdTicket;
   Completer<void>? holdUpgrade;
   final _changes = StreamController<void>.broadcast();
+  StreamSubscription<HttpRequest>? _serverSub;
+  final _sockets = <WebSocket>{};
+  final _socketSubs = <StreamSubscription<dynamic>>{};
+  final _inFlight = <Future<void>>{};
+  bool _closing = false;
 
   String get baseUrl => 'http://127.0.0.1:${server.port}';
   int get live => opened - closed;
   int get promptSubmissions =>
       methods.where((m) => m.contains('prompt')).length;
 
+  void _notify() {
+    if (!_closing && !_changes.isClosed) {
+      _changes.add(null);
+    }
+  }
+
   static Future<_Gateway> start() async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     final gateway = _Gateway._(server);
-    server.listen((req) async {
-      if (req.uri.path == '/api/ws' &&
-          WebSocketTransformer.isUpgradeRequest(req)) {
-        gateway.upgradeRequests++;
-        gateway._changes.add(null);
-        final upgrade = gateway.holdUpgrade;
-        if (upgrade != null) await upgrade.future;
-        final ws = await WebSocketTransformer.upgrade(
-          req,
-          protocolSelector: (protocols) =>
-              protocols.contains('hermes-gateway-v1')
-              ? 'hermes-gateway-v1'
-              : null,
-        );
-        gateway.opened++;
-        gateway._changes.add(null);
-        ws.add(
-          jsonEncode({
-            'jsonrpc': '2.0',
-            'method': 'event',
-            'params': {
-              'type': 'gateway.ready',
-              'payload': {
-                'protocol': {'name': 'hermes-jsonrpc', 'major': 2},
-              },
-            },
-          }),
-        );
-        ws.listen(
-          (raw) {
-            final msg = jsonDecode(raw as String) as Map<String, dynamic>;
-            final method = msg['method'] as String?;
-            if (method != null) gateway.methods.add(method);
-            gateway._changes.add(null);
-            if (msg.containsKey('id')) {
-              ws.add(
-                jsonEncode({
-                  'jsonrpc': '2.0',
-                  'id': msg['id'],
-                  'result': switch (method) {
-                    'session.resume' || 'session.create' => {
-                      'session_id': 'rt-alpha',
-                      'stored_session_id': 's-alpha',
-                    },
-                    _ => <String, Object>{},
-                  },
-                }),
-              );
-            }
-          },
-          onDone: () {
-            gateway.closed++;
-            gateway._changes.add(null);
-          },
-        );
-        return;
-      }
-      if (req.uri.path == '/api/auth/ws-ticket') {
-        gateway.ticketRequests++;
-        gateway._changes.add(null);
-        final ticket = gateway.holdTicket;
-        if (ticket != null) await ticket.future;
-      }
-      req.response.headers.contentType = ContentType.json;
-      req.response.write(
-        jsonEncode(
-          req.uri.path == '/api/auth/ws-ticket'
-              ? {'ticket': 'fixture-ws-ticket'}
-              : <String, Object>{},
-        ),
-      );
-      await req.response.close();
+    gateway._serverSub = server.listen((req) {
+      late final Future<void> task;
+      task = gateway._handleRequest(req).whenComplete(() {
+        gateway._inFlight.remove(task);
+      });
+      gateway._inFlight.add(task);
     });
     return gateway;
+  }
+
+  Future<void> _handleRequest(HttpRequest req) async {
+    if (_closing) {
+      await req.response.close();
+      return;
+    }
+    if (req.uri.path == '/api/ws' &&
+        WebSocketTransformer.isUpgradeRequest(req)) {
+      upgradeRequests++;
+      _notify();
+      final upgrade = holdUpgrade;
+      if (upgrade != null) await upgrade.future;
+      if (_closing) {
+        await req.response.close();
+        return;
+      }
+      final ws = await WebSocketTransformer.upgrade(
+        req,
+        protocolSelector: (protocols) => protocols.contains('hermes-gateway-v1')
+            ? 'hermes-gateway-v1'
+            : null,
+      );
+      if (_closing) {
+        await ws.close();
+        return;
+      }
+      _sockets.add(ws);
+      opened++;
+      _notify();
+      ws.add(
+        jsonEncode({
+          'jsonrpc': '2.0',
+          'method': 'event',
+          'params': {
+            'type': 'gateway.ready',
+            'payload': {
+              'protocol': {'name': 'hermes-jsonrpc', 'major': 2},
+            },
+          },
+        }),
+      );
+      late final StreamSubscription<dynamic> sub;
+      sub = ws.listen(
+        (raw) {
+          if (_closing) return;
+          final msg = jsonDecode(raw as String) as Map<String, dynamic>;
+          final method = msg['method'] as String?;
+          if (method != null) methods.add(method);
+          _notify();
+          if (msg.containsKey('id')) {
+            ws.add(
+              jsonEncode({
+                'jsonrpc': '2.0',
+                'id': msg['id'],
+                'result': switch (method) {
+                  'session.resume' || 'session.create' => {
+                    'session_id': 'rt-alpha',
+                    'stored_session_id': 's-alpha',
+                  },
+                  _ => <String, Object>{},
+                },
+              }),
+            );
+          }
+        },
+        onDone: () {
+          _sockets.remove(ws);
+          _socketSubs.remove(sub);
+          closed++;
+          _notify();
+        },
+      );
+      _socketSubs.add(sub);
+      return;
+    }
+    if (req.uri.path == '/api/auth/ws-ticket') {
+      ticketRequests++;
+      _notify();
+      final ticket = holdTicket;
+      if (ticket != null) await ticket.future;
+      if (_closing) {
+        await req.response.close();
+        return;
+      }
+    }
+    req.response.headers.contentType = ContentType.json;
+    req.response.write(
+      jsonEncode(
+        req.uri.path == '/api/auth/ws-ticket'
+            ? {'ticket': 'fixture-ws-ticket'}
+            : <String, Object>{},
+      ),
+    );
+    await req.response.close();
   }
 
   /// Waits (real time) until [condition] holds.
@@ -144,8 +184,40 @@ class _Gateway {
   );
 
   Future<void> close() async {
+    if (_closing) return;
+    _closing = true;
+    final ticket = holdTicket;
+    if (ticket != null && !ticket.isCompleted) ticket.complete();
+    final upgrade = holdUpgrade;
+    if (upgrade != null && !upgrade.isCompleted) upgrade.complete();
+    await _serverSub?.cancel();
+    _serverSub = null;
+    final subs = List<StreamSubscription<dynamic>>.of(_socketSubs);
+    _socketSubs.clear();
+    for (final sub in subs) {
+      await sub.cancel();
+    }
+    final sockets = List<WebSocket>.of(_sockets);
+    _sockets.clear();
+    for (final ws in sockets) {
+      try {
+        await ws.close();
+      } on IOException {
+        // Peer socket may already be closed during teardown.
+      }
+    }
     await server.close(force: true);
-    await _changes.close();
+    final pending = List<Future<void>>.of(_inFlight);
+    for (final task in pending) {
+      try {
+        await task;
+      } on IOException {
+        // In-flight HTTP/WebSocket I/O interrupted by server shutdown.
+      }
+    }
+    if (!_changes.isClosed) {
+      await _changes.close();
+    }
   }
 }
 
@@ -550,6 +622,21 @@ void main() {
         expect(gateway.opened, 0);
         await client.call('projects.list', {});
         expect(gateway.opened, 1);
+      },
+    );
+
+    test(
+      'fixture close stops socket callbacks before closing its change stream',
+      () async {
+        final gateway = await _Gateway.start();
+        final ws = await WebSocket.connect(
+          'ws://127.0.0.1:${gateway.server.port}/api/ws',
+          protocols: const ['hermes-gateway-v1'],
+        );
+        await gateway.until(() => gateway.live == 1);
+        await gateway.close();
+        await ws.close();
+        await Future<void>.delayed(const Duration(milliseconds: 50));
       },
     );
   });

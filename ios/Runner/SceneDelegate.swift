@@ -4,7 +4,9 @@ import UIKit
 class SceneDelegate: FlutterSceneDelegate {
   private var aresChannels: AresAppleChannels?
   private var keepAwake: AresKeepAwakeChannel?
+  private var viewportChannel: AresViewportChannel?
   private var phoneUse: PhoneUsePlugin?
+  private var freeModelsBg: FreeModelsBackgroundChannel?
   #if ARES_LOCAL_RUNTIME
   private var localRuntime: AresLocalRuntimeHost?
   #endif
@@ -43,7 +45,9 @@ class SceneDelegate: FlutterSceneDelegate {
     else { return }
     aresChannels = AresAppleChannels(messenger: controller.binaryMessenger)
     keepAwake = AresKeepAwakeChannel(messenger: controller.binaryMessenger)
+    viewportChannel = AresViewportChannel(messenger: controller.binaryMessenger, window: window)
     phoneUse = PhoneUsePlugin(messenger: controller.binaryMessenger)
+    freeModelsBg = FreeModelsBackgroundChannel(messenger: controller.binaryMessenger)
     #if ARES_LOCAL_RUNTIME
     localRuntime = AresLocalRuntimeHost(messenger: controller.binaryMessenger)
     #endif
@@ -98,5 +102,149 @@ final class AresKeepAwakeChannel {
     default:
       result(FlutterMethodNotImplemented)
     }
+  }
+}
+
+/// `com.hermesagent.ares/viewport` on iOS: tracks real UIKit keyboard visibility
+/// and window overlap so Dart can clear stale pre-background `viewInsets` if
+/// iOS dismissed the keyboard while backgrounding without delivering a hide metric.
+final class AresViewportChannel {
+  private let channel: FlutterMethodChannel
+  private weak var window: UIWindow?
+  private var observers: [NSObjectProtocol] = []
+  private var keyboardVisible = false
+  private var keyboardInset = 0.0
+
+  init(messenger: FlutterBinaryMessenger, window: UIWindow?) {
+    self.window = window
+    channel = FlutterMethodChannel(
+      name: "com.hermesagent.ares/viewport",
+      binaryMessenger: messenger
+    )
+    let center = NotificationCenter.default
+    observers.append(
+      center.addObserver(
+        forName: UIResponder.keyboardWillChangeFrameNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] note in
+        self?.handleKeyboardNotification(note, hiding: false)
+      }
+    )
+    observers.append(
+      center.addObserver(
+        forName: UIResponder.keyboardDidChangeFrameNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] note in
+        self?.handleKeyboardNotification(note, hiding: false)
+      }
+    )
+    observers.append(
+      center.addObserver(
+        forName: UIResponder.keyboardWillHideNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] note in
+        self?.handleKeyboardNotification(note, hiding: true)
+      }
+    )
+    observers.append(
+      center.addObserver(
+        forName: UIResponder.keyboardDidHideNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] note in
+        self?.handleKeyboardNotification(note, hiding: true)
+      }
+    )
+    observers.append(
+      center.addObserver(
+        forName: UIScene.didEnterBackgroundNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] note in
+        self?.handleDidEnterBackground(note)
+      }
+    )
+    channel.setMethodCallHandler { [weak self] call, result in
+      self?.handle(call, result: result)
+    }
+  }
+
+  deinit {
+    channel.setMethodCallHandler(nil)
+    for observer in observers {
+      NotificationCenter.default.removeObserver(observer)
+    }
+  }
+
+  private func handleDidEnterBackground(_ note: Notification) {
+    if let scene = note.object as? UIScene,
+       let windowScene = window?.windowScene,
+       scene !== windowScene {
+      return
+    }
+    if !hasFirstResponder(inSceneOf: window) {
+      keyboardVisible = false
+      keyboardInset = 0.0
+    }
+  }
+
+  private func handleKeyboardNotification(_ note: Notification, hiding: Bool) {
+    if hiding {
+      keyboardVisible = false
+      keyboardInset = 0.0
+      return
+    }
+    guard let window = window,
+          let rawFrame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue
+    else { return }
+    let screenFrame = rawFrame.cgRectValue
+    let windowFrame = window.convert(screenFrame, from: nil)
+    let overlap = window.bounds.intersection(windowFrame)
+    let height = overlap.isNull || overlap.isEmpty
+      ? 0.0
+      : max(0.0, Double(window.bounds.maxY - overlap.minY))
+    keyboardVisible = height > 0.5
+    keyboardInset = keyboardVisible ? height : 0.0
+  }
+
+  private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    switch call.method {
+    case "getKeyboardInset":
+      let active = keyboardVisible && keyboardInset > 0.0 && hasFirstResponder(inSceneOf: window)
+      if !active {
+        keyboardVisible = false
+        keyboardInset = 0.0
+      }
+      result([
+        "visible": active,
+        "bottomInset": active ? keyboardInset : 0.0,
+      ])
+    default:
+      result(FlutterMethodNotImplemented)
+    }
+  }
+
+  private func hasFirstResponder(inSceneOf window: UIWindow?) -> Bool {
+    guard let window = window else { return false }
+    let windows = window.windowScene?.windows ?? [window]
+    for candidate in windows where !candidate.isHidden {
+      if findFirstResponder(in: candidate) != nil {
+        return true
+      }
+    }
+    return false
+  }
+
+  private func findFirstResponder(in view: UIView) -> UIView? {
+    if view.isFirstResponder { return view }
+    for subview in view.subviews {
+      if let found = findFirstResponder(in: subview) {
+        return found
+      }
+    }
+    return nil
   }
 }

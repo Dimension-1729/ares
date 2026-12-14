@@ -9,11 +9,203 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => '操作を準備中…';
+
+  @override
+  String get ng_discover_operation_confirm => '内容を確認して確定';
+
+  @override
+  String get ng_discover_operation_updating => 'ゲートウェイで更新中…';
+
+  @override
+  String get ng_discover_operation_verifying => 'ゲートウェイの状態を確認中…';
+
+  @override
+  String get ng_discover_operation_ready => 'ゲートウェイで利用可能';
+
+  @override
+  String get ng_discover_operation_unknown => '結果が不明です。再試行する前にゲートウェイを確認してください。';
+
+  @override
+  String get ng_discover_operation_failed => '操作に失敗しました';
+
+  @override
+  String get ng_discover_operation_check => 'ゲートウェイの状態を確認';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '表示されたキーやサービスをゲートウェイで設定してください。必要に応じて項目を有効にするか、手動で再起動してください。';
+
+  @override
+  String get ng_discover_operation_no_percentage => 'ゲートウェイは進捗の割合を報告しません。';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      '操作は開始されていません。更新して権限を確認してください。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '$name を更新しますか？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '更新するリビジョンはゲートウェイが選びます。表示されたコミットは現在のカタログの参照です。更新後にインストール済みバージョンを確認してください。';
+
+  @override
+  String get ng_shared_title => 'ボットのコンテキストと同期';
+
+  @override
+  String get ng_shared_legacy => 'ローカルのみ · テキスト、この端末';
+
+  @override
+  String get ng_shared_sync => '履歴と添付ファイルを共有 · 関連付けを同期';
+
+  @override
+  String get ng_shared_scope =>
+      '共有ターンには、メンションしたメッセージまでの公開ユーザー／アシスタント履歴、画像、UTF-8 のテキスト、Markdown、CSV、JSON が渡されます。各ボットは独自のモデルとツールを使い、通常の利用枠を消費します。元の認証情報、システム方針、ツールは取り込みません。返信はメインチャットに自動挿入されません。ファイルをアップロードする前に有効にしてください。古い未検証ファイルは再添付が必要です。PDF、Office、音声、動画は非対応です。';
+
+  @override
+  String get ng_shared_consent =>
+      '選択したローカルプロファイルへの履歴と対応添付ファイルの共有、追加の通常モデル利用、このサーバーの許可対象リスト変更に同意します。';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '対応する公開済み Hermes が必要です。ホスト更新はサーバーのリリースチャンネルに従うため、この未公開機能コミットはインストールできません。既存の保守チェックを使い、更新内容を確認して承認し、再起動が提示された場合は別途承認してから、再接続してここで再確認してください。';
+
+  @override
+  String get ng_shared_maintenance => 'サーバーの更新と保守';
+
+  @override
+  String get ng_shared_enable => '共有ボットターンを有効にして使用';
+
+  @override
+  String get ng_shared_disable => 'サーバー共有を無効化';
+
+  @override
+  String get ng_shared_recheck => 'サーバーと同期ターンを再確認';
+
+  @override
+  String get ng_shared_targets => '許可するローカル対象プロファイル（最大8件）';
+
+  @override
+  String get ng_shared_enabled => 'サーバー共有は有効です';
+
+  @override
+  String get ng_shared_disabled => 'サーバー共有は無効です';
+
+  @override
+  String get ng_shared_unavailable => '対応するサーバー更新が必要です。ローカル代替処理は開始していません。';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'サーバーの共有応答に互換性がありません。ローカル代替処理は開始していません。';
+
+  @override
+  String get ng_shared_unknown =>
+      '共有を確認できません。サーバーを再確認してください。この端末はボットへの送信を自動再試行しません。';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'サーバーが共有を拒否しました（$reason）。ローカル代替処理は開始していません。';
+  }
+
+  @override
+  String get ng_shared_pending => '送信元またはサーバーの確認待ちです。ボットへの送信を自動再試行しません。';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '元のスナップショット：保存行 $rows 件 · 推定約 $tokens トークン · 添付 $attachments 件';
+  }
+
+  @override
+  String get ng_shared_truncated => 'スナップショット制限に合わせて古い履歴を省略しました。';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'コンテキスト制限により省略した公開メッセージ：$count 件';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      '許可済み添付ファイルを読み取りまたは検証できませんでした。サーバーへのアクセスを再確認してください。';
+
+  @override
+  String get whats_new_530_rooms =>
+      'ルームがエージェントとのライブ会話として開き、公開アクティビティ、固定入力欄、過去の履歴、ルーム内エージェントの@選択を利用できます。';
+
+  @override
+  String get whats_new_530_browser =>
+      'エージェントブラウザーで閲覧し、ページの注釈をチャットに追加して、ホストブラウザーの表示をローカルで拡大できます。';
+
+  @override
+  String get whats_new_530_discover =>
+      'スキルやプラグインの検索、MCPサーバーの管理、再試行の案内が分かりやすくなった更新確認を利用できます。';
+
+  @override
+  String get whats_new_530_workspace =>
+      '「その他」や設定を検索し、エージェントのチャットを整理して、参照やタイムラインで長い会話を移動できます。';
+
+  @override
+  String get whats_new_530_voice =>
+      'ゲートウェイが対応していればストリーミング音声入力と音声応答を利用でき、音声再生には代替手段もあります。';
+
+  @override
+  String get whats_new_530_models =>
+      '無料モデルの一覧と利用可否の監視を利用できます。端末内モデルの対応は引き続き端末とビルドに依存します。';
+
+  @override
+  String get whats_new_530_tailnet =>
+      'ネイティブコンポーネントが利用可能な場合、組み込みTailscale接続を設定できます。';
+
+  @override
   String get attachment_audio_failed =>
       'この音声を再生できませんでした。形式やコーデックが非対応か、プレビューのサイズ制限を超えています。再試行するか、元のファイルを保存または共有してください。';
 
   @override
   String get attachment_audio_seek => '音声の再生位置';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core の更新と検証が完了しました。Voice は一時停止中です。明示的に復元して完了してください。';
+
+  @override
+  String get maintenance_reconcile_voice => '保留中の Voice 操作を検証';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '保留中の Voice の停止または復元を再実行せずに確認します。サービスの停止・起動や Core ファイルの変更は行いません。検証が不確かな場合は操作をブロックしたままにします。';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      '通常のチャットでボットをタグ付けすると、各ボット自身のモデルと通常の使用量で個別に返信します。メインモデルも引き続き返信します。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '従来のローカル専用モードでは過去の履歴や添付ファイルは渡されません。関連付けはこの端末だけに保存され、元のサーバー履歴やエクスポートには入りません。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '互換性のある公開済みサーバーと同意があれば、公開履歴、画像、UTF-8テキスト/Markdown/CSV/JSONを選択したボットと共有し、端末間で関連付けを同期できます。モデル使用量が増えます。PDF、Office、音声、動画は拒否されます。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'グループチャットにサイドバー区分、リッチテキスト、統一入力欄、現在のエージェントの状態を追加。正確なセッション/タスクリンクは対応サーバーが必要です。議論の停止はプロジェクトの完了ではありません。';
+
+  @override
+  String get whats_new_531_maintenance =>
+      '設定から、検証済みSSH接続を使って対応する既存サーバーを更新できます。停止と適用、再起動、ロールバックには、それぞれ明示的な承認が必要です。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'ポーランド語翻訳、カタログキャッシュの改善、より分かりやすくアクセシブルなモデル選択コントロール。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discoverのカタログ応答性を改善し、インストール/更新の進捗、必要な設定、不明な結果を表示します。';
+
+  @override
+  String get ng_inline_bot_text_only => '独立したボットのターン · テキストのみ';
 
   @override
   String get workspace_workers => '実行中のサブエージェント';
@@ -5218,6 +5410,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_sign_in_with_browser => 'ブラウザーでサインイン';
 
   @override
+  String get ng_sign_in_use_default_browser => '代わりに既定のブラウザーを使う';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       '開いたページでサインインを完了してください。完了するとHermesに自動で戻ります。';
 
@@ -5473,6 +5668,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_more => 'もっと見る';
+
+  @override
+  String get ng_more_search => 'その他の項目を検索';
+
+  @override
+  String get ng_more_search_empty => '一致する項目がありません';
+
+  @override
+  String get ng_history_line => '履歴ライン';
+
+  @override
+  String get ng_history_line_right => '右';
+
+  @override
+  String get ng_history_line_left => '左';
 
   @override
   String get ng_archived_chats => 'アーカイブ済みのチャット';
@@ -6870,6 +7080,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get catalog_kind_skill => 'スキル';
+
+  @override
+  String get catalog_kind_mcp => 'MCPサーバー';
 
   @override
   String get catalog_tier_official => '公式';
@@ -16884,4 +17097,4396 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_room_send_unsupported =>
+      'このゲートウェイはルームメッセージに対応していません。ゲートウェイを更新してから、もう一度確認してください。';
+
+  @override
+  String get ng_room_send_denied =>
+      'ゲートウェイがこのルームメッセージを拒否しました。接続の権限を確認してから、もう一度確認してください。';
+
+  @override
+  String get ng_room_send_owner_unreachable =>
+      'このルームを管理するゲートウェイから応答がありませんでした。稼働状況を確認してから、もう一度確認してください。';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      'ルームの実行ワーカーを利用できません。ゲートウェイの管理者にワーカーの確認を依頼してから、もう一度確認してください。ルームの制御状態は、ワーカーの準備完了を示すものではありません。';
+
+  @override
+  String get ng_room_send_runtime_required =>
+      'ルームの実行ワーカーを利用できません。ゲートウェイの管理者にワーカーの確認を依頼してから、もう一度確認してください。';
+
+  @override
+  String get ng_room_send_account_denied =>
+      'ゲートウェイがこのルームメッセージを拒否しました。接続の権限と選択中のアカウントを確認してから、もう一度確認してください。';
+
+  @override
+  String get ng_room_send_approval_pending =>
+      'ルームは承認を待っています。保留中の操作を確認してから、もう一度確認してください。';
+
+  @override
+  String get ng_room_send_room_missing =>
+      'このルームは利用できなくなりました。送信する前にルームを再確認してください。';
+
+  @override
+  String get ng_room_send_unconfirmed =>
+      'ゲートウェイはこのルームメッセージを確認できませんでした。再試行する前にルームを再確認してください。';
+
+  @override
+  String get ng_room_send_not_admitted =>
+      'この試行は処理に受け付けられませんでした。下書きとファイルは保持されています。';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      '配信は未確認です。下書きとファイルは保持されています。再試行では同じメッセージIDを使用し、新しいメッセージは作成しません。';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation（RPC $code）';
+  }
+
+  @override
+  String get ng_room_execution_problem =>
+      'ルームの実行中に問題が報告されました。ルームの状態を再確認してください。';
+
+  @override
+  String get ng_host_browser_zoom_in => '拡大';
+
+  @override
+  String get ng_host_browser_zoom_out => '縮小';
+
+  @override
+  String get ng_host_browser_zoom_reset => '全体表示に戻す';
+
+  @override
+  String get ng_host_browser_title => 'ホストのブラウザー';
+
+  @override
+  String get ng_host_browser_more_subtitle =>
+      'Hermes が自分のコンピューターで使っているブラウザーを見る';
+
+  @override
+  String get ng_host_browser_not_installed_title => 'この Hermes では設定されていません';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      'この Hermes サーバーには ares_browser_view プラグインが必要です。サーバーのプラグインフォルダーにコピーして有効にし、ダッシュボードを再起動してください。';
+
+  @override
+  String get ng_host_browser_open_guide => '設定ガイドを開く';
+
+  @override
+  String get ng_host_browser_not_configured_title => 'この Hermes にはブラウザーがありません';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      'この Hermes プロファイルには Camofox ブラウザーが設定されていません（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => 'ブラウザーが応答しません';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes が Camofox ブラウザーに接続できません。Hermes のコンピューターで動作しているか確認してください。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '開いているページはありません';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'Hermes がブラウザーツールでページを開くと、ここに表示されます。';
+
+  @override
+  String get ng_host_browser_error_title => 'ホストのブラウザーを読み込めませんでした';
+
+  @override
+  String get ng_host_browser_untitled => '無題のページ';
+
+  @override
+  String get ng_host_browser_pages => '開いているページ';
+
+  @override
+  String get ng_host_browser_control => '操作する';
+
+  @override
+  String get ng_host_browser_control_off =>
+      '表示のみです。オンにすると、ページをタップ、スクロール、入力できます。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      'タップや入力は Hermes のコンピューター上のブラウザーに送られます。Hermes が同時に使っていることがあります。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title のライブ画像';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => 'ウェブアドレス';
+
+  @override
+  String get ng_host_browser_go => '移動';
+
+  @override
+  String get ng_host_browser_type_hint => 'ページに入力';
+
+  @override
+  String get ng_host_browser_send_text => 'テキストを送信';
+
+  @override
+  String get ng_host_browser_back => '戻る';
+
+  @override
+  String get ng_host_browser_forward => '進む';
+
+  @override
+  String get ng_host_browser_reload => '再読み込み';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '$key を押す';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => 'そのページは閉じられました。';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      '開けるのはウェブアドレス（http または https）のみです。';
+
+  @override
+  String get ng_host_browser_input_refused => 'ブラウザーがその操作を受け付けませんでした。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => 'サイドバーにエージェントを表示';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      '最近のチャットの上にエージェント、グループチャット、エージェントセッションを表示します';
+
+  @override
+  String get ng_sidebar_agents_expand => 'エージェントセクションを展開';
+
+  @override
+  String get ng_sidebar_agents_collapse => 'エージェントセクションを折りたたむ';
+
+  @override
+  String get ng_sidebar_agents_open_menu => 'エージェントを開く';
+
+  @override
+  String get ng_sidebar_order => 'サイドバーの順序';
+
+  @override
+  String get ng_sidebar_groups_first => 'グループを先に表示';
+
+  @override
+  String get ng_sidebar_agents_first => 'エージェントを先に表示';
+
+  @override
+  String get ng_sidebar_agents_group_chats => 'グループチャット';
+
+  @override
+  String get ng_sidebar_agents_sessions => 'エージェントセッション';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return 'すべて表示（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '表示を減らす';
+
+  @override
+  String get ng_sidebar_agents_loading => 'エージェントを読み込み中…';
+
+  @override
+  String get ng_sidebar_agents_empty => 'エージェントはまだありません';
+
+  @override
+  String get ng_sidebar_agents_load_failed => 'エージェントを読み込めませんでした';
+
+  @override
+  String get ng_agent_browser_title => 'エージェントブラウザー';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '見守りながら Hermes が Ares 内で Web ページを開いて操作できるようにします';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      'エージェント ブラウザー webview プレビュー クリック 入力 自動操作';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes は Ares 内で Web ページを開き、見守りながら閲覧・クリック・入力できます。ページはこの端末上の Ares 独自のブラウザー領域で動作します。パスワードやカード欄は Hermes に決して見えず、いつでも操作を引き継げます。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux では利用できません';
+
+  @override
+  String get ng_agent_browser_clear_data => '閲覧データを消去';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      'この端末のエージェントブラウザーが保持する Cookie とサイトストレージを削除します';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      'エージェントブラウザーのデータを消去しますか？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      'エージェントブラウザーで開いた Web サイトからサインアウトされ、この端末上の Cookie とローカルストレージが削除されます。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => 'エージェントブラウザーのデータを消去しました';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes が操作中';
+
+  @override
+  String get ng_agent_browser_user_control => 'あなたが操作中';
+
+  @override
+  String get ng_agent_browser_take_over => '操作を引き継ぐ';
+
+  @override
+  String get ng_agent_browser_hand_back => '操作を戻す';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '操作するには引き継いでください';
+
+  @override
+  String get ng_agent_browser_back => '戻る';
+
+  @override
+  String get ng_agent_browser_forward => '進む';
+
+  @override
+  String get ng_agent_browser_reload => '再読み込み';
+
+  @override
+  String get ng_agent_browser_stop => '読み込みを中止';
+
+  @override
+  String get ng_agent_browser_open_external => 'システムのブラウザーで開く';
+
+  @override
+  String get ng_agent_browser_close => 'エージェントブラウザーを閉じる';
+
+  @override
+  String get ng_agent_browser_collapse => 'エージェントブラウザーを最小化';
+
+  @override
+  String get ng_agent_browser_expand => 'エージェントブラウザーを開く';
+
+  @override
+  String get ng_agent_browser_url_hint => 'Web アドレスを入力';
+
+  @override
+  String get ng_agent_browser_edit_url => 'アドレスを編集';
+
+  @override
+  String get ng_agent_browser_activity_title => 'エージェントの操作履歴';
+
+  @override
+  String get ng_agent_browser_activity_empty => 'このページでのエージェント操作はまだありません。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes が Ares 内でページを開こうとしています';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      'エージェントブラウザーをオンにすると、Hermes がチャットの横で Web ページを開いて操作できます。パスワードやカード欄は保護され、いつでも操作を引き継げます。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => 'エージェントブラウザーをオンにする';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '今はしない';
+
+  @override
+  String get ng_agent_browser_linux_notice => 'エージェントブラウザーは Linux では利用できません。';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      '上に Web アドレスを入力してサインインや閲覧を行い、準備ができたら Hermes に戻してください。';
+
+  @override
+  String get ng_agent_browser_open_menu => 'エージェントブラウザーを開く';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => 'エージェントブラウザーをオンにしますか？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => 'オンにして開く';
+
+  @override
+  String get ng_agent_browser_dismiss => '閉じる';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '「$target」をクリック';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '「$target」に入力';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '「$target」にカーソル移動';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '「$target」を押下';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => 'ページをスクロール';
+
+  @override
+  String get ng_agent_browser_act_read => 'ページを読み取り';
+
+  @override
+  String get ng_host_browser_chat_setting_title => 'チャットにホストのブラウザーを表示';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes が自分のコンピューターのブラウザーを使っている間、メッセージ欄の上にバーを表示します。タップすると様子を見られます。';
+
+  @override
+  String get ng_host_browser_dock_open => 'ホストのブラウザーを見る';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes がブラウザーを使用中';
+
+  @override
+  String get ng_host_browser_install => 'このサーバーにインストール';
+
+  @override
+  String get ng_host_browser_install_confirm_title =>
+      'ホストのブラウザー用プラグインをインストールしますか？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares がこの Hermes サーバーに、github.com/rusty4444/ares から ares_browser_view プラグインをダウンロードして有効にするよう依頼します。このプラグインは、Ares がブラウザーの画像を読み取るページを、ダッシュボード自身のサインインの内側に追加します。ツールは追加されず、モデルには何も変わりません。';
+
+  @override
+  String get ng_host_browser_installing => 'インストール中…';
+
+  @override
+  String get ng_host_browser_install_failed => 'プラグインはインストールされませんでした。';
+
+  @override
+  String get ng_host_browser_restart_title => 'インストール済み。再起動で完了します';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      'プラグインはサーバーに入りましたが、この Hermes は起動時にしか読み込みません。「ホスト」からゲートウェイを再起動して、ここに戻ってください。再起動すると実行中のチャットは中断されます。';
+
+  @override
+  String get ng_host_browser_open_host => 'ホストを開く';
+
+  @override
+  String get ng_host_browser_setup_link => 'サーバーで設定する';
+
+  @override
+  String get ng_core_handoff_title => 'グループタスクの完了';
+
+  @override
+  String get ng_core_handoff_supported => '接続中のサーバーはグループタスク完了の引き継ぎに対応しています。';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Core の対応がありません。下の SSH メンテナンスで、このサーバーを安全に更新できるか確認できます。プラグインではこの Core 機能を追加できません。';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'このサーバーの Core 機能を確認できませんでした。更新は試行されていません。';
+
+  @override
+  String get ng_server_plugins_title => 'サーバープラグイン';
+
+  @override
+  String get ng_server_plugins_more_subtitle =>
+      'Ares の機能に必要なものを Hermes にインストール';
+
+  @override
+  String get ng_server_plugins_intro =>
+      'これらのプラグインは Hermes サーバー上で動作します。Ares が Hermes にダウンロードと有効化を依頼します。確認するまで何もインストールされません。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      'インストール後にプラグインが動かない場合は、「ホスト」からゲートウェイを再起動してください。再起動すると実行中のチャットは中断されます。';
+
+  @override
+  String get ng_server_plugins_state_on => 'インストール済み';
+
+  @override
+  String get ng_server_plugins_state_off => 'インストール済み（オフ）';
+
+  @override
+  String get ng_server_plugins_state_missing => '未インストール';
+
+  @override
+  String get ng_server_plugins_enable => 'オンにする';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '$name をインストールしますか？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares がこの Hermes サーバーに、$source から $name をダウンロードして有効にするよう依頼します。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name をインストールしました。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      'この Hermes では、Ares からプラグインの一覧表示やインストールができません。';
+
+  @override
+  String get ng_server_plugins_also_needed => 'ほかに必要なもの';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      'ホストのブラウザー：Hermes が自分のコンピューターで使うブラウザーを表示します。';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'Hermes が操作するブラウザーで、ホストのブラウザーに表示されます。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'Camofox ブラウザーサーバーと、Hermes サーバーでの CAMOFOX_URL の設定。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => 'UnifiedPush によるバックグラウンド通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      'サーバー上の署名鍵と設定。プッシュ設定ガイドをご覧ください。';
+
+  @override
+  String get ng_server_plugins_connector_for => 'プッシュ通知のためにこのデバイスをペアリングします。';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      'コネクターが到達できるプッシュリレー（Ares プッシュリレーなど）。';
+
+  @override
+  String get ng_server_plugins_relay_for => 'コネクターの通知を Ares に届けます。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      'リレーサービス本体。サーバー上で Ares リポジトリの install.sh により起動します。';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      'チャットがスマートフォンではなくこのサーバーで動くときのスマートフォン操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      'クライアントツールに対応した Hermes。古いサーバーには、スマートフォン操作ガイドのパッチが必要です。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '$name のセッションを表示';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '$name のセッションを隠す';
+  }
+
+  @override
+  String get ng_room_settings => 'ルーム設定';
+
+  @override
+  String get ng_room_image_section => 'ルーム画像';
+
+  @override
+  String get ng_room_image_choose => '画像を選択';
+
+  @override
+  String get ng_room_image_use_faces => 'メンバーのアイコンを使う';
+
+  @override
+  String get ng_room_image_device_only => 'この画像はこの端末に保存されます。';
+
+  @override
+  String get ng_room_image_too_large => '画像が大きすぎます。15 MB 未満の画像を選んでください。';
+
+  @override
+  String get ng_room_image_unreadable =>
+      '画像を読み込めませんでした。PNG、JPEG、WebP、または GIF を選んでください。';
+
+  @override
+  String get ng_room_image_save_failed => 'ルーム画像を保存できませんでした。';
+
+  @override
+  String get ng_room_name_section => 'ルーム名';
+
+  @override
+  String get ng_room_name_save => '名前を保存';
+
+  @override
+  String get ng_room_name_saved => 'ルーム名を変更しました。';
+
+  @override
+  String get ng_room_context_section => 'ルームのコンテキスト';
+
+  @override
+  String get ng_room_context_optional => '任意';
+
+  @override
+  String get ng_room_purpose_label => '目的';
+
+  @override
+  String get ng_room_purpose_hint => 'このルームの用途';
+
+  @override
+  String get ng_room_notes_label => '共有メモ';
+
+  @override
+  String get ng_room_notes_hint => '全メンバーが意識しておくべき前提情報';
+
+  @override
+  String get ng_room_who_replies => '返信するメンバー';
+
+  @override
+  String get ng_room_routing_everyone => '全員';
+
+  @override
+  String get ng_room_routing_lead => 'リード';
+
+  @override
+  String get ng_room_routing_auto => '自動';
+
+  @override
+  String get ng_room_lead_label => 'リードメンバー';
+
+  @override
+  String get ng_room_lead_required => 'リードメンバーを選択してください。';
+
+  @override
+  String get ng_room_context_next_message => '変更は次のメッセージからメンバーに反映されます。';
+
+  @override
+  String get ng_room_context_save => 'コンテキストを保存';
+
+  @override
+  String get ng_room_context_saved => 'ルームのコンテキストを保存しました。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return 'ルームは作成されましたが、コンテキストを保存できませんでした: $error';
+  }
+
+  @override
+  String get ng_room_members_section => 'メンバー';
+
+  @override
+  String get ng_room_members_idle_note => 'メンバーの変更はルームが待機中のときのみ行えます。';
+
+  @override
+  String get ng_room_members_peer_locked => '他のゲートウェイのエージェントはこのルームに残ります。';
+
+  @override
+  String get ng_room_members_save => 'メンバーを保存';
+
+  @override
+  String get ng_room_members_saved => 'ルームのメンバーを更新しました。';
+
+  @override
+  String get ng_room_changed_reloaded => 'このルームが変更されました。最新の設定を再読み込みしました。';
+
+  @override
+  String get ng_room_disband_section => '危険な操作';
+
+  @override
+  String get ng_room_disband => 'ルームを解散';
+
+  @override
+  String get ng_room_disband_hint => '解散するとこのルームは完全に閉じられ、進行中の処理が停止されます。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '$name を解散しますか？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      'この操作は取り消せません。このルームで実行中の処理はすべて停止されます。';
+
+  @override
+  String get ng_room_disbanded => 'ルームを解散しました。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name のオプション';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      'この Hermes サーバーは Ares からのルーム設定の変更に対応していません。';
+
+  @override
+  String get ng_h1se_inbox_title => '受信トレイ';
+
+  @override
+  String get ng_h1se_inbox_running => '実行中';
+
+  @override
+  String get ng_h1se_inbox_unread => '未読';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return '未読 $count 件';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => 'プレビューはありません';
+
+  @override
+  String get ng_h1se_inbox_empty_title => '受信トレイは空です';
+
+  @override
+  String get ng_h1se_inbox_empty_body => '受信トレイに配信するスケジュールジョブがここに表示されます。';
+
+  @override
+  String get ng_h1se_inbox_load_failed => '受信トレイを読み込めませんでした';
+
+  @override
+  String get ng_h1se_inbox_mark_read => '既読にする';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => '未読にする';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed => '既読状態を更新できませんでした';
+
+  @override
+  String get ng_h1se_inbox_search_hint => '受信トレイを絞り込む';
+
+  @override
+  String get ng_h1se_inbox_refresh => '受信トレイを更新';
+
+  @override
+  String get ng_h1se_hk_title => 'セッション整理';
+
+  @override
+  String get ng_h1se_hk_subtitle => '統計、一括削除、期限削除、エクスポート・インポート';
+
+  @override
+  String get ng_h1se_hk_stats_section => 'ストア統計';
+
+  @override
+  String get ng_h1se_hk_stat_total => '合計';
+
+  @override
+  String get ng_h1se_hk_stat_active => 'アクティブ';
+
+  @override
+  String get ng_h1se_hk_stat_archived => 'アーカイブ済み';
+
+  @override
+  String get ng_h1se_hk_stat_messages => 'メッセージ';
+
+  @override
+  String get ng_h1se_hk_actions_section => 'メンテナンス';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return '空のチャットを削除 ($count)';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => '削除できる空のチャットはありません';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return '空のチャット $count 件を削除しますか？';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return '終了済みの空のチャット $count 件を完全に削除します。アクティブおよびアーカイブ済みのチャットは保持されます。';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return '空のチャット $count 件を削除しました。';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => '古いチャットを削除';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle => '指定日数より古い終了済みチャットを削除します';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => '経過日数（日以上）';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => 'アーカイブ済みを含める';
+
+  @override
+  String get ng_h1se_hk_prune_preview => '対象件数を確認';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => '1 日以上を入力してください。';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched => '条件に一致する終了済みチャットはありません。';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return '$count 件のチャットを削除しますか？';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return '$days 日より古い終了済みチャット $count 件を完全に削除します。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return 'アクティブなチャット $skipped 件はスキップされます。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return '$count 件のチャットを削除しました。';
+  }
+
+  @override
+  String get ng_h1se_hk_import => 'チャットをインポート (JSON)';
+
+  @override
+  String get ng_h1se_hk_import_subtitle =>
+      'エクスポートしたセッション JSON ファイルをこのプロファイルに復元します';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return '$imported 件をインポートしました（$skipped 件スキップ）。';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid => '有効なセッション JSON エクスポートファイルではありません。';
+
+  @override
+  String get ng_h1se_hk_export_chat => 'チャットを JSON でエクスポート';
+
+  @override
+  String get ng_h1se_hk_export_saved => 'チャットを JSON としてエクスポートしました。';
+
+  @override
+  String get ng_h1se_hk_chats_section => 'チャット';
+
+  @override
+  String get ng_h1se_hk_select_all => 'すべて選択';
+
+  @override
+  String get ng_h1se_hk_clear_selection => 'クリア';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return '選択を削除 ($count)';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return '$count 件のチャットを削除しますか？';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return '選択した $count 件のチャットを完全に削除します。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return '$count 件のチャットを削除しました。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return '$deleted 件を削除しました（アクティブ $skipped 件はスキップ）。';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable => 'セッション整理は利用できません';
+
+  @override
+  String get ng_h1se_hk_unavailable_body =>
+      'この Hermes サーバーはセッション整理エンドポイントに対応していません。';
+
+  @override
+  String get ng_h1se_hk_load_failed => 'セッション整理データを読み込めませんでした';
+
+  @override
+  String get ng_h1se_undo_last_turn => '直前のターンを取り消す';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return '直前のターンを取り消しました（$count 件のメッセージを削除）。';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => '取り消す内容がありません。';
+
+  @override
+  String get ng_h1se_undo_usage => '使い方: /undo [N]（正の整数でターン数を指定）。';
+
+  @override
+  String get ng_h1se_undo_busy_running => 'まず現在の応答を停止してから取り消してください。';
+
+  @override
+  String get ng_h1se_undo_busy_compressing =>
+      '/compress を実行中です。完了してから取り消してください。';
+
+  @override
+  String get ng_h1se_queue_held_banner => '停止によりキューを一時停止中';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return '停止によりキューを一時停止中（待機 $count 件）';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => 'キューを再開';
+
+  @override
+  String get ng_h1se_queue_resumed => 'キューを再開しました。';
+
+  @override
+  String get ng_h1se_queue_held_subtitle =>
+      '再開するか新しいメッセージを送信するまで、待機中のメッセージは一時停止したままになります。';
+
+  @override
+  String get ng_h1tt_show_all => 'すべて表示';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return 'すべて表示 ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => 'メッセージ全文を読み込み中…';
+
+  @override
+  String get ng_h1tt_full_message_failed => 'メッセージ全文を読み込めませんでした';
+
+  @override
+  String get ng_h1tt_retry => '再試行';
+
+  @override
+  String get ng_h1tt_load_more_prompts => 'さらにプロンプトを読み込む';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => '過去の履歴を表示中';
+
+  @override
+  String get ng_h1tt_jump_to_latest => '最新へ移動';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '$total 件中 $loaded 件のプロンプト';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => 'プロンプトへ移動中…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed => '履歴のその部分を読み込めませんでした';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return 'プロンプトへ移動: $preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => '会話のタイムライン';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return 'プロンプト $index/$total: $preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint => 'コマンドを検索するか、セッション ID を貼り付け';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return 'プロンプトキャッシュ有効：残り$time';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => 'プロンプトキャッシュ失効';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return 'ターンの経過時間：$time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return '$name を削除しますか？';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return 'このプロファイルの MCP サーバーから $name を削除します。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => 'サインイン';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return '$name にサインイン';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => 'OAuth サインインを開始しています...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting => 'ブラウザーでサインインを完了してからここに戻ってください。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => 'ブラウザーで開く';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed =>
+      'ブラウザーを自動で開けませんでした。次のリンクを手動で開いてください：';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return '$name にサインインしました。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return '$name にサインインしました（$count 件のツールが利用可能）。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return 'サインインに失敗しました：$error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout => 'ブラウザーでの認証待ちがタイムアウトしました。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => 'サインインをキャンセルしました。';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => 'ツールフィルター';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return '$name のツールフィルター';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => 'フィルターモード';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => 'すべてのツール';
+
+  @override
+  String get ng_h1ad_mcp_filter_include => '指定したツールのみを含める';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => '指定したツールを除外する';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label => 'ツール名（1行に1つ、またはカンマ区切り）';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools => 'サーバーツールを読み込む';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return '含める：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return '除外：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return 'プラグイン：$plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => 'サーバーを削除できませんでした。';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing => 'ゲートウェイから OAuth フローが返されませんでした。';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url => 'ゲートウェイが無効な認証 URL を返しました。';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved => 'ツールフィルターを保存できませんでした。';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'API キー';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note => 'キーは書き込み専用で、アプリに読み戻されることはありません。';
+
+  @override
+  String get ng_h1ad_ts_key_set => '設定済み';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => '未設定';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace => '置き換える新しい値を入力';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => 'API キーを入力';
+
+  @override
+  String get ng_h1ad_ts_save_keys => 'API キーを保存';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => 'API キーを保存しました。';
+
+  @override
+  String get ng_h1ad_ts_model_section => 'モデル';
+
+  @override
+  String get ng_h1ad_ts_model_label => '生成モデル';
+
+  @override
+  String get ng_h1ad_ts_model_saved => 'モデルを更新しました。';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key => 'API キーを1つ以上入力してください。';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed => 'ツールセットを更新できませんでした。';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved => 'API キーを保存できませんでした。';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => 'モデルを選択してください。';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => 'モデルを保存できませんでした。';
+
+  @override
+  String get ng_h1ad_hub_check_updates => 'アップデートを確認';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => 'アップデートを確認しています...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return '$count 件のスキルアップデートがあります';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates => 'すべてのハブスキルは最新です。';
+
+  @override
+  String get ng_h1ad_hub_update_badge => 'アップデートあり';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'Skills Hub';
+
+  @override
+  String get ng_h1ad_hub_tab_official => '公式カタログ';
+
+  @override
+  String get ng_h1ad_hub_tab_search => 'ハブを検索';
+
+  @override
+  String get ng_h1ad_hub_source_label => 'ソース';
+
+  @override
+  String get ng_h1ad_hub_source_all => 'すべてのソース';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label（レート制限中）';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => 'スキルを検索';
+
+  @override
+  String get ng_h1ad_hub_search_button => '検索';
+
+  @override
+  String get ng_h1ad_hub_featured => '注目';
+
+  @override
+  String get ng_h1ad_hub_no_results => '一致するスキルが見つかりませんでした。';
+
+  @override
+  String get ng_h1ad_hub_empty_official => '公式のオプションスキルが見つかりませんでした。';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return '一部のソースがタイムアウトしました：$sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => 'プレビュー';
+
+  @override
+  String get ng_h1ad_hub_preview_loading => 'スキルのプレビューを読み込んでいます...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return 'ファイル（$count）';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md => 'このスキルには SKILL.md の内容がありません。';
+
+  @override
+  String get ng_h1ad_hub_installed => 'インストール済み';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return '$name をアンインストールしますか？';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return 'このプロファイルからハブスキル $name を削除します。';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => 'アンインストール';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing => 'スキルのプレビューが返されませんでした。';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => '設定を編集';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'MCP 設定';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      'config.yaml の mcp_servers セクションを編集します。プラグイン提供のサーバーは個別に管理されます。';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => '設定を読み込み中...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => '保存';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => '保存中...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title => '未保存の変更を破棄しますか？';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body => 'MCP 設定への変更は保存されていません。';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => '編集を続ける';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => '破棄';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return '$line 行目 $column 列目の JSON が無効です: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object => '設定は JSON オブジェクトである必要があります。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      'サーバー項目はサーバー名付きで mcpServers の下に配置してください。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'mcpServers はサーバー名と設定の対応を表す JSON オブジェクトである必要があります。';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty => '各 MCP サーバーには空でない名前が必要です。';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return 'サーバー \'$name\' は JSON オブジェクトである必要があります。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return '一部の認証情報が読み込み時に伏せ字化されました ($fields)。保存前に実際のシークレットまたは環境変数参照へ置き換えてください。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return '伏せ字化された認証情報は保存できません ($fields)。実際のシークレットまたは環境変数参照に置き換えてください。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved => 'MCP 設定は保存されませんでした。';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      '伏せ字化された認証情報は保存できません。実際のシークレットまたは環境変数参照に置き換えてください。';
+
+  @override
+  String get ng_h1ad_skill_new => '新しいスキル';
+
+  @override
+  String get ng_h1ad_skill_create_title => '新しいスキル';
+
+  @override
+  String get ng_h1ad_skill_create_hint => 'このプロファイル用にローカルの SKILL.md を作成します。';
+
+  @override
+  String get ng_h1ad_skill_name_label => '名前';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => 'カテゴリ（任意）';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => '説明';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      '短いトリガー文（既定のインデックス上限は 60 文字、最大 1024 文字）。';
+
+  @override
+  String get ng_h1ad_skill_body_label => '手順（SKILL.md 本文）';
+
+  @override
+  String get ng_h1ad_skill_create_button => 'スキルを作成';
+
+  @override
+  String get ng_h1ad_skill_creating => '作成中...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => '新しいスキルを破棄しますか？';
+
+  @override
+  String get ng_h1ad_skill_discard_body => '作成中のスキルは保存されていません。';
+
+  @override
+  String get ng_h1ad_skill_err_name_required => 'スキル名は必須です。';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return 'スキル名は $max 文字以内にしてください。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      '英小文字・数字・ハイフン・ドット・アンダースコアのみを使用し、先頭は英小文字または数字にしてください。';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return 'カテゴリは $max 文字以内にしてください。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      'カテゴリは英小文字・数字・ハイフン・ドット・アンダースコアのみの単一の名前で指定してください。';
+
+  @override
+  String get ng_h1ad_skill_err_description_required => '説明は必須です。';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return '説明は $max 文字以内にしてください。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required => 'スキルの手順は必須です。';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'SKILL.md の内容が $max 文字を超えています。';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => 'スキルを作成できませんでした。';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return '$label を削除';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => '過去のチャットをリンク';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => '一致するチャットはありません';
+
+  @override
+  String get ng_h1cr_untitled_chat => '無題のチャット';
+
+  @override
+  String get ng_h1cr_add_to_chat => 'チャットに追加';
+
+  @override
+  String get ng_h1ev_restoring_history => 'チャット履歴を復元しています…';
+
+  @override
+  String get ng_h1ev_restore_history_failed => 'チャット履歴を復元できませんでした。';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => 'リアルタイム文字起こし';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => 'リアルタイム読み上げ中';
+
+  @override
+  String get ng_h1vs_stop_speaking => '読み上げを停止';
+
+  @override
+  String get ng_h1ba_annotate_button => '注釈';
+
+  @override
+  String get ng_h1ba_annotate_stop => '注釈を終了';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint => '要素をタップするか範囲をドラッグしてピン留め';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return 'チャットに追加 ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return '範囲 ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return 'ピン $number を削除';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return 'ピン $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => 'Hermesへのコメントを入力…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => '保存';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return 'ピンの上限に達しました ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform =>
+      'このプラットフォームではスクリーンショット未対応';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret => '機密フィールドのためスクリーンショットを省略';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed => 'スクリーンショットを取得できません';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => 'チャットの下書きに追加しました';
+
+  @override
+  String get ng_h1ba_annotate_failed => '注釈モードを開始できませんでした';
+
+  @override
+  String get ng_h1ba_annotate_done => '完了';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom =>
+      'ズームまたは表示領域の不一致のためスクリーンショットを省略';
+
+  @override
+  String get ng_h1mg_wa_setup_title => 'QRコードでWhatsAppを連携';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle => 'このプロファイルでQRコードを使ってWhatsAppをペアリングします';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'WhatsAppモード';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => '専用ボット';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => 'セルフチャット';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label => '許可する電話番号（任意、カンマ区切り）';
+
+  @override
+  String get ng_h1mg_wa_reset_session => '既存のWhatsAppセッションを置き換える';
+
+  @override
+  String get ng_h1mg_wa_start => 'QRペアリングを開始';
+
+  @override
+  String get ng_h1mg_wa_cancel => 'ペアリングをキャンセル';
+
+  @override
+  String get ng_h1mg_wa_starting => 'WhatsAppのペアリングを開始しています…';
+
+  @override
+  String get ng_h1mg_wa_installing => 'WhatsAppブリッジをインストールしています…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint =>
+      'スマートフォンのWhatsAppを開き、「リンク済みのデバイス」をタップしてこのコードをスキャンしてください。';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics => 'WhatsAppペアリング用QRコード';
+
+  @override
+  String get ng_h1mg_wa_connected => 'WhatsAppを連携しました';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return '連携済みアカウント: $account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => 'WhatsAppを保存して有効化';
+
+  @override
+  String get ng_h1mg_wa_expired =>
+      'このWhatsApp QRコードは期限切れです。もう一度ペアリングを開始してください。';
+
+  @override
+  String get ng_h1mg_wa_start_again => 'やり直す';
+
+  @override
+  String get ng_h1mg_wa_busy => '別のWhatsApp設定が進行中か、WhatsAppが現在使用中です。';
+
+  @override
+  String get ng_h1mg_wa_not_ready => 'WhatsAppのペアリング完了処理中です。少し待ってから再度保存してください。';
+
+  @override
+  String get ng_h1mg_wa_failed =>
+      'WhatsAppのペアリングに失敗しました。新しいペアリングを開始して再試行してください。';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting =>
+      'WhatsAppを保存して有効化しました。ゲートウェイの再起動を要求しました。';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required =>
+      'WhatsAppを保存して有効化しました。ゲートウェイの再起動が必要です。';
+
+  @override
+  String get ng_h1mg_wa_cancelled => 'WhatsAppのペアリングをキャンセルしました。';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying => 'WhatsAppを待機しています。再試行中…';
+
+  @override
+  String get ng_h1mg_wa_close => '閉じる';
+
+  @override
+  String get ng_h1mg_room_members_range_note => 'ルームのメンバーは2〜6人です。';
+
+  @override
+  String get ng_h1mg_room_members_max_reached => '最大6人のメンバーが選択されています。';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title => '保留中のルーム操作';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name が承認を求めています';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => '操作';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => 'コマンド';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing =>
+      '承認の詳細が不完全です。許可する前に更新してください。';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => '1回許可';
+
+  @override
+  String get ng_h1mg_room_approval_deny => '拒否';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send =>
+      '新しいメッセージを送る前に保留中の承認を処理してください。';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name の再試行には確認が必要です';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => '再試行';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return '$name に状態不明のターンがあります';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => '破棄';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title => '状態不明のターンを破棄しますか？';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return '$name のターンは既に開始している可能性があります。破棄するとこのルームから取り除かれます。';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return '$count件のメッセージ後に一時停止しました';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => '続行';
+
+  @override
+  String get ng_h1mg_room_continued_notice => 'ディスカッションを続行しました';
+
+  @override
+  String get ng_h1mg_room_attach_file => 'ファイルを添付';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => '添付ファイルをアップロード中…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large => '添付ファイルが15 MBの上限を超えています。';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached =>
+      '1件のメッセージにつき最大8個まで添付できます。';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed => '添付ファイルをアップロードできませんでした。';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return '$name をダウンロード';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return '$name を保存しました。';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed =>
+      '添付ファイルをダウンロードできませんでした。';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return '$name を削除';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return 'ルーム操作に失敗しました: $detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice => 'このルームは解散されており、読み取り専用です。';
+
+  @override
+  String get ng_h1mg_channel_test_action => '接続テスト';
+
+  @override
+  String get ng_h1mg_channel_testing => 'テスト中…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported => 'このゲートウェイでは接続テストに対応していません。';
+
+  @override
+  String get ng_h1mg_channel_test_failed => '接続をテストできませんでした。';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => '共有ボットリレー';
+
+  @override
+  String get ng_h1mg_catalog_section_title => '利用可能なメッセージングプラットフォーム';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => '公式';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => '認証済み';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => '注意';
+
+  @override
+  String get ng_h1mg_catalog_install_action => 'インストール';
+
+  @override
+  String get ng_h1mg_catalog_installing => 'インストール中…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return '$title をインストールしますか？';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return '$scope にメッセージングプラグイン $title をインストールして有効化しますか？';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return 'ターミナルからインストール: $command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return '$title をインストールして有効化しました。';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return '$title をインストールできませんでした。';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'Messaging Relay';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle =>
+      'このゲートウェイの共有ボットにチャットアカウントを連携します。';
+
+  @override
+  String get ng_h1mg_relay_not_ready =>
+      'Messaging Relay の準備ができていません。ゲートウェイが起動していることを確認して再試行してください。';
+
+  @override
+  String get ng_h1mg_relay_not_configured =>
+      'このインスタンスで有効な共有ボットリレープラットフォームはありません。';
+
+  @override
+  String get ng_h1mg_relay_portal_managed =>
+      'このエージェントのアカウントは Nous Portal から連携されます。';
+
+  @override
+  String get ng_h1mg_relay_open_portal => 'Portal を開く';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => '連携済みアカウント';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts => '連携されたアカウントはまだありません。';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return '$platform を連携';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return '別の $platform アカウントを連携';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint => 'このワンタイムコマンドを共有ボットに送信してください:';
+
+  @override
+  String get ng_h1mg_relay_copy_command => 'コマンドをコピー';
+
+  @override
+  String get ng_h1mg_relay_copied => 'コマンドをコピーしました。';
+
+  @override
+  String get ng_h1mg_relay_open_bot => '共有ボットを開く';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return '$platform の共有ボットを開くQRコード';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => '連携の確認を待っています…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return '$platform アカウントを連携しました。';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired =>
+      '連携コードの有効期限が切れました。やり直して新しいコードを取得してください。';
+
+  @override
+  String get ng_h1mg_relay_link_refused => '連携リクエストが拒否されました。';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return '新しい $platform アカウントは連携されませんでした。';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => '連携をキャンセル';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => '連携解除';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => 'アカウントの連携を解除しますか？';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return '$platform から $account を削除しますか？再連携するまでこのエージェントに届かなくなります。';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => 'アカウントの連携を解除しました。';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed => 'ブラウザーでリンクを開けませんでした。';
+
+  @override
+  String get ng_h1mg_relay_request_failed => 'リレー操作を完了できませんでした。';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => 'Cloud マシン';
+
+  @override
+  String get ng_h1cp_cloud_refresh => '更新';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      'Hermes で Nous Portal にサインインすると、ここに Cloud マシンが表示されます。';
+
+  @override
+  String get ng_h1cp_cloud_no_machines => 'このチームにはまだ Cloud マシンがありません。';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      'このサインインは Hermes Cloud アクセスより前のものです。Cloud マシンを管理するには Nous に再サインインしてください。';
+
+  @override
+  String get ng_h1cp_cloud_list_stale => 'マシン一覧を更新できませんでした。前回のキャッシュ一覧を表示しています。';
+
+  @override
+  String get ng_h1cp_cloud_load_failed => 'Hermes Cloud マシンを読み込めませんでした。';
+
+  @override
+  String get ng_h1cp_cloud_status_running => '実行中';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => 'スリープ中';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => '起動中';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => '停止';
+
+  @override
+  String get ng_h1cp_cloud_status_error => 'エラー';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => '低下';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => '異常';
+
+  @override
+  String get ng_h1cp_cloud_this_device => 'このデバイス';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc => '現在接続しているゲートウェイです。';
+
+  @override
+  String get ng_h1cp_cloud_missing => 'このチームにはもうありません';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => '切断済み';
+
+  @override
+  String get ng_h1cp_cloud_connect => '接続';
+
+  @override
+  String get ng_h1cp_cloud_start => '起動';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => '再接続';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title => 'Cloud マシンを起動しますか？';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return '$name を起動すると Hermes Cloud 上で復帰し、稼働中は Nous Cloud の残高を消費します。';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return 'サーバーが報告した最低必要残高: $amount。';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name は実行中です。';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return '$name を起動しています。準備ができたら更新して接続してください。';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return '$name を保存し認証しました。';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return '$name に再接続しました。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      '残高不足のためこのマシンを起動できません。Nous Portal でクレジットを追加して再試行してください。';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return 'このマシンを起動するには少なくとも $amount の残高が必要です。Nous Portal でクレジットを追加して再試行してください。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited =>
+      'Hermes Cloud へのリクエストが多すぎます。しばらく待ってから再試行してください。';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'Hermes Cloud でレート制限中です。$seconds 秒後に再試行してください。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      'Nous Portal のサインインが期限切れです。ゲートウェイで再度サインインしてください。';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden => 'このアカウントにはこのマシンでこの操作を実行する権限がありません。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready =>
+      'このマシンはまだ準備ができていません。一覧を更新して再試行してください。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found => 'このマシンはもうこのチームにありません。一覧を更新してください。';
+
+  @override
+  String get ng_h1cp_cloud_err_busy => 'このマシンは別の変更を処理中です。しばらくしてから再試行してください。';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable =>
+      'Nous Portal に接続できませんでした。ゲートウェイの接続を確認して再試行してください。';
+
+  @override
+  String get ng_h1cp_billing_usage_title => '利用状況';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => 'プラン';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => '追加クレジット';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return '$total 中 $remaining 残り（使用済み $spent）';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return '$pct% 使用済み';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return '利用可能合計: $amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return '更新日: $when';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => '利用状況を確認';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => '利用状況を更新';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => 'リモート決済を承認';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed =>
+      'この操作を実行するには、Nous Portal での請求承認が必要です。';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => 'ブラウザで承認';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting => 'ゲートウェイからの確認コードを待機しています…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return 'Nous Portal を開き、コード $code を入力して請求アクセスを承認してください。';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => '承認ページを開く';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => 'コードをコピー';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied => '確認コードをコピーしました。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => '承認をキャンセル';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted => 'リモート決済が承認されました。変更を再試行できます。';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      'リモート決済の承認が許可されませんでした。管理者権限があることと、Nous Portal でリモート決済を許可していることを確認してください。';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired =>
+      '確認前に承認コードの有効期限が切れました。もう一度承認を開始してください。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled => 'リモート決済の承認をキャンセルしました。';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      'このゲートウェイはアプリ内での請求承認に対応していません。Nous Portal で請求を管理してください。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready =>
+      'このアップグレードではカードに即時課金されます。確定前に金額を確認してください。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => '今すぐアップグレード';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title => 'プランのアップグレードを確認';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return '$plan（$price/月）にアップグレードし、登録済みカードに $amount を今すぐ請求しますか？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return '$plan（$price/月）にアップグレードし、登録済みカードに日割り額を今すぐ請求しますか？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return '$plan にアップグレードし、登録済みカードに $amount を今すぐ請求しますか？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return '$plan にアップグレードし、登録済みカードに日割り額を今すぐ請求しますか？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return '月間クレジット変更: $delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return '$plan にアップグレードしました。';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return 'すでに $plan を利用中です。';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      'アップグレードを完了するには、ブラウザで追加の支払い確認が必要です。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery => 'ブラウザで確認を完了';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      'アップグレードの決済に失敗しました。Nous Portal で支払い方法を更新して再試行してください。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown =>
+      'アップグレード状態を確認できませんでした。二重課金を防ぐため、再試行前に状態を更新してください。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => '同じアップグレードを再試行';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      '同じ冪等性キーで同じアップグレード要求を再試行しますか？別のアップグレードは開始されません。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      'このゲートウェイはアプリ内アップグレードに対応していません。Nous Portal からアップグレードしてください。';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return '$plan プランは $when に解約される予定です。';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return 'プランは $when に $plan へ変更される予定です。';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => 'サブスクリプションを再開';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => '現在のプランを維持';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => 'サブスクリプションを再開しますか？';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return '予定された変更を取り消し、$plan（$price/月）の自動更新を維持しますか？';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return '予定された変更を取り消し、$plan の自動更新を維持しますか？';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done => 'サブスクリプションを再開しました。現在のプランが引き続き有効です。';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      'Nous Portal の請求セッションが期限切れか失効しています。Nous Portal で再接続してから更新してください。';
+
+  @override
+  String get ng_h1cp_billing_open_portal => 'Nous Portal を開く';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => '状態を更新';
+
+  @override
+  String get ng_h1xm_peer_bots_section => '他ゲートウェイのボット';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      '保存済みゲートウェイを選択して、このルームに参加できるピアボットを検索します。現在のチャット接続は維持されます。';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => 'ピアゲートウェイ';
+
+  @override
+  String get ng_h1xm_peer_discover_action => 'ピアボットを検索';
+
+  @override
+  String get ng_h1xm_peer_discovering => 'ピアゲートウェイの機能を確認中…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return '$gateway を確認できませんでした: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return '$gateway にボットが見つかりません。';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => '準備完了';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return '$gateway はまだこのボットを貸し出せません: $reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      'API サーバー（gateway.platforms.api_server）を有効にし、そちらの Hermes を再起動してください。';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage =>
+      'そちらのコンピューターで実行記録を永続保存できることを確認し、Hermes を再起動してください。';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key =>
+      'そちらのコンピューターで RoomLink 認可キーを作成できることを確認してください。';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals =>
+      'そちらのコンピューターで手動またはスマート承認（approvals.mode）を有効にしてください。';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      'そちらのコンピューターで到達可能な HTTPS またはループバックの gateway.room_link_url を設定してください。';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      'そちらで常駐ゲートウェイ（hermes gateway run またはサービス）を実行してください。';
+
+  @override
+  String get ng_h1xm_peer_setup_update => 'そちらのコンピューターの Hermes を更新して再確認してください。';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      'そちらの Hermes を更新し、gateway.room_link_url 付きで API サーバーを有効にし、承認をオンにしてください。';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title => 'マシン横断ルーム認可を発行しますか？';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return '選択したピアゲートウェイでルーム限定の RoomLink 認可を発行し、$home に登録します: $targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => '認可して参加させる';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return 'ルームを作成しましたが、$names はまだ参加を完了していません。ルーム内で再参加を実行してください。';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return '管理元: $gateway · エポック $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => '接続済み';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => '未参加';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => '期限切れ';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => 'オフライン';
+
+  @override
+  String get ng_h1xm_peer_join_section => '他マシンのメンバー';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return '$name はまだこのルームに参加していません。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return '$name のアクセス権が期限切れです。ゲートウェイを選択し、確認して新しい認可を発行してください。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return '$name のゲートウェイに接続できませんでした。次のメッセージで再試行するか、再接続できます。';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => 'ピアを再参加';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return '$name の保存済みゲートウェイを選択';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved =>
+      '先にこのメンバーのゲートウェイを追加してサインインし、再試行してください。';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return '$name を参加させられませんでした: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return '$name がルームに参加しました。';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return '$name なしで新しいルームを開始';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return '$name なしで新しいルームを開始しますか？';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      '残りのメンバーで新しいルームを作成します。元のルームは、残りの全ピアが参加し停止と認可取消が確認された後にのみ解散されます。過去のメッセージはコピーされません。';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button => '新しいルームを開始';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept =>
+      '新しいルームを作成しましたが、一部メンバーの移行が完了しなかったため元のルームは保持されました。';
+
+  @override
+  String get ng_h1xm_room_authority_lost => 'ルームの管理元が変更されました';
+
+  @override
+  String get ng_h1xm_room_authority_claimed => 'ルームの管理権が引き継がれました';
+
+  @override
+  String get ng_h1xm_bots_relay_action => 'ゲートウェイ連携・配送状況';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => 'ゲートウェイ連携・配送状況';
+
+  @override
+  String get ng_h1xm_waits_title => 'チームメイトの応答待ち';
+
+  @override
+  String get ng_h1xm_waits_empty => '未完了のチームメイト配送はありません。';
+
+  @override
+  String get ng_h1xm_waits_queued => '待機中';
+
+  @override
+  String get ng_h1xm_waits_claimed => '受付済み';
+
+  @override
+  String get ng_h1xm_waits_working => '作業中';
+
+  @override
+  String get ng_h1xm_waits_approval => 'あなたの承認待ち — 承認または拒否';
+
+  @override
+  String get ng_h1xm_waits_clarify => 'あなたの回答待ち — 質問に答えてください';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return '失敗: $reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => '結果不明';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      'ここにある依頼は自動で再送されません。結果不明の場合、相手がすでに実行した可能性があります。再依頼前にチャットを確認してください。';
+
+  @override
+  String get ng_h1xm_waits_stale => '更新できませんでした — 最後に確認した状態を表示しています。';
+
+  @override
+  String get ng_h1xm_waits_open => '開く';
+
+  @override
+  String get ng_h1xm_waits_dismiss => '閉じる';
+
+  @override
+  String get ng_h1xm_waits_unsupported => 'このゲートウェイはチームメイト配送状況に対応していません。';
+
+  @override
+  String get ng_h1xm_dm_section => 'ゲートウェイ横断ボット DM';
+
+  @override
+  String get ng_h1xm_dm_target_bot => '送信先ボット';
+
+  @override
+  String get ng_h1xm_dm_message_label => 'メッセージ';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return '@$sender から選択したピアゲートウェイのボットへ直接送信';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => '横断 DM を送信';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => 'ゲートウェイ横断ボット DM を送信しますか？';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return '@$sender（$home）から $peer の @$target へこのメッセージを配送しますか？';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return '@$target に配送されました: $reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return '@$target で受け付けられました（$status）。返信はチャットで確認してください。';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return '@$target への配送に失敗しました: $reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return '@$target への配送結果が不明です。自動で再送せず、先に相手のチャットを確認してください。';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section => 'ピア名簿同期・送信箱リレー';
+
+  @override
+  String get ng_h1xm_relay_sync_action => 'ピア名簿を同期';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title => 'ゲートウェイ間でエージェント名簿を同期しますか？';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return '$home と $peer の間でエージェントのハンドルと名前を共有し、ボット同士がゲートウェイ越しに連絡できるようにしますか？';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return 'ローカル $homeCount 件、ピア $peerCount 件のエージェントを同期しました。';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => '保留中の送信箱をリレー';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge => '送信待ちあり';
+
+  @override
+  String get ng_h1xm_relay_drain_empty => '送信箱に保留中の横断メッセージはありません。';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return '$count 件の送信箱メッセージを処理しました。';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers =>
+      'ゲートウェイ横断ルームやボットリレーを使うには、別のサインイン済みゲートウェイを追加してください。';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh =>
+      '保存されたピア接続が変更されました。更新後のピアを再選択して確認してください。';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      'ゲートウェイは同期時にリモート名簿全体を置き換えるため、他のピアが失われる恐れがあり、1対1の名簿同期は無効になっています。';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => '移行を実行中';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready => '移行を完了できます';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain => '移行の完了を確認中';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked => '移行の確認が必要です';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return '元のルーム: $room ($status)';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return '有効 · rev $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => '解散済み';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => 'サーバー上で変更あり';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => '状態未確認';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return '移行を完了する前に、残すピアボット ($peers) をすべて再参加させてください。再参加だけでは元のルームは終了しません。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return 'この代替ルームには、残すべきピアボット ($peers) の一部が含まれていません。元のルームは保持されました。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      '残すピアボットがすべて接続されました。元のルームを終了する準備ができたら移行を完了してください。';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => '移行を完了';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action => '移行完了を再試行';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action => '元のルームを確認';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action => '元のルームを開く';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => '移行通知を閉じる';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title =>
+      '移行を完了して元のルームを終了しますか？';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return '代替ルーム $replacement に残すピアがすべて接続されています。元のルーム $original を終了すると作業が停止され、ピア権限が取り消され、完全に解散されます。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button => '元のルームを終了';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title => '移行の追跡を破棄しますか？';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return '元のルーム $original は終了されず、サーバー上にそのまま残ります。この端末からこの移行通知を消去しますか？';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => '破棄';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return '移行が完了しました — 元のルーム $original を終了しました。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return '移行開始後に元のルーム $original が変更されました ($detail)。変更後のルームを誤って終了しないよう安全に中止しました。元のルームを開いて確認するか、この通知を破棄してください。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return '元のルーム $original はすでに解散済みです。追加の操作は不要です。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return '$original の終了が完了したか確認できませんでした。再度実行する前に再試行して元のルームの状態を安全に確認してください。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority => '権限ゲートウェイが変更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch => '権限エポックが変更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => 'リビジョンが変更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => 'メンバー構成が変更';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return '元のルーム $original を終了できませんでした: $reason。元のルームは保持されたままです。準備ができたら再試行してください。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      '接続またはアカウントが切り替わりました。移行を管理するには所有アカウントでこのルームを開き直してください。';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      'この代替ルームは解散されたため、ここから移行を完了できません。';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return '元のルーム $original を確認できませんでした: $reason。再試行して状態を確認してください。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return 'このルームの代替ルーム ($replacement) が開始されています ($removed を除外)。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action => '代替ルームを開く';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      'このデバイスにルーム移行状態を保存できませんでした。デバイスストレージが利用可能になったら再試行してください。';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      'ルーム移行のために、この接続のクライアント証明書または認証情報IDを確認できませんでした。';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return 'キャッシュ有効 · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => 'キャッシュ失効';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return 'プロンプトキャッシュ有効、残り$time';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => 'プロンプトキャッシュ失効';
+
+  @override
+  String get ng_cacheui_setting_status_title => 'プロンプトキャッシュ状態';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle =>
+      'コンテキストメーターの上にプロンプトキャッシュの有効・失効状態を表示する';
+
+  @override
+  String get ng_cacheui_setting_animate_title => 'キャッシュアイコンをアニメーション';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle =>
+      'キャッシュアイコンに控えめな炎と雪の結晶の動きを表示する';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint =>
+      'アイコンをアニメーションするにはプロンプトキャッシュ状態をオンにしてください';
+
+  @override
+  String get ng_discover_title => '見つける';
+
+  @override
+  String get ng_discover_more_subtitle => 'プラグイン、ツール、スキルを探してインストール';
+
+  @override
+  String get ng_discover_skills_tab => 'スキル';
+
+  @override
+  String get ng_discover_plugins_tab => 'プラグイン';
+
+  @override
+  String get ng_discover_filter_all => 'すべて';
+
+  @override
+  String get ng_discover_filter_available => '利用可能';
+
+  @override
+  String get ng_discover_filter_installed => 'インストール済み';
+
+  @override
+  String get ng_discover_search_skills_hint => 'スキルを検索';
+
+  @override
+  String get ng_discover_search_plugins_hint => 'プラグインを検索';
+
+  @override
+  String get ng_discover_source_filter_label => 'ソース';
+
+  @override
+  String get ng_discover_source_all => 'すべてのソース';
+
+  @override
+  String get ng_discover_tier_filter_label => 'ティア';
+
+  @override
+  String get ng_discover_tier_all => 'すべてのティア';
+
+  @override
+  String get ng_discover_category_filter_label => 'カテゴリ';
+
+  @override
+  String get ng_discover_category_all => 'すべてのカテゴリ';
+
+  @override
+  String get ng_discover_status_installed => 'インストール済み';
+
+  @override
+  String get ng_discover_status_enabled => '有効';
+
+  @override
+  String get ng_discover_status_disabled => '無効';
+
+  @override
+  String get ng_discover_status_needs_setup => '設定が必要';
+
+  @override
+  String get ng_discover_status_restart_required => '再起動が必要';
+
+  @override
+  String get ng_discover_status_update_available => '更新あり';
+
+  @override
+  String get ng_discover_badge_featured => '注目';
+
+  @override
+  String get ng_discover_source_gateway => 'ゲートウェイカタログ';
+
+  @override
+  String get ng_discover_source_public_feed => '公式 Hermes カタログ';
+
+  @override
+  String get ng_discover_check_updates => '更新を確認';
+
+  @override
+  String get ng_discover_checking_updates => '更新を確認中…';
+
+  @override
+  String get ng_discover_no_updates => 'すべて最新です。';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件の更新が利用可能',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return '更新の確認に失敗しました: $error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable =>
+      '確認を完了できませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
+  String get ng_discover_update_check_partial =>
+      '一部のインストール済みプラグインを確認できませんでした。しばらくしてから再試行してください。';
+
+  @override
+  String get ng_discover_empty_title => 'まだ項目がありません';
+
+  @override
+  String get ng_discover_empty_filtered => '現在の検索またはフィルターに一致する項目はありません。';
+
+  @override
+  String get ng_discover_clear_filters => 'フィルターをクリア';
+
+  @override
+  String get ng_discover_error_title => 'カタログを読み込めませんでした';
+
+  @override
+  String get ng_discover_permission_denied_title => 'アクセスが拒否されました';
+
+  @override
+  String get ng_discover_permission_denied_body =>
+      'このゲートウェイはカタログへのアクセスを拒否しました。アカウントの権限を確認して再試行してください。';
+
+  @override
+  String get ng_discover_unsupported_skills =>
+      'このゲートウェイはスキル検索ハブに対応していません。インストール済みスキルは引き続き利用できます。';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return 'このゲートウェイからも公式プラグインフィードからも読み込めませんでした ($detail)。確認済み Git リポジトリからのインストールやインストール済みプラグインの管理は引き続き可能です。';
+  }
+
+  @override
+  String get ng_discover_retry => '再試行';
+
+  @override
+  String get ng_discover_refresh => '更新';
+
+  @override
+  String get ng_discover_details => '詳細';
+
+  @override
+  String get ng_discover_install => 'インストール';
+
+  @override
+  String get ng_discover_installing => 'インストール中…';
+
+  @override
+  String get ng_discover_enable => '有効化';
+
+  @override
+  String get ng_discover_disable => '無効化';
+
+  @override
+  String get ng_discover_update => '更新';
+
+  @override
+  String get ng_discover_remove => '削除';
+
+  @override
+  String get ng_discover_install_from_git => 'Git からインストール';
+
+  @override
+  String get ng_discover_git_source_label => 'リポジトリまたは owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo または owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label => '固定コミット SHA（任意・40桁16進数）';
+
+  @override
+  String get ng_discover_git_ref_hint => '空欄にすると先に正確なコミットを解決します。ブランチ名は指定できません。';
+
+  @override
+  String get ng_discover_git_ref_invalid =>
+      'コミット参照は 40 文字の 16 進数 SHA である必要があります。ブランチ名は指定できません。';
+
+  @override
+  String get ng_discover_inspect_action => 'ソースを検査';
+
+  @override
+  String get ng_discover_inspecting => 'ソースを検査中…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      'この URL は暗号化されていないかローカルのスキームを使用しています。https:// または git@ を推奨します。';
+
+  @override
+  String get ng_discover_detail_origin => '取得元';
+
+  @override
+  String get ng_discover_detail_version => 'バージョン';
+
+  @override
+  String get ng_discover_detail_commit_ref => '固定コミット';
+
+  @override
+  String get ng_discover_detail_installed_ref => 'インストール済みコミット';
+
+  @override
+  String get ng_discover_detail_platforms => 'プラットフォーム';
+
+  @override
+  String get ng_discover_detail_requires_hermes => '必要な Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => '機能と権限';
+
+  @override
+  String get ng_discover_detail_setup_env => '設定が必要（環境変数）';
+
+  @override
+  String get ng_discover_detail_known_issues => '設定と既知の注意点';
+
+  @override
+  String get ng_discover_detail_instructions => 'スキル手順（読み取り専用プレビュー）';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return 'ファイル ($count)';
+  }
+
+  @override
+  String get ng_discover_detail_docs => 'ドキュメントを開く';
+
+  @override
+  String get ng_discover_detail_components => '検出されたコンポーネント';
+
+  @override
+  String get ng_discover_detail_component_agent => 'エージェントプラグイン';
+
+  @override
+  String get ng_discover_detail_component_desktop =>
+      'デスクトップ UI 部分（モバイルでは実行されません）';
+
+  @override
+  String get ng_discover_plugin_code_warning =>
+      'プラグインはゲートウェイホスト上でコードを実行し、有効化に手動でのゲートウェイ再起動が必要になる場合があります。';
+
+  @override
+  String get ng_discover_not_running_note =>
+      'インストール済みであっても、有効化と必要なゲートウェイ再起動が完了するまでは稼働していません。';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return '$name をインストールしますか？';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return '対象ゲートウェイ: $target\nソース: $source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return '固定コミット: $sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return '$name を削除しますか？';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return '$target から $name を削除します。ゲートウェイ上のインストール済みファイルや設定が削除または無効化される場合があります。';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      'インストールの結果が不明です（接続が切れたかタイムアウトしました）。再試行する前にインベントリを更新してください。';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return '$target でインストールを開始しました。更新して完了を確認してください。';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return '$name を $target にインストールしました。';
+  }
+
+  @override
+  String get ng_discover_restart_banner =>
+      '変更を有効にするにはゲートウェイの再起動が必要です。準備ができたらホスト操作から手動で再起動してください。';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return '$name の設定が必要です: $items を設定してください。';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return 'カタログからブロックされています: $reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed =>
+      '選択中のゲートウェイまたはアカウントが変更されました。保留中の詳細は閉じられました。';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return '$name のセキュリティ警告';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return '対象ゲートウェイ: $target\n検出内容: $findings\n\nそれでもインストールしますか？';
+  }
+
+  @override
+  String get ng_discover_pending_install => '保留中…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => '結果不明';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return '$target でインストールを実行中です。更新して完了を確認してください。';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return 'インストールに失敗しました: $detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return 'このゲートウェイでは警告付き強制インストールは利用できません（--yes は --force を渡しません）。\n\nホストで内容を確認し、信頼できる場合のみ手動で実行してください:\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return '$name を設定で無効化しましたが、手動でゲートウェイを再起動するまで実行中のハンドラーは停止しません。';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      '設定では無効ですが、手動でゲートウェイを再起動するまでハンドラーは動作し続けます。';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return '$name はディスク上にありますが、不足している依存関係のため手動でのゲートウェイ再起動が必要です: $deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return '$name をディスク上で更新しました。有効化するには手動でゲートウェイを再起動してください。';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return '送信前に $name のカタログソースが変更されました。更新して再確認してください。';
+  }
+
+  @override
+  String get ng_discover_notice_title => '公開ディレクトリを閲覧しますか？';
+
+  @override
+  String get ng_discover_notice_body =>
+      'Discover は画像やデモ動画の取得のため、hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh、および GitHub やメディアホストに接続します。送信されるのは検索クエリのみであり、認証情報、Cookie、チャット、デバイス ID は送信されません。';
+
+  @override
+  String get ng_discover_notice_continue => '続ける';
+
+  @override
+  String get ng_discover_notice_not_now => '今はしない';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return 'インストール先: $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => '切り替え';
+
+  @override
+  String get ng_discover_disconnected_banner =>
+      'Hermes に未接続です。閲覧はできますが、インストールは利用できません。';
+
+  @override
+  String get ng_discover_disconnected_reason => 'インストールするには Hermes に接続してください';
+
+  @override
+  String get ng_discover_search_hint => 'プラグイン、ツール、スキルを検索';
+
+  @override
+  String get ng_discover_kind_all => 'すべて';
+
+  @override
+  String get ng_discover_kind_plugins => 'プラグイン';
+
+  @override
+  String get ng_discover_kind_tools => 'ツール';
+
+  @override
+  String get ng_discover_kind_skills => 'スキル';
+
+  @override
+  String get ng_discover_kind_plugin_singular => 'プラグイン';
+
+  @override
+  String get ng_discover_kind_tool_singular => 'ツール';
+
+  @override
+  String get ng_discover_kind_skill_singular => 'スキル';
+
+  @override
+  String get ng_discover_cat_browser => 'ブラウザ';
+
+  @override
+  String get ng_discover_cat_writing => '執筆';
+
+  @override
+  String get ng_discover_cat_design => 'デザイン';
+
+  @override
+  String get ng_discover_cat_coding => 'コーディング';
+
+  @override
+  String get ng_discover_cat_research => 'リサーチ';
+
+  @override
+  String get ng_discover_cat_data => 'データ';
+
+  @override
+  String get ng_discover_cat_productivity => '生産性';
+
+  @override
+  String get ng_discover_cat_media => 'メディア';
+
+  @override
+  String get ng_discover_cat_voice => '音声';
+
+  @override
+  String get ng_discover_cat_memory => 'メモリ';
+
+  @override
+  String get ng_discover_cat_automation => '自動化';
+
+  @override
+  String get ng_discover_cat_models => 'モデル';
+
+  @override
+  String get ng_discover_cat_messaging => 'メッセージング';
+
+  @override
+  String get ng_discover_cat_desktop => 'デスクトップ';
+
+  @override
+  String get ng_discover_section_for_you => 'おすすめ';
+
+  @override
+  String get ng_discover_section_popular => '人気';
+
+  @override
+  String get ng_discover_section_official_verified => '公式・検証済み';
+
+  @override
+  String get ng_discover_section_new => '新着';
+
+  @override
+  String get ng_discover_section_new_catalogue => '前回の閲覧以降の新着';
+
+  @override
+  String get ng_discover_section_browse_sh => 'サイトスキル (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'Hermes スキルハブ';
+
+  @override
+  String get ng_discover_section_search_results => '検索結果';
+
+  @override
+  String get ng_discover_tier_official => '公式';
+
+  @override
+  String get ng_discover_tier_verified => '検証済み';
+
+  @override
+  String get ng_discover_tier_community => 'コミュニティ';
+
+  @override
+  String get ng_discover_tier_unknown => '未検証';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      'Nous Research が保守し、審査済みコミットに固定されています。';
+
+  @override
+  String get ng_discover_tier_verified_desc =>
+      'Nous Research が審査、またはディレクトリにより検証済みです。';
+
+  @override
+  String get ng_discover_tier_community_desc =>
+      'コミュニティにより公開されています。Hermes がインストール前にスキャンします。';
+
+  @override
+  String get ng_discover_tier_unknown_desc =>
+      'ディレクトリから信頼レベルが報告されていません。Hermes がインストール前にスキャンします。';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'Hermes カタログ';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'Hermes ハブ';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '$count 件のダウンロード';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '$count 件のインストール';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '$count スター';
+  }
+
+  @override
+  String get ng_discover_stale_cache => 'オフラインコピー';
+
+  @override
+  String get ng_discover_section_error => 'このディレクトリを読み込めませんでした。';
+
+  @override
+  String get ng_discover_no_results => '一致するプラグイン、ツール、スキルはありません。';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return '作成: $maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return 'バージョン $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => '追加される機能';
+
+  @override
+  String get ng_discover_adds_tools => 'ツール';
+
+  @override
+  String get ng_discover_adds_hooks => 'フック';
+
+  @override
+  String get ng_discover_adds_middleware => 'ミドルウェア';
+
+  @override
+  String get ng_discover_requires_env => '必要な環境変数';
+
+  @override
+  String get ng_discover_known_issues => '既知の問題';
+
+  @override
+  String get ng_discover_screenshots => 'スクリーンショット';
+
+  @override
+  String get ng_discover_demo => 'デモ';
+
+  @override
+  String get ng_discover_play_demo => 'デモを再生';
+
+  @override
+  String get ng_discover_open_external_video => '外部で動画を開く';
+
+  @override
+  String get ng_discover_open_docs => 'ドキュメントを開く';
+
+  @override
+  String get ng_discover_skill_preview => 'SKILL.md プレビュー';
+
+  @override
+  String get ng_discover_installed => 'インストール済み';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return '$name をインストールしますか？';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return '$directory（$tier）から $name を $target にインストールします。';
+  }
+
+  @override
+  String get ng_discover_community_warning =>
+      'Nous による審査は行われていません。Hermes がインストール前にスキャンします。';
+
+  @override
+  String get ng_discover_install_refused => 'インストールが拒否されました';
+
+  @override
+  String get ng_discover_scan_blocked => 'セキュリティスキャンによりブロックされました';
+
+  @override
+  String get ng_discover_consent_title => '追加の機能権限が必要です';
+
+  @override
+  String get ng_discover_consent_accept => '承認してインストール';
+
+  @override
+  String get ng_discover_close => '閉じる';
+
+  @override
+  String get ng_discover_setting_title => 'Discover 公開ディレクトリ';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      'Discover が hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh、GitHub/メディアホストへ接続することを許可します。オフにすると外部ディレクトリへの通信を直ちに停止します。';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return '入力 $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return '出力 $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count個のツール',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported =>
+      '画像の添付にはアクティブなゲートウェイセッションが必要です。';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed =>
+      '画像をアップロードできませんでした。削除するかやり直してください。';
+
+  @override
+  String get ng_gap_clarify_request_expired => 'この質問はすでに終了しています。';
+
+  @override
+  String get ng_gap_clarify_picker_busy => '別の画像選択を開く前に現在の選択を完了してください。';
+
+  @override
+  String get ng_free_models_title => '無料モデル';
+
+  @override
+  String get ng_free_models_subtitle => '利用中のプロバイダーと割り当て済み無料モデルを監視';
+
+  @override
+  String get ng_free_models_notify_new_title => '新しい無料モデル';
+
+  @override
+  String get ng_free_models_notify_new_hint => '設定済みプロバイダーに新しい無料モデルが追加されたときに通知';
+
+  @override
+  String get ng_free_models_notify_unavailable_title => '割り当て済み無料モデルが利用不可';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint =>
+      '割り当て中の無料モデルが削除または有料化されたときに通知';
+
+  @override
+  String get ng_free_models_consent_title => 'プロバイダーカタログの直接確認';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'Aresは公開モデルカタログへ未認証のGETリクエストのみを送信します。チャット内容、クエリ、APIキー、ゲートウェイトークン、Cookieは一切送信されません。';
+
+  @override
+  String get ng_free_models_consent_accept => '続行してカタログを読み込む';
+
+  @override
+  String get ng_free_models_consent_enable => '許可して有効化';
+
+  @override
+  String get ng_free_models_automotive_blocked =>
+      '駐車中オートモーティブモードでは無料モデルカタログの閲覧とバックグラウンドチェックは利用できません。';
+
+  @override
+  String get ng_free_models_refresh => 'カタログを更新';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return '最終確認: $time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => '未確認';
+
+  @override
+  String get ng_free_models_checking => 'カタログを確認中…';
+
+  @override
+  String get ng_free_models_stale => '古い情報';
+
+  @override
+  String get ng_free_models_search_hint => 'モデル名、ID、プロバイダーを検索';
+
+  @override
+  String get ng_free_models_filter_all_providers => 'すべてのプロバイダー';
+
+  @override
+  String get ng_free_models_filter_all => 'すべて利用可能';
+
+  @override
+  String get ng_free_models_filter_new => '新規';
+
+  @override
+  String get ng_free_models_filter_assigned => '割り当て済み';
+
+  @override
+  String get ng_free_models_filter_removed => '削除済み';
+
+  @override
+  String get ng_free_models_filter_paid => '有料化';
+
+  @override
+  String get ng_free_models_providers_heading => '設定済みプロバイダー';
+
+  @override
+  String get ng_free_models_no_providers => 'このゲートウェイプロファイルに設定済みプロバイダーがありません。';
+
+  @override
+  String get ng_free_models_unsupported_pricing => '価格カタログ未対応';
+
+  @override
+  String get ng_free_models_provider_error => '確認に失敗 — 前回の有効なスナップショットを表示中';
+
+  @override
+  String get ng_free_models_assigned_heading => '割り当て済みの無料モデル';
+
+  @override
+  String get ng_free_models_available_heading => '利用可能な無料モデル';
+
+  @override
+  String get ng_free_models_empty_models => '一致する無料モデルが見つかりません。';
+
+  @override
+  String get ng_free_models_status_free => '無料';
+
+  @override
+  String get ng_free_models_status_new => '新規無料';
+
+  @override
+  String get ng_free_models_status_removed => '削除済み';
+
+  @override
+  String get ng_free_models_status_paid => '有料化';
+
+  @override
+  String get ng_free_models_status_rate_limited => 'レート制限あり';
+
+  @override
+  String get ng_free_models_status_unknown => '価格不明';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return 'コンテキスト $count';
+  }
+
+  @override
+  String get ng_free_models_tools => 'ツール';
+
+  @override
+  String get ng_free_models_reasoning => '推論';
+
+  @override
+  String get ng_free_models_allocations_heading => 'Ares 割り当て';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return '一部のみ取得: $reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => 'プロバイダー価格表を開く';
+
+  @override
+  String get ng_free_models_open_models => 'モデル管理を開く';
+
+  @override
+  String get ng_free_models_open_agents => 'エージェントを開く';
+
+  @override
+  String get ng_free_models_open_providers => 'プロバイダーを開く';
+
+  @override
+  String get ng_free_models_master_off_hint => '端末の通知が「設定 → 通知」でオフになっています。';
+
+  @override
+  String get ng_free_models_open_settings => '通知設定';
+
+  @override
+  String get ng_free_models_permission_denied_hint => 'OSにより通知の許可が拒否されています。';
+
+  @override
+  String get ng_free_models_grant_permission => '通知を許可';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      '確認は約60分ごと（OSのベストエフォート；強制停止やバッテリー制限で一時停止）および期限切れ時のアプリ復帰時に実行されます。公開制限はアカウント枠を保証しません。';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$providerに$count件の新しい無料モデル';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return '$providerに新しい無料モデル';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title => '割り当て済み無料モデルが削除されました';
+
+  @override
+  String get ng_free_models_paid_alert_title => '割り当て済み無料モデルが有料になりました';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — 使用中: $targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account =>
+      'この通知を表示するには元のゲートウェイとプロファイルに切り替えてください。';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return 'エイリアス $alias → $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => '無料モデルを見る';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      '一致するグループチャットはありません。+ で作成または参加できます。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'このゲートウェイはグループチャットに対応していません。';
+
+  @override
+  String get ng_group_workspace_expand => '作業中のエージェントを表示';
+
+  @override
+  String get ng_group_workspace_collapse => '作業中のエージェントを非表示';
+
+  @override
+  String get ng_group_workspace_no_active => '作業中のエージェントはいません';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '現在のチャットは利用できません';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'このゲートウェイではルームのタスクリンクを利用できません。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '稼働中のエージェント: $count';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'グループチャットを展開';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'グループチャットを折りたたむ';
+
+  @override
+  String get ng_group_feedback_checking => '実行状態を確認中';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新を取得できません · 再試行中';
+
+  @override
+  String get ng_group_feedback_stopping => '停止処理中';
+
+  @override
+  String get ng_group_feedback_attention => '対応が必要';
+
+  @override
+  String get ng_group_feedback_round_limit => '一時停止 · ラウンド上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '一時停止 · メッセージ上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '一時停止 · 時間制限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '一時停止 · プロバイダー制限';
+
+  @override
+  String get ng_group_feedback_quiescent => '実行可能なターンなし · 完了は未確認';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '確認時刻 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最新のアクティビティ: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '実行可能なターンなし';
+
+  @override
+  String get ng_room_tasks_empty => '確認済みのルームタスクはありません';
+
+  @override
+  String get ng_room_tasks_failed => 'ルームタスクのリンクまたは詳細を読み取れませんでした';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 件ブロック中';
+  }
+
+  @override
+  String get managed_server_title => 'Ares 管理の独立サーバー';
+
+  @override
+  String get managed_server_existing_core =>
+      '既存ホストの更新はインストール元に従うため、Ares の共有コンテキスト対応コアは導入できません。別の管理サーバーを任意で追加できます。元の接続は保持されます。';
+
+  @override
+  String get managed_server_body =>
+      'ホスト鍵を検証した SSH による任意のインストールです。Python 3.11 以降、Git、Bash、Curl を備えた Linux/macOS の非 root アカウントが対象です。独立した実行環境とデータ領域を作成し、既存の Hermes、認証情報、履歴、プロファイル、サービスはコピーも変更もしません。プロバイダーは別途設定してください。組み込み Android、Docker/システム導入、公開リスナーには非対応です。バージョン 1 はループバックのみで起動します。リモート接続には別途安全なトンネルが必要です。接続は自動追加されません。既存の管理バージョン、不明または実行中の操作は上書きせず拒否します。';
+
+  @override
+  String get managed_server_install => '独立サーバーをインストール';
+
+  @override
+  String get managed_server_start => 'ループバックで起動（別途同意）';
+
+  @override
+  String get managed_server_receipt => '既存操作の記録を確認';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'SSH アカウント $identity と、別の方法で検証したホスト鍵を確認してください：\n$fingerprint\n\n$release を ~/.local/share/ares-server 内だけにインストールします。ダウンロードと依存関係も専用領域を使います。root/sudo や自動移行は行いません。画面を閉じても許可済みのリモート処理は完了する場合があります。再実行せず記録を確認してください。インストールではサーバーは起動しません。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '準備・検証済みの Ares 管理サーバーだけを認証付きループバックで起動します。元のサーバーの再起動、公開/LAN リスナー、プロバイダー設定、共有の有効化、接続の追加は行いません。新しいセッションは元のチャットとは別物です。応答が失われた場合は記録を確認し、別のプロセスを起動しないでください。';
+
+  @override
+  String get managed_server_progress => '操作を受け付けました。永続記録とネイティブ API の確認を待っています…';
+
+  @override
+  String get managed_server_staged =>
+      '独立サーバーを準備しました。一時データ領域で認証付き runtime.describe と chat.bridge.describe の確認に成功しました。管理インスタンスは未起動です。起動には別途同意が必要です。';
+
+  @override
+  String get managed_server_ready =>
+      '管理インスタンスをループバックで起動しました。認証付きネイティブ確認は成功し、共有は無効のままです。プロバイダーと安全なトンネルは別途設定してください。元の接続は変更していません。';
+
+  @override
+  String get managed_server_unknown =>
+      '結果を検証できません。ホスト、鍵、ダウンロード、操作記録が利用できないか、対象アカウントが変わりました。再インストールや別プロセスの起動は行わず、同じ検証済み SSH アカウントで既存の記録を確認してください。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '管理操作を拒否しました：$reason。互換性と接続は確認されていません。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '検証済み SSH で、共有コンテキスト対応の独立した Ares 管理サーバーを任意で導入できます。既存サーバー、プロバイダー、履歴は変更しません。インストールとループバック起動にはそれぞれ同意が必要です。自動移行や公開リスナーはありません。';
+
+  @override
+  String get ng_host_browser_trackpad => 'トラックパッド';
+
+  @override
+  String get ng_host_browser_trackpad_hint => 'ドラッグでカーソルを移動し、タップでクリックします。';
+
+  @override
+  String get ng_host_browser_click => 'クリック';
+
+  @override
+  String get whats_new_531_html_files =>
+      'HTMLファイルを描画されたプレビューで開き、ソース表示に切り替えられます。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'リーダーがいるグループでは、完了した作業がルームの制限内で自動的にリーダーへ戻ります。更新済みサーバーが必要です。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'リモートブラウザーの操作にトラックパッドを追加しました。更新済みブラウザープラグインはタップした位置を正確に保持します。';
+
+  @override
+  String get group_hide_idle => '待機・パスの記録を非表示';
+
+  @override
+  String get group_push_messages => 'バックグラウンドのグループメッセージ';
+
+  @override
+  String get group_push_idle => 'パスを通知（購読中の全グループ）';
+
+  @override
+  String get group_push_disclosure =>
+      '最初に設定でバックグラウンド通知を有効にしてください。更新されたサーバーと、このルームへの運営者の明示的な許可が必要です。選択を変更すると暗号化された同意が更新され、以前の通知は破棄されます。';
+
+  @override
+  String get group_task_actions => 'タスク';
+
+  @override
+  String get group_task_create => 'タスクを作成';
+
+  @override
+  String get group_task_assign => 'タスクを割り当て・再割り当て';
+
+  @override
+  String get group_task_board => 'ボード';
+
+  @override
+  String get group_task_card => 'タスク';
+
+  @override
+  String get group_task_title => 'タイトル';
+
+  @override
+  String get group_task_description => '説明';
+
+  @override
+  String get group_task_agent => 'エージェント';
+
+  @override
+  String get group_task_close => '閉じる';
+
+  @override
+  String get group_task_scheduling =>
+      '割り当てたタスクはサーバーが実行を調整します。再割り当てで現在のワーカーが停止する場合があります。保存はエージェントの開始を意味しません。';
+
+  @override
+  String get group_task_board_only =>
+      'ボード上のタスクのみ：このサーバーは手動で作成したタスクをグループに関連付けできません。ボードとタスクIDはこの画面を閉じるまで表示されます。';
+
+  @override
+  String get group_task_peer => 'このサーバーのローカルKanban APIではピアエージェントを割り当てできません。';
+
+  @override
+  String get group_task_saved => '保存・確認済み';
+
+  @override
+  String get group_task_failed => '利用できないか変更されました。閉じて開き直すと権限と対象が更新されます。';
+
+  @override
+  String get group_task_unverified =>
+      '書き込み結果を確認できませんでした。別のタスクを作成する前にボードを確認してください。';
+
+  @override
+  String get group_task_open_board => 'ボードのタスクを開く';
+
+  @override
+  String get ng_wheel_list_view => 'リスト表示';
+
+  @override
+  String get ng_wheel_picker_view => 'ホイール表示';
+
+  @override
+  String get ng_wheel_previous => '前へ';
+
+  @override
+  String get ng_wheel_next => '次へ';
+
+  @override
+  String get maintenance_title => 'SSH によるサーバーメンテナンス';
+
+  @override
+  String get maintenance_body =>
+      '別のサーバーではなく既存のサーバーを更新します。確認済み差分は無関係なプロバイダー変更と設定を保持します。所有する macOS launchd の gateway と dashboard、通常の Linux ユーザー systemd サービス、検証済みの手動ネイティブ gateway を検出します。Windows サーバーや不明・使用中のプロセスは拒否します。対応するのは ~/.hermes/hermes-agent の 750c82d8 ベースのみです。この接続のホスト名を使ってください。準備では Core を変更しません。停止・適用と再起動には別々の承認が必要です。';
+
+  @override
+  String get maintenance_stage => '確認済み差分を準備';
+
+  @override
+  String get maintenance_stop_apply => 'サーバーを停止して適用';
+
+  @override
+  String get maintenance_activate => '再起動を承認';
+
+  @override
+  String get maintenance_rollback => '確認済みファイルを復元し、停止を維持';
+
+  @override
+  String get maintenance_staged => '準備済み。Core は変更されず、サーバーは停止していません。';
+
+  @override
+  String get maintenance_applied => '適用済み。サーバーはオフラインです。再起動には別の承認が必要です。';
+
+  @override
+  String get maintenance_activated =>
+      '起動しましたが、認証済みの稼働機能はまだ未確認です。記録を読み、再起動を繰り返さないでください。';
+
+  @override
+  String get maintenance_unknown =>
+      '結果は不明です。保存された記録を確認してください。変更操作を繰り返さないでください。部分的な変更は停止状態を維持し、所有者の確認が必要です。';
+
+  @override
+  String get maintenance_apply_consent =>
+      'gateway、所有する dashboard、すべてのプロファイルをオフラインにします。中断承認なしでネイティブ停止を使い、監督サービスの終了方針は変更しません。すべての既知のプロセスの停止を証明してから差分を適用します。使用中・不明・競合の状態は拒否します。自動再起動はしません。停止と適用を承認しますか？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '確認済みファイルで同じ所有サービスを再起動しますか？Ares は実際の稼働プロセスと認証済み Core 機能を確認します。モデル、プロバイダー、設定、ルームは変更しません。';
+
+  @override
+  String get maintenance_restart_old => '復元した Core の再起動を承認';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '正確に復元した古いファイルで同じサービスを再起動しますか？Ares は古いハッシュと稼働プロセスを確認します。これはロールバックであり、新しい Core 機能の準備完了を示すものではありません。';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '復元した Core は稼働し、検証済みです。新しい機能は準備完了として表示しません。';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '古いファイルを復元して検証しました。サーバーはオフラインのままです。古い Core の再起動には別の承認が必要です。';
+
+  @override
+  String get maintenance_new_action => '完了した操作を確認し、新しい要求を許可';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '完了した操作を閉じる前に、最終記録、現在のファイルハッシュ、稼働サーバーを再確認します。停止・適用・再起動は行いません。不明または未完了の変更は引き続き禁止されます。新しい要求には別の承認が必要です。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'グループチャットに、進行中（黄）またはブロック中（赤）の常時表示カンバンバーを追加しました。展開してタスクとエージェントを確認でき、対応ゲートウェイでは検証済みのワーカーチャットを開けます。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'グループアクティビティの展開表示で稼働中のすべてのエージェントを一覧できるようになり、キーボード表示とナビゲーション保護も改善されました。';
+
+  @override
+  String get maintenance_inspect => '準備状況を確認';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'SSH経由で読み取り専用の準備確認を実行しますか？サービスは停止されず、ファイルも変更されません。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '準備確認に合格しました。独立したVoiceサービスは稼働していません。通常の更新手順を使用してください。';
+
+  @override
+  String get maintenance_voice_available =>
+      '準備確認に合格しました。既知のアイドル状態のVoiceサービスを一時停止し、検証済みの有効化またはロールバック後に復元できます。';
+
+  @override
+  String get maintenance_voice_busy =>
+      'サーバーまたはVoiceサービスで実行中の作業が検出されました。アイドル状態になるまでお待ちください。サービスは停止されていません。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '準備確認がブロックされました。不明・外部・未検証のサービスやファイルではVoice連携を使用できません。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'ステージング前に検証済みVoiceサービスを一時停止し、検証済み完了またはキャンセル後に復元する';
+
+  @override
+  String get maintenance_stage_voice => 'Voiceを一時停止して検証済み差分をステージング';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'すべてのベースラインファイル、所有者バインド、アイドル状態を再確認し、バックアップ作成前に公開CLIで検証済みの独立Voiceサービスのみを停止します。この手順ではCoreファイルは変更されません。承認しますか？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '検証済みVoiceサービスはこのメンテナンス操作のため一時停止中です。Coreの有効化検証、ロールバック、またはキャンセル後に復元してください。';
+
+  @override
+  String get maintenance_voice_restored => '検証済みVoiceサービスが復元され、稼働が確認されました。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voiceは停止されましたが、Coreファイル変更前にステージングが拒否されました。Coreは未変更です。Voice復元で回復してください。';
+
+  @override
+  String get maintenance_restore_voice => 'Voiceサービスを復元';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'Coreファイルと稼働中サーバーを確認した後、検証済みの独立Voiceサービスのみを起動しますか？Aresは新しいVoiceプロセスと鮮度を検証します。自動再試行は行いません。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '更新をキャンセルしてVoiceを復元';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'Coreを変更せずにキャンセルし、検証済みの独立Voiceサービスのみを復元しますか？保存されたメンテナンス記録は確認のため台帳に残ります。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。';
+
+  @override
+  String get maintenance_ux_title => 'サーバーを更新';
+
+  @override
+  String get maintenance_ux_benefit =>
+      'グループタスクのリンク、完了レポート、最大256 MiBのストリーミングアップロードを追加します。25 MiBを超えるアップロードには、このサーバー更新が必要です。';
+
+  @override
+  String get maintenance_ux_target_label => '対象サーバー';
+
+  @override
+  String get maintenance_ux_not_checked => '未確認';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '開始するにはサーバーを確認してください。確認は読み取り専用で、サービス停止やファイル変更は行いません。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '最終確認: $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '前回のセッションから保存された記録です。現在の状態を確認してください。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '未確認';
+
+  @override
+  String get maintenance_ux_badge_checking => '実行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '準備可能';
+
+  @override
+  String get maintenance_ux_badge_busy => 'サーバー稼働中';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未準備';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'ファイル準備完了';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '再起動が必要';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '検証待ち';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 一時停止中';
+
+  @override
+  String get maintenance_ux_badge_updated => '更新完了';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '以前のバージョンを復元済み';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '更新をキャンセル済み';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '状態確認が必要';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新手順';
+
+  @override
+  String get maintenance_ux_step_check => '確認';
+
+  @override
+  String get maintenance_ux_step_prepare => '準備';
+
+  @override
+  String get maintenance_ux_step_install => 'インストール';
+
+  @override
+  String get maintenance_ux_step_restart => '再起動と検証';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Voice を復元';
+
+  @override
+  String get maintenance_ux_phase_preparing => '検証済みチェックを準備中...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'SSH 接続中...';
+
+  @override
+  String get maintenance_ux_phase_sending => 'サーバーへリクエスト送信中...';
+
+  @override
+  String get maintenance_ux_phase_waiting => 'サーバーの結果を待機中...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '認証済みサーバー実行環境を検証中...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '経過: $seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'サーバーを確認';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'サーバーを再確認';
+
+  @override
+  String get maintenance_ux_cta_prepare => '更新を準備';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'Voice を一時停止して準備';
+
+  @override
+  String get maintenance_ux_cta_install => 'サーバーを停止してインストール';
+
+  @override
+  String get maintenance_ux_cta_restart => '再起動して検証';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Voice サービスを復元';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '更新を中止して Voice を復元';
+
+  @override
+  String get maintenance_ux_cta_check_status => '更新状態を確認';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '保留中の Voice 状態を確認';
+
+  @override
+  String get maintenance_ux_cta_rollback => '以前のファイルに戻す';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '以前のサーバーを再起動';
+
+  @override
+  String get maintenance_ux_cta_finish => '検証して今後の更新を許可';
+
+  @override
+  String get maintenance_ux_cta_recheck => '再確認';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'サーバー確認に合格しました。サーバーを停止せず Core ファイルも変更せずに更新ファイルを準備できます。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'サーバー確認に合格しました。独立した Voice サービスは待機中のため、安全に一時停止して更新できます。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'サーバーまたは Voice サービスが処理中です。完了を待ってから再確認してください。変更は行われていません。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'このサーバー構成は現在自動更新に対応していません。停止や変更は行われていません。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新ファイルの準備が完了しました。サーバーは以前のバージョンのまま稼働中です。インストールでは一時停止され、再起動には別途承認が必要です。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice サービスは一時停止中です。このままインストールするか、Core を変更せず中止して Voice を復元できます。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice は一時停止されましたが、Core 変更前に準備が拒否されました。Core は未変更です。Voice を復元してください。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新ファイルが適用され、サーバーは現在オフラインです。再起動を承認してオンラインに戻し検証してください。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'サーバーは再起動しましたが、新機能の検証が未完了です。再起動せず更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'サーバー更新は検証済みですが、Voice がまだ一時停止中です。Voice を復元して完了してください。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'サーバーは更新・検証されました。グループタスクのリンクと完了機能を利用できます。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Voice サービスも復元され、稼働が確認されました。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '以前のサーバーファイルを復元しました。サーバーはオフラインで、更新されていません。準備ができたら以前のサーバーを再起動してください。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'サーバーは復元された以前のバージョンで稼働中です。新しい更新はインストールされていません。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'Core 変更前に更新を中止しました。以前のサーバーと Voice サービスが稼働中です。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'この端末に以前の更新記録があります。これはローカル保存であり現在のサーバー状態ではありません。先に状態を確認してください。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '直前の更新手順を確認できませんでした。同じ操作を繰り返さず、サーバーの保存済みレシートを確認してください。';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'インストール保護のためサーバーがこの操作を拒否しました。下の理由を確認してください。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '$host に SSH サインインします。パスワードは一度だけ使用され、保存されません。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'このサーバーホストと一致する必要があります: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '対象: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      'このサーバーで読み取り専用チェックを実行しますか？停止やファイル変更は行いません。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '検証済み更新バックアップを準備しますか？サーバーは稼働したままで Core ファイルは変更されません。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '待機中の Voice サービスを一時停止し、更新バックアップを準備しますか？この手順では Core ファイルは変更されません。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      'サーバーとダッシュボードを一時停止して更新ファイルをインストールしますか？設定・モデル・ルームは保持されます。再起動には別途承認が必要です。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '更新ファイルでサーバーを再起動し、グループタスク完了機能を検証しますか？設定・モデル・ルームは変わりません。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      '独立した Voice サービスを再び起動し、稼働を検証しますか？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'Core ファイルを変更せずに更新を中止し、Voice サービスを再起動しますか？';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      'サーバーに保存された更新レシートを読み取りますか？読み取り専用で、停止や変更は行いません。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '保留中の Voice 手順を繰り返さずに確認しますか？停止や起動は行いません。';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      '以前の検証済み Core ファイルを復元し、サーバーをオフラインのままにしますか？再起動には別途承認が必要です。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      '復元した以前のバージョンでサーバーを再起動しますか？新しい更新は有効になりません。';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      '完了済み更新を検証してこの記録をクリアしますか？停止や再起動は行いません。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => 'サーバーホストが一致しません';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'この接続には正確なホスト $host が必要です。SSH ダイアログに $host を入力してください。サーバーへの変更はありません。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 情報が無効です';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'ホスト・ポート・ユーザー名・SHA256 フィンガープリント形式を確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => 'SSH パスワードが必要です';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '接続するため SSH パスワードを入力してください。パスワードは保存されません。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH ホストキーのフィンガープリント不一致';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'サーバーの SSH キーが入力したフィンガープリントと一致しませんでした。確認してから再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH サインインに失敗しました';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'SSH ユーザー名とパスワードを確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_connection_title => 'サーバーに接続できませんでした';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'サーバーがオンラインでネットワーク到達可能か確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '手順送信後に接続が切れました。未変更とみなさず、先に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => 'サーバー応答がタイムアウトしました';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '確認が時間内に完了しませんでした。ネットワークを確認して再試行してください。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '送信後にタイムアウトしました。次の操作の前に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 対象または保存記録が変更されました';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '開始時と同じ SSH ホスト・ポート・ユーザー・フィンガープリントを使用するか、再確認してください。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '別バージョンの更新が保留中です';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      '新しい更新を始める前に、まず更新状態を確認して以前の記録を完了してください。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => 'サーバー保護のため操作をブロックしました';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      '未完了の更新が記録されています。手順を繰り返さず更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      '先に Voice サービスを復元してください';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'この更新記録を終了する前に、一時停止中の Voice サービスを復元してください。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '稼働中サーバーを検証できませんでした';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '認証済み接続でサーバープロセスを確認できませんでした。起動完了後に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => 'サーバー応答を検証できませんでした';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'サーバーから読み取れない、または不一致のレシートが返されました。変更はありません。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '送信後に読み取れないレシートが返されました。続行前に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_err_stale_title => 'アクティブなサーバー接続が変更されました';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'サーバープラグイン画面に戻り、現在のサーバーでこの画面を開き直してください。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'エラーが発生しました';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '確認を完了できませんでした。サーバーへの変更はありません。下の安全な診断レポートをコピーできます。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '確認を受信する前に終了しました。続行前に更新状態を確認してください。';
+
+  @override
+  String get maintenance_ux_reason_busy => 'サーバーまたは Voice サービスで処理が実行中です。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'このサーバーで別のゲートウェイプロセスが稼働中です。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'このサーバーの構成またはサービス管理方式は自動更新に対応していません。';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      '現在のサーバーファイルが期待されるベースラインと一致しません。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => 'サーバーの停止または起動が正常に確認できませんでした。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      '独立した Voice サービスを自動制御できませんでした。';
+
+  @override
+  String get maintenance_ux_reason_generic => '構成を安全に保つため、サーバーがこの操作を拒否しました。';
+
+  @override
+  String get maintenance_ux_details_title => '技術詳細とリカバリ';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '診断レポートをコピー';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      '診断レポートをコピーしました（パスワードは含まれません）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新バージョン';
+
+  @override
+  String get maintenance_ux_details_action_id => 'アクション ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '生の状態';
+
+  @override
+  String get maintenance_ux_details_raw_code => '診断コード';
+
+  @override
+  String get maintenance_ux_details_recovery => 'リカバリ操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '検証済み SSH 経由のガイド付きサーバーメンテナンスで、実際のステップ進捗、分かりやすいエラー説明、安全な次の操作が表示されるようになり、各ステップの明示的な承認は維持されます。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'グループチャットでサーバーから提供された作成者ラベルが正確に表示され、グループファイルが保存・共有アクション付きのカードとして表示されるようになりました。';
+
+  @override
+  String get ng_room_sender_automated => '自動更新';
+
+  @override
+  String get ng_room_sender_unknown => '不明な送信者';
+
+  @override
+  String get ng_room_media_unavailable => 'ファイルを利用できません';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'この送信者のファイルはこのゲートウェイでは利用できません。';
+
+  @override
+  String get attachment_unauthorized => 'このファイルをダウンロードする権限がありません。';
+
+  @override
+  String get attachment_not_found => 'ゲートウェイ上にファイルが見つかりません。';
+
+  @override
+  String get attachment_download_cancelled => 'ダウンロードをキャンセルしました。';
+
+  @override
+  String get attachment_cancel_download => 'ダウンロードをキャンセル';
+
+  @override
+  String get attachment_save_file => 'ファイルを保存';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'カンバン添付ファイル #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'ファイルがアップロード上限（$limitMb MB）を超えています。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'このブラウザではメモリ上で最大 $limitMb MB のファイルのみアップロードできます。';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '無料モデルのバックグラウンド確認で、制限時間に達した際に追加のボットリクエストを送らず確実に停止するようになりました。';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      '動画プレビューが一時ファイルを安全にクリーンアップするようになりました。';
 }

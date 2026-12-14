@@ -1,0 +1,47 @@
+{
+  "captured_at_utc": "2026-12-11T01:21:56.378823+00:00",
+  "catalogues": {
+    "openrouter": {
+      "url": "https://openrouter.ai/api/v1/models?limit=500&offset=0&output_modalities=all",
+      "anonymous": true,
+      "rows": 764,
+      "pages": 2,
+      "declared_total": 764,
+      "response_sha256": [
+        "52441ad62991c3ab4123410a21df7685b29b5aef3fa767519334a290136cac3f",
+        "e65121c94cdf5c91a026e8885613ad6a48774afeb1ce3e293a047d87f45c8ae8"
+      ]
+    },
+    "nous": {
+      "url": "https://inference-api.nousresearch.com/v1/models",
+      "anonymous": true,
+      "rows": 414,
+      "pages": 1,
+      "declared_total": null,
+      "response_sha256": [
+        "abfda613564b740d8f6e7ad60480809dabc4041ea76ee9f4e4e362c2f57e60e5"
+      ]
+    },
+    "vercel": {
+      "url": "https://ai-gateway.vercel.sh/v1/models",
+      "anonymous": true,
+      "rows": 537,
+      "pages": 1,
+      "declared_total": null,
+      "response_sha256": [
+        "c926d9b9dc8a9a38cd86e6b49f23ce44df87064e7829f0b3823f7961401a5ca7"
+      ]
+    },
+    "kilo": {
+      "url": "https://api.kilo.ai/api/gateway/models",
+      "anonymous": true,
+      "rows": 472,
+      "pages": 1,
+      "declared_total": null,
+      "response_sha256": [
+        "07237716019fb3e680873e8887ac560105ca1f14f7e82935b27ca2ce92755774"
+      ]
+    }
+  },
+  "scope": "Anonymous model catalogue GETs only. Full source rows retained with safe public metadata fields; no inference calls."
+}

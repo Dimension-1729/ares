@@ -1,7 +1,60 @@
 {
+  "ng_discover_operation_preparing": "Préparation de l’action…",
+  "ng_discover_operation_confirm": "Vérifier et confirmer",
+  "ng_discover_operation_updating": "Mise à jour sur la passerelle…",
+  "ng_discover_operation_verifying": "Vérification de l’état de la passerelle…",
+  "ng_discover_operation_ready": "Prêt sur la passerelle",
+  "ng_discover_operation_unknown": "Résultat inconnu. Vérifiez la passerelle avant de réessayer.",
+  "ng_discover_operation_failed": "Échec de l’action",
+  "ng_discover_operation_check": "Vérifier l’état de la passerelle",
+  "ng_discover_operation_setup_help": "Configurez les clés ou services indiqués sur la passerelle. Activez l’élément ou redémarrez manuellement si nécessaire.",
+  "ng_discover_operation_no_percentage": "La passerelle n’indique pas de pourcentage de progression.",
+  "ng_discover_operation_not_started": "Action non démarrée. Actualisez et vérifiez les autorisations.",
+  "ng_discover_operation_confirm_update": "Mettre à jour {name} ?",
+  "ng_discover_operation_update_ref_notice": "La passerelle choisit la révision à installer. Le commit affiché est la référence actuelle du catalogue ; vérifiez ensuite la version installée.",
+  "ng_shared_title": "Contexte et synchronisation des bots",
+  "ng_shared_legacy": "Local uniquement · texte, cet appareil",
+  "ng_shared_sync": "Historique et pièces jointes partagés · liens synchronisés",
+  "ng_shared_scope": "Les échanges partagés reçoivent l’historique public utilisateur/assistant jusqu’au message mentionné, les images et les fichiers UTF-8 texte, Markdown, CSV ou JSON. Chaque bot utilise son propre modèle, ses outils et le quota normal. Les identifiants, règles système et outils de la source ne sont pas importés. Les réponses ne sont pas réinjectées dans le chat principal. Activez avant l’envoi de fichiers ; joignez à nouveau les anciens fichiers non vérifiés. PDF, bureautique, audio et vidéo ne sont pas pris en charge.",
+  "ng_shared_consent": "J’accepte le partage de l’historique et des pièces jointes admissibles avec les profils locaux choisis, l’utilisation normale supplémentaire du modèle et la modification de cette liste de cibles du serveur.",
+  "ng_shared_prerequisite": "Une version publiée compatible d’Hermes est requise. La mise à jour suit le canal du serveur et ne peut pas installer ce commit inédit. Utilisez les vérifications de maintenance existantes, examinez et confirmez la mise à jour, confirmez séparément le redémarrage proposé, puis reconnectez-vous et revérifiez ici.",
+  "ng_shared_maintenance": "Mise à jour et maintenance du serveur",
+  "ng_shared_enable": "Activer et utiliser les échanges partagés",
+  "ng_shared_disable": "Désactiver le partage du serveur",
+  "ng_shared_recheck": "Revérifier le serveur et les échanges synchronisés",
+  "ng_shared_targets": "Profils locaux autorisés (8 maximum)",
+  "ng_shared_enabled": "Partage du serveur activé",
+  "ng_shared_disabled": "Partage du serveur désactivé",
+  "ng_shared_unavailable": "Une mise à jour compatible du serveur est nécessaire. Aucun mode local de secours n’a été lancé.",
+  "ng_shared_protocol_error": "La réponse de partage du serveur est incompatible. Aucun mode local de secours n’a été lancé.",
+  "ng_shared_unknown": "Le partage n’est pas confirmé. Revérifiez le serveur ; cet appareil ne renvoie pas automatiquement les demandes aux bots.",
+  "ng_shared_refused": "Partage refusé par le serveur ({reason}). Aucun mode local de secours n’a été lancé.",
+  "ng_shared_pending": "En attente de confirmation de la source ou du serveur. Aucun renvoi automatique aux bots.",
+  "ng_shared_receipt": "Instantané source : {rows} lignes enregistrées · ~{tokens} tokens estimés · {attachments} pièces jointes",
+  "ng_shared_truncated": "L’historique ancien a été omis pour respecter la limite de l’instantané.",
+  "ng_shared_omitted": "Messages publics omis pour respecter les limites du contexte : {count}",
+  "ng_shared_preview_error": "Impossible de lire ou de vérifier la pièce jointe autorisée. Revérifiez l’accès au serveur.",
+  "whats_new_530_rooms": "Les salons deviennent des conversations en direct avec les agents, avec activité publique, zone de saisie fixe, ancien historique et sélection @ des agents du salon.",
+  "whats_new_530_browser": "Utilisez le navigateur de l’agent, ajoutez des annotations de pages au chat et zoomez localement dans la vue du navigateur hôte.",
+  "whats_new_530_discover": "Découvrez des compétences et plugins, gérez les serveurs MCP et recherchez les mises à jour avec des indications de nouvel essai plus claires.",
+  "whats_new_530_workspace": "Recherchez dans Plus et les réglages, organisez les chats des agents et parcourez les longs échanges avec des références et une chronologie.",
+  "whats_new_530_voice": "Utilisez la dictée et les réponses vocales en streaming si votre passerelle le permet, avec une solution de repli pour la lecture vocale.",
+  "whats_new_530_models": "Explorez les modèles gratuits et surveillez leur disponibilité ; les modèles locaux dépendent toujours de l’appareil et de la version.",
+  "whats_new_530_tailnet": "Configurez une connexion Tailscale intégrée lorsque le composant natif est disponible.",
   "attachment_audio_failed": "Impossible de lire cet audio. Le format ou le codec peut être incompatible, ou la taille limite de l’aperçu a été dépassée. Réessayez, enregistrez ou partagez le fichier original.",
   "attachment_audio_seek": "Position audio",
   "@@locale": "fr",
+  "maintenance_core_verified_awaiting_voice": "Core mis à jour et vérifié. Voice est encore en pause ; restaurez-le explicitement pour terminer.",
+  "maintenance_reconcile_voice": "Vérifier l’action Voice en attente",
+  "maintenance_reconcile_voice_consent": "Observer l’arrêt ou la restauration de Voice en attente sans le répéter. Aucun service ne sera arrêté ou démarré et aucun fichier Core ne sera modifié. Si la vérification est incertaine, l’action reste bloquée.",
+  "whats_new_531_inline_bots": "Mentionnez des bots dans les chats ordinaires pour des réponses distinctes avec leur propre modèle et leur consommation habituelle ; le modèle principal répond toujours.",
+  "whats_new_531_bot_limits": "L’ancien mode uniquement local ne reçoit ni historique antérieur ni pièces jointes. Ses liens restent uniquement sur cet appareil, hors historique serveur et exports.",
+  "whats_new_531_shared_context": "Avec un serveur compatible publié et votre accord, partagez historique public, images et texte UTF-8/Markdown/CSV/JSON avec les bots choisis et synchronisez les liens entre appareils. Consommation supplémentaire ; PDF, Office, audio et vidéo refusés.",
+  "whats_new_531_group_feedback": "Les groupes gagnent des sections latérales, du texte enrichi, une saisie unifiée et l’état de l’agent actif. Les liens exacts vers sessions/tâches nécessitent un serveur compatible. Une discussion au repos ne signifie pas un projet terminé.",
+  "whats_new_531_maintenance": "Mettez à jour les serveurs existants compatibles depuis les réglages via une connexion SSH vérifiée. L’arrêt et l’application, le redémarrage et le retour arrière nécessitent chacun une autorisation explicite.",
+  "whats_new_531_picker_polish": "Traductions polonaises, cache du catalogue amélioré et commandes de sélection des modèles plus claires et accessibles.",
+  "whats_new_531_discover_feedback": "Discover améliore la réactivité des catalogues et affiche la progression des installations/mises à jour, les réglages nécessaires et les résultats incertains.",
+  "ng_inline_bot_text_only": "Tour de bot distinct · texte uniquement",
   "workspace_workers": "Sous-agents actifs",
   "workers_unattached": "Seul le nombre est affiché. Pour guider un sous-agent, choisissez Sous-agents actifs dans la conversation parente connectée.",
   "slash_local_arguments": "Ce raccourci n’accepte pas d’arguments ici. Utilisez les commandes de l’application ; votre brouillon a été conservé.",
@@ -1545,6 +1598,7 @@
   "ng_signing_in": "Connexion…",
   "ng_waiting_for_the_browser": "En attente du navigateur…",
   "ng_sign_in_with_browser": "Se connecter avec le navigateur",
+  "ng_sign_in_use_default_browser": "Utiliser plutôt le navigateur par défaut",
   "ng_finish_signing_in_on_the_page": "Terminez la connexion sur la page qui s’est ouverte. Hermes reviendra automatiquement une fois terminé.",
   "ng_use_a_different_gateway": "Utiliser une autre passerelle",
   "ng_same_wi_fi_or_local_network": "Même Wi-Fi ou réseau local",
@@ -1620,6 +1674,11 @@
   "ng_starred": "Favoris",
   "ng_recent": "Récents",
   "ng_more": "Plus",
+  "ng_more_search": "Rechercher dans Plus",
+  "ng_more_search_empty": "Aucun élément correspondant",
+  "ng_history_line": "Barre d’historique",
+  "ng_history_line_right": "Droite",
+  "ng_history_line_left": "Gauche",
   "ng_archived_chats": "Conversations archivées",
   "ng_projects": "Projets",
   "ng_chats_grouped_by_project_and_workspace": "Conversations regroupées par projet et espace de travail",
@@ -2045,6 +2104,7 @@
   "setup_beat_not_waiting": "Cette carte de configuration n’attend plus de réponse.",
   "catalog_kind_plugin": "Plugin",
   "catalog_kind_skill": "Compétence",
+  "catalog_kind_mcp": "Serveur MCP",
   "catalog_tier_official": "Officiel",
   "catalog_tier_verified": "Vérifié",
   "catalog_tier_community": "Communauté",
@@ -7837,5 +7897,2216 @@
   "ng_desktop_local_sideload_subtitle": "Enregistrer un fichier .gguf déjà présent sur cet ordinateur sans le copier si possible.",
   "ng_desktop_local_sideload_button": "Importer un GGUF",
   "ng_desktop_local_sideload_success": "{model} importé",
-  "ng_desktop_local_catalog_engine_hint": "{count, plural, =1{1 modèle supplémentaire apparaîtra} other{{count} modèles supplémentaires apparaîtront}} une fois la dernière version de Hermes et son moteur de modèles installés."
+  "ng_desktop_local_catalog_engine_hint": "{count, plural, =1{1 modèle supplémentaire apparaîtra} other{{count} modèles supplémentaires apparaîtront}} une fois la dernière version de Hermes et son moteur de modèles installés.",
+  "ng_room_send_unsupported": "Cette passerelle ne prend pas en charge les messages de salon. Mettez-la à jour, puis vérifiez à nouveau.",
+  "ng_room_send_denied": "La passerelle a refusé ce message de salon. Vérifiez les autorisations de connexion, puis vérifiez à nouveau.",
+  "ng_room_send_owner_unreachable": "La passerelle responsable de ce salon n’a pas répondu. Vérifiez sa disponibilité, puis vérifiez à nouveau.",
+  "ng_room_send_worker_unavailable": "Le processus d’exécution du salon est indisponible. Demandez à l’opérateur de la passerelle de le vérifier, puis vérifiez à nouveau. L’état de contrôle du salon ne garantit pas que le processus est prêt.",
+  "ng_room_send_runtime_required": "Le processus d’exécution du salon est indisponible. Demandez à l’opérateur de la passerelle de le vérifier, puis vérifiez à nouveau.",
+  "ng_room_send_account_denied": "La passerelle a refusé ce message de salon. Vérifiez les autorisations de connexion et le compte sélectionné, puis vérifiez à nouveau.",
+  "ng_room_send_approval_pending": "Le salon attend une approbation. Examinez ses actions en attente, puis vérifiez à nouveau.",
+  "ng_room_send_room_missing": "Ce salon n’est plus disponible. Vérifiez à nouveau le salon avant d’envoyer.",
+  "ng_room_send_unconfirmed": "La passerelle n’a pas pu confirmer ce message de salon. Vérifiez à nouveau le salon avant de réessayer.",
+  "ng_room_send_not_admitted": "Cette tentative n’a pas été admise au traitement. Votre brouillon et vos fichiers sont conservés.",
+  "ng_room_send_unknown_kept": "La remise n’est pas confirmée. Votre brouillon et vos fichiers sont conservés. Réessayer utilise le même identifiant de message, sans créer de nouveau message.",
+  "ng_room_send_rpc_code": "{explanation} (RPC {code})",
+  "ng_room_execution_problem": "L’exécution du salon a signalé un problème. Vérifiez à nouveau l’état du salon.",
+  "ng_host_browser_zoom_in": "Agrandir",
+  "ng_host_browser_zoom_out": "Réduire",
+  "ng_host_browser_zoom_reset": "Rétablir l’image entière",
+  "ng_host_browser_title": "Navigateur de l'hôte",
+  "ng_host_browser_more_subtitle": "Regardez le navigateur que Hermes utilise sur son propre ordinateur",
+  "ng_host_browser_not_installed_title": "Non configuré sur ce Hermes",
+  "ng_host_browser_not_installed_body": "Ce serveur Hermes a besoin du plugin ares_browser_view. Copiez-le dans le dossier des plugins du serveur, activez-le et redémarrez le tableau de bord.",
+  "ng_host_browser_open_guide": "Ouvrir le guide d'installation",
+  "ng_host_browser_not_configured_title": "Aucun navigateur sur ce Hermes",
+  "ng_host_browser_not_configured_body": "Aucun navigateur Camofox n'est configuré pour ce profil Hermes (CAMOFOX_URL).",
+  "ng_host_browser_unreachable_title": "Le navigateur ne répond pas",
+  "ng_host_browser_unreachable_body": "Hermes ne parvient pas à joindre son navigateur Camofox. Vérifiez qu'il fonctionne sur l'ordinateur de Hermes.",
+  "ng_host_browser_no_tabs_title": "Rien d'ouvert",
+  "ng_host_browser_no_tabs_body": "Quand Hermes ouvre une page avec ses outils de navigation, elle apparaît ici.",
+  "ng_host_browser_error_title": "Impossible de charger le navigateur de l'hôte",
+  "ng_host_browser_untitled": "Page sans titre",
+  "ng_host_browser_pages": "Pages ouvertes",
+  "ng_host_browser_control": "Contrôler",
+  "ng_host_browser_control_off": "Observation seule. Activez pour toucher, faire défiler et saisir dans la page.",
+  "ng_host_browser_control_on": "Vos gestes et votre saisie sont envoyés au navigateur de l'ordinateur de Hermes. Hermes peut l'utiliser en même temps.",
+  "ng_host_browser_picture_of": "Image en direct de {title}",
+  "ng_host_browser_address_hint": "Adresse web",
+  "ng_host_browser_go": "Ouvrir",
+  "ng_host_browser_type_hint": "Saisir dans la page",
+  "ng_host_browser_send_text": "Envoyer le texte",
+  "ng_host_browser_back": "Précédent",
+  "ng_host_browser_forward": "Suivant",
+  "ng_host_browser_reload": "Recharger",
+  "ng_host_browser_press_key": "Appuyer sur {key}",
+  "ng_host_browser_tab_closed": "Cette page a été fermée.",
+  "ng_host_browser_address_refused": "Seules les adresses web (http ou https) peuvent être ouvertes.",
+  "ng_host_browser_input_refused": "Le navigateur n'a pas accepté cette action.",
+  "ng_sidebar_agents_setting_title": "Afficher les agents dans la barre latérale",
+  "ng_sidebar_agents_setting_subtitle": "Affiche les agents, les discussions de groupe et les sessions d’agents au-dessus de vos chats récents",
+  "ng_sidebar_agents_expand": "Développer la section Agents",
+  "ng_sidebar_agents_collapse": "Réduire la section Agents",
+  "ng_sidebar_agents_open_menu": "Ouvrir Agents",
+  "ng_sidebar_order": "Ordre de la barre latérale",
+  "ng_sidebar_groups_first": "Groupes en premier",
+  "ng_sidebar_agents_first": "Agents en premier",
+  "ng_sidebar_agents_group_chats": "Discussions de groupe",
+  "ng_sidebar_agents_sessions": "Sessions d’agents",
+  "ng_sidebar_agents_show_all": "Tout afficher ({count})",
+  "ng_sidebar_agents_show_less": "Afficher moins",
+  "ng_sidebar_agents_loading": "Chargement des agents…",
+  "ng_sidebar_agents_empty": "Aucun agent pour l’instant",
+  "ng_sidebar_agents_load_failed": "Impossible de charger les agents",
+  "ng_agent_browser_title": "Navigateur de l’agent",
+  "ng_agent_browser_settings_subtitle": "Autoriser Hermes à ouvrir et piloter des pages web dans Ares sous vos yeux",
+  "ng_agent_browser_search_terms": "navigateur agent webview aperçu cliquer saisir automatiser",
+  "ng_agent_browser_settings_desc": "Hermes peut ouvrir des pages web dans Ares, les lire et y cliquer ou saisir du texte pendant que vous regardez. Les pages utilisent le stockage du navigateur propre à Ares sur cet appareil. Hermes ne voit jamais les mots de passe ni les champs de carte bancaire, et vous pouvez reprendre la main à tout moment.",
+  "ng_agent_browser_not_available_linux": "Indisponible sur Linux",
+  "ng_agent_browser_clear_data": "Effacer les données de navigation",
+  "ng_agent_browser_clear_data_subtitle": "Supprimer les cookies et le stockage des sites conservés par le navigateur de l’agent sur cet appareil",
+  "ng_agent_browser_clear_data_confirm_title": "Effacer les données du navigateur de l’agent ?",
+  "ng_agent_browser_clear_data_confirm_body": "Cela vous déconnecte des sites ouverts dans le navigateur de l’agent et supprime leurs cookies ainsi que leur stockage local sur cet appareil.",
+  "ng_agent_browser_clear_data_done": "Données du navigateur de l’agent effacées",
+  "ng_agent_browser_hermes_driving": "Hermes pilote",
+  "ng_agent_browser_user_control": "Vous avez la main",
+  "ng_agent_browser_take_over": "Prendre la main",
+  "ng_agent_browser_hand_back": "Rendre la main",
+  "ng_agent_browser_take_over_hint": "Prenez la main pour interagir",
+  "ng_agent_browser_back": "Précédent",
+  "ng_agent_browser_forward": "Suivant",
+  "ng_agent_browser_reload": "Actualiser",
+  "ng_agent_browser_stop": "Arrêter le chargement",
+  "ng_agent_browser_open_external": "Ouvrir dans le navigateur système",
+  "ng_agent_browser_close": "Fermer le navigateur de l’agent",
+  "ng_agent_browser_collapse": "Réduire le navigateur de l’agent",
+  "ng_agent_browser_expand": "Ouvrir le navigateur de l’agent",
+  "ng_agent_browser_url_hint": "Saisir une adresse web",
+  "ng_agent_browser_edit_url": "Modifier l’adresse",
+  "ng_agent_browser_activity_title": "Activité de l’agent",
+  "ng_agent_browser_activity_empty": "Aucune action de l’agent sur cette page pour le moment.",
+  "ng_agent_browser_consent_title": "Hermes souhaite ouvrir une page dans Ares",
+  "ng_agent_browser_consent_body": "Activez le navigateur de l’agent pour permettre à Hermes d’ouvrir et de piloter des pages web à côté du chat. Les mots de passe et les champs de carte restent masqués, et vous pouvez reprendre la main à tout moment.",
+  "ng_agent_browser_consent_turn_on": "Activer le navigateur de l’agent",
+  "ng_agent_browser_consent_not_now": "Pas maintenant",
+  "ng_agent_browser_linux_notice": "Le navigateur de l’agent n’est pas disponible sur Linux.",
+  "ng_agent_browser_empty_hint": "Saisissez une adresse web ci-dessus pour vous connecter ou naviguer, puis rendez la main à Hermes quand vous êtes prêt.",
+  "ng_agent_browser_open_menu": "Ouvrir le navigateur de l’agent",
+  "ng_agent_browser_enable_prompt_title": "Activer le navigateur de l’agent ?",
+  "ng_agent_browser_enable_and_open": "Activer et ouvrir",
+  "ng_agent_browser_dismiss": "Fermer",
+  "ng_agent_browser_act_clicked": "A cliqué sur « {target} »",
+  "ng_agent_browser_act_typed": "A saisi dans « {target} »",
+  "ng_agent_browser_act_hovered": "A survolé « {target} »",
+  "ng_agent_browser_act_pressed": "A appuyé sur « {target} »",
+  "ng_agent_browser_act_scrolled": "A fait défiler la page",
+  "ng_agent_browser_act_read": "A lu la page",
+  "ng_host_browser_chat_setting_title": "Afficher le navigateur de l’hôte dans les discussions",
+  "ng_host_browser_chat_setting_subtitle": "Une barre au-dessus de la zone de message pendant que Hermes utilise le navigateur de son propre ordinateur. Touchez-la pour regarder.",
+  "ng_host_browser_dock_open": "Regarder le navigateur de l’hôte",
+  "ng_host_browser_dock_using": "Hermes utilise son navigateur",
+  "ng_host_browser_install": "Installer sur ce serveur",
+  "ng_host_browser_install_confirm_title": "Installer le plugin du navigateur de l’hôte ?",
+  "ng_host_browser_install_confirm_body": "Ares demandera à ce serveur Hermes de télécharger le plugin ares_browser_view depuis github.com/rusty4444/ares et de l’activer. Le plugin ajoute les pages où Ares lit l’image du navigateur, derrière la connexion du tableau de bord. Il n’ajoute aucun outil et ne change rien pour le modèle.",
+  "ng_host_browser_installing": "Installation…",
+  "ng_host_browser_install_failed": "Le plugin n’a pas été installé.",
+  "ng_host_browser_restart_title": "Installé. Redémarrez pour terminer",
+  "ng_host_browser_restart_body": "Le plugin est sur le serveur, mais ce Hermes ne le charge qu’au démarrage. Redémarrez la passerelle depuis Hôte, puis revenez ici. Un redémarrage interrompt les discussions en cours.",
+  "ng_host_browser_open_host": "Ouvrir Hôte",
+  "ng_host_browser_setup_link": "Configurer sur le serveur",
+  "ng_core_handoff_title": "Fin des tâches du groupe",
+  "ng_core_handoff_supported": "Ce serveur connecté prend en charge la transmission des résultats des tâches du groupe.",
+  "ng_core_handoff_update": "La prise en charge Core manque. La maintenance SSH ci-dessous vérifie si ce serveur peut être mis à jour en sécurité. Les plugins ne peuvent pas ajouter cette fonction Core.",
+  "ng_core_handoff_unknown": "Impossible de vérifier la fonctionnalité Core de ce serveur. Aucune mise à jour n’a été tentée.",
+  "ng_server_plugins_title": "Plugins du serveur",
+  "ng_server_plugins_more_subtitle": "Installez ce dont les fonctions d’Ares ont besoin sur votre Hermes",
+  "ng_server_plugins_intro": "Ces plugins s’exécutent sur votre serveur Hermes. Ares demande à Hermes d’en télécharger un et de l’activer ; rien n’est installé sans votre confirmation.",
+  "ng_server_plugins_restart_note": "Si un plugin ne fonctionne pas après l’installation, redémarrez la passerelle depuis Hôte. Un redémarrage interrompt les discussions en cours.",
+  "ng_server_plugins_state_on": "Installé",
+  "ng_server_plugins_state_off": "Installé, désactivé",
+  "ng_server_plugins_state_missing": "Non installé",
+  "ng_server_plugins_enable": "Activer",
+  "ng_server_plugins_confirm_title": "Installer {name} ?",
+  "ng_server_plugins_confirm_body": "Ares demandera à ce serveur Hermes de télécharger {name} depuis {source} et de l’activer.",
+  "ng_server_plugins_installed": "{name} est installé.",
+  "ng_server_plugins_unavailable": "Ce Hermes ne peut pas lister ni installer de plugins depuis Ares.",
+  "ng_server_plugins_also_needed": "Également nécessaire",
+  "ng_server_plugins_host_browser_for": "Navigateur de l’hôte : affiche le navigateur que Hermes utilise sur son propre ordinateur.",
+  "ng_server_plugins_camofox_for": "Le navigateur que pilote Hermes et qu’affiche le navigateur de l’hôte.",
+  "ng_server_plugins_camofox_note": "Un serveur de navigateur Camofox, avec CAMOFOX_URL défini sur le serveur Hermes.",
+  "ng_server_plugins_mobile_push_for": "Notifications en arrière-plan via UnifiedPush.",
+  "ng_server_plugins_mobile_push_note": "Une clé de signature et des réglages sur le serveur. Voir le guide de configuration du push.",
+  "ng_server_plugins_connector_for": "Associe cet appareil pour les notifications push.",
+  "ng_server_plugins_connector_note": "Un relais push que le connecteur peut joindre, comme le relais push d’Ares.",
+  "ng_server_plugins_relay_for": "Remet à Ares les notifications du connecteur.",
+  "ng_server_plugins_relay_note": "Le service de relais lui-même, démarré sur le serveur avec install.sh du dépôt Ares.",
+  "ng_server_plugins_phone_for": "Utilisation du téléphone quand la discussion s’exécute sur ce serveur plutôt que sur le téléphone.",
+  "ng_server_plugins_phone_note": "Un Hermes prenant en charge les outils client. Les serveurs plus anciens ont besoin du correctif du guide d’utilisation du téléphone.",
+  "ng_sidebar_agent_sessions_show": "Afficher les sessions de {name}",
+  "ng_sidebar_agent_sessions_hide": "Masquer les sessions de {name}",
+  "ng_room_settings": "Paramètres du salon",
+  "ng_room_image_section": "Image du salon",
+  "ng_room_image_choose": "Choisir une image",
+  "ng_room_image_use_faces": "Utiliser les visages des membres",
+  "ng_room_image_device_only": "Cette image est conservée sur cet appareil.",
+  "ng_room_image_too_large": "Cette image est trop volumineuse. Choisissez-en une de moins de 15 Mo.",
+  "ng_room_image_unreadable": "Impossible de lire cette image. Choisissez un fichier PNG, JPEG, WebP ou GIF.",
+  "ng_room_image_save_failed": "Impossible d'enregistrer l'image du salon.",
+  "ng_room_name_section": "Nom du salon",
+  "ng_room_name_save": "Enregistrer le nom",
+  "ng_room_name_saved": "Salon renommé.",
+  "ng_room_context_section": "Contexte du salon",
+  "ng_room_context_optional": "Facultatif",
+  "ng_room_purpose_label": "Objectif",
+  "ng_room_purpose_hint": "À quoi sert ce salon",
+  "ng_room_notes_label": "Notes partagées",
+  "ng_room_notes_hint": "Informations de contexte à garder à l'esprit pour chaque membre",
+  "ng_room_who_replies": "Qui répond",
+  "ng_room_routing_everyone": "Tout le monde",
+  "ng_room_routing_lead": "Responsable",
+  "ng_room_routing_auto": "Automatique",
+  "ng_room_lead_label": "Membre responsable",
+  "ng_room_lead_required": "Choisissez un membre responsable.",
+  "ng_room_context_next_message": "Les membres verront ces modifications dès le prochain message.",
+  "ng_room_context_save": "Enregistrer le contexte",
+  "ng_room_context_saved": "Contexte du salon enregistré.",
+  "ng_room_context_create_failed": "Salon créé, mais son contexte n'a pas pu être enregistré : {error}",
+  "ng_room_members_section": "Membres",
+  "ng_room_members_idle_note": "Les membres ne peuvent être modifiés que lorsque le salon est inactif.",
+  "ng_room_members_peer_locked": "Les agents d'autres passerelles restent dans ce salon.",
+  "ng_room_members_save": "Enregistrer les membres",
+  "ng_room_members_saved": "Membres du salon mis à jour.",
+  "ng_room_changed_reloaded": "Ce salon a changé. Les derniers paramètres ont été rechargés.",
+  "ng_room_disband_section": "Zone dangereuse",
+  "ng_room_disband": "Dissoudre le salon",
+  "ng_room_disband_hint": "La dissolution ferme définitivement ce salon et arrête son activité.",
+  "ng_room_disband_confirm_title": "Dissoudre {name} ?",
+  "ng_room_disband_confirm_body": "Cette action est définitive et irréversible. Tout travail en cours dans ce salon sera arrêté.",
+  "ng_room_disbanded": "Salon dissous.",
+  "ng_room_options": "Options pour {name}",
+  "ng_room_no_server_settings": "Ce serveur Hermes ne prend pas en charge la modification des paramètres du salon depuis Ares.",
+  "ng_h1se_inbox_title": "Boîte de réception",
+  "ng_h1se_inbox_running": "En cours",
+  "ng_h1se_inbox_unread": "Non lu",
+  "ng_h1se_inbox_unread_count": "{count} non lus",
+  "@ng_h1se_inbox_unread_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_inbox_no_preview": "Aucun aperçu disponible",
+  "ng_h1se_inbox_empty_title": "La boîte de réception est vide",
+  "ng_h1se_inbox_empty_body": "Les tâches planifiées configurées pour la boîte de réception apparaîtront ici.",
+  "ng_h1se_inbox_load_failed": "Impossible de charger la boîte de réception",
+  "ng_h1se_inbox_mark_read": "Marquer comme lu",
+  "ng_h1se_inbox_mark_unread": "Marquer comme non lu",
+  "ng_h1se_inbox_mark_read_failed": "Impossible de mettre à jour l’état de lecture",
+  "ng_h1se_inbox_search_hint": "Filtrer la boîte de réception",
+  "ng_h1se_inbox_refresh": "Actualiser la boîte de réception",
+  "ng_h1se_hk_title": "Entretien des sessions",
+  "ng_h1se_hk_subtitle": "Statistiques, suppression multiple, purge, export et import",
+  "ng_h1se_hk_stats_section": "Statistiques du stockage",
+  "ng_h1se_hk_stat_total": "Total",
+  "ng_h1se_hk_stat_active": "Actives",
+  "ng_h1se_hk_stat_archived": "Archivées",
+  "ng_h1se_hk_stat_messages": "Messages",
+  "ng_h1se_hk_actions_section": "Maintenance",
+  "ng_h1se_hk_delete_empty": "Supprimer les discussions vides ({count})",
+  "@ng_h1se_hk_delete_empty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_none": "Aucune discussion vide à supprimer",
+  "ng_h1se_hk_delete_empty_confirm_title": "Supprimer {count} discussions vides ?",
+  "@ng_h1se_hk_delete_empty_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_confirm_body": "Cela supprime définitivement {count} discussions vides terminées. Les discussions actives et archivées sont conservées.",
+  "@ng_h1se_hk_delete_empty_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_deleted_empty_result": "{count} discussions vides supprimées.",
+  "@ng_h1se_hk_deleted_empty_result": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune": "Purger les anciennes discussions",
+  "ng_h1se_hk_prune_subtitle": "Supprimer les discussions terminées plus anciennes qu’un nombre de jours",
+  "ng_h1se_hk_prune_days_label": "Plus anciennes que (jours)",
+  "ng_h1se_hk_prune_include_archived": "Inclure les discussions archivées",
+  "ng_h1se_hk_prune_preview": "Vérifier le nombre concerné",
+  "ng_h1se_hk_prune_invalid_days": "Saisissez au moins 1 jour.",
+  "ng_h1se_hk_prune_none_matched": "Aucune discussion terminée ne correspond à ce seuil.",
+  "ng_h1se_hk_prune_confirm_title": "Purger {count} discussions ?",
+  "@ng_h1se_hk_prune_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_body": "{count} discussions terminées de plus de {days} jours seront supprimées définitivement.",
+  "@ng_h1se_hk_prune_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_skipped": "{skipped} discussions actives seront ignorées.",
+  "@ng_h1se_hk_prune_confirm_skipped": {
+    "placeholders": {
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_done": "{count} discussions purgées.",
+  "@ng_h1se_hk_prune_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import": "Importer des discussions (JSON)",
+  "ng_h1se_hk_import_subtitle": "Restaurer des fichiers JSON de sessions exportées dans ce profil",
+  "ng_h1se_hk_import_done": "{imported} discussions importées ({skipped} ignorées).",
+  "@ng_h1se_hk_import_done": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import_invalid": "Ce fichier n’est pas un export JSON de session valide.",
+  "ng_h1se_hk_export_chat": "Exporter la discussion en JSON",
+  "ng_h1se_hk_export_saved": "Discussion exportée en JSON.",
+  "ng_h1se_hk_chats_section": "Discussions",
+  "ng_h1se_hk_select_all": "Tout sélectionner",
+  "ng_h1se_hk_clear_selection": "Effacer",
+  "ng_h1se_hk_delete_selected": "Supprimer la sélection ({count})",
+  "@ng_h1se_hk_delete_selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_title": "Supprimer {count} discussions ?",
+  "@ng_h1se_hk_bulk_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_body": "{count} discussions sélectionnées seront supprimées définitivement.",
+  "@ng_h1se_hk_bulk_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted": "{count} discussions supprimées.",
+  "@ng_h1se_hk_bulk_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted_with_skipped": "{deleted} discussions supprimées ({skipped} actives ignorées).",
+  "@ng_h1se_hk_bulk_deleted_with_skipped": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_unavailable": "Entretien des sessions indisponible",
+  "ng_h1se_hk_unavailable_body": "Ce serveur Hermes ne prend pas en charge les routes d’entretien des sessions.",
+  "ng_h1se_hk_load_failed": "Impossible de charger les données d’entretien",
+  "ng_h1se_undo_last_turn": "Annuler le dernier tour",
+  "ng_h1se_undo_done": "Dernier tour annulé ({count} messages supprimés).",
+  "@ng_h1se_undo_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_undo_nothing": "Rien à annuler.",
+  "ng_h1se_undo_usage": "Utilisation : /undo [N] (nombre entier positif de tours).",
+  "ng_h1se_undo_busy_running": "Arrêtez d’abord la réponse en cours, puis annulez.",
+  "ng_h1se_undo_busy_compressing": "Une commande /compress est en cours ; réessayez une fois terminée.",
+  "ng_h1se_queue_held_banner": "File mise en pause après l’arrêt",
+  "ng_h1se_queue_held_count": "File mise en pause après l’arrêt ({count} en attente)",
+  "@ng_h1se_queue_held_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_queue_resume": "Reprendre la file",
+  "ng_h1se_queue_resumed": "File reprise.",
+  "ng_h1se_queue_held_subtitle": "Les messages en file restent en pause jusqu’à la reprise ou l’envoi d’un nouveau message.",
+  "ng_h1tt_show_all": "Tout afficher",
+  "ng_h1tt_show_all_with_size": "Tout afficher ({size})",
+  "@ng_h1tt_show_all_with_size": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_loading_full_message": "Chargement du message complet…",
+  "ng_h1tt_full_message_failed": "Impossible de charger le message complet",
+  "ng_h1tt_retry": "Réessayer",
+  "ng_h1tt_load_more_prompts": "Charger plus de requêtes",
+  "ng_h1tt_viewing_earlier_history": "Affichage de l'historique antérieur",
+  "ng_h1tt_jump_to_latest": "Aller au plus récent",
+  "ng_h1tt_timeline_count": "{loaded} sur {total} requêtes",
+  "@ng_h1tt_timeline_count": {
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1tt_timeline_loading_page": "Accès à la requête…",
+  "ng_h1tt_timeline_jump_failed": "Impossible de charger cette partie de la transcription",
+  "ng_h1tt_sticky_prompt_label": "Aller à la requête : {preview}",
+  "@ng_h1tt_sticky_prompt_label": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_rail_label": "Chronologie de la conversation",
+  "ng_h1tt_timeline_marker_label": "Requête {index} sur {total} : {preview}",
+  "@ng_h1tt_timeline_marker_label": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_position": "{index} / {total}",
+  "@ng_h1tt_timeline_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1pa_search_hint": "Rechercher une commande ou coller un identifiant de session",
+  "ng_h1pa_cache_warm": "Cache du prompt actif : {time}",
+  "@ng_h1pa_cache_warm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1pa_cache_cold": "Cache du prompt expiré",
+  "ng_h1pa_turn_time": "Tour : {time}",
+  "@ng_h1pa_turn_time": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_title": "Supprimer {name} ?",
+  "@ng_h1ad_mcp_remove_server_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_body": "Cela supprime {name} des serveurs MCP de ce profil.",
+  "@ng_h1ad_mcp_remove_server_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_sign_in": "Se connecter",
+  "ng_h1ad_mcp_oauth_title": "Se connecter à {name}",
+  "@ng_h1ad_mcp_oauth_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_starting": "Démarrage de la connexion OAuth...",
+  "ng_h1ad_mcp_oauth_waiting": "Terminez la connexion dans votre navigateur, puis revenez ici.",
+  "ng_h1ad_mcp_oauth_open_browser": "Ouvrir dans le navigateur",
+  "ng_h1ad_mcp_oauth_browser_failed": "Impossible d'ouvrir le navigateur automatiquement. Ouvrez ce lien manuellement :",
+  "ng_h1ad_mcp_oauth_approved": "Connecté à {name}.",
+  "@ng_h1ad_mcp_oauth_approved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_approved_tools": "Connecté à {name} ({count} outils disponibles).",
+  "@ng_h1ad_mcp_oauth_approved_tools": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_failed": "Échec de la connexion : {error}",
+  "@ng_h1ad_mcp_oauth_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_timeout": "Délai dépassé en attendant l'autorisation du navigateur.",
+  "ng_h1ad_mcp_oauth_cancelled": "Connexion annulée.",
+  "ng_h1ad_mcp_tool_filter": "Filtre d'outils",
+  "ng_h1ad_mcp_tool_filter_title": "Filtre d'outils pour {name}",
+  "@ng_h1ad_mcp_tool_filter_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_mode": "Mode de filtrage",
+  "ng_h1ad_mcp_filter_all": "Tous les outils",
+  "ng_h1ad_mcp_filter_include": "Inclure uniquement les outils listés",
+  "ng_h1ad_mcp_filter_exclude": "Exclure les outils listés",
+  "ng_h1ad_mcp_filter_names_label": "Noms d'outils (un par ligne ou séparés par des virgules)",
+  "ng_h1ad_mcp_filter_load_tools": "Charger les outils du serveur",
+  "ng_h1ad_mcp_filter_summary_include": "Inclure : {count}",
+  "@ng_h1ad_mcp_filter_summary_include": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_summary_exclude": "Exclure : {count}",
+  "@ng_h1ad_mcp_filter_summary_exclude": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_plugin_badge": "Extension : {plugin}",
+  "@ng_h1ad_mcp_plugin_badge": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_badge": "OAuth",
+  "ng_h1ad_mcp_error_not_removed": "Le serveur n'a pas été supprimé.",
+  "ng_h1ad_mcp_error_oauth_missing": "La passerelle n'a pas renvoyé de flux OAuth.",
+  "ng_h1ad_mcp_error_invalid_auth_url": "La passerelle a renvoyé une URL d'autorisation non valide.",
+  "ng_h1ad_mcp_error_filter_not_saved": "Le filtre d'outils n'a pas été enregistré.",
+  "ng_h1ad_ts_api_keys": "Clés API",
+  "ng_h1ad_ts_api_keys_note": "Les clés sont en écriture seule et ne sont jamais relues dans l'application.",
+  "ng_h1ad_ts_key_set": "Configurée",
+  "ng_h1ad_ts_key_not_set": "Non définie",
+  "ng_h1ad_ts_key_hint_replace": "Saisissez une nouvelle valeur pour remplacer",
+  "ng_h1ad_ts_key_hint_enter": "Saisissez la clé API",
+  "ng_h1ad_ts_save_keys": "Enregistrer les clés API",
+  "ng_h1ad_ts_keys_saved": "Clés API enregistrées.",
+  "ng_h1ad_ts_model_section": "Modèle",
+  "ng_h1ad_ts_model_label": "Modèle de génération",
+  "ng_h1ad_ts_model_saved": "Modèle mis à jour.",
+  "ng_h1ad_ts_error_enter_key": "Saisissez au moins une clé API.",
+  "ng_h1ad_ts_error_toggle_failed": "Impossible de mettre à jour l'ensemble d'outils.",
+  "ng_h1ad_ts_error_keys_not_saved": "Les clés API n'ont pas été enregistrées.",
+  "ng_h1ad_ts_error_choose_model": "Choisissez un modèle.",
+  "ng_h1ad_ts_error_model_not_saved": "Le modèle n'a pas été enregistré.",
+  "ng_h1ad_hub_check_updates": "Vérifier les mises à jour",
+  "ng_h1ad_hub_checking_updates": "Recherche de mises à jour...",
+  "ng_h1ad_hub_updates_available": "{count} mises à jour de compétences disponibles",
+  "@ng_h1ad_hub_updates_available": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_no_updates": "Toutes les compétences du hub sont à jour.",
+  "ng_h1ad_hub_update_badge": "Mise à jour disponible",
+  "ng_h1ad_hub_section_title": "Skills Hub",
+  "ng_h1ad_hub_tab_official": "Catalogue officiel",
+  "ng_h1ad_hub_tab_search": "Rechercher dans le hub",
+  "ng_h1ad_hub_source_label": "Source",
+  "ng_h1ad_hub_source_all": "Toutes les sources",
+  "ng_h1ad_hub_source_rate_limited": "{label} (limite de requêtes atteinte)",
+  "@ng_h1ad_hub_source_rate_limited": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_search_label": "Rechercher des compétences",
+  "ng_h1ad_hub_search_button": "Rechercher",
+  "ng_h1ad_hub_featured": "À la une",
+  "ng_h1ad_hub_no_results": "Aucune compétence correspondante trouvée.",
+  "ng_h1ad_hub_empty_official": "Aucune compétence officielle facultative trouvée.",
+  "ng_h1ad_hub_timed_out": "Certaines sources ont expiré : {sources}",
+  "@ng_h1ad_hub_timed_out": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview": "Aperçu",
+  "ng_h1ad_hub_preview_loading": "Chargement de l'aperçu de la compétence...",
+  "ng_h1ad_hub_preview_files": "Fichiers ({count})",
+  "@ng_h1ad_hub_preview_files": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview_empty_md": "Cette compétence n'a aucun contenu SKILL.md.",
+  "ng_h1ad_hub_installed": "Installée",
+  "ng_h1ad_hub_uninstall_title": "Désinstaller {name} ?",
+  "@ng_h1ad_hub_uninstall_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall_body": "Cela supprime la compétence du hub {name} de ce profil.",
+  "@ng_h1ad_hub_uninstall_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall": "Désinstaller",
+  "ng_h1ad_hub_error_preview_missing": "L'aperçu de la compétence n'a pas été renvoyé.",
+  "ng_h1ad_mcp_edit_config": "Modifier la configuration",
+  "ng_h1ad_mcp_config_title": "Configuration MCP",
+  "ng_h1ad_mcp_config_hint": "Modifie la section mcp_servers de config.yaml. Les serveurs fournis par des extensions sont gérés séparément.",
+  "ng_h1ad_mcp_config_loading": "Chargement de la configuration...",
+  "ng_h1ad_mcp_config_save": "Enregistrer",
+  "ng_h1ad_mcp_config_saving": "Enregistrement...",
+  "ng_h1ad_mcp_config_discard_title": "Ignorer les modifications non enregistrées ?",
+  "ng_h1ad_mcp_config_discard_body": "Vos modifications de la configuration MCP n'ont pas été enregistrées.",
+  "ng_h1ad_mcp_config_keep_editing": "Continuer à modifier",
+  "ng_h1ad_mcp_config_discard": "Ignorer",
+  "ng_h1ad_mcp_config_parse_error": "JSON invalide à la ligne {line}, colonne {column} : {error}",
+  "@ng_h1ad_mcp_config_parse_error": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_root_object": "La configuration doit être un objet JSON.",
+  "ng_h1ad_mcp_config_wrap_server": "Placez l'entrée du serveur sous mcpServers avec un nom de serveur.",
+  "ng_h1ad_mcp_config_wrapper_object": "mcpServers doit être un objet JSON associant chaque nom de serveur à sa configuration.",
+  "ng_h1ad_mcp_config_entry_name_empty": "Chaque serveur MCP doit avoir un nom non vide.",
+  "ng_h1ad_mcp_config_entry_object": "Le serveur '{name}' doit être un objet JSON.",
+  "@ng_h1ad_mcp_config_entry_object": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_notice": "Certaines valeurs d'identifiants ont été masquées au chargement ({fields}). Remplacez chaque valeur masquée par le vrai secret ou une référence de variable d'environnement avant d'enregistrer.",
+  "@ng_h1ad_mcp_config_redacted_notice": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_refuse": "Impossible d'enregistrer des identifiants masqués ({fields}). Remplacez-les par le vrai secret ou une référence de variable d'environnement.",
+  "@ng_h1ad_mcp_config_redacted_refuse": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_error_config_not_saved": "La configuration MCP n'a pas été enregistrée.",
+  "ng_h1ad_mcp_error_redacted_credentials": "Impossible d'enregistrer des identifiants masqués. Remplacez-les par le vrai secret ou une référence de variable d'environnement.",
+  "ng_h1ad_skill_new": "Nouvelle compétence",
+  "ng_h1ad_skill_create_title": "Nouvelle compétence",
+  "ng_h1ad_skill_create_hint": "Crée un fichier SKILL.md local pour ce profil.",
+  "ng_h1ad_skill_name_label": "Nom",
+  "ng_h1ad_skill_name_hint": "my-skill",
+  "ng_h1ad_skill_category_label": "Catégorie (facultatif)",
+  "ng_h1ad_skill_category_hint": "devops",
+  "ng_h1ad_skill_description_label": "Description",
+  "ng_h1ad_skill_description_helper": "Courte phrase de déclenchement (budget par défaut de 60 caractères dans l'index, jusqu'à 1024 caractères).",
+  "ng_h1ad_skill_body_label": "Instructions (corps de SKILL.md)",
+  "ng_h1ad_skill_create_button": "Créer la compétence",
+  "ng_h1ad_skill_creating": "Création...",
+  "ng_h1ad_skill_discard_title": "Abandonner la nouvelle compétence ?",
+  "ng_h1ad_skill_discard_body": "Votre brouillon de compétence n'a pas été créé.",
+  "ng_h1ad_skill_err_name_required": "Le nom de la compétence est requis.",
+  "ng_h1ad_skill_err_name_too_long": "Le nom de la compétence doit comporter au maximum {max} caractères.",
+  "@ng_h1ad_skill_err_name_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_name_invalid": "Utilisez des lettres minuscules, des chiffres, des tirets, des points et des traits de soulignement, en commençant par une lettre ou un chiffre.",
+  "ng_h1ad_skill_err_category_too_long": "La catégorie doit comporter au maximum {max} caractères.",
+  "@ng_h1ad_skill_err_category_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_category_invalid": "La catégorie doit être un nom unique composé de lettres minuscules, chiffres, tirets, points et traits de soulignement.",
+  "ng_h1ad_skill_err_description_required": "La description est requise.",
+  "ng_h1ad_skill_err_description_too_long": "La description doit comporter au maximum {max} caractères.",
+  "@ng_h1ad_skill_err_description_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_body_required": "Les instructions de la compétence sont requises.",
+  "ng_h1ad_skill_err_content_too_long": "Le contenu de SKILL.md dépasse {max} caractères.",
+  "@ng_h1ad_skill_err_content_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_error_not_created": "La compétence n'a pas été créée.",
+  "ng_h1cr_remove_reference": "Retirer {label}",
+  "@ng_h1cr_remove_reference": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cr_mention_session_meta": "Lier une discussion précédente",
+  "ng_h1cr_no_matching_sessions": "Aucune discussion correspondante",
+  "ng_h1cr_untitled_chat": "Discussion sans titre",
+  "ng_h1cr_add_to_chat": "Ajouter à la discussion",
+  "ng_h1ev_restoring_history": "Restauration de l’historique de la discussion…",
+  "ng_h1ev_restore_history_failed": "Impossible de restaurer l’historique de la discussion.",
+  "ng_h1vs_streaming_dictation_live": "Transcription en direct",
+  "ng_h1vs_streaming_tts_speaking": "Lecture en direct",
+  "ng_h1vs_stop_speaking": "Arrêter la lecture",
+  "ng_h1ba_annotate_button": "Annoter",
+  "ng_h1ba_annotate_stop": "Arrêter d'annoter",
+  "ng_h1ba_annotate_banner_hint": "Touchez un élément ou tracez un cadre pour l'épingler",
+  "ng_h1ba_annotate_add_to_chat": "Ajouter au chat ({count})",
+  "@ng_h1ba_annotate_add_to_chat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_area": "Zone ({width}×{height})",
+  "@ng_h1ba_annotate_pin_area": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_remove_pin": "Supprimer l'épingle {number}",
+  "@ng_h1ba_annotate_remove_pin": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_dialog_title": "Épingle {number}",
+  "@ng_h1ba_annotate_pin_dialog_title": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_note_hint": "Ajouter un commentaire pour Hermes…",
+  "ng_h1ba_annotate_save_note": "Enregistrer",
+  "ng_h1ba_annotate_cap_reached": "Limite d'épingles atteinte ({max})",
+  "@ng_h1ba_annotate_cap_reached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_no_screenshot_platform": "Pas de capture d'écran sur cette plateforme",
+  "ng_h1ba_annotate_no_screenshot_secret": "Capture ignorée (champ sensible)",
+  "ng_h1ba_annotate_no_screenshot_failed": "Capture indisponible",
+  "ng_h1ba_annotate_added_to_chat": "Ajouté au brouillon du chat",
+  "ng_h1ba_annotate_failed": "Impossible de démarrer le mode annotation",
+  "ng_h1ba_annotate_done": "Terminé",
+  "ng_h1ba_annotate_no_screenshot_zoom": "Capture ignorée (zoom ou décalage de la fenêtre d'affichage)",
+  "ng_h1mg_wa_setup_title": "Associer WhatsApp par QR",
+  "ng_h1mg_wa_setup_subtitle": "Associer WhatsApp avec un code QR sur ce profil",
+  "ng_h1mg_wa_mode_label": "Mode WhatsApp",
+  "ng_h1mg_wa_mode_bot": "Bot dédié",
+  "ng_h1mg_wa_mode_self_chat": "Discussion avec soi-même",
+  "ng_h1mg_wa_allowed_users_label": "Numéros de téléphone autorisés (facultatif, séparés par des virgules)",
+  "ng_h1mg_wa_reset_session": "Remplacer la session WhatsApp existante",
+  "ng_h1mg_wa_start": "Démarrer l’association QR",
+  "ng_h1mg_wa_cancel": "Annuler l’association",
+  "ng_h1mg_wa_starting": "Démarrage de l’association WhatsApp…",
+  "ng_h1mg_wa_installing": "Installation du pont WhatsApp…",
+  "ng_h1mg_wa_scan_hint": "Ouvrez WhatsApp sur votre téléphone, touchez Appareils connectés et scannez ce code.",
+  "ng_h1mg_wa_qr_semantics": "Code QR d’association WhatsApp",
+  "ng_h1mg_wa_connected": "WhatsApp associé",
+  "ng_h1mg_wa_linked_account": "Compte associé : {account}",
+  "@ng_h1mg_wa_linked_account": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_wa_apply": "Enregistrer et activer WhatsApp",
+  "ng_h1mg_wa_expired": "Ce code QR WhatsApp a expiré. Lancez une nouvelle association pour réessayer.",
+  "ng_h1mg_wa_start_again": "Recommencer",
+  "ng_h1mg_wa_busy": "Une autre configuration WhatsApp est en cours ou WhatsApp est déjà utilisé.",
+  "ng_h1mg_wa_not_ready": "WhatsApp termine encore l’association. Patientez un instant puis réessayez.",
+  "ng_h1mg_wa_failed": "Échec de l’association WhatsApp. Lancez une nouvelle association pour réessayer.",
+  "ng_h1mg_wa_saved_restarting": "WhatsApp enregistré et activé. Redémarrage de la passerelle demandé.",
+  "ng_h1mg_wa_saved_restart_required": "WhatsApp enregistré et activé. Un redémarrage de la passerelle reste nécessaire.",
+  "ng_h1mg_wa_cancelled": "Association WhatsApp annulée.",
+  "ng_h1mg_wa_poll_retrying": "Toujours en attente de WhatsApp. Nouvelle tentative…",
+  "ng_h1mg_wa_close": "Fermer",
+  "ng_h1mg_room_members_range_note": "Les salons comptent de 2 à 6 membres.",
+  "ng_h1mg_room_members_max_reached": "Maximum de 6 membres sélectionnés.",
+  "ng_h1mg_room_pending_actions_title": "Actions en attente dans le salon",
+  "ng_h1mg_room_approval_prompt": "{name} demande une approbation",
+  "@ng_h1mg_room_approval_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_approval_action_label": "Action",
+  "ng_h1mg_room_approval_command_label": "Commande",
+  "ng_h1mg_room_approval_details_missing": "Les détails de l’approbation sont incomplets. Actualisez avant d’autoriser.",
+  "ng_h1mg_room_approval_allow_once": "Autoriser une fois",
+  "ng_h1mg_room_approval_deny": "Refuser",
+  "ng_h1mg_room_approval_blocks_send": "Traitez l’approbation en attente avant d’envoyer un nouveau message.",
+  "ng_h1mg_room_retry_prompt": "{name} demande une confirmation pour réessayer",
+  "@ng_h1mg_room_retry_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_retry_action": "Réessayer",
+  "ng_h1mg_room_discard_prompt": "{name} a un tour incertain",
+  "@ng_h1mg_room_discard_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_discard_action": "Ignorer",
+  "ng_h1mg_room_discard_confirm_title": "Ignorer le tour incertain ?",
+  "ng_h1mg_room_discard_confirm_body": "Le tour de {name} a peut-être déjà commencé. L’ignorer le retire de ce salon.",
+  "@ng_h1mg_room_discard_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_paused": "En pause après {count} messages",
+  "@ng_h1mg_room_continue_paused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_action": "Continuer",
+  "ng_h1mg_room_continued_notice": "Discussion poursuivie",
+  "ng_h1mg_room_attach_file": "Joindre un fichier",
+  "ng_h1mg_room_uploading_attachment": "Envoi de la pièce jointe…",
+  "ng_h1mg_room_attachment_too_large": "La pièce jointe dépasse la limite de 15 Mo.",
+  "ng_h1mg_room_attachment_limit_reached": "Jusqu’à 8 pièces jointes par message.",
+  "ng_h1mg_room_attachment_upload_failed": "Impossible d’envoyer la pièce jointe.",
+  "ng_h1mg_room_attachment_download": "Télécharger {name}",
+  "@ng_h1mg_room_attachment_download": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_saved": "{name} enregistré.",
+  "@ng_h1mg_room_attachment_saved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_download_failed": "Impossible de télécharger la pièce jointe.",
+  "ng_h1mg_room_remove_attachment": "Retirer {name}",
+  "@ng_h1mg_room_remove_attachment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_action_failed": "Échec de l’action du salon : {detail}",
+  "@ng_h1mg_room_action_failed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_disbanded_notice": "Ce salon a été dissous et est en lecture seule.",
+  "ng_h1mg_channel_test_action": "Tester la connexion",
+  "ng_h1mg_channel_testing": "Test en cours…",
+  "ng_h1mg_channel_test_unsupported": "Le test de connexion n’est pas pris en charge par cette passerelle.",
+  "ng_h1mg_channel_test_failed": "Impossible de tester la connexion.",
+  "ng_h1mg_channel_relay_managed_badge": "Relais bot partagé",
+  "ng_h1mg_catalog_section_title": "Plateformes de messagerie disponibles",
+  "ng_h1mg_catalog_badge_official": "Officiel",
+  "ng_h1mg_catalog_badge_verified": "Vérifié",
+  "ng_h1mg_catalog_disclosure_label": "Remarque",
+  "ng_h1mg_catalog_install_action": "Installer",
+  "ng_h1mg_catalog_installing": "Installation…",
+  "ng_h1mg_catalog_install_confirm_title": "Installer {title} ?",
+  "@ng_h1mg_catalog_install_confirm_title": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_confirm_body": "Installer et activer l’extension de messagerie {title} sur {scope} ?",
+  "@ng_h1mg_catalog_install_confirm_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_blocked_command": "Installer depuis le terminal : {command}",
+  "@ng_h1mg_catalog_blocked_command": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_installed_success": "{title} installé et activé.",
+  "@ng_h1mg_catalog_installed_success": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_failed": "Impossible d’installer {title}.",
+  "@ng_h1mg_catalog_install_failed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_section_title": "Messaging Relay",
+  "ng_h1mg_relay_section_subtitle": "Associez vos comptes de chat au bot partagé de cette passerelle.",
+  "ng_h1mg_relay_not_ready": "Messaging Relay n’est pas encore prêt. Vérifiez que la passerelle fonctionne puis réessayez.",
+  "ng_h1mg_relay_not_configured": "Aucune plateforme de relais partagé n’est active sur cette instance.",
+  "ng_h1mg_relay_portal_managed": "Les comptes de cet agent sont associés depuis Nous Portal.",
+  "ng_h1mg_relay_open_portal": "Ouvrir le Portal",
+  "ng_h1mg_relay_linked_accounts": "Comptes associés",
+  "ng_h1mg_relay_no_linked_accounts": "Aucun compte associé pour le moment.",
+  "ng_h1mg_relay_link_action": "Associer {platform}",
+  "@ng_h1mg_relay_link_action": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_another": "Associer un autre compte {platform}",
+  "@ng_h1mg_relay_link_another": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_send_command_hint": "Envoyez cette commande à usage unique au bot partagé :",
+  "ng_h1mg_relay_copy_command": "Copier la commande",
+  "ng_h1mg_relay_copied": "Commande copiée.",
+  "ng_h1mg_relay_open_bot": "Ouvrir le bot partagé",
+  "ng_h1mg_relay_qr_semantics": "Code QR pour ouvrir le bot partagé pour {platform}",
+  "@ng_h1mg_relay_qr_semantics": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_waiting": "En attente de confirmation d’association…",
+  "ng_h1mg_relay_linked_success": "Compte {platform} associé.",
+  "@ng_h1mg_relay_linked_success": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_expired": "Le code d’association a expiré. Recommencez pour en obtenir un nouveau.",
+  "ng_h1mg_relay_link_refused": "La demande d’association a été refusée.",
+  "ng_h1mg_relay_link_no_new_account": "Aucun nouveau compte {platform} n’a été associé.",
+  "@ng_h1mg_relay_link_no_new_account": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_cancel_link": "Annuler l’association",
+  "ng_h1mg_relay_unlink_action": "Dissocier",
+  "ng_h1mg_relay_unlink_confirm_title": "Dissocier le compte ?",
+  "ng_h1mg_relay_unlink_confirm_body": "Retirer {account} de {platform} ? Il ne pourra plus joindre cet agent tant qu’il ne sera pas réassocié.",
+  "@ng_h1mg_relay_unlink_confirm_body": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_unlinked_success": "Compte dissocié.",
+  "ng_h1mg_relay_open_url_failed": "Impossible d’ouvrir le lien dans le navigateur.",
+  "ng_h1mg_relay_request_failed": "Impossible d’exécuter l’action de relais.",
+  "ng_h1cp_cloud_machines_title": "Machines Cloud",
+  "ng_h1cp_cloud_refresh": "Actualiser",
+  "ng_h1cp_cloud_no_accounts": "Connectez Hermes à Nous Portal pour voir vos machines Cloud ici.",
+  "ng_h1cp_cloud_no_machines": "Aucune machine Cloud dans cette équipe pour le moment.",
+  "ng_h1cp_cloud_scope_required": "Cette connexion est antérieure à l’accès Hermes Cloud. Reconnectez-vous à Nous pour gérer les machines Cloud.",
+  "ng_h1cp_cloud_list_stale": "Impossible d’actualiser la liste des machines. Affichage de la dernière liste en cache.",
+  "ng_h1cp_cloud_load_failed": "Impossible de charger les machines Hermes Cloud.",
+  "ng_h1cp_cloud_status_running": "En marche",
+  "ng_h1cp_cloud_status_sleeping": "En veille",
+  "ng_h1cp_cloud_status_starting": "Démarrage",
+  "ng_h1cp_cloud_status_stopped": "Arrêtée",
+  "ng_h1cp_cloud_status_error": "Erreur",
+  "ng_h1cp_cloud_health_degraded": "Dégradée",
+  "ng_h1cp_cloud_health_unhealthy": "Défaillante",
+  "ng_h1cp_cloud_this_device": "Cet appareil",
+  "ng_h1cp_cloud_this_device_desc": "La passerelle à laquelle vous êtes actuellement connecté.",
+  "ng_h1cp_cloud_missing": "Ne fait plus partie de cette équipe",
+  "ng_h1cp_cloud_disconnected": "Déconnectée",
+  "ng_h1cp_cloud_connect": "Connecter",
+  "ng_h1cp_cloud_start": "Démarrer",
+  "ng_h1cp_cloud_reconnect": "Reconnecter",
+  "ng_h1cp_cloud_start_confirm_title": "Démarrer la machine Cloud ?",
+  "ng_h1cp_cloud_start_confirm_body": "Le démarrage de {name} la réveille sur Hermes Cloud et consomme votre solde Nous Cloud tant qu’elle fonctionne.",
+  "@ng_h1cp_cloud_start_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_start_min_balance": "Solde minimal requis indiqué par le serveur : {amount}.",
+  "@ng_h1cp_cloud_start_min_balance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_started": "{name} est en marche.",
+  "@ng_h1cp_cloud_started": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_starting_notice": "{name} démarre. Actualisez dans un instant pour vous connecter dès qu’elle sera prête.",
+  "@ng_h1cp_cloud_starting_notice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_connected": "{name} enregistrée et autorisée.",
+  "@ng_h1cp_cloud_connected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_reconnected": "{name} reconnectée.",
+  "@ng_h1cp_cloud_reconnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_insufficient_balance": "Votre solde est trop faible pour démarrer cette machine. Ajoutez des crédits sur Nous Portal et réessayez.",
+  "ng_h1cp_cloud_err_insufficient_balance_min": "Le démarrage de cette machine nécessite un solde d’au moins {amount}. Ajoutez des crédits sur Nous Portal et réessayez.",
+  "@ng_h1cp_cloud_err_insufficient_balance_min": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_rate_limited": "Trop de requêtes vers Hermes Cloud. Patientez un instant et réessayez.",
+  "ng_h1cp_cloud_err_rate_limited_wait": "Hermes Cloud limite les requêtes. Réessayez dans {seconds} s.",
+  "@ng_h1cp_cloud_err_rate_limited_wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_signin_required": "Votre connexion à Nous Portal a expiré. Reconnectez-vous sur la passerelle.",
+  "ng_h1cp_cloud_err_forbidden": "Votre compte n’a pas l’autorisation d’effectuer cette action sur cette machine.",
+  "ng_h1cp_cloud_err_not_ready": "Cette machine n’est pas encore prête. Actualisez la liste et réessayez.",
+  "ng_h1cp_cloud_err_not_found": "Cette machine ne fait plus partie de cette équipe. Actualisez la liste.",
+  "ng_h1cp_cloud_err_busy": "Cette machine est occupée par une autre modification. Réessayez sous peu.",
+  "ng_h1cp_cloud_err_unreachable": "Impossible de joindre Nous Portal. Vérifiez la connexion de la passerelle et réessayez.",
+  "ng_h1cp_billing_usage_title": "Utilisation",
+  "ng_h1cp_billing_usage_plan": "Forfait",
+  "ng_h1cp_billing_usage_topup": "Recharge",
+  "ng_h1cp_billing_usage_bar_summary": "{remaining} restants sur {total} ({spent} dépensés)",
+  "@ng_h1cp_billing_usage_bar_summary": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_pct_used": "{pct} % utilisé",
+  "@ng_h1cp_billing_usage_pct_used": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_total_spendable": "Total disponible : {amount}",
+  "@ng_h1cp_billing_usage_total_spendable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_renews": "Renouvellement le {when}",
+  "@ng_h1cp_billing_usage_renews": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_load": "Vérifier l’utilisation",
+  "ng_h1cp_billing_usage_refresh": "Actualiser l’utilisation",
+  "ng_h1cp_billing_step_up_title": "Approuver les dépenses à distance",
+  "ng_h1cp_billing_step_up_needed": "Cette action nécessite une approbation de facturation sur Nous Portal avant d’être exécutée.",
+  "ng_h1cp_billing_step_up_start": "Approuver dans le navigateur",
+  "ng_h1cp_billing_step_up_waiting": "En attente du code de vérification de la passerelle…",
+  "ng_h1cp_billing_step_up_enter_code": "Ouvrez Nous Portal et saisissez le code {code} pour approuver l’accès à la facturation.",
+  "@ng_h1cp_billing_step_up_enter_code": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_step_up_open": "Ouvrir la page d’approbation",
+  "ng_h1cp_billing_step_up_copy_code": "Copier le code",
+  "ng_h1cp_billing_step_up_code_copied": "Code de vérification copié.",
+  "ng_h1cp_billing_step_up_cancel": "Annuler l’approbation",
+  "ng_h1cp_billing_step_up_granted": "Dépenses à distance approuvées. Vous pouvez maintenant réessayer votre modification.",
+  "ng_h1cp_billing_step_up_denied": "L’approbation des dépenses à distance n’a pas été accordée. Vérifiez que vous êtes administrateur et autorisez les dépenses à distance sur Nous Portal.",
+  "ng_h1cp_billing_step_up_expired": "Le code d’approbation a expiré avant sa confirmation. Relancez l’approbation.",
+  "ng_h1cp_billing_step_up_cancelled": "L’approbation des dépenses à distance a été annulée.",
+  "ng_h1cp_billing_step_up_unsupported": "Cette passerelle ne prend pas en charge l’approbation de facturation dans l’application. Gérez la facturation sur Nous Portal.",
+  "ng_h1cp_billing_upgrade_ready": "Cette mise à niveau débite votre carte immédiatement. Vérifiez le montant avant de confirmer.",
+  "ng_h1cp_billing_upgrade_action": "Passer à ce forfait maintenant",
+  "ng_h1cp_billing_upgrade_confirm_title": "Confirmer la mise à niveau",
+  "ng_h1cp_billing_upgrade_confirm_amount": "Passer à {plan} ({price}/mois) et débiter {amount} maintenant sur votre carte enregistrée ?",
+  "@ng_h1cp_billing_upgrade_confirm_amount": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated": "Passer à {plan} ({price}/mois) et débiter le montant au prorata maintenant sur votre carte enregistrée ?",
+  "@ng_h1cp_billing_upgrade_confirm_prorated": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_amount_no_price": "Passer à {plan} et débiter {amount} maintenant sur votre carte enregistrée ?",
+  "@ng_h1cp_billing_upgrade_confirm_amount_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated_no_price": "Passer à {plan} et débiter le montant au prorata maintenant sur votre carte enregistrée ?",
+  "@ng_h1cp_billing_upgrade_confirm_prorated_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_credits_delta": "Variation des crédits mensuels : {delta}",
+  "@ng_h1cp_billing_upgrade_credits_delta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_done": "Forfait passé à {plan}.",
+  "@ng_h1cp_billing_upgrade_done": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_already": "Déjà sur le forfait {plan}.",
+  "@ng_h1cp_billing_upgrade_already": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_requires_action": "Une confirmation de paiement supplémentaire dans votre navigateur est requise pour finaliser la mise à niveau.",
+  "ng_h1cp_billing_upgrade_open_recovery": "Terminer la confirmation dans le navigateur",
+  "ng_h1cp_billing_upgrade_payment_failed": "Le paiement de la mise à niveau a échoué. Mettez à jour votre moyen de paiement sur Nous Portal et réessayez.",
+  "ng_h1cp_billing_upgrade_unknown": "Impossible de confirmer l’état de la mise à niveau. Actualisez l’état avant de réessayer pour éviter un double débit.",
+  "ng_h1cp_billing_upgrade_retry": "Réessayer la même mise à niveau",
+  "ng_h1cp_billing_upgrade_retry_body": "Réessayer la même demande avec la même clé d’idempotence ? Cela ne lance pas une seconde mise à niveau.",
+  "ng_h1cp_billing_upgrade_unsupported": "Cette passerelle ne prend pas en charge les mises à niveau dans l’application. Effectuez-la sur Nous Portal.",
+  "ng_h1cp_billing_pending_cancel": "Votre forfait {plan} sera annulé le {when}.",
+  "@ng_h1cp_billing_pending_cancel": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_pending_downgrade": "Votre forfait passera à {plan} le {when}.",
+  "@ng_h1cp_billing_pending_downgrade": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_action": "Reprendre l’abonnement",
+  "ng_h1cp_billing_keep_plan_action": "Conserver le forfait actuel",
+  "ng_h1cp_billing_resume_confirm_title": "Reprendre l’abonnement ?",
+  "ng_h1cp_billing_resume_confirm_price": "Annuler le changement planifié et conserver {plan} ({price}/mois) en renouvellement automatique ?",
+  "@ng_h1cp_billing_resume_confirm_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_confirm": "Annuler le changement planifié et conserver {plan} en renouvellement automatique ?",
+  "@ng_h1cp_billing_resume_confirm": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_done": "Abonnement repris. Votre forfait actuel reste actif.",
+  "ng_h1cp_billing_auth_expired": "Votre session de facturation Nous Portal a expiré ou été révoquée. Reconnectez-vous sur Nous Portal puis actualisez.",
+  "ng_h1cp_billing_open_portal": "Ouvrir Nous Portal",
+  "ng_h1cp_billing_recheck_status": "Actualiser l’état",
+  "ng_h1xm_peer_bots_section": "Bots sur d’autres passerelles",
+  "ng_h1xm_peer_bots_hint": "Choisissez une passerelle enregistrée pour découvrir ses bots pairs pour ce salon. Votre connexion de chat active reste inchangée.",
+  "ng_h1xm_peer_gateway_label": "Passerelle paire",
+  "ng_h1xm_peer_discover_action": "Découvrir les bots pairs",
+  "ng_h1xm_peer_discovering": "Vérification des capacités de la passerelle paire…",
+  "ng_h1xm_peer_discover_failed": "Impossible de vérifier {gateway} : {reason}",
+  "@ng_h1xm_peer_discover_failed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_no_bots": "Aucun bot trouvé sur {gateway}.",
+  "@ng_h1xm_peer_no_bots": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_ready_badge": "Prêt",
+  "ng_h1xm_peer_setup_needed": "{gateway} ne peut pas encore prêter ce bot : {reason}",
+  "@ng_h1xm_peer_setup_needed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_setup_api_server": "Activez son serveur API (gateway.platforms.api_server) et redémarrez Hermes là-bas.",
+  "ng_h1xm_peer_setup_run_storage": "Assurez-vous qu’Hermes peut écrire des journaux d’exécution durables là-bas puis redémarrez-le.",
+  "ng_h1xm_peer_setup_room_key": "Assurez-vous qu’Hermes peut créer sa clé RoomLink sur cet ordinateur.",
+  "ng_h1xm_peer_setup_approvals": "Activez les approbations manuelles ou intelligentes (approvals.mode) sur cet ordinateur.",
+  "ng_h1xm_peer_setup_address": "Définissez une adresse HTTPS ou locale accessible dans gateway.room_link_url sur cet ordinateur.",
+  "ng_h1xm_peer_setup_background": "Exécutez une passerelle persistante là-bas (hermes gateway run ou service).",
+  "ng_h1xm_peer_setup_update": "Mettez à jour Hermes sur cet ordinateur puis vérifiez à nouveau.",
+  "ng_h1xm_peer_setup_generic": "Mettez à jour Hermes là-bas, activez son serveur API avec gateway.room_link_url et gardez les approbations actives.",
+  "ng_h1xm_peer_grant_confirm_title": "Autoriser l’accès inter-machines au salon ?",
+  "ng_h1xm_peer_grant_confirm_body": "Émettre des autorisations RoomLink limitées au salon sur les passerelles paires sélectionnées et les enregistrer sur {home} : {targets}",
+  "@ng_h1xm_peer_grant_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "targets": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_grant_confirm_action": "Autoriser et ajouter",
+  "ng_h1xm_peer_created_unjoined": "Salon créé, mais {names} n’a pas encore terminé de rejoindre. Utilisez Rejoindre le pair dans le salon.",
+  "@ng_h1xm_peer_created_unjoined": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_room_authority_line": "Autorité : {gateway} · époque {epoch}",
+  "@ng_h1xm_room_authority_line": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "epoch": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_badge_ready": "connecté",
+  "ng_h1xm_peer_badge_missing": "non rejoint",
+  "ng_h1xm_peer_badge_reauth": "accès expiré",
+  "ng_h1xm_peer_badge_offline": "hors ligne",
+  "ng_h1xm_peer_join_section": "Membres inter-machines",
+  "ng_h1xm_peer_status_missing": "{name} n’a pas encore rejoint ce salon.",
+  "@ng_h1xm_peer_status_missing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_reauth": "L’accès de {name} a expiré. Sélectionnez sa passerelle et confirmez pour émettre une nouvelle autorisation.",
+  "@ng_h1xm_peer_status_reauth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_offline": "Impossible de joindre la passerelle de {name}. Le prochain message réessaiera, ou vous pouvez le reconnecter.",
+  "@ng_h1xm_peer_status_offline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_action": "Rejoindre le pair",
+  "ng_h1xm_peer_rejoin_select_gateway": "Sélectionner la passerelle enregistrée pour {name}",
+  "@ng_h1xm_peer_rejoin_select_gateway": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_no_saved": "Ajoutez et connectez d’abord la passerelle de ce membre, puis réessayez.",
+  "ng_h1xm_peer_rejoin_failed": "Impossible d’intégrer {name} : {reason}",
+  "@ng_h1xm_peer_rejoin_failed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_success": "{name} a rejoint le salon.",
+  "@ng_h1xm_peer_rejoin_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_action": "Créer un nouveau salon sans {name}",
+  "@ng_h1xm_peer_start_without_action": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_title": "Créer un nouveau salon sans {name} ?",
+  "@ng_h1xm_peer_start_without_confirm_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_body": "Crée un nouveau salon avec les autres membres. L’ancien salon n’est dissous qu’après que tous les pairs restants ont rejoint et confirmé l’arrêt et la révocation. Les messages précédents ne sont pas copiés.",
+  "ng_h1xm_peer_start_without_confirm_button": "Créer un nouveau salon",
+  "ng_h1xm_peer_start_without_kept": "Nouveau salon créé, mais l’original a été conservé car certains membres n’ont pas pu terminer la migration.",
+  "ng_h1xm_room_authority_lost": "La propriété du salon a changé",
+  "ng_h1xm_room_authority_claimed": "Propriété du salon revendiquée",
+  "ng_h1xm_bots_relay_action": "Inter-passerelles et livraisons",
+  "ng_h1xm_relay_sheet_title": "Inter-passerelles et livraisons",
+  "ng_h1xm_waits_title": "En attente de coéquipiers",
+  "ng_h1xm_waits_empty": "Aucune livraison de coéquipier en attente.",
+  "ng_h1xm_waits_queued": "En file",
+  "ng_h1xm_waits_claimed": "Pris en charge",
+  "ng_h1xm_waits_working": "En cours",
+  "ng_h1xm_waits_approval": "En attente de vous — approuver ou refuser",
+  "ng_h1xm_waits_clarify": "En attente de vous — répondre à sa question",
+  "ng_h1xm_waits_failed": "Échec : {reason}",
+  "@ng_h1xm_waits_failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_waits_unknown_outcome": "Issue inconnue",
+  "ng_h1xm_waits_never_resent": "Rien ici n’est jamais renvoyé automatiquement. Une issue inconnue signifie que le coéquipier a peut-être déjà agi — ouvrez son chat avant de redemander.",
+  "ng_h1xm_waits_stale": "Impossible d’actualiser — dernier état connu affiché.",
+  "ng_h1xm_waits_open": "Ouvrir",
+  "ng_h1xm_waits_dismiss": "Masquer",
+  "ng_h1xm_waits_unsupported": "Cette passerelle ne fournit pas le statut des livraisons aux coéquipiers.",
+  "ng_h1xm_dm_section": "DM bot inter-passerelles",
+  "ng_h1xm_dm_target_bot": "Bot destinataire",
+  "ng_h1xm_dm_message_label": "Message",
+  "ng_h1xm_dm_message_hint": "Envoyer un message direct de @{sender} à un bot sur la passerelle paire sélectionnée",
+  "@ng_h1xm_dm_message_hint": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_send_action": "Envoyer le DM inter-passerelles",
+  "ng_h1xm_dm_confirm_title": "Envoyer ce DM bot inter-passerelles ?",
+  "ng_h1xm_dm_confirm_body": "Livrer ce message de @{sender} ({home}) à @{target} sur {peer} ?",
+  "@ng_h1xm_dm_confirm_body": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "home": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_settled": "Livré à @{target} : {reply}",
+  "@ng_h1xm_dm_settled": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_in_progress": "Admis sur @{target} ({status}). Consultez son chat pour la réponse.",
+  "@ng_h1xm_dm_in_progress": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_failed": "Échec de livraison à @{target} : {reason}",
+  "@ng_h1xm_dm_failed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_unknown": "L’issue de la livraison à @{target} est inconnue. Ne renvoyez pas automatiquement — vérifiez d’abord le chat du bot cible.",
+  "@ng_h1xm_dm_unknown": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_ops_section": "Liste paire et relais de sortie",
+  "ng_h1xm_relay_sync_action": "Synchroniser les listes paires",
+  "ng_h1xm_relay_sync_confirm_title": "Synchroniser les listes d’agents entre passerelles ?",
+  "ng_h1xm_relay_sync_confirm_body": "Partager les identifiants et titres d’agents entre {home} et {peer} pour que les bots puissent communiquer entre passerelles ?",
+  "@ng_h1xm_relay_sync_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_sync_done": "{homeCount} agents locaux et {peerCount} agents pairs synchronisés.",
+  "@ng_h1xm_relay_sync_done": {
+    "placeholders": {
+      "homeCount": {
+        "type": "String"
+      },
+      "peerCount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_drain_action": "Relayer la boîte d’envoi",
+  "ng_h1xm_relay_outbox_pending_badge": "Envois en attente",
+  "ng_h1xm_relay_drain_empty": "Aucune enveloppe inter-passerelles en attente.",
+  "ng_h1xm_relay_drain_summary": "{count} enveloppes de sortie traitées.",
+  "@ng_h1xm_relay_drain_summary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_no_peers": "Ajoutez une autre passerelle connectée pour utiliser les salons et le relais inter-passerelles.",
+  "ng_h1xm_peer_changed_refresh": "Les connexions homologues enregistrées ont changé. Sélectionnez et confirmez à nouveau l'homologue actualisé.",
+  "ng_h1xm_relay_sync_unavailable": "La synchronisation par paires des listes est désactivée car les passerelles remplacent toute la liste distante lors de la synchronisation, ce qui supprimerait d'autres homologues.",
+  "ng_h1mg_room_migration_title_pending": "Migration en cours",
+  "ng_h1mg_room_migration_title_ready": "Prêt à terminer la migration",
+  "ng_h1mg_room_migration_title_uncertain": "Confirmation de fin de migration",
+  "ng_h1mg_room_migration_title_blocked": "La migration nécessite votre attention",
+  "ng_h1mg_room_migration_original_line": "Salon d’origine : {room} ({status})",
+  "ng_h1mg_room_migration_status_active": "actif · rév. {revision}",
+  "ng_h1mg_room_migration_status_disbanded": "dissous",
+  "ng_h1mg_room_migration_status_drifted": "modifié sur le serveur",
+  "ng_h1mg_room_migration_status_unknown": "statut non vérifié",
+  "ng_h1mg_room_migration_waiting_peers": "Reconnectez tous les bots pairs conservés ({peers}) avant de terminer la migration. La reconnexion seule ne ferme pas le salon d’origine.",
+  "ng_h1mg_room_migration_missing_members": "Ce salon de remplacement n’inclut plus tous les bots pairs conservés ({peers}). Le salon d’origine a été conservé.",
+  "ng_h1mg_room_migration_ready_hint": "Tous les bots pairs conservés sont connectés. Terminez la migration lorsque vous êtes prêt à fermer le salon d’origine.",
+  "ng_h1mg_room_migration_finish_action": "Terminer la migration",
+  "ng_h1mg_room_migration_retry_finish_action": "Réessayer de terminer",
+  "ng_h1mg_room_migration_recheck_action": "Vérifier le salon d’origine",
+  "ng_h1mg_room_migration_open_original_action": "Ouvrir le salon d’origine",
+  "ng_h1mg_room_migration_abandon_action": "Ignorer la migration",
+  "ng_h1mg_room_migration_finish_confirm_title": "Terminer la migration et fermer le salon d’origine ?",
+  "ng_h1mg_room_migration_finish_confirm_body": "Le salon de remplacement {replacement} dispose de tous les pairs conservés connectés. Fermer le salon d’origine {original} arrêtera ses tâches, révoquera les accès pairs et le dissoudra définitivement.",
+  "ng_h1mg_room_migration_finish_confirm_button": "Fermer le salon d’origine",
+  "ng_h1mg_room_migration_abandon_confirm_title": "Ignorer le suivi de migration ?",
+  "ng_h1mg_room_migration_abandon_confirm_body": "Le salon d’origine {original} ne sera pas fermé et restera intact sur le serveur. Effacer ce rappel de cet appareil ?",
+  "ng_h1mg_room_migration_abandon_confirm_button": "Ignorer",
+  "ng_h1mg_room_migration_completed_banner": "Migration terminée — le salon d’origine {original} a été fermé.",
+  "ng_h1mg_room_migration_source_drifted": "Le salon d’origine {original} a changé depuis le début de la migration ({detail}). La migration a été annulée par sécurité afin de ne pas fermer le salon modifié. Ouvrez-le pour le vérifier ou ignorez cet avis.",
+  "ng_h1mg_room_migration_source_already_disbanded": "Le salon d’origine {original} est déjà dissous. Aucune autre action n’est requise.",
+  "ng_h1mg_room_migration_uncertain_disband": "Impossible de confirmer si {original} a bien été fermé. Réessayez pour vérifier son statut en toute sécurité.",
+  "ng_h1mg_room_migration_drift_authority": "passerelle d’autorité modifiée",
+  "ng_h1mg_room_migration_drift_epoch": "époque d’autorité modifiée",
+  "ng_h1mg_room_migration_drift_revision": "révision modifiée",
+  "ng_h1mg_room_migration_drift_members": "membres modifiés",
+  "ng_h1mg_room_migration_disband_refused": "Impossible de fermer le salon d’origine {original} : {reason}. Le salon d’origine est conservé ; réessayez lorsque tout est prêt.",
+  "ng_h1mg_room_migration_owner_switched": "La connexion ou le compte a changé. Rouvrez le salon sous le compte propriétaire pour gérer la migration.",
+  "ng_h1mg_room_migration_replacement_disbanded": "Ce salon de remplacement a été dissous ; la migration ne peut donc pas être terminée d’ici.",
+  "ng_h1mg_room_migration_original_probe_failed": "Impossible de vérifier le salon d’origine {original} : {reason}. Réessayez pour vérifier.",
+  "ng_h1mg_room_migration_outgoing_banner": "Un salon de remplacement ({replacement}) a été créé pour ce salon (sans {removed}).",
+  "ng_h1mg_room_migration_open_replacement_action": "Ouvrir le remplacement",
+  "ng_h1mg_room_migration_storage_failed": "Impossible d'enregistrer l'état de migration du salon sur cet appareil. Réessayez lorsque le stockage de l'appareil est disponible.",
+  "ng_h1mg_room_migration_identity_unavailable": "Impossible de vérifier le certificat client ou l'identité d'authentification de cette connexion pour la migration du salon.",
+  "ng_cacheui_warm": "Cache actif · {time}",
+  "ng_cacheui_cold": "Cache froid",
+  "ng_cacheui_warm_semantics": "Cache du prompt actif, {time} restant",
+  "ng_cacheui_cold_semantics": "Cache du prompt froid",
+  "ng_cacheui_setting_status_title": "État du cache du prompt",
+  "ng_cacheui_setting_status_subtitle": "Indiquer au-dessus de la jauge de contexte si le cache du prompt est actif ou froid",
+  "ng_cacheui_setting_animate_title": "Animer l’icône du cache",
+  "ng_cacheui_setting_animate_subtitle": "Jouer une animation discrète de flamme et de flocon sur l’icône du cache",
+  "ng_cacheui_setting_animate_disabled_hint": "Activez l’état du cache du prompt pour animer l’icône",
+  "ng_discover_title": "Découvrir",
+  "ng_discover_more_subtitle": "Parcourir et installer des plugins, outils et compétences",
+  "ng_discover_skills_tab": "Compétences",
+  "ng_discover_plugins_tab": "Extensions",
+  "ng_discover_filter_all": "Tout",
+  "ng_discover_filter_available": "Disponibles",
+  "ng_discover_filter_installed": "Installés",
+  "ng_discover_search_skills_hint": "Rechercher des compétences",
+  "ng_discover_search_plugins_hint": "Rechercher des extensions",
+  "ng_discover_source_filter_label": "Source",
+  "ng_discover_source_all": "Toutes les sources",
+  "ng_discover_tier_filter_label": "Niveau",
+  "ng_discover_tier_all": "Tous les niveaux",
+  "ng_discover_category_filter_label": "Catégorie",
+  "ng_discover_category_all": "Toutes les catégories",
+  "ng_discover_status_installed": "Installé",
+  "ng_discover_status_enabled": "Activé",
+  "ng_discover_status_disabled": "Désactivé",
+  "ng_discover_status_needs_setup": "Configuration requise",
+  "ng_discover_status_restart_required": "Redémarrage requis",
+  "ng_discover_status_update_available": "Mise à jour disponible",
+  "ng_discover_badge_featured": "En vedette",
+  "ng_discover_source_gateway": "Catalogue de la passerelle",
+  "ng_discover_source_public_feed": "Catalogue officiel Hermes",
+  "ng_discover_check_updates": "Vérifier les mises à jour",
+  "ng_discover_checking_updates": "Vérification des mises à jour…",
+  "ng_discover_no_updates": "Tout est à jour.",
+  "ng_discover_updates_found": "{count, plural, =1{1 mise à jour disponible} other{{count} mises à jour disponibles}}",
+  "ng_discover_update_check_failed": "Échec de la vérification des mises à jour : {error}",
+  "ng_discover_update_check_unavailable": "La vérification n’a pas pu aboutir. Vérifiez la connexion et réessayez.",
+  "ng_discover_update_check_partial": "Certains plugins installés n’ont pas pu être vérifiés. Réessayez plus tard.",
+  "ng_discover_empty_title": "Rien ici pour le moment",
+  "ng_discover_empty_filtered": "Aucun élément ne correspond à votre recherche ou vos filtres.",
+  "ng_discover_clear_filters": "Effacer les filtres",
+  "ng_discover_error_title": "Impossible de charger le catalogue",
+  "ng_discover_permission_denied_title": "Autorisation refusée",
+  "ng_discover_permission_denied_body": "Cette passerelle a refusé l'accès au catalogue. Vérifiez les autorisations de votre compte et réessayez.",
+  "ng_discover_unsupported_skills": "Cette passerelle ne prend pas en charge la découverte de compétences. Les compétences installées restent disponibles.",
+  "ng_discover_unsupported_plugins": "Impossible de charger ni cette passerelle ni le flux officiel d'extensions ({detail}). Vous pouvez toujours installer depuis un dépôt Git vérifié ou gérer les extensions installées ci-dessous.",
+  "ng_discover_retry": "Réessayer",
+  "ng_discover_refresh": "Actualiser",
+  "ng_discover_details": "Détails",
+  "ng_discover_install": "Installer",
+  "ng_discover_installing": "Installation…",
+  "ng_discover_enable": "Activer",
+  "ng_discover_disable": "Désactiver",
+  "ng_discover_update": "Mettre à jour",
+  "ng_discover_remove": "Supprimer",
+  "ng_discover_install_from_git": "Installer depuis Git",
+  "ng_discover_git_source_label": "Dépôt ou owner/repo",
+  "ng_discover_git_source_hint": "https://github.com/owner/repo ou owner/repo#subdir",
+  "ng_discover_git_ref_label": "SHA de commit épinglé (40 hex en option)",
+  "ng_discover_git_ref_hint": "Laissez vide pour résoudre d'abord le commit exact. Les noms de branche sont interdits.",
+  "ng_discover_git_ref_invalid": "La référence doit être un SHA hexadécimal complet de 40 caractères. Les branches sont interdites.",
+  "ng_discover_inspect_action": "Inspecter la source",
+  "ng_discover_inspecting": "Inspection de la source…",
+  "ng_discover_insecure_scheme_warning": "Cette URL utilise un schéma non chiffré ou local. Préférez https:// ou git@.",
+  "ng_discover_detail_origin": "Origine de la source",
+  "ng_discover_detail_version": "Version",
+  "ng_discover_detail_commit_ref": "Commit épinglé",
+  "ng_discover_detail_installed_ref": "Commit installé",
+  "ng_discover_detail_platforms": "Plateformes",
+  "ng_discover_detail_requires_hermes": "Nécessite Hermes",
+  "ng_discover_detail_permissions": "Capacités et autorisations",
+  "ng_discover_detail_setup_env": "Configuration requise (variables d'environnement)",
+  "ng_discover_detail_known_issues": "Configuration et limites connues",
+  "ng_discover_detail_instructions": "Instructions de la compétence (aperçu en lecture seule)",
+  "ng_discover_detail_files": "Fichiers ({count})",
+  "ng_discover_detail_docs": "Ouvrir la documentation",
+  "ng_discover_detail_components": "Composants détectés",
+  "ng_discover_detail_component_agent": "Extension d'agent",
+  "ng_discover_detail_component_desktop": "Partie interface bureau (non exécutée sur mobile)",
+  "ng_discover_plugin_code_warning": "Les extensions exécutent du code sur l'hôte de la passerelle et peuvent nécessiter un redémarrage manuel de celle-ci.",
+  "ng_discover_not_running_note": "Installé ne signifie pas actif tant que l'extension n'est pas activée et que tout redémarrage requis n'est pas effectué.",
+  "ng_discover_confirm_install_title": "Installer {name} ?",
+  "ng_discover_confirm_install_body": "Passerelle cible : {target}\nSource : {source}",
+  "ng_discover_confirm_install_commit": "Commit épinglé : {sha}",
+  "ng_discover_confirm_remove_title": "Supprimer {name} ?",
+  "ng_discover_confirm_remove_body": "Cela supprimera {name} de {target}. Les fichiers et la configuration installés sur la passerelle pourront être supprimés ou désactivés.",
+  "ng_discover_install_outcome_unknown": "Résultat de l'installation inconnu (connexion perdue ou expirée). Actualisez d'abord l'inventaire avant de réessayer.",
+  "ng_discover_install_spawned": "Installation démarrée sur {target}. Actualisez pour confirmer la fin.",
+  "ng_discover_install_success": "{name} installé sur {target}.",
+  "ng_discover_restart_banner": "Un redémarrage de la passerelle est requis pour activer les changements. Redémarrez-la manuellement depuis Opérations de l'hôte.",
+  "ng_discover_setup_banner": "Configuration requise pour {name} : configurez {items}.",
+  "ng_discover_removed_blocked": "Bloqué du catalogue : {reason}",
+  "ng_discover_owner_changed": "La passerelle ou le compte sélectionné a changé. Les détails en attente ont été fermés.",
+  "ng_discover_skill_scan_caution_title": "Avertissement de sécurité pour {name}",
+  "ng_discover_skill_scan_caution_body": "Passerelle cible : {target}\nObservations : {findings}\n\nInstaller quand même ?",
+  "ng_discover_pending_install": "En attente…",
+  "ng_discover_outcome_unknown_button": "Résultat inconnu",
+  "ng_discover_install_spawned_pending": "Installation en cours sur {target}. Actualisez pour vérifier.",
+  "ng_discover_install_failed": "Échec de l’installation : {detail}",
+  "ng_discover_skill_caution_unavailable": "L’installation malgré avertissement est indisponible via cette passerelle (--yes n’envoie pas --force).\n\nVérifiez les résultats et exécutez manuellement sur l’hôte si fiable :\n{command}",
+  "ng_discover_disable_still_running": "{name} désactivé dans la configuration ; les gestionnaires actifs restent exécutés jusqu’au redémarrage manuel de la passerelle.",
+  "ng_discover_disabled_still_running_note": "Désactivé dans la configuration ; les gestionnaires actifs continuent de tourner jusqu’au redémarrage manuel.",
+  "ng_discover_missing_deps_banner": "{name} est sur le disque, mais des dépendances manquantes nécessitent un redémarrage manuel de la passerelle : {deps}",
+  "ng_discover_update_restart_banner": "{name} mis à jour sur le disque. Redémarrez manuellement la passerelle pour l’activer.",
+  "ng_discover_source_drifted": "La source du catalogue pour {name} a changé avant l’envoi. Actualisez et confirmez à nouveau.",
+  "ng_discover_notice_title": "Parcourir les répertoires publics ?",
+  "ng_discover_notice_body": "Découvrir contacte hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh ainsi que GitHub et les hôtes multimédias pour les images et vidéos de démonstration. Seule votre recherche est envoyée — jamais vos identifiants, cookies, discussions ni l’identifiant de l’appareil.",
+  "ng_discover_notice_continue": "Continuer",
+  "ng_discover_notice_not_now": "Pas maintenant",
+  "ng_discover_installs_go_to": "Les installations vont sur {target}",
+  "ng_discover_switch_target": "Changer",
+  "ng_discover_disconnected_banner": "Non connecté à Hermes. Vous pouvez parcourir, mais l’installation est indisponible.",
+  "ng_discover_disconnected_reason": "Connectez-vous à Hermes pour installer",
+  "ng_discover_search_hint": "Rechercher des plugins, outils et compétences",
+  "ng_discover_kind_all": "Tout",
+  "ng_discover_kind_plugins": "Plugins",
+  "ng_discover_kind_tools": "Outils",
+  "ng_discover_kind_skills": "Compétences",
+  "ng_discover_kind_plugin_singular": "Plugin",
+  "ng_discover_kind_tool_singular": "Outil",
+  "ng_discover_kind_skill_singular": "Compétence",
+  "ng_discover_cat_browser": "Navigateur",
+  "ng_discover_cat_writing": "Rédaction",
+  "ng_discover_cat_design": "Design",
+  "ng_discover_cat_coding": "Code",
+  "ng_discover_cat_research": "Recherche",
+  "ng_discover_cat_data": "Données",
+  "ng_discover_cat_productivity": "Productivité",
+  "ng_discover_cat_media": "Médias",
+  "ng_discover_cat_voice": "Voix",
+  "ng_discover_cat_memory": "Mémoire",
+  "ng_discover_cat_automation": "Automatisation",
+  "ng_discover_cat_models": "Modèles",
+  "ng_discover_cat_messaging": "Messagerie",
+  "ng_discover_cat_desktop": "Bureau",
+  "ng_discover_section_for_you": "Pour vous",
+  "ng_discover_section_popular": "Populaires",
+  "ng_discover_section_official_verified": "Officiels et vérifiés",
+  "ng_discover_section_new": "Nouveautés",
+  "ng_discover_section_new_catalogue": "Nouveau depuis votre dernière visite",
+  "ng_discover_section_browse_sh": "Compétences web (browse.sh)",
+  "ng_discover_section_hub": "Hub de compétences Hermes",
+  "ng_discover_section_search_results": "Résultats de recherche",
+  "ng_discover_tier_official": "Officiel",
+  "ng_discover_tier_verified": "Vérifié",
+  "ng_discover_tier_community": "Communauté",
+  "ng_discover_tier_unknown": "Non vérifié",
+  "ng_discover_tier_official_desc": "Maintenu par Nous Research et épinglé sur un commit vérifié.",
+  "ng_discover_tier_verified_desc": "Vérifié par Nous Research ou par son répertoire.",
+  "ng_discover_tier_community_desc": "Publié par la communauté. Hermes l’analyse avant l’installation.",
+  "ng_discover_tier_unknown_desc": "Le répertoire n’a pas indiqué de niveau de confiance. Hermes l’analyse avant l’installation.",
+  "ng_discover_dir_hermes_catalogue": "Catalogue Hermes",
+  "ng_discover_dir_clawhub": "ClawHub",
+  "ng_discover_dir_browse_sh": "browse.sh",
+  "ng_discover_dir_hermes_hub": "Hub Hermes",
+  "ng_discover_stat_downloads": "{count} téléchargements",
+  "ng_discover_stat_installs": "{count} installations",
+  "ng_discover_stat_stars": "{count} étoiles",
+  "ng_discover_stale_cache": "Copie hors ligne",
+  "ng_discover_section_error": "Impossible de charger ce répertoire.",
+  "ng_discover_no_results": "Aucun plugin, outil ou compétence correspondant.",
+  "ng_discover_by_maintainer": "Par {maintainer}",
+  "ng_discover_version": "Version {version}",
+  "ng_discover_what_it_adds": "Ce qui est ajouté",
+  "ng_discover_adds_tools": "Outils",
+  "ng_discover_adds_hooks": "Hooks",
+  "ng_discover_adds_middleware": "Middleware",
+  "ng_discover_requires_env": "Variables d’environnement requises",
+  "ng_discover_known_issues": "Problèmes connus",
+  "ng_discover_screenshots": "Captures d’écran",
+  "ng_discover_demo": "Démo",
+  "ng_discover_play_demo": "Lire la démo",
+  "ng_discover_open_external_video": "Ouvrir la vidéo en externe",
+  "ng_discover_open_docs": "Ouvrir la documentation",
+  "ng_discover_skill_preview": "Aperçu de SKILL.md",
+  "ng_discover_installed": "Installé",
+  "ng_discover_confirm_title": "Installer {name} ?",
+  "ng_discover_confirm_body": "Installer {name} depuis {directory} ({tier}) sur {target}.",
+  "ng_discover_community_warning": "Non vérifié par Nous ; Hermes l’analyse avant l’installation.",
+  "ng_discover_install_refused": "Installation refusée",
+  "ng_discover_scan_blocked": "Bloqué par l’analyse de sécurité",
+  "ng_discover_consent_title": "Capacités supplémentaires requises",
+  "ng_discover_consent_accept": "Accepter et installer",
+  "ng_discover_close": "Fermer",
+  "ng_discover_setting_title": "Annuaires publics Découvrir",
+  "ng_discover_setting_subtitle": "Autoriser Découvrir à contacter hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh et GitHub/hôtes multimédias. La désactivation arrête immédiatement les requêtes externes.",
+  "ng_gap_verbose_in_tokens": "entrée {count}",
+  "@ng_gap_verbose_in_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_out_tokens": "sortie {count}",
+  "@ng_gap_verbose_out_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_tools_count": "{count, plural, =1{1 outil} other{{count} outils}}",
+  "@ng_gap_verbose_tools_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_gap_clarify_images_unsupported": "Les pièces jointes d’image nécessitent une session de passerelle active.",
+  "ng_gap_clarify_image_upload_failed": "Impossible d’envoyer l’image. Supprimez-la ou réessayez.",
+  "ng_gap_clarify_request_expired": "Cette question n’est plus active.",
+  "ng_gap_clarify_picker_busy": "Terminez la sélection d’image en cours avant d’en ouvrir une autre.",
+  "ng_free_models_title": "Modèles gratuits",
+  "ng_free_models_subtitle": "Surveiller les modèles gratuits de vos fournisseurs et allocations",
+  "ng_free_models_notify_new_title": "Nouveaux modèles gratuits",
+  "ng_free_models_notify_new_hint": "Alerter lorsqu’un nouveau modèle gratuit apparaît chez vos fournisseurs configurés",
+  "ng_free_models_notify_unavailable_title": "Modèle gratuit assigné indisponible",
+  "ng_free_models_notify_unavailable_hint": "Alerter lorsqu’un modèle gratuit assigné est retiré ou devient payant",
+  "ng_free_models_consent_title": "Vérifications directes des catalogues",
+  "ng_free_models_consent_body": "Ares envoie uniquement des requêtes GET non authentifiées vers les catalogues publics des fournisseurs. Aucun message, requête, clé API, jeton de passerelle ou cookie n’est envoyé.",
+  "ng_free_models_consent_accept": "Continuer et charger les catalogues",
+  "ng_free_models_consent_enable": "Autoriser et activer",
+  "ng_free_models_automotive_blocked": "La consultation des modèles gratuits et les vérifications en arrière-plan sont indisponibles en mode automobile stationné.",
+  "ng_free_models_refresh": "Actualiser les catalogues",
+  "ng_free_models_last_checked": "Dernière vérification : {time}",
+  "ng_free_models_never_checked": "Pas encore vérifié",
+  "ng_free_models_checking": "Vérification des catalogues…",
+  "ng_free_models_stale": "Obsolète",
+  "ng_free_models_search_hint": "Rechercher modèles, ID ou fournisseurs",
+  "ng_free_models_filter_all_providers": "Tous les fournisseurs",
+  "ng_free_models_filter_all": "Tous disponibles",
+  "ng_free_models_filter_new": "Nouveaux",
+  "ng_free_models_filter_assigned": "Assignés",
+  "ng_free_models_filter_removed": "Retirés",
+  "ng_free_models_filter_paid": "N’est plus gratuit",
+  "ng_free_models_providers_heading": "Fournisseurs configurés",
+  "ng_free_models_no_providers": "Aucun fournisseur configuré trouvé sur ce profil de passerelle.",
+  "ng_free_models_unsupported_pricing": "Catalogue tarifaire non pris en charge",
+  "ng_free_models_provider_error": "Échec de vérification — affichage du dernier instantané valide",
+  "ng_free_models_assigned_heading": "Modèles gratuits assignés",
+  "ng_free_models_available_heading": "Modèles gratuits disponibles",
+  "ng_free_models_empty_models": "Aucun modèle gratuit correspondant trouvé.",
+  "ng_free_models_status_free": "Gratuit",
+  "ng_free_models_status_new": "Nouveau gratuit",
+  "ng_free_models_status_removed": "Retiré",
+  "ng_free_models_status_paid": "N’est plus gratuit",
+  "ng_free_models_status_rate_limited": "Limité en débit",
+  "ng_free_models_status_unknown": "Prix inconnu",
+  "ng_free_models_context_tokens": "Contexte {count}",
+  "ng_free_models_tools": "Outils",
+  "ng_free_models_reasoning": "Raisonnement",
+  "ng_free_models_allocations_heading": "Allocations Ares",
+  "ng_free_models_coverage_partial": "Inventaire partiel : {reasons}",
+  "ng_free_models_open_pricing": "Ouvrir les tarifs fournisseur",
+  "ng_free_models_open_models": "Ouvrir la gestion des modèles",
+  "ng_free_models_open_agents": "Ouvrir les agents",
+  "ng_free_models_open_providers": "Ouvrir les fournisseurs",
+  "ng_free_models_master_off_hint": "Les notifications de l’appareil sont désactivées dans Paramètres → Notifications.",
+  "ng_free_models_open_settings": "Paramètres des notifications",
+  "ng_free_models_permission_denied_hint": "L’autorisation de notification est refusée par le système.",
+  "ng_free_models_grant_permission": "Autoriser les notifications",
+  "ng_free_models_schedule_note": "Les vérifications s’exécutent environ toutes les 60 minutes (au mieux selon le système ; suspendues après arrêt forcé ou restrictions batterie) et à la reprise si obsolètes. Les limites publiques ne garantissent pas le quota du compte.",
+  "ng_free_models_batch_new_title": "{count} nouveaux modèles gratuits sur {provider}",
+  "ng_free_models_single_new_title": "Nouveau modèle gratuit sur {provider}",
+  "ng_free_models_removed_alert_title": "Modèle gratuit assigné retiré",
+  "ng_free_models_paid_alert_title": "Le modèle gratuit assigné est désormais payant",
+  "ng_free_models_alert_affected": "{model} ({provider}) — utilisé par : {targets}",
+  "ng_free_models_tap_wrong_account": "Revenez à cette passerelle et à ce profil pour voir cette alerte.",
+  "ng_free_models_alias_mapping": "Alias {alias} → {canonical}",
+  "ng_free_models_open_monitor": "Parcourir les modèles gratuits",
+  "ng_group_workspace_no_rooms": "Aucune discussion de groupe correspondante. Utilisez + pour créer ou rejoindre.",
+  "ng_group_workspace_rooms_unsupported": "Cette passerelle ne prend pas en charge les discussions de groupe.",
+  "ng_group_workspace_expand": "Afficher les agents au travail",
+  "ng_group_workspace_collapse": "Masquer les agents au travail",
+  "ng_group_workspace_no_active": "Aucun agent au travail",
+  "ng_group_workspace_chat_unavailable": "Discussion actuelle indisponible",
+  "ng_group_workspace_kanban_unavailable": "Les liens des tâches de cette salle sont indisponibles sur cette passerelle.",
+  "ng_group_workspace_active": "{count} agents actifs",
+  "ng_group_workspace_expand_groups": "Développer les discussions de groupe",
+  "ng_group_workspace_collapse_groups": "Réduire les discussions de groupe",
+  "ng_group_feedback_checking": "Vérification de l’exécution",
+  "ng_group_feedback_unavailable": "Mises à jour indisponibles · nouvelle tentative",
+  "ng_group_feedback_stopping": "Arrêt en cours",
+  "ng_group_feedback_attention": "Attention requise",
+  "ng_group_feedback_round_limit": "En pause · limite de tours",
+  "ng_group_feedback_message_limit": "En pause · limite de messages",
+  "ng_group_feedback_time_limit": "En pause · limite de temps",
+  "ng_group_feedback_provider_limit": "En pause · limite du fournisseur",
+  "ng_group_feedback_quiescent": "Aucun tour exécutable · achèvement non confirmé",
+  "ng_group_feedback_checked": "Vérifié à {time}",
+  "ng_group_feedback_last_activity": "Dernière activité : {activity}",
+  "ng_group_feedback_quiet_short": "Aucun tour exécutable",
+  "ng_room_tasks_empty": "Aucune tâche de salle confirmée",
+  "ng_room_tasks_failed": "Impossible de lire les liens ou les détails des tâches de la salle",
+  "ng_room_tasks_blocked": "Bloquées : {count}",
+  "managed_server_title": "Serveur distinct géré par Ares",
+  "managed_server_existing_core": "La mise à jour de cet hôte suit son origine installée et ne peut pas installer le cœur Ares à contexte partagé. Vous pouvez choisir un serveur géré distinct. La connexion initiale est conservée.",
+  "managed_server_body": "Installation facultative par SSH avec clé d’hôte vérifiée, pour un compte Linux/macOS non root disposant de Python 3.11+, Git, Bash et Curl. Crée un environnement et un dossier de données distincts. Aucun identifiant fournisseur, historique, profil, service ou Hermes existant n’est copié ou modifié. Configurez les fournisseurs séparément. Android intégré, Docker/installations système et écoute publique ne sont pas pris en charge. La version 1 démarre uniquement en boucle locale ; l’accès distant nécessite un tunnel sécurisé configuré séparément. Aucune connexion ajoutée automatiquement. Les versions gérées existantes et les opérations occupées ou inconnues sont refusées, jamais écrasées.",
+  "managed_server_install": "Installer un serveur distinct",
+  "managed_server_start": "Démarrer en boucle locale (accord séparé)",
+  "managed_server_receipt": "Lire le reçu de l’opération existante",
+  "managed_server_consent": "Confirmez le compte SSH {identity} et la clé d’hôte vérifiée indépendamment :\n{fingerprint}\n\nInstaller {release} uniquement dans ~/.local/share/ares-server. Téléchargements et dépendances restent dans ce préfixe dédié. Aucune installation root/sudo ni migration automatique. Un travail distant déjà autorisé peut se terminer après fermeture ; lisez son reçu au lieu de réessayer. Installer n’active pas le serveur.",
+  "managed_server_start_consent": "Démarrer uniquement le serveur Ares préparé et vérifié en boucle locale authentifiée. Ne redémarre pas le serveur initial, n’expose aucun port public/LAN, ne configure aucun fournisseur et n’active ni partage ni connexion. Une nouvelle session n’est pas le chat d’origine. Si la réponse est perdue, lisez le reçu ; ne lancez pas une seconde instance.",
+  "managed_server_progress": "Opération autorisée. Attente du reçu durable exact et de la vérification native…",
+  "managed_server_staged": "Serveur distinct préparé. Les appels authentifiés runtime.describe et chat.bridge.describe ont réussi dans un dossier temporaire. L’instance gérée n’est pas démarrée. Un accord séparé est requis pour démarrer.",
+  "managed_server_ready": "Instance gérée démarrée en boucle locale. Vérifications natives authentifiées réussies ; le partage reste désactivé. Fournisseur et tunnel sécurisé sont à configurer séparément. La connexion initiale est inchangée.",
+  "managed_server_unknown": "Aucun résultat vérifié. Hôte, clé, téléchargement ou reçu peut être indisponible, ou le compte a changé. Ne réinstallez pas et ne démarrez pas une autre instance. Lisez le reçu existant avec le même compte SSH vérifié.",
+  "managed_server_refused": "Opération gérée refusée : {reason}. Compatibilité et connexion ne sont pas confirmées.",
+  "whats_new_531_managed_server": "Installation facultative d’un serveur Ares distinct à contexte partagé via SSH vérifié. Serveurs, fournisseurs et historique existants sont conservés. Installation et démarrage en boucle locale nécessitent des accords séparés ; aucune migration automatique ni écoute publique.",
+  "ng_host_browser_trackpad": "Pavé tactile",
+  "ng_host_browser_trackpad_hint": "Faites glisser pour déplacer le curseur. Touchez pour cliquer.",
+  "ng_host_browser_click": "Cliquer",
+  "whats_new_531_html_files": "Les fichiers HTML s’ouvrent en aperçu rendu, avec une option pour afficher le code source.",
+  "whats_new_531_group_completion": "Dans les groupes avec coordinateur, le travail terminé lui revient automatiquement dans les limites du salon. Nécessite le serveur mis à jour.",
+  "whats_new_531_browser_precision": "Le contrôle du navigateur distant dispose d’un pavé tactile. Le plugin mis à jour conserve le point exact touché.",
+  "group_hide_idle": "Masquer les entrées inactives/passées",
+  "group_push_messages": "Messages de groupe en arrière-plan",
+  "group_push_idle": "Notifier les tours passés (tous les groupes suivis)",
+  "group_push_disclosure": "Activez d’abord les notifications en arrière-plan dans les réglages. Un serveur à jour et une autorisation explicite de l’opérateur pour ce salon sont nécessaires. Toute modification renouvelle le consentement chiffré et supprime les anciennes notifications.",
+  "group_task_actions": "Tâches",
+  "group_task_create": "Créer une tâche",
+  "group_task_assign": "Attribuer / réattribuer une tâche",
+  "group_task_board": "Tableau",
+  "group_task_card": "Tâche",
+  "group_task_title": "Titre",
+  "group_task_description": "Description",
+  "group_task_agent": "Agent",
+  "group_task_close": "Fermer",
+  "group_task_scheduling": "Le serveur planifie les tâches attribuées. Une réattribution peut arrêter le worker actuel. Enregistrer ne confirme pas le démarrage d’un agent.",
+  "group_task_board_only": "Tâche du tableau uniquement : ce serveur ne peut pas lier les tâches créées manuellement à ce groupe. Le tableau et l’identifiant restent visibles jusqu’à la fermeture.",
+  "group_task_peer": "L’API Kanban locale de ce serveur ne permet pas d’attribuer des agents distants.",
+  "group_task_saved": "Enregistré et vérifié",
+  "group_task_failed": "Indisponible ou modifié. Fermez puis rouvrez pour actualiser les autorisations et les cibles.",
+  "group_task_unverified": "Impossible de vérifier le résultat. Consultez le tableau avant de créer une autre tâche.",
+  "group_task_open_board": "Ouvrir la tâche du tableau",
+  "ng_wheel_list_view": "Vue liste",
+  "ng_wheel_picker_view": "Vue roue",
+  "ng_wheel_previous": "Précédent",
+  "ng_wheel_next": "Suivant",
+  "maintenance_title": "Maintenance du serveur par SSH",
+  "maintenance_body": "Met à jour ce serveur existant, pas un second. Le delta révisé préserve les modifications indépendantes des fournisseurs et les réglages. La découverte couvre gateway et dashboard launchd détenus sous macOS, les services systemd utilisateur Linux normaux et les gateways natifs manuels vérifiés. Les serveurs Windows et processus inconnus ou occupés sont refusés. Seule la base 750c82d8 dans ~/.hermes/hermes-agent est acceptée. Utilisez le nom de serveur de cette connexion. Préparer ne modifie pas Core. Arrêt/application et redémarrage exigent des accords séparés.",
+  "maintenance_stage": "Préparer le delta vérifié",
+  "maintenance_stop_apply": "Arrêter le serveur et appliquer",
+  "maintenance_activate": "Autoriser le redémarrage",
+  "maintenance_rollback": "Restaurer les fichiers vérifiés ; laisser le serveur arrêté",
+  "maintenance_staged": "Préparé. Core reste inchangé et le serveur n’a pas été arrêté.",
+  "maintenance_applied": "Appliqué. Le serveur est hors ligne. Le redémarrage exige un accord séparé.",
+  "maintenance_activated": "Démarré, mais la fonction active authentifiée n’est pas encore vérifiée. Lire le reçu ; ne pas redémarrer à nouveau.",
+  "maintenance_unknown": "Résultat incertain. Lisez le reçu enregistré. Ne répétez pas une opération de modification. Les changements partiels restent à l’arrêt et nécessitent une vérification du propriétaire.",
+  "maintenance_apply_consent": "Gateway, son dashboard détenu et tous les profils seront hors ligne. Arrêt natif sans accord d’interruption ; la politique d’arrêt du superviseur reste inchangée. Le delta n’est appliqué qu’après preuve de l’arrêt de tous les processus connus. Tout état occupé, inconnu ou en conflit est refusé. Aucun redémarrage automatique. Autoriser l’arrêt et l’application ?",
+  "maintenance_activate_consent": "Redémarrer les mêmes services détenus avec les fichiers vérifiés ? Ares vérifie les processus actifs et la fonction Core authentifiée. Modèle, fournisseurs, réglages et salons restent inchangés.",
+  "maintenance_restart_old": "Autoriser le démarrage du Core restauré",
+  "maintenance_restart_old_consent": "Redémarrer les mêmes services avec les anciens fichiers restaurés à l’identique ? Ares vérifie leurs empreintes et le processus actif. Il s’agit d’un retour arrière, pas d’une confirmation de la nouvelle fonction Core.",
+  "maintenance_rolled_back_running": "Le Core restauré fonctionne et a été vérifié. La nouvelle fonction n’est pas déclarée prête.",
+  "maintenance_rolled_back_stopped": "Anciens fichiers restaurés et vérifiés. Le serveur reste hors ligne ; démarrer l’ancien Core exige un accord séparé.",
+  "maintenance_new_action": "Vérifier l’action terminée et autoriser une nouvelle demande",
+  "maintenance_new_action_consent": "Revérifier le reçu final, les empreintes actuelles et le serveur actif avant de clôturer cette action terminée. Rien n’est arrêté, appliqué ou redémarré. Les modifications inconnues ou inachevées restent bloquées. Chaque nouvelle demande exige son propre accord.",
+  "whats_new_532_kanban_bar": "Les discussions de groupe affichent désormais une barre Kanban persistante jaune (actives) ou rouge (bloquées) qui se déplie avec les tâches et les agents, et ouvre les discussions vérifiées des agents de travail si une passerelle compatible le prend en charge.",
+  "whats_new_532_group_activity": "Le volet d’activité du groupe liste désormais tous les agents au travail, avec une meilleure gestion du clavier et un cloisonnement de navigation plus sûr.",
+  "maintenance_inspect": "Vérifier la disponibilité",
+  "maintenance_inspect_consent": "Exécuter une vérification de disponibilité en lecture seule via SSH ? Aucun service n’est arrêté et aucun fichier n’est modifié.",
+  "maintenance_voice_not_needed": "Vérification réussie. Aucun service Voice autonome n’est en cours d’exécution ; utilisez le flux de mise à jour standard.",
+  "maintenance_voice_available": "Vérification réussie. Le service Voice inactif connu peut être temporairement mis en pause puis restauré après une activation ou une restauration vérifiée.",
+  "maintenance_voice_busy": "La vérification a détecté une activité en cours sur le serveur ou le service Voice. Attendez l’inactivité ; aucun service n’a été arrêté.",
+  "maintenance_voice_unsupported": "Vérification bloquée. Les services ou fichiers inconnus, étrangers ou non vérifiés ne peuvent pas utiliser la coopération Voice.",
+  "maintenance_voice_consent_checkbox": "Mettre temporairement en pause le service Voice vérifié avant la préparation et le restaurer après la finalisation vérifiée ou l’annulation",
+  "maintenance_stage_voice": "Mettre Voice en pause et préparer le delta vérifié",
+  "maintenance_stage_voice_consent": "Revérifier tous les fichiers de référence, la liaison propriétaire et l’inactivité, puis arrêter uniquement le service Voice autonome vérifié via la CLI publique avant de préparer les sauvegardes. Les fichiers Core ne sont pas modifiés à cette étape. Approuver ?",
+  "maintenance_voice_paused": "Le service Voice vérifié est en pause pour cette opération de maintenance. Restaurez-le après l’activation vérifiée de Core, la restauration ou l’annulation.",
+  "maintenance_voice_restored": "Le service Voice vérifié a été restauré et confirmé en cours d’exécution.",
+  "maintenance_voice_stopped_staging": "Voice a été arrêté, mais la préparation a été refusée avant toute modification de Core. Core est inchangé ; utilisez Restaurer Voice pour récupérer.",
+  "maintenance_restore_voice": "Restaurer le service Voice",
+  "maintenance_restore_voice_consent": "Démarrer uniquement le service Voice autonome vérifié après confirmation des fichiers Core et du serveur actif ? Ares vérifie le nouveau processus Voice et sa fraîcheur. Aucune nouvelle tentative automatique.",
+  "maintenance_cancel_restore_voice": "Annuler la mise à jour et restaurer Voice",
+  "maintenance_cancel_restore_voice_consent": "Annuler sans modifier Core et restaurer uniquement le service Voice autonome vérifié ? Le reçu de maintenance reste enregistré pour vérification.",
+  "maintenance_cancelled_voice_restored": "Mise à jour annulée avant l’application sur Core. L’ancien Core et le service Voice vérifié sont en cours d’exécution.",
+  "maintenance_ux_title": "Mettre à jour votre serveur",
+  "maintenance_ux_benefit": "Ajoute les liens de tâches de groupe, les rapports de fin et les envois en flux jusqu’à 256 MiB. Au-delà de 25 MiB, cette mise à jour du serveur est requise.",
+  "maintenance_ux_target_label": "Serveur cible",
+  "maintenance_ux_not_checked": "Pas encore vérifié",
+  "maintenance_ux_not_checked_hint": "Vérifiez votre serveur pour commencer. Cette vérification est en lecture seule : rien ne sera arrêté ni modifié.",
+  "maintenance_ux_last_checked": "Dernière observation à {time}",
+  "maintenance_ux_saved_record_banner": "Enregistré lors d'une session précédente — une vérification est requise pour l'état actuel.",
+  "maintenance_ux_badge_not_checked": "Pas encore vérifié",
+  "maintenance_ux_badge_checking": "En cours",
+  "maintenance_ux_badge_ready_to_prepare": "Prêt à préparer",
+  "maintenance_ux_badge_busy": "Serveur occupé",
+  "maintenance_ux_badge_blocked": "Non prêt",
+  "maintenance_ux_badge_prepared": "Fichiers préparés",
+  "maintenance_ux_badge_restart_required": "Redémarrage requis",
+  "maintenance_ux_badge_awaiting_verify": "En attente de vérification",
+  "maintenance_ux_badge_voice_paused": "Voice en pause",
+  "maintenance_ux_badge_updated": "Mis à jour",
+  "maintenance_ux_badge_rolled_back": "Ancienne version restaurée",
+  "maintenance_ux_badge_cancelled": "Mise à jour annulée",
+  "maintenance_ux_badge_uncertain": "Vérification requise",
+  "maintenance_ux_steps_heading": "Étapes de mise à jour",
+  "maintenance_ux_step_check": "Vérifier",
+  "maintenance_ux_step_prepare": "Préparer",
+  "maintenance_ux_step_install": "Installer",
+  "maintenance_ux_step_restart": "Redémarrer et vérifier",
+  "maintenance_ux_step_restore_voice": "Restaurer Voice",
+  "maintenance_ux_phase_preparing": "Préparation de la vérification...",
+  "maintenance_ux_phase_connecting": "Connexion SSH en cours...",
+  "maintenance_ux_phase_sending": "Envoi de la requête au serveur...",
+  "maintenance_ux_phase_waiting": "En attente du résultat du serveur...",
+  "maintenance_ux_phase_verifying": "Vérification du serveur authentifié...",
+  "maintenance_ux_elapsed_seconds": "Écoulé : {seconds}s",
+  "maintenance_ux_cta_check": "Vérifier le serveur",
+  "maintenance_ux_cta_check_again": "Revérifier le serveur",
+  "maintenance_ux_cta_prepare": "Préparer la mise à jour",
+  "maintenance_ux_cta_prepare_voice": "Mettre Voice en pause et préparer",
+  "maintenance_ux_cta_install": "Arrêter le serveur et installer",
+  "maintenance_ux_cta_restart": "Redémarrer et vérifier",
+  "maintenance_ux_cta_restore_voice": "Restaurer le service Voice",
+  "maintenance_ux_cta_cancel_voice": "Annuler et restaurer Voice",
+  "maintenance_ux_cta_check_status": "Vérifier l'état de la mise à jour",
+  "maintenance_ux_cta_reconcile_voice": "Vérifier l'état Voice en attente",
+  "maintenance_ux_cta_rollback": "Revenir aux anciens fichiers",
+  "maintenance_ux_cta_restart_old": "Redémarrer l'ancien serveur",
+  "maintenance_ux_cta_finish": "Vérifier et autoriser de futures mises à jour",
+  "maintenance_ux_cta_recheck": "Revérifier",
+  "maintenance_ux_state_ready_prepare_body": "Vérification réussie. Votre serveur est prêt à préparer la mise à jour sans l'arrêter ni modifier les fichiers Core.",
+  "maintenance_ux_state_ready_prepare_voice_body": "Vérification réussie. Votre service Voice est inactif et peut être mis en pause en toute sécurité. La préparation ne modifie pas Core.",
+  "maintenance_ux_state_busy_body": "Le serveur ou Voice est actuellement occupé. Attendez la fin des tâches puis revérifiez. Rien n'a été modifié.",
+  "maintenance_ux_state_unsupported_body": "Cette configuration n'est pas prête pour une mise à jour automatique. Rien n'a été arrêté ni modifié.",
+  "maintenance_ux_state_staged_body": "Les fichiers sont préparés. Votre serveur est inchangé et tourne toujours sur l'ancienne version. L'installation l'arrêtera brièvement ; le redémarrage demande une approbation séparée.",
+  "maintenance_ux_state_staged_voice_note": "Voice est en pause pour cette mise à jour. Vous pouvez installer ou annuler et restaurer Voice sans modifier Core.",
+  "maintenance_ux_state_voice_stopped_body": "Voice a été mis en pause, mais la préparation a été refusée avant toute modification de Core. Restaurez Voice maintenant.",
+  "maintenance_ux_state_applied_body": "Les fichiers sont installés et le serveur est hors ligne. Approuvez le redémarrage pour le remettre en ligne et le vérifier.",
+  "maintenance_ux_state_activated_body": "Le serveur a redémarré, mais la fonctionnalité n'est pas encore confirmée. Vérifiez l'état sans redémarrer à nouveau.",
+  "maintenance_ux_state_core_verified_voice_body": "La mise à jour est vérifiée, mais Voice est encore en pause. Restaurez Voice pour terminer.",
+  "maintenance_ux_state_ready_body": "Votre serveur est mis à jour et vérifié. Les liens et la complétion des tâches de groupe sont prêts.",
+  "maintenance_ux_state_ready_voice_note": "Votre service Voice a également été restauré et vérifié.",
+  "maintenance_ux_state_rolled_back_stopped_body": "Les anciens fichiers ont été restaurés. Le serveur est hors ligne et n'a pas été mis à jour. Redémarrez l'ancien serveur quand vous êtes prêt.",
+  "maintenance_ux_state_rolled_back_running_body": "Votre serveur exécute l'ancienne version restaurée. La nouvelle mise à jour n'est pas installée.",
+  "maintenance_ux_state_cancelled_body": "Mise à jour annulée avant toute modification de Core. L'ancien serveur et Voice fonctionnent.",
+  "maintenance_ux_state_pending_local_body": "Un enregistrement précédent a été trouvé sur cet appareil. C'est un état local, pas une vérification en direct : vérifiez l'état avant de continuer.",
+  "maintenance_ux_state_unknown_body": "La dernière étape n'a pas pu être confirmée. Ne la répétez pas. Vérifiez le reçu enregistré sur le serveur.",
+  "maintenance_ux_state_refused_body": "Le serveur a refusé cette étape pour protéger votre installation. Consultez la raison ci-dessous.",
+  "maintenance_ux_ssh_body": "Connectez-vous en SSH à {host}. Votre mot de passe est utilisé une seule fois et n'est jamais enregistré.",
+  "maintenance_ux_ssh_host_helper": "Doit correspondre exactement à : {host}",
+  "maintenance_ux_confirm_target": "Cible : {target}",
+  "maintenance_ux_confirm_inspect": "Exécuter une vérification en lecture seule ? Rien ne sera arrêté ni modifié.",
+  "maintenance_ux_confirm_stage": "Préparer les sauvegardes vérifiées ? Votre serveur reste en ligne et Core ne change pas.",
+  "maintenance_ux_confirm_stage_voice": "Mettre en pause Voice inactif et préparer les sauvegardes ? Core ne change pas à cette étape.",
+  "maintenance_ux_confirm_apply": "Arrêter temporairement le serveur et le tableau de bord pour installer la mise à jour ? Paramètres, modèles et salons sont conservés. Le redémarrage exige une confirmation séparée.",
+  "maintenance_ux_confirm_activate": "Redémarrer le serveur avec les nouveaux fichiers et vérifier les tâches de groupe ? Paramètres, modèles et salons restent inchangés.",
+  "maintenance_ux_confirm_restore_voice": "Redémarrer le service Voice autonome et vérifier son fonctionnement ?",
+  "maintenance_ux_confirm_cancel_voice": "Annuler la mise à jour sans modifier Core et redémarrer Voice ?",
+  "maintenance_ux_confirm_receipt": "Lire le reçu enregistré sur le serveur ? En lecture seule, rien n'est modifié.",
+  "maintenance_ux_confirm_reconcile_voice": "Vérifier l'étape Voice en attente sans la répéter ? Rien ne sera arrêté ni démarré.",
+  "maintenance_ux_confirm_rollback": "Restaurer les anciens fichiers Core et laisser le serveur arrêté ? Le redémarrage exige une confirmation séparée.",
+  "maintenance_ux_confirm_restart_old": "Redémarrer le serveur avec l'ancienne version restaurée ? La nouvelle mise à jour ne sera pas active.",
+  "maintenance_ux_confirm_renew": "Vérifier la mise à jour terminée et effacer cet enregistrement ? Rien ne sera arrêté ni redémarré.",
+  "maintenance_ux_err_wrong_host_title": "Mauvais hôte de serveur saisi",
+  "maintenance_ux_err_wrong_host_body": "Cette connexion exige exactement l'hôte {host}. Saisissez {host} dans la fenêtre SSH. Aucune modification n'a été effectuée.",
+  "maintenance_ux_err_invalid_ssh_title": "Paramètres SSH invalides",
+  "maintenance_ux_err_invalid_ssh_body": "Vérifiez l'hôte, le port, l'utilisateur et l'empreinte SHA256 puis réessayez. Aucune modification effectuée.",
+  "maintenance_ux_err_missing_password_title": "Mot de passe SSH requis",
+  "maintenance_ux_err_missing_password_body": "Saisissez votre mot de passe SSH. Les mots de passe ne sont jamais enregistrés. Aucune modification effectuée.",
+  "maintenance_ux_err_host_key_title": "Empreinte SSH non correspondante",
+  "maintenance_ux_err_host_key_body": "La clé du serveur ne correspond pas à l'empreinte saisie. Vérifiez-la avant de réessayer. Aucune modification effectuée.",
+  "maintenance_ux_err_auth_title": "Échec de connexion SSH",
+  "maintenance_ux_err_auth_body": "Vérifiez votre utilisateur et mot de passe SSH puis réessayez. Aucune modification effectuée.",
+  "maintenance_ux_err_connection_title": "Impossible de joindre le serveur",
+  "maintenance_ux_err_connection_body_readonly": "Vérifiez que votre serveur est en ligne et accessible, puis réessayez. Aucune modification effectuée.",
+  "maintenance_ux_err_connection_body_uncertain": "La connexion a été coupée après l'envoi de l'étape. Ne supposez pas que rien n'a changé : vérifiez l'état d'abord.",
+  "maintenance_ux_err_timeout_title": "Délai d'attente dépassé",
+  "maintenance_ux_err_timeout_body_readonly": "La vérification a expiré. Vérifiez la connexion réseau puis réessayez. Aucune modification effectuée.",
+  "maintenance_ux_err_timeout_body_uncertain": "La requête a expiré après son envoi. Vérifiez l'état de la mise à jour avant de continuer.",
+  "maintenance_ux_err_target_changed_title": "Cible SSH ou enregistrement modifié",
+  "maintenance_ux_err_target_changed_body": "Utilisez les mêmes hôte, port, utilisateur et empreinte SSH qu'au départ, ou revérifiez d'abord.",
+  "maintenance_ux_err_diff_release_title": "Mise à jour d'une autre version en attente",
+  "maintenance_ux_err_diff_release_body": "Vérifiez d'abord l'état pour clôturer l'enregistrement précédent.",
+  "maintenance_ux_err_blocked_title": "Action bloquée pour protéger votre serveur",
+  "maintenance_ux_err_blocked_body": "Une mise à jour inachevée est déjà enregistrée. Vérifiez l'état au lieu de répéter une étape.",
+  "maintenance_ux_err_voice_not_restored_title": "Restaurez d'abord le service Voice",
+  "maintenance_ux_err_voice_not_restored_body": "Restaurez votre service Voice en pause avant de clôturer cet enregistrement.",
+  "maintenance_ux_err_unverified_title": "Impossible de vérifier le serveur actif",
+  "maintenance_ux_err_unverified_body": "Le processus serveur n'a pas pu être confirmé. Vérifiez l'état une fois le démarrage terminé.",
+  "maintenance_ux_err_malformed_title": "Réponse du serveur non vérifiable",
+  "maintenance_ux_err_malformed_body_readonly": "Le serveur a renvoyé un reçu illisible ou incohérent. Aucune modification effectuée.",
+  "maintenance_ux_err_malformed_body_uncertain": "Le serveur a renvoyé un reçu illisible après l'envoi. Vérifiez l'état avant de continuer.",
+  "maintenance_ux_err_stale_title": "Connexion serveur active modifiée",
+  "maintenance_ux_err_stale_body": "Retournez dans Plugins serveur et rouvrez cet écran pour votre serveur actuel.",
+  "maintenance_ux_err_unknown_title": "Une erreur s'est produite",
+  "maintenance_ux_err_unknown_body_readonly": "La vérification n'a pas pu aboutir. Aucune modification effectuée. Vous pouvez copier un rapport de diagnostic sûr ci-dessous.",
+  "maintenance_ux_err_unknown_body_uncertain": "L'étape s'est terminée sans confirmation. Vérifiez l'état avant de continuer.",
+  "maintenance_ux_reason_busy": "Des tâches actives sont en cours sur le serveur ou Voice.",
+  "maintenance_ux_reason_other_gateway": "Un autre processus de passerelle s'exécute sur ce serveur.",
+  "maintenance_ux_reason_unsupported_env": "Cette installation ou gestionnaire de services n'est pas pris en charge.",
+  "maintenance_ux_reason_baseline": "Les fichiers actuels ne correspondent pas à la version de base attendue.",
+  "maintenance_ux_reason_lifecycle": "Le serveur n'a pas confirmé un arrêt ou un démarrage propre.",
+  "maintenance_ux_reason_voice_unavail": "Le service Voice autonome n'a pas pu être contrôlé automatiquement.",
+  "maintenance_ux_reason_generic": "Le serveur a refusé cette étape pour préserver votre installation.",
+  "maintenance_ux_details_title": "Détails techniques et récupération",
+  "maintenance_ux_copy_diagnostic": "Copier le rapport de diagnostic",
+  "maintenance_ux_diagnostic_copied": "Rapport de diagnostic copié (aucun mot de passe inclus).",
+  "maintenance_ux_details_version": "Version de mise à jour",
+  "maintenance_ux_details_action_id": "ID d'action",
+  "maintenance_ux_details_raw_state": "État brut",
+  "maintenance_ux_details_raw_code": "Code de diagnostic",
+  "maintenance_ux_details_recovery": "Actions de récupération",
+  "whats_new_533_guided_maintenance": "La maintenance guidée du serveur via SSH vérifié affiche désormais une progression réelle par étape, des explications d’erreur claires et une action suivante sûre, tout en conservant une approbation explicite à chaque étape.",
+  "whats_new_533_group_labels_files": "Les discussions de groupe affichent désormais avec précision les libellés d’auteur fournis par le serveur et présentent les fichiers du groupe sous forme de cartes avec les actions Enregistrer et Partager.",
+  "ng_room_sender_automated": "Mise à jour automatique",
+  "ng_room_sender_unknown": "Expéditeur inconnu",
+  "ng_room_media_unavailable": "Fichier indisponible",
+  "ng_room_media_unavailable_origin": "Fichier indisponible depuis cet expéditeur sur cette passerelle.",
+  "attachment_unauthorized": "Non autorisé à télécharger ce fichier.",
+  "attachment_not_found": "Fichier introuvable sur la passerelle.",
+  "attachment_download_cancelled": "Téléchargement annulé.",
+  "attachment_cancel_download": "Annuler le téléchargement",
+  "attachment_save_file": "Enregistrer le fichier",
+  "attachment_kanban_label": "Pièce jointe Kanban #{id}",
+  "ng_board_upload_too_large": "Le fichier dépasse la limite d’envoi de {limitMb} Mo.",
+  "ng_board_upload_memory_limit": "Ce navigateur ne peut envoyer en mémoire que des fichiers jusqu’à {limitMb} Mo.",
+  "whats_new_534_free_models_deadline": "Les vérifications en arrière-plan des modèles gratuits s’arrêtent désormais proprement à l’expiration de leur délai sans envoyer de requêtes de bot supplémentaires.",
+  "whats_new_534_video_cleanup": "Les aperçus vidéo nettoient leurs fichiers temporaires en toute sécurité."
 }

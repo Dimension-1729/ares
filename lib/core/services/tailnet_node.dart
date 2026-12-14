@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import '../models/connection.dart';
 import 'tailnet_native.dart';
 import 'tailnet_settings.dart';
@@ -32,14 +35,49 @@ final class TailnetNodeService {
   String? _startingConnectionId;
   SavedConnection? _activeConnection;
   SavedConnection? _suspendedConnection;
+  String? _suspendingConnectionId;
   TailnetDialer? _dialer;
   bool _transitioning = false;
   int _lifecycleGeneration = 0;
+  Completer<void>? _startDrain;
+  Completer<void>? _closeDrain;
 
+  // Only newly reserved IDs select isolated storage. Legacy IDs retain their
+  // exact directory; no implicit migration, deletion, or identity replacement.
+  static bool isIsolatedOwner(String id) => RegExp(
+    r'^tailnet-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+  ).hasMatch(id);
+  String _directoryFor(String id) =>
+      isIsolatedOwner(id) ? '$_stateDirectory/owners/$id' : _stateDirectory;
+
+  /// Only the uncommitted lease calls this. Invalidate a held start now, then
+  /// wait for its late native close before removing its isolated local files.
+  /// It never logs out and cannot remove legacy/common-directory node state.
+  Future<void> discardProvisional(String id) async {
+    if (!isIsolatedOwner(id)) throw ArgumentError('Not a provisional owner');
+    final owns = ownsConnection(id);
+    final drain = owns ? _startDrain : null;
+    final closeDrain = owns ? _closeDrain : null;
+    if (owns) await close();
+    if (drain != null) await drain.future;
+    if (closeDrain != null) await closeDrain.future;
+    final directory = Directory(_directoryFor(id));
+    if (await directory.exists()) await directory.delete(recursive: true);
+  }
+
+  bool get lifecycleBusy => _transitioning;
+  bool get hasOwner =>
+      _connectionId != null ||
+      _startingConnectionId != null ||
+      _suspendedConnection != null ||
+      _suspendingConnectionId != null;
   TailnetNodeStatus get status => _status;
   String? get activeConnectionId => _connectionId;
   bool ownsConnection(String connectionId) =>
-      _connectionId == connectionId || _startingConnectionId == connectionId;
+      _connectionId == connectionId ||
+      _startingConnectionId == connectionId ||
+      _suspendedConnection?.id == connectionId ||
+      _suspendingConnectionId == connectionId;
   bool isRunningFor(SavedConnection connection) =>
       _connectionId == connection.id &&
       _activeConnection?.host == connection.host &&
@@ -61,7 +99,9 @@ final class TailnetNodeService {
     if (_transitioning) {
       throw StateError('An embedded Tailscale lifecycle change is in progress');
     }
-    if (_connectionId != null && _connectionId != connection.id) {
+    if ((_connectionId != null && _connectionId != connection.id) ||
+        (_suspendedConnection != null &&
+            _suspendedConnection!.id != connection.id)) {
       throw StateError(
         'The embedded node is already owned by another connection',
       );
@@ -72,6 +112,8 @@ final class TailnetNodeService {
     // Claim the transition before the first await so concurrent callers cannot
     // both enter the native process-wide start boundary.
     _transitioning = true;
+    final drain = Completer<void>();
+    _startDrain = drain;
     final generation = ++_lifecycleGeneration;
     _startingConnectionId = connection.id;
     _status = const TailnetNodeStatus(state: 'starting');
@@ -82,9 +124,11 @@ final class TailnetNodeService {
         _status = const TailnetNodeStatus(state: 'disabled');
         return _status;
       }
+      final authKey = await _settings.authKeyForStart(connection.id) ?? '';
+      if (generation != _lifecycleGeneration) return _status;
       final result = await _backend.start(
-        stateDirectory: _stateDirectory,
-        authKey: await _settings.authKeyForStart(connection.id) ?? '',
+        stateDirectory: _directoryFor(connection.id),
+        authKey: authKey,
         settings: stored.settings,
       );
       final current = await _settings.read(connection.id);
@@ -129,6 +173,8 @@ final class TailnetNodeService {
     } finally {
       if (generation == _lifecycleGeneration) _startingConnectionId = null;
       _transitioning = false;
+      _startDrain = null;
+      drain.complete();
     }
   }
 
@@ -184,6 +230,8 @@ final class TailnetNodeService {
       return;
     }
     _transitioning = true;
+    final drain = Completer<void>();
+    _closeDrain = drain;
     try {
       await _backend.close();
       _clearTransport();
@@ -191,14 +239,26 @@ final class TailnetNodeService {
       _status = const TailnetNodeStatus(state: 'stopped');
     } finally {
       _transitioning = false;
+      _closeDrain = null;
+      drain.complete();
     }
   }
 
   Future<void> suspendForBackground() async {
     final active = _activeConnection;
-    if (active == null) return;
-    await close();
-    _suspendedConnection = active;
+    if (active == null) {
+      if (_startingConnectionId != null) await close();
+      return;
+    }
+    _suspendingConnectionId = active.id;
+    final closing = close();
+    final generation = _lifecycleGeneration;
+    try {
+      await closing;
+      if (generation == _lifecycleGeneration) _suspendedConnection = active;
+    } finally {
+      _suspendingConnectionId = null;
+    }
   }
 
   Future<TailnetNodeStatus> resumeFromBackground() async {

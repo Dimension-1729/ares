@@ -38,13 +38,62 @@ final class QueueAdmission {
 }
 
 final class GatewayQueue {
-  GatewayQueue._(this._target, this.epoch, this.replay, this.position);
+  GatewayQueue._(
+    this._target,
+    this.epoch,
+    this.replay,
+    this.position, {
+    required this.supportsHold,
+    required this.held,
+  });
   final WorkspaceTarget _target;
   final int epoch, position;
   final String replay;
+
+  /// True when the gateway snapshot reported `queue_held` as a bool
+  /// (`tui_gateway/contracts/canonical_sessions.py:170-172`).
+  final bool supportsHold;
+
+  /// True when a person's Stop (`session.interrupt hold_queue`) is holding
+  /// queued entries until `prompt.resume_queue` or new input releases them.
+  final bool held;
   late final String? _profileId;
   late final List<QueueAdmission> entries;
   bool get paused => entries.any((row) => row.unknown);
+
+  /// Releases a Stop-held queue (`prompt.resume_queue`,
+  /// `tui_gateway/contracts/canonical_sessions.py:399-401`).
+  Future<void> resumeHeldQueue() => _target._withOwner(() async {
+    final fresh = await _target._readQueue();
+    if (fresh.epoch != epoch ||
+        fresh.replay != replay ||
+        fresh.position < position) {
+      _fail(WorkspaceFailure.stale);
+    }
+    if (!fresh.supportsHold) _fail(WorkspaceFailure.unsupported);
+    final sid = _target.runtimeSessionId!;
+    final handle = await _target._rpc('prompt.resume_queue', {
+      'session_id': sid,
+    });
+    final ref = handle['ref'];
+    if (ref is! Map ||
+        ref['session_id'] != sid ||
+        ref['profile_id'] is! String ||
+        (ref['profile_id'] as String).isEmpty ||
+        (_profileId != null && ref['profile_id'] != _profileId) ||
+        handle['authority_epoch'] is! int ||
+        handle['revision'] is! int ||
+        handle['execution_generation'] is! int ||
+        !const {
+          'idle',
+          'running',
+          'waiting',
+          'unknown',
+          'terminal',
+        }.contains(handle['execution_state'])) {
+      _fail(WorkspaceFailure.invalid);
+    }
+  }, live: true);
 
   Future<void> enqueue(String text, String submissionId) =>
       _target._withOwner(() async {
@@ -192,7 +241,15 @@ extension WorkspaceBusyQueue on WorkspaceTarget {
       _fail(WorkspaceFailure.invalid);
     }
     String? profile = info['profile_id'] as String?;
-    final queue = GatewayQueue._(this, epoch, replay, seq);
+    final rawHeld = result['queue_held'];
+    final queue = GatewayQueue._(
+      this,
+      epoch,
+      replay,
+      seq,
+      supportsHold: rawHeld is bool,
+      held: rawHeld == true,
+    );
     final ids = <String>{}, positions = <int>{};
     final entries = <QueueAdmission>[];
     for (final r in pending) {

@@ -92,4 +92,40 @@ class ChatModelOverrideStore {
         .replaceAll('=', '');
     return '$_prefix.$namespace.$field';
   }
+
+  /// Enumerates all persisted per-session overrides belonging to
+  /// [connectionIdentity].
+  Map<String, ChatModelOverride> readAllForConnection(
+    String connectionIdentity,
+  ) {
+    final out = <String, ChatModelOverride>{};
+    const suffix = '.provider';
+    for (final key in _preferences.getKeys()) {
+      if (!key.startsWith('$_prefix.') || !key.endsWith(suffix)) continue;
+      final encoded = key.substring(
+        _prefix.length + 1,
+        key.length - suffix.length,
+      );
+      if (encoded.isEmpty) continue;
+      try {
+        final padded = encoded.padRight((encoded.length + 3) & ~3, '=');
+        final decoded = utf8.decode(base64Url.decode(padded));
+        final sep = decoded.indexOf('\u0000');
+        if (sep <= 0) continue;
+        final conn = decoded.substring(0, sep);
+        final sessionId = decoded.substring(sep + 1);
+        if (conn != connectionIdentity || sessionId.isEmpty) continue;
+        final entry = read(
+          connectionIdentity: connectionIdentity,
+          sessionId: sessionId,
+        );
+        if (entry != null) {
+          out[sessionId] = entry;
+        }
+      } catch (_) {
+        // Ignore malformed legacy/foreign keys safely.
+      }
+    }
+    return Map.unmodifiable(out);
+  }
 }

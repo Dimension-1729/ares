@@ -1,0 +1,28 @@
+    <0>com.hermesagent.hermes_android.dev::.schedulePersisted():
+    <0>com.hermesagent.hermes_android.dev::timeout-reg:
+    <0>com.hermesagent.hermes_android.dev::.schedulePersisted():
+    <0>com.hermesagent.hermes_android.dev::anr:
+    <0>com.hermesagent.hermes_android.dev::timeout-total:
+  JOB #u0a208/47291: 518392e com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService
+    u0a208 tag=*job*/com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService
+    Source: uid=u0a208 user=0 pkg=com.hermesagent.hermes_android.dev
+      Service: com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService
+  #u0a208/47291 from u0a208-> Num Required Constraints: 0, lifecycle=[3659295, (0%), 46859295]
+    JobStatus{518392e #u0a208/47291 com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService u=0 s=10208 TIME=+59m56s82ms:+1h59m56s82ms NET PERIODIC PERSISTED satisfied:0x13600000 unsatisfied:0x80000000}: 25259295
+  ##u0a208/47291 from u0a208: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10208 UnderlyingNetworks: Null] ]
+  ##u0a208/47291 from u0a208: Delay=+59m56s82ms, Deadline=+1h59m56s82ms
+    10208:com.hermesagent.hermes_android.dev=false
+    ##u0a208/47291 from u0a208 active: com.hermesagent.hermes_android.dev [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a208/47291 from u0a208: com.hermesagent.hermes_android.dev RUNNABLE
+    ##u0a208/47291 from u0a208
+    TopAppTimer{<0>com.hermesagent.hermes_android.dev} started at 57277 (5939ms ago)
+      <0>com.hermesagent.hermes_android.dev
+  0-ComponentInfo{com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService}: com.hermesagent.hermes_android.dev
+  10208: {com.hermesagent.hermes_android.dev}
+  u0a208 / com.hermesagent.hermes_android.dev:
+           -3s920ms START-P: #u0a208/47291 com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService
+           -2s135ms  STOP-P: #u0a208/47291 com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService app called jobFinished
+      dcf8639 #u0a208/47291 com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService
+      u0a208 tag=*job*/com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService
+      Source: uid=u0a208 user=0 pkg=com.hermesagent.hermes_android.dev
+        Service: com.hermesagent.hermes_android.dev/com.hermesagent.hermes_android.FreeModelsMonitorJobService

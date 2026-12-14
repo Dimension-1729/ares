@@ -9,10 +9,13 @@ import 'package:flutter/material.dart';
 
 import '../../core/services/chat_kanban_dock.dart';
 import '../../core/widgets/kanban_dock.dart';
+import '../../core/widgets/keyboard_room.dart';
 import '../data/chat_controller.dart';
 import '../data/session_control.dart';
 import '../nextgen_l10n.dart';
+import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
+import 'host_browser_page.dart';
 import 'widgets.dart';
 
 /// The card above the composer: a row each for the goal, running subagents,
@@ -39,7 +42,16 @@ class NgSessionDock extends StatelessWidget {
       );
 
   @override
-  Widget build(BuildContext context) => NgDock(
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: nextGenHostBrowserInChat,
+    builder: (context, _, _) => _dock(context),
+  );
+
+  Widget _dock(BuildContext context) => NgDock(
+    hostBrowser: chat.showsHostBrowserBar ? chat.hostBrowserUse : null,
+    onOpenHostBrowser: () => unawaited(
+      showNgHostBrowserSheet(context, dashboard: chat.gateway.dashboard),
+    ),
     control: chat.control,
     todos: chat.todos,
     todosLive: chat.todosLive,
@@ -69,7 +81,14 @@ class NgDock extends StatefulWidget {
     required this.onOpenControl,
     required this.onStopSubagent,
     this.available,
+    this.hostBrowser,
+    this.onOpenHostBrowser,
   });
+
+  /// What Hermes last did with the browser on its own computer; null hides
+  /// the Host browser row. Tapping the row slides the live view up.
+  final String? hostBrowser;
+  final VoidCallback? onOpenHostBrowser;
 
   /// The chat body's height (keyboard already removed), when known.
   final double? available;
@@ -120,10 +139,20 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
     final agents = widget.subagents;
     final cards = kanban?.cards ?? const <ChatKanbanCard>[];
     final sections = <Widget>[
+      if (widget.hostBrowser case final use?) _hostBrowserRow(c, use),
       if (control != null) _goalSection(context, c, control),
       if (agents.isNotEmpty) _subagentSection(c, agents),
       if (todos != null && todos.items.isNotEmpty) _taskSection(c, todos),
       if (kanban != null && cards.isNotEmpty) _kanbanSection(c, kanban, cards),
+      if (kanban?.block case final block? when cards.isEmpty)
+        Padding(
+          key: const ValueKey('ng-dock-kanban-unavailable'),
+          padding: const EdgeInsets.all(10),
+          child: Text(
+            kanbanBlockReason(ngL, block),
+            style: NgType.caption.copyWith(color: c.text3),
+          ),
+        ),
     ];
     // Never more than about half the visible screen, so the transcript stays
     // usable on a small phone at large text; the dock scrolls beyond that.
@@ -167,6 +196,47 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
       ),
     );
   }
+
+  /// Not a folding row: the picture needs more room than the dock has, so it
+  /// opens a sheet over the chat.
+  Widget _hostBrowserRow(NgColors c, String use) => Semantics(
+    button: true,
+    label: ngL.ng_host_browser_dock_open,
+    child: InkWell(
+      key: const ValueKey('ng-dock-host-browser'),
+      onTap: widget.onOpenHostBrowser,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10, 7, 14, 7),
+        child: Row(
+          children: [
+            Icon(Icons.keyboard_arrow_up, size: 18, color: c.text3),
+            const SizedBox(width: 6),
+            Icon(Icons.public_outlined, size: 17, color: c.accentText),
+            const SizedBox(width: 10),
+            Flexible(
+              flex: 3,
+              child: Text(
+                ngL.ng_host_browser_title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: NgType.label.copyWith(color: c.text2),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 2,
+              child: Text(
+                use.isEmpty ? ngL.ng_host_browser_dock_using : use,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: NgType.bodySmall.copyWith(color: c.text3),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 
   Widget _section({
     required _DockSection id,
@@ -1356,9 +1426,10 @@ class _NgControlSheetState extends State<NgControlSheet> {
 /// taken the on-screen keyboard off it. Never use the window height: it does
 /// not shrink when the keyboard opens, and Scaffold also removes the keyboard
 /// from the MediaQuery its body sees, so a share of the window pushed the
-/// composer under the keyboard. The keyboard itself is read from the View,
-/// which Scaffold leaves untouched. With no bounded [available] (a card shown
-/// on its own), the window less the keyboard and status bar is used.
+/// composer under the keyboard. Read through [keyboardHeightOf] so the raw
+/// View fallback respects the per-view resume reconciliation guard. With no
+/// bounded [available] (a card shown on its own), the window less the keyboard
+/// and status bar is used.
 double ngAboveComposerMaxHeight(
   BuildContext context, {
   double available = double.infinity,
@@ -1366,11 +1437,7 @@ double ngAboveComposerMaxHeight(
   double? withKeyboard,
 }) {
   final media = MediaQuery.of(context);
-  final view = View.maybeOf(context);
-  final viewKeyboard = view == null
-      ? 0.0
-      : view.viewInsets.bottom / view.devicePixelRatio;
-  final keyboard = math.max(media.viewInsets.bottom, viewKeyboard);
+  final keyboard = keyboardHeightOf(context);
   final height = available.isFinite
       ? available
       : math.max(0.0, media.size.height - keyboard - media.padding.top);

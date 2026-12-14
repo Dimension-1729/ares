@@ -6,6 +6,40 @@ final _kanbanBoardSlug = RegExp(r'^[a-z0-9][a-z0-9_-]{0,63}$');
 final _kanbanTaskId = RegExp(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$');
 final _kanbanProfileName = RegExp(r'^[a-z0-9][a-z0-9_-]{0,63}$');
 
+/// Client streaming ceiling for Kanban task attachment uploads (256 MiB).
+/// Stock Hermes `hermes_cli/kanban_db.py` currently enforces a 25 MiB server
+/// cap (HTTP 413); any server refusal is surfaced honestly via
+/// [KanbanActionRefusedException].
+const int maxKanbanAttachmentUploadBytes = 256 * 1024 * 1024;
+
+/// In-memory `Uint8List` upload ceiling for small/web callers without file
+/// streams, preventing whole-file RAM spikes.
+const int maxKanbanAttachmentBytesUploadBytes = 25 * 1024 * 1024;
+
+/// Client-side upload size rejection raised before sending auth or body bytes.
+final class KanbanAttachmentTooLargeException implements FormatException {
+  const KanbanAttachmentTooLargeException({
+    required this.length,
+    required this.maxBytes,
+  });
+
+  final int length;
+  final int maxBytes;
+
+  @override
+  String get message =>
+      'Attachment exceeds ${maxBytes ~/ (1024 * 1024)} MiB upload limit';
+
+  @override
+  int? get offset => null;
+
+  @override
+  Object? get source => null;
+
+  @override
+  String toString() => 'FormatException: $message';
+}
+
 /// Structured 400/409 refusal from the Kanban router (for example, moving a
 /// card to `ready` while parent dependencies are still open).
 final class KanbanActionRefusedException implements Exception {
@@ -443,32 +477,25 @@ extension KanbanDashboardTransport on DashboardClient {
     throw DashboardHttpException(response.statusCode);
   }
 
-  Future<Map<String, dynamic>> uploadKanbanAttachment({
-    required String taskId,
-    String? board,
-    required String filename,
-    required Uint8List bytes,
-    String uploadedBy = 'ares',
-    required void Function() check,
-  }) async {
-    final profile = _effectiveKanbanProfile();
-    final validTask = _validKanbanTask(taskId);
-    final validBoard = _validKanbanBoard(board);
+  String _sanitizeKanbanFilename(String filename) {
     final leaf = filename
         .split(RegExp(r'[/\\]'))
         .last
         .replaceAll(RegExp(r'[\x00-\x1f\x7f]'), '')
         .trim();
-    if (leaf.isEmpty ||
-        leaf == '.' ||
-        leaf == '..' ||
-        bytes.isEmpty ||
-        bytes.length > 25 * 1024 * 1024) {
+    if (leaf.isEmpty || leaf == '.' || leaf == '..') {
       throw const FormatException('Invalid attachment');
     }
-    check();
+    return leaf;
+  }
+
+  Uri _kanbanAttachmentUploadUri({
+    required String profile,
+    required String validTask,
+    required String? validBoard,
+  }) {
     final base = Uri.parse(_baseUrl);
-    final uri = base.replace(
+    return base.replace(
       pathSegments: [
         ...base.pathSegments.where((s) => s.isNotEmpty),
         'api',
@@ -480,15 +507,12 @@ extension KanbanDashboardTransport on DashboardClient {
       ],
       queryParameters: {'profile': profile, 'board': ?validBoard},
     );
-    final req = http.MultipartRequest('POST', uri)
-      ..followRedirects = false
-      ..fields['uploaded_by'] = uploadedBy
-      ..files.add(http.MultipartFile.fromBytes('file', bytes, filename: leaf));
-    final auth = await _authHeaders();
-    auth.remove('Content-Type');
-    req.headers.addAll(auth);
-    check();
-    final res = await _http.send(req).timeout(ApiClient.requestTimeout);
+  }
+
+  Future<Map<String, dynamic>> _readKanbanAttachmentReceipt(
+    http.StreamedResponse res, {
+    required void Function() check,
+  }) async {
     final out = BytesBuilder(copy: false);
     await for (final chunk in res.stream.timeout(ApiClient.requestTimeout)) {
       check();
@@ -514,6 +538,175 @@ extension KanbanDashboardTransport on DashboardClient {
       throw const FormatException('Invalid attachment response');
     }
     return decoded;
+  }
+
+  /// Compatibility in-memory upload API for small buffers and web pickers
+  /// (bounded to [maxKanbanAttachmentBytesUploadBytes]). Large native files
+  /// must use [uploadKanbanAttachmentFile] or [uploadKanbanAttachmentStream].
+  Future<Map<String, dynamic>> uploadKanbanAttachment({
+    required String taskId,
+    String? board,
+    required String filename,
+    required Uint8List bytes,
+    String uploadedBy = 'ares',
+    required void Function() check,
+  }) async {
+    final profile = _effectiveKanbanProfile();
+    final validTask = _validKanbanTask(taskId);
+    final validBoard = _validKanbanBoard(board);
+    final leaf = _sanitizeKanbanFilename(filename);
+    if (bytes.isEmpty) {
+      throw const FormatException('Invalid attachment');
+    }
+    if (bytes.length > maxKanbanAttachmentBytesUploadBytes) {
+      throw KanbanAttachmentTooLargeException(
+        length: bytes.length,
+        maxBytes: maxKanbanAttachmentBytesUploadBytes,
+      );
+    }
+    check();
+    final uri = _kanbanAttachmentUploadUri(
+      profile: profile,
+      validTask: validTask,
+      validBoard: validBoard,
+    );
+    final req = http.MultipartRequest('POST', uri)
+      ..followRedirects = false
+      ..fields['uploaded_by'] = uploadedBy
+      ..files.add(http.MultipartFile.fromBytes('file', bytes, filename: leaf));
+    final auth = await _authHeaders();
+    auth.remove('Content-Type');
+    req.headers.addAll(auth);
+    check();
+    final res = await _http.send(req).timeout(ApiClient.requestTimeout);
+    return _readKanbanAttachmentReceipt(res, check: check);
+  }
+
+  /// Streams [file] to `/api/plugins/kanban/tasks/{taskId}/attachments` up to
+  /// [maxKanbanAttachmentUploadBytes] (256 MiB) without holding the file in
+  /// RAM. Rejects empty or oversized files before acquiring auth headers.
+  Future<Map<String, dynamic>> uploadKanbanAttachmentFile({
+    required String taskId,
+    String? board,
+    required File file,
+    String? filename,
+    String mimeType = 'application/octet-stream',
+    String uploadedBy = 'ares',
+    void Function(int sent, int total)? onProgress,
+    required void Function() check,
+  }) async {
+    check();
+    final length = await file.length();
+    final resolvedName = filename ?? file.path.split(RegExp(r'[/\\]')).last;
+    return uploadKanbanAttachmentStream(
+      taskId: taskId,
+      board: board,
+      filename: resolvedName,
+      stream: file.openRead(),
+      length: length,
+      mimeType: mimeType,
+      uploadedBy: uploadedBy,
+      onProgress: onProgress,
+      check: check,
+    );
+  }
+
+  /// Streams [stream] of exact byte length [length] as multipart form-data to
+  /// `/api/plugins/kanban/tasks/{taskId}/attachments` without whole-file RAM
+  /// buffering. Validates all arguments and the [maxKanbanAttachmentUploadBytes]
+  /// ceiling BEFORE acquiring auth headers or sending any bytes.
+  Future<Map<String, dynamic>> uploadKanbanAttachmentStream({
+    required String taskId,
+    String? board,
+    required String filename,
+    required Stream<List<int>> stream,
+    required int length,
+    String mimeType = 'application/octet-stream',
+    String uploadedBy = 'ares',
+    void Function(int sent, int total)? onProgress,
+    required void Function() check,
+  }) async {
+    final profile = _effectiveKanbanProfile();
+    final validTask = _validKanbanTask(taskId);
+    final validBoard = _validKanbanBoard(board);
+    final leaf = _sanitizeKanbanFilename(filename);
+    if (length <= 0) {
+      throw const FormatException('Invalid attachment');
+    }
+    if (length > maxKanbanAttachmentUploadBytes) {
+      throw KanbanAttachmentTooLargeException(
+        length: length,
+        maxBytes: maxKanbanAttachmentUploadBytes,
+      );
+    }
+    check();
+    final uri = _kanbanAttachmentUploadUri(
+      profile: profile,
+      validTask: validTask,
+      validBoard: validBoard,
+    );
+    final auth = Map<String, String>.of(await _authHeaders())
+      ..remove('Content-Type');
+    check();
+    final random = Random.secure();
+    final boundary =
+        'ares-kb-${List.generate(16, (_) => random.nextInt(16).toRadixString(16)).join()}';
+    final headerName = leaf.split('').where((c) {
+      final unit = c.codeUnitAt(0);
+      return unit >= 0x20 && unit <= 0x7e && c != '"' && c != r'\';
+    }).join();
+    final safeUploadedBy = uploadedBy.replaceAll(RegExp(r'[\r\n\x00]'), '');
+    final safeMime = mimeType.replaceAll(RegExp(r'[\r\n\x00]'), '').trim();
+    final head = utf8.encode(
+      '--$boundary\r\n'
+      'Content-Disposition: form-data; name="uploaded_by"\r\n\r\n'
+      '$safeUploadedBy\r\n'
+      '--$boundary\r\n'
+      'Content-Disposition: form-data; name="file"; '
+      'filename="${headerName.isEmpty ? 'attachment' : headerName}"\r\n'
+      'Content-Type: ${safeMime.isEmpty ? 'application/octet-stream' : safeMime}\r\n\r\n',
+    );
+    final tail = utf8.encode('\r\n--$boundary--\r\n');
+    final request = http.StreamedRequest('POST', uri)
+      ..followRedirects = false
+      ..headers.addAll(auth)
+      ..headers['Content-Type'] = 'multipart/form-data; boundary=$boundary'
+      ..contentLength = head.length + length + tail.length;
+    final responseFuture = _http.send(request);
+    // Avoid unhandled async error if the upload stream aborts before awaiting.
+    unawaited(responseFuture.then<void>((_) {}, onError: (Object _) {}));
+    var sent = 0;
+    Stream<List<int>> boundedBody() async* {
+      await for (final chunk in stream) {
+        check();
+        sent += chunk.length;
+        if (sent > maxKanbanAttachmentUploadBytes || sent > length) {
+          throw KanbanAttachmentTooLargeException(
+            length: sent,
+            maxBytes: maxKanbanAttachmentUploadBytes,
+          );
+        }
+        onProgress?.call(sent, length);
+        yield chunk;
+      }
+      if (sent != length) {
+        throw const FormatException('Attachment stream length mismatch');
+      }
+    }
+
+    try {
+      request.sink.add(head);
+      // addStream propagates a paused HTTP consumer upstream. Calling add for
+      // each file chunk instead would queue the entire file behind a slow
+      // socket, defeating the disk-streaming memory budget.
+      await request.sink.addStream(boundedBody());
+      check();
+      request.sink.add(tail);
+    } finally {
+      await request.sink.close();
+    }
+    final res = await responseFuture.timeout(const Duration(minutes: 2));
+    return _readKanbanAttachmentReceipt(res, check: check);
   }
 
   /// Live `/api/plugins/kanban/events` stream authenticated with a single-use

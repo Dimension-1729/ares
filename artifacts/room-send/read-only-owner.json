@@ -1,0 +1,26 @@
+{
+  "owner_discovered_ready": true,
+  "capabilities": {
+    "driver": true,
+    "persistent_process": true,
+    "protocol_version": 2
+  },
+  "send_advertised": true,
+  "matching_rooms": 1,
+  "matching_room_metadata": [
+    {
+      "revision": 1,
+      "member_count": 5,
+      "driver": {
+        "running": true,
+        "working": false,
+        "blocked": false
+      },
+      "pending_action_count": 0,
+      "log_kinds": [
+        "room.context_set"
+      ],
+      "has_more": false
+    }
+  ]
+}

@@ -135,6 +135,11 @@ class _NgModelsPageState extends State<NgModelsPage> {
       result = await run(true);
       if (!mounted || !identical(c, _c)) return;
     }
+    if (result is NgModelSaved && mounted) {
+      unawaited(
+        NgScope.maybeOf(context)?.freeModelsMonitor?.refreshAssignmentsOnly(),
+      );
+    }
     ngToast(
       context,
       result is NgModelSaved ? saved : ngL.model_management_unavailable,

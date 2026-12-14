@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../l10n/workspace_strings.dart';
 
 import '../services/connection_manager.dart';
+import '../services/live_change_refresher.dart';
 import '../services/remote_workspace.dart';
 import '../services/scoped_profile_owner.dart';
 
@@ -25,9 +26,13 @@ class ScheduleDeskScreen extends StatefulWidget {
   State<ScheduleDeskScreen> createState() => _ScheduleDeskScreenState();
 }
 
-class _ScheduleDeskScreenState extends State<ScheduleDeskScreen> {
+class _ScheduleDeskScreenState extends State<ScheduleDeskScreen>
+    with WidgetsBindingObserver {
   WorkspacePane? _pane;
   WorkspaceTarget? _catalog;
+  void Function()? _unwatchEvents;
+  LiveChangeRefresher? _cronRefresher;
+  bool _appActive = true;
   var _busy = false;
   Object? _error;
   String Function(AppLocalizations)? _output;
@@ -39,11 +44,32 @@ class _ScheduleDeskScreenState extends State<ScheduleDeskScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _cronRefresher = LiveChangeRefresher(
+      refresh: _refreshSchedulesQuietly,
+      isVisible: () =>
+          !_busy &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: _appActive,
+          ),
+    );
     _open();
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) _cronRefresher?.cancelPending();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _unwatchEvents?.call();
+    _unwatchEvents = null;
+    _cronRefresher?.dispose();
     for (final controller in _slots.values) {
       controller.dispose();
     }
@@ -54,11 +80,31 @@ class _ScheduleDeskScreenState extends State<ScheduleDeskScreen> {
   Future<WorkspaceTarget> _boundCatalog() async {
     final current = _catalog;
     if (current != null && current.isCurrent) return current;
+    _unwatchEvents?.call();
+    _unwatchEvents = null;
     _pane?.close();
     final pane = _pane = widget.owner.pane();
     final target = await pane.bind(widget.route);
+    if (!mounted || !identical(pane, _pane)) return target;
     _catalog = target;
+    _unwatchEvents = target.liveEventWatcher?.call(const {'cron.changed'}, (_) {
+      _cronRefresher?.notify();
+    });
     return target;
+  }
+
+  Future<void> _refreshSchedulesQuietly() async {
+    try {
+      final catalog = await _boundCatalog();
+      final jobs = await catalog.allSchedules();
+      if (!mounted) return;
+      setState(() {
+        _jobs = jobs;
+        _error = null;
+      });
+    } catch (_) {
+      // Live refresh stays silent on transient errors; manual refresh surfaces them.
+    }
   }
 
   Future<void> _open() async {

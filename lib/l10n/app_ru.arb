@@ -1,7 +1,60 @@
 {
+  "ng_discover_operation_preparing": "Подготовка действия…",
+  "ng_discover_operation_confirm": "Проверить и подтвердить",
+  "ng_discover_operation_updating": "Обновление на шлюзе…",
+  "ng_discover_operation_verifying": "Проверка состояния шлюза…",
+  "ng_discover_operation_ready": "Готово на шлюзе",
+  "ng_discover_operation_unknown": "Результат неизвестен. Проверьте шлюз перед повторной попыткой.",
+  "ng_discover_operation_failed": "Действие не выполнено",
+  "ng_discover_operation_check": "Проверить состояние шлюза",
+  "ng_discover_operation_setup_help": "Настройте указанные ключи или службы на шлюзе. При необходимости включите компонент или перезапустите шлюз вручную.",
+  "ng_discover_operation_no_percentage": "Шлюз не сообщает о ходе выполнения в процентах.",
+  "ng_discover_operation_not_started": "Действие не запущено. Обновите данные и проверьте разрешения.",
+  "ng_discover_operation_confirm_update": "Обновить {name}?",
+  "ng_discover_operation_update_ref_notice": "Шлюз выбирает ревизию обновления. Показанный коммит — текущая ссылка каталога; затем проверьте установленную версию.",
+  "ng_shared_title": "Контекст и синхронизация ботов",
+  "ng_shared_legacy": "Только локально · текст, это устройство",
+  "ng_shared_sync": "Общая история и вложения · синхронизация ссылок",
+  "ng_shared_scope": "Боты получают публичную историю пользователя и ассистента до сообщения с упоминанием, изображения и файлы UTF-8: текст, Markdown, CSV или JSON. Каждый бот использует свою модель, инструменты и обычную квоту. Учётные данные, системные правила и инструменты источника не импортируются. Ответы не передаются в основной чат. Включите перед загрузкой файлов; старые непроверенные файлы прикрепите заново. PDF, офисные документы, аудио и видео не поддерживаются.",
+  "ng_shared_consent": "Я согласен передать историю и допустимые вложения выбранным локальным профилям, на дополнительное обычное использование модели и изменение списка разрешённых целей этого сервера.",
+  "ng_shared_prerequisite": "Нужна совместимая опубликованная версия Hermes. Обновление следует каналу сервера и не установит этот неопубликованный коммит. Выполните имеющиеся проверки обслуживания, проверьте и подтвердите обновление, отдельно подтвердите перезапуск, если он предложен, затем подключитесь заново и повторите проверку здесь.",
+  "ng_shared_maintenance": "Обновление и обслуживание сервера",
+  "ng_shared_enable": "Включить и использовать общие запросы ботов",
+  "ng_shared_disable": "Отключить общий доступ на сервере",
+  "ng_shared_recheck": "Проверить сервер и синхронизированные запросы",
+  "ng_shared_targets": "Разрешённые локальные профили (до 8)",
+  "ng_shared_enabled": "Общий доступ на сервере включён",
+  "ng_shared_disabled": "Общий доступ на сервере выключен",
+  "ng_shared_unavailable": "Нужно совместимое обновление сервера. Локальный запасной режим не запущен.",
+  "ng_shared_protocol_error": "Сервер вернул несовместимый ответ. Локальный запасной режим не запущен.",
+  "ng_shared_unknown": "Подтверждение недоступно. Проверьте сервер; устройство не повторяет запросы к боту автоматически.",
+  "ng_shared_refused": "Сервер отказал в общем доступе ({reason}). Локальный запасной режим не запущен.",
+  "ng_shared_pending": "Ожидание подтверждения источника или сервера. Запросы к боту не повторяются автоматически.",
+  "ng_shared_receipt": "Снимок источника: строк — {rows} · оценка токенов — ~{tokens} · вложений — {attachments}",
+  "ng_shared_truncated": "Ранняя история пропущена из-за ограничения размера снимка.",
+  "ng_shared_omitted": "Публичных сообщений пропущено из-за ограничений контекста: {count}",
+  "ng_shared_preview_error": "Не удалось прочитать или проверить разрешённое вложение. Проверьте доступ к серверу.",
+  "whats_new_530_rooms": "Комнаты открываются как живые беседы с агентами: общая активность, закреплённое поле ввода, ранняя история и выбор агентов комнаты через @.",
+  "whats_new_530_browser": "Используйте браузер агента, добавляйте отметки страниц в чат и локально меняйте масштаб вида браузера хоста.",
+  "whats_new_530_discover": "Находите навыки и плагины, управляйте серверами MCP и проверяйте обновления с более понятными подсказками повтора.",
+  "whats_new_530_workspace": "Ищите пункты «Ещё» и настройки, упорядочивайте чаты агентов и переходите по длинным беседам с помощью ссылок и шкалы времени.",
+  "whats_new_530_voice": "Используйте потоковую диктовку и озвучивание ответов, если шлюз их поддерживает, с запасным способом воспроизведения речи.",
+  "whats_new_530_models": "Просматривайте бесплатные модели и следите за доступностью; локальные модели по-прежнему зависят от устройства и сборки.",
+  "whats_new_530_tailnet": "Настройте встроенное подключение Tailscale, если доступен нативный компонент.",
   "attachment_audio_failed": "Не удалось воспроизвести аудио. Возможно, формат или кодек не поддерживается либо превышен размер предпросмотра. Повторите попытку, сохраните исходный файл или поделитесь им.",
   "attachment_audio_seek": "Позиция аудио",
   "@@locale": "ru",
+  "maintenance_core_verified_awaiting_voice": "Core обновлён и проверен. Voice всё ещё приостановлен; явно восстановите его для завершения.",
+  "maintenance_reconcile_voice": "Проверить ожидающее действие Voice",
+  "maintenance_reconcile_voice_consent": "Проверить ожидающую остановку или восстановление Voice без повторения. Службы не будут остановлены или запущены, файлы Core не изменятся. При неопределённом результате действие останется заблокированным.",
+  "whats_new_531_inline_bots": "Упоминайте ботов в обычном чате для отдельных ответов с собственной моделью и обычным расходом каждого бота; основная модель продолжает отвечать.",
+  "whats_new_531_bot_limits": "Прежний локальный режим не получает раннюю историю и вложения. Его связи остаются только на этом устройстве, вне серверной истории и экспорта.",
+  "whats_new_531_shared_context": "С совместимым опубликованным сервером и согласием можно передавать выбранным ботам публичную историю, изображения и UTF-8 текст/Markdown/CSV/JSON и синхронизировать связи между устройствами. Расход модели увеличивается; PDF, Office, аудио и видео отклоняются.",
+  "whats_new_531_group_feedback": "В группах появились разделы боковой панели, форматированный текст, единое поле ввода и состояние текущего агента. Точные ссылки на сеансы/задачи требуют поддержки сервера. Отсутствие новых ходов не означает завершение проекта.",
+  "whats_new_531_maintenance": "Обновляйте совместимые существующие серверы из настроек через проверенное SSH-соединение. Остановка и применение, перезапуск и откат требуют отдельных явных подтверждений.",
+  "whats_new_531_picker_polish": "Польский перевод, улучшения кэша каталога и более понятные и доступные элементы выбора модели.",
+  "whats_new_531_discover_feedback": "Discover быстрее реагирует при загрузке каталогов и показывает ход установки/обновления, необходимые настройки и неизвестные результаты.",
+  "ng_inline_bot_text_only": "Отдельный ход бота · только текст",
   "workspace_workers": "Активные субагенты",
   "workers_unattached": "Показано только количество. Чтобы дать указание, выберите «Активные субагенты» в подключённом родительском чате.",
   "slash_local_arguments": "Этот ярлык здесь не поддерживает аргументы. Используйте элементы управления приложения; черновик сохранён.",
@@ -1545,6 +1598,7 @@
   "ng_signing_in": "Выполняется вход…",
   "ng_waiting_for_the_browser": "Ожидание браузера…",
   "ng_sign_in_with_browser": "Войти через браузер",
+  "ng_sign_in_use_default_browser": "Открыть в браузере по умолчанию",
   "ng_finish_signing_in_on_the_page": "Завершите вход на открывшейся странице. Hermes вернётся автоматически.",
   "ng_use_a_different_gateway": "Выбрать другой шлюз",
   "ng_same_wi_fi_or_local_network": "Одна сеть Wi-Fi или локальная сеть",
@@ -1620,6 +1674,11 @@
   "ng_starred": "Избранное",
   "ng_recent": "Недавние",
   "ng_more": "Ещё",
+  "ng_more_search": "Поиск в разделе «Ещё»",
+  "ng_more_search_empty": "Нет подходящих элементов",
+  "ng_history_line": "Линия истории",
+  "ng_history_line_right": "Справа",
+  "ng_history_line_left": "Слева",
   "ng_archived_chats": "Архивные чаты",
   "ng_projects": "Проекты",
   "ng_chats_grouped_by_project_and_workspace": "Чаты, сгруппированные по проектам и рабочим пространствам",
@@ -2045,6 +2104,7 @@
   "setup_beat_not_waiting": "Эта карточка настройки больше не ждёт ответа.",
   "catalog_kind_plugin": "Плагин",
   "catalog_kind_skill": "Навык",
+  "catalog_kind_mcp": "MCP-сервер",
   "catalog_tier_official": "Официальный",
   "catalog_tier_verified": "Проверенный",
   "catalog_tier_community": "Сообщество",
@@ -7837,5 +7897,2216 @@
   "ng_desktop_local_sideload_subtitle": "Зарегистрировать уже имеющийся на этом компьютере файл .gguf по возможности без копирования.",
   "ng_desktop_local_sideload_button": "Импортировать GGUF",
   "ng_desktop_local_sideload_success": "Импортировано: {model}",
-  "ng_desktop_local_catalog_engine_hint": "{count, plural, one{Ещё {count} модель появится} few{Ещё {count} модели появятся} many{Ещё {count} моделей появятся} other{Ещё {count} модели появятся}} после установки последней версии Hermes и его движка моделей."
+  "ng_desktop_local_catalog_engine_hint": "{count, plural, one{Ещё {count} модель появится} few{Ещё {count} модели появятся} many{Ещё {count} моделей появятся} other{Ещё {count} модели появятся}} после установки последней версии Hermes и его движка моделей.",
+  "ng_room_send_unsupported": "Этот шлюз не поддерживает сообщения комнат. Обновите шлюз и проверьте снова.",
+  "ng_room_send_denied": "Шлюз отклонил это сообщение комнаты. Проверьте разрешения подключения и повторите проверку.",
+  "ng_room_send_owner_unreachable": "Шлюз, которому принадлежит комната, не ответил. Проверьте его доступность и повторите проверку.",
+  "ng_room_send_worker_unavailable": "Рабочий процесс комнаты недоступен. Попросите оператора шлюза проверить его и повторите проверку. Состояние управления комнатой не означает готовность рабочего процесса.",
+  "ng_room_send_runtime_required": "Рабочий процесс комнаты недоступен. Попросите оператора шлюза проверить его и повторите проверку.",
+  "ng_room_send_account_denied": "Шлюз отклонил это сообщение комнаты. Проверьте разрешения подключения и выбранную учётную запись и повторите проверку.",
+  "ng_room_send_approval_pending": "Комната ожидает одобрения. Просмотрите ожидающие действия и повторите проверку.",
+  "ng_room_send_room_missing": "Эта комната больше недоступна. Проверьте комнату перед отправкой.",
+  "ng_room_send_unconfirmed": "Шлюз не смог подтвердить это сообщение комнаты. Проверьте комнату перед повторной попыткой.",
+  "ng_room_send_not_admitted": "Эта попытка не была принята в обработку. Черновик и файлы сохранены.",
+  "ng_room_send_unknown_kept": "Доставка не подтверждена. Черновик и файлы сохранены. При повторной попытке используется тот же идентификатор сообщения, а не новое сообщение.",
+  "ng_room_send_rpc_code": "{explanation} (RPC {code})",
+  "ng_room_execution_problem": "При выполнении задач комнаты возникла проблема. Проверьте состояние комнаты снова.",
+  "ng_host_browser_zoom_in": "Увеличить",
+  "ng_host_browser_zoom_out": "Уменьшить",
+  "ng_host_browser_zoom_reset": "Показать изображение целиком",
+  "ng_host_browser_title": "Браузер хоста",
+  "ng_host_browser_more_subtitle": "Смотрите браузер, которым Hermes пользуется на своём компьютере",
+  "ng_host_browser_not_installed_title": "Не настроено на этом Hermes",
+  "ng_host_browser_not_installed_body": "Этому серверу Hermes нужен плагин ares_browser_view. Скопируйте его в папку плагинов сервера, включите и перезапустите панель.",
+  "ng_host_browser_open_guide": "Открыть руководство по настройке",
+  "ng_host_browser_not_configured_title": "На этом Hermes нет браузера",
+  "ng_host_browser_not_configured_body": "Для этого профиля Hermes не настроен браузер Camofox (CAMOFOX_URL).",
+  "ng_host_browser_unreachable_title": "Браузер не отвечает",
+  "ng_host_browser_unreachable_body": "Hermes не может связаться со своим браузером Camofox. Проверьте, что он запущен на компьютере Hermes.",
+  "ng_host_browser_no_tabs_title": "Ничего не открыто",
+  "ng_host_browser_no_tabs_body": "Когда Hermes откроет страницу своими инструментами браузера, она появится здесь.",
+  "ng_host_browser_error_title": "Не удалось загрузить браузер хоста",
+  "ng_host_browser_untitled": "Страница без названия",
+  "ng_host_browser_pages": "Открытые страницы",
+  "ng_host_browser_control": "Управление",
+  "ng_host_browser_control_off": "Только просмотр. Включите, чтобы нажимать, прокручивать и вводить текст на странице.",
+  "ng_host_browser_control_on": "Ваши нажатия и ввод отправляются в браузер на компьютере Hermes. Hermes может пользоваться им одновременно.",
+  "ng_host_browser_picture_of": "Живое изображение: {title}",
+  "ng_host_browser_address_hint": "Веб-адрес",
+  "ng_host_browser_go": "Перейти",
+  "ng_host_browser_type_hint": "Ввести текст на странице",
+  "ng_host_browser_send_text": "Отправить текст",
+  "ng_host_browser_back": "Назад",
+  "ng_host_browser_forward": "Вперёд",
+  "ng_host_browser_reload": "Обновить",
+  "ng_host_browser_press_key": "Нажать {key}",
+  "ng_host_browser_tab_closed": "Эта страница была закрыта.",
+  "ng_host_browser_address_refused": "Открывать можно только веб-адреса (http или https).",
+  "ng_host_browser_input_refused": "Браузер не принял это действие.",
+  "ng_sidebar_agents_setting_title": "Показывать агентов на боковой панели",
+  "ng_sidebar_agents_setting_subtitle": "Показывать агентов, групповые чаты и сеансы агентов над недавними чатами",
+  "ng_sidebar_agents_expand": "Развернуть раздел «Агенты»",
+  "ng_sidebar_agents_collapse": "Свернуть раздел «Агенты»",
+  "ng_sidebar_agents_open_menu": "Открыть «Агенты»",
+  "ng_sidebar_order": "Порядок боковой панели",
+  "ng_sidebar_groups_first": "Сначала группы",
+  "ng_sidebar_agents_first": "Сначала агенты",
+  "ng_sidebar_agents_group_chats": "Групповые чаты",
+  "ng_sidebar_agents_sessions": "Сеансы агентов",
+  "ng_sidebar_agents_show_all": "Показать все ({count})",
+  "ng_sidebar_agents_show_less": "Показать меньше",
+  "ng_sidebar_agents_loading": "Загрузка агентов…",
+  "ng_sidebar_agents_empty": "Агентов пока нет",
+  "ng_sidebar_agents_load_failed": "Не удалось загрузить агентов",
+  "ng_agent_browser_title": "Браузер агента",
+  "ng_agent_browser_settings_subtitle": "Разрешить Hermes открывать и управлять веб-страницами внутри Ares у вас на глазах",
+  "ng_agent_browser_search_terms": "браузер агента webview предпросмотр клик ввод автоматизация",
+  "ng_agent_browser_settings_desc": "Hermes может открывать веб-страницы внутри Ares, читать их, нажимать на элементы и вводить текст, пока вы наблюдаете. Страницы работают в собственном хранилище браузера Ares на этом устройстве. Hermes никогда не видит пароли и поля карт, а вы можете перехватить управление в любой момент.",
+  "ng_agent_browser_not_available_linux": "Недоступно на Linux",
+  "ng_agent_browser_clear_data": "Очистить данные браузера",
+  "ng_agent_browser_clear_data_subtitle": "Удалить файлы cookie и хранилище сайтов браузера агента на этом устройстве",
+  "ng_agent_browser_clear_data_confirm_title": "Очистить данные браузера агента?",
+  "ng_agent_browser_clear_data_confirm_body": "Вы выйдете из сайтов, открытых в браузере агента, а их cookie и локальное хранилище на этом устройстве будут удалены.",
+  "ng_agent_browser_clear_data_done": "Данные браузера агента очищены",
+  "ng_agent_browser_hermes_driving": "Управляет Hermes",
+  "ng_agent_browser_user_control": "Управляете вы",
+  "ng_agent_browser_take_over": "Перехватить",
+  "ng_agent_browser_hand_back": "Вернуть агенту",
+  "ng_agent_browser_take_over_hint": "Перехватите управление для взаимодействия",
+  "ng_agent_browser_back": "Назад",
+  "ng_agent_browser_forward": "Вперёд",
+  "ng_agent_browser_reload": "Обновить",
+  "ng_agent_browser_stop": "Остановить загрузку",
+  "ng_agent_browser_open_external": "Открыть в системном браузере",
+  "ng_agent_browser_close": "Закрыть браузер агента",
+  "ng_agent_browser_collapse": "Свернуть браузер агента",
+  "ng_agent_browser_expand": "Открыть браузер агента",
+  "ng_agent_browser_url_hint": "Введите веб-адрес",
+  "ng_agent_browser_edit_url": "Изменить адрес",
+  "ng_agent_browser_activity_title": "Действия агента",
+  "ng_agent_browser_activity_empty": "На этой странице пока нет действий агента.",
+  "ng_agent_browser_consent_title": "Hermes хочет открыть страницу в Ares",
+  "ng_agent_browser_consent_body": "Включите браузер агента, чтобы Hermes мог открывать и управлять веб-страницами рядом с чатом. Пароли и поля карт остаются скрытыми, и вы можете перехватить управление в любой момент.",
+  "ng_agent_browser_consent_turn_on": "Включить браузер агента",
+  "ng_agent_browser_consent_not_now": "Не сейчас",
+  "ng_agent_browser_linux_notice": "Браузер агента недоступен на Linux.",
+  "ng_agent_browser_empty_hint": "Введите веб-адрес выше, чтобы войти или открыть сайт, затем верните управление Hermes.",
+  "ng_agent_browser_open_menu": "Открыть браузер агента",
+  "ng_agent_browser_enable_prompt_title": "Включить браузер агента?",
+  "ng_agent_browser_enable_and_open": "Включить и открыть",
+  "ng_agent_browser_dismiss": "Закрыть",
+  "ng_agent_browser_act_clicked": "Нажато «{target}»",
+  "ng_agent_browser_act_typed": "Ввод в «{target}»",
+  "ng_agent_browser_act_hovered": "Наведение на «{target}»",
+  "ng_agent_browser_act_pressed": "Нажата клавиша «{target}»",
+  "ng_agent_browser_act_scrolled": "Страница прокручена",
+  "ng_agent_browser_act_read": "Страница прочитана",
+  "ng_host_browser_chat_setting_title": "Показывать браузер хоста в чатах",
+  "ng_host_browser_chat_setting_subtitle": "Полоса над полем сообщения, пока Hermes пользуется браузером на своём компьютере. Нажмите на неё, чтобы наблюдать.",
+  "ng_host_browser_dock_open": "Смотреть браузер хоста",
+  "ng_host_browser_dock_using": "Hermes использует браузер",
+  "ng_host_browser_install": "Установить на этот сервер",
+  "ng_host_browser_install_confirm_title": "Установить плагин браузера хоста?",
+  "ng_host_browser_install_confirm_body": "Ares попросит этот сервер Hermes скачать плагин ares_browser_view с github.com/rusty4444/ares и включить его. Плагин добавляет страницы, с которых Ares читает изображение браузера, за входом самой панели управления. Он не добавляет инструментов и ничего не меняет для модели.",
+  "ng_host_browser_installing": "Установка…",
+  "ng_host_browser_install_failed": "Плагин не установлен.",
+  "ng_host_browser_restart_title": "Установлено. Перезапустите, чтобы завершить",
+  "ng_host_browser_restart_body": "Плагин уже на сервере, но этот Hermes загружает его только при запуске. Перезапустите шлюз в разделе «Хост» и вернитесь сюда. Перезапуск прерывает идущие чаты.",
+  "ng_host_browser_open_host": "Открыть «Хост»",
+  "ng_host_browser_setup_link": "Настроить на сервере",
+  "ng_core_handoff_title": "Завершение задач группы",
+  "ng_core_handoff_supported": "Подключённый сервер поддерживает передачу результатов завершённых задач группы.",
+  "ng_core_handoff_update": "Отсутствует поддержка Core. Обслуживание по SSH ниже проверит возможность безопасного обновления этого сервера. Плагины не добавляют эту функцию Core.",
+  "ng_core_handoff_unknown": "Не удалось проверить возможность Core этого сервера. Попыток обновления не было.",
+  "ng_server_plugins_title": "Плагины сервера",
+  "ng_server_plugins_more_subtitle": "Установите на Hermes то, что нужно функциям Ares",
+  "ng_server_plugins_intro": "Эти плагины работают на вашем сервере Hermes. Ares просит Hermes скачать плагин и включить его; без вашего подтверждения ничего не устанавливается.",
+  "ng_server_plugins_restart_note": "Если плагин не работает после установки, перезапустите шлюз в разделе «Хост». Перезапуск прерывает идущие чаты.",
+  "ng_server_plugins_state_on": "Установлен",
+  "ng_server_plugins_state_off": "Установлен, выключен",
+  "ng_server_plugins_state_missing": "Не установлен",
+  "ng_server_plugins_enable": "Включить",
+  "ng_server_plugins_confirm_title": "Установить {name}?",
+  "ng_server_plugins_confirm_body": "Ares попросит этот сервер Hermes скачать {name} с {source} и включить его.",
+  "ng_server_plugins_installed": "{name} установлен.",
+  "ng_server_plugins_unavailable": "Этот Hermes не позволяет просматривать и устанавливать плагины из Ares.",
+  "ng_server_plugins_also_needed": "Также нужно",
+  "ng_server_plugins_host_browser_for": "Браузер хоста: показывает браузер, которым Hermes пользуется на своём компьютере.",
+  "ng_server_plugins_camofox_for": "Браузер, которым управляет Hermes и который показывает браузер хоста.",
+  "ng_server_plugins_camofox_note": "Сервер браузера Camofox и переменная CAMOFOX_URL на сервере Hermes.",
+  "ng_server_plugins_mobile_push_for": "Фоновые уведомления через UnifiedPush.",
+  "ng_server_plugins_mobile_push_note": "Ключ подписи и настройки на сервере. См. руководство по настройке push.",
+  "ng_server_plugins_connector_for": "Связывает это устройство для push-уведомлений.",
+  "ng_server_plugins_connector_note": "Push-ретранслятор, доступный коннектору, например push-ретранслятор Ares.",
+  "ng_server_plugins_relay_for": "Доставляет уведомления коннектора в Ares.",
+  "ng_server_plugins_relay_note": "Сама служба ретранслятора, запускаемая на сервере скриптом install.sh из репозитория Ares.",
+  "ng_server_plugins_phone_for": "Управление телефоном, когда чат работает на этом сервере, а не на телефоне.",
+  "ng_server_plugins_phone_note": "Hermes с поддержкой клиентских инструментов. Старым серверам нужен патч из руководства по управлению телефоном.",
+  "ng_sidebar_agent_sessions_show": "Показать сессии агента {name}",
+  "ng_sidebar_agent_sessions_hide": "Скрыть сессии агента {name}",
+  "ng_room_settings": "Настройки комнаты",
+  "ng_room_image_section": "Изображение комнаты",
+  "ng_room_image_choose": "Выбрать изображение",
+  "ng_room_image_use_faces": "Использовать аватары участников",
+  "ng_room_image_device_only": "Это изображение хранится только на этом устройстве.",
+  "ng_room_image_too_large": "Изображение слишком большое. Выберите файл меньше 15 МБ.",
+  "ng_room_image_unreadable": "Не удалось прочитать изображение. Выберите PNG, JPEG, WebP или GIF.",
+  "ng_room_image_save_failed": "Не удалось сохранить изображение комнаты.",
+  "ng_room_name_section": "Название комнаты",
+  "ng_room_name_save": "Сохранить название",
+  "ng_room_name_saved": "Комната переименована.",
+  "ng_room_context_section": "Контекст комнаты",
+  "ng_room_context_optional": "Необязательно",
+  "ng_room_purpose_label": "Назначение",
+  "ng_room_purpose_hint": "Для чего нужна эта комната",
+  "ng_room_notes_label": "Общие заметки",
+  "ng_room_notes_hint": "Контекст, который должен учитывать каждый участник",
+  "ng_room_who_replies": "Кто отвечает",
+  "ng_room_routing_everyone": "Все",
+  "ng_room_routing_lead": "Ведущий",
+  "ng_room_routing_auto": "Авто",
+  "ng_room_lead_label": "Ведущий участник",
+  "ng_room_lead_required": "Выберите ведущего участника.",
+  "ng_room_context_next_message": "Участники увидят эти изменения со следующего сообщения.",
+  "ng_room_context_save": "Сохранить контекст",
+  "ng_room_context_saved": "Контекст комнаты сохранён.",
+  "ng_room_context_create_failed": "Комната создана, но не удалось сохранить её контекст: {error}",
+  "ng_room_members_section": "Участники",
+  "ng_room_members_idle_note": "Менять участников можно только пока комната не занята.",
+  "ng_room_members_peer_locked": "Агенты с других шлюзов остаются в этой комнате.",
+  "ng_room_members_save": "Сохранить участников",
+  "ng_room_members_saved": "Состав комнаты обновлён.",
+  "ng_room_changed_reloaded": "Эта комната изменилась. Загружены актуальные настройки.",
+  "ng_room_disband_section": "Опасная зона",
+  "ng_room_disband": "Распустить комнату",
+  "ng_room_disband_hint": "Роспуск навсегда закрывает эту комнату и останавливает её работу.",
+  "ng_room_disband_confirm_title": "Распустить «{name}»?",
+  "ng_room_disband_confirm_body": "Это действие необратимо. Вся текущая работа в этой комнате будет остановлена.",
+  "ng_room_disbanded": "Комната распущена.",
+  "ng_room_options": "Параметры для «{name}»",
+  "ng_room_no_server_settings": "Этот сервер Hermes не поддерживает изменение настроек комнаты из Ares.",
+  "ng_h1se_inbox_title": "Входящие",
+  "ng_h1se_inbox_running": "Выполняется",
+  "ng_h1se_inbox_unread": "Непрочитано",
+  "ng_h1se_inbox_unread_count": "Непрочитано: {count}",
+  "@ng_h1se_inbox_unread_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_inbox_no_preview": "Предпросмотр недоступен",
+  "ng_h1se_inbox_empty_title": "Входящие пусты",
+  "ng_h1se_inbox_empty_body": "Здесь появятся запланированные задачи с доставкой во входящие.",
+  "ng_h1se_inbox_load_failed": "Не удалось загрузить входящие",
+  "ng_h1se_inbox_mark_read": "Отметить как прочитанное",
+  "ng_h1se_inbox_mark_unread": "Отметить как непрочитанное",
+  "ng_h1se_inbox_mark_read_failed": "Не удалось обновить статус прочтения",
+  "ng_h1se_inbox_search_hint": "Фильтр входящих",
+  "ng_h1se_inbox_refresh": "Обновить входящие",
+  "ng_h1se_hk_title": "Обслуживание сессий",
+  "ng_h1se_hk_subtitle": "Статистика, массовое удаление, очистка, экспорт и импорт",
+  "ng_h1se_hk_stats_section": "Статистика хранилища",
+  "ng_h1se_hk_stat_total": "Всего",
+  "ng_h1se_hk_stat_active": "Активные",
+  "ng_h1se_hk_stat_archived": "В архиве",
+  "ng_h1se_hk_stat_messages": "Сообщения",
+  "ng_h1se_hk_actions_section": "Обслуживание",
+  "ng_h1se_hk_delete_empty": "Удалить пустые чаты ({count})",
+  "@ng_h1se_hk_delete_empty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_none": "Нет пустых чатов для удаления",
+  "ng_h1se_hk_delete_empty_confirm_title": "Удалить пустые чаты ({count})?",
+  "@ng_h1se_hk_delete_empty_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_confirm_body": "Будет безвозвратно удалено завершённых пустых чатов: {count}. Активные и архивные чаты сохранятся.",
+  "@ng_h1se_hk_delete_empty_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_deleted_empty_result": "Удалено пустых чатов: {count}.",
+  "@ng_h1se_hk_deleted_empty_result": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune": "Очистить старые чаты",
+  "ng_h1se_hk_prune_subtitle": "Удалить завершённые чаты старше указанного числа дней",
+  "ng_h1se_hk_prune_days_label": "Старше (дней)",
+  "ng_h1se_hk_prune_include_archived": "Включать архивные чаты",
+  "ng_h1se_hk_prune_preview": "Проверить количество",
+  "ng_h1se_hk_prune_invalid_days": "Укажите минимум 1 день.",
+  "ng_h1se_hk_prune_none_matched": "Нет завершённых чатов старше указанного срока.",
+  "ng_h1se_hk_prune_confirm_title": "Очистить чаты ({count})?",
+  "@ng_h1se_hk_prune_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_body": "Завершённых чатов старше {days} дн. будет удалено безвозвратно: {count}.",
+  "@ng_h1se_hk_prune_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_skipped": "Активных чатов будет пропущено: {skipped}.",
+  "@ng_h1se_hk_prune_confirm_skipped": {
+    "placeholders": {
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_done": "Очищено чатов: {count}.",
+  "@ng_h1se_hk_prune_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import": "Импорт чатов (JSON)",
+  "ng_h1se_hk_import_subtitle": "Восстановить экспортированные JSON-файлы сессий в этот профиль",
+  "ng_h1se_hk_import_done": "Импортировано чатов: {imported} (пропущено: {skipped}).",
+  "@ng_h1se_hk_import_done": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import_invalid": "Этот файл не является корректным JSON-экспортом сессии.",
+  "ng_h1se_hk_export_chat": "Экспортировать чат в JSON",
+  "ng_h1se_hk_export_saved": "Чат экспортирован в JSON.",
+  "ng_h1se_hk_chats_section": "Чаты",
+  "ng_h1se_hk_select_all": "Выбрать все",
+  "ng_h1se_hk_clear_selection": "Сбросить",
+  "ng_h1se_hk_delete_selected": "Удалить выбранные ({count})",
+  "@ng_h1se_hk_delete_selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_title": "Удалить чаты ({count})?",
+  "@ng_h1se_hk_bulk_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_body": "Выбранных чатов будет удалено безвозвратно: {count}.",
+  "@ng_h1se_hk_bulk_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted": "Удалено чатов: {count}.",
+  "@ng_h1se_hk_bulk_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted_with_skipped": "Удалено чатов: {deleted} (активных пропущено: {skipped}).",
+  "@ng_h1se_hk_bulk_deleted_with_skipped": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_unavailable": "Обслуживание сессий недоступно",
+  "ng_h1se_hk_unavailable_body": "Этот сервер Hermes не поддерживает маршруты обслуживания сессий.",
+  "ng_h1se_hk_load_failed": "Не удалось загрузить данные обслуживания сессий",
+  "ng_h1se_undo_last_turn": "Отменить последний шаг",
+  "ng_h1se_undo_done": "Последний шаг отменён (удалено сообщений: {count}).",
+  "@ng_h1se_undo_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_undo_nothing": "Нечего отменять.",
+  "ng_h1se_undo_usage": "Использование: /undo [N] (положительное целое число шагов).",
+  "ng_h1se_undo_busy_running": "Сначала остановите текущий ответ, затем отмените.",
+  "ng_h1se_undo_busy_compressing": "Выполняется /compress; попробуйте отменить после завершения.",
+  "ng_h1se_queue_held_banner": "Очередь приостановлена после остановки",
+  "ng_h1se_queue_held_count": "Очередь приостановлена после остановки (ожидает: {count})",
+  "@ng_h1se_queue_held_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_queue_resume": "Возобновить очередь",
+  "ng_h1se_queue_resumed": "Очередь возобновлена.",
+  "ng_h1se_queue_held_subtitle": "Сообщения в очереди останутся на паузе, пока вы не возобновите её или не отправите новое сообщение.",
+  "ng_h1tt_show_all": "Показать всё",
+  "ng_h1tt_show_all_with_size": "Показать всё ({size})",
+  "@ng_h1tt_show_all_with_size": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_loading_full_message": "Загрузка полного сообщения…",
+  "ng_h1tt_full_message_failed": "Не удалось загрузить полное сообщение",
+  "ng_h1tt_retry": "Повторить",
+  "ng_h1tt_load_more_prompts": "Загрузить ещё запросы",
+  "ng_h1tt_viewing_earlier_history": "Просмотр более ранней истории",
+  "ng_h1tt_jump_to_latest": "Перейти к последнему",
+  "ng_h1tt_timeline_count": "{loaded} из {total} запросов",
+  "@ng_h1tt_timeline_count": {
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1tt_timeline_loading_page": "Переход к запросу…",
+  "ng_h1tt_timeline_jump_failed": "Не удалось загрузить эту часть переписки",
+  "ng_h1tt_sticky_prompt_label": "Перейти к запросу: {preview}",
+  "@ng_h1tt_sticky_prompt_label": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_rail_label": "Лента разговора",
+  "ng_h1tt_timeline_marker_label": "Запрос {index} из {total}: {preview}",
+  "@ng_h1tt_timeline_marker_label": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_position": "{index} / {total}",
+  "@ng_h1tt_timeline_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1pa_search_hint": "Найдите команду или вставьте идентификатор сеанса",
+  "ng_h1pa_cache_warm": "Кеш запроса активен ещё {time}",
+  "@ng_h1pa_cache_warm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1pa_cache_cold": "Кеш запроса устарел",
+  "ng_h1pa_turn_time": "Время хода: {time}",
+  "@ng_h1pa_turn_time": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_title": "Удалить {name}?",
+  "@ng_h1ad_mcp_remove_server_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_body": "Это удалит {name} из списка MCP-серверов этого профиля.",
+  "@ng_h1ad_mcp_remove_server_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_sign_in": "Войти",
+  "ng_h1ad_mcp_oauth_title": "Вход в {name}",
+  "@ng_h1ad_mcp_oauth_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_starting": "Запуск входа через OAuth...",
+  "ng_h1ad_mcp_oauth_waiting": "Завершите вход в браузере, затем вернитесь сюда.",
+  "ng_h1ad_mcp_oauth_open_browser": "Открыть в браузере",
+  "ng_h1ad_mcp_oauth_browser_failed": "Не удалось автоматически открыть браузер. Откройте эту ссылку вручную:",
+  "ng_h1ad_mcp_oauth_approved": "Выполнен вход в {name}.",
+  "@ng_h1ad_mcp_oauth_approved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_approved_tools": "Выполнен вход в {name} (доступно инструментов: {count}).",
+  "@ng_h1ad_mcp_oauth_approved_tools": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_failed": "Ошибка входа: {error}",
+  "@ng_h1ad_mcp_oauth_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_timeout": "Истекло время ожидания авторизации в браузере.",
+  "ng_h1ad_mcp_oauth_cancelled": "Вход отменён.",
+  "ng_h1ad_mcp_tool_filter": "Фильтр инструментов",
+  "ng_h1ad_mcp_tool_filter_title": "Фильтр инструментов для {name}",
+  "@ng_h1ad_mcp_tool_filter_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_mode": "Режим фильтрации",
+  "ng_h1ad_mcp_filter_all": "Все инструменты",
+  "ng_h1ad_mcp_filter_include": "Включить только указанные инструменты",
+  "ng_h1ad_mcp_filter_exclude": "Исключить указанные инструменты",
+  "ng_h1ad_mcp_filter_names_label": "Имена инструментов (по одному на строку или через запятую)",
+  "ng_h1ad_mcp_filter_load_tools": "Загрузить инструменты сервера",
+  "ng_h1ad_mcp_filter_summary_include": "Включено: {count}",
+  "@ng_h1ad_mcp_filter_summary_include": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_summary_exclude": "Исключено: {count}",
+  "@ng_h1ad_mcp_filter_summary_exclude": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_plugin_badge": "Плагин: {plugin}",
+  "@ng_h1ad_mcp_plugin_badge": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_badge": "OAuth",
+  "ng_h1ad_mcp_error_not_removed": "Сервер не был удалён.",
+  "ng_h1ad_mcp_error_oauth_missing": "Шлюз не вернул поток OAuth.",
+  "ng_h1ad_mcp_error_invalid_auth_url": "Шлюз вернул недопустимый URL авторизации.",
+  "ng_h1ad_mcp_error_filter_not_saved": "Фильтр инструментов не был сохранён.",
+  "ng_h1ad_ts_api_keys": "API-ключи",
+  "ng_h1ad_ts_api_keys_note": "Ключи доступны только для записи и никогда не считываются обратно в приложение.",
+  "ng_h1ad_ts_key_set": "Настроен",
+  "ng_h1ad_ts_key_not_set": "Не задан",
+  "ng_h1ad_ts_key_hint_replace": "Введите новое значение для замены",
+  "ng_h1ad_ts_key_hint_enter": "Введите API-ключ",
+  "ng_h1ad_ts_save_keys": "Сохранить API-ключи",
+  "ng_h1ad_ts_keys_saved": "API-ключи сохранены.",
+  "ng_h1ad_ts_model_section": "Модель",
+  "ng_h1ad_ts_model_label": "Модель генерации",
+  "ng_h1ad_ts_model_saved": "Модель обновлена.",
+  "ng_h1ad_ts_error_enter_key": "Введите хотя бы один API-ключ.",
+  "ng_h1ad_ts_error_toggle_failed": "Не удалось обновить набор инструментов.",
+  "ng_h1ad_ts_error_keys_not_saved": "API-ключи не были сохранены.",
+  "ng_h1ad_ts_error_choose_model": "Выберите модель.",
+  "ng_h1ad_ts_error_model_not_saved": "Модель не была сохранена.",
+  "ng_h1ad_hub_check_updates": "Проверить обновления",
+  "ng_h1ad_hub_checking_updates": "Проверка обновлений...",
+  "ng_h1ad_hub_updates_available": "Доступно обновлений навыков: {count}",
+  "@ng_h1ad_hub_updates_available": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_no_updates": "Все навыки из хаба актуальны.",
+  "ng_h1ad_hub_update_badge": "Доступно обновление",
+  "ng_h1ad_hub_section_title": "Skills Hub",
+  "ng_h1ad_hub_tab_official": "Официальный каталог",
+  "ng_h1ad_hub_tab_search": "Поиск в хабе",
+  "ng_h1ad_hub_source_label": "Источник",
+  "ng_h1ad_hub_source_all": "Все источники",
+  "ng_h1ad_hub_source_rate_limited": "{label} (ограничение запросов)",
+  "@ng_h1ad_hub_source_rate_limited": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_search_label": "Поиск навыков",
+  "ng_h1ad_hub_search_button": "Найти",
+  "ng_h1ad_hub_featured": "Рекомендуемые",
+  "ng_h1ad_hub_no_results": "Подходящие навыки не найдены.",
+  "ng_h1ad_hub_empty_official": "Официальные дополнительные навыки не найдены.",
+  "ng_h1ad_hub_timed_out": "Превышено время ожидания источников: {sources}",
+  "@ng_h1ad_hub_timed_out": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview": "Предпросмотр",
+  "ng_h1ad_hub_preview_loading": "Загрузка предпросмотра навыка...",
+  "ng_h1ad_hub_preview_files": "Файлы ({count})",
+  "@ng_h1ad_hub_preview_files": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview_empty_md": "У этого навыка нет содержимого SKILL.md.",
+  "ng_h1ad_hub_installed": "Установлен",
+  "ng_h1ad_hub_uninstall_title": "Удалить {name}?",
+  "@ng_h1ad_hub_uninstall_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall_body": "Это удалит навык из хаба {name} из этого профиля.",
+  "@ng_h1ad_hub_uninstall_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall": "Удалить",
+  "ng_h1ad_hub_error_preview_missing": "Предпросмотр навыка не был возвращён.",
+  "ng_h1ad_mcp_edit_config": "Редактировать конфигурацию",
+  "ng_h1ad_mcp_config_title": "Конфигурация MCP",
+  "ng_h1ad_mcp_config_hint": "Редактирует раздел mcp_servers в config.yaml. Серверы из плагинов управляются отдельно.",
+  "ng_h1ad_mcp_config_loading": "Загрузка конфигурации...",
+  "ng_h1ad_mcp_config_save": "Сохранить",
+  "ng_h1ad_mcp_config_saving": "Сохранение...",
+  "ng_h1ad_mcp_config_discard_title": "Отменить несохранённые изменения?",
+  "ng_h1ad_mcp_config_discard_body": "Ваши изменения конфигурации MCP не были сохранены.",
+  "ng_h1ad_mcp_config_keep_editing": "Продолжить редактирование",
+  "ng_h1ad_mcp_config_discard": "Отменить изменения",
+  "ng_h1ad_mcp_config_parse_error": "Некорректный JSON в строке {line}, столбце {column}: {error}",
+  "@ng_h1ad_mcp_config_parse_error": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_root_object": "Конфигурация должна быть JSON-объектом.",
+  "ng_h1ad_mcp_config_wrap_server": "Поместите запись сервера внутрь mcpServers с именем сервера.",
+  "ng_h1ad_mcp_config_wrapper_object": "mcpServers должен быть JSON-объектом, сопоставляющим имена серверов их настройкам.",
+  "ng_h1ad_mcp_config_entry_name_empty": "У каждого сервера MCP должно быть непустое имя.",
+  "ng_h1ad_mcp_config_entry_object": "Сервер '{name}' должен быть JSON-объектом.",
+  "@ng_h1ad_mcp_config_entry_object": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_notice": "Некоторые значения учётных данных были скрыты при загрузке ({fields}). Перед сохранением замените каждое скрытое значение реальным секретом или ссылкой на переменную окружения.",
+  "@ng_h1ad_mcp_config_redacted_notice": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_refuse": "Нельзя сохранить скрытые учётные данные ({fields}). Замените их реальным секретом или ссылкой на переменную окружения.",
+  "@ng_h1ad_mcp_config_redacted_refuse": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_error_config_not_saved": "Конфигурация MCP не была сохранена.",
+  "ng_h1ad_mcp_error_redacted_credentials": "Нельзя сохранить скрытые учётные данные. Замените их реальным секретом или ссылкой на переменную окружения.",
+  "ng_h1ad_skill_new": "Новый навык",
+  "ng_h1ad_skill_create_title": "Новый навык",
+  "ng_h1ad_skill_create_hint": "Создаёт локальный файл SKILL.md для этого профиля.",
+  "ng_h1ad_skill_name_label": "Имя",
+  "ng_h1ad_skill_name_hint": "my-skill",
+  "ng_h1ad_skill_category_label": "Категория (необязательно)",
+  "ng_h1ad_skill_category_hint": "devops",
+  "ng_h1ad_skill_description_label": "Описание",
+  "ng_h1ad_skill_description_helper": "Короткая фраза-триггер (лимит индекса по умолчанию 60 символов, максимум 1024 символа).",
+  "ng_h1ad_skill_body_label": "Инструкции (содержимое SKILL.md)",
+  "ng_h1ad_skill_create_button": "Создать навык",
+  "ng_h1ad_skill_creating": "Создание...",
+  "ng_h1ad_skill_discard_title": "Отменить создание навыка?",
+  "ng_h1ad_skill_discard_body": "Черновик навыка ещё не создан.",
+  "ng_h1ad_skill_err_name_required": "Укажите имя навыка.",
+  "ng_h1ad_skill_err_name_too_long": "Имя навыка не должно превышать {max} символов.",
+  "@ng_h1ad_skill_err_name_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_name_invalid": "Используйте строчные латинские буквы, цифры, дефисы, точки и подчёркивания; имя должно начинаться с буквы или цифры.",
+  "ng_h1ad_skill_err_category_too_long": "Категория не должна превышать {max} символов.",
+  "@ng_h1ad_skill_err_category_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_category_invalid": "Категория должна быть одним именем из строчных букв, цифр, дефисов, точек и подчёркиваний.",
+  "ng_h1ad_skill_err_description_required": "Укажите описание.",
+  "ng_h1ad_skill_err_description_too_long": "Описание не должно превышать {max} символов.",
+  "@ng_h1ad_skill_err_description_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_body_required": "Введите инструкции для навыка.",
+  "ng_h1ad_skill_err_content_too_long": "Содержимое SKILL.md превышает {max} символов.",
+  "@ng_h1ad_skill_err_content_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_error_not_created": "Навык не был создан.",
+  "ng_h1cr_remove_reference": "Удалить {label}",
+  "@ng_h1cr_remove_reference": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cr_mention_session_meta": "Связать прошлый чат",
+  "ng_h1cr_no_matching_sessions": "Подходящих чатов нет",
+  "ng_h1cr_untitled_chat": "Чат без названия",
+  "ng_h1cr_add_to_chat": "Добавить в чат",
+  "ng_h1ev_restoring_history": "Восстановление истории чата…",
+  "ng_h1ev_restore_history_failed": "Не удалось восстановить историю чата.",
+  "ng_h1vs_streaming_dictation_live": "Живая транскрипция",
+  "ng_h1vs_streaming_tts_speaking": "Озвучивание в реальном времени",
+  "ng_h1vs_stop_speaking": "Остановить озвучивание",
+  "ng_h1ba_annotate_button": "Аннотировать",
+  "ng_h1ba_annotate_stop": "Остановить аннотации",
+  "ng_h1ba_annotate_banner_hint": "Нажмите на элемент или выделите область рамкой",
+  "ng_h1ba_annotate_add_to_chat": "Добавить в чат ({count})",
+  "@ng_h1ba_annotate_add_to_chat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_area": "Область ({width}×{height})",
+  "@ng_h1ba_annotate_pin_area": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_remove_pin": "Удалить метку {number}",
+  "@ng_h1ba_annotate_remove_pin": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_dialog_title": "Метка {number}",
+  "@ng_h1ba_annotate_pin_dialog_title": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_note_hint": "Добавьте комментарий для Hermes…",
+  "ng_h1ba_annotate_save_note": "Сохранить",
+  "ng_h1ba_annotate_cap_reached": "Достигнут лимит меток ({max})",
+  "@ng_h1ba_annotate_cap_reached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_no_screenshot_platform": "Снимок экрана недоступен на этой платформе",
+  "ng_h1ba_annotate_no_screenshot_secret": "Снимок пропущен (конфиденциальное поле)",
+  "ng_h1ba_annotate_no_screenshot_failed": "Снимок экрана недоступен",
+  "ng_h1ba_annotate_added_to_chat": "Добавлено в черновик чата",
+  "ng_h1ba_annotate_failed": "Не удалось запустить режим аннотаций",
+  "ng_h1ba_annotate_done": "Готово",
+  "ng_h1ba_annotate_no_screenshot_zoom": "Снимок пропущен (масштаб страницы или несоответствие области просмотра)",
+  "ng_h1mg_wa_setup_title": "Привязать WhatsApp по QR-коду",
+  "ng_h1mg_wa_setup_subtitle": "Привяжите WhatsApp с помощью QR-кода в этом профиле",
+  "ng_h1mg_wa_mode_label": "Режим WhatsApp",
+  "ng_h1mg_wa_mode_bot": "Отдельный бот",
+  "ng_h1mg_wa_mode_self_chat": "Чат с собой",
+  "ng_h1mg_wa_allowed_users_label": "Разрешённые номера телефонов (необязательно, через запятую)",
+  "ng_h1mg_wa_reset_session": "Заменить существующую сессию WhatsApp",
+  "ng_h1mg_wa_start": "Начать привязку по QR",
+  "ng_h1mg_wa_cancel": "Отменить привязку",
+  "ng_h1mg_wa_starting": "Запуск привязки WhatsApp…",
+  "ng_h1mg_wa_installing": "Установка моста WhatsApp…",
+  "ng_h1mg_wa_scan_hint": "Откройте WhatsApp на телефоне, нажмите «Связанные устройства» и отсканируйте этот код.",
+  "ng_h1mg_wa_qr_semantics": "QR-код привязки WhatsApp",
+  "ng_h1mg_wa_connected": "WhatsApp привязан",
+  "ng_h1mg_wa_linked_account": "Привязанный аккаунт: {account}",
+  "@ng_h1mg_wa_linked_account": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_wa_apply": "Сохранить и включить WhatsApp",
+  "ng_h1mg_wa_expired": "Срок действия этого QR-кода WhatsApp истёк. Начните новую привязку, чтобы повторить попытку.",
+  "ng_h1mg_wa_start_again": "Начать снова",
+  "ng_h1mg_wa_busy": "Другая настройка WhatsApp уже активна или WhatsApp сейчас используется.",
+  "ng_h1mg_wa_not_ready": "WhatsApp ещё завершает привязку. Подождите немного и попробуйте сохранить снова.",
+  "ng_h1mg_wa_failed": "Не удалось привязать WhatsApp. Начните новую привязку, чтобы повторить попытку.",
+  "ng_h1mg_wa_saved_restarting": "WhatsApp сохранён и включён. Запрошен перезапуск шлюза.",
+  "ng_h1mg_wa_saved_restart_required": "WhatsApp сохранён и включён. Всё ещё требуется перезапуск шлюза.",
+  "ng_h1mg_wa_cancelled": "Привязка WhatsApp отменена.",
+  "ng_h1mg_wa_poll_retrying": "Всё ещё ожидаем WhatsApp. Повторная попытка…",
+  "ng_h1mg_wa_close": "Закрыть",
+  "ng_h1mg_room_members_range_note": "В комнате может быть от 2 до 6 участников.",
+  "ng_h1mg_room_members_max_reached": "Выбрано максимум 6 участников.",
+  "ng_h1mg_room_pending_actions_title": "Ожидающие действия комнаты",
+  "ng_h1mg_room_approval_prompt": "{name} запрашивает подтверждение",
+  "@ng_h1mg_room_approval_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_approval_action_label": "Действие",
+  "ng_h1mg_room_approval_command_label": "Команда",
+  "ng_h1mg_room_approval_details_missing": "Сведения о подтверждении неполные. Обновите перед разрешением.",
+  "ng_h1mg_room_approval_allow_once": "Разрешить один раз",
+  "ng_h1mg_room_approval_deny": "Отклонить",
+  "ng_h1mg_room_approval_blocks_send": "Обработайте ожидающее подтверждение перед отправкой нового сообщения.",
+  "ng_h1mg_room_retry_prompt": "{name} требует подтверждения для повтора",
+  "@ng_h1mg_room_retry_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_retry_action": "Повторить",
+  "ng_h1mg_room_discard_prompt": "У {name} незавершённый ход с неизвестным результатом",
+  "@ng_h1mg_room_discard_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_discard_action": "Отбросить",
+  "ng_h1mg_room_discard_confirm_title": "Отбросить ход с неизвестным результатом?",
+  "ng_h1mg_room_discard_confirm_body": "Ход для {name}, возможно, уже начался. Отбрасывание уберёт его из этой комнаты.",
+  "@ng_h1mg_room_discard_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_paused": "Пауза после {count} сообщений",
+  "@ng_h1mg_room_continue_paused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_action": "Продолжить",
+  "ng_h1mg_room_continued_notice": "Обсуждение продолжено",
+  "ng_h1mg_room_attach_file": "Прикрепить файл",
+  "ng_h1mg_room_uploading_attachment": "Загрузка вложения…",
+  "ng_h1mg_room_attachment_too_large": "Вложение превышает ограничение в 15 МБ.",
+  "ng_h1mg_room_attachment_limit_reached": "До 8 вложений в одном сообщении.",
+  "ng_h1mg_room_attachment_upload_failed": "Не удалось загрузить вложение.",
+  "ng_h1mg_room_attachment_download": "Скачать {name}",
+  "@ng_h1mg_room_attachment_download": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_saved": "Файл {name} сохранён.",
+  "@ng_h1mg_room_attachment_saved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_download_failed": "Не удалось скачать вложение.",
+  "ng_h1mg_room_remove_attachment": "Удалить {name}",
+  "@ng_h1mg_room_remove_attachment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_action_failed": "Ошибка действия комнаты: {detail}",
+  "@ng_h1mg_room_action_failed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_disbanded_notice": "Эта комната расформирована и доступна только для чтения.",
+  "ng_h1mg_channel_test_action": "Проверить подключение",
+  "ng_h1mg_channel_testing": "Проверка…",
+  "ng_h1mg_channel_test_unsupported": "Проверка подключения не поддерживается этим шлюзом.",
+  "ng_h1mg_channel_test_failed": "Не удалось проверить подключение.",
+  "ng_h1mg_channel_relay_managed_badge": "Общий бот-ретранслятор",
+  "ng_h1mg_catalog_section_title": "Доступные платформы сообщений",
+  "ng_h1mg_catalog_badge_official": "Официальный",
+  "ng_h1mg_catalog_badge_verified": "Проверенный",
+  "ng_h1mg_catalog_disclosure_label": "Примечание",
+  "ng_h1mg_catalog_install_action": "Установить",
+  "ng_h1mg_catalog_installing": "Установка…",
+  "ng_h1mg_catalog_install_confirm_title": "Установить {title}?",
+  "@ng_h1mg_catalog_install_confirm_title": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_confirm_body": "Установить и включить плагин сообщений {title} в {scope}?",
+  "@ng_h1mg_catalog_install_confirm_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_blocked_command": "Установите из терминала: {command}",
+  "@ng_h1mg_catalog_blocked_command": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_installed_success": "Плагин {title} установлен и включён.",
+  "@ng_h1mg_catalog_installed_success": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_failed": "Не удалось установить {title}.",
+  "@ng_h1mg_catalog_install_failed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_section_title": "Messaging Relay",
+  "ng_h1mg_relay_section_subtitle": "Привяжите учётные записи чата к общему боту этого шлюза.",
+  "ng_h1mg_relay_not_ready": "Messaging Relay ещё не готов. Убедитесь, что шлюз запущен, и повторите попытку.",
+  "ng_h1mg_relay_not_configured": "На этом экземпляре нет активных платформ ретрансляции.",
+  "ng_h1mg_relay_portal_managed": "Учётные записи для этого агента привязываются через Nous Portal.",
+  "ng_h1mg_relay_open_portal": "Открыть Portal",
+  "ng_h1mg_relay_linked_accounts": "Привязанные учётные записи",
+  "ng_h1mg_relay_no_linked_accounts": "Привязанных учётных записей пока нет.",
+  "ng_h1mg_relay_link_action": "Привязать {platform}",
+  "@ng_h1mg_relay_link_action": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_another": "Привязать ещё один аккаунт {platform}",
+  "@ng_h1mg_relay_link_another": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_send_command_hint": "Отправьте эту одноразовую команду общему боту:",
+  "ng_h1mg_relay_copy_command": "Скопировать команду",
+  "ng_h1mg_relay_copied": "Команда скопирована.",
+  "ng_h1mg_relay_open_bot": "Открыть общего бота",
+  "ng_h1mg_relay_qr_semantics": "QR-код для открытия общего бота {platform}",
+  "@ng_h1mg_relay_qr_semantics": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_waiting": "Ожидание подтверждения привязки…",
+  "ng_h1mg_relay_linked_success": "Аккаунт {platform} привязан.",
+  "@ng_h1mg_relay_linked_success": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_expired": "Срок действия кода привязки истёк. Начните снова, чтобы получить новый код.",
+  "ng_h1mg_relay_link_refused": "Запрос на привязку отклонён.",
+  "ng_h1mg_relay_link_no_new_account": "Новый аккаунт {platform} не был привязан.",
+  "@ng_h1mg_relay_link_no_new_account": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_cancel_link": "Отменить привязку",
+  "ng_h1mg_relay_unlink_action": "Отвязать",
+  "ng_h1mg_relay_unlink_confirm_title": "Отвязать аккаунт?",
+  "ng_h1mg_relay_unlink_confirm_body": "Удалить {account} из {platform}? Он перестанет доставлять сообщения этому агенту до повторной привязки.",
+  "@ng_h1mg_relay_unlink_confirm_body": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_unlinked_success": "Аккаунт отвязан.",
+  "ng_h1mg_relay_open_url_failed": "Не удалось открыть ссылку в браузере.",
+  "ng_h1mg_relay_request_failed": "Не удалось выполнить операцию ретранслятора.",
+  "ng_h1cp_cloud_machines_title": "Облачные машины",
+  "ng_h1cp_cloud_refresh": "Обновить",
+  "ng_h1cp_cloud_no_accounts": "Войдите в Nous Portal из Hermes, чтобы видеть здесь свои облачные машины.",
+  "ng_h1cp_cloud_no_machines": "В этой команде пока нет облачных машин.",
+  "ng_h1cp_cloud_scope_required": "Этот вход выполнен до появления доступа к Hermes Cloud. Войдите в Nous снова, чтобы управлять облачными машинами.",
+  "ng_h1cp_cloud_list_stale": "Не удалось обновить список машин. Показан последний сохранённый список.",
+  "ng_h1cp_cloud_load_failed": "Не удалось загрузить облачные машины Hermes Cloud.",
+  "ng_h1cp_cloud_status_running": "Работает",
+  "ng_h1cp_cloud_status_sleeping": "Спит",
+  "ng_h1cp_cloud_status_starting": "Запускается",
+  "ng_h1cp_cloud_status_stopped": "Остановлена",
+  "ng_h1cp_cloud_status_error": "Ошибка",
+  "ng_h1cp_cloud_health_degraded": "Снижена",
+  "ng_h1cp_cloud_health_unhealthy": "Неисправна",
+  "ng_h1cp_cloud_this_device": "Это устройство",
+  "ng_h1cp_cloud_this_device_desc": "Шлюз, к которому вы сейчас подключены.",
+  "ng_h1cp_cloud_missing": "Больше нет в этой команде",
+  "ng_h1cp_cloud_disconnected": "Отключена",
+  "ng_h1cp_cloud_connect": "Подключиться",
+  "ng_h1cp_cloud_start": "Запустить",
+  "ng_h1cp_cloud_reconnect": "Переподключить",
+  "ng_h1cp_cloud_start_confirm_title": "Запустить облачную машину?",
+  "ng_h1cp_cloud_start_confirm_body": "Запуск пробудит {name} в Hermes Cloud и будет расходовать баланс Nous Cloud во время работы.",
+  "@ng_h1cp_cloud_start_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_start_min_balance": "Минимальный требуемый баланс по данным сервера: {amount}.",
+  "@ng_h1cp_cloud_start_min_balance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_started": "{name} работает.",
+  "@ng_h1cp_cloud_started": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_starting_notice": "{name} запускается. Обновите список чуть позже, чтобы подключиться, когда машина будет готова.",
+  "@ng_h1cp_cloud_starting_notice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_connected": "Машина {name} сохранена и авторизована.",
+  "@ng_h1cp_cloud_connected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_reconnected": "Машина {name} переподключена.",
+  "@ng_h1cp_cloud_reconnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_insufficient_balance": "Недостаточно средств для запуска этой машины. Пополните баланс на Nous Portal и повторите попытку.",
+  "ng_h1cp_cloud_err_insufficient_balance_min": "Для запуска этой машины требуется баланс не менее {amount}. Пополните баланс на Nous Portal и повторите попытку.",
+  "@ng_h1cp_cloud_err_insufficient_balance_min": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_rate_limited": "Слишком много запросов к Hermes Cloud. Подождите немного и повторите попытку.",
+  "ng_h1cp_cloud_err_rate_limited_wait": "Hermes Cloud ограничивает частоту запросов. Повторите через {seconds} с.",
+  "@ng_h1cp_cloud_err_rate_limited_wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_signin_required": "Срок входа в Nous Portal истёк. Войдите снова на шлюзе.",
+  "ng_h1cp_cloud_err_forbidden": "У вашей учётной записи нет прав на это действие с данной машиной.",
+  "ng_h1cp_cloud_err_not_ready": "Эта машина ещё не готова. Обновите список и повторите попытку.",
+  "ng_h1cp_cloud_err_not_found": "Этой машины больше нет в команде. Обновите список.",
+  "ng_h1cp_cloud_err_busy": "Эта машина занята другим изменением. Повторите попытку чуть позже.",
+  "ng_h1cp_cloud_err_unreachable": "Не удалось связаться с Nous Portal. Проверьте подключение шлюза и повторите попытку.",
+  "ng_h1cp_billing_usage_title": "Использование",
+  "ng_h1cp_billing_usage_plan": "Тариф",
+  "ng_h1cp_billing_usage_topup": "Пополнение",
+  "ng_h1cp_billing_usage_bar_summary": "Осталось {remaining} из {total} (потрачено {spent})",
+  "@ng_h1cp_billing_usage_bar_summary": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_pct_used": "Использовано {pct}%",
+  "@ng_h1cp_billing_usage_pct_used": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_total_spendable": "Всего доступно: {amount}",
+  "@ng_h1cp_billing_usage_total_spendable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_renews": "Продление: {when}",
+  "@ng_h1cp_billing_usage_renews": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_load": "Проверить использование",
+  "ng_h1cp_billing_usage_refresh": "Обновить использование",
+  "ng_h1cp_billing_step_up_title": "Подтвердить удалённые списания",
+  "ng_h1cp_billing_step_up_needed": "Для этого действия сначала требуется подтверждение биллинга в Nous Portal.",
+  "ng_h1cp_billing_step_up_start": "Подтвердить в браузере",
+  "ng_h1cp_billing_step_up_waiting": "Ожидание кода подтверждения от шлюза…",
+  "ng_h1cp_billing_step_up_enter_code": "Откройте Nous Portal и введите код {code}, чтобы разрешить доступ к биллингу.",
+  "@ng_h1cp_billing_step_up_enter_code": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_step_up_open": "Открыть страницу подтверждения",
+  "ng_h1cp_billing_step_up_copy_code": "Копировать код",
+  "ng_h1cp_billing_step_up_code_copied": "Код подтверждения скопирован.",
+  "ng_h1cp_billing_step_up_cancel": "Отменить подтверждение",
+  "ng_h1cp_billing_step_up_granted": "Удалённые списания разрешены. Теперь вы можете повторить изменение.",
+  "ng_h1cp_billing_step_up_denied": "Разрешение на удалённые списания не выдано. Убедитесь, что у вас права администратора, и разрешите удалённые списания в Nous Portal.",
+  "ng_h1cp_billing_step_up_expired": "Срок действия кода истёк до подтверждения. Запустите подтверждение заново.",
+  "ng_h1cp_billing_step_up_cancelled": "Подтверждение удалённых списаний отменено.",
+  "ng_h1cp_billing_step_up_unsupported": "Этот шлюз не поддерживает подтверждение биллинга в приложении. Управляйте биллингом в Nous Portal.",
+  "ng_h1cp_billing_upgrade_ready": "При этом переходе с карты сразу спишется оплата. Проверьте сумму перед подтверждением.",
+  "ng_h1cp_billing_upgrade_action": "Перейти на тариф сейчас",
+  "ng_h1cp_billing_upgrade_confirm_title": "Подтвердить переход на тариф",
+  "ng_h1cp_billing_upgrade_confirm_amount": "Перейти на {plan} ({price}/мес.) и списать {amount} сейчас с привязанной карты?",
+  "@ng_h1cp_billing_upgrade_confirm_amount": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated": "Перейти на {plan} ({price}/мес.) и списать пропорциональную сумму сейчас с привязанной карты?",
+  "@ng_h1cp_billing_upgrade_confirm_prorated": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_amount_no_price": "Перейти на {plan} и списать {amount} сейчас с привязанной карты?",
+  "@ng_h1cp_billing_upgrade_confirm_amount_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated_no_price": "Перейти на {plan} и списать пропорциональную сумму сейчас с привязанной карты?",
+  "@ng_h1cp_billing_upgrade_confirm_prorated_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_credits_delta": "Изменение ежемесячных кредитов: {delta}",
+  "@ng_h1cp_billing_upgrade_credits_delta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_done": "Выполнен переход на {plan}.",
+  "@ng_h1cp_billing_upgrade_done": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_already": "Тариф {plan} уже активен.",
+  "@ng_h1cp_billing_upgrade_already": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_requires_action": "Для завершения перехода требуется дополнительное подтверждение оплаты в браузере.",
+  "ng_h1cp_billing_upgrade_open_recovery": "Завершить подтверждение в браузере",
+  "ng_h1cp_billing_upgrade_payment_failed": "Оплата перехода не прошла. Обновите способ оплаты в Nous Portal и повторите попытку.",
+  "ng_h1cp_billing_upgrade_unknown": "Не удалось подтвердить статус перехода. Обновите статус перед повторной попыткой, чтобы избежать двойного списания.",
+  "ng_h1cp_billing_upgrade_retry": "Повторить тот же переход",
+  "ng_h1cp_billing_upgrade_retry_body": "Повторить тот же запрос на переход с тем же ключом идемпотентности? Новый переход создан не будет.",
+  "ng_h1cp_billing_upgrade_unsupported": "Этот шлюз не поддерживает смену тарифа с доплатой в приложении. Перейдите в Nous Portal.",
+  "ng_h1cp_billing_pending_cancel": "Отмена вашего тарифа {plan} запланирована на {when}.",
+  "@ng_h1cp_billing_pending_cancel": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_pending_downgrade": "Переход вашего тарифа на {plan} запланирован на {when}.",
+  "@ng_h1cp_billing_pending_downgrade": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_action": "Возобновить подписку",
+  "ng_h1cp_billing_keep_plan_action": "Оставить текущий тариф",
+  "ng_h1cp_billing_resume_confirm_title": "Возобновить подписку?",
+  "ng_h1cp_billing_resume_confirm_price": "Отменить запланированное изменение и оставить автоматическое продление {plan} ({price}/мес.)?",
+  "@ng_h1cp_billing_resume_confirm_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_confirm": "Отменить запланированное изменение и оставить автоматическое продление {plan}?",
+  "@ng_h1cp_billing_resume_confirm": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_done": "Подписка возобновлена. Текущий тариф остаётся активным.",
+  "ng_h1cp_billing_auth_expired": "Сеанс биллинга Nous Portal истёк или был отозван. Подключитесь повторно в Nous Portal и обновите.",
+  "ng_h1cp_billing_open_portal": "Открыть Nous Portal",
+  "ng_h1cp_billing_recheck_status": "Обновить статус",
+  "ng_h1xm_peer_bots_section": "Боты на других шлюзах",
+  "ng_h1xm_peer_bots_hint": "Выберите сохранённый шлюз, чтобы найти ботов-участников для этой комнаты. Активное соединение чата не изменится.",
+  "ng_h1xm_peer_gateway_label": "Парный шлюз",
+  "ng_h1xm_peer_discover_action": "Найти ботов на шлюзе",
+  "ng_h1xm_peer_discovering": "Проверка возможностей парного шлюза…",
+  "ng_h1xm_peer_discover_failed": "Не удалось проверить {gateway}: {reason}",
+  "@ng_h1xm_peer_discover_failed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_no_bots": "На {gateway} не найдено ботов.",
+  "@ng_h1xm_peer_no_bots": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_ready_badge": "Готов",
+  "ng_h1xm_peer_setup_needed": "{gateway} пока не может предоставить этого бота: {reason}",
+  "@ng_h1xm_peer_setup_needed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_setup_api_server": "Включите API-сервер (gateway.platforms.api_server) и перезапустите Hermes там.",
+  "ng_h1xm_peer_setup_run_storage": "Убедитесь, что Hermes может сохранять журналы запусков на том компьютере, и перезапустите его.",
+  "ng_h1xm_peer_setup_room_key": "Убедитесь, что Hermes может создать ключ RoomLink на том компьютере.",
+  "ng_h1xm_peer_setup_approvals": "Включите ручные или умные подтверждения команд (approvals.mode) на том компьютере.",
+  "ng_h1xm_peer_setup_address": "Укажите доступный HTTPS или локальный gateway.room_link_url на том компьютере.",
+  "ng_h1xm_peer_setup_background": "Запустите постоянный шлюз там (hermes gateway run или как службу).",
+  "ng_h1xm_peer_setup_update": "Обновите Hermes на том компьютере и проверьте снова.",
+  "ng_h1xm_peer_setup_generic": "Обновите Hermes там, включите API-сервер с gateway.room_link_url и оставьте подтверждения включёнными.",
+  "ng_h1xm_peer_grant_confirm_title": "Авторизовать межмашинный доступ к комнате?",
+  "ng_h1xm_peer_grant_confirm_body": "Выпустить ограниченные комнатой гранты RoomLink на выбранных парных шлюзах и зарегистрировать их на {home}: {targets}",
+  "@ng_h1xm_peer_grant_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "targets": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_grant_confirm_action": "Авторизовать и добавить",
+  "ng_h1xm_peer_created_unjoined": "Комната создана, но {names} ещё не присоединился. Используйте повторное подключение в комнате.",
+  "@ng_h1xm_peer_created_unjoined": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_room_authority_line": "Владелец: {gateway} · эпоха {epoch}",
+  "@ng_h1xm_room_authority_line": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "epoch": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_badge_ready": "подключён",
+  "ng_h1xm_peer_badge_missing": "не подключён",
+  "ng_h1xm_peer_badge_reauth": "доступ истёк",
+  "ng_h1xm_peer_badge_offline": "офлайн",
+  "ng_h1xm_peer_join_section": "Участники с других машин",
+  "ng_h1xm_peer_status_missing": "{name} ещё не присоединился к этой комнате.",
+  "@ng_h1xm_peer_status_missing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_reauth": "Срок доступа {name} истёк. Выберите его шлюз и подтвердите выпуск нового гранта.",
+  "@ng_h1xm_peer_status_reauth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_offline": "Шлюз {name} недоступен. Следующее сообщение попробует снова, либо можно переподключить его вручную.",
+  "@ng_h1xm_peer_status_offline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_action": "Переподключить участника",
+  "ng_h1xm_peer_rejoin_select_gateway": "Выберите сохранённый шлюз для {name}",
+  "@ng_h1xm_peer_rejoin_select_gateway": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_no_saved": "Сначала добавьте шлюз этого участника и войдите в него, затем повторите.",
+  "ng_h1xm_peer_rejoin_failed": "Не удалось подключить {name}: {reason}",
+  "@ng_h1xm_peer_rejoin_failed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_success": "{name} присоединился к комнате.",
+  "@ng_h1xm_peer_rejoin_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_action": "Создать новую комнату без {name}",
+  "@ng_h1xm_peer_start_without_action": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_title": "Создать новую комнату без {name}?",
+  "@ng_h1xm_peer_start_without_confirm_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_body": "Создаст новую комнату с оставшимися участниками. Исходная комната будет распущена только после того, как все оставшиеся участники подключатся и подтвердят остановку и отзыв доступа. Прежние сообщения не копируются.",
+  "ng_h1xm_peer_start_without_confirm_button": "Создать новую комнату",
+  "ng_h1xm_peer_start_without_kept": "Новая комната создана, но исходная сохранена, так как не все участники завершили перенос.",
+  "ng_h1xm_room_authority_lost": "Владелец комнаты изменился",
+  "ng_h1xm_room_authority_claimed": "Владение комнатой принято",
+  "ng_h1xm_bots_relay_action": "Межшлюзовой обмен и доставки",
+  "ng_h1xm_relay_sheet_title": "Межшлюзовой обмен и доставки",
+  "ng_h1xm_waits_title": "Ожидание коллег",
+  "ng_h1xm_waits_empty": "Нет незавершённых доставок коллегам.",
+  "ng_h1xm_waits_queued": "В очереди",
+  "ng_h1xm_waits_claimed": "Принято",
+  "ng_h1xm_waits_working": "В работе",
+  "ng_h1xm_waits_approval": "Ждёт вас — одобрите или отклоните",
+  "ng_h1xm_waits_clarify": "Ждёт вас — ответьте на вопрос",
+  "ng_h1xm_waits_failed": "Ошибка: {reason}",
+  "@ng_h1xm_waits_failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_waits_unknown_outcome": "Исход неизвестен",
+  "ng_h1xm_waits_never_resent": "Ничто отсюда не пересылается автоматически. Неизвестный исход означает, что коллега уже мог выполнить запрос — откройте его чат перед повторной просьбой.",
+  "ng_h1xm_waits_stale": "Не удалось обновить — показано последнее известное состояние.",
+  "ng_h1xm_waits_open": "Открыть",
+  "ng_h1xm_waits_dismiss": "Скрыть",
+  "ng_h1xm_waits_unsupported": "Этот шлюз не предоставляет статус доставок коллегам.",
+  "ng_h1xm_dm_section": "Межшлюзовое ЛС боту",
+  "ng_h1xm_dm_target_bot": "Целевой бот",
+  "ng_h1xm_dm_message_label": "Сообщение",
+  "ng_h1xm_dm_message_hint": "Отправить прямое сообщение от @{sender} боту на выбранном парном шлюзе",
+  "@ng_h1xm_dm_message_hint": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_send_action": "Отправить межшлюзовое ЛС",
+  "ng_h1xm_dm_confirm_title": "Отправить межшлюзовое ЛС боту?",
+  "ng_h1xm_dm_confirm_body": "Доставить это сообщение от @{sender} ({home}) боту @{target} на {peer}?",
+  "@ng_h1xm_dm_confirm_body": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "home": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_settled": "Доставлено @{target}: {reply}",
+  "@ng_h1xm_dm_settled": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_in_progress": "Принято @{target} ({status}). Проверьте его чат для ответа.",
+  "@ng_h1xm_dm_in_progress": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_failed": "Доставка @{target} не удалась: {reason}",
+  "@ng_h1xm_dm_failed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_unknown": "Исход доставки @{target} неизвестен. Не отправляйте повторно автоматически — сначала проверьте чат целевого бота.",
+  "@ng_h1xm_dm_unknown": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_ops_section": "Синхронизация списков и ретрансляция исходящих",
+  "ng_h1xm_relay_sync_action": "Синхронизировать списки",
+  "ng_h1xm_relay_sync_confirm_title": "Синхронизировать списки агентов между шлюзами?",
+  "ng_h1xm_relay_sync_confirm_body": "Обменяться хэндлами и именами агентов между {home} и {peer}, чтобы боты могли обращаться друг к другу через шлюзы?",
+  "@ng_h1xm_relay_sync_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_sync_done": "Синхронизировано локальных агентов: {homeCount}, парных: {peerCount}.",
+  "@ng_h1xm_relay_sync_done": {
+    "placeholders": {
+      "homeCount": {
+        "type": "String"
+      },
+      "peerCount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_drain_action": "Переслать исходящие",
+  "ng_h1xm_relay_outbox_pending_badge": "Есть исходящие сообщения",
+  "ng_h1xm_relay_drain_empty": "В исходящих нет ожидающих межшлюзовых конвертов.",
+  "ng_h1xm_relay_drain_summary": "Обработано исходящих конвертов: {count}.",
+  "@ng_h1xm_relay_drain_summary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_no_peers": "Добавьте ещё одно авторизованное подключение шлюза, чтобы использовать межшлюзовые комнаты и ретрансляцию.",
+  "ng_h1xm_peer_changed_refresh": "Сохранённые пир-подключения изменились. Выберите и подтвердите обновлённый пир снова.",
+  "ng_h1xm_relay_sync_unavailable": "Попарная синхронизация списков отключена, так как при синхронизации шлюзы полностью перезаписывают удалённый список и удаляют других пиров.",
+  "ng_h1mg_room_migration_title_pending": "Выполняется миграция",
+  "ng_h1mg_room_migration_title_ready": "Готово к завершению миграции",
+  "ng_h1mg_room_migration_title_uncertain": "Подтверждение завершения миграции",
+  "ng_h1mg_room_migration_title_blocked": "Миграция требует внимания",
+  "ng_h1mg_room_migration_original_line": "Исходная комната: {room} ({status})",
+  "ng_h1mg_room_migration_status_active": "активна · рев. {revision}",
+  "ng_h1mg_room_migration_status_disbanded": "распущена",
+  "ng_h1mg_room_migration_status_drifted": "изменена на сервере",
+  "ng_h1mg_room_migration_status_unknown": "статус не проверен",
+  "ng_h1mg_room_migration_waiting_peers": "Повторно подключите всех оставшихся peer-ботов ({peers}) перед завершением миграции. Само по себе переподключение не закрывает исходную комнату.",
+  "ng_h1mg_room_migration_missing_members": "Эта замещающая комната больше не содержит всех оставшихся peer-ботов ({peers}). Исходная комната сохранена.",
+  "ng_h1mg_room_migration_ready_hint": "Все оставшиеся peer-боты подключены. Завершите миграцию, когда будете готовы закрыть исходную комнату.",
+  "ng_h1mg_room_migration_finish_action": "Завершить миграцию",
+  "ng_h1mg_room_migration_retry_finish_action": "Повторить завершение",
+  "ng_h1mg_room_migration_recheck_action": "Проверить исходную комнату",
+  "ng_h1mg_room_migration_open_original_action": "Открыть исходную комнату",
+  "ng_h1mg_room_migration_abandon_action": "Скрыть миграцию",
+  "ng_h1mg_room_migration_finish_confirm_title": "Завершить миграцию и закрыть исходную комнату?",
+  "ng_h1mg_room_migration_finish_confirm_body": "К замещающей комнате {replacement} подключены все оставшиеся peer-участники. Закрытие исходной комнаты {original} остановит её работу, отзовёт доступ peer-ботов и навсегда распустит её.",
+  "ng_h1mg_room_migration_finish_confirm_button": "Закрыть исходную комнату",
+  "ng_h1mg_room_migration_abandon_confirm_title": "Скрыть отслеживание миграции?",
+  "ng_h1mg_room_migration_abandon_confirm_body": "Исходная комната {original} не будет закрыта и останется на сервере без изменений. Удалить это напоминание с этого устройства?",
+  "ng_h1mg_room_migration_abandon_confirm_button": "Скрыть",
+  "ng_h1mg_room_migration_completed_banner": "Миграция завершена — исходная комната {original} закрыта.",
+  "ng_h1mg_room_migration_source_drifted": "Исходная комната {original} изменилась после начала миграции ({detail}). Миграция безопасно прервана, чтобы не закрыть изменённую комнату. Откройте исходную комнату для проверки или скройте это уведомление.",
+  "ng_h1mg_room_migration_source_already_disbanded": "Исходная комната {original} уже распущена. Дополнительных действий не требуется.",
+  "ng_h1mg_room_migration_uncertain_disband": "Не удалось подтвердить, завершилось ли закрытие {original}. Повторите попытку, чтобы безопасно проверить состояние исходной комнаты.",
+  "ng_h1mg_room_migration_drift_authority": "изменился шлюз полномочий",
+  "ng_h1mg_room_migration_drift_epoch": "изменилась эпоха полномочий",
+  "ng_h1mg_room_migration_drift_revision": "изменилась ревизия",
+  "ng_h1mg_room_migration_drift_members": "изменился состав",
+  "ng_h1mg_room_migration_disband_refused": "Не удалось закрыть исходную комнату {original}: {reason}. Исходная комната сохранена; повторите попытку позже.",
+  "ng_h1mg_room_migration_owner_switched": "Подключение или учётная запись изменились. Откройте комнату снова под учётной записью-владельцем для управления миграцией.",
+  "ng_h1mg_room_migration_replacement_disbanded": "Эта замещающая комната распущена, поэтому миграцию нельзя завершить отсюда.",
+  "ng_h1mg_room_migration_original_probe_failed": "Не удалось проверить исходную комнату {original}: {reason}. Повторите проверку.",
+  "ng_h1mg_room_migration_outgoing_banner": "Для этой комнаты создана замещающая комната ({replacement}, без {removed}).",
+  "ng_h1mg_room_migration_open_replacement_action": "Открыть замену",
+  "ng_h1mg_room_migration_storage_failed": "Не удалось сохранить состояние переноса комнаты на этом устройстве. Повторите попытку, когда хранилище устройства станет доступно.",
+  "ng_h1mg_room_migration_identity_unavailable": "Не удалось проверить клиентский сертификат или учетные данные этого подключения для переноса комнаты.",
+  "ng_cacheui_warm": "Кэш тёплый · {time}",
+  "ng_cacheui_cold": "Кэш холодный",
+  "ng_cacheui_warm_semantics": "Кэш промпта тёплый, осталось {time}",
+  "ng_cacheui_cold_semantics": "Кэш промпта холодный",
+  "ng_cacheui_setting_status_title": "Состояние кэша промпта",
+  "ng_cacheui_setting_status_subtitle": "Показывать над шкалой контекста, тёплый кэш промпта или холодный",
+  "ng_cacheui_setting_animate_title": "Анимация значка кэша",
+  "ng_cacheui_setting_animate_subtitle": "Плавная анимация пламени и снежинки на значке кэша",
+  "ng_cacheui_setting_animate_disabled_hint": "Включите состояние кэша промпта, чтобы анимировать значок",
+  "ng_discover_title": "Обзор",
+  "ng_discover_more_subtitle": "Поиск и установка плагинов, инструментов и навыков",
+  "ng_discover_skills_tab": "Навыки",
+  "ng_discover_plugins_tab": "Плагины",
+  "ng_discover_filter_all": "Все",
+  "ng_discover_filter_available": "Доступные",
+  "ng_discover_filter_installed": "Установленные",
+  "ng_discover_search_skills_hint": "Поиск навыков",
+  "ng_discover_search_plugins_hint": "Поиск плагинов",
+  "ng_discover_source_filter_label": "Источник",
+  "ng_discover_source_all": "Все источники",
+  "ng_discover_tier_filter_label": "Уровень",
+  "ng_discover_tier_all": "Все уровни",
+  "ng_discover_category_filter_label": "Категория",
+  "ng_discover_category_all": "Все категории",
+  "ng_discover_status_installed": "Установлен",
+  "ng_discover_status_enabled": "Включён",
+  "ng_discover_status_disabled": "Отключён",
+  "ng_discover_status_needs_setup": "Требуется настройка",
+  "ng_discover_status_restart_required": "Требуется перезапуск",
+  "ng_discover_status_update_available": "Доступно обновление",
+  "ng_discover_badge_featured": "Рекомендуемое",
+  "ng_discover_source_gateway": "Каталог шлюза",
+  "ng_discover_source_public_feed": "Официальный каталог Hermes",
+  "ng_discover_check_updates": "Проверить обновления",
+  "ng_discover_checking_updates": "Проверка обновлений…",
+  "ng_discover_no_updates": "Обновлений нет.",
+  "ng_discover_updates_found": "{count, plural, one{{count} обновление доступно} few{{count} обновления доступно} many{{count} обновлений доступно} other{{count} обновлений доступно}}",
+  "ng_discover_update_check_failed": "Ошибка проверки обновлений: {error}",
+  "ng_discover_update_check_unavailable": "Не удалось завершить проверку. Проверьте подключение и повторите попытку.",
+  "ng_discover_update_check_partial": "Не удалось проверить некоторые установленные плагины. Повторите попытку позже.",
+  "ng_discover_empty_title": "Пока ничего нет",
+  "ng_discover_empty_filtered": "Нет элементов, соответствующих запросу или фильтрам.",
+  "ng_discover_clear_filters": "Сбросить фильтры",
+  "ng_discover_error_title": "Не удалось загрузить каталог",
+  "ng_discover_permission_denied_title": "Доступ запрещён",
+  "ng_discover_permission_denied_body": "Шлюз запретил доступ к каталогу. Проверьте права учётной записи и повторите попытку.",
+  "ng_discover_unsupported_skills": "Этот шлюз не поддерживает каталог поиска навыков. Установленные навыки остаются доступны.",
+  "ng_discover_unsupported_plugins": "Не удалось загрузить каталог шлюза и официальную ленту плагинов ({detail}). Вы можете установить плагин из проверенного Git-репозитория или управлять установленными ниже.",
+  "ng_discover_retry": "Повторить",
+  "ng_discover_refresh": "Обновить",
+  "ng_discover_details": "Подробнее",
+  "ng_discover_install": "Установить",
+  "ng_discover_installing": "Установка…",
+  "ng_discover_enable": "Включить",
+  "ng_discover_disable": "Отключить",
+  "ng_discover_update": "Обновить",
+  "ng_discover_remove": "Удалить",
+  "ng_discover_install_from_git": "Установить из Git",
+  "ng_discover_git_source_label": "Репозиторий или owner/repo",
+  "ng_discover_git_source_hint": "https://github.com/owner/repo или owner/repo#subdir",
+  "ng_discover_git_ref_label": "Закреплённый SHA коммита (40 hex, необязательно)",
+  "ng_discover_git_ref_hint": "Оставьте пустым, чтобы сначала определить точный коммит. Имена веток запрещены.",
+  "ng_discover_git_ref_invalid": "Ссылка на коммит должна быть полным 40-символьным hex SHA. Имена веток запрещены.",
+  "ng_discover_inspect_action": "Проверить источник",
+  "ng_discover_inspecting": "Проверка источника…",
+  "ng_discover_insecure_scheme_warning": "Этот URL использует незашифрованную или локальную схему. Предпочитайте https:// или git@.",
+  "ng_discover_detail_origin": "Источник",
+  "ng_discover_detail_version": "Версия",
+  "ng_discover_detail_commit_ref": "Закреплённый коммит",
+  "ng_discover_detail_installed_ref": "Установленный коммит",
+  "ng_discover_detail_platforms": "Платформы",
+  "ng_discover_detail_requires_hermes": "Требуется Hermes",
+  "ng_discover_detail_permissions": "Возможности и права",
+  "ng_discover_detail_setup_env": "Требуется настройка (переменные окружения)",
+  "ng_discover_detail_known_issues": "Настройка и известные ограничения",
+  "ng_discover_detail_instructions": "Инструкции навыка (только чтение)",
+  "ng_discover_detail_files": "Файлы ({count})",
+  "ng_discover_detail_docs": "Открыть документацию",
+  "ng_discover_detail_components": "Обнаруженные компоненты",
+  "ng_discover_detail_component_agent": "Плагин агента",
+  "ng_discover_detail_component_desktop": "Десктопная часть UI (не запускается на телефоне)",
+  "ng_discover_plugin_code_warning": "Плагины выполняют код на хосте шлюза и могут потребовать ручного перезапуска шлюза для активации.",
+  "ng_discover_not_running_note": "«Установлен» не означает «работает», пока плагин не включён и не выполнен требуемый перезапуск.",
+  "ng_discover_confirm_install_title": "Установить {name}?",
+  "ng_discover_confirm_install_body": "Целевой шлюз: {target}\nИсточник: {source}",
+  "ng_discover_confirm_install_commit": "Закреплённый коммит: {sha}",
+  "ng_discover_confirm_remove_title": "Удалить {name}?",
+  "ng_discover_confirm_remove_body": "Это удалит {name} с {target}. Установленные файлы и конфигурация на шлюзе могут быть удалены или отключены.",
+  "ng_discover_install_outcome_unknown": "Результат установки неизвестен (потеряно соединение или истекло время ожидания). Сначала обновите список.",
+  "ng_discover_install_spawned": "Установка запущена на {target}. Обновите список для подтверждения.",
+  "ng_discover_install_success": "{name} установлен на {target}.",
+  "ng_discover_restart_banner": "Для активации изменений требуется перезапуск шлюза. Перезапустите его вручную в разделе операций хоста.",
+  "ng_discover_setup_banner": "Требуется настройка {name}: укажите {items}.",
+  "ng_discover_removed_blocked": "Заблокировано в каталоге: {reason}",
+  "ng_discover_owner_changed": "Выбранный шлюз или учётная запись изменились. Открытые детали закрыты.",
+  "ng_discover_skill_scan_caution_title": "Предупреждение безопасности для {name}",
+  "ng_discover_skill_scan_caution_body": "Целевой шлюз: {target}\nЗамечания: {findings}\n\nВсё равно установить?",
+  "ng_discover_pending_install": "Ожидание…",
+  "ng_discover_outcome_unknown_button": "Результат неизвестен",
+  "ng_discover_install_spawned_pending": "Установка выполняется на {target}. Обновите для проверки.",
+  "ng_discover_install_failed": "Ошибка установки: {detail}",
+  "ng_discover_skill_caution_unavailable": "Установка при предупреждении недоступна через этот шлюз (--yes не передаёт --force).\n\nПроверьте результаты на хосте и при доверии выполните вручную:\n{command}",
+  "ng_discover_disable_still_running": "{name} отключён в конфигурации; активные обработчики продолжат работу до ручного перезапуска шлюза.",
+  "ng_discover_disabled_still_running_note": "Отключён в конфигурации; активные обработчики работают до ручного перезапуска.",
+  "ng_discover_missing_deps_banner": "{name} на диске, но из-за отсутствующих зависимостей требуется ручной перезапуск шлюза: {deps}",
+  "ng_discover_update_restart_banner": "{name} обновлён на диске. Перезапустите шлюз вручную для активации.",
+  "ng_discover_source_drifted": "Источник каталога для {name} изменился до отправки. Обновите и подтвердите снова.",
+  "ng_discover_notice_title": "Открыть публичные каталоги?",
+  "ng_discover_notice_body": "Раздел «Обзор» обращается к hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh, а также к GitHub и медиахостингам для показа изображений и демо-видео. Передаётся только поисковый запрос — учётные данные, cookie, чаты и ID устройства не отправляются.",
+  "ng_discover_notice_continue": "Продолжить",
+  "ng_discover_notice_not_now": "Не сейчас",
+  "ng_discover_installs_go_to": "Установка выполняется на {target}",
+  "ng_discover_switch_target": "Сменить",
+  "ng_discover_disconnected_banner": "Нет подключения к Hermes. Вы можете просматривать каталоги, но установка недоступна.",
+  "ng_discover_disconnected_reason": "Подключитесь к Hermes для установки",
+  "ng_discover_search_hint": "Поиск плагинов, инструментов и навыков",
+  "ng_discover_kind_all": "Все",
+  "ng_discover_kind_plugins": "Плагины",
+  "ng_discover_kind_tools": "Инструменты",
+  "ng_discover_kind_skills": "Навыки",
+  "ng_discover_kind_plugin_singular": "Плагин",
+  "ng_discover_kind_tool_singular": "Инструмент",
+  "ng_discover_kind_skill_singular": "Навык",
+  "ng_discover_cat_browser": "Браузер",
+  "ng_discover_cat_writing": "Тексты",
+  "ng_discover_cat_design": "Дизайн",
+  "ng_discover_cat_coding": "Код",
+  "ng_discover_cat_research": "Исследования",
+  "ng_discover_cat_data": "Данные",
+  "ng_discover_cat_productivity": "Продуктивность",
+  "ng_discover_cat_media": "Медиа",
+  "ng_discover_cat_voice": "Голос",
+  "ng_discover_cat_memory": "Память",
+  "ng_discover_cat_automation": "Автоматизация",
+  "ng_discover_cat_models": "Модели",
+  "ng_discover_cat_messaging": "Мессенджеры",
+  "ng_discover_cat_desktop": "Рабочий стол",
+  "ng_discover_section_for_you": "Для вас",
+  "ng_discover_section_popular": "Популярное",
+  "ng_discover_section_official_verified": "Официальные и проверенные",
+  "ng_discover_section_new": "Новое",
+  "ng_discover_section_new_catalogue": "Новое с последнего визита",
+  "ng_discover_section_browse_sh": "Навыки для сайтов (browse.sh)",
+  "ng_discover_section_hub": "Центр навыков Hermes",
+  "ng_discover_section_search_results": "Результаты поиска",
+  "ng_discover_tier_official": "Официальный",
+  "ng_discover_tier_verified": "Проверенный",
+  "ng_discover_tier_community": "Сообщество",
+  "ng_discover_tier_unknown": "Не проверено",
+  "ng_discover_tier_official_desc": "Поддерживается Nous Research и закреплён за проверенным коммитом.",
+  "ng_discover_tier_verified_desc": "Проверен Nous Research или подтверждён каталогом.",
+  "ng_discover_tier_community_desc": "Опубликован сообществом. Hermes проверяет его перед установкой.",
+  "ng_discover_tier_unknown_desc": "Каталог не указал уровень доверия. Hermes проверяет его перед установкой.",
+  "ng_discover_dir_hermes_catalogue": "Каталог Hermes",
+  "ng_discover_dir_clawhub": "ClawHub",
+  "ng_discover_dir_browse_sh": "browse.sh",
+  "ng_discover_dir_hermes_hub": "Центр Hermes",
+  "ng_discover_stat_downloads": "{count} загрузок",
+  "ng_discover_stat_installs": "{count} установок",
+  "ng_discover_stat_stars": "{count} звёзд",
+  "ng_discover_stale_cache": "Офлайн-копия",
+  "ng_discover_section_error": "Не удалось загрузить этот каталог.",
+  "ng_discover_no_results": "Подходящие плагины, инструменты или навыки не найдены.",
+  "ng_discover_by_maintainer": "Автор: {maintainer}",
+  "ng_discover_version": "Версия {version}",
+  "ng_discover_what_it_adds": "Что добавляется",
+  "ng_discover_adds_tools": "Инструменты",
+  "ng_discover_adds_hooks": "Хуки",
+  "ng_discover_adds_middleware": "Промежуточное ПО",
+  "ng_discover_requires_env": "Необходимые переменные среды",
+  "ng_discover_known_issues": "Известные проблемы",
+  "ng_discover_screenshots": "Снимки экрана",
+  "ng_discover_demo": "Демо",
+  "ng_discover_play_demo": "Воспроизвести демо",
+  "ng_discover_open_external_video": "Открыть видео во внешнем плеере",
+  "ng_discover_open_docs": "Открыть документацию",
+  "ng_discover_skill_preview": "Предпросмотр SKILL.md",
+  "ng_discover_installed": "Установлено",
+  "ng_discover_confirm_title": "Установить {name}?",
+  "ng_discover_confirm_body": "Установить {name} из {directory} ({tier}) на {target}.",
+  "ng_discover_community_warning": "Не проверено Nous; Hermes просканирует перед установкой.",
+  "ng_discover_install_refused": "Установка отклонена",
+  "ng_discover_scan_blocked": "Заблокировано проверкой безопасности",
+  "ng_discover_consent_title": "Требуются дополнительные возможности",
+  "ng_discover_consent_accept": "Принять и установить",
+  "ng_discover_close": "Закрыть",
+  "ng_discover_setting_title": "Публичные каталоги «Обзора»",
+  "ng_discover_setting_subtitle": "Разрешить «Обзору» обращаться к hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh и GitHub/медиахостингам. Выключение немедленно прекращает внешние запросы.",
+  "ng_gap_verbose_in_tokens": "вход {count}",
+  "@ng_gap_verbose_in_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_out_tokens": "выход {count}",
+  "@ng_gap_verbose_out_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_tools_count": "{count, plural, one{{count} инструмент} few{{count} инструмента} many{{count} инструментов} other{{count} инструмента}}",
+  "@ng_gap_verbose_tools_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_gap_clarify_images_unsupported": "Для вложения изображений требуется активная сессия шлюза.",
+  "ng_gap_clarify_image_upload_failed": "Не удалось загрузить изображение. Удалите его или повторите попытку.",
+  "ng_gap_clarify_request_expired": "Этот вопрос больше не активен.",
+  "ng_gap_clarify_picker_busy": "Завершите текущий выбор изображения перед открытием нового.",
+  "ng_free_models_title": "Бесплатные модели",
+  "ng_free_models_subtitle": "Мониторинг бесплатных моделей ваших провайдеров и назначений",
+  "ng_free_models_notify_new_title": "Новые бесплатные модели",
+  "ng_free_models_notify_new_hint": "Уведомлять о появлении новой бесплатной модели у настроенных провайдеров",
+  "ng_free_models_notify_unavailable_title": "Назначенная бесплатная модель недоступна",
+  "ng_free_models_notify_unavailable_hint": "Уведомлять, если назначенная бесплатная модель удалена или стала платной",
+  "ng_free_models_consent_title": "Прямая проверка каталогов провайдеров",
+  "ng_free_models_consent_body": "Ares отправляет только неаутентифицированные GET-запросы к публичным каталогам моделей провайдеров. Чаты, запросы, API-ключи, токены шлюза и cookie не передаются.",
+  "ng_free_models_consent_accept": "Продолжить и загрузить каталоги",
+  "ng_free_models_consent_enable": "Разрешить и включить",
+  "ng_free_models_automotive_blocked": "Просмотр каталога бесплатных моделей и фоновые проверки недоступны в припаркованном автомобильном режиме.",
+  "ng_free_models_refresh": "Обновить каталоги",
+  "ng_free_models_last_checked": "Последняя проверка: {time}",
+  "ng_free_models_never_checked": "Ещё не проверялось",
+  "ng_free_models_checking": "Проверка каталогов…",
+  "ng_free_models_stale": "Устарело",
+  "ng_free_models_search_hint": "Поиск моделей, ID или провайдеров",
+  "ng_free_models_filter_all_providers": "Все провайдеры",
+  "ng_free_models_filter_all": "Все доступные",
+  "ng_free_models_filter_new": "Новые",
+  "ng_free_models_filter_assigned": "Назначенные",
+  "ng_free_models_filter_removed": "Удалённые",
+  "ng_free_models_filter_paid": "Больше не бесплатная",
+  "ng_free_models_providers_heading": "Настроенные провайдеры",
+  "ng_free_models_no_providers": "В этом профиле шлюза не найдено настроенных провайдеров.",
+  "ng_free_models_unsupported_pricing": "Каталог цен не поддерживается",
+  "ng_free_models_provider_error": "Ошибка проверки — показан последний корректный снимок",
+  "ng_free_models_assigned_heading": "Назначенные бесплатные модели",
+  "ng_free_models_available_heading": "Доступные бесплатные модели",
+  "ng_free_models_empty_models": "Подходящие бесплатные модели не найдены.",
+  "ng_free_models_status_free": "Бесплатно",
+  "ng_free_models_status_new": "Новая бесплатная",
+  "ng_free_models_status_removed": "Удалена",
+  "ng_free_models_status_paid": "Стала платной",
+  "ng_free_models_status_rate_limited": "Ограничение частоты",
+  "ng_free_models_status_unknown": "Цена неизвестна",
+  "ng_free_models_context_tokens": "Контекст {count}",
+  "ng_free_models_tools": "Инструменты",
+  "ng_free_models_reasoning": "Рассуждение",
+  "ng_free_models_allocations_heading": "Назначения в Ares",
+  "ng_free_models_coverage_partial": "Частичный список: {reasons}",
+  "ng_free_models_open_pricing": "Открыть цены провайдера",
+  "ng_free_models_open_models": "Открыть управление моделями",
+  "ng_free_models_open_agents": "Открыть агентов",
+  "ng_free_models_open_providers": "Открыть провайдеров",
+  "ng_free_models_master_off_hint": "Уведомления на устройстве отключены в Настройки → Уведомления.",
+  "ng_free_models_open_settings": "Настройки уведомлений",
+  "ng_free_models_permission_denied_hint": "ОС отклонила разрешение на уведомления.",
+  "ng_free_models_grant_permission": "Разрешить уведомления",
+  "ng_free_models_schedule_note": "Проверки выполняются примерно каждые 60 минут (по возможностям ОС; приостанавливаются при принудительной остановке или ограничениях батареи) и при возврате в приложение, если данные устарели. Публичные лимиты не гарантируют квоту аккаунта.",
+  "ng_free_models_batch_new_title": "{count} новых бесплатных моделей на {provider}",
+  "ng_free_models_single_new_title": "Новая бесплатная модель на {provider}",
+  "ng_free_models_removed_alert_title": "Назначенная бесплатная модель удалена",
+  "ng_free_models_paid_alert_title": "Назначенная бесплатная модель стала платной",
+  "ng_free_models_alert_affected": "{model} ({provider}) — используется в: {targets}",
+  "ng_free_models_tap_wrong_account": "Переключитесь обратно на этот шлюз и профиль, чтобы открыть это уведомление.",
+  "ng_free_models_alias_mapping": "Псевдоним {alias} → {canonical}",
+  "ng_free_models_open_monitor": "Обзор бесплатных моделей",
+  "ng_group_workspace_no_rooms": "Нет подходящих групповых чатов. Нажмите +, чтобы создать или присоединиться.",
+  "ng_group_workspace_rooms_unsupported": "Этот шлюз не поддерживает групповые чаты.",
+  "ng_group_workspace_expand": "Показать работающих агентов",
+  "ng_group_workspace_collapse": "Скрыть работающих агентов",
+  "ng_group_workspace_no_active": "Нет работающих агентов",
+  "ng_group_workspace_chat_unavailable": "Текущий чат недоступен",
+  "ng_group_workspace_kanban_unavailable": "Ссылки на задачи комнаты недоступны на этом шлюзе.",
+  "ng_group_workspace_active": "Активных агентов: {count}",
+  "ng_group_workspace_expand_groups": "Развернуть групповые чаты",
+  "ng_group_workspace_collapse_groups": "Свернуть групповые чаты",
+  "ng_group_feedback_checking": "Проверка состояния выполнения",
+  "ng_group_feedback_unavailable": "Обновления недоступны · повторная попытка",
+  "ng_group_feedback_stopping": "Остановка",
+  "ng_group_feedback_attention": "Требуется внимание",
+  "ng_group_feedback_round_limit": "Пауза · лимит раундов",
+  "ng_group_feedback_message_limit": "Пауза · лимит сообщений",
+  "ng_group_feedback_time_limit": "Пауза · лимит времени",
+  "ng_group_feedback_provider_limit": "Пауза · лимит провайдера",
+  "ng_group_feedback_quiescent": "Нет доступных ходов · завершение не подтверждено",
+  "ng_group_feedback_checked": "Проверено {time}",
+  "ng_group_feedback_last_activity": "Последняя активность: {activity}",
+  "ng_group_feedback_quiet_short": "Нет доступных ходов",
+  "ng_room_tasks_empty": "Нет подтверждённых задач комнаты",
+  "ng_room_tasks_failed": "Не удалось прочитать ссылки или сведения о задачах комнаты",
+  "ng_room_tasks_blocked": "заблокировано: {count}",
+  "managed_server_title": "Отдельный сервер под управлением Ares",
+  "managed_server_existing_core": "Обновление этого хоста следует установленному источнику и не может установить ядро общего контекста Ares. Можно выбрать отдельный управляемый сервер. Исходное подключение сохранится.",
+  "managed_server_body": "Установка только по согласию через SSH с проверенным ключом хоста для обычных учётных записей Linux/macOS с Python 3.11+, Git, Bash и Curl. Создаёт отдельную среду и каталог данных. Не копирует и не меняет ключи провайдеров, историю, профили, службы и существующие установки Hermes. Провайдеры настраиваются отдельно. Встроенный Android, Docker/системные установки и публичные слушатели не поддерживаются. Версия 1 запускается только на loopback; для удалённого доступа нужен отдельно настроенный защищённый туннель. Подключение автоматически не добавляется. Существующие управляемые версии, занятые и неизвестные операции не перезаписываются.",
+  "managed_server_install": "Установить отдельный сервер",
+  "managed_server_start": "Запустить на loopback (отдельное согласие)",
+  "managed_server_receipt": "Прочитать квитанцию существующей операции",
+  "managed_server_consent": "Подтвердите учётную запись SSH {identity} и независимо проверенный ключ хоста:\n{fingerprint}\n\nУстановить {release} только в ~/.local/share/ares-server. Загрузки и зависимости остаются в этом каталоге. Без root/sudo и автоматического переноса. После закрытия уже разрешённый удалённый шаг может завершиться; прочитайте квитанцию вместо повторной установки. Установка не запускает сервер.",
+  "managed_server_start_consent": "Запустить только подготовленный и проверенный сервер Ares на аутентифицированном loopback. Исходный сервер не перезапускается; публичный/LAN-доступ, провайдеры, общий доступ и подключения не настраиваются. Новая сессия — не исходный чат. При потере ответа прочитайте квитанцию; не запускайте вторую копию.",
+  "managed_server_progress": "Операция допущена. Ожидание точной постоянной квитанции и нативной проверки…",
+  "managed_server_staged": "Отдельный сервер подготовлен. Аутентифицированные runtime.describe и chat.bridge.describe проверены во временном каталоге данных. Управляемая среда ещё не запущена. Для запуска нужно отдельное согласие.",
+  "managed_server_ready": "Управляемый сервер запущен на loopback. Нативные проверки с аутентификацией пройдены; общий доступ выключен. Провайдер и защищённый туннель настраиваются отдельно. Исходное подключение не изменено.",
+  "managed_server_unknown": "Проверенного результата нет. Хост, ключ, загрузка или квитанция могут быть недоступны либо учётная запись изменилась. Не переустанавливайте и не запускайте вторую копию. Прочитайте существующую квитанцию через ту же проверенную учётную запись SSH.",
+  "managed_server_refused": "Управляемая операция отклонена: {reason}. Совместимость и подключение не подтверждены.",
+  "whats_new_531_managed_server": "Отдельный сервер общего контекста Ares по согласию через проверенный SSH. Существующие серверы, провайдеры и история не меняются. Установка и запуск на loopback требуют отдельных согласий; без автоматического переноса и публичного слушателя.",
+  "ng_host_browser_trackpad": "Трекпад",
+  "ng_host_browser_trackpad_hint": "Перетаскивайте для перемещения курсора. Коснитесь для щелчка.",
+  "ng_host_browser_click": "Нажать",
+  "whats_new_531_html_files": "HTML-файлы открываются как готовые страницы с переключателем просмотра исходного кода.",
+  "whats_new_531_group_completion": "В группах с ведущим результаты завершённой работы автоматически возвращаются ведущему в пределах лимитов комнаты. Требуется обновлённый сервер.",
+  "whats_new_531_browser_precision": "В управлении удалённым браузером появилась сенсорная панель. Обновлённый плагин сохраняет точную точку нажатия.",
+  "group_hide_idle": "Скрывать записи о пропуске хода",
+  "group_push_messages": "Групповые сообщения в фоне",
+  "group_push_idle": "Уведомлять о пропусках (все выбранные группы)",
+  "group_push_disclosure": "Сначала включите фоновые уведомления в настройках. Нужны обновлённый сервер и явное разрешение оператора для этой комнаты. При изменении выбора зашифрованное согласие обновляется, а старые уведомления удаляются.",
+  "group_task_actions": "Задачи",
+  "group_task_create": "Создать задачу",
+  "group_task_assign": "Назначить / переназначить задачу",
+  "group_task_board": "Доска",
+  "group_task_card": "Задача",
+  "group_task_title": "Название",
+  "group_task_description": "Описание",
+  "group_task_agent": "Агент",
+  "group_task_close": "Закрыть",
+  "group_task_scheduling": "Сервер планирует назначенные задачи. Переназначение может остановить текущего исполнителя. Сохранение не подтверждает запуск агента.",
+  "group_task_board_only": "Только задача на доске: сервер не поддерживает привязку созданных вручную задач к группе. Доска и ID задачи видны до закрытия окна.",
+  "group_task_peer": "Локальный Kanban API этого сервера не поддерживает назначение удалённых агентов.",
+  "group_task_saved": "Сохранено и проверено",
+  "group_task_failed": "Недоступно или изменено. Закройте и откройте снова для обновления прав и целей.",
+  "group_task_unverified": "Не удалось проверить результат записи. Проверьте доску перед созданием другой задачи.",
+  "group_task_open_board": "Открыть задачу на доске",
+  "ng_wheel_list_view": "Список",
+  "ng_wheel_picker_view": "Колесо",
+  "ng_wheel_previous": "Предыдущий",
+  "ng_wheel_next": "Следующий",
+  "maintenance_title": "Обслуживание сервера по SSH",
+  "maintenance_body": "Обновляется существующий сервер, а не второй. Проверенная дельта сохраняет независимые изменения провайдеров и настройки. Поддерживаются собственные gateway и dashboard launchd в macOS, обычные пользовательские службы systemd Linux и проверенные ручные нативные gateway. Серверы Windows, неизвестные и занятые процессы отклоняются. Принимается только база 750c82d8 в ~/.hermes/hermes-agent. Используйте имя узла этого подключения. Подготовка не меняет Core. Остановка/применение и запуск требуют отдельных согласий.",
+  "maintenance_stage": "Подготовить проверенную дельту",
+  "maintenance_stop_apply": "Остановить сервер и применить",
+  "maintenance_activate": "Разрешить запуск",
+  "maintenance_rollback": "Восстановить проверенные файлы; оставить сервер остановленным",
+  "maintenance_staged": "Подготовлено. Core не изменён, сервер не остановлен.",
+  "maintenance_applied": "Применено. Сервер недоступен. Для запуска нужно отдельное согласие.",
+  "maintenance_activated": "Запущено, но аутентифицированная работающая функция ещё не проверена. Прочитайте квитанцию; не запускайте повторно.",
+  "maintenance_unknown": "Результат неизвестен. Прочитайте сохранённую квитанцию. Не повторяйте изменяющую операцию. При частичных изменениях сервер остаётся остановленным до проверки владельцем.",
+  "maintenance_apply_consent": "Gateway, собственный dashboard и все профили станут недоступны. Используется нативная остановка без согласия на прерывание; политика завершения супервизора не меняется. Дельта применяется только после подтверждённой остановки всех известных процессов. Занятое, неизвестное или конфликтное состояние отклоняется. Без автоматического запуска. Разрешить остановку и применение?",
+  "maintenance_activate_consent": "Запустить те же собственные службы с проверенными файлами? Ares проверит работающие процессы и аутентифицированную функцию Core. Модель, провайдеры, настройки и комнаты не изменятся.",
+  "maintenance_restart_old": "Разрешить запуск восстановленного Core",
+  "maintenance_restart_old_consent": "Запустить те же службы с точно восстановленными старыми файлами? Ares проверит старые хеши и работающий процесс. Это откат, а не подтверждение готовности новой функции Core.",
+  "maintenance_rolled_back_running": "Восстановленный Core работает и проверен. Готовность новой функции не заявляется.",
+  "maintenance_rolled_back_stopped": "Старые файлы восстановлены и проверены. Сервер остаётся недоступным; запуск старого Core требует отдельного согласия.",
+  "maintenance_new_action": "Проверить завершённое действие и разрешить новый запрос",
+  "maintenance_new_action_consent": "Повторно проверить итоговую квитанцию, текущие хеши файлов и работающий сервер перед закрытием завершённого действия. Ничего не останавливается, не применяется и не запускается. Неизвестные или незавершённые изменения остаются заблокированными. Новый запрос требует отдельного согласия.",
+  "whats_new_532_kanban_bar": "В групповых чатах появилась постоянная жёлтая (активные) или красная (заблокированные) полоса Канбан, которая раскрывает задачи и агентов и открывает проверенные чаты воркеров при поддержке совместимого шлюза.",
+  "whats_new_532_group_activity": "В раскрытой панели активности группы теперь отображаются все работающие агенты, а поведение клавиатуры и защита навигации улучшены.",
+  "maintenance_inspect": "Проверить готовность",
+  "maintenance_inspect_consent": "Выполнить проверку готовности только для чтения по SSH? Службы не останавливаются, файлы не изменяются.",
+  "maintenance_voice_not_needed": "Проверка готовности пройдена. Отдельная служба Voice не запущена; используйте стандартный порядок обновления.",
+  "maintenance_voice_available": "Проверка готовности пройдена. Известную простаивающую службу Voice можно временно приостановить и восстановить после подтверждённой активации или отката.",
+  "maintenance_voice_busy": "Проверка обнаружила активную работу на сервере или в службе Voice. Дождитесь простоя; ни одна служба не была остановлена.",
+  "maintenance_voice_unsupported": "Проверка готовности заблокирована. Неизвестные, сторонние или неподтверждённые службы и файлы не поддерживают координацию с Voice.",
+  "maintenance_voice_consent_checkbox": "Временно остановить проверенную службу Voice перед подготовкой и восстановить её после подтверждённого завершения или отмены",
+  "maintenance_stage_voice": "Приостановить Voice и подготовить проверенную дельту",
+  "maintenance_stage_voice_consent": "Повторно проверить все базовые файлы, привязку владельца и простой, затем остановить только проверенную отдельную службу Voice через публичный CLI перед созданием резервных копий. Файлы Core на этом шаге не изменяются. Подтвердить?",
+  "maintenance_voice_paused": "Проверенная служба Voice приостановлена для этого действия обслуживания. Восстановите её после подтверждённой активации Core, отката или отмены.",
+  "maintenance_voice_restored": "Проверенная служба Voice восстановлена и подтверждена работающей.",
+  "maintenance_voice_stopped_staging": "Voice остановлена, но подготовка отклонена до изменения каких-либо файлов Core. Core не изменён; используйте Восстановить Voice.",
+  "maintenance_restore_voice": "Восстановить службу Voice",
+  "maintenance_restore_voice_consent": "Запустить только проверенную отдельную службу Voice после подтверждения файлов Core и работающего сервера? Ares проверяет новый процесс Voice и его свежесть. Без автоматических повторов.",
+  "maintenance_cancel_restore_voice": "Отменить обновление и восстановить Voice",
+  "maintenance_cancel_restore_voice_consent": "Отменить без изменения Core и восстановить только проверенную отдельную службу Voice? Сохранённая квитанция обслуживания останется в журнале для проверки.",
+  "maintenance_cancelled_voice_restored": "Обновление отменено до применения к Core. Прежний Core и проверенная служба Voice работают.",
+  "maintenance_ux_title": "Обновление сервера",
+  "maintenance_ux_benefit": "Добавляет ссылки на групповые задачи, отчёты о завершении и потоковую загрузку до 256 МиБ. Для загрузки файлов больше 25 МиБ нужно это обновление сервера.",
+  "maintenance_ux_target_label": "Целевой сервер",
+  "maintenance_ux_not_checked": "Ещё не проверено",
+  "maintenance_ux_not_checked_hint": "Проверьте сервер, чтобы начать. Проверка работает только на чтение — ничего не будет остановлено или изменено.",
+  "maintenance_ux_last_checked": "Последняя проверка: {time}",
+  "maintenance_ux_saved_record_banner": "Сохранено с прошлого сеанса — требуется повторная проверка текущего состояния сервера.",
+  "maintenance_ux_badge_not_checked": "Ещё не проверено",
+  "maintenance_ux_badge_checking": "Выполняется",
+  "maintenance_ux_badge_ready_to_prepare": "Готов к подготовке",
+  "maintenance_ux_badge_busy": "Сервер занят",
+  "maintenance_ux_badge_blocked": "Не готов",
+  "maintenance_ux_badge_prepared": "Файлы подготовлены",
+  "maintenance_ux_badge_restart_required": "Нужен перезапуск",
+  "maintenance_ux_badge_awaiting_verify": "Ожидание проверки",
+  "maintenance_ux_badge_voice_paused": "Voice на паузе",
+  "maintenance_ux_badge_updated": "Обновлено",
+  "maintenance_ux_badge_rolled_back": "Восстановлена прежняя версия",
+  "maintenance_ux_badge_cancelled": "Обновление отменено",
+  "maintenance_ux_badge_uncertain": "Нужна проверка статуса",
+  "maintenance_ux_steps_heading": "Этапы обновления",
+  "maintenance_ux_step_check": "Проверка",
+  "maintenance_ux_step_prepare": "Подготовка",
+  "maintenance_ux_step_install": "Установка",
+  "maintenance_ux_step_restart": "Перезапуск и проверка",
+  "maintenance_ux_step_restore_voice": "Восстановить Voice",
+  "maintenance_ux_phase_preparing": "Подготовка проверки обновления...",
+  "maintenance_ux_phase_connecting": "Подключение по SSH...",
+  "maintenance_ux_phase_sending": "Отправка запроса на сервер...",
+  "maintenance_ux_phase_waiting": "Ожидание ответа сервера...",
+  "maintenance_ux_phase_verifying": "Проверка запущенного сервера...",
+  "maintenance_ux_elapsed_seconds": "Прошло: {seconds}с",
+  "maintenance_ux_cta_check": "Проверить сервер",
+  "maintenance_ux_cta_check_again": "Проверить снова",
+  "maintenance_ux_cta_prepare": "Подготовить обновление",
+  "maintenance_ux_cta_prepare_voice": "Приостановить Voice и подготовить",
+  "maintenance_ux_cta_install": "Остановить сервер и установить",
+  "maintenance_ux_cta_restart": "Перезапустить и проверить",
+  "maintenance_ux_cta_restore_voice": "Восстановить службу Voice",
+  "maintenance_ux_cta_cancel_voice": "Отменить и восстановить Voice",
+  "maintenance_ux_cta_check_status": "Проверить статус обновления",
+  "maintenance_ux_cta_reconcile_voice": "Проверить незавершённый статус Voice",
+  "maintenance_ux_cta_rollback": "Откатить к прежним файлам",
+  "maintenance_ux_cta_restart_old": "Запустить прежний сервер",
+  "maintenance_ux_cta_finish": "Проверить и разрешить будущие обновления",
+  "maintenance_ux_cta_recheck": "Проверить снова",
+  "maintenance_ux_state_ready_prepare_body": "Проверка пройдена. Сервер готов к подготовке обновления без остановки и без изменения файлов Core.",
+  "maintenance_ux_state_ready_prepare_voice_body": "Проверка пройдена. Служба Voice простаивает и может быть безопасно приостановлена. Подготовка не меняет файлы Core.",
+  "maintenance_ux_state_busy_body": "Сервер или служба Voice сейчас заняты. Дождитесь завершения работы и проверьте снова. Ничего не изменено.",
+  "maintenance_ux_state_unsupported_body": "Текущая конфигурация сервера не готова к автоматическому обновлению. Ничего не остановлено и не изменено.",
+  "maintenance_ux_state_staged_body": "Файлы обновления подготовлены. Сервер работает без изменений на прежней версии. Установка ненадолго остановит сервер; перезапуск требует отдельного подтверждения.",
+  "maintenance_ux_state_staged_voice_note": "Служба Voice приостановлена. Вы можете установить обновление или отменить и восстановить Voice без изменения Core.",
+  "maintenance_ux_state_voice_stopped_body": "Voice был приостановлен, но подготовка отклонена до изменения Core. Восстановите Voice сейчас.",
+  "maintenance_ux_state_applied_body": "Файлы установлены, сервер сейчас офлайн. Подтвердите перезапуск, чтобы вернуть его в сеть и проверить.",
+  "maintenance_ux_state_activated_body": "Сервер перезапущен, но новая функция ещё не подтверждена. Проверьте статус обновления — не перезапускайте повторно.",
+  "maintenance_ux_state_core_verified_voice_body": "Обновление сервера подтверждено, но Voice всё ещё на паузе. Восстановите Voice для завершения.",
+  "maintenance_ux_state_ready_body": "Сервер обновлён и проверен. Ссылки и завершение групповых задач готовы к работе.",
+  "maintenance_ux_state_ready_voice_note": "Служба Voice также восстановлена и работает.",
+  "maintenance_ux_state_rolled_back_stopped_body": "Прежние файлы восстановлены. Сервер сейчас офлайн и не обновлён. Перезапустите прежний сервер, когда будете готовы.",
+  "maintenance_ux_state_rolled_back_running_body": "Сервер работает на восстановленной прежней версии. Новое обновление не установлено.",
+  "maintenance_ux_state_cancelled_body": "Обновление отменено до изменения Core. Прежний сервер и служба Voice работают.",
+  "maintenance_ux_state_pending_local_body": "На этом устройстве найдена запись о предыдущем обновлении. Это локальная запись, а не текущее состояние — сначала проверьте статус.",
+  "maintenance_ux_state_unknown_body": "Не удалось подтвердить последний шаг. Не повторяйте его. Проверьте сохранённую квитанцию на сервере.",
+  "maintenance_ux_state_refused_body": "Сервер отклонил этот шаг для защиты установки. Смотрите причину ниже.",
+  "maintenance_ux_ssh_body": "Войдите по SSH на {host}. Пароль используется один раз и никогда не сохраняется.",
+  "maintenance_ux_ssh_host_helper": "Должен точно совпадать с хостом: {host}",
+  "maintenance_ux_confirm_target": "Цель: {target}",
+  "maintenance_ux_confirm_inspect": "Выполнить проверку только на чтение? Ничего не будет остановлено или изменено.",
+  "maintenance_ux_confirm_stage": "Подготовить резервные копии обновления? Сервер останется онлайн, файлы Core не изменятся.",
+  "maintenance_ux_confirm_stage_voice": "Приостановить простаивающий Voice и подготовить копии? Файлы Core на этом шаге не меняются.",
+  "maintenance_ux_confirm_apply": "Временно остановить сервер и панель для установки обновления? Настройки, модели и комнаты сохранятся. Перезапуск требует отдельного подтверждения.",
+  "maintenance_ux_confirm_activate": "Перезапустить сервер с новыми файлами и проверить групповые задачи? Настройки, модели и комнаты не изменятся.",
+  "maintenance_ux_confirm_restore_voice": "Запустить службу Voice снова и проверить её работу?",
+  "maintenance_ux_confirm_cancel_voice": "Отменить обновление без изменения Core и перезапустить Voice?",
+  "maintenance_ux_confirm_receipt": "Прочитать сохранённую квитанцию обновления на сервере? Только чтение — ничего не изменится.",
+  "maintenance_ux_confirm_reconcile_voice": "Проверить незавершённый шаг Voice без повтора? Ничего не будет остановлено или запущено.",
+  "maintenance_ux_confirm_rollback": "Восстановить прежние файлы Core и оставить сервер остановленным? Перезапуск требует отдельного подтверждения.",
+  "maintenance_ux_confirm_restart_old": "Перезапустить сервер с прежней версией? Новое обновление не будет активно.",
+  "maintenance_ux_confirm_renew": "Проверить завершённое обновление и очистить эту запись? Ничего не будет остановлено или перезапущено.",
+  "maintenance_ux_err_wrong_host_title": "Указан неверный хост сервера",
+  "maintenance_ux_err_wrong_host_body": "Для этого подключения требуется точный хост {host}. Укажите {host} в окне SSH. Изменения не вносились.",
+  "maintenance_ux_err_invalid_ssh_title": "Неверные данные SSH",
+  "maintenance_ux_err_invalid_ssh_body": "Проверьте хост, порт, пользователя и формат отпечатка SHA256. Изменения не вносились.",
+  "maintenance_ux_err_missing_password_title": "Требуется пароль SSH",
+  "maintenance_ux_err_missing_password_body": "Введите пароль SSH для подключения. Пароли никогда не сохраняются. Изменения не вносились.",
+  "maintenance_ux_err_host_key_title": "Отпечаток ключа SSH не совпал",
+  "maintenance_ux_err_host_key_body": "Ключ сервера не совпал с указанным отпечатком. Проверьте его перед повтором. Изменения не вносились.",
+  "maintenance_ux_err_auth_title": "Ошибка входа по SSH",
+  "maintenance_ux_err_auth_body": "Проверьте логин и пароль SSH и попробуйте снова. Изменения не вносились.",
+  "maintenance_ux_err_connection_title": "Не удалось подключиться к серверу",
+  "maintenance_ux_err_connection_body_readonly": "Убедитесь, что сервер онлайн и доступен по сети, и повторите. Изменения не вносились.",
+  "maintenance_ux_err_connection_body_uncertain": "Соединение прервалось после отправки шага. Не считайте, что ничего не изменилось — сначала проверьте статус.",
+  "maintenance_ux_err_timeout_title": "Сервер не ответил вовремя",
+  "maintenance_ux_err_timeout_body_readonly": "Время проверки истекло. Проверьте сеть и попробуйте снова. Изменения не вносились.",
+  "maintenance_ux_err_timeout_body_uncertain": "Время ожидания истекло после отправки запроса. Проверьте статус перед дальнейшими действиями.",
+  "maintenance_ux_err_target_changed_title": "Изменилась цель SSH или запись",
+  "maintenance_ux_err_target_changed_body": "Используйте те же хост, порт, пользователя и отпечаток SSH, с которых началось обновление, или проверьте заново.",
+  "maintenance_ux_err_diff_release_title": "Есть незавершённое обновление другой версии",
+  "maintenance_ux_err_diff_release_body": "Сначала проверьте статус, чтобы завершить прежнюю запись.",
+  "maintenance_ux_err_blocked_title": "Действие заблокировано для защиты сервера",
+  "maintenance_ux_err_blocked_body": "Уже записано незавершённое обновление. Проверьте статус вместо повтора шага.",
+  "maintenance_ux_err_voice_not_restored_title": "Сначала восстановите службу Voice",
+  "maintenance_ux_err_voice_not_restored_body": "Восстановите приостановленную службу Voice перед завершением записи.",
+  "maintenance_ux_err_unverified_title": "Не удалось проверить работающий сервер",
+  "maintenance_ux_err_unverified_body": "Процесс сервера не подтверждён по аутентифицированному соединению. Проверьте статус после запуска.",
+  "maintenance_ux_err_malformed_title": "Не удалось проверить ответ сервера",
+  "maintenance_ux_err_malformed_body_readonly": "Сервер вернул нечитаемую или несовпадающую квитанцию. Изменения не вносились.",
+  "maintenance_ux_err_malformed_body_uncertain": "После отправки получена нечитаемая квитанция. Проверьте статус перед продолжением.",
+  "maintenance_ux_err_stale_title": "Активное подключение сервера изменилось",
+  "maintenance_ux_err_stale_body": "Вернитесь в Плагины сервера и откройте этот экран снова для текущего сервера.",
+  "maintenance_ux_err_unknown_title": "Что-то пошло не так",
+  "maintenance_ux_err_unknown_body_readonly": "Не удалось завершить проверку. Изменения не вносились. Ниже можно скопировать безопасный отчёт диагностики.",
+  "maintenance_ux_err_unknown_body_uncertain": "Шаг завершился без подтверждения. Проверьте статус перед продолжением.",
+  "maintenance_ux_reason_busy": "На сервере или в службе Voice выполняются активные задачи.",
+  "maintenance_ux_reason_other_gateway": "На этом сервере запущен другой процесс шлюза.",
+  "maintenance_ux_reason_unsupported_env": "Эта установка или менеджер служб не поддерживает автоматическое обновление.",
+  "maintenance_ux_reason_baseline": "Текущие файлы сервера не соответствуют ожидаемой базовой версии.",
+  "maintenance_ux_reason_lifecycle": "Сервер не подтвердил корректную остановку или запуск.",
+  "maintenance_ux_reason_voice_unavail": "Не удалось автоматически управлять службой Voice.",
+  "maintenance_ux_reason_generic": "Сервер отклонил этот шаг для безопасности установки.",
+  "maintenance_ux_details_title": "Технические детали и восстановление",
+  "maintenance_ux_copy_diagnostic": "Копировать отчёт диагностики",
+  "maintenance_ux_diagnostic_copied": "Отчёт диагностики скопирован (без паролей).",
+  "maintenance_ux_details_version": "Версия обновления",
+  "maintenance_ux_details_action_id": "ID действия",
+  "maintenance_ux_details_raw_state": "Исходное состояние",
+  "maintenance_ux_details_raw_code": "Код диагностики",
+  "maintenance_ux_details_recovery": "Действия восстановления",
+  "whats_new_533_guided_maintenance": "Пошаговое обслуживание сервера по проверенному SSH теперь показывает реальный прогресс шагов, понятные объяснения ошибок и безопасное следующее действие, сохраняя явное подтверждение каждого шага.",
+  "whats_new_533_group_labels_files": "В групповых чатах теперь точно отображаются переданные сервером метки авторов, а файлы группы показываются в виде карточек с действиями сохранения и отправки.",
+  "ng_room_sender_automated": "Автоматическое обновление",
+  "ng_room_sender_unknown": "Неизвестный отправитель",
+  "ng_room_media_unavailable": "Файл недоступен",
+  "ng_room_media_unavailable_origin": "Файл от этого отправителя недоступен на этом шлюзе.",
+  "attachment_unauthorized": "Нет прав для загрузки этого файла.",
+  "attachment_not_found": "Файл не найден на шлюзе.",
+  "attachment_download_cancelled": "Загрузка отменена.",
+  "attachment_cancel_download": "Отменить загрузку",
+  "attachment_save_file": "Сохранить файл",
+  "attachment_kanban_label": "Вложение Kanban #{id}",
+  "ng_board_upload_too_large": "Файл превышает лимит отправки ({limitMb} МБ).",
+  "ng_board_upload_memory_limit": "Этот браузер может загружать в памяти только файлы до {limitMb} МБ.",
+  "whats_new_534_free_models_deadline": "Фоновые проверки бесплатных моделей теперь корректно останавливаются по истечении лимита времени, не отправляя лишних запросов ботов.",
+  "whats_new_534_video_cleanup": "Предпросмотр видео теперь безопасно очищает свои временные файлы."
 }

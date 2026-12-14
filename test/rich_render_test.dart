@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/models/gateway_activity.dart';
 import 'package:hermes_android/core/render/artifact_library.dart';
@@ -9,6 +12,7 @@ import 'package:hermes_android/core/render/render_scope.dart';
 import 'package:hermes_android/core/render/rich_blocks.dart';
 import 'package:hermes_android/core/render/rich_transcript.dart';
 import 'package:hermes_android/core/screens/assets_screen.dart';
+import 'package:hermes_android/core/screens/bots_screen.dart';
 import 'package:hermes_android/core/services/chat_assets_client.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/remote_files_client.dart';
@@ -69,6 +73,22 @@ bool _tappableLink(WidgetTester tester, String needle) {
   return found;
 }
 
+void _tapLink(WidgetTester tester, String label) {
+  TapGestureRecognizer? recognizer;
+  for (final rich in tester.widgetList<RichText>(find.byType(RichText))) {
+    rich.text.visitChildren((span) {
+      if (span is TextSpan &&
+          span.recognizer is TapGestureRecognizer &&
+          span.text == label) {
+        recognizer = span.recognizer as TapGestureRecognizer;
+      }
+      return true;
+    });
+  }
+  expect(recognizer, isNotNull, reason: label);
+  recognizer!.onTap!();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -78,6 +98,127 @@ void main() {
   });
 
   tearDown(resetSandboxedRenderer);
+
+  testWidgets('workstream links and chips open stored session ids', (
+    tester,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    final connection = SavedConnection(
+      id: 'c1',
+      label: 'Home',
+      host: '127.0.0.1',
+      port: 9,
+      apiKey: 'secret-token',
+      desktopGatewayUrl: 'http://127.0.0.1:9',
+      singleLogin: true,
+      signInMethod: 'none',
+      gatewayProfile: 'default',
+    );
+    final requests = <Uri>[];
+    final dashboard = DashboardClient(
+      host: '127.0.0.1',
+      port: 9,
+      proxied: true,
+      httpClient: MockClient((request) async {
+        requests.add(request.url);
+        return http.Response(
+          '{"messages":[{"id":"w1","role":"assistant","content":"Live work"}]}',
+          200,
+        );
+      }),
+    );
+    final gateway = NextGenGateway(connection, dashboard: dashboard);
+    final chat = NgChatController(gateway, sessionId: 'bot');
+    final targets = <NgChatController>[];
+    chat.debugApplyHistory([
+      {
+        'role': 'assistant',
+        'id': 'a1',
+        'content':
+            '[Open W5](conduit://session/local-123?profile=default) '
+            '@session:local-123\n\n'
+            '`@session:code` and person@session:not-a-chip',
+      },
+    ]);
+    addTearDown(() {
+      for (final target in targets) {
+        target.dispose();
+      }
+      chat.dispose();
+      gateway.dispose();
+    });
+    final opened = <String>[];
+    await tester.pumpWidget(
+      _app(
+        theme: nextGenTheme(Brightness.light, NextGenLook.instance),
+        bounded: true,
+        child: NgScope(
+          connManager: ConnectionManager(prefs),
+          gateway: gateway,
+          connections: [connection],
+          switchTo: (_) async {},
+          addGateway: () async {},
+          signOut: (_) async {},
+          reload: () async {},
+          signInAgain: () async {},
+          child: NgChatView(
+            chat: chat,
+            onOpenSessionId: (id, {title}) {
+              opened.add(id);
+              final target = NgChatController(gateway, sessionId: id);
+              targets.add(target);
+              unawaited(target.open());
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    _tapLink(tester, 'Open W5');
+    _tapLink(tester, '@session:local-123');
+    expect(opened, ['local-123', 'local-123']);
+    await tester.pump();
+    await tester.pump();
+    expect(
+      requests.where((uri) => uri.path.endsWith('/sessions/local-123/messages')),
+      hasLength(2),
+    );
+    expect(
+      targets.first.items.whereType<NgAssistantItem>().single.text,
+      'Live work',
+    );
+    expect(_tappableLink(tester, '@session:code'), isFalse);
+    expect(_tappableLink(tester, '@session:not-a-chip'), isFalse);
+    final markdown = tester.widget<MarkdownBody>(find.byType(MarkdownBody).first);
+    for (final href in [
+      'conduit://session/../other',
+      'conduit://session/local-123/extra',
+      'conduit://session/local-123?profile=default&profile=other',
+      'conduit://session/local-123?profile=../other',
+      'conduit://user@session/local-123',
+      'conduit://evil.example/local-123',
+    ]) {
+      markdown.onTapLink!('', href, '');
+    }
+    expect(opened, ['local-123', 'local-123']);
+    markdown.onTapLink!('', 'conduit://session/local-456?profile=other', '');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    final page = tester.widget<BotChatPage>(find.byType(BotChatPage));
+    expect(page.storedId, 'local-456');
+    expect(page.profile, 'other');
+    expect(page.reportActivity, isFalse);
+    expect(page.connection.id, connection.id);
+    expect(page.connection.host, connection.host);
+    expect(opened, ['local-123', 'local-123']);
+    await tester.pumpWidget(const SizedBox());
+    for (final target in targets) {
+      target.dispose();
+    }
+    targets.clear();
+    gateway.stop();
+    await tester.pump();
+  });
 
   test('widget intents require the owning origin and a user gesture', () {
     const token = 'mount-token';

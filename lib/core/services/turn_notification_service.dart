@@ -703,7 +703,11 @@ class TurnNotificationService {
 
   /// Posts [notification], initialising first when an earlier start failed,
   /// and records what happened instead of failing silently.
-  Future<bool> _post(String kind, TurnNotification notification) async {
+  Future<bool> _post(
+    String kind,
+    TurnNotification notification, {
+    Future<bool> Function()? canPost,
+  }) async {
     if (!_initialized) await ensureInitialized(refreshPermission: false);
     if (!_initialized) {
       recordAttempt(
@@ -717,6 +721,7 @@ class TurnNotificationService {
       return false;
     }
     try {
+      if (canPost != null && !await canPost()) return false;
       await _sink.show(notification);
       recordAttempt(
         kind,
@@ -1011,7 +1016,9 @@ class TurnNotificationService {
         HermesNotificationKind.turnError => turnChannel,
         HermesNotificationKind.backgroundDone => backgroundChannel,
         HermesNotificationKind.credits ||
-        HermesNotificationKind.plugin => noticesChannel,
+        HermesNotificationKind.plugin ||
+        HermesNotificationKind.newFreeModels ||
+        HermesNotificationKind.assignedFreeModelUnavailable => noticesChannel,
       };
 
   /// Visual urgency a [kind] posts with.
@@ -1019,7 +1026,9 @@ class TurnNotificationService {
     HermesNotificationKind kind,
   ) => switch (kind) {
     HermesNotificationKind.approval ||
-    HermesNotificationKind.input => TurnNotificationImportance.high,
+    HermesNotificationKind.input ||
+    HermesNotificationKind.assignedFreeModelUnavailable =>
+      TurnNotificationImportance.high,
     HermesNotificationKind.backgroundDone => TurnNotificationImportance.low,
     _ => TurnNotificationImportance.defaultImportance,
   };
@@ -1538,6 +1547,8 @@ class TurnNotificationService {
     String? payload,
     bool onlyAlertOnce = false,
     bool Function()? windowsStillNeeded,
+    WindowsToastTarget? windowsTarget,
+    Future<bool> Function()? canPost,
   }) async {
     if (!notificationKindEnabled(kind)) {
       recordAttempt(kind.name, title, 'skipped', detail: '${kind.name} is off');
@@ -1567,11 +1578,9 @@ class TurnNotificationService {
       kind.name,
       TurnNotification(
         kind: kind,
-        windowsTarget: WindowsToastTarget.capture(
-          origin,
-          connectionId,
-          sessionId,
-        ),
+        windowsTarget:
+            windowsTarget ??
+            WindowsToastTarget.capture(origin, connectionId, sessionId),
         id: notificationIdFor(identity),
         title: title,
         body: body,
@@ -1582,6 +1591,7 @@ class TurnNotificationService {
         importance: importanceFor(kind),
         onlyAlertOnce: onlyAlertOnce,
       ),
+      canPost: canPost,
     );
   }
 
@@ -1707,6 +1717,14 @@ class TurnNotificationService {
     }
   }
 
+  /// Removes any OS notification by raw integer ID (e.g. from persisted
+  /// free-models monitor ledger across process restarts).
+  Future<void> cancelNotificationById(int id) async {
+    await ensureInitialized(refreshPermission: false);
+    if (!_initialized) return;
+    await _cancel(id);
+  }
+
   /// Removes all Hermes turn notifications.
   Future<void> cancelAll() async {
     if (!_initialized) return;
@@ -1758,6 +1776,10 @@ class NotificationRoute {
   final bool hasOriginProfile;
   final String? approvalAccount;
   final String? approvalMutation;
+  final bool isFreeModelsRoute;
+  final String? freeModelsProvider;
+  final String? freeModelsModelId;
+  final String? freeModelsFilter;
 
   const NotificationRoute({
     this.sessionId,
@@ -1770,6 +1792,10 @@ class NotificationRoute {
     this.hasOriginProfile = false,
     this.approvalAccount,
     this.approvalMutation,
+    this.isFreeModelsRoute = false,
+    this.freeModelsProvider,
+    this.freeModelsModelId,
+    this.freeModelsFilter,
   });
 
   bool get hasProvenance => approvalAccount != null || approvalMutation != null;
@@ -1784,6 +1810,10 @@ class NotificationRoute {
     var hasOriginProfile = false;
     String? approvalAccount;
     String? approvalMutation;
+    var isFreeModelsRoute = false;
+    String? freeModelsProvider;
+    String? freeModelsModelId;
+    String? freeModelsFilter;
     final raw = response.payload;
     if (raw != null && raw.isNotEmpty) {
       try {
@@ -1802,6 +1832,12 @@ class NotificationRoute {
           );
           approvalAccount = decoded['approvalAccount'] as String?;
           approvalMutation = decoded['approvalMutation'] as String?;
+          if (decoded['route'] == 'free_models') {
+            isFreeModelsRoute = true;
+            freeModelsProvider = decoded['freeModelsProvider']?.toString();
+            freeModelsModelId = decoded['freeModelsModelId']?.toString();
+            freeModelsFilter = decoded['freeModelsFilter']?.toString();
+          }
         }
       } catch (_) {
         // A plain-string payload (older turns) carries only the turn id.
@@ -1818,6 +1854,10 @@ class NotificationRoute {
       hasOriginProfile: hasOriginProfile,
       approvalAccount: approvalAccount,
       approvalMutation: approvalMutation,
+      isFreeModelsRoute: isFreeModelsRoute,
+      freeModelsProvider: freeModelsProvider,
+      freeModelsModelId: freeModelsModelId,
+      freeModelsFilter: freeModelsFilter,
     );
   }
 

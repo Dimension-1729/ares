@@ -14,6 +14,7 @@ import 'package:uuid/uuid.dart';
 import 'connection_manager.dart';
 import 'hermes_sign_in.dart';
 import 'session_search_client.dart';
+import '../models/session_timeline.dart';
 import '../utils/session_sources.dart' as sources;
 
 /// Thrown for API-server-only operations a dashboard can't perform.
@@ -224,6 +225,30 @@ class DashboardApiClient extends ApiClient {
   final DashboardClient dashboard;
   final String? _profile;
   final DashboardSessionWrites _writes;
+
+  bool _timelineRouteMissing = false;
+  bool _messagesAroundRouteMissing = false;
+  bool _fullMessageRouteMissing = false;
+
+  /// False once the gateway returned a missing-route status for `/timeline`.
+  bool get timelineSupported => !_timelineRouteMissing;
+
+  /// False once the gateway returned a missing-route status for `/messages/around`.
+  bool get messagesAroundSupported => !_messagesAroundRouteMissing;
+
+  /// False once the gateway returned a missing-route status for `/messages/{id}`.
+  bool get fullMessageSupported => !_fullMessageRouteMissing;
+
+  static bool _isMissingRoute(http.Response res) {
+    if (res.statusCode == 405 || res.statusCode == 501) return true;
+    if (res.statusCode != 404) return false;
+    final isJson = (res.headers['content-type'] ?? '').contains('json');
+    if (!isJson) return true;
+    final message = dashboardErrorMessage(res);
+    return message == 'Not Found' ||
+        message.startsWith('No such API endpoint') ||
+        message == 'HTTP 404';
+  }
 
   Map<String, String> get _profileQuery => {'profile': ?_profile};
 
@@ -548,6 +573,113 @@ class DashboardApiClient extends ApiClient {
       );
     }
     return res.bodyBytes;
+  }
+
+  /// Prompt metadata across compacted history:
+  /// `GET /api/sessions/{session_id}/timeline` (`sessions.py:1060`).
+  ///
+  /// Returns null without throwing on older gateways lacking this route (HTTP
+  /// 404/405/501) or when the session is absent.
+  Future<SessionTimelinePage?> getSessionTimeline(
+    String sessionId, {
+    int limit = ngTimelinePageLimit,
+    int afterRowId = 0,
+  }) async {
+    if (_timelineRouteMissing) return null;
+    final res = await dashboard.apiRequest(
+      'GET',
+      'sessions/${Uri.encodeComponent(sessionId)}/timeline',
+      queryParameters: {
+        ..._profileQuery,
+        'limit': '${limit.clamp(1, ngTimelinePageLimit)}',
+        if (afterRowId > 0) 'after_row_id': '$afterRowId',
+      },
+      timeout: ApiClient.requestTimeout,
+    );
+    if (_isMissingRoute(res)) {
+      _timelineRouteMissing = true;
+      return null;
+    }
+    if (res.statusCode == 404) return null;
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw DashboardRequestException(
+        res.statusCode,
+        dashboardErrorMessage(res),
+      );
+    }
+    return SessionTimelinePage.fromJson(_decodeMap(res));
+  }
+
+  /// Raw body of `GET /api/sessions/{session_id}/messages/around`
+  /// (`sessions.py:1085`), so callers can decode large pages off the UI thread.
+  ///
+  /// Returns null without throwing on older gateways lacking this route or
+  /// when the requested prompt row is not found.
+  Future<Uint8List?> getMessagesAroundBytes(
+    String sessionId, {
+    required int rowId,
+    int limit = ngMessagesAroundLimit,
+    int? toolPreviewChars = ngToolOutputPreviewChars,
+  }) async {
+    if (_messagesAroundRouteMissing || rowId < 1) return null;
+    final res = await dashboard.apiRequest(
+      'GET',
+      'sessions/${Uri.encodeComponent(sessionId)}/messages/around',
+      queryParameters: {
+        ..._profileQuery,
+        'row_id': '$rowId',
+        'limit': '${limit.clamp(1, ngMessagesAroundLimit)}',
+        if (toolPreviewChars != null)
+          'tool_preview_chars': '${toolPreviewChars.clamp(1, 65536)}',
+      },
+      timeout: ApiClient.requestTimeout,
+    );
+    if (_isMissingRoute(res)) {
+      _messagesAroundRouteMissing = true;
+      return null;
+    }
+    if (res.statusCode == 404) return null;
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw DashboardRequestException(
+        res.statusCode,
+        dashboardErrorMessage(res),
+      );
+    }
+    return res.bodyBytes;
+  }
+
+  /// Fetches one display-visible message row with its full, untruncated body:
+  /// `GET /api/sessions/{session_id}/messages/{message_id}` (`sessions.py:1112`).
+  ///
+  /// Returns null without throwing on older gateways lacking this route or
+  /// when the message is not found.
+  Future<SessionFullMessage?> getSessionMessage(
+    String sessionId,
+    int messageId, {
+    bool inlineImages = false,
+  }) async {
+    if (_fullMessageRouteMissing || messageId < 1) return null;
+    final res = await dashboard.apiRequest(
+      'GET',
+      'sessions/${Uri.encodeComponent(sessionId)}/messages/$messageId',
+      queryParameters: {
+        ..._profileQuery,
+        if (!inlineImages) 'inline_images': 'false',
+      },
+      timeout: ApiClient.requestTimeout,
+    );
+    if (_isMissingRoute(res)) {
+      _fullMessageRouteMissing = true;
+      return null;
+    }
+    if (res.statusCode == 404) return null;
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw DashboardRequestException(
+        res.statusCode,
+        dashboardErrorMessage(res),
+      );
+    }
+    return SessionFullMessage.fromJson(_decodeMap(res));
   }
 
   @override

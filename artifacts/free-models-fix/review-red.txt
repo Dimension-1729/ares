@@ -1,0 +1,28 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/free_models_scheduler_regression_test.dart
+00:00 +0: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/free_models_scheduler_regression_test.dart: turning off one free-model kind preserves the other native schedule
+remainingKind=true scheduled=false nativeCalls=[isScheduled, cancelPeriodic]
+00:00 +0 -1: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/free_models_scheduler_regression_test.dart: turning off one free-model kind preserves the other native schedule [E]
+  Expected: true
+    Actual: <false>
+  The still-enabled assigned-unavailable kind needs its periodic native job
+  
+  package:matcher                                       expect
+  package:flutter_test/src/widget_tester.dart 473:18    expect
+  test/free_models_scheduler_regression_test.dart 40:5  main.<fn>
+  
+00:00 +0 -1: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/free_models_bot_assignments_regression_test.dart: collector covers a known bot own fallback retrievable by the existing client
+assignments=[main/paid, main/paid] profileReads=[/openapi.json?profile=null, /api/model/options?profile=research, /api/providers/custom-endpoints?profile=research, /api/model/info?profile=research, /openapi.json?profile=null, /api/config?profile=research, /api/model/auxiliary?profile=research]
+00:00 +0 -2: /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/free_models_bot_assignments_regression_test.dart: collector covers a known bot own fallback retrievable by the existing client [E]
+  Expected: true
+    Actual: <false>
+  The known helper bot fallback is allocated in Ares and the existing read contract returns it
+  
+  package:matcher                                             expect
+  package:flutter_test/src/widget_tester.dart 473:18          expect
+  test/free_models_bot_assignments_regression_test.dart 38:5  main.<fn>
+  
+00:00 +0 -2: Some tests failed.
+
+Failing tests:
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/free_models_bot_assignments_regression_test.dart: collector covers a known bot own fallback retrievable by the existing client
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/free_models_scheduler_regression_test.dart: turning off one free-model kind preserves the other native schedule

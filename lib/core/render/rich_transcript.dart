@@ -8,6 +8,7 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import '../l10n/l10n.dart';
 import 'artifact_library.dart';
 import 'genui_board.dart';
+import 'latex_math.dart';
 import 'plugin_slots.dart';
 import 'render_contract.dart';
 import 'render_scope.dart';
@@ -263,13 +264,17 @@ class MathBlock extends StatelessWidget {
             ? CrossAxisAlignment.center
             : CrossAxisAlignment.start,
         children: [
-          // The expression is shown as written; it is not typeset.
+          LatexMathView(
+            key: const Key('math-expression'),
+            source: piece.source,
+            display: piece.display,
+          ),
           Text(
             piece.display
                 ? context.sharedL10n.render_maths_source
                 : context.sharedL10n.render_inline_maths_source,
+            style: Theme.of(context).textTheme.bodySmall,
           ),
-          Text(piece.source, key: const Key('math-expression')),
         ],
       ),
     );
@@ -423,7 +428,13 @@ class _ResizableMarkdownTableState extends State<ResizableMarkdownTable> {
   }) {
     final body =
         widget.markdown?.call(header ? '**$text**' : text) ??
-        MarkdownBody(data: header ? '**$text**' : text, selectable: false);
+        MarkdownBody(
+          data: header ? '**$text**' : text,
+          selectable: false,
+          blockSyntaxes: latexMarkdownBlockSyntaxes(),
+          inlineSyntaxes: latexMarkdownInlineSyntaxes(),
+          builders: latexMarkdownBuilders(),
+        );
     return Stack(
       key: header ? Key('table-col-$index') : null,
       children: [
@@ -854,7 +865,7 @@ class _ArtifactRevisionCardState extends State<ArtifactRevisionCard> {
             if (_source || (html == null && svg == null))
               source
             else if (html != null)
-              _HtmlBody(document: html)
+              SandboxHtmlDocumentView(document: html)
             else if (svg != null)
               SafeSvgView(drawing: svg),
           ],
@@ -864,8 +875,9 @@ class _ArtifactRevisionCardState extends State<ArtifactRevisionCard> {
   }
 }
 
-class _HtmlBody extends StatelessWidget {
-  const _HtmlBody({required this.document});
+/// Already-authorized HTML, isolated from file loaders and chat actions.
+class SandboxHtmlDocumentView extends StatelessWidget {
+  const SandboxHtmlDocumentView({required this.document, super.key});
 
   final SandboxDocument document;
 

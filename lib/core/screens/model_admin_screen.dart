@@ -1,12 +1,17 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../nextgen/theme/nextgen_theme.dart';
 import '../l10n/l10n.dart';
 import '../services/connection_manager.dart';
 import '../services/model_admin.dart';
 import '../services/remote_model_admin.dart';
+import '../services/ws_client.dart';
 
 enum ModelAdminSection {
   keys,
@@ -103,6 +108,9 @@ class ModelAdminScreen extends StatefulWidget {
     Map<String, dynamic> params,
   )?
   rpc;
+  final Stream<StreamEvent>? events;
+  final String? sessionId;
+  final Future<bool> Function(Uri url)? launchExternalUrl;
   final ModelPresetStore? presets;
   final ModelAdminSection initialSection;
 
@@ -110,6 +118,9 @@ class ModelAdminScreen extends StatefulWidget {
     required this.connection,
     this.dashboard,
     this.rpc,
+    this.events,
+    this.sessionId,
+    this.launchExternalUrl,
     this.presets,
     this.initialSection = ModelAdminSection.keys,
     super.key,
@@ -179,15 +190,37 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
   String? _clamp;
   Map<String, dynamic>? _billing;
   Map<String, dynamic>? _subscription;
+  BillingUsageModel? _usage;
+  bool _usageBarsSupported = true;
+  bool _usageLoading = false;
   String? _amount;
   String? _previewEffect;
   String? _previewTier;
   String? _previewName;
   String? _previewPrice;
   String? _previewWhen;
+  String? _previewDueNow;
+  String? _previewCreditsDelta;
   String? _chargeKey;
   String? _chargeAmount;
   bool _chargeUnknown = false;
+  String? _upgradeKey;
+  String? _upgradeTier;
+  String? _upgradeName;
+  bool _upgradeUnknown = false;
+  bool _upgradeSupported = true;
+  Uri? _upgradeRecoveryUri;
+  bool _upgradePaymentFailed = false;
+  bool _resumeSupported = true;
+  bool _stepUpSupported = true;
+  bool _needsStepUp = false;
+  bool _stepUpRunning = false;
+  BillingStepUpVerification? _stepUpVerification;
+  StreamSubscription<StreamEvent>? _stepUpSub;
+  int _stepUpRunId = 0;
+  bool _authExpired = false;
+  Uri? _portalActionUri;
+  int _loadGeneration = 0;
 
   @override
   void initState() {
@@ -205,6 +238,11 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
 
   @override
   void dispose() {
+    _stepUpRunId++;
+    _loadGeneration++;
+    unawaited(_stepUpSub?.cancel());
+    _stepUpSub = null;
+    _stepUpVerification = null;
     if (widget.dashboard == null) _client.close();
     for (final controller in [
       _keyValue,
@@ -268,20 +306,11 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
               ModelAdminFailure.connectBeforeBilling,
             );
           }
+          final gen = ++_loadGeneration;
           final state = await _admin.billingState();
           final subscription = await _admin.subscriptionState();
-          if (!mounted) return;
-          setState(() {
-            _billing = state;
-            _subscription = subscription;
-            _previewEffect = null;
-            _previewTier = null;
-            _previewName = null;
-            _previewPrice = null;
-            _previewWhen = null;
-            final presets = _amounts(state);
-            _amount = presets.contains(_amount) ? _amount : presets.firstOrNull;
-          });
+          if (!mounted || gen != _loadGeneration) return;
+          _applyBillingSnapshot(state, subscription, clearPreview: true);
       }
     });
   }
@@ -1222,6 +1251,435 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
     _previewName = null;
     _previewPrice = null;
     _previewWhen = null;
+    _previewDueNow = null;
+    _previewCreditsDelta = null;
+  }
+
+  void _applyBillingSnapshot(
+    Map<String, dynamic> state,
+    Map<String, dynamic> subscription, {
+    required bool clearPreview,
+  }) {
+    final embeddedUsage =
+        BillingUsageModel.fromJson(state['usage']) ??
+        BillingUsageModel.fromJson(subscription['usage']);
+    setState(() {
+      _billing = state;
+      _subscription = subscription;
+      if (embeddedUsage != null && embeddedUsage.hasBars) {
+        _usage = embeddedUsage;
+      } else if (state['logged_in'] != true) {
+        _usage = null;
+      }
+      if (isBillingAuthExpired(state) || isBillingAuthExpired(subscription)) {
+        _authExpired = true;
+        _portalActionUri =
+            safeBillingActionUrl(state['portal_url']) ??
+            safeBillingActionUrl(subscription['portal_url']) ??
+            safeBillingActionUrl(billingPortalUrl(state));
+      } else {
+        _authExpired = false;
+      }
+      if (clearPreview) _clearPreview();
+      final presets = _amounts(state);
+      _amount = presets.contains(_amount) ? _amount : presets.firstOrNull;
+    });
+  }
+
+  Future<void> _reloadBillingSnapshot() async {
+    if (widget.rpc == null || !mounted) return;
+    final gen = ++_loadGeneration;
+    try {
+      final state = await _admin.billingState();
+      final subscription = await _admin.subscriptionState();
+      if (!mounted || gen != _loadGeneration) return;
+      _applyBillingSnapshot(state, subscription, clearPreview: false);
+    } catch (_) {
+      // Quiet best-effort refresh after step-up or hosted confirmation; the
+      // user can still tap Refresh explicitly.
+    }
+  }
+
+  Future<void> _refreshUsageBars() async {
+    if (_busy || _usageLoading || !_usageBarsSupported || widget.rpc == null) {
+      return;
+    }
+    final gen = _loadGeneration;
+    setState(() => _usageLoading = true);
+    try {
+      final model = await _admin.usageBars();
+      if (!mounted || gen != _loadGeneration) return;
+      setState(() {
+        if (model == null) {
+          _usageBarsSupported = false;
+        } else {
+          _usage = model;
+        }
+      });
+    } on ModelAdminException catch (error) {
+      if (!mounted || gen != _loadGeneration) return;
+      if (error.reason == ModelAdminFailure.operationUnavailable) {
+        setState(() => _usageBarsSupported = false);
+      } else {
+        setState(() => _error = error.localized(context.sharedL10n));
+      }
+    } catch (_) {
+      if (!mounted || gen != _loadGeneration) return;
+      setState(
+        () => _error =
+            context.sharedL10n.rel_admin_could_not_complete_that_request,
+      );
+    } finally {
+      if (mounted) setState(() => _usageLoading = false);
+    }
+  }
+
+  Future<bool> _defaultLaunchExternalUrl(Uri uri) =>
+      launchUrl(uri, mode: LaunchMode.externalApplication);
+
+  Future<void> _launchSafeUrl(Uri uri, {bool refreshAfter = false}) async {
+    final safe = safeBillingActionUrl(uri.toString());
+    if (safe == null) return;
+    final launcher = widget.launchExternalUrl ?? _defaultLaunchExternalUrl;
+    try {
+      await launcher(safe);
+    } catch (_) {
+      // Ignore launcher failures; user can retry or copy the code/open portal.
+    }
+    if (refreshAfter && mounted) {
+      await _reloadBillingSnapshot();
+    }
+  }
+
+  bool _handleBillingEnvelopeRefusal(Map<String, dynamic> result) {
+    final l = context.sharedL10n;
+    if (isBillingScopeRequired(result)) {
+      _needsStepUp = true;
+      if (!_stepUpSupported) {
+        _portalActionUri =
+            safeBillingActionUrl(result['portal_url']) ??
+            safeBillingActionUrl(_billing?['portal_url']) ??
+            safeBillingActionUrl(fallbackBillingPortalUrl);
+        _notice = l.ng_h1cp_billing_step_up_unsupported;
+      } else {
+        _notice = l.ng_h1cp_billing_step_up_needed;
+      }
+      return true;
+    }
+    if (isBillingAuthExpired(result)) {
+      _authExpired = true;
+      _portalActionUri =
+          safeBillingActionUrl(result['portal_url']) ??
+          safeBillingActionUrl(_billing?['portal_url']) ??
+          safeBillingActionUrl(fallbackBillingPortalUrl);
+      _notice = l.ng_h1cp_billing_auth_expired;
+      return true;
+    }
+    return false;
+  }
+
+  Future<void> _startStepUp() async {
+    final l = context.sharedL10n;
+    if (_stepUpRunning || !_stepUpSupported || widget.rpc == null) return;
+    final runId = ++_stepUpRunId;
+    unawaited(_stepUpSub?.cancel());
+    _stepUpSub = null;
+    setState(() {
+      _stepUpRunning = true;
+      _stepUpVerification = null;
+      _error = null;
+      _notice = null;
+    });
+
+    final stream = widget.events;
+    if (stream != null) {
+      _stepUpSub = stream.listen((event) {
+        if (!mounted || runId != _stepUpRunId) return;
+        if (event.type != 'billing.step_up.verification') return;
+        final verification = BillingStepUpVerification.fromEventData(
+          event.data,
+        );
+        if (verification == null) return;
+        setState(() => _stepUpVerification = verification);
+      });
+    }
+
+    try {
+      final result = await _admin.billingStepUp(sessionId: widget.sessionId);
+      if (!mounted || runId != _stepUpRunId) return;
+      unawaited(_stepUpSub?.cancel());
+      _stepUpSub = null;
+      if (result['ok'] == false) {
+        final err = result['error']?.toString() ?? '';
+        setState(() {
+          _stepUpRunning = false;
+          _stepUpVerification = null;
+          if (isBillingAuthExpired(result)) {
+            _authExpired = true;
+            _portalActionUri =
+                safeBillingActionUrl(result['portal_url']) ??
+                safeBillingActionUrl(_billing?['portal_url']) ??
+                safeBillingActionUrl(fallbackBillingPortalUrl);
+            _notice = l.ng_h1cp_billing_auth_expired;
+          } else if (err == 'expired_token' || err == 'expired') {
+            _notice = l.ng_h1cp_billing_step_up_expired;
+          } else if (err == 'access_denied' || err == 'denied') {
+            _notice = l.ng_h1cp_billing_step_up_denied;
+          } else if (err == 'cancelled' || err == 'canceled') {
+            _notice = l.ng_h1cp_billing_step_up_cancelled;
+          } else {
+            _notice = safeBillingMessage(
+              result['message'] ?? result['error'],
+              l: l,
+            );
+          }
+        });
+        return;
+      }
+      final granted = result['granted'] == true;
+      setState(() {
+        _stepUpRunning = false;
+        _stepUpVerification = null;
+        if (granted) {
+          _needsStepUp = false;
+          _authExpired = false;
+          _notice = l.ng_h1cp_billing_step_up_granted;
+        } else {
+          _notice = l.ng_h1cp_billing_step_up_denied;
+        }
+      });
+      if (granted) {
+        await _reloadBillingSnapshot();
+      }
+    } on ModelAdminException catch (error) {
+      if (!mounted || runId != _stepUpRunId) return;
+      unawaited(_stepUpSub?.cancel());
+      _stepUpSub = null;
+      setState(() {
+        _stepUpRunning = false;
+        _stepUpVerification = null;
+        if (error.reason == ModelAdminFailure.operationUnavailable) {
+          _stepUpSupported = false;
+          _needsStepUp = false;
+          _portalActionUri =
+              safeBillingActionUrl(_billing?['portal_url']) ??
+              safeBillingActionUrl(fallbackBillingPortalUrl);
+          _notice = l.ng_h1cp_billing_step_up_unsupported;
+        } else {
+          _error = error.localized(l);
+        }
+      });
+    } catch (_) {
+      if (!mounted || runId != _stepUpRunId) return;
+      unawaited(_stepUpSub?.cancel());
+      _stepUpSub = null;
+      setState(() {
+        _stepUpRunning = false;
+        _stepUpVerification = null;
+        _error = l.rel_admin_could_not_complete_that_request;
+      });
+    }
+  }
+
+  void _cancelStepUp() {
+    if (!_stepUpRunning) return;
+    _stepUpRunId++;
+    unawaited(_stepUpSub?.cancel());
+    _stepUpSub = null;
+    setState(() {
+      _stepUpRunning = false;
+      _stepUpVerification = null;
+      _notice = context.sharedL10n.ng_h1cp_billing_step_up_cancelled;
+    });
+  }
+
+  String _upgradeConfirmBody() {
+    final l = context.sharedL10n;
+    final name = (_previewName ?? _previewTier ?? l.rel_admin_this_plan).trim();
+    final price = (_previewPrice ?? '').trim();
+    final amount = (_previewDueNow ?? '').trim();
+    final delta = (_previewCreditsDelta ?? '').trim();
+    final String mainLine;
+    if (price.isNotEmpty) {
+      mainLine = amount.isNotEmpty
+          ? l.ng_h1cp_billing_upgrade_confirm_amount(name, price, amount)
+          : l.ng_h1cp_billing_upgrade_confirm_prorated(name, price);
+    } else {
+      mainLine = amount.isNotEmpty
+          ? l.ng_h1cp_billing_upgrade_confirm_amount_no_price(name, amount)
+          : l.ng_h1cp_billing_upgrade_confirm_prorated_no_price(name);
+    }
+    if (delta.isEmpty) return mainLine;
+    return '$mainLine\n\n${l.ng_h1cp_billing_upgrade_credits_delta(delta)}';
+  }
+
+  Future<void> _upgradePlan(String tierId, {required bool retry}) async {
+    final l = context.sharedL10n;
+    if (_upgradeUnknown && !retry) return;
+    final stored = _upgradeKey?.trim() ?? '';
+    final key = retry && stored.isNotEmpty ? stored : newIdempotencyKey();
+    final targetName = _previewName ?? _upgradeName ?? tierId;
+    if (mounted) {
+      setState(() {
+        _upgradeKey = key;
+        _upgradeTier = tierId;
+        _upgradeName = targetName;
+        _upgradeRecoveryUri = null;
+        _upgradePaymentFailed = false;
+      });
+    }
+    try {
+      final result = await _admin.upgradePlan(tierId, idempotencyKey: key);
+      if (!mounted) return;
+      final outcome = SubscriptionUpgradeOutcome.fromResponse(result);
+      final resolvedName = outcome.targetTierName ?? targetName;
+      switch (outcome.kind) {
+        case SubscriptionUpgradeKind.upgraded:
+          setState(() {
+            _clearPreview();
+            _upgradeUnknown = false;
+            _upgradeKey = null;
+            _upgradeTier = null;
+            _upgradeName = null;
+            _upgradeRecoveryUri = null;
+            _upgradePaymentFailed = false;
+            _notice = l.ng_h1cp_billing_upgrade_done(resolvedName);
+          });
+          await _reloadBillingSnapshot();
+        case SubscriptionUpgradeKind.alreadyOnTier:
+          setState(() {
+            _clearPreview();
+            _upgradeUnknown = false;
+            _upgradeKey = null;
+            _upgradeTier = null;
+            _upgradeName = null;
+            _upgradeRecoveryUri = null;
+            _upgradePaymentFailed = false;
+            _notice = l.ng_h1cp_billing_upgrade_already(resolvedName);
+          });
+          await _reloadBillingSnapshot();
+        case SubscriptionUpgradeKind.requiresAction:
+          setState(() {
+            _clearPreview();
+            _upgradeUnknown = false;
+            _upgradeKey = null;
+            _upgradeRecoveryUri =
+                outcome.recoveryUri ??
+                safeBillingActionUrl(_billing?['portal_url']) ??
+                safeBillingActionUrl(fallbackBillingPortalUrl);
+            _upgradePaymentFailed = false;
+            _notice = l.ng_h1cp_billing_upgrade_requires_action;
+          });
+        case SubscriptionUpgradeKind.paymentFailed:
+          setState(() {
+            _upgradeUnknown = false;
+            _upgradeKey = null;
+            _upgradeRecoveryUri =
+                outcome.recoveryUri ??
+                safeBillingActionUrl(_billing?['portal_url']) ??
+                safeBillingActionUrl(fallbackBillingPortalUrl);
+            _upgradePaymentFailed = true;
+            _notice = outcome.reason != null
+                ? safeBillingMessage(outcome.reason, l: l)
+                : l.ng_h1cp_billing_upgrade_payment_failed;
+          });
+        case SubscriptionUpgradeKind.refused:
+          setState(() {
+            _upgradeUnknown = false;
+            _upgradeKey = null;
+            if (!_handleBillingEnvelopeRefusal(result)) {
+              _notice = safeBillingMessage(
+                outcome.reason ?? outcome.error,
+                l: l,
+              );
+              if (outcome.recoveryUri != null) {
+                _portalActionUri = outcome.recoveryUri;
+              }
+            }
+          });
+        case SubscriptionUpgradeKind.unknown:
+          setState(() {
+            _upgradeUnknown = true;
+            _upgradeKey = key;
+            _upgradeTier = tierId;
+            _upgradeName = resolvedName;
+            _notice = l.ng_h1cp_billing_upgrade_unknown;
+          });
+      }
+    } on ModelAdminException catch (error) {
+      if (!mounted) return;
+      if (error.reason == ModelAdminFailure.operationUnavailable) {
+        setState(() {
+          _upgradeSupported = false;
+          _upgradeUnknown = false;
+          _upgradeKey = null;
+          _clearPreview();
+          _portalActionUri =
+              safeBillingActionUrl(_billing?['portal_url']) ??
+              safeBillingActionUrl(fallbackBillingPortalUrl);
+          _notice = l.ng_h1cp_billing_upgrade_unsupported;
+        });
+        return;
+      }
+      setState(() {
+        _upgradeUnknown = false;
+        _upgradeKey = null;
+      });
+      rethrow;
+    } catch (error) {
+      if (!upgradeSendIsAmbiguous(error)) {
+        if (mounted) {
+          setState(() {
+            _upgradeUnknown = false;
+            _upgradeKey = null;
+          });
+        }
+        rethrow;
+      }
+      if (!mounted) return;
+      setState(() {
+        _upgradeUnknown = true;
+        _upgradeKey = key;
+        _upgradeTier = tierId;
+        _upgradeName = targetName;
+        _notice = l.ng_h1cp_billing_upgrade_unknown;
+      });
+    }
+  }
+
+  Future<void> _resumeSubscription(PendingSubscriptionChange pending) async {
+    final l = context.sharedL10n;
+    final planName = pending.currentTierName ?? l.rel_admin_this_plan;
+    final price = pending.currentPriceDisplay;
+    final body = price != null && price.isNotEmpty
+        ? l.ng_h1cp_billing_resume_confirm_price(planName, price)
+        : l.ng_h1cp_billing_resume_confirm(planName);
+    final agreed = await _confirm(l.ng_h1cp_billing_resume_confirm_title, body);
+    if (!agreed) return;
+    try {
+      final result = await _admin.resumeSubscription();
+      if (!mounted) return;
+      if (result['ok'] == true) {
+        setState(() => _notice = l.ng_h1cp_billing_resume_done);
+        await _reloadBillingSnapshot();
+        return;
+      }
+      setState(() {
+        if (!_handleBillingEnvelopeRefusal(result)) {
+          _notice = safeBillingMessage(
+            result['message'] ?? result['error'],
+            l: l,
+          );
+        }
+      });
+    } on ModelAdminException catch (error) {
+      if (!mounted) return;
+      if (error.reason == ModelAdminFailure.operationUnavailable) {
+        setState(() => _resumeSupported = false);
+        return;
+      }
+      rethrow;
+    }
   }
 
   String? _nonEmpty(Object? value) {
@@ -1297,9 +1755,14 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
       setState(() {
         _chargeUnknown = false;
         _chargeKey = null;
-        _notice = result['ok'] == true
-            ? l.rel_admin_credit_purchase_submitted
-            : safeBillingMessage(result['message'] ?? result['error'], l: l);
+        if (result['ok'] == true) {
+          _notice = l.rel_admin_credit_purchase_submitted;
+        } else if (!_handleBillingEnvelopeRefusal(result)) {
+          _notice = safeBillingMessage(
+            result['message'] ?? result['error'],
+            l: l,
+          );
+        }
       });
     } catch (error) {
       if (!chargeSendIsAmbiguous(error)) {
@@ -1341,9 +1804,369 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
     }
     _chargeUnknown = false;
     _chargeKey = null;
-    _notice = safeBillingMessage(
-      watched['message'] ?? watched['reason'] ?? watched['error'],
-      l: l,
+    if (!_handleBillingEnvelopeRefusal(watched)) {
+      _notice = safeBillingMessage(
+        watched['message'] ?? watched['reason'] ?? watched['error'],
+        l: l,
+      );
+    }
+  }
+
+  Widget _billingCard({
+    required Widget child,
+    Key? key,
+    bool accentBorder = false,
+  }) {
+    final colors = NgColors.of(context);
+    return Container(
+      key: key,
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: accentBorder ? colors.accent : colors.strokeStrong,
+        ),
+      ),
+      child: child,
+    );
+  }
+
+  Widget _usageBarRow({
+    required Key key,
+    required String label,
+    required BillingUsageBar bar,
+    required Color fillColor,
+  }) {
+    final l = context.sharedL10n;
+    final colors = NgColors.of(context);
+    return Padding(
+      key: key,
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            alignment: WrapAlignment.spaceBetween,
+            children: [
+              Text(
+                label,
+                style: NgType.bodySmall.copyWith(
+                  color: colors.text,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (bar.pctUsed != null)
+                Text(
+                  l.ng_h1cp_billing_usage_pct_used(bar.pctUsed!),
+                  style: NgType.caption.copyWith(color: colors.text2),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: bar.fillFraction,
+              minHeight: 8,
+              backgroundColor: colors.well,
+              valueColor: AlwaysStoppedAnimation<Color>(fillColor),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l.ng_h1cp_billing_usage_bar_summary(
+              bar.remainingDisplay,
+              bar.totalDisplay,
+              bar.spentDisplay,
+            ),
+            style: NgType.caption.copyWith(color: colors.text2),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _usageBarsCard(BillingUsageModel usage) {
+    final l = context.sharedL10n;
+    final colors = NgColors.of(context);
+    final planTitle = usage.planName != null
+        ? '${l.ng_h1cp_billing_usage_plan} · ${usage.planName}'
+        : l.ng_h1cp_billing_usage_plan;
+    return _billingCard(
+      key: const Key('billing-usage-bars'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                l.ng_h1cp_billing_usage_title,
+                style: NgType.heading.copyWith(color: colors.text),
+              ),
+              if (_usageBarsSupported)
+                TextButton(
+                  key: const Key('billing-usage-refresh'),
+                  onPressed: _busy || _usageLoading ? null : _refreshUsageBars,
+                  child: Text(l.ng_h1cp_billing_usage_refresh),
+                ),
+            ],
+          ),
+          if (usage.totalSpendableDisplay != null)
+            Text(
+              l.ng_h1cp_billing_usage_total_spendable(
+                usage.totalSpendableDisplay!,
+              ),
+              style: NgType.bodySmall.copyWith(color: colors.text2),
+            ),
+          if (usage.renewsDisplay != null)
+            Text(
+              l.ng_h1cp_billing_usage_renews(usage.renewsDisplay!),
+              style: NgType.caption.copyWith(color: colors.text3),
+            ),
+          if (usage.planBar != null)
+            _usageBarRow(
+              key: const Key('billing-usage-bar-plan'),
+              label: planTitle,
+              bar: usage.planBar!,
+              fillColor: colors.accent,
+            ),
+          if (usage.topupBar != null)
+            _usageBarRow(
+              key: const Key('billing-usage-bar-topup'),
+              label: l.ng_h1cp_billing_usage_topup,
+              bar: usage.topupBar!,
+              fillColor: colors.success,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _stepUpCard() {
+    final l = context.sharedL10n;
+    final colors = NgColors.of(context);
+    final verification = _stepUpVerification;
+    return _billingCard(
+      key: const Key('billing-step-up-card'),
+      accentBorder: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.ng_h1cp_billing_step_up_title,
+            style: NgType.heading.copyWith(color: colors.text),
+          ),
+          const SizedBox(height: 6),
+          if (!_stepUpRunning) ...[
+            Text(
+              l.ng_h1cp_billing_step_up_needed,
+              style: NgType.bodySmall.copyWith(color: colors.text2),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton(
+                  key: const Key('billing-step-up-start'),
+                  onPressed: _busy ? null : _startStepUp,
+                  child: Text(l.ng_h1cp_billing_step_up_start),
+                ),
+              ],
+            ),
+          ] else if (verification == null) ...[
+            Text(
+              l.ng_h1cp_billing_step_up_waiting,
+              key: const Key('billing-step-up-waiting'),
+              style: NgType.bodySmall.copyWith(color: colors.text2),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                TextButton(
+                  key: const Key('billing-step-up-cancel'),
+                  onPressed: _cancelStepUp,
+                  child: Text(l.ng_h1cp_billing_step_up_cancel),
+                ),
+              ],
+            ),
+          ] else ...[
+            Text(
+              l.ng_h1cp_billing_step_up_enter_code(verification.userCode),
+              key: const Key('billing-step-up-code'),
+              style: NgType.bodySmall.copyWith(color: colors.text),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton(
+                  key: const Key('billing-step-up-open'),
+                  onPressed: () => _launchSafeUrl(verification.verificationUri),
+                  child: Text(l.ng_h1cp_billing_step_up_open),
+                ),
+                OutlinedButton(
+                  key: const Key('billing-step-up-copy'),
+                  onPressed: () async {
+                    await Clipboard.setData(
+                      ClipboardData(text: verification.userCode),
+                    );
+                    if (!mounted) return;
+                    setState(
+                      () => _notice = l.ng_h1cp_billing_step_up_code_copied,
+                    );
+                  },
+                  child: Text(l.ng_h1cp_billing_step_up_copy_code),
+                ),
+                TextButton(
+                  key: const Key('billing-step-up-cancel'),
+                  onPressed: _cancelStepUp,
+                  child: Text(l.ng_h1cp_billing_step_up_cancel),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _pendingChangeCard(
+    PendingSubscriptionChange pending,
+    Map<String, dynamic>? subscription,
+  ) {
+    final l = context.sharedL10n;
+    final colors = NgColors.of(context);
+    final planName = pending.currentTierName ?? l.rel_admin_this_plan;
+    final message = pending.cancelAtPeriodEnd
+        ? l.ng_h1cp_billing_pending_cancel(
+            planName,
+            pending.cancellationDisplay ?? '—',
+          )
+        : l.ng_h1cp_billing_pending_downgrade(
+            pending.downgradeTierName ?? l.rel_admin_this_plan,
+            pending.downgradeDisplay ?? '—',
+          );
+    final canResume = plansChangeInApp(subscription) && _resumeSupported;
+    return _billingCard(
+      key: const Key('billing-pending-change'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(message, style: NgType.bodySmall.copyWith(color: colors.text)),
+          if (canResume) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton(
+                  key: const Key('billing-subscription-resume'),
+                  onPressed: _busy || _stepUpRunning
+                      ? null
+                      : () => _run(() => _resumeSubscription(pending)),
+                  child: Text(
+                    pending.cancelAtPeriodEnd
+                        ? l.ng_h1cp_billing_resume_action
+                        : l.ng_h1cp_billing_keep_plan_action,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _upgradeRecoveryCard(Uri recoveryUri) {
+    final l = context.sharedL10n;
+    final colors = NgColors.of(context);
+    return _billingCard(
+      key: const Key('billing-upgrade-recovery'),
+      accentBorder: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            _upgradePaymentFailed
+                ? l.ng_h1cp_billing_upgrade_payment_failed
+                : l.ng_h1cp_billing_upgrade_requires_action,
+            style: NgType.bodySmall.copyWith(color: colors.text),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton(
+                key: const Key('billing-upgrade-open-recovery'),
+                onPressed: _busy
+                    ? null
+                    : () => _launchSafeUrl(recoveryUri, refreshAfter: true),
+                child: Text(
+                  _upgradePaymentFailed
+                      ? l.ng_h1cp_billing_open_portal
+                      : l.ng_h1cp_billing_upgrade_open_recovery,
+                ),
+              ),
+              TextButton(
+                key: const Key('billing-upgrade-recheck'),
+                onPressed: _busy ? null : _load,
+                child: Text(l.ng_h1cp_billing_recheck_status),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _portalActionCard(Uri portalUri) {
+    final l = context.sharedL10n;
+    final colors = NgColors.of(context);
+    return _billingCard(
+      key: const Key('billing-portal-action'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_authExpired)
+            Text(
+              l.ng_h1cp_billing_auth_expired,
+              style: NgType.bodySmall.copyWith(color: colors.text),
+            ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton(
+                key: const Key('billing-open-portal-button'),
+                onPressed: _busy
+                    ? null
+                    : () => _launchSafeUrl(portalUri, refreshAfter: true),
+                child: Text(l.ng_h1cp_billing_open_portal),
+              ),
+              TextButton(
+                key: const Key('billing-recheck-status'),
+                onPressed: _busy ? null : _load,
+                child: Text(l.ng_h1cp_billing_recheck_status),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -1351,6 +2174,9 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
     final l = context.sharedL10n;
     final billing = _billing;
     final subscription = _subscription;
+    final pendingChange = PendingSubscriptionChange.fromSubscriptionState(
+      subscription,
+    );
     final tiers = [
       for (final tier
           in subscription?['tiers'] is List
@@ -1360,10 +2186,29 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
     ];
     final reload = billing?['auto_reload'];
     final keepGoing = billing?['keep_going_on_credits'];
+    final lockedByStepUp = _busy || _stepUpRunning;
     return [
       Text(l.rel_admin_credit_and_plan_changes_wait_for_confirmation_a_plan),
       if (billing != null)
         Text(l.rel_admin_balance('${billing['balance_display'] ?? '—'}')),
+      if (_usage != null && _usage!.hasBars)
+        _usageBarsCard(_usage!)
+      else if (billing != null &&
+          billing['logged_in'] == true &&
+          _usageBarsSupported)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            key: const Key('billing-usage-load'),
+            onPressed: _busy || _usageLoading ? null : _refreshUsageBars,
+            child: Text(l.ng_h1cp_billing_usage_load),
+          ),
+        ),
+      if ((_needsStepUp || _stepUpRunning) && _stepUpSupported) _stepUpCard(),
+      if (_portalActionUri != null && (_authExpired || !_stepUpSupported))
+        _portalActionCard(_portalActionUri!),
+      if (pendingChange != null && pendingChange.isActive)
+        _pendingChangeCard(pendingChange, subscription),
       if (billing != null && creditsPurchasable(billing)) ...[
         DropdownButton<String>(
           key: const Key('billing-amount'),
@@ -1377,7 +2222,7 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
         ),
         FilledButton(
           key: const Key('billing-buy'),
-          onPressed: _busy || _amount == null || _chargeUnknown
+          onPressed: lockedByStepUp || _amount == null || _chargeUnknown
               ? null
               : () => _run(() async {
                   final amount = _amount!;
@@ -1397,7 +2242,8 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
           ),
           TextButton(
             key: const Key('billing-charge-retry'),
-            onPressed: _busy || _chargeKey == null || _chargeAmount == null
+            onPressed:
+                lockedByStepUp || _chargeKey == null || _chargeAmount == null
                 ? null
                 : () => _run(() async {
                     final agreed = await _confirm(
@@ -1425,7 +2271,8 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
               ? null
               : Text(l.rel_admin_read_only_until_this_account_can_charge),
           value: reload['enabled'] == true,
-          onChanged: _busy || billing == null || !autoReloadEditable(billing)
+          onChanged:
+              lockedByStepUp || billing == null || !autoReloadEditable(billing)
               ? null
               : (enabled) => _run(() async {
                   final agreed = await _confirm(
@@ -1440,12 +2287,14 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
                   );
                   if (!mounted) return;
                   setState(() {
-                    _notice = result['ok'] == true
-                        ? l.rel_admin_auto_reload_updated
-                        : safeBillingMessage(
-                            result['message'] ?? result['error'],
-                            l: l,
-                          );
+                    if (result['ok'] == true) {
+                      _notice = l.rel_admin_auto_reload_updated;
+                    } else if (!_handleBillingEnvelopeRefusal(result)) {
+                      _notice = safeBillingMessage(
+                        result['message'] ?? result['error'],
+                        l: l,
+                      );
+                    }
                   });
                 }),
         ),
@@ -1460,7 +2309,7 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
           key: const Key('billing-keep-going'),
           title: Text(l.rel_admin_keep_going_on_credits),
           value: keepGoing,
-          onChanged: _busy
+          onChanged: lockedByStepUp
               ? null
               : (enabled) => _run(() async {
                   final agreed = await _confirm(
@@ -1473,12 +2322,14 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
                   final result = await _admin.setKeepGoing(enabled);
                   if (!mounted) return;
                   setState(() {
-                    _notice = result['ok'] == true
-                        ? l.rel_admin_credit_continuation_updated
-                        : safeBillingMessage(
-                            result['message'] ?? result['error'],
-                            l: l,
-                          );
+                    if (result['ok'] == true) {
+                      _notice = l.rel_admin_credit_continuation_updated;
+                    } else if (!_handleBillingEnvelopeRefusal(result)) {
+                      _notice = safeBillingMessage(
+                        result['message'] ?? result['error'],
+                        l: l,
+                      );
+                    }
                   });
                 }),
         ),
@@ -1491,28 +2342,40 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
               title: Text(
                 tier['name']?.toString() ?? tier['tier_id'] as String,
               ),
+              subtitle: _nonEmpty(tier['dollars_per_month_display']) != null
+                  ? Text('${tier['dollars_per_month_display']}')
+                  : null,
               trailing: TextButton(
                 key: Key('plan-${tier['tier_id']}'),
-                onPressed: _busy
+                onPressed: lockedByStepUp
                     ? null
                     : () => _run(() async {
                         final id = tier['tier_id'] as String;
                         if (mounted) setState(_clearPreview);
                         final preview = await _admin.previewPlan(id);
                         if (!mounted) return;
-                        final effect = preview['effect']?.toString();
-                        final committable =
-                            preview['ok'] == true &&
-                            planChangeCanCommit(effect);
-                        setState(() {
-                          if (!committable) {
+                        if (preview['ok'] != true) {
+                          setState(() {
                             _clearPreview();
-                            _notice = preview['ok'] == true
-                                ? l.rel_admin_this_plan_change_is_not_confirmed_from_ares
-                                : safeBillingMessage(
-                                    preview['message'] ?? preview['error'],
-                                    l: l,
-                                  );
+                            if (!_handleBillingEnvelopeRefusal(preview)) {
+                              _notice = safeBillingMessage(
+                                preview['message'] ?? preview['error'],
+                                l: l,
+                              );
+                            }
+                          });
+                          return;
+                        }
+                        final effect = preview['effect']?.toString();
+                        final canSchedule = planChangeCanCommit(effect);
+                        final canUpgrade =
+                            _upgradeSupported &&
+                            planUpgradeCanCommit(effect, _billing);
+                        setState(() {
+                          if (!canSchedule && !canUpgrade) {
+                            _clearPreview();
+                            _notice = l
+                                .rel_admin_this_plan_change_is_not_confirmed_from_ares;
                             return;
                           }
                           _previewTier = id;
@@ -1527,8 +2390,15 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
                           _previewWhen =
                               _nonEmpty(preview['effective_display']) ??
                               _nonEmpty(preview['effective_at']);
-                          _notice = l
-                              .rel_admin_this_change_is_scheduled_confirm_to_apply_it;
+                          _previewDueNow = formatCentsUsd(
+                            preview['amount_due_now_cents'],
+                          );
+                          _previewCreditsDelta = _nonEmpty(
+                            preview['monthly_credits_delta'],
+                          );
+                          _notice = canUpgrade
+                              ? l.ng_h1cp_billing_upgrade_ready
+                              : l.rel_admin_this_change_is_scheduled_confirm_to_apply_it;
                         });
                       }),
                 child: Text(l.rel_admin_preview_plan),
@@ -1542,7 +2412,7 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
       if (planChangeCanCommit(_previewEffect) && _previewTier != null)
         FilledButton(
           key: const Key('plan-confirm'),
-          onPressed: _busy
+          onPressed: lockedByStepUp
               ? null
               : () => _run(() async {
                   final agreed = await _confirm(
@@ -1557,16 +2427,62 @@ class _ModelAdminScreenState extends State<ModelAdminScreen> {
                   if (!mounted) return;
                   setState(() {
                     _clearPreview();
-                    _notice = result['ok'] == true
-                        ? l.rel_admin_plan_change_scheduled
-                        : safeBillingMessage(
-                            result['message'] ?? result['error'],
-                            l: l,
-                          );
+                    if (result['ok'] == true) {
+                      _notice = l.rel_admin_plan_change_scheduled;
+                    } else if (!_handleBillingEnvelopeRefusal(result)) {
+                      _notice = safeBillingMessage(
+                        result['message'] ?? result['error'],
+                        l: l,
+                      );
+                    }
                   });
+                  if (result['ok'] == true) {
+                    await _reloadBillingSnapshot();
+                  }
                 }),
           child: Text(l.rel_admin_confirm_scheduled_plan_change),
         ),
+      if (_upgradeSupported &&
+          planUpgradeCanCommit(_previewEffect, billing) &&
+          _previewTier != null)
+        FilledButton(
+          key: const Key('plan-upgrade-confirm'),
+          onPressed: lockedByStepUp || _upgradeUnknown
+              ? null
+              : () => _run(() async {
+                  final tierId = _previewTier!;
+                  final agreed = await _confirm(
+                    l.ng_h1cp_billing_upgrade_confirm_title,
+                    _upgradeConfirmBody(),
+                  );
+                  if (!agreed) return;
+                  await _upgradePlan(tierId, retry: false);
+                }),
+          child: Text(l.ng_h1cp_billing_upgrade_action),
+        ),
+      if (_upgradeUnknown) ...[
+        Text(
+          l.ng_h1cp_billing_upgrade_unknown,
+          key: const Key('billing-upgrade-unknown'),
+        ),
+        TextButton(
+          key: const Key('billing-upgrade-retry'),
+          onPressed:
+              lockedByStepUp || _upgradeKey == null || _upgradeTier == null
+              ? null
+              : () => _run(() async {
+                  final agreed = await _confirm(
+                    l.ng_h1cp_billing_upgrade_retry,
+                    l.ng_h1cp_billing_upgrade_retry_body,
+                  );
+                  if (!agreed) return;
+                  await _upgradePlan(_upgradeTier!, retry: true);
+                }),
+          child: Text(l.ng_h1cp_billing_upgrade_retry),
+        ),
+      ],
+      if (_upgradeRecoveryUri != null)
+        _upgradeRecoveryCard(_upgradeRecoveryUri!),
     ];
   }
 }

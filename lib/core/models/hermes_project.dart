@@ -5,6 +5,8 @@
 /// Hermes Desktop reads, instead of a client-only organization store.
 library;
 
+import 'project_json_helpers.dart';
+
 /// One workspace folder attached to a [HermesProject].
 class ProjectFolder {
   final String path;
@@ -20,15 +22,15 @@ class ProjectFolder {
   });
 
   factory ProjectFolder.fromJson(Map<String, dynamic> json) {
-    final path = _trimmedString(json['path']);
+    final path = jsonTrimmedString(json['path']);
     if (path == null) {
       throw const FormatException('A project folder requires a path');
     }
     return ProjectFolder(
       path: path,
-      label: _trimmedString(json['label']),
+      label: jsonTrimmedString(json['label']),
       isPrimary: json['is_primary'] == true,
-      addedAt: _asInt(json['added_at']),
+      addedAt: jsonInt(json['added_at']),
     );
   }
 }
@@ -62,23 +64,23 @@ class HermesProject {
   });
 
   factory HermesProject.fromJson(Map<String, dynamic> json) {
-    final id = _trimmedString(json['id']);
+    final id = jsonTrimmedString(json['id']);
     if (id == null) {
       throw const FormatException('A project record requires an id');
     }
-    final name = _trimmedString(json['name']) ?? id;
+    final name = jsonTrimmedString(json['name']) ?? id;
     final rawFolders = json['folders'];
     return HermesProject(
       id: id,
-      slug: _trimmedString(json['slug']) ?? id,
+      slug: jsonTrimmedString(json['slug']) ?? id,
       name: name,
-      description: _trimmedString(json['description']),
-      icon: _trimmedString(json['icon']),
-      color: _trimmedString(json['color']),
-      boardSlug: _trimmedString(json['board_slug']),
-      primaryPath: _trimmedString(json['primary_path']),
+      description: jsonTrimmedString(json['description']),
+      icon: jsonTrimmedString(json['icon']),
+      color: jsonTrimmedString(json['color']),
+      boardSlug: jsonTrimmedString(json['board_slug']),
+      primaryPath: jsonTrimmedString(json['primary_path']),
       archived: json['archived'] == true,
-      createdAt: _asInt(json['created_at']),
+      createdAt: jsonInt(json['created_at']),
       folders: rawFolders is List
           ? rawFolders
                 .whereType<Map>()
@@ -126,7 +128,7 @@ class ProjectsSnapshot {
               )
               .toList(growable: false)
         : const <HermesProject>[];
-    final rawActiveId = _trimmedString(json['active_id']);
+    final rawActiveId = jsonTrimmedString(json['active_id']);
     final activeId = projects.any((project) => project.id == rawActiveId)
         ? rawActiveId
         : null;
@@ -149,16 +151,4 @@ class ProjectsSnapshot {
     }
     return null;
   }
-}
-
-String? _trimmedString(Object? value) {
-  if (value is! String) return null;
-  final trimmed = value.trim();
-  return trimmed.isEmpty ? null : trimmed;
-}
-
-int? _asInt(Object? value) {
-  if (value is int) return value;
-  if (value is num) return value.toInt();
-  return null;
 }

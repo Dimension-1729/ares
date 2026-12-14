@@ -9,6 +9,8 @@ import 'dart:convert';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import '../../core/models/session_timeline.dart';
+
 /// Characters of a tool result, or of a call's arguments, kept per row.
 const ngRowToolChars = 16000;
 
@@ -35,6 +37,56 @@ List<Map<String, dynamic>> ngDecodeHistorySync(Uint8List body) {
       : decoded;
   if (list is! List) return const [];
   return ngSlimHistoryRows(list);
+}
+
+/// Decodes a `GET /api/sessions/{id}/messages/around` body, slimming rows off
+/// the UI thread when large while preserving pagination metadata.
+Future<SessionMessagesAroundPage> ngDecodeMessagesAround(Uint8List body) {
+  if (body.length < ngIsolateDecodeBytes) {
+    return Future.value(ngDecodeMessagesAroundSync(body));
+  }
+  return Isolate.run(() => ngDecodeMessagesAroundSync(body));
+}
+
+SessionMessagesAroundPage ngDecodeMessagesAroundSync(Uint8List body) {
+  final text = utf8.decode(body, allowMalformed: true).trim();
+  if (text.isEmpty) {
+    return const SessionMessagesAroundPage(
+      sessionId: '',
+      profile: null,
+      messages: [],
+      rowId: 0,
+      limit: ngMessagesAroundLimit,
+      returned: 0,
+      order: 'oldest',
+      offset: 0,
+      total: 0,
+      hasOlder: false,
+      hasNewer: false,
+    );
+  }
+  final decoded = jsonDecode(text);
+  if (decoded is! Map) {
+    return const SessionMessagesAroundPage(
+      sessionId: '',
+      profile: null,
+      messages: [],
+      rowId: 0,
+      limit: ngMessagesAroundLimit,
+      returned: 0,
+      order: 'oldest',
+      offset: 0,
+      total: 0,
+      hasOlder: false,
+      hasNewer: false,
+    );
+  }
+  final map = Map<String, dynamic>.from(decoded);
+  final rawMessages = map['messages'];
+  if (rawMessages is List) {
+    map['messages'] = ngSlimHistoryRows(rawMessages);
+  }
+  return SessionMessagesAroundPage.fromJson(map);
 }
 
 String _cap(String text, int max) =>
@@ -67,6 +119,25 @@ Object? _capContent(Object? content, int max) {
   return content;
 }
 
+bool _contentExceeds(Object? content, int max) {
+  if (content is String) return content.length > max;
+  if (content is List) {
+    for (final part in content) {
+      if (part is String && part.length > max) return true;
+      if (part is Map) {
+        final text = part['text'];
+        if (text is String && text.length > max) return true;
+      }
+    }
+    return false;
+  }
+  if (content is Map) {
+    final text = content['text'];
+    return text is String && text.length > max;
+  }
+  return false;
+}
+
 /// The rows as the transcript reads them, with oversized text capped and a
 /// one-line preview of each tool call's arguments worked out before its
 /// JSON is cut.
@@ -77,8 +148,15 @@ List<Map<String, dynamic>> ngSlimHistoryRows(List<dynamic> rows) {
     final row = Map<String, dynamic>.from(raw);
     final isTool = row['role']?.toString() == 'tool';
     final max = isTool ? ngRowToolChars : ngRowTextChars;
+    var locallyTrimmed = false;
     for (final key in const ['content', 'display_content']) {
-      if (row.containsKey(key)) row[key] = _capContent(row[key], max);
+      if (row.containsKey(key)) {
+        if (_contentExceeds(row[key], max)) locallyTrimmed = true;
+        row[key] = _capContent(row[key], max);
+      }
+    }
+    if (locallyTrimmed) {
+      row['ng_content_truncated'] = true;
     }
     for (final key in const ['reasoning', 'display_reasoning']) {
       final v = row[key];

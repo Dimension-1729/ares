@@ -46,12 +46,10 @@ val embeddedTailscaleEnvironment = providers.environmentVariable("ARES_EMBEDDED_
 require(embeddedTailscaleEnvironment in setOf(null, "false", "true")) {
     "ARES_EMBEDDED_TAILSCALE must be true or false"
 }
-val embeddedTailscale = embeddedTailscaleEnvironment == "true"
-require(embeddedTailscale == dartFlag("ARES_EMBEDDED_TAILSCALE")) {
-    "ARES_EMBEDDED_TAILSCALE environment and Dart define must agree"
-}
-require(!(embeddedTailscale && parked)) {
-    "Embedded Tailscale cannot be combined with parked-Automotive builds"
+val embeddedTailscale = embeddedTailscaleEnvironment != "false"
+val embeddedTailscaleDart = dartDefines.none { it.startsWith("ARES_EMBEDDED_TAILSCALE=") } || dartFlag("ARES_EMBEDDED_TAILSCALE")
+require(embeddedTailscale == embeddedTailscaleDart) {
+    "ARES_EMBEDDED_TAILSCALE environment and Dart define must agree (both default true)"
 }
 val githubUpgrade = providers.environmentVariable("ARES_GITHUB_UPGRADE").orNull == "true"
 require(!githubUpgrade || localRuntime) {
@@ -65,6 +63,17 @@ require(!(localRuntime && playBuild)) {
 }
 require(!(localRuntime && parked)) {
     "ARES_LOCAL_RUNTIME cannot be combined with ARES_PARKED_AUTOMOTIVE"
+}
+val buildProfile = providers.environmentVariable("ARES_BUILD_PROFILE").orNull
+require(buildProfile == null || buildProfile == "full-private-candidate") { "Unknown ARES_BUILD_PROFILE" }
+val fullPrivateCandidate = buildProfile == "full-private-candidate"
+if (fullPrivateCandidate) {
+    require(localRuntime && embeddedTailscale && !playBuild && !parked) {
+        "full-private-candidate requires local runtime + embedded Tailscale, and is not Play/parked"
+    }
+    require(providers.gradleProperty("split-per-abi").orNull != "true") {
+        "Full private candidate must use the exact unsplit versionCode"
+    }
 }
 val parkedPreview = parked && !playBuild
 val parkedPlay = parked && playBuild
@@ -215,7 +224,23 @@ val embeddedTailscaleAbis = if (localRuntime) {
 }
 val embeddedTailscaleNativeDir = rootProject.projectDir.parentFile
     .resolve("native/tailscale/build/android")
+val prepareEmbeddedTailscale = tasks.register<Exec>("prepareEmbeddedTailscale") {
+    onlyIf { embeddedTailscale }
+    workingDir(rootProject.projectDir.parentFile)
+    val sdk = android.sdkDirectory
+    commandLine("python3", "tools/prepare_tailscale_android.py", "--ndk", sdk.resolve("ndk/28.2.13676358").absolutePath)
+    outputs.upToDateWhen { false }
+}
+val prepareCandidateContract = tasks.register("prepareCandidateContract") {
+    doLast {
+        val output = layout.buildDirectory.file("generated/candidateContract/ares-build-contract.json").get().asFile
+        output.parentFile.mkdirs()
+        output.writeText("""{"schema":1,"fullPrivateCandidate":$fullPrivateCandidate,"localRuntime":$localRuntime,"embeddedTailscale":$embeddedTailscale,"githubUpgrade":$githubUpgrade,"play":$playBuild,"parked":$parked}""")
+    }
+}
+android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/candidateContract").get().asFile)
 val verifyEmbeddedTailscalePackaging = tasks.register("verifyEmbeddedTailscalePackaging") {
+    dependsOn(prepareEmbeddedTailscale)
     doLast {
         val packaged = android.sourceSets.getByName("main").jniLibs.srcDirs
             .any { it.absoluteFile == embeddedTailscaleNativeDir.absoluteFile }
@@ -262,6 +287,7 @@ val pushNotices = tasks.register<Sync>("prepareEmbeddedPushNotices") {
     from(rootProject.projectDir.parentFile.resolve("third_party")) {
         include("embedded-push-notice.md", "embedded-push-relink.md")
         include("licenses/embedded-fcm-distributor-LGPL-2.1.txt")
+        include("licenses/tailscale-BSD-3-Clause.txt", "tailscale-linked-notices.txt")
         include("NOTICE.md", "licenses/Apache-2.0.txt", "licenses/gradle-NOTICE.txt")
         include("sources/embedded-fcm-distributor-3.1.0/**")
         // Android's asset merger transparently decompresses *.gz and strips its
@@ -272,7 +298,7 @@ val pushNotices = tasks.register<Sync>("prepareEmbeddedPushNotices") {
 }
 android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/embeddedPushAssets").get().asFile)
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
-    dependsOn(pushNotices)
+    dependsOn(pushNotices, prepareCandidateContract)
 }
 
 // F-Droid ABI split: version codes are derived per ABI as base * 10 + abiCode,

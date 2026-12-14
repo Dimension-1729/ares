@@ -297,38 +297,6 @@ class AgentRow extends StatelessWidget {
   }
 }
 
-/// Two faces, the second tucked behind the first: a room's members.
-class AgentFacePair extends StatelessWidget {
-  const AgentFacePair({super.key, required this.faces, this.size = 38});
-
-  /// One or two faces, each drawn at about 62% of [size].
-  final List<Widget> faces;
-  final double size;
-
-  static double faceSize(double size) => size * .62;
-
-  @override
-  Widget build(BuildContext context) {
-    final each = faceSize(size);
-    return SizedBox(
-      width: size,
-      height: size,
-      child: Stack(
-        children: [
-          if (faces.length > 1)
-            PositionedDirectional(end: 0, bottom: 0, child: faces[1]),
-          if (faces.isNotEmpty)
-            PositionedDirectional(
-              start: 0,
-              top: faces.length > 1 ? 0 : (size - each) / 2,
-              child: faces.first,
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 /// One agent at a glance: its face, what draws it, the facts about it, and
 /// whatever [children] the screen adds (routines, actions).
 class AgentOverview extends StatelessWidget {

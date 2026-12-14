@@ -16,6 +16,7 @@ import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/nextgen/data/chat_controller.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
 import 'package:hermes_android/nextgen/ui/chat_view.dart';
+import 'package:hermes_android/nextgen/ui/composer_inline_refs.dart';
 import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
 import 'package:hermes_android/core/services/remote_workspace.dart'
     show BotRosterProfile;
@@ -187,14 +188,14 @@ void main() {
       await fonts.load();
     });
 
-    Future<(TextEditingController, BotMentionDirectory)> pump(
+    Future<(NgComposerController, BotMentionDirectory)> pump(
       WidgetTester tester, {
       Brightness brightness = Brightness.dark,
     }) async {
       tester.view.physicalSize = const Size(420, 760);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final controller = TextEditingController();
+      final controller = NgComposerController();
       final directory = BotMentionDirectory(
         call: _FakeGateway(working: {'s-demeter'}).call,
         connectionId: 'c1',
@@ -312,6 +313,7 @@ void main() {
       controller.value = const TextEditingValue(
         text: 'please @dem',
         selection: TextSelection.collapsed(offset: 11),
+        composing: TextRange(start: 8, end: 11),
       );
       await settle(tester);
       expect(find.byKey(const Key('composer-mention-demeter')), findsOneWidget);
@@ -320,6 +322,17 @@ void main() {
       await tester.tap(find.byKey(const Key('composer-mention-demeter')));
       await settle(tester);
       expect(controller.text, 'please @demeter ');
+      final fieldContext = tester.element(find.byType(TextField));
+      final span = controller.buildTextSpan(
+        context: fieldContext,
+        withComposing: true,
+      );
+      expect(span.toPlainText(), controller.text);
+      final mention = span.children!.whereType<TextSpan>().singleWhere(
+        (s) => s.text == '@demeter',
+      );
+      expect(mention.style!.color, Theme.of(fieldContext).colorScheme.primary);
+      expect(controller.value.composing, TextRange.empty);
       expect(controller.selection.extentOffset, controller.text.length);
       // The token is complete: the list closes.
       expect(find.byKey(const Key('composer-mention-demeter')), findsNothing);

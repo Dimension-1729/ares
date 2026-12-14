@@ -14,7 +14,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// [index] is the actual builder index (including paging/status rows), not
 /// the chronological ordinal. [id] survives list growth while seeking.
 typedef TranscriptEntry = ({Object id, int index, String text, bool prompt});
-typedef _TimelineChoice = ({TranscriptEntry? prompt});
+
+/// One prompt entry in the prompt timeline. [loadedId] is set when the prompt
+/// is already in memory; [rowId] addresses a stored prompt for server-backed
+/// jumps via `GET /api/sessions/{id}/messages/around`.
+typedef TranscriptTimelineEntry = ({
+  Object? loadedId,
+  int? rowId,
+  String preview,
+});
+
+typedef _TimelineChoice = ({TranscriptTimelineEntry? entry});
 typedef _Hit = ({Object id, int occurrence, int offset});
 
 String readingPositionKey(
@@ -81,6 +91,12 @@ class TranscriptReader extends StatefulWidget {
     this.reverse = false,
     this.onNavigate,
     this.onLatest,
+    this.timelineEntries,
+    this.timelineTotal,
+    this.hasMoreTimeline,
+    this.onOpenTimeline,
+    this.onLoadMoreTimeline,
+    this.onSelectTimelineEntry,
   });
   final ScrollController scroll;
   final List<TranscriptEntry> Function() entries;
@@ -89,6 +105,13 @@ class TranscriptReader extends StatefulWidget {
   final bool reverse;
   final VoidCallback? onNavigate;
   final VoidCallback? onLatest;
+  final List<TranscriptTimelineEntry> Function()? timelineEntries;
+  final int? Function()? timelineTotal;
+  final bool Function()? hasMoreTimeline;
+  final Future<void> Function()? onOpenTimeline;
+  final Future<void> Function()? onLoadMoreTimeline;
+  final Future<Object?> Function(TranscriptTimelineEntry entry)?
+  onSelectTimelineEntry;
   final Widget child;
   @override
   State<TranscriptReader> createState() => TranscriptReaderState();
@@ -100,6 +123,21 @@ class TranscriptReaderState extends State<TranscriptReader> {
   final _focus = FocusNode();
   bool _open = false, _userScrolling = false;
   int _generation = 0;
+  int? _navigationGeneration;
+
+  /// User find/timeline navigation takes priority over background reflow anchors.
+  bool get isNavigating => _navigationGeneration == _generation;
+
+  void _navigateTo(Object id, {double alignment = 0.32}) {
+    final generation = ++_generation;
+    _navigationGeneration = generation;
+    unawaited(
+      _reveal(generation, id, alignment: alignment).whenComplete(() {
+        if (_navigationGeneration == generation) _navigationGeneration = null;
+      }),
+    );
+  }
+
   Object? _selectedId;
   int _occurrence = 0;
   bool _passageUnavailable = false;
@@ -279,8 +317,24 @@ class TranscriptReaderState extends State<TranscriptReader> {
       _occurrence = occurrence;
       _passageUnavailable = false;
     });
-    unawaited(_reveal(++_generation, id));
+    _navigateTo(id);
   }
+
+  /// Scrolls directly to a loaded entry (used by the sticky prompt header and
+  /// edge timeline scrubber) without activating search highlight chrome.
+  void jumpToEntry(Object id, {double alignment = 0.04}) {
+    widget.onNavigate?.call();
+    if (_selectedId != null || _passageUnavailable) {
+      setState(() {
+        _selectedId = null;
+        _passageUnavailable = false;
+      });
+    }
+    _navigateTo(id, alignment: alignment);
+  }
+
+  /// Opens the prompt timeline dialog.
+  Future<void> openTimeline() => _prompts();
 
   RenderSliverMultiBoxAdaptor? _sliver() {
     RenderSliverMultiBoxAdaptor? result;
@@ -361,7 +415,16 @@ class TranscriptReaderState extends State<TranscriptReader> {
     return result;
   }
 
-  Future<void> _reveal(int epoch, Object id) async {
+  /// Keeps a passage stationary if newly inserted rows evict its lazy child.
+  Future<void> preserveEntry(Object id, double globalTop) =>
+      _reveal(++_generation, id, globalTop: globalTop);
+
+  Future<void> _reveal(
+    int epoch,
+    Object id, {
+    double alignment = 0.32,
+    double? globalTop,
+  }) async {
     double? lower, upper;
     for (var frame = 0; frame < 48; frame++) {
       await WidgetsBinding.instance.endOfFrame;
@@ -372,11 +435,15 @@ class TranscriptReaderState extends State<TranscriptReader> {
       final pos = widget.scroll.position;
       final row = _boxAt(sliver, target.index);
       if (row != null) {
-        final glyphs = _glyphs(row);
+        final glyphs = globalTop == null ? _glyphs(row) : null;
         final box = glyphs?.box ?? row;
-        final off = RenderAbstractViewport.of(
-          box,
-        ).getOffsetToReveal(box, 0.32, rect: glyphs?.rects.first).offset;
+        final off = globalTop != null
+            ? pos.pixels +
+                  (widget.reverse ? 1 : -1) *
+                      (globalTop - row.localToGlobal(Offset.zero).dy)
+            : RenderAbstractViewport.of(box)
+                  .getOffsetToReveal(box, alignment, rect: glyphs?.rects.first)
+                  .offset;
         pos.jumpTo(
           off.clamp(pos.minScrollExtent, pos.maxScrollExtent).toDouble(),
         );
@@ -412,58 +479,128 @@ class TranscriptReaderState extends State<TranscriptReader> {
       if ((next - pos.pixels).abs() < 0.5) break;
       pos.jumpTo(next);
     }
-    if (mounted && epoch == _generation) {
+    if (globalTop == null && mounted && epoch == _generation) {
       setState(() => _passageUnavailable = true);
     }
   }
 
+  List<TranscriptTimelineEntry> _currentTimelineEntries() {
+    final custom = widget.timelineEntries;
+    if (custom != null) return custom();
+    return [
+      for (final row in widget.entries())
+        if (row.prompt) (loadedId: row.id, rowId: null, preview: row.text),
+    ];
+  }
+
   Future<void> _prompts() async {
-    final rows = widget.entries().where((e) => e.prompt).toList();
     if (_timeline != null) return;
+    final epoch = _generation;
     late final DialogRoute<_TimelineChoice> route;
-    void choose(TranscriptEntry? prompt) {
+    void choose(TranscriptTimelineEntry? entry) {
       if (mounted && identical(_timeline, route) && route.isCurrent) {
-        route.navigator!.pop<_TimelineChoice>((prompt: prompt));
+        route.navigator!.pop<_TimelineChoice>((entry: entry));
       }
     }
 
+    var loadingMore = false;
+    var openedRefresh = false;
+
     route = DialogRoute<_TimelineChoice>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: Text(
-          context.sharedL10n.release_core_transcript_reader_loaded_prompts,
-        ),
-        actions: [
-          TextButton.icon(
-            onPressed: () => choose(null),
-            icon: const Icon(Icons.vertical_align_bottom),
-            label: Text(
-              context.sharedL10n.release_core_transcript_reader_jump_to_latest,
-            ),
-          ),
-        ],
-        content: SizedBox(
-          width: 400,
-          height: 320,
-          child: rows.isEmpty
-              ? Text(
-                  context
+      builder: (_) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) {
+          if (!openedRefresh && widget.onOpenTimeline != null) {
+            openedRefresh = true;
+            unawaited(
+              widget.onOpenTimeline!().then((_) {
+                if (mounted &&
+                    identical(_timeline, route) &&
+                    dialogContext.mounted) {
+                  setDialogState(() {});
+                }
+              }),
+            );
+          }
+          final rows = _currentTimelineEntries();
+          final total = widget.timelineTotal?.call();
+          final hasMore = widget.hasMoreTimeline?.call() ?? false;
+          final showTotal = total != null && total > rows.length;
+          return AlertDialog(
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  dialogContext
                       .sharedL10n
-                      .release_core_transcript_reader_no_prompts_loaded,
-                )
-              : ListView.builder(
-                  itemCount: rows.length,
-                  itemBuilder: (_, i) => ListTile(
-                    leading: Text('${i + 1}'),
-                    title: Text(
-                      rows[i].text,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      .release_core_transcript_reader_loaded_prompts,
+                ),
+                if (showTotal)
+                  Text(
+                    dialogContext.sharedL10n.ng_h1tt_timeline_count(
+                      rows.length,
+                      total,
                     ),
-                    onTap: () => choose(rows[i]),
+                    style: Theme.of(dialogContext).textTheme.bodySmall,
+                  ),
+              ],
+            ),
+            actions: [
+              if (hasMore && widget.onLoadMoreTimeline != null)
+                TextButton(
+                  onPressed: loadingMore
+                      ? null
+                      : () async {
+                          setDialogState(() => loadingMore = true);
+                          try {
+                            await widget.onLoadMoreTimeline!();
+                          } finally {
+                            if (mounted &&
+                                identical(_timeline, route) &&
+                                dialogContext.mounted) {
+                              setDialogState(() => loadingMore = false);
+                            }
+                          }
+                        },
+                  child: Text(
+                    dialogContext.sharedL10n.ng_h1tt_load_more_prompts,
                   ),
                 ),
-        ),
+              TextButton.icon(
+                onPressed: () => choose(null),
+                icon: const Icon(Icons.vertical_align_bottom),
+                label: Text(
+                  dialogContext
+                      .sharedL10n
+                      .release_core_transcript_reader_jump_to_latest,
+                ),
+              ),
+            ],
+            content: SizedBox(
+              width: 400,
+              height: 320,
+              child: rows.isEmpty
+                  ? Text(
+                      dialogContext
+                          .sharedL10n
+                          .release_core_transcript_reader_no_prompts_loaded,
+                    )
+                  : ListView.builder(
+                      itemCount: rows.length,
+                      itemBuilder: (_, i) => ListTile(
+                        leading: Text('${i + 1}'),
+                        title: Text(
+                          rows[i].preview,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        onTap: () => choose(rows[i]),
+                      ),
+                    ),
+            ),
+          );
+        },
       ),
     );
     _timeline = route;
@@ -471,13 +608,22 @@ class TranscriptReaderState extends State<TranscriptReader> {
     if (!mounted || !identical(_timeline, route)) return;
     _timeline = null;
     if (choice == null) return;
-    final prompt = choice.prompt;
-    if (prompt == null) {
+    final entry = choice.entry;
+    if (entry == null) {
       _latest();
-    } else {
-      _field.clear();
-      _select(prompt.id, 0);
+      return;
     }
+    if (entry.loadedId != null) {
+      _field.clear();
+      _select(entry.loadedId!, 0);
+      return;
+    }
+    final loader = widget.onSelectTimelineEntry;
+    if (loader == null) return;
+    final targetId = await loader(entry);
+    if (!mounted || epoch != _generation || targetId == null) return;
+    _field.clear();
+    _select(targetId, 0);
   }
 
   @override

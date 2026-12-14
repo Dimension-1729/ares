@@ -20,14 +20,19 @@ Builds:
     output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
     srclibs:
       - flutter@3.44.0
+    ndk: 28.2.13676358
     prebuild:
-      - export PATH=$$flutter$$/bin:$$PATH$$
+      - curl --fail --location --retry 3 -o go1.27.4.tar.gz https://go.dev/dl/go1.27.4.linux-amd64.tar.gz
+      - echo '7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840  go1.27.4.tar.gz' | sha256sum --check
+      - mkdir -p .go-toolchain && tar -xzf go1.27.4.tar.gz -C .go-toolchain && rm go1.27.4.tar.gz
+      - export PATH=$PWD/.go-toolchain/go/bin:$$flutter$$/bin:$$PATH$$
       - flutter config --no-analytics
       - flutter pub get
     build:
-      - export PATH=$$flutter$$/bin:$$PATH$$
+      - export PATH=$PWD/.go-toolchain/go/bin:$$flutter$$/bin:$$PATH$$
       - flutter build apk --release
     scanignore:
+      - .go-toolchain
       - build/app/intermediates
       - .dart_tool
       - pubspec.lock

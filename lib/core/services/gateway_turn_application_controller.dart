@@ -4,7 +4,9 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 
 import '../models/connection.dart';
+import 'clarify_attachment_owner.dart';
 import 'desktop_gateway_client.dart';
+import 'ws_client.dart';
 import 'gateway_turn_coordinator.dart';
 import 'gateway_turn_journal.dart';
 import 'gateway_turn_recovery.dart';
@@ -561,7 +563,8 @@ class _CoordinatorGatewayTurnApplicationSession
     implements
         GatewayTurnApplicationSession,
         GuardedGatewayTurnSubmission,
-        GatewaySetupBeatResponder {
+        GatewaySetupBeatResponder,
+        ClarifyAttachmentOwner {
   final DesktopGatewayClient _client;
   final Map<String, _ApplicationAsyncEventRegistration> _asyncEventListeners =
       {};
@@ -678,6 +681,30 @@ class _CoordinatorGatewayTurnApplicationSession
       serverRequestId: requestId,
     );
     return true;
+  }
+
+  @override
+  bool canAttachToClarify({
+    required String requestId,
+    required String questionId,
+  }) =>
+      !_closed &&
+      _client.canAttachToClarify(requestId: requestId, questionId: questionId);
+
+  @override
+  Future<RemoteFileAttachment> attachToClarify({
+    required String requestId,
+    required String questionId,
+    required String name,
+    required String dataUrl,
+  }) {
+    _requireOpen();
+    return _client.attachToClarify(
+      requestId: requestId,
+      questionId: questionId,
+      name: name,
+      dataUrl: dataUrl,
+    );
   }
 
   @override

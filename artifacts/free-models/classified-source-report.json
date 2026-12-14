@@ -1,0 +1,86 @@
+{
+  "captured_at_utc": "2026-12-11T01:21:56.378823+00:00",
+  "classified_by": "Production FreeModelsAdapterRegistry",
+  "providers": {
+    "openrouter": {
+      "rows": 764,
+      "classifications": {
+        "free": 12,
+        "paid": 537,
+        "dynamicOrUnknown": 215,
+        "subscriptionOnly": 0,
+        "unsupported": 0
+      },
+      "free_model_ids": [
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "liquid/lfm-3-1.7b:free",
+        "meta/muse-ember-1.1:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openrouter/free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "~recursive/flint-latest:free"
+      ]
+    },
+    "nous": {
+      "rows": 414,
+      "classifications": {
+        "free": 1,
+        "paid": 381,
+        "dynamicOrUnknown": 32,
+        "subscriptionOnly": 0,
+        "unsupported": 0
+      },
+      "free_model_ids": [
+        "upstage/solar-mini-4-5:free"
+      ]
+    },
+    "vercel": {
+      "rows": 537,
+      "classifications": {
+        "free": 6,
+        "paid": 315,
+        "dynamicOrUnknown": 216,
+        "subscriptionOnly": 0,
+        "unsupported": 0
+      },
+      "free_model_ids": [
+        "nvidia/nemotron-3.5-lightning-free",
+        "recursive/flint-v1.1",
+        "reflection/beam-contributor",
+        "scaledown/toolcall",
+        "stealth/glyph-cluster",
+        "subquadratic/subq-savant-1.4"
+      ]
+    },
+    "kilo": {
+      "rows": 472,
+      "classifications": {
+        "free": 13,
+        "paid": 444,
+        "dynamicOrUnknown": 15,
+        "subscriptionOnly": 0,
+        "unsupported": 0
+      },
+      "free_model_ids": [
+        "google/gemma-4-31b-it:free",
+        "kilo-auto/free",
+        "liquid/lfm-3-1.7b:free",
+        "meta/muse-ember-1.1:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openrouter/free",
+        "recursive/flint-v1.1:free",
+        "reflection/beam-contributor",
+        "scaledown/toolcall:free",
+        "stealth/glyph-cluster"
+      ]
+    }
+  }
+}

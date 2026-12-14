@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -7,9 +8,13 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
+import '../services/attachment_controller.dart' show attachmentMimeType;
 import '../services/connection_manager.dart';
 import '../services/connection_mutation_barrier.dart';
+import '../services/remote_files_client.dart';
 import '../services/remote_workspace.dart';
+import '../utils/media_tags.dart';
+import '../widgets/media_artifact_card.dart';
 
 /// Native Kanban workspace (`F12`): boards, columns, drag/move transitions,
 /// multi-select bulk actions, dependencies, comments, runs, worker logs, and
@@ -1173,6 +1178,8 @@ class _KanbanBoardScreenState extends State<KanbanBoardScreen> {
         allTasks: _snapshot?.allTasks ?? const [],
         profiles: _profiles,
         enableLivePolling: widget.enableLivePolling,
+        owner: widget.owner,
+        connection: widget.connection,
         boundTarget: _bound,
         describeError: _describeError,
         onChanged: () => _reload(silent: true),
@@ -3127,6 +3134,8 @@ class _KanbanTaskDetailSheet extends StatefulWidget {
     required this.allTasks,
     required this.profiles,
     required this.enableLivePolling,
+    required this.owner,
+    required this.connection,
     required this.boundTarget,
     required this.describeError,
     required this.onChanged,
@@ -3137,6 +3146,8 @@ class _KanbanTaskDetailSheet extends StatefulWidget {
   final List<KanbanTaskCard> allTasks;
   final List<KanbanProfileEntry> profiles;
   final bool enableLivePolling;
+  final RemoteWorkspaceOwner owner;
+  final SavedConnection connection;
   final Future<WorkspaceTarget> Function() boundTarget;
   final String Function(Object error) describeError;
   final Future<void> Function() onChanged;
@@ -3458,19 +3469,69 @@ class _KanbanTaskDetailSheetState extends State<_KanbanTaskDetailSheet> {
 
   Future<void> _uploadAttachment() async {
     try {
-      final picked = await FilePicker.pickFiles(withData: true);
-      final file = picked?.files.firstOrNull;
-      if (file == null || file.bytes == null || !mounted) return;
-      final target = await widget.boundTarget();
-      await target.kanbanUploadAttachment(
-        taskId: widget.taskId,
-        board: widget.board,
-        filename: file.name,
-        bytes: file.bytes!,
+      final picked = await FilePicker.pickFiles(
+        withData: kIsWeb,
+        withReadStream: !kIsWeb,
       );
+      final file = picked?.files.firstOrNull;
+      if (file == null || !mounted) return;
+      final dot = file.name.lastIndexOf('.');
+      final ext = dot >= 0 ? file.name.substring(dot + 1).toLowerCase() : '';
+      final mime = attachmentMimeType(ext) ?? 'application/octet-stream';
+      final target = await widget.boundTarget();
+      if (!mounted || !target.isCurrent) return;
+      if (!kIsWeb && file.path != null && file.path!.isNotEmpty) {
+        await target.kanbanUploadAttachmentFile(
+          taskId: widget.taskId,
+          board: widget.board,
+          file: File(file.path!),
+          filename: file.name,
+          mimeType: mime,
+        );
+      } else if (file.readStream != null && file.size > 0) {
+        await target.kanbanUploadAttachmentStream(
+          taskId: widget.taskId,
+          board: widget.board,
+          filename: file.name,
+          stream: file.readStream!,
+          length: file.size,
+          mimeType: mime,
+        );
+      } else if (file.bytes != null) {
+        if (file.bytes!.length > maxKanbanAttachmentBytesUploadBytes) {
+          _msg(
+            context.sharedL10n.ng_board_upload_memory_limit(
+              maxKanbanAttachmentBytesUploadBytes ~/ (1024 * 1024),
+            ),
+          );
+          return;
+        }
+        await target.kanbanUploadAttachment(
+          taskId: widget.taskId,
+          board: widget.board,
+          filename: file.name,
+          bytes: file.bytes!,
+        );
+      } else {
+        if (kIsWeb && file.size > maxKanbanAttachmentBytesUploadBytes) {
+          _msg(
+            context.sharedL10n.ng_board_upload_memory_limit(
+              maxKanbanAttachmentBytesUploadBytes ~/ (1024 * 1024),
+            ),
+          );
+        }
+        return;
+      }
       if (!mounted || !target.isCurrent) return;
       _msg(context.sharedL10n.ng_board_uploaded(file.name));
       await _loadAll(silent: true);
+    } on KanbanAttachmentTooLargeException catch (e) {
+      if (!mounted) return;
+      _msg(
+        context.sharedL10n.ng_board_upload_too_large(
+          e.maxBytes ~/ (1024 * 1024),
+        ),
+      );
     } catch (e) {
       _msg(widget.describeError(e));
     }
@@ -3795,6 +3856,66 @@ class _KanbanTaskDetailSheetState extends State<_KanbanTaskDetailSheet> {
     );
   }
 
+  Widget _buildKanbanAttachmentCard(KanbanAttachmentRecord att) {
+    final owner = widget.owner;
+    final connection = widget.connection;
+    final baseUrl = owner.expectedBaseUrl;
+    final connOrigin = DashboardClient.baseUrlForConnection(connection);
+    final profile = owner.profile?.isNotEmpty == true
+        ? owner.profile!
+        : (connection.gatewayProfile?.isNotEmpty == true
+              ? connection.gatewayProfile!
+              : 'default');
+    final base = Uri.tryParse(baseUrl);
+    final numericId = int.tryParse(att.id);
+    if (base == null ||
+        connOrigin != baseUrl ||
+        numericId == null ||
+        numericId <= 0) {
+      return UnavailableMediaCard(
+        ref: MediaTagRef(
+          path: 'kanban-attachment-${att.id}',
+          suggestedFilename: att.filename,
+          byteSize: att.size,
+        ),
+      );
+    }
+    final url = base
+        .replace(
+          pathSegments: [
+            ...base.pathSegments.where((s) => s.isNotEmpty),
+            'api',
+            'plugins',
+            'kanban',
+            'attachments',
+            att.id,
+          ],
+          queryParameters: {
+            'profile': profile,
+            if (widget.board != null && widget.board!.isNotEmpty)
+              'board': widget.board!,
+          },
+        )
+        .toString();
+    final ref = MediaTagRef(
+      path: url,
+      suggestedFilename: att.filename,
+      byteSize: att.size,
+    );
+    return MediaArtifactCard(
+      key: ValueKey(('kanban-detail-att', owner, connection.id, widget.board, att.id)),
+      ref: ref,
+      sourceIdentity: (owner, connection.id, widget.board, profile),
+      isOwnerCurrent: () => mounted,
+      filesClient: () => RemoteFilesClient.fromConnection(
+        connection,
+        profile: profile,
+        maxDownloadBytes: maxAttachmentDownloadBytes,
+        isCurrent: () => mounted,
+      ),
+    );
+  }
+
   Widget _buildCommentsLinksTab(KanbanTaskDetail detail) {
     final candidateParents = [
       for (final t in widget.allTasks)
@@ -3867,15 +3988,7 @@ class _KanbanTaskDetailSheetState extends State<_KanbanTaskDetailSheet> {
             style: Theme.of(context).textTheme.titleSmall,
           ),
           for (final att in detail.attachments)
-            ListTile(
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.attach_file, size: 18),
-              title: Text(att.filename),
-              subtitle: Text(
-                '${att.size} B · ${att.uploadedBy ?? context.sharedL10n.ng_board_worker}',
-              ),
-            ),
+            _buildKanbanAttachmentCard(att),
         ],
         const Divider(),
         Text(

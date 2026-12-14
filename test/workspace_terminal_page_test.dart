@@ -16,6 +16,24 @@ import 'package:xterm/xterm.dart';
 import 'support/parallel_workspace_fixture.dart';
 
 Future<Set<int>> _ptyPids() async {
+  if (Platform.isWindows) {
+    final result = await Process.run('tasklist', [
+      '/FI',
+      'IMAGENAME eq ares-pty.exe',
+      '/FO',
+      'CSV',
+      '/NH',
+    ]);
+    final pids = <int>{};
+    for (final line in (result.stdout as String).split(RegExp(r'\r?\n'))) {
+      final parts = line.split('","');
+      if (parts.length >= 2) {
+        final parsed = int.tryParse(parts[1].replaceAll('"', '').trim());
+        if (parsed != null) pids.add(parsed);
+      }
+    }
+    return pids;
+  }
   final result = await Process.run('pgrep', ['-x', 'ares-pty']);
   return {
     for (final line in (result.stdout as String).split('\n'))

@@ -33,6 +33,7 @@ class WindowViewportTest {
         assertTrue(view.freshInsets > 0)
         assertTrue(view.layouts > previousLayouts)
         assertEquals(4, view.paddingBottom)
+        assertNull(WindowViewport.keyboardInsetState(view, 2f))
         owner.pause().stop().destroy()
     }
 }

@@ -1,0 +1,88 @@
+{
+  "change_events": true,
+  "context": {
+    "lead_member_id": "",
+    "notes": "",
+    "purpose": "",
+    "routing": "everyone"
+  },
+  "driver_status": {
+    "blocked": false,
+    "counts": {
+      "settled": 1
+    },
+    "last_error": null,
+    "max_continues": 5,
+    "max_messages": 10,
+    "max_rounds": 3,
+    "member_activity": [
+      {
+        "execution_generation": 1,
+        "member_id": "lead",
+        "session_id": "local-d9f538ed4e2df6068c425717d4f26b9893afb8b5daea211e2f6ebe8018adbe08",
+        "session_profile": "default",
+        "started_at": 1797157935.0,
+        "status": "running",
+        "task_id": "t_a790e256",
+        "thread_id": "th-same"
+      }
+    ],
+    "observation": {
+      "status": "running"
+    },
+    "peer_routes": [],
+    "pending_actions": [],
+    "routing_modes": [
+      "everyone",
+      "lead",
+      "auto"
+    ],
+    "running": true,
+    "working": true
+  },
+  "kanban_tasks": [
+    {
+      "board": "default",
+      "task_id": "t_5003b8ce"
+    },
+    {
+      "board": "default",
+      "execution_generation": 1,
+      "member_id": "lead",
+      "session_id": "local-d9f538ed4e2df6068c425717d4f26b9893afb8b5daea211e2f6ebe8018adbe08",
+      "session_profile": "default",
+      "task_id": "t_a790e256"
+    }
+  ],
+  "room": {
+    "authority_epoch": 1,
+    "authority_gateway_id": "install:38d495f04bea40008b2a2708647a1901",
+    "created_at": 1797157932.013043,
+    "idempotent": false,
+    "latest_seq": 5,
+    "members": [
+      {
+        "handle": "lead",
+        "member_id": "lead",
+        "profile": "default",
+        "target": {
+          "kind": "local",
+          "profile": "default"
+        }
+      },
+      {
+        "handle": "helper",
+        "member_id": "helper",
+        "profile": "helper",
+        "target": {
+          "kind": "local",
+          "profile": "helper"
+        }
+      }
+    ],
+    "name": "Same Profile Room",
+    "revision": 1,
+    "room_id": "same-profile-room",
+    "updated_at": 1797157934.673128
+  }
+}

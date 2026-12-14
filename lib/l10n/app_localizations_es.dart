@@ -9,11 +9,216 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'Preparando la acción…';
+
+  @override
+  String get ng_discover_operation_confirm => 'Revisar y confirmar';
+
+  @override
+  String get ng_discover_operation_updating =>
+      'Actualizando en la puerta de enlace…';
+
+  @override
+  String get ng_discover_operation_verifying =>
+      'Comprobando el estado de la puerta de enlace…';
+
+  @override
+  String get ng_discover_operation_ready => 'Listo en la puerta de enlace';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'Resultado desconocido. Comprueba la puerta de enlace antes de reintentar.';
+
+  @override
+  String get ng_discover_operation_failed => 'La acción ha fallado';
+
+  @override
+  String get ng_discover_operation_check =>
+      'Comprobar el estado de la puerta de enlace';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'Configura las claves o los servicios indicados en la puerta de enlace. Activa el elemento o reinicia manualmente si es necesario.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'La puerta de enlace no informa del porcentaje de progreso.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'La acción no se ha iniciado. Actualiza y comprueba los permisos.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '¿Actualizar $name?';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'La puerta de enlace elige la revisión de la actualización. El commit mostrado es la referencia actual del catálogo; comprueba después la versión instalada.';
+
+  @override
+  String get ng_shared_title => 'Contexto y sincronización de bots';
+
+  @override
+  String get ng_shared_legacy => 'Solo local · texto, este dispositivo';
+
+  @override
+  String get ng_shared_sync =>
+      'Historial y adjuntos compartidos · enlaces sincronizados';
+
+  @override
+  String get ng_shared_scope =>
+      'Los turnos compartidos reciben el historial público de usuario/asistente hasta el mensaje con la mención, imágenes y archivos UTF-8 de texto, Markdown, CSV o JSON. Cada bot usa su propio modelo, herramientas y cuota normal. No se importan credenciales, políticas del sistema ni herramientas del origen. Las respuestas no se incorporan al chat principal. Activa antes de subir archivos; vuelve a adjuntar los antiguos sin verificar. PDF, ofimática, audio y vídeo no están admitidos.';
+
+  @override
+  String get ng_shared_consent =>
+      'Acepto compartir el historial y los adjuntos admitidos con los perfiles locales seleccionados, el uso normal adicional del modelo y este cambio de destinos permitidos del servidor.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'Se requiere una versión publicada compatible de Hermes. El actualizador sigue el canal del servidor y no puede instalar este commit sin publicar. Usa las comprobaciones de mantenimiento existentes, revisa y confirma la actualización, confirma por separado el reinicio si se ofrece, reconecta y vuelve a comprobar aquí.';
+
+  @override
+  String get ng_shared_maintenance =>
+      'Actualización y mantenimiento del servidor';
+
+  @override
+  String get ng_shared_enable => 'Activar y usar turnos compartidos';
+
+  @override
+  String get ng_shared_disable => 'Desactivar el uso compartido del servidor';
+
+  @override
+  String get ng_shared_recheck => 'Comprobar servidor y turnos sincronizados';
+
+  @override
+  String get ng_shared_targets =>
+      'Perfiles locales de destino permitidos (máximo 8)';
+
+  @override
+  String get ng_shared_enabled => 'Uso compartido del servidor activado';
+
+  @override
+  String get ng_shared_disabled => 'Uso compartido del servidor desactivado';
+
+  @override
+  String get ng_shared_unavailable =>
+      'Los turnos compartidos necesitan una actualización compatible del servidor. No se inició un modo local alternativo.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'La respuesta del servidor es incompatible. No se inició un modo local alternativo.';
+
+  @override
+  String get ng_shared_unknown =>
+      'El uso compartido no está confirmado. Comprueba el servidor; este dispositivo no reenviará solicitudes al bot automáticamente.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'El servidor rechazó compartir ($reason). No se inició un modo local alternativo.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'Esperando confirmación del origen o servidor. No se reenviarán solicitudes al bot automáticamente.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'Instantánea del origen: $rows filas guardadas · ~$tokens tokens estimados · $attachments adjuntos';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'Se omitió historial anterior para respetar el límite de la instantánea.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'Mensajes públicos omitidos por límites de contexto: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'No se pudo leer o verificar el adjunto autorizado. Comprueba el acceso al servidor.';
+
+  @override
+  String get whats_new_530_rooms =>
+      'Las salas se abren como conversaciones en directo con agentes, actividad pública, editor fijo, historial anterior y selector @ de agentes de la sala.';
+
+  @override
+  String get whats_new_530_browser =>
+      'Usa el navegador del agente, añade anotaciones de páginas al chat y amplía localmente la vista del navegador del servidor.';
+
+  @override
+  String get whats_new_530_discover =>
+      'Descubre habilidades y plugins, gestiona servidores MCP y busca actualizaciones con avisos de reintento más claros.';
+
+  @override
+  String get whats_new_530_workspace =>
+      'Busca opciones de Más y ajustes, organiza chats de agentes y recorre conversaciones largas con referencias y una línea de tiempo.';
+
+  @override
+  String get whats_new_530_voice =>
+      'Usa dictado y respuestas habladas en streaming si tu pasarela lo admite, con una alternativa para reproducir voz.';
+
+  @override
+  String get whats_new_530_models =>
+      'Explora modelos gratuitos y supervisa su disponibilidad; los modelos locales siguen dependiendo del dispositivo y la compilación.';
+
+  @override
+  String get whats_new_530_tailnet =>
+      'Configura una conexión Tailscale integrada cuando el componente nativo esté disponible.';
+
+  @override
   String get attachment_audio_failed =>
       'No se pudo reproducir este audio. Puede que el formato o códec no sea compatible o que se haya superado el límite de tamaño de la vista previa. Reintenta, guarda o comparte el archivo original.';
 
   @override
   String get attachment_audio_seek => 'Posición del audio';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core actualizado y verificado. Voice sigue en pausa; restáuralo explícitamente para terminar.';
+
+  @override
+  String get maintenance_reconcile_voice =>
+      'Verificar acción pendiente de Voice';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'Observar la detención o restauración pendiente de Voice sin repetirla. No se detendrá ni iniciará ningún servicio ni se cambiarán archivos de Core. Si la verificación es incierta, la acción seguirá bloqueada.';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      'Menciona bots en chats normales para recibir respuestas separadas con su propio modelo y consumo habitual; el modelo principal sigue respondiendo.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'El modo local anterior no recibe historial previo ni adjuntos. Sus vínculos permanecen solo en este dispositivo, fuera del historial del servidor y las exportaciones.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'Con un servidor compatible publicado y consentimiento, comparte historial público, imágenes y texto UTF-8/Markdown/CSV/JSON con bots elegidos y sincroniza vínculos entre dispositivos. Supone consumo adicional; se rechazan PDF, Office, audio y vídeo.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'Los grupos incorporan secciones laterales, texto enriquecido, un editor unificado y estado del agente actual. Los enlaces exactos a sesiones/tareas requieren un servidor compatible. Una conversación detenida no significa un proyecto terminado.';
+
+  @override
+  String get whats_new_531_maintenance =>
+      'Actualiza servidores existentes compatibles desde Ajustes mediante SSH verificado. Detener y aplicar, reiniciar y revertir requieren aprobaciones explícitas independientes.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'Traducciones al polaco, mejoras en la caché del catálogo y controles de selección de modelos más claros y accesibles.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover mejora la respuesta al cargar catálogos y muestra el progreso de instalación/actualización, la configuración pendiente y los resultados inciertos.';
+
+  @override
+  String get ng_inline_bot_text_only =>
+      'Turno de bot independiente · solo texto';
 
   @override
   String get workspace_workers => 'Subagentes activos';
@@ -5390,6 +5595,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_sign_in_with_browser => 'Iniciar sesión con el navegador';
 
   @override
+  String get ng_sign_in_use_default_browser =>
+      'Usar el navegador predeterminado';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       'Termina de iniciar sesión en la página que se ha abierto. Hermes volverá automáticamente cuando hayas terminado.';
 
@@ -5650,6 +5859,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_more => 'Más';
+
+  @override
+  String get ng_more_search => 'Buscar en Más';
+
+  @override
+  String get ng_more_search_empty => 'No hay elementos coincidentes';
+
+  @override
+  String get ng_history_line => 'Línea del historial';
+
+  @override
+  String get ng_history_line_right => 'Derecha';
+
+  @override
+  String get ng_history_line_left => 'Izquierda';
 
   @override
   String get ng_archived_chats => 'Chats archivados';
@@ -7090,6 +7314,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get catalog_kind_skill => 'Habilidad';
+
+  @override
+  String get catalog_kind_mcp => 'Servidor MCP';
 
   @override
   String get catalog_tier_official => 'Oficial';
@@ -17631,4 +17858,4593 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0 cuando estén instalados el Hermes más reciente y su motor de modelos.';
   }
+
+  @override
+  String get ng_room_send_unsupported =>
+      'Esta puerta de enlace no admite mensajes de sala. Actualízala y vuelve a comprobarlo.';
+
+  @override
+  String get ng_room_send_denied =>
+      'La puerta de enlace rechazó este mensaje de sala. Revisa los permisos de conexión y vuelve a comprobarlo.';
+
+  @override
+  String get ng_room_send_owner_unreachable =>
+      'La puerta de enlace responsable de esta sala no respondió. Comprueba su disponibilidad y vuelve a comprobarlo.';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      'El proceso de ejecución de la sala no está disponible. Pide al administrador de la puerta de enlace que lo revise y vuelve a comprobarlo. El estado de control de la sala no indica que el proceso esté listo.';
+
+  @override
+  String get ng_room_send_runtime_required =>
+      'El proceso de ejecución de la sala no está disponible. Pide al administrador de la puerta de enlace que lo revise y vuelve a comprobarlo.';
+
+  @override
+  String get ng_room_send_account_denied =>
+      'La puerta de enlace rechazó este mensaje de sala. Revisa los permisos de conexión y la cuenta seleccionada y vuelve a comprobarlo.';
+
+  @override
+  String get ng_room_send_approval_pending =>
+      'La sala espera una aprobación. Revisa sus acciones pendientes y vuelve a comprobarlo.';
+
+  @override
+  String get ng_room_send_room_missing =>
+      'Esta sala ya no está disponible. Vuelve a comprobar la sala antes de enviar.';
+
+  @override
+  String get ng_room_send_unconfirmed =>
+      'La puerta de enlace no pudo confirmar este mensaje de sala. Vuelve a comprobar la sala antes de reintentarlo.';
+
+  @override
+  String get ng_room_send_not_admitted =>
+      'Este intento no fue admitido para su procesamiento. Se conservan tu borrador y tus archivos.';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      'La entrega no está confirmada. Se conservan tu borrador y tus archivos. El reintento usa el mismo identificador de mensaje, no un mensaje nuevo.';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation (RPC $code)';
+  }
+
+  @override
+  String get ng_room_execution_problem =>
+      'La ejecución de la sala informó de un problema. Vuelve a comprobar el estado de la sala.';
+
+  @override
+  String get ng_host_browser_zoom_in => 'Acercar';
+
+  @override
+  String get ng_host_browser_zoom_out => 'Alejar';
+
+  @override
+  String get ng_host_browser_zoom_reset =>
+      'Restablecer para ver la imagen completa';
+
+  @override
+  String get ng_host_browser_title => 'Navegador del host';
+
+  @override
+  String get ng_host_browser_more_subtitle =>
+      'Mira el navegador que Hermes usa en su propio ordenador';
+
+  @override
+  String get ng_host_browser_not_installed_title =>
+      'No está configurado en este Hermes';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      'Este servidor de Hermes necesita el plugin ares_browser_view. Cópialo en la carpeta de plugins del servidor, actívalo y reinicia el panel.';
+
+  @override
+  String get ng_host_browser_open_guide => 'Abrir la guía de configuración';
+
+  @override
+  String get ng_host_browser_not_configured_title =>
+      'No hay navegador en este Hermes';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      'Este perfil de Hermes no tiene configurado un navegador Camofox (CAMOFOX_URL).';
+
+  @override
+  String get ng_host_browser_unreachable_title => 'El navegador no responde';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes no puede conectar con su navegador Camofox. Comprueba que esté en marcha en el ordenador de Hermes.';
+
+  @override
+  String get ng_host_browser_no_tabs_title => 'No hay nada abierto';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'Cuando Hermes abra una página con sus herramientas de navegador, aparecerá aquí.';
+
+  @override
+  String get ng_host_browser_error_title =>
+      'No se pudo cargar el navegador del host';
+
+  @override
+  String get ng_host_browser_untitled => 'Página sin título';
+
+  @override
+  String get ng_host_browser_pages => 'Páginas abiertas';
+
+  @override
+  String get ng_host_browser_control => 'Controlar';
+
+  @override
+  String get ng_host_browser_control_off =>
+      'Solo mirando. Actívalo para tocar, desplazarte y escribir en la página.';
+
+  @override
+  String get ng_host_browser_control_on =>
+      'Tus toques y lo que escribes se envían al navegador del ordenador de Hermes. Puede que Hermes lo esté usando al mismo tiempo.';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return 'Imagen en directo de $title';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => 'Dirección web';
+
+  @override
+  String get ng_host_browser_go => 'Ir';
+
+  @override
+  String get ng_host_browser_type_hint => 'Escribir en la página';
+
+  @override
+  String get ng_host_browser_send_text => 'Enviar texto';
+
+  @override
+  String get ng_host_browser_back => 'Atrás';
+
+  @override
+  String get ng_host_browser_forward => 'Adelante';
+
+  @override
+  String get ng_host_browser_reload => 'Recargar';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return 'Pulsar $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => 'Esa página se cerró.';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      'Solo se pueden abrir direcciones web (http o https).';
+
+  @override
+  String get ng_host_browser_input_refused => 'El navegador no lo aceptó.';
+
+  @override
+  String get ng_sidebar_agents_setting_title =>
+      'Mostrar agentes en la barra lateral';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      'Muestra agentes, chats grupales y sesiones de agentes sobre tus chats recientes';
+
+  @override
+  String get ng_sidebar_agents_expand => 'Expandir sección de Agentes';
+
+  @override
+  String get ng_sidebar_agents_collapse => 'Contraer sección de Agentes';
+
+  @override
+  String get ng_sidebar_agents_open_menu => 'Abrir Agentes';
+
+  @override
+  String get ng_sidebar_order => 'Orden de la barra lateral';
+
+  @override
+  String get ng_sidebar_groups_first => 'Grupos primero';
+
+  @override
+  String get ng_sidebar_agents_first => 'Agentes primero';
+
+  @override
+  String get ng_sidebar_agents_group_chats => 'Chats grupales';
+
+  @override
+  String get ng_sidebar_agents_sessions => 'Sesiones de agentes';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return 'Mostrar todas ($count)';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => 'Mostrar menos';
+
+  @override
+  String get ng_sidebar_agents_loading => 'Cargando agentes…';
+
+  @override
+  String get ng_sidebar_agents_empty => 'Aún no hay agentes';
+
+  @override
+  String get ng_sidebar_agents_load_failed =>
+      'No se pudieron cargar los agentes';
+
+  @override
+  String get ng_agent_browser_title => 'Navegador del agente';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      'Permitir que Hermes abra y controle páginas web dentro de Ares mientras observas';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      'navegador agente webview vista previa clic escribir automatizar';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes puede abrir páginas web dentro de Ares, leerlas y hacer clic o escribir en ellas mientras observas. Las páginas se ejecutan en el almacenamiento del navegador propio de Ares en este dispositivo. Hermes nunca ve contraseñas ni campos de tarjeta, y puedes tomar el control en cualquier momento.';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'No disponible en Linux';
+
+  @override
+  String get ng_agent_browser_clear_data => 'Borrar datos de navegación';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      'Eliminar cookies y almacenamiento de sitios guardados por el navegador del agente en este dispositivo';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      '¿Borrar datos del navegador del agente?';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      'Esto cerrará tu sesión en los sitios abiertos en el navegador del agente y eliminará sus cookies y almacenamiento local en este dispositivo.';
+
+  @override
+  String get ng_agent_browser_clear_data_done =>
+      'Datos del navegador del agente borrados';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes está al mando';
+
+  @override
+  String get ng_agent_browser_user_control => 'Tú tienes el control';
+
+  @override
+  String get ng_agent_browser_take_over => 'Tomar control';
+
+  @override
+  String get ng_agent_browser_hand_back => 'Devolver control';
+
+  @override
+  String get ng_agent_browser_take_over_hint =>
+      'Toma el control para interactuar';
+
+  @override
+  String get ng_agent_browser_back => 'Atrás';
+
+  @override
+  String get ng_agent_browser_forward => 'Adelante';
+
+  @override
+  String get ng_agent_browser_reload => 'Recargar';
+
+  @override
+  String get ng_agent_browser_stop => 'Detener carga';
+
+  @override
+  String get ng_agent_browser_open_external =>
+      'Abrir en el navegador del sistema';
+
+  @override
+  String get ng_agent_browser_close => 'Cerrar navegador del agente';
+
+  @override
+  String get ng_agent_browser_collapse => 'Minimizar navegador del agente';
+
+  @override
+  String get ng_agent_browser_expand => 'Abrir navegador del agente';
+
+  @override
+  String get ng_agent_browser_url_hint => 'Introduce una dirección web';
+
+  @override
+  String get ng_agent_browser_edit_url => 'Editar dirección';
+
+  @override
+  String get ng_agent_browser_activity_title => 'Actividad del agente';
+
+  @override
+  String get ng_agent_browser_activity_empty =>
+      'Todavía no hay acciones del agente en esta página.';
+
+  @override
+  String get ng_agent_browser_consent_title =>
+      'Hermes quiere abrir una página en Ares';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      'Activa el navegador del agente para que Hermes pueda abrir y controlar páginas web junto al chat. Las contraseñas y los campos de tarjeta permanecen ocultos, y puedes tomar el control en cualquier momento.';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => 'Activar navegador del agente';
+
+  @override
+  String get ng_agent_browser_consent_not_now => 'Ahora no';
+
+  @override
+  String get ng_agent_browser_linux_notice =>
+      'El navegador del agente no está disponible en Linux.';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      'Introduce una dirección web arriba para iniciar sesión o navegar y devuelve el control a Hermes cuando quieras.';
+
+  @override
+  String get ng_agent_browser_open_menu => 'Abrir navegador del agente';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title =>
+      '¿Activar el navegador del agente?';
+
+  @override
+  String get ng_agent_browser_enable_and_open => 'Activar y abrir';
+
+  @override
+  String get ng_agent_browser_dismiss => 'Descartar';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return 'Hizo clic en «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return 'Escribió en «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return 'Pasó el cursor por «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return 'Pulsó «$target»';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => 'Desplazó la página';
+
+  @override
+  String get ng_agent_browser_act_read => 'Leyó la página';
+
+  @override
+  String get ng_host_browser_chat_setting_title =>
+      'Mostrar el navegador del host en los chats';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Una barra sobre el cuadro de mensaje mientras Hermes usa el navegador de su propio ordenador. Tócala para mirar.';
+
+  @override
+  String get ng_host_browser_dock_open => 'Ver el navegador del host';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes está usando su navegador';
+
+  @override
+  String get ng_host_browser_install => 'Instalar en este servidor';
+
+  @override
+  String get ng_host_browser_install_confirm_title =>
+      '¿Instalar el plugin del navegador del host?';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares pedirá a este servidor Hermes que descargue el plugin ares_browser_view de github.com/rusty4444/ares y lo active. El plugin añade las páginas de las que Ares lee la imagen del navegador, tras el inicio de sesión del propio panel. No añade herramientas ni cambia nada para el modelo.';
+
+  @override
+  String get ng_host_browser_installing => 'Instalando…';
+
+  @override
+  String get ng_host_browser_install_failed => 'El plugin no se instaló.';
+
+  @override
+  String get ng_host_browser_restart_title =>
+      'Instalado. Reinicia para terminar';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      'El plugin está en el servidor, pero este Hermes solo lo carga al arrancar. Reinicia el gateway desde Host y vuelve aquí. Un reinicio interrumpe los chats en curso.';
+
+  @override
+  String get ng_host_browser_open_host => 'Abrir Host';
+
+  @override
+  String get ng_host_browser_setup_link => 'Configurar en el servidor';
+
+  @override
+  String get ng_core_handoff_title => 'Finalización de tareas del grupo';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'Este servidor conectado admite la entrega de resultados de tareas del grupo.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'Falta compatibilidad de Core. El mantenimiento SSH de abajo comprueba si este servidor puede actualizarse de forma segura. Los plugins no añaden esta función Core.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'No se pudo verificar la función de Core de este servidor. No se ha intentado ninguna actualización.';
+
+  @override
+  String get ng_server_plugins_title => 'Plugins del servidor';
+
+  @override
+  String get ng_server_plugins_more_subtitle =>
+      'Instala lo que las funciones de Ares necesitan en tu Hermes';
+
+  @override
+  String get ng_server_plugins_intro =>
+      'Estos plugins se ejecutan en tu servidor Hermes. Ares pide a Hermes que descargue uno y lo active; no se instala nada hasta que confirmas.';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      'Si un plugin no funciona tras instalarlo, reinicia el gateway desde Host. Un reinicio interrumpe los chats en curso.';
+
+  @override
+  String get ng_server_plugins_state_on => 'Instalado';
+
+  @override
+  String get ng_server_plugins_state_off => 'Instalado, desactivado';
+
+  @override
+  String get ng_server_plugins_state_missing => 'No instalado';
+
+  @override
+  String get ng_server_plugins_enable => 'Activar';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '¿Instalar $name?';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares pedirá a este servidor Hermes que descargue $name de $source y lo active.';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name está instalado.';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      'Este Hermes no puede listar ni instalar plugins desde Ares.';
+
+  @override
+  String get ng_server_plugins_also_needed => 'También hace falta';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      'Navegador del host: muestra el navegador que Hermes usa en su propio ordenador.';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'El navegador que maneja Hermes y que muestra el navegador del host.';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'Un servidor de navegador Camofox, con CAMOFOX_URL definido en el servidor Hermes.';
+
+  @override
+  String get ng_server_plugins_mobile_push_for =>
+      'Notificaciones en segundo plano mediante UnifiedPush.';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      'Una clave de firma y ajustes en el servidor. Consulta la guía de configuración de push.';
+
+  @override
+  String get ng_server_plugins_connector_for =>
+      'Empareja este dispositivo para las notificaciones push.';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      'Un relay de push al que pueda llegar el conector, como el relay de push de Ares.';
+
+  @override
+  String get ng_server_plugins_relay_for =>
+      'Entrega a Ares las notificaciones del conector.';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      'El propio servicio de relay, iniciado en el servidor con install.sh del repositorio de Ares.';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      'Uso del teléfono cuando el chat se ejecuta en este servidor y no en el teléfono.';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      'Un Hermes compatible con herramientas de cliente. Los servidores antiguos necesitan el parche de la guía de uso del teléfono.';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return 'Mostrar las sesiones de $name';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return 'Ocultar las sesiones de $name';
+  }
+
+  @override
+  String get ng_room_settings => 'Ajustes de la sala';
+
+  @override
+  String get ng_room_image_section => 'Imagen de la sala';
+
+  @override
+  String get ng_room_image_choose => 'Elegir imagen';
+
+  @override
+  String get ng_room_image_use_faces => 'Usar rostros de los miembros';
+
+  @override
+  String get ng_room_image_device_only =>
+      'Esta imagen se guarda en este dispositivo.';
+
+  @override
+  String get ng_room_image_too_large =>
+      'Esa imagen es demasiado grande. Elige una menor de 15 MB.';
+
+  @override
+  String get ng_room_image_unreadable =>
+      'No se pudo leer esa imagen. Elige un PNG, JPEG, WebP o GIF.';
+
+  @override
+  String get ng_room_image_save_failed =>
+      'No se pudo guardar la imagen de la sala.';
+
+  @override
+  String get ng_room_name_section => 'Nombre de la sala';
+
+  @override
+  String get ng_room_name_save => 'Guardar nombre';
+
+  @override
+  String get ng_room_name_saved => 'Sala renombrada.';
+
+  @override
+  String get ng_room_context_section => 'Contexto de la sala';
+
+  @override
+  String get ng_room_context_optional => 'Opcional';
+
+  @override
+  String get ng_room_purpose_label => 'Propósito';
+
+  @override
+  String get ng_room_purpose_hint => 'Para qué sirve esta sala';
+
+  @override
+  String get ng_room_notes_label => 'Notas compartidas';
+
+  @override
+  String get ng_room_notes_hint =>
+      'Detalles de fondo que cada miembro debe tener en cuenta';
+
+  @override
+  String get ng_room_who_replies => 'Quién responde';
+
+  @override
+  String get ng_room_routing_everyone => 'Todos';
+
+  @override
+  String get ng_room_routing_lead => 'Líder';
+
+  @override
+  String get ng_room_routing_auto => 'Automático';
+
+  @override
+  String get ng_room_lead_label => 'Miembro líder';
+
+  @override
+  String get ng_room_lead_required => 'Elige un miembro líder.';
+
+  @override
+  String get ng_room_context_next_message =>
+      'Los miembros verán estos cambios a partir del próximo mensaje.';
+
+  @override
+  String get ng_room_context_save => 'Guardar contexto';
+
+  @override
+  String get ng_room_context_saved => 'Contexto de la sala guardado.';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return 'Sala creada, pero no se pudo guardar su contexto: $error';
+  }
+
+  @override
+  String get ng_room_members_section => 'Miembros';
+
+  @override
+  String get ng_room_members_idle_note =>
+      'Solo se pueden cambiar los miembros mientras la sala está inactiva.';
+
+  @override
+  String get ng_room_members_peer_locked =>
+      'Los agentes de otras pasarelas permanecen en esta sala.';
+
+  @override
+  String get ng_room_members_save => 'Guardar miembros';
+
+  @override
+  String get ng_room_members_saved => 'Miembros de la sala actualizados.';
+
+  @override
+  String get ng_room_changed_reloaded =>
+      'Esta sala cambió. Se recargaron los últimos ajustes.';
+
+  @override
+  String get ng_room_disband_section => 'Zona de peligro';
+
+  @override
+  String get ng_room_disband => 'Disolver sala';
+
+  @override
+  String get ng_room_disband_hint =>
+      'Disolver cierra esta sala de forma permanente y detiene su trabajo.';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '¿Disolver $name?';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      'Esto es permanente y no se puede deshacer. Se detendrá cualquier trabajo en curso en esta sala.';
+
+  @override
+  String get ng_room_disbanded => 'Sala disuelta.';
+
+  @override
+  String ng_room_options(String name) {
+    return 'Opciones para $name';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      'Este servidor Hermes no admite cambiar los ajustes de la sala desde Ares.';
+
+  @override
+  String get ng_h1se_inbox_title => 'Bandeja de entrada';
+
+  @override
+  String get ng_h1se_inbox_running => 'En ejecución';
+
+  @override
+  String get ng_h1se_inbox_unread => 'Sin leer';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return '$count sin leer';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => 'Sin vista previa disponible';
+
+  @override
+  String get ng_h1se_inbox_empty_title => 'La bandeja de entrada está vacía';
+
+  @override
+  String get ng_h1se_inbox_empty_body =>
+      'Las tareas programadas configuradas para entregarse aquí aparecerán en esta bandeja.';
+
+  @override
+  String get ng_h1se_inbox_load_failed =>
+      'No se pudo cargar la bandeja de entrada';
+
+  @override
+  String get ng_h1se_inbox_mark_read => 'Marcar como leído';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => 'Marcar como no leído';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed =>
+      'No se pudo actualizar el estado de lectura';
+
+  @override
+  String get ng_h1se_inbox_search_hint => 'Filtrar ejecuciones';
+
+  @override
+  String get ng_h1se_inbox_refresh => 'Actualizar bandeja de entrada';
+
+  @override
+  String get ng_h1se_hk_title => 'Mantenimiento de sesiones';
+
+  @override
+  String get ng_h1se_hk_subtitle =>
+      'Estadísticas, borrado múltiple, purga, exportación e importación';
+
+  @override
+  String get ng_h1se_hk_stats_section => 'Estadísticas del almacén';
+
+  @override
+  String get ng_h1se_hk_stat_total => 'Total';
+
+  @override
+  String get ng_h1se_hk_stat_active => 'Activas';
+
+  @override
+  String get ng_h1se_hk_stat_archived => 'Archivadas';
+
+  @override
+  String get ng_h1se_hk_stat_messages => 'Mensajes';
+
+  @override
+  String get ng_h1se_hk_actions_section => 'Mantenimiento';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return 'Eliminar chats vacíos ($count)';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => 'No hay chats vacíos que eliminar';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return '¿Eliminar $count chats vacíos?';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return 'Esto eliminará permanentemente $count chats vacíos finalizados. Los activos y archivados se conservan.';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return 'Se eliminaron $count chats vacíos.';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => 'Purgar chats antiguos';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle =>
+      'Eliminar chats finalizados anteriores a una cantidad de días';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => 'Anteriores a (días)';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => 'Incluir chats archivados';
+
+  @override
+  String get ng_h1se_hk_prune_preview => 'Comprobar cuántos coinciden';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => 'Introduce al menos 1 día.';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched =>
+      'Ningún chat finalizado coincide con esa antigüedad.';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return '¿Purgar $count chats?';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return 'Se eliminarán permanentemente $count chats finalizados de más de $days días.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return 'Se omitirán $skipped chats activos.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return 'Se purgaron $count chats.';
+  }
+
+  @override
+  String get ng_h1se_hk_import => 'Importar chats (JSON)';
+
+  @override
+  String get ng_h1se_hk_import_subtitle =>
+      'Restaurar archivos JSON de sesiones exportadas en este perfil';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return 'Se importaron $imported chats ($skipped omitidos).';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid =>
+      'Ese archivo no es una exportación JSON de sesión válida.';
+
+  @override
+  String get ng_h1se_hk_export_chat => 'Exportar chat como JSON';
+
+  @override
+  String get ng_h1se_hk_export_saved => 'Chat exportado como JSON.';
+
+  @override
+  String get ng_h1se_hk_chats_section => 'Chats';
+
+  @override
+  String get ng_h1se_hk_select_all => 'Seleccionar todo';
+
+  @override
+  String get ng_h1se_hk_clear_selection => 'Limpiar';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return 'Eliminar seleccionados ($count)';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return '¿Eliminar $count chats?';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return 'Se eliminarán permanentemente $count chats seleccionados.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return 'Se eliminaron $count chats.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return 'Se eliminaron $deleted chats ($skipped activos omitidos).';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable =>
+      'Mantenimiento de sesiones no disponible';
+
+  @override
+  String get ng_h1se_hk_unavailable_body =>
+      'Este servidor Hermes no admite los endpoints de mantenimiento de sesiones.';
+
+  @override
+  String get ng_h1se_hk_load_failed =>
+      'No se pudieron cargar los datos de mantenimiento';
+
+  @override
+  String get ng_h1se_undo_last_turn => 'Deshacer último turno';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return 'Último turno deshecho ($count mensajes eliminados).';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => 'No hay nada que deshacer.';
+
+  @override
+  String get ng_h1se_undo_usage =>
+      'Uso: /undo [N] (número entero positivo de turnos).';
+
+  @override
+  String get ng_h1se_undo_busy_running =>
+      'Detén primero la respuesta actual y luego deshaz.';
+
+  @override
+  String get ng_h1se_undo_busy_compressing =>
+      'Hay un /compress en curso; intenta deshacer cuando termine.';
+
+  @override
+  String get ng_h1se_queue_held_banner => 'Cola retenida tras detener';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return 'Cola retenida tras detener ($count en espera)';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => 'Reanudar cola';
+
+  @override
+  String get ng_h1se_queue_resumed => 'Cola reanudada.';
+
+  @override
+  String get ng_h1se_queue_held_subtitle =>
+      'Los mensajes en cola siguen en pausa hasta que la reanudes o envíes un mensaje nuevo.';
+
+  @override
+  String get ng_h1tt_show_all => 'Mostrar todo';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return 'Mostrar todo ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => 'Cargando mensaje completo…';
+
+  @override
+  String get ng_h1tt_full_message_failed =>
+      'No se pudo cargar el mensaje completo';
+
+  @override
+  String get ng_h1tt_retry => 'Reintentar';
+
+  @override
+  String get ng_h1tt_load_more_prompts => 'Cargar más mensajes';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => 'Viendo historial anterior';
+
+  @override
+  String get ng_h1tt_jump_to_latest => 'Ir al más reciente';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '$loaded de $total mensajes';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => 'Saltando al mensaje…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed =>
+      'No se pudo cargar esa parte de la transcripción';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return 'Ir al mensaje: $preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => 'Línea temporal de la conversación';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return 'Mensaje $index de $total: $preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint => 'Busca comandos o pega un ID de sesión';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return 'Caché del prompt activa: $time';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => 'Caché del prompt fría';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return 'Turno: $time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return '¿Eliminar $name?';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return 'Esto elimina $name de los servidores MCP de este perfil.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => 'Iniciar sesión';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return 'Iniciar sesión en $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => 'Iniciando el acceso con OAuth...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting =>
+      'Completa el inicio de sesión en tu navegador y vuelve aquí.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => 'Abrir en el navegador';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed =>
+      'No se pudo abrir el navegador automáticamente. Abre este enlace manualmente:';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return 'Sesión iniciada en $name.';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return 'Sesión iniciada en $name ($count herramientas disponibles).';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return 'Error al iniciar sesión: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout =>
+      'Se agotó el tiempo de espera para la autorización en el navegador.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => 'Inicio de sesión cancelado.';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => 'Filtro de herramientas';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return 'Filtro de herramientas para $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => 'Modo de filtro';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => 'Todas las herramientas';
+
+  @override
+  String get ng_h1ad_mcp_filter_include =>
+      'Incluir solo las herramientas indicadas';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => 'Excluir las herramientas indicadas';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label =>
+      'Nombres de herramientas (uno por línea o separados por comas)';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools =>
+      'Cargar herramientas del servidor';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return 'Incluir: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return 'Excluir: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return 'Complemento: $plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => 'No se eliminó el servidor.';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing =>
+      'La pasarela no devolvió un flujo OAuth.';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url =>
+      'La pasarela devolvió una URL de autorización no válida.';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved =>
+      'No se guardó el filtro de herramientas.';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'Claves de API';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note =>
+      'Las claves son de solo escritura y nunca se leen de vuelta en la aplicación.';
+
+  @override
+  String get ng_h1ad_ts_key_set => 'Configurada';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => 'Sin configurar';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace =>
+      'Introduce un valor nuevo para reemplazarla';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => 'Introduce la clave de API';
+
+  @override
+  String get ng_h1ad_ts_save_keys => 'Guardar claves de API';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => 'Claves de API guardadas.';
+
+  @override
+  String get ng_h1ad_ts_model_section => 'Modelo';
+
+  @override
+  String get ng_h1ad_ts_model_label => 'Modelo de generación';
+
+  @override
+  String get ng_h1ad_ts_model_saved => 'Modelo actualizado.';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key =>
+      'Introduce al menos una clave de API.';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed =>
+      'No se pudo actualizar el conjunto de herramientas.';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved =>
+      'No se guardaron las claves de API.';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => 'Elige un modelo.';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => 'No se guardó el modelo.';
+
+  @override
+  String get ng_h1ad_hub_check_updates => 'Buscar actualizaciones';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => 'Buscando actualizaciones...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return '$count actualizaciones de habilidades disponibles';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates =>
+      'Todas las habilidades del hub están actualizadas.';
+
+  @override
+  String get ng_h1ad_hub_update_badge => 'Actualización disponible';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'Skills Hub';
+
+  @override
+  String get ng_h1ad_hub_tab_official => 'Catálogo oficial';
+
+  @override
+  String get ng_h1ad_hub_tab_search => 'Buscar en el hub';
+
+  @override
+  String get ng_h1ad_hub_source_label => 'Origen';
+
+  @override
+  String get ng_h1ad_hub_source_all => 'Todos los orígenes';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label (límite de frecuencia)';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => 'Buscar habilidades';
+
+  @override
+  String get ng_h1ad_hub_search_button => 'Buscar';
+
+  @override
+  String get ng_h1ad_hub_featured => 'Destacadas';
+
+  @override
+  String get ng_h1ad_hub_no_results =>
+      'No se encontraron habilidades coincidentes.';
+
+  @override
+  String get ng_h1ad_hub_empty_official =>
+      'No se encontraron habilidades oficiales opcionales.';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return 'Algunos orígenes agotaron el tiempo de espera: $sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => 'Vista previa';
+
+  @override
+  String get ng_h1ad_hub_preview_loading =>
+      'Cargando vista previa de la habilidad...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return 'Archivos ($count)';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md =>
+      'Esta habilidad no tiene contenido de SKILL.md.';
+
+  @override
+  String get ng_h1ad_hub_installed => 'Instalada';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return '¿Desinstalar $name?';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return 'Esto elimina la habilidad del hub $name de este perfil.';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => 'Desinstalar';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing =>
+      'No se devolvió la vista previa de la habilidad.';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => 'Editar configuración';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'Configuración de MCP';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      'Edita la sección mcp_servers de config.yaml. Los servidores proporcionados por complementos se gestionan por separado.';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => 'Cargando configuración...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => 'Guardar';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => 'Guardando...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title =>
+      '¿Descartar cambios sin guardar?';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body =>
+      'No se han guardado tus cambios en la configuración de MCP.';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => 'Seguir editando';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => 'Descartar';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return 'JSON no válido en la línea $line, columna $column: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object =>
+      'La configuración debe ser un objeto JSON.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      'Incluye la entrada del servidor dentro de mcpServers con un nombre de servidor.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'mcpServers debe ser un objeto JSON que asigne nombres de servidor a sus configuraciones.';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty =>
+      'Cada servidor MCP debe tener un nombre no vacío.';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return 'El servidor \'$name\' debe ser un objeto JSON.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return 'Algunos valores de credenciales se ocultaron al cargar ($fields). Sustituye cada valor oculto por el secreto real o por una referencia de variable de entorno antes de guardar.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return 'No se pueden guardar valores de credenciales ocultos ($fields). Sustitúyelos por el secreto real o por una referencia de variable de entorno.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved =>
+      'No se guardó la configuración de MCP.';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      'No se pueden guardar valores de credenciales ocultos. Sustitúyelos por el secreto real o por una referencia de variable de entorno.';
+
+  @override
+  String get ng_h1ad_skill_new => 'Nueva habilidad';
+
+  @override
+  String get ng_h1ad_skill_create_title => 'Nueva habilidad';
+
+  @override
+  String get ng_h1ad_skill_create_hint =>
+      'Crea un archivo SKILL.md local para este perfil.';
+
+  @override
+  String get ng_h1ad_skill_name_label => 'Nombre';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => 'Categoría (opcional)';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => 'Descripción';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      'Frase breve de activación (límite predeterminado de 60 caracteres en el índice, hasta 1024 caracteres).';
+
+  @override
+  String get ng_h1ad_skill_body_label => 'Instrucciones (cuerpo de SKILL.md)';
+
+  @override
+  String get ng_h1ad_skill_create_button => 'Crear habilidad';
+
+  @override
+  String get ng_h1ad_skill_creating => 'Creando...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => '¿Descartar la nueva habilidad?';
+
+  @override
+  String get ng_h1ad_skill_discard_body =>
+      'No se ha creado tu borrador de habilidad.';
+
+  @override
+  String get ng_h1ad_skill_err_name_required =>
+      'El nombre de la habilidad es obligatorio.';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return 'El nombre de la habilidad debe tener como máximo $max caracteres.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      'Usa letras minúsculas, números, guiones, puntos y guiones bajos, empezando por una letra o un número.';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return 'La categoría debe tener como máximo $max caracteres.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      'La categoría debe ser un único nombre con letras minúsculas, números, guiones, puntos y guiones bajos.';
+
+  @override
+  String get ng_h1ad_skill_err_description_required =>
+      'La descripción es obligatoria.';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return 'La descripción debe tener como máximo $max caracteres.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required =>
+      'Las instrucciones de la habilidad son obligatorias.';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'El contenido de SKILL.md supera los $max caracteres.';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => 'No se creó la habilidad.';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return 'Quitar $label';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => 'Vincular un chat anterior';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => 'No hay chats que coincidan';
+
+  @override
+  String get ng_h1cr_untitled_chat => 'Chat sin título';
+
+  @override
+  String get ng_h1cr_add_to_chat => 'Añadir al chat';
+
+  @override
+  String get ng_h1ev_restoring_history => 'Restaurando el historial del chat…';
+
+  @override
+  String get ng_h1ev_restore_history_failed =>
+      'No se pudo restaurar el historial del chat.';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => 'Transcripción en vivo';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => 'Hablando en vivo';
+
+  @override
+  String get ng_h1vs_stop_speaking => 'Detener voz';
+
+  @override
+  String get ng_h1ba_annotate_button => 'Anotar';
+
+  @override
+  String get ng_h1ba_annotate_stop => 'Dejar de anotar';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint =>
+      'Toca un elemento o arrastra un recuadro para fijarlo';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return 'Añadir al chat ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return 'Área ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return 'Quitar marcador $number';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return 'Marcador $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => 'Añade un comentario para Hermes…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => 'Guardar';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return 'Límite de marcadores alcanzado ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform =>
+      'Sin captura de pantalla en esta plataforma';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret =>
+      'Captura omitida (campo confidencial)';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed => 'Captura no disponible';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => 'Añadido al borrador del chat';
+
+  @override
+  String get ng_h1ba_annotate_failed =>
+      'No se pudo iniciar el modo de anotación';
+
+  @override
+  String get ng_h1ba_annotate_done => 'Listo';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom =>
+      'Captura omitida (zoom o desajuste de la ventana gráfica)';
+
+  @override
+  String get ng_h1mg_wa_setup_title => 'Vincular WhatsApp por QR';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle =>
+      'Empareja WhatsApp con un código QR en este perfil';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'Modo de WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => 'Bot dedicado';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => 'Chat propio';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label =>
+      'Números de teléfono permitidos (opcional, separados por comas)';
+
+  @override
+  String get ng_h1mg_wa_reset_session =>
+      'Reemplazar la sesión existente de WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_start => 'Iniciar emparejamiento QR';
+
+  @override
+  String get ng_h1mg_wa_cancel => 'Cancelar emparejamiento';
+
+  @override
+  String get ng_h1mg_wa_starting => 'Iniciando emparejamiento de WhatsApp…';
+
+  @override
+  String get ng_h1mg_wa_installing => 'Instalando el puente de WhatsApp…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint =>
+      'Abre WhatsApp en tu teléfono, toca Dispositivos vinculados y escanea este código.';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics =>
+      'Código QR de emparejamiento de WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_connected => 'WhatsApp vinculado';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return 'Cuenta vinculada: $account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => 'Guardar y activar WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_expired =>
+      'Este código QR de WhatsApp caducó. Inicia un nuevo emparejamiento para intentarlo de nuevo.';
+
+  @override
+  String get ng_h1mg_wa_start_again => 'Empezar de nuevo';
+
+  @override
+  String get ng_h1mg_wa_busy =>
+      'Hay otra configuración de WhatsApp activa o WhatsApp está en uso.';
+
+  @override
+  String get ng_h1mg_wa_not_ready =>
+      'WhatsApp todavía está terminando el emparejamiento. Espera un momento e intenta guardar de nuevo.';
+
+  @override
+  String get ng_h1mg_wa_failed =>
+      'Falló el emparejamiento de WhatsApp. Inicia un nuevo emparejamiento para intentarlo de nuevo.';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting =>
+      'WhatsApp guardado y activado. Se solicitó el reinicio de la pasarela.';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required =>
+      'WhatsApp guardado y activado. Todavía se requiere reiniciar la pasarela.';
+
+  @override
+  String get ng_h1mg_wa_cancelled => 'Emparejamiento de WhatsApp cancelado.';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying => 'Esperando a WhatsApp. Reintentando…';
+
+  @override
+  String get ng_h1mg_wa_close => 'Cerrar';
+
+  @override
+  String get ng_h1mg_room_members_range_note =>
+      'Las salas admiten de 2 a 6 miembros.';
+
+  @override
+  String get ng_h1mg_room_members_max_reached =>
+      'Se seleccionó el máximo de 6 miembros.';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title =>
+      'Acciones pendientes de la sala';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name necesita aprobación';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => 'Acción';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => 'Comando';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing =>
+      'Los detalles de aprobación están incompletos. Actualiza antes de permitir.';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => 'Permitir una vez';
+
+  @override
+  String get ng_h1mg_room_approval_deny => 'Denegar';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send =>
+      'Resuelve la aprobación pendiente antes de enviar un nuevo mensaje.';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name necesita confirmación para reintentar';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => 'Reintentar';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return '$name tiene un turno incierto';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => 'Descartar';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title => '¿Descartar turno incierto?';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return 'Es posible que el turno de $name ya haya comenzado. Al descartarlo se elimina de esta sala.';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return 'En pausa tras $count mensajes';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => 'Continuar';
+
+  @override
+  String get ng_h1mg_room_continued_notice => 'Conversación continuada';
+
+  @override
+  String get ng_h1mg_room_attach_file => 'Adjuntar archivo';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => 'Subiendo archivo adjunto…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large =>
+      'El archivo adjunto supera el límite de 15 MB.';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached =>
+      'Hasta 8 archivos adjuntos por mensaje.';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed =>
+      'No se pudo subir el archivo adjunto.';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return 'Descargar $name';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return 'Se guardó $name.';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed =>
+      'No se pudo descargar el archivo adjunto.';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return 'Quitar $name';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return 'Error en la acción de la sala: $detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice =>
+      'Esta sala se ha disuelto y es de solo lectura.';
+
+  @override
+  String get ng_h1mg_channel_test_action => 'Probar conexión';
+
+  @override
+  String get ng_h1mg_channel_testing => 'Probando…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported =>
+      'La prueba de conexión no es compatible con esta pasarela.';
+
+  @override
+  String get ng_h1mg_channel_test_failed => 'No se pudo probar la conexión.';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => 'Relay de bot compartido';
+
+  @override
+  String get ng_h1mg_catalog_section_title =>
+      'Plataformas de mensajería disponibles';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => 'Oficial';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => 'Verificado';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => 'Nota';
+
+  @override
+  String get ng_h1mg_catalog_install_action => 'Instalar';
+
+  @override
+  String get ng_h1mg_catalog_installing => 'Instalando…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return '¿Instalar $title?';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return '¿Instalar y habilitar el complemento de mensajería $title en $scope?';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return 'Instalar desde la terminal: $command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return '$title instalado y habilitado.';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return 'No se pudo instalar $title.';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'Messaging Relay';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle =>
+      'Vincula cuentas de chat al bot compartido de esta pasarela.';
+
+  @override
+  String get ng_h1mg_relay_not_ready =>
+      'Messaging Relay aún no está listo. Asegúrate de que la pasarela esté en ejecución e inténtalo de nuevo.';
+
+  @override
+  String get ng_h1mg_relay_not_configured =>
+      'No hay plataformas de relay con bot compartido activas en esta instancia.';
+
+  @override
+  String get ng_h1mg_relay_portal_managed =>
+      'Las cuentas de este agente se vinculan desde Nous Portal.';
+
+  @override
+  String get ng_h1mg_relay_open_portal => 'Abrir Portal';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => 'Cuentas vinculadas';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts =>
+      'Aún no hay cuentas vinculadas.';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return 'Vincular $platform';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return 'Vincular otra cuenta de $platform';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint =>
+      'Envía este comando de un solo uso al bot compartido:';
+
+  @override
+  String get ng_h1mg_relay_copy_command => 'Copiar comando';
+
+  @override
+  String get ng_h1mg_relay_copied => 'Comando copiado.';
+
+  @override
+  String get ng_h1mg_relay_open_bot => 'Abrir bot compartido';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return 'Código QR para abrir el bot compartido de $platform';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => 'Esperando confirmación de vinculación…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return 'Cuenta de $platform vinculada.';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired =>
+      'El código de vinculación caducó. Empieza de nuevo para obtener otro.';
+
+  @override
+  String get ng_h1mg_relay_link_refused =>
+      'La solicitud de vinculación fue rechazada.';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return 'No se vinculó ninguna cuenta nueva de $platform.';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => 'Cancelar vinculación';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => 'Desvincular';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => '¿Desvincular cuenta?';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return '¿Quitar $account de $platform? Dejará de comunicarse con este agente hasta volver a vincularse.';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => 'Cuenta desvinculada.';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed =>
+      'No se pudo abrir el enlace en el navegador.';
+
+  @override
+  String get ng_h1mg_relay_request_failed =>
+      'No se pudo completar la acción de relay.';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => 'Máquinas en la nube';
+
+  @override
+  String get ng_h1cp_cloud_refresh => 'Actualizar';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      'Inicia sesión de Hermes en Nous Portal para ver tus máquinas en la nube aquí.';
+
+  @override
+  String get ng_h1cp_cloud_no_machines =>
+      'Todavía no hay máquinas en la nube en este equipo.';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      'Este inicio de sesión es anterior al acceso a Hermes Cloud. Vuelve a iniciar sesión en Nous para gestionar máquinas en la nube.';
+
+  @override
+  String get ng_h1cp_cloud_list_stale =>
+      'No se pudo actualizar la lista de máquinas. Se muestra la última lista en caché.';
+
+  @override
+  String get ng_h1cp_cloud_load_failed =>
+      'No se pudieron cargar las máquinas de Hermes Cloud.';
+
+  @override
+  String get ng_h1cp_cloud_status_running => 'En marcha';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => 'En reposo';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => 'Iniciando';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => 'Detenida';
+
+  @override
+  String get ng_h1cp_cloud_status_error => 'Error';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => 'Degradada';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => 'Con fallos';
+
+  @override
+  String get ng_h1cp_cloud_this_device => 'Este dispositivo';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc =>
+      'La puerta de enlace a la que estás conectado actualmente.';
+
+  @override
+  String get ng_h1cp_cloud_missing => 'Ya no está en este equipo';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => 'Desconectada';
+
+  @override
+  String get ng_h1cp_cloud_connect => 'Conectar';
+
+  @override
+  String get ng_h1cp_cloud_start => 'Iniciar';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => 'Reconectar';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title =>
+      '¿Iniciar máquina en la nube?';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return 'Iniciar $name la despierta en Hermes Cloud y consume tu saldo de Nous Cloud mientras esté en marcha.';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return 'Saldo mínimo requerido indicado por el servidor: $amount.';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name está en marcha.';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return '$name se está iniciando. Actualiza en breve para conectarte cuando esté lista.';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return 'Se guardó y autorizó $name.';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return 'Se reconectó $name.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      'Tu saldo es demasiado bajo para iniciar esta máquina. Añade créditos en Nous Portal y vuelve a intentarlo.';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return 'Iniciar esta máquina requiere un saldo mínimo de $amount. Añade créditos en Nous Portal y vuelve a intentarlo.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited =>
+      'Demasiadas solicitudes a Hermes Cloud. Espera un momento y vuelve a intentarlo.';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'Hermes Cloud está limitando las solicitudes. Inténtalo de nuevo en $seconds s.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      'Tu sesión de Nous Portal caducó. Vuelve a iniciar sesión en la puerta de enlace.';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden =>
+      'Tu cuenta no tiene permiso para realizar esta acción en esta máquina.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready =>
+      'Esta máquina todavía no está lista. Actualiza la lista e inténtalo de nuevo.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found =>
+      'Esta máquina ya no está en este equipo. Actualiza la lista.';
+
+  @override
+  String get ng_h1cp_cloud_err_busy =>
+      'Esta máquina está ocupada con otro cambio. Inténtalo de nuevo en breve.';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable =>
+      'No se pudo conectar con Nous Portal. Comprueba la conexión de la puerta de enlace e inténtalo de nuevo.';
+
+  @override
+  String get ng_h1cp_billing_usage_title => 'Uso';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => 'Plan';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => 'Recarga';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return '$remaining restantes de $total ($spent gastados)';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return '$pct% usado';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return 'Total disponible: $amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return 'Se renueva el $when';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => 'Ver uso';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => 'Actualizar uso';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => 'Aprobar gastos remotos';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed =>
+      'Esta acción requiere aprobación de facturación en Nous Portal antes de ejecutarse.';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => 'Aprobar en el navegador';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting =>
+      'Esperando código de verificación del gateway…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return 'Abre Nous Portal e introduce el código $code para aprobar el acceso de facturación.';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => 'Abrir página de aprobación';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => 'Copiar código';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied =>
+      'Código de verificación copiado.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => 'Cancelar aprobación';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted =>
+      'Gastos remotos aprobados. Ya puedes reintentar el cambio.';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      'No se concedió la aprobación de gastos remotos. Asegúrate de ser administrador y permitir gastos remotos en Nous Portal.';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired =>
+      'El código de aprobación caducó antes de confirmarse. Inicia la aprobación de nuevo.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled =>
+      'Se canceló la aprobación de gastos remotos.';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      'Este gateway no admite aprobación de facturación desde la app. Gestiona la facturación en Nous Portal.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready =>
+      'Esta mejora se cobra en tu tarjeta al instante. Revisa el importe antes de confirmar.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => 'Mejorar plan ahora';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title =>
+      'Confirmar mejora de plan';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return '¿Mejorar a $plan ($price/mes) y cobrar $amount ahora a tu tarjeta guardada?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return '¿Mejorar a $plan ($price/mes) y cobrar el importe prorrateado ahora a tu tarjeta guardada?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return '¿Mejorar a $plan y cobrar $amount ahora a tu tarjeta guardada?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return '¿Mejorar a $plan y cobrar el importe prorrateado ahora a tu tarjeta guardada?';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return 'Cambio de créditos mensuales: $delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return 'Plan mejorado a $plan.';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return 'Ya tienes el plan $plan.';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      'Se requiere una confirmación de pago adicional en el navegador para completar la mejora.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery =>
+      'Completar confirmación en el navegador';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      'Falló el pago de la mejora. Actualiza tu método de pago en Nous Portal e inténtalo de nuevo.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown =>
+      'No se pudo confirmar el estado de la mejora. Actualiza el estado antes de reintentar para evitar un doble cobro.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => 'Reintentar misma mejora';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      '¿Reintentar la misma solicitud de mejora con la misma clave de idempotencia? Esto no inicia una segunda mejora.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      'Este gateway no admite mejoras de plan desde la app. Mejora tu plan en Nous Portal.';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return 'Tu plan $plan está programado para cancelarse el $when.';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return 'Tu plan está programado para cambiar a $plan el $when.';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => 'Reanudar suscripción';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => 'Mantener plan actual';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => '¿Reanudar suscripción?';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return '¿Cancelar el cambio programado y mantener $plan ($price/mes) con renovación automática?';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return '¿Cancelar el cambio programado y mantener $plan con renovación automática?';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done =>
+      'Suscripción reanudada. Tu plan actual sigue activo.';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      'Tu sesión de facturación en Nous Portal ha caducado o fue revocada. Reconecta en Nous Portal y actualiza.';
+
+  @override
+  String get ng_h1cp_billing_open_portal => 'Abrir Nous Portal';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => 'Actualizar estado';
+
+  @override
+  String get ng_h1xm_peer_bots_section => 'Bots en otras pasarelas';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      'Elige una pasarela guardada para descubrir bots pares para esta sala. Tu conexión de chat activa permanece intacta.';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => 'Pasarela par';
+
+  @override
+  String get ng_h1xm_peer_discover_action => 'Descubrir bots pares';
+
+  @override
+  String get ng_h1xm_peer_discovering =>
+      'Comprobando capacidades de la pasarela par…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return 'No se pudo comprobar $gateway: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return 'No se encontraron bots en $gateway.';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => 'Listo';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return '$gateway aún no puede prestar este bot: $reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      'Activa su servidor API (gateway.platforms.api_server) y reinicia Hermes allí.';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage =>
+      'Asegúrate de que Hermes pueda escribir registros duraderos allí y reinícialo.';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key =>
+      'Asegúrate de que Hermes pueda crear su clave RoomLink en ese equipo.';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals =>
+      'Activa las aprobaciones manuales o inteligentes (approvals.mode) en ese equipo.';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      'Configura una URL HTTPS o loopback accesible en gateway.room_link_url en ese equipo.';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      'Ejecuta una pasarela persistente allí (hermes gateway run o servicio).';
+
+  @override
+  String get ng_h1xm_peer_setup_update =>
+      'Actualiza Hermes en ese equipo y vuelve a comprobar.';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      'Actualiza Hermes allí, activa su servidor API con gateway.room_link_url y mantén las aprobaciones activas.';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title =>
+      '¿Autorizar concesión de sala entre equipos?';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return 'Emitir concesiones RoomLink limitadas a esta sala en las pasarelas pares elegidas y registrarlas en $home: $targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => 'Autorizar e incorporar';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return 'Sala creada, pero $names aún no terminó de unirse. Usa Reunir par en la sala.';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return 'Autoridad: $gateway · época $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => 'conectado';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => 'sin unirse';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => 'acceso vencido';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => 'sin conexión';
+
+  @override
+  String get ng_h1xm_peer_join_section => 'Miembros entre equipos';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return '$name aún no se ha unido a esta sala.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return 'El acceso de $name venció. Selecciona su pasarela y confirma para emitir una nueva concesión.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return 'No se pudo alcanzar la pasarela de $name. El próximo mensaje volverá a intentarlo o puedes reconectarlo.';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => 'Reunir par';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return 'Seleccionar pasarela guardada para $name';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved =>
+      'Agrega e inicia sesión primero en la pasarela de este miembro y vuelve a intentarlo.';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return 'No se pudo incorporar a $name: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return '$name se unió a la sala.';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return 'Iniciar nueva sala sin $name';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return '¿Iniciar nueva sala sin $name?';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      'Crea una nueva sala con los miembros restantes. La sala original solo se disuelve cuando todos los pares restantes se unen y confirman la detención y revocación. Los mensajes anteriores no se copian.';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button => 'Iniciar nueva sala';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept =>
+      'Se creó la nueva sala, pero se conservó la original porque algunos miembros no pudieron completar la migración.';
+
+  @override
+  String get ng_h1xm_room_authority_lost => 'Cambió la propiedad de la sala';
+
+  @override
+  String get ng_h1xm_room_authority_claimed =>
+      'Se reclamó la propiedad de la sala';
+
+  @override
+  String get ng_h1xm_bots_relay_action => 'Entre pasarelas y entregas';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => 'Entre pasarelas y entregas';
+
+  @override
+  String get ng_h1xm_waits_title => 'Esperando a compañeros';
+
+  @override
+  String get ng_h1xm_waits_empty => 'No hay entregas pendientes a compañeros.';
+
+  @override
+  String get ng_h1xm_waits_queued => 'En cola';
+
+  @override
+  String get ng_h1xm_waits_claimed => 'Recibido';
+
+  @override
+  String get ng_h1xm_waits_working => 'Trabajando en ello';
+
+  @override
+  String get ng_h1xm_waits_approval => 'Esperándote — aprueba o rechaza';
+
+  @override
+  String get ng_h1xm_waits_clarify => 'Esperándote — responde su pregunta';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return 'Error: $reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => 'Resultado desconocido';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      'Nada aquí se reenvía automáticamente. Un resultado desconocido significa que el compañero pudo haber actuado ya — abre su chat antes de volver a pedirlo.';
+
+  @override
+  String get ng_h1xm_waits_stale =>
+      'No se pudo actualizar — se muestra el último estado conocido.';
+
+  @override
+  String get ng_h1xm_waits_open => 'Abrir';
+
+  @override
+  String get ng_h1xm_waits_dismiss => 'Descartar';
+
+  @override
+  String get ng_h1xm_waits_unsupported =>
+      'Esta pasarela no expone el estado de entregas a compañeros.';
+
+  @override
+  String get ng_h1xm_dm_section => 'DM de bot entre pasarelas';
+
+  @override
+  String get ng_h1xm_dm_target_bot => 'Bot destino';
+
+  @override
+  String get ng_h1xm_dm_message_label => 'Mensaje';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return 'Envía un mensaje directo desde @$sender a un bot en la pasarela par seleccionada';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => 'Enviar DM entre pasarelas';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => '¿Enviar DM de bot entre pasarelas?';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return '¿Entregar este mensaje de @$sender ($home) a @$target en $peer?';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return 'Entregado a @$target: $reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return 'Admitido en @$target ($status). Revisa su chat para ver la respuesta.';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return 'Falló la entrega a @$target: $reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return 'Se desconoce el resultado de la entrega a @$target. No reenvíes automáticamente — revisa primero el chat del bot destino.';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section => 'Lista par y retransmisión de salida';
+
+  @override
+  String get ng_h1xm_relay_sync_action => 'Sincronizar listas pares';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title =>
+      '¿Sincronizar listas de agentes entre pasarelas?';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return '¿Compartir alias y títulos de agentes entre $home y $peer para que los bots puedan comunicarse entre pasarelas?';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return 'Se sincronizaron $homeCount agentes locales y $peerCount pares.';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => 'Retransmitir bandeja de salida';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge =>
+      'Mensajes pendientes en salida';
+
+  @override
+  String get ng_h1xm_relay_drain_empty =>
+      'No hay sobres pendientes entre pasarelas.';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return 'Se procesaron $count sobres de salida.';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers =>
+      'Añade otra conexión de pasarela con sesión iniciada para usar salas y retransmisión entre pasarelas.';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh =>
+      'Las conexiones entre pares guardadas cambiaron. Vuelve a seleccionar y confirmar el par actualizado.';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      'La sincronización de listas entre pares está desactivada porque las pasarelas reemplazan toda la lista remota al sincronizar, lo que eliminaría a otros pares.';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => 'Migración en curso';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready =>
+      'Listo para finalizar la migración';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain =>
+      'Confirmando el fin de la migración';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked =>
+      'La migración requiere atención';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return 'Sala original: $room ($status)';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return 'activa · rev $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => 'disuelta';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => 'cambiada en el servidor';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => 'estado sin verificar';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return 'Vuelve a unir a todos los bots peer retenidos ($peers) antes de finalizar la migración. Volver a unirlos no cierra la sala original por sí solo.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return 'Esta sala de reemplazo ya no incluye a todos los bots peer retenidos ($peers). Se conservó la sala original.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      'Todos los bots peer retenidos están conectados. Revisa y finaliza la migración cuando estés listo para cerrar la sala original.';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => 'Finalizar migración';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action =>
+      'Reintentar finalizar migración';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action => 'Comprobar sala original';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action =>
+      'Abrir sala original';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => 'Descartar migración';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title =>
+      '¿Finalizar migración y cerrar la sala original?';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return 'La sala de reemplazo $replacement tiene conectados a todos los peers retenidos. Cerrar la sala original $original detendrá su trabajo, revocará el acceso peer y la disolverá permanentemente.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button =>
+      'Cerrar sala original';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title =>
+      '¿Descartar seguimiento de migración?';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return 'La sala original $original no se cerrará y permanecerá intacta en el servidor. ¿Borrar este aviso de migración de este dispositivo?';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => 'Descartar';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return 'Migración finalizada — se cerró la sala original $original.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return 'La sala original $original cambió desde que comenzó la migración ($detail). Se abortó la migración de forma segura para no cerrar la sala modificada. Ábrela para revisarla o descarta este aviso.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return 'La sala original $original ya fue disuelta. No hace falta ninguna otra acción.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return 'No se pudo confirmar si $original terminó de cerrarse. Reintenta para comprobar su estado de forma segura antes de volver a actuar.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority =>
+      'cambió la pasarela de autoridad';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch =>
+      'cambió la época de autoridad';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => 'cambió la revisión';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => 'cambió la membresía';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return 'No se pudo cerrar la sala original $original: $reason. La sala original sigue conservada; reintenta cuando esté lista.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      'Cambió la conexión o la cuenta. Vuelve a abrir la sala con la cuenta propietaria para gestionar la migración.';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      'Esta sala de reemplazo fue disuelta, por lo que no se puede finalizar la migración desde aquí.';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return 'No se pudo verificar la sala original $original: $reason. Reintenta para comprobar el estado.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return 'Se inició una sala de reemplazo ($replacement) para esta sala (eliminando a $removed).';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action =>
+      'Abrir reemplazo';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      'No se pudo guardar el estado de migración de la sala en este dispositivo. Vuelve a intentarlo cuando el almacenamiento del dispositivo esté disponible.';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      'No se pudo verificar el certificado de cliente o la identidad de credenciales de esta conexión para la migración de la sala.';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return 'Caché activa · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => 'Caché fría';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return 'Caché del prompt activa, quedan $time';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => 'Caché del prompt fría';
+
+  @override
+  String get ng_cacheui_setting_status_title => 'Estado de la caché del prompt';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle =>
+      'Muestra sobre el medidor de contexto si la caché del prompt está activa o fría';
+
+  @override
+  String get ng_cacheui_setting_animate_title => 'Animar icono de caché';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle =>
+      'Reproducir un movimiento sutil de llama y copo de nieve en el icono de caché';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint =>
+      'Activa el estado de la caché del prompt para animar el icono';
+
+  @override
+  String get ng_discover_title => 'Descubrir';
+
+  @override
+  String get ng_discover_more_subtitle =>
+      'Explorar e instalar plugins, herramientas y habilidades';
+
+  @override
+  String get ng_discover_skills_tab => 'Habilidades';
+
+  @override
+  String get ng_discover_plugins_tab => 'Complementos';
+
+  @override
+  String get ng_discover_filter_all => 'Todos';
+
+  @override
+  String get ng_discover_filter_available => 'Disponibles';
+
+  @override
+  String get ng_discover_filter_installed => 'Instalados';
+
+  @override
+  String get ng_discover_search_skills_hint => 'Buscar habilidades';
+
+  @override
+  String get ng_discover_search_plugins_hint => 'Buscar complementos';
+
+  @override
+  String get ng_discover_source_filter_label => 'Origen';
+
+  @override
+  String get ng_discover_source_all => 'Todos los orígenes';
+
+  @override
+  String get ng_discover_tier_filter_label => 'Nivel';
+
+  @override
+  String get ng_discover_tier_all => 'Todos los niveles';
+
+  @override
+  String get ng_discover_category_filter_label => 'Categoría';
+
+  @override
+  String get ng_discover_category_all => 'Todas las categorías';
+
+  @override
+  String get ng_discover_status_installed => 'Instalado';
+
+  @override
+  String get ng_discover_status_enabled => 'Activado';
+
+  @override
+  String get ng_discover_status_disabled => 'Desactivado';
+
+  @override
+  String get ng_discover_status_needs_setup => 'Requiere configuración';
+
+  @override
+  String get ng_discover_status_restart_required => 'Reinicio requerido';
+
+  @override
+  String get ng_discover_status_update_available => 'Actualización disponible';
+
+  @override
+  String get ng_discover_badge_featured => 'Destacado';
+
+  @override
+  String get ng_discover_source_gateway => 'Catálogo del gateway';
+
+  @override
+  String get ng_discover_source_public_feed => 'Catálogo oficial de Hermes';
+
+  @override
+  String get ng_discover_check_updates => 'Buscar actualizaciones';
+
+  @override
+  String get ng_discover_checking_updates => 'Buscando actualizaciones…';
+
+  @override
+  String get ng_discover_no_updates => 'Todo está actualizado.';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count actualizaciones disponibles',
+      one: '1 actualización disponible',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return 'Error al buscar actualizaciones: $error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable =>
+      'No se pudo completar la comprobación. Revisa la conexión e inténtalo de nuevo.';
+
+  @override
+  String get ng_discover_update_check_partial =>
+      'No se pudieron comprobar algunos complementos instalados. Inténtalo de nuevo más tarde.';
+
+  @override
+  String get ng_discover_empty_title => 'Aún no hay nada aquí';
+
+  @override
+  String get ng_discover_empty_filtered =>
+      'Ningún elemento coincide con la búsqueda o los filtros actuales.';
+
+  @override
+  String get ng_discover_clear_filters => 'Limpiar filtros';
+
+  @override
+  String get ng_discover_error_title => 'No se pudo cargar el catálogo';
+
+  @override
+  String get ng_discover_permission_denied_title => 'Permiso denegado';
+
+  @override
+  String get ng_discover_permission_denied_body =>
+      'Este gateway denegó el acceso al catálogo. Comprueba los permisos de tu cuenta e inténtalo de nuevo.';
+
+  @override
+  String get ng_discover_unsupported_skills =>
+      'Este gateway no admite el centro de descubrimiento de habilidades. Las habilidades instaladas siguen disponibles.';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return 'No se pudo cargar ni este gateway ni el catálogo oficial de complementos ($detail). Aún puedes instalar desde un repositorio Git verificado o gestionar los complementos instalados abajo.';
+  }
+
+  @override
+  String get ng_discover_retry => 'Reintentar';
+
+  @override
+  String get ng_discover_refresh => 'Actualizar';
+
+  @override
+  String get ng_discover_details => 'Detalles';
+
+  @override
+  String get ng_discover_install => 'Instalar';
+
+  @override
+  String get ng_discover_installing => 'Instalando…';
+
+  @override
+  String get ng_discover_enable => 'Activar';
+
+  @override
+  String get ng_discover_disable => 'Desactivar';
+
+  @override
+  String get ng_discover_update => 'Actualizar';
+
+  @override
+  String get ng_discover_remove => 'Eliminar';
+
+  @override
+  String get ng_discover_install_from_git => 'Instalar desde Git';
+
+  @override
+  String get ng_discover_git_source_label => 'Repositorio o owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo o owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label =>
+      'SHA de commit fijado (40 hex opcional)';
+
+  @override
+  String get ng_discover_git_ref_hint =>
+      'Déjalo vacío para resolver primero el commit exacto. No se permiten nombres de rama.';
+
+  @override
+  String get ng_discover_git_ref_invalid =>
+      'La referencia debe ser un SHA hexadecimal completo de 40 caracteres. No se permiten ramas.';
+
+  @override
+  String get ng_discover_inspect_action => 'Inspeccionar origen';
+
+  @override
+  String get ng_discover_inspecting => 'Inspeccionando origen…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      'Esta URL usa un esquema local o sin cifrar. Prefiere https:// o git@.';
+
+  @override
+  String get ng_discover_detail_origin => 'Origen de la fuente';
+
+  @override
+  String get ng_discover_detail_version => 'Versión';
+
+  @override
+  String get ng_discover_detail_commit_ref => 'Commit fijado';
+
+  @override
+  String get ng_discover_detail_installed_ref => 'Commit instalado';
+
+  @override
+  String get ng_discover_detail_platforms => 'Plataformas';
+
+  @override
+  String get ng_discover_detail_requires_hermes => 'Requiere Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => 'Capacidades y permisos';
+
+  @override
+  String get ng_discover_detail_setup_env =>
+      'Configuración requerida (variables de entorno)';
+
+  @override
+  String get ng_discover_detail_known_issues =>
+      'Configuración y advertencias conocidas';
+
+  @override
+  String get ng_discover_detail_instructions =>
+      'Instrucciones de la habilidad (vista previa de solo lectura)';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return 'Archivos ($count)';
+  }
+
+  @override
+  String get ng_discover_detail_docs => 'Abrir documentación';
+
+  @override
+  String get ng_discover_detail_components => 'Componentes detectados';
+
+  @override
+  String get ng_discover_detail_component_agent => 'Complemento de agente';
+
+  @override
+  String get ng_discover_detail_component_desktop =>
+      'Parte de interfaz de escritorio (no se ejecuta en móvil)';
+
+  @override
+  String get ng_discover_plugin_code_warning =>
+      'Los complementos ejecutan código en el host del gateway y pueden requerir un reinicio manual del gateway para activarse.';
+
+  @override
+  String get ng_discover_not_running_note =>
+      'Instalado no significa activo hasta que se habilite y se complete cualquier reinicio requerido del gateway.';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return '¿Instalar $name?';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return 'Gateway de destino: $target\nOrigen: $source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return 'Commit fijado: $sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return '¿Eliminar $name?';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return 'Esto eliminará $name de $target. Los archivos y la configuración instalados en el gateway podrían eliminarse o desactivarse.';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      'Resultado de la instalación desconocido (se perdió la conexión o agotó el tiempo). Actualiza el inventario antes de intentarlo de nuevo.';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return 'Instalación iniciada en $target. Actualiza para confirmar la finalización.';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return '$name instalado en $target.';
+  }
+
+  @override
+  String get ng_discover_restart_banner =>
+      'Se requiere reiniciar el gateway para activar los cambios. Reinícialo manualmente desde Operaciones del host cuando estés listo.';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return 'Configuración necesaria para $name: configura $items.';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return 'Bloqueado del catálogo: $reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed =>
+      'Cambió el gateway o la cuenta seleccionada. Se cerraron los detalles pendientes.';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return 'Advertencia de seguridad para $name';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return 'Gateway de destino: $target\nHallazgos: $findings\n\n¿Instalar de todos modos?';
+  }
+
+  @override
+  String get ng_discover_pending_install => 'Pendiente…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => 'Resultado desconocido';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return 'Instalación en curso en $target. Actualiza para comprobar.';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return 'Error de instalación: $detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return 'La instalación con advertencia no está disponible en esta puerta de enlace (--yes no envía --force).\n\nRevisa los hallazgos y ejecuta manualmente en el host si es de confianza:\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return '$name desactivado en la configuración; los controladores siguen activos hasta reiniciar manualmente la puerta de enlace.';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      'Desactivado en configuración; los controladores siguen ejecutándose hasta reiniciar manualmente.';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return '$name está en disco, pero las dependencias faltantes requieren reiniciar manualmente la puerta de enlace: $deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return '$name actualizado en disco. Reinicia manualmente la puerta de enlace para activarlo.';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return 'La fuente del catálogo para $name cambió antes del envío. Actualiza y confirma de nuevo.';
+  }
+
+  @override
+  String get ng_discover_notice_title => '¿Explorar directorios públicos?';
+
+  @override
+  String get ng_discover_notice_body =>
+      'Descubrir contacta con hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh y GitHub o hosts multimedia para mostrar imágenes y vídeos de demostración. Solo se envía tu búsqueda, nunca tus credenciales, cookies, chats ni el ID del dispositivo.';
+
+  @override
+  String get ng_discover_notice_continue => 'Continuar';
+
+  @override
+  String get ng_discover_notice_not_now => 'Ahora no';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return 'Las instalaciones van a $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => 'Cambiar';
+
+  @override
+  String get ng_discover_disconnected_banner =>
+      'Sin conexión con Hermes. Puedes explorar, pero la instalación no está disponible.';
+
+  @override
+  String get ng_discover_disconnected_reason =>
+      'Conéctate a Hermes para instalar';
+
+  @override
+  String get ng_discover_search_hint =>
+      'Buscar plugins, herramientas y habilidades';
+
+  @override
+  String get ng_discover_kind_all => 'Todo';
+
+  @override
+  String get ng_discover_kind_plugins => 'Plugins';
+
+  @override
+  String get ng_discover_kind_tools => 'Herramientas';
+
+  @override
+  String get ng_discover_kind_skills => 'Habilidades';
+
+  @override
+  String get ng_discover_kind_plugin_singular => 'Plugin';
+
+  @override
+  String get ng_discover_kind_tool_singular => 'Herramienta';
+
+  @override
+  String get ng_discover_kind_skill_singular => 'Habilidad';
+
+  @override
+  String get ng_discover_cat_browser => 'Navegador';
+
+  @override
+  String get ng_discover_cat_writing => 'Escritura';
+
+  @override
+  String get ng_discover_cat_design => 'Diseño';
+
+  @override
+  String get ng_discover_cat_coding => 'Programación';
+
+  @override
+  String get ng_discover_cat_research => 'Investigación';
+
+  @override
+  String get ng_discover_cat_data => 'Datos';
+
+  @override
+  String get ng_discover_cat_productivity => 'Productividad';
+
+  @override
+  String get ng_discover_cat_media => 'Multimedia';
+
+  @override
+  String get ng_discover_cat_voice => 'Voz';
+
+  @override
+  String get ng_discover_cat_memory => 'Memoria';
+
+  @override
+  String get ng_discover_cat_automation => 'Automatización';
+
+  @override
+  String get ng_discover_cat_models => 'Modelos';
+
+  @override
+  String get ng_discover_cat_messaging => 'Mensajería';
+
+  @override
+  String get ng_discover_cat_desktop => 'Escritorio';
+
+  @override
+  String get ng_discover_section_for_you => 'Para ti';
+
+  @override
+  String get ng_discover_section_popular => 'Populares';
+
+  @override
+  String get ng_discover_section_official_verified => 'Oficiales y verificados';
+
+  @override
+  String get ng_discover_section_new => 'Novedades';
+
+  @override
+  String get ng_discover_section_new_catalogue =>
+      'Nuevo desde tu última visita';
+
+  @override
+  String get ng_discover_section_browse_sh => 'Habilidades web (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'Centro de habilidades de Hermes';
+
+  @override
+  String get ng_discover_section_search_results => 'Resultados de búsqueda';
+
+  @override
+  String get ng_discover_tier_official => 'Oficial';
+
+  @override
+  String get ng_discover_tier_verified => 'Verificado';
+
+  @override
+  String get ng_discover_tier_community => 'Comunidad';
+
+  @override
+  String get ng_discover_tier_unknown => 'Sin verificar';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      'Mantenido por Nous Research y fijado a un commit revisado.';
+
+  @override
+  String get ng_discover_tier_verified_desc =>
+      'Revisado por Nous Research o verificado por su directorio.';
+
+  @override
+  String get ng_discover_tier_community_desc =>
+      'Publicado por la comunidad. Hermes lo analiza antes de instalarlo.';
+
+  @override
+  String get ng_discover_tier_unknown_desc =>
+      'El directorio no informó el nivel de confianza. Hermes lo analiza antes de instalarlo.';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'Catálogo de Hermes';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'Centro de Hermes';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '$count descargas';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '$count instalaciones';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '$count estrellas';
+  }
+
+  @override
+  String get ng_discover_stale_cache => 'Copia sin conexión';
+
+  @override
+  String get ng_discover_section_error => 'No se pudo cargar este directorio.';
+
+  @override
+  String get ng_discover_no_results =>
+      'No hay plugins, herramientas ni habilidades coincidentes.';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return 'Por $maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => 'Qué añade';
+
+  @override
+  String get ng_discover_adds_tools => 'Herramientas';
+
+  @override
+  String get ng_discover_adds_hooks => 'Hooks';
+
+  @override
+  String get ng_discover_adds_middleware => 'Middleware';
+
+  @override
+  String get ng_discover_requires_env => 'Variables de entorno requeridas';
+
+  @override
+  String get ng_discover_known_issues => 'Problemas conocidos';
+
+  @override
+  String get ng_discover_screenshots => 'Capturas de pantalla';
+
+  @override
+  String get ng_discover_demo => 'Demo';
+
+  @override
+  String get ng_discover_play_demo => 'Reproducir demo';
+
+  @override
+  String get ng_discover_open_external_video => 'Abrir vídeo externamente';
+
+  @override
+  String get ng_discover_open_docs => 'Abrir documentación';
+
+  @override
+  String get ng_discover_skill_preview => 'Vista previa de SKILL.md';
+
+  @override
+  String get ng_discover_installed => 'Instalado';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return '¿Instalar $name?';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return 'Instalar $name desde $directory ($tier) en $target.';
+  }
+
+  @override
+  String get ng_discover_community_warning =>
+      'No revisado por Nous; Hermes lo analiza antes de instalarlo.';
+
+  @override
+  String get ng_discover_install_refused => 'Instalación rechazada';
+
+  @override
+  String get ng_discover_scan_blocked =>
+      'Bloqueado por el análisis de seguridad';
+
+  @override
+  String get ng_discover_consent_title =>
+      'Se requieren capacidades adicionales';
+
+  @override
+  String get ng_discover_consent_accept => 'Aceptar e instalar';
+
+  @override
+  String get ng_discover_close => 'Cerrar';
+
+  @override
+  String get ng_discover_setting_title => 'Directorios públicos de Descubrir';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      'Permitir que Descubrir contacte con hermes-agent.nousresearch.com, nousresearch.github.io, clawhub.ai, browse.sh y GitHub/hosts multimedia. Desactivarlo detiene de inmediato las solicitudes externas.';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return 'entrada $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return 'salida $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count herramientas',
+      one: '1 herramienta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported =>
+      'Los adjuntos de imagen requieren una sesión de gateway activa.';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed =>
+      'No se pudo subir la imagen. Quítala o inténtalo de nuevo.';
+
+  @override
+  String get ng_gap_clarify_request_expired =>
+      'Esta pregunta ya no está activa.';
+
+  @override
+  String get ng_gap_clarify_picker_busy =>
+      'Termina la selección de imagen actual antes de abrir otra.';
+
+  @override
+  String get ng_free_models_title => 'Modelos gratuitos';
+
+  @override
+  String get ng_free_models_subtitle =>
+      'Supervisa modelos gratuitos de tus proveedores y asignaciones';
+
+  @override
+  String get ng_free_models_notify_new_title => 'Nuevos modelos gratuitos';
+
+  @override
+  String get ng_free_models_notify_new_hint =>
+      'Avisar cuando aparezca un nuevo modelo gratuito en tus proveedores configurados';
+
+  @override
+  String get ng_free_models_notify_unavailable_title =>
+      'Modelo gratuito asignado no disponible';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint =>
+      'Avisar cuando un modelo gratuito asignado se elimine o pase a ser de pago';
+
+  @override
+  String get ng_free_models_consent_title =>
+      'Consultas directas al catálogo del proveedor';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'Ares envía únicamente solicitudes GET sin autenticar a los catálogos públicos de modelos. No se envían chats, consultas, claves API, tokens de gateway ni cookies.';
+
+  @override
+  String get ng_free_models_consent_accept => 'Continuar y cargar catálogos';
+
+  @override
+  String get ng_free_models_consent_enable => 'Permitir y activar';
+
+  @override
+  String get ng_free_models_automotive_blocked =>
+      'La exploración de modelos gratuitos y las comprobaciones en segundo plano no están disponibles en modo automotriz estacionado.';
+
+  @override
+  String get ng_free_models_refresh => 'Actualizar catálogos';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return 'Última comprobación: $time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => 'Aún sin comprobar';
+
+  @override
+  String get ng_free_models_checking => 'Comprobando catálogos…';
+
+  @override
+  String get ng_free_models_stale => 'Desactualizado';
+
+  @override
+  String get ng_free_models_search_hint => 'Buscar modelos, IDs o proveedores';
+
+  @override
+  String get ng_free_models_filter_all_providers => 'Todos los proveedores';
+
+  @override
+  String get ng_free_models_filter_all => 'Todos disponibles';
+
+  @override
+  String get ng_free_models_filter_new => 'Nuevos';
+
+  @override
+  String get ng_free_models_filter_assigned => 'Asignados';
+
+  @override
+  String get ng_free_models_filter_removed => 'Eliminados';
+
+  @override
+  String get ng_free_models_filter_paid => 'Ya no es gratis';
+
+  @override
+  String get ng_free_models_providers_heading => 'Proveedores configurados';
+
+  @override
+  String get ng_free_models_no_providers =>
+      'No se encontraron proveedores configurados en este perfil de gateway.';
+
+  @override
+  String get ng_free_models_unsupported_pricing =>
+      'Catálogo de precios no compatible';
+
+  @override
+  String get ng_free_models_provider_error =>
+      'Error al comprobar — mostrando última captura válida';
+
+  @override
+  String get ng_free_models_assigned_heading => 'Modelos gratuitos asignados';
+
+  @override
+  String get ng_free_models_available_heading =>
+      'Modelos gratuitos disponibles';
+
+  @override
+  String get ng_free_models_empty_models =>
+      'No se encontraron modelos gratuitos coincidentes.';
+
+  @override
+  String get ng_free_models_status_free => 'Gratis';
+
+  @override
+  String get ng_free_models_status_new => 'Nuevo gratis';
+
+  @override
+  String get ng_free_models_status_removed => 'Eliminado';
+
+  @override
+  String get ng_free_models_status_paid => 'Ya no es gratis';
+
+  @override
+  String get ng_free_models_status_rate_limited => 'Con límite de tasa';
+
+  @override
+  String get ng_free_models_status_unknown => 'Precio desconocido';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return 'Contexto $count';
+  }
+
+  @override
+  String get ng_free_models_tools => 'Herramientas';
+
+  @override
+  String get ng_free_models_reasoning => 'Razonamiento';
+
+  @override
+  String get ng_free_models_allocations_heading => 'Asignaciones en Ares';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return 'Inventario parcial: $reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => 'Abrir precios del proveedor';
+
+  @override
+  String get ng_free_models_open_models => 'Abrir gestión de modelos';
+
+  @override
+  String get ng_free_models_open_agents => 'Abrir agentes';
+
+  @override
+  String get ng_free_models_open_providers => 'Abrir proveedores';
+
+  @override
+  String get ng_free_models_master_off_hint =>
+      'Las notificaciones del dispositivo están desactivadas en Ajustes → Notificaciones.';
+
+  @override
+  String get ng_free_models_open_settings => 'Ajustes de notificaciones';
+
+  @override
+  String get ng_free_models_permission_denied_hint =>
+      'El sistema operativo denegó el permiso de notificaciones.';
+
+  @override
+  String get ng_free_models_grant_permission => 'Permitir notificaciones';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      'Las comprobaciones se ejecutan aprox. cada 60 minutos (según el sistema; se pausan con detención forzada o límites de batería) y al reanudar si están desactualizadas. Los límites públicos no garantizan cuota de cuenta.';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$count nuevos modelos gratuitos en $provider';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return 'Nuevo modelo gratuito en $provider';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title =>
+      'Modelo gratuito asignado eliminado';
+
+  @override
+  String get ng_free_models_paid_alert_title =>
+      'El modelo gratuito asignado ahora es de pago';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — usado por: $targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account =>
+      'Vuelve a ese gateway y perfil para ver esta alerta.';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return 'Alias $alias → $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => 'Explorar modelos gratuitos';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'No hay chats de grupo coincidentes. Usa + para crear o unirte.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'Esta puerta de enlace no admite chats de grupo.';
+
+  @override
+  String get ng_group_workspace_expand => 'Mostrar agentes trabajando';
+
+  @override
+  String get ng_group_workspace_collapse => 'Ocultar agentes trabajando';
+
+  @override
+  String get ng_group_workspace_no_active => 'Ningún agente trabajando';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => 'Chat actual no disponible';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'Los enlaces de tareas de la sala no están disponibles en esta puerta de enlace.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count agentes activos';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'Expandir chats de grupo';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'Contraer chats de grupo';
+
+  @override
+  String get ng_group_feedback_checking => 'Comprobando la ejecución';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'Actualizaciones no disponibles · reintentando';
+
+  @override
+  String get ng_group_feedback_stopping => 'Deteniendo';
+
+  @override
+  String get ng_group_feedback_attention => 'Requiere atención';
+
+  @override
+  String get ng_group_feedback_round_limit => 'En pausa · límite de rondas';
+
+  @override
+  String get ng_group_feedback_message_limit => 'En pausa · límite de mensajes';
+
+  @override
+  String get ng_group_feedback_time_limit => 'En pausa · límite de tiempo';
+
+  @override
+  String get ng_group_feedback_provider_limit =>
+      'En pausa · límite del proveedor';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'Sin turnos ejecutables · finalización no confirmada';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'Comprobado $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'Última actividad: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'Sin turnos ejecutables';
+
+  @override
+  String get ng_room_tasks_empty => 'No hay tareas confirmadas de la sala';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'No se pudieron leer los enlaces o detalles de las tareas de la sala';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return 'Bloqueadas: $count';
+  }
+
+  @override
+  String get managed_server_title =>
+      'Servidor independiente gestionado por Ares';
+
+  @override
+  String get managed_server_existing_core =>
+      'El actualizador del host sigue su origen instalado y no puede instalar el núcleo de contexto compartido de Ares. Puedes optar por un servidor gestionado independiente. La conexión original se conserva.';
+
+  @override
+  String get managed_server_body =>
+      'Instalación opcional por SSH con clave de host verificada, para cuentas Linux/macOS sin root con Python 3.11+, Git, Bash y Curl. Crea un entorno y un directorio de datos independientes. No copia ni modifica credenciales, historial, perfiles, servicios ni instalaciones existentes de Hermes. Configura los proveedores aparte. No admite Android integrado, instalaciones Docker/de sistema ni escucha pública. La versión 1 solo inicia en loopback; el acceso remoto requiere un túnel seguro configurado aparte. No añade conexiones automáticamente. Rechaza versiones gestionadas existentes y operaciones ocupadas o desconocidas, sin sobrescribirlas.';
+
+  @override
+  String get managed_server_install => 'Instalar servidor independiente';
+
+  @override
+  String get managed_server_start =>
+      'Iniciar en loopback (consentimiento aparte)';
+
+  @override
+  String get managed_server_receipt =>
+      'Leer el recibo de la operación existente';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'Confirma la cuenta SSH $identity y la clave del host verificada de forma independiente:\n$fingerprint\n\nInstalar $release solo en ~/.local/share/ares-server. Las descargas y dependencias usan ese prefijo propio. Sin instalación root/sudo ni migración automática. Al cerrar, un paso remoto ya autorizado podría terminar; lee su recibo en vez de reintentarlo. Instalar no activa el servidor.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      'Iniciar solo el servidor Ares preparado y verificado en loopback autenticado. No reinicia el servidor original ni abre escucha pública/LAN, configura proveedores, activa el uso compartido o añade conexiones. Una sesión nueva no es el chat original. Si se pierde la respuesta, lee el recibo; no inicies otra copia.';
+
+  @override
+  String get managed_server_progress =>
+      'Operación autorizada. Esperando el recibo persistente exacto y la comprobación nativa…';
+
+  @override
+  String get managed_server_staged =>
+      'Servidor independiente preparado. runtime.describe y chat.bridge.describe autenticados verificados en un directorio temporal. La instancia gestionada aún no está iniciada. Se necesita consentimiento aparte para iniciarla.';
+
+  @override
+  String get managed_server_ready =>
+      'Instancia gestionada iniciada en loopback. Comprobaciones nativas autenticadas correctas; compartir sigue desactivado. Configura el proveedor y el túnel seguro aparte. La conexión original no ha cambiado.';
+
+  @override
+  String get managed_server_unknown =>
+      'No hay resultado verificado. El host, la clave, la descarga o el recibo pueden no estar disponibles, o cambió el propietario. No reinstales ni inicies otra copia. Lee el recibo existente con la misma cuenta SSH verificada.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return 'Operación gestionada rechazada: $reason. No se confirma compatibilidad ni conexión.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      'Instalación opcional de un servidor Ares independiente de contexto compartido mediante SSH verificado. Conserva servidores, proveedores e historial existentes. Instalar e iniciar en loopback requieren consentimientos separados; sin migración automática ni escucha pública.';
+
+  @override
+  String get ng_host_browser_trackpad => 'Panel táctil';
+
+  @override
+  String get ng_host_browser_trackpad_hint =>
+      'Arrastra para mover el cursor. Toca para hacer clic.';
+
+  @override
+  String get ng_host_browser_click => 'Clic';
+
+  @override
+  String get whats_new_531_html_files =>
+      'Los archivos HTML se abren como vistas renderizadas, con una opción para ver el código fuente.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'En los grupos con coordinador, el trabajo terminado vuelve automáticamente al coordinador dentro de los límites de la sala. Requiere el servidor actualizado.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'El control del navegador remoto incluye un panel táctil. El complemento actualizado conserva el punto exacto que tocas.';
+
+  @override
+  String get group_hide_idle => 'Ocultar entradas de inactividad/paso';
+
+  @override
+  String get group_push_messages => 'Mensajes de grupo en segundo plano';
+
+  @override
+  String get group_push_idle =>
+      'Notificar los pasos (todos los grupos suscritos)';
+
+  @override
+  String get group_push_disclosure =>
+      'Activa primero las notificaciones en segundo plano en Ajustes. Requiere un servidor actualizado y un permiso explícito del operador para esta sala. Los cambios renuevan el consentimiento cifrado y descartan las notificaciones anteriores.';
+
+  @override
+  String get group_task_actions => 'Tareas';
+
+  @override
+  String get group_task_create => 'Crear tarea';
+
+  @override
+  String get group_task_assign => 'Asignar / reasignar tarea';
+
+  @override
+  String get group_task_board => 'Tablero';
+
+  @override
+  String get group_task_card => 'Tarea';
+
+  @override
+  String get group_task_title => 'Título';
+
+  @override
+  String get group_task_description => 'Descripción';
+
+  @override
+  String get group_task_agent => 'Agente';
+
+  @override
+  String get group_task_close => 'Cerrar';
+
+  @override
+  String get group_task_scheduling =>
+      'El servidor programa las tareas asignadas. Reasignar puede detener al ejecutor actual. Guardar no confirma que un agente haya comenzado.';
+
+  @override
+  String get group_task_board_only =>
+      'Solo tarea del tablero: este servidor no puede vincular tareas creadas manualmente a este grupo. El tablero y el ID quedan visibles hasta cerrar este diálogo.';
+
+  @override
+  String get group_task_peer =>
+      'La API Kanban local de este servidor no permite asignar agentes remotos.';
+
+  @override
+  String get group_task_saved => 'Guardado y verificado';
+
+  @override
+  String get group_task_failed =>
+      'No disponible o modificado. Cierra y vuelve a abrir para actualizar permisos y destinos.';
+
+  @override
+  String get group_task_unverified =>
+      'No se pudo verificar el resultado. Revisa el tablero antes de crear otra tarea.';
+
+  @override
+  String get group_task_open_board => 'Abrir tarea del tablero';
+
+  @override
+  String get ng_wheel_list_view => 'Vista de lista';
+
+  @override
+  String get ng_wheel_picker_view => 'Vista de rueda';
+
+  @override
+  String get ng_wheel_previous => 'Anterior';
+
+  @override
+  String get ng_wheel_next => 'Siguiente';
+
+  @override
+  String get maintenance_title => 'Mantenimiento del servidor por SSH';
+
+  @override
+  String get maintenance_body =>
+      'Actualiza este servidor existente, no otro. El delta revisado conserva cambios ajenos de proveedores y ajustes. Se admiten gateway y dashboard propios de launchd en macOS, servicios normales systemd de usuario Linux y gateways nativos manuales verificados. Se rechazan servidores Windows y procesos desconocidos u ocupados. Solo se acepta la base 750c82d8 en ~/.hermes/hermes-agent. Usa el nombre de host de esta conexión. Preparar no cambia Core. Detener/aplicar y reiniciar requieren aprobaciones separadas.';
+
+  @override
+  String get maintenance_stage => 'Preparar delta verificado';
+
+  @override
+  String get maintenance_stop_apply => 'Detener servidor y aplicar';
+
+  @override
+  String get maintenance_activate => 'Aprobar reinicio';
+
+  @override
+  String get maintenance_rollback =>
+      'Restaurar archivos verificados; mantener servidor detenido';
+
+  @override
+  String get maintenance_staged =>
+      'Preparado. Core no cambia y el servidor no se ha detenido.';
+
+  @override
+  String get maintenance_applied =>
+      'Aplicado. El servidor está sin conexión. Reiniciar requiere otra aprobación.';
+
+  @override
+  String get maintenance_activated =>
+      'Iniciado, pero la función activa autenticada aún no está verificada. Lee el recibo; no reinicies otra vez.';
+
+  @override
+  String get maintenance_unknown =>
+      'Resultado incierto. Lee el recibo guardado. No repitas una operación de escritura. Los cambios parciales quedan detenidos y requieren revisión del propietario.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'El gateway, su dashboard propio y todos sus perfiles quedarán sin conexión. Se usa la parada nativa sin aprobar interrupciones y sin cambiar la política de apagado del supervisor. El delta solo se aplica tras demostrar que todos los procesos conocidos están detenidos. Se rechazan estados ocupados, desconocidos o en conflicto. Sin reinicio automático. ¿Aprobar detener y aplicar?';
+
+  @override
+  String get maintenance_activate_consent =>
+      '¿Reiniciar los mismos servicios propios con los archivos verificados? Ares comprueba los procesos activos y la función Core autenticada. No cambia modelo, proveedores, ajustes ni salas.';
+
+  @override
+  String get maintenance_restart_old => 'Aprobar reinicio del Core restaurado';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '¿Reiniciar los mismos servicios con los archivos antiguos restaurados exactamente? Ares verifica los hashes antiguos y el proceso activo. Es una reversión, no una confirmación de que la nueva función Core esté lista.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'El Core restaurado está activo y verificado. No se marca como listo para la nueva función.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'Archivos antiguos restaurados y verificados. El servidor sigue sin conexión; reiniciar el Core antiguo requiere otra aprobación.';
+
+  @override
+  String get maintenance_new_action =>
+      'Verificar acción terminada y permitir otra solicitud';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'Volver a comprobar el recibo terminal, los hashes actuales y el servidor activo antes de cerrar esta acción terminada. No detiene, aplica ni reinicia nada. Las modificaciones desconocidas o incompletas siguen bloqueadas. Cada solicitud nueva requiere su propia aprobación.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'Los chats de grupo muestran ahora una barra Kanban persistente amarilla para tareas activas o roja para bloqueadas, que se despliega con tareas y agentes y abre chats verificados de trabajadores cuando una pasarela compatible lo admite.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'La expansión de actividad del grupo lista ahora a todos los agentes activos, con una mejor disposición del teclado y límites de navegación más seguros.';
+
+  @override
+  String get maintenance_inspect => 'Comprobar preparación';
+
+  @override
+  String get maintenance_inspect_consent =>
+      '¿Ejecutar una comprobación de preparación de solo lectura por SSH? No se detiene ningún servicio ni se modifica ningún archivo.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'Comprobación superada. No hay ningún servicio Voice independiente en ejecución; usa el flujo de actualización estándar.';
+
+  @override
+  String get maintenance_voice_available =>
+      'Comprobación superada. El servicio Voice inactivo conocido puede pausarse temporalmente y restaurarse tras la activación o reversión verificada.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'La comprobación detectó actividad en el servidor o en el servicio Voice. Espera a que esté inactivo; no se detuvo ningún servicio.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'Comprobación bloqueada. Los servicios o archivos desconocidos, externos o no verificados no pueden usar la cooperación con Voice.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'Pausar temporalmente el servicio Voice verificado antes de preparar y restaurarlo tras completar o cancelar de forma verificada';
+
+  @override
+  String get maintenance_stage_voice =>
+      'Pausar Voice y preparar delta verificado';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'Volver a comprobar todos los archivos base, la vinculación de propietario y el estado inactivo, y luego detener solo el servicio Voice independiente verificado con la CLI pública antes de preparar copias de seguridad. Los archivos de Core no cambian en este paso. ¿Aprobar?';
+
+  @override
+  String get maintenance_voice_paused =>
+      'El servicio Voice verificado está pausado para esta acción de mantenimiento. Restáuralo tras verificar la activación de Core, la reversión o la cancelación.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'El servicio Voice verificado se ha restaurado y se ha confirmado que está en ejecución.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice se detuvo, pero la preparación fue rechazada antes de modificar ningún archivo de Core. Core sigue intacto; usa Restaurar Voice para recuperarlo.';
+
+  @override
+  String get maintenance_restore_voice => 'Restaurar servicio Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      '¿Iniciar solo el servicio Voice independiente verificado tras confirmar los archivos de Core y el servidor en ejecución? Ares verifica el nuevo proceso de Voice y su frescura. Sin reintentos automáticos.';
+
+  @override
+  String get maintenance_cancel_restore_voice =>
+      'Cancelar actualización y restaurar Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      '¿Cancelar sin cambiar Core y restaurar solo el servicio Voice independiente verificado? El recibo de mantenimiento guardado permanece en el registro para revisión.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'Actualización cancelada antes de aplicar cambios en Core. El Core anterior y el servicio Voice verificado están en ejecución.';
+
+  @override
+  String get maintenance_ux_title => 'Actualizar tu servidor';
+
+  @override
+  String get maintenance_ux_benefit =>
+      'Añade enlaces de tareas de grupo, informes de finalización y subidas en flujo de hasta 256 MiB. Las subidas de más de 25 MiB requieren esta actualización del servidor.';
+
+  @override
+  String get maintenance_ux_target_label => 'Servidor de destino';
+
+  @override
+  String get maintenance_ux_not_checked => 'Aún no comprobado';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      'Comprueba tu servidor para empezar. La comprobación es de solo lectura: nada se detendrá ni cambiará.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return 'Última comprobación a las $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      'Guardado de una sesión anterior — se necesita volver a comprobar el estado actual del servidor.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => 'Aún no comprobado';
+
+  @override
+  String get maintenance_ux_badge_checking => 'En curso';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => 'Listo para preparar';
+
+  @override
+  String get maintenance_ux_badge_busy => 'Servidor ocupado';
+
+  @override
+  String get maintenance_ux_badge_blocked => 'No está listo';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'Archivos preparados';
+
+  @override
+  String get maintenance_ux_badge_restart_required => 'Reinicio necesario';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => 'Esperando verificación';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voz en pausa';
+
+  @override
+  String get maintenance_ux_badge_updated => 'Actualizado';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => 'Versión anterior restaurada';
+
+  @override
+  String get maintenance_ux_badge_cancelled => 'Actualización cancelada';
+
+  @override
+  String get maintenance_ux_badge_uncertain => 'Comprobación necesaria';
+
+  @override
+  String get maintenance_ux_steps_heading => 'Pasos de actualización';
+
+  @override
+  String get maintenance_ux_step_check => 'Comprobar';
+
+  @override
+  String get maintenance_ux_step_prepare => 'Preparar';
+
+  @override
+  String get maintenance_ux_step_install => 'Instalar';
+
+  @override
+  String get maintenance_ux_step_restart => 'Reiniciar y verificar';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'Restaurar Voz';
+
+  @override
+  String get maintenance_ux_phase_preparing =>
+      'Preparando comprobación verificada...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'Conectando por SSH...';
+
+  @override
+  String get maintenance_ux_phase_sending =>
+      'Enviando solicitud al servidor...';
+
+  @override
+  String get maintenance_ux_phase_waiting =>
+      'Esperando resultado del servidor...';
+
+  @override
+  String get maintenance_ux_phase_verifying =>
+      'Verificando el servidor en ejecución...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return 'Transcurrido: ${seconds}s';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'Comprobar servidor';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'Volver a comprobar';
+
+  @override
+  String get maintenance_ux_cta_prepare => 'Preparar actualización';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'Pausar Voz y preparar';
+
+  @override
+  String get maintenance_ux_cta_install => 'Detener servidor e instalar';
+
+  @override
+  String get maintenance_ux_cta_restart => 'Reiniciar y verificar';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'Restaurar servicio de Voz';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => 'Cancelar y restaurar Voz';
+
+  @override
+  String get maintenance_ux_cta_check_status => 'Comprobar estado';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice =>
+      'Verificar estado de Voz pendiente';
+
+  @override
+  String get maintenance_ux_cta_rollback => 'Volver a archivos anteriores';
+
+  @override
+  String get maintenance_ux_cta_restart_old => 'Reiniciar servidor anterior';
+
+  @override
+  String get maintenance_ux_cta_finish =>
+      'Verificar y permitir futuras actualizaciones';
+
+  @override
+  String get maintenance_ux_cta_recheck => 'Volver a comprobar';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'Comprobación correcta. Tu servidor está listo para preparar la actualización sin detenerlo ni cambiar archivos de Core.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'Comprobación correcta. El servicio de Voz está inactivo y puede pausarse con seguridad mientras actualizas. Preparar no cambia archivos de Core.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'El servidor o el servicio de Voz están ocupados. Espera a que terminen y vuelve a comprobar. No se detuvo ni cambió nada.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'Esta configuración del servidor no está lista para actualización automática. No se detuvo ni cambió nada.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      'Los archivos están preparados. Tu servidor sigue igual con la versión anterior. Instalar lo detendrá brevemente y reiniciar requiere aprobación aparte.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'El servicio de Voz está en pausa. Puedes instalar ahora o cancelar y restaurar Voz sin cambiar Core.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voz se pausó, pero la preparación fue rechazada antes de cambiar Core. Restaura Voz ahora.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      'Los archivos están instalados y el servidor está desconectado. Aprueba el reinicio para volver a ponerlo en línea y verificarlo.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'El servidor se reinició, pero la función aún no está confirmada. Comprueba el estado sin volver a reiniciar.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'La actualización está verificada, pero Voz sigue en pausa. Restaura Voz para terminar.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'Tu servidor está actualizado y verificado. Los enlaces y la finalización de tareas de grupo están listos.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'Tu servicio de Voz también se ha restaurado y verificado.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      'Se restauraron los archivos anteriores. El servidor está desconectado y no se ha actualizado. Reinicia el servidor anterior cuando quieras.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'Tu servidor ejecuta la versión anterior restaurada. La nueva actualización no está instalada.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'La actualización se canceló antes de cambiar Core. El servidor anterior y Voz están en ejecución.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'Se encontró un registro de actualización anterior en este dispositivo. Es un registro local, no una comprobación en vivo: comprueba el estado antes de continuar.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      'No se pudo confirmar el último paso. No lo repitas. Comprueba el recibo guardado en el servidor.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'El servidor rechazó este paso para proteger tu instalación. Revisa el motivo abajo.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return 'Inicia sesión por SSH en $host. Tu contraseña se usa una sola vez y nunca se guarda.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'Debe coincidir exactamente con: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return 'Destino: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      '¿Ejecutar una comprobación de solo lectura? Nada se detendrá ni cambiará.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '¿Preparar copias de seguridad verificadas? Tu servidor seguirá en línea y Core no cambiará.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '¿Pausar Voz inactivo y preparar copias de actualización? Core no cambiará en este paso.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '¿Detener temporalmente el servidor y el panel para instalar la actualización? Se conservan ajustes, modelos y salas. Reiniciar requiere confirmación aparte.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '¿Reiniciar el servidor con los archivos actualizados y verificar la función? Ajustes, modelos y salas siguen igual.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      '¿Volver a iniciar el servicio de Voz y verificar que funciona?';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      '¿Cancelar la actualización sin cambiar Core y reiniciar Voz?';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      '¿Leer el recibo guardado en el servidor? Es de solo lectura y no cambia nada.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '¿Comprobar el paso de Voz pendiente sin repetirlo? No se detendrá ni iniciará nada.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      '¿Restaurar los archivos Core anteriores y mantener el servidor apagado? Reiniciar requiere confirmación aparte.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      '¿Reiniciar el servidor con la versión anterior restaurada? La nueva actualización no estará activa.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      '¿Verificar la actualización completada y limpiar este registro? Nada se detendrá ni reiniciará.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title =>
+      'Host de servidor incorrecto';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'Esta conexión requiere el host exacto $host. Introduce $host en el diálogo SSH. No se hicieron cambios.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'Datos SSH no válidos';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'Comprueba el host, puerto, usuario y huella SHA256 e inténtalo de nuevo. No se hicieron cambios.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title =>
+      'Se requiere contraseña SSH';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      'Introduce tu contraseña SSH para conectar. Nunca se guarda. No se hicieron cambios.';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'La huella SSH no coincide';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'La clave del servidor no coincide con la huella introducida. Verifícala antes de reintentar. No se hicieron cambios.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'Error de inicio de sesión SSH';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'Comprueba tu usuario y contraseña SSH e inténtalo de nuevo. No se hicieron cambios.';
+
+  @override
+  String get maintenance_ux_err_connection_title =>
+      'No se pudo conectar con el servidor';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'Comprueba que el servidor esté en línea y accesible en la red. No se hicieron cambios.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      'La conexión se cortó tras enviar el paso. No asumas que nada cambió: comprueba el estado primero.';
+
+  @override
+  String get maintenance_ux_err_timeout_title =>
+      'El servidor no respondió a tiempo';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      'La comprobación agotó el tiempo. Verifica la red e inténtalo de nuevo. No se hicieron cambios.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      'La solicitud agotó el tiempo tras enviarse. Comprueba el estado antes de continuar.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title =>
+      'Cambió el destino SSH o el registro';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      'Usa el mismo host, puerto, usuario y huella SSH que iniciaron la actualización, o vuelve a comprobar.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title =>
+      'Hay una actualización pendiente de otra versión';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      'Comprueba el estado para terminar el registro anterior antes de iniciar uno nuevo.';
+
+  @override
+  String get maintenance_ux_err_blocked_title =>
+      'Acción bloqueada para proteger tu servidor';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      'Ya hay una actualización sin terminar. Comprueba el estado en lugar de repetir un paso.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      'Primero debes restaurar Voz';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'Restaura el servicio de Voz pausado antes de cerrar este registro.';
+
+  @override
+  String get maintenance_ux_err_unverified_title =>
+      'No se pudo verificar el servidor en ejecución';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      'No se pudo confirmar el proceso por la conexión autenticada. Comprueba el estado cuando termine de iniciar.';
+
+  @override
+  String get maintenance_ux_err_malformed_title =>
+      'No se pudo verificar la respuesta del servidor';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'El servidor devolvió un recibo ilegible o no válido. No se hicieron cambios.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      'El servidor devolvió un recibo ilegible tras enviar el paso. Comprueba el estado antes de seguir.';
+
+  @override
+  String get maintenance_ux_err_stale_title =>
+      'Cambió la conexión activa del servidor';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'Vuelve a Plugins del servidor y abre esta pantalla de nuevo para tu servidor actual.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'Algo salió mal';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      'No se pudo completar la comprobación. No se hicieron cambios. Puedes copiar un informe de diagnóstico seguro abajo.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      'El paso terminó sin confirmación. Comprueba el estado antes de continuar.';
+
+  @override
+  String get maintenance_ux_reason_busy =>
+      'Hay trabajo activo en el servidor o en el servicio de Voz.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'Hay otro proceso de puerta de enlace ejecutándose en este servidor.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'Esta instalación o gestor de servicios no admite actualizaciones automáticas.';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      'Los archivos actuales del servidor no coinciden con la versión base esperada.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      'El servidor no confirmó haberse detenido o iniciado correctamente.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      'No se pudo controlar automáticamente el servicio de Voz.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      'El servidor rechazó este paso para proteger tu instalación.';
+
+  @override
+  String get maintenance_ux_details_title => 'Detalles técnicos y recuperación';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => 'Copiar informe de diagnóstico';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      'Informe de diagnóstico copiado (sin contraseñas).';
+
+  @override
+  String get maintenance_ux_details_version => 'Versión de actualización';
+
+  @override
+  String get maintenance_ux_details_action_id => 'ID de acción';
+
+  @override
+  String get maintenance_ux_details_raw_state => 'Estado sin procesar';
+
+  @override
+  String get maintenance_ux_details_raw_code => 'Código de diagnóstico';
+
+  @override
+  String get maintenance_ux_details_recovery => 'Acciones de recuperación';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'El mantenimiento guiado del servidor mediante SSH verificado muestra ahora progreso real por pasos, explicaciones claras de errores y una siguiente acción segura, manteniendo la aprobación explícita en cada paso.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'Los chats de grupo muestran ahora con precisión las etiquetas de autor proporcionadas por el servidor y presentan los archivos del grupo como tarjetas con acciones para guardar y compartir.';
+
+  @override
+  String get ng_room_sender_automated => 'Actualización automática';
+
+  @override
+  String get ng_room_sender_unknown => 'Remitente desconocido';
+
+  @override
+  String get ng_room_media_unavailable => 'Archivo no disponible';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'Archivo no disponible para este remitente en esta puerta de enlace.';
+
+  @override
+  String get attachment_unauthorized =>
+      'Sin autorización para descargar este archivo.';
+
+  @override
+  String get attachment_not_found =>
+      'Archivo no encontrado en la puerta de enlace.';
+
+  @override
+  String get attachment_download_cancelled => 'Descarga cancelada.';
+
+  @override
+  String get attachment_cancel_download => 'Cancelar descarga';
+
+  @override
+  String get attachment_save_file => 'Guardar archivo';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'Adjunto de Kanban #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'El archivo supera el límite de carga de $limitMb MB.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'Este navegador solo puede subir archivos de hasta $limitMb MB en memoria.';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'Las comprobaciones en segundo plano de modelos gratuitos ahora se detienen limpiamente al vencer su límite de tiempo sin enviar solicitudes adicionales de bots.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'Las vistas previas de vídeo limpian sus archivos temporales de forma segura.';
 }

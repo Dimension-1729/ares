@@ -332,6 +332,11 @@ class AccessToken {
 const cfAccessClientIdHeader = 'CF-Access-Client-Id';
 const cfAccessClientSecretHeader = 'CF-Access-Client-Secret';
 
+/// Provider marker for a Hermes Cloud agent bearer minted by RFC 8693 token
+/// exchange (`hermes-agent/apps/desktop/electron/portal-oauth.ts:33`).
+/// Such a session carries no refresh token; `userId` holds the agent id.
+const cloudAgentTokenProvider = 'hermes-cloud-agent';
+
 /// Bearer tokens from a browser sign-in. [expiresAt] is Unix seconds.
 @immutable
 class NativeSession {
@@ -348,6 +353,18 @@ class NativeSession {
     this.provider,
     this.userId,
   });
+
+  /// How long before [expiresAt] a renewable token is renewed.
+  static const renewAhead = Duration(seconds: 60);
+
+  /// The access token is about to expire, or has, and can be renewed. Without
+  /// a refresh token (an identity provider that issues none) there is
+  /// nothing to renew with: the gateway's 401 then asks for a new sign-in.
+  bool get isExpiring =>
+      expiresAt > 0 &&
+      refreshToken.isNotEmpty &&
+      DateTime.now().millisecondsSinceEpoch ~/ 1000 >=
+          expiresAt - renewAhead.inSeconds;
 
   Map<String, dynamic> toJson() => {
     'access_token': accessToken,
@@ -603,6 +620,7 @@ class HermesSignInVault extends ChangeNotifier {
     String baseUrl, {
     http.Client? client,
     String? expiredAccessToken,
+    Map<String, String> customHeaders = const <String, String>{},
   }) {
     if (readOnly) return Future.value(null);
     final key = canonicalGatewayKey(baseUrl);
@@ -614,6 +632,12 @@ class HermesSignInVault extends ChangeNotifier {
         current.accessToken != expiredAccessToken) {
       // Another caller already refreshed while this one waited.
       return Future.value(current);
+    }
+    if (current.refreshToken.isEmpty) {
+      // Non-refreshable bearer (e.g. an RFC 8693 Cloud agent pass): never send
+      // an empty refresh token to `/auth/native/refresh`; forget the expired
+      // bearer so the caller can re-mint or sign in again.
+      return setSession(key, null).then((_) => null);
     }
     final failed = _refreshFailedAt[current.accessToken];
     if (failed != null &&
@@ -629,6 +653,9 @@ class HermesSignInVault extends ChangeNotifier {
             .post(
               Uri.parse('$key/auth/native/refresh'),
               headers: {
+                // A gateway behind a proxy that needs these would otherwise
+                // refuse the refresh, which reads as an expired sign-in.
+                ...normalizeRemoteHeaders(customHeaders),
                 'Content-Type': 'application/json',
                 ...accessHeadersFor(Uri.parse(key)),
               },
@@ -694,9 +721,17 @@ final class NoGatewayRedirects extends http.BaseClient {
 
 /// Public liveness probe used by "Test connection" before any sign-in.
 class GatewayProbe {
-  GatewayProbe({this._client, this.timeout = const Duration(seconds: 15)});
+  GatewayProbe({
+    this._client,
+    this.clientFactory,
+    this.timeout = const Duration(seconds: 15),
+  });
 
+  /// Factory-created clients are owned and closed; legacy injected clients
+  /// remain caller-owned. With neither, use the unchanged direct factory.
+  final http.Client Function(ClientCertificateConfig?)? clientFactory;
   final http.Client? _client;
+
   final Duration timeout;
 
   Future<ProbeResult> probe(
@@ -704,7 +739,7 @@ class GatewayProbe {
     ClientCertificateConfig? certificate,
     Map<String, String> customHeaders = const <String, String>{},
   }) async {
-    final client = _client ?? signInHttpClient(certificate);
+    final client = _client ?? (clientFactory ?? signInHttpClient)(certificate);
     try {
       final uri = Uri.parse(url.resolve('api/status'));
       final accessHeaders = HermesSignInVault.instance.accessHeadersFor(uri);
@@ -825,6 +860,41 @@ class SignInFailed extends SignInResult {
   const SignInFailed(this.message);
 }
 
+/// The person closed the sign-in page. Nothing failed, so nothing is reported.
+class SignInCancelled extends SignInResult {
+  const SignInCancelled();
+}
+
+/// How the in-app sign-in page ended.
+sealed class SignInPageOutcome {
+  const SignInPageOutcome();
+}
+
+/// The page reached the app's loopback callback address.
+class SignInPageCallback extends SignInPageOutcome {
+  final Uri uri;
+  const SignInPageCallback(this.uri);
+}
+
+/// The person closed the page.
+class SignInPageClosed extends SignInPageOutcome {
+  const SignInPageClosed();
+}
+
+/// The person asked for their own browser instead (a provider that refuses
+/// embedded pages, a passkey, a link sent by e-mail).
+class SignInPageUseBrowser extends SignInPageOutcome {
+  const SignInPageUseBrowser();
+}
+
+/// Shows [authorize] inside the app until a page it leads to matches
+/// [isCallback], which must not be loaded.
+typedef SignInPage =
+    Future<SignInPageOutcome> Function(
+      Uri authorize,
+      bool Function(Uri) isCallback,
+    );
+
 /// The gateway answers its protected routes without any credential: it has
 /// no sign-in, so a deployment token cannot be verified there. Token sign-in
 /// fails closed with this instead of accepting any token.
@@ -854,15 +924,23 @@ class AuthUser {
 
 /// Sign-in calls against a dashboard (hermes_cli/dashboard_auth/routes.py).
 class HermesSignIn {
-  HermesSignIn({this._client});
+  /// The factory creates a fresh, owned client per operation. Each client is
+  /// closed even on timeout/error; the default preserves direct networking.
+  HermesSignIn({this._client, this.clientFactory, this.isCurrent});
+
+  final bool Function()? isCurrent;
+  bool get _current => isCurrent?.call() ?? true;
 
   final http.Client? _client;
+  final http.Client Function(ClientCertificateConfig?)? clientFactory;
 
   Future<T> _with<T>(
     ClientCertificateConfig? certificate,
     Future<T> Function(http.Client) body,
   ) async {
-    final client = NoGatewayRedirects(_client ?? signInHttpClient(certificate));
+    final client = NoGatewayRedirects(
+      _client ?? (clientFactory ?? signInHttpClient)(certificate),
+    );
     try {
       return await body(client);
     } finally {
@@ -914,6 +992,7 @@ class HermesSignIn {
       }
       if (meRes.statusCode == 429) return const SignInRateLimited();
       if (meRes.statusCode == 200) {
+        if (!_current) return const SignInCancelled();
         await HermesSignInVault.instance.setSession(url.canonical, null);
         final decoded = jsonDecode(meRes.body);
         final user = decoded is Map<String, dynamic>
@@ -961,6 +1040,7 @@ class HermesSignIn {
             ),
           );
         }
+        if (!_current) return const SignInCancelled();
         await HermesSignInVault.instance.setSession(url.canonical, null);
         return const SignInOk('deployment-token');
       }
@@ -1014,6 +1094,7 @@ class HermesSignIn {
         );
       }
       // Any previous browser sign-in would win over the cookie; forget it.
+      if (!_current) return const SignInCancelled();
       await HermesSignInVault.instance.setSession(url.canonical, null);
       return SignInOk(username);
     } on TimeoutException {
@@ -1028,9 +1109,17 @@ class HermesSignIn {
   /// RFC 8252 browser sign-in: listens on the phone's loopback, opens the
   /// gateway's `/auth/native/authorize` page in the system browser, waits for
   /// the one-time code and redeems it with the PKCE verifier.
+  ///
+  /// With [page] the sign-in is shown inside the app instead, and the app
+  /// takes the code from the callback address itself. A phone needs this:
+  /// while the person is in the browser, or in an authenticator app reading
+  /// a one-time code, the system suspends this app, the loopback listener
+  /// with it, and the browser then waits on the callback for good. The page
+  /// can still hand over to the system browser ([SignInPageUseBrowser]).
   Future<SignInResult> browserSignIn(
     GatewayUrl url, {
     required Future<bool> Function(Uri) openBrowser,
+    SignInPage? page,
     String? provider,
     ClientCertificateConfig? certificate,
     Map<String, String> customHeaders = const <String, String>{},
@@ -1085,19 +1174,48 @@ class HermesSignIn {
         if (matches && !code.isCompleted) code.complete(query['code']!);
       });
       try {
-        final opened = await openBrowser(authorize);
-        if (!opened) {
-          return SignInFailed(
-            serviceStrings.ng_rel_svc_backup_browser_open_failed,
-          );
+        String? received;
+        var useBrowser = page == null;
+        if (page != null) {
+          bool isCallback(Uri uri) =>
+              uri.scheme == 'http' &&
+              uri.host == '127.0.0.1' &&
+              uri.port == server.port &&
+              uri.path == '/callback';
+          switch (await page(authorize, isCallback)) {
+            case SignInPageCallback(:final uri):
+              final query = uri.queryParameters;
+              final pageCode = query['code'] ?? '';
+              if (!isCallback(uri) ||
+                  query['state'] != state ||
+                  pageCode.isEmpty) {
+                return SignInFailed(
+                  serviceStrings.ng_rel_svc_backup_browser_not_current,
+                );
+              }
+              received = pageCode;
+            case SignInPageClosed():
+              // The page may have loaded the callback before it was closed.
+              if (!code.isCompleted) return const SignInCancelled();
+              received = await code.future;
+            case SignInPageUseBrowser():
+              useBrowser = true;
+          }
         }
-        final String received;
-        try {
-          received = await code.future.timeout(timeout);
-        } on TimeoutException {
-          return SignInFailed(
-            serviceStrings.ng_rel_svc_backup_browser_sign_in_timed_out,
-          );
+        if (useBrowser) {
+          final opened = await openBrowser(authorize);
+          if (!opened) {
+            return SignInFailed(
+              serviceStrings.ng_rel_svc_backup_browser_open_failed,
+            );
+          }
+          try {
+            received = await code.future.timeout(timeout);
+          } on TimeoutException {
+            return SignInFailed(
+              serviceStrings.ng_rel_svc_backup_browser_sign_in_timed_out,
+            );
+          }
         }
         return await _with(certificate, (client) async {
           final uri = Uri.parse(url.resolve('auth/native/token'));
@@ -1109,7 +1227,10 @@ class HermesSignIn {
                   json: true,
                   customHeaders: customHeaders,
                 ),
-                body: jsonEncode({'code': received, 'code_verifier': verifier}),
+                body: jsonEncode({
+                  'code': received!,
+                  'code_verifier': verifier,
+                }),
               )
               .timeout(const Duration(seconds: 20));
           if (res.statusCode < 200 || res.statusCode >= 300) {
@@ -1125,6 +1246,7 @@ class HermesSignIn {
               serviceStrings.rel_svc_backup_sign_in_no_tokens,
             );
           }
+          if (!_current) return const SignInCancelled();
           await HermesSignInVault.instance.setSession(url.canonical, session);
           return SignInOk(session.userId);
         });

@@ -2,7 +2,7 @@
 // their pictures (`profiles.get_asset`), their Pantheon looks and their live
 // activity (`session.active_list`), kept for the composer's `@` picker.
 //
-// Tagging an agent is plain text (`@handle`): the gateway routes it. This
+// Ordinary chat resolves `@handle` into a message_agent identification note. This
 // only lists who can be tagged, with the face and status they wear in Agents.
 import 'dart:async';
 import 'dart:convert';
@@ -31,6 +31,7 @@ class MentionBot {
     required this.profile,
     required this.pantheon,
     this.picture,
+    this.canonicalHandle,
   });
 
   final BotRosterProfile profile;
@@ -42,7 +43,8 @@ class MentionBot {
   final Uint8List? picture;
 
   String get name => profile.name;
-  String get handle => profile.handle;
+  final String? canonicalHandle;
+  String get handle => canonicalHandle ?? profile.handle;
   String get title => profile.title;
 
   /// What `@` inserts: the handle the gateway routes (`default` → `hermes`).
@@ -154,6 +156,11 @@ class BotMentionDirectory extends ChangeNotifier {
       for (final profile in rows)
         MentionBot(
           profile: profile,
+          canonicalHandle:
+              profile.name == 'default' &&
+                  _roster.any((p) => p.name == 'hermes')
+              ? 'default'
+              : profile.handle,
           pantheon: _pantheonOf(profile),
           picture: mentionShowsPicture(profile, _pictures[profile.name])
               ? _pictures[profile.name]
@@ -168,7 +175,8 @@ class BotMentionDirectory extends ChangeNotifier {
     final text = insert.trim().toLowerCase();
     return _roster.any(
       (p) =>
-          text == '@${p.handle.toLowerCase()}' ||
+          text ==
+              '@${(p.name == 'default' && _roster.any((r) => r.name == 'hermes') ? 'default' : p.handle).toLowerCase()}' ||
           text == '@${p.name.toLowerCase()}',
     );
   }

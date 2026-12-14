@@ -5,6 +5,7 @@
 // After submitting a prompt, the server pushes stream events and finally
 // a JSON-RPC response with the same id.
 import 'dart:async';
+import 'dart:collection';
 
 import 'preview_peer.dart';
 import 'dart:convert';
@@ -18,8 +19,10 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import '../models/client_certificate.dart';
 import '../models/slash_command.dart';
 import 'canonical_wire.dart';
+import 'gateway_handshake.dart';
 import 'gateway_headers.dart';
 import 'hermes_sign_in.dart';
+import 'live_change_refresher.dart';
 import 'phone_use_platform.dart';
 import 'tls_client_factory.dart';
 import '../history/canonical_rewind.dart';
@@ -159,6 +162,10 @@ class StreamEvent {
        envelope = _deepFreezeJsonMap(envelope ?? const <String, dynamic>{});
 }
 
+/// Outcome of answering an open server→client request via `request.answer`
+/// (`hermes-agent/tui_gateway/contracts/prompt_voice.py:291-302`).
+enum OpenRequestAnswerStatus { ok, expired, unsupported }
+
 /// Gateway-side file reference returned by `file.attach`.
 class RemoteFileAttachment {
   final String name;
@@ -249,6 +256,8 @@ class GatewayServerRequest {
   final Map<String, dynamic> params;
   final bool replayed;
   final bool Function(Map<String, dynamic> result) _respond;
+  final bool Function(Map<String, dynamic> result, bool Function() maySend)?
+  _respondGuarded;
   final bool Function(int code, String message) _fail;
   bool _settled = false;
 
@@ -258,6 +267,7 @@ class GatewayServerRequest {
     required this.params,
     required this.replayed,
     required this._respond,
+    this._respondGuarded,
     required this._fail,
   });
 
@@ -270,12 +280,15 @@ class GatewayServerRequest {
     required String method,
     Map<String, dynamic> params = const {},
     required bool Function(Map<String, dynamic> result) respond,
+    bool Function(Map<String, dynamic> result, bool Function() maySend)?
+    respondGuarded,
   }) => GatewayServerRequest._(
     id: id,
     method: method,
     params: params,
     replayed: false,
     respond: respond,
+    respondGuarded: respondGuarded,
     fail: (_, _) => true,
   );
 
@@ -285,19 +298,24 @@ class GatewayServerRequest {
     required String id,
     required String method,
     Map<String, dynamic> params = const {},
+    bool replayed = false,
     bool Function(Map<String, dynamic> result)? respond,
+    bool Function(int code, String message)? fail,
   }) => GatewayServerRequest._(
     id: id,
     method: method,
     params: params,
-    replayed: false,
+    replayed: replayed,
     respond: respond ?? (_) => true,
-    fail: (_, _) => true,
+    fail: fail ?? (_, _) => true,
   );
 
-  bool respond(Map<String, dynamic> result) {
-    if (_settled) return false;
-    if (!_respond(result)) return false;
+  bool respond(Map<String, dynamic> result, {bool Function()? maySend}) {
+    if (_settled || maySend?.call() == false) return false;
+    final accepted = maySend != null && _respondGuarded != null
+        ? _respondGuarded(result, maySend)
+        : _respond(result);
+    if (!accepted) return false;
     _settled = true;
     return true;
   }
@@ -342,6 +360,24 @@ final class WorkspaceRuntime {
   final String? profile;
   final String? cwd;
   final String? backend;
+}
+
+/// Callback for registering a live event listener on a [WsClient].
+typedef GatewayEventWatch = void Function() Function(StreamCallback listener);
+
+/// Sockets that serve gateway push events: each [WsClient] constructed by this
+/// library, until [WsClient.close] tears it down. Kept outside the class (like
+/// [DesktopGatewayVoice]) so a closed socket or a test stand-in implementing
+/// [WsClient] for RPCs only reports live events as absent (`null`) without
+/// throwing.
+final Expando<bool> _servesEvents = Expando('WsClient events');
+
+/// Optional live push-event seam on [WsClient].
+extension WsClientLiveEvents on WsClient {
+  /// Subscribes to gateway push events on this socket, or `null` when this
+  /// transport does not offer live event streaming (closed or a stand-in).
+  GatewayEventWatch? get liveEventWatcher =>
+      _servesEvents[this] == true ? watchEvents : null;
 }
 
 /// WebSocket client for the Hermes JSON-RPC gateway.
@@ -393,6 +429,7 @@ class WsClient {
   final String? _ticket;
   final String? _profile;
   WebSocketChannel? _channel;
+  StreamSubscription<dynamic>? _channelSubscription;
 
   /// Test seam: dials the gateway socket in place of the platform
   /// WebSocket, so a test can put an in-memory gateway under the real
@@ -459,12 +496,86 @@ class WsClient {
   String? _gatewayReadyCanonical;
   JsonRpcError? _gatewayReadyFailure;
   bool _serverRequestsAdvertised = false;
+  bool _helloAttempted = false;
+  bool _handshakeInFlight = false;
   bool _activityAccepted = false;
   bool get acceptsWindowActivity => _connected && _activityAccepted;
+  final LinkedHashSet<String> _openServerRequestIds = LinkedHashSet<String>();
+  final Map<String, String> _openServerRequestSessions = {};
+  static const int _maxOpenServerRequests = kMaxHelloSessions;
+  ClientCapabilities? _clientCapabilities;
+  ClientCapabilities? get clientCapabilities => _clientCapabilities;
+  RuntimeDescription? _runtimeDescription;
+  RuntimeDescription? get runtimeDescription => _runtimeDescription;
+  bool _runtimeDescribeUnsupported = false;
+  Future<RuntimeDescription?>? _runtimeDescribeFlight;
+  GatewayCapabilities? _gatewayCapabilities;
+  GatewayCapabilities? get gatewayCapabilities => _gatewayCapabilities;
+  bool _gatewayCapabilitiesUnsupported = false;
+  Future<GatewayCapabilities?>? _gatewayCapabilitiesFlight;
+  bool _approvalReceivedUnsupported = false;
+  bool get isApprovalReceivedUnsupported => _approvalReceivedUnsupported;
+  bool _requestAnswerUnsupported = false;
+  bool get isRequestAnswerUnsupported => _requestAnswerUnsupported;
+  String? _skinEtag;
+  String? get skinEtag => _skinEtag ?? readyFrameSkinEtag(_gatewayReadyFrame);
+  Future<void>? _handshakeFlight;
+
+  /// Resolves once the post-`gateway.ready` handshake (`client.hello` or
+  /// `client.capabilities`) settles on the current socket.
+  Future<void> get handshakeCompleted =>
+      _handshakeFlight ?? Future<void>.value();
+
+  /// Supplies per-session replay watermarks for the folded `client.hello`
+  /// handshake when `gateway.ready` advertises `resumed_handshake: true`.
+  ClientHelloRequest Function()? buildHelloRequest;
+
+  /// Invoked with the parsed `client.hello` answer (after capabilities are
+  /// adopted and top-level `open_requests` are re-delivered).
+  void Function(SessionResumedHandshake result)? onHelloResult;
+
+  /// Invoked when `client.hello` failed (e.g. `-32601`) and this socket fell
+  /// back to the legacy `client.capabilities` handshake without redialing.
+  void Function()? onHelloUnsupported;
+
+  /// Canonical capability tokens advertised by `runtime.describe`.
+  Set<String> get canonicalCapabilities =>
+      _runtimeDescription?.capabilities ?? const <String>{};
+
+  bool hasCanonicalCapability(String capability) =>
+      _runtimeDescription?.hasCapability(capability) ?? false;
+
+  bool get supportsPluginRpc => _runtimeDescription?.supportsPluginRpc ?? false;
+
+  bool get supportsSessionListCursor =>
+      _runtimeDescription?.supportsSessionListCursor ?? false;
+
+  bool get supportsClientActivity =>
+      acceptsWindowActivity ||
+      (_runtimeDescription?.supportsClientActivity ?? false);
+
+  bool get perSessionExclusiveSubmit =>
+      _gatewayCapabilities?.perSessionExclusiveSubmit ?? false;
+
+  bool get supportsClarifyBatch =>
+      (_clientCapabilities?.canonicalClarifyBatch ?? false) ||
+      (_runtimeDescription?.supportsClarifyBatch ?? false);
+
+  bool get supportsProjectSessionsPaging =>
+      _clientCapabilities?.projectSessionsPaging ?? false;
 
   /// Global stream listener (receives all untargeted events).
   StreamCallback? onStreamEvent;
   ServerRequestCallback? onServerRequest;
+
+  /// Optional async handler for `preview.read` / `preview.act` requests from
+  /// the NextGen Agent Browser. Called with `fallbackOnly: false` BEFORE
+  /// [previewPeers] so an open Agent Browser takes precedence over the manual
+  /// HTML reader, and with `fallbackOnly: true` AFTER [previewPeers] declines
+  /// so an owning chat can answer explicit disabled/unsupported errors instead
+  /// of returning `-32601`.
+  bool Function(GatewayServerRequest request, {required bool fallbackOnly})?
+  onAgentBrowserRequest;
 
   /// Extra observers of every pushed event, beside the one [onStreamEvent]
   /// slot its owner (the chat) holds. App-level events such as
@@ -511,6 +622,7 @@ class WsClient {
     TlsClientFactory tlsClientFactory = const TlsClientFactory(),
     Duration heartbeatInterval = defaultHeartbeatInterval,
     Duration heartbeatDeadline = defaultHeartbeatDeadline,
+    Duration helloTimeout = defaultHelloTimeout,
     bool ticketInSubprotocol = false,
   }) {
     return WsClient._(
@@ -523,6 +635,7 @@ class WsClient {
       tlsClientFactory,
       heartbeatInterval,
       heartbeatDeadline,
+      helloTimeout,
       ticketInSubprotocol,
     );
   }
@@ -537,8 +650,11 @@ class WsClient {
     this._tlsClientFactory,
     this.heartbeatInterval,
     this.heartbeatDeadline,
+    this.helloTimeout,
     this.ticketInSubprotocol,
-  );
+  ) {
+    _servesEvents[this] = true;
+  }
 
   /// Send the single-use ticket as the `hermes-gateway-ticket.<ticket>`
   /// subprotocol (as Hermes Desktop does) so it never lands in URLs or proxy
@@ -558,8 +674,14 @@ class WsClient {
   static const defaultHeartbeatInterval = Duration(seconds: 15);
   static const defaultHeartbeatDeadline = Duration(seconds: 45);
 
+  /// Bound on the folded `client.hello` handshake (and its fallback
+  /// `client.capabilities`), matching Desktop's `REPLAY_REQUEST_TIMEOUT_MS`
+  /// (`apps/shared/src/json-rpc-gateway.ts:84`).
+  static const defaultHelloTimeout = Duration(seconds: 10);
+
   final Duration heartbeatInterval;
   final Duration heartbeatDeadline;
+  final Duration helloTimeout;
   Timer? _heartbeatTimer;
   int _heartbeatSeq = 0;
   int _lastLivenessMs = 0;
@@ -571,11 +693,27 @@ class WsClient {
       throw StateError('A WebSocket connection is already in progress');
     }
     final generation = ++_connectionGeneration;
+    _servesEvents[this] = true;
     _gatewayReadyFrame = null;
     _gatewayReadyCanonical = null;
     _gatewayReadyFailure = null;
     _serverRequestsAdvertised = false;
+    _helloAttempted = false;
+    _handshakeInFlight = false;
     _activityAccepted = false;
+    _openServerRequestIds.clear();
+    _openServerRequestSessions.clear();
+    _clientCapabilities = null;
+    _runtimeDescription = null;
+    _runtimeDescribeUnsupported = false;
+    _runtimeDescribeFlight = null;
+    _gatewayCapabilities = null;
+    _gatewayCapabilitiesUnsupported = false;
+    _gatewayCapabilitiesFlight = null;
+    _approvalReceivedUnsupported = false;
+    _requestAnswerUnsupported = false;
+    _skinEtag = null;
+    _handshakeFlight = null;
     final readyCompleter = Completer<Map<String, dynamic>>();
     _gatewayReadyCompleter = readyCompleter;
     // A transport can close before a caller starts waiting for gateway.ready.
@@ -611,7 +749,7 @@ class WsClient {
                 : null,
           );
     _channel = channel;
-    channel.stream.listen(
+    _channelSubscription = channel.stream.listen(
       (message) => _handleMessage(message, generation),
       onError: (_) => _handleClosedConnection(generation),
       onDone: () {
@@ -629,6 +767,9 @@ class WsClient {
       }
       _connected = true;
       _startHeartbeat(generation);
+      if (_gatewayReadyFrame != null) {
+        _advertiseServerRequestSupport();
+      }
       try {
         onConnectionChanged?.call(true);
       } catch (_) {
@@ -656,6 +797,11 @@ class WsClient {
     _stopHeartbeat();
     final wasConnected = _connected || _channel != null;
     _connected = false;
+    final sub = _channelSubscription;
+    _channelSubscription = null;
+    if (sub != null) {
+      unawaited(sub.cancel());
+    }
     _channel = null;
     _workspaceBindings.clear();
     _notifyWorkspaceBindings();
@@ -685,6 +831,23 @@ class WsClient {
     _gatewayReadyFailure = closeError;
     _gatewayReadyFrame = null;
     _gatewayReadyCanonical = null;
+    _serverRequestsAdvertised = false;
+    _helloAttempted = false;
+    _handshakeInFlight = false;
+    _activityAccepted = false;
+    _openServerRequestIds.clear();
+    _openServerRequestSessions.clear();
+    _clientCapabilities = null;
+    _runtimeDescription = null;
+    _runtimeDescribeUnsupported = false;
+    _runtimeDescribeFlight = null;
+    _gatewayCapabilities = null;
+    _gatewayCapabilitiesUnsupported = false;
+    _gatewayCapabilitiesFlight = null;
+    _approvalReceivedUnsupported = false;
+    _requestAnswerUnsupported = false;
+    _skinEtag = null;
+    _handshakeFlight = null;
     final ready = _gatewayReadyCompleter;
     if (ready != null && !ready.isCompleted) {
       ready.completeError(closeError);
@@ -867,7 +1030,6 @@ class WsClient {
     if (method == 'event' && id == null && params is Map<String, dynamic>) {
       if (params['type'] == 'gateway.ready') {
         _handleGatewayReady(data, generation);
-        _advertiseServerRequestSupport();
         return;
       }
       final event = parseGatewayEvent(params);
@@ -901,32 +1063,223 @@ class WsClient {
   }
 
   void _advertiseServerRequestSupport() {
-    // Never claim support unless this socket can actually route the requests.
-    // A recovery socket without a handler would otherwise make the gateway
-    // send prompts that this client immediately rejects with -32601.
-    if (_serverRequestsAdvertised ||
-        (onServerRequest == null && _requestHandlers.isEmpty)) {
+    // Never claim support unless this socket can actually route the requests
+    // (or a folded hello builder was explicitly attached). A recovery socket
+    // without a handler would otherwise make the gateway send prompts that
+    // this client immediately rejects with -32601.
+    final canAnswerRequests =
+        onServerRequest != null || _requestHandlers.isNotEmpty;
+    if (!_connected) return;
+    final generation = _connectionGeneration;
+    if (resumedHandshake && !_helloAttempted) {
+      if (!canAnswerRequests && buildHelloRequest == null) return;
+      _helloAttempted = true;
+      if (canAnswerRequests) _serverRequestsAdvertised = true;
+      _handshakeInFlight = true;
+      _handshakeFlight = _runFoldedHello(
+        generation,
+        canAnswerRequests: canAnswerRequests,
+      );
+      unawaited(_handshakeFlight);
       return;
     }
+    if (_serverRequestsAdvertised || !canAnswerRequests) return;
     _serverRequestsAdvertised = true;
+    _handshakeFlight = _sendClientCapabilities(generation);
+    unawaited(_handshakeFlight);
+  }
+
+  /// Folded post-upgrade handshake (`client.hello`, `canonical_hello.py:84`):
+  /// combines `client.capabilities`, every session's replay window and
+  /// `open_requests` into ONE round trip when `gateway.ready` advertised
+  /// `resumed_handshake: true`. Falls back to `client.capabilities` on the
+  /// same socket (never redialing) if the backend refuses or times out
+  /// `client.hello`.
+  Future<void> _runFoldedHello(
+    int generation, {
+    required bool canAnswerRequests,
+  }) async {
+    final request =
+        buildHelloRequest?.call() ??
+        ClientHelloRequest(serverRequests: canAnswerRequests);
+    if (request.serverRequests) {
+      _serverRequestsAdvertised = true;
+    }
+    try {
+      final reply = await send(
+        'client.hello',
+        request.toParams(),
+        timeout: helloTimeout,
+        includeProfile: false,
+      );
+      if (_connectionGeneration != generation) return;
+      if (reply['error'] != null) {
+        if (canAnswerRequests) {
+          await _sendClientCapabilities(generation, timeout: helloTimeout);
+        }
+        if (_connectionGeneration != generation) return;
+        _handshakeInFlight = false;
+        onHelloUnsupported?.call();
+        return;
+      }
+      final result = reply['result'];
+      final handshake = SessionResumedHandshake.fromResult(result);
+      _adoptClientCapabilities(
+        result is Map ? result['capabilities_result'] : null,
+        generation,
+      );
+      if (handshake.skinEtag.isNotEmpty) {
+        _skinEtag = handshake.skinEtag;
+      }
+      if (handshake.openRequests.isNotEmpty) {
+        deliverOpenRequests(handshake.openRequests);
+      }
+      _handshakeInFlight = false;
+      onHelloResult?.call(handshake);
+    } catch (_) {
+      if (_connectionGeneration != generation) return;
+      if (canAnswerRequests) {
+        await _sendClientCapabilities(generation, timeout: helloTimeout);
+      }
+      if (_connectionGeneration != generation) return;
+      _handshakeInFlight = false;
+      onHelloUnsupported?.call();
+    } finally {
+      if (_connectionGeneration == generation) {
+        _handshakeInFlight = false;
+      }
+    }
+  }
+
+  /// Legacy handshake (`client.capabilities`, `liveness.py:137`): kept byte
+  /// for byte for gateways that do not advertise `resumed_handshake: true`.
+  Future<void> _sendClientCapabilities(
+    int generation, {
+    Duration timeout = const Duration(seconds: 30),
+  }) async {
     // This method is connection-scoped, not profile-scoped. Older gateways
     // answer -32601; deliberately ignore that response so they keep working.
+    try {
+      final reply = await send(
+        'client.capabilities',
+        const {'server_requests': true},
+        timeout: timeout,
+        includeProfile: false,
+      );
+      if (_connectionGeneration != generation) return;
+      if (reply['error'] != null) return;
+      _adoptClientCapabilities(reply['result'], generation);
+    } catch (_) {}
+  }
+
+  void _adoptClientCapabilities(Object? raw, int generation) {
+    if (_connectionGeneration != generation) return;
+    final parsed = ClientCapabilities.tryParse(raw);
+    _clientCapabilities = parsed;
+    _activityAccepted = parsed?.clientActivity ?? false;
+    if (parsed?.clientToolsets == true) {
+      unawaited(_declareClientToolsets(generation));
+    }
+  }
+
+  /// Reads canonical authority identity and capability tokens via
+  /// `runtime.describe` (`canonical.py:424`, `gateway/session_controls.py:629`).
+  ///
+  /// Cached per socket generation. Returns `null` cleanly (with no error
+  /// noise) when the gateway lacks the method (`-32601`) or is disconnected.
+  Future<RuntimeDescription?> describeRuntime({
+    Duration timeout = const Duration(seconds: 10),
+  }) {
+    final existing = _runtimeDescription;
+    if (existing != null) return Future<RuntimeDescription?>.value(existing);
+    if (_runtimeDescribeUnsupported || !_connected) {
+      return Future<RuntimeDescription?>.value(null);
+    }
+    final inFlight = _runtimeDescribeFlight;
+    if (inFlight != null) return inFlight;
     final generation = _connectionGeneration;
-    unawaited(
-      send('client.capabilities', const {
-        'server_requests': true,
-      }, includeProfile: false).then<void>((reply) {
-        if (_connectionGeneration == generation) {
-          _activityAccepted = switch (reply['result']) {
-            {'client_activity': true} => true,
-            _ => false,
-          };
-          if (reply['result'] case {'client_toolsets': true}) {
-            unawaited(_declareClientToolsets(generation));
+    final flight = () async {
+      try {
+        final reply = await send(
+          'runtime.describe',
+          const <String, dynamic>{},
+          includeProfile: false,
+          timeout: timeout,
+        );
+        if (_connectionGeneration != generation) return null;
+        final error = reply['error'];
+        if (error != null) {
+          if (_isUnknownMethodError(error)) {
+            _runtimeDescribeUnsupported = true;
           }
+          return null;
         }
-      }, onError: (_, _) {}),
-    );
+        final parsed = RuntimeDescription.tryParse(reply['result']);
+        if (parsed != null) _runtimeDescription = parsed;
+        return parsed;
+      } catch (_) {
+        return null;
+      } finally {
+        if (_connectionGeneration == generation) {
+          _runtimeDescribeFlight = null;
+        }
+      }
+    }();
+    return _runtimeDescribeFlight = flight;
+  }
+
+  /// Reads build-level gateway capabilities via `gateway.capabilities`
+  /// (`liveness.py:36`, `tui_gateway/methods_voice.py:518`).
+  ///
+  /// Cached per socket generation. Returns `null` cleanly (with no error
+  /// noise) when the gateway lacks the method (`-32601`) or is disconnected.
+  Future<GatewayCapabilities?> fetchGatewayCapabilities({
+    Duration timeout = const Duration(seconds: 10),
+  }) {
+    final existing = _gatewayCapabilities;
+    if (existing != null) return Future<GatewayCapabilities?>.value(existing);
+    if (_gatewayCapabilitiesUnsupported || !_connected) {
+      return Future<GatewayCapabilities?>.value(null);
+    }
+    final inFlight = _gatewayCapabilitiesFlight;
+    if (inFlight != null) return inFlight;
+    final generation = _connectionGeneration;
+    final flight = () async {
+      try {
+        final reply = await send(
+          'gateway.capabilities',
+          const <String, dynamic>{},
+          includeProfile: false,
+          timeout: timeout,
+        );
+        if (_connectionGeneration != generation) return null;
+        final error = reply['error'];
+        if (error != null) {
+          if (_isUnknownMethodError(error)) {
+            _gatewayCapabilitiesUnsupported = true;
+          }
+          return null;
+        }
+        final parsed = GatewayCapabilities.tryParse(reply['result']);
+        if (parsed != null) _gatewayCapabilities = parsed;
+        return parsed;
+      } catch (_) {
+        return null;
+      } finally {
+        if (_connectionGeneration == generation) {
+          _gatewayCapabilitiesFlight = null;
+        }
+      }
+    }();
+    return _gatewayCapabilitiesFlight = flight;
+  }
+
+  static bool _isUnknownMethodError(Object? error) {
+    if (error is! Map) return false;
+    if (error['code'] == -32601) return true;
+    final message = error['message']?.toString().toLowerCase() ?? '';
+    return message.contains('unknown method') ||
+        message.contains('method not found');
   }
 
   /// Phone use: tell a backend that supports client-executed toolsets that this
@@ -943,6 +1296,35 @@ class WsClient {
     }, includeProfile: false).then<void>((_) {}, onError: (_, _) {});
   }
 
+  void _rememberOpenServerRequest(String id, {String? sessionId}) {
+    _openServerRequestIds.remove(id);
+    _openServerRequestIds.add(id);
+    if (sessionId != null && sessionId.isNotEmpty) {
+      _openServerRequestSessions[id] = sessionId;
+    }
+    while (_openServerRequestIds.length > _maxOpenServerRequests) {
+      final oldest = _openServerRequestIds.first;
+      _openServerRequestIds.remove(oldest);
+      _openServerRequestSessions.remove(oldest);
+    }
+  }
+
+  void _forgetOpenServerRequest(String id) {
+    _openServerRequestIds.remove(id);
+    _openServerRequestSessions.remove(id);
+  }
+
+  void _forgetOpenServerRequestsForSession(String sessionId) {
+    if (sessionId.isEmpty) return;
+    final stale = [
+      for (final entry in _openServerRequestSessions.entries)
+        if (entry.value == sessionId) entry.key,
+    ];
+    for (final id in stale) {
+      _forgetOpenServerRequest(id);
+    }
+  }
+
   /// Whether a view took the request.
   bool _deliverServerRequest(
     String id,
@@ -955,34 +1337,84 @@ class WsClient {
     // `clarify.respond`. It cannot be failed either: other viewers may still
     // answer it.
     final prompt = sessionAuthority && _canonical.holdsPrompt(id);
+    final generation = _connectionGeneration;
     final request = GatewayServerRequest._(
       id: id,
       method: method,
       params: Map<String, dynamic>.from(params),
       replayed: replayed,
+      respondGuarded: prompt
+          ? (result, maySend) {
+              bool current() =>
+                  _connectionGeneration == generation && maySend();
+              if (!current()) return false;
+              final sent = _answerCanonicalPrompt(
+                id,
+                method,
+                result,
+                maySend: current,
+              );
+              if (sent) _forgetOpenServerRequest(id);
+              return sent;
+            }
+          : null,
       respond: prompt
-          ? (result) => _answerCanonicalPrompt(id, method, result)
-          : (result) => _sendServerResponse(id, result: result),
+          ? (result) {
+              if (_connectionGeneration != generation) return false;
+              final sent = _answerCanonicalPrompt(id, method, result);
+              if (sent) _forgetOpenServerRequest(id);
+              return sent;
+            }
+          : (result) {
+              final sent = _sendServerResponse(
+                id,
+                result: result,
+                expectedGeneration: generation,
+              );
+              if (sent) _forgetOpenServerRequest(id);
+              return sent;
+            },
       fail: prompt
-          ? (_, _) => true
-          : (code, message) => _sendServerResponse(
-              id,
-              error: {'code': code, 'message': message},
-            ),
+          ? (_, _) {
+              if (_connectionGeneration != generation) return false;
+              _forgetOpenServerRequest(id);
+              return true;
+            }
+          : (code, message) {
+              final sent = _sendServerResponse(
+                id,
+                error: {'code': code, 'message': message},
+                expectedGeneration: generation,
+              );
+              if (sent) _forgetOpenServerRequest(id);
+              return sent;
+            },
     );
     if (method == 'preview.read' || method == 'preview.act') {
       try {
+        // 1. Live Agent Browser for this session gets first refusal.
+        if (onAgentBrowserRequest?.call(request, fallbackOnly: false) == true) {
+          return true;
+        }
+        // 2. Existing synchronous reader path runs unchanged.
         final answer = previewPeers.answer(method, params, replayed: replayed);
         if (answer != null) {
           request.respond(answer);
-        } else {
-          request.fail(-32601, 'No shared preview for this operation');
+          return true;
         }
+        // 3. Owning chat answers explicit disabled/unsupported JSON errors,
+        //    unless a shared reader declined the operation.
+        if (!previewPeers.shares(params['session_id']) &&
+            onAgentBrowserRequest?.call(request, fallbackOnly: true) == true) {
+          return true;
+        }
+        request.fail(-32601, 'No shared preview for this operation');
       } catch (_) {
         request.fail(-32603, 'Preview unavailable');
       }
       return true;
     }
+    _rememberOpenServerRequest(id, sessionId: params['session_id']?.toString());
     for (final handler in List.of(_requestHandlers[method] ?? const [])) {
       try {
         if (handler(request)) return true;
@@ -992,16 +1424,19 @@ class WsClient {
     }
     final listener = onServerRequest;
     if (listener == null) {
+      _forgetOpenServerRequest(id);
       request.fail(-32601, 'no handler for server request: $method');
       return false;
     }
     try {
       if (!listener(request)) {
+        _forgetOpenServerRequest(id);
         request.fail(-32601, 'no handler for server request: $method');
         return false;
       }
       return true;
     } catch (_) {
+      _forgetOpenServerRequest(id);
       request.fail(-32603, 'server request handler crashed: $method');
       return false;
     }
@@ -1013,9 +1448,12 @@ class WsClient {
   bool _answerCanonicalPrompt(
     String id,
     String kind,
-    Map<String, dynamic> result,
-  ) {
-    if (!_connected || _channel == null) return false;
+    Map<String, dynamic> result, {
+    bool Function()? maySend,
+  }) {
+    if (!_connected || _channel == null || maySend?.call() == false) {
+      return false;
+    }
     final Map<String, dynamic> params;
     if (kind == 'approval') {
       final choice = result['choice'];
@@ -1033,16 +1471,20 @@ class WsClient {
       params = {'prompt_id': id, 'answer': answer?.toString() ?? ''};
     }
     unawaited(
-      send(
+      sendGuarded(
         kind == 'approval' ? 'approval.respond' : 'clarify.respond',
         params,
+        maySend: maySend,
       ).then<void>((_) {}, onError: (_, _) {}),
     );
     return true;
   }
 
-  /// Re-deliver unanswered requests returned by `session.resume` or event
-  /// replay after the caller has restored its runtime-to-local session map.
+  /// Re-deliver unanswered requests returned by `session.resume`, `client.hello`
+  /// or event replay after the caller has restored its runtime-to-local session
+  /// map. Entries already open on this socket generation are skipped so a
+  /// request delivered by `client.hello` is never delivered a second time by a
+  /// follow-up replay or resume on the same socket.
   void deliverOpenRequests(Iterable<dynamic> snapshots) {
     for (final raw in snapshots) {
       if (raw is! Map) continue;
@@ -1051,6 +1493,7 @@ class WsClient {
       final method = entry['method'];
       final rawParams = entry['params'];
       if (id is! String || method is! String) continue;
+      if (_openServerRequestIds.contains(id)) continue;
       _deliverServerRequest(
         id,
         method,
@@ -1064,7 +1507,12 @@ class WsClient {
     String id, {
     Map<String, dynamic>? result,
     Map<String, dynamic>? error,
+    int? expectedGeneration,
   }) {
+    if (expectedGeneration != null &&
+        expectedGeneration != _connectionGeneration) {
+      return false;
+    }
     final channel = _channel;
     if (channel == null || channel.closeCode != null) return false;
     channel.sink.add(
@@ -1085,6 +1533,10 @@ class WsClient {
     if (pinned == null) {
       _gatewayReadyCanonical = canonical;
       _gatewayReadyFrame = frame;
+      // Start the post-ready handshake (`client.hello` or `client.capabilities`)
+      // before notifying ready observers so `client.hello` is always the first
+      // frame on the wire and `handshakeCompleted` tracks it immediately.
+      _advertiseServerRequestSupport();
       final ready = _gatewayReadyCompleter;
       if (ready != null && !ready.isCompleted) ready.complete(frame);
       try {
@@ -1181,12 +1633,45 @@ class WsClient {
         payload['session_authority'] == true;
   }
 
+  /// Whether a `gateway.ready` frame advertises the folded `client.hello`
+  /// handshake (`resumed_handshake: true`, `events.py:73`).
+  static bool readyFrameHasResumedHandshake(Map<String, dynamic>? frame) {
+    final params = frame?['params'];
+    final payload = params is Map<String, dynamic> ? params['payload'] : null;
+    return payload is Map<String, dynamic> &&
+        payload['resumed_handshake'] == true;
+  }
+
+  /// Whether a `gateway.ready` frame advertises live change-watcher events
+  /// (`change_events: true`, `events.py:57`).
+  static bool readyFrameHasChangeEvents(Map<String, dynamic>? frame) {
+    final params = frame?['params'];
+    final payload = params is Map<String, dynamic> ? params['payload'] : null;
+    return payload is Map<String, dynamic> && payload['change_events'] == true;
+  }
+
+  /// The `skin_etag` advertised on `gateway.ready` (`events.py:66`), if any.
+  static String? readyFrameSkinEtag(Map<String, dynamic>? frame) {
+    final params = frame?['params'];
+    final payload = params is Map<String, dynamic> ? params['payload'] : null;
+    final etag = payload is Map<String, dynamic> ? payload['skin_etag'] : null;
+    return etag is String && etag.trim().isNotEmpty ? etag.trim() : null;
+  }
+
   /// Whether this socket's gateway routes session RPCs through the canonical
   /// session authority (Hermes 0.23+). Its params models forbid legacy-only
   /// keys (`inline_images` on resume) and enum values (`source: 'desktop'`
   /// on create), so callers must send the canonical shapes instead (#291).
   bool get sessionAuthority =>
       readyFrameHasSessionAuthority(_gatewayReadyFrame);
+
+  /// Whether this connection advertises the folded `client.hello` handshake.
+  bool get resumedHandshake =>
+      readyFrameHasResumedHandshake(_gatewayReadyFrame);
+
+  /// Whether this connection advertises live change-watcher broadcasts.
+  bool get changeEventsAvailable =>
+      readyFrameHasChangeEvents(_gatewayReadyFrame);
 
   /// Wait for the capability-bearing greeting emitted by this exact socket.
   Future<Map<String, dynamic>> waitForGatewayReady({
@@ -1224,6 +1709,57 @@ class WsClient {
       event.envelope['execution_generation'],
     );
     _sessionRevisions.noteEvent(event.type, event.sessionId, event.data);
+    if (event.type == 'request.cancel') {
+      final cancelledId =
+          (event.data['id'] ??
+                  event.data['request_id'] ??
+                  event.data['prompt_id'])
+              ?.toString();
+      if (cancelledId != null && cancelledId.isNotEmpty) {
+        _forgetOpenServerRequest(cancelledId);
+      }
+    }
+    if (event.type == 'approval.cancelled') {
+      final cancelled = ApprovalCancelledEvent.fromEvent(event);
+      if (cancelled != null) {
+        if (cancelled.requestIds.isNotEmpty) {
+          for (final id in cancelled.requestIds) {
+            _forgetOpenServerRequest(id);
+          }
+        } else {
+          _forgetOpenServerRequestsForSession(cancelled.sessionId);
+        }
+        if (sessionAuthority) {
+          _canonical.cancelApprovals(
+            sessionId: cancelled.sessionId,
+            requestIds: cancelled.requestIds,
+          );
+        }
+      }
+      _dispatchToListeners(event);
+      return;
+    }
+    if (event.type == 'session.reclaimed') {
+      final reclaimed = SessionReclaimedEvent.fromEvent(event);
+      if (reclaimed != null && reclaimed.sessionId.isNotEmpty) {
+        final runtimeId = reclaimed.sessionId;
+        _forgetOpenServerRequestsForSession(runtimeId);
+        _executionGenerations.remove(runtimeId);
+        _sessionRevisions.forget(runtimeId);
+        if (sessionAuthority) {
+          _canonical.clearSession(runtimeId);
+        }
+        final before = _workspaceBindings.length;
+        _workspaceBindings.removeWhere(
+          (_, binding) => binding.runtimeId == runtimeId,
+        );
+        if (_workspaceBindings.length != before) {
+          _notifyWorkspaceBindings();
+        }
+      }
+      _dispatchToListeners(event);
+      return;
+    }
     if (sessionAuthority) {
       final canonical = _canonical;
       canonical.noteEvent(event.type, event.sessionId, event.data);
@@ -1250,6 +1786,7 @@ class WsClient {
       }
       final settled = canonical.settlePromptEvent(event.type, event.data);
       if (settled != null) {
+        _forgetOpenServerRequest(settled);
         _dispatchToListeners(event);
         // Answered here or by another viewer: the card comes down.
         _dispatchToListeners(
@@ -1290,7 +1827,10 @@ class WsClient {
     final type = event.type;
     if (type == 'approval.request' || type == 'clarify.request') {
       final id = event.data['prompt_id'];
-      if (id is String && canonical.holdsPrompt(id)) return true;
+      if (id is String &&
+          (canonical.holdsPrompt(id) || _openServerRequestIds.contains(id))) {
+        return true;
+      }
       final prompt = canonical.adoptPromptEvent(
         type,
         event.sessionId,
@@ -1308,6 +1848,7 @@ class WsClient {
     }
     final settled = canonical.settlePromptEvent(type, event.data);
     if (settled == null) return false;
+    _forgetOpenServerRequest(settled);
     _dispatchToListeners(
       StreamEvent(
         type: 'request.cancel',
@@ -1442,7 +1983,90 @@ class WsClient {
     Duration timeout = const Duration(seconds: 30),
     void Function()? onSent,
     bool includeProfile = true,
+  }) => sendGuarded(
+    method,
+    params,
+    timeout: timeout,
+    onSent: onSent,
+    includeProfile: includeProfile,
+  );
+
+  /// Sends [method] while enforcing [maySend] both before and after any
+  /// in-flight resume handshake await immediately prior to wire dispatch.
+  Future<Map<String, dynamic>> sendGuarded(
+    String method,
+    Map<String, dynamic> params, {
+    Duration timeout = const Duration(seconds: 30),
+    void Function()? onSent,
+    bool includeProfile = true,
+    bool Function()? maySend,
   }) {
+    if (maySend != null && !maySend()) {
+      return Future.error(StateError('Request superseded'));
+    }
+    if (resumedHandshake &&
+        _handshakeInFlight &&
+        method != 'client.hello' &&
+        method != 'client.capabilities') {
+      return _sendAfterHandshake(
+        method,
+        params,
+        timeout: timeout,
+        onSent: onSent,
+        includeProfile: includeProfile,
+        maySend: maySend,
+      );
+    }
+    return _sendNow(
+      method,
+      params,
+      timeout: timeout,
+      onSent: onSent,
+      includeProfile: includeProfile,
+      maySend: maySend,
+    );
+  }
+
+  Future<Map<String, dynamic>> _sendAfterHandshake(
+    String method,
+    Map<String, dynamic> params, {
+    required Duration timeout,
+    required void Function()? onSent,
+    required bool includeProfile,
+    bool Function()? maySend,
+  }) async {
+    final generation = _connectionGeneration;
+    final flight = _handshakeFlight;
+    if (flight != null) {
+      await flight;
+    }
+    if (maySend != null && !maySend()) {
+      throw StateError('Request superseded');
+    }
+    if (_connectionGeneration != generation || !_connected) {
+      throw Exception('Not connected');
+    }
+    return _sendNow(
+      method,
+      params,
+      timeout: timeout,
+      onSent: onSent,
+      includeProfile: includeProfile,
+      maySend: maySend,
+    );
+  }
+
+  Future<Map<String, dynamic>> _sendNow(
+    String method,
+    Map<String, dynamic> params, {
+    required Duration timeout,
+    required void Function()? onSent,
+    required bool includeProfile,
+    bool Function()? maySend,
+  }) {
+    if (maySend != null && !maySend()) {
+      return Future.error(StateError('Request superseded'));
+    }
     if (!sessionAuthority) {
       return _sendRequest(
         method,
@@ -1480,6 +2104,7 @@ class WsClient {
       timeout: timeout,
       onSent: onSent,
       includeProfile: includeProfile,
+      maySend: maySend,
     );
   }
 
@@ -1489,6 +2114,7 @@ class WsClient {
     required Duration timeout,
     required void Function()? onSent,
     required bool includeProfile,
+    bool Function()? maySend,
   }) {
     if (!_connected || _channel == null) {
       return Future.error(Exception('Not connected'));
@@ -1499,13 +2125,18 @@ class WsClient {
       params,
       // The caller's own request reports when it was written; a read the
       // guard adds first (the session's fences) does not.
-      wire: (wireMethod, wireParams, {required bool own}) => _sendRequest(
-        wireMethod,
-        wireParams,
-        timeout: timeout,
-        onSent: own ? onSent : null,
-        includeProfile: includeProfile,
-      ),
+      wire: (wireMethod, wireParams, {required bool own}) {
+        if (maySend != null && !maySend()) {
+          return Future.error(StateError('Request superseded'));
+        }
+        return _sendRequest(
+          wireMethod,
+          wireParams,
+          timeout: timeout,
+          onSent: own ? onSent : null,
+          includeProfile: includeProfile,
+        );
+      },
       noteGeneration: _noteExecutionGeneration,
       // A replaced socket starts with no canonical state: an answer from
       // the old one is passed through untouched.
@@ -2078,6 +2709,93 @@ class WsClient {
     }
   }
 
+  /// Tells the backend that an approval card is actually on screen so its
+  /// timeout clock starts (`approval.received`,
+  /// `hermes-agent/tui_gateway/contracts/prompt_voice.py:320-329`,
+  /// `gateway/session_ancillary.py:203-225`).
+  ///
+  /// Returns whether the gateway acknowledged the receipt. Swallows `-32601`
+  /// (older gateway) and session-gone/transport errors with no error noise.
+  Future<bool> acknowledgeApprovalReceived({
+    required String sessionId,
+    required String requestId,
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
+    final sid = sessionId.trim();
+    final rid = requestId.trim();
+    if (sid.isEmpty ||
+        rid.isEmpty ||
+        !_connected ||
+        _approvalReceivedUnsupported) {
+      return false;
+    }
+    final generation = _connectionGeneration;
+    try {
+      final reply = await send('approval.received', {
+        'session_id': sid,
+        'request_id': rid,
+      }, timeout: timeout);
+      if (_connectionGeneration != generation) return false;
+      final error = reply['error'];
+      if (error != null) {
+        if (_isUnknownMethodError(error)) {
+          _approvalReceivedUnsupported = true;
+        }
+        return false;
+      }
+      final result = reply['result'];
+      return result is Map && result['acknowledged'] == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Answers an open server→client request from a client that missed the
+  /// original request frame (`request.answer`,
+  /// `hermes-agent/tui_gateway/contracts/prompt_voice.py:291-302`,
+  /// `tui_gateway/methods_prompt.py:1337-1350`).
+  ///
+  /// Returns [OpenRequestAnswerStatus.unsupported] cleanly (with no throw)
+  /// when the gateway answers `-32601` or is disconnected.
+  Future<OpenRequestAnswerStatus> answerOpenRequest({
+    required String id,
+    required Map<String, dynamic> result,
+    Duration timeout = const Duration(seconds: 30),
+    bool Function()? maySend,
+  }) async {
+    final requestId = id.trim();
+    if (requestId.isEmpty || !_connected || _requestAnswerUnsupported) {
+      return OpenRequestAnswerStatus.unsupported;
+    }
+    final generation = _connectionGeneration;
+    final reply = await sendGuarded(
+      'request.answer',
+      {'id': requestId, 'result': result},
+      timeout: timeout,
+      maySend: maySend,
+    );
+    if (_connectionGeneration != generation) {
+      return OpenRequestAnswerStatus.expired;
+    }
+    final error = reply['error'];
+    if (error != null) {
+      if (_isUnknownMethodError(error)) {
+        _requestAnswerUnsupported = true;
+        return OpenRequestAnswerStatus.unsupported;
+      }
+      throw _gatewayResponseError(
+        'request.answer',
+        error,
+        fallbackMessage: 'Gateway request.answer failed',
+      );
+    }
+    final body = reply['result'];
+    final status = body is Map ? body['status']?.toString() : null;
+    return status == 'ok'
+        ? OpenRequestAnswerStatus.ok
+        : OpenRequestAnswerStatus.expired;
+  }
+
   /// Resolves the single in-flight Hermes approval for one gateway session.
   Future<void> respondToApproval({
     required String sessionId,
@@ -2134,6 +2852,7 @@ class WsClient {
     required String answer,
     String? questionId,
     bool lockAnswer = false,
+    bool Function()? maySend,
   }) async {
     if (requestId.trim().isEmpty) {
       throw ArgumentError.value(
@@ -2151,7 +2870,7 @@ class WsClient {
       throw ArgumentError('questionId is required to lock a clarify answer');
     }
     final method = lockAnswer ? 'clarify.lock' : 'clarify.respond';
-    final response = await send(method, params);
+    final response = await sendGuarded(method, params, maySend: maySend);
     final error = response['error'];
     if (error != null) {
       throw _gatewayResponseError(
@@ -2554,6 +3273,7 @@ class WsClient {
 
   /// Close the connection.
   void close() {
+    _servesEvents[this] = null;
     if (!_connected && _channel == null) return;
     final generation = _connectionGeneration;
     final channel = _channel;

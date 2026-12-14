@@ -10,10 +10,16 @@ class WindowsToastTarget {
     this.mutation, {
     this.profile,
     this.hasProfile = false,
+    this.isFreeModelsRoute = false,
+    this.freeModelsProvider,
+    this.freeModelsModelId,
+    this.freeModelsFilter,
   });
   final String connectionId, sessionId, account, mutation;
   final String? profile;
   final bool hasProfile;
+  final bool isFreeModelsRoute;
+  final String? freeModelsProvider, freeModelsModelId, freeModelsFilter;
   static WindowsToastTarget? capture(
     SavedConnection? origin,
     String? id,
@@ -37,6 +43,30 @@ class WindowsToastTarget {
       scope['approvalMutation']!,
       profile: normalizeServerProfile(origin.gatewayProfile),
       hasProfile: true,
+    );
+  }
+
+  static WindowsToastTarget? captureFreeModels(
+    SavedConnection origin, {
+    required String provider,
+    String? modelId,
+    required String filter,
+  }) {
+    if (!isWindowsPlatform || ConnectionMutationBarrier.isPending(origin.id)) {
+      return null;
+    }
+    final scope = NotificationApprovalAuthority.origin(origin);
+    return WindowsToastTarget(
+      origin.id,
+      '',
+      scope['approvalAccount']!,
+      scope['approvalMutation']!,
+      profile: normalizeServerProfile(origin.gatewayProfile),
+      hasProfile: true,
+      isFreeModelsRoute: true,
+      freeModelsProvider: provider,
+      freeModelsModelId: modelId,
+      freeModelsFilter: filter,
     );
   }
 
@@ -87,6 +117,12 @@ class WindowsToastTarget {
     'mutation': mutation,
     if (hasProfile) 'hasProfile': true,
     if (hasProfile && profile != null) 'profile': profile,
+    if (isFreeModelsRoute) ...{
+      'route': 'free_models',
+      'freeModelsProvider': freeModelsProvider,
+      'freeModelsModelId': freeModelsModelId,
+      'freeModelsFilter': freeModelsFilter,
+    },
   };
   static WindowsToastTarget? decode(Object? value) {
     if (value case {
@@ -95,11 +131,12 @@ class WindowsToastTarget {
       'account': String account,
       'mutation': String mutation,
     }) {
+      final rawMap = value as Map;
+      final freeModels = rawMap['route'] == 'free_models';
       if (id.isNotEmpty &&
-          session.isNotEmpty &&
+          (session.isNotEmpty || freeModels) &&
           session != '__new__' &&
           session.length <= 512) {
-        final rawMap = value as Map;
         final hasProfile =
             rawMap['hasProfile'] == true || rawMap.containsKey('profile');
         final profile = normalizeServerProfile(rawMap['profile']?.toString());
@@ -110,6 +147,10 @@ class WindowsToastTarget {
           mutation,
           profile: profile,
           hasProfile: hasProfile,
+          isFreeModelsRoute: freeModels,
+          freeModelsProvider: rawMap['freeModelsProvider'] as String?,
+          freeModelsModelId: rawMap['freeModelsModelId'] as String?,
+          freeModelsFilter: rawMap['freeModelsFilter'] as String?,
         );
       }
     }
@@ -119,9 +160,22 @@ class WindowsToastTarget {
 
 /// Windows can only navigate, never answer. Not an FLN action payload.
 class WindowsToastResponse extends NotificationResponse {
-  const WindowsToastResponse(this.target)
+  WindowsToastResponse(this.target)
     : super(
         notificationResponseType: NotificationResponseType.selectedNotification,
+        payload: target.isFreeModelsRoute
+            ? jsonEncode({
+                'route': 'free_models',
+                'connectionId': target.connectionId,
+                'profile': target.profile,
+                'profileScoped': target.hasProfile,
+                'approvalAccount': target.account,
+                'approvalMutation': target.mutation,
+                'freeModelsProvider': target.freeModelsProvider,
+                'freeModelsModelId': target.freeModelsModelId,
+                'freeModelsFilter': target.freeModelsFilter,
+              })
+            : null,
       );
   final WindowsToastTarget target;
 }
@@ -268,6 +322,10 @@ class WindowsToastSink implements TurnNotificationSink {
         strings.background_task_completed,
       HermesNotificationKind.plugin => strings.plugin_notifications,
       HermesNotificationKind.credits => strings.credit_notifications,
+      HermesNotificationKind.newFreeModels =>
+        strings.ng_free_models_notify_new_title,
+      HermesNotificationKind.assignedFreeModelUnavailable =>
+        strings.ng_free_models_notify_unavailable_title,
       null =>
         test
             ? strings.test_notification_body
@@ -414,6 +472,10 @@ class WindowsToastSink implements TurnNotificationSink {
           mutation,
           profile: target.profile,
           hasProfile: target.hasProfile,
+          isFreeModelsRoute: target.isFreeModelsRoute,
+          freeModelsProvider: target.freeModelsProvider,
+          freeModelsModelId: target.freeModelsModelId,
+          freeModelsFilter: target.freeModelsFilter,
         ),
       );
     });

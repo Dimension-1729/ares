@@ -19,6 +19,8 @@ if [ -d "$real/Flutter.framework" ]; then
   xcrun swiftc -sdk "$sdk" -target "$target" -typecheck -F "$real" \
     -warnings-as-errors \
     "$root/ios/Runner/SceneDelegate.swift" \
+    "$root/ios/Runner/FreeModelsBackgroundRefresh.swift" \
+    "$root"/ios/Runner/PhoneUse/*.swift \
     "$root/apple/AresApple.swift"
   echo "iOS SceneDelegate + AresApple Swift type-check against the real Flutter.framework ($target)"
 else

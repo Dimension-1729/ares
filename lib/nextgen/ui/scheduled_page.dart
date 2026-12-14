@@ -1,8 +1,13 @@
 // Scheduled jobs (`/api/cron/jobs`): list, create, run now, pause/resume,
 // delete, and each job's past runs (opening a run opens its chat).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/models/session.dart';
+import '../data/routines_inbox.dart';
+import '../../core/services/live_change_refresher.dart';
+import '../data/nextgen_gateway.dart';
 import '../theme/nextgen_theme.dart';
 import 'nextgen_scope.dart';
 import 'sessions_sidebar.dart';
@@ -44,24 +49,72 @@ String ngWhen(DateTime? t) {
 }
 
 class NgScheduledPage extends StatefulWidget {
-  const NgScheduledPage({super.key, required this.onOpenSession});
+  const NgScheduledPage({
+    super.key,
+    required this.onOpenSession,
+    this.inboxModel,
+    this.onOpenInbox,
+  });
   final ValueChanged<Session> onOpenSession;
+  final NgRoutinesInboxModel? inboxModel;
+  final VoidCallback? onOpenInbox;
 
   @override
   State<NgScheduledPage> createState() => _NgScheduledPageState();
 }
 
-class _NgScheduledPageState extends State<NgScheduledPage> {
+class _NgScheduledPageState extends State<NgScheduledPage>
+    with WidgetsBindingObserver {
   List<Map<String, dynamic>>? _jobs;
   String? _error;
+  NextGenGateway? _gateway;
+  StreamSubscription<dynamic>? _eventsSub;
+  LiveChangeRefresher? _refresher;
+  bool _appActive = true;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _refresher = LiveChangeRefresher(
+      refresh: _load,
+      isVisible: () => isWidgetRouteVisible(
+        context,
+        mounted: mounted,
+        appActive: _appActive,
+      ),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final gateway = NgScope.of(context).gateway;
+    if (identical(gateway, _gateway)) return;
+    unawaited(_eventsSub?.cancel());
+    _gateway = gateway;
+    _eventsSub = gateway.events.listen((event) {
+      if (event.type == 'cron.changed') _refresher?.notify();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) _refresher?.cancelPending();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_eventsSub?.cancel());
+    _refresher?.dispose();
+    super.dispose();
+  }
+
   Future<void> _load() async {
+    if (!mounted) return;
     try {
       final jobs = await NgScope.of(context).gateway.dashboard.getCronJobs();
       if (mounted) {
@@ -89,6 +142,27 @@ class _NgScheduledPageState extends State<NgScheduledPage> {
     final jobs = _jobs;
     return NgPage(
       title: ngL.ng_scheduled,
+      actions: [
+        if (widget.inboxModel != null && widget.onOpenInbox != null)
+          ListenableBuilder(
+            listenable: widget.inboxModel!,
+            builder: (context, _) {
+              final inbox = widget.inboxModel!;
+              if (!inbox.available) return const SizedBox.shrink();
+              final unread = inbox.unreadCount;
+              return IconButton(
+                key: const ValueKey('ng-scheduled-open-inbox'),
+                tooltip: ngL.ng_h1se_inbox_title,
+                onPressed: widget.onOpenInbox,
+                icon: Badge(
+                  isLabelVisible: unread > 0,
+                  label: Text('$unread'),
+                  child: Icon(Icons.inbox_outlined, color: c.text2),
+                ),
+              );
+            },
+          ),
+      ],
       floating: FloatingActionButton.extended(
         backgroundColor: c.accent,
         foregroundColor: c.onAccent,
@@ -229,10 +303,14 @@ class _JobPage extends StatefulWidget {
   State<_JobPage> createState() => _JobPageState();
 }
 
-class _JobPageState extends State<_JobPage> {
+class _JobPageState extends State<_JobPage> with WidgetsBindingObserver {
   late Map<String, dynamic> _job = widget.job;
   List<Session>? _runs;
   bool _busy = false;
+  NextGenGateway? _gateway;
+  StreamSubscription<dynamic>? _eventsSub;
+  LiveChangeRefresher? _refresher;
+  bool _appActive = true;
 
   String get _id => '${_job['id']}';
   bool get _enabled =>
@@ -241,10 +319,48 @@ class _JobPageState extends State<_JobPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _refresher = LiveChangeRefresher(
+      refresh: _load,
+      isVisible: () =>
+          !_busy &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: _appActive,
+          ),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final gateway = NgScope.of(context).gateway;
+    if (identical(gateway, _gateway)) return;
+    unawaited(_eventsSub?.cancel());
+    _gateway = gateway;
+    _eventsSub = gateway.events.listen((event) {
+      if (event.type == 'cron.changed') _refresher?.notify();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) _refresher?.cancelPending();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_eventsSub?.cancel());
+    _refresher?.dispose();
+    super.dispose();
+  }
+
   Future<void> _load() async {
+    if (!mounted) return;
     final d = NgScope.of(context).gateway.dashboard;
     try {
       final results = await Future.wait([

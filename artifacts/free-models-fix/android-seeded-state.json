@@ -1,0 +1,443 @@
+{
+  "scopeKey": "a2345da33a5144da2f0b79054fb545fea9f753ce34c32467c38598f9d632efb1",
+  "checkEpoch": 1,
+  "notificationRevision": 0,
+  "configuredProviders": [
+    {
+      "configuredSlug": "openrouter",
+      "displayName": "OpenRouter",
+      "canonicalProvider": "openrouter",
+      "pricingSupported": true,
+      "catalogSourceUrl": "https://openrouter.ai/api/v1/models?limit=500&offset=0&output_modalities=all",
+      "pricingUrl": "https://openrouter.ai/models"
+    }
+  ],
+  "baselines": {
+    "openrouter": {
+      "canonicalProvider": "openrouter",
+      "sourceUrl": "https://openrouter.ai/api/v1/models?limit=500&offset=0&output_modalities=all",
+      "hasSeededBaseline": true,
+      "records": {
+        "meta/muse-ember-1.1:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "meta/muse-ember-1.1:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "Meta: Muse Ember 1.1 (free)",
+            "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
+            "canonicalSlug": "meta/muse-ember-1.1-20261208",
+            "contextLength": 1048576,
+            "maxCompletionTokens": 524288,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text",
+              "image",
+              "video",
+              "file",
+              "audio"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/meta/muse-ember-1.1"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "~recursive/flint-latest:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "~recursive/flint-latest:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "Recursive: Flint Latest (free)",
+            "description": "This model always redirects to the latest model in the Flint family.",
+            "canonicalSlug": "~recursive/flint-latest",
+            "aliases": [
+              "recursive/flint-v1.1"
+            ],
+            "contextLength": 262144,
+            "maxCompletionTokens": 235929,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/~recursive/flint-latest"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "recursive/flint-v1.1:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "recursive/flint-v1.1:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "Recursive: Flint 1.1 (free)",
+            "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
+            "canonicalSlug": "recursive/flint-v1.1-20261202",
+            "contextLength": 262144,
+            "maxCompletionTokens": 235929,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/recursive/flint-v1.1"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "scaledown/toolcall:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "scaledown/toolcall:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "ScaleDown: Toolcall (free)",
+            "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
+            "canonicalSlug": "scaledown/toolcall-20261201",
+            "contextLength": 1000000,
+            "maxCompletionTokens": 900000,
+            "supportsTools": true,
+            "supportsReasoning": false,
+            "inputModalities": [
+              "text"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/scaledown/toolcall"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "liquid/lfm-3-1.7b:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "LiquidAI: LFM3-1.7B (free)",
+            "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
+            "canonicalSlug": "liquid/lfm-3-1.7b-20261106",
+            "contextLength": 262144,
+            "maxCompletionTokens": 8192,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/liquid/lfm-3-1.7b"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "nvidia/nemotron-3.5-super-vl:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "nvidia/nemotron-3.5-super-vl:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "NVIDIA: Nemotron 3.5 Super VL (free)",
+            "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
+            "canonicalSlug": "nvidia/nemotron-3.5-super-vl-20261015",
+            "contextLength": 1000000,
+            "maxCompletionTokens": 131072,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text",
+              "image",
+              "video"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "nvidia/nemotron-3.5-lightning:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "nvidia/nemotron-3.5-lightning:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "NVIDIA: Nemotron 3.5 Lightning (free)",
+            "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
+            "canonicalSlug": "nvidia/nemotron-3.5-lightning-20260807",
+            "contextLength": 1000000,
+            "maxCompletionTokens": 65536,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/nvidia/nemotron-3.5-lightning"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "nvidia/nemotron-3-ultra-550b-a55b:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "NVIDIA: Nemotron 3 Ultra (free)",
+            "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
+            "canonicalSlug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+            "contextLength": 1000000,
+            "maxCompletionTokens": 65536,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "NVIDIA: Nemotron 3 Nano Omni (free)",
+            "description": "NVIDIA Nemotron\u2122 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent systems. It accepts text, image, video, and...",
+            "canonicalSlug": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428",
+            "contextLength": 256000,
+            "maxCompletionTokens": 65536,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text",
+              "audio",
+              "image",
+              "video"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "google/gemma-4-26b-a4b-it:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "google/gemma-4-26b-a4b-it:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "Google: Gemma 4 26B A4B  (free)",
+            "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference \u2014 delivering near-31B quality at...",
+            "canonicalSlug": "google/gemma-4-26b-a4b-it-20260403",
+            "contextLength": 262144,
+            "maxCompletionTokens": 32768,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "image",
+              "text",
+              "video"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/google/gemma-4-26b-a4b-it"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "google/gemma-4-31b-it:free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "google/gemma-4-31b-it:free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "Google: Gemma 4 31B (free)",
+            "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
+            "canonicalSlug": "google/gemma-4-31b-it-20260402",
+            "contextLength": 262144,
+            "maxCompletionTokens": 32768,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "image",
+              "text",
+              "video"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/google/gemma-4-31b-it"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        },
+        "openrouter/free": {
+          "entry": {
+            "canonicalProvider": "openrouter",
+            "modelId": "openrouter/free",
+            "price": {
+              "classification": "free",
+              "promptPerToken": 0.0,
+              "completionPerToken": 0.0,
+              "requestPrice": 0.0,
+              "summaryLabel": "Free"
+            },
+            "displayName": "Free Models Router",
+            "description": "The simplest way to get free inference. openrouter/free is a router that selects free models at random from the models available on OpenRouter. The router smartly filters for models that...",
+            "canonicalSlug": "openrouter/free",
+            "contextLength": 200000,
+            "supportsTools": true,
+            "supportsReasoning": true,
+            "inputModalities": [
+              "text",
+              "image"
+            ],
+            "outputModalities": [
+              "text"
+            ],
+            "pricingUrl": "https://openrouter.ai/openrouter/free"
+          },
+          "status": "available",
+          "generation": 1,
+          "firstSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "lastSeenFreeAtUtc": "2026-12-11T02:48:57.813308Z",
+          "missingStrikes": 0
+        }
+      },
+      "lastAttemptAtUtc": "2026-12-11T02:48:57.813308Z",
+      "lastSuccessfulCheckAtUtc": "2026-12-11T02:48:57.813308Z",
+      "lastStatus": "complete"
+    }
+  },
+  "assignments": [],
+  "coverage": {
+    "status": "partial",
+    "mainChecked": true,
+    "fallbackChecked": true,
+    "auxiliaryChecked": true,
+    "botsChecked": false,
+    "sessionOverridesChecked": true,
+    "unavailableReasons": [
+      "Other saved gateways and unselected profiles outside the known bot roster have not been checked",
+      "Agent profiles require live workspace socket"
+    ],
+    "capturedAtUtc": "2026-12-11T02:48:57.060312Z"
+  },
+  "lastCheckAtUtc": "2026-12-11T02:48:57.813308Z",
+  "lastSuccessfulCheckAtUtc": "2026-12-11T02:48:57.813308Z"
+}

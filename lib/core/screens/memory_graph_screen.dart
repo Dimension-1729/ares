@@ -80,8 +80,16 @@ class _MemoryGraphScreenState extends State<MemoryGraphScreen> {
     });
     try {
       final target = await _bound();
-      final graph = await target.memoryGraph();
-      final layers = await target.memoryLayers();
+      late final MemoryGraph graph;
+      late final MemoryLayerStatus layers;
+      await Future.wait([
+        target.memoryGraph().then((v) {
+          graph = v;
+        }),
+        target.memoryLayers().then((v) {
+          layers = v;
+        }),
+      ]);
       if (!mounted) return;
       setState(() {
         _graph = graph;

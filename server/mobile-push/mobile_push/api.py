@@ -11,6 +11,7 @@ from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field
 
 from .config import Profile, Rejected, identifier, validate_keys
+from .groups import PublicGroups, validate_subscription
 from .scope import SessionScope
 from .store import Store
 from .transport import validate_endpoint
@@ -50,6 +51,8 @@ class Registration(StrictModel):
     event_kinds: list[Literal["turn_done", "turn_error", "input", "input_resolved"]] = Field(
         min_length=1, max_length=4
     )
+    group_rooms: list[str] = Field(default_factory=list, max_length=128)
+    group_idle: bool = False
     session_scope: Literal["explicit", "authorized"] = "explicit"
     session_ids: list[str] | None = Field(default=None, min_length=1, max_length=128)
 
@@ -106,10 +109,32 @@ def create_router(profile_source):
                 "schema": 1,
                 "registration_fence": 1,
                 "session_scope_modes": ["explicit", "authorized"],
+                **(
+                    {
+                        "group_push": {
+                            "schema": 1,
+                            "placement": "profile",
+                            "kinds": ["group_message", "group_idle"],
+                        }
+                    }
+                    if PublicGroups.supported()
+                    else {}
+                ),
                 "transports": ["webpush"],
                 "enabled": enabled,
                 "vapid_public_key": policy.public_key() if enabled else "",
             }
+
+        return guarded(read)
+
+    @router.get("/groups/{room_id}")
+    def group_access(
+        room_id: str, identity: Identity, profile: Profile = Depends(profile_for_request)
+    ):
+        def read():
+            policy = policy_for(profile, identity)
+            validate_subscription(profile, identity, policy, [room_id], False)
+            return {"schema": 1, "room_id": room_id, "placement": "profile", "allowed": True}
 
         return guarded(read)
 
@@ -131,6 +156,9 @@ def create_router(profile_source):
             # Authorisation before DNS: unauthorised callers cannot use this as a lookup oracle.
             if not scope.ready(identity, policy, profile.durable):
                 raise Rejected(403, "Session scope not authorised or not durable")
+            registration["groups"] = validate_subscription(
+                profile, identity, policy, body.group_rooms, body.group_idle
+            )
             validate_keys(body.keys.model_dump())
             validate_endpoint(body.endpoint, policy)
             return Store(profile.database).put(identity, installation_id, registration, policy)
@@ -147,7 +175,13 @@ def create_router(profile_source):
         def activate():
             policy = policy_for(profile, identity)
             return Store(profile.database).confirm(
-                identity, installation_id, body.generation, body.challenge, policy, profile.durable
+                identity,
+                installation_id,
+                body.generation,
+                body.challenge,
+                policy,
+                profile.durable,
+                profile,
             )
 
         return guarded(activate)
@@ -193,7 +227,14 @@ def create_router(profile_source):
                     )
                 bound_generation = int(generation)
             return Store(profile.database).events(
-                identity, after, limit, policy, profile.durable, installation_id, bound_generation
+                identity,
+                after,
+                limit,
+                policy,
+                profile.durable,
+                installation_id,
+                bound_generation,
+                profile,
             )
 
         return guarded(read)

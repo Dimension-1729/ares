@@ -502,7 +502,9 @@ class DisposableGitGateway {
     if (origin == null ||
         origin.contains('github.com') ||
         origin.contains('gitlab') ||
-        !(origin.startsWith('/') || origin.startsWith('file:'))) {
+        !(origin.startsWith('/') ||
+            origin.startsWith('file:') ||
+            RegExp(r'^[A-Za-z]:[/\\]').hasMatch(origin))) {
       throw _GitReject();
     }
     try {
@@ -535,7 +537,16 @@ class DisposableGitGateway {
       final base = body['base'] == null ? null : _branchName(body['base']);
       await _ok(['worktree', 'add', '-b', branch, directory, ?base]);
     }
-    return {'path': directory, 'branch': branch, 'repoRoot': root.path};
+    final listed = await _worktrees();
+    final reported = listed
+        .where((tree) => tree['branch'] == branch && tree['isMain'] != true)
+        .map((tree) => tree['path'] as String?)
+        .firstOrNull;
+    return {
+      'path': reported ?? directory,
+      'branch': branch,
+      'repoRoot': root.path,
+    };
   }
 
   Future<List<Map<String, Object?>>> _worktrees() async {

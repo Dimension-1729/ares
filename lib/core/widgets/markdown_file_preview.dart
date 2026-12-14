@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 
 import '../l10n/l10n.dart';
+import '../render/latex_math.dart';
 import '../render/rich_transcript.dart';
 import 'markdown_code_block.dart';
 import 'markdown_link_handler.dart';
@@ -130,6 +131,9 @@ class _MarkdownFilePreviewState extends State<MarkdownFilePreview> {
                               markdown: (text) => MarkdownBody(
                                 data: text,
                                 fitContent: false,
+                                blockSyntaxes: latexMarkdownBlockSyntaxes(),
+                                inlineSyntaxes: latexMarkdownInlineSyntaxes(),
+                                builders: latexMarkdownBuilders(),
                                 sizedImageBuilder: (image) =>
                                     image.alt?.isNotEmpty == true
                                     ? Text(image.alt!)

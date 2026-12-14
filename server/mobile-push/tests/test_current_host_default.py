@@ -198,7 +198,12 @@ def test_secondary_user_router_is_rejected_without_sibling_writes(env, current_h
     before = snapshot(current_host.sibling)
     for method, suffix, body in (
         ("GET", "/capabilities", None),
+        ("GET", "/groups/room-a", None),
         ("PUT", "/registrations/wrong-profile", env.body),
+        ("POST", "/registrations/wrong-profile/confirm",
+         {"generation": 1, "challenge": "not_an_authorised_proof"}),
+        ("DELETE", "/registrations/wrong-profile", None),
+        ("GET", "/events", None),
     ):
         response = current_host.client.request(
             method,

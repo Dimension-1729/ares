@@ -248,7 +248,7 @@ void main() {
       expect(native.sources.single.httpHeaders, isEmpty);
       expect(
         Uri.parse(native.sources.single.uri!).toFilePath(),
-        store.files.single.file.absolute.path,
+        store.files.single.file.absolute.uri.toFilePath(),
       );
       expect(native.plays, isEmpty);
       expect(find.byTooltip('Play'), findsOneWidget);

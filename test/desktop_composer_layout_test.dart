@@ -83,9 +83,17 @@ Finder _iconButtonWithIcon(IconData icon) => find.ancestor(
   matching: find.byWidgetPredicate((w) => w is IconButton),
 );
 
-/// The nearest Row that holds [child]: the composer's control row.
-Finder _rowOf(Finder child) =>
-    find.ancestor(of: child, matching: find.byType(Row)).first;
+/// The nearest common Row of [child] and the model picker. Send/mic now
+/// have their own nested Row, whose 80dp bounds are not the whole composer.
+Finder _rowOf(Finder child) => find
+    .ancestor(
+      of: child,
+      matching: find.ancestor(
+        of: find.byKey(const ValueKey('ng-model-picker')),
+        matching: find.byType(Row),
+      ),
+    )
+    .first;
 
 String _r(Rect r) =>
     'L${r.left.toStringAsFixed(1)} T${r.top.toStringAsFixed(1)} '
@@ -289,22 +297,54 @@ Future<void> _checkNextGen(
       final attachRect = tester.getRect(
         _iconButtonWithIcon(Icons.add_circle_outline),
       );
+      final setup = find.byKey(const ValueKey('shared-bot-setup'));
+      final expectsSetup =
+          chat.dispatchInlineBotMentions && !chat.inlineBotChild;
+      expect(setup, expectsSetup ? findsOneWidget : findsNothing);
+      final setupRect = expectsSetup ? tester.getRect(setup) : null;
+      if (setupRect != null) {
+        expect(
+          setup.hitTestable(),
+          findsOneWidget,
+          reason: '$label: shared setup touch target',
+        );
+        expect(setupRect.width, greaterThanOrEqualTo(40));
+        expect(setupRect.height, greaterThanOrEqualTo(40));
+        checks.near(
+          '$label setup.left vs attach.right',
+          setupRect.left,
+          attachRect.right,
+        );
+        checks.inside('$label setup in composer', setupRect, row);
+        checks.leftOf('$label setup before model picker', setupRect, pillRect);
+        checks.noOverlap('$label setup/text', setupRect, editable);
+        checks.noOverlap('$label setup/field', setupRect, fieldRect);
+        checks.noOverlap('$label setup/attach', setupRect, attachRect);
+        checks.noOverlap('$label setup/mic', setupRect, micRect);
+        checks.noOverlap('$label setup/send', setupRect, actionRect);
+        expect(fieldRect.bottom, lessThanOrEqualTo(setupRect.top + _tolerance));
+      }
       if (_trace) {
         debugPrint(
           'TRACE nextgen $label | row ${_r(row)} | field ${_r(fieldRect)} | '
           'text ${_r(editable)} | attach ${_r(attachRect)} | '
+          'setup ${setupRect == null ? 'absent' : _r(setupRect)} | '
           'pill ${_r(pillRect)} | mic ${_r(micRect)} | '
           '${showsStop ? 'stop' : 'send'} ${_r(actionRect)}',
         );
       }
-      // The model pill hugs the attach button and may grow into the available
-      // width between attach and the trailing mic/send controls.
+      // The model pill follows shared setup when present, otherwise Attach,
+      // and may grow only into the remaining width before mic/send.
       final freeWidth =
-          row.width - attachRect.width - micRect.width - actionRect.width;
+          row.width -
+          attachRect.width -
+          (setupRect?.width ?? 0) -
+          micRect.width -
+          actionRect.width;
       checks.near(
-        '$label pill.left vs attach.right',
+        '$label pill.left vs preceding control.right',
         pillRect.left,
-        attachRect.right,
+        setupRect?.right ?? attachRect.right,
       );
       if (pillRect.width > freeWidth + _tolerance) {
         checks.failures.add(

@@ -31,6 +31,43 @@ class AgentActivityBoard extends ChangeNotifier {
 
   /// Agent → activity of its chat open in Ares.
   final Map<String, AgentActivity> _chats = {};
+  final Map<String, Map<Object, AgentActivity>> _sources = {};
+
+  /// One scoped UI observer/turn. The source is local bookkeeping, not a
+  /// fabricated remote session id. Concurrent turns for one profile aggregate.
+  void reportSource(
+    String agent, {
+    required Object source,
+    required bool running,
+    required bool waiting,
+    required bool failed,
+  }) {
+    final key = _key(agent);
+    final reports = _sources.putIfAbsent(key, () => {});
+    final next = waiting
+        ? AgentActivity.waiting
+        : running
+        ? AgentActivity.working
+        : failed
+        ? AgentActivity.error
+        : AgentActivity.idle;
+    var changed = reports[source] != next;
+    reports[source] = next;
+    if (running || waiting) {
+      changed |= _failed.remove(key);
+    } else if (failed) {
+      changed |= _failed.add(key);
+    }
+    if (changed) notifyListeners();
+  }
+
+  void closeSource(String agent, {required Object source}) {
+    final key = _key(agent);
+    final reports = _sources[key];
+    if (reports == null || reports.remove(source) == null) return;
+    if (reports.isEmpty) _sources.remove(key);
+    notifyListeners();
+  }
 
   /// Agents whose last turn seen in Ares failed.
   final Set<String> _failed = {};
@@ -107,6 +144,10 @@ class AgentActivityBoard extends ChangeNotifier {
     final key = _key(agent);
     var working = _chats[key] == AgentActivity.working;
     var waiting = _chats[key] == AgentActivity.waiting;
+    for (final activity in _sources[key]?.values ?? const <AgentActivity>[]) {
+      working |= activity == AgentActivity.working;
+      waiting |= activity == AgentActivity.waiting;
+    }
     for (final id in sessionIds) {
       if (id == null) continue;
       switch (_live[id]) {
@@ -127,6 +168,7 @@ class AgentActivityBoard extends ChangeNotifier {
   void reset() {
     _live = const {};
     _chats.clear();
+    _sources.clear();
     _failed.clear();
     notifyListeners();
   }
@@ -140,8 +182,10 @@ class AgentActivityHalo extends StatefulWidget {
     required this.activity,
     required this.size,
     required this.child,
+    this.activityColor,
   });
 
+  final Color? activityColor;
   final AgentActivity activity;
   final double size;
   final Widget child;
@@ -151,7 +195,7 @@ class AgentActivityHalo extends StatefulWidget {
 }
 
 class _AgentActivityHaloState extends State<AgentActivityHalo>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   AnimationController? _beat;
 
   bool get _still => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -198,12 +242,14 @@ class _AgentActivityHaloState extends State<AgentActivityHalo>
   Widget _frame(double t) {
     final c = NgColors.of(context);
     final size = widget.size;
-    final color = switch (widget.activity) {
-      AgentActivity.working => c.success,
-      AgentActivity.waiting => c.warning,
-      AgentActivity.error => c.danger,
-      AgentActivity.idle => Colors.transparent,
-    };
+    final color =
+        widget.activityColor ??
+        switch (widget.activity) {
+          AgentActivity.working => c.success,
+          AgentActivity.waiting => c.warning,
+          AgentActivity.error => c.danger,
+          AgentActivity.idle => Colors.transparent,
+        };
     // 0 → 1 → 0 once per beat; held at its middle when still.
     final pulse = _beat == null ? .6 : .5 - .5 * math.cos(2 * math.pi * t);
     final (glowAlpha, blur) = switch (widget.activity) {

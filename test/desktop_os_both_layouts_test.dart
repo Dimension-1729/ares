@@ -17,6 +17,7 @@ import 'package:hermes_android/core/services/hermes_sign_in.dart';
 import 'package:hermes_android/core/services/keep_awake.dart';
 import 'package:hermes_android/core/services/shortcuts_store.dart';
 import 'package:hermes_android/core/widgets/command_palette.dart';
+import 'package:hermes_android/core/widgets/project_detail_screen.dart';
 import 'package:hermes_android/core/widgets/desktop_shortcuts.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/main.dart';
@@ -41,6 +42,8 @@ class _ShellGatewayFixture {
   final HttpServer server;
   final List<String> mutationPaths = [];
   int promptSubmissions = 0;
+  final projectRows = <Map<String, Object>>[];
+  final resumedIds = <String>[];
 
   int get port => server.port;
   String get baseUrl => 'http://127.0.0.1:$port';
@@ -77,6 +80,11 @@ class _ShellGatewayFixture {
         ws.listen((raw) {
           final msg = jsonDecode(raw as String) as Map<String, dynamic>;
           final method = msg['method'] as String?;
+          if (method == 'session.resume') {
+            if (msg['params']?['session_id'] case final String id) {
+              fixture.resumedIds.add(id);
+            }
+          }
           if (method != null && method.contains('prompt')) {
             fixture.promptSubmissions++;
           }
@@ -90,7 +98,7 @@ class _ShellGatewayFixture {
                     'session_id': 'rt-alpha',
                     'stored_session_id': 's-alpha',
                   },
-                  'projects.list' => {'projects': <Object>[]},
+                  'projects.list' => {'projects': fixture.projectRows},
                   _ => <String, Object>{'accepted': true},
                 },
               }),
@@ -303,6 +311,104 @@ void main() {
         gateway.dispose();
         await tester.pump(const Duration(seconds: 30));
       }
+
+      testWidgets(
+        'palette opens a catalogue target, changes theme, opens a project and resumes an unlisted chat',
+        (tester) async {
+          final previousOverrides = HttpOverrides.current;
+          HttpOverrides.global = null;
+          addTearDown(() => HttpOverrides.global = previousOverrides);
+          final fixture = (await tester.runAsync(_ShellGatewayFixture.start))!;
+          addTearDown(fixture.close);
+          fixture.projectRows.add({
+            'id': 'blue',
+            'name': 'Blue gum',
+            'slug': 'blue-gum',
+            'created_at': 1,
+            'folders': <Object>[],
+          });
+          final gateway = await pumpNextGenShell(
+            tester,
+            fixture,
+            const Size(1200, 800),
+          );
+          final prefs = await SharedPreferences.getInstance();
+          final originalMode = NextGenLook.instance.themeMode;
+          addTearDown(
+            () => NextGenPreferences.setThemeMode(prefs, originalMode),
+          );
+          Future<void> advance() async {
+            for (var i = 0; i < 10; i++) {
+              await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 10)),
+              );
+              await tester.pump(const Duration(milliseconds: 60));
+            }
+          }
+
+          await tester.tap(find.byKey(const Key('ng-brand-new-chat')));
+          await advance();
+          Future<void> pick(String query, String title) async {
+            await tester.tap(
+              find.byKey(const ValueKey('app-command-palette-button')),
+            );
+            await advance();
+            await tester.enterText(
+              find.byKey(const Key('app-command-palette-query')),
+              query,
+            );
+            await advance();
+            await tester.tap(
+              find
+                  .descendant(
+                    of: find.byType(CommandPalette),
+                    matching: find.widgetWithText(ListTile, title),
+                  )
+                  .first,
+            );
+            await tester.pump(const Duration(milliseconds: 350));
+            await tester.pump();
+          }
+
+          final l = lookupAppLocalizations(const Locale('en'));
+          await pick(l.appearance_chat_font, l.appearance_chat_font);
+          await advance();
+          expect(
+            tester
+                .widget<NgSettingsPage>(find.byType(NgSettingsPage))
+                .initialTarget,
+            'presentation.font.chat',
+          );
+          expect(
+            find.byKey(const ValueKey('presentation-chat-font')).hitTestable(),
+            findsOneWidget,
+          );
+          Navigator.of(tester.element(find.byType(NgSettingsPage))).pop();
+          await advance();
+          await pick('dark theme', l.ng_dark);
+          expect(prefs.getString(NextGenPreferences.themeModeKey), 'dark');
+          await advance();
+          await pick('blue gum', 'Blue gum');
+          await advance();
+          expect(
+            tester
+                .widget<ProjectDetailScreen>(find.byType(ProjectDetailScreen))
+                .projectId,
+            'blue',
+          );
+          Navigator.of(
+            tester.element(find.byType(ProjectDetailScreen)),
+            rootNavigator: true,
+          ).pop();
+          await advance();
+          const id = '20261210_123456_ab12cd';
+          await pick(id, l.ng_brand_open_chat);
+          await advance();
+          expect(fixture.resumedIds, contains(id));
+          expect(fixture.promptSubmissions, 0);
+          await unmountNextGen(tester, gateway);
+        },
+      );
 
       testWidgets(
         'NextGen settings deep link opens exact category and backs to settings home',

@@ -1,0 +1,129 @@
+{
+  "change_events": true,
+  "context": {
+    "lead_member_id": "",
+    "notes": "",
+    "purpose": "",
+    "routing": "everyone"
+  },
+  "driver_status": {
+    "blocked": false,
+    "counts": {
+      "settled": 1
+    },
+    "last_error": null,
+    "max_continues": 5,
+    "max_messages": 10,
+    "max_rounds": 3,
+    "member_activity": [
+      {
+        "execution_generation": 2,
+        "member_id": "builder",
+        "session_id": "local-a24e6a609bbdf9f072e977d792275f26b3dc63672a3e8e3953bb9cb846e56365",
+        "session_profile": "builder",
+        "started_at": 1797157961.0,
+        "status": "running",
+        "task_id": "t_45260be9",
+        "thread_id": "th-multi"
+      },
+      {
+        "execution_generation": 3,
+        "member_id": "builder",
+        "session_id": "local-4271c941180379ed55e382e9db66fb3e1a76aa59c63007ffa125d70dcb99ac60",
+        "session_profile": "builder",
+        "started_at": 1797157961.0,
+        "status": "running",
+        "task_id": "t_81153812",
+        "thread_id": "th-multi"
+      },
+      {
+        "execution_generation": 1,
+        "member_id": "helper",
+        "session_id": "local-b7c835694cf201255426bc1a3b4476e8083a1749bd639092fbee6ae318e51bfb",
+        "session_profile": "helper",
+        "started_at": 1797157961.0,
+        "status": "running",
+        "task_id": "t_7a2890f0",
+        "thread_id": "th-multi"
+      }
+    ],
+    "observation": {
+      "status": "running"
+    },
+    "peer_routes": [],
+    "pending_actions": [],
+    "routing_modes": [
+      "everyone",
+      "lead",
+      "auto"
+    ],
+    "running": true,
+    "working": true
+  },
+  "kanban_tasks": [
+    {
+      "board": "default",
+      "execution_generation": 2,
+      "member_id": "builder",
+      "session_id": "local-a24e6a609bbdf9f072e977d792275f26b3dc63672a3e8e3953bb9cb846e56365",
+      "session_profile": "builder",
+      "task_id": "t_45260be9"
+    },
+    {
+      "board": "default",
+      "execution_generation": 1,
+      "member_id": "helper",
+      "session_id": "local-b7c835694cf201255426bc1a3b4476e8083a1749bd639092fbee6ae318e51bfb",
+      "session_profile": "helper",
+      "task_id": "t_7a2890f0"
+    },
+    {
+      "board": "default",
+      "execution_generation": 3,
+      "member_id": "builder",
+      "session_id": "local-4271c941180379ed55e382e9db66fb3e1a76aa59c63007ffa125d70dcb99ac60",
+      "session_profile": "builder",
+      "task_id": "t_81153812"
+    }
+  ],
+  "room": {
+    "authority_epoch": 1,
+    "authority_gateway_id": "install:1c9d4fbb459f41339f5557b4076b8e4c",
+    "created_at": 1797157958.014635,
+    "idempotent": false,
+    "latest_seq": 5,
+    "members": [
+      {
+        "handle": "lead",
+        "member_id": "lead",
+        "profile": "default",
+        "target": {
+          "kind": "local",
+          "profile": "default"
+        }
+      },
+      {
+        "handle": "helper",
+        "member_id": "helper",
+        "profile": "helper",
+        "target": {
+          "kind": "local",
+          "profile": "helper"
+        }
+      },
+      {
+        "handle": "builder",
+        "member_id": "builder",
+        "profile": "builder",
+        "target": {
+          "kind": "local",
+          "profile": "builder"
+        }
+      }
+    ],
+    "name": "Multi Workers",
+    "revision": 1,
+    "room_id": "multi-workers-room",
+    "updated_at": 1797157960.835095
+  }
+}

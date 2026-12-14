@@ -1,7 +1,60 @@
 {
+  "ng_discover_operation_preparing": "操作を準備中…",
+  "ng_discover_operation_confirm": "内容を確認して確定",
+  "ng_discover_operation_updating": "ゲートウェイで更新中…",
+  "ng_discover_operation_verifying": "ゲートウェイの状態を確認中…",
+  "ng_discover_operation_ready": "ゲートウェイで利用可能",
+  "ng_discover_operation_unknown": "結果が不明です。再試行する前にゲートウェイを確認してください。",
+  "ng_discover_operation_failed": "操作に失敗しました",
+  "ng_discover_operation_check": "ゲートウェイの状態を確認",
+  "ng_discover_operation_setup_help": "表示されたキーやサービスをゲートウェイで設定してください。必要に応じて項目を有効にするか、手動で再起動してください。",
+  "ng_discover_operation_no_percentage": "ゲートウェイは進捗の割合を報告しません。",
+  "ng_discover_operation_not_started": "操作は開始されていません。更新して権限を確認してください。",
+  "ng_discover_operation_confirm_update": "{name} を更新しますか？",
+  "ng_discover_operation_update_ref_notice": "更新するリビジョンはゲートウェイが選びます。表示されたコミットは現在のカタログの参照です。更新後にインストール済みバージョンを確認してください。",
+  "ng_shared_title": "ボットのコンテキストと同期",
+  "ng_shared_legacy": "ローカルのみ · テキスト、この端末",
+  "ng_shared_sync": "履歴と添付ファイルを共有 · 関連付けを同期",
+  "ng_shared_scope": "共有ターンには、メンションしたメッセージまでの公開ユーザー／アシスタント履歴、画像、UTF-8 のテキスト、Markdown、CSV、JSON が渡されます。各ボットは独自のモデルとツールを使い、通常の利用枠を消費します。元の認証情報、システム方針、ツールは取り込みません。返信はメインチャットに自動挿入されません。ファイルをアップロードする前に有効にしてください。古い未検証ファイルは再添付が必要です。PDF、Office、音声、動画は非対応です。",
+  "ng_shared_consent": "選択したローカルプロファイルへの履歴と対応添付ファイルの共有、追加の通常モデル利用、このサーバーの許可対象リスト変更に同意します。",
+  "ng_shared_prerequisite": "対応する公開済み Hermes が必要です。ホスト更新はサーバーのリリースチャンネルに従うため、この未公開機能コミットはインストールできません。既存の保守チェックを使い、更新内容を確認して承認し、再起動が提示された場合は別途承認してから、再接続してここで再確認してください。",
+  "ng_shared_maintenance": "サーバーの更新と保守",
+  "ng_shared_enable": "共有ボットターンを有効にして使用",
+  "ng_shared_disable": "サーバー共有を無効化",
+  "ng_shared_recheck": "サーバーと同期ターンを再確認",
+  "ng_shared_targets": "許可するローカル対象プロファイル（最大8件）",
+  "ng_shared_enabled": "サーバー共有は有効です",
+  "ng_shared_disabled": "サーバー共有は無効です",
+  "ng_shared_unavailable": "対応するサーバー更新が必要です。ローカル代替処理は開始していません。",
+  "ng_shared_protocol_error": "サーバーの共有応答に互換性がありません。ローカル代替処理は開始していません。",
+  "ng_shared_unknown": "共有を確認できません。サーバーを再確認してください。この端末はボットへの送信を自動再試行しません。",
+  "ng_shared_refused": "サーバーが共有を拒否しました（{reason}）。ローカル代替処理は開始していません。",
+  "ng_shared_pending": "送信元またはサーバーの確認待ちです。ボットへの送信を自動再試行しません。",
+  "ng_shared_receipt": "元のスナップショット：保存行 {rows} 件 · 推定約 {tokens} トークン · 添付 {attachments} 件",
+  "ng_shared_truncated": "スナップショット制限に合わせて古い履歴を省略しました。",
+  "ng_shared_omitted": "コンテキスト制限により省略した公開メッセージ：{count} 件",
+  "ng_shared_preview_error": "許可済み添付ファイルを読み取りまたは検証できませんでした。サーバーへのアクセスを再確認してください。",
+  "whats_new_530_rooms": "ルームがエージェントとのライブ会話として開き、公開アクティビティ、固定入力欄、過去の履歴、ルーム内エージェントの@選択を利用できます。",
+  "whats_new_530_browser": "エージェントブラウザーで閲覧し、ページの注釈をチャットに追加して、ホストブラウザーの表示をローカルで拡大できます。",
+  "whats_new_530_discover": "スキルやプラグインの検索、MCPサーバーの管理、再試行の案内が分かりやすくなった更新確認を利用できます。",
+  "whats_new_530_workspace": "「その他」や設定を検索し、エージェントのチャットを整理して、参照やタイムラインで長い会話を移動できます。",
+  "whats_new_530_voice": "ゲートウェイが対応していればストリーミング音声入力と音声応答を利用でき、音声再生には代替手段もあります。",
+  "whats_new_530_models": "無料モデルの一覧と利用可否の監視を利用できます。端末内モデルの対応は引き続き端末とビルドに依存します。",
+  "whats_new_530_tailnet": "ネイティブコンポーネントが利用可能な場合、組み込みTailscale接続を設定できます。",
   "attachment_audio_failed": "この音声を再生できませんでした。形式やコーデックが非対応か、プレビューのサイズ制限を超えています。再試行するか、元のファイルを保存または共有してください。",
   "attachment_audio_seek": "音声の再生位置",
   "@@locale": "ja",
+  "maintenance_core_verified_awaiting_voice": "Core の更新と検証が完了しました。Voice は一時停止中です。明示的に復元して完了してください。",
+  "maintenance_reconcile_voice": "保留中の Voice 操作を検証",
+  "maintenance_reconcile_voice_consent": "保留中の Voice の停止または復元を再実行せずに確認します。サービスの停止・起動や Core ファイルの変更は行いません。検証が不確かな場合は操作をブロックしたままにします。",
+  "whats_new_531_inline_bots": "通常のチャットでボットをタグ付けすると、各ボット自身のモデルと通常の使用量で個別に返信します。メインモデルも引き続き返信します。",
+  "whats_new_531_bot_limits": "従来のローカル専用モードでは過去の履歴や添付ファイルは渡されません。関連付けはこの端末だけに保存され、元のサーバー履歴やエクスポートには入りません。",
+  "whats_new_531_shared_context": "互換性のある公開済みサーバーと同意があれば、公開履歴、画像、UTF-8テキスト/Markdown/CSV/JSONを選択したボットと共有し、端末間で関連付けを同期できます。モデル使用量が増えます。PDF、Office、音声、動画は拒否されます。",
+  "whats_new_531_group_feedback": "グループチャットにサイドバー区分、リッチテキスト、統一入力欄、現在のエージェントの状態を追加。正確なセッション/タスクリンクは対応サーバーが必要です。議論の停止はプロジェクトの完了ではありません。",
+  "whats_new_531_maintenance": "設定から、検証済みSSH接続を使って対応する既存サーバーを更新できます。停止と適用、再起動、ロールバックには、それぞれ明示的な承認が必要です。",
+  "whats_new_531_picker_polish": "ポーランド語翻訳、カタログキャッシュの改善、より分かりやすくアクセシブルなモデル選択コントロール。",
+  "whats_new_531_discover_feedback": "Discoverのカタログ応答性を改善し、インストール/更新の進捗、必要な設定、不明な結果を表示します。",
+  "ng_inline_bot_text_only": "独立したボットのターン · テキストのみ",
   "workspace_workers": "実行中のサブエージェント",
   "workers_unattached": "件数のみ表示しています。指示を送るには、接続中の親チャットで「実行中のサブエージェント」を選んでください。",
   "slash_local_arguments": "ここではこのショートカットに引数を指定できません。アプリの操作画面を使用してください。下書きは保持されています。",
@@ -1545,6 +1598,7 @@
   "ng_signing_in": "サインイン中…",
   "ng_waiting_for_the_browser": "ブラウザーを待っています…",
   "ng_sign_in_with_browser": "ブラウザーでサインイン",
+  "ng_sign_in_use_default_browser": "代わりに既定のブラウザーを使う",
   "ng_finish_signing_in_on_the_page": "開いたページでサインインを完了してください。完了するとHermesに自動で戻ります。",
   "ng_use_a_different_gateway": "別のゲートウェイを使う",
   "ng_same_wi_fi_or_local_network": "同じWi-Fiまたはローカルネットワーク",
@@ -1620,6 +1674,11 @@
   "ng_starred": "スター付き",
   "ng_recent": "最近",
   "ng_more": "もっと見る",
+  "ng_more_search": "その他の項目を検索",
+  "ng_more_search_empty": "一致する項目がありません",
+  "ng_history_line": "履歴ライン",
+  "ng_history_line_right": "右",
+  "ng_history_line_left": "左",
   "ng_archived_chats": "アーカイブ済みのチャット",
   "ng_projects": "プロジェクト",
   "ng_chats_grouped_by_project_and_workspace": "プロジェクトとワークスペース別のチャット",
@@ -2045,6 +2104,7 @@
   "setup_beat_not_waiting": "このセットアップカードはもう回答を待っていません。",
   "catalog_kind_plugin": "プラグイン",
   "catalog_kind_skill": "スキル",
+  "catalog_kind_mcp": "MCPサーバー",
   "catalog_tier_official": "公式",
   "catalog_tier_verified": "検証済み",
   "catalog_tier_community": "コミュニティ",
@@ -7837,5 +7897,2216 @@
   "ng_desktop_local_sideload_subtitle": "このコンピューターにある .gguf ファイルを、可能な限りコピーせずに登録します。",
   "ng_desktop_local_sideload_button": "GGUF をインポート",
   "ng_desktop_local_sideload_success": "{model} をインポートしました",
-  "ng_desktop_local_catalog_engine_hint": "{count, plural, other{最新の Hermes とそのモデルエンジンをインストールすると、さらに {count} 個のモデルが表示されます。}}"
+  "ng_desktop_local_catalog_engine_hint": "{count, plural, other{最新の Hermes とそのモデルエンジンをインストールすると、さらに {count} 個のモデルが表示されます。}}",
+  "ng_room_send_unsupported": "このゲートウェイはルームメッセージに対応していません。ゲートウェイを更新してから、もう一度確認してください。",
+  "ng_room_send_denied": "ゲートウェイがこのルームメッセージを拒否しました。接続の権限を確認してから、もう一度確認してください。",
+  "ng_room_send_owner_unreachable": "このルームを管理するゲートウェイから応答がありませんでした。稼働状況を確認してから、もう一度確認してください。",
+  "ng_room_send_worker_unavailable": "ルームの実行ワーカーを利用できません。ゲートウェイの管理者にワーカーの確認を依頼してから、もう一度確認してください。ルームの制御状態は、ワーカーの準備完了を示すものではありません。",
+  "ng_room_send_runtime_required": "ルームの実行ワーカーを利用できません。ゲートウェイの管理者にワーカーの確認を依頼してから、もう一度確認してください。",
+  "ng_room_send_account_denied": "ゲートウェイがこのルームメッセージを拒否しました。接続の権限と選択中のアカウントを確認してから、もう一度確認してください。",
+  "ng_room_send_approval_pending": "ルームは承認を待っています。保留中の操作を確認してから、もう一度確認してください。",
+  "ng_room_send_room_missing": "このルームは利用できなくなりました。送信する前にルームを再確認してください。",
+  "ng_room_send_unconfirmed": "ゲートウェイはこのルームメッセージを確認できませんでした。再試行する前にルームを再確認してください。",
+  "ng_room_send_not_admitted": "この試行は処理に受け付けられませんでした。下書きとファイルは保持されています。",
+  "ng_room_send_unknown_kept": "配信は未確認です。下書きとファイルは保持されています。再試行では同じメッセージIDを使用し、新しいメッセージは作成しません。",
+  "ng_room_send_rpc_code": "{explanation}（RPC {code}）",
+  "ng_room_execution_problem": "ルームの実行中に問題が報告されました。ルームの状態を再確認してください。",
+  "ng_host_browser_zoom_in": "拡大",
+  "ng_host_browser_zoom_out": "縮小",
+  "ng_host_browser_zoom_reset": "全体表示に戻す",
+  "ng_host_browser_title": "ホストのブラウザー",
+  "ng_host_browser_more_subtitle": "Hermes が自分のコンピューターで使っているブラウザーを見る",
+  "ng_host_browser_not_installed_title": "この Hermes では設定されていません",
+  "ng_host_browser_not_installed_body": "この Hermes サーバーには ares_browser_view プラグインが必要です。サーバーのプラグインフォルダーにコピーして有効にし、ダッシュボードを再起動してください。",
+  "ng_host_browser_open_guide": "設定ガイドを開く",
+  "ng_host_browser_not_configured_title": "この Hermes にはブラウザーがありません",
+  "ng_host_browser_not_configured_body": "この Hermes プロファイルには Camofox ブラウザーが設定されていません（CAMOFOX_URL）。",
+  "ng_host_browser_unreachable_title": "ブラウザーが応答しません",
+  "ng_host_browser_unreachable_body": "Hermes が Camofox ブラウザーに接続できません。Hermes のコンピューターで動作しているか確認してください。",
+  "ng_host_browser_no_tabs_title": "開いているページはありません",
+  "ng_host_browser_no_tabs_body": "Hermes がブラウザーツールでページを開くと、ここに表示されます。",
+  "ng_host_browser_error_title": "ホストのブラウザーを読み込めませんでした",
+  "ng_host_browser_untitled": "無題のページ",
+  "ng_host_browser_pages": "開いているページ",
+  "ng_host_browser_control": "操作する",
+  "ng_host_browser_control_off": "表示のみです。オンにすると、ページをタップ、スクロール、入力できます。",
+  "ng_host_browser_control_on": "タップや入力は Hermes のコンピューター上のブラウザーに送られます。Hermes が同時に使っていることがあります。",
+  "ng_host_browser_picture_of": "{title} のライブ画像",
+  "ng_host_browser_address_hint": "ウェブアドレス",
+  "ng_host_browser_go": "移動",
+  "ng_host_browser_type_hint": "ページに入力",
+  "ng_host_browser_send_text": "テキストを送信",
+  "ng_host_browser_back": "戻る",
+  "ng_host_browser_forward": "進む",
+  "ng_host_browser_reload": "再読み込み",
+  "ng_host_browser_press_key": "{key} を押す",
+  "ng_host_browser_tab_closed": "そのページは閉じられました。",
+  "ng_host_browser_address_refused": "開けるのはウェブアドレス（http または https）のみです。",
+  "ng_host_browser_input_refused": "ブラウザーがその操作を受け付けませんでした。",
+  "ng_sidebar_agents_setting_title": "サイドバーにエージェントを表示",
+  "ng_sidebar_agents_setting_subtitle": "最近のチャットの上にエージェント、グループチャット、エージェントセッションを表示します",
+  "ng_sidebar_agents_expand": "エージェントセクションを展開",
+  "ng_sidebar_agents_collapse": "エージェントセクションを折りたたむ",
+  "ng_sidebar_agents_open_menu": "エージェントを開く",
+  "ng_sidebar_order": "サイドバーの順序",
+  "ng_sidebar_groups_first": "グループを先に表示",
+  "ng_sidebar_agents_first": "エージェントを先に表示",
+  "ng_sidebar_agents_group_chats": "グループチャット",
+  "ng_sidebar_agents_sessions": "エージェントセッション",
+  "ng_sidebar_agents_show_all": "すべて表示（{count}）",
+  "ng_sidebar_agents_show_less": "表示を減らす",
+  "ng_sidebar_agents_loading": "エージェントを読み込み中…",
+  "ng_sidebar_agents_empty": "エージェントはまだありません",
+  "ng_sidebar_agents_load_failed": "エージェントを読み込めませんでした",
+  "ng_agent_browser_title": "エージェントブラウザー",
+  "ng_agent_browser_settings_subtitle": "見守りながら Hermes が Ares 内で Web ページを開いて操作できるようにします",
+  "ng_agent_browser_search_terms": "エージェント ブラウザー webview プレビュー クリック 入力 自動操作",
+  "ng_agent_browser_settings_desc": "Hermes は Ares 内で Web ページを開き、見守りながら閲覧・クリック・入力できます。ページはこの端末上の Ares 独自のブラウザー領域で動作します。パスワードやカード欄は Hermes に決して見えず、いつでも操作を引き継げます。",
+  "ng_agent_browser_not_available_linux": "Linux では利用できません",
+  "ng_agent_browser_clear_data": "閲覧データを消去",
+  "ng_agent_browser_clear_data_subtitle": "この端末のエージェントブラウザーが保持する Cookie とサイトストレージを削除します",
+  "ng_agent_browser_clear_data_confirm_title": "エージェントブラウザーのデータを消去しますか？",
+  "ng_agent_browser_clear_data_confirm_body": "エージェントブラウザーで開いた Web サイトからサインアウトされ、この端末上の Cookie とローカルストレージが削除されます。",
+  "ng_agent_browser_clear_data_done": "エージェントブラウザーのデータを消去しました",
+  "ng_agent_browser_hermes_driving": "Hermes が操作中",
+  "ng_agent_browser_user_control": "あなたが操作中",
+  "ng_agent_browser_take_over": "操作を引き継ぐ",
+  "ng_agent_browser_hand_back": "操作を戻す",
+  "ng_agent_browser_take_over_hint": "操作するには引き継いでください",
+  "ng_agent_browser_back": "戻る",
+  "ng_agent_browser_forward": "進む",
+  "ng_agent_browser_reload": "再読み込み",
+  "ng_agent_browser_stop": "読み込みを中止",
+  "ng_agent_browser_open_external": "システムのブラウザーで開く",
+  "ng_agent_browser_close": "エージェントブラウザーを閉じる",
+  "ng_agent_browser_collapse": "エージェントブラウザーを最小化",
+  "ng_agent_browser_expand": "エージェントブラウザーを開く",
+  "ng_agent_browser_url_hint": "Web アドレスを入力",
+  "ng_agent_browser_edit_url": "アドレスを編集",
+  "ng_agent_browser_activity_title": "エージェントの操作履歴",
+  "ng_agent_browser_activity_empty": "このページでのエージェント操作はまだありません。",
+  "ng_agent_browser_consent_title": "Hermes が Ares 内でページを開こうとしています",
+  "ng_agent_browser_consent_body": "エージェントブラウザーをオンにすると、Hermes がチャットの横で Web ページを開いて操作できます。パスワードやカード欄は保護され、いつでも操作を引き継げます。",
+  "ng_agent_browser_consent_turn_on": "エージェントブラウザーをオンにする",
+  "ng_agent_browser_consent_not_now": "今はしない",
+  "ng_agent_browser_linux_notice": "エージェントブラウザーは Linux では利用できません。",
+  "ng_agent_browser_empty_hint": "上に Web アドレスを入力してサインインや閲覧を行い、準備ができたら Hermes に戻してください。",
+  "ng_agent_browser_open_menu": "エージェントブラウザーを開く",
+  "ng_agent_browser_enable_prompt_title": "エージェントブラウザーをオンにしますか？",
+  "ng_agent_browser_enable_and_open": "オンにして開く",
+  "ng_agent_browser_dismiss": "閉じる",
+  "ng_agent_browser_act_clicked": "「{target}」をクリック",
+  "ng_agent_browser_act_typed": "「{target}」に入力",
+  "ng_agent_browser_act_hovered": "「{target}」にカーソル移動",
+  "ng_agent_browser_act_pressed": "「{target}」を押下",
+  "ng_agent_browser_act_scrolled": "ページをスクロール",
+  "ng_agent_browser_act_read": "ページを読み取り",
+  "ng_host_browser_chat_setting_title": "チャットにホストのブラウザーを表示",
+  "ng_host_browser_chat_setting_subtitle": "Hermes が自分のコンピューターのブラウザーを使っている間、メッセージ欄の上にバーを表示します。タップすると様子を見られます。",
+  "ng_host_browser_dock_open": "ホストのブラウザーを見る",
+  "ng_host_browser_dock_using": "Hermes がブラウザーを使用中",
+  "ng_host_browser_install": "このサーバーにインストール",
+  "ng_host_browser_install_confirm_title": "ホストのブラウザー用プラグインをインストールしますか？",
+  "ng_host_browser_install_confirm_body": "Ares がこの Hermes サーバーに、github.com/rusty4444/ares から ares_browser_view プラグインをダウンロードして有効にするよう依頼します。このプラグインは、Ares がブラウザーの画像を読み取るページを、ダッシュボード自身のサインインの内側に追加します。ツールは追加されず、モデルには何も変わりません。",
+  "ng_host_browser_installing": "インストール中…",
+  "ng_host_browser_install_failed": "プラグインはインストールされませんでした。",
+  "ng_host_browser_restart_title": "インストール済み。再起動で完了します",
+  "ng_host_browser_restart_body": "プラグインはサーバーに入りましたが、この Hermes は起動時にしか読み込みません。「ホスト」からゲートウェイを再起動して、ここに戻ってください。再起動すると実行中のチャットは中断されます。",
+  "ng_host_browser_open_host": "ホストを開く",
+  "ng_host_browser_setup_link": "サーバーで設定する",
+  "ng_core_handoff_title": "グループタスクの完了",
+  "ng_core_handoff_supported": "接続中のサーバーはグループタスク完了の引き継ぎに対応しています。",
+  "ng_core_handoff_update": "Core の対応がありません。下の SSH メンテナンスで、このサーバーを安全に更新できるか確認できます。プラグインではこの Core 機能を追加できません。",
+  "ng_core_handoff_unknown": "このサーバーの Core 機能を確認できませんでした。更新は試行されていません。",
+  "ng_server_plugins_title": "サーバープラグイン",
+  "ng_server_plugins_more_subtitle": "Ares の機能に必要なものを Hermes にインストール",
+  "ng_server_plugins_intro": "これらのプラグインは Hermes サーバー上で動作します。Ares が Hermes にダウンロードと有効化を依頼します。確認するまで何もインストールされません。",
+  "ng_server_plugins_restart_note": "インストール後にプラグインが動かない場合は、「ホスト」からゲートウェイを再起動してください。再起動すると実行中のチャットは中断されます。",
+  "ng_server_plugins_state_on": "インストール済み",
+  "ng_server_plugins_state_off": "インストール済み（オフ）",
+  "ng_server_plugins_state_missing": "未インストール",
+  "ng_server_plugins_enable": "オンにする",
+  "ng_server_plugins_confirm_title": "{name} をインストールしますか？",
+  "ng_server_plugins_confirm_body": "Ares がこの Hermes サーバーに、{source} から {name} をダウンロードして有効にするよう依頼します。",
+  "ng_server_plugins_installed": "{name} をインストールしました。",
+  "ng_server_plugins_unavailable": "この Hermes では、Ares からプラグインの一覧表示やインストールができません。",
+  "ng_server_plugins_also_needed": "ほかに必要なもの",
+  "ng_server_plugins_host_browser_for": "ホストのブラウザー：Hermes が自分のコンピューターで使うブラウザーを表示します。",
+  "ng_server_plugins_camofox_for": "Hermes が操作するブラウザーで、ホストのブラウザーに表示されます。",
+  "ng_server_plugins_camofox_note": "Camofox ブラウザーサーバーと、Hermes サーバーでの CAMOFOX_URL の設定。",
+  "ng_server_plugins_mobile_push_for": "UnifiedPush によるバックグラウンド通知。",
+  "ng_server_plugins_mobile_push_note": "サーバー上の署名鍵と設定。プッシュ設定ガイドをご覧ください。",
+  "ng_server_plugins_connector_for": "プッシュ通知のためにこのデバイスをペアリングします。",
+  "ng_server_plugins_connector_note": "コネクターが到達できるプッシュリレー（Ares プッシュリレーなど）。",
+  "ng_server_plugins_relay_for": "コネクターの通知を Ares に届けます。",
+  "ng_server_plugins_relay_note": "リレーサービス本体。サーバー上で Ares リポジトリの install.sh により起動します。",
+  "ng_server_plugins_phone_for": "チャットがスマートフォンではなくこのサーバーで動くときのスマートフォン操作。",
+  "ng_server_plugins_phone_note": "クライアントツールに対応した Hermes。古いサーバーには、スマートフォン操作ガイドのパッチが必要です。",
+  "ng_sidebar_agent_sessions_show": "{name} のセッションを表示",
+  "ng_sidebar_agent_sessions_hide": "{name} のセッションを隠す",
+  "ng_room_settings": "ルーム設定",
+  "ng_room_image_section": "ルーム画像",
+  "ng_room_image_choose": "画像を選択",
+  "ng_room_image_use_faces": "メンバーのアイコンを使う",
+  "ng_room_image_device_only": "この画像はこの端末に保存されます。",
+  "ng_room_image_too_large": "画像が大きすぎます。15 MB 未満の画像を選んでください。",
+  "ng_room_image_unreadable": "画像を読み込めませんでした。PNG、JPEG、WebP、または GIF を選んでください。",
+  "ng_room_image_save_failed": "ルーム画像を保存できませんでした。",
+  "ng_room_name_section": "ルーム名",
+  "ng_room_name_save": "名前を保存",
+  "ng_room_name_saved": "ルーム名を変更しました。",
+  "ng_room_context_section": "ルームのコンテキスト",
+  "ng_room_context_optional": "任意",
+  "ng_room_purpose_label": "目的",
+  "ng_room_purpose_hint": "このルームの用途",
+  "ng_room_notes_label": "共有メモ",
+  "ng_room_notes_hint": "全メンバーが意識しておくべき前提情報",
+  "ng_room_who_replies": "返信するメンバー",
+  "ng_room_routing_everyone": "全員",
+  "ng_room_routing_lead": "リード",
+  "ng_room_routing_auto": "自動",
+  "ng_room_lead_label": "リードメンバー",
+  "ng_room_lead_required": "リードメンバーを選択してください。",
+  "ng_room_context_next_message": "変更は次のメッセージからメンバーに反映されます。",
+  "ng_room_context_save": "コンテキストを保存",
+  "ng_room_context_saved": "ルームのコンテキストを保存しました。",
+  "ng_room_context_create_failed": "ルームは作成されましたが、コンテキストを保存できませんでした: {error}",
+  "ng_room_members_section": "メンバー",
+  "ng_room_members_idle_note": "メンバーの変更はルームが待機中のときのみ行えます。",
+  "ng_room_members_peer_locked": "他のゲートウェイのエージェントはこのルームに残ります。",
+  "ng_room_members_save": "メンバーを保存",
+  "ng_room_members_saved": "ルームのメンバーを更新しました。",
+  "ng_room_changed_reloaded": "このルームが変更されました。最新の設定を再読み込みしました。",
+  "ng_room_disband_section": "危険な操作",
+  "ng_room_disband": "ルームを解散",
+  "ng_room_disband_hint": "解散するとこのルームは完全に閉じられ、進行中の処理が停止されます。",
+  "ng_room_disband_confirm_title": "{name} を解散しますか？",
+  "ng_room_disband_confirm_body": "この操作は取り消せません。このルームで実行中の処理はすべて停止されます。",
+  "ng_room_disbanded": "ルームを解散しました。",
+  "ng_room_options": "{name} のオプション",
+  "ng_room_no_server_settings": "この Hermes サーバーは Ares からのルーム設定の変更に対応していません。",
+  "ng_h1se_inbox_title": "受信トレイ",
+  "ng_h1se_inbox_running": "実行中",
+  "ng_h1se_inbox_unread": "未読",
+  "ng_h1se_inbox_unread_count": "未読 {count} 件",
+  "@ng_h1se_inbox_unread_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_inbox_no_preview": "プレビューはありません",
+  "ng_h1se_inbox_empty_title": "受信トレイは空です",
+  "ng_h1se_inbox_empty_body": "受信トレイに配信するスケジュールジョブがここに表示されます。",
+  "ng_h1se_inbox_load_failed": "受信トレイを読み込めませんでした",
+  "ng_h1se_inbox_mark_read": "既読にする",
+  "ng_h1se_inbox_mark_unread": "未読にする",
+  "ng_h1se_inbox_mark_read_failed": "既読状態を更新できませんでした",
+  "ng_h1se_inbox_search_hint": "受信トレイを絞り込む",
+  "ng_h1se_inbox_refresh": "受信トレイを更新",
+  "ng_h1se_hk_title": "セッション整理",
+  "ng_h1se_hk_subtitle": "統計、一括削除、期限削除、エクスポート・インポート",
+  "ng_h1se_hk_stats_section": "ストア統計",
+  "ng_h1se_hk_stat_total": "合計",
+  "ng_h1se_hk_stat_active": "アクティブ",
+  "ng_h1se_hk_stat_archived": "アーカイブ済み",
+  "ng_h1se_hk_stat_messages": "メッセージ",
+  "ng_h1se_hk_actions_section": "メンテナンス",
+  "ng_h1se_hk_delete_empty": "空のチャットを削除 ({count})",
+  "@ng_h1se_hk_delete_empty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_none": "削除できる空のチャットはありません",
+  "ng_h1se_hk_delete_empty_confirm_title": "空のチャット {count} 件を削除しますか？",
+  "@ng_h1se_hk_delete_empty_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_delete_empty_confirm_body": "終了済みの空のチャット {count} 件を完全に削除します。アクティブおよびアーカイブ済みのチャットは保持されます。",
+  "@ng_h1se_hk_delete_empty_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_deleted_empty_result": "空のチャット {count} 件を削除しました。",
+  "@ng_h1se_hk_deleted_empty_result": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune": "古いチャットを削除",
+  "ng_h1se_hk_prune_subtitle": "指定日数より古い終了済みチャットを削除します",
+  "ng_h1se_hk_prune_days_label": "経過日数（日以上）",
+  "ng_h1se_hk_prune_include_archived": "アーカイブ済みを含める",
+  "ng_h1se_hk_prune_preview": "対象件数を確認",
+  "ng_h1se_hk_prune_invalid_days": "1 日以上を入力してください。",
+  "ng_h1se_hk_prune_none_matched": "条件に一致する終了済みチャットはありません。",
+  "ng_h1se_hk_prune_confirm_title": "{count} 件のチャットを削除しますか？",
+  "@ng_h1se_hk_prune_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_body": "{days} 日より古い終了済みチャット {count} 件を完全に削除します。",
+  "@ng_h1se_hk_prune_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_confirm_skipped": "アクティブなチャット {skipped} 件はスキップされます。",
+  "@ng_h1se_hk_prune_confirm_skipped": {
+    "placeholders": {
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_prune_done": "{count} 件のチャットを削除しました。",
+  "@ng_h1se_hk_prune_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import": "チャットをインポート (JSON)",
+  "ng_h1se_hk_import_subtitle": "エクスポートしたセッション JSON ファイルをこのプロファイルに復元します",
+  "ng_h1se_hk_import_done": "{imported} 件をインポートしました（{skipped} 件スキップ）。",
+  "@ng_h1se_hk_import_done": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_import_invalid": "有効なセッション JSON エクスポートファイルではありません。",
+  "ng_h1se_hk_export_chat": "チャットを JSON でエクスポート",
+  "ng_h1se_hk_export_saved": "チャットを JSON としてエクスポートしました。",
+  "ng_h1se_hk_chats_section": "チャット",
+  "ng_h1se_hk_select_all": "すべて選択",
+  "ng_h1se_hk_clear_selection": "クリア",
+  "ng_h1se_hk_delete_selected": "選択を削除 ({count})",
+  "@ng_h1se_hk_delete_selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_title": "{count} 件のチャットを削除しますか？",
+  "@ng_h1se_hk_bulk_confirm_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_confirm_body": "選択した {count} 件のチャットを完全に削除します。",
+  "@ng_h1se_hk_bulk_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted": "{count} 件のチャットを削除しました。",
+  "@ng_h1se_hk_bulk_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_bulk_deleted_with_skipped": "{deleted} 件を削除しました（アクティブ {skipped} 件はスキップ）。",
+  "@ng_h1se_hk_bulk_deleted_with_skipped": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_hk_unavailable": "セッション整理は利用できません",
+  "ng_h1se_hk_unavailable_body": "この Hermes サーバーはセッション整理エンドポイントに対応していません。",
+  "ng_h1se_hk_load_failed": "セッション整理データを読み込めませんでした",
+  "ng_h1se_undo_last_turn": "直前のターンを取り消す",
+  "ng_h1se_undo_done": "直前のターンを取り消しました（{count} 件のメッセージを削除）。",
+  "@ng_h1se_undo_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_undo_nothing": "取り消す内容がありません。",
+  "ng_h1se_undo_usage": "使い方: /undo [N]（正の整数でターン数を指定）。",
+  "ng_h1se_undo_busy_running": "まず現在の応答を停止してから取り消してください。",
+  "ng_h1se_undo_busy_compressing": "/compress を実行中です。完了してから取り消してください。",
+  "ng_h1se_queue_held_banner": "停止によりキューを一時停止中",
+  "ng_h1se_queue_held_count": "停止によりキューを一時停止中（待機 {count} 件）",
+  "@ng_h1se_queue_held_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1se_queue_resume": "キューを再開",
+  "ng_h1se_queue_resumed": "キューを再開しました。",
+  "ng_h1se_queue_held_subtitle": "再開するか新しいメッセージを送信するまで、待機中のメッセージは一時停止したままになります。",
+  "ng_h1tt_show_all": "すべて表示",
+  "ng_h1tt_show_all_with_size": "すべて表示 ({size})",
+  "@ng_h1tt_show_all_with_size": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_loading_full_message": "メッセージ全文を読み込み中…",
+  "ng_h1tt_full_message_failed": "メッセージ全文を読み込めませんでした",
+  "ng_h1tt_retry": "再試行",
+  "ng_h1tt_load_more_prompts": "さらにプロンプトを読み込む",
+  "ng_h1tt_viewing_earlier_history": "過去の履歴を表示中",
+  "ng_h1tt_jump_to_latest": "最新へ移動",
+  "ng_h1tt_timeline_count": "{total} 件中 {loaded} 件のプロンプト",
+  "@ng_h1tt_timeline_count": {
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1tt_timeline_loading_page": "プロンプトへ移動中…",
+  "ng_h1tt_timeline_jump_failed": "履歴のその部分を読み込めませんでした",
+  "ng_h1tt_sticky_prompt_label": "プロンプトへ移動: {preview}",
+  "@ng_h1tt_sticky_prompt_label": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_rail_label": "会話のタイムライン",
+  "ng_h1tt_timeline_marker_label": "プロンプト {index}/{total}: {preview}",
+  "@ng_h1tt_timeline_marker_label": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1tt_timeline_position": "{index} / {total}",
+  "@ng_h1tt_timeline_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1pa_search_hint": "コマンドを検索するか、セッション ID を貼り付け",
+  "ng_h1pa_cache_warm": "プロンプトキャッシュ有効：残り{time}",
+  "@ng_h1pa_cache_warm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1pa_cache_cold": "プロンプトキャッシュ失効",
+  "ng_h1pa_turn_time": "ターンの経過時間：{time}",
+  "@ng_h1pa_turn_time": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_title": "{name} を削除しますか？",
+  "@ng_h1ad_mcp_remove_server_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_remove_server_body": "このプロファイルの MCP サーバーから {name} を削除します。",
+  "@ng_h1ad_mcp_remove_server_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_sign_in": "サインイン",
+  "ng_h1ad_mcp_oauth_title": "{name} にサインイン",
+  "@ng_h1ad_mcp_oauth_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_starting": "OAuth サインインを開始しています...",
+  "ng_h1ad_mcp_oauth_waiting": "ブラウザーでサインインを完了してからここに戻ってください。",
+  "ng_h1ad_mcp_oauth_open_browser": "ブラウザーで開く",
+  "ng_h1ad_mcp_oauth_browser_failed": "ブラウザーを自動で開けませんでした。次のリンクを手動で開いてください：",
+  "ng_h1ad_mcp_oauth_approved": "{name} にサインインしました。",
+  "@ng_h1ad_mcp_oauth_approved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_approved_tools": "{name} にサインインしました（{count} 件のツールが利用可能）。",
+  "@ng_h1ad_mcp_oauth_approved_tools": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_failed": "サインインに失敗しました：{error}",
+  "@ng_h1ad_mcp_oauth_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_timeout": "ブラウザーでの認証待ちがタイムアウトしました。",
+  "ng_h1ad_mcp_oauth_cancelled": "サインインをキャンセルしました。",
+  "ng_h1ad_mcp_tool_filter": "ツールフィルター",
+  "ng_h1ad_mcp_tool_filter_title": "{name} のツールフィルター",
+  "@ng_h1ad_mcp_tool_filter_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_mode": "フィルターモード",
+  "ng_h1ad_mcp_filter_all": "すべてのツール",
+  "ng_h1ad_mcp_filter_include": "指定したツールのみを含める",
+  "ng_h1ad_mcp_filter_exclude": "指定したツールを除外する",
+  "ng_h1ad_mcp_filter_names_label": "ツール名（1行に1つ、またはカンマ区切り）",
+  "ng_h1ad_mcp_filter_load_tools": "サーバーツールを読み込む",
+  "ng_h1ad_mcp_filter_summary_include": "含める：{count}",
+  "@ng_h1ad_mcp_filter_summary_include": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_filter_summary_exclude": "除外：{count}",
+  "@ng_h1ad_mcp_filter_summary_exclude": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_mcp_plugin_badge": "プラグイン：{plugin}",
+  "@ng_h1ad_mcp_plugin_badge": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_oauth_badge": "OAuth",
+  "ng_h1ad_mcp_error_not_removed": "サーバーを削除できませんでした。",
+  "ng_h1ad_mcp_error_oauth_missing": "ゲートウェイから OAuth フローが返されませんでした。",
+  "ng_h1ad_mcp_error_invalid_auth_url": "ゲートウェイが無効な認証 URL を返しました。",
+  "ng_h1ad_mcp_error_filter_not_saved": "ツールフィルターを保存できませんでした。",
+  "ng_h1ad_ts_api_keys": "API キー",
+  "ng_h1ad_ts_api_keys_note": "キーは書き込み専用で、アプリに読み戻されることはありません。",
+  "ng_h1ad_ts_key_set": "設定済み",
+  "ng_h1ad_ts_key_not_set": "未設定",
+  "ng_h1ad_ts_key_hint_replace": "置き換える新しい値を入力",
+  "ng_h1ad_ts_key_hint_enter": "API キーを入力",
+  "ng_h1ad_ts_save_keys": "API キーを保存",
+  "ng_h1ad_ts_keys_saved": "API キーを保存しました。",
+  "ng_h1ad_ts_model_section": "モデル",
+  "ng_h1ad_ts_model_label": "生成モデル",
+  "ng_h1ad_ts_model_saved": "モデルを更新しました。",
+  "ng_h1ad_ts_error_enter_key": "API キーを1つ以上入力してください。",
+  "ng_h1ad_ts_error_toggle_failed": "ツールセットを更新できませんでした。",
+  "ng_h1ad_ts_error_keys_not_saved": "API キーを保存できませんでした。",
+  "ng_h1ad_ts_error_choose_model": "モデルを選択してください。",
+  "ng_h1ad_ts_error_model_not_saved": "モデルを保存できませんでした。",
+  "ng_h1ad_hub_check_updates": "アップデートを確認",
+  "ng_h1ad_hub_checking_updates": "アップデートを確認しています...",
+  "ng_h1ad_hub_updates_available": "{count} 件のスキルアップデートがあります",
+  "@ng_h1ad_hub_updates_available": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_no_updates": "すべてのハブスキルは最新です。",
+  "ng_h1ad_hub_update_badge": "アップデートあり",
+  "ng_h1ad_hub_section_title": "Skills Hub",
+  "ng_h1ad_hub_tab_official": "公式カタログ",
+  "ng_h1ad_hub_tab_search": "ハブを検索",
+  "ng_h1ad_hub_source_label": "ソース",
+  "ng_h1ad_hub_source_all": "すべてのソース",
+  "ng_h1ad_hub_source_rate_limited": "{label}（レート制限中）",
+  "@ng_h1ad_hub_source_rate_limited": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_search_label": "スキルを検索",
+  "ng_h1ad_hub_search_button": "検索",
+  "ng_h1ad_hub_featured": "注目",
+  "ng_h1ad_hub_no_results": "一致するスキルが見つかりませんでした。",
+  "ng_h1ad_hub_empty_official": "公式のオプションスキルが見つかりませんでした。",
+  "ng_h1ad_hub_timed_out": "一部のソースがタイムアウトしました：{sources}",
+  "@ng_h1ad_hub_timed_out": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview": "プレビュー",
+  "ng_h1ad_hub_preview_loading": "スキルのプレビューを読み込んでいます...",
+  "ng_h1ad_hub_preview_files": "ファイル（{count}）",
+  "@ng_h1ad_hub_preview_files": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_hub_preview_empty_md": "このスキルには SKILL.md の内容がありません。",
+  "ng_h1ad_hub_installed": "インストール済み",
+  "ng_h1ad_hub_uninstall_title": "{name} をアンインストールしますか？",
+  "@ng_h1ad_hub_uninstall_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall_body": "このプロファイルからハブスキル {name} を削除します。",
+  "@ng_h1ad_hub_uninstall_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_hub_uninstall": "アンインストール",
+  "ng_h1ad_hub_error_preview_missing": "スキルのプレビューが返されませんでした。",
+  "ng_h1ad_mcp_edit_config": "設定を編集",
+  "ng_h1ad_mcp_config_title": "MCP 設定",
+  "ng_h1ad_mcp_config_hint": "config.yaml の mcp_servers セクションを編集します。プラグイン提供のサーバーは個別に管理されます。",
+  "ng_h1ad_mcp_config_loading": "設定を読み込み中...",
+  "ng_h1ad_mcp_config_save": "保存",
+  "ng_h1ad_mcp_config_saving": "保存中...",
+  "ng_h1ad_mcp_config_discard_title": "未保存の変更を破棄しますか？",
+  "ng_h1ad_mcp_config_discard_body": "MCP 設定への変更は保存されていません。",
+  "ng_h1ad_mcp_config_keep_editing": "編集を続ける",
+  "ng_h1ad_mcp_config_discard": "破棄",
+  "ng_h1ad_mcp_config_parse_error": "{line} 行目 {column} 列目の JSON が無効です: {error}",
+  "@ng_h1ad_mcp_config_parse_error": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_root_object": "設定は JSON オブジェクトである必要があります。",
+  "ng_h1ad_mcp_config_wrap_server": "サーバー項目はサーバー名付きで mcpServers の下に配置してください。",
+  "ng_h1ad_mcp_config_wrapper_object": "mcpServers はサーバー名と設定の対応を表す JSON オブジェクトである必要があります。",
+  "ng_h1ad_mcp_config_entry_name_empty": "各 MCP サーバーには空でない名前が必要です。",
+  "ng_h1ad_mcp_config_entry_object": "サーバー '{name}' は JSON オブジェクトである必要があります。",
+  "@ng_h1ad_mcp_config_entry_object": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_notice": "一部の認証情報が読み込み時に伏せ字化されました ({fields})。保存前に実際のシークレットまたは環境変数参照へ置き換えてください。",
+  "@ng_h1ad_mcp_config_redacted_notice": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_config_redacted_refuse": "伏せ字化された認証情報は保存できません ({fields})。実際のシークレットまたは環境変数参照に置き換えてください。",
+  "@ng_h1ad_mcp_config_redacted_refuse": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1ad_mcp_error_config_not_saved": "MCP 設定は保存されませんでした。",
+  "ng_h1ad_mcp_error_redacted_credentials": "伏せ字化された認証情報は保存できません。実際のシークレットまたは環境変数参照に置き換えてください。",
+  "ng_h1ad_skill_new": "新しいスキル",
+  "ng_h1ad_skill_create_title": "新しいスキル",
+  "ng_h1ad_skill_create_hint": "このプロファイル用にローカルの SKILL.md を作成します。",
+  "ng_h1ad_skill_name_label": "名前",
+  "ng_h1ad_skill_name_hint": "my-skill",
+  "ng_h1ad_skill_category_label": "カテゴリ（任意）",
+  "ng_h1ad_skill_category_hint": "devops",
+  "ng_h1ad_skill_description_label": "説明",
+  "ng_h1ad_skill_description_helper": "短いトリガー文（既定のインデックス上限は 60 文字、最大 1024 文字）。",
+  "ng_h1ad_skill_body_label": "手順（SKILL.md 本文）",
+  "ng_h1ad_skill_create_button": "スキルを作成",
+  "ng_h1ad_skill_creating": "作成中...",
+  "ng_h1ad_skill_discard_title": "新しいスキルを破棄しますか？",
+  "ng_h1ad_skill_discard_body": "作成中のスキルは保存されていません。",
+  "ng_h1ad_skill_err_name_required": "スキル名は必須です。",
+  "ng_h1ad_skill_err_name_too_long": "スキル名は {max} 文字以内にしてください。",
+  "@ng_h1ad_skill_err_name_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_name_invalid": "英小文字・数字・ハイフン・ドット・アンダースコアのみを使用し、先頭は英小文字または数字にしてください。",
+  "ng_h1ad_skill_err_category_too_long": "カテゴリは {max} 文字以内にしてください。",
+  "@ng_h1ad_skill_err_category_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_category_invalid": "カテゴリは英小文字・数字・ハイフン・ドット・アンダースコアのみの単一の名前で指定してください。",
+  "ng_h1ad_skill_err_description_required": "説明は必須です。",
+  "ng_h1ad_skill_err_description_too_long": "説明は {max} 文字以内にしてください。",
+  "@ng_h1ad_skill_err_description_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_err_body_required": "スキルの手順は必須です。",
+  "ng_h1ad_skill_err_content_too_long": "SKILL.md の内容が {max} 文字を超えています。",
+  "@ng_h1ad_skill_err_content_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ad_skill_error_not_created": "スキルを作成できませんでした。",
+  "ng_h1cr_remove_reference": "{label} を削除",
+  "@ng_h1cr_remove_reference": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cr_mention_session_meta": "過去のチャットをリンク",
+  "ng_h1cr_no_matching_sessions": "一致するチャットはありません",
+  "ng_h1cr_untitled_chat": "無題のチャット",
+  "ng_h1cr_add_to_chat": "チャットに追加",
+  "ng_h1ev_restoring_history": "チャット履歴を復元しています…",
+  "ng_h1ev_restore_history_failed": "チャット履歴を復元できませんでした。",
+  "ng_h1vs_streaming_dictation_live": "リアルタイム文字起こし",
+  "ng_h1vs_streaming_tts_speaking": "リアルタイム読み上げ中",
+  "ng_h1vs_stop_speaking": "読み上げを停止",
+  "ng_h1ba_annotate_button": "注釈",
+  "ng_h1ba_annotate_stop": "注釈を終了",
+  "ng_h1ba_annotate_banner_hint": "要素をタップするか範囲をドラッグしてピン留め",
+  "ng_h1ba_annotate_add_to_chat": "チャットに追加 ({count})",
+  "@ng_h1ba_annotate_add_to_chat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_area": "範囲 ({width}×{height})",
+  "@ng_h1ba_annotate_pin_area": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_remove_pin": "ピン {number} を削除",
+  "@ng_h1ba_annotate_remove_pin": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_pin_dialog_title": "ピン {number}",
+  "@ng_h1ba_annotate_pin_dialog_title": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_note_hint": "Hermesへのコメントを入力…",
+  "ng_h1ba_annotate_save_note": "保存",
+  "ng_h1ba_annotate_cap_reached": "ピンの上限に達しました ({max})",
+  "@ng_h1ba_annotate_cap_reached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1ba_annotate_no_screenshot_platform": "このプラットフォームではスクリーンショット未対応",
+  "ng_h1ba_annotate_no_screenshot_secret": "機密フィールドのためスクリーンショットを省略",
+  "ng_h1ba_annotate_no_screenshot_failed": "スクリーンショットを取得できません",
+  "ng_h1ba_annotate_added_to_chat": "チャットの下書きに追加しました",
+  "ng_h1ba_annotate_failed": "注釈モードを開始できませんでした",
+  "ng_h1ba_annotate_done": "完了",
+  "ng_h1ba_annotate_no_screenshot_zoom": "ズームまたは表示領域の不一致のためスクリーンショットを省略",
+  "ng_h1mg_wa_setup_title": "QRコードでWhatsAppを連携",
+  "ng_h1mg_wa_setup_subtitle": "このプロファイルでQRコードを使ってWhatsAppをペアリングします",
+  "ng_h1mg_wa_mode_label": "WhatsAppモード",
+  "ng_h1mg_wa_mode_bot": "専用ボット",
+  "ng_h1mg_wa_mode_self_chat": "セルフチャット",
+  "ng_h1mg_wa_allowed_users_label": "許可する電話番号（任意、カンマ区切り）",
+  "ng_h1mg_wa_reset_session": "既存のWhatsAppセッションを置き換える",
+  "ng_h1mg_wa_start": "QRペアリングを開始",
+  "ng_h1mg_wa_cancel": "ペアリングをキャンセル",
+  "ng_h1mg_wa_starting": "WhatsAppのペアリングを開始しています…",
+  "ng_h1mg_wa_installing": "WhatsAppブリッジをインストールしています…",
+  "ng_h1mg_wa_scan_hint": "スマートフォンのWhatsAppを開き、「リンク済みのデバイス」をタップしてこのコードをスキャンしてください。",
+  "ng_h1mg_wa_qr_semantics": "WhatsAppペアリング用QRコード",
+  "ng_h1mg_wa_connected": "WhatsAppを連携しました",
+  "ng_h1mg_wa_linked_account": "連携済みアカウント: {account}",
+  "@ng_h1mg_wa_linked_account": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_wa_apply": "WhatsAppを保存して有効化",
+  "ng_h1mg_wa_expired": "このWhatsApp QRコードは期限切れです。もう一度ペアリングを開始してください。",
+  "ng_h1mg_wa_start_again": "やり直す",
+  "ng_h1mg_wa_busy": "別のWhatsApp設定が進行中か、WhatsAppが現在使用中です。",
+  "ng_h1mg_wa_not_ready": "WhatsAppのペアリング完了処理中です。少し待ってから再度保存してください。",
+  "ng_h1mg_wa_failed": "WhatsAppのペアリングに失敗しました。新しいペアリングを開始して再試行してください。",
+  "ng_h1mg_wa_saved_restarting": "WhatsAppを保存して有効化しました。ゲートウェイの再起動を要求しました。",
+  "ng_h1mg_wa_saved_restart_required": "WhatsAppを保存して有効化しました。ゲートウェイの再起動が必要です。",
+  "ng_h1mg_wa_cancelled": "WhatsAppのペアリングをキャンセルしました。",
+  "ng_h1mg_wa_poll_retrying": "WhatsAppを待機しています。再試行中…",
+  "ng_h1mg_wa_close": "閉じる",
+  "ng_h1mg_room_members_range_note": "ルームのメンバーは2〜6人です。",
+  "ng_h1mg_room_members_max_reached": "最大6人のメンバーが選択されています。",
+  "ng_h1mg_room_pending_actions_title": "保留中のルーム操作",
+  "ng_h1mg_room_approval_prompt": "{name} が承認を求めています",
+  "@ng_h1mg_room_approval_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_approval_action_label": "操作",
+  "ng_h1mg_room_approval_command_label": "コマンド",
+  "ng_h1mg_room_approval_details_missing": "承認の詳細が不完全です。許可する前に更新してください。",
+  "ng_h1mg_room_approval_allow_once": "1回許可",
+  "ng_h1mg_room_approval_deny": "拒否",
+  "ng_h1mg_room_approval_blocks_send": "新しいメッセージを送る前に保留中の承認を処理してください。",
+  "ng_h1mg_room_retry_prompt": "{name} の再試行には確認が必要です",
+  "@ng_h1mg_room_retry_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_retry_action": "再試行",
+  "ng_h1mg_room_discard_prompt": "{name} に状態不明のターンがあります",
+  "@ng_h1mg_room_discard_prompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_discard_action": "破棄",
+  "ng_h1mg_room_discard_confirm_title": "状態不明のターンを破棄しますか？",
+  "ng_h1mg_room_discard_confirm_body": "{name} のターンは既に開始している可能性があります。破棄するとこのルームから取り除かれます。",
+  "@ng_h1mg_room_discard_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_paused": "{count}件のメッセージ後に一時停止しました",
+  "@ng_h1mg_room_continue_paused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1mg_room_continue_action": "続行",
+  "ng_h1mg_room_continued_notice": "ディスカッションを続行しました",
+  "ng_h1mg_room_attach_file": "ファイルを添付",
+  "ng_h1mg_room_uploading_attachment": "添付ファイルをアップロード中…",
+  "ng_h1mg_room_attachment_too_large": "添付ファイルが15 MBの上限を超えています。",
+  "ng_h1mg_room_attachment_limit_reached": "1件のメッセージにつき最大8個まで添付できます。",
+  "ng_h1mg_room_attachment_upload_failed": "添付ファイルをアップロードできませんでした。",
+  "ng_h1mg_room_attachment_download": "{name} をダウンロード",
+  "@ng_h1mg_room_attachment_download": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_saved": "{name} を保存しました。",
+  "@ng_h1mg_room_attachment_saved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_attachment_download_failed": "添付ファイルをダウンロードできませんでした。",
+  "ng_h1mg_room_remove_attachment": "{name} を削除",
+  "@ng_h1mg_room_remove_attachment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_action_failed": "ルーム操作に失敗しました: {detail}",
+  "@ng_h1mg_room_action_failed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_room_disbanded_notice": "このルームは解散されており、読み取り専用です。",
+  "ng_h1mg_channel_test_action": "接続テスト",
+  "ng_h1mg_channel_testing": "テスト中…",
+  "ng_h1mg_channel_test_unsupported": "このゲートウェイでは接続テストに対応していません。",
+  "ng_h1mg_channel_test_failed": "接続をテストできませんでした。",
+  "ng_h1mg_channel_relay_managed_badge": "共有ボットリレー",
+  "ng_h1mg_catalog_section_title": "利用可能なメッセージングプラットフォーム",
+  "ng_h1mg_catalog_badge_official": "公式",
+  "ng_h1mg_catalog_badge_verified": "認証済み",
+  "ng_h1mg_catalog_disclosure_label": "注意",
+  "ng_h1mg_catalog_install_action": "インストール",
+  "ng_h1mg_catalog_installing": "インストール中…",
+  "ng_h1mg_catalog_install_confirm_title": "{title} をインストールしますか？",
+  "@ng_h1mg_catalog_install_confirm_title": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_confirm_body": "{scope} にメッセージングプラグイン {title} をインストールして有効化しますか？",
+  "@ng_h1mg_catalog_install_confirm_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_blocked_command": "ターミナルからインストール: {command}",
+  "@ng_h1mg_catalog_blocked_command": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_installed_success": "{title} をインストールして有効化しました。",
+  "@ng_h1mg_catalog_installed_success": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_catalog_install_failed": "{title} をインストールできませんでした。",
+  "@ng_h1mg_catalog_install_failed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_section_title": "Messaging Relay",
+  "ng_h1mg_relay_section_subtitle": "このゲートウェイの共有ボットにチャットアカウントを連携します。",
+  "ng_h1mg_relay_not_ready": "Messaging Relay の準備ができていません。ゲートウェイが起動していることを確認して再試行してください。",
+  "ng_h1mg_relay_not_configured": "このインスタンスで有効な共有ボットリレープラットフォームはありません。",
+  "ng_h1mg_relay_portal_managed": "このエージェントのアカウントは Nous Portal から連携されます。",
+  "ng_h1mg_relay_open_portal": "Portal を開く",
+  "ng_h1mg_relay_linked_accounts": "連携済みアカウント",
+  "ng_h1mg_relay_no_linked_accounts": "連携されたアカウントはまだありません。",
+  "ng_h1mg_relay_link_action": "{platform} を連携",
+  "@ng_h1mg_relay_link_action": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_another": "別の {platform} アカウントを連携",
+  "@ng_h1mg_relay_link_another": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_send_command_hint": "このワンタイムコマンドを共有ボットに送信してください:",
+  "ng_h1mg_relay_copy_command": "コマンドをコピー",
+  "ng_h1mg_relay_copied": "コマンドをコピーしました。",
+  "ng_h1mg_relay_open_bot": "共有ボットを開く",
+  "ng_h1mg_relay_qr_semantics": "{platform} の共有ボットを開くQRコード",
+  "@ng_h1mg_relay_qr_semantics": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_waiting": "連携の確認を待っています…",
+  "ng_h1mg_relay_linked_success": "{platform} アカウントを連携しました。",
+  "@ng_h1mg_relay_linked_success": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_link_expired": "連携コードの有効期限が切れました。やり直して新しいコードを取得してください。",
+  "ng_h1mg_relay_link_refused": "連携リクエストが拒否されました。",
+  "ng_h1mg_relay_link_no_new_account": "新しい {platform} アカウントは連携されませんでした。",
+  "@ng_h1mg_relay_link_no_new_account": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_cancel_link": "連携をキャンセル",
+  "ng_h1mg_relay_unlink_action": "連携解除",
+  "ng_h1mg_relay_unlink_confirm_title": "アカウントの連携を解除しますか？",
+  "ng_h1mg_relay_unlink_confirm_body": "{platform} から {account} を削除しますか？再連携するまでこのエージェントに届かなくなります。",
+  "@ng_h1mg_relay_unlink_confirm_body": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1mg_relay_unlinked_success": "アカウントの連携を解除しました。",
+  "ng_h1mg_relay_open_url_failed": "ブラウザーでリンクを開けませんでした。",
+  "ng_h1mg_relay_request_failed": "リレー操作を完了できませんでした。",
+  "ng_h1cp_cloud_machines_title": "Cloud マシン",
+  "ng_h1cp_cloud_refresh": "更新",
+  "ng_h1cp_cloud_no_accounts": "Hermes で Nous Portal にサインインすると、ここに Cloud マシンが表示されます。",
+  "ng_h1cp_cloud_no_machines": "このチームにはまだ Cloud マシンがありません。",
+  "ng_h1cp_cloud_scope_required": "このサインインは Hermes Cloud アクセスより前のものです。Cloud マシンを管理するには Nous に再サインインしてください。",
+  "ng_h1cp_cloud_list_stale": "マシン一覧を更新できませんでした。前回のキャッシュ一覧を表示しています。",
+  "ng_h1cp_cloud_load_failed": "Hermes Cloud マシンを読み込めませんでした。",
+  "ng_h1cp_cloud_status_running": "実行中",
+  "ng_h1cp_cloud_status_sleeping": "スリープ中",
+  "ng_h1cp_cloud_status_starting": "起動中",
+  "ng_h1cp_cloud_status_stopped": "停止",
+  "ng_h1cp_cloud_status_error": "エラー",
+  "ng_h1cp_cloud_health_degraded": "低下",
+  "ng_h1cp_cloud_health_unhealthy": "異常",
+  "ng_h1cp_cloud_this_device": "このデバイス",
+  "ng_h1cp_cloud_this_device_desc": "現在接続しているゲートウェイです。",
+  "ng_h1cp_cloud_missing": "このチームにはもうありません",
+  "ng_h1cp_cloud_disconnected": "切断済み",
+  "ng_h1cp_cloud_connect": "接続",
+  "ng_h1cp_cloud_start": "起動",
+  "ng_h1cp_cloud_reconnect": "再接続",
+  "ng_h1cp_cloud_start_confirm_title": "Cloud マシンを起動しますか？",
+  "ng_h1cp_cloud_start_confirm_body": "{name} を起動すると Hermes Cloud 上で復帰し、稼働中は Nous Cloud の残高を消費します。",
+  "@ng_h1cp_cloud_start_confirm_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_start_min_balance": "サーバーが報告した最低必要残高: {amount}。",
+  "@ng_h1cp_cloud_start_min_balance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_started": "{name} は実行中です。",
+  "@ng_h1cp_cloud_started": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_starting_notice": "{name} を起動しています。準備ができたら更新して接続してください。",
+  "@ng_h1cp_cloud_starting_notice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_connected": "{name} を保存し認証しました。",
+  "@ng_h1cp_cloud_connected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_reconnected": "{name} に再接続しました。",
+  "@ng_h1cp_cloud_reconnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_insufficient_balance": "残高不足のためこのマシンを起動できません。Nous Portal でクレジットを追加して再試行してください。",
+  "ng_h1cp_cloud_err_insufficient_balance_min": "このマシンを起動するには少なくとも {amount} の残高が必要です。Nous Portal でクレジットを追加して再試行してください。",
+  "@ng_h1cp_cloud_err_insufficient_balance_min": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_rate_limited": "Hermes Cloud へのリクエストが多すぎます。しばらく待ってから再試行してください。",
+  "ng_h1cp_cloud_err_rate_limited_wait": "Hermes Cloud でレート制限中です。{seconds} 秒後に再試行してください。",
+  "@ng_h1cp_cloud_err_rate_limited_wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_cloud_err_signin_required": "Nous Portal のサインインが期限切れです。ゲートウェイで再度サインインしてください。",
+  "ng_h1cp_cloud_err_forbidden": "このアカウントにはこのマシンでこの操作を実行する権限がありません。",
+  "ng_h1cp_cloud_err_not_ready": "このマシンはまだ準備ができていません。一覧を更新して再試行してください。",
+  "ng_h1cp_cloud_err_not_found": "このマシンはもうこのチームにありません。一覧を更新してください。",
+  "ng_h1cp_cloud_err_busy": "このマシンは別の変更を処理中です。しばらくしてから再試行してください。",
+  "ng_h1cp_cloud_err_unreachable": "Nous Portal に接続できませんでした。ゲートウェイの接続を確認して再試行してください。",
+  "ng_h1cp_billing_usage_title": "利用状況",
+  "ng_h1cp_billing_usage_plan": "プラン",
+  "ng_h1cp_billing_usage_topup": "追加クレジット",
+  "ng_h1cp_billing_usage_bar_summary": "{total} 中 {remaining} 残り（使用済み {spent}）",
+  "@ng_h1cp_billing_usage_bar_summary": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_pct_used": "{pct}% 使用済み",
+  "@ng_h1cp_billing_usage_pct_used": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_total_spendable": "利用可能合計: {amount}",
+  "@ng_h1cp_billing_usage_total_spendable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_renews": "更新日: {when}",
+  "@ng_h1cp_billing_usage_renews": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_usage_load": "利用状況を確認",
+  "ng_h1cp_billing_usage_refresh": "利用状況を更新",
+  "ng_h1cp_billing_step_up_title": "リモート決済を承認",
+  "ng_h1cp_billing_step_up_needed": "この操作を実行するには、Nous Portal での請求承認が必要です。",
+  "ng_h1cp_billing_step_up_start": "ブラウザで承認",
+  "ng_h1cp_billing_step_up_waiting": "ゲートウェイからの確認コードを待機しています…",
+  "ng_h1cp_billing_step_up_enter_code": "Nous Portal を開き、コード {code} を入力して請求アクセスを承認してください。",
+  "@ng_h1cp_billing_step_up_enter_code": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_step_up_open": "承認ページを開く",
+  "ng_h1cp_billing_step_up_copy_code": "コードをコピー",
+  "ng_h1cp_billing_step_up_code_copied": "確認コードをコピーしました。",
+  "ng_h1cp_billing_step_up_cancel": "承認をキャンセル",
+  "ng_h1cp_billing_step_up_granted": "リモート決済が承認されました。変更を再試行できます。",
+  "ng_h1cp_billing_step_up_denied": "リモート決済の承認が許可されませんでした。管理者権限があることと、Nous Portal でリモート決済を許可していることを確認してください。",
+  "ng_h1cp_billing_step_up_expired": "確認前に承認コードの有効期限が切れました。もう一度承認を開始してください。",
+  "ng_h1cp_billing_step_up_cancelled": "リモート決済の承認をキャンセルしました。",
+  "ng_h1cp_billing_step_up_unsupported": "このゲートウェイはアプリ内での請求承認に対応していません。Nous Portal で請求を管理してください。",
+  "ng_h1cp_billing_upgrade_ready": "このアップグレードではカードに即時課金されます。確定前に金額を確認してください。",
+  "ng_h1cp_billing_upgrade_action": "今すぐアップグレード",
+  "ng_h1cp_billing_upgrade_confirm_title": "プランのアップグレードを確認",
+  "ng_h1cp_billing_upgrade_confirm_amount": "{plan}（{price}/月）にアップグレードし、登録済みカードに {amount} を今すぐ請求しますか？",
+  "@ng_h1cp_billing_upgrade_confirm_amount": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated": "{plan}（{price}/月）にアップグレードし、登録済みカードに日割り額を今すぐ請求しますか？",
+  "@ng_h1cp_billing_upgrade_confirm_prorated": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_amount_no_price": "{plan} にアップグレードし、登録済みカードに {amount} を今すぐ請求しますか？",
+  "@ng_h1cp_billing_upgrade_confirm_amount_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_confirm_prorated_no_price": "{plan} にアップグレードし、登録済みカードに日割り額を今すぐ請求しますか？",
+  "@ng_h1cp_billing_upgrade_confirm_prorated_no_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_credits_delta": "月間クレジット変更: {delta}",
+  "@ng_h1cp_billing_upgrade_credits_delta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_done": "{plan} にアップグレードしました。",
+  "@ng_h1cp_billing_upgrade_done": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_already": "すでに {plan} を利用中です。",
+  "@ng_h1cp_billing_upgrade_already": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_upgrade_requires_action": "アップグレードを完了するには、ブラウザで追加の支払い確認が必要です。",
+  "ng_h1cp_billing_upgrade_open_recovery": "ブラウザで確認を完了",
+  "ng_h1cp_billing_upgrade_payment_failed": "アップグレードの決済に失敗しました。Nous Portal で支払い方法を更新して再試行してください。",
+  "ng_h1cp_billing_upgrade_unknown": "アップグレード状態を確認できませんでした。二重課金を防ぐため、再試行前に状態を更新してください。",
+  "ng_h1cp_billing_upgrade_retry": "同じアップグレードを再試行",
+  "ng_h1cp_billing_upgrade_retry_body": "同じ冪等性キーで同じアップグレード要求を再試行しますか？別のアップグレードは開始されません。",
+  "ng_h1cp_billing_upgrade_unsupported": "このゲートウェイはアプリ内アップグレードに対応していません。Nous Portal からアップグレードしてください。",
+  "ng_h1cp_billing_pending_cancel": "{plan} プランは {when} に解約される予定です。",
+  "@ng_h1cp_billing_pending_cancel": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_pending_downgrade": "プランは {when} に {plan} へ変更される予定です。",
+  "@ng_h1cp_billing_pending_downgrade": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_action": "サブスクリプションを再開",
+  "ng_h1cp_billing_keep_plan_action": "現在のプランを維持",
+  "ng_h1cp_billing_resume_confirm_title": "サブスクリプションを再開しますか？",
+  "ng_h1cp_billing_resume_confirm_price": "予定された変更を取り消し、{plan}（{price}/月）の自動更新を維持しますか？",
+  "@ng_h1cp_billing_resume_confirm_price": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_confirm": "予定された変更を取り消し、{plan} の自動更新を維持しますか？",
+  "@ng_h1cp_billing_resume_confirm": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1cp_billing_resume_done": "サブスクリプションを再開しました。現在のプランが引き続き有効です。",
+  "ng_h1cp_billing_auth_expired": "Nous Portal の請求セッションが期限切れか失効しています。Nous Portal で再接続してから更新してください。",
+  "ng_h1cp_billing_open_portal": "Nous Portal を開く",
+  "ng_h1cp_billing_recheck_status": "状態を更新",
+  "ng_h1xm_peer_bots_section": "他ゲートウェイのボット",
+  "ng_h1xm_peer_bots_hint": "保存済みゲートウェイを選択して、このルームに参加できるピアボットを検索します。現在のチャット接続は維持されます。",
+  "ng_h1xm_peer_gateway_label": "ピアゲートウェイ",
+  "ng_h1xm_peer_discover_action": "ピアボットを検索",
+  "ng_h1xm_peer_discovering": "ピアゲートウェイの機能を確認中…",
+  "ng_h1xm_peer_discover_failed": "{gateway} を確認できませんでした: {reason}",
+  "@ng_h1xm_peer_discover_failed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_no_bots": "{gateway} にボットが見つかりません。",
+  "@ng_h1xm_peer_no_bots": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_ready_badge": "準備完了",
+  "ng_h1xm_peer_setup_needed": "{gateway} はまだこのボットを貸し出せません: {reason}",
+  "@ng_h1xm_peer_setup_needed": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_setup_api_server": "API サーバー（gateway.platforms.api_server）を有効にし、そちらの Hermes を再起動してください。",
+  "ng_h1xm_peer_setup_run_storage": "そちらのコンピューターで実行記録を永続保存できることを確認し、Hermes を再起動してください。",
+  "ng_h1xm_peer_setup_room_key": "そちらのコンピューターで RoomLink 認可キーを作成できることを確認してください。",
+  "ng_h1xm_peer_setup_approvals": "そちらのコンピューターで手動またはスマート承認（approvals.mode）を有効にしてください。",
+  "ng_h1xm_peer_setup_address": "そちらのコンピューターで到達可能な HTTPS またはループバックの gateway.room_link_url を設定してください。",
+  "ng_h1xm_peer_setup_background": "そちらで常駐ゲートウェイ（hermes gateway run またはサービス）を実行してください。",
+  "ng_h1xm_peer_setup_update": "そちらのコンピューターの Hermes を更新して再確認してください。",
+  "ng_h1xm_peer_setup_generic": "そちらの Hermes を更新し、gateway.room_link_url 付きで API サーバーを有効にし、承認をオンにしてください。",
+  "ng_h1xm_peer_grant_confirm_title": "マシン横断ルーム認可を発行しますか？",
+  "ng_h1xm_peer_grant_confirm_body": "選択したピアゲートウェイでルーム限定の RoomLink 認可を発行し、{home} に登録します: {targets}",
+  "@ng_h1xm_peer_grant_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "targets": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_grant_confirm_action": "認可して参加させる",
+  "ng_h1xm_peer_created_unjoined": "ルームを作成しましたが、{names} はまだ参加を完了していません。ルーム内で再参加を実行してください。",
+  "@ng_h1xm_peer_created_unjoined": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_room_authority_line": "管理元: {gateway} · エポック {epoch}",
+  "@ng_h1xm_room_authority_line": {
+    "placeholders": {
+      "gateway": {
+        "type": "String"
+      },
+      "epoch": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_badge_ready": "接続済み",
+  "ng_h1xm_peer_badge_missing": "未参加",
+  "ng_h1xm_peer_badge_reauth": "期限切れ",
+  "ng_h1xm_peer_badge_offline": "オフライン",
+  "ng_h1xm_peer_join_section": "他マシンのメンバー",
+  "ng_h1xm_peer_status_missing": "{name} はまだこのルームに参加していません。",
+  "@ng_h1xm_peer_status_missing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_reauth": "{name} のアクセス権が期限切れです。ゲートウェイを選択し、確認して新しい認可を発行してください。",
+  "@ng_h1xm_peer_status_reauth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_status_offline": "{name} のゲートウェイに接続できませんでした。次のメッセージで再試行するか、再接続できます。",
+  "@ng_h1xm_peer_status_offline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_action": "ピアを再参加",
+  "ng_h1xm_peer_rejoin_select_gateway": "{name} の保存済みゲートウェイを選択",
+  "@ng_h1xm_peer_rejoin_select_gateway": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_no_saved": "先にこのメンバーのゲートウェイを追加してサインインし、再試行してください。",
+  "ng_h1xm_peer_rejoin_failed": "{name} を参加させられませんでした: {reason}",
+  "@ng_h1xm_peer_rejoin_failed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_rejoin_success": "{name} がルームに参加しました。",
+  "@ng_h1xm_peer_rejoin_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_action": "{name} なしで新しいルームを開始",
+  "@ng_h1xm_peer_start_without_action": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_title": "{name} なしで新しいルームを開始しますか？",
+  "@ng_h1xm_peer_start_without_confirm_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_peer_start_without_confirm_body": "残りのメンバーで新しいルームを作成します。元のルームは、残りの全ピアが参加し停止と認可取消が確認された後にのみ解散されます。過去のメッセージはコピーされません。",
+  "ng_h1xm_peer_start_without_confirm_button": "新しいルームを開始",
+  "ng_h1xm_peer_start_without_kept": "新しいルームを作成しましたが、一部メンバーの移行が完了しなかったため元のルームは保持されました。",
+  "ng_h1xm_room_authority_lost": "ルームの管理元が変更されました",
+  "ng_h1xm_room_authority_claimed": "ルームの管理権が引き継がれました",
+  "ng_h1xm_bots_relay_action": "ゲートウェイ連携・配送状況",
+  "ng_h1xm_relay_sheet_title": "ゲートウェイ連携・配送状況",
+  "ng_h1xm_waits_title": "チームメイトの応答待ち",
+  "ng_h1xm_waits_empty": "未完了のチームメイト配送はありません。",
+  "ng_h1xm_waits_queued": "待機中",
+  "ng_h1xm_waits_claimed": "受付済み",
+  "ng_h1xm_waits_working": "作業中",
+  "ng_h1xm_waits_approval": "あなたの承認待ち — 承認または拒否",
+  "ng_h1xm_waits_clarify": "あなたの回答待ち — 質問に答えてください",
+  "ng_h1xm_waits_failed": "失敗: {reason}",
+  "@ng_h1xm_waits_failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_waits_unknown_outcome": "結果不明",
+  "ng_h1xm_waits_never_resent": "ここにある依頼は自動で再送されません。結果不明の場合、相手がすでに実行した可能性があります。再依頼前にチャットを確認してください。",
+  "ng_h1xm_waits_stale": "更新できませんでした — 最後に確認した状態を表示しています。",
+  "ng_h1xm_waits_open": "開く",
+  "ng_h1xm_waits_dismiss": "閉じる",
+  "ng_h1xm_waits_unsupported": "このゲートウェイはチームメイト配送状況に対応していません。",
+  "ng_h1xm_dm_section": "ゲートウェイ横断ボット DM",
+  "ng_h1xm_dm_target_bot": "送信先ボット",
+  "ng_h1xm_dm_message_label": "メッセージ",
+  "ng_h1xm_dm_message_hint": "@{sender} から選択したピアゲートウェイのボットへ直接送信",
+  "@ng_h1xm_dm_message_hint": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_send_action": "横断 DM を送信",
+  "ng_h1xm_dm_confirm_title": "ゲートウェイ横断ボット DM を送信しますか？",
+  "ng_h1xm_dm_confirm_body": "@{sender}（{home}）から {peer} の @{target} へこのメッセージを配送しますか？",
+  "@ng_h1xm_dm_confirm_body": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "home": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_settled": "@{target} に配送されました: {reply}",
+  "@ng_h1xm_dm_settled": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_in_progress": "@{target} で受け付けられました（{status}）。返信はチャットで確認してください。",
+  "@ng_h1xm_dm_in_progress": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_failed": "@{target} への配送に失敗しました: {reason}",
+  "@ng_h1xm_dm_failed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_dm_unknown": "@{target} への配送結果が不明です。自動で再送せず、先に相手のチャットを確認してください。",
+  "@ng_h1xm_dm_unknown": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_ops_section": "ピア名簿同期・送信箱リレー",
+  "ng_h1xm_relay_sync_action": "ピア名簿を同期",
+  "ng_h1xm_relay_sync_confirm_title": "ゲートウェイ間でエージェント名簿を同期しますか？",
+  "ng_h1xm_relay_sync_confirm_body": "{home} と {peer} の間でエージェントのハンドルと名前を共有し、ボット同士がゲートウェイ越しに連絡できるようにしますか？",
+  "@ng_h1xm_relay_sync_confirm_body": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_sync_done": "ローカル {homeCount} 件、ピア {peerCount} 件のエージェントを同期しました。",
+  "@ng_h1xm_relay_sync_done": {
+    "placeholders": {
+      "homeCount": {
+        "type": "String"
+      },
+      "peerCount": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_drain_action": "保留中の送信箱をリレー",
+  "ng_h1xm_relay_outbox_pending_badge": "送信待ちあり",
+  "ng_h1xm_relay_drain_empty": "送信箱に保留中の横断メッセージはありません。",
+  "ng_h1xm_relay_drain_summary": "{count} 件の送信箱メッセージを処理しました。",
+  "@ng_h1xm_relay_drain_summary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_h1xm_relay_no_peers": "ゲートウェイ横断ルームやボットリレーを使うには、別のサインイン済みゲートウェイを追加してください。",
+  "ng_h1xm_peer_changed_refresh": "保存されたピア接続が変更されました。更新後のピアを再選択して確認してください。",
+  "ng_h1xm_relay_sync_unavailable": "ゲートウェイは同期時にリモート名簿全体を置き換えるため、他のピアが失われる恐れがあり、1対1の名簿同期は無効になっています。",
+  "ng_h1mg_room_migration_title_pending": "移行を実行中",
+  "ng_h1mg_room_migration_title_ready": "移行を完了できます",
+  "ng_h1mg_room_migration_title_uncertain": "移行の完了を確認中",
+  "ng_h1mg_room_migration_title_blocked": "移行の確認が必要です",
+  "ng_h1mg_room_migration_original_line": "元のルーム: {room} ({status})",
+  "ng_h1mg_room_migration_status_active": "有効 · rev {revision}",
+  "ng_h1mg_room_migration_status_disbanded": "解散済み",
+  "ng_h1mg_room_migration_status_drifted": "サーバー上で変更あり",
+  "ng_h1mg_room_migration_status_unknown": "状態未確認",
+  "ng_h1mg_room_migration_waiting_peers": "移行を完了する前に、残すピアボット ({peers}) をすべて再参加させてください。再参加だけでは元のルームは終了しません。",
+  "ng_h1mg_room_migration_missing_members": "この代替ルームには、残すべきピアボット ({peers}) の一部が含まれていません。元のルームは保持されました。",
+  "ng_h1mg_room_migration_ready_hint": "残すピアボットがすべて接続されました。元のルームを終了する準備ができたら移行を完了してください。",
+  "ng_h1mg_room_migration_finish_action": "移行を完了",
+  "ng_h1mg_room_migration_retry_finish_action": "移行完了を再試行",
+  "ng_h1mg_room_migration_recheck_action": "元のルームを確認",
+  "ng_h1mg_room_migration_open_original_action": "元のルームを開く",
+  "ng_h1mg_room_migration_abandon_action": "移行通知を閉じる",
+  "ng_h1mg_room_migration_finish_confirm_title": "移行を完了して元のルームを終了しますか？",
+  "ng_h1mg_room_migration_finish_confirm_body": "代替ルーム {replacement} に残すピアがすべて接続されています。元のルーム {original} を終了すると作業が停止され、ピア権限が取り消され、完全に解散されます。",
+  "ng_h1mg_room_migration_finish_confirm_button": "元のルームを終了",
+  "ng_h1mg_room_migration_abandon_confirm_title": "移行の追跡を破棄しますか？",
+  "ng_h1mg_room_migration_abandon_confirm_body": "元のルーム {original} は終了されず、サーバー上にそのまま残ります。この端末からこの移行通知を消去しますか？",
+  "ng_h1mg_room_migration_abandon_confirm_button": "破棄",
+  "ng_h1mg_room_migration_completed_banner": "移行が完了しました — 元のルーム {original} を終了しました。",
+  "ng_h1mg_room_migration_source_drifted": "移行開始後に元のルーム {original} が変更されました ({detail})。変更後のルームを誤って終了しないよう安全に中止しました。元のルームを開いて確認するか、この通知を破棄してください。",
+  "ng_h1mg_room_migration_source_already_disbanded": "元のルーム {original} はすでに解散済みです。追加の操作は不要です。",
+  "ng_h1mg_room_migration_uncertain_disband": "{original} の終了が完了したか確認できませんでした。再度実行する前に再試行して元のルームの状態を安全に確認してください。",
+  "ng_h1mg_room_migration_drift_authority": "権限ゲートウェイが変更",
+  "ng_h1mg_room_migration_drift_epoch": "権限エポックが変更",
+  "ng_h1mg_room_migration_drift_revision": "リビジョンが変更",
+  "ng_h1mg_room_migration_drift_members": "メンバー構成が変更",
+  "ng_h1mg_room_migration_disband_refused": "元のルーム {original} を終了できませんでした: {reason}。元のルームは保持されたままです。準備ができたら再試行してください。",
+  "ng_h1mg_room_migration_owner_switched": "接続またはアカウントが切り替わりました。移行を管理するには所有アカウントでこのルームを開き直してください。",
+  "ng_h1mg_room_migration_replacement_disbanded": "この代替ルームは解散されたため、ここから移行を完了できません。",
+  "ng_h1mg_room_migration_original_probe_failed": "元のルーム {original} を確認できませんでした: {reason}。再試行して状態を確認してください。",
+  "ng_h1mg_room_migration_outgoing_banner": "このルームの代替ルーム ({replacement}) が開始されています ({removed} を除外)。",
+  "ng_h1mg_room_migration_open_replacement_action": "代替ルームを開く",
+  "ng_h1mg_room_migration_storage_failed": "このデバイスにルーム移行状態を保存できませんでした。デバイスストレージが利用可能になったら再試行してください。",
+  "ng_h1mg_room_migration_identity_unavailable": "ルーム移行のために、この接続のクライアント証明書または認証情報IDを確認できませんでした。",
+  "ng_cacheui_warm": "キャッシュ有効 · {time}",
+  "ng_cacheui_cold": "キャッシュ失効",
+  "ng_cacheui_warm_semantics": "プロンプトキャッシュ有効、残り{time}",
+  "ng_cacheui_cold_semantics": "プロンプトキャッシュ失効",
+  "ng_cacheui_setting_status_title": "プロンプトキャッシュ状態",
+  "ng_cacheui_setting_status_subtitle": "コンテキストメーターの上にプロンプトキャッシュの有効・失効状態を表示する",
+  "ng_cacheui_setting_animate_title": "キャッシュアイコンをアニメーション",
+  "ng_cacheui_setting_animate_subtitle": "キャッシュアイコンに控えめな炎と雪の結晶の動きを表示する",
+  "ng_cacheui_setting_animate_disabled_hint": "アイコンをアニメーションするにはプロンプトキャッシュ状態をオンにしてください",
+  "ng_discover_title": "見つける",
+  "ng_discover_more_subtitle": "プラグイン、ツール、スキルを探してインストール",
+  "ng_discover_skills_tab": "スキル",
+  "ng_discover_plugins_tab": "プラグイン",
+  "ng_discover_filter_all": "すべて",
+  "ng_discover_filter_available": "利用可能",
+  "ng_discover_filter_installed": "インストール済み",
+  "ng_discover_search_skills_hint": "スキルを検索",
+  "ng_discover_search_plugins_hint": "プラグインを検索",
+  "ng_discover_source_filter_label": "ソース",
+  "ng_discover_source_all": "すべてのソース",
+  "ng_discover_tier_filter_label": "ティア",
+  "ng_discover_tier_all": "すべてのティア",
+  "ng_discover_category_filter_label": "カテゴリ",
+  "ng_discover_category_all": "すべてのカテゴリ",
+  "ng_discover_status_installed": "インストール済み",
+  "ng_discover_status_enabled": "有効",
+  "ng_discover_status_disabled": "無効",
+  "ng_discover_status_needs_setup": "設定が必要",
+  "ng_discover_status_restart_required": "再起動が必要",
+  "ng_discover_status_update_available": "更新あり",
+  "ng_discover_badge_featured": "注目",
+  "ng_discover_source_gateway": "ゲートウェイカタログ",
+  "ng_discover_source_public_feed": "公式 Hermes カタログ",
+  "ng_discover_check_updates": "更新を確認",
+  "ng_discover_checking_updates": "更新を確認中…",
+  "ng_discover_no_updates": "すべて最新です。",
+  "ng_discover_updates_found": "{count, plural, other{{count} 件の更新が利用可能}}",
+  "ng_discover_update_check_failed": "更新の確認に失敗しました: {error}",
+  "ng_discover_update_check_unavailable": "確認を完了できませんでした。接続を確認して、もう一度お試しください。",
+  "ng_discover_update_check_partial": "一部のインストール済みプラグインを確認できませんでした。しばらくしてから再試行してください。",
+  "ng_discover_empty_title": "まだ項目がありません",
+  "ng_discover_empty_filtered": "現在の検索またはフィルターに一致する項目はありません。",
+  "ng_discover_clear_filters": "フィルターをクリア",
+  "ng_discover_error_title": "カタログを読み込めませんでした",
+  "ng_discover_permission_denied_title": "アクセスが拒否されました",
+  "ng_discover_permission_denied_body": "このゲートウェイはカタログへのアクセスを拒否しました。アカウントの権限を確認して再試行してください。",
+  "ng_discover_unsupported_skills": "このゲートウェイはスキル検索ハブに対応していません。インストール済みスキルは引き続き利用できます。",
+  "ng_discover_unsupported_plugins": "このゲートウェイからも公式プラグインフィードからも読み込めませんでした ({detail})。確認済み Git リポジトリからのインストールやインストール済みプラグインの管理は引き続き可能です。",
+  "ng_discover_retry": "再試行",
+  "ng_discover_refresh": "更新",
+  "ng_discover_details": "詳細",
+  "ng_discover_install": "インストール",
+  "ng_discover_installing": "インストール中…",
+  "ng_discover_enable": "有効化",
+  "ng_discover_disable": "無効化",
+  "ng_discover_update": "更新",
+  "ng_discover_remove": "削除",
+  "ng_discover_install_from_git": "Git からインストール",
+  "ng_discover_git_source_label": "リポジトリまたは owner/repo",
+  "ng_discover_git_source_hint": "https://github.com/owner/repo または owner/repo#subdir",
+  "ng_discover_git_ref_label": "固定コミット SHA（任意・40桁16進数）",
+  "ng_discover_git_ref_hint": "空欄にすると先に正確なコミットを解決します。ブランチ名は指定できません。",
+  "ng_discover_git_ref_invalid": "コミット参照は 40 文字の 16 進数 SHA である必要があります。ブランチ名は指定できません。",
+  "ng_discover_inspect_action": "ソースを検査",
+  "ng_discover_inspecting": "ソースを検査中…",
+  "ng_discover_insecure_scheme_warning": "この URL は暗号化されていないかローカルのスキームを使用しています。https:// または git@ を推奨します。",
+  "ng_discover_detail_origin": "取得元",
+  "ng_discover_detail_version": "バージョン",
+  "ng_discover_detail_commit_ref": "固定コミット",
+  "ng_discover_detail_installed_ref": "インストール済みコミット",
+  "ng_discover_detail_platforms": "プラットフォーム",
+  "ng_discover_detail_requires_hermes": "必要な Hermes",
+  "ng_discover_detail_permissions": "機能と権限",
+  "ng_discover_detail_setup_env": "設定が必要（環境変数）",
+  "ng_discover_detail_known_issues": "設定と既知の注意点",
+  "ng_discover_detail_instructions": "スキル手順（読み取り専用プレビュー）",
+  "ng_discover_detail_files": "ファイル ({count})",
+  "ng_discover_detail_docs": "ドキュメントを開く",
+  "ng_discover_detail_components": "検出されたコンポーネント",
+  "ng_discover_detail_component_agent": "エージェントプラグイン",
+  "ng_discover_detail_component_desktop": "デスクトップ UI 部分（モバイルでは実行されません）",
+  "ng_discover_plugin_code_warning": "プラグインはゲートウェイホスト上でコードを実行し、有効化に手動でのゲートウェイ再起動が必要になる場合があります。",
+  "ng_discover_not_running_note": "インストール済みであっても、有効化と必要なゲートウェイ再起動が完了するまでは稼働していません。",
+  "ng_discover_confirm_install_title": "{name} をインストールしますか？",
+  "ng_discover_confirm_install_body": "対象ゲートウェイ: {target}\nソース: {source}",
+  "ng_discover_confirm_install_commit": "固定コミット: {sha}",
+  "ng_discover_confirm_remove_title": "{name} を削除しますか？",
+  "ng_discover_confirm_remove_body": "{target} から {name} を削除します。ゲートウェイ上のインストール済みファイルや設定が削除または無効化される場合があります。",
+  "ng_discover_install_outcome_unknown": "インストールの結果が不明です（接続が切れたかタイムアウトしました）。再試行する前にインベントリを更新してください。",
+  "ng_discover_install_spawned": "{target} でインストールを開始しました。更新して完了を確認してください。",
+  "ng_discover_install_success": "{name} を {target} にインストールしました。",
+  "ng_discover_restart_banner": "変更を有効にするにはゲートウェイの再起動が必要です。準備ができたらホスト操作から手動で再起動してください。",
+  "ng_discover_setup_banner": "{name} の設定が必要です: {items} を設定してください。",
+  "ng_discover_removed_blocked": "カタログからブロックされています: {reason}",
+  "ng_discover_owner_changed": "選択中のゲートウェイまたはアカウントが変更されました。保留中の詳細は閉じられました。",
+  "ng_discover_skill_scan_caution_title": "{name} のセキュリティ警告",
+  "ng_discover_skill_scan_caution_body": "対象ゲートウェイ: {target}\n検出内容: {findings}\n\nそれでもインストールしますか？",
+  "ng_discover_pending_install": "保留中…",
+  "ng_discover_outcome_unknown_button": "結果不明",
+  "ng_discover_install_spawned_pending": "{target} でインストールを実行中です。更新して完了を確認してください。",
+  "ng_discover_install_failed": "インストールに失敗しました: {detail}",
+  "ng_discover_skill_caution_unavailable": "このゲートウェイでは警告付き強制インストールは利用できません（--yes は --force を渡しません）。\n\nホストで内容を確認し、信頼できる場合のみ手動で実行してください:\n{command}",
+  "ng_discover_disable_still_running": "{name} を設定で無効化しましたが、手動でゲートウェイを再起動するまで実行中のハンドラーは停止しません。",
+  "ng_discover_disabled_still_running_note": "設定では無効ですが、手動でゲートウェイを再起動するまでハンドラーは動作し続けます。",
+  "ng_discover_missing_deps_banner": "{name} はディスク上にありますが、不足している依存関係のため手動でのゲートウェイ再起動が必要です: {deps}",
+  "ng_discover_update_restart_banner": "{name} をディスク上で更新しました。有効化するには手動でゲートウェイを再起動してください。",
+  "ng_discover_source_drifted": "送信前に {name} のカタログソースが変更されました。更新して再確認してください。",
+  "ng_discover_notice_title": "公開ディレクトリを閲覧しますか？",
+  "ng_discover_notice_body": "Discover は画像やデモ動画の取得のため、hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh、および GitHub やメディアホストに接続します。送信されるのは検索クエリのみであり、認証情報、Cookie、チャット、デバイス ID は送信されません。",
+  "ng_discover_notice_continue": "続ける",
+  "ng_discover_notice_not_now": "今はしない",
+  "ng_discover_installs_go_to": "インストール先: {target}",
+  "ng_discover_switch_target": "切り替え",
+  "ng_discover_disconnected_banner": "Hermes に未接続です。閲覧はできますが、インストールは利用できません。",
+  "ng_discover_disconnected_reason": "インストールするには Hermes に接続してください",
+  "ng_discover_search_hint": "プラグイン、ツール、スキルを検索",
+  "ng_discover_kind_all": "すべて",
+  "ng_discover_kind_plugins": "プラグイン",
+  "ng_discover_kind_tools": "ツール",
+  "ng_discover_kind_skills": "スキル",
+  "ng_discover_kind_plugin_singular": "プラグイン",
+  "ng_discover_kind_tool_singular": "ツール",
+  "ng_discover_kind_skill_singular": "スキル",
+  "ng_discover_cat_browser": "ブラウザ",
+  "ng_discover_cat_writing": "執筆",
+  "ng_discover_cat_design": "デザイン",
+  "ng_discover_cat_coding": "コーディング",
+  "ng_discover_cat_research": "リサーチ",
+  "ng_discover_cat_data": "データ",
+  "ng_discover_cat_productivity": "生産性",
+  "ng_discover_cat_media": "メディア",
+  "ng_discover_cat_voice": "音声",
+  "ng_discover_cat_memory": "メモリ",
+  "ng_discover_cat_automation": "自動化",
+  "ng_discover_cat_models": "モデル",
+  "ng_discover_cat_messaging": "メッセージング",
+  "ng_discover_cat_desktop": "デスクトップ",
+  "ng_discover_section_for_you": "おすすめ",
+  "ng_discover_section_popular": "人気",
+  "ng_discover_section_official_verified": "公式・検証済み",
+  "ng_discover_section_new": "新着",
+  "ng_discover_section_new_catalogue": "前回の閲覧以降の新着",
+  "ng_discover_section_browse_sh": "サイトスキル (browse.sh)",
+  "ng_discover_section_hub": "Hermes スキルハブ",
+  "ng_discover_section_search_results": "検索結果",
+  "ng_discover_tier_official": "公式",
+  "ng_discover_tier_verified": "検証済み",
+  "ng_discover_tier_community": "コミュニティ",
+  "ng_discover_tier_unknown": "未検証",
+  "ng_discover_tier_official_desc": "Nous Research が保守し、審査済みコミットに固定されています。",
+  "ng_discover_tier_verified_desc": "Nous Research が審査、またはディレクトリにより検証済みです。",
+  "ng_discover_tier_community_desc": "コミュニティにより公開されています。Hermes がインストール前にスキャンします。",
+  "ng_discover_tier_unknown_desc": "ディレクトリから信頼レベルが報告されていません。Hermes がインストール前にスキャンします。",
+  "ng_discover_dir_hermes_catalogue": "Hermes カタログ",
+  "ng_discover_dir_clawhub": "ClawHub",
+  "ng_discover_dir_browse_sh": "browse.sh",
+  "ng_discover_dir_hermes_hub": "Hermes ハブ",
+  "ng_discover_stat_downloads": "{count} 件のダウンロード",
+  "ng_discover_stat_installs": "{count} 件のインストール",
+  "ng_discover_stat_stars": "{count} スター",
+  "ng_discover_stale_cache": "オフラインコピー",
+  "ng_discover_section_error": "このディレクトリを読み込めませんでした。",
+  "ng_discover_no_results": "一致するプラグイン、ツール、スキルはありません。",
+  "ng_discover_by_maintainer": "作成: {maintainer}",
+  "ng_discover_version": "バージョン {version}",
+  "ng_discover_what_it_adds": "追加される機能",
+  "ng_discover_adds_tools": "ツール",
+  "ng_discover_adds_hooks": "フック",
+  "ng_discover_adds_middleware": "ミドルウェア",
+  "ng_discover_requires_env": "必要な環境変数",
+  "ng_discover_known_issues": "既知の問題",
+  "ng_discover_screenshots": "スクリーンショット",
+  "ng_discover_demo": "デモ",
+  "ng_discover_play_demo": "デモを再生",
+  "ng_discover_open_external_video": "外部で動画を開く",
+  "ng_discover_open_docs": "ドキュメントを開く",
+  "ng_discover_skill_preview": "SKILL.md プレビュー",
+  "ng_discover_installed": "インストール済み",
+  "ng_discover_confirm_title": "{name} をインストールしますか？",
+  "ng_discover_confirm_body": "{directory}（{tier}）から {name} を {target} にインストールします。",
+  "ng_discover_community_warning": "Nous による審査は行われていません。Hermes がインストール前にスキャンします。",
+  "ng_discover_install_refused": "インストールが拒否されました",
+  "ng_discover_scan_blocked": "セキュリティスキャンによりブロックされました",
+  "ng_discover_consent_title": "追加の機能権限が必要です",
+  "ng_discover_consent_accept": "承認してインストール",
+  "ng_discover_close": "閉じる",
+  "ng_discover_setting_title": "Discover 公開ディレクトリ",
+  "ng_discover_setting_subtitle": "Discover が hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh、GitHub/メディアホストへ接続することを許可します。オフにすると外部ディレクトリへの通信を直ちに停止します。",
+  "ng_gap_verbose_in_tokens": "入力 {count}",
+  "@ng_gap_verbose_in_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_out_tokens": "出力 {count}",
+  "@ng_gap_verbose_out_tokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_gap_verbose_tools_count": "{count, plural, other{{count}個のツール}}",
+  "@ng_gap_verbose_tools_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ng_gap_clarify_images_unsupported": "画像の添付にはアクティブなゲートウェイセッションが必要です。",
+  "ng_gap_clarify_image_upload_failed": "画像をアップロードできませんでした。削除するかやり直してください。",
+  "ng_gap_clarify_request_expired": "この質問はすでに終了しています。",
+  "ng_gap_clarify_picker_busy": "別の画像選択を開く前に現在の選択を完了してください。",
+  "ng_free_models_title": "無料モデル",
+  "ng_free_models_subtitle": "利用中のプロバイダーと割り当て済み無料モデルを監視",
+  "ng_free_models_notify_new_title": "新しい無料モデル",
+  "ng_free_models_notify_new_hint": "設定済みプロバイダーに新しい無料モデルが追加されたときに通知",
+  "ng_free_models_notify_unavailable_title": "割り当て済み無料モデルが利用不可",
+  "ng_free_models_notify_unavailable_hint": "割り当て中の無料モデルが削除または有料化されたときに通知",
+  "ng_free_models_consent_title": "プロバイダーカタログの直接確認",
+  "ng_free_models_consent_body": "Aresは公開モデルカタログへ未認証のGETリクエストのみを送信します。チャット内容、クエリ、APIキー、ゲートウェイトークン、Cookieは一切送信されません。",
+  "ng_free_models_consent_accept": "続行してカタログを読み込む",
+  "ng_free_models_consent_enable": "許可して有効化",
+  "ng_free_models_automotive_blocked": "駐車中オートモーティブモードでは無料モデルカタログの閲覧とバックグラウンドチェックは利用できません。",
+  "ng_free_models_refresh": "カタログを更新",
+  "ng_free_models_last_checked": "最終確認: {time}",
+  "ng_free_models_never_checked": "未確認",
+  "ng_free_models_checking": "カタログを確認中…",
+  "ng_free_models_stale": "古い情報",
+  "ng_free_models_search_hint": "モデル名、ID、プロバイダーを検索",
+  "ng_free_models_filter_all_providers": "すべてのプロバイダー",
+  "ng_free_models_filter_all": "すべて利用可能",
+  "ng_free_models_filter_new": "新規",
+  "ng_free_models_filter_assigned": "割り当て済み",
+  "ng_free_models_filter_removed": "削除済み",
+  "ng_free_models_filter_paid": "有料化",
+  "ng_free_models_providers_heading": "設定済みプロバイダー",
+  "ng_free_models_no_providers": "このゲートウェイプロファイルに設定済みプロバイダーがありません。",
+  "ng_free_models_unsupported_pricing": "価格カタログ未対応",
+  "ng_free_models_provider_error": "確認に失敗 — 前回の有効なスナップショットを表示中",
+  "ng_free_models_assigned_heading": "割り当て済みの無料モデル",
+  "ng_free_models_available_heading": "利用可能な無料モデル",
+  "ng_free_models_empty_models": "一致する無料モデルが見つかりません。",
+  "ng_free_models_status_free": "無料",
+  "ng_free_models_status_new": "新規無料",
+  "ng_free_models_status_removed": "削除済み",
+  "ng_free_models_status_paid": "有料化",
+  "ng_free_models_status_rate_limited": "レート制限あり",
+  "ng_free_models_status_unknown": "価格不明",
+  "ng_free_models_context_tokens": "コンテキスト {count}",
+  "ng_free_models_tools": "ツール",
+  "ng_free_models_reasoning": "推論",
+  "ng_free_models_allocations_heading": "Ares 割り当て",
+  "ng_free_models_coverage_partial": "一部のみ取得: {reasons}",
+  "ng_free_models_open_pricing": "プロバイダー価格表を開く",
+  "ng_free_models_open_models": "モデル管理を開く",
+  "ng_free_models_open_agents": "エージェントを開く",
+  "ng_free_models_open_providers": "プロバイダーを開く",
+  "ng_free_models_master_off_hint": "端末の通知が「設定 → 通知」でオフになっています。",
+  "ng_free_models_open_settings": "通知設定",
+  "ng_free_models_permission_denied_hint": "OSにより通知の許可が拒否されています。",
+  "ng_free_models_grant_permission": "通知を許可",
+  "ng_free_models_schedule_note": "確認は約60分ごと（OSのベストエフォート；強制停止やバッテリー制限で一時停止）および期限切れ時のアプリ復帰時に実行されます。公開制限はアカウント枠を保証しません。",
+  "ng_free_models_batch_new_title": "{provider}に{count}件の新しい無料モデル",
+  "ng_free_models_single_new_title": "{provider}に新しい無料モデル",
+  "ng_free_models_removed_alert_title": "割り当て済み無料モデルが削除されました",
+  "ng_free_models_paid_alert_title": "割り当て済み無料モデルが有料になりました",
+  "ng_free_models_alert_affected": "{model} ({provider}) — 使用中: {targets}",
+  "ng_free_models_tap_wrong_account": "この通知を表示するには元のゲートウェイとプロファイルに切り替えてください。",
+  "ng_free_models_alias_mapping": "エイリアス {alias} → {canonical}",
+  "ng_free_models_open_monitor": "無料モデルを見る",
+  "ng_group_workspace_no_rooms": "一致するグループチャットはありません。+ で作成または参加できます。",
+  "ng_group_workspace_rooms_unsupported": "このゲートウェイはグループチャットに対応していません。",
+  "ng_group_workspace_expand": "作業中のエージェントを表示",
+  "ng_group_workspace_collapse": "作業中のエージェントを非表示",
+  "ng_group_workspace_no_active": "作業中のエージェントはいません",
+  "ng_group_workspace_chat_unavailable": "現在のチャットは利用できません",
+  "ng_group_workspace_kanban_unavailable": "このゲートウェイではルームのタスクリンクを利用できません。",
+  "ng_group_workspace_active": "稼働中のエージェント: {count}",
+  "ng_group_workspace_expand_groups": "グループチャットを展開",
+  "ng_group_workspace_collapse_groups": "グループチャットを折りたたむ",
+  "ng_group_feedback_checking": "実行状態を確認中",
+  "ng_group_feedback_unavailable": "更新を取得できません · 再試行中",
+  "ng_group_feedback_stopping": "停止処理中",
+  "ng_group_feedback_attention": "対応が必要",
+  "ng_group_feedback_round_limit": "一時停止 · ラウンド上限",
+  "ng_group_feedback_message_limit": "一時停止 · メッセージ上限",
+  "ng_group_feedback_time_limit": "一時停止 · 時間制限",
+  "ng_group_feedback_provider_limit": "一時停止 · プロバイダー制限",
+  "ng_group_feedback_quiescent": "実行可能なターンなし · 完了は未確認",
+  "ng_group_feedback_checked": "確認時刻 {time}",
+  "ng_group_feedback_last_activity": "最新のアクティビティ: {activity}",
+  "ng_group_feedback_quiet_short": "実行可能なターンなし",
+  "ng_room_tasks_empty": "確認済みのルームタスクはありません",
+  "ng_room_tasks_failed": "ルームタスクのリンクまたは詳細を読み取れませんでした",
+  "ng_room_tasks_blocked": "{count} 件ブロック中",
+  "managed_server_title": "Ares 管理の独立サーバー",
+  "managed_server_existing_core": "既存ホストの更新はインストール元に従うため、Ares の共有コンテキスト対応コアは導入できません。別の管理サーバーを任意で追加できます。元の接続は保持されます。",
+  "managed_server_body": "ホスト鍵を検証した SSH による任意のインストールです。Python 3.11 以降、Git、Bash、Curl を備えた Linux/macOS の非 root アカウントが対象です。独立した実行環境とデータ領域を作成し、既存の Hermes、認証情報、履歴、プロファイル、サービスはコピーも変更もしません。プロバイダーは別途設定してください。組み込み Android、Docker/システム導入、公開リスナーには非対応です。バージョン 1 はループバックのみで起動します。リモート接続には別途安全なトンネルが必要です。接続は自動追加されません。既存の管理バージョン、不明または実行中の操作は上書きせず拒否します。",
+  "managed_server_install": "独立サーバーをインストール",
+  "managed_server_start": "ループバックで起動（別途同意）",
+  "managed_server_receipt": "既存操作の記録を確認",
+  "managed_server_consent": "SSH アカウント {identity} と、別の方法で検証したホスト鍵を確認してください：\n{fingerprint}\n\n{release} を ~/.local/share/ares-server 内だけにインストールします。ダウンロードと依存関係も専用領域を使います。root/sudo や自動移行は行いません。画面を閉じても許可済みのリモート処理は完了する場合があります。再実行せず記録を確認してください。インストールではサーバーは起動しません。",
+  "managed_server_start_consent": "準備・検証済みの Ares 管理サーバーだけを認証付きループバックで起動します。元のサーバーの再起動、公開/LAN リスナー、プロバイダー設定、共有の有効化、接続の追加は行いません。新しいセッションは元のチャットとは別物です。応答が失われた場合は記録を確認し、別のプロセスを起動しないでください。",
+  "managed_server_progress": "操作を受け付けました。永続記録とネイティブ API の確認を待っています…",
+  "managed_server_staged": "独立サーバーを準備しました。一時データ領域で認証付き runtime.describe と chat.bridge.describe の確認に成功しました。管理インスタンスは未起動です。起動には別途同意が必要です。",
+  "managed_server_ready": "管理インスタンスをループバックで起動しました。認証付きネイティブ確認は成功し、共有は無効のままです。プロバイダーと安全なトンネルは別途設定してください。元の接続は変更していません。",
+  "managed_server_unknown": "結果を検証できません。ホスト、鍵、ダウンロード、操作記録が利用できないか、対象アカウントが変わりました。再インストールや別プロセスの起動は行わず、同じ検証済み SSH アカウントで既存の記録を確認してください。",
+  "managed_server_refused": "管理操作を拒否しました：{reason}。互換性と接続は確認されていません。",
+  "whats_new_531_managed_server": "検証済み SSH で、共有コンテキスト対応の独立した Ares 管理サーバーを任意で導入できます。既存サーバー、プロバイダー、履歴は変更しません。インストールとループバック起動にはそれぞれ同意が必要です。自動移行や公開リスナーはありません。",
+  "ng_host_browser_trackpad": "トラックパッド",
+  "ng_host_browser_trackpad_hint": "ドラッグでカーソルを移動し、タップでクリックします。",
+  "ng_host_browser_click": "クリック",
+  "whats_new_531_html_files": "HTMLファイルを描画されたプレビューで開き、ソース表示に切り替えられます。",
+  "whats_new_531_group_completion": "リーダーがいるグループでは、完了した作業がルームの制限内で自動的にリーダーへ戻ります。更新済みサーバーが必要です。",
+  "whats_new_531_browser_precision": "リモートブラウザーの操作にトラックパッドを追加しました。更新済みブラウザープラグインはタップした位置を正確に保持します。",
+  "group_hide_idle": "待機・パスの記録を非表示",
+  "group_push_messages": "バックグラウンドのグループメッセージ",
+  "group_push_idle": "パスを通知（購読中の全グループ）",
+  "group_push_disclosure": "最初に設定でバックグラウンド通知を有効にしてください。更新されたサーバーと、このルームへの運営者の明示的な許可が必要です。選択を変更すると暗号化された同意が更新され、以前の通知は破棄されます。",
+  "group_task_actions": "タスク",
+  "group_task_create": "タスクを作成",
+  "group_task_assign": "タスクを割り当て・再割り当て",
+  "group_task_board": "ボード",
+  "group_task_card": "タスク",
+  "group_task_title": "タイトル",
+  "group_task_description": "説明",
+  "group_task_agent": "エージェント",
+  "group_task_close": "閉じる",
+  "group_task_scheduling": "割り当てたタスクはサーバーが実行を調整します。再割り当てで現在のワーカーが停止する場合があります。保存はエージェントの開始を意味しません。",
+  "group_task_board_only": "ボード上のタスクのみ：このサーバーは手動で作成したタスクをグループに関連付けできません。ボードとタスクIDはこの画面を閉じるまで表示されます。",
+  "group_task_peer": "このサーバーのローカルKanban APIではピアエージェントを割り当てできません。",
+  "group_task_saved": "保存・確認済み",
+  "group_task_failed": "利用できないか変更されました。閉じて開き直すと権限と対象が更新されます。",
+  "group_task_unverified": "書き込み結果を確認できませんでした。別のタスクを作成する前にボードを確認してください。",
+  "group_task_open_board": "ボードのタスクを開く",
+  "ng_wheel_list_view": "リスト表示",
+  "ng_wheel_picker_view": "ホイール表示",
+  "ng_wheel_previous": "前へ",
+  "ng_wheel_next": "次へ",
+  "maintenance_title": "SSH によるサーバーメンテナンス",
+  "maintenance_body": "別のサーバーではなく既存のサーバーを更新します。確認済み差分は無関係なプロバイダー変更と設定を保持します。所有する macOS launchd の gateway と dashboard、通常の Linux ユーザー systemd サービス、検証済みの手動ネイティブ gateway を検出します。Windows サーバーや不明・使用中のプロセスは拒否します。対応するのは ~/.hermes/hermes-agent の 750c82d8 ベースのみです。この接続のホスト名を使ってください。準備では Core を変更しません。停止・適用と再起動には別々の承認が必要です。",
+  "maintenance_stage": "確認済み差分を準備",
+  "maintenance_stop_apply": "サーバーを停止して適用",
+  "maintenance_activate": "再起動を承認",
+  "maintenance_rollback": "確認済みファイルを復元し、停止を維持",
+  "maintenance_staged": "準備済み。Core は変更されず、サーバーは停止していません。",
+  "maintenance_applied": "適用済み。サーバーはオフラインです。再起動には別の承認が必要です。",
+  "maintenance_activated": "起動しましたが、認証済みの稼働機能はまだ未確認です。記録を読み、再起動を繰り返さないでください。",
+  "maintenance_unknown": "結果は不明です。保存された記録を確認してください。変更操作を繰り返さないでください。部分的な変更は停止状態を維持し、所有者の確認が必要です。",
+  "maintenance_apply_consent": "gateway、所有する dashboard、すべてのプロファイルをオフラインにします。中断承認なしでネイティブ停止を使い、監督サービスの終了方針は変更しません。すべての既知のプロセスの停止を証明してから差分を適用します。使用中・不明・競合の状態は拒否します。自動再起動はしません。停止と適用を承認しますか？",
+  "maintenance_activate_consent": "確認済みファイルで同じ所有サービスを再起動しますか？Ares は実際の稼働プロセスと認証済み Core 機能を確認します。モデル、プロバイダー、設定、ルームは変更しません。",
+  "maintenance_restart_old": "復元した Core の再起動を承認",
+  "maintenance_restart_old_consent": "正確に復元した古いファイルで同じサービスを再起動しますか？Ares は古いハッシュと稼働プロセスを確認します。これはロールバックであり、新しい Core 機能の準備完了を示すものではありません。",
+  "maintenance_rolled_back_running": "復元した Core は稼働し、検証済みです。新しい機能は準備完了として表示しません。",
+  "maintenance_rolled_back_stopped": "古いファイルを復元して検証しました。サーバーはオフラインのままです。古い Core の再起動には別の承認が必要です。",
+  "maintenance_new_action": "完了した操作を確認し、新しい要求を許可",
+  "maintenance_new_action_consent": "完了した操作を閉じる前に、最終記録、現在のファイルハッシュ、稼働サーバーを再確認します。停止・適用・再起動は行いません。不明または未完了の変更は引き続き禁止されます。新しい要求には別の承認が必要です。",
+  "whats_new_532_kanban_bar": "グループチャットに、進行中（黄）またはブロック中（赤）の常時表示カンバンバーを追加しました。展開してタスクとエージェントを確認でき、対応ゲートウェイでは検証済みのワーカーチャットを開けます。",
+  "whats_new_532_group_activity": "グループアクティビティの展開表示で稼働中のすべてのエージェントを一覧できるようになり、キーボード表示とナビゲーション保護も改善されました。",
+  "maintenance_inspect": "準備状況を確認",
+  "maintenance_inspect_consent": "SSH経由で読み取り専用の準備確認を実行しますか？サービスは停止されず、ファイルも変更されません。",
+  "maintenance_voice_not_needed": "準備確認に合格しました。独立したVoiceサービスは稼働していません。通常の更新手順を使用してください。",
+  "maintenance_voice_available": "準備確認に合格しました。既知のアイドル状態のVoiceサービスを一時停止し、検証済みの有効化またはロールバック後に復元できます。",
+  "maintenance_voice_busy": "サーバーまたはVoiceサービスで実行中の作業が検出されました。アイドル状態になるまでお待ちください。サービスは停止されていません。",
+  "maintenance_voice_unsupported": "準備確認がブロックされました。不明・外部・未検証のサービスやファイルではVoice連携を使用できません。",
+  "maintenance_voice_consent_checkbox": "ステージング前に検証済みVoiceサービスを一時停止し、検証済み完了またはキャンセル後に復元する",
+  "maintenance_stage_voice": "Voiceを一時停止して検証済み差分をステージング",
+  "maintenance_stage_voice_consent": "すべてのベースラインファイル、所有者バインド、アイドル状態を再確認し、バックアップ作成前に公開CLIで検証済みの独立Voiceサービスのみを停止します。この手順ではCoreファイルは変更されません。承認しますか？",
+  "maintenance_voice_paused": "検証済みVoiceサービスはこのメンテナンス操作のため一時停止中です。Coreの有効化検証、ロールバック、またはキャンセル後に復元してください。",
+  "maintenance_voice_restored": "検証済みVoiceサービスが復元され、稼働が確認されました。",
+  "maintenance_voice_stopped_staging": "Voiceは停止されましたが、Coreファイル変更前にステージングが拒否されました。Coreは未変更です。Voice復元で回復してください。",
+  "maintenance_restore_voice": "Voiceサービスを復元",
+  "maintenance_restore_voice_consent": "Coreファイルと稼働中サーバーを確認した後、検証済みの独立Voiceサービスのみを起動しますか？Aresは新しいVoiceプロセスと鮮度を検証します。自動再試行は行いません。",
+  "maintenance_cancel_restore_voice": "更新をキャンセルしてVoiceを復元",
+  "maintenance_cancel_restore_voice_consent": "Coreを変更せずにキャンセルし、検証済みの独立Voiceサービスのみを復元しますか？保存されたメンテナンス記録は確認のため台帳に残ります。",
+  "maintenance_cancelled_voice_restored": "Core適用前に更新をキャンセルしました。旧Coreと検証済みVoiceサービスが稼働しています。",
+  "maintenance_ux_title": "サーバーを更新",
+  "maintenance_ux_benefit": "グループタスクのリンク、完了レポート、最大256 MiBのストリーミングアップロードを追加します。25 MiBを超えるアップロードには、このサーバー更新が必要です。",
+  "maintenance_ux_target_label": "対象サーバー",
+  "maintenance_ux_not_checked": "未確認",
+  "maintenance_ux_not_checked_hint": "開始するにはサーバーを確認してください。確認は読み取り専用で、サービス停止やファイル変更は行いません。",
+  "maintenance_ux_last_checked": "最終確認: {time}",
+  "maintenance_ux_saved_record_banner": "前回のセッションから保存された記録です。現在の状態を確認してください。",
+  "maintenance_ux_badge_not_checked": "未確認",
+  "maintenance_ux_badge_checking": "実行中",
+  "maintenance_ux_badge_ready_to_prepare": "準備可能",
+  "maintenance_ux_badge_busy": "サーバー稼働中",
+  "maintenance_ux_badge_blocked": "未準備",
+  "maintenance_ux_badge_prepared": "ファイル準備完了",
+  "maintenance_ux_badge_restart_required": "再起動が必要",
+  "maintenance_ux_badge_awaiting_verify": "検証待ち",
+  "maintenance_ux_badge_voice_paused": "Voice 一時停止中",
+  "maintenance_ux_badge_updated": "更新完了",
+  "maintenance_ux_badge_rolled_back": "以前のバージョンを復元済み",
+  "maintenance_ux_badge_cancelled": "更新をキャンセル済み",
+  "maintenance_ux_badge_uncertain": "状態確認が必要",
+  "maintenance_ux_steps_heading": "更新手順",
+  "maintenance_ux_step_check": "確認",
+  "maintenance_ux_step_prepare": "準備",
+  "maintenance_ux_step_install": "インストール",
+  "maintenance_ux_step_restart": "再起動と検証",
+  "maintenance_ux_step_restore_voice": "Voice を復元",
+  "maintenance_ux_phase_preparing": "検証済みチェックを準備中...",
+  "maintenance_ux_phase_connecting": "SSH 接続中...",
+  "maintenance_ux_phase_sending": "サーバーへリクエスト送信中...",
+  "maintenance_ux_phase_waiting": "サーバーの結果を待機中...",
+  "maintenance_ux_phase_verifying": "認証済みサーバー実行環境を検証中...",
+  "maintenance_ux_elapsed_seconds": "経過: {seconds}秒",
+  "maintenance_ux_cta_check": "サーバーを確認",
+  "maintenance_ux_cta_check_again": "サーバーを再確認",
+  "maintenance_ux_cta_prepare": "更新を準備",
+  "maintenance_ux_cta_prepare_voice": "Voice を一時停止して準備",
+  "maintenance_ux_cta_install": "サーバーを停止してインストール",
+  "maintenance_ux_cta_restart": "再起動して検証",
+  "maintenance_ux_cta_restore_voice": "Voice サービスを復元",
+  "maintenance_ux_cta_cancel_voice": "更新を中止して Voice を復元",
+  "maintenance_ux_cta_check_status": "更新状態を確認",
+  "maintenance_ux_cta_reconcile_voice": "保留中の Voice 状態を確認",
+  "maintenance_ux_cta_rollback": "以前のファイルに戻す",
+  "maintenance_ux_cta_restart_old": "以前のサーバーを再起動",
+  "maintenance_ux_cta_finish": "検証して今後の更新を許可",
+  "maintenance_ux_cta_recheck": "再確認",
+  "maintenance_ux_state_ready_prepare_body": "サーバー確認に合格しました。サーバーを停止せず Core ファイルも変更せずに更新ファイルを準備できます。",
+  "maintenance_ux_state_ready_prepare_voice_body": "サーバー確認に合格しました。独立した Voice サービスは待機中のため、安全に一時停止して更新できます。",
+  "maintenance_ux_state_busy_body": "サーバーまたは Voice サービスが処理中です。完了を待ってから再確認してください。変更は行われていません。",
+  "maintenance_ux_state_unsupported_body": "このサーバー構成は現在自動更新に対応していません。停止や変更は行われていません。",
+  "maintenance_ux_state_staged_body": "更新ファイルの準備が完了しました。サーバーは以前のバージョンのまま稼働中です。インストールでは一時停止され、再起動には別途承認が必要です。",
+  "maintenance_ux_state_staged_voice_note": "Voice サービスは一時停止中です。このままインストールするか、Core を変更せず中止して Voice を復元できます。",
+  "maintenance_ux_state_voice_stopped_body": "Voice は一時停止されましたが、Core 変更前に準備が拒否されました。Core は未変更です。Voice を復元してください。",
+  "maintenance_ux_state_applied_body": "更新ファイルが適用され、サーバーは現在オフラインです。再起動を承認してオンラインに戻し検証してください。",
+  "maintenance_ux_state_activated_body": "サーバーは再起動しましたが、新機能の検証が未完了です。再起動せず更新状態を確認してください。",
+  "maintenance_ux_state_core_verified_voice_body": "サーバー更新は検証済みですが、Voice がまだ一時停止中です。Voice を復元して完了してください。",
+  "maintenance_ux_state_ready_body": "サーバーは更新・検証されました。グループタスクのリンクと完了機能を利用できます。",
+  "maintenance_ux_state_ready_voice_note": "Voice サービスも復元され、稼働が確認されました。",
+  "maintenance_ux_state_rolled_back_stopped_body": "以前のサーバーファイルを復元しました。サーバーはオフラインで、更新されていません。準備ができたら以前のサーバーを再起動してください。",
+  "maintenance_ux_state_rolled_back_running_body": "サーバーは復元された以前のバージョンで稼働中です。新しい更新はインストールされていません。",
+  "maintenance_ux_state_cancelled_body": "Core 変更前に更新を中止しました。以前のサーバーと Voice サービスが稼働中です。",
+  "maintenance_ux_state_pending_local_body": "この端末に以前の更新記録があります。これはローカル保存であり現在のサーバー状態ではありません。先に状態を確認してください。",
+  "maintenance_ux_state_unknown_body": "直前の更新手順を確認できませんでした。同じ操作を繰り返さず、サーバーの保存済みレシートを確認してください。",
+  "maintenance_ux_state_refused_body": "インストール保護のためサーバーがこの操作を拒否しました。下の理由を確認してください。",
+  "maintenance_ux_ssh_body": "{host} に SSH サインインします。パスワードは一度だけ使用され、保存されません。",
+  "maintenance_ux_ssh_host_helper": "このサーバーホストと一致する必要があります: {host}",
+  "maintenance_ux_confirm_target": "対象: {target}",
+  "maintenance_ux_confirm_inspect": "このサーバーで読み取り専用チェックを実行しますか？停止やファイル変更は行いません。",
+  "maintenance_ux_confirm_stage": "検証済み更新バックアップを準備しますか？サーバーは稼働したままで Core ファイルは変更されません。",
+  "maintenance_ux_confirm_stage_voice": "待機中の Voice サービスを一時停止し、更新バックアップを準備しますか？この手順では Core ファイルは変更されません。",
+  "maintenance_ux_confirm_apply": "サーバーとダッシュボードを一時停止して更新ファイルをインストールしますか？設定・モデル・ルームは保持されます。再起動には別途承認が必要です。",
+  "maintenance_ux_confirm_activate": "更新ファイルでサーバーを再起動し、グループタスク完了機能を検証しますか？設定・モデル・ルームは変わりません。",
+  "maintenance_ux_confirm_restore_voice": "独立した Voice サービスを再び起動し、稼働を検証しますか？",
+  "maintenance_ux_confirm_cancel_voice": "Core ファイルを変更せずに更新を中止し、Voice サービスを再起動しますか？",
+  "maintenance_ux_confirm_receipt": "サーバーに保存された更新レシートを読み取りますか？読み取り専用で、停止や変更は行いません。",
+  "maintenance_ux_confirm_reconcile_voice": "保留中の Voice 手順を繰り返さずに確認しますか？停止や起動は行いません。",
+  "maintenance_ux_confirm_rollback": "以前の検証済み Core ファイルを復元し、サーバーをオフラインのままにしますか？再起動には別途承認が必要です。",
+  "maintenance_ux_confirm_restart_old": "復元した以前のバージョンでサーバーを再起動しますか？新しい更新は有効になりません。",
+  "maintenance_ux_confirm_renew": "完了済み更新を検証してこの記録をクリアしますか？停止や再起動は行いません。",
+  "maintenance_ux_err_wrong_host_title": "サーバーホストが一致しません",
+  "maintenance_ux_err_wrong_host_body": "この接続には正確なホスト {host} が必要です。SSH ダイアログに {host} を入力してください。サーバーへの変更はありません。",
+  "maintenance_ux_err_invalid_ssh_title": "SSH 情報が無効です",
+  "maintenance_ux_err_invalid_ssh_body": "ホスト・ポート・ユーザー名・SHA256 フィンガープリント形式を確認して再試行してください。変更はありません。",
+  "maintenance_ux_err_missing_password_title": "SSH パスワードが必要です",
+  "maintenance_ux_err_missing_password_body": "接続するため SSH パスワードを入力してください。パスワードは保存されません。変更はありません。",
+  "maintenance_ux_err_host_key_title": "SSH ホストキーのフィンガープリント不一致",
+  "maintenance_ux_err_host_key_body": "サーバーの SSH キーが入力したフィンガープリントと一致しませんでした。確認してから再試行してください。変更はありません。",
+  "maintenance_ux_err_auth_title": "SSH サインインに失敗しました",
+  "maintenance_ux_err_auth_body": "SSH ユーザー名とパスワードを確認して再試行してください。変更はありません。",
+  "maintenance_ux_err_connection_title": "サーバーに接続できませんでした",
+  "maintenance_ux_err_connection_body_readonly": "サーバーがオンラインでネットワーク到達可能か確認して再試行してください。変更はありません。",
+  "maintenance_ux_err_connection_body_uncertain": "手順送信後に接続が切れました。未変更とみなさず、先に更新状態を確認してください。",
+  "maintenance_ux_err_timeout_title": "サーバー応答がタイムアウトしました",
+  "maintenance_ux_err_timeout_body_readonly": "確認が時間内に完了しませんでした。ネットワークを確認して再試行してください。変更はありません。",
+  "maintenance_ux_err_timeout_body_uncertain": "送信後にタイムアウトしました。次の操作の前に更新状態を確認してください。",
+  "maintenance_ux_err_target_changed_title": "SSH 対象または保存記録が変更されました",
+  "maintenance_ux_err_target_changed_body": "開始時と同じ SSH ホスト・ポート・ユーザー・フィンガープリントを使用するか、再確認してください。",
+  "maintenance_ux_err_diff_release_title": "別バージョンの更新が保留中です",
+  "maintenance_ux_err_diff_release_body": "新しい更新を始める前に、まず更新状態を確認して以前の記録を完了してください。",
+  "maintenance_ux_err_blocked_title": "サーバー保護のため操作をブロックしました",
+  "maintenance_ux_err_blocked_body": "未完了の更新が記録されています。手順を繰り返さず更新状態を確認してください。",
+  "maintenance_ux_err_voice_not_restored_title": "先に Voice サービスを復元してください",
+  "maintenance_ux_err_voice_not_restored_body": "この更新記録を終了する前に、一時停止中の Voice サービスを復元してください。",
+  "maintenance_ux_err_unverified_title": "稼働中サーバーを検証できませんでした",
+  "maintenance_ux_err_unverified_body": "認証済み接続でサーバープロセスを確認できませんでした。起動完了後に更新状態を確認してください。",
+  "maintenance_ux_err_malformed_title": "サーバー応答を検証できませんでした",
+  "maintenance_ux_err_malformed_body_readonly": "サーバーから読み取れない、または不一致のレシートが返されました。変更はありません。",
+  "maintenance_ux_err_malformed_body_uncertain": "送信後に読み取れないレシートが返されました。続行前に更新状態を確認してください。",
+  "maintenance_ux_err_stale_title": "アクティブなサーバー接続が変更されました",
+  "maintenance_ux_err_stale_body": "サーバープラグイン画面に戻り、現在のサーバーでこの画面を開き直してください。",
+  "maintenance_ux_err_unknown_title": "エラーが発生しました",
+  "maintenance_ux_err_unknown_body_readonly": "確認を完了できませんでした。サーバーへの変更はありません。下の安全な診断レポートをコピーできます。",
+  "maintenance_ux_err_unknown_body_uncertain": "確認を受信する前に終了しました。続行前に更新状態を確認してください。",
+  "maintenance_ux_reason_busy": "サーバーまたは Voice サービスで処理が実行中です。",
+  "maintenance_ux_reason_other_gateway": "このサーバーで別のゲートウェイプロセスが稼働中です。",
+  "maintenance_ux_reason_unsupported_env": "このサーバーの構成またはサービス管理方式は自動更新に対応していません。",
+  "maintenance_ux_reason_baseline": "現在のサーバーファイルが期待されるベースラインと一致しません。",
+  "maintenance_ux_reason_lifecycle": "サーバーの停止または起動が正常に確認できませんでした。",
+  "maintenance_ux_reason_voice_unavail": "独立した Voice サービスを自動制御できませんでした。",
+  "maintenance_ux_reason_generic": "構成を安全に保つため、サーバーがこの操作を拒否しました。",
+  "maintenance_ux_details_title": "技術詳細とリカバリ",
+  "maintenance_ux_copy_diagnostic": "診断レポートをコピー",
+  "maintenance_ux_diagnostic_copied": "診断レポートをコピーしました（パスワードは含まれません）。",
+  "maintenance_ux_details_version": "更新バージョン",
+  "maintenance_ux_details_action_id": "アクション ID",
+  "maintenance_ux_details_raw_state": "生の状態",
+  "maintenance_ux_details_raw_code": "診断コード",
+  "maintenance_ux_details_recovery": "リカバリ操作",
+  "whats_new_533_guided_maintenance": "検証済み SSH 経由のガイド付きサーバーメンテナンスで、実際のステップ進捗、分かりやすいエラー説明、安全な次の操作が表示されるようになり、各ステップの明示的な承認は維持されます。",
+  "whats_new_533_group_labels_files": "グループチャットでサーバーから提供された作成者ラベルが正確に表示され、グループファイルが保存・共有アクション付きのカードとして表示されるようになりました。",
+  "ng_room_sender_automated": "自動更新",
+  "ng_room_sender_unknown": "不明な送信者",
+  "ng_room_media_unavailable": "ファイルを利用できません",
+  "ng_room_media_unavailable_origin": "この送信者のファイルはこのゲートウェイでは利用できません。",
+  "attachment_unauthorized": "このファイルをダウンロードする権限がありません。",
+  "attachment_not_found": "ゲートウェイ上にファイルが見つかりません。",
+  "attachment_download_cancelled": "ダウンロードをキャンセルしました。",
+  "attachment_cancel_download": "ダウンロードをキャンセル",
+  "attachment_save_file": "ファイルを保存",
+  "attachment_kanban_label": "カンバン添付ファイル #{id}",
+  "ng_board_upload_too_large": "ファイルがアップロード上限（{limitMb} MB）を超えています。",
+  "ng_board_upload_memory_limit": "このブラウザではメモリ上で最大 {limitMb} MB のファイルのみアップロードできます。",
+  "whats_new_534_free_models_deadline": "無料モデルのバックグラウンド確認で、制限時間に達した際に追加のボットリクエストを送らず確実に停止するようになりました。",
+  "whats_new_534_video_cleanup": "動画プレビューが一時ファイルを安全にクリーンアップするようになりました。"
 }

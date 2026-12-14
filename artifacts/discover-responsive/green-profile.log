@@ -1,0 +1,10 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-responsive-loader/test/discover_responsive_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: large warm catalogue constructs only viewport cards
+RESPONSIVE cold fixture hydrate/parse: 29062us
+RESPONSIVE warm first pump: 241193us; card constructors: 2/2000
+RESPONSIVE warm rebuild: 30735us; card constructors: 2/2000
+00:13 +1: cold route stays interactive with held requests consent=false
+00:13 +2: cold route stays interactive with held requests consent=true
+00:13 +3: (tearDownAll)
+00:13 +3: All tests passed!

@@ -35,6 +35,12 @@ def release_command(
     tag: str, target: str, assets: list[Path], repository: str = ""
 ) -> list[str]:
     flags = release_flags(tag)
+    # 5.3 is assembled from CI remote splits plus a separately verified native
+    # ARM64 build. Never expose a remote-only release as the official default.
+    draft = tag.startswith("v5.3.")
+    if draft:
+        flags = [flag for flag in flags if not flag.startswith("--latest=")]
+        flags.append("--latest=false")
     if re.fullmatch(r"[0-9a-f]{40}", target) is None:
         raise ValueError("Release target must be a full 40-character commit SHA")
     command = [
@@ -48,7 +54,7 @@ def release_command(
         "--title",
         f"Ares - formerly Hermes Android {tag}",
         "--generate-notes",
-        "--draft=false",
+        "--draft=true" if draft else "--draft=false",
         *flags,
         *(str(path) for path in assets),
     ]
@@ -163,11 +169,47 @@ def main() -> None:
     print(json.dumps(report, indent=2))
     assets = release_assets(args.assets_dir)
     bundle = build_source_bundle(args.assets_dir, args.target, assets[:-1])
+    if args.tag.startswith("v5.3."):
+        # Verify the original three-split contract above, then stage distinct
+        # public names. The standard ARM64 name is reserved for code 60414.
+        import shutil
+        staged = args.assets_dir / "github-draft"
+        staged.mkdir(exist_ok=False)
+        for path in assets:
+            name = (
+                "app-arm64-v8a-remote-release.apk"
+                if path.name == "app-arm64-v8a-release.apk" else path.name
+            )
+            if path.name == "SHA256SUMS":
+                continue
+            shutil.copyfile(path, staged / name)
+        # Regenerate metadata using the actual public asset names.
+        remote_bundle = build_source_bundle(
+            staged, args.target, sorted(staged.glob("*.apk"))
+        )
+        remote_bundle = remote_bundle.rename(staged / "hermes-android-remote-source-relink.zip")
+        checksum = staged / "SHA256SUMS-remote"
+        checksum.write_text("".join(
+            f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n"
+            for path in sorted(staged.iterdir())
+        ), encoding="utf-8")
+        assets = sorted(staged.glob("*.apk")) + [checksum]
+        bundle = remote_bundle
     command = release_command(
         args.tag, args.target, [*assets, bundle], repository=repository
     )
     # Create-only: a rerun must not silently overwrite an already published APK.
     subprocess.run(command, check=True)
+    if args.tag.startswith("v5.3."):
+        state = json.loads(subprocess.check_output(
+            ["gh", "release", "view", args.tag, "--repo", repository,
+             "--json", "isDraft,tagName,assets"], text=True,
+        ))
+        names = [asset["name"] for asset in state.get("assets", [])]
+        if (state.get("isDraft") is not True or state.get("tagName") != args.tag
+                or sorted(names) != sorted(path.name for path in [*assets, bundle])
+                or remote_tag_commit(repository, args.tag) != args.target):
+            raise SystemExit("Created draft/tag/assets did not match publication read-back")
 
 
 if __name__ == "__main__":

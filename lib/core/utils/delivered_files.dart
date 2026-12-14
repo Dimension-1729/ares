@@ -2,6 +2,18 @@ import 'package:markdown/markdown.dart' as md;
 
 import 'media_tags.dart';
 
+final _controlCharsRe = RegExp(r'[\x00-\x1f\x7f]');
+final _windowsDriveRe = RegExp(r'^[A-Za-z]:[/\\]');
+final _markdownLinkSyntaxRe = RegExp(r'[\[\]<>`~()]');
+final _quoteLineRe = RegExp(r'^\s*(?:[-+*]|\d+[.)])?\s*>\s*(.*)$');
+final _stripQuotePrefixRe = RegExp(r'^(?:>\s*)+');
+final _nonQuoteBlockRe = RegExp(r'^(?:`{3,}|~{3,}|#{1,6}\s)');
+final _blockBoundaryRe = RegExp(
+  r'^\s*(?:`{3,}|~{3,}|#{1,6}\s|[-+*]\s|\d+[.)]\s)',
+);
+final _quoteLinkContinuationRe = RegExp(r'^\s*!?\[');
+final _leadingWhitespaceRe = RegExp(r'^\s*');
+
 /// A Markdown file destination, never an arbitrary path found in prose.
 ///
 /// Markdown encodes its destinations once. MEDIA paths use their own literal
@@ -12,9 +24,8 @@ String? deliveredFilePathFromHref(String href) {
   if (artifact != null) return artifact;
   try {
     final decoded = Uri.decodeComponent(href);
-    if (decoded.contains(RegExp(r'[\x00-\x1f\x7f]'))) return null;
-    if (decoded.startsWith('~/') ||
-        RegExp(r'^[A-Za-z]:[/\\]').hasMatch(decoded)) {
+    if (decoded.contains(_controlCharsRe)) return null;
+    if (decoded.startsWith('~/') || _windowsDriveRe.hasMatch(decoded)) {
       return decoded;
     }
     if (decoded.startsWith('/') && !decoded.startsWith('//')) return decoded;
@@ -91,7 +102,7 @@ String _boundIndexLines(String text) {
       changed = true;
       continue;
     }
-    if (line.contains(RegExp(r'[\[\]<>`~()]'))) continue;
+    if (line.contains(_markdownLinkSyntaxRe)) continue;
     // Keep the block prefix (indentation, heading/list/break markers) so the
     // line keeps its block kind, and drop the long plain text after it.
     var end = 0;
@@ -113,11 +124,26 @@ String _boundConsecutiveQuoteDepth(String line) {
   const retainedDepth = 64;
   if (!line.startsWith('>') || line.contains('\t')) return line;
   var end = 0;
-  while (end < line.length && line.codeUnitAt(end) == 0x3e) {
-    end++;
+  var markers = 0;
+  var retainedPrefixEnd = 0;
+  while (end < line.length) {
+    var probe = end;
+    while (probe < line.length && line.codeUnitAt(probe) == 0x20) {
+      probe++;
+    }
+    if (probe - end > 3 ||
+        probe >= line.length ||
+        line.codeUnitAt(probe) != 0x3e) {
+      break;
+    }
+    markers++;
+    end = probe + 1;
+    if (markers == retainedDepth) {
+      retainedPrefixEnd = end;
+    }
   }
-  if (end <= retainedDepth) return line;
-  return '${line.substring(0, retainedDepth)}${line.substring(end)}';
+  if (markers <= retainedDepth) return line;
+  return '${line.substring(0, retainedPrefixEnd)}${line.substring(end)}';
 }
 
 List<MediaTagRef> _parseMarkdownFileRefs(String text) {
@@ -156,21 +182,15 @@ String _protectLazyQuoteLinks(String text) {
   final lines = text.replaceAll('\r\n', '\n').split('\n');
   for (var index = 0; index < lines.length; index++) {
     final line = lines[index];
-    final quote = RegExp(
-      r'^\s*(?:[-+*]|\d+[.)])?\s*>\s*(.*)$',
-    ).firstMatch(line);
+    final quote = _quoteLineRe.firstMatch(line);
     if (quote != null) {
-      final body = quote[1]!.replaceFirst(RegExp(r'^(?:>\s*)+'), '');
+      final body = quote[1]!.replaceFirst(_stripQuotePrefixRe, '');
       quoteParagraph =
-          body.trim().isNotEmpty &&
-          !RegExp(r'^(?:`{3,}|~{3,}|#{1,6}\s)').hasMatch(body);
-    } else if (line.trim().isEmpty ||
-        RegExp(
-          r'^\s*(?:`{3,}|~{3,}|#{1,6}\s|[-+*]\s|\d+[.)]\s)',
-        ).hasMatch(line)) {
+          body.trim().isNotEmpty && !_nonQuoteBlockRe.hasMatch(body);
+    } else if (line.trim().isEmpty || _blockBoundaryRe.hasMatch(line)) {
       quoteParagraph = false;
-    } else if (quoteParagraph && RegExp(r'^\s*!?\[').hasMatch(line)) {
-      final indentation = RegExp(r'^\s*').firstMatch(line)!.group(0)!;
+    } else if (quoteParagraph && _quoteLinkContinuationRe.hasMatch(line)) {
+      final indentation = _leadingWhitespaceRe.firstMatch(line)!.group(0)!;
       lines[index] = '$indentation> ${line.substring(indentation.length)}';
     }
   }

@@ -1,0 +1,25 @@
+name: Hermes upstream drift
+
+# Reports when the Ares mobile pin or rusty4444/hermes-agent main is behind
+# NousResearch/hermes-agent. It does not merge, rebase, or assign Copilot.
+# The central rusty4444/copilot-issue-dispatcher is the only Copilot assigner.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 21 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: Compare pin and fork to upstream
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Compare
+        run: python3 scripts/check_hermes_upstream.py

@@ -1,0 +1,48 @@
+{
+  "schema": 2,
+  "go": "go1.27.4",
+  "ndk": "28.2.13676358",
+  "source_sha256": {
+    "native/tailscale/ares_tailscale.go": "579dfe9a32da575b4749950ce418ad3c1373097b145559ad379e02b24efefdb7",
+    "native/tailscale/android_interfaces.go": "e6da0b2cd64489d5d3bfc0c132105cc9740f03df38ca40e014d35577284a5d47",
+    "native/tailscale/go.mod": "96b8c0f0195fbfd464b7cb6fc3ecc0a8707066df962a8feee7bcdf871bbf3bda",
+    "native/tailscale/go.sum": "daecd18b676ba3594809eefb5cd1d7bd9337e1a8a5f189de9e2107127f3e3d5d",
+    "scripts/build_tailscale_android.sh": "f5b9c66b34352a2056845b1b31f04dd310faf96bcbd577904bd61a141e995a19"
+  },
+  "artifact_sets": {
+    "darwin-arm64": {
+      "provenance": "Existing reviewed macOS lock; unchanged bytes. See android-artifacts-provenance.md.",
+      "libraries": {
+        "arm64-v8a": {
+          "sha256": "1ec675e4df8491824c0fce124b1428bb1aac91b8d11f416ea4e76472b51a022a",
+          "bytes": 21787080
+        },
+        "armeabi-v7a": {
+          "sha256": "d52365660cac5c6133a7709ea91a88f05d0dcf1a6ef5ca5165fd8559aa54fbcb",
+          "bytes": 20964452
+        },
+        "x86_64": {
+          "sha256": "73f11dd2320b376cae642ebd782f710c6eb84edb0e92953da76cd94bd7bf5d02",
+          "bytes": 23413416
+        }
+      }
+    },
+    "linux-x86_64": {
+      "provenance": "https://github.com/rusty4444/ares/actions/runs/48814081825/artifacts/16536824189",
+      "libraries": {
+        "arm64-v8a": {
+          "sha256": "449e816cf1e4a3d2cec86bd5f90645d1b8af735709c6d162d57920dd9496d74e",
+          "bytes": 21787080
+        },
+        "armeabi-v7a": {
+          "sha256": "6149db3e2453707779b120ee5065b49e763ca063a1423fe5abdd86164f8ec600",
+          "bytes": 20964452
+        },
+        "x86_64": {
+          "sha256": "bfd69fa8bebe16b7fba197a71f896391e2f96e22601f035bb696c3940242a4cc",
+          "bytes": 23413416
+        }
+      }
+    }
+  }
+}

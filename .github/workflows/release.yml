@@ -34,6 +34,12 @@ jobs:
       # Fixed workspace-relative pub cache so builds are reproducible against
       # the F-Droid build server, which builds at this same absolute path.
       PUB_CACHE: ${{ github.workspace }}/.pub-cache
+      # Direct split APK profile, NOT the separate ARM64 full-private runtime.
+      ARES_PLAY_BUILD: 'false'
+      ARES_LOCAL_RUNTIME: 'false'
+      ARES_EMBEDDED_TAILSCALE: 'true'
+      ARES_GITHUB_UPGRADE: 'false'
+      ARES_PARKED_AUTOMOTIVE: 'false'
 
     steps:
       - uses: actions/checkout@v7
@@ -45,7 +51,7 @@ jobs:
 
       - name: Verify release scripts and README release window
         run: |
-          python3 -m unittest scripts.test_check_readme_release_window scripts.test_publish_github_release scripts.test_native_ci_config scripts.test_verify_release_apks scripts.test_licence_evidence scripts.test_release_candidate_materials scripts.test_apk_update_guardrails scripts.test_notification_icons scripts.test_verify_play_bundle
+          python3 -m unittest scripts.test_check_readme_release_window scripts.test_publish_github_release scripts.test_finalise_full_github_release scripts.test_native_ci_config scripts.test_verify_release_apks tools.test_full_android_candidate scripts.test_licence_evidence scripts.test_release_candidate_materials scripts.test_apk_update_guardrails scripts.test_notification_icons scripts.test_verify_play_bundle scripts.test_store_policy_sources scripts.test_apple_privacy_manifest
           python3 -m unittest discover -s tools -p test_embedded_push_materials.py
           python3 scripts/check_readme_release_window.py
 
@@ -54,6 +60,18 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+
+      - name: Set up pinned embedded Tailscale compiler
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: native/tailscale/go.sum
+      - name: Set up pinned Android command-line tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: platform-tools
+      - name: Install pinned Tailscale NDK
+        run: sdkmanager 'ndk;28.2.13676358'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -89,7 +107,7 @@ jobs:
       - name: Verify release identity and upgrade versionCode
         env:
           MINIMUM_INSTALLED_VERSION_CODE: '2127'
-          REQUIRED_BASE_VERSION_CODE: '6031'
+          REQUIRED_BASE_VERSION_CODE: '6051'
         run: |
           python3 - <<'PY'
           import os
@@ -164,17 +182,17 @@ jobs:
           flutter test --no-pub -j1 test/delivered_files_perf_test.dart test/transcript_redaction_gateway_test.dart
 
       - name: Verify Play distribution behaviour
-        run: flutter test --no-pub --dart-define=ARES_PLAY_BUILD=true test_play/play_distribution_test.dart
+        run: flutter test --no-pub --dart-define=ARES_PLAY_BUILD=true --dart-define=ARES_LOCAL_RUNTIME=false --dart-define=ARES_EMBEDDED_TAILSCALE=true test_play/play_distribution_test.dart
 
       - name: Build APK (signed release)
         if: env.HAS_RELEASE_KEYSTORE == 'true'
-        run: flutter build apk --release --split-per-abi --split-debug-info=symbols
+        run: flutter build apk --release --split-per-abi --dart-define=ARES_PLAY_BUILD=false --dart-define=ARES_LOCAL_RUNTIME=false --dart-define=ARES_EMBEDDED_TAILSCALE=true --dart-define=ARES_PARKED_AUTOMOTIVE=false --split-debug-info=symbols
 
       - name: Build Play app bundle (Play-managed updates)
         if: env.HAS_RELEASE_KEYSTORE == 'true'
         env:
           ARES_PLAY_BUILD: 'true'
-        run: flutter build appbundle --release --no-pub --dart-define=ARES_PLAY_BUILD=true --split-debug-info=symbols-play
+        run: flutter build appbundle --release --no-pub --build-number=60519 --dart-define=ARES_PLAY_BUILD=true --dart-define=ARES_LOCAL_RUNTIME=false --dart-define=ARES_EMBEDDED_TAILSCALE=true --split-debug-info=symbols-play
 
       - name: Verify Play app bundle
         if: env.HAS_RELEASE_KEYSTORE == 'true'
@@ -416,7 +434,14 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY"
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_NAME" == v5.3.* ]]; then
+            # The native full ARM64 is attached and verified locally later.
+            test "$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          fi
+          # Upload-only, no --clobber and never gh release edit/create here.
+          gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY"
 
   automotive:
     name: Build and verify Automotive AAB (no publishing)
@@ -425,6 +450,12 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      ARES_PLAY_BUILD: 'true'
+      ARES_LOCAL_RUNTIME: 'false'
+      ARES_EMBEDDED_TAILSCALE: 'true'
+      ARES_GITHUB_UPGRADE: 'false'
+      ARES_PARKED_AUTOMOTIVE: 'true'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -437,6 +468,16 @@ jobs:
         with:
           flutter-version: '3.44.0'
           channel: stable
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: native/tailscale/go.sum
+      - name: Set up pinned Android command-line tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: platform-tools
+      - name: Install pinned Tailscale NDK
+        run: sdkmanager 'ndk;28.2.13676358'
       - name: Prepare pinned verification tools and dependencies
         run: |
           set -euo pipefail
@@ -447,12 +488,12 @@ jobs:
       - name: Exercise cross-track and signature rejection controls before signing
         run: python3 -m unittest scripts.test_verify_play_bundle
       - name: Test the combined Play and parked policy
-        run: flutter test --no-pub --dart-define=ARES_PLAY_BUILD=true --dart-define=ARES_PARKED_AUTOMOTIVE=true test_automotive
+        run: flutter test --no-pub --dart-define=ARES_PLAY_BUILD=true --dart-define=ARES_LOCAL_RUNTIME=false --dart-define=ARES_EMBEDDED_TAILSCALE=true --dart-define=ARES_PARKED_AUTOMOTIVE=true test_automotive
       - name: Build the Automotive-only bundle without signing credentials
         env:
           ARES_PLAY_BUILD: 'true'
         run: |
-          flutter build appbundle --release --no-pub --dart-define=ARES_PLAY_BUILD=true \
+          flutter build appbundle --release --no-pub --dart-define=ARES_PLAY_BUILD=true --dart-define=ARES_LOCAL_RUNTIME=false --dart-define=ARES_EMBEDDED_TAILSCALE=true \
             --dart-define=ARES_PARKED_AUTOMOTIVE=true --split-debug-info=symbols-automotive
           python3 scripts/verify_play_bundle.py --automotive --allow-unsigned \
             --bundle build/app/outputs/bundle/release/app-release.aab --bundletool "$RUNNER_TEMP/bundletool.jar"

@@ -1,0 +1,73 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart
+00:00 +0: NextGen More opens capability controls
+
+Warning: A call to tap() with finder "Found 1 widget with text "Capabilities" (ignoring all but first): [
+  Text("Capabilities", inherit: true, color: Color(alpha: 1.0000, red: 0.9569, green: 0.9569, blue: 0.9647, colorSpace: ColorSpace.sRGB), family: Geist, size: 13.0, weight: 500, height: 1.3x, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(143.6, 1214.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+Indeed, Offset(143.6, 1214.5) is outside the bounds of the root of the render tree, Size(480.0, 1200.0).
+The finder corresponds to this RenderBox: RenderParagraph#6b026 relayoutBoundary=up22
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#33dee(_ReusableRenderView#64f70), HitTestEntry<HitTestTarget>#86417(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart:170:20)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart:146:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: at least one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "fixture-skill": []>
+   Which: means none were found but some were expected
+Search More | CHATS | Archived chats | Parallel workspace | Open multiple chats in tabs or side by
+side. | Hermes CLI | Open a terminal and run hermes | Projects | Chats grouped by project and
+workspace | Files | Assets | Projects folder on the server | Where new server-side Project folders
+are created | Contributions | Reviewed reply cards for this connection | AGENT | Gateway fleet |
+Profiles | Agent gateway | Live workers | Show subagents | Kanban | Boards, task dependencies,
+worker assignment and logs | Agents | Roster, rooms, routines and Bot Desktop | Memory | What Hermes
+remembers about you | Memory graph | Timeline, edits and memory providers | Skills library | Browse
+and read installed skills | Capabilities | Install and govern skills, plugins, connectors and tool
+backends | Browser vault | Site logins, addresses, cards and credential sources | Host browser |
+Watch the browser Hermes uses on its own computer | Discover | Browse and install plugins, tools and
+skills | Server plugins | Install what Ares features need on your Hermes | Agent policy | Approvals,
+checkpoints, browser access and shared metrics | Cron editor | Edit schedules, prompts and delivery
+| Schedules | All profiles, blueprints, catch-up and stop | Host | Remote logs, health, maintenance
+and update | Config file | Edit config.yaml on the gateway | More
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.waitFor (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart:135:7)
+<asynchronous suspension>
+#5      main.<anonymous closure>.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart:172:7)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart:146:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart line 135
+The test description was:
+  NextGen More opens capability controls
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +0 -1: NextGen More opens capability controls [E]
+  Test failed. See exception logs above.
+  The test description was: NextGen More opens capability controls
+
+00:08 +0 -1: Some tests failed.
+
+Failing tests:
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/capability_navigation_test.dart: NextGen More opens capability controls

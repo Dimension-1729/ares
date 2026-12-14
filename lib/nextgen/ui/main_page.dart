@@ -6,6 +6,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../../core/bots/bot_face_builder.dart';
+import '../../core/free_models/free_models_entry.dart';
+import '../../core/free_models/free_models_page.dart';
+import '../../core/l10n/l10n.dart';
+import '../../core/parked_automotive.dart';
 import '../../core/services/android_share_intent_service.dart';
 import '../../core/services/android_launch_intent_service.dart';
 import '../../core/models/hermes_project.dart';
@@ -13,26 +18,41 @@ import '../../core/models/session.dart';
 import '../../core/services/notification_approval_authority.dart';
 import '../../core/services/notification_prefs.dart';
 import '../../core/services/connection_mutation_barrier.dart';
+import '../../core/services/remote_workspace.dart'
+    show
+        BotRosterProfile,
+        BotRosterSession,
+        RoomSummary,
+        RemoteWorkspaceOwner,
+        WorkspaceRoute;
 import '../../core/services/turn_notification_service.dart';
 import '../../core/utils/adaptive_layout.dart';
 import '../../core/utils/platform_capabilities.dart';
 import '../../core/widgets/desktop_shortcuts.dart';
 import '../../core/widgets/command_palette.dart';
+import '../../core/widgets/keyboard_room.dart';
 import '../../core/services/hermes_deeplink.dart';
 import '../../core/services/server_profile_switcher.dart';
 import '../../core/widgets/server_profile_sheet.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/chat_controller.dart';
+import '../data/routines_inbox.dart';
+import '../data/sidebar_agents.dart';
+import '../data/agent_activity_feed.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
 import 'capabilities_page.dart';
+import 'discover_page.dart';
 import 'brand.dart';
 import 'chat_view.dart';
+import 'inbox_page.dart';
 import 'insights_page.dart';
 import '../../core/screens/bots_screen.dart';
 import 'more_page.dart';
+import 'projects_page.dart';
 import 'nextgen_scope.dart';
 import 'scheduled_page.dart';
+import 'session_housekeeping_page.dart';
 import 'sessions_sidebar.dart';
 import 'widgets.dart';
 import 'settings_page.dart';
@@ -41,6 +61,17 @@ import 'slash_suggestions.dart';
 import '../nextgen_l10n.dart';
 import '../../core/desktop/desktop_integration.dart';
 import '../../core/desktop/quick_entry.dart';
+
+/// A room is not a stored chat session. Capture its exact workspace authority.
+final class _MainRoomTarget {
+  _MainRoomTarget(this.room, this.owner, this.route, this.initialBanner)
+    : account = ConnectionMutationBarrier.capture(route.connectionId);
+  final RoomSummary room;
+  final RemoteWorkspaceOwner owner;
+  final WorkspaceRoute route;
+  final Object? account;
+  final String? initialBanner;
+}
 
 class NgMainPage extends StatefulWidget {
   const NgMainPage({
@@ -112,7 +143,42 @@ class _NgMainPageState extends State<_NgMainContent>
   VoidCallback? _quickEntryTargets;
 
   NgSessionsModel? _sessions;
+  NgSidebarAgentsModel? _sidebarAgents;
+  NgRoutinesInboxModel? _inbox;
   NgChatController? _chat;
+  _MainRoomTarget? _roomTarget;
+
+  bool _mainRouteCurrent = true;
+  bool get _plainChatVisible =>
+      _mainRouteCurrent && _roomTarget == null && !_landing;
+
+  void _checkRoomAuthority() {
+    final room = _roomTarget;
+    final agents = _sidebarAgents;
+    if (room == null || agents == null || !mounted) return;
+    if (!identical(room.owner, agents.workspaceOwner) ||
+        room.route != agents.workspaceRoute ||
+        !ConnectionMutationBarrier.isCurrent(
+          room.route.connectionId,
+          room.account,
+        )) {
+      setState(() {
+        _roomTarget = null;
+        _landing = true;
+      });
+    }
+  }
+
+  void _showPlainChat() {
+    if (_roomTarget == null) return;
+    setState(() {
+      _roomTarget = null;
+      _landing = false;
+    });
+    _sessions?.currentId = _chat?.storedId;
+    _sessions?.markRead(_chat?.storedId, running: _chat?.running ?? false);
+    _cancelAttention();
+  }
 
   /// The launch landing is dismissed permanently for this main-page visit
   /// when a chat is opened, started, or an external action is handled.
@@ -148,8 +214,15 @@ class _NgMainPageState extends State<_NgMainContent>
         if (mounted) _onPendingDeepLink();
       });
     }
+    ConnectionMutationBarrier.addListener(_checkRoomAuthority);
     nextGenOpenRequest.addListener(_onOpenRequest);
+    nextGenFreeModelsOpenRequest.addListener(_onFreeModelsOpenRequest);
     nextGenNotificationAnswer.addListener(_onNotificationAnswer);
+    if (nextGenFreeModelsOpenRequest.value != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _onFreeModelsOpenRequest();
+      });
+    }
   }
 
   @override
@@ -162,7 +235,9 @@ class _NgMainPageState extends State<_NgMainContent>
     if (deepLinkListener != null) {
       HermesDeepLinkService.shared.pendingLink.removeListener(deepLinkListener);
     }
+    ConnectionMutationBarrier.removeListener(_checkRoomAuthority);
     nextGenOpenRequest.removeListener(_onOpenRequest);
+    nextGenFreeModelsOpenRequest.removeListener(_onFreeModelsOpenRequest);
     nextGenNotificationAnswer.removeListener(_onNotificationAnswer);
     _requestSub?.cancel();
     _withdrawnSub?.cancel();
@@ -197,6 +272,8 @@ class _NgMainPageState extends State<_NgMainContent>
     }
     _sessions?.removeListener(_onSessionsChanged);
     _sessions?.dispose();
+    _sidebarAgents?.dispose();
+    _inbox?.dispose();
     super.dispose();
   }
 
@@ -265,8 +342,52 @@ class _NgMainPageState extends State<_NgMainContent>
     final id = _takeOpenRequest(scope);
     if (id == null) return;
     _scaffold.currentState?.closeDrawer();
-    if (id == _chat?.storedId) return;
+    if (id == _chat?.storedId) {
+      _showPlainChat();
+      return;
+    }
     _openId(id, '');
+  }
+
+  void _onFreeModelsOpenRequest() {
+    final request = nextGenFreeModelsOpenRequest.value;
+    if (request == null || !mounted || isParkedAutomotive) return;
+    final scope = NgScope.of(context);
+    nextGenFreeModelsOpenRequest.value = null;
+    if (ConnectionMutationBarrier.isPending(scope.connection.id)) return;
+    final matchesAccount =
+        scope.connection.id == request.connectionId &&
+        (!request.hasProfile ||
+            normalizeServerProfile(request.profile) == scope.gateway.profile);
+    if (!matchesAccount) {
+      ngToast(context, ngL.ng_free_models_tap_wrong_account);
+      return;
+    }
+    if (request.accountBinding != null || request.originMutation != null) {
+      if (!NotificationApprovalAuthority.matchesOrigin(
+        scope.connection,
+        request.accountBinding,
+        request.originMutation,
+      )) {
+        return;
+      }
+    }
+    _scaffold.currentState?.closeDrawer();
+    final filter = switch (request.filter) {
+      'new' => FreeModelsFilter.newModels,
+      'assigned' => FreeModelsFilter.assigned,
+      'removed' => FreeModelsFilter.removed,
+      'paid' => FreeModelsFilter.noLongerFree,
+      _ => FreeModelsFilter.allAvailable,
+    };
+    unawaited(
+      openFreeModelsPage(
+        context,
+        initialProvider: request.provider,
+        initialModelId: request.modelId,
+        initialFilter: filter,
+      ),
+    );
   }
 
   void _bindChatCallbacks(NgScope scope, NgChatController chat) {
@@ -290,6 +411,7 @@ class _NgMainPageState extends State<_NgMainContent>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final scope = NgScope.of(context);
+    _mainRouteCurrent = ModalRoute.isCurrentOf(context) != false;
     _onTurnActivityChanged = scope.onTurnActivityChanged;
     if (!identical(_notificationGateway, scope.gateway)) {
       _notificationGateway = scope.gateway;
@@ -300,6 +422,8 @@ class _NgMainPageState extends State<_NgMainContent>
     final sessions = _sessions;
     if (sessions == null) {
       _sessions = NgSessionsModel(scope)..addListener(_onSessionsChanged);
+      _sidebarAgents = NgSidebarAgentsModel(scope);
+      _inbox = NgRoutinesInboxModel(scope.gateway);
       final parked = scope.gateway.takeParkedChats();
       for (final entry in parked.cached.entries) {
         final chat = entry.value;
@@ -367,7 +491,12 @@ class _NgMainPageState extends State<_NgMainContent>
       }
     } else {
       sessions.scope = scope;
+      _sidebarAgents?.scope = scope;
+      _checkRoomAuthority();
     }
+    _sessions?.currentId = _plainChatVisible && _foreground
+        ? _chat?.storedId
+        : null;
   }
 
   void _adoptParkedActive(NgScope scope, NgChatController chat) {
@@ -400,9 +529,12 @@ class _NgMainPageState extends State<_NgMainContent>
         state == AppLifecycleState.resumed ||
         (!isWindowsPlatform && state == AppLifecycleState.inactive);
     final chat = _chat;
-    if (!_foreground && wasForeground && chat != null) {
-      // Out of sight: what arrives from now on is news when the user is back.
-      _sessions?.markRead(chat.storedId, running: chat.running);
+    if (!_foreground && wasForeground) {
+      // Only the chat that was actually visible has just been seen. A room
+      // must not mark its hidden ordinary controller read on backgrounding.
+      if (chat != null && _plainChatVisible) {
+        _sessions?.markRead(chat.storedId, running: chat.running);
+      }
       _sessions?.currentId = null;
     }
     // Pause socket-driven session list refreshes while backgrounded.
@@ -421,10 +553,11 @@ class _NgMainPageState extends State<_NgMainContent>
       unawaited(NgScope.of(context).gateway.revalidateOpenRequests());
     }
     if (_foreground) {
-      _sessions?.currentId = chat?.storedId;
+      _sessions?.currentId = _plainChatVisible ? chat?.storedId : null;
       final scope = NgScope.of(context);
       if (!scope.gateway.state.isConnected) scope.gateway.retry();
       unawaited(_sessions?.refresh());
+      _sidebarAgents?.onAppResumed();
     }
   }
 
@@ -437,6 +570,8 @@ class _NgMainPageState extends State<_NgMainContent>
   }) {
     final scope = NgScope.of(context);
     final old = _chat;
+    final wasPlainChatVisible = _plainChatVisible;
+    _roomTarget = null;
     if (initialText == null) _sharedPayload = null;
 
     // Try the LRU cache first: reuse the parsed transcript, just resync.
@@ -469,7 +604,9 @@ class _NgMainPageState extends State<_NgMainContent>
               profile: scope.gateway.profile,
             ),
           );
-          if (identical(_chat, chat)) _sessions?.currentId = stored;
+          if (identical(_chat, chat) && _plainChatVisible) {
+            _sessions?.currentId = stored;
+          }
           // Move into the cache under the new stored id.
           if (stored.isNotEmpty) _cache[stored] = chat;
           unawaited(_sessions?.refresh());
@@ -480,7 +617,9 @@ class _NgMainPageState extends State<_NgMainContent>
 
     // Leaving a chat counts as having seen it so far; one left mid-turn shows
     // unread when its reply lands.
-    _sessions?.markRead(old?.storedId, running: old?.running ?? false);
+    if (wasPlainChatVisible) {
+      _sessions?.markRead(old?.storedId, running: old?.running ?? false);
+    }
     _sessions?.currentId = id;
     if (id != null) _sessions?.markRead(id);
     old?.removeListener(_onChatChanged);
@@ -581,7 +720,13 @@ class _NgMainPageState extends State<_NgMainContent>
       : scope.gateway.storedIdFor(runtime) ?? runtime;
 
   Future<void> _notifyRequest(NgScope scope, NgServerRequest raw) async {
-    if (_foreground || !mounted || scope.gateway.retainedInBackground) return;
+    if ((_foreground &&
+            _plainChatVisible &&
+            _storedFor(scope, raw.sessionId) == _chat?.storedId) ||
+        !mounted ||
+        scope.gateway.retainedInBackground) {
+      return;
+    }
     if (scope.gateway.postedNotificationRequests.containsKey(raw.id)) return;
     if (scope.gateway.notifiedRequestIds.contains(raw.id)) return;
     // Answered elsewhere or withdrawn already: nothing to ask about.
@@ -598,7 +743,7 @@ class _NgMainPageState extends State<_NgMainContent>
     final turn = _lifecycleTurn;
     bool stillNeeded() =>
         mounted &&
-        !_foreground &&
+        !(_foreground && _plainChatVisible && stored == _chat?.storedId) &&
         turn == _lifecycleTurn &&
         !scope.gateway.retainedInBackground &&
         identical(_watchedGateway, scope.gateway) &&
@@ -659,7 +804,10 @@ class _NgMainPageState extends State<_NgMainContent>
 
   /// A request redelivered after a reconnect may be the one an approval
   /// button is waiting for.
-  void _onGatewayChanged() => _answerPending();
+  void _onGatewayChanged() {
+    _checkRoomAuthority();
+    _answerPending();
+  }
 
   void _cancelRequest(String id) {
     final gw = _watchedGateway;
@@ -695,12 +843,13 @@ class _NgMainPageState extends State<_NgMainContent>
   void _cancelAttention() {
     final gw = _watchedGateway;
     if (gw == null) return;
-    for (final id in gw.postedNotificationRequests.keys.toList()) {
-      _cancelRequest(id);
+    if (!_plainChatVisible) return;
+    final visible = _chat?.storedId;
+    if (visible == null) return;
+    for (final entry in gw.postedNotificationRequests.entries.toList()) {
+      if (entry.value.sessionId == visible) _cancelRequest(entry.key);
     }
-    for (final id in gw.postedReplySessionIds.toList()) {
-      _cancelReply(id);
-    }
+    if (gw.postedReplySessionIds.contains(visible)) _cancelReply(visible);
   }
 
   // An approval button pressed, answered on this socket once the request is
@@ -777,7 +926,7 @@ class _NgMainPageState extends State<_NgMainContent>
   void _onChatChanged() {
     final chat = _chat;
     if (chat == null) return;
-    if (chat.running && !_chatWasRunning) {
+    if (chat.running && !_chatWasRunning && _plainChatVisible) {
       final stored = chat.storedId;
       if (stored != null) _cancelReply(stored);
     }
@@ -792,7 +941,7 @@ class _NgMainPageState extends State<_NgMainContent>
     }
     unawaited(_sessions?.refresh());
     final label = chat.title.isEmpty ? ngL.ng_hermes_replied : chat.title;
-    if (_foreground) {
+    if (_foreground && _plainChatVisible && identical(chat, _chat)) {
       TurnNotificationService.recordAttempt(
         'reply',
         label,
@@ -961,139 +1110,287 @@ class _NgMainPageState extends State<_NgMainContent>
   void _openCommandPalette() {
     final scope = NgScope.of(context);
     final sessions = _sessions?.sessions ?? const <Session>[];
-    showAppCommandPalette(
-      context,
-      actions: [
+    final projects = scope.gateway.projects(scope.prefs).repository;
+    final refresh = projects.refresh();
+    final actions = [
+      PaletteAction(
+        id: 'new-chat',
+        label: ngL.ng_new_chat,
+        icon: Icons.add_comment_outlined,
+        keywords: const ['compose', 'start', 'new', 'chat'],
+      ),
+      if (supportsServerProfileSwitching(scope.connection))
         PaletteAction(
-          id: 'new-chat',
-          label: ngL.ng_new_chat,
-          icon: Icons.add_comment_outlined,
-          keywords: const ['compose', 'start', 'new', 'chat'],
+          id: 'switch-server-profile',
+          label: ngL.server_profile_switch,
+          hint: scope.gateway.profile ?? ngL.ng_server_default,
+          icon: Icons.layers_outlined,
+          keywords: const ['profile', 'server', 'switch', 'agent'],
         ),
-        if (supportsServerProfileSwitching(scope.connection))
-          PaletteAction(
-            id: 'switch-server-profile',
-            label: ngL.server_profile_switch,
-            hint: scope.gateway.profile ?? ngL.ng_server_default,
-            icon: Icons.layers_outlined,
-            keywords: const ['profile', 'server', 'switch', 'agent'],
-          ),
+      PaletteAction(
+        id: 'search',
+        label: ngL.palette_search_sessions,
+        icon: Icons.search,
+        keywords: const ['find', 'sessions', 'chats', 'search'],
+      ),
+      if (DesktopIntegration.current != null)
         PaletteAction(
-          id: 'search',
-          label: ngL.palette_search_sessions,
-          icon: Icons.search,
-          keywords: const ['find', 'sessions', 'chats', 'search'],
+          id: 'quick-entry',
+          label: ngL.quick_entry_title,
+          icon: Icons.edit_note_outlined,
+          keywords: const ['hud', 'quick', 'prompt', 'entry', 'hotkey'],
         ),
-        if (DesktopIntegration.current != null)
-          PaletteAction(
-            id: 'quick-entry',
-            label: ngL.quick_entry_title,
-            icon: Icons.edit_note_outlined,
-            keywords: const ['hud', 'quick', 'prompt', 'entry', 'hotkey'],
-          ),
+      PaletteAction(
+        id: 'nav-scheduled',
+        label: ngL.ng_scheduled,
+        icon: Icons.schedule,
+        keywords: const ['cron', 'scheduled', 'jobs'],
+      ),
+      if (_inbox?.available == true)
         PaletteAction(
-          id: 'nav-scheduled',
-          label: ngL.ng_scheduled,
-          icon: Icons.schedule,
-          keywords: const ['cron', 'scheduled', 'jobs'],
+          id: 'nav-inbox',
+          label: ngL.ng_h1se_inbox_title,
+          hint: (_inbox?.unreadCount ?? 0) > 0
+              ? ngL.ng_h1se_inbox_unread_count(_inbox!.unreadCount)
+              : null,
+          icon: Icons.inbox_outlined,
+          keywords: const ['inbox', 'routines', 'cron', 'scheduled', 'runs'],
         ),
+      PaletteAction(
+        id: 'nav-insights',
+        label: ngL.palette_insights_usage,
+        icon: Icons.insights_outlined,
+        keywords: const ['usage', 'analytics', 'stats'],
+      ),
+      PaletteAction(
+        id: 'nav-capabilities',
+        label: ngL.ng_capabilities,
+        icon: Icons.extension_outlined,
+        keywords: const ['skills', 'plugins', 'mcp', 'tools'],
+      ),
+      if (!isParkedAutomotive)
         PaletteAction(
-          id: 'nav-insights',
-          label: ngL.palette_insights_usage,
-          icon: Icons.insights_outlined,
-          keywords: const ['usage', 'analytics', 'stats'],
-        ),
-        PaletteAction(
-          id: 'nav-capabilities',
-          label: ngL.ng_capabilities,
-          icon: Icons.extension_outlined,
-          keywords: const ['skills', 'plugins', 'mcp', 'tools'],
-        ),
-        PaletteAction(
-          id: 'nav-agents',
-          label: ngL.ng_agents,
-          icon: Icons.smart_toy_outlined,
-          keywords: const ['agents', 'bots', 'rooms', 'routines', 'avatar'],
-        ),
-        PaletteAction(
-          id: 'nav-archived',
-          label: ngL.ng_archived_chats,
-          icon: Icons.archive_outlined,
-          keywords: const ['archive', 'archived'],
-        ),
-        PaletteAction(
-          id: 'nav-more',
-          label: ngL.palette_more_projects,
-          icon: Icons.more_horiz,
-          keywords: const ['projects', 'files', 'memory', 'models'],
-        ),
-        PaletteAction(
-          id: 'settings',
-          label: ngL.ng_settings,
-          icon: Icons.settings,
+          id: 'nav-discover',
+          label: ngL.ng_discover_title,
+          icon: Icons.explore_outlined,
           keywords: const [
-            'preferences',
-            'options',
-            'shortcuts',
-            'keep awake',
-            'appearance',
-            'notifications',
+            'discover',
+            'catalog',
+            'plugins',
+            'tools',
+            'skills',
+            'install',
           ],
         ),
-        for (final session in sessions)
-          PaletteAction(
-            id: 'session:${session.id}',
-            label: ngSessionTitle(session),
-            hint: session.id,
-            icon: Icons.forum_outlined,
-            keywords: [session.id, if (session.model.isNotEmpty) session.model],
+      PaletteAction(
+        id: 'nav-agents',
+        label: ngL.ng_agents,
+        icon: Icons.smart_toy_outlined,
+        keywords: const ['agents', 'bots', 'rooms', 'routines', 'avatar'],
+      ),
+      PaletteAction(
+        id: 'nav-archived',
+        label: ngL.ng_archived_chats,
+        icon: Icons.archive_outlined,
+        keywords: const ['archive', 'archived'],
+      ),
+      PaletteAction(
+        id: 'nav-housekeeping',
+        label: ngL.ng_h1se_hk_title,
+        icon: Icons.cleaning_services_outlined,
+        keywords: const [
+          'housekeeping',
+          'cleanup',
+          'prune',
+          'bulk',
+          'delete',
+          'empty',
+          'export',
+          'import',
+          'stats',
+        ],
+      ),
+      PaletteAction(
+        id: 'nav-more',
+        label: ngL.palette_more_projects,
+        icon: Icons.more_horiz,
+        keywords: const ['projects', 'files', 'memory', 'models'],
+      ),
+      PaletteAction(
+        id: 'settings',
+        label: ngL.ng_settings,
+        icon: Icons.settings,
+        keywords: const [
+          'preferences',
+          'options',
+          'shortcuts',
+          'keep awake',
+          'appearance',
+          'notifications',
+        ],
+      ),
+      for (final session in sessions)
+        PaletteAction(
+          id: 'session:${session.id}',
+          label: ngSessionTitle(session),
+          hint: session.id,
+          icon: Icons.forum_outlined,
+          keywords: [session.id, if (session.model.isNotEmpty) session.model],
+        ),
+    ];
+    void select(PaletteAction action) {
+      if (!mounted || !identical(scope.gateway, NgScope.of(context).gateway)) {
+        return;
+      }
+      if (action.id.startsWith('setting:')) {
+        _go(NgDestination.settings, settingsTarget: action.id.substring(8));
+        return;
+      }
+      if (action.id.startsWith('theme:')) {
+        unawaited(
+          NextGenPreferences.setThemeMode(
+            scope.prefs,
+            ThemeMode.values.byName(action.id.substring(6)),
           ),
-      ],
-      onSelected: (action) {
-        if (!mounted) return;
-        if (action.id.startsWith('session:')) {
-          final id = action.id.substring('session:'.length);
-          final match = _sessions?.sessions
-              .where((s) => s.id == id)
-              .firstOrNull;
-          if (match != null) {
-            _open(match);
+        );
+        return;
+      }
+      if (action.id.startsWith('accent:')) {
+        unawaited(
+          NextGenPreferences.setAccent(
+            scope.prefs,
+            NgAccent.values.byName(action.id.substring(7)),
+          ),
+        );
+        return;
+      }
+      if (action.id.startsWith('project:')) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => NgProjectsPage(
+              initialProjectId: action.id.substring(8),
+              onOpenSession: _open,
+              onNewProjectChat: _newProjectChat,
+            ),
+          ),
+        );
+        return;
+      }
+      if (action.id.startsWith('session:')) {
+        final id = action.id.substring('session:'.length);
+        final match = _sessions?.sessions.where((s) => s.id == id).firstOrNull;
+        if (match != null) {
+          _open(match);
+        } else {
+          _openId(id, '');
+        }
+        return;
+      }
+      switch (action.id) {
+        case 'new-chat':
+          _newChat();
+        case 'switch-server-profile':
+          unawaited(_pickServerProfile());
+        case 'search':
+          if (isExpandedWindow(context)) {
+            setState(() => _dockedSidebarCollapsed = false);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _sidebarKey.currentState?.focusSearch();
+            });
+          } else {
+            _focusDrawerSearch = true;
+            _scaffold.currentState?.openDrawer();
           }
-          return;
-        }
-        switch (action.id) {
-          case 'new-chat':
-            _newChat();
-          case 'switch-server-profile':
-            unawaited(_pickServerProfile());
-          case 'search':
-            if (isExpandedWindow(context)) {
-              setState(() => _dockedSidebarCollapsed = false);
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted) _sidebarKey.currentState?.focusSearch();
-              });
-            } else {
-              _focusDrawerSearch = true;
-              _scaffold.currentState?.openDrawer();
-            }
-          case 'quick-entry':
-            unawaited(_openQuickEntry());
-          case 'nav-scheduled':
-            _go(NgDestination.scheduled);
-          case 'nav-insights':
-            _go(NgDestination.insights);
-          case 'nav-capabilities':
-            _go(NgDestination.capabilities);
-          case 'nav-agents':
-            _go(NgDestination.agents);
-          case 'nav-archived':
-            _go(NgDestination.archived);
-          case 'nav-more':
-            _go(NgDestination.more);
-          case 'settings':
-            _go(NgDestination.settings);
-        }
-      },
+        case 'quick-entry':
+          unawaited(_openQuickEntry());
+        case 'nav-scheduled':
+          _go(NgDestination.scheduled);
+        case 'nav-inbox':
+          _go(NgDestination.inbox);
+        case 'nav-insights':
+          _go(NgDestination.insights);
+        case 'nav-capabilities':
+          _go(NgDestination.capabilities);
+        case 'nav-discover':
+          _go(NgDestination.discover);
+        case 'nav-agents':
+          _go(NgDestination.agents);
+        case 'nav-archived':
+          _go(NgDestination.archived);
+        case 'nav-housekeeping':
+          _go(NgDestination.housekeeping);
+        case 'nav-more':
+          _go(NgDestination.more);
+        case 'settings':
+          _go(NgDestination.settings);
+      }
+    }
+
+    showCommandPaletteRoute(
+      context,
+      (_) => NgSettingsPage(
+        catalogueBuilder: (items) => FutureBuilder(
+          future: refresh,
+          builder: (_, snapshot) => CommandPalette(
+            rawSessionLabel: ngL.ng_brand_open_chat,
+            onSelected: select,
+            actions: [
+              ...actions,
+              for (final item in items)
+                for (final entry in [
+                  (item.id, item.title(ngL)),
+                  for (final target in item.targets)
+                    (target.id, target.title(ngL)),
+                ])
+                  PaletteAction(
+                    id: 'setting:${entry.$1}',
+                    label: entry.$2,
+                    hint: item.category.title(ngL),
+                    keywords: [
+                      ngL.ng_settings,
+                      item.title(ngL),
+                      if (item.terms != null) item.terms!(ngL),
+                    ],
+                    icon: item.category.icon,
+                  ),
+              for (final mode in ThemeMode.values)
+                PaletteAction(
+                  id: 'theme:${mode.name}',
+                  label: switch (mode) {
+                    ThemeMode.system => ngL.ng_system,
+                    ThemeMode.light => ngL.ng_light,
+                    ThemeMode.dark => ngL.ng_dark,
+                  },
+                  hint: ngL.ng_theme,
+                  icon: Icons.brightness_6_outlined,
+                ),
+              for (final accent in NgAccent.values)
+                PaletteAction(
+                  id: 'accent:${accent.name}',
+                  label: switch (accent) {
+                    NgAccent.blue => ngL.theme_palette_blue,
+                    NgAccent.violet => ngL.theme_palette_purple,
+                    NgAccent.green => ngL.theme_palette_green,
+                    NgAccent.orange => ngL.theme_palette_orange,
+                    NgAccent.pink => ngL.theme_palette_pink,
+                    NgAccent.teal => ngL.theme_palette_teal,
+                  },
+                  hint: ngL.ng_accent,
+                  keywords: [ngL.ng_theme],
+                  icon: Icons.palette_outlined,
+                ),
+              for (final project
+                  in (snapshot.data ?? projects.current).projects)
+                PaletteAction(
+                  id: 'project:${project.id}',
+                  label: project.name,
+                  hint: ngL.projects,
+                  icon: Icons.folder_outlined,
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -1145,6 +1442,8 @@ class _NgMainPageState extends State<_NgMainContent>
             path == '/crons' ||
             path == '/cron') {
           _go(NgDestination.scheduled);
+        } else if (path == '/inbox' && _inbox?.available == true) {
+          _go(NgDestination.inbox);
         } else if (path == '/insights' || path == '/activity') {
           _go(NgDestination.insights);
         } else if (path == '/capabilities' ||
@@ -1152,6 +1451,9 @@ class _NgMainPageState extends State<_NgMainContent>
             path == '/plugins' ||
             path == '/mcp') {
           _go(NgDestination.capabilities);
+        } else if (!isParkedAutomotive &&
+            (path == '/discover' || path == '/catalog')) {
+          _go(NgDestination.discover);
         } else if (path == '/agents' || path == '/bots') {
           _go(NgDestination.agents);
         } else if (path == '/archived') {
@@ -1182,6 +1484,7 @@ class _NgMainPageState extends State<_NgMainContent>
         final open = _chat;
         final prefill = link.prefill;
         if (open != null && open.storedId == id) {
+          _showPlainChat();
           // Already open: the view appends the prefill to its draft.
           if (prefill != null) open.offerInitialText(prefill);
           return;
@@ -1210,6 +1513,7 @@ class _NgMainPageState extends State<_NgMainContent>
   void _open(Session s) {
     _scaffold.currentState?.closeDrawer();
     if (s.id == _chat?.storedId) {
+      _showPlainChat();
       if (_landing) setState(() => _landing = false);
       return;
     }
@@ -1222,8 +1526,11 @@ class _NgMainPageState extends State<_NgMainContent>
     if (_chat?.isNew == true &&
         _chat!.items.isEmpty &&
         _chat!.workingDirectory == null) {
+      _showPlainChat();
       return;
     }
+    // Switching to a new conversation must not briefly view (and mark read)
+    // the ordinary chat that was hidden behind the selected room.
     _openId(null, '');
   }
 
@@ -1235,34 +1542,158 @@ class _NgMainPageState extends State<_NgMainContent>
     _openId(null, '', workingDirectory: cwd);
   }
 
-  void _go(NgDestination d, {SettingsCategory? settingsCategory}) {
+  Future<void> _openAgent(BotRosterProfile bot) async {
+    _scaffold.currentState?.closeDrawer();
+    final agents = _sidebarAgents;
+    if (agents == null || !mounted) return;
+    final scope = NgScope.of(context);
+    final noModel = context.sharedL10n.ng_bots_no_model;
+    await openBotCanonicalChat(
+      context: context,
+      resolveTarget: agents.resolveTarget,
+      stillCurrent: agents.ownsTarget,
+      connection: scope.connection,
+      bot: bot,
+      subtitle: botAgentLine(bot, noModelLabel: noModel),
+      faceAt: (size) => buildBotFace(
+        bot,
+        size,
+        picture: agents.avatarOf(bot),
+        localPantheon: agents.localPantheon,
+        activityBoard: NgAgentActivityFeed.boardForConnection(scope.connection),
+      ),
+      onError: (msg) {
+        if (mounted) ngToast(context, msg);
+      },
+    );
+  }
+
+  void _openRoom(RoomSummary room, {String? initialBanner}) {
+    _scaffold.currentState?.closeDrawer();
+    final agents = _sidebarAgents;
+    if (agents == null ||
+        !mounted ||
+        room.disbanded ||
+        ConnectionMutationBarrier.isPending(
+          agents.workspaceRoute.connectionId,
+        )) {
+      return;
+    }
+    final selected = _roomTarget;
+    if (selected != null &&
+        selected.room.roomId == room.roomId &&
+        identical(selected.owner, agents.workspaceOwner) &&
+        selected.route == agents.workspaceRoute &&
+        ConnectionMutationBarrier.isCurrent(
+          selected.route.connectionId,
+          selected.account,
+        )) {
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    if (_plainChatVisible) {
+      _sessions?.markRead(_chat?.storedId, running: _chat?.running ?? false);
+    }
+    _sessions?.currentId = null;
+    setState(() {
+      _landing = false;
+      _roomTarget = _MainRoomTarget(
+        room,
+        agents.workspaceOwner,
+        agents.workspaceRoute,
+        initialBanner,
+      );
+    });
+  }
+
+  void _openAgentSession(BotRosterProfile bot, BotRosterSession session) {
+    _scaffold.currentState?.closeDrawer();
+    final agents = _sidebarAgents;
+    if (agents == null || !mounted) return;
+    final scope = NgScope.of(context);
+    final noModel = context.sharedL10n.ng_bots_no_model;
+    unawaited(
+      openBotSession(
+        context: context,
+        connection: scope.connection,
+        bot: bot,
+        session: session,
+        subtitle: botAgentLine(bot, noModelLabel: noModel),
+        faceAt: (size) => buildBotFace(
+          bot,
+          size,
+          picture: agents.avatarOf(bot),
+          localPantheon: agents.localPantheon,
+          activityBoard: NgAgentActivityFeed.boardForConnection(
+            scope.connection,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _go(
+    NgDestination d, {
+    SettingsCategory? settingsCategory,
+    String? settingsTarget,
+  }) {
+    if (d == NgDestination.discover && isParkedAutomotive) return;
     _scaffold.currentState?.closeDrawer();
     final Widget page = switch (d) {
-      NgDestination.scheduled => NgScheduledPage(onOpenSession: _open),
+      NgDestination.scheduled => NgScheduledPage(
+        onOpenSession: _open,
+        inboxModel: _inbox,
+        onOpenInbox: _inbox == null ? null : () => _go(NgDestination.inbox),
+      ),
+      NgDestination.inbox => NgInboxPage(
+        model: _inbox!,
+        onOpenSession: _open,
+        onOpenScheduled: () => _go(NgDestination.scheduled),
+      ),
       NgDestination.insights => const NgInsightsPage(),
       NgDestination.capabilities => const NgCapabilitiesPage(),
+      NgDestination.discover => const NgDiscoverPage(),
       NgDestination.archived => NgArchivedPage(onOpenSession: _open),
+      NgDestination.housekeeping => NgSessionHousekeepingPage(
+        onSessionsMutated: () => unawaited(_sessions?.refresh()),
+      ),
       NgDestination.agents => () {
         final scope = NgScope.of(context);
+        final owner = scope.gateway.workspace;
+        final account = ConnectionMutationBarrier.capture(scope.connection.id);
         return BotsScreen(
           owner: scope.gateway.workspace,
           route: scope.gateway.workspace.route(),
           connection: scope.connection,
+          onOpenRoom: (room, {initialBanner}) {
+            if (!mounted ||
+                !identical(_sidebarAgents?.workspaceOwner, owner) ||
+                !ConnectionMutationBarrier.isCurrent(
+                  scope.connection.id,
+                  account,
+                )) {
+              return;
+            }
+            Navigator.of(context).pop();
+            _openRoom(room, initialBanner: initialBanner);
+          },
         );
       }(),
       NgDestination.more => NgMorePage(
         onOpenSession: _open,
         onNewProjectChat: _newProjectChat,
+        onSessionsMutated: () => unawaited(_sessions?.refresh()),
       ),
       NgDestination.settings => NgSettingsPage(
         initialCategory: settingsCategory,
+        initialTarget: settingsTarget,
       ),
     };
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => page))
-        .then((_) {
-          if (mounted && d == NgDestination.settings) setState(() {});
-        });
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => page)).then((_) {
+      if (mounted && d == NgDestination.settings) setState(() {});
+    });
   }
 
   @override
@@ -1279,10 +1710,15 @@ class _NgMainPageState extends State<_NgMainContent>
     final sidebar = NgSessionsSidebar(
       key: _sidebarKey,
       model: _sessions!,
-      currentSessionId: chat?.storedId,
+      agentsModel: _sidebarAgents,
+      inboxModel: _inbox,
+      currentSessionId: _plainChatVisible ? chat?.storedId : null,
       onOpen: _open,
       onNewChat: _newChat,
       onDestination: _go,
+      onOpenAgent: _openAgent,
+      onOpenRoom: _openRoom,
+      onOpenAgentSession: _openAgentSession,
       docked: docked,
     );
 
@@ -1294,7 +1730,27 @@ class _NgMainPageState extends State<_NgMainContent>
       }
     }
 
-    final view = _landing
+    final roomTarget = _roomTarget;
+    final view = roomTarget != null
+        ? BotRoomScreen(
+            key: ObjectKey(roomTarget),
+            owner: roomTarget.owner,
+            route: roomTarget.route,
+            connection: NgScope.of(context).connection,
+            room: roomTarget.room,
+            roster: _sidebarAgents!.agents,
+            localPantheon: _sidebarAgents!.localPantheon,
+            initialBanner: roomTarget.initialBanner,
+            onOpenChats: toggleSidebar,
+            onDisbanded: () {
+              setState(() {
+                _roomTarget = null;
+                _landing = true;
+              });
+              unawaited(_sidebarAgents?.refresh());
+            },
+          )
+        : _landing
         ? NgBrandLanding(
             sessions: _sessions!,
             docked: docked,
@@ -1310,6 +1766,7 @@ class _NgMainPageState extends State<_NgMainContent>
             initialSharedPayload: _sharedPayload,
             onOpenSidebar: toggleSidebar,
             sessions: _sessions,
+            sidebarAgents: _sidebarAgents,
             onNewChat: _newChat,
             onOpenSessionId: (id, {title}) {
               unawaited(_sessions?.refresh());
@@ -1330,32 +1787,35 @@ class _NgMainPageState extends State<_NgMainContent>
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) => _onBack(didPop),
-      child: Scaffold(
-        key: _scaffold,
-        drawerEdgeDragWidth: 48,
-        // Android gesture navigation uses the left edge for system Back. Leaving
-        // the drawer's open-drag recognizer active there lets a left-edge back
-        // swipe drag-open the drawer just before _onBack runs, which then sees
-        // isDrawerOpen == true and closes it immediately.
-        drawerEnableOpenDragGesture: !systemLeftBackGesture,
-        onDrawerChanged: (open) {
-          _sessions?.drawerOpen = open || docked;
-          if (open) {
-            if (_focusDrawerSearch) _sidebarKey.currentState?.focusSearch();
-            _focusDrawerSearch = false;
-            unawaited(_sessions?.refresh());
-          }
-        },
-        drawer: docked ? null : sidebar,
-        body: docked
-            ? Row(
-                children: [
-                  sidebar,
-                  VerticalDivider(width: 1, thickness: 1, color: c.stroke),
-                  Expanded(child: chatView),
-                ],
-              )
-            : chatView,
+      child: KeyboardInsetGuard(
+        child: Scaffold(
+          key: _scaffold,
+          drawerEdgeDragWidth: 48,
+          // Android gesture navigation uses the left edge for system Back. Leaving
+          // the drawer's open-drag recognizer active there lets a left-edge back
+          // swipe drag-open the drawer just before _onBack runs, which then sees
+          // isDrawerOpen == true and closes it immediately.
+          drawerEnableOpenDragGesture: !systemLeftBackGesture,
+          onDrawerChanged: (open) {
+            _sessions?.drawerOpen = open || docked;
+            _sidebarAgents?.setSidebarOpen(open || docked);
+            if (open) {
+              if (_focusDrawerSearch) _sidebarKey.currentState?.focusSearch();
+              _focusDrawerSearch = false;
+              unawaited(_sessions?.refresh());
+            }
+          },
+          drawer: docked ? null : sidebar,
+          body: docked
+              ? Row(
+                  children: [
+                    sidebar,
+                    VerticalDivider(width: 1, thickness: 1, color: c.stroke),
+                    Expanded(child: chatView),
+                  ],
+                )
+              : chatView,
+        ),
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hermes_android/core/bots/agent_activity.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/dashboard_api_client.dart';
 import 'package:hermes_android/core/services/ws_client.dart';
@@ -203,14 +204,32 @@ void main() {
       find.byKey(const ValueKey('ng-session-waiting-waiting')),
       findsOneWidget,
     );
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('ng-session-running')),
-        matching: find.byType(CircularProgressIndicator),
-      ),
-      findsOneWidget,
+    Finder haloIn(String row) => find.descendant(
+      of: find.byKey(ValueKey(row)),
+      matching: find.byType(AgentActivityHalo),
     );
-    expect(find.byIcon(Icons.pan_tool_alt), findsOneWidget);
+    final runningHalo = haloIn('ng-session-running');
+    final waitingHalo = haloIn('ng-session-waiting-waiting');
+    expect(runningHalo, findsOneWidget);
+    expect(
+      tester.widget<AgentActivityHalo>(runningHalo).activity,
+      AgentActivity.working,
+    );
+    expect(waitingHalo, findsOneWidget);
+    expect(
+      tester.widget<AgentActivityHalo>(waitingHalo).activity,
+      AgentActivity.waiting,
+    );
+    expect(haloIn('ng-session-finished'), findsNothing);
+    final waitingIcon = find.descendant(
+      of: waitingHalo,
+      matching: find.byIcon(Icons.chat_bubble_outline),
+    );
+    expect(waitingIcon, findsOneWidget);
+    expect(
+      tester.widget<Icon>(waitingIcon).color,
+      NgColors.of(tester.element(waitingHalo)).warning,
+    );
     expect(model.unreadCount, 1);
     expect(model.topAttention, NgChatAttention.waiting);
     await tester.pumpWidget(const SizedBox());

@@ -3,6 +3,9 @@
 // hosts NextGen's own navigator so every screen sees [NgScope].
 import '../core/bubbles/agent_bubbles_controller.dart';
 import '../core/bubbles/agent_bubbles_prefs.dart';
+import '../core/free_models/free_models_assignments.dart'
+    show readBotsFromWorkspace;
+import '../core/free_models/free_models_monitor_service.dart';
 import '../core/services/connector_push.dart';
 import 'dart:async';
 import 'dart:collection';
@@ -41,6 +44,7 @@ import 'ui/connect_screen.dart';
 import 'ui/local_runtime_screen.dart';
 import 'ui/main_page.dart';
 import 'ui/nextgen_scope.dart';
+import 'ui/sign_in_web_page.dart';
 import 'ui/widgets.dart';
 import 'nextgen_l10n.dart';
 
@@ -118,6 +122,8 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
   int _lifecycleTurn = 0;
   final LocalBackgroundWorkMonitor _localBackgroundWorkMonitor =
       LocalBackgroundWorkMonitor(sync: LocalBackgroundWorkSync.instance);
+  late final FreeModelsMonitorService _freeModelsMonitor =
+      FreeModelsMonitorService(prefs: _manager.prefs);
 
   LocalRuntimeController get _localRuntime =>
       widget.localRuntime ?? LocalRuntimeController.instance;
@@ -227,6 +233,9 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       final gateway = _gateway;
       if (gateway != null && gateway.connection.isLocalDevice) {
         unawaited(_recoverLocalRuntime(gateway, explicit: false));
+      }
+      if (state == AppLifecycleState.resumed) {
+        unawaited(_freeModelsMonitor.checkOnResumeIfStale());
       }
       _queuePendingProviderRestore();
     }
@@ -677,6 +686,7 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
     );
     _localRuntime.removeListener(_onLocalRuntimeState);
     _localBackgroundWorkMonitor.dispose();
+    _freeModelsMonitor.dispose();
     LocalBackgroundWorkSync.instance.clear();
     _gateway?.removeActivityListener(_syncNextGenTurnActive);
     _gateway?.dispose();
@@ -1237,7 +1247,23 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       current.dispose();
     }
     _evictOverflowSettledRetained();
+    _bindFreeModelsMonitor(next);
     _syncNextGenTurnActive();
+  }
+
+  void _bindFreeModelsMonitor(NextGenGateway gateway) {
+    final conn = gateway.connection;
+    _freeModelsMonitor.bind(
+      connection: conn,
+      gatewayIdentity: gateway,
+      dashboardClient: conn.hasDashboardAuth ? gateway.dashboard : null,
+      apiClient: conn.hasDashboardAuth ? null : ApiClient.forConnection(conn),
+      readBots: conn.singleLogin
+          ? () => readBotsFromWorkspace(gateway.workspace)
+          : null,
+      currentConnectionLookup: () =>
+          _manager.getConnections().where((c) => c.id == conn.id).firstOrNull,
+    );
   }
 
   static bool _sameServerAccessIgnoringProfile(
@@ -1410,6 +1436,7 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
           // Forgetting locally still signs this phone out.
         }
       }
+      if (connection.usesBrowserSignIn) await NgSignInWebPage.forget();
     }
     await _manager.deleteConnection(connection.id);
     await ComposerDraftStore.removeConnection(connection.id);
@@ -1471,6 +1498,7 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       signInAgain: () => _connectFlow(existing: gateway.connection),
       localRuntime: _localRuntime,
       useLocalConnection: _useLocalConnection,
+      freeModelsMonitor: _freeModelsMonitor,
       child: ProfileTheme(
         connection: gateway.connection,
         nextGen: true,

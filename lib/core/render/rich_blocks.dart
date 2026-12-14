@@ -39,6 +39,27 @@ class DiagramModel {
 final _nodeShape = RegExp(
   r'^([A-Za-z0-9_]+)(?:\[([^\]]+)\]|\{([^}]+)\]|\(([^)]+)\))?$',
 );
+final _flowchartWs = RegExp(r'\s+');
+final _htmlTagStart = RegExp(r'<[a-z]', caseSensitive: false);
+final _tripleNewlines = RegExp(r'\n{3,}');
+final _cssImport = RegExp(r'@import[^;]*;', caseSensitive: false);
+final _cssExpression = RegExp(r'expression\s*\(', caseSensitive: false);
+final _cssMozBinding = RegExp(r'-moz-binding\s*:[^;]*;', caseSensitive: false);
+final _cssBehavior = RegExp(r'behavior\s*:\s*[^;]*;', caseSensitive: false);
+final _cssExternalUrl = RegExp(
+  r'url\(\s*(?!data:)[^)]*\)',
+  caseSensitive: false,
+);
+final _cssJavascript = RegExp(r'javascript:', caseSensitive: false);
+final _fenceMarkerLine = RegExp(r'^ {0,3}(`{3,}|~{3,})(.*)$');
+final _boardDirectiveLine = RegExp(
+  r'^ {0,3}(::blocks\{id="[0-9a-f]{8}"\})[ \t]*\r?$',
+);
+final _detailsSummaryLine = RegExp(
+  r'^ {0,3}<summary>([^<]{1,512})</summary>\s*$',
+);
+final _detailsOpenLine = RegExp(r'^ {0,3}<details(?: open)?>[ \t\r]*$');
+final _detailsCloseLine = RegExp(r'^ {0,3}</details>[ \t\r]*$');
 
 DiagramNode? _node(String raw) {
   final match = _nodeShape.firstMatch(raw.trim());
@@ -202,8 +223,9 @@ DiagramModel? _parseMermaid(String source) {
   if (!header.startsWith('flowchart') && !header.startsWith('graph')) {
     return null;
   }
-  final direction = header.split(RegExp(r'\s+')).length > 1
-      ? header.split(RegExp(r'\s+'))[1].toUpperCase()
+  final headerParts = header.split(_flowchartWs);
+  final direction = headerParts.length > 1
+      ? headerParts[1].toUpperCase()
       : 'TD';
   final nodes = <String, DiagramNode>{};
   final edges = <DiagramEdge>[];
@@ -406,7 +428,7 @@ const _droppedTags = {
 
 /// Reads agent HTML as a document. No script, handler or external frame runs.
 SandboxDocument? parseSandboxedHtml(String source) {
-  if (!RegExp(r'<[a-z]', caseSensitive: false).hasMatch(source)) return null;
+  if (!_htmlTagStart.hasMatch(source)) return null;
   final document = html_parser.parse(source);
   var dropped = false;
   final controls = <SandboxControl>[];
@@ -455,7 +477,7 @@ SandboxDocument? parseSandboxedHtml(String source) {
   final body = document.body;
   if (body != null) walk(body);
   return SandboxDocument(
-    text: text.toString().replaceAll(RegExp(r'\n{3,}'), '\n\n').trim(),
+    text: text.toString().replaceAll(_tripleNewlines, '\n\n').trim(),
     controls: controls,
     droppedActiveContent: dropped,
     renderHtml: _buildRenderHtml(document),
@@ -491,27 +513,12 @@ final String _widgetCsp = [
 /// Strips the few CSS constructs that can load another origin or run code.
 String _sanitizeCss(String css) {
   var out = css;
-  out = out.replaceAll(RegExp(r'@import[^;]*;', caseSensitive: false), '');
-  out = out.replaceAll(
-    RegExp(r'expression\s*\(', caseSensitive: false),
-    'blocked(',
-  );
-  out = out.replaceAll(
-    RegExp(r'-moz-binding\s*:[^;]*;', caseSensitive: false),
-    '',
-  );
-  out = out.replaceAll(
-    RegExp(r'behavior\s*:\s*[^;]*;', caseSensitive: false),
-    '',
-  );
-  out = out.replaceAll(
-    RegExp(r'url\(\s*(?!data:)[^)]*\)', caseSensitive: false),
-    'none',
-  );
-  return out.replaceAll(
-    RegExp(r'javascript:', caseSensitive: false),
-    'blocked:',
-  );
+  out = out.replaceAll(_cssImport, '');
+  out = out.replaceAll(_cssExpression, 'blocked(');
+  out = out.replaceAll(_cssMozBinding, '');
+  out = out.replaceAll(_cssBehavior, '');
+  out = out.replaceAll(_cssExternalUrl, 'none');
+  return out.replaceAll(_cssJavascript, 'blocked:');
 }
 
 bool _isDataUrl(String value) => value.trim().toLowerCase().startsWith('data:');
@@ -730,12 +737,10 @@ bool _directiveNameChar(int c) =>
 
 Set<int> _boardDirectiveOffsets(String text) {
   final offsets = <int>{};
-  final fencePattern = RegExp(r'^ {0,3}(`{3,}|~{3,})(.*)$');
-  final boardPattern = RegExp(r'^ {0,3}(::blocks\{id="[0-9a-f]{8}"\})[ \t]*\r?$');
   String? fence;
   var offset = 0;
   for (final line in text.split('\n')) {
-    final mark = fencePattern.firstMatch(line);
+    final mark = _fenceMarkerLine.firstMatch(line);
     if (fence == null && mark != null) {
       fence = mark.group(1)!;
     } else if (fence != null && mark != null) {
@@ -746,7 +751,7 @@ Set<int> _boardDirectiveOffsets(String text) {
         fence = null;
       }
     } else if (fence == null) {
-      final board = boardPattern.firstMatch(line);
+      final board = _boardDirectiveLine.firstMatch(line);
       if (board != null) {
         offsets.add(offset + line.indexOf('::blocks'));
       }
@@ -806,11 +811,6 @@ void _directives(String text, List<_Hit> into) {
 }
 
 const _alertTypes = {'note', 'tip', 'important', 'warning', 'caution'};
-final _displayMath = RegExp(r'\$\$([^$]+)\$\$');
-final _inlineMath = RegExp(r'(?<!\$)\$([^$\n]+)\$(?!\$)');
-
-bool _mathLike(String body) =>
-    body.contains(r'\') || body.contains('^') || body.contains('_');
 
 List<String> _cells(String line) {
   final body = line.trim();
@@ -936,10 +936,6 @@ class RichPiece extends TranscriptPiece {
 
 void _details(String text, List<_Hit> into) {
   final lines = text.split('\n');
-  final fencePattern = RegExp(r'^ {0,3}(`{3,}|~{3,})(.*)$');
-  final summaryPattern = RegExp(r'^ {0,3}<summary>([^<]{1,512})</summary>\s*$');
-  final openPattern = RegExp(r'^ {0,3}<details(?: open)?>[ \t\r]*$');
-  final closePattern = RegExp(r'^ {0,3}</details>[ \t\r]*$');
   String? fence;
   int? start;
   String? summary;
@@ -949,7 +945,7 @@ void _details(String text, List<_Hit> into) {
   var invalid = false;
   for (final line in lines) {
     final trimmed = line.trim();
-    final mark = fencePattern.firstMatch(line);
+    final mark = _fenceMarkerLine.firstMatch(line);
     if (fence == null && mark != null) {
       fence = mark.group(1)!;
     } else if (fence != null && mark != null) {
@@ -960,25 +956,33 @@ void _details(String text, List<_Hit> into) {
         fence = null;
       }
     } else if (fence == null) {
-      if (start == null && openPattern.hasMatch(line)) {
+      if (start == null && _detailsOpenLine.hasMatch(line)) {
         start = offset;
         open = trimmed == '<details open>';
         summary = null;
         invalid = false;
       } else if (start != null) {
         if (trimmed.startsWith('<details')) invalid = true;
-        if (closePattern.hasMatch(line)) {
-          if (!invalid && summary != null && summary.isNotEmpty &&
+        if (_detailsCloseLine.hasMatch(line)) {
+          if (!invalid &&
+              summary != null &&
+              summary.isNotEmpty &&
               offset - bodyStart <= 16384) {
-            into.add(_Hit(
-              start,
-              offset + line.length,
-              DetailsPiece(summary, text.substring(bodyStart, offset), open: open),
-            ));
+            into.add(
+              _Hit(
+                start,
+                offset + line.length,
+                DetailsPiece(
+                  summary,
+                  text.substring(bodyStart, offset),
+                  open: open,
+                ),
+              ),
+            );
           }
           start = null;
         } else if (summary == null && !invalid) {
-          final match = summaryPattern.firstMatch(line);
+          final match = _detailsSummaryLine.firstMatch(line);
           if (match != null) {
             summary = match.group(1)!.trim();
             bodyStart = offset + line.length + 1;
@@ -995,57 +999,43 @@ void _details(String text, List<_Hit> into) {
 List<TranscriptPiece> _piecesFromProse(String text, {bool tablesOnly = false}) {
   if (text.isEmpty) return const [];
   final matches = <_Hit>[];
-  void take(RegExp pattern, Object? Function(RegExpMatch match) build) {
-    for (final match in pattern.allMatches(text)) {
-      final value = build(match);
-      if (value != null) {
-        matches.add(_Hit(match.start, match.end, value));
-      }
-    }
-  }
 
   if (!tablesOnly) {
     if (text.contains('<details')) _details(text, matches);
-    _directives(text, matches);
-    _alerts(text, matches);
-    take(_displayMath, (match) {
-      final body = match.group(1)!.trim();
-      return _mathLike(body) ? MathPiece(body, display: true) : null;
-    });
-    take(_inlineMath, (match) {
-      final body = match.group(1)!.trim();
-      return _mathLike(body) ? MathPiece(body, display: false) : null;
-    });
+    if (text.contains('::')) _directives(text, matches);
+    if (text.contains('[!')) _alerts(text, matches);
   }
-  final lines = text.split('\n');
-  var offset = 0;
-  var row = 0;
-  while (row < lines.length) {
-    final lineStart = offset;
-    if (lines[row].contains('|') &&
-        row + 1 < lines.length &&
-        _separator(lines[row + 1]) &&
-        _cells(lines[row]).length == _cells(lines[row + 1]).length) {
-      final headers = _cells(lines[row]);
-      final rows = <List<String>>[];
-      var end = offset + lines[row].length + 1 + lines[row + 1].length;
-      var next = row + 2;
-      while (next < lines.length && lines[next].contains('|')) {
-        rows.add(_cells(lines[next]));
-        end += 1 + lines[next].length;
-        next++;
+  if (text.contains('|')) {
+    final lines = text.split('\n');
+    var offset = 0;
+    var row = 0;
+    while (row < lines.length) {
+      final lineStart = offset;
+      if (lines[row].contains('|') &&
+          row + 1 < lines.length &&
+          _separator(lines[row + 1]) &&
+          _cells(lines[row]).length == _cells(lines[row + 1]).length) {
+        final headers = _cells(lines[row]);
+        final rows = <List<String>>[];
+        var end = offset + lines[row].length + 1 + lines[row + 1].length;
+        var next = row + 2;
+        while (next < lines.length && lines[next].contains('|')) {
+          rows.add(_cells(lines[next]));
+          end += 1 + lines[next].length;
+          next++;
+        }
+        if (end <= text.length) {
+          matches.add(_Hit(lineStart, end, TablePiece(headers, rows)));
+        }
+        row = next;
+        offset = end + 1;
+        continue;
       }
-      if (end <= text.length) {
-        matches.add(_Hit(lineStart, end, TablePiece(headers, rows)));
-      }
-      row = next;
-      offset = end + 1;
-      continue;
+      // Provider links (YouTube, TikTok, Maps…) stay ordinary Markdown links:
+      // Ares embeds no third-party player, so there is nothing to consent to.
+      offset += lines[row].length + 1;
+      row++;
     }
-    // Provider links (YouTube, TikTok, Maps…) stay ordinary Markdown links:
-    // Ares embeds no third-party player, so there is nothing to consent to.
-    offset += lines[row].length + 1;
-    row++;
   }
 
   if (matches.isEmpty) return [ProsePiece(text)];

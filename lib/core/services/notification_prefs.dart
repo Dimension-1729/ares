@@ -16,6 +16,8 @@ enum HermesNotificationKind {
   backgroundDone,
   credits,
   plugin,
+  newFreeModels,
+  assignedFreeModelUnavailable,
 }
 
 enum WindowsCompletionSound { system, mail, reminder, silent }
@@ -26,6 +28,9 @@ enum WindowsCompletionSound { system, mail, reminder, silent }
 @immutable
 class NotificationPrefs {
   final bool enabled;
+
+  /// Device-local enrolment generation; off/on cycles invalidate old polls.
+  final int freeModelsRevision;
   final Map<HermesNotificationKind, bool> kinds;
 
   final WindowsCompletionSound completionSound;
@@ -37,6 +42,7 @@ class NotificationPrefs {
   const NotificationPrefs({
     required this.enabled,
     required this.kinds,
+    this.freeModelsRevision = 0,
     this.completionSound = WindowsCompletionSound.system,
     this.shareWindowActivity = false,
     this.muteAppSounds = false,
@@ -52,6 +58,8 @@ class NotificationPrefs {
       HermesNotificationKind.backgroundDone: true,
       HermesNotificationKind.credits: true,
       HermesNotificationKind.plugin: true,
+      HermesNotificationKind.newFreeModels: false,
+      HermesNotificationKind.assignedFreeModelUnavailable: false,
     },
   );
 
@@ -73,6 +81,17 @@ class NotificationPrefs {
     }
     return NotificationPrefs(
       enabled: enabled ?? this.enabled,
+      freeModelsRevision:
+          freeModelsRevision +
+          ((enabled != null && enabled != this.enabled) ||
+                  ((kind == HermesNotificationKind.newFreeModels ||
+                          kind ==
+                              HermesNotificationKind
+                                  .assignedFreeModelUnavailable) &&
+                      kindValue != null &&
+                      kinds[kind] != kindValue)
+              ? 1
+              : 0),
       kinds: nextKinds,
       completionSound: completionSound ?? this.completionSound,
       shareWindowActivity: shareWindowActivity ?? this.shareWindowActivity,
@@ -93,6 +112,11 @@ class NotificationPrefs {
     }
     return NotificationPrefs(
       enabled: json['enabled'] is bool ? json['enabled'] as bool : true,
+      freeModelsRevision:
+          json['freeModelsRevision'] is int &&
+              (json['freeModelsRevision'] as int) >= 0
+          ? json['freeModelsRevision'] as int
+          : 0,
       kinds: kinds,
       shareWindowActivity: json['shareWindowActivity'] == true,
       muteAppSounds: json['muteAppSounds'] == true,
@@ -106,6 +130,7 @@ class NotificationPrefs {
 
   Map<String, dynamic> toJson() => {
     'enabled': enabled,
+    if (freeModelsRevision != 0) 'freeModelsRevision': freeModelsRevision,
     if (shareWindowActivity) 'shareWindowActivity': true,
     if (muteAppSounds) 'muteAppSounds': true,
     if (completionSound != WindowsCompletionSound.system)
@@ -174,7 +199,24 @@ abstract final class NotificationPrefsStore {
     await _persist(next);
   }
 
-  static Future<void> _persist(NotificationPrefs prefs) async {
+  static Future<void>? _pendingWrite;
+
+  /// Readers which reload the shared cache must not race a synchronous
+  /// preference listener with the durable write that immediately follows it.
+  static Future<void> settlePendingWrites() async {
+    await Future<void>.delayed(Duration.zero);
+    await _pendingWrite;
+  }
+
+  static Future<void> _persist(NotificationPrefs prefs) {
+    final run = _write(prefs);
+    _pendingWrite = run;
+    return run.whenComplete(() {
+      if (identical(_pendingWrite, run)) _pendingWrite = null;
+    });
+  }
+
+  static Future<void> _write(NotificationPrefs prefs) async {
     try {
       final store = await SharedPreferences.getInstance();
       await store.setString(storageKey, jsonEncode(prefs.toJson()));

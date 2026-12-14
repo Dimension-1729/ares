@@ -136,6 +136,21 @@ final class TailnetRuntime extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  /// First setup may claim an idle node but must never displace a saved owner.
+  Future<TailnetNodeStatus> startProvisional(SavedConnection connection) async {
+    final service = _service;
+    if (!_available ||
+        service == null ||
+        _background ||
+        !TailnetNodeService.isIsolatedOwner(connection.id) ||
+        unsupportedReason(connection) != null) {
+      throw StateError('Embedded Tailscale is unavailable for setup');
+    }
+    final result = await service.start(connection);
+    notifyListeners();
+    return result;
+  }
+
   Future<TailnetNodeStatus> start(SavedConnection connection) async {
     if (!connection.tailnetEnabled) {
       return const TailnetNodeStatus(state: 'disabled');

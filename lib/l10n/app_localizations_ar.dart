@@ -9,11 +9,208 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => 'جارٍ تحضير الإجراء…';
+
+  @override
+  String get ng_discover_operation_confirm => 'مراجعة وتأكيد';
+
+  @override
+  String get ng_discover_operation_updating => 'جارٍ التحديث على البوابة…';
+
+  @override
+  String get ng_discover_operation_verifying => 'جارٍ التحقق من حالة البوابة…';
+
+  @override
+  String get ng_discover_operation_ready => 'جاهز على البوابة';
+
+  @override
+  String get ng_discover_operation_unknown =>
+      'النتيجة غير معروفة. تحقّق من البوابة قبل إعادة المحاولة.';
+
+  @override
+  String get ng_discover_operation_failed => 'فشل الإجراء';
+
+  @override
+  String get ng_discover_operation_check => 'التحقق من حالة البوابة';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      'اضبط المفاتيح أو الخدمات المدرجة على البوابة. فعّل العنصر أو أعد التشغيل يدويًا عند الحاجة.';
+
+  @override
+  String get ng_discover_operation_no_percentage =>
+      'لا تعرض البوابة نسبة مئوية للتقدم.';
+
+  @override
+  String get ng_discover_operation_not_started =>
+      'لم يبدأ الإجراء. حدّث البيانات وتحقّق من الأذونات.';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return 'تحديث $name؟';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      'تختار البوابة مراجعة التحديث. الالتزام المعروض هو مرجع الكتالوج الحالي؛ تحقّق من الإصدار المثبّت بعد التحديث.';
+
+  @override
+  String get ng_shared_title => 'سياق الروبوتات والمزامنة';
+
+  @override
+  String get ng_shared_legacy => 'محلي فقط · نص، هذا الجهاز';
+
+  @override
+  String get ng_shared_sync => 'سجل ومرفقات مشتركة · روابط متزامنة';
+
+  @override
+  String get ng_shared_scope =>
+      'تتلقى الجولات المشتركة سجل المستخدم والمساعد العام حتى رسالة الإشارة، والصور ونصوص UTF-8 وMarkdown وCSV أو JSON. يستخدم كل روبوت نموذجه وأدواته وحصته العادية. لا تُستورد بيانات اعتماد المصدر أو سياسات نظامه أو أدواته، ولا تُضاف الردود إلى المحادثة الرئيسية تلقائيًا. فعّل المشاركة قبل رفع الملفات؛ أعد إرفاق الملفات القديمة غير المتحقق منها. ملفات PDF والمستندات المكتبية والصوت والفيديو غير مدعومة.';
+
+  @override
+  String get ng_shared_consent =>
+      'أوافق على مشاركة السجل والمرفقات المؤهلة مع الملفات الشخصية المحلية المختارة، والاستخدام العادي الإضافي للنموذج، وتغيير قائمة الأهداف المسموح بها على هذا الخادم.';
+
+  @override
+  String get ng_shared_prerequisite =>
+      'يلزم إصدار منشور متوافق من Hermes. تتبع تحديثات المضيف قناة إصدار الخادم ولا يمكنها تثبيت هذا الالتزام غير المنشور. استخدم فحوص الصيانة الموجودة، وراجع التحديث وأكّده، وأكّد إعادة التشغيل بشكل منفصل إن عُرضت، ثم أعد الاتصال والتحقق هنا.';
+
+  @override
+  String get ng_shared_maintenance => 'تحديث الخادم وصيانته';
+
+  @override
+  String get ng_shared_enable => 'تفعيل جولات الروبوت المشتركة واستخدامها';
+
+  @override
+  String get ng_shared_disable => 'تعطيل مشاركة الخادم';
+
+  @override
+  String get ng_shared_recheck => 'إعادة فحص الخادم والجولات المتزامنة';
+
+  @override
+  String get ng_shared_targets => 'الملفات الشخصية المحلية المسموح بها (حتى 8)';
+
+  @override
+  String get ng_shared_enabled => 'مشاركة الخادم مفعّلة';
+
+  @override
+  String get ng_shared_disabled => 'مشاركة الخادم معطّلة';
+
+  @override
+  String get ng_shared_unavailable =>
+      'تحتاج الجولات المشتركة إلى تحديث خادم متوافق. لم يبدأ أي بديل محلي.';
+
+  @override
+  String get ng_shared_protocol_error =>
+      'أعاد الخادم استجابة مشاركة غير متوافقة. لم يبدأ أي بديل محلي.';
+
+  @override
+  String get ng_shared_unknown =>
+      'تأكيد المشاركة غير متاح. أعد فحص الخادم؛ لن يعيد هذا الجهاز إرسال طلبات الروبوت تلقائيًا.';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return 'رفض الخادم المشاركة ($reason). لم يبدأ أي بديل محلي.';
+  }
+
+  @override
+  String get ng_shared_pending =>
+      'بانتظار تأكيد المصدر أو الخادم. لن تُعاد طلبات الروبوت تلقائيًا.';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return 'لقطة المصدر: $rows صفوف محفوظة · نحو $tokens رمزًا تقديريًا · $attachments مرفقات';
+  }
+
+  @override
+  String get ng_shared_truncated =>
+      'حُذف السجل الأقدم للالتزام بحد لقطة المصدر.';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return 'الرسائل العامة المحذوفة بسبب حدود السياق: $count';
+  }
+
+  @override
+  String get ng_shared_preview_error =>
+      'تعذرت قراءة المرفق المصرّح به أو التحقق منه. أعد فحص الوصول إلى الخادم.';
+
+  @override
+  String get whats_new_530_rooms =>
+      'تفتح الغرف كمحادثات مباشرة مع الوكلاء، مع نشاط عام ومحرر ثابت وسجل أقدم وقائمة @ لوكلاء الغرفة.';
+
+  @override
+  String get whats_new_530_browser =>
+      'تصفح باستخدام متصفح الوكيل وأضف تعليقات الصفحات إلى المحادثة وكبّر عرض متصفح المضيف محليًا.';
+
+  @override
+  String get whats_new_530_discover =>
+      'اكتشف المهارات والإضافات وأدر خوادم MCP وتحقق من التحديثات مع إرشادات أوضح لإعادة المحاولة.';
+
+  @override
+  String get whats_new_530_workspace =>
+      'ابحث في المزيد والإعدادات ونظّم محادثات الوكلاء وتنقل في المحادثات الطويلة بالمراجع والخط الزمني.';
+
+  @override
+  String get whats_new_530_voice =>
+      'استخدم الإملاء والردود الصوتية المتدفقة إذا كانت بوابتك تدعمها، مع بديل لتشغيل الصوت.';
+
+  @override
+  String get whats_new_530_models =>
+      'تصفح النماذج المجانية وراقب توفرها؛ تظل النماذج على الجهاز مرتبطة بالجهاز وإصدار التطبيق.';
+
+  @override
+  String get whats_new_530_tailnet =>
+      'أعد اتصال Tailscale المدمج عندما يكون المكوّن الأصلي متاحًا.';
+
+  @override
   String get attachment_audio_failed =>
       'تعذر تشغيل هذا الصوت. قد يكون التنسيق أو الترميز غير مدعوم، أو تم تجاوز حد حجم المعاينة. أعد المحاولة أو احفظ الملف الأصلي أو شاركه.';
 
   @override
   String get attachment_audio_seek => 'موضع الصوت';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'تم تحديث Core والتحقق منه. لا يزال Voice متوقفًا مؤقتًا؛ استعده صراحةً للإكمال.';
+
+  @override
+  String get maintenance_reconcile_voice => 'التحقق من إجراء Voice المعلق';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      'راقب إيقاف Voice أو استعادته المعلقة دون تكرارها. لن يتم إيقاف أي خدمة أو تشغيلها ولن تتغير ملفات Core. إذا كان التحقق غير مؤكد، يبقى الإجراء محظورًا.';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      'أشر إلى البوتات في المحادثات العادية للحصول على ردود منفصلة بنموذج كل بوت واستهلاكه المعتاد؛ ويظل النموذج الرئيسي يرد.';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      'الوضع المحلي القديم لا يتلقى السجل السابق أو المرفقات. تبقى روابطه على هذا الجهاز فقط، خارج سجل الخادم الأصلي والصادرات.';
+
+  @override
+  String get whats_new_531_shared_context =>
+      'مع خادم متوافق منشور والموافقة، شارك السجل العام والصور ونصوص UTF-8 وMarkdown وCSV وJSON مع البوتات المحددة وزامن الروابط بين الأجهزة. يُحتسب استهلاك إضافي؛ تُرفض ملفات PDF وOffice والصوت والفيديو.';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      'تضيف المجموعات أقسامًا جانبية ونصًا منسقًا ومحررًا موحدًا وحالة الوكيل الحالي. تتطلب روابط الجلسات والمهام الدقيقة خادمًا متوافقًا. توقف النقاش لا يعني اكتمال المشروع.';
+
+  @override
+  String get whats_new_531_maintenance =>
+      'حدّث الخوادم الحالية المتوافقة من الإعدادات عبر اتصال SSH موثّق. يتطلب الإيقاف وتطبيق التغييرات وإعادة التشغيل والتراجع موافقات صريحة منفصلة.';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      'ترجمات بولندية، وتحسينات في التخزين المؤقت للفهرس، وعناصر تحكم أوضح وأسهل وصولاً لاختيار النموذج.';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'يحسّن Discover استجابة الكتالوج ويعرض تقدم التثبيت والتحديث والإعداد المطلوب والنتائج غير المؤكدة.';
+
+  @override
+  String get ng_inline_bot_text_only => 'دور مستقل للبوت · نص فقط';
 
   @override
   String get workspace_workers => 'العمّال النشطون';
@@ -5345,6 +5542,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_sign_in_with_browser => 'تسجيل الدخول عبر المتصفح';
 
   @override
+  String get ng_sign_in_use_default_browser =>
+      'استخدم متصفحك الافتراضي بدلاً من ذلك';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       'أكمل تسجيل الدخول في الصفحة التي فُتحت. ستعود تلقائيًا إلى Hermes عند الانتهاء.';
 
@@ -5603,6 +5804,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ng_more => 'المزيد';
+
+  @override
+  String get ng_more_search => 'البحث في المزيد';
+
+  @override
+  String get ng_more_search_empty => 'لا توجد عناصر مطابقة';
+
+  @override
+  String get ng_history_line => 'خط السجل';
+
+  @override
+  String get ng_history_line_right => 'اليمين';
+
+  @override
+  String get ng_history_line_left => 'اليسار';
 
   @override
   String get ng_archived_chats => 'المحادثات المؤرشفة';
@@ -7030,6 +7246,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catalog_kind_skill => 'مهارة';
+
+  @override
+  String get catalog_kind_mcp => 'خادم MCP';
 
   @override
   String get catalog_tier_official => 'رسمي';
@@ -17372,4 +17591,4514 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0 بعد تثبيت أحدث إصدار من Hermes ومحرك النماذج الخاص به.';
   }
+
+  @override
+  String get ng_room_send_unsupported =>
+      'هذه البوابة لا تدعم رسائل الغرف. حدّث البوابة، ثم أعد التحقق.';
+
+  @override
+  String get ng_room_send_denied =>
+      'رفضت البوابة رسالة الغرفة هذه. تحقق من أذونات الاتصال، ثم أعد التحقق.';
+
+  @override
+  String get ng_room_send_owner_unreachable =>
+      'لم تستجب البوابة المالكة لهذه الغرفة. تحقق من توفرها، ثم أعد التحقق.';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      'عامل تنفيذ الغرفة غير متاح. اطلب من مشغّل البوابة فحصه، ثم أعد التحقق. حالة التحكم بالغرفة لا تعني أن عامل التنفيذ جاهز.';
+
+  @override
+  String get ng_room_send_runtime_required =>
+      'عامل تنفيذ الغرفة غير متاح. اطلب من مشغّل البوابة فحصه، ثم أعد التحقق.';
+
+  @override
+  String get ng_room_send_account_denied =>
+      'رفضت البوابة رسالة الغرفة هذه. تحقق من أذونات الاتصال والحساب المحدد، ثم أعد التحقق.';
+
+  @override
+  String get ng_room_send_approval_pending =>
+      'تنتظر الغرفة موافقة. راجع الإجراءات المعلقة، ثم أعد التحقق.';
+
+  @override
+  String get ng_room_send_room_missing =>
+      'لم تعد هذه الغرفة متاحة. أعد التحقق من الغرفة قبل الإرسال.';
+
+  @override
+  String get ng_room_send_unconfirmed =>
+      'لم تتمكن البوابة من تأكيد رسالة الغرفة هذه. أعد التحقق من الغرفة قبل إعادة المحاولة.';
+
+  @override
+  String get ng_room_send_not_admitted =>
+      'لم تُقبل هذه المحاولة للمعالجة. تم الاحتفاظ بالمسودة والملفات.';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      'لم يتم تأكيد التسليم. تم الاحتفاظ بالمسودة والملفات. تستخدم إعادة المحاولة معرّف الرسالة نفسه، ولا تنشئ رسالة جديدة.';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation (RPC $code)';
+  }
+
+  @override
+  String get ng_room_execution_problem =>
+      'أبلغ تنفيذ الغرفة عن مشكلة. أعد التحقق من حالة الغرفة.';
+
+  @override
+  String get ng_host_browser_zoom_in => 'تكبير العرض';
+
+  @override
+  String get ng_host_browser_zoom_out => 'تصغير العرض';
+
+  @override
+  String get ng_host_browser_zoom_reset => 'إعادة الضبط لملاءمة الصورة';
+
+  @override
+  String get ng_host_browser_title => 'متصفح المضيف';
+
+  @override
+  String get ng_host_browser_more_subtitle =>
+      'شاهد المتصفح الذي يستخدمه Hermes على حاسوبه';
+
+  @override
+  String get ng_host_browser_not_installed_title =>
+      'غير مُعدّ على خادم Hermes هذا';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      'يحتاج خادم Hermes هذا إلى إضافة ares_browser_view. انسخها إلى مجلد الإضافات في الخادم، ثم فعّلها وأعد تشغيل لوحة التحكم.';
+
+  @override
+  String get ng_host_browser_open_guide => 'فتح دليل الإعداد';
+
+  @override
+  String get ng_host_browser_not_configured_title =>
+      'لا يوجد متصفح على خادم Hermes هذا';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      'لم يُضبط متصفح Camofox لملف Hermes الشخصي هذا (CAMOFOX_URL).';
+
+  @override
+  String get ng_host_browser_unreachable_title => 'المتصفح لا يستجيب';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'تعذّر على Hermes الوصول إلى متصفح Camofox. تحقق من أنه يعمل على حاسوب Hermes.';
+
+  @override
+  String get ng_host_browser_no_tabs_title => 'لا توجد صفحات مفتوحة';
+
+  @override
+  String get ng_host_browser_no_tabs_body =>
+      'عندما يفتح Hermes صفحة بأدوات المتصفح، ستظهر هنا.';
+
+  @override
+  String get ng_host_browser_error_title => 'تعذّر تحميل متصفح المضيف';
+
+  @override
+  String get ng_host_browser_untitled => 'صفحة بلا عنوان';
+
+  @override
+  String get ng_host_browser_pages => 'الصفحات المفتوحة';
+
+  @override
+  String get ng_host_browser_control => 'التحكم';
+
+  @override
+  String get ng_host_browser_control_off =>
+      'مشاهدة فقط. فعّل الخيار للنقر والتمرير والكتابة في الصفحة.';
+
+  @override
+  String get ng_host_browser_control_on =>
+      'تُرسَل نقراتك وكتابتك إلى المتصفح على حاسوب Hermes. قد يكون Hermes يستخدمه في الوقت نفسه.';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return 'صورة مباشرة لـ $title';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => 'عنوان الويب';
+
+  @override
+  String get ng_host_browser_go => 'انتقال';
+
+  @override
+  String get ng_host_browser_type_hint => 'اكتب في الصفحة';
+
+  @override
+  String get ng_host_browser_send_text => 'إرسال النص';
+
+  @override
+  String get ng_host_browser_back => 'رجوع';
+
+  @override
+  String get ng_host_browser_forward => 'تقدّم';
+
+  @override
+  String get ng_host_browser_reload => 'إعادة التحميل';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return 'اضغط $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => 'أُغلقت تلك الصفحة.';
+
+  @override
+  String get ng_host_browser_address_refused =>
+      'يمكن فتح عناوين الويب فقط (http أو https).';
+
+  @override
+  String get ng_host_browser_input_refused => 'لم يقبل المتصفح ذلك.';
+
+  @override
+  String get ng_sidebar_agents_setting_title =>
+      'إظهار الوكلاء في الشريط الجانبي';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle =>
+      'عرض الوكلاء والمحادثات الجماعية وجلسات الوكلاء أعلى المحادثات الأخيرة';
+
+  @override
+  String get ng_sidebar_agents_expand => 'توسيع قسم الوكلاء';
+
+  @override
+  String get ng_sidebar_agents_collapse => 'طي قسم الوكلاء';
+
+  @override
+  String get ng_sidebar_agents_open_menu => 'فتح الوكلاء';
+
+  @override
+  String get ng_sidebar_order => 'ترتيب الشريط الجانبي';
+
+  @override
+  String get ng_sidebar_groups_first => 'المجموعات أولاً';
+
+  @override
+  String get ng_sidebar_agents_first => 'الوكلاء أولاً';
+
+  @override
+  String get ng_sidebar_agents_group_chats => 'المحادثات الجماعية';
+
+  @override
+  String get ng_sidebar_agents_sessions => 'جلسات الوكلاء';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return 'إظهار الكل ($count)';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => 'إظهار أقل';
+
+  @override
+  String get ng_sidebar_agents_loading => 'جارٍ تحميل الوكلاء…';
+
+  @override
+  String get ng_sidebar_agents_empty => 'لا يوجد وكلاء بعد';
+
+  @override
+  String get ng_sidebar_agents_load_failed => 'تعذر تحميل الوكلاء';
+
+  @override
+  String get ng_agent_browser_title => 'متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      'السماح لـ Hermes بفتح صفحات الويب والتفاعل معها داخل Ares أثناء المشاهدة';
+
+  @override
+  String get ng_agent_browser_search_terms =>
+      'متصفح الوكيل webview معاينة نقر كتابة أتمتة';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'يمكن لـ Hermes فتح صفحات الويب داخل Ares وقراءتها والنقر أو الكتابة فيها أثناء مشاهدتك. تعمل الصفحات في مساحة تخزين المتصفح الخاصة بـ Ares على هذا الجهاز. لا يرى Hermes كلمات المرور أو حقول البطاقات أبدًا، ويمكنك تولي التحكم في أي وقت.';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'غير متاح على Linux';
+
+  @override
+  String get ng_agent_browser_clear_data => 'مسح بيانات التصفح';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      'إزالة ملفات تعريف الارتباط وتخزين المواقع المحفوظة في متصفح الوكيل على هذا الجهاز';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title =>
+      'مسح بيانات متصفح الوكيل؟';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      'سيؤدي هذا إلى تسجيل خروجك من المواقع المفتوحة في متصفح الوكيل وإزالة ملفات تعريف الارتباط والتخزين المحلي الخاص بها على هذا الجهاز.';
+
+  @override
+  String get ng_agent_browser_clear_data_done => 'تم مسح بيانات متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes يتحكم بالصفحة';
+
+  @override
+  String get ng_agent_browser_user_control => 'أنت تتحكم بالصفحة';
+
+  @override
+  String get ng_agent_browser_take_over => 'تولي التحكم';
+
+  @override
+  String get ng_agent_browser_hand_back => 'إعادة التحكم';
+
+  @override
+  String get ng_agent_browser_take_over_hint => 'تولَّ التحكم للتفاعل';
+
+  @override
+  String get ng_agent_browser_back => 'رجوع';
+
+  @override
+  String get ng_agent_browser_forward => 'تقدم';
+
+  @override
+  String get ng_agent_browser_reload => 'إعادة تحميل';
+
+  @override
+  String get ng_agent_browser_stop => 'إيقاف التحميل';
+
+  @override
+  String get ng_agent_browser_open_external => 'فتح في متصفح النظام';
+
+  @override
+  String get ng_agent_browser_close => 'إغلاق متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_collapse => 'تصغير متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_expand => 'فتح متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_url_hint => 'أدخل عنوان ويب';
+
+  @override
+  String get ng_agent_browser_edit_url => 'تعديل العنوان';
+
+  @override
+  String get ng_agent_browser_activity_title => 'نشاط الوكيل';
+
+  @override
+  String get ng_agent_browser_activity_empty =>
+      'لا توجد إجراءات للوكيل في هذه الصفحة بعد.';
+
+  @override
+  String get ng_agent_browser_consent_title => 'يريد Hermes فتح صفحة في Ares';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      'فعّل متصفح الوكيل ليتمكن Hermes من فتح صفحات الويب والتفاعل معها بجانب المحادثة. تبقى كلمات المرور وحقول البطاقات مخفية، ويمكنك تولي التحكم في أي وقت.';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => 'تفعيل متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_consent_not_now => 'ليس الآن';
+
+  @override
+  String get ng_agent_browser_linux_notice =>
+      'متصفح الوكيل غير متاح على Linux.';
+
+  @override
+  String get ng_agent_browser_empty_hint =>
+      'أدخل عنوان ويب أعلاه لتسجيل الدخول أو التصفح، ثم أعد التحكم إلى Hermes عندما تكون جاهزًا.';
+
+  @override
+  String get ng_agent_browser_open_menu => 'فتح متصفح الوكيل';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => 'تفعيل متصفح الوكيل؟';
+
+  @override
+  String get ng_agent_browser_enable_and_open => 'تفعيل وفتح';
+
+  @override
+  String get ng_agent_browser_dismiss => 'إغلاق';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return 'نقر على «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return 'كتب في «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return 'مرّر المؤشر فوق «$target»';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return 'ضغط على «$target»';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => 'مرّر الصفحة';
+
+  @override
+  String get ng_agent_browser_act_read => 'قرأ الصفحة';
+
+  @override
+  String get ng_host_browser_chat_setting_title =>
+      'إظهار متصفح المضيف في المحادثات';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'شريط فوق مربع الرسالة أثناء استخدام Hermes للمتصفح على حاسوبه. اضغطه للمشاهدة.';
+
+  @override
+  String get ng_host_browser_dock_open => 'مشاهدة متصفح المضيف';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes يستخدم متصفحه';
+
+  @override
+  String get ng_host_browser_install => 'التثبيت على هذا الخادم';
+
+  @override
+  String get ng_host_browser_install_confirm_title =>
+      'تثبيت إضافة متصفح المضيف؟';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'سيطلب Ares من خادم Hermes هذا تنزيل إضافة ares_browser_view من github.com/rusty4444/ares وتفعيلها. تضيف الإضافة الصفحات التي يقرأ منها Ares صورة المتصفح، خلف تسجيل الدخول الخاص بلوحة التحكم. لا تضيف أدوات ولا تغيّر شيئًا للنموذج.';
+
+  @override
+  String get ng_host_browser_installing => 'جارٍ التثبيت…';
+
+  @override
+  String get ng_host_browser_install_failed => 'لم تُثبَّت الإضافة.';
+
+  @override
+  String get ng_host_browser_restart_title => 'تم التثبيت. أعد التشغيل للإكمال';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      'الإضافة موجودة على الخادم، لكن Hermes هذا لا يحمّلها إلا عند بدء التشغيل. أعد تشغيل البوابة من «المضيف» ثم عُد إلى هنا. إعادة التشغيل تقطع المحادثات الجارية.';
+
+  @override
+  String get ng_host_browser_open_host => 'فتح «المضيف»';
+
+  @override
+  String get ng_host_browser_setup_link => 'الإعداد على الخادم';
+
+  @override
+  String get ng_core_handoff_title => 'إكمال مهام المجموعة';
+
+  @override
+  String get ng_core_handoff_supported =>
+      'يدعم هذا الخادم المتصل تسليم نتائج مهام المجموعة.';
+
+  @override
+  String get ng_core_handoff_update =>
+      'دعم Core مفقود. استخدم صيانة SSH أدناه للتحقق من إمكانية تحديث هذا الخادم بأمان. لا تضيف الإضافات ميزة Core هذه.';
+
+  @override
+  String get ng_core_handoff_unknown =>
+      'تعذر التحقق من إمكانية Core في هذا الخادم. لم تتم محاولة أي تحديث.';
+
+  @override
+  String get ng_server_plugins_title => 'إضافات الخادم';
+
+  @override
+  String get ng_server_plugins_more_subtitle =>
+      'ثبّت ما تحتاجه ميزات Ares على Hermes';
+
+  @override
+  String get ng_server_plugins_intro =>
+      'تعمل هذه الإضافات على خادم Hermes لديك. يطلب Ares من Hermes تنزيل إحداها وتفعيلها، ولا يُثبَّت شيء قبل أن تؤكّد.';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      'إذا لم تعمل إضافة بعد تثبيتها، أعد تشغيل البوابة من «المضيف». إعادة التشغيل تقطع المحادثات الجارية.';
+
+  @override
+  String get ng_server_plugins_state_on => 'مثبّتة';
+
+  @override
+  String get ng_server_plugins_state_off => 'مثبّتة ومعطّلة';
+
+  @override
+  String get ng_server_plugins_state_missing => 'غير مثبّتة';
+
+  @override
+  String get ng_server_plugins_enable => 'تفعيل';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return 'تثبيت $name؟';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'سيطلب Ares من خادم Hermes هذا تنزيل $name من $source وتفعيلها.';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return 'تم تثبيت $name.';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable =>
+      'لا يستطيع Hermes هذا عرض الإضافات أو تثبيتها من Ares.';
+
+  @override
+  String get ng_server_plugins_also_needed => 'مطلوب أيضًا';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      'متصفح المضيف: يعرض المتصفح الذي يستخدمه Hermes على حاسوبه.';
+
+  @override
+  String get ng_server_plugins_camofox_for =>
+      'المتصفح الذي يتحكم به Hermes ويعرضه متصفح المضيف.';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      'خادم متصفح Camofox مع ضبط CAMOFOX_URL على خادم Hermes.';
+
+  @override
+  String get ng_server_plugins_mobile_push_for =>
+      'إشعارات في الخلفية عبر UnifiedPush.';
+
+  @override
+  String get ng_server_plugins_mobile_push_note =>
+      'مفتاح توقيع وإعدادات على الخادم. راجع دليل إعداد الإشعارات.';
+
+  @override
+  String get ng_server_plugins_connector_for =>
+      'يقرن هذا الجهاز لإشعارات الدفع.';
+
+  @override
+  String get ng_server_plugins_connector_note =>
+      'مرحّل إشعارات يستطيع الموصّل الوصول إليه، مثل مرحّل إشعارات Ares.';
+
+  @override
+  String get ng_server_plugins_relay_for => 'يوصل إشعارات الموصّل إلى Ares.';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      'خدمة المرحّل نفسها، وتُشغَّل على الخادم عبر install.sh من مستودع Ares.';
+
+  @override
+  String get ng_server_plugins_phone_for =>
+      'استخدام الهاتف عندما تعمل المحادثة على هذا الخادم لا على الهاتف.';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      'Hermes يدعم أدوات العميل. الخوادم الأقدم تحتاج إلى الرقعة المذكورة في دليل استخدام الهاتف.';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return 'إظهار جلسات $name';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return 'إخفاء جلسات $name';
+  }
+
+  @override
+  String get ng_room_settings => 'إعدادات الغرفة';
+
+  @override
+  String get ng_room_image_section => 'صورة الغرفة';
+
+  @override
+  String get ng_room_image_choose => 'اختيار صورة';
+
+  @override
+  String get ng_room_image_use_faces => 'استخدام صور الأعضاء';
+
+  @override
+  String get ng_room_image_device_only =>
+      'تُحفظ هذه الصورة على هذا الجهاز فقط.';
+
+  @override
+  String get ng_room_image_too_large =>
+      'هذه الصورة كبيرة جدًا. اختر صورة أصغر من 15 ميجابايت.';
+
+  @override
+  String get ng_room_image_unreadable =>
+      'تعذّرت قراءة هذه الصورة. اختر ملف PNG أو JPEG أو WebP أو GIF.';
+
+  @override
+  String get ng_room_image_save_failed => 'تعذّر حفظ صورة الغرفة.';
+
+  @override
+  String get ng_room_name_section => 'اسم الغرفة';
+
+  @override
+  String get ng_room_name_save => 'حفظ الاسم';
+
+  @override
+  String get ng_room_name_saved => 'تمت إعادة تسمية الغرفة.';
+
+  @override
+  String get ng_room_context_section => 'سياق الغرفة';
+
+  @override
+  String get ng_room_context_optional => 'اختياري';
+
+  @override
+  String get ng_room_purpose_label => 'الغرض';
+
+  @override
+  String get ng_room_purpose_hint => 'الهدف من هذه الغرفة';
+
+  @override
+  String get ng_room_notes_label => 'ملاحظات مشتركة';
+
+  @override
+  String get ng_room_notes_hint => 'تفاصيل أساسية ينبغي لكل عضو تذكّرها';
+
+  @override
+  String get ng_room_who_replies => 'من يردّ';
+
+  @override
+  String get ng_room_routing_everyone => 'الجميع';
+
+  @override
+  String get ng_room_routing_lead => 'القائد';
+
+  @override
+  String get ng_room_routing_auto => 'تلقائي';
+
+  @override
+  String get ng_room_lead_label => 'العضو القائد';
+
+  @override
+  String get ng_room_lead_required => 'اختر عضوًا قائدًا.';
+
+  @override
+  String get ng_room_context_next_message =>
+      'يرى الأعضاء هذه التغييرات بدءًا من الرسالة التالية.';
+
+  @override
+  String get ng_room_context_save => 'حفظ السياق';
+
+  @override
+  String get ng_room_context_saved => 'تم حفظ سياق الغرفة.';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return 'تم إنشاء الغرفة، لكن تعذّر حفظ سياقها: $error';
+  }
+
+  @override
+  String get ng_room_members_section => 'الأعضاء';
+
+  @override
+  String get ng_room_members_idle_note =>
+      'يمكن تغيير الأعضاء فقط عندما تكون الغرفة خاملة.';
+
+  @override
+  String get ng_room_members_peer_locked =>
+      'يبقى الوكلاء من البوابات الأخرى في هذه الغرفة.';
+
+  @override
+  String get ng_room_members_save => 'حفظ الأعضاء';
+
+  @override
+  String get ng_room_members_saved => 'تم تحديث أعضاء الغرفة.';
+
+  @override
+  String get ng_room_changed_reloaded =>
+      'تغيّرت هذه الغرفة. أُعيد تحميل أحدث الإعدادات.';
+
+  @override
+  String get ng_room_disband_section => 'منطقة الخطر';
+
+  @override
+  String get ng_room_disband => 'حلّ الغرفة';
+
+  @override
+  String get ng_room_disband_hint =>
+      'يُغلق الحلّ هذه الغرفة نهائيًا ويوقف أعمالها.';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return 'هل تريد حلّ $name؟';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body =>
+      'هذا الإجراء نهائي ولا يمكن التراجع عنه. سيتم إيقاف أي عمل جارٍ في هذه الغرفة.';
+
+  @override
+  String get ng_room_disbanded => 'تم حلّ الغرفة.';
+
+  @override
+  String ng_room_options(String name) {
+    return 'خيارات $name';
+  }
+
+  @override
+  String get ng_room_no_server_settings =>
+      'لا يدعم خادم Hermes هذا تغيير إعدادات الغرفة من Ares.';
+
+  @override
+  String get ng_h1se_inbox_title => 'البريد الوارد';
+
+  @override
+  String get ng_h1se_inbox_running => 'قيد التشغيل';
+
+  @override
+  String get ng_h1se_inbox_unread => 'غير مقروء';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return '$count غير مقروء';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => 'لا توجد معاينة متاحة';
+
+  @override
+  String get ng_h1se_inbox_empty_title => 'البريد الوارد فارغ';
+
+  @override
+  String get ng_h1se_inbox_empty_body =>
+      'ستظهر هنا المهام المجدولة المضبوطة للتسليم إلى البريد الوارد.';
+
+  @override
+  String get ng_h1se_inbox_load_failed => 'تعذّر تحميل البريد الوارد';
+
+  @override
+  String get ng_h1se_inbox_mark_read => 'تحديد كمقروء';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => 'تحديد كغير مقروء';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed => 'تعذّر تحديث حالة القراءة';
+
+  @override
+  String get ng_h1se_inbox_search_hint => 'تصفية عمليات البريد الوارد';
+
+  @override
+  String get ng_h1se_inbox_refresh => 'تحديث البريد الوارد';
+
+  @override
+  String get ng_h1se_hk_title => 'صيانة الجلسات';
+
+  @override
+  String get ng_h1se_hk_subtitle =>
+      'الإحصاءات، الحذف الجماعي، التنظيف، التصدير والاستيراد';
+
+  @override
+  String get ng_h1se_hk_stats_section => 'إحصاءات المخزن';
+
+  @override
+  String get ng_h1se_hk_stat_total => 'الإجمالي';
+
+  @override
+  String get ng_h1se_hk_stat_active => 'نشطة';
+
+  @override
+  String get ng_h1se_hk_stat_archived => 'مؤرشفة';
+
+  @override
+  String get ng_h1se_hk_stat_messages => 'الرسائل';
+
+  @override
+  String get ng_h1se_hk_actions_section => 'الصيانة';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return 'حذف المحادثات الفارغة ($count)';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => 'لا توجد محادثات فارغة للحذف';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return 'حذف $count محادثات فارغة؟';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return 'سيؤدي هذا إلى إزالة $count محادثات فارغة منتهية نهائياً. تبقى المحادثات النشطة والمؤرشفة.';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return 'تم حذف $count محادثات فارغة.';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => 'تنظيف المحادثات القديمة';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle =>
+      'إزالة المحادثات المنتهية الأقدم من عدد أيام محدد';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => 'أقدم من (أيام)';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => 'تضمين المحادثات المؤرشفة';
+
+  @override
+  String get ng_h1se_hk_prune_preview => 'التحقق من العدد المطابق';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => 'أدخل يوماً واحداً على الأقل.';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched =>
+      'لا توجد محادثات منتهية تطابق هذا الحد.';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return 'تنظيف $count محادثات؟';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return 'سيتم حذف $count محادثات منتهية أقدم من $days يوماً نهائياً.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return 'سيتم تخطي $skipped محادثات نشطة.';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return 'تم تنظيف $count محادثات.';
+  }
+
+  @override
+  String get ng_h1se_hk_import => 'استيراد المحادثات (JSON)';
+
+  @override
+  String get ng_h1se_hk_import_subtitle =>
+      'استعادة ملفات JSON المصدرة إلى هذا الملف الشخصي';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return 'تم استيراد $imported محادثات (تم تخطي $skipped).';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid =>
+      'هذا الملف ليس تصدير JSON صالحاً للجلسات.';
+
+  @override
+  String get ng_h1se_hk_export_chat => 'تصدير المحادثة بصيغة JSON';
+
+  @override
+  String get ng_h1se_hk_export_saved => 'تم تصدير المحادثة بصيغة JSON.';
+
+  @override
+  String get ng_h1se_hk_chats_section => 'المحادثات';
+
+  @override
+  String get ng_h1se_hk_select_all => 'تحديد الكل';
+
+  @override
+  String get ng_h1se_hk_clear_selection => 'مسح';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return 'حذف المحدد ($count)';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return 'حذف $count محادثات؟';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return 'سيتم حذف $count محادثات محددة نهائياً.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return 'تم حذف $count محادثات.';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return 'تم حذف $deleted محادثات (تم تخطي $skipped نشطة).';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable => 'صيانة الجلسات غير متوفرة';
+
+  @override
+  String get ng_h1se_hk_unavailable_body =>
+      'لا يدعم خادم Hermes هذا مسارات صيانة الجلسات.';
+
+  @override
+  String get ng_h1se_hk_load_failed => 'تعذّر تحميل بيانات صيانة الجلسات';
+
+  @override
+  String get ng_h1se_undo_last_turn => 'التراجع عن آخر دور';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return 'تم التراجع عن آخر دور (أُزيلت $count رسائل).';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => 'لا يوجد ما يمكن التراجع عنه.';
+
+  @override
+  String get ng_h1se_undo_usage =>
+      'الاستخدام: /undo [N] (عدد صحيح موجب من الأدوار).';
+
+  @override
+  String get ng_h1se_undo_busy_running => 'أوقف الرد الحالي أولاً، ثم تراجع.';
+
+  @override
+  String get ng_h1se_undo_busy_compressing =>
+      'عملية /compress قيد التشغيل؛ جرّب التراجع بعد انتهائها.';
+
+  @override
+  String get ng_h1se_queue_held_banner => 'قائمة الانتظار معلّقة بعد الإيقاف';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return 'قائمة الانتظار معلّقة بعد الإيقاف ($count بالانتظار)';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => 'استئناف القائمة';
+
+  @override
+  String get ng_h1se_queue_resumed => 'تم استئناف قائمة الانتظار.';
+
+  @override
+  String get ng_h1se_queue_held_subtitle =>
+      'تبقى الرسائل المنتظرة متوقفة مؤقتاً حتى تستأنف أو ترسل رسالة جديدة.';
+
+  @override
+  String get ng_h1tt_show_all => 'عرض الكل';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return 'عرض الكل ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => 'جارٍ تحميل الرسالة الكاملة…';
+
+  @override
+  String get ng_h1tt_full_message_failed => 'تعذّر تحميل الرسالة الكاملة';
+
+  @override
+  String get ng_h1tt_retry => 'إعادة المحاولة';
+
+  @override
+  String get ng_h1tt_load_more_prompts => 'تحميل المزيد من المطالبات';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => 'عرض السجل السابق';
+
+  @override
+  String get ng_h1tt_jump_to_latest => 'الانتقال إلى الأحدث';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '$loaded من $total مطالبة';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => 'جارٍ الانتقال إلى المطالبة…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed => 'تعذّر تحميل هذا الجزء من النص';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return 'الانتقال إلى المطالبة: $preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => 'الجدول الزمني للمحادثة';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return 'المطالبة $index من $total: $preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint => 'ابحث عن أمر أو الصق معرّف جلسة';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return 'ذاكرة تخزين المطالبة جاهزة لمدة $time';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => 'انتهت صلاحية ذاكرة تخزين المطالبة';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return 'مدة الدور: $time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return 'إزالة $name؟';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return 'سيؤدي هذا إلى إزالة $name من خوادم MCP لهذا الملف الشخصي.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => 'تسجيل الدخول';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return 'تسجيل الدخول إلى $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => 'جارٍ بدء تسجيل الدخول عبر OAuth...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting =>
+      'أكمل تسجيل الدخول باستخدام متصفحك، ثم عد إلى هنا.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => 'فتح في المتصفح';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed =>
+      'تعذر فتح المتصفح تلقائياً. افتح هذا الرابط يدوياً:';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return 'تم تسجيل الدخول إلى $name.';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return 'تم تسجيل الدخول إلى $name (تتوفر $count أدوات).';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return 'فشل تسجيل الدخول: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout =>
+      'انتهت مهلة انتظار التفويض في المتصفح.';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => 'تم إلغاء تسجيل الدخول.';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => 'مرشح الأدوات';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return 'مرشح الأدوات لـ $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => 'وضع التصفية';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => 'كل الأدوات';
+
+  @override
+  String get ng_h1ad_mcp_filter_include => 'تضمين الأدوات المدرجة فقط';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => 'استبعاد الأدوات المدرجة';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label =>
+      'أسماء الأدوات (اسم في كل سطر أو مفصولة بفواصل)';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools => 'تحميل أدوات الخادم';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return 'تضمين: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return 'استبعاد: $count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return 'إضافة: $plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => 'لم تتم إزالة الخادم.';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing => 'لم تُرجع البوابة مسار OAuth.';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url =>
+      'أرجعت البوابة رابط تفويض غير صالح.';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved => 'لم يتم حفظ مرشح الأدوات.';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'مفاتيح API';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note =>
+      'المفاتيح للكتابة فقط ولا تتم قراءتها مجدداً داخل التطبيق.';
+
+  @override
+  String get ng_h1ad_ts_key_set => 'مُعَدّ';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => 'غير محدد';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace => 'أدخل قيمة جديدة للاستبدال';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => 'أدخل مفتاح API';
+
+  @override
+  String get ng_h1ad_ts_save_keys => 'حفظ مفاتيح API';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => 'تم حفظ مفاتيح API.';
+
+  @override
+  String get ng_h1ad_ts_model_section => 'النموذج';
+
+  @override
+  String get ng_h1ad_ts_model_label => 'نموذج التوليد';
+
+  @override
+  String get ng_h1ad_ts_model_saved => 'تم تحديث النموذج.';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key => 'أدخل مفتاح API واحداً على الأقل.';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed => 'تعذر تحديث مجموعة الأدوات.';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved => 'لم يتم حفظ مفاتيح API.';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => 'اختر نموذجاً.';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => 'لم يتم حفظ النموذج.';
+
+  @override
+  String get ng_h1ad_hub_check_updates => 'التحقق من التحديثات';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => 'جارٍ التحقق من التحديثات...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return 'تتوفر $count تحديثات للمهارات';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates => 'جميع مهارات المركز محدّثة.';
+
+  @override
+  String get ng_h1ad_hub_update_badge => 'يتوفر تحديث';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'مركز المهارات';
+
+  @override
+  String get ng_h1ad_hub_tab_official => 'الدليل الرسمي';
+
+  @override
+  String get ng_h1ad_hub_tab_search => 'البحث في المركز';
+
+  @override
+  String get ng_h1ad_hub_source_label => 'المصدر';
+
+  @override
+  String get ng_h1ad_hub_source_all => 'كل المصادر';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label (مقيد بمعدل الطلبات)';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => 'ابحث عن المهارات';
+
+  @override
+  String get ng_h1ad_hub_search_button => 'بحث';
+
+  @override
+  String get ng_h1ad_hub_featured => 'مميز';
+
+  @override
+  String get ng_h1ad_hub_no_results => 'لم يتم العثور على مهارات مطابقة.';
+
+  @override
+  String get ng_h1ad_hub_empty_official =>
+      'لم يتم العثور على مهارات رسمية اختيارية.';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return 'انتهت مهلة بعض المصادر: $sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => 'معاينة';
+
+  @override
+  String get ng_h1ad_hub_preview_loading => 'جارٍ تحميل معاينة المهارة...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return 'الملفات ($count)';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md =>
+      'لا تحتوي هذه المهارة على محتوى SKILL.md.';
+
+  @override
+  String get ng_h1ad_hub_installed => 'مثبّت';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return 'إلغاء تثبيت $name؟';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return 'سيؤدي هذا إلى إزالة مهارة المركز $name من هذا الملف الشخصي.';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => 'إلغاء التثبيت';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing =>
+      'لم يتم إرجاع معاينة المهارة.';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => 'تعديل الإعدادات';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'إعدادات MCP';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      'يعدّل قسم mcp_servers في config.yaml. تتم إدارة الخوادم الموفَّرة من الإضافات بشكل منفصل.';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => 'جارٍ تحميل الإعدادات...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => 'حفظ';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => 'جارٍ الحفظ...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title =>
+      'تجاهل التغييرات غير المحفوظة؟';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body =>
+      'لم يتم حفظ تعديلاتك على إعدادات MCP.';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => 'متابعة التعديل';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => 'تجاهل';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return 'JSON غير صالح في السطر $line، العمود $column: $error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object =>
+      'يجب أن تكون الإعدادات كائن JSON.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      'ضع إدخال الخادم داخل mcpServers مع اسم للخادم.';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'يجب أن يكون mcpServers كائن JSON يربط أسماء الخوادم بإعداداتها.';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty =>
+      'يجب أن يكون لكل خادم MCP اسم غير فارغ.';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return 'يجب أن يكون الخادم \'$name\' كائن JSON.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return 'تم إخفاء بعض قيم بيانات الاعتماد عند التحميل ($fields). استبدل كل قيمة مخفية بالسر الحقيقي أو بمرجع متغير بيئة قبل الحفظ.';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return 'لا يمكن حفظ قيم بيانات اعتماد مخفية ($fields). استبدلها بالسر الحقيقي أو بمرجع متغير بيئة.';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved => 'لم يتم حفظ إعدادات MCP.';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      'لا يمكن حفظ قيم بيانات اعتماد مخفية. استبدلها بالسر الحقيقي أو بمرجع متغير بيئة.';
+
+  @override
+  String get ng_h1ad_skill_new => 'مهارة جديدة';
+
+  @override
+  String get ng_h1ad_skill_create_title => 'مهارة جديدة';
+
+  @override
+  String get ng_h1ad_skill_create_hint =>
+      'ينشئ ملف SKILL.md محلياً لهذا الملف الشخصي.';
+
+  @override
+  String get ng_h1ad_skill_name_label => 'الاسم';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => 'الفئة (اختياري)';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => 'الوصف';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      'جملة تشغيل قصيرة (الحد الافتراضي للفهرس 60 حرفاً، وبحد أقصى 1024 حرفاً).';
+
+  @override
+  String get ng_h1ad_skill_body_label => 'التعليمات (محتوى SKILL.md)';
+
+  @override
+  String get ng_h1ad_skill_create_button => 'إنشاء مهارة';
+
+  @override
+  String get ng_h1ad_skill_creating => 'جارٍ الإنشاء...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => 'تجاهل المهارة الجديدة؟';
+
+  @override
+  String get ng_h1ad_skill_discard_body => 'لم يتم إنشاء مسودة المهارة.';
+
+  @override
+  String get ng_h1ad_skill_err_name_required => 'اسم المهارة مطلوب.';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return 'يجب ألا يتجاوز اسم المهارة $max حرفاً.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      'استخدم أحرفاً صغيرة وأرقاماً وشرطات ونقاطاً وشرطات سفلية، على أن يبدأ بحرف أو رقم.';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return 'يجب ألا تتجاوز الفئة $max حرفاً.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      'يجب أن تكون الفئة اسماً واحداً بأحرف صغيرة وأرقام وشرطات ونقاط وشرطات سفلية.';
+
+  @override
+  String get ng_h1ad_skill_err_description_required => 'الوصف مطلوب.';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return 'يجب ألا يتجاوز الوصف $max حرفاً.';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required => 'تعليمات المهارة مطلوبة.';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'يتجاوز محتوى SKILL.md الحد الأقصى البالغ $max حرف.';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => 'لم يتم إنشاء المهارة.';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return 'إزالة $label';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => 'ربط محادثة سابقة';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => 'لا توجد محادثات مطابقة';
+
+  @override
+  String get ng_h1cr_untitled_chat => 'محادثة بدون عنوان';
+
+  @override
+  String get ng_h1cr_add_to_chat => 'إضافة للمحادثة';
+
+  @override
+  String get ng_h1ev_restoring_history => 'جارٍ استعادة سجل المحادثة…';
+
+  @override
+  String get ng_h1ev_restore_history_failed => 'تعذّرت استعادة سجل المحادثة.';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => 'النسخ المباشر';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => 'يتحدث مباشرة';
+
+  @override
+  String get ng_h1vs_stop_speaking => 'إيقاف التحدث';
+
+  @override
+  String get ng_h1ba_annotate_button => 'تعليق توضيحي';
+
+  @override
+  String get ng_h1ba_annotate_stop => 'إيقاف التعليقات';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint =>
+      'انقر على عنصر أو اسحب مربعاً لتثبيته';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return 'إضافة إلى المحادثة ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return 'منطقة ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return 'إزالة الدبوس $number';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return 'دبوس $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => 'أضف تعليقاً إلى Hermes…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => 'حفظ';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return 'تم الوصول إلى الحد الأقصى للدبابيس ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform =>
+      'لا تتوفر لقطة شاشة على هذه المنصة';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret =>
+      'تم تخطي لقطة الشاشة (حقل حساس)';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed => 'لقطة الشاشة غير متوفرة';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => 'تمت الإضافة إلى مسودة المحادثة';
+
+  @override
+  String get ng_h1ba_annotate_failed => 'تعذر بدء وضع التعليقات';
+
+  @override
+  String get ng_h1ba_annotate_done => 'تم';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom =>
+      'تم تخطي لقطة الشاشة (عدم تطابق التكبير أو إطار العرض)';
+
+  @override
+  String get ng_h1mg_wa_setup_title => 'ربط WhatsApp عبر رمز QR';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle =>
+      'إقران WhatsApp برمز QR على هذا الملف الشخصي';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'وضع WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => 'بوت مخصص';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => 'المحادثة الذاتية';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label =>
+      'أرقام الهواتف المسموح بها (اختياري، مفصولة بفواصل)';
+
+  @override
+  String get ng_h1mg_wa_reset_session => 'استبدال جلسة WhatsApp الحالية';
+
+  @override
+  String get ng_h1mg_wa_start => 'بدء الإقران برمز QR';
+
+  @override
+  String get ng_h1mg_wa_cancel => 'إلغاء الإقران';
+
+  @override
+  String get ng_h1mg_wa_starting => 'جارٍ بدء إقران WhatsApp…';
+
+  @override
+  String get ng_h1mg_wa_installing => 'جارٍ تثبيت جسر WhatsApp…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint =>
+      'افتح WhatsApp على هاتفك، واضغط على الأجهزة المرتبطة، وامسح هذا الرمز.';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics => 'رمز QR لإقران WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_connected => 'تم ربط WhatsApp';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return 'الحساب المرتبط: $account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => 'حفظ وتفعيل WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_expired =>
+      'انتهت صلاحية رمز QR لـ WhatsApp. ابدأ إقراناً جديداً للمحاولة مرة أخرى.';
+
+  @override
+  String get ng_h1mg_wa_start_again => 'البدء من جديد';
+
+  @override
+  String get ng_h1mg_wa_busy =>
+      'هناك إعداد WhatsApp آخر نشط أو أن WhatsApp قيد الاستخدام حالياً.';
+
+  @override
+  String get ng_h1mg_wa_not_ready =>
+      'لا يزال WhatsApp يُنهي الإقران. انتظر لحظة وحاول الحفظ مجدداً.';
+
+  @override
+  String get ng_h1mg_wa_failed =>
+      'فشل إقران WhatsApp. ابدأ إقراناً جديداً للمحاولة مرة أخرى.';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting =>
+      'تم حفظ WhatsApp وتفعيله. طُلب إعادة تشغيل البوابة.';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required =>
+      'تم حفظ WhatsApp وتفعيله. لا تزال إعادة تشغيل البوابة مطلوبة.';
+
+  @override
+  String get ng_h1mg_wa_cancelled => 'تم إلغاء إقران WhatsApp.';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying =>
+      'لا يزال بانتظار WhatsApp. جارٍ إعادة المحاولة…';
+
+  @override
+  String get ng_h1mg_wa_close => 'إغلاق';
+
+  @override
+  String get ng_h1mg_room_members_range_note => 'تتسع الغرف من 2 إلى 6 أعضاء.';
+
+  @override
+  String get ng_h1mg_room_members_max_reached =>
+      'تم اختيار الحد الأقصى وهو 6 أعضاء.';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title => 'إجراءات الغرفة المعلّقة';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name يحتاج إلى موافقة';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => 'الإجراء';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => 'الأمر';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing =>
+      'تفاصيل الموافقة غير مكتملة. حدّث قبل السماح.';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => 'السماح مرة واحدة';
+
+  @override
+  String get ng_h1mg_room_approval_deny => 'رفض';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send =>
+      'حسم الموافقة المعلّقة مطلوب قبل إرسال رسالة جديدة.';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name يحتاج إلى تأكيد لإعادة المحاولة';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => 'إعادة المحاولة';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return 'لدى $name دور غير مؤكد';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => 'تجاهل';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title => 'تجاهل الدور غير المؤكد؟';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return 'قد يكون الدور الخاص بـ $name قد بدأ بالفعل. يؤدي التجاهل إلى إزالته من هذه الغرفة.';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return 'توقفت مؤقتاً بعد $count رسالة';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => 'متابعة';
+
+  @override
+  String get ng_h1mg_room_continued_notice => 'استؤنفت المناقشة';
+
+  @override
+  String get ng_h1mg_room_attach_file => 'إرفاق ملف';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => 'جارٍ رفع المرفق…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large =>
+      'يتجاوز المرفق حد 15 ميغابايت.';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached =>
+      'بحد أقصى 8 مرفقات لكل رسالة.';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed => 'تعذر رفع المرفق.';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return 'تنزيل $name';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return 'تم حفظ $name.';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed => 'تعذر تنزيل المرفق.';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return 'إزالة $name';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return 'فشل إجراء الغرفة: $detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice =>
+      'تم حل هذه الغرفة وهي للقراءة فقط.';
+
+  @override
+  String get ng_h1mg_channel_test_action => 'اختبار الاتصال';
+
+  @override
+  String get ng_h1mg_channel_testing => 'جارٍ الاختبار…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported =>
+      'اختبار الاتصال غير مدعوم على هذه البوابة.';
+
+  @override
+  String get ng_h1mg_channel_test_failed => 'تعذّر اختبار الاتصال.';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => 'مرحل البوت المشترك';
+
+  @override
+  String get ng_h1mg_catalog_section_title => 'منصات المراسلة المتاحة';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => 'رسمي';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => 'موثّق';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => 'ملاحظة';
+
+  @override
+  String get ng_h1mg_catalog_install_action => 'تثبيت';
+
+  @override
+  String get ng_h1mg_catalog_installing => 'جارٍ التثبيت…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return 'تثبيت $title؟';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return 'هل تريد تثبيت وتفعيل إضافة المراسلة $title على $scope؟';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return 'التثبيت من الطرفية: $command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return 'تم تثبيت $title وتفعيله.';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return 'تعذّر تثبيت $title.';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'مرحل المراسلة';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle =>
+      'اربط حسابات الدردشة بالبوت المشترك لهذه البوابة.';
+
+  @override
+  String get ng_h1mg_relay_not_ready =>
+      'مرحل المراسلة غير جاهز بعد. تأكد من تشغيل البوابة وحاول مجدداً.';
+
+  @override
+  String get ng_h1mg_relay_not_configured =>
+      'لا توجد منصات مرحل نشطة على هذا المثيل.';
+
+  @override
+  String get ng_h1mg_relay_portal_managed =>
+      'يتم ربط الحسابات لهذا الوكيل عبر Nous Portal.';
+
+  @override
+  String get ng_h1mg_relay_open_portal => 'فتح Portal';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => 'الحسابات المرتبطة';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts => 'لا توجد حسابات مرتبطة بعد.';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return 'ربط $platform';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return 'ربط حساب $platform آخر';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint =>
+      'أرسل هذا الأمر لمرة واحدة إلى البوت المشترك:';
+
+  @override
+  String get ng_h1mg_relay_copy_command => 'نسخ الأمر';
+
+  @override
+  String get ng_h1mg_relay_copied => 'تم نسخ الأمر.';
+
+  @override
+  String get ng_h1mg_relay_open_bot => 'فتح البوت المشترك';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return 'رمز QR لفتح البوت المشترك لمنصة $platform';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => 'بانتظار تأكيد الربط…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return 'تم ربط حساب $platform.';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired =>
+      'انتهت صلاحية رمز الربط. ابدأ من جديد للحصول على رمز جديد.';
+
+  @override
+  String get ng_h1mg_relay_link_refused => 'تم رفض طلب الربط.';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return 'لم يتم ربط أي حساب $platform جديد.';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => 'إلغاء الربط';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => 'إلغاء الربط';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => 'إلغاء ربط الحساب؟';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return 'إزالة $account من $platform؟ سيتوقف عن الوصول إلى هذا الوكيل حتى تتم إعادة ربطه.';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => 'تم إلغاء ربط الحساب.';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed => 'تعذّر فتح الرابط في المتصفح.';
+
+  @override
+  String get ng_h1mg_relay_request_failed => 'تعذّر إتمام إجراء المرحل.';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => 'أجهزة السحابة';
+
+  @override
+  String get ng_h1cp_cloud_refresh => 'تحديث';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      'سجّل دخول Hermes إلى Nous Portal لعرض أجهزتك السحابية هنا.';
+
+  @override
+  String get ng_h1cp_cloud_no_machines =>
+      'لا توجد أجهزة سحابية في هذا الفريق بعد.';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      'تسجيل الدخول هذا يسبق صلاحية Hermes Cloud. أعد تسجيل الدخول إلى Nous لإدارة الأجهزة السحابية.';
+
+  @override
+  String get ng_h1cp_cloud_list_stale =>
+      'تعذّر تحديث قائمة الأجهزة. يتم عرض آخر قائمة محفوظة.';
+
+  @override
+  String get ng_h1cp_cloud_load_failed => 'تعذّر تحميل أجهزة Hermes Cloud.';
+
+  @override
+  String get ng_h1cp_cloud_status_running => 'قيد التشغيل';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => 'في وضع السكون';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => 'جارٍ التشغيل';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => 'متوقف';
+
+  @override
+  String get ng_h1cp_cloud_status_error => 'خطأ';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => 'أداء منخفض';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => 'غير سليم';
+
+  @override
+  String get ng_h1cp_cloud_this_device => 'هذا الجهاز';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc => 'البوابة المتصل بها حالياً.';
+
+  @override
+  String get ng_h1cp_cloud_missing => 'لم يعد في هذا الفريق';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => 'غير متصل';
+
+  @override
+  String get ng_h1cp_cloud_connect => 'اتصال';
+
+  @override
+  String get ng_h1cp_cloud_start => 'تشغيل';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => 'إعادة الاتصال';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title => 'تشغيل الجهاز السحابي؟';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return 'سيؤدي تشغيل $name إلى إيقاظه على Hermes Cloud واستهلاك رصيد Nous Cloud أثناء تشغيله.';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return 'الحد الأدنى للرصيد المطلوب من الخادم: $amount.';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name قيد التشغيل الآن.';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return 'جارٍ تشغيل $name. حدّث القائمة قريباً للاتصال عندما يصبح جاهزاً.';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return 'تم حفظ وتخويل $name.';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return 'تمت إعادة اتصال $name.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      'رصيدك منخفض جداً لتشغيل هذا الجهاز. أضف رصيداً في Nous Portal ثم أعد المحاولة.';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return 'يتطلب تشغيل هذا الجهاز رصيداً لا يقل عن $amount. أضف رصيداً في Nous Portal ثم أعد المحاولة.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited =>
+      'طلبات كثيرة جداً إلى Hermes Cloud. انتظر لحظة ثم أعد المحاولة.';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'يقوم Hermes Cloud بتقييد الطلبات مؤقتاً. أعد المحاولة بعد $seconds ثانية.';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      'انتهت صلاحية تسجيل الدخول إلى Nous Portal. أعد تسجيل الدخول على البوابة.';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden =>
+      'لا يملك حسابك صلاحية تنفيذ هذا الإجراء على هذا الجهاز.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready =>
+      'هذا الجهاز ليس جاهزاً بعد. حدّث القائمة وأعد المحاولة.';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found =>
+      'لم يعد هذا الجهاز في هذا الفريق. حدّث القائمة.';
+
+  @override
+  String get ng_h1cp_cloud_err_busy =>
+      'هذا الجهاز مشغول بتغيير آخر. أعد المحاولة قريباً.';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable =>
+      'تعذّر الوصول إلى Nous Portal. تحقّق من اتصال البوابة ثم أعد المحاولة.';
+
+  @override
+  String get ng_h1cp_billing_usage_title => 'الاستخدام';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => 'الخطة';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => 'الشحن الإضافي';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return 'المتبقي $remaining من $total (المُنفق $spent)';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return 'تم استخدام $pct%';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return 'إجمالي الرصيد المتاح للإنفاق: $amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return 'يتجدد في $when';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => 'التحقق من الاستخدام';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => 'تحديث الاستخدام';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => 'الموافقة على الإنفاق عن بُعد';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed =>
+      'يتطلب هذا الإجراء موافقة الفوترة في Nous Portal قبل تنفيذه.';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => 'الموافقة في المتصفح';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting =>
+      'بانتظار رمز التحقق من البوابة…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return 'افتح Nous Portal وأدخل الرمز $code للموافقة على الوصول إلى الفوترة.';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => 'فتح صفحة الموافقة';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => 'نسخ الرمز';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied => 'تم نسخ رمز التحقق.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => 'إلغاء الموافقة';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted =>
+      'تمت الموافقة على الإنفاق عن بُعد. يمكنك الآن إعادة محاولة التغيير.';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      'لم تُمنح موافقة الإنفاق عن بُعد. تأكد أنك مسؤول وفعّل الإنفاق عن بُعد في Nous Portal.';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired =>
+      'انتهت صلاحية رمز الموافقة قبل تأكيده. ابدأ الموافقة مجدداً.';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled =>
+      'تم إلغاء موافقة الإنفاق عن بُعد.';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      'لا تدعم هذه البوابة موافقة الفوترة داخل التطبيق. أدر الفوترة في Nous Portal.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready =>
+      'تُحصَّل هذه الترقية من بطاقتك فوراً. راجع المبلغ قبل التأكيد.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => 'ترقية الخطة الآن';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title => 'تأكيد ترقية الخطة';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return 'الترقية إلى $plan ($price/شهرياً) وتحصيل $amount الآن من بطاقتك المحفوظة؟';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return 'الترقية إلى $plan ($price/شهرياً) وتحصيل المبلغ النسبي الآن من بطاقتك المحفوظة؟';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return 'الترقية إلى $plan وتحصيل $amount الآن من بطاقتك المحفوظة؟';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return 'الترقية إلى $plan وتحصيل المبلغ النسبي الآن من بطاقتك المحفوظة؟';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return 'تغيير الرصيد الشهري: $delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return 'تمت الترقية إلى $plan.';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return 'أنت بالفعل على خطة $plan.';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      'يلزم تأكيد دفع إضافي في المتصفح لإتمام الترقية.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery =>
+      'إكمال التأكيد في المتصفح';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      'فشل دفع الترقية. حدّث طريقة الدفع في Nous Portal وحاول مجدداً.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown =>
+      'تعذر تأكيد حالة الترقية. حدّث الحالة قبل إعادة المحاولة حتى لا يُخصم المبلغ مرتين.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => 'إعادة محاولة نفس الترقية';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      'إعادة محاولة نفس طلب الترقية باستخدام نفس مفتاح عدم التكرار؟ لن يبدأ هذا ترقية ثانية.';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      'لا تدعم هذه البوابة ترقية الخطط داخل التطبيق. قم بالترقية في Nous Portal.';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return 'من المقرر إلغاء خطتك $plan في $when.';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return 'من المقرر تبديل خطتك إلى $plan في $when.';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => 'استئناف الاشتراك';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => 'الاحتفاظ بالخطة الحالية';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => 'استئناف الاشتراك؟';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return 'إلغاء التغيير المجدول وإبقاء خطة $plan ($price/شهرياً) تتجدد تلقائياً؟';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return 'إلغاء التغيير المجدول وإبقاء خطة $plan تتجدد تلقائياً؟';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done =>
+      'تم استئناف الاشتراك. تظل خطتك الحالية نشطة.';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      'انتهت صلاحية جلسة الفوترة في Nous Portal أو تم إبطالها. أعد الربط في Nous Portal ثم حدّث.';
+
+  @override
+  String get ng_h1cp_billing_open_portal => 'فتح Nous Portal';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => 'تحديث الحالة';
+
+  @override
+  String get ng_h1xm_peer_bots_section => 'روبوتات على بوابات أخرى';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      'اختر بوابة محفوظة لاكتشاف الروبوتات النظيرة لهذه الغرفة. يبقى اتصال الدردشة النشط دون تغيير.';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => 'البوابة النظيرة';
+
+  @override
+  String get ng_h1xm_peer_discover_action => 'اكتشاف الروبوتات النظيرة';
+
+  @override
+  String get ng_h1xm_peer_discovering => 'جارٍ فحص قدرات البوابة النظيرة…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return 'تعذر فحص $gateway: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return 'لم يتم العثور على روبوتات على $gateway.';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => 'جاهز';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return 'لا يمكن لـ $gateway إقراض هذا الروبوت بعد: $reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      'فعّل خادم API هناك (gateway.platforms.api_server) وأعد تشغيل Hermes.';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage =>
+      'تأكد من أن Hermes يستطيع كتابة سجلات التشغيل الدائمة هناك ثم أعد تشغيله.';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key =>
+      'تأكد من أن Hermes يستطيع إنشاء مفتاح RoomLink هناك.';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals =>
+      'فعّل موافقات الأوامر اليدوية أو الذكية (approvals.mode) على ذلك الجهاز.';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      'اضبط عنوان HTTPS أو عنوان محلي قابل للوصول في gateway.room_link_url هناك.';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      'شغّل بوابة مستمرة هناك (hermes gateway run أو كخدمة).';
+
+  @override
+  String get ng_h1xm_peer_setup_update =>
+      'حدّث Hermes على ذلك الجهاز وحاول مرة أخرى.';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      'حدّث Hermes هناك، وفعّل خادم API مع gateway.room_link_url، وأبقِ الموافقات مفعّلة.';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title => 'تفويض منحة غرفة عبر الأجهزة؟';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return 'إصدار منح RoomLink محددة النطاق على البوابات النظيرة المختارة وتسجيلها على $home: $targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => 'تفويض وإضافة';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return 'تم إنشاء الغرفة، لكن $names لم ينضم بعد. استخدم إعادة الانضمام داخل الغرفة.';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return 'الجهة المالكة: $gateway · الحقبة $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => 'متصل';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => 'لم ينضم';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => 'انتهت الصلاحية';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => 'غير متصل';
+
+  @override
+  String get ng_h1xm_peer_join_section => 'أعضاء عبر الأجهزة';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return 'لم ينضم $name إلى هذه الغرفة بعد.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return 'انتهت صلاحية وصول $name. اختر بوابته وأكّد لإصدار منحة جديدة.';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return 'تعذر الوصول إلى بوابة $name. ستتم المحاولة مجدداً في الرسالة التالية أو يمكنك إعادة ربطه.';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => 'إعادة ضم النظير';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return 'اختر البوابة المحفوظة لـ $name';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved =>
+      'أضف بوابة هذا العضو وسجّل الدخول إليها أولاً ثم أعد المحاولة.';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return 'تعذر ضم $name: $reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return 'انضم $name إلى الغرفة.';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return 'بدء غرفة جديدة بدون $name';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return 'بدء غرفة جديدة بدون $name؟';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      'تُنشئ غرفة جديدة ببقية الأعضاء. لا تُحل الغرفة الأصلية إلا بعد انضمام جميع النظراء المتبقين وتأكيد الإيقاف والإلغاء. لا تُنسخ الرسائل السابقة.';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button => 'بدء غرفة جديدة';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept =>
+      'تم إنشاء الغرفة الجديدة، لكن تم الإبقاء على الأصلية لأن بعض الأعضاء لم يكملوا النقل.';
+
+  @override
+  String get ng_h1xm_room_authority_lost => 'تغيّرت ملكية الغرفة';
+
+  @override
+  String get ng_h1xm_room_authority_claimed => 'تمت المطالبة بملكية الغرفة';
+
+  @override
+  String get ng_h1xm_bots_relay_action => 'عبر البوابات والتسليمات';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => 'عبر البوابات والتسليمات';
+
+  @override
+  String get ng_h1xm_waits_title => 'بانتظار الزملاء';
+
+  @override
+  String get ng_h1xm_waits_empty => 'لا توجد تسليمات معلّقة للزملاء.';
+
+  @override
+  String get ng_h1xm_waits_queued => 'في الانتظار';
+
+  @override
+  String get ng_h1xm_waits_claimed => 'تم الاستلام';
+
+  @override
+  String get ng_h1xm_waits_working => 'قيد المعالجة';
+
+  @override
+  String get ng_h1xm_waits_approval => 'بانتظارك — وافق أو ارفض';
+
+  @override
+  String get ng_h1xm_waits_clarify => 'بانتظارك — أجب عن سؤاله';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return 'فشل: $reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => 'النتيجة غير معروفة';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      'لا يُعاد إرسال أي شيء هنا تلقائياً. النتيجة غير المعروفة تعني أن الزميل ربما نفّذ الطلب بالفعل — افتح محادثته قبل الطلب مجدداً.';
+
+  @override
+  String get ng_h1xm_waits_stale => 'تعذر التحديث — يتم عرض آخر حالة معروفة.';
+
+  @override
+  String get ng_h1xm_waits_open => 'فتح';
+
+  @override
+  String get ng_h1xm_waits_dismiss => 'تجاهل';
+
+  @override
+  String get ng_h1xm_waits_unsupported =>
+      'لا تعرض هذه البوابة حالة تسليمات الزملاء.';
+
+  @override
+  String get ng_h1xm_dm_section => 'رسالة مباشرة عبر البوابات';
+
+  @override
+  String get ng_h1xm_dm_target_bot => 'الروبوت المستهدف';
+
+  @override
+  String get ng_h1xm_dm_message_label => 'الرسالة';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return 'أرسل رسالة مباشرة من @$sender إلى روبوت على البوابة النظيرة المختارة';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => 'إرسال رسالة عبر البوابة';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => 'إرسال رسالة مباشرة عبر البوابات؟';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return 'تسليم هذه الرسالة من @$sender ($home) إلى @$target على $peer؟';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return 'تم التسليم إلى @$target: $reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return 'تم القبول لدى @$target ($status). راجع محادثته للرد.';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return 'فشل التسليم إلى @$target: $reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return 'نتيجة التسليم إلى @$target غير معروفة. لا تُعد الإرسال تلقائياً — راجع محادثة الروبوت المستهدف أولاً.';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section => 'مزامنة القوائم وترحيل الصادر';
+
+  @override
+  String get ng_h1xm_relay_sync_action => 'مزامنة قوائم النظراء';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title =>
+      'مزامنة قوائم الوكلاء عبر البوابات؟';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return 'مشاركة معرّفات وعناوين الوكلاء بين $home و$peer ليتمكن الروبوتات من مخاطبة بعضهم عبر البوابات؟';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return 'تمت مزامنة $homeCount وكيل محلي و$peerCount وكيل نظير.';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => 'ترحيل الصادر المعلّق';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge => 'رسائل صادرة معلّقة';
+
+  @override
+  String get ng_h1xm_relay_drain_empty =>
+      'لا توجد رسائل معلّقة عبر البوابات في الصادر.';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return 'تمت معالجة $count رسائل صادرة.';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers =>
+      'أضف اتصال بوابة آخر مسجّل الدخول لاستخدام الغرف والترحيل عبر البوابات.';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh =>
+      'تغيّرت اتصالات الأقران المحفوظة. اختر القرين المحدَّث وأكّده مجددًا.';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      'مزامنة قوائم الأقران الثنائية معطّلة لأن البوابات تستبدل القائمة البعيدة كاملةً عند المزامنة، مما قد يحذف أقرانًا آخرين.';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => 'الترحيل قيد التقدم';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready => 'جاهز لإتمام الترحيل';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain =>
+      'جارٍ تأكيد إتمام الترحيل';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked => 'يحتاج الترحيل إلى مراجعة';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return 'الغرفة الأصلية: $room ($status)';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return 'نشطة · المراجعة $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => 'تم حلها';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => 'تغيّرت على الخادم';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => 'الحالة غير مؤكدة';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return 'أعد انضمام جميع البوتات النظيرة المتبقية ($peers) قبل إنهاء الترحيل. إعادة الانضمام وحدها لا تنهي الغرفة الأصلية.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return 'لم تعد الغرفة البديلة تضم جميع البوتات النظيرة المتبقية ($peers). تم الإبقاء على الغرفة الأصلية.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      'جميع البوتات النظيرة المتبقية متصلة. راجع وأتمّ الترحيل عندما تكون مستعدًا لإنهاء الغرفة الأصلية.';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => 'إتمام الترحيل';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action =>
+      'إعادة محاولة إتمام الترحيل';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action => 'فحص الغرفة الأصلية';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action =>
+      'فتح الغرفة الأصلية';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => 'تجاهل الترحيل';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title =>
+      'إتمام الترحيل وإنهاء الغرفة الأصلية؟';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return 'الغرفة البديلة $replacement متصلة بجميع النظراء المتبقين. إنهاء الغرفة الأصلية $original سيوقف عملها ويسحب وصول النظراء ويحلها نهائيًا.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button =>
+      'إنهاء الغرفة الأصلية';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title =>
+      'تجاهل تتبّع الترحيل؟';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return 'لن يتم إنهاء الغرفة الأصلية $original وستبقى كما هي على الخادم. هل تريد مسح إشعار الترحيل من هذا الجهاز؟';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => 'تجاهل';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return 'اكتمل الترحيل — تم إنهاء الغرفة الأصلية $original.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return 'تغيّرت الغرفة الأصلية $original منذ بدء الترحيل ($detail). تم إلغاء الترحيل بأمان لعدم إنهاء الغرفة المتغيرة. افتح الغرفة الأصلية لمراجعتها أو تجاهل هذا الإشعار.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return 'الغرفة الأصلية $original محلولة بالفعل. لا يلزم اتخاذ إجراء آخر بشأنها.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return 'تعذر تأكيد ما إذا كان قد اكتمل إنهاء $original. أعد المحاولة للتحقق بأمان من حالة الغرفة الأصلية قبل التصرف مرة أخرى.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority => 'تغيّرت بوابة الصلاحية';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch => 'تغيّر عصر الصلاحية';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => 'تغيّرت المراجعة';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => 'تغيّرت العضوية';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return 'تعذر إنهاء الغرفة الأصلية $original: $reason. لا تزال الغرفة الأصلية محفوظة؛ أعد المحاولة عندما تكون جاهزًا.';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      'تغيّر الاتصال أو الحساب. أعد فتح الغرفة ضمن الحساب المالك لإدارة الترحيل.';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      'تم حل هذه الغرفة البديلة، لذا لا يمكن إتمام الترحيل من هنا.';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return 'تعذر التحقق من الغرفة الأصلية $original: $reason. أعد المحاولة لفحص الحالة.';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return 'تم إنشاء غرفة بديلة ($replacement) لهذه الغرفة (مع إزالة $removed).';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action => 'فتح البديلة';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      'تعذر حفظ حالة ترحيل الغرفة على هذا الجهاز. أعد المحاولة عندما تتوفر مساحة تخزين الجهاز.';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      'تعذر التحقق من شهادة العميل أو هوية بيانات الاعتماد لهذا الاتصال من أجل ترحيل الغرفة.';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return 'التخزين المؤقت جاهز · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => 'التخزين المؤقت بارد';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return 'ذاكرة التخزين المؤقت للمطالبة دافئة، المتبقي $time';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => 'ذاكرة التخزين المؤقت للمطالبة باردة';
+
+  @override
+  String get ng_cacheui_setting_status_title =>
+      'حالة ذاكرة التخزين المؤقت للمطالبة';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle =>
+      'عرض ما إذا كانت ذاكرة التخزين المؤقت جاهزة أم باردة أعلى مقياس السياق';
+
+  @override
+  String get ng_cacheui_setting_animate_title => 'تحريك أيقونة التخزين المؤقت';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle =>
+      'تشغيل حركة خفيفة للهب وندفة الثلج على أيقونة التخزين المؤقت';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint =>
+      'شغّل حالة ذاكرة التخزين المؤقت للمطالبة لتحريك الأيقونة';
+
+  @override
+  String get ng_discover_title => 'استكشاف';
+
+  @override
+  String get ng_discover_more_subtitle =>
+      'تصفح الإضافات والأدوات والمهارات وتثبيتها';
+
+  @override
+  String get ng_discover_skills_tab => 'المهارات';
+
+  @override
+  String get ng_discover_plugins_tab => 'الإضافات';
+
+  @override
+  String get ng_discover_filter_all => 'الكل';
+
+  @override
+  String get ng_discover_filter_available => 'المتاح';
+
+  @override
+  String get ng_discover_filter_installed => 'المثبت';
+
+  @override
+  String get ng_discover_search_skills_hint => 'ابحث عن المهارات';
+
+  @override
+  String get ng_discover_search_plugins_hint => 'ابحث عن الإضافات';
+
+  @override
+  String get ng_discover_source_filter_label => 'المصدر';
+
+  @override
+  String get ng_discover_source_all => 'كل المصادر';
+
+  @override
+  String get ng_discover_tier_filter_label => 'الفئة';
+
+  @override
+  String get ng_discover_tier_all => 'كل الفئات';
+
+  @override
+  String get ng_discover_category_filter_label => 'التصنيف';
+
+  @override
+  String get ng_discover_category_all => 'كل التصنيفات';
+
+  @override
+  String get ng_discover_status_installed => 'مثبت';
+
+  @override
+  String get ng_discover_status_enabled => 'مفعل';
+
+  @override
+  String get ng_discover_status_disabled => 'معطل';
+
+  @override
+  String get ng_discover_status_needs_setup => 'يتطلب إعدادًا';
+
+  @override
+  String get ng_discover_status_restart_required => 'يلزم إعادة التشغيل';
+
+  @override
+  String get ng_discover_status_update_available => 'يتوفر تحديث';
+
+  @override
+  String get ng_discover_badge_featured => 'مميز';
+
+  @override
+  String get ng_discover_source_gateway => 'دليل البوابة';
+
+  @override
+  String get ng_discover_source_public_feed => 'دليل Hermes الرسمي';
+
+  @override
+  String get ng_discover_check_updates => 'التحقق من التحديثات';
+
+  @override
+  String get ng_discover_checking_updates => 'جارٍ التحقق من التحديثات…';
+
+  @override
+  String get ng_discover_no_updates => 'كل شيء محدّث.';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تحديث متاح',
+      many: '$count تحديثًا متاحًا',
+      few: '$count تحديثات متاحة',
+      two: 'تحديثان متاحان',
+      one: 'تحديث واحد متاح',
+      zero: 'لا توجد تحديثات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return 'فشل التحقق من التحديثات: $error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable =>
+      'تعذر إكمال التحقق. تحقق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get ng_discover_update_check_partial =>
+      'تعذر التحقق من بعض الإضافات المثبتة. حاول مجددًا لاحقًا.';
+
+  @override
+  String get ng_discover_empty_title => 'لا يوجد شيء هنا بعد';
+
+  @override
+  String get ng_discover_empty_filtered =>
+      'لا توجد عناصر تطابق البحث أو عوامل التصفية الحالية.';
+
+  @override
+  String get ng_discover_clear_filters => 'مسح عوامل التصفية';
+
+  @override
+  String get ng_discover_error_title => 'تعذر تحميل الدليل';
+
+  @override
+  String get ng_discover_permission_denied_title => 'تم رفض الإذن';
+
+  @override
+  String get ng_discover_permission_denied_body =>
+      'رفضت هذه البوابة الوصول إلى الدليل. تحقق من أذونات حسابك وأعد المحاولة.';
+
+  @override
+  String get ng_discover_unsupported_skills =>
+      'لا تدعم هذه البوابة مركز استكشاف المهارات. تظل المهارات المثبتة متاحة.';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return 'تعذر تحميل دليل البوابة أو خلاصة الإضافات الرسمية ($detail). لا يزال بإمكانك التثبيت من مستودع Git موثوق أو إدارة الإضافات المثبتة أدناه.';
+  }
+
+  @override
+  String get ng_discover_retry => 'إعادة المحاولة';
+
+  @override
+  String get ng_discover_refresh => 'تحديث';
+
+  @override
+  String get ng_discover_details => 'التفاصيل';
+
+  @override
+  String get ng_discover_install => 'تثبيت';
+
+  @override
+  String get ng_discover_installing => 'جارٍ التثبيت…';
+
+  @override
+  String get ng_discover_enable => 'تفعيل';
+
+  @override
+  String get ng_discover_disable => 'تعطيل';
+
+  @override
+  String get ng_discover_update => 'تحديث';
+
+  @override
+  String get ng_discover_remove => 'إزالة';
+
+  @override
+  String get ng_discover_install_from_git => 'التثبيت من Git';
+
+  @override
+  String get ng_discover_git_source_label => 'المستودع أو owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo أو owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label =>
+      'تجزئة الالتزام المثبتة (40 محرفًا ست عشريًا اختياريًا)';
+
+  @override
+  String get ng_discover_git_ref_hint =>
+      'اتركه فارغًا لحل الالتزام الدقيق أولًا. أسماء الفروع غير مسموح بها.';
+
+  @override
+  String get ng_discover_git_ref_invalid =>
+      'يجب أن يكون مرجع الالتزام SHA سداسي عشري كاملًا من 40 محرفًا. أسماء الفروع غير مسموح بها.';
+
+  @override
+  String get ng_discover_inspect_action => 'فحص المصدر';
+
+  @override
+  String get ng_discover_inspecting => 'جارٍ فحص المصدر…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      'يستخدم هذا الرابط مخططًا غير مشفر أو محليًا. يُفضّل استخدام https:// أو git@.';
+
+  @override
+  String get ng_discover_detail_origin => 'أصل المصدر';
+
+  @override
+  String get ng_discover_detail_version => 'الإصدار';
+
+  @override
+  String get ng_discover_detail_commit_ref => 'الالتزام المثبت';
+
+  @override
+  String get ng_discover_detail_installed_ref => 'الالتزام المثبت حاليًا';
+
+  @override
+  String get ng_discover_detail_platforms => 'المنصات';
+
+  @override
+  String get ng_discover_detail_requires_hermes => 'يتطلب Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => 'القدرات والأذونات';
+
+  @override
+  String get ng_discover_detail_setup_env => 'الإعداد مطلوب (متغيرات البيئة)';
+
+  @override
+  String get ng_discover_detail_known_issues =>
+      'ملاحظات الإعداد والقيود المعروفة';
+
+  @override
+  String get ng_discover_detail_instructions =>
+      'تعليمات المهارة (معاينة للقراءة فقط)';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return 'الملفات ($count)';
+  }
+
+  @override
+  String get ng_discover_detail_docs => 'فتح التوثيق';
+
+  @override
+  String get ng_discover_detail_components => 'المكونات المكتشفة';
+
+  @override
+  String get ng_discover_detail_component_agent => 'إضافة الوكيل';
+
+  @override
+  String get ng_discover_detail_component_desktop =>
+      'نصف واجهة سطح المكتب (لا يعمل على الجوال)';
+
+  @override
+  String get ng_discover_plugin_code_warning =>
+      'تقوم الإضافات بتشغيل تعليمات برمجية على مضيف البوابة وقد تتطلب إعادة تشغيل البوابة يدويًا للتفعيل.';
+
+  @override
+  String get ng_discover_not_running_note =>
+      'التثبيت لا يعني أن الإضافة نشطة حتى يتم تفعيلها وإكمال أي إعادة تشغيل مطلوبة للبوابة.';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return 'تثبيت $name؟';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return 'البوابة المستهدفة: $target\nالمصدر: $source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return 'الالتزام المثبت: $sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return 'إزالة $name؟';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return 'سيؤدي هذا إلى إزالة $name من $target. قد يتم حذف أو تعطيل الملفات والإعدادات المثبتة لهذا العنصر على البوابة.';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      'نتيجة التثبيت غير معروفة (فُقد الاتصال أو انتهت المهلة). حدّث القائمة أولًا قبل المحاولة مجددًا.';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return 'بدأ التثبيت على $target. حدّث لتأكيد الاكتمال.';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return 'تم تثبيت $name على $target.';
+  }
+
+  @override
+  String get ng_discover_restart_banner =>
+      'يلزم إعادة تشغيل البوابة لتفعيل التغييرات. أعد تشغيل البوابة يدويًا من عمليات المضيف عندما تكون جاهزًا.';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return 'يلزم إعداد $name: قم بتكوين $items.';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return 'محظور من الدليل: $reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed =>
+      'تغيرت البوابة أو الحساب المحدد. تم إغلاق التفاصيل المعلقة.';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return 'تنبيه أمني للمهارة $name';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return 'البوابة المستهدفة: $target\nالنتائج: $findings\n\nهل تريد التثبيت على أي حال؟';
+  }
+
+  @override
+  String get ng_discover_pending_install => 'قيد الانتظار…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => 'النتيجة غير معروفة';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return 'التثبيت قيد التشغيل على $target. حدّث للتحقق من الاكتمال.';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return 'فشل التثبيت: $detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return 'التثبيت مع التحذير غير متاح عبر هذه البوابة (التثبيت عن بُعد يمرر --yes بدون --force).\n\nراجع النتائج وشغّل الأمر يدويًا على المضيف إذا كنت تثق به:\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return 'تم تعطيل $name في الإعدادات؛ تستمر المعالجات النشطة بالعمل حتى تعيد تشغيل البوابة يدويًا.';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      'معطّل في الإعدادات؛ المعالجات النشطة لا تزال تعمل حتى إعادة تشغيل البوابة يدويًا.';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return 'المكوّن $name على القرص، لكن التبعيات المفقودة تتطلب إعادة تشغيل البوابة يدويًا: $deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return 'تم تحديث $name على القرص. أعد تشغيل البوابة يدويًا لتفعيله.';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return 'تغيّر مصدر الفهرس للمكوّن $name قبل الإرسال. حدّث وأكّد المصدر الجديد.';
+  }
+
+  @override
+  String get ng_discover_notice_title => 'تصفح الأدلة العامة؟';
+
+  @override
+  String get ng_discover_notice_body =>
+      'يتصل الاستكشاف بالمضيفات hermes-agent.nousresearch.com وnousresearch.github.io وclawhub.ai وbrowse.sh وGitHub ومضيفي الوسائط لعرض الصور ومقاطع الفيديو. يتم إرسال استعلام البحث فقط — ولا تُرسل بيانات الاعتماد أو ملفات تعريف الارتباط أو المحادثات أو معرّف الجهاز أبدًا.';
+
+  @override
+  String get ng_discover_notice_continue => 'متابعة';
+
+  @override
+  String get ng_discover_notice_not_now => 'ليس الآن';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return 'تذهب عمليات التثبيت إلى $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => 'تبديل';
+
+  @override
+  String get ng_discover_disconnected_banner =>
+      'غير متصل بـ Hermes. يمكنك التصفح، لكن التثبيت غير متاح.';
+
+  @override
+  String get ng_discover_disconnected_reason => 'اتصل بـ Hermes للتثبيت';
+
+  @override
+  String get ng_discover_search_hint => 'ابحث في الإضافات والأدوات والمهارات';
+
+  @override
+  String get ng_discover_kind_all => 'الكل';
+
+  @override
+  String get ng_discover_kind_plugins => 'الإضافات';
+
+  @override
+  String get ng_discover_kind_tools => 'الأدوات';
+
+  @override
+  String get ng_discover_kind_skills => 'المهارات';
+
+  @override
+  String get ng_discover_kind_plugin_singular => 'إضافة';
+
+  @override
+  String get ng_discover_kind_tool_singular => 'أداة';
+
+  @override
+  String get ng_discover_kind_skill_singular => 'مهارة';
+
+  @override
+  String get ng_discover_cat_browser => 'المتصفح';
+
+  @override
+  String get ng_discover_cat_writing => 'الكتابة';
+
+  @override
+  String get ng_discover_cat_design => 'التصميم';
+
+  @override
+  String get ng_discover_cat_coding => 'البرمجة';
+
+  @override
+  String get ng_discover_cat_research => 'البحث';
+
+  @override
+  String get ng_discover_cat_data => 'البيانات';
+
+  @override
+  String get ng_discover_cat_productivity => 'الإنتاجية';
+
+  @override
+  String get ng_discover_cat_media => 'الوسائط';
+
+  @override
+  String get ng_discover_cat_voice => 'الصوت';
+
+  @override
+  String get ng_discover_cat_memory => 'الذاكرة';
+
+  @override
+  String get ng_discover_cat_automation => 'الأتمتة';
+
+  @override
+  String get ng_discover_cat_models => 'النماذج';
+
+  @override
+  String get ng_discover_cat_messaging => 'المراسلة';
+
+  @override
+  String get ng_discover_cat_desktop => 'سطح المكتب';
+
+  @override
+  String get ng_discover_section_for_you => 'مقترح لك';
+
+  @override
+  String get ng_discover_section_popular => 'الشائع';
+
+  @override
+  String get ng_discover_section_official_verified => 'رسمي وموثّق';
+
+  @override
+  String get ng_discover_section_new => 'جديد';
+
+  @override
+  String get ng_discover_section_new_catalogue => 'جديد منذ آخر زيارة';
+
+  @override
+  String get ng_discover_section_browse_sh => 'مهارات المواقع (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'مركز مهارات Hermes';
+
+  @override
+  String get ng_discover_section_search_results => 'نتائج البحث';
+
+  @override
+  String get ng_discover_tier_official => 'رسمي';
+
+  @override
+  String get ng_discover_tier_verified => 'موثّق';
+
+  @override
+  String get ng_discover_tier_community => 'مجتمعي';
+
+  @override
+  String get ng_discover_tier_unknown => 'غير موثّق';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      'ترعاه Nous Research ومثبّت على إيداع مُراجَع.';
+
+  @override
+  String get ng_discover_tier_verified_desc =>
+      'راجعته Nous Research أو وثّقه دليله.';
+
+  @override
+  String get ng_discover_tier_community_desc =>
+      'نشره المجتمع. يفحصه Hermes قبل التثبيت.';
+
+  @override
+  String get ng_discover_tier_unknown_desc =>
+      'لم يُبلغ الدليل عن مستوى الثقة. يفحصه Hermes قبل التثبيت.';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'دليل Hermes';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'مركز Hermes';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '$count تنزيل';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '$count تثبيت';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '$count نجمة';
+  }
+
+  @override
+  String get ng_discover_stale_cache => 'نسخة دون اتصال';
+
+  @override
+  String get ng_discover_section_error => 'تعذّر تحميل هذا الدليل.';
+
+  @override
+  String get ng_discover_no_results =>
+      'لا توجد إضافات أو أدوات أو مهارات مطابقة.';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return 'بواسطة $maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => 'ما الذي يضيفه';
+
+  @override
+  String get ng_discover_adds_tools => 'الأدوات';
+
+  @override
+  String get ng_discover_adds_hooks => 'الخطافات';
+
+  @override
+  String get ng_discover_adds_middleware => 'البرمجيات الوسيطة';
+
+  @override
+  String get ng_discover_requires_env => 'متغيرات البيئة المطلوبة';
+
+  @override
+  String get ng_discover_known_issues => 'المشكلات المعروفة';
+
+  @override
+  String get ng_discover_screenshots => 'لقطات الشاشة';
+
+  @override
+  String get ng_discover_demo => 'عرض تجريبي';
+
+  @override
+  String get ng_discover_play_demo => 'تشغيل العرض';
+
+  @override
+  String get ng_discover_open_external_video => 'فتح الفيديو خارجياً';
+
+  @override
+  String get ng_discover_open_docs => 'فتح التوثيق';
+
+  @override
+  String get ng_discover_skill_preview => 'معاينة SKILL.md';
+
+  @override
+  String get ng_discover_installed => 'مثبّت';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return 'تثبيت $name؟';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return 'تثبيت $name من $directory ($tier) على $target.';
+  }
+
+  @override
+  String get ng_discover_community_warning =>
+      'لم تراجعه Nous؛ يفحصه Hermes قبل التثبيت.';
+
+  @override
+  String get ng_discover_install_refused => 'رُفض التثبيت';
+
+  @override
+  String get ng_discover_scan_blocked => 'حُظر بواسطة فحص الأمان';
+
+  @override
+  String get ng_discover_consent_title => 'مطلوب إمكانات إضافية';
+
+  @override
+  String get ng_discover_consent_accept => 'قبول وتثبيت';
+
+  @override
+  String get ng_discover_close => 'إغلاق';
+
+  @override
+  String get ng_discover_setting_title => 'أدلة الاستكشاف العامة';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      'السماح لقسم الاستكشاف بالاتصال بـ hermes-agent.nousresearch.com وnousresearch.github.io وclawhub.ai وbrowse.sh وGitHub ومضيفي الوسائط. يؤدي إيقاف هذا الخيار إلى إيقاف الطلبات الخارجية فورًا.';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return 'إدخال $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return 'إخراج $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أداة',
+      many: '$count أداة',
+      few: '$count أدوات',
+      two: 'أداتان',
+      one: 'أداة واحدة',
+      zero: '0 أداة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported =>
+      'تتطلب مرفقات الصور جلسة بوابة نشطة.';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed =>
+      'تعذر رفع الصورة. أزلها أو حاول مجددًا.';
+
+  @override
+  String get ng_gap_clarify_request_expired => 'لم يعد هذا السؤال نشطًا.';
+
+  @override
+  String get ng_gap_clarify_picker_busy =>
+      'أكمل اختيار الصورة النشط قبل فتح اختيار آخر.';
+
+  @override
+  String get ng_free_models_title => 'النماذج المجانية';
+
+  @override
+  String get ng_free_models_subtitle =>
+      'مراقبة النماذج المجانية لدى مزوديك وتخصيصاتك';
+
+  @override
+  String get ng_free_models_notify_new_title => 'نماذج مجانية جديدة';
+
+  @override
+  String get ng_free_models_notify_new_hint =>
+      'تنبيه عند ظهور نموذج مجاني جديد لدى مزوديك المهيئين';
+
+  @override
+  String get ng_free_models_notify_unavailable_title =>
+      'النموذج المجاني المخصص غير متاح';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint =>
+      'تنبيه عند إزالة نموذج مجاني مخصص أو تحوله إلى مدفوع';
+
+  @override
+  String get ng_free_models_consent_title => 'فحص فهارس المزودين مباشرة';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'يرسل Ares طلبات GET غير مصادقة فقط إلى فهارس النماذج العامة للمزودين. لا يتم إرسال أي محادثات أو استعلامات أو مفاتيح API أو رموز بوابة أو ملفات تعريف ارتباط.';
+
+  @override
+  String get ng_free_models_consent_accept => 'متابعة وتحميل الفهارس';
+
+  @override
+  String get ng_free_models_consent_enable => 'السماح والتفعيل';
+
+  @override
+  String get ng_free_models_automotive_blocked =>
+      'تصفح فهرس النماذج المجانية والفحص الدوري غير متاحين في وضع السيارة المتوقفة.';
+
+  @override
+  String get ng_free_models_refresh => 'تحديث الفهارس';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return 'آخر فحص: $time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => 'لم يُفحص بعد';
+
+  @override
+  String get ng_free_models_checking => 'جارٍ فحص الفهارس…';
+
+  @override
+  String get ng_free_models_stale => 'قديم';
+
+  @override
+  String get ng_free_models_search_hint =>
+      'ابحث عن النماذج أو المعرفات أو المزودين';
+
+  @override
+  String get ng_free_models_filter_all_providers => 'كل المزودين';
+
+  @override
+  String get ng_free_models_filter_all => 'كل المتاح';
+
+  @override
+  String get ng_free_models_filter_new => 'جديد';
+
+  @override
+  String get ng_free_models_filter_assigned => 'مخصص';
+
+  @override
+  String get ng_free_models_filter_removed => 'مُزال';
+
+  @override
+  String get ng_free_models_filter_paid => 'لم يعد مجانياً';
+
+  @override
+  String get ng_free_models_providers_heading => 'المزودون المهيؤون';
+
+  @override
+  String get ng_free_models_no_providers =>
+      'لم يتم العثور على مزودين مهيئين في ملف البوابة هذا.';
+
+  @override
+  String get ng_free_models_unsupported_pricing => 'فهرس التسعير غير مدعوم';
+
+  @override
+  String get ng_free_models_provider_error => 'فشل الفحص — عرض آخر لقطة صالحة';
+
+  @override
+  String get ng_free_models_assigned_heading => 'النماذج المجانية المخصصة';
+
+  @override
+  String get ng_free_models_available_heading => 'النماذج المجانية المتاحة';
+
+  @override
+  String get ng_free_models_empty_models =>
+      'لم يتم العثور على نماذج مجانية مطابقة.';
+
+  @override
+  String get ng_free_models_status_free => 'مجاني';
+
+  @override
+  String get ng_free_models_status_new => 'مجاني جديد';
+
+  @override
+  String get ng_free_models_status_removed => 'مُزال';
+
+  @override
+  String get ng_free_models_status_paid => 'لم يعد مجانياً';
+
+  @override
+  String get ng_free_models_status_rate_limited => 'مقيد بالمعدل';
+
+  @override
+  String get ng_free_models_status_unknown => 'سعر غير معروف';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return 'سياق $count';
+  }
+
+  @override
+  String get ng_free_models_tools => 'الأدوات';
+
+  @override
+  String get ng_free_models_reasoning => 'الاستدلال';
+
+  @override
+  String get ng_free_models_allocations_heading => 'تخصيصات Ares';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return 'جرد جزئي: $reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => 'فتح تسعير المزود';
+
+  @override
+  String get ng_free_models_open_models => 'فتح إدارة النماذج';
+
+  @override
+  String get ng_free_models_open_agents => 'فتح الوكلاء';
+
+  @override
+  String get ng_free_models_open_providers => 'فتح المزودين';
+
+  @override
+  String get ng_free_models_master_off_hint =>
+      'إشعارات الجهاز متوقفة في الإعدادات ← الإشعارات.';
+
+  @override
+  String get ng_free_models_open_settings => 'إعدادات الإشعارات';
+
+  @override
+  String get ng_free_models_permission_denied_hint =>
+      'تم رفض إذن الإشعارات من نظام التشغيل.';
+
+  @override
+  String get ng_free_models_grant_permission => 'السماح بالإشعارات';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      'تعمل الفحوصات كل 60 دقيقة تقريباً (بأفضل جهد للنظام؛ تتوقف عند الإيقاف الإجباري أو قيود البطارية) وعند استئناف التطبيق إذا كانت قديمة. حدود الفهرس العام لا تضمن حصة الحساب.';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$count نماذج مجانية جديدة على $provider';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return 'نموذج مجاني جديد على $provider';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title => 'تمت إزالة نموذج مجاني مخصص';
+
+  @override
+  String get ng_free_models_paid_alert_title =>
+      'النموذج المجاني المخصص أصبح مدفوعاً';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — مستخدم بواسطة: $targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account =>
+      'عُد إلى تلك البوابة وملفها الشخصي لعرض هذا التنبيه.';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return 'الاسم المستعار $alias ← $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => 'تصفح النماذج المجانية';
+
+  @override
+  String get ng_group_workspace_no_rooms =>
+      'لا توجد محادثات جماعية مطابقة. استخدم + للإنشاء أو الانضمام.';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported =>
+      'هذه البوابة لا تدعم المحادثات الجماعية.';
+
+  @override
+  String get ng_group_workspace_expand => 'عرض الوكلاء العاملين';
+
+  @override
+  String get ng_group_workspace_collapse => 'إخفاء الوكلاء العاملين';
+
+  @override
+  String get ng_group_workspace_no_active => 'لا يوجد وكلاء يعملون';
+
+  @override
+  String get ng_group_workspace_chat_unavailable =>
+      'المحادثة الحالية غير متاحة';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable =>
+      'روابط مهام الغرفة غير متاحة على هذه البوابة.';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count وكلاء نشطين';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => 'توسيع المحادثات الجماعية';
+
+  @override
+  String get ng_group_workspace_collapse_groups => 'طي المحادثات الجماعية';
+
+  @override
+  String get ng_group_feedback_checking => 'جارٍ التحقق من التنفيذ';
+
+  @override
+  String get ng_group_feedback_unavailable =>
+      'التحديثات غير متاحة · إعادة المحاولة';
+
+  @override
+  String get ng_group_feedback_stopping => 'جارٍ الإيقاف';
+
+  @override
+  String get ng_group_feedback_attention => 'يحتاج إلى انتباه';
+
+  @override
+  String get ng_group_feedback_round_limit => 'متوقف مؤقتًا · حد الجولات';
+
+  @override
+  String get ng_group_feedback_message_limit => 'متوقف مؤقتًا · حد الرسائل';
+
+  @override
+  String get ng_group_feedback_time_limit => 'متوقف مؤقتًا · حد الوقت';
+
+  @override
+  String get ng_group_feedback_provider_limit => 'متوقف مؤقتًا · حد المزود';
+
+  @override
+  String get ng_group_feedback_quiescent =>
+      'لا توجد أدوار قابلة للتنفيذ · لم يُؤكد الاكتمال';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return 'تم التحقق $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return 'آخر نشاط: $activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => 'لا توجد أدوار قابلة للتنفيذ';
+
+  @override
+  String get ng_room_tasks_empty => 'لا توجد مهام غرفة مؤكدة';
+
+  @override
+  String get ng_room_tasks_failed =>
+      'تعذرت قراءة روابط مهام الغرفة أو تفاصيلها';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return 'المحظورة: $count';
+  }
+
+  @override
+  String get managed_server_title => 'خادم مستقل تديره Ares';
+
+  @override
+  String get managed_server_existing_core =>
+      'يتبع محدّث المضيف مصدر التثبيت الحالي ولا يمكنه تثبيت نواة السياق المشترك في Ares. يمكنك اختيار خادم مستقل مُدار مع الاحتفاظ بالاتصال الأصلي.';
+
+  @override
+  String get managed_server_body =>
+      'تثبيت اختياري عبر SSH مع التحقق من مفتاح المضيف، لحساب Linux/macOS غير جذري مع Python 3.11+ وGit وBash وCurl. ينشئ بيئة تشغيل ومجلد بيانات مستقلين. لا ينسخ أو يغيّر بيانات اعتماد المزوّدين أو السجل أو الملفات الشخصية أو الخدمات أو تثبيتات Hermes الحالية. يجب إعداد المزوّدين بشكل منفصل. لا يدعم Android المضمّن أو تثبيتات Docker/النظام أو الاستماع العام. يبدأ الإصدار 1 على العنوان المحلي loopback فقط؛ ويتطلب الوصول عن بُعد نفقًا آمنًا يُعدّ بشكل منفصل. لا يضيف اتصالًا تلقائيًا. يرفض الإصدارات المُدارة الموجودة والعمليات المشغولة أو مجهولة الحالة دون الكتابة فوقها.';
+
+  @override
+  String get managed_server_install => 'تثبيت خادم مستقل';
+
+  @override
+  String get managed_server_start => 'بدء على loopback (موافقة منفصلة)';
+
+  @override
+  String get managed_server_receipt => 'قراءة إيصال العملية الحالية';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return 'أكّد حساب SSH ‏$identity ومفتاح المضيف المتحقق منه عبر قناة مستقلة:\n$fingerprint\n\nتثبيت $release داخل ~/.local/share/ares-server فقط. تستخدم التنزيلات والاعتماديات هذا المسار المستقل. لا تثبيت بصلاحيات root/sudo ولا ترحيل تلقائي. بعد إغلاق الشاشة قد تنتهي خطوة بعيدة سبق السماح بها؛ اقرأ الإيصال بدلًا من إعادة المحاولة. التثبيت لا يبدأ الخادم.';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      'بدء خادم Ares المُدار الذي جرى تجهيزه والتحقق منه فقط على loopback مع المصادقة. لا يعيد تشغيل الخادم الأصلي ولا يفتح استماعًا عامًا/LAN ولا يُعدّ مزوّدًا أو يفعّل المشاركة أو يضيف اتصالًا. الجلسة الجديدة ليست المحادثة الأصلية. عند فقدان الرد اقرأ الإيصال ولا تبدأ نسخة ثانية.';
+
+  @override
+  String get managed_server_progress =>
+      'تم السماح بالعملية. بانتظار الإيصال الدائم المحدد والتحقق عبر الواجهات الأصلية…';
+
+  @override
+  String get managed_server_staged =>
+      'تم تجهيز الخادم المستقل. نجح التحقق من runtime.describe وchat.bridge.describe مع المصادقة في مجلد بيانات مؤقت. لم يبدأ الخادم المُدار بعد؛ ويتطلب البدء موافقة منفصلة.';
+
+  @override
+  String get managed_server_ready =>
+      'بدأ الخادم المُدار على loopback. نجح التحقق من الواجهات الأصلية مع المصادقة؛ وتبقى المشاركة معطّلة. إعداد المزوّد والنفق الآمن منفصلان. لم يتغير الاتصال الأصلي.';
+
+  @override
+  String get managed_server_unknown =>
+      'لا توجد نتيجة متحقق منها. قد يتعذر الوصول إلى المضيف أو المفتاح أو التنزيل أو الإيصال، أو ربما تغير الحساب. لا تعِد التثبيت ولا تبدأ نسخة ثانية. اقرأ الإيصال الحالي باستخدام حساب SSH المتحقق منه نفسه.';
+
+  @override
+  String managed_server_refused(String reason) {
+    return 'رُفضت العملية المُدارة: $reason. لم يتم تأكيد التوافق أو الاتصال.';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      'تثبيت اختياري لخادم Ares مستقل للسياق المشترك عبر SSH متحقق منه. تبقى الخوادم والمزوّدون والسجل الحالي دون تغيير. يتطلب التثبيت والبدء على loopback موافقتين منفصلتين؛ بلا ترحيل تلقائي أو استماع عام.';
+
+  @override
+  String get ng_host_browser_trackpad => 'لوحة اللمس';
+
+  @override
+  String get ng_host_browser_trackpad_hint => 'اسحب لتحريك المؤشر. المس للنقر.';
+
+  @override
+  String get ng_host_browser_click => 'نقر';
+
+  @override
+  String get whats_new_531_html_files =>
+      'تُفتح ملفات HTML الآن كمعاينات معروضة، مع خيار لعرض المصدر.';
+
+  @override
+  String get whats_new_531_group_completion =>
+      'في المجموعات التي يديرها قائد، تعود نتائج العمل إليه تلقائياً ضمن حدود الغرفة. يتطلب ذلك الخادم المحدّث.';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      'يتضمن التحكم بالمتصفح البعيد الآن لوحة لمس. تحافظ إضافة المتصفح المحدّثة على موضع النقر.';
+
+  @override
+  String get group_hide_idle => 'إخفاء إدخالات الخمول وتجاوز الدور';
+
+  @override
+  String get group_push_messages => 'رسائل المجموعة في الخلفية';
+
+  @override
+  String get group_push_idle =>
+      'الإشعار بتجاوز الأدوار (كل المجموعات المشترك بها)';
+
+  @override
+  String get group_push_disclosure =>
+      'فعّل إشعارات الخلفية في الإعدادات أولاً. يلزم خادم محدّث وإذن صريح من المشغّل لهذه الغرفة. يؤدي تغيير الاختيار إلى تجديد الموافقة المشفّرة وحذف الإشعارات السابقة.';
+
+  @override
+  String get group_task_actions => 'المهام';
+
+  @override
+  String get group_task_create => 'إنشاء مهمة';
+
+  @override
+  String get group_task_assign => 'تعيين / إعادة تعيين مهمة';
+
+  @override
+  String get group_task_board => 'اللوحة';
+
+  @override
+  String get group_task_card => 'المهمة';
+
+  @override
+  String get group_task_title => 'العنوان';
+
+  @override
+  String get group_task_description => 'الوصف';
+
+  @override
+  String get group_task_agent => 'الوكيل';
+
+  @override
+  String get group_task_close => 'إغلاق';
+
+  @override
+  String get group_task_scheduling =>
+      'يجدول الخادم المهام المعينة. قد تؤدي إعادة التعيين إلى إيقاف العامل الحالي. الحفظ لا يؤكد بدء الوكيل.';
+
+  @override
+  String get group_task_board_only =>
+      'مهمة في اللوحة فقط: لا يدعم هذا الخادم ربط المهام المنشأة يدويًا بهذه المجموعة. تبقى اللوحة ومعرف المهمة ظاهرين حتى إغلاق الحوار.';
+
+  @override
+  String get group_task_peer =>
+      'لا يمكن تعيين الوكلاء البعيدين عبر واجهة كانبان المحلية لهذا الخادم.';
+
+  @override
+  String get group_task_saved => 'تم الحفظ والتحقق';
+
+  @override
+  String get group_task_failed =>
+      'غير متاح أو تغير. أغلق ثم أعد الفتح لتحديث الأذونات والأهداف.';
+
+  @override
+  String get group_task_unverified =>
+      'تعذر التحقق من نتيجة الكتابة. راجع اللوحة قبل إنشاء مهمة أخرى.';
+
+  @override
+  String get group_task_open_board => 'فتح مهمة اللوحة';
+
+  @override
+  String get ng_wheel_list_view => 'عرض القائمة';
+
+  @override
+  String get ng_wheel_picker_view => 'عرض العجلة';
+
+  @override
+  String get ng_wheel_previous => 'السابق';
+
+  @override
+  String get ng_wheel_next => 'التالي';
+
+  @override
+  String get maintenance_title => 'صيانة الخادم عبر SSH';
+
+  @override
+  String get maintenance_body =>
+      'يُحدَّث الخادم الحالي، لا خادم ثانٍ. تحافظ الحزمة المُراجَعة على تعديلات المزوّدين المستقلة والإعدادات. يشمل الاكتشاف gateway وdashboard المملوكين عبر launchd في macOS وخدمات systemd العادية لمستخدم Linux وgateways الأصلية اليدوية المتحقق منها. تُرفض خوادم Windows والعمليات المشغولة أو المجهولة. لا يُقبل إلا الأساس 750c82d8 في ~/.hermes/hermes-agent. استخدم اسم مضيف هذا الاتصال. التجهيز لا يغيّر Core. يتطلب الإيقاف والتطبيق وإعادة التشغيل موافقتين منفصلتين.';
+
+  @override
+  String get maintenance_stage => 'تجهيز الحزمة التفاضلية المتحقق منها';
+
+  @override
+  String get maintenance_stop_apply => 'إيقاف الخادم والتطبيق';
+
+  @override
+  String get maintenance_activate => 'الموافقة على إعادة التشغيل';
+
+  @override
+  String get maintenance_rollback =>
+      'استعادة الملفات المتحقق منها وإبقاء الخادم متوقفًا';
+
+  @override
+  String get maintenance_staged =>
+      'تم التجهيز. لم يتغيّر Core ولم يتوقف الخادم.';
+
+  @override
+  String get maintenance_applied =>
+      'تم التطبيق. الخادم غير متصل. تتطلب إعادة التشغيل موافقة منفصلة.';
+
+  @override
+  String get maintenance_activated =>
+      'بدأ التشغيل، لكن الميزة الفعلية المصادق عليها لم تُتحقق بعد. اقرأ الإيصال ولا تُعد التشغيل مجددًا.';
+
+  @override
+  String get maintenance_unknown =>
+      'النتيجة غير مؤكدة. اقرأ الإيصال المحفوظ. لا تكرر عملية تعديل. تبقى التغييرات الجزئية متوقفة وتحتاج مراجعة المالك.';
+
+  @override
+  String get maintenance_apply_consent =>
+      'سيصبح gateway وdashboard المملوك وكل الملفات الشخصية المخدومة غير متصلة. يُستخدم الإيقاف الأصلي دون الموافقة على المقاطعة وتبقى سياسة إيقاف المشرف كما هي. لا تُطبَّق الحزمة إلا بعد إثبات توقف جميع العمليات المعروفة. تُرفض الحالات المشغولة أو المجهولة أو المتعارضة. لا إعادة تشغيل تلقائية. هل توافق على الإيقاف والتطبيق؟';
+
+  @override
+  String get maintenance_activate_consent =>
+      'هل تريد إعادة تشغيل الخدمات المملوكة نفسها بالملفات المتحقق منها؟ يتحقق Ares من العمليات الفعلية وميزة Core المصادق عليها. لا يتغيّر النموذج أو المزوّدون أو الإعدادات أو الغرف.';
+
+  @override
+  String get maintenance_restart_old =>
+      'الموافقة على إعادة تشغيل Core المستعاد';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      'هل تريد إعادة تشغيل الخدمات نفسها بالملفات القديمة المستعادة بدقة؟ يتحقق Ares من بصمات الملفات القديمة والعملية الفعلية. هذا تراجع وليس تأكيدًا لجاهزية ميزة Core الجديدة.';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      'يعمل Core المستعاد وقد تم التحقق منه. لا يُعلَّم بأنه جاهز للميزة الجديدة.';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      'استُعيدت الملفات القديمة وتم التحقق منها. يبقى الخادم غير متصل؛ تتطلب إعادة تشغيل Core القديم موافقة منفصلة.';
+
+  @override
+  String get maintenance_new_action =>
+      'التحقق من العملية المكتملة والسماح بطلب جديد';
+
+  @override
+  String get maintenance_new_action_consent =>
+      'أعد التحقق من الإيصال النهائي وبصمات الملفات الحالية والخادم الفعلي قبل إغلاق العملية المكتملة. لا يُوقف أو يُطبَّق أو يُعاد تشغيل أي شيء. تبقى التعديلات المجهولة أو غير المكتملة محظورة. يتطلب الطلب الجديد موافقة مستقلة.';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      'تعرض محادثات المجموعات الآن شريط كانبان ثابتًا باللون الأصفر للمهام النشطة أو الأحمر للمحظورة، ويتوسع لعرض المهام والوكلاء ويفتح محادثات العمال الموثّقة عند دعم ذلك عبر بوابة متوافقة.';
+
+  @override
+  String get whats_new_532_group_activity =>
+      'يعرض توسيع نشاط المجموعة الآن جميع الوكلاء العاملين، مع تحسين تخطيط لوحة المفاتيح وحماية أدق للتنقل.';
+
+  @override
+  String get maintenance_inspect => 'التحقق من الجاهزية';
+
+  @override
+  String get maintenance_inspect_consent =>
+      'هل تريد تشغيل فحص جاهزية للقراءة فقط عبر SSH؟ لن يتم إيقاف أي خدمات ولن يتم تغيير أي ملفات.';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      'نجح فحص الجاهزية. لا تعمل خدمة Voice مستقلة؛ استخدم مسار التحديث القياسي.';
+
+  @override
+  String get maintenance_voice_available =>
+      'نجح فحص الجاهزية. يمكن إيقاف خدمة Voice الخاملة المعروفة مؤقتاً واستعادتها بعد التفعيل أو التراجع المُتحقق منه.';
+
+  @override
+  String get maintenance_voice_busy =>
+      'وجد فحص الجاهزية عملاً نشطاً على الخادم أو خدمة Voice. انتظر حتى الخمول؛ لم يتم إيقاف أي خدمات.';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      'تم حظر فحص الجاهزية. لا يمكن استخدام تعاون Voice مع خدمات أو ملفات غير معروفة أو أجنبية أو غير مُتحقق منها.';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      'إيقاف خدمة Voice المُتحقق منها مؤقتاً قبل التحضير واستعادتها بعد الإكمال المُتحقق منه أو الإلغاء';
+
+  @override
+  String get maintenance_stage_voice =>
+      'إيقاف Voice مؤقتاً وتحضير التحديث المُتحقق منه';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      'إعادة فحص جميع ملفات الأساس وربط المالك وحالة الخمول، ثم إيقاف خدمة Voice المستقلة المُتحقق منها فقط عبر CLI العام قبل تحضير النسخ الاحتياطية. لا تتغير ملفات Core في هذه الخطوة. هل توافق؟';
+
+  @override
+  String get maintenance_voice_paused =>
+      'خدمة Voice المُتحقق منها متوقفة مؤقتاً لإجراء الصيانة هذا. استعدها بعد تفعيل Core أو التراجع أو الإلغاء.';
+
+  @override
+  String get maintenance_voice_restored =>
+      'تمت استعادة خدمة Voice المُتحقق منها وتأكيد تشغيلها.';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'تم إيقاف Voice، لكن رُفض التحضير قبل تغيير أي ملف Core. Core لم يتغير؛ استخدم استعادة Voice للاسترداد.';
+
+  @override
+  String get maintenance_restore_voice => 'استعادة خدمة Voice';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      'هل تريد بدء خدمة Voice المستقلة المُتحقق منها فقط بعد تأكيد ملفات Core والخادم العامل؟ يتحقق Ares من العملية الجديدة والحداثة دون إعادة محاولة تلقائية.';
+
+  @override
+  String get maintenance_cancel_restore_voice => 'إلغاء التحديث واستعادة Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      'هل تريد الإلغاء دون تغيير Core واستعادة خدمة Voice المستقلة المُتحقق منها فقط؟ يبقى إيصال الصيانة محفوظاً للمراجعة.';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      'تم إلغاء التحديث قبل تطبيق Core. يعمل Core القديم وخدمة Voice المُتحقق منها.';
+
+  @override
+  String get maintenance_ux_title => 'تحديث الخادم';
+
+  @override
+  String get maintenance_ux_benefit =>
+      'يضيف روابط المهام الجماعية وتقارير الإكمال والرفع المتدفق حتى 256 MiB. يتطلب رفع ملفات أكبر من 25 MiB تحديث الخادم هذا.';
+
+  @override
+  String get maintenance_ux_target_label => 'الخادم المستهدف';
+
+  @override
+  String get maintenance_ux_not_checked => 'لم يتم الفحص بعد';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      'افحص خادمك للبدء. الفحص للقراءة فقط — لن يتوقف أي شيء ولن تتغير أي ملفات.';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return 'آخر فحص في $time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      'محفوظ من جلسة سابقة — يلزم إعادة الفحص لمعرفة حالة الخادم الحالية.';
+
+  @override
+  String get maintenance_ux_badge_not_checked => 'لم يتم الفحص بعد';
+
+  @override
+  String get maintenance_ux_badge_checking => 'جارٍ التنفيذ';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => 'جاهز للتحضير';
+
+  @override
+  String get maintenance_ux_badge_busy => 'الخادم مشغول';
+
+  @override
+  String get maintenance_ux_badge_blocked => 'غير جاهز';
+
+  @override
+  String get maintenance_ux_badge_prepared => 'تم تحضير الملفات';
+
+  @override
+  String get maintenance_ux_badge_restart_required => 'يلزم إعادة التشغيل';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => 'بانتظار التحقق';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'الصوت متوقف مؤقتًا';
+
+  @override
+  String get maintenance_ux_badge_updated => 'تم التحديث';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => 'تمت استعادة الإصدار السابق';
+
+  @override
+  String get maintenance_ux_badge_cancelled => 'تم إلغاء التحديث';
+
+  @override
+  String get maintenance_ux_badge_uncertain => 'يلزم فحص الحالة';
+
+  @override
+  String get maintenance_ux_steps_heading => 'خطوات التحديث';
+
+  @override
+  String get maintenance_ux_step_check => 'الفحص';
+
+  @override
+  String get maintenance_ux_step_prepare => 'التحضير';
+
+  @override
+  String get maintenance_ux_step_install => 'التثبيت';
+
+  @override
+  String get maintenance_ux_step_restart => 'إعادة التشغيل والتحقق';
+
+  @override
+  String get maintenance_ux_step_restore_voice => 'استعادة الصوت';
+
+  @override
+  String get maintenance_ux_phase_preparing => 'جارٍ تجهيز فحص التحديث...';
+
+  @override
+  String get maintenance_ux_phase_connecting => 'جارٍ الاتصال عبر SSH...';
+
+  @override
+  String get maintenance_ux_phase_sending => 'جارٍ إرسال الطلب إلى الخادم...';
+
+  @override
+  String get maintenance_ux_phase_waiting => 'بانتظار نتيجة الخادم...';
+
+  @override
+  String get maintenance_ux_phase_verifying => 'جارٍ التحقق من تشغيل الخادم...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return 'المنقضي: $seconds ث';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => 'فحص الخادم';
+
+  @override
+  String get maintenance_ux_cta_check_again => 'إعادة فحص الخادم';
+
+  @override
+  String get maintenance_ux_cta_prepare => 'تحضير التحديث';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => 'إيقاف الصوت مؤقتًا والتحضير';
+
+  @override
+  String get maintenance_ux_cta_install => 'إيقاف الخادم والتثبيت';
+
+  @override
+  String get maintenance_ux_cta_restart => 'إعادة التشغيل والتحقق';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => 'استعادة خدمة الصوت';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => 'إلغاء التحديث واستعادة الصوت';
+
+  @override
+  String get maintenance_ux_cta_check_status => 'فحص حالة التحديث';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => 'فحص حالة الصوت المعلّقة';
+
+  @override
+  String get maintenance_ux_cta_rollback => 'العودة إلى الملفات السابقة';
+
+  @override
+  String get maintenance_ux_cta_restart_old => 'تشغيل الخادم السابق';
+
+  @override
+  String get maintenance_ux_cta_finish => 'التحقق والسماح بتحديثات لاحقة';
+
+  @override
+  String get maintenance_ux_cta_recheck => 'إعادة فحص الخادم';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      'نجح فحص الخادم. خادمك جاهز لتحضير التحديث دون إيقاف الخادم أو تعديل ملفات النواة.';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      'نجح فحص الخادم. خدمة الصوت خاملة ويمكن إيقافها مؤقتًا بأمان أثناء التحديث دون تعديل ملفات النواة الآن.';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      'الخادم أو خدمة الصوت مشغولان حاليًا. انتظر حتى ينتهي العمل ثم افحص مجددًا. لم يتغير شيء.';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      'إعداد الخادم غير جاهز للتحديث التلقائي الآن. لم يتوقف أي شيء ولم تتغير الملفات.';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      'تم تحضير ملفات التحديث. خادمك لم يتغير وما زال يعمل بالإصدار السابق. التثبيت سيوقف الخادم مؤقتًا ويتطلب إعادة التشغيل موافقة منفصلة.';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'خدمة الصوت متوقفة مؤقتًا لهذا التحديث. يمكنك التثبيت الآن أو الإلغاء واستعادة الصوت دون تغيير النواة.';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'تم إيقاف الصوت مؤقتًا، لكن تم رفض التحضير قبل تغيير أي ملف نواة. استعد الصوت الآن.';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      'تم تثبيت ملفات التحديث والخادم غير متصل حاليًا. وافق على إعادة التشغيل لتشغيله والتحقق من الميزة.';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      'تمت إعادة تشغيل الخادم لكن لم يتم تأكيد الميزة بعد. افحص حالة التحديث ولا تُعد التشغيل مجددًا.';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      'تم التحقق من تحديث الخادم، لكن خدمة الصوت ما زالت متوقفة مؤقتًا. استعد الصوت لإتمام التحديث.';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      'تم تحديث خادمك والتحقق منه بنجاح. روابط المهام الجماعية جاهزة للاستخدام.';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note =>
+      'تمت استعادة خدمة الصوت والتأكد من تشغيلها.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      'تمت استعادة الملفات السابقة والتحقق منها. الخادم متوقف حاليًا ولم يتم تحديثه. أعد تشغيل الخادم السابق عند الجاهزية.';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      'خادمك يعمل بالإصدار السابق المستعاد. التحديث الجديد غير مثبّت.';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      'تم إلغاء التحديث قبل تغيير ملفات النواة. الخادم السابق وخدمة الصوت يعملان.';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      'تم العثور على سجل تحديث سابق على هذا الجهاز. هذا سجل محلي وليس فحصًا حيًا — افحص حالة التحديث قبل أي خطوة أخرى.';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      'تعذر تأكيد الخطوة الأخيرة. لا تكررها. افحص الإيصال المحفوظ على الخادم لمعرفة حالته الفعلية.';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      'رفض الخادم هذه الخطوة لحماية التثبيت. راجع السبب أدناه قبل المتابعة.';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return 'سجّل الدخول عبر SSH إلى $host. تُستخدم كلمة المرور مرة واحدة ولا تُحفظ أبدًا.';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return 'يجب أن يطابق مضيف الخادم: $host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return 'الهدف: $target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect =>
+      'إجراء فحص للقراءة فقط على هذا الخادم؟ لن يتوقف أي شيء ولن تتغير الملفات.';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      'تحضير نسخ التحديث الاحتياطية على هذا الخادم؟ يبقى الخادم متصلًا ولا تتغير ملفات النواة.';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      'إيقاف خدمة الصوت الخاملة مؤقتًا وتحضير ملفات التحديث؟ لن تتغير ملفات النواة في هذه الخطوة.';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      'إيقاف الخادم ولوحة التحكم مؤقتًا لتثبيت ملفات التحديث؟ تبقى الإعدادات والنماذج والغرف محفوظة. إعادة التشغيل تتطلب موافقة منفصلة.';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      'إعادة تشغيل الخادم بالملفات المحدثة والتحقق من إكمال المهام الجماعية؟ تبقى الإعدادات والنماذج والغرف كما هي.';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice =>
+      'إعادة تشغيل خدمة الصوت المستقلة والتحقق من عملها؟';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      'إلغاء التحديث دون تغيير ملفات النواة وإعادة تشغيل خدمة الصوت؟';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      'قراءة إيصال التحديث المحفوظ على الخادم؟ هذه العملية للقراءة فقط ولن توقف أو تغيّر أي شيء.';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      'فحص خطوة الصوت المعلّقة دون تكرارها؟ لن يتم إيقاف أو تشغيل أي خدمة.';
+
+  @override
+  String get maintenance_ux_confirm_rollback =>
+      'استعادة ملفات النواة السابقة وإبقاء الخادم متوقفًا؟ إعادة التشغيل تتطلب موافقة منفصلة.';
+
+  @override
+  String get maintenance_ux_confirm_restart_old =>
+      'إعادة تشغيل الخادم بالإصدار السابق المستعاد؟ لن يكون التحديث الجديد نشطًا.';
+
+  @override
+  String get maintenance_ux_confirm_renew =>
+      'التحقق من التحديث المكتمل ومسح هذا السجل المنتهي؟ لن يتوقف أو يُعاد تشغيل أي شيء.';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => 'تم إدخال مضيف خادم خاطئ';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return 'يتطلب هذا الاتصال المضيف $host بالضبط. أدخل $host في نافذة SSH. لم يتم إجراء أي تغييرات على خادمك.';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'بيانات SSH غير صالحة';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      'تحقق من المضيف والمنفذ واسم المستخدم وبصمة SHA256 وحاول مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_missing_password_title =>
+      'كلمة مرور SSH مطلوبة';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      'أدخل كلمة مرور SSH للاتصال. لا يتم حفظ كلمات المرور أبدًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_host_key_title =>
+      'بصمة مفتاح مضيف SSH غير مطابقة';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      'لم تطابق بصمة مفتاح الخادم البصمة التي أدخلتها. تحقق منها قبل المحاولة مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'فشل تسجيل الدخول عبر SSH';
+
+  @override
+  String get maintenance_ux_err_auth_body =>
+      'تحقق من اسم المستخدم وكلمة مرور SSH وحاول مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_connection_title => 'تعذر الوصول إلى الخادم';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      'تأكد من أن الخادم متصل بالشبكة ثم حاول مجددًا. لم يتم إجراء أي تغييرات.';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      'انقطع الاتصال بعد إرسال هذه الخطوة. لا تفترض أن الخادم لم يتغير — افحص حالة التحديث أولًا.';
+
+  @override
+  String get maintenance_ux_err_timeout_title =>
+      'لم يستجب الخادم في الوقت المحدد';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      'انتهت مهلة الفحص قبل الاكتمال. تحقق من الشبكة وحاول مجددًا. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      'انتهت مهلة الطلب بعد إرساله. افحص حالة التحديث قبل أي إجراء آخر.';
+
+  @override
+  String get maintenance_ux_err_target_changed_title =>
+      'تغيّر هدف SSH أو السجل المحفوظ';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      'استخدم نفس مضيف ومنفذ ومستخدم وبصمة SSH التي بدأت هذا التحديث، أو أعد الفحص أولًا.';
+
+  @override
+  String get maintenance_ux_err_diff_release_title =>
+      'يوجد تحديث معلق من إصدار آخر';
+
+  @override
+  String get maintenance_ux_err_diff_release_body =>
+      'افحص حالة التحديث أولًا لإتمام السجل السابق قبل بدء تحديث جديد.';
+
+  @override
+  String get maintenance_ux_err_blocked_title => 'تم حظر الإجراء لحماية خادمك';
+
+  @override
+  String get maintenance_ux_err_blocked_body =>
+      'يوجد تحديث غير مكتمل مسجل بالفعل. افحص حالة التحديث بدلًا من تكرار الخطوة.';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title =>
+      'يجب استعادة خدمة الصوت أولًا';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      'استعد خدمة الصوت المتوقفة مؤقتًا قبل إنهاء هذا السجل.';
+
+  @override
+  String get maintenance_ux_err_unverified_title =>
+      'تعذر التحقق من الخادم العامل';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      'تعذر تأكيد عملية الخادم عبر الاتصال الموثق. افحص حالة التحديث بعد اكتمال التشغيل.';
+
+  @override
+  String get maintenance_ux_err_malformed_title =>
+      'تعذر التحقق من استجابة الخادم';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      'أعاد الخادم إيصالًا غير مقروء أو غير مطابق. لم يتم تغيير شيء.';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      'أعاد الخادم إيصالًا غير مقروء بعد إرسال الخطوة. افحص حالة التحديث قبل المتابعة.';
+
+  @override
+  String get maintenance_ux_err_stale_title => 'تغيّر اتصال الخادم النشط';
+
+  @override
+  String get maintenance_ux_err_stale_body =>
+      'عد إلى إضافات الخادم وأعد فتح هذه الشاشة لخادمك الحالي.';
+
+  @override
+  String get maintenance_ux_err_unknown_title => 'حدث خطأ ما';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      'تعذر إكمال الفحص. لم يتم تغيير شيء على خادمك. يمكنك نسخ تقرير تشخيص آمن أدناه.';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      'انتهت الخطوة قبل تلقي التأكيد. افحص حالة التحديث قبل المتابعة.';
+
+  @override
+  String get maintenance_ux_reason_busy =>
+      'يوجد عمل نشط على الخادم أو خدمة الصوت.';
+
+  @override
+  String get maintenance_ux_reason_other_gateway =>
+      'تعمل عملية بوابة أخرى على هذا الخادم.';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env =>
+      'تثبيت هذا الخادم أو مدير الخدمة غير مدعوم للتحديث التلقائي.';
+
+  @override
+  String get maintenance_ux_reason_baseline =>
+      'ملفات الخادم الحالية لا تطابق الإصدار الأساسي المتوقع.';
+
+  @override
+  String get maintenance_ux_reason_lifecycle =>
+      'لم يؤكد الخادم الإيقاف أو التشغيل بشكل سليم.';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail =>
+      'تعذر التحكم في خدمة الصوت المستقلة تلقائيًا.';
+
+  @override
+  String get maintenance_ux_reason_generic =>
+      'رفض الخادم هذه الخطوة للحفاظ على أمان إعدادك.';
+
+  @override
+  String get maintenance_ux_details_title => 'التفاصيل التقنية والاسترداد';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => 'نسخ تقرير التشخيص';
+
+  @override
+  String get maintenance_ux_diagnostic_copied =>
+      'تم نسخ تقرير التشخيص (بدون أي كلمات مرور).';
+
+  @override
+  String get maintenance_ux_details_version => 'إصدار التحديث';
+
+  @override
+  String get maintenance_ux_details_action_id => 'معرّف الإجراء';
+
+  @override
+  String get maintenance_ux_details_raw_state => 'الحالة الخام';
+
+  @override
+  String get maintenance_ux_details_raw_code => 'رمز التشخيص';
+
+  @override
+  String get maintenance_ux_details_recovery => 'إجراءات الاسترداد';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      'تعرض صيانة الخادم الموجّهة عبر SSH الموثّق الآن تقدّمًا حقيقيًا للخطوات وتوضيحات واضحة للأخطاء وإجراءً تاليًا آمنًا، مع الإبقاء على الموافقة الصريحة لكل خطوة.';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      'تعرض محادثات المجموعات الآن تسميات المؤلفين المقدّمة من الخادم بدقة، وتعرض ملفات المجموعة كبطاقات مع إجراءات الحفظ والمشاركة.';
+
+  @override
+  String get ng_room_sender_automated => 'تحديث تلقائي';
+
+  @override
+  String get ng_room_sender_unknown => 'مرسل غير معروف';
+
+  @override
+  String get ng_room_media_unavailable => 'الملف غير متاح';
+
+  @override
+  String get ng_room_media_unavailable_origin =>
+      'الملف غير متاح من هذا المرسل على هذه البوابة.';
+
+  @override
+  String get attachment_unauthorized => 'غير مصرح بتنزيل هذا الملف.';
+
+  @override
+  String get attachment_not_found => 'الملف غير موجود على البوابة.';
+
+  @override
+  String get attachment_download_cancelled => 'تم إلغاء التنزيل.';
+
+  @override
+  String get attachment_cancel_download => 'إلغاء التنزيل';
+
+  @override
+  String get attachment_save_file => 'حفظ الملف';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return 'مرفق كانبان #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return 'يتجاوز الملف حد الرفع البالغ $limitMb ميغابايت.';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return 'يمكن لهذا المتصفح رفع ملفات تصل إلى $limitMb ميغابايت فقط في الذاكرة.';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      'تتوقف فحوصات النماذج المجانية في الخلفية الآن بشكل سليم عند انتهاء ميزانية الوقت دون إرسال طلبات إضافية للبوتات.';
+
+  @override
+  String get whats_new_534_video_cleanup =>
+      'تُنظّف معاينات الفيديو ملفاتها المؤقتة بأمان.';
 }

@@ -13,6 +13,7 @@ import 'package:unorm_dart/unorm_dart.dart' as unorm;
 import 'package:uuid/uuid.dart';
 
 import 'bot_display_rfb.dart';
+import 'cloud_machines_service.dart';
 import 'connection_manager.dart';
 import 'connection_mutation_barrier.dart';
 import 'portable_profile_bundle.dart';
@@ -44,6 +45,7 @@ part 'session_history.dart';
 part 'remote_workspace_terminal.dart';
 part 'remote_kanban.dart';
 part 'remote_bots.dart';
+part 'remote_room_observation.dart';
 
 /// Each entry is a particular operation, not permission for a whole family.
 enum WorkspaceRead {
@@ -121,6 +123,11 @@ final class RemoteWorkspaceOwner {
     profile: profile,
     storedSessionId: storedSessionId,
   );
+
+  /// Creates a Cloud machines client reusing this owner's authenticated
+  /// dashboard client (never dials a separate socket or client).
+  CloudMachinesService createCloudMachinesService() =>
+      CloudMachinesService(_dashboard);
 
   /// Retained host shells still to close when this owner closes. Each entry
   /// closes one shell through the dashboard alone, without a pane or socket.
@@ -313,6 +320,36 @@ final class WorkspacePane {
   }
 }
 
+/// Filtered live event subscription function offered by a workspace target
+/// or profile admin handle when backed by an open [WsClient].
+typedef GatewayFilteredEventWatch =
+    void Function() Function(
+      Set<String> types,
+      void Function(StreamEvent event) onEvent,
+    );
+
+/// Targets constructed by this library whose socket may offer live push events.
+/// Kept outside the class (like [DesktopGatewayVoice]) so a stand-in or closed
+/// transport reports events as absent (`null`) without throwing.
+final Expando<bool> _servesWorkspaceEvents = Expando('WorkspaceTarget events');
+
+/// Optional live gateway-event seam on [WorkspaceTarget].
+extension WorkspaceTargetLiveEvents on WorkspaceTarget {
+  /// Observes gateway-pushed events whose `type` is in `types` on this
+  /// target's existing socket while [WorkspaceTarget.isCurrent] holds, or
+  /// `null` when the transport does not offer live events (closed socket or
+  /// test stand-in). Never dials a new socket.
+  GatewayFilteredEventWatch? get liveEventWatcher {
+    if (_servesWorkspaceEvents[this] != true) return null;
+    final socketWatch = _socket.liveEventWatcher;
+    if (socketWatch == null) return null;
+    return (types, onEvent) => socketWatch((event) {
+      if (!types.contains(event.type) || !isCurrent) return;
+      onEvent(event);
+    });
+  }
+}
+
 /// No current-selection lookup, URL, arbitrary method, auth header or command
 /// is accepted by the feature surface. Separate panes can hold separate targets.
 final class WorkspaceTarget {
@@ -325,7 +362,9 @@ final class WorkspaceTarget {
     this._binding,
     this._readRow,
     this.sessionAuthority,
-  );
+  ) {
+    _servesWorkspaceEvents[this] = true;
+  }
   final RemoteWorkspaceOwner _owner;
   final WorkspaceRoute route;
   final WsClient _socket;

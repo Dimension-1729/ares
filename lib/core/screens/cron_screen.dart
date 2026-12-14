@@ -12,6 +12,8 @@ import 'package:http/http.dart' as http;
 
 import '../services/connection_manager.dart';
 import '../services/gateway_turn_application_controller.dart';
+import '../services/live_change_refresher.dart';
+import '../services/ws_client.dart';
 import '../theme/hermes_theme.dart';
 import '../widgets/hermes_components.dart';
 import '../widgets/cron_model_picker.dart';
@@ -34,11 +36,15 @@ class CronScreen extends StatefulWidget {
   /// than pushing a standalone route.
   final ValueChanged<Session>? onOpenSession;
 
+  /// Optional live event stream from the existing gateway socket (`cron.changed`).
+  final Stream<StreamEvent>? events;
+
   const CronScreen({
     required this.connection,
     this.testDashboardHttpClient,
     this.turnApplicationController,
     this.onOpenSession,
+    this.events,
     super.key,
   });
 
@@ -46,12 +52,15 @@ class CronScreen extends StatefulWidget {
   State<CronScreen> createState() => _CronScreenState();
 }
 
-class _CronScreenState extends State<CronScreen> {
+class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
   late DashboardClient _client;
   List<Map<String, dynamic>> _jobs = [];
   bool _loading = true;
   String? _error;
   bool _editing = false;
+  StreamSubscription<StreamEvent>? _eventsSub;
+  LiveChangeRefresher? _refresher;
+  bool _appActive = true;
 
   /// Desktop-parity run drill-down: expanding a job loads its run sessions
   /// (`GET /api/cron/jobs/{id}/runs`) and each run opens as a resumable
@@ -65,15 +74,38 @@ class _CronScreenState extends State<CronScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _client = DashboardClient.fromConnection(
       widget.connection,
       httpClient: widget.testDashboardHttpClient,
     );
+    _refresher = LiveChangeRefresher(
+      refresh: () => _loadJobs(quiet: true),
+      isVisible: () =>
+          !_editing &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: _appActive,
+          ),
+    );
+    _eventsSub = widget.events?.listen((event) {
+      if (event.type == 'cron.changed') _refresher?.notify();
+    });
     _loadJobs();
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) _refresher?.cancelPending();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_eventsSub?.cancel());
+    _refresher?.dispose();
     _client.close();
     super.dispose();
   }
@@ -81,6 +113,12 @@ class _CronScreenState extends State<CronScreen> {
   @override
   void didUpdateWidget(CronScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.events != widget.events) {
+      unawaited(_eventsSub?.cancel());
+      _eventsSub = widget.events?.listen((event) {
+        if (event.type == 'cron.changed') _refresher?.notify();
+      });
+    }
     if (oldWidget.connection == widget.connection) return;
     _client.close();
     _client = DashboardClient.fromConnection(
@@ -94,12 +132,14 @@ class _CronScreenState extends State<CronScreen> {
     _loadJobs();
   }
 
-  Future<void> _loadJobs() async {
+  Future<void> _loadJobs({bool quiet = false}) async {
     final client = _client;
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+    if (!quiet) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
 
     try {
       final items = await client.getCronJobs();
@@ -107,10 +147,11 @@ class _CronScreenState extends State<CronScreen> {
       if (!mounted || !identical(client, _client)) return;
       setState(() {
         _jobs = items;
+        _error = null;
         _loading = false;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || quiet) return;
       setState(() {
         if (!identical(client, _client)) return;
         _error = e.toString();

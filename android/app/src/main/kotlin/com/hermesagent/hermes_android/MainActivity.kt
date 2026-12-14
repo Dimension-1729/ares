@@ -52,6 +52,13 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        if (BuildConfig.DEBUG) {
+            runCatching {
+                Class.forName("com.hermesagent.hermes_android.FullFeatureProofHost")
+                    .getMethod("install", android.app.Activity::class.java, FlutterEngine::class.java)
+                    .invoke(null, this, flutterEngine)
+            }
+        }
         VoiceDraftMedia.install(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
             "com.hermesagent.hermes_android/recording_screen").setMethodCallHandler { call, result ->
@@ -73,6 +80,19 @@ class MainActivity : FlutterActivity() {
         // Android keeps the screen on while this window is visible; the flag has no
         // effect once the activity is in the background, and Dart also releases it
         // when the app is paused.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
+            "com.hermesagent.ares/viewport").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getKeyboardInset" ->
+                    result.success(
+                        WindowViewport.keyboardInsetState(
+                            window.decorView,
+                            resources.displayMetrics.density,
+                        ),
+                    )
+                else -> result.notImplemented()
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
             "com.hermesagent.ares/power").setMethodCallHandler { call, result ->
             when (call.method) {
@@ -107,6 +127,7 @@ class MainActivity : FlutterActivity() {
         androidUserCaStore?.close()
         androidUserCaStore = AndroidUserCaStore(flutterEngine.dartExecutor.binaryMessenger)
         BackgroundWorkPlatform.install(this, flutterEngine.dartExecutor.binaryMessenger)
+        FreeModelsBackgroundPlatform.install(this, flutterEngine.dartExecutor.binaryMessenger)
         MobilePushPlugin.install(flutterEngine)
         if (!BuildConfig.PARKED_AUTOMOTIVE) {
             AutoMessagingPlugin.install(flutterEngine)
@@ -217,12 +238,18 @@ class MainActivity : FlutterActivity() {
         handsFreeVoice?.setForeground(true)
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) WindowViewport.refresh(window.decorView)
+    }
+
     override fun onPause() {
         handsFreeVoice?.setForeground(false)
         super.onPause()
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        FreeModelsBackgroundPlatform.releaseCommit(flutterEngine.dartExecutor.binaryMessenger)
         deepLinkChannel?.setMethodCallHandler(null)
         deepLinkChannel = null
         deepLinkReady = false

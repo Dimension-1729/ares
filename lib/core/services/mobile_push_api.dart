@@ -21,6 +21,19 @@ class MobilePushApi {
 
   /// Missing scope is the legacy exact allowlist, never an implicit upgrade.
   static String sessionScope(Map<String, dynamic> state) {
+    final rooms = state['group_rooms'];
+    if (rooms != null &&
+        (rooms is! List ||
+            rooms.length > 128 ||
+            rooms.toSet().length != rooms.length ||
+            rooms.any((room) => !validIdentifier(room, maxLength: 128)) ||
+            state['group_idle'] is! bool ||
+            (state['group_idle'] == true && rooms.isEmpty))) {
+      throw const FormatException('Invalid sealed room scope');
+    }
+    if (rooms == null && state.containsKey('group_idle')) {
+      throw const FormatException('Invalid legacy room scope');
+    }
     final scope = state['session_scope'] ?? 'explicit';
     final ids = state['sessions'];
     final valid =
@@ -59,7 +72,10 @@ class MobilePushApi {
     return sessions.toSet().toList();
   }
 
-  Future<Map<String, dynamic>> capabilities({bool authorized = false}) async {
+  Future<Map<String, dynamic>> capabilities({
+    bool authorized = false,
+    bool groups = false,
+  }) async {
     final result = await client.apiGet(
       '$prefix/capabilities',
       queryParameters: _query(),
@@ -83,7 +99,34 @@ class MobilePushApi {
             !(result['session_scope_modes'] as List).contains('authorized'))) {
       throw FormatException(strings.rel_svc_push_api_update_plugin);
     }
+    if (groups) {
+      final support = result['group_push'];
+      if (support is! Map ||
+          support['schema'] != 1 ||
+          support['placement'] != 'profile' ||
+          support['kinds'] is! List ||
+          !(support['kinds'] as List).contains('group_message') ||
+          !(support['kinds'] as List).contains('group_idle')) {
+        throw FormatException(strings.rel_svc_push_api_update_plugin);
+      }
+    }
     return result;
+  }
+
+  Future<void> groupAccess(String room) async {
+    if (!validIdentifier(room, maxLength: 128)) {
+      throw const FormatException('Invalid room');
+    }
+    final response = await client.apiGet(
+      '$prefix/groups/${Uri.encodeComponent(room)}',
+      queryParameters: _query(),
+    );
+    if (response['schema'] != 1 ||
+        response['room_id'] != room ||
+        response['placement'] != 'profile' ||
+        response['allowed'] != true) {
+      throw const FormatException('Room push access unavailable');
+    }
   }
 
   Future<Map<String, dynamic>> register(Map<String, dynamic> state) async {
@@ -92,6 +135,10 @@ class MobilePushApi {
       '$prefix/registrations/${Uri.encodeComponent(state['installation'] as String)}',
       queryParameters: _query(),
       body: {
+        if ((state['group_rooms'] as List? ?? []).isNotEmpty) ...{
+          'group_rooms': state['group_rooms'],
+          'group_idle': state['group_idle'],
+        },
         'endpoint': state['endpoint'],
         'keys': state['keys'],
         'registration_nonce': state['nonce'],
@@ -128,7 +175,10 @@ class MobilePushApi {
     String cursor, {
     Map<String, dynamic>? state,
   }) async {
-    final authorized = state != null && sessionScope(state) == 'authorized';
+    final authorized =
+        state != null &&
+        (sessionScope(state) == 'authorized' ||
+            (state['group_rooms'] as List? ?? []).isNotEmpty);
     final installation = state?['installation'];
     final generation = state?['generation'];
     if (authorized &&
@@ -151,7 +201,7 @@ class MobilePushApi {
         (response['installation_id'] != installation ||
             response['generation'] is! int ||
             response['generation'] != generation ||
-            response['session_scope'] != 'authorized')) {
+            response['session_scope'] != sessionScope(state))) {
       throw const FormatException('Push event authority mismatch.');
     }
     return response;

@@ -1,0 +1,26 @@
+{
+  "analysis": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-fix-analyze.log",
+    "result": "No issues found! (ran in 3.3s)"
+  },
+  "focused": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-fix-focused.log",
+    "result": "00:22 +383 ~1: All tests passed!"
+  },
+  "parked": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-fix-parked.log",
+    "result": "00:00 +1: All tests passed!"
+  },
+  "android_build": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-fix-android-build.log",
+    "result": "\u2713 Built build/app/outputs/flutter-apk/app-debug.apk"
+  },
+  "ios_simulator_build": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-fix-ios-build.log",
+    "result": "\u2713 Built build/ios/iphonesimulator/Runner.app"
+  },
+  "runtime": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-fix-emulator-smoke.log",
+    "result": "PASS: OS job -> headless Dart -> silent real catalogue seed -> controlled baseline delta local notification -> opted-out native preflight cancellation"
+  }
+}

@@ -103,11 +103,12 @@ void main() {
       },
     );
     final r = await request;
+    final expected = expectLater(result, throwsStateError);
     allowed = false;
     r.response.headers.contentType = ContentType.html;
     r.response.write('stale');
     await r.response.close();
-    await expectLater(result, throwsStateError);
+    await expected;
   });
   test(
     'replayed requests, wrong owner, vault and scripts cannot borrow page',

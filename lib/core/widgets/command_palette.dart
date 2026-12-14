@@ -20,21 +20,67 @@ Future<void> showAppCommandPalette(
   BuildContext context, {
   required List<PaletteAction> actions,
   required ValueChanged<PaletteAction> onSelected,
-}) {
+}) => showCommandPaletteRoute(
+  context,
+  (_) => CommandPalette(actions: actions, onSelected: onSelected),
+);
+
+Future<void> showCommandPaletteRoute(
+  BuildContext context,
+  WidgetBuilder builder,
+) {
   final isNarrow = MediaQuery.sizeOf(context).width < 480;
   if (isNarrow) {
     return Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        fullscreenDialog: true,
-        builder: (_) =>
-            CommandPalette(actions: actions, onSelected: onSelected),
-      ),
+      MaterialPageRoute<void>(fullscreenDialog: true, builder: builder),
     );
   }
   return showDialog<void>(
     context: context,
-    builder: (_) => CommandPalette(actions: actions, onSelected: onSelected),
+    useRootNavigator: false,
+    builder: builder,
   );
+}
+
+final _terms = RegExp(r'\s+');
+final _wordBreak = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+final _storedSessionId = RegExp(r'^\d{8}_\d{6}_[a-f0-9]{6}$');
+
+/// Every term must match. Within each grade, keep the catalogue order.
+List<PaletteAction> rankPaletteActions(
+  List<PaletteAction> actions,
+  String query,
+) {
+  final needle = query.trim().toLowerCase().split(_terms).join(' ');
+  if (needle.isEmpty) return List.of(actions);
+  final terms = needle.split(' ');
+  final grades = List.generate(7, (_) => <PaletteAction>[]);
+  for (final action in actions) {
+    final label = action.label.toLowerCase();
+    final keys = [
+      if (action.hint != null) action.hint!,
+      ...action.keywords,
+    ].join(' ').toLowerCase();
+    if (!terms.every((term) => label.contains(term) || keys.contains(term))) {
+      continue;
+    }
+    final words = label.split(_wordBreak);
+    final grade = label == needle
+        ? 0
+        : label.startsWith(needle)
+        ? 1
+        : words.contains(needle)
+        ? 2
+        : words.any((word) => word.startsWith(needle))
+        ? 3
+        : label.contains(needle)
+        ? 4
+        : terms.every(label.contains)
+        ? 5
+        : 6;
+    grades[grade].add(action);
+  }
+  return grades.expand((group) => group).toList();
 }
 
 /// One selectable action in the palette.
@@ -59,11 +105,13 @@ class CommandPalette extends StatefulWidget {
   const CommandPalette({
     required this.actions,
     required this.onSelected,
+    this.rawSessionLabel,
     super.key,
   });
 
   final List<PaletteAction> actions;
   final ValueChanged<PaletteAction> onSelected;
+  final String? rawSessionLabel;
 
   @override
   State<CommandPalette> createState() => CommandPaletteState();
@@ -93,23 +141,31 @@ class CommandPaletteState extends State<CommandPalette> {
   }
 
   void _filter(String text) {
-    final query = text.trim().toLowerCase();
-    if (query.isEmpty) {
-      _filtered = List<PaletteAction>.of(widget.actions);
-    } else {
-      _filtered = widget.actions.where((action) {
-        final haystack = <String>[
-          action.label,
-          if (action.hint != null) action.hint!,
-          ...action.keywords,
-        ].join(' ').toLowerCase();
-        return haystack.contains(query);
-      }).toList();
+    final query = text.trim();
+    _filtered = rankPaletteActions(widget.actions, query);
+    if (widget.rawSessionLabel != null &&
+        _storedSessionId.hasMatch(query) &&
+        !_filtered.any((a) => a.id == 'session:$query')) {
+      _filtered.insert(
+        0,
+        PaletteAction(
+          id: 'session:$query',
+          label: widget.rawSessionLabel!,
+          hint: query,
+          icon: Icons.forum_outlined,
+        ),
+      );
     }
-    _selectedIndex = _filtered.isEmpty
-        ? 0
-        : _selectedIndex.clamp(0, _filtered.length - 1);
-    setState(() {});
+    _selectedIndex = 0;
+  }
+
+  @override
+  void didUpdateWidget(CommandPalette oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final id = _filtered.elementAtOrNull(_selectedIndex)?.id;
+    _filter(_controller.text);
+    final index = _filtered.indexWhere((action) => action.id == id);
+    if (index >= 0) _selectedIndex = index;
   }
 
   void _close() {
@@ -201,12 +257,9 @@ class CommandPaletteState extends State<CommandPalette> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 560),
-                  child: body,
-                ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: body,
               ),
             ),
     );
@@ -257,10 +310,15 @@ class CommandPaletteState extends State<CommandPalette> {
               key: const Key('app-command-palette-query'),
               controller: _controller,
               autofocus: true,
-              onChanged: _filter,
+              onChanged: (text) => setState(() {
+                _filter(text);
+                if (_scroll.hasClients) _scroll.jumpTo(0);
+              }),
               onSubmitted: (_) => _selectCurrent(),
               decoration: InputDecoration(
-                hintText: context.sharedL10n.palette_filter_hint,
+                hintText: widget.rawSessionLabel == null
+                    ? context.sharedL10n.palette_filter_hint
+                    : context.sharedL10n.ng_h1pa_search_hint,
                 prefixIcon: const Icon(Icons.search),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
@@ -302,7 +360,6 @@ class CommandPaletteState extends State<CommandPalette> {
         children: [
           header,
           Expanded(child: list),
-          footer,
         ],
       );
     }

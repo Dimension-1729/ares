@@ -719,6 +719,356 @@ String billingPortalUrl(Map<String, dynamic>? state) {
 
 bool planChangeCanCommit(String? effect) => effect == 'scheduled';
 
+/// Immediate paid upgrades (`effect == 'charge_now'`) are only committable in
+/// the app when the account is signed in, remote spending is enabled and a
+/// payment method is on file (`hermes-agent/tui_gateway/contracts/
+/// billing_delegation_pets.py:238-298`).
+bool planUpgradeCanCommit(String? effect, Map<String, dynamic>? billing) =>
+    effect == 'charge_now' && billing != null && chargeAccountReady(billing);
+
+/// Formats integer cents (`amount_due_now_cents`) as `$X.YY USD`. Returns null
+/// when absent or negative so callers fall back to prorated copy.
+String? formatCentsUsd(Object? cents) {
+  final int? value;
+  if (cents is int) {
+    value = cents;
+  } else if (cents is num &&
+      cents.isFinite &&
+      cents == cents.truncateToDouble()) {
+    value = cents.toInt();
+  } else {
+    value = null;
+  }
+  if (value == null || value < 0) return null;
+  final dollars = value ~/ 100;
+  final remainder = (value % 100).toString().padLeft(2, '0');
+  return '\$$dollars.$remainder USD';
+}
+
+/// Validates a billing action URL (`recovery_url`, `portal_url`, step-up
+/// `verification_url`) before launching the system browser. Accepts HTTPS only,
+/// with a non-empty host, no embedded userinfo and no credential query keys.
+Uri? safeBillingActionUrl(Object? raw) {
+  final text = raw?.toString().trim() ?? '';
+  if (text.isEmpty) return null;
+  final uri = Uri.tryParse(text);
+  if (uri == null ||
+      !uri.hasScheme ||
+      uri.scheme != 'https' ||
+      uri.host.isEmpty ||
+      uri.userInfo.isNotEmpty ||
+      endpointQueryHasCredential(uri)) {
+    return null;
+  }
+  return uri;
+}
+
+/// True when a fail-open billing envelope refused because the gateway token
+/// lacks `billing:manage` (`tui_gateway/billing_view.py:32-33`).
+bool isBillingScopeRequired(Map<String, dynamic>? envelope) =>
+    envelope != null &&
+    envelope['ok'] == false &&
+    envelope['error']?.toString() == 'insufficient_scope';
+
+/// True when a fail-open billing envelope reports a revoked/expired portal
+/// session (`tui_gateway/billing_view.py:32-33`).
+bool isBillingAuthExpired(Map<String, dynamic>? envelope) {
+  if (envelope == null || envelope['ok'] != false) return false;
+  final error = envelope['error']?.toString();
+  return error == 'session_revoked' || error == 'remote_spending_revoked';
+}
+
+/// One dollar-usage bar from `usage.bars` or embedded `usage`
+/// (`hermes-agent/tui_gateway/contracts/billing_delegation_pets.py:39-53`).
+class BillingUsageBar {
+  final String kind;
+  final String remainingDisplay;
+  final String totalDisplay;
+  final String spentDisplay;
+  final int? pctUsed;
+  final double fillFraction;
+
+  const BillingUsageBar({
+    required this.kind,
+    required this.remainingDisplay,
+    required this.totalDisplay,
+    required this.spentDisplay,
+    required this.fillFraction,
+    this.pctUsed,
+  });
+
+  static BillingUsageBar? fromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final kind = raw['kind']?.toString().trim() ?? '';
+    if (kind != 'plan' && kind != 'topup') return null;
+    final remaining = raw['remaining_display']?.toString().trim() ?? '';
+    final total = raw['total_display']?.toString().trim() ?? '';
+    final spent = raw['spent_display']?.toString().trim() ?? '';
+    if (remaining.isEmpty || total.isEmpty) return null;
+    final fillRaw = raw['fill_fraction'];
+    final fillNum = fillRaw is num
+        ? fillRaw.toDouble()
+        : double.tryParse(fillRaw?.toString() ?? '');
+    if (fillNum == null || !fillNum.isFinite) return null;
+    final pctRaw = raw['pct_used'];
+    final pct = pctRaw is int
+        ? pctRaw
+        : (pctRaw is num && pctRaw.isFinite ? pctRaw.round() : null);
+    return BillingUsageBar(
+      kind: kind,
+      remainingDisplay: remaining,
+      totalDisplay: total,
+      spentDisplay: spent.isEmpty ? r'$0' : spent,
+      pctUsed: pct,
+      fillFraction: fillNum.clamp(0.0, 1.0),
+    );
+  }
+}
+
+/// Shared two-bar dollar usage model from `usage.bars` or embedded `usage`
+/// (`hermes-agent/tui_gateway/contracts/billing_delegation_pets.py:55-74`).
+class BillingUsageModel {
+  final bool available;
+  final String? status;
+  final String? planName;
+  final String? renewsAt;
+  final String? renewsDisplay;
+  final String? subscriptionRemainingDisplay;
+  final String? topupRemainingDisplay;
+  final String? totalSpendableDisplay;
+  final bool hasTopup;
+  final BillingUsageBar? planBar;
+  final BillingUsageBar? topupBar;
+
+  const BillingUsageModel({
+    required this.available,
+    this.status,
+    this.planName,
+    this.renewsAt,
+    this.renewsDisplay,
+    this.subscriptionRemainingDisplay,
+    this.topupRemainingDisplay,
+    this.totalSpendableDisplay,
+    this.hasTopup = false,
+    this.planBar,
+    this.topupBar,
+  });
+
+  bool get hasBars => available && (planBar != null || topupBar != null);
+
+  static String? _text(Object? value) {
+    final s = value?.toString().trim() ?? '';
+    return s.isEmpty ? null : s;
+  }
+
+  static BillingUsageModel? fromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final available = raw['available'] == true;
+    if (!available) return const BillingUsageModel(available: false);
+    return BillingUsageModel(
+      available: true,
+      status: _text(raw['status']),
+      planName: _text(raw['plan_name']),
+      renewsAt: _text(raw['renews_at']),
+      renewsDisplay: _text(raw['renews_display']),
+      subscriptionRemainingDisplay: _text(
+        raw['subscription_remaining_display'],
+      ),
+      topupRemainingDisplay: _text(raw['topup_remaining_display']),
+      totalSpendableDisplay: _text(raw['total_spendable_display']),
+      hasTopup: raw['has_topup'] == true,
+      planBar: BillingUsageBar.fromJson(raw['plan_bar']),
+      topupBar: BillingUsageBar.fromJson(raw['topup_bar']),
+    );
+  }
+}
+
+/// Device-flow verification details pushed by the gateway via
+/// `billing.step_up.verification` (`hermes-agent/tui_gateway/contracts/
+/// events.py:632-641`). Redacts `userCode` and URL path/query from `toString`.
+class BillingStepUpVerification {
+  final Uri verificationUri;
+  final String userCode;
+
+  const BillingStepUpVerification({
+    required this.verificationUri,
+    required this.userCode,
+  });
+
+  static BillingStepUpVerification? fromEventData(Map<String, dynamic> data) {
+    final uri = safeBillingActionUrl(data['verification_url']);
+    final code = data['user_code']?.toString().trim() ?? '';
+    if (uri == null || code.isEmpty) return null;
+    return BillingStepUpVerification(verificationUri: uri, userCode: code);
+  }
+
+  @override
+  String toString() =>
+      'BillingStepUpVerification(host: ${verificationUri.host})';
+}
+
+/// Pending period-end cancellation or downgrade on `subscription.state.current`
+/// that `subscription.resume` clears (`hermes-agent/tui_gateway/contracts/
+/// billing_delegation_pets.py:186-198,276-277`).
+class PendingSubscriptionChange {
+  final String? currentTierName;
+  final String? currentPriceDisplay;
+  final String? downgradeTierName;
+  final String? downgradeDisplay;
+  final bool cancelAtPeriodEnd;
+  final String? cancellationDisplay;
+
+  const PendingSubscriptionChange({
+    required this.cancelAtPeriodEnd,
+    this.currentTierName,
+    this.currentPriceDisplay,
+    this.downgradeTierName,
+    this.downgradeDisplay,
+    this.cancellationDisplay,
+  });
+
+  bool get isActive =>
+      cancelAtPeriodEnd ||
+      (downgradeTierName != null && downgradeTierName!.isNotEmpty);
+
+  static String? _text(Object? value) {
+    final s = value?.toString().trim() ?? '';
+    return s.isEmpty ? null : s;
+  }
+
+  static PendingSubscriptionChange? fromSubscriptionState(
+    Map<String, dynamic>? subscription,
+  ) {
+    if (subscription == null) return null;
+    final current = subscription['current'];
+    if (current is! Map) return null;
+    final cancelAtEnd = current['cancel_at_period_end'] == true;
+    final downgradeName = _text(current['pending_downgrade_tier_name']);
+    if (!cancelAtEnd && downgradeName == null) return null;
+
+    String? currentPrice;
+    final currentTierId = _text(current['tier_id']);
+    final tiers = subscription['tiers'];
+    if (tiers is List) {
+      for (final row in tiers) {
+        if (row is! Map) continue;
+        final matches =
+            row['is_current'] == true ||
+            (currentTierId != null &&
+                row['tier_id']?.toString() == currentTierId);
+        if (matches) {
+          currentPrice = _text(row['dollars_per_month_display']);
+          if (currentPrice != null) break;
+        }
+      }
+    }
+
+    return PendingSubscriptionChange(
+      currentTierName: _text(current['tier_name']),
+      currentPriceDisplay: currentPrice,
+      downgradeTierName: downgradeName,
+      downgradeDisplay:
+          _text(current['pending_downgrade_display']) ??
+          _text(current['pending_downgrade_at']),
+      cancelAtPeriodEnd: cancelAtEnd,
+      cancellationDisplay:
+          _text(current['cancellation_effective_display']) ??
+          _text(current['cancellation_effective_at']),
+    );
+  }
+}
+
+/// Classification of a `subscription.upgrade` RPC response
+/// (`hermes-agent/tui_gateway/contracts/billing_delegation_pets.py:285-298`,
+/// `hermes_cli/cli_billing_mixin.py:31-37,590-602`).
+enum SubscriptionUpgradeKind {
+  upgraded,
+  alreadyOnTier,
+  requiresAction,
+  paymentFailed,
+  refused,
+  unknown,
+}
+
+class SubscriptionUpgradeOutcome {
+  final SubscriptionUpgradeKind kind;
+  final String? targetTierName;
+  final Uri? recoveryUri;
+  final String? reason;
+  final String? error;
+  final String? idempotencyKey;
+
+  const SubscriptionUpgradeOutcome({
+    required this.kind,
+    this.targetTierName,
+    this.recoveryUri,
+    this.reason,
+    this.error,
+    this.idempotencyKey,
+  });
+
+  static String? _text(Object? value) {
+    final s = value?.toString().trim() ?? '';
+    return s.isEmpty ? null : s;
+  }
+
+  static SubscriptionUpgradeOutcome fromResponse(Map<String, dynamic> result) {
+    final key = _text(result['idempotency_key']);
+    final recovery =
+        safeBillingActionUrl(result['recovery_url']) ??
+        safeBillingActionUrl(result['portal_url']);
+    if (result['ok'] == false) {
+      return SubscriptionUpgradeOutcome(
+        kind: SubscriptionUpgradeKind.refused,
+        recoveryUri: recovery,
+        reason: _text(result['message']) ?? _text(result['reason']),
+        error: _text(result['error']),
+        idempotencyKey: key,
+      );
+    }
+    final status = _text(result['status']);
+    final targetName = _text(result['target_tier_name']);
+    final reason = _text(result['reason']) ?? _text(result['message']);
+    return switch (status) {
+      'upgraded' => SubscriptionUpgradeOutcome(
+        kind: SubscriptionUpgradeKind.upgraded,
+        targetTierName: targetName,
+        idempotencyKey: key,
+      ),
+      'already_on_tier' => SubscriptionUpgradeOutcome(
+        kind: SubscriptionUpgradeKind.alreadyOnTier,
+        targetTierName: targetName,
+        idempotencyKey: key,
+      ),
+      'requires_action' => SubscriptionUpgradeOutcome(
+        kind: SubscriptionUpgradeKind.requiresAction,
+        targetTierName: targetName,
+        recoveryUri: recovery,
+        reason: reason,
+        idempotencyKey: key,
+      ),
+      'payment_failed' => SubscriptionUpgradeOutcome(
+        kind: SubscriptionUpgradeKind.paymentFailed,
+        targetTierName: targetName,
+        recoveryUri: recovery,
+        reason: reason,
+        idempotencyKey: key,
+      ),
+      _ => SubscriptionUpgradeOutcome(
+        kind: SubscriptionUpgradeKind.unknown,
+        targetTierName: targetName,
+        recoveryUri: recovery,
+        reason: reason,
+        idempotencyKey: key,
+      ),
+    };
+  }
+}
+
+/// Transport/timeout errors on `subscription.upgrade` are indeterminate because
+/// the server may already have charged Stripe; retries must reuse the same key.
+bool upgradeSendIsAmbiguous(Object error) => chargeSendIsAmbiguous(error);
+
 /// Team plans are changed on the portal. Personal plans still need the
 /// gateway's can_change_plan flag.
 bool plansChangeInApp(Map<String, dynamic>? subscription) {

@@ -107,3 +107,42 @@ Each request captures the bound target before its first await and checks
 `_owns(target)` after every await. A reply that lands after the connection
 changed is dropped: the form closes, nothing more is sent, nothing is
 reported.
+
+## Group rooms
+
+Hosted group rooms (`lib/core/bots/room_medallion.dart`,
+`lib/core/bots/room_image_store.dart`,
+`lib/core/screens/room_settings_screen.dart`) share the Pantheon coin visual
+language with individual agent avatars.
+
+### Room image
+
+- **Default image (`RoomMedallion`)**: draws the room's members' own faces
+  (uploaded pictures or Pantheon god medallions, falling back to the default
+  god medallion for any member absent from the roster) evenly around a circle
+  inside the raised coin rim. One member sits centred; two to six sit on the
+  ring; more than six show the first five faces plus a `+N` disc, in roster
+  order.
+- **Custom image (device only)**: users can choose a custom picture (using the
+  same picker and PNG normalisation pipeline as agent avatars) or switch back
+  to member faces in both the create-room sheet and Room settings. Because
+  Hermes's hosted-room schema (`tui_gateway/contracts/groups_bot_relay.py`) has
+  no image or metadata field on a room, custom room images are kept locally on
+  the viewing device in `SharedPreferences` under
+  `ares.room_images.<connectionId>` (capped at 256 KiB per image, 64 rooms and
+  2 MiB total per connection, excluded from configuration backups just like
+  `ares.pantheon.<connectionId>`). Disbanding a room removes its stored image.
+
+### Room settings and gateway methods
+
+Room settings open from the room screen's app bar or from a room row's overflow
+menu / long-press in the Agents roster. Each server-backed section appears only
+when `groups.capabilities.methods` advertises its method:
+
+| Setting | Method | Notes |
+|---|---|---|
+| Room name | `groups.rename` | Renames the room with a UUID `event_id`. |
+| Room context (purpose, shared notes, who replies: Everyone / Lead / Auto, and lead member) | `groups.context` | Loaded from `groups.state`; members see changes from the next message. Also available collapsed under **Room context** in the create-room sheet (sent only when filled in; a failed context write opens the created room and reports the error). |
+| Members | `groups.members.update` | Sends the room's current `revision` as `expected_revision` and preserves existing member identities and peer seats. **Requires an idle room**: busy refusals are shown verbatim, and revision conflicts reload the latest room state. |
+| Disband room | `groups.disband` | Behind a confirmation dialog. **Permanent and cannot be undone**: stops running room work, tombstones the room on the server, removes the local room image, leaves the room screen and refreshes the roster. |
+

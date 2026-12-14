@@ -179,7 +179,7 @@ void main() {
   }
 
   testWidgets('request.cancel for a chat that is not open clears the '
-      'highlight and never notifies', (tester) async {
+      'highlight and cancels its unseen-chat alert', (tester) async {
     await pumpMain(tester);
     gateway.debugRequest(_request(_clarify('srq-other', 'rt-other')));
     await tester.pump();
@@ -197,12 +197,17 @@ void main() {
       await background(tester);
       await foreground(tester);
     }
-    expect(questions(), isEmpty, reason: '${sink.shown.map((n) => n.title)}');
+    // The launch landing does not make an unrelated chat visible. It may
+    // alert once while waiting; authoritative withdrawal cancels that alert.
+    expect(questions(), hasLength(1));
+    expect(sink.cancelled, contains(questions().single.id));
     await unmount(tester);
   });
 
   testWidgets('a question answered elsewhere without request.cancel is '
-      're-validated before backgrounding and never notifies', (tester) async {
+      're-validated before backgrounding and cancels its unseen-chat alert', (
+    tester,
+  ) async {
     await pumpMain(tester);
     gateway.open['rt2'] = [_clarify('srq-2', 'rt2')];
     gateway.debugRequest(_request(_clarify('srq-2', 'rt2')));
@@ -219,7 +224,10 @@ void main() {
       );
     }
 
-    expect(questions(), isEmpty, reason: '${sink.shown.map((n) => n.title)}');
+    // The launch landing does not make an unrelated chat visible. It may
+    // alert once while waiting; authoritative withdrawal cancels that alert.
+    expect(questions(), hasLength(1));
+    expect(sink.cancelled, contains(questions().single.id));
     expect(gateway.needsYou, isEmpty, reason: 'the yellow highlight clears');
     expect(attention(tester, 'rt2'), isNot(NgChatAttention.waiting));
     expect(gateway.calls, contains('session.events.since'));
@@ -244,7 +252,11 @@ void main() {
     }
 
     expect(questions(), hasLength(1), reason: 'exactly once per request');
-    expect(sink.cancelled, contains(questions().single.id));
+    expect(
+      sink.cancelled,
+      isNot(contains(questions().single.id)),
+      reason: 'returning to the landing is not viewing the waiting chat',
+    );
     expect(gateway.needsYou, {'rt3'}, reason: 'it is still waiting');
     await unmount(tester);
   });

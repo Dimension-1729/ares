@@ -2,7 +2,7 @@
 // - 'Session history' and 'Import Claude or Codex' come from ARB in Classic,
 //   NextGen and SessionHistoryPage (never hard-coded in UI files).
 // - Every new history string (including mandatory ng_ keys) is translated in
-//   all 13 non-English ARB catalogues.
+//   all 14 non-English ARB catalogues.
 // - Shared rewind dialogs render in a non-English locale in both Classic
 //   (generated delegate present) and NextGen (ambient locale via sharedL10n).
 import 'dart:convert';
@@ -32,7 +32,7 @@ const _historyKeys = [
 ];
 
 void main() {
-  test('every history ARB key is translated in all 13 non-English locales', () {
+  test('every history ARB key is translated in all 14 non-English locales', () {
     final dir = Directory('lib/l10n');
     final en =
         jsonDecode(File('${dir.path}/app_en.arb').readAsStringSync())
@@ -51,7 +51,7 @@ void main() {
             )
             .toList()
           ..sort((a, b) => a.path.compareTo(b.path));
-    expect(localeFiles, hasLength(13));
+    expect(localeFiles, hasLength(14));
 
     for (final file in localeFiles) {
       final map = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;

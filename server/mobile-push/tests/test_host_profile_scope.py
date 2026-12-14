@@ -109,7 +109,15 @@ def mounted(env, monkeypatch):
     finally:
         hermes_constants.reset_hermes_home_override(token)
     loaded = sys.modules["hermes_dashboard_plugin_mobile-push"]
-    assert len(loaded.router.routes) == 5
+    assert len(loaded.router.routes) == 6
+    assert {(route.path, frozenset(route.methods)) for route in loaded.router.routes} == {
+        ("/capabilities", frozenset({"GET"})),
+        ("/groups/{room_id}", frozenset({"GET"})),
+        ("/registrations/{installation_id}", frozenset({"PUT"})),
+        ("/registrations/{installation_id}/confirm", frozenset({"POST"})),
+        ("/registrations/{installation_id}", frozenset({"DELETE"})),
+        ("/events", frozenset({"GET"})),
+    }
     monkeypatch.setattr(sys.modules[loaded._name + ".transport"], "resolve_addresses", env.lookup)
     with TestClient(app) as client:
         for name, home in homes.items():

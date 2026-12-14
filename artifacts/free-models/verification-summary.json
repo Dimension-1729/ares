@@ -1,0 +1,42 @@
+{
+  "analysis": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-analyze.log",
+    "result": "No issues found! (ran in 4.9s)"
+  },
+  "focused_flutter": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-focused-complete.log",
+    "result": "00:15 +194 ~1: All tests passed!"
+  },
+  "parked_flutter": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-parked.log",
+    "result": "00:00 +1: All tests passed!"
+  },
+  "ios_typecheck": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-ios-typecheck.log",
+    "result": "iOS SceneDelegate + AresApple Swift type-check against the real Flutter.framework (arm64-apple-ios15.0-simulator)"
+  },
+  "ios_simulator_build": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-ios-build.log",
+    "result": "\u2713 Built build/ios/iphonesimulator/Runner.app"
+  },
+  "android_debug_build": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-android-build.log",
+    "result": "\u2713 Built build/app/outputs/flutter-apk/app-debug.apk"
+  },
+  "android_runtime": {
+    "log": "/Volumes/Storage/Hermes/workspace/ares-h1-parity/logs/free-models-emulator-smoke.log",
+    "result": "PASS: OS job -> headless Dart -> silent real catalogue seed -> controlled baseline delta local notification -> opted-out native preflight cancellation"
+  },
+  "version": "version: 5.2.4+6031",
+  "android_runtime_detail": {
+    "serial": "emulator-5582",
+    "apk_sha256": "b443a72d653dbba44d95dd9c98ecedf8f53d805bf6c2acb6401dbe02874d9a4b",
+    "avd": "AresShowcase35",
+    "production_entrypoint": true,
+    "silent_seed": true,
+    "physical_local_alert_from_controlled_baseline_delta": true,
+    "model_id": "meta/muse-ember-1.1:free",
+    "optout_preflight_cancelled_job": true,
+    "limits": "Loopback metadata fixture; real public catalogue. Forced OS job invocation, not natural timing or physical-device force-stop delivery."
+  }
+}

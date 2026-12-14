@@ -1,0 +1,973 @@
+{
+  "apkSha256": "4c8391b37d30a7f9d8bd10807cc1e318e9cb29ecce55a2fca023ee9aeb0e1a91",
+  "package": "com.hermesagent.hermes_android",
+  "serial": "emulator-5584",
+  "avd": "AresShowcase35",
+  "deviceAbi": "arm64-v8a",
+  "physicalInput": [
+    {
+      "phase": "cold-delayed",
+      "statusAtInput": "loading",
+      "hostInputToPopMs": 277.83,
+      "events": {
+        "event": "back-completed",
+        "phase": "cold-delayed",
+        "atMs": 1121,
+        "elapsedMs": 656,
+        "maxHeartbeatGapMs": 282,
+        "heartbeatTicks": 8
+      }
+    },
+    {
+      "phase": "reopen-inflight",
+      "statusAtInput": "loading",
+      "hostInputToPopMs": 188.09,
+      "events": {
+        "event": "back-completed",
+        "phase": "reopen-inflight",
+        "atMs": 1632,
+        "elapsedMs": 427,
+        "maxHeartbeatGapMs": 135,
+        "heartbeatTicks": 15
+      }
+    },
+    {
+      "phase": "accepting-catalogue",
+      "statusAtInput": "ready",
+      "hostInputToPopMs": 46.04,
+      "events": {
+        "event": "back-completed",
+        "phase": "accepting-catalogue",
+        "atMs": 4542,
+        "elapsedMs": 2808,
+        "maxHeartbeatGapMs": 196,
+        "heartbeatTicks": 122
+      }
+    }
+  ],
+  "warmAdditionalMetadataReads": 0,
+  "processingBackWasPending": true,
+  "runtime": {
+    "profileMode": true,
+    "phase": "warm-reopen",
+    "reads": {
+      "plugins.manage/list": 1,
+      "/api/skills": 1,
+      "/api/skills/hub/official": 1,
+      "/api/dashboard/plugins/catalog": 1,
+      "/api/skills/hub/sources": 1
+    },
+    "heartbeatTicks": 35,
+    "maxHeartbeatGapMs": 136,
+    "catalogueStatus": "ready",
+    "cached": true,
+    "frames": [
+      {
+        "phase": "cold-delayed",
+        "atMs": 496,
+        "buildUs": 720,
+        "rasterUs": 30025,
+        "totalUs": 480665
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 835,
+        "buildUs": 6762,
+        "rasterUs": 15151,
+        "totalUs": 31717
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 1645,
+        "buildUs": 9511,
+        "rasterUs": 492238,
+        "totalUs": 818590
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 1645,
+        "buildUs": 99374,
+        "rasterUs": 205591,
+        "totalUs": 691311
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 1645,
+        "buildUs": 6039,
+        "rasterUs": 113700,
+        "totalUs": 322029
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2141,
+        "buildUs": 6425,
+        "rasterUs": 82611,
+        "totalUs": 188174
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2141,
+        "buildUs": 1245,
+        "rasterUs": 254107,
+        "totalUs": 342863
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2141,
+        "buildUs": 8893,
+        "rasterUs": 157489,
+        "totalUs": 400449
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2538,
+        "buildUs": 9402,
+        "rasterUs": 154589,
+        "totalUs": 305714
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2538,
+        "buildUs": 736,
+        "rasterUs": 159737,
+        "totalUs": 299082
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2538,
+        "buildUs": 14157,
+        "rasterUs": 80865,
+        "totalUs": 230149
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 615,
+        "rasterUs": 83659,
+        "totalUs": 165248
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 345,
+        "rasterUs": 86642,
+        "totalUs": 168754
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 750,
+        "rasterUs": 91953,
+        "totalUs": 177478
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 1039,
+        "rasterUs": 80352,
+        "totalUs": 174688
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3085,
+        "buildUs": 161337,
+        "rasterUs": 7395,
+        "totalUs": 210841
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3085,
+        "buildUs": 143,
+        "rasterUs": 73594,
+        "totalUs": 75847
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 3805,
+        "rasterUs": 1897,
+        "totalUs": 6377
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 364,
+        "rasterUs": 13908,
+        "totalUs": 18398
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 443,
+        "rasterUs": 13584,
+        "totalUs": 15904
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 378,
+        "rasterUs": 10680,
+        "totalUs": 38696
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 300,
+        "rasterUs": 80852,
+        "totalUs": 86362
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4131,
+        "buildUs": 445,
+        "rasterUs": 93301,
+        "totalUs": 163510
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4131,
+        "buildUs": 389,
+        "rasterUs": 109111,
+        "totalUs": 189413
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4451,
+        "buildUs": 184988,
+        "rasterUs": 2419,
+        "totalUs": 190496
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4451,
+        "buildUs": 389,
+        "rasterUs": 35730,
+        "totalUs": 61800
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 4705,
+        "buildUs": 877,
+        "rasterUs": 2943,
+        "totalUs": 5590
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 4837,
+        "buildUs": 127945,
+        "rasterUs": 6158,
+        "totalUs": 136629
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 5247,
+        "buildUs": 124175,
+        "rasterUs": 6324,
+        "totalUs": 134497
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 5247,
+        "buildUs": 1622,
+        "rasterUs": 226867,
+        "totalUs": 230871
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 5247,
+        "buildUs": 1251,
+        "rasterUs": 175833,
+        "totalUs": 390372
+      }
+    ],
+    "events": [
+      {
+        "event": "shell-painted",
+        "phase": "shell",
+        "atMs": 0,
+        "profileMode": true,
+        "fixtureBytes": 2393001,
+        "fontFamily": "Geist"
+      },
+      {
+        "event": "open",
+        "phase": "cold-delayed",
+        "atMs": 465,
+        "cached": false,
+        "reads": {}
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "cold-delayed",
+        "atMs": 490,
+        "elapsedMs": 25
+      },
+      {
+        "event": "catalogue-request-held",
+        "phase": "cold-delayed",
+        "atMs": 834
+      },
+      {
+        "event": "back-completed",
+        "phase": "cold-delayed",
+        "atMs": 1121,
+        "elapsedMs": 656,
+        "maxHeartbeatGapMs": 282,
+        "heartbeatTicks": 8
+      },
+      {
+        "event": "open",
+        "phase": "reopen-inflight",
+        "atMs": 1205,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "reopen-inflight",
+        "atMs": 1333,
+        "elapsedMs": 128
+      },
+      {
+        "event": "metadata-released",
+        "phase": "reopen-inflight",
+        "atMs": 1480
+      },
+      {
+        "event": "back-completed",
+        "phase": "reopen-inflight",
+        "atMs": 1632,
+        "elapsedMs": 427,
+        "maxHeartbeatGapMs": 135,
+        "heartbeatTicks": 15
+      },
+      {
+        "event": "open",
+        "phase": "accepting-catalogue",
+        "atMs": 1734,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "accepting-catalogue",
+        "atMs": 1767,
+        "elapsedMs": 33
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "accepting-catalogue",
+        "atMs": 2810,
+        "elapsedMs": 1076,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "catalogue-painted",
+        "phase": "accepting-catalogue",
+        "atMs": 2977,
+        "rows": 3000
+      },
+      {
+        "event": "warm-getters",
+        "phase": "accepting-catalogue",
+        "atMs": 3673,
+        "rows": 3000,
+        "projectionUs": 1,
+        "rankingUs": 60986,
+        "recommendations": 16
+      },
+      {
+        "event": "warm-getters",
+        "phase": "accepting-catalogue",
+        "atMs": 3722,
+        "rows": 3000,
+        "projectionUs": 0,
+        "rankingUs": 45370,
+        "recommendations": 16
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 3724,
+        "elapsedUs": 11
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 4143,
+        "elapsedUs": 25
+      },
+      {
+        "event": "back-completed",
+        "phase": "accepting-catalogue",
+        "atMs": 4542,
+        "elapsedMs": 2808,
+        "maxHeartbeatGapMs": 196,
+        "heartbeatTicks": 122
+      },
+      {
+        "event": "open",
+        "phase": "warm-reopen",
+        "atMs": 4561,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "warm-reopen",
+        "atMs": 4704,
+        "elapsedMs": 142
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "warm-reopen",
+        "atMs": 4704,
+        "elapsedMs": 142,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "catalogue-painted",
+        "phase": "warm-reopen",
+        "atMs": 4835,
+        "rows": 3000
+      }
+    ]
+  },
+  "frameSummary": {
+    "cold-delayed": {
+      "buildUs": {
+        "count": 2,
+        "median": 3741.0,
+        "max": 6762,
+        "p95": 720
+      },
+      "rasterUs": {
+        "count": 2,
+        "median": 22588.0,
+        "max": 30025,
+        "p95": 15151
+      },
+      "totalUs": {
+        "count": 2,
+        "median": 256191.0,
+        "max": 480665,
+        "p95": 31717
+      }
+    },
+    "reopen-inflight": {
+      "buildUs": {
+        "count": 3,
+        "median": 9511,
+        "max": 99374,
+        "p95": 9511
+      },
+      "rasterUs": {
+        "count": 3,
+        "median": 205591,
+        "max": 492238,
+        "p95": 205591
+      },
+      "totalUs": {
+        "count": 3,
+        "median": 691311,
+        "max": 818590,
+        "p95": 691311
+      }
+    },
+    "accepting-catalogue": {
+      "buildUs": {
+        "count": 21,
+        "median": 736,
+        "max": 184988,
+        "p95": 161337
+      },
+      "rasterUs": {
+        "count": 21,
+        "median": 80865,
+        "max": 254107,
+        "p95": 159737
+      },
+      "totalUs": {
+        "count": 21,
+        "median": 174688,
+        "max": 400449,
+        "p95": 342863
+      }
+    },
+    "warm-reopen": {
+      "buildUs": {
+        "count": 5,
+        "median": 1622,
+        "max": 127945,
+        "p95": 124175
+      },
+      "rasterUs": {
+        "count": 5,
+        "median": 6324,
+        "max": 226867,
+        "p95": 175833
+      },
+      "totalUs": {
+        "count": 5,
+        "median": 136629,
+        "max": 390372,
+        "p95": 230871
+      }
+    }
+  },
+  "crashLog": "",
+  "qualifiedPass": true,
+  "finalStatus": {
+    "profileMode": true,
+    "phase": "warm-reopen",
+    "reads": {
+      "plugins.manage/list": 1,
+      "/api/skills": 1,
+      "/api/skills/hub/official": 1,
+      "/api/dashboard/plugins/catalog": 1,
+      "/api/skills/hub/sources": 1
+    },
+    "heartbeatTicks": 55,
+    "maxHeartbeatGapMs": 136,
+    "catalogueStatus": "ready",
+    "cached": true,
+    "frames": [
+      {
+        "phase": "cold-delayed",
+        "atMs": 496,
+        "buildUs": 720,
+        "rasterUs": 30025,
+        "totalUs": 480665
+      },
+      {
+        "phase": "cold-delayed",
+        "atMs": 835,
+        "buildUs": 6762,
+        "rasterUs": 15151,
+        "totalUs": 31717
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 1645,
+        "buildUs": 9511,
+        "rasterUs": 492238,
+        "totalUs": 818590
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 1645,
+        "buildUs": 99374,
+        "rasterUs": 205591,
+        "totalUs": 691311
+      },
+      {
+        "phase": "reopen-inflight",
+        "atMs": 1645,
+        "buildUs": 6039,
+        "rasterUs": 113700,
+        "totalUs": 322029
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2141,
+        "buildUs": 6425,
+        "rasterUs": 82611,
+        "totalUs": 188174
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2141,
+        "buildUs": 1245,
+        "rasterUs": 254107,
+        "totalUs": 342863
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2141,
+        "buildUs": 8893,
+        "rasterUs": 157489,
+        "totalUs": 400449
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2538,
+        "buildUs": 9402,
+        "rasterUs": 154589,
+        "totalUs": 305714
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2538,
+        "buildUs": 736,
+        "rasterUs": 159737,
+        "totalUs": 299082
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2538,
+        "buildUs": 14157,
+        "rasterUs": 80865,
+        "totalUs": 230149
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 615,
+        "rasterUs": 83659,
+        "totalUs": 165248
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 345,
+        "rasterUs": 86642,
+        "totalUs": 168754
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 750,
+        "rasterUs": 91953,
+        "totalUs": 177478
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 2978,
+        "buildUs": 1039,
+        "rasterUs": 80352,
+        "totalUs": 174688
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3085,
+        "buildUs": 161337,
+        "rasterUs": 7395,
+        "totalUs": 210841
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3085,
+        "buildUs": 143,
+        "rasterUs": 73594,
+        "totalUs": 75847
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 3805,
+        "rasterUs": 1897,
+        "totalUs": 6377
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 364,
+        "rasterUs": 13908,
+        "totalUs": 18398
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 443,
+        "rasterUs": 13584,
+        "totalUs": 15904
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 378,
+        "rasterUs": 10680,
+        "totalUs": 38696
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 3927,
+        "buildUs": 300,
+        "rasterUs": 80852,
+        "totalUs": 86362
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4131,
+        "buildUs": 445,
+        "rasterUs": 93301,
+        "totalUs": 163510
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4131,
+        "buildUs": 389,
+        "rasterUs": 109111,
+        "totalUs": 189413
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4451,
+        "buildUs": 184988,
+        "rasterUs": 2419,
+        "totalUs": 190496
+      },
+      {
+        "phase": "accepting-catalogue",
+        "atMs": 4451,
+        "buildUs": 389,
+        "rasterUs": 35730,
+        "totalUs": 61800
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 4705,
+        "buildUs": 877,
+        "rasterUs": 2943,
+        "totalUs": 5590
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 4837,
+        "buildUs": 127945,
+        "rasterUs": 6158,
+        "totalUs": 136629
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 5247,
+        "buildUs": 124175,
+        "rasterUs": 6324,
+        "totalUs": 134497
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 5247,
+        "buildUs": 1622,
+        "rasterUs": 226867,
+        "totalUs": 230871
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 5247,
+        "buildUs": 1251,
+        "rasterUs": 175833,
+        "totalUs": 390372
+      },
+      {
+        "phase": "warm-reopen",
+        "atMs": 5522,
+        "buildUs": 1936,
+        "rasterUs": 169065,
+        "totalUs": 343162
+      }
+    ],
+    "events": [
+      {
+        "event": "shell-painted",
+        "phase": "shell",
+        "atMs": 0,
+        "profileMode": true,
+        "fixtureBytes": 2393001,
+        "fontFamily": "Geist"
+      },
+      {
+        "event": "open",
+        "phase": "cold-delayed",
+        "atMs": 465,
+        "cached": false,
+        "reads": {}
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "cold-delayed",
+        "atMs": 490,
+        "elapsedMs": 25
+      },
+      {
+        "event": "catalogue-request-held",
+        "phase": "cold-delayed",
+        "atMs": 834
+      },
+      {
+        "event": "back-completed",
+        "phase": "cold-delayed",
+        "atMs": 1121,
+        "elapsedMs": 656,
+        "maxHeartbeatGapMs": 282,
+        "heartbeatTicks": 8
+      },
+      {
+        "event": "open",
+        "phase": "reopen-inflight",
+        "atMs": 1205,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "reopen-inflight",
+        "atMs": 1333,
+        "elapsedMs": 128
+      },
+      {
+        "event": "metadata-released",
+        "phase": "reopen-inflight",
+        "atMs": 1480
+      },
+      {
+        "event": "back-completed",
+        "phase": "reopen-inflight",
+        "atMs": 1632,
+        "elapsedMs": 427,
+        "maxHeartbeatGapMs": 135,
+        "heartbeatTicks": 15
+      },
+      {
+        "event": "open",
+        "phase": "accepting-catalogue",
+        "atMs": 1734,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "accepting-catalogue",
+        "atMs": 1767,
+        "elapsedMs": 33
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "accepting-catalogue",
+        "atMs": 2810,
+        "elapsedMs": 1076,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "catalogue-painted",
+        "phase": "accepting-catalogue",
+        "atMs": 2977,
+        "rows": 3000
+      },
+      {
+        "event": "warm-getters",
+        "phase": "accepting-catalogue",
+        "atMs": 3673,
+        "rows": 3000,
+        "projectionUs": 1,
+        "rankingUs": 60986,
+        "recommendations": 16
+      },
+      {
+        "event": "warm-getters",
+        "phase": "accepting-catalogue",
+        "atMs": 3722,
+        "rows": 3000,
+        "projectionUs": 0,
+        "rankingUs": 45370,
+        "recommendations": 16
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 3724,
+        "elapsedUs": 11
+      },
+      {
+        "event": "filter-callback",
+        "phase": "accepting-catalogue",
+        "atMs": 4143,
+        "elapsedUs": 25
+      },
+      {
+        "event": "back-completed",
+        "phase": "accepting-catalogue",
+        "atMs": 4542,
+        "elapsedMs": 2808,
+        "maxHeartbeatGapMs": 196,
+        "heartbeatTicks": 122
+      },
+      {
+        "event": "open",
+        "phase": "warm-reopen",
+        "atMs": 4561,
+        "cached": true,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "first-route-frame",
+        "phase": "warm-reopen",
+        "atMs": 4704,
+        "elapsedMs": 142
+      },
+      {
+        "event": "catalogue-ready",
+        "phase": "warm-reopen",
+        "atMs": 4704,
+        "elapsedMs": 142,
+        "reads": {
+          "plugins.manage/list": 1,
+          "/api/skills": 1,
+          "/api/skills/hub/official": 1,
+          "/api/dashboard/plugins/catalog": 1,
+          "/api/skills/hub/sources": 1
+        }
+      },
+      {
+        "event": "catalogue-painted",
+        "phase": "warm-reopen",
+        "atMs": 4835,
+        "rows": 3000
+      }
+    ]
+  }
+}

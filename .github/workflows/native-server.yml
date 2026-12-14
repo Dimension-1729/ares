@@ -25,6 +25,16 @@ jobs:
           flutter-version: '3.44.0'
           channel: stable
           cache: true
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: native/tailscale/go.sum
+      - name: Set up pinned Android command-line tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: platform-tools
+      - name: Install pinned Tailscale NDK
+        run: sdkmanager 'ndk;28.2.13676358'
       - name: Install Flutter dependencies
         run: flutter pub get
       - name: Configure CI SDK locations

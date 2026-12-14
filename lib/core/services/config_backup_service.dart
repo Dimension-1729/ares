@@ -8,7 +8,9 @@ import 'client_certificate_service.dart';
 import 'config_backup.dart';
 import 'connection_manager.dart';
 import 'local_chat_pin_store.dart';
+import 'session_source_filter_preference.dart';
 import 'theme_preference.dart';
+import 'verbose_mode_preference.dart';
 
 /// How an imported backup is applied to the connections already on the device.
 enum ConfigImportMode {
@@ -267,6 +269,8 @@ class ConfigBackupService {
     // written: the settings card and any open chat took their copy at build
     // time and would otherwise keep showing the pre-import value.
     ChatDensityStore(_preferences).read();
+    VerboseModePreferenceStore.read(_preferences);
+    sessionSourceFilterChanges.value++;
 
     return ConfigImportResult(
       connectionsAdded: added,

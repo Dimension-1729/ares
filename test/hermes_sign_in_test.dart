@@ -276,6 +276,153 @@ void main() {
       expect(vault.sessionFor(base)?.refreshToken, 'rt2');
       expect(store.values.values.join(), contains('rt2'));
     });
+
+    test(
+      'non-refreshable Cloud agent pass clears locally without calling /auth/native/refresh',
+      () async {
+        final store = MemorySignInSecretStore();
+        HermesSignInVault.resetForTesting(store);
+        final vault = HermesSignInVault.instance;
+        const base = 'https://agent-1.cloud.example';
+        await vault.setSession(
+          base,
+          const NativeSession(
+            accessToken: 'cloud-pass-1',
+            refreshToken: '',
+            expiresAt: 100,
+            provider: cloudAgentTokenProvider,
+            userId: 'agt_123',
+          ),
+        );
+        expect(vault.sessionFor(base)?.isExpiring, isFalse);
+        var refreshCalls = 0;
+        final client = MockClient((request) async {
+          refreshCalls++;
+          return http.Response('{}', 200);
+        });
+        // A stale 401 from an older pass must not evict the current pass.
+        final kept = await vault.refresh(
+          base,
+          client: client,
+          expiredAccessToken: 'cloud-pass-old',
+        );
+        expect(kept?.accessToken, 'cloud-pass-1');
+        expect(refreshCalls, 0);
+
+        // When the current non-refreshable pass is rejected, forget it locally.
+        final cleared = await vault.refresh(
+          base,
+          client: client,
+          expiredAccessToken: 'cloud-pass-1',
+        );
+        expect(cleared, isNull);
+        expect(refreshCalls, 0);
+        expect(vault.sessionFor(base), isNull);
+        expect(store.values, isEmpty);
+      },
+    );
+
+    test(
+      'concurrent native refresh calls share one flight without replaying refresh tokens',
+      () async {
+        final store = MemorySignInSecretStore();
+        HermesSignInVault.resetForTesting(store);
+        final vault = HermesSignInVault.instance;
+        const base = 'http://10.0.0.5:9119';
+        await vault.setSession(
+          base,
+          const NativeSession(
+            accessToken: 'old-at',
+            refreshToken: 'rt-1',
+            expiresAt: 10,
+            provider: 'oidc',
+          ),
+        );
+        var refreshCalls = 0;
+        final client = MockClient((request) async {
+          refreshCalls++;
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          return http.Response(
+            jsonEncode({
+              'access_token': 'new-at',
+              'refresh_token': 'rt-2',
+              'expires_at': 9999999999,
+              'provider': 'oidc',
+            }),
+            200,
+          );
+        });
+        final results = await Future.wait([
+          vault.refresh(base, client: client, expiredAccessToken: 'old-at'),
+          vault.refresh(base, client: client, expiredAccessToken: 'old-at'),
+        ]);
+        expect(refreshCalls, 1);
+        expect(results[0]?.accessToken, 'new-at');
+        expect(results[1]?.accessToken, 'new-at');
+        expect(vault.sessionFor(base)?.refreshToken, 'rt-2');
+      },
+    );
+
+    test(
+      'native refresh 401 clears stored session and 503 preserves it with backoff',
+      () async {
+        final store = MemorySignInSecretStore();
+        HermesSignInVault.resetForTesting(store);
+        final vault = HermesSignInVault.instance;
+        const base = 'http://10.0.0.5:9119';
+        await vault.setSession(
+          base,
+          const NativeSession(
+            accessToken: 'at-503',
+            refreshToken: 'rt-503',
+            expiresAt: 10,
+            provider: 'oidc',
+          ),
+        );
+        var calls = 0;
+        final transientClient = MockClient((_) async {
+          calls++;
+          return http.Response('unavailable', 503);
+        });
+        await expectLater(
+          vault.refresh(
+            base,
+            client: transientClient,
+            expiredAccessToken: 'at-503',
+          ),
+          throwsA(isA<Object>()),
+        );
+        expect(vault.sessionFor(base)?.accessToken, 'at-503');
+        // Backoff prevents immediate second hit for the same access token.
+        await expectLater(
+          vault.refresh(
+            base,
+            client: transientClient,
+            expiredAccessToken: 'at-503',
+          ),
+          throwsA(isA<Object>()),
+        );
+        expect(calls, 1);
+
+        // 401 on a fresh session clears it cleanly.
+        await vault.setSession(
+          base,
+          const NativeSession(
+            accessToken: 'at-401',
+            refreshToken: 'rt-401',
+            expiresAt: 10,
+            provider: 'oidc',
+          ),
+        );
+        final rejected = await vault.refresh(
+          base,
+          client: MockClient((_) async => http.Response('', 401)),
+          expiredAccessToken: 'at-401',
+        );
+        expect(rejected, isNull);
+        expect(vault.sessionFor(base), isNull);
+      },
+    );
   });
 
   test('LAN discovery recognises a dashboard status body', () {

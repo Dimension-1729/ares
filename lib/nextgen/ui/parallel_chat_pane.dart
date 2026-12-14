@@ -126,6 +126,7 @@ class _NgPaneState extends State<NgParallelChatPane>
       chat: _chat,
       onClose: widget.close,
       loadSessions: _loadSessions,
+      onOpenSessionId: (id, {title}) => unawaited(_resume(id, title ?? '')),
       onResume: (id, title) => unawaited(_resume(id, title)),
     ),
   );

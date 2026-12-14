@@ -13,6 +13,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../controllers/slash_command_controller.dart';
+import '../composer/agent_mentions.dart';
 import '../l10n/l10n.dart';
 import '../models/slash_command.dart';
 import '../theme/hermes_theme.dart';
@@ -186,6 +187,17 @@ class SlashCommandHighlightController extends TextEditingController {
   /// Decides which names are highlighted. Without one nothing is styled.
   SlashCommandTokenResolver? resolver;
 
+  /// Only canonical mentions known to the current owner receive accent ink.
+  bool Function(String handle)? mentionResolver;
+
+  void refreshMentionHighlights() => notifyListeners();
+
+  List<TextRange> get mentionRanges => [
+    for (final token in agentMentionTokens(text))
+      if (mentionResolver?.call(token.handle) == true)
+        TextRange(start: token.start, end: token.end),
+  ];
+
   /// Style for the highlighted token, resolved against the field's context.
   TextStyle Function(BuildContext context)? highlightStyleOf;
 
@@ -223,7 +235,8 @@ class SlashCommandHighlightController extends TextEditingController {
     required bool withComposing,
   }) {
     final match = highlight;
-    if (match == null) {
+    final mentions = mentionRanges;
+    if (match == null && mentions.isEmpty) {
       return super.buildTextSpan(
         context: context,
         style: style,
@@ -240,12 +253,12 @@ class SlashCommandHighlightController extends TextEditingController {
     final accent =
         highlightStyleOf?.call(context) ?? defaultHighlightStyle(context);
     const underline = TextStyle(decoration: TextDecoration.underline);
-    final token = match.token;
+    final token = match?.token;
+    final ranges = [if (token != null) token.range, ...mentions];
     final cuts = <int>{
       0,
       text.length,
-      token.start,
-      token.end,
+      for (final range in ranges) ...[range.start, range.end],
       if (composing != null) ...[composing.start, composing.end],
     }.toList()..sort();
     final children = <TextSpan>[];
@@ -253,7 +266,9 @@ class SlashCommandHighlightController extends TextEditingController {
       final from = cuts[i];
       final to = cuts[i + 1];
       if (from >= to) continue;
-      var segment = from >= token.start && to <= token.end ? accent : null;
+      var segment = ranges.any((r) => from >= r.start && to <= r.end)
+          ? accent
+          : null;
       if (composing != null && from >= composing.start && to <= composing.end) {
         segment = (segment ?? const TextStyle()).merge(underline);
       }

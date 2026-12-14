@@ -142,6 +142,24 @@ class NativeCiConfigurationTest(unittest.TestCase):
             workflow.index("      - name: Run native lifecycle"),
         )
 
+    def test_pinned_sdk_tools_are_ready_before_each_tailnet_ndk_install(self):
+        action = "uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407"
+        marker = "name: Install pinned Tailscale NDK"
+        for filename, expected in (("native-server.yml", 1), ("release.yml", 2)):
+            with self.subTest(workflow=filename):
+                workflow = (ROOT / ".github/workflows" / filename).read_text()
+                setups = [m.start() for m in re.finditer(re.escape(action), workflow)]
+                installs = [m.start() for m in re.finditer(re.escape(marker), workflow)]
+                self.assertEqual(len(setups), expected, "Every Android job needs explicit SDK CLI setup")
+                self.assertEqual(len(installs), expected)
+                for index, (setup, install) in enumerate(zip(setups, installs)):
+                    self.assertLess(setup, install)
+                    self.assertIn("packages: platform-tools", workflow[setup:install],
+                                  "The obsolete SDK 'tools' package is no longer published")
+                    if index:
+                        self.assertGreater(setup, installs[index - 1])
+                    self.assertIn("sdkmanager 'ndk;28.2.13676358'", workflow[install:install + 150])
+
     def test_missing_pubspec_identity_fails_before_writing_properties(self):
         result, text = self.run_configuration("name: hermes_android\n")
         self.assertNotEqual(result.returncode, 0)

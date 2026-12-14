@@ -184,6 +184,10 @@ bool _typed(String? tag, Object? value) {
   final nullable = tag.endsWith('?');
   final base = nullable ? tag.substring(0, tag.length - 1) : tag;
   if (value == null) return nullable || base == 'any';
+  if (base.startsWith('enum-int:')) {
+    return value is int &&
+        base.substring(9).split('|').any((item) => int.tryParse(item) == value);
+  }
   if (base.startsWith('enum:')) {
     return base.substring(5).split('|').contains(value);
   }

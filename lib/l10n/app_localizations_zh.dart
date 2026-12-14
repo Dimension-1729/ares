@@ -9,11 +9,193 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get ng_discover_operation_preparing => '正在准备操作…';
+
+  @override
+  String get ng_discover_operation_confirm => '检查并确认';
+
+  @override
+  String get ng_discover_operation_updating => '正在网关上更新…';
+
+  @override
+  String get ng_discover_operation_verifying => '正在检查网关状态…';
+
+  @override
+  String get ng_discover_operation_ready => '已在网关上就绪';
+
+  @override
+  String get ng_discover_operation_unknown => '结果未知。重试前请先检查网关。';
+
+  @override
+  String get ng_discover_operation_failed => '操作失败';
+
+  @override
+  String get ng_discover_operation_check => '检查网关状态';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '请在网关上配置所列密钥或服务。如有需要，请启用此项或手动重启网关。';
+
+  @override
+  String get ng_discover_operation_no_percentage => '网关未提供进度百分比。';
+
+  @override
+  String get ng_discover_operation_not_started => '操作未开始。请刷新并检查权限。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '更新 $name？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '网关会选择更新版本。显示的提交是当前目录的引用；更新后请检查已安装的版本。';
+
+  @override
+  String get ng_shared_title => '机器人上下文与同步';
+
+  @override
+  String get ng_shared_legacy => '仅本地 · 文本、当前设备';
+
+  @override
+  String get ng_shared_sync => '共享历史与附件 · 同步关联';
+
+  @override
+  String get ng_shared_scope =>
+      '共享轮次可接收截至提及消息的公开用户/助手历史、图片及 UTF-8 文本、Markdown、CSV 或 JSON。每个机器人使用自己的模型、工具和正常额度。不导入来源代理的凭据、系统策略或工具，回复也不会自动写入主聊天。请在上传文件前启用；旧的未验证文件须重新附加。不支持 PDF、办公文档、音频或视频。';
+
+  @override
+  String get ng_shared_consent =>
+      '我同意向所选本地配置共享历史及符合条件的附件、额外的正常模型用量，以及修改此服务器的目标允许列表。';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '需要兼容的已发布 Hermes 版本。主机更新遵循服务器发布渠道，无法安装此尚未发布的功能提交。请使用现有维护检查，审核并确认更新；如提供重启，请单独确认，然后重新连接并在此复查。';
+
+  @override
+  String get ng_shared_maintenance => '服务器更新与维护';
+
+  @override
+  String get ng_shared_enable => '启用并使用共享机器人轮次';
+
+  @override
+  String get ng_shared_disable => '停用服务器共享';
+
+  @override
+  String get ng_shared_recheck => '复查服务器与同步轮次';
+
+  @override
+  String get ng_shared_targets => '允许的本地目标配置（最多 8 个）';
+
+  @override
+  String get ng_shared_enabled => '服务器共享已启用';
+
+  @override
+  String get ng_shared_disabled => '服务器共享已停用';
+
+  @override
+  String get ng_shared_unavailable => '共享轮次需要兼容的服务器更新。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_protocol_error => '服务器返回了不兼容的共享响应。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_unknown => '共享确认不可用。请复查服务器；本设备不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '服务器拒绝共享（$reason）。未启动任何本地回退。';
+  }
+
+  @override
+  String get ng_shared_pending => '正在等待来源或服务器确认。不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '来源快照：$rows 条存储行 · 估计约 $tokens 个词元 · $attachments 个附件';
+  }
+
+  @override
+  String get ng_shared_truncated => '为符合来源快照限制，已省略较早的历史。';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '因上下文限制省略的公开消息：$count';
+  }
+
+  @override
+  String get ng_shared_preview_error => '无法读取或验证已授权附件。请复查服务器访问权限。';
+
+  @override
+  String get whats_new_530_rooms =>
+      '房间以实时智能体对话打开，提供公开活动、固定输入框、更早的历史记录和房间智能体 @ 选择器。';
+
+  @override
+  String get whats_new_530_browser => '使用智能体浏览器浏览，将页面标注加入聊天，并在本地缩放主机浏览器视图。';
+
+  @override
+  String get whats_new_530_discover => '发现技能和插件，管理 MCP 服务器，并通过更清晰的重试提示检查更新。';
+
+  @override
+  String get whats_new_530_workspace => '搜索“更多”和设置，整理智能体聊天，通过引用和时间线浏览长对话。';
+
+  @override
+  String get whats_new_530_voice => '网关支持时可使用流式听写和语音回复，并提供语音播放备用方式。';
+
+  @override
+  String get whats_new_530_models => '浏览免费模型并监测可用性；设备端模型仍取决于设备和构建版本。';
+
+  @override
+  String get whats_new_530_tailnet => '原生组件可用时，可设置内嵌 Tailscale 连接。';
+
+  @override
   String get attachment_audio_failed =>
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
   String get attachment_audio_seek => '音频位置';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 已更新并验证。Voice 仍处于暂停状态；请明确恢复它以完成操作。';
+
+  @override
+  String get maintenance_reconcile_voice => '验证待定的 Voice 操作';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '仅观察待定的 Voice 停止或恢复操作，不会重复执行。不会停止或启动任何服务，也不会更改 Core 文件。若验证结果不确定，操作将保持阻止状态。';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      '在普通聊天中标记机器人，即可由各自的模型独立回复并产生正常用量；主模型仍会回复。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '旧版本地专用模式不接收先前历史或附件。其关联仅保存在此设备，不进入源聊天的服务器历史或导出。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '使用兼容的已发布服务器并同意后，可向选定机器人共享公开历史、图片和 UTF-8 文本/Markdown/CSV/JSON，并跨设备同步关联。这会增加模型用量；PDF、Office、音频和视频会被拒绝。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '群聊新增侧栏分区、富文本、统一输入框和当前智能体状态；精确的会话/任务链接需要兼容服务器支持。讨论暂时结束不代表项目完成。';
+
+  @override
+  String get whats_new_531_maintenance =>
+      '在设置中通过已验证的 SSH 连接更新兼容的现有服务器。停止并应用、更改后的重启以及回滚均需分别明确批准。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '新增波兰语翻译，改进目录缓存，并提供更清晰、更易用的无障碍模型选择控件。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover 改善目录加载响应，并显示安装/更新进度、待配置事项及不确定结果。';
+
+  @override
+  String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
 
   @override
   String get workspace_workers => '运行中的子代理';
@@ -5124,6 +5306,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_sign_in_with_browser => '使用浏览器登录';
 
   @override
+  String get ng_sign_in_use_default_browser => '改用默认浏览器';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       '请在打开的页面上完成登录。完成后 Hermes 会自动返回。';
 
@@ -5377,6 +5562,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_more => '更多';
+
+  @override
+  String get ng_more_search => '搜索更多功能';
+
+  @override
+  String get ng_more_search_empty => '没有匹配的项目';
+
+  @override
+  String get ng_history_line => '历史记录线';
+
+  @override
+  String get ng_history_line_right => '右侧';
+
+  @override
+  String get ng_history_line_left => '左侧';
 
   @override
   String get ng_archived_chats => '已归档聊天';
@@ -6751,6 +6951,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalog_kind_skill => '技能';
 
   @override
+  String get catalog_kind_mcp => 'MCP 服务器';
+
+  @override
   String get catalog_tier_official => '官方';
 
   @override
@@ -16541,6 +16744,4286 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_room_send_unsupported => '此网关不支持房间消息。请更新网关，然后重新检查。';
+
+  @override
+  String get ng_room_send_denied => '网关拒绝了这条房间消息。请检查连接权限，然后重新检查。';
+
+  @override
+  String get ng_room_send_owner_unreachable => '管理此房间的网关没有响应。请检查其可用状态，然后重新检查。';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      '房间执行进程不可用。请让网关管理员检查该进程，然后重新检查。房间的控制状态并不代表执行进程已就绪。';
+
+  @override
+  String get ng_room_send_runtime_required => '房间执行进程不可用。请让网关管理员检查该进程，然后重新检查。';
+
+  @override
+  String get ng_room_send_account_denied => '网关拒绝了这条房间消息。请检查连接权限和所选账号，然后重新检查。';
+
+  @override
+  String get ng_room_send_approval_pending => '房间正在等待批准。请查看待处理操作，然后重新检查。';
+
+  @override
+  String get ng_room_send_room_missing => '此房间已不可用。请在发送前重新检查房间。';
+
+  @override
+  String get ng_room_send_unconfirmed => '网关无法确认这条房间消息。请在重试前重新检查房间。';
+
+  @override
+  String get ng_room_send_not_admitted => '此次尝试未被接收处理。草稿和文件均已保留。';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      '尚未确认送达。草稿和文件均已保留。重试会使用相同的消息 ID，而不会新建消息。';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation（RPC $code）';
+  }
+
+  @override
+  String get ng_room_execution_problem => '房间执行时报告了问题。请重新检查房间状态。';
+
+  @override
+  String get ng_host_browser_zoom_in => '放大';
+
+  @override
+  String get ng_host_browser_zoom_out => '缩小';
+
+  @override
+  String get ng_host_browser_zoom_reset => '重置为完整显示';
+
+  @override
+  String get ng_host_browser_title => '主机浏览器';
+
+  @override
+  String get ng_host_browser_more_subtitle => '查看 Hermes 在自己电脑上使用的浏览器';
+
+  @override
+  String get ng_host_browser_not_installed_title => '此 Hermes 尚未设置';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '此 Hermes 服务器需要 ares_browser_view 插件。请将它复制到服务器的插件文件夹，启用后重启控制面板。';
+
+  @override
+  String get ng_host_browser_open_guide => '打开设置指南';
+
+  @override
+  String get ng_host_browser_not_configured_title => '此 Hermes 上没有浏览器';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '此 Hermes 配置文件未配置 Camofox 浏览器（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => '浏览器没有响应';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes 无法连接其 Camofox 浏览器。请确认它正在 Hermes 的电脑上运行。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '没有打开的页面';
+
+  @override
+  String get ng_host_browser_no_tabs_body => 'Hermes 用浏览器工具打开页面后，会显示在这里。';
+
+  @override
+  String get ng_host_browser_error_title => '无法加载主机浏览器';
+
+  @override
+  String get ng_host_browser_untitled => '无标题页面';
+
+  @override
+  String get ng_host_browser_pages => '打开的页面';
+
+  @override
+  String get ng_host_browser_control => '控制';
+
+  @override
+  String get ng_host_browser_control_off => '仅观看。开启后可在页面中点按、滚动和输入。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '你的点按和输入会发送到 Hermes 电脑上的浏览器。Hermes 可能同时在使用它。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title 的实时画面';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '网址';
+
+  @override
+  String get ng_host_browser_go => '前往';
+
+  @override
+  String get ng_host_browser_type_hint => '在页面中输入';
+
+  @override
+  String get ng_host_browser_send_text => '发送文字';
+
+  @override
+  String get ng_host_browser_back => '后退';
+
+  @override
+  String get ng_host_browser_forward => '前进';
+
+  @override
+  String get ng_host_browser_reload => '重新加载';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '按下 $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '该页面已关闭。';
+
+  @override
+  String get ng_host_browser_address_refused => '只能打开网址（http 或 https）。';
+
+  @override
+  String get ng_host_browser_input_refused => '浏览器未接受该操作。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '在侧边栏显示智能体';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle => '在最近聊天上方列出智能体、群聊和智能体会话';
+
+  @override
+  String get ng_sidebar_agents_expand => '展开智能体分区';
+
+  @override
+  String get ng_sidebar_agents_collapse => '收起智能体分区';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '打开智能体';
+
+  @override
+  String get ng_sidebar_order => '侧边栏顺序';
+
+  @override
+  String get ng_sidebar_groups_first => '群组优先';
+
+  @override
+  String get ng_sidebar_agents_first => '智能体优先';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '群聊';
+
+  @override
+  String get ng_sidebar_agents_sessions => '智能体会话';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '显示全部（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '收起部分';
+
+  @override
+  String get ng_sidebar_agents_loading => '正在加载智能体…';
+
+  @override
+  String get ng_sidebar_agents_empty => '暂无智能体';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '无法加载智能体';
+
+  @override
+  String get ng_agent_browser_title => '智能体浏览器';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '允许 Hermes 在你观看的同时于 Ares 内打开并操作网页';
+
+  @override
+  String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes 可在你观看的同时于 Ares 内打开网页、读取内容并进行点击或输入。网页运行在此设备上 Ares 独立的浏览器存储中。Hermes 永远不会看到密码或银行卡字段，且你可随时接管。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux 上不可用';
+
+  @override
+  String get ng_agent_browser_clear_data => '清除浏览数据';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '移除此设备上智能体浏览器保存的 Cookie 与站点存储';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title => '清除智能体浏览器数据？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '这会退出你在智能体浏览器中登录的网站，并移除此设备上的 Cookie 和本地存储。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '已清除智能体浏览器数据';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes 正在操作';
+
+  @override
+  String get ng_agent_browser_user_control => '由你控制';
+
+  @override
+  String get ng_agent_browser_take_over => '接管';
+
+  @override
+  String get ng_agent_browser_hand_back => '交回控制';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '接管后即可交互';
+
+  @override
+  String get ng_agent_browser_back => '后退';
+
+  @override
+  String get ng_agent_browser_forward => '前进';
+
+  @override
+  String get ng_agent_browser_reload => '重新加载';
+
+  @override
+  String get ng_agent_browser_stop => '停止加载';
+
+  @override
+  String get ng_agent_browser_open_external => '在系统浏览器中打开';
+
+  @override
+  String get ng_agent_browser_close => '关闭智能体浏览器';
+
+  @override
+  String get ng_agent_browser_collapse => '最小化智能体浏览器';
+
+  @override
+  String get ng_agent_browser_expand => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_url_hint => '输入网址';
+
+  @override
+  String get ng_agent_browser_edit_url => '编辑地址';
+
+  @override
+  String get ng_agent_browser_activity_title => '智能体活动';
+
+  @override
+  String get ng_agent_browser_activity_empty => '此页面尚无智能体操作。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes 想在 Ares 中打开页面';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '开启智能体浏览器，让 Hermes 可以在聊天旁打开并操作网页。密码与银行卡字段保持隐藏，你可随时接管。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '开启智能体浏览器';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '暂不';
+
+  @override
+  String get ng_agent_browser_linux_notice => '智能体浏览器在 Linux 上不可用。';
+
+  @override
+  String get ng_agent_browser_empty_hint => '在上方输入网址以登录或浏览，准备好后再交回给 Hermes。';
+
+  @override
+  String get ng_agent_browser_open_menu => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '开启智能体浏览器？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '开启并打开';
+
+  @override
+  String get ng_agent_browser_dismiss => '关闭';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '点击了“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '输入到“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '悬停在“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '按下了“$target”';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '滚动了页面';
+
+  @override
+  String get ng_agent_browser_act_read => '读取了页面';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '在聊天中显示主机浏览器';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes 使用它自己电脑上的浏览器时，在消息框上方显示一个横条。轻点即可观看。';
+
+  @override
+  String get ng_host_browser_dock_open => '查看主机浏览器';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes 正在使用浏览器';
+
+  @override
+  String get ng_host_browser_install => '安装到此服务器';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '安装主机浏览器插件？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares 会请这台 Hermes 服务器从 github.com/rusty4444/ares 下载 ares_browser_view 插件并启用。该插件添加 Ares 读取浏览器画面的页面，位于仪表盘自身的登录之后。它不添加工具，也不会改变模型的任何行为。';
+
+  @override
+  String get ng_host_browser_installing => '正在安装…';
+
+  @override
+  String get ng_host_browser_install_failed => '插件未能安装。';
+
+  @override
+  String get ng_host_browser_restart_title => '已安装，重启后完成';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '插件已在服务器上，但这台 Hermes 只在启动时加载它。请在“主机”中重启网关，然后回到这里。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_host_browser_open_host => '打开“主机”';
+
+  @override
+  String get ng_host_browser_setup_link => '在服务器上设置';
+
+  @override
+  String get ng_core_handoff_title => '群组任务完成';
+
+  @override
+  String get ng_core_handoff_supported => '当前连接的服务器支持群组任务完成交接。';
+
+  @override
+  String get ng_core_handoff_update =>
+      '缺少 Core 支持。请使用下方 SSH 维护，检查能否安全更新此服务器。插件无法添加此 Core 功能。';
+
+  @override
+  String get ng_core_handoff_unknown => '无法验证此服务器的 Core 功能。未尝试更新。';
+
+  @override
+  String get ng_server_plugins_title => '服务器插件';
+
+  @override
+  String get ng_server_plugins_more_subtitle => '在你的 Hermes 上安装 Ares 功能所需的插件';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '这些插件运行在你的 Hermes 服务器上。Ares 会请 Hermes 下载并启用插件；在你确认之前不会安装任何内容。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '如果插件安装后无法使用，请在“主机”中重启网关。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_server_plugins_state_on => '已安装';
+
+  @override
+  String get ng_server_plugins_state_off => '已安装，未启用';
+
+  @override
+  String get ng_server_plugins_state_missing => '未安装';
+
+  @override
+  String get ng_server_plugins_enable => '启用';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares 会请这台 Hermes 服务器从 $source 下载 $name 并启用。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 已安装。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable => '这台 Hermes 不支持从 Ares 列出或安装插件。';
+
+  @override
+  String get ng_server_plugins_also_needed => '还需要';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '主机浏览器：显示 Hermes 在它自己电脑上使用的浏览器。';
+
+  @override
+  String get ng_server_plugins_camofox_for => 'Hermes 操控的浏览器，主机浏览器显示的就是它。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      '一台 Camofox 浏览器服务器，并在 Hermes 服务器上设置 CAMOFOX_URL。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => '通过 UnifiedPush 发送后台通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note => '服务器上的签名密钥和设置。请参阅推送设置指南。';
+
+  @override
+  String get ng_server_plugins_connector_for => '为推送通知配对此设备。';
+
+  @override
+  String get ng_server_plugins_connector_note => '连接器可以访问的推送中继，例如 Ares 推送中继。';
+
+  @override
+  String get ng_server_plugins_relay_for => '把连接器的通知送到 Ares。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '中继服务本身，需在服务器上用 Ares 仓库中的 install.sh 启动。';
+
+  @override
+  String get ng_server_plugins_phone_for => '聊天在此服务器而非手机上运行时的手机操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '支持客户端工具的 Hermes。较旧的服务器需要手机操作指南中的补丁。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '显示 $name 的会话';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '隐藏 $name 的会话';
+  }
+
+  @override
+  String get ng_room_settings => '群聊设置';
+
+  @override
+  String get ng_room_image_section => '群聊头像';
+
+  @override
+  String get ng_room_image_choose => '选择图片';
+
+  @override
+  String get ng_room_image_use_faces => '使用成员头像';
+
+  @override
+  String get ng_room_image_device_only => '此图片仅保存在当前设备上。';
+
+  @override
+  String get ng_room_image_too_large => '图片过大，请选择小于 15 MB 的图片。';
+
+  @override
+  String get ng_room_image_unreadable => '无法读取该图片，请选择 PNG、JPEG、WebP 或 GIF。';
+
+  @override
+  String get ng_room_image_save_failed => '无法保存群聊头像。';
+
+  @override
+  String get ng_room_name_section => '群聊名称';
+
+  @override
+  String get ng_room_name_save => '保存名称';
+
+  @override
+  String get ng_room_name_saved => '群聊已重命名。';
+
+  @override
+  String get ng_room_context_section => '群聊上下文';
+
+  @override
+  String get ng_room_context_optional => '可选';
+
+  @override
+  String get ng_room_purpose_label => '用途';
+
+  @override
+  String get ng_room_purpose_hint => '这个群聊用于什么';
+
+  @override
+  String get ng_room_notes_label => '共享备注';
+
+  @override
+  String get ng_room_notes_hint => '每位成员都应了解的背景信息';
+
+  @override
+  String get ng_room_who_replies => '由谁回复';
+
+  @override
+  String get ng_room_routing_everyone => '所有人';
+
+  @override
+  String get ng_room_routing_lead => '负责人';
+
+  @override
+  String get ng_room_routing_auto => '自动';
+
+  @override
+  String get ng_room_lead_label => '负责成员';
+
+  @override
+  String get ng_room_lead_required => '请选择一位负责成员。';
+
+  @override
+  String get ng_room_context_next_message => '成员将从下一条消息开始看到这些更改。';
+
+  @override
+  String get ng_room_context_save => '保存上下文';
+
+  @override
+  String get ng_room_context_saved => '群聊上下文已保存。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '群聊已创建，但无法保存上下文：$error';
+  }
+
+  @override
+  String get ng_room_members_section => '成员';
+
+  @override
+  String get ng_room_members_idle_note => '仅当群聊空闲时才能更改成员。';
+
+  @override
+  String get ng_room_members_peer_locked => '来自其他网关的智能体将保留在此群聊中。';
+
+  @override
+  String get ng_room_members_save => '保存成员';
+
+  @override
+  String get ng_room_members_saved => '群聊成员已更新。';
+
+  @override
+  String get ng_room_changed_reloaded => '此群聊已发生变化，已重新加载最新设置。';
+
+  @override
+  String get ng_room_disband_section => '危险操作';
+
+  @override
+  String get ng_room_disband => '解散群聊';
+
+  @override
+  String get ng_room_disband_hint => '解散将永久关闭此群聊并停止其任务。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '解散“$name”？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body => '此操作永久生效且无法撤销，群聊中所有正在运行的任务都会被停止。';
+
+  @override
+  String get ng_room_disbanded => '群聊已解散。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 的选项';
+  }
+
+  @override
+  String get ng_room_no_server_settings => '此 Hermes 服务器不支持从 Ares 修改群聊设置。';
+
+  @override
+  String get ng_h1se_inbox_title => '收件箱';
+
+  @override
+  String get ng_h1se_inbox_running => '运行中';
+
+  @override
+  String get ng_h1se_inbox_unread => '未读';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return '$count 条未读';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => '暂无预览';
+
+  @override
+  String get ng_h1se_inbox_empty_title => '收件箱为空';
+
+  @override
+  String get ng_h1se_inbox_empty_body => '设置为投递到收件箱的定时任务运行结果将显示在这里。';
+
+  @override
+  String get ng_h1se_inbox_load_failed => '无法加载收件箱';
+
+  @override
+  String get ng_h1se_inbox_mark_read => '标为已读';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => '标为未读';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed => '无法更新已读状态';
+
+  @override
+  String get ng_h1se_inbox_search_hint => '筛选收件箱运行';
+
+  @override
+  String get ng_h1se_inbox_refresh => '刷新收件箱';
+
+  @override
+  String get ng_h1se_hk_title => '会话整理';
+
+  @override
+  String get ng_h1se_hk_subtitle => '统计、批量删除、按时间清理、导出和导入';
+
+  @override
+  String get ng_h1se_hk_stats_section => '存储统计';
+
+  @override
+  String get ng_h1se_hk_stat_total => '总计';
+
+  @override
+  String get ng_h1se_hk_stat_active => '活跃';
+
+  @override
+  String get ng_h1se_hk_stat_archived => '已归档';
+
+  @override
+  String get ng_h1se_hk_stat_messages => '消息数';
+
+  @override
+  String get ng_h1se_hk_actions_section => '维护操作';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return '删除空聊天（$count）';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => '没有可删除的空聊天';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return '删除 $count 个空聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return '这将永久删除 $count 个已结束的空聊天。活跃和已归档聊天会保留。';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return '已删除 $count 个空聊天。';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => '清理旧聊天';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle => '删除早于指定天数的已结束聊天';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => '早于（天）';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => '包含已归档聊天';
+
+  @override
+  String get ng_h1se_hk_prune_preview => '查看匹配数量';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => '请输入至少 1 天。';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched => '没有符合该期限的已结束聊天。';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return '清理 $count 个聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return '将永久删除 $count 个早于 $days 天的已结束聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return '将跳过 $skipped 个活跃聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return '已清理 $count 个聊天。';
+  }
+
+  @override
+  String get ng_h1se_hk_import => '导入聊天（JSON）';
+
+  @override
+  String get ng_h1se_hk_import_subtitle => '将导出的会话 JSON 文件恢复到此配置档案';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return '已导入 $imported 个聊天（跳过 $skipped 个）。';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid => '该文件不是有效的会话 JSON 导出文件。';
+
+  @override
+  String get ng_h1se_hk_export_chat => '导出聊天为 JSON';
+
+  @override
+  String get ng_h1se_hk_export_saved => '已将聊天导出为 JSON。';
+
+  @override
+  String get ng_h1se_hk_chats_section => '聊天';
+
+  @override
+  String get ng_h1se_hk_select_all => '全选';
+
+  @override
+  String get ng_h1se_hk_clear_selection => '清除';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return '删除所选（$count）';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return '删除 $count 个聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return '将永久删除所选的 $count 个聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return '已删除 $count 个聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return '已删除 $deleted 个聊天（跳过 $skipped 个活跃聊天）。';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable => '会话整理不可用';
+
+  @override
+  String get ng_h1se_hk_unavailable_body => '此 Hermes 服务器不支持会话整理接口。';
+
+  @override
+  String get ng_h1se_hk_load_failed => '无法加载会话整理数据';
+
+  @override
+  String get ng_h1se_undo_last_turn => '撤销上一轮';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return '已撤销上一轮（移除 $count 条消息）。';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => '没有可撤销的内容。';
+
+  @override
+  String get ng_h1se_undo_usage => '用法：/undo [N]（正整数轮数）。';
+
+  @override
+  String get ng_h1se_undo_busy_running => '请先停止当前回复，再执行撤销。';
+
+  @override
+  String get ng_h1se_undo_busy_compressing => '正在执行 /compress，请在完成后再撤销。';
+
+  @override
+  String get ng_h1se_queue_held_banner => '停止后队列已暂停';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return '停止后队列已暂停（$count 条等待中）';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => '恢复队列';
+
+  @override
+  String get ng_h1se_queue_resumed => '队列已恢复。';
+
+  @override
+  String get ng_h1se_queue_held_subtitle => '排队消息将保持暂停，直到你恢复队列或发送新消息。';
+
+  @override
+  String get ng_h1tt_show_all => '显示全部';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return '显示全部 ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => '正在加载完整消息…';
+
+  @override
+  String get ng_h1tt_full_message_failed => '无法加载完整消息';
+
+  @override
+  String get ng_h1tt_retry => '重试';
+
+  @override
+  String get ng_h1tt_load_more_prompts => '加载更多提问';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => '正在查看较早记录';
+
+  @override
+  String get ng_h1tt_jump_to_latest => '跳至最新';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '已加载 $loaded/$total 条提问';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => '正在跳转至提问…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed => '无法加载该段对话记录';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return '跳转至提问：$preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => '对话时间线';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return '第 $index/$total 条提问：$preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint => '搜索命令或粘贴会话 ID';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return '提示词缓存有效：剩余 $time';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => '提示词缓存已失效';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return '本轮耗时：$time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return '移除 $name？';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return '这将从此配置文件的 MCP 服务器中移除 $name。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => '登录';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return '登录到 $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => '正在启动 OAuth 登录...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting => '请在浏览器中完成登录，然后返回此处。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => '在浏览器中打开';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed => '无法自动打开浏览器。请手动打开此链接：';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return '已登录到 $name。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return '已登录到 $name（可用 $count 个工具）。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return '登录失败：$error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout => '等待浏览器授权超时。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => '已取消登录。';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => '工具过滤';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return '$name 的工具过滤';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => '过滤模式';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => '全部工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_include => '仅包含列出的工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => '排除列出的工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label => '工具名称（每行一个或以逗号分隔）';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools => '加载服务器工具';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return '包含：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return '排除：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return '插件：$plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => '未能移除服务器。';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing => '网关未返回 OAuth 流程。';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url => '网关返回了无效的授权链接。';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved => '未能保存工具过滤设置。';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'API 密钥';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note => '密钥仅支持写入，绝不会读回到应用中。';
+
+  @override
+  String get ng_h1ad_ts_key_set => '已配置';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => '未设置';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace => '输入新值以替换';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => '输入 API 密钥';
+
+  @override
+  String get ng_h1ad_ts_save_keys => '保存 API 密钥';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => '已保存 API 密钥。';
+
+  @override
+  String get ng_h1ad_ts_model_section => '模型';
+
+  @override
+  String get ng_h1ad_ts_model_label => '生成模型';
+
+  @override
+  String get ng_h1ad_ts_model_saved => '模型已更新。';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key => '请至少输入一个 API 密钥。';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed => '未能更新工具集。';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved => '未能保存 API 密钥。';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => '请选择一个模型。';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => '未能保存模型。';
+
+  @override
+  String get ng_h1ad_hub_check_updates => '检查更新';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => '正在检查更新...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return '有 $count 个技能更新可用';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates => '所有技能中心技能均为最新版本。';
+
+  @override
+  String get ng_h1ad_hub_update_badge => '有可用更新';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'Skills Hub';
+
+  @override
+  String get ng_h1ad_hub_tab_official => '官方目录';
+
+  @override
+  String get ng_h1ad_hub_tab_search => '搜索技能中心';
+
+  @override
+  String get ng_h1ad_hub_source_label => '来源';
+
+  @override
+  String get ng_h1ad_hub_source_all => '全部来源';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label（受速率限制）';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => '搜索技能';
+
+  @override
+  String get ng_h1ad_hub_search_button => '搜索';
+
+  @override
+  String get ng_h1ad_hub_featured => '精选';
+
+  @override
+  String get ng_h1ad_hub_no_results => '未找到匹配的技能。';
+
+  @override
+  String get ng_h1ad_hub_empty_official => '未找到官方可选技能。';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return '部分来源超时：$sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => '预览';
+
+  @override
+  String get ng_h1ad_hub_preview_loading => '正在加载技能预览...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return '文件（$count）';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md => '此技能没有 SKILL.md 内容。';
+
+  @override
+  String get ng_h1ad_hub_installed => '已安装';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return '卸载 $name？';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return '这将从此配置文件中移除技能中心技能 $name。';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => '卸载';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing => '未返回技能预览。';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => '编辑配置';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'MCP 配置';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      '编辑 config.yaml 中的 mcp_servers 部分。插件提供的服务器单独管理。';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => '正在加载配置...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => '保存';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => '正在保存...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title => '放弃未保存的更改？';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body => '你对 MCP 配置的更改尚未保存。';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => '继续编辑';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => '放弃';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return '第 $line 行第 $column 列的 JSON 无效：$error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object => '配置必须是 JSON 对象。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      '请将服务器条目放入 mcpServers 下并指定服务器名称。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'mcpServers 必须是将服务器名称映射到配置的 JSON 对象。';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty => '每个 MCP 服务器都必须有非空名称。';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return '服务器“$name”必须是 JSON 对象。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return '加载时部分凭据值已脱敏（$fields）。保存前请将每个脱敏值替换为真实密钥或环境变量引用。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return '无法保存脱敏的凭据值（$fields）。请将其替换为真实密钥或环境变量引用。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved => 'MCP 配置未能保存。';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      '无法保存脱敏的凭据值。请将其替换为真实密钥或环境变量引用。';
+
+  @override
+  String get ng_h1ad_skill_new => '新建技能';
+
+  @override
+  String get ng_h1ad_skill_create_title => '新建技能';
+
+  @override
+  String get ng_h1ad_skill_create_hint => '为此配置文件创建本地 SKILL.md。';
+
+  @override
+  String get ng_h1ad_skill_name_label => '名称';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => '分类（可选）';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => '描述';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      '简短的触发说明（默认索引限制 60 个字符，最多 1024 个字符）。';
+
+  @override
+  String get ng_h1ad_skill_body_label => '说明（SKILL.md 正文）';
+
+  @override
+  String get ng_h1ad_skill_create_button => '创建技能';
+
+  @override
+  String get ng_h1ad_skill_creating => '正在创建...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => '放弃新建技能？';
+
+  @override
+  String get ng_h1ad_skill_discard_body => '你的技能草稿尚未创建。';
+
+  @override
+  String get ng_h1ad_skill_err_name_required => '请输入技能名称。';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return '技能名称最多 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      '请使用小写字母、数字、连字符、点号和下划线，并以字母或数字开头。';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return '分类最多 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      '分类必须是由小写字母、数字、连字符、点号和下划线组成的单个名称。';
+
+  @override
+  String get ng_h1ad_skill_err_description_required => '请输入描述。';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return '描述最多 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required => '请输入技能说明。';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'SKILL.md 内容超过 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => '未能创建技能。';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return '移除 $label';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => '关联历史对话';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => '没有匹配的对话';
+
+  @override
+  String get ng_h1cr_untitled_chat => '未命名对话';
+
+  @override
+  String get ng_h1cr_add_to_chat => '添加到对话';
+
+  @override
+  String get ng_h1ev_restoring_history => '正在恢复聊天记录…';
+
+  @override
+  String get ng_h1ev_restore_history_failed => '无法恢复聊天记录。';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => '实时转写';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => '正在实时朗读';
+
+  @override
+  String get ng_h1vs_stop_speaking => '停止朗读';
+
+  @override
+  String get ng_h1ba_annotate_button => '批注';
+
+  @override
+  String get ng_h1ba_annotate_stop => '停止批注';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint => '点按元素或拖拽选框以添加标记';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return '添加到聊天 ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return '区域 ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return '移除标记 $number';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return '标记 $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => '为 Hermes 添加批注说明…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => '保存';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return '已达到标记上限 ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform => '此平台不支持区域截图';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret => '已跳过截图（包含敏感字段）';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed => '截图不可用';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => '已添加到聊天草稿';
+
+  @override
+  String get ng_h1ba_annotate_failed => '无法启动批注模式';
+
+  @override
+  String get ng_h1ba_annotate_done => '完成';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom => '已跳过截图（页面缩放或视口不匹配）';
+
+  @override
+  String get ng_h1mg_wa_setup_title => '通过二维码关联 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle => '在此配置文件中使用二维码配对 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'WhatsApp 模式';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => '专用机器人';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => '自聊模式';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label => '允许的电话号码（可选，用逗号分隔）';
+
+  @override
+  String get ng_h1mg_wa_reset_session => '替换现有 WhatsApp 会话';
+
+  @override
+  String get ng_h1mg_wa_start => '开始二维码配对';
+
+  @override
+  String get ng_h1mg_wa_cancel => '取消配对';
+
+  @override
+  String get ng_h1mg_wa_starting => '正在启动 WhatsApp 配对…';
+
+  @override
+  String get ng_h1mg_wa_installing => '正在安装 WhatsApp 桥接组件…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint => '在手机上打开 WhatsApp，轻点“已关联的设备”，然后扫描此二维码。';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics => 'WhatsApp 配对二维码';
+
+  @override
+  String get ng_h1mg_wa_connected => 'WhatsApp 已关联';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return '已关联账号：$account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => '保存并启用 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_expired => '此 WhatsApp 二维码已过期。请重新开始配对。';
+
+  @override
+  String get ng_h1mg_wa_start_again => '重新开始';
+
+  @override
+  String get ng_h1mg_wa_busy => '另一个 WhatsApp 设置正在进行中，或 WhatsApp 当前正在使用。';
+
+  @override
+  String get ng_h1mg_wa_not_ready => 'WhatsApp 仍在完成配对。请稍等片刻后重试保存。';
+
+  @override
+  String get ng_h1mg_wa_failed => 'WhatsApp 配对失败。请重新开始配对。';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting => 'WhatsApp 已保存并启用。已请求重启网关。';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required => 'WhatsApp 已保存并启用。仍需重启网关。';
+
+  @override
+  String get ng_h1mg_wa_cancelled => '已取消 WhatsApp 配对。';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying => '仍在等待 WhatsApp。正在重试…';
+
+  @override
+  String get ng_h1mg_wa_close => '关闭';
+
+  @override
+  String get ng_h1mg_room_members_range_note => '群聊房间可容纳 2 至 6 名成员。';
+
+  @override
+  String get ng_h1mg_room_members_max_reached => '已选择最多 6 名成员。';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title => '待处理的房间操作';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name 需要审批';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => '操作';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => '命令';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing => '审批详情不完整。请在允许前刷新。';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => '允许一次';
+
+  @override
+  String get ng_h1mg_room_approval_deny => '拒绝';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send => '发送新消息前请先处理待处理的审批。';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name 需要确认以重试';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => '重试';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return '$name 有状态不确定的轮次';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => '丢弃';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title => '丢弃不确定的轮次？';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return '$name 的轮次可能已经开始。丢弃将把它从此房间清除。';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return '发送 $count 条消息后已暂停';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => '继续';
+
+  @override
+  String get ng_h1mg_room_continued_notice => '讨论已继续';
+
+  @override
+  String get ng_h1mg_room_attach_file => '附加文件';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => '正在上传附件…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large => '附件超出 15 MB 限制。';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached => '每条消息最多可添加 8 个附件。';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed => '无法上传附件。';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return '下载 $name';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return '已保存 $name。';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed => '无法下载附件。';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return '移除 $name';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return '房间操作失败：$detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice => '此房间已解散，现为只读状态。';
+
+  @override
+  String get ng_h1mg_channel_test_action => '测试连接';
+
+  @override
+  String get ng_h1mg_channel_testing => '正在测试…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported => '此网关不支持连接测试。';
+
+  @override
+  String get ng_h1mg_channel_test_failed => '无法测试连接。';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => '共享机器人中继';
+
+  @override
+  String get ng_h1mg_catalog_section_title => '可用的消息平台';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => '官方';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => '已验证';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => '说明';
+
+  @override
+  String get ng_h1mg_catalog_install_action => '安装';
+
+  @override
+  String get ng_h1mg_catalog_installing => '正在安装…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return '安装 $title？';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return '在 $scope 上安装并启用 $title 消息插件？';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return '从终端安装：$command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return '已安装并启用 $title。';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return '无法安装 $title。';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'Messaging Relay';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle => '将聊天账号绑定到此网关的共享机器人。';
+
+  @override
+  String get ng_h1mg_relay_not_ready => 'Messaging Relay 尚未就绪。请确认网关正在运行后重试。';
+
+  @override
+  String get ng_h1mg_relay_not_configured => '此实例上没有启用的共享机器人中继平台。';
+
+  @override
+  String get ng_h1mg_relay_portal_managed => '此代理的账号通过 Nous Portal 进行绑定。';
+
+  @override
+  String get ng_h1mg_relay_open_portal => '打开 Portal';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => '已绑定账号';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts => '尚未绑定任何账号。';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return '绑定 $platform';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return '绑定另一个 $platform 账号';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint => '将此一次性命令发送给共享机器人：';
+
+  @override
+  String get ng_h1mg_relay_copy_command => '复制命令';
+
+  @override
+  String get ng_h1mg_relay_copied => '已复制命令。';
+
+  @override
+  String get ng_h1mg_relay_open_bot => '打开共享机器人';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return '用于打开 $platform 共享机器人的二维码';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => '正在等待绑定确认…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return '已绑定 $platform 账号。';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired => '绑定码已过期。请重新开始以获取新码。';
+
+  @override
+  String get ng_h1mg_relay_link_refused => '绑定请求已被拒绝。';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return '未绑定新的 $platform 账号。';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => '取消绑定';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => '解除绑定';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => '解除账号绑定？';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return '从 $platform 移除 $account？在重新绑定之前，该账号将无法访问此代理。';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => '已解除账号绑定。';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed => '无法在浏览器中打开链接。';
+
+  @override
+  String get ng_h1mg_relay_request_failed => '无法完成中继操作。';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => '云端机器';
+
+  @override
+  String get ng_h1cp_cloud_refresh => '刷新';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      '让 Hermes 登录 Nous Portal 后即可在此查看你的云端机器。';
+
+  @override
+  String get ng_h1cp_cloud_no_machines => '该团队还没有云端机器。';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      '此登录早于 Hermes Cloud 权限。请重新登录 Nous 以管理云端机器。';
+
+  @override
+  String get ng_h1cp_cloud_list_stale => '无法刷新机器列表，正在显示上次缓存的列表。';
+
+  @override
+  String get ng_h1cp_cloud_load_failed => '无法加载 Hermes Cloud 机器。';
+
+  @override
+  String get ng_h1cp_cloud_status_running => '运行中';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => '休眠中';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => '启动中';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => '已停止';
+
+  @override
+  String get ng_h1cp_cloud_status_error => '错误';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => '性能下降';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => '异常';
+
+  @override
+  String get ng_h1cp_cloud_this_device => '此设备';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc => '你当前连接的网关。';
+
+  @override
+  String get ng_h1cp_cloud_missing => '已不在此团队中';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => '已断开';
+
+  @override
+  String get ng_h1cp_cloud_connect => '连接';
+
+  @override
+  String get ng_h1cp_cloud_start => '启动';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => '重新连接';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title => '启动云端机器？';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return '启动 $name 将在 Hermes Cloud 上唤醒它，并在运行时消耗你的 Nous Cloud 余额。';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return '服务器报告的最低所需余额：$amount。';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name 已运行。';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return '$name 正在启动。请稍后刷新并在就绪后连接。';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return '已保存并授权 $name。';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return '已重新连接 $name。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      '余额不足，无法启动此机器。请在 Nous Portal 充值后重试。';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return '启动此机器至少需要 $amount 余额。请在 Nous Portal 充值后重试。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited => '向 Hermes Cloud 发送的请求过多，请稍后重试。';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'Hermes Cloud 正在限流，请在 $seconds 秒后重试。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      '你的 Nous Portal 登录已过期，请在网关上重新登录。';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden => '你的账户无权对此机器执行此操作。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready => '此机器尚未就绪，请刷新列表后重试。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found => '此机器已不在此团队中，请刷新列表。';
+
+  @override
+  String get ng_h1cp_cloud_err_busy => '此机器正在处理另一项更改，请稍后重试。';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable => '无法连接到 Nous Portal，请检查网关连接后重试。';
+
+  @override
+  String get ng_h1cp_billing_usage_title => '用量';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => '套餐';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => '充值余额';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return '剩余 $remaining / 共 $total（已用 $spent）';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return '已使用 $pct%';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return '可用总额：$amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return '续订日期：$when';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => '查看用量';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => '刷新用量';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => '授权远程消费';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed => '此操作需要先在 Nous Portal 完成计费授权。';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => '在浏览器中授权';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting => '正在等待网关返回验证码…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return '请打开 Nous Portal 并输入验证码 $code 以批准计费访问权限。';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => '打开授权页面';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => '复制验证码';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied => '已复制验证码。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => '取消授权';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted => '已批准远程消费。现在可以重试更改。';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      '未获得远程消费授权。请确认你是管理员并在 Nous Portal 中允许远程消费。';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired => '授权码在确认前已过期。请重新发起授权。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled => '已取消远程消费授权。';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      '当前网关不支持在应用内授权计费。请前往 Nous Portal 管理计费。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready => '此次升级将立即从你的银行卡扣款。确认前请核对金额。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => '立即升级套餐';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title => '确认升级套餐';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return '确认升级至 $plan（$price/月）并立即从已绑定银行卡扣款 $amount？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return '确认升级至 $plan（$price/月）并立即从已绑定银行卡按比例扣款？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return '确认升级至 $plan 并立即从已绑定银行卡扣款 $amount？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return '确认升级至 $plan 并立即从已绑定银行卡按比例扣款？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return '每月额度变化：$delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return '已升级至 $plan。';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return '当前已在使用 $plan。';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      '需要在浏览器中完成额外支付验证才能完成升级。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery => '在浏览器中完成验证';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      '升级扣款失败。请在 Nous Portal 更新支付方式后重试。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown => '无法确认升级状态。请先刷新状态再重试，以免重复扣款。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => '重试同一升级请求';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      '使用相同的幂等键重试该升级请求？这不会发起第二次升级。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      '当前网关不支持在应用内升级套餐。请在 Nous Portal 完成升级。';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return '你的 $plan 套餐将于 $when 取消。';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return '你的套餐计划于 $when 切换为 $plan。';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => '恢复订阅';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => '保留当前套餐';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => '恢复订阅？';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return '取消已计划的变更并保持 $plan（$price/月）自动续订？';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return '取消已计划的变更并保持 $plan 自动续订？';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done => '订阅已恢复。当前套餐继续生效。';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      '你的 Nous Portal 计费会话已过期或被撤销。请在 Nous Portal 重新连接后刷新。';
+
+  @override
+  String get ng_h1cp_billing_open_portal => '打开 Nous Portal';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => '刷新状态';
+
+  @override
+  String get ng_h1xm_peer_bots_section => '其他网关上的机器人';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      '选择一个已保存的网关以发现可加入此房间的对端机器人。当前活动聊天连接不会被切换。';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => '对端网关';
+
+  @override
+  String get ng_h1xm_peer_discover_action => '发现对端机器人';
+
+  @override
+  String get ng_h1xm_peer_discovering => '正在检查对端网关能力…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return '无法检查 $gateway：$reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return '在 $gateway 上未找到机器人。';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => '就绪';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return '$gateway 尚不能借出此机器人：$reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      '请在该主机启用 API 服务器（gateway.platforms.api_server）并重启 Hermes。';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage => '请确保 Hermes 可在该主机写入持久化运行记录并重启。';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key => '请确保 Hermes 可在该主机创建 RoomLink 授权密钥。';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals => '请在该主机启用手动或智能审批（approvals.mode）。';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      '请在该主机配置可访问的 HTTPS 或回环地址 gateway.room_link_url。';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      '请在该主机运行常驻网关（hermes gateway run 或系统服务）。';
+
+  @override
+  String get ng_h1xm_peer_setup_update => '请更新该主机上的 Hermes 后重新检查。';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      '请更新该主机上的 Hermes，启用带 gateway.room_link_url 的 API 服务器，并保持审批开启。';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title => '授权跨机房间访问？';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return '在所选对端网关上签发房间级 RoomLink 授权并注册到 $home：$targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => '授权并加入';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return '房间已创建，但 $names 尚未完成加入。请在房间内使用“重新加入对端”。';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return '主控网关：$gateway · 纪元 $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => '已连接';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => '未加入';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => '授权已过期';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => '离线';
+
+  @override
+  String get ng_h1xm_peer_join_section => '跨机成员';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return '$name 尚未加入此房间。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return '$name 的访问授权已过期。请选择其网关并确认以签发新授权。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return '无法连接到 $name 的网关。下一条消息会自动重试，你也可以手动重新加入。';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => '重新加入对端';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return '为 $name 选择已保存的网关';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved => '请先添加并登录此成员所在的网关，然后重试。';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return '无法加入 $name：$reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return '$name 已加入房间。';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return '新建不含 $name 的房间';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return '新建不含 $name 的房间？';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      '将使用其余成员创建新房间。只有在所有剩余对端成员加入并确认停止与撤销授权后，原房间才会被解散。历史消息不会被复制。';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button => '创建新房间';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept => '已创建新房间，但因部分成员未能完成迁移，原房间已保留。';
+
+  @override
+  String get ng_h1xm_room_authority_lost => '房间主控权已变更';
+
+  @override
+  String get ng_h1xm_room_authority_claimed => '已接管房间主控权';
+
+  @override
+  String get ng_h1xm_bots_relay_action => '跨网关中继与投递';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => '跨网关中继与投递';
+
+  @override
+  String get ng_h1xm_waits_title => '等待队友';
+
+  @override
+  String get ng_h1xm_waits_empty => '暂无未完成的队友投递。';
+
+  @override
+  String get ng_h1xm_waits_queued => '排队中';
+
+  @override
+  String get ng_h1xm_waits_claimed => '已接收';
+
+  @override
+  String get ng_h1xm_waits_working => '处理中';
+
+  @override
+  String get ng_h1xm_waits_approval => '等待你 — 请批准或拒绝';
+
+  @override
+  String get ng_h1xm_waits_clarify => '等待你 — 请回答它的问题';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return '失败：$reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => '结果未知';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      '这里的请求永远不会自动重发。结果未知表示队友可能已经执行——再次请求前请先打开它的聊天查看。';
+
+  @override
+  String get ng_h1xm_waits_stale => '无法刷新——显示的是上次已知的状态。';
+
+  @override
+  String get ng_h1xm_waits_open => '打开';
+
+  @override
+  String get ng_h1xm_waits_dismiss => '忽略';
+
+  @override
+  String get ng_h1xm_waits_unsupported => '此网关不支持队友投递状态查询。';
+
+  @override
+  String get ng_h1xm_dm_section => '跨网关机器人私信';
+
+  @override
+  String get ng_h1xm_dm_target_bot => '目标机器人';
+
+  @override
+  String get ng_h1xm_dm_message_label => '消息';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return '从 @$sender 向所选对端网关上的机器人发送私信';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => '发送跨网关私信';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => '发送跨网关机器人私信？';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return '确认将此消息从 @$sender（$home）投递到 $peer 上的 @$target？';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return '已投递给 @$target：$reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return '@$target 已接收（$status）。请在其聊天中查看回复。';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return '投递给 @$target 失败：$reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return '投递给 @$target 的结果未知。请勿自动重发，先检查目标机器人的聊天记录。';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section => '对端名册同步与发件箱中继';
+
+  @override
+  String get ng_h1xm_relay_sync_action => '同步对端名册';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title => '在网关间同步代理名册？';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return '在 $home 与 $peer 之间共享代理标识与名称，使机器人可以跨网关互相通信？';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return '已同步 $homeCount 个本地代理与 $peerCount 个对端代理。';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => '中继待发信箱';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge => '有待发消息';
+
+  @override
+  String get ng_h1xm_relay_drain_empty => '发件箱中没有待处理的跨网关信封。';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return '已处理 $count 个发件箱信封。';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers => '请先添加另一个已登录的网关连接，以使用跨网关房间和机器人中继。';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh => '已保存的对等连接已更改。请重新选择并确认刷新后的对等节点。';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      '已禁用成对名册同步，因为网关在同步时会替换整个远程名册，导致丢失其他对等节点。';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => '迁移进行中';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready => '可以完成迁移';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain => '正在确认迁移完成';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked => '迁移需要注意';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return '原房间：$room（$status）';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return '活跃 · 修订 $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => '已解散';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => '已在服务器上变更';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => '状态未验证';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return '完成迁移前请重新加入所有保留的 peer 机器人（$peers）。仅重新加入不会结束原房间。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return '此替代房间不再包含所有保留的 peer 机器人（$peers）。原房间已保留。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      '所有保留的 peer 机器人都已连接。准备好结束原房间时，请确认并完成迁移。';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => '完成迁移';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action => '重试完成迁移';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action => '检查原房间';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action => '打开原房间';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => '忽略迁移';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title => '完成迁移并结束原房间？';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return '替代房间 $replacement 已连接所有保留的 peer。结束原房间 $original 将停止其任务、撤销 peer 访问权限并永久解散该房间。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button => '结束原房间';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title => '忽略迁移跟踪？';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return '原房间 $original 不会被结束，仍将在服务器上保持原样。要从此设备清除此迁移提示吗？';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => '忽略';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return '迁移已完成 — 原房间 $original 已结束。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return '自迁移开始以来原房间 $original 已发生变化（$detail）。迁移已安全中止，不会结束已变更的房间。请打开原房间查看或忽略此提示。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return '原房间 $original 已解散，无需进一步操作。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return '无法确认 $original 是否已完成结束。请重试以先安全检查原房间状态，再继续操作。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority => '权威网关已变更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch => '权威纪元已变更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => '修订版本已变更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => '成员已变更';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return '无法结束原房间 $original：$reason。原房间仍已保留；准备好后请重试。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      '连接或账号已切换。请在所属账号下重新打开该房间以管理迁移。';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      '此替代房间已解散，无法从此处完成迁移。';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return '无法验证原房间 $original：$reason。请重试检查状态。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return '已为此房间创建替代房间（$replacement，已移除 $removed）。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action => '打开替代房间';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      '无法在此设备上保存群聊迁移状态。请在设备存储可用时重试。';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      '无法验证此连接的客户端证书或凭据身份以进行群聊迁移。';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return '缓存预热 · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => '缓存已冷';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return '提示词缓存预热中，剩余 $time';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => '提示词缓存已冷';
+
+  @override
+  String get ng_cacheui_setting_status_title => '提示词缓存状态';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle => '在上下文用量条上方显示提示词缓存的预热或冷却状态';
+
+  @override
+  String get ng_cacheui_setting_animate_title => '缓存图标动画';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle => '为缓存图标播放柔和的火焰与雪花动画';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint => '开启提示词缓存状态以启用图标动画';
+
+  @override
+  String get ng_discover_title => '发现';
+
+  @override
+  String get ng_discover_more_subtitle => '浏览并安装插件、工具与技能';
+
+  @override
+  String get ng_discover_skills_tab => '技能';
+
+  @override
+  String get ng_discover_plugins_tab => '插件';
+
+  @override
+  String get ng_discover_filter_all => '全部';
+
+  @override
+  String get ng_discover_filter_available => '可用';
+
+  @override
+  String get ng_discover_filter_installed => '已安装';
+
+  @override
+  String get ng_discover_search_skills_hint => '搜索技能';
+
+  @override
+  String get ng_discover_search_plugins_hint => '搜索插件';
+
+  @override
+  String get ng_discover_source_filter_label => '来源';
+
+  @override
+  String get ng_discover_source_all => '所有来源';
+
+  @override
+  String get ng_discover_tier_filter_label => '层级';
+
+  @override
+  String get ng_discover_tier_all => '所有层级';
+
+  @override
+  String get ng_discover_category_filter_label => '分类';
+
+  @override
+  String get ng_discover_category_all => '所有分类';
+
+  @override
+  String get ng_discover_status_installed => '已安装';
+
+  @override
+  String get ng_discover_status_enabled => '已启用';
+
+  @override
+  String get ng_discover_status_disabled => '已禁用';
+
+  @override
+  String get ng_discover_status_needs_setup => '需要配置';
+
+  @override
+  String get ng_discover_status_restart_required => '需要重启';
+
+  @override
+  String get ng_discover_status_update_available => '有可用更新';
+
+  @override
+  String get ng_discover_badge_featured => '精选';
+
+  @override
+  String get ng_discover_source_gateway => '网关目录';
+
+  @override
+  String get ng_discover_source_public_feed => 'Hermes 官方目录';
+
+  @override
+  String get ng_discover_check_updates => '检查更新';
+
+  @override
+  String get ng_discover_checking_updates => '正在检查更新…';
+
+  @override
+  String get ng_discover_no_updates => '均已是最新版本。';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个可用更新',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return '检查更新失败：$error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable => '无法完成检查。请检查连接后重试。';
+
+  @override
+  String get ng_discover_update_check_partial => '部分已安装插件无法检查。请稍后重试。';
+
+  @override
+  String get ng_discover_empty_title => '暂无内容';
+
+  @override
+  String get ng_discover_empty_filtered => '没有符合当前搜索或筛选条件的项目。';
+
+  @override
+  String get ng_discover_clear_filters => '清除筛选';
+
+  @override
+  String get ng_discover_error_title => '无法加载目录';
+
+  @override
+  String get ng_discover_permission_denied_title => '权限被拒绝';
+
+  @override
+  String get ng_discover_permission_denied_body => '此网关拒绝访问目录。请检查您的账户权限后重试。';
+
+  @override
+  String get ng_discover_unsupported_skills => '此网关不支持技能发现中心。已安装的技能仍可使用。';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return '无法从此网关或官方插件源加载目录（$detail）。您仍可通过受信任的 Git 仓库安装或在下方管理已安装的插件。';
+  }
+
+  @override
+  String get ng_discover_retry => '重试';
+
+  @override
+  String get ng_discover_refresh => '刷新';
+
+  @override
+  String get ng_discover_details => '详情';
+
+  @override
+  String get ng_discover_install => '安装';
+
+  @override
+  String get ng_discover_installing => '正在安装…';
+
+  @override
+  String get ng_discover_enable => '启用';
+
+  @override
+  String get ng_discover_disable => '禁用';
+
+  @override
+  String get ng_discover_update => '更新';
+
+  @override
+  String get ng_discover_remove => '移除';
+
+  @override
+  String get ng_discover_install_from_git => '从 Git 安装';
+
+  @override
+  String get ng_discover_git_source_label => '仓库地址或 owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo 或 owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label => '固定提交 SHA（可选 40 位十六进制）';
+
+  @override
+  String get ng_discover_git_ref_hint => '留空将先解析精确提交。不允许填写分支名。';
+
+  @override
+  String get ng_discover_git_ref_invalid => '提交引用必须是完整的 40 位十六进制 SHA。不允许使用分支名。';
+
+  @override
+  String get ng_discover_inspect_action => '检查来源';
+
+  @override
+  String get ng_discover_inspecting => '正在检查来源…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      '此 URL 使用未加密或本地协议。建议使用 https:// 或 git@。';
+
+  @override
+  String get ng_discover_detail_origin => '来源';
+
+  @override
+  String get ng_discover_detail_version => '版本';
+
+  @override
+  String get ng_discover_detail_commit_ref => '固定提交';
+
+  @override
+  String get ng_discover_detail_installed_ref => '已安装提交';
+
+  @override
+  String get ng_discover_detail_platforms => '平台';
+
+  @override
+  String get ng_discover_detail_requires_hermes => '需要 Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => '能力与权限';
+
+  @override
+  String get ng_discover_detail_setup_env => '需要配置（环境变量）';
+
+  @override
+  String get ng_discover_detail_known_issues => '配置与已知说明';
+
+  @override
+  String get ng_discover_detail_instructions => '技能说明（只读预览）';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return '文件（$count）';
+  }
+
+  @override
+  String get ng_discover_detail_docs => '打开文档';
+
+  @override
+  String get ng_discover_detail_components => '检测到的组件';
+
+  @override
+  String get ng_discover_detail_component_agent => '智能体插件';
+
+  @override
+  String get ng_discover_detail_component_desktop => '桌面端 UI 部分（不在移动端运行）';
+
+  @override
+  String get ng_discover_plugin_code_warning => '插件会在网关主机上执行代码，可能需要手动重启网关才能生效。';
+
+  @override
+  String get ng_discover_not_running_note => '已安装不代表已运行，需先启用并完成所需的网关重启。';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return '目标网关：$target\n来源：$source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return '固定提交：$sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return '移除 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return '这将从 $target 移除 $name。网关上该项目的已安装文件和配置可能会被删除或禁用。';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      '安装结果未知（连接中断或超时）。请先刷新列表再决定是否重试。';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return '已在 $target 上启动安装。请刷新以确认完成。';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return '$name 已安装到 $target。';
+  }
+
+  @override
+  String get ng_discover_restart_banner => '需要重启网关以使更改生效。准备好后请在主机操作中手动重启网关。';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return '$name 需要配置：请设置 $items。';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return '已被目录屏蔽：$reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed => '所选网关或账户已切换，已关闭待处理详情。';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return '$name 的安全提示';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return '目标网关：$target\n检查结果：$findings\n\n仍然安装吗？';
+  }
+
+  @override
+  String get ng_discover_pending_install => '等待中…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => '结果未知';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return '正在 $target 上运行安装。刷新以确认完成。';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return '安装失败：$detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return '此网关不支持带风险提示的强制安装（远程 --yes 不会传递 --force）。\n\n请在网关主机上审查扫描结果，确认可信后手动运行：\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return '已在配置中禁用 $name；在手动重启网关之前，活动处理程序仍会继续运行。';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      '配置已禁用；活动处理程序在手动重启网关前仍会运行。';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return '$name 已写入磁盘，但缺少依赖项，需要手动重启网关：$deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return '$name 已在磁盘更新。准备好后请手动重启网关以启用。';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return '$name 的目录源在发送前已变更。请刷新并重新确认。';
+  }
+
+  @override
+  String get ng_discover_notice_title => '浏览公共目录？';
+
+  @override
+  String get ng_discover_notice_body =>
+      '“发现”会连接 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 以及 GitHub 和媒体主机以加载图片和演示视频。仅发送您的搜索查询——绝不发送凭据、Cookie、聊天内容或设备 ID。';
+
+  @override
+  String get ng_discover_notice_continue => '继续';
+
+  @override
+  String get ng_discover_notice_not_now => '暂不';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return '将安装到 $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => '切换';
+
+  @override
+  String get ng_discover_disconnected_banner => '未连接到 Hermes。你可以继续浏览，但暂时无法安装。';
+
+  @override
+  String get ng_discover_disconnected_reason => '连接 Hermes 后即可安装';
+
+  @override
+  String get ng_discover_search_hint => '搜索插件、工具和技能';
+
+  @override
+  String get ng_discover_kind_all => '全部';
+
+  @override
+  String get ng_discover_kind_plugins => '插件';
+
+  @override
+  String get ng_discover_kind_tools => '工具';
+
+  @override
+  String get ng_discover_kind_skills => '技能';
+
+  @override
+  String get ng_discover_kind_plugin_singular => '插件';
+
+  @override
+  String get ng_discover_kind_tool_singular => '工具';
+
+  @override
+  String get ng_discover_kind_skill_singular => '技能';
+
+  @override
+  String get ng_discover_cat_browser => '浏览器';
+
+  @override
+  String get ng_discover_cat_writing => '写作';
+
+  @override
+  String get ng_discover_cat_design => '设计';
+
+  @override
+  String get ng_discover_cat_coding => '编程';
+
+  @override
+  String get ng_discover_cat_research => '研究';
+
+  @override
+  String get ng_discover_cat_data => '数据';
+
+  @override
+  String get ng_discover_cat_productivity => '效率';
+
+  @override
+  String get ng_discover_cat_media => '媒体';
+
+  @override
+  String get ng_discover_cat_voice => '语音';
+
+  @override
+  String get ng_discover_cat_memory => '记忆';
+
+  @override
+  String get ng_discover_cat_automation => '自动化';
+
+  @override
+  String get ng_discover_cat_models => '模型';
+
+  @override
+  String get ng_discover_cat_messaging => '消息';
+
+  @override
+  String get ng_discover_cat_desktop => '桌面';
+
+  @override
+  String get ng_discover_section_for_you => '为你推荐';
+
+  @override
+  String get ng_discover_section_popular => '热门';
+
+  @override
+  String get ng_discover_section_official_verified => '官方与已验证';
+
+  @override
+  String get ng_discover_section_new => '最新';
+
+  @override
+  String get ng_discover_section_new_catalogue => '自上次访问以来新增';
+
+  @override
+  String get ng_discover_section_browse_sh => '网站技能 (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'Hermes 技能中心';
+
+  @override
+  String get ng_discover_section_search_results => '搜索结果';
+
+  @override
+  String get ng_discover_tier_official => '官方';
+
+  @override
+  String get ng_discover_tier_verified => '已验证';
+
+  @override
+  String get ng_discover_tier_community => '社区';
+
+  @override
+  String get ng_discover_tier_unknown => '未验证';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      '由 Nous Research 维护，并固定在已审核的提交版本。';
+
+  @override
+  String get ng_discover_tier_verified_desc => '已由 Nous Research 审核或由所属目录验证。';
+
+  @override
+  String get ng_discover_tier_community_desc => '由社区发布。Hermes 会在安装前进行扫描。';
+
+  @override
+  String get ng_discover_tier_unknown_desc => '目录未提供信任级别。Hermes 会在安装前进行扫描。';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'Hermes 目录';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'Hermes 中心';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '$count 次下载';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '$count 次安装';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '$count 颗星';
+  }
+
+  @override
+  String get ng_discover_stale_cache => '离线副本';
+
+  @override
+  String get ng_discover_section_error => '无法加载此目录。';
+
+  @override
+  String get ng_discover_no_results => '没有匹配的插件、工具或技能。';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return '作者：$maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => '新增内容';
+
+  @override
+  String get ng_discover_adds_tools => '工具';
+
+  @override
+  String get ng_discover_adds_hooks => '钩子';
+
+  @override
+  String get ng_discover_adds_middleware => '中间件';
+
+  @override
+  String get ng_discover_requires_env => '所需环境变量';
+
+  @override
+  String get ng_discover_known_issues => '已知问题';
+
+  @override
+  String get ng_discover_screenshots => '截图';
+
+  @override
+  String get ng_discover_demo => '演示';
+
+  @override
+  String get ng_discover_play_demo => '播放演示';
+
+  @override
+  String get ng_discover_open_external_video => '在外部打开视频';
+
+  @override
+  String get ng_discover_open_docs => '打开文档';
+
+  @override
+  String get ng_discover_skill_preview => 'SKILL.md 预览';
+
+  @override
+  String get ng_discover_installed => '已安装';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return '将从 $directory（$tier）把 $name 安装到 $target。';
+  }
+
+  @override
+  String get ng_discover_community_warning => '未经 Nous 审核；Hermes 会在安装前进行扫描。';
+
+  @override
+  String get ng_discover_install_refused => '安装被拒绝';
+
+  @override
+  String get ng_discover_scan_blocked => '已被安全扫描拦截';
+
+  @override
+  String get ng_discover_consent_title => '需要额外功能权限';
+
+  @override
+  String get ng_discover_consent_accept => '接受并安装';
+
+  @override
+  String get ng_discover_close => '关闭';
+
+  @override
+  String get ng_discover_setting_title => '发现公开目录';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      '允许“发现”连接 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 及 GitHub/媒体主机。关闭后将立即停止外部目录请求。';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return '输入 $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return '输出 $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个工具',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported => '附加图片需要活动的网关会话。';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed => '无法上传图片。请移除它或重试。';
+
+  @override
+  String get ng_gap_clarify_request_expired => '此问题已失效。';
+
+  @override
+  String get ng_gap_clarify_picker_busy => '请先完成当前图片选择，再打开另一个。';
+
+  @override
+  String get ng_free_models_title => '免費模型';
+
+  @override
+  String get ng_free_models_subtitle => '監控已設定供應商的免費模型與分配狀態';
+
+  @override
+  String get ng_free_models_notify_new_title => '新免費模型';
+
+  @override
+  String get ng_free_models_notify_new_hint => '當已設定的供應商上架新的免費模型時通知';
+
+  @override
+  String get ng_free_models_notify_unavailable_title => '已分配的免費模型不可用';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint => '當已分配的免費模型被移除或轉為付費時通知';
+
+  @override
+  String get ng_free_models_consent_title => '直接檢查供應商目錄';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'Ares 僅向供應商的公開模型目錄發送未驗證的 GET 請求。不會傳送任何對話、查詢、API 金鑰、閘道權杖或 Cookie。';
+
+  @override
+  String get ng_free_models_consent_accept => '繼續並載入目錄';
+
+  @override
+  String get ng_free_models_consent_enable => '允許並啟用';
+
+  @override
+  String get ng_free_models_automotive_blocked => '在駐停車載模式下無法瀏覽免費模型目錄或進行背景輪詢。';
+
+  @override
+  String get ng_free_models_refresh => '重新整理目錄';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return '上次檢查：$time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => '尚未檢查';
+
+  @override
+  String get ng_free_models_checking => '正在檢查目錄…';
+
+  @override
+  String get ng_free_models_stale => '已過期';
+
+  @override
+  String get ng_free_models_search_hint => '搜尋模型、ID 或供應商';
+
+  @override
+  String get ng_free_models_filter_all_providers => '所有供應商';
+
+  @override
+  String get ng_free_models_filter_all => '全部可用';
+
+  @override
+  String get ng_free_models_filter_new => '新增';
+
+  @override
+  String get ng_free_models_filter_assigned => '已分配';
+
+  @override
+  String get ng_free_models_filter_removed => '已移除';
+
+  @override
+  String get ng_free_models_filter_paid => '不再免費';
+
+  @override
+  String get ng_free_models_providers_heading => '已設定的供應商';
+
+  @override
+  String get ng_free_models_no_providers => '此閘道設定檔中找不到已設定的供應商。';
+
+  @override
+  String get ng_free_models_unsupported_pricing => '不支援價格目錄';
+
+  @override
+  String get ng_free_models_provider_error => '檢查失敗 — 顯示上次有效快照';
+
+  @override
+  String get ng_free_models_assigned_heading => '已分配的免費模型';
+
+  @override
+  String get ng_free_models_available_heading => '可用的免費模型';
+
+  @override
+  String get ng_free_models_empty_models => '找不到符合的免費模型。';
+
+  @override
+  String get ng_free_models_status_free => '免費';
+
+  @override
+  String get ng_free_models_status_new => '新免費';
+
+  @override
+  String get ng_free_models_status_removed => '已移除';
+
+  @override
+  String get ng_free_models_status_paid => '不再免費';
+
+  @override
+  String get ng_free_models_status_rate_limited => '有速率限制';
+
+  @override
+  String get ng_free_models_status_unknown => '價格未知';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return '$count 上下文';
+  }
+
+  @override
+  String get ng_free_models_tools => '工具';
+
+  @override
+  String get ng_free_models_reasoning => '推理';
+
+  @override
+  String get ng_free_models_allocations_heading => 'Ares 分配';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return '部分清查：$reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => '開啟供應商定價頁';
+
+  @override
+  String get ng_free_models_open_models => '開啟模型管理';
+
+  @override
+  String get ng_free_models_open_agents => '開啟代理人';
+
+  @override
+  String get ng_free_models_open_providers => '開啟供應商';
+
+  @override
+  String get ng_free_models_master_off_hint => '裝置通知已在「設定 → 通知」中關閉。';
+
+  @override
+  String get ng_free_models_open_settings => '通知設定';
+
+  @override
+  String get ng_free_models_permission_denied_hint => '系統已拒絕通知權限。';
+
+  @override
+  String get ng_free_models_grant_permission => '允許通知';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      '檢查約每 60 分鐘執行一次（依系統盡力排程；強制停止或電池限制會暫停），並在資料過期恢復前台時檢查。公開限制不保證帳號額度。';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$provider 新增 $count 個免費模型';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return '$provider 有新免費模型';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title => '已分配的免費模型已移除';
+
+  @override
+  String get ng_free_models_paid_alert_title => '已分配的免費模型已轉為付費';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — 使用於：$targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account => '請切換回原來的閘道與設定檔以查看此通知。';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return '別名 $alias → $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => '瀏覽免費模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '没有匹配的群聊。使用 + 创建或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此网关不支持群聊。';
+
+  @override
+  String get ng_group_workspace_expand => '显示工作中的智能体';
+
+  @override
+  String get ng_group_workspace_collapse => '隐藏工作中的智能体';
+
+  @override
+  String get ng_group_workspace_no_active => '没有工作中的智能体';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '当前聊天不可用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此网关不提供房间任务链接。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 个活跃智能体';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展开群聊';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收起群聊';
+
+  @override
+  String get ng_group_feedback_checking => '正在检查执行状态';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新不可用 · 正在重试';
+
+  @override
+  String get ng_group_feedback_stopping => '正在停止';
+
+  @override
+  String get ng_group_feedback_attention => '需要处理';
+
+  @override
+  String get ng_group_feedback_round_limit => '已暂停 · 达到轮次上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '已暂停 · 达到消息上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '已暂停 · 达到时间上限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '已暂停 · 达到提供商限制';
+
+  @override
+  String get ng_group_feedback_quiescent => '没有可执行的回合 · 尚未确认完成';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '检查时间 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最近活动：$activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '没有可执行的回合';
+
+  @override
+  String get ng_room_tasks_empty => '没有已确认的房间任务';
+
+  @override
+  String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 个已阻塞';
+  }
+
+  @override
+  String get managed_server_title => '独立的 Ares 托管服务器';
+
+  @override
+  String get managed_server_existing_core =>
+      '现有主机更新器遵循已安装的来源，无法安装 Ares 共享上下文核心。你可以自愿安装独立的托管服务器，原连接将保留。';
+
+  @override
+  String get managed_server_body =>
+      '通过已验证主机密钥的 SSH 自愿安装。需要非 root 的 Linux/macOS 账户以及 Python 3.11+、Git、Bash 和 Curl。创建独立的运行环境和数据目录，不复制或修改现有 Hermes、提供商凭据、历史记录、配置档案或服务。提供商需另行设置。不支持内置 Android、Docker/系统安装或公共监听。版本 1 仅在回环地址启动；远程访问需要另行配置安全隧道。不会自动添加连接。现有托管版本以及繁忙或状态未知的事务将被拒绝，不会覆盖。';
+
+  @override
+  String get managed_server_install => '安装独立服务器';
+
+  @override
+  String get managed_server_start => '在回环地址启动（另行同意）';
+
+  @override
+  String get managed_server_receipt => '读取现有操作回执';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return '请确认 SSH 账户 $identity 及通过独立渠道验证的主机密钥：\n$fingerprint\n\n仅在 ~/.local/share/ares-server 中安装 $release。下载和依赖项也使用该专用目录。不使用 root/sudo 安装，不自动迁移。关闭界面后，已获准的远程步骤仍可能完成；请读取回执，不要重试安装。安装不会启动服务器。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '仅在经过身份验证的回环地址启动已暂存并验证的 Ares 托管服务器。不重启原服务器，不开放公共/LAN 监听，不设置提供商、不启用共享，也不添加连接。新会话并非原聊天。若响应丢失，请读取操作回执，不要启动第二个副本。';
+
+  @override
+  String get managed_server_progress => '操作已获准。正在等待持久回执和原生接口核验…';
+
+  @override
+  String get managed_server_staged =>
+      '独立服务器已暂存。在临时数据目录中，经过身份验证的 runtime.describe 和 chat.bridge.describe 核验已通过。托管实例尚未启动，启动需要另行同意。';
+
+  @override
+  String get managed_server_ready =>
+      '托管实例已在回环地址启动。原生身份核验已通过，共享仍然关闭。提供商和安全隧道需要另行设置。原连接未改变。';
+
+  @override
+  String get managed_server_unknown =>
+      '没有经过验证的结果。主机、密钥、下载或回执可能不可用，或者账户已变更。请勿重装或启动第二个副本。请使用同一个已验证 SSH 账户读取现有回执。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '托管操作被拒绝：$reason。尚未确认兼容性或连接。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。';
+
+  @override
+  String get ng_host_browser_trackpad => '触控板';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '拖动以移动光标，轻触以点击。';
+
+  @override
+  String get ng_host_browser_click => '点击';
+
+  @override
+  String get whats_new_531_html_files => 'HTML 文件现在以渲染后的预览打开，并可切换查看源代码。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '在设有组长的群组中，已完成的工作会在房间限制内自动返回组长。需要更新后的服务器。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。';
+
+  @override
+  String get group_hide_idle => '隐藏空闲/跳过记录';
+
+  @override
+  String get group_push_messages => '后台群组消息';
+
+  @override
+  String get group_push_idle => '通知跳过事件（所有已订阅群组）';
+
+  @override
+  String get group_push_disclosure =>
+      '请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。';
+
+  @override
+  String get group_task_actions => '任务';
+
+  @override
+  String get group_task_create => '创建任务';
+
+  @override
+  String get group_task_assign => '分配 / 重新分配任务';
+
+  @override
+  String get group_task_board => '看板';
+
+  @override
+  String get group_task_card => '任务';
+
+  @override
+  String get group_task_title => '标题';
+
+  @override
+  String get group_task_description => '描述';
+
+  @override
+  String get group_task_agent => '智能体';
+
+  @override
+  String get group_task_close => '关闭';
+
+  @override
+  String get group_task_scheduling =>
+      '服务器会调度已分配的任务。重新分配可能停止当前执行者。保存并不表示智能体已开始运行。';
+
+  @override
+  String get group_task_board_only =>
+      '仅创建看板任务：此服务器无法将手动创建的任务关联到此群组。看板和任务 ID 将显示至此对话框关闭。';
+
+  @override
+  String get group_task_peer => '此服务器的本地 Kanban API 不支持分配远程智能体。';
+
+  @override
+  String get group_task_saved => '已保存并验证';
+
+  @override
+  String get group_task_failed => '不可用或已更改。请关闭后重新打开以刷新权限和目标。';
+
+  @override
+  String get group_task_unverified => '无法验证写入结果。创建其他任务前请先检查看板。';
+
+  @override
+  String get group_task_open_board => '打开看板任务';
+
+  @override
+  String get ng_wheel_list_view => '列表视图';
+
+  @override
+  String get ng_wheel_picker_view => '滚轮视图';
+
+  @override
+  String get ng_wheel_previous => '上一个';
+
+  @override
+  String get ng_wheel_next => '下一个';
+
+  @override
+  String get maintenance_title => '通过 SSH 维护服务器';
+
+  @override
+  String get maintenance_body =>
+      '更新现有服务器，而非另建服务器。已审核增量保留无关的提供商修改和设置。支持发现归您所有的 macOS launchd gateway 和 dashboard、正常的 Linux 用户级 systemd 服务及经过验证的手动原生 gateway。拒绝 Windows 服务器以及未知或忙碌的进程。仅接受 ~/.hermes/hermes-agent 中的 750c82d8 基线。请使用当前连接的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
+
+  @override
+  String get maintenance_stage => '暂存已验证增量';
+
+  @override
+  String get maintenance_stop_apply => '停止服务器并应用';
+
+  @override
+  String get maintenance_activate => '批准重启';
+
+  @override
+  String get maintenance_rollback => '回滚已验证文件；保持服务器停止';
+
+  @override
+  String get maintenance_staged => '已暂存。Core 未更改，服务器未停止。';
+
+  @override
+  String get maintenance_applied => '已应用。服务器已离线。重启需要单独批准。';
+
+  @override
+  String get maintenance_activated => '已启动，但尚未验证经过身份认证的运行功能。请读取回执，不要再次重启。';
+
+  @override
+  String get maintenance_unknown =>
+      '结果不确定。请读取已保存的回执。不要重复执行修改操作。部分修改将保持停止状态，需要所有者审核。';
+
+  @override
+  String get maintenance_apply_consent =>
+      '这会使 gateway、归您所有的 dashboard 及所有服务中的配置档离线。使用原生停止命令，不批准中断，也不更改进程管理器的关闭策略。仅在证明所有已知进程均已停止后应用增量。忙碌、未知或冲突状态均被拒绝。不自动重启。批准停止并应用吗？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '使用已验证文件重启原来的归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
+
+  @override
+  String get maintenance_restart_old => '批准重启已恢复的 Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '使用精确恢复的旧文件重启原来的服务吗？Ares 将验证旧哈希和实际运行进程。这是回滚，不表示新的 Core 功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '已恢复的 Core 正在运行且已验证。不会标记为新功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '旧文件已恢复并验证。服务器仍离线；重启旧 Core 需要单独批准。';
+
+  @override
+  String get maintenance_new_action => '验证已完成操作并允许新请求';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '群聊现已显示常驻看板条（黄色表示进行中，红色表示已阻塞），展开可查看任务与智能体，并在兼容网关支持时打开经验证的工作会话。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '群组活动展开列表现可显示所有运行中的智能体，并改进了键盘布局与导航隔离保护。';
+
+  @override
+  String get maintenance_inspect => '检查就绪状态';
+
+  @override
+  String get maintenance_inspect_consent =>
+      '通过 SSH 运行只读就绪检查？不会停止任何服务，也不会修改任何文件。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '就绪检查通过。没有独立运行的 Voice 服务；请使用标准更新流程。';
+
+  @override
+  String get maintenance_voice_available =>
+      '就绪检查通过。已知的空闲 Voice 服务可在维护期间暂时暂停，并在验证激活或回滚后恢复。';
+
+  @override
+  String get maintenance_voice_busy =>
+      '就绪检查发现服务器或 Voice 服务正在处理任务。请等待空闲；未停止任何服务。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '就绪检查已阻止。未知、外部或未验证的服务或文件无法使用 Voice 协作。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '在暂存前暂时暂停已验证的 Voice 服务，并在验证完成或取消后恢复';
+
+  @override
+  String get maintenance_stage_voice => '暂停 Voice 并暂存已验证增量';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '重新检查所有基线文件、所有者绑定和空闲状态，然后仅通过公开 CLI 停止已验证的独立 Voice 服务，再暂存备份。此步骤不会修改 Core 文件。确认批准？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '已验证的 Voice 服务已为此维护操作暂停。请在验证 Core 激活、回滚或取消后恢复。';
+
+  @override
+  String get maintenance_voice_restored => '已验证的 Voice 服务已恢复并确认正在运行。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice 已停止，但在修改任何 Core 文件前暂存被拒绝。Core 未变更；请使用恢复 Voice 进行恢复。';
+
+  @override
+  String get maintenance_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      '在确认 Core 文件和运行中的服务器后，仅启动已验证的独立 Voice 服务？Ares 会验证新的 Voice 进程和状态新鲜度，不会自动重试。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      '取消而不修改 Core，并仅恢复已验证的独立 Voice 服务？已保存的维护回执会保留在记录中供核查。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_title => '更新你的服务器';
+
+  @override
+  String get maintenance_ux_benefit =>
+      '添加群组任务链接、完成报告及最大 256 MiB 的流式上传。上传超过 25 MiB 的文件需要此服务器更新。';
+
+  @override
+  String get maintenance_ux_target_label => '目标服务器';
+
+  @override
+  String get maintenance_ux_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '检查你的服务器以开始。检查为只读操作，不会停止服务或更改文件。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '上次检查时间：$time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '来自上次会话的本地记录 — 请重新检查以确认服务器当前状态。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_badge_checking => '进行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '可以准备';
+
+  @override
+  String get maintenance_ux_badge_busy => '服务器忙碌';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未就绪';
+
+  @override
+  String get maintenance_ux_badge_prepared => '文件已准备';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '需要重启';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '等待验证';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 已暂停';
+
+  @override
+  String get maintenance_ux_badge_updated => '已更新';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '已恢复旧版本';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '已取消更新';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '需要检查状态';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新步骤';
+
+  @override
+  String get maintenance_ux_step_check => '检查';
+
+  @override
+  String get maintenance_ux_step_prepare => '准备';
+
+  @override
+  String get maintenance_ux_step_install => '安装';
+
+  @override
+  String get maintenance_ux_step_restart => '重启并验证';
+
+  @override
+  String get maintenance_ux_step_restore_voice => '恢复 Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing => '正在准备验证检查...';
+
+  @override
+  String get maintenance_ux_phase_connecting => '正在通过 SSH 连接...';
+
+  @override
+  String get maintenance_ux_phase_sending => '正在向服务器发送请求...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '正在等待服务器结果...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '正在验证已认证的服务器运行状态...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '已用时：$seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '检查服务器';
+
+  @override
+  String get maintenance_ux_cta_check_again => '重新检查服务器';
+
+  @override
+  String get maintenance_ux_cta_prepare => '准备更新';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => '暂停 Voice 并准备';
+
+  @override
+  String get maintenance_ux_cta_install => '停止服务器并安装';
+
+  @override
+  String get maintenance_ux_cta_restart => '重启并验证服务器';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => '检查更新状态';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '检查待处理的 Voice 状态';
+
+  @override
+  String get maintenance_ux_cta_rollback => '回滚到旧文件';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '重启旧版本服务器';
+
+  @override
+  String get maintenance_ux_cta_finish => '验证并允许后续更新';
+
+  @override
+  String get maintenance_ux_cta_recheck => '重新检查';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '服务器检查已通过。现在可以准备更新备份，此步骤不会停止服务器，也不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '服务器检查已通过。独立 Voice 服务当前空闲，可在更新期间安全暂停。准备阶段不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '服务器或 Voice 服务正在忙碌。请等待当前任务完成后重新检查。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '当前服务器环境暂不支持自动更新。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新文件已准备就绪。服务器仍保持旧版本运行且未修改。安装会短暂停止服务器，重启需要单独确认。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice 服务已为此更新暂停。你可以立即安装，或取消并恢复 Voice（不修改 Core）。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice 已暂停，但在修改 Core 之前准备被拒绝。Core 未被更改，请立即恢复 Voice。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新文件已安装，服务器当前已离线。请批准重启以恢复上线并验证群组任务功能。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '服务器已重启，但新功能尚未确认。请检查更新状态，不要重复重启。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '服务器更新已验证，但 Voice 仍处于暂停状态。请恢复 Voice 以完成更新。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '你的服务器已完成更新并验证通过。群组任务链接与完成功能现已可用。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note => '你的 Voice 服务也已恢复并确认运行。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '旧版服务器文件已恢复并验证。服务器当前离线且未更新。准备好后请重启旧版本服务器。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '服务器正在运行已恢复的旧版本。新更新尚未安装。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      '更新已在修改 Core 前取消。旧版服务器与 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '在此设备上发现早期的更新记录。这只是本地保存的记录，并非服务器实时状态 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '无法确认上一步结果。请勿重复操作，先检查服务器上保存的回执。';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      '为保护你的安装环境，服务器拒绝了此步骤。请查看下方原因。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '通过 SSH 登录到 $host。你的密码仅使用一次，绝不保存。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '必须与此服务器主机一致：$host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '目标：$target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect => '对此服务器执行只读检查？不会停止服务或修改文件。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '在此服务器上准备已验证的更新备份？服务器保持在线，Core 文件不会变更。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '暂停空闲的 Voice 服务并准备更新备份？此步骤不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '暂时停止服务器和控制台以安装更新文件？设置、模型与房间均会保留。重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '使用更新后的文件重启服务器并验证群组任务功能？设置、模型与房间保持不变。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice => '重新启动独立 Voice 服务并验证其运行？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      '不修改 Core 文件，取消更新并重启 Voice 服务？';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      '读取服务器保存的更新回执？此操作为只读，不会停止或更改任何内容。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '在不重复操作的情况下检查待处理的 Voice 步骤？不会停止或启动任何服务。';
+
+  @override
+  String get maintenance_ux_confirm_rollback => '恢复旧版 Core 文件并保持服务器离线？重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old => '使用恢复的旧版本重启服务器？新更新不会生效。';
+
+  @override
+  String get maintenance_ux_confirm_renew => '验证已完成的更新并清除此记录？不会停止或重启任何服务。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '输入的服务器主机不正确';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '此连接要求准确主机 $host。请在 SSH 对话框中输入 $host。未对服务器做任何更改。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 信息无效';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '请检查主机、端口、用户名与 SHA256 指纹格式后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => '需要 SSH 密码';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '请输入 SSH 密码以连接。密码绝不保存。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 主机密钥指纹不匹配';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      '服务器密钥与输入的固定指纹不匹配。请核实后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 登录失败';
+
+  @override
+  String get maintenance_ux_err_auth_body => '请检查 SSH 用户名和密码后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_title => '无法连接到服务器';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '请确认服务器在线且网络可达后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '发送更新步骤后连接中断。切勿假定服务器未变 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '服务器响应超时';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '检查超时未完成。请检查网络后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '请求发送后超时。继续前请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 目标或保存记录已变化';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '请使用发起更新时的同一 SSH 主机、端口、用户和指纹，或先重新检查。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '存在其他版本的未完成更新';
+
+  @override
+  String get maintenance_ux_err_diff_release_body => '开始新更新前，请先检查更新状态以完成早期记录。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '已阻止此操作以保护服务器';
+
+  @override
+  String get maintenance_ux_err_blocked_body => '已有未完成的更新记录。请检查更新状态，不要重复执行。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title => '必须先恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '结束此更新记录前，请先恢复暂停的 Voice 服务。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '无法验证正在运行的服务器';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '无法通过认证连接确认服务器进程。请待启动完成后检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '无法验证服务器响应';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '服务器返回了无法读取或不匹配的回执。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '步骤发送后服务器返回了无法读取的回执。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_stale_title => '活动服务器连接已切换';
+
+  @override
+  String get maintenance_ux_err_stale_body => '请返回“服务器插件”并为当前服务器重新打开此页面。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '发生错误';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '无法完成检查。未对服务器做任何更改。你可以在下方复制安全的诊断报告。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '在收到确认前步骤已结束。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_reason_busy => '服务器或 Voice 服务正在处理活动任务。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env => '此服务器安装方式或服务管理器不支持自动更新。';
+
+  @override
+  String get maintenance_ux_reason_baseline => '服务器当前文件与预期基线版本不匹配。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => '服务器未能确认已正常停止或启动。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail => '无法自动控制独立 Voice 服务。';
+
+  @override
+  String get maintenance_ux_reason_generic => '为保护你的环境，服务器拒绝了此步骤。';
+
+  @override
+  String get maintenance_ux_details_title => '技术详情与恢复';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '复制诊断报告';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '已复制诊断报告（不含任何密码）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新版本';
+
+  @override
+  String get maintenance_ux_details_action_id => '操作 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '原始状态';
+
+  @override
+  String get maintenance_ux_details_raw_code => '诊断代码';
+
+  @override
+  String get maintenance_ux_details_recovery => '恢复操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '通过经验证的 SSH 进行引导式服务器维护时，现可显示真实步骤进度、清晰的错误说明与安全的下一步操作，并继续对每一步保留明确批准。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。';
+
+  @override
+  String get ng_room_sender_automated => '自动更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知发送者';
+
+  @override
+  String get ng_room_media_unavailable => '文件不可用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此发送者的文件在当前网关上不可用。';
+
+  @override
+  String get attachment_unauthorized => '无权下载此文件。';
+
+  @override
+  String get attachment_not_found => '在网关上未找到该文件。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下载。';
+
+  @override
+  String get attachment_cancel_download => '取消下载';
+
+  @override
+  String get attachment_save_file => '保存文件';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '文件超过了 $limitMb MB 的上传限制。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。';
+
+  @override
+  String get whats_new_534_video_cleanup => '视频预览现在会安全清理其临时文件。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -16548,11 +21031,193 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   AppLocalizationsZhHans() : super('zh_Hans');
 
   @override
+  String get ng_discover_operation_preparing => '正在准备操作…';
+
+  @override
+  String get ng_discover_operation_confirm => '检查并确认';
+
+  @override
+  String get ng_discover_operation_updating => '正在网关上更新…';
+
+  @override
+  String get ng_discover_operation_verifying => '正在检查网关状态…';
+
+  @override
+  String get ng_discover_operation_ready => '已在网关上就绪';
+
+  @override
+  String get ng_discover_operation_unknown => '结果未知。重试前请先检查网关。';
+
+  @override
+  String get ng_discover_operation_failed => '操作失败';
+
+  @override
+  String get ng_discover_operation_check => '检查网关状态';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '请在网关上配置所列密钥或服务。如有需要，请启用此项或手动重启网关。';
+
+  @override
+  String get ng_discover_operation_no_percentage => '网关未提供进度百分比。';
+
+  @override
+  String get ng_discover_operation_not_started => '操作未开始。请刷新并检查权限。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '更新 $name？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '网关会选择更新版本。显示的提交是当前目录的引用；更新后请检查已安装的版本。';
+
+  @override
+  String get ng_shared_title => '机器人上下文与同步';
+
+  @override
+  String get ng_shared_legacy => '仅本地 · 文本、当前设备';
+
+  @override
+  String get ng_shared_sync => '共享历史与附件 · 同步关联';
+
+  @override
+  String get ng_shared_scope =>
+      '共享轮次可接收截至提及消息的公开用户/助手历史、图片及 UTF-8 文本、Markdown、CSV 或 JSON。每个机器人使用自己的模型、工具和正常额度。不导入来源代理的凭据、系统策略或工具，回复也不会自动写入主聊天。请在上传文件前启用；旧的未验证文件须重新附加。不支持 PDF、办公文档、音频或视频。';
+
+  @override
+  String get ng_shared_consent =>
+      '我同意向所选本地配置共享历史及符合条件的附件、额外的正常模型用量，以及修改此服务器的目标允许列表。';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '需要兼容的已发布 Hermes 版本。主机更新遵循服务器发布渠道，无法安装此尚未发布的功能提交。请使用现有维护检查，审核并确认更新；如提供重启，请单独确认，然后重新连接并在此复查。';
+
+  @override
+  String get ng_shared_maintenance => '服务器更新与维护';
+
+  @override
+  String get ng_shared_enable => '启用并使用共享机器人轮次';
+
+  @override
+  String get ng_shared_disable => '停用服务器共享';
+
+  @override
+  String get ng_shared_recheck => '复查服务器与同步轮次';
+
+  @override
+  String get ng_shared_targets => '允许的本地目标配置（最多 8 个）';
+
+  @override
+  String get ng_shared_enabled => '服务器共享已启用';
+
+  @override
+  String get ng_shared_disabled => '服务器共享已停用';
+
+  @override
+  String get ng_shared_unavailable => '共享轮次需要兼容的服务器更新。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_protocol_error => '服务器返回了不兼容的共享响应。未启动任何本地回退。';
+
+  @override
+  String get ng_shared_unknown => '共享确认不可用。请复查服务器；本设备不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '服务器拒绝共享（$reason）。未启动任何本地回退。';
+  }
+
+  @override
+  String get ng_shared_pending => '正在等待来源或服务器确认。不会自动重试机器人提交。';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '来源快照：$rows 条存储行 · 估计约 $tokens 个词元 · $attachments 个附件';
+  }
+
+  @override
+  String get ng_shared_truncated => '为符合来源快照限制，已省略较早的历史。';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '因上下文限制省略的公开消息：$count';
+  }
+
+  @override
+  String get ng_shared_preview_error => '无法读取或验证已授权附件。请复查服务器访问权限。';
+
+  @override
+  String get whats_new_530_rooms =>
+      '房间以实时智能体对话打开，提供公开活动、固定输入框、更早的历史记录和房间智能体 @ 选择器。';
+
+  @override
+  String get whats_new_530_browser => '使用智能体浏览器浏览，将页面标注加入聊天，并在本地缩放主机浏览器视图。';
+
+  @override
+  String get whats_new_530_discover => '发现技能和插件，管理 MCP 服务器，并通过更清晰的重试提示检查更新。';
+
+  @override
+  String get whats_new_530_workspace => '搜索“更多”和设置，整理智能体聊天，通过引用和时间线浏览长对话。';
+
+  @override
+  String get whats_new_530_voice => '网关支持时可使用流式听写和语音回复，并提供语音播放备用方式。';
+
+  @override
+  String get whats_new_530_models => '浏览免费模型并监测可用性；设备端模型仍取决于设备和构建版本。';
+
+  @override
+  String get whats_new_530_tailnet => '原生组件可用时，可设置内嵌 Tailscale 连接。';
+
+  @override
   String get attachment_audio_failed =>
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
   String get attachment_audio_seek => '音频位置';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 已更新并验证。Voice 仍处于暂停状态；请明确恢复它以完成操作。';
+
+  @override
+  String get maintenance_reconcile_voice => '验证待定的 Voice 操作';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '仅观察待定的 Voice 停止或恢复操作，不会重复执行。不会停止或启动任何服务，也不会更改 Core 文件。若验证结果不确定，操作将保持阻止状态。';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      '在普通聊天中标记机器人，即可由各自的模型独立回复并产生正常用量；主模型仍会回复。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '旧版本地专用模式不接收先前历史或附件。其关联仅保存在此设备，不进入源聊天的服务器历史或导出。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '使用兼容的已发布服务器并同意后，可向选定机器人共享公开历史、图片和 UTF-8 文本/Markdown/CSV/JSON，并跨设备同步关联。这会增加模型用量；PDF、Office、音频和视频会被拒绝。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '群聊新增侧栏分区、富文本、统一输入框和当前智能体状态；精确的会话/任务链接需要兼容服务器支持。讨论暂时结束不代表项目完成。';
+
+  @override
+  String get whats_new_531_maintenance =>
+      '在设置中通过已验证的 SSH 连接更新兼容的现有服务器。停止并应用、更改后的重启以及回滚均需分别明确批准。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '新增波兰语翻译，改进目录缓存，并提供更清晰、更易用的无障碍模型选择控件。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover 改善目录加载响应，并显示安装/更新进度、待配置事项及不确定结果。';
+
+  @override
+  String get ng_inline_bot_text_only => '独立机器人回合 · 仅文本';
 
   @override
   String get workspace_workers => '运行中的子代理';
@@ -21663,6 +26328,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_sign_in_with_browser => '使用浏览器登录';
 
   @override
+  String get ng_sign_in_use_default_browser => '改用默认浏览器';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       '请在打开的页面上完成登录。完成后 Hermes 会自动返回。';
 
@@ -21916,6 +26584,21 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_more => '更多';
+
+  @override
+  String get ng_more_search => '搜索更多功能';
+
+  @override
+  String get ng_more_search_empty => '没有匹配的项目';
+
+  @override
+  String get ng_history_line => '历史记录线';
+
+  @override
+  String get ng_history_line_right => '右侧';
+
+  @override
+  String get ng_history_line_left => '左侧';
 
   @override
   String get ng_archived_chats => '已归档聊天';
@@ -23288,6 +27971,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get catalog_kind_skill => '技能';
+
+  @override
+  String get catalog_kind_mcp => 'MCP 服务器';
 
   @override
   String get catalog_tier_official => '官方';
@@ -33080,6 +37766,4286 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_room_send_unsupported => '此网关不支持房间消息。请更新网关，然后重新检查。';
+
+  @override
+  String get ng_room_send_denied => '网关拒绝了这条房间消息。请检查连接权限，然后重新检查。';
+
+  @override
+  String get ng_room_send_owner_unreachable => '管理此房间的网关没有响应。请检查其可用状态，然后重新检查。';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      '房间执行进程不可用。请让网关管理员检查该进程，然后重新检查。房间的控制状态并不代表执行进程已就绪。';
+
+  @override
+  String get ng_room_send_runtime_required => '房间执行进程不可用。请让网关管理员检查该进程，然后重新检查。';
+
+  @override
+  String get ng_room_send_account_denied => '网关拒绝了这条房间消息。请检查连接权限和所选账号，然后重新检查。';
+
+  @override
+  String get ng_room_send_approval_pending => '房间正在等待批准。请查看待处理操作，然后重新检查。';
+
+  @override
+  String get ng_room_send_room_missing => '此房间已不可用。请在发送前重新检查房间。';
+
+  @override
+  String get ng_room_send_unconfirmed => '网关无法确认这条房间消息。请在重试前重新检查房间。';
+
+  @override
+  String get ng_room_send_not_admitted => '此次尝试未被接收处理。草稿和文件均已保留。';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      '尚未确认送达。草稿和文件均已保留。重试会使用相同的消息 ID，而不会新建消息。';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation（RPC $code）';
+  }
+
+  @override
+  String get ng_room_execution_problem => '房间执行时报告了问题。请重新检查房间状态。';
+
+  @override
+  String get ng_host_browser_zoom_in => '放大';
+
+  @override
+  String get ng_host_browser_zoom_out => '缩小';
+
+  @override
+  String get ng_host_browser_zoom_reset => '重置为完整显示';
+
+  @override
+  String get ng_host_browser_title => '主机浏览器';
+
+  @override
+  String get ng_host_browser_more_subtitle => '查看 Hermes 在自己电脑上使用的浏览器';
+
+  @override
+  String get ng_host_browser_not_installed_title => '此 Hermes 尚未设置';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '此 Hermes 服务器需要 ares_browser_view 插件。请将它复制到服务器的插件文件夹，启用后重启控制面板。';
+
+  @override
+  String get ng_host_browser_open_guide => '打开设置指南';
+
+  @override
+  String get ng_host_browser_not_configured_title => '此 Hermes 上没有浏览器';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '此 Hermes 配置文件未配置 Camofox 浏览器（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => '浏览器没有响应';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes 无法连接其 Camofox 浏览器。请确认它正在 Hermes 的电脑上运行。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '没有打开的页面';
+
+  @override
+  String get ng_host_browser_no_tabs_body => 'Hermes 用浏览器工具打开页面后，会显示在这里。';
+
+  @override
+  String get ng_host_browser_error_title => '无法加载主机浏览器';
+
+  @override
+  String get ng_host_browser_untitled => '无标题页面';
+
+  @override
+  String get ng_host_browser_pages => '打开的页面';
+
+  @override
+  String get ng_host_browser_control => '控制';
+
+  @override
+  String get ng_host_browser_control_off => '仅观看。开启后可在页面中点按、滚动和输入。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '你的点按和输入会发送到 Hermes 电脑上的浏览器。Hermes 可能同时在使用它。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title 的实时画面';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '网址';
+
+  @override
+  String get ng_host_browser_go => '前往';
+
+  @override
+  String get ng_host_browser_type_hint => '在页面中输入';
+
+  @override
+  String get ng_host_browser_send_text => '发送文字';
+
+  @override
+  String get ng_host_browser_back => '后退';
+
+  @override
+  String get ng_host_browser_forward => '前进';
+
+  @override
+  String get ng_host_browser_reload => '重新加载';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '按下 $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '该页面已关闭。';
+
+  @override
+  String get ng_host_browser_address_refused => '只能打开网址（http 或 https）。';
+
+  @override
+  String get ng_host_browser_input_refused => '浏览器未接受该操作。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '在侧边栏显示智能体';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle => '在最近聊天上方列出智能体、群聊和智能体会话';
+
+  @override
+  String get ng_sidebar_agents_expand => '展开智能体分区';
+
+  @override
+  String get ng_sidebar_agents_collapse => '收起智能体分区';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '打开智能体';
+
+  @override
+  String get ng_sidebar_order => '侧边栏顺序';
+
+  @override
+  String get ng_sidebar_groups_first => '群组优先';
+
+  @override
+  String get ng_sidebar_agents_first => '智能体优先';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '群聊';
+
+  @override
+  String get ng_sidebar_agents_sessions => '智能体会话';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '显示全部（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '收起部分';
+
+  @override
+  String get ng_sidebar_agents_loading => '正在加载智能体…';
+
+  @override
+  String get ng_sidebar_agents_empty => '暂无智能体';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '无法加载智能体';
+
+  @override
+  String get ng_agent_browser_title => '智能体浏览器';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '允许 Hermes 在你观看的同时于 Ares 内打开并操作网页';
+
+  @override
+  String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes 可在你观看的同时于 Ares 内打开网页、读取内容并进行点击或输入。网页运行在此设备上 Ares 独立的浏览器存储中。Hermes 永远不会看到密码或银行卡字段，且你可随时接管。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => 'Linux 上不可用';
+
+  @override
+  String get ng_agent_browser_clear_data => '清除浏览数据';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '移除此设备上智能体浏览器保存的 Cookie 与站点存储';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title => '清除智能体浏览器数据？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '这会退出你在智能体浏览器中登录的网站，并移除此设备上的 Cookie 和本地存储。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '已清除智能体浏览器数据';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes 正在操作';
+
+  @override
+  String get ng_agent_browser_user_control => '由你控制';
+
+  @override
+  String get ng_agent_browser_take_over => '接管';
+
+  @override
+  String get ng_agent_browser_hand_back => '交回控制';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '接管后即可交互';
+
+  @override
+  String get ng_agent_browser_back => '后退';
+
+  @override
+  String get ng_agent_browser_forward => '前进';
+
+  @override
+  String get ng_agent_browser_reload => '重新加载';
+
+  @override
+  String get ng_agent_browser_stop => '停止加载';
+
+  @override
+  String get ng_agent_browser_open_external => '在系统浏览器中打开';
+
+  @override
+  String get ng_agent_browser_close => '关闭智能体浏览器';
+
+  @override
+  String get ng_agent_browser_collapse => '最小化智能体浏览器';
+
+  @override
+  String get ng_agent_browser_expand => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_url_hint => '输入网址';
+
+  @override
+  String get ng_agent_browser_edit_url => '编辑地址';
+
+  @override
+  String get ng_agent_browser_activity_title => '智能体活动';
+
+  @override
+  String get ng_agent_browser_activity_empty => '此页面尚无智能体操作。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes 想在 Ares 中打开页面';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '开启智能体浏览器，让 Hermes 可以在聊天旁打开并操作网页。密码与银行卡字段保持隐藏，你可随时接管。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '开启智能体浏览器';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '暂不';
+
+  @override
+  String get ng_agent_browser_linux_notice => '智能体浏览器在 Linux 上不可用。';
+
+  @override
+  String get ng_agent_browser_empty_hint => '在上方输入网址以登录或浏览，准备好后再交回给 Hermes。';
+
+  @override
+  String get ng_agent_browser_open_menu => '打开智能体浏览器';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '开启智能体浏览器？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '开启并打开';
+
+  @override
+  String get ng_agent_browser_dismiss => '关闭';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '点击了“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '输入到“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '悬停在“$target”';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '按下了“$target”';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '滚动了页面';
+
+  @override
+  String get ng_agent_browser_act_read => '读取了页面';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '在聊天中显示主机浏览器';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes 使用它自己电脑上的浏览器时，在消息框上方显示一个横条。轻点即可观看。';
+
+  @override
+  String get ng_host_browser_dock_open => '查看主机浏览器';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes 正在使用浏览器';
+
+  @override
+  String get ng_host_browser_install => '安装到此服务器';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '安装主机浏览器插件？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares 会请这台 Hermes 服务器从 github.com/rusty4444/ares 下载 ares_browser_view 插件并启用。该插件添加 Ares 读取浏览器画面的页面，位于仪表盘自身的登录之后。它不添加工具，也不会改变模型的任何行为。';
+
+  @override
+  String get ng_host_browser_installing => '正在安装…';
+
+  @override
+  String get ng_host_browser_install_failed => '插件未能安装。';
+
+  @override
+  String get ng_host_browser_restart_title => '已安装，重启后完成';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '插件已在服务器上，但这台 Hermes 只在启动时加载它。请在“主机”中重启网关，然后回到这里。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_host_browser_open_host => '打开“主机”';
+
+  @override
+  String get ng_host_browser_setup_link => '在服务器上设置';
+
+  @override
+  String get ng_core_handoff_title => '群组任务完成';
+
+  @override
+  String get ng_core_handoff_supported => '当前连接的服务器支持群组任务完成交接。';
+
+  @override
+  String get ng_core_handoff_update =>
+      '缺少 Core 支持。请使用下方 SSH 维护，检查能否安全更新此服务器。插件无法添加此 Core 功能。';
+
+  @override
+  String get ng_core_handoff_unknown => '无法验证此服务器的 Core 功能。未尝试更新。';
+
+  @override
+  String get ng_server_plugins_title => '服务器插件';
+
+  @override
+  String get ng_server_plugins_more_subtitle => '在你的 Hermes 上安装 Ares 功能所需的插件';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '这些插件运行在你的 Hermes 服务器上。Ares 会请 Hermes 下载并启用插件；在你确认之前不会安装任何内容。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '如果插件安装后无法使用，请在“主机”中重启网关。重启会中断正在进行的聊天。';
+
+  @override
+  String get ng_server_plugins_state_on => '已安装';
+
+  @override
+  String get ng_server_plugins_state_off => '已安装，未启用';
+
+  @override
+  String get ng_server_plugins_state_missing => '未安装';
+
+  @override
+  String get ng_server_plugins_enable => '启用';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares 会请这台 Hermes 服务器从 $source 下载 $name 并启用。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 已安装。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable => '这台 Hermes 不支持从 Ares 列出或安装插件。';
+
+  @override
+  String get ng_server_plugins_also_needed => '还需要';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '主机浏览器：显示 Hermes 在它自己电脑上使用的浏览器。';
+
+  @override
+  String get ng_server_plugins_camofox_for => 'Hermes 操控的浏览器，主机浏览器显示的就是它。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      '一台 Camofox 浏览器服务器，并在 Hermes 服务器上设置 CAMOFOX_URL。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => '通过 UnifiedPush 发送后台通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note => '服务器上的签名密钥和设置。请参阅推送设置指南。';
+
+  @override
+  String get ng_server_plugins_connector_for => '为推送通知配对此设备。';
+
+  @override
+  String get ng_server_plugins_connector_note => '连接器可以访问的推送中继，例如 Ares 推送中继。';
+
+  @override
+  String get ng_server_plugins_relay_for => '把连接器的通知送到 Ares。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '中继服务本身，需在服务器上用 Ares 仓库中的 install.sh 启动。';
+
+  @override
+  String get ng_server_plugins_phone_for => '聊天在此服务器而非手机上运行时的手机操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '支持客户端工具的 Hermes。较旧的服务器需要手机操作指南中的补丁。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '显示 $name 的会话';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '隐藏 $name 的会话';
+  }
+
+  @override
+  String get ng_room_settings => '群聊设置';
+
+  @override
+  String get ng_room_image_section => '群聊头像';
+
+  @override
+  String get ng_room_image_choose => '选择图片';
+
+  @override
+  String get ng_room_image_use_faces => '使用成员头像';
+
+  @override
+  String get ng_room_image_device_only => '此图片仅保存在当前设备上。';
+
+  @override
+  String get ng_room_image_too_large => '图片过大，请选择小于 15 MB 的图片。';
+
+  @override
+  String get ng_room_image_unreadable => '无法读取该图片，请选择 PNG、JPEG、WebP 或 GIF。';
+
+  @override
+  String get ng_room_image_save_failed => '无法保存群聊头像。';
+
+  @override
+  String get ng_room_name_section => '群聊名称';
+
+  @override
+  String get ng_room_name_save => '保存名称';
+
+  @override
+  String get ng_room_name_saved => '群聊已重命名。';
+
+  @override
+  String get ng_room_context_section => '群聊上下文';
+
+  @override
+  String get ng_room_context_optional => '可选';
+
+  @override
+  String get ng_room_purpose_label => '用途';
+
+  @override
+  String get ng_room_purpose_hint => '这个群聊用于什么';
+
+  @override
+  String get ng_room_notes_label => '共享备注';
+
+  @override
+  String get ng_room_notes_hint => '每位成员都应了解的背景信息';
+
+  @override
+  String get ng_room_who_replies => '由谁回复';
+
+  @override
+  String get ng_room_routing_everyone => '所有人';
+
+  @override
+  String get ng_room_routing_lead => '负责人';
+
+  @override
+  String get ng_room_routing_auto => '自动';
+
+  @override
+  String get ng_room_lead_label => '负责成员';
+
+  @override
+  String get ng_room_lead_required => '请选择一位负责成员。';
+
+  @override
+  String get ng_room_context_next_message => '成员将从下一条消息开始看到这些更改。';
+
+  @override
+  String get ng_room_context_save => '保存上下文';
+
+  @override
+  String get ng_room_context_saved => '群聊上下文已保存。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '群聊已创建，但无法保存上下文：$error';
+  }
+
+  @override
+  String get ng_room_members_section => '成员';
+
+  @override
+  String get ng_room_members_idle_note => '仅当群聊空闲时才能更改成员。';
+
+  @override
+  String get ng_room_members_peer_locked => '来自其他网关的智能体将保留在此群聊中。';
+
+  @override
+  String get ng_room_members_save => '保存成员';
+
+  @override
+  String get ng_room_members_saved => '群聊成员已更新。';
+
+  @override
+  String get ng_room_changed_reloaded => '此群聊已发生变化，已重新加载最新设置。';
+
+  @override
+  String get ng_room_disband_section => '危险操作';
+
+  @override
+  String get ng_room_disband => '解散群聊';
+
+  @override
+  String get ng_room_disband_hint => '解散将永久关闭此群聊并停止其任务。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '解散“$name”？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body => '此操作永久生效且无法撤销，群聊中所有正在运行的任务都会被停止。';
+
+  @override
+  String get ng_room_disbanded => '群聊已解散。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 的选项';
+  }
+
+  @override
+  String get ng_room_no_server_settings => '此 Hermes 服务器不支持从 Ares 修改群聊设置。';
+
+  @override
+  String get ng_h1se_inbox_title => '收件箱';
+
+  @override
+  String get ng_h1se_inbox_running => '运行中';
+
+  @override
+  String get ng_h1se_inbox_unread => '未读';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return '$count 条未读';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => '暂无预览';
+
+  @override
+  String get ng_h1se_inbox_empty_title => '收件箱为空';
+
+  @override
+  String get ng_h1se_inbox_empty_body => '设置为投递到收件箱的定时任务运行结果将显示在这里。';
+
+  @override
+  String get ng_h1se_inbox_load_failed => '无法加载收件箱';
+
+  @override
+  String get ng_h1se_inbox_mark_read => '标为已读';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => '标为未读';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed => '无法更新已读状态';
+
+  @override
+  String get ng_h1se_inbox_search_hint => '筛选收件箱运行';
+
+  @override
+  String get ng_h1se_inbox_refresh => '刷新收件箱';
+
+  @override
+  String get ng_h1se_hk_title => '会话整理';
+
+  @override
+  String get ng_h1se_hk_subtitle => '统计、批量删除、按时间清理、导出和导入';
+
+  @override
+  String get ng_h1se_hk_stats_section => '存储统计';
+
+  @override
+  String get ng_h1se_hk_stat_total => '总计';
+
+  @override
+  String get ng_h1se_hk_stat_active => '活跃';
+
+  @override
+  String get ng_h1se_hk_stat_archived => '已归档';
+
+  @override
+  String get ng_h1se_hk_stat_messages => '消息数';
+
+  @override
+  String get ng_h1se_hk_actions_section => '维护操作';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return '删除空聊天（$count）';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => '没有可删除的空聊天';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return '删除 $count 个空聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return '这将永久删除 $count 个已结束的空聊天。活跃和已归档聊天会保留。';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return '已删除 $count 个空聊天。';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => '清理旧聊天';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle => '删除早于指定天数的已结束聊天';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => '早于（天）';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => '包含已归档聊天';
+
+  @override
+  String get ng_h1se_hk_prune_preview => '查看匹配数量';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => '请输入至少 1 天。';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched => '没有符合该期限的已结束聊天。';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return '清理 $count 个聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return '将永久删除 $count 个早于 $days 天的已结束聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return '将跳过 $skipped 个活跃聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return '已清理 $count 个聊天。';
+  }
+
+  @override
+  String get ng_h1se_hk_import => '导入聊天（JSON）';
+
+  @override
+  String get ng_h1se_hk_import_subtitle => '将导出的会话 JSON 文件恢复到此配置档案';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return '已导入 $imported 个聊天（跳过 $skipped 个）。';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid => '该文件不是有效的会话 JSON 导出文件。';
+
+  @override
+  String get ng_h1se_hk_export_chat => '导出聊天为 JSON';
+
+  @override
+  String get ng_h1se_hk_export_saved => '已将聊天导出为 JSON。';
+
+  @override
+  String get ng_h1se_hk_chats_section => '聊天';
+
+  @override
+  String get ng_h1se_hk_select_all => '全选';
+
+  @override
+  String get ng_h1se_hk_clear_selection => '清除';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return '删除所选（$count）';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return '删除 $count 个聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return '将永久删除所选的 $count 个聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return '已删除 $count 个聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return '已删除 $deleted 个聊天（跳过 $skipped 个活跃聊天）。';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable => '会话整理不可用';
+
+  @override
+  String get ng_h1se_hk_unavailable_body => '此 Hermes 服务器不支持会话整理接口。';
+
+  @override
+  String get ng_h1se_hk_load_failed => '无法加载会话整理数据';
+
+  @override
+  String get ng_h1se_undo_last_turn => '撤销上一轮';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return '已撤销上一轮（移除 $count 条消息）。';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => '没有可撤销的内容。';
+
+  @override
+  String get ng_h1se_undo_usage => '用法：/undo [N]（正整数轮数）。';
+
+  @override
+  String get ng_h1se_undo_busy_running => '请先停止当前回复，再执行撤销。';
+
+  @override
+  String get ng_h1se_undo_busy_compressing => '正在执行 /compress，请在完成后再撤销。';
+
+  @override
+  String get ng_h1se_queue_held_banner => '停止后队列已暂停';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return '停止后队列已暂停（$count 条等待中）';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => '恢复队列';
+
+  @override
+  String get ng_h1se_queue_resumed => '队列已恢复。';
+
+  @override
+  String get ng_h1se_queue_held_subtitle => '排队消息将保持暂停，直到你恢复队列或发送新消息。';
+
+  @override
+  String get ng_h1tt_show_all => '显示全部';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return '显示全部 ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => '正在加载完整消息…';
+
+  @override
+  String get ng_h1tt_full_message_failed => '无法加载完整消息';
+
+  @override
+  String get ng_h1tt_retry => '重试';
+
+  @override
+  String get ng_h1tt_load_more_prompts => '加载更多提问';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => '正在查看较早记录';
+
+  @override
+  String get ng_h1tt_jump_to_latest => '跳至最新';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '已加载 $loaded/$total 条提问';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => '正在跳转至提问…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed => '无法加载该段对话记录';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return '跳转至提问：$preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => '对话时间线';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return '第 $index/$total 条提问：$preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint => '搜索命令或粘贴会话 ID';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return '提示词缓存有效：剩余 $time';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => '提示词缓存已失效';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return '本轮耗时：$time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return '移除 $name？';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return '这将从此配置文件的 MCP 服务器中移除 $name。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => '登录';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return '登录到 $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => '正在启动 OAuth 登录...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting => '请在浏览器中完成登录，然后返回此处。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => '在浏览器中打开';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed => '无法自动打开浏览器。请手动打开此链接：';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return '已登录到 $name。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return '已登录到 $name（可用 $count 个工具）。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return '登录失败：$error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout => '等待浏览器授权超时。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => '已取消登录。';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => '工具过滤';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return '$name 的工具过滤';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => '过滤模式';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => '全部工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_include => '仅包含列出的工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => '排除列出的工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label => '工具名称（每行一个或以逗号分隔）';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools => '加载服务器工具';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return '包含：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return '排除：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return '插件：$plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => '未能移除服务器。';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing => '网关未返回 OAuth 流程。';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url => '网关返回了无效的授权链接。';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved => '未能保存工具过滤设置。';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'API 密钥';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note => '密钥仅支持写入，绝不会读回到应用中。';
+
+  @override
+  String get ng_h1ad_ts_key_set => '已配置';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => '未设置';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace => '输入新值以替换';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => '输入 API 密钥';
+
+  @override
+  String get ng_h1ad_ts_save_keys => '保存 API 密钥';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => '已保存 API 密钥。';
+
+  @override
+  String get ng_h1ad_ts_model_section => '模型';
+
+  @override
+  String get ng_h1ad_ts_model_label => '生成模型';
+
+  @override
+  String get ng_h1ad_ts_model_saved => '模型已更新。';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key => '请至少输入一个 API 密钥。';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed => '未能更新工具集。';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved => '未能保存 API 密钥。';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => '请选择一个模型。';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => '未能保存模型。';
+
+  @override
+  String get ng_h1ad_hub_check_updates => '检查更新';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => '正在检查更新...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return '有 $count 个技能更新可用';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates => '所有技能中心技能均为最新版本。';
+
+  @override
+  String get ng_h1ad_hub_update_badge => '有可用更新';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'Skills Hub';
+
+  @override
+  String get ng_h1ad_hub_tab_official => '官方目录';
+
+  @override
+  String get ng_h1ad_hub_tab_search => '搜索技能中心';
+
+  @override
+  String get ng_h1ad_hub_source_label => '来源';
+
+  @override
+  String get ng_h1ad_hub_source_all => '全部来源';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label（受速率限制）';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => '搜索技能';
+
+  @override
+  String get ng_h1ad_hub_search_button => '搜索';
+
+  @override
+  String get ng_h1ad_hub_featured => '精选';
+
+  @override
+  String get ng_h1ad_hub_no_results => '未找到匹配的技能。';
+
+  @override
+  String get ng_h1ad_hub_empty_official => '未找到官方可选技能。';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return '部分来源超时：$sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => '预览';
+
+  @override
+  String get ng_h1ad_hub_preview_loading => '正在加载技能预览...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return '文件（$count）';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md => '此技能没有 SKILL.md 内容。';
+
+  @override
+  String get ng_h1ad_hub_installed => '已安装';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return '卸载 $name？';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return '这将从此配置文件中移除技能中心技能 $name。';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => '卸载';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing => '未返回技能预览。';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => '编辑配置';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'MCP 配置';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      '编辑 config.yaml 中的 mcp_servers 部分。插件提供的服务器单独管理。';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => '正在加载配置...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => '保存';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => '正在保存...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title => '放弃未保存的更改？';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body => '你对 MCP 配置的更改尚未保存。';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => '继续编辑';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => '放弃';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return '第 $line 行第 $column 列的 JSON 无效：$error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object => '配置必须是 JSON 对象。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      '请将服务器条目放入 mcpServers 下并指定服务器名称。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'mcpServers 必须是将服务器名称映射到配置的 JSON 对象。';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty => '每个 MCP 服务器都必须有非空名称。';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return '服务器“$name”必须是 JSON 对象。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return '加载时部分凭据值已脱敏（$fields）。保存前请将每个脱敏值替换为真实密钥或环境变量引用。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return '无法保存脱敏的凭据值（$fields）。请将其替换为真实密钥或环境变量引用。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved => 'MCP 配置未能保存。';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      '无法保存脱敏的凭据值。请将其替换为真实密钥或环境变量引用。';
+
+  @override
+  String get ng_h1ad_skill_new => '新建技能';
+
+  @override
+  String get ng_h1ad_skill_create_title => '新建技能';
+
+  @override
+  String get ng_h1ad_skill_create_hint => '为此配置文件创建本地 SKILL.md。';
+
+  @override
+  String get ng_h1ad_skill_name_label => '名称';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => '分类（可选）';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => '描述';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      '简短的触发说明（默认索引限制 60 个字符，最多 1024 个字符）。';
+
+  @override
+  String get ng_h1ad_skill_body_label => '说明（SKILL.md 正文）';
+
+  @override
+  String get ng_h1ad_skill_create_button => '创建技能';
+
+  @override
+  String get ng_h1ad_skill_creating => '正在创建...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => '放弃新建技能？';
+
+  @override
+  String get ng_h1ad_skill_discard_body => '你的技能草稿尚未创建。';
+
+  @override
+  String get ng_h1ad_skill_err_name_required => '请输入技能名称。';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return '技能名称最多 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      '请使用小写字母、数字、连字符、点号和下划线，并以字母或数字开头。';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return '分类最多 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      '分类必须是由小写字母、数字、连字符、点号和下划线组成的单个名称。';
+
+  @override
+  String get ng_h1ad_skill_err_description_required => '请输入描述。';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return '描述最多 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required => '请输入技能说明。';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'SKILL.md 内容超过 $max 个字符。';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => '未能创建技能。';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return '移除 $label';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => '关联历史对话';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => '没有匹配的对话';
+
+  @override
+  String get ng_h1cr_untitled_chat => '未命名对话';
+
+  @override
+  String get ng_h1cr_add_to_chat => '添加到对话';
+
+  @override
+  String get ng_h1ev_restoring_history => '正在恢复聊天记录…';
+
+  @override
+  String get ng_h1ev_restore_history_failed => '无法恢复聊天记录。';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => '实时转写';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => '正在实时朗读';
+
+  @override
+  String get ng_h1vs_stop_speaking => '停止朗读';
+
+  @override
+  String get ng_h1ba_annotate_button => '批注';
+
+  @override
+  String get ng_h1ba_annotate_stop => '停止批注';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint => '点按元素或拖拽选框以添加标记';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return '添加到聊天 ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return '区域 ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return '移除标记 $number';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return '标记 $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => '为 Hermes 添加批注说明…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => '保存';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return '已达到标记上限 ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform => '此平台不支持区域截图';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret => '已跳过截图（包含敏感字段）';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed => '截图不可用';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => '已添加到聊天草稿';
+
+  @override
+  String get ng_h1ba_annotate_failed => '无法启动批注模式';
+
+  @override
+  String get ng_h1ba_annotate_done => '完成';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom => '已跳过截图（页面缩放或视口不匹配）';
+
+  @override
+  String get ng_h1mg_wa_setup_title => '通过二维码关联 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle => '在此配置文件中使用二维码配对 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'WhatsApp 模式';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => '专用机器人';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => '自聊模式';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label => '允许的电话号码（可选，用逗号分隔）';
+
+  @override
+  String get ng_h1mg_wa_reset_session => '替换现有 WhatsApp 会话';
+
+  @override
+  String get ng_h1mg_wa_start => '开始二维码配对';
+
+  @override
+  String get ng_h1mg_wa_cancel => '取消配对';
+
+  @override
+  String get ng_h1mg_wa_starting => '正在启动 WhatsApp 配对…';
+
+  @override
+  String get ng_h1mg_wa_installing => '正在安装 WhatsApp 桥接组件…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint => '在手机上打开 WhatsApp，轻点“已关联的设备”，然后扫描此二维码。';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics => 'WhatsApp 配对二维码';
+
+  @override
+  String get ng_h1mg_wa_connected => 'WhatsApp 已关联';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return '已关联账号：$account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => '保存并启用 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_expired => '此 WhatsApp 二维码已过期。请重新开始配对。';
+
+  @override
+  String get ng_h1mg_wa_start_again => '重新开始';
+
+  @override
+  String get ng_h1mg_wa_busy => '另一个 WhatsApp 设置正在进行中，或 WhatsApp 当前正在使用。';
+
+  @override
+  String get ng_h1mg_wa_not_ready => 'WhatsApp 仍在完成配对。请稍等片刻后重试保存。';
+
+  @override
+  String get ng_h1mg_wa_failed => 'WhatsApp 配对失败。请重新开始配对。';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting => 'WhatsApp 已保存并启用。已请求重启网关。';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required => 'WhatsApp 已保存并启用。仍需重启网关。';
+
+  @override
+  String get ng_h1mg_wa_cancelled => '已取消 WhatsApp 配对。';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying => '仍在等待 WhatsApp。正在重试…';
+
+  @override
+  String get ng_h1mg_wa_close => '关闭';
+
+  @override
+  String get ng_h1mg_room_members_range_note => '群聊房间可容纳 2 至 6 名成员。';
+
+  @override
+  String get ng_h1mg_room_members_max_reached => '已选择最多 6 名成员。';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title => '待处理的房间操作';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name 需要审批';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => '操作';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => '命令';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing => '审批详情不完整。请在允许前刷新。';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => '允许一次';
+
+  @override
+  String get ng_h1mg_room_approval_deny => '拒绝';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send => '发送新消息前请先处理待处理的审批。';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name 需要确认以重试';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => '重试';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return '$name 有状态不确定的轮次';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => '丢弃';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title => '丢弃不确定的轮次？';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return '$name 的轮次可能已经开始。丢弃将把它从此房间清除。';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return '发送 $count 条消息后已暂停';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => '继续';
+
+  @override
+  String get ng_h1mg_room_continued_notice => '讨论已继续';
+
+  @override
+  String get ng_h1mg_room_attach_file => '附加文件';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => '正在上传附件…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large => '附件超出 15 MB 限制。';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached => '每条消息最多可添加 8 个附件。';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed => '无法上传附件。';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return '下载 $name';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return '已保存 $name。';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed => '无法下载附件。';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return '移除 $name';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return '房间操作失败：$detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice => '此房间已解散，现为只读状态。';
+
+  @override
+  String get ng_h1mg_channel_test_action => '测试连接';
+
+  @override
+  String get ng_h1mg_channel_testing => '正在测试…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported => '此网关不支持连接测试。';
+
+  @override
+  String get ng_h1mg_channel_test_failed => '无法测试连接。';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => '共享机器人中继';
+
+  @override
+  String get ng_h1mg_catalog_section_title => '可用的消息平台';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => '官方';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => '已验证';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => '说明';
+
+  @override
+  String get ng_h1mg_catalog_install_action => '安装';
+
+  @override
+  String get ng_h1mg_catalog_installing => '正在安装…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return '安装 $title？';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return '在 $scope 上安装并启用 $title 消息插件？';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return '从终端安装：$command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return '已安装并启用 $title。';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return '无法安装 $title。';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'Messaging Relay';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle => '将聊天账号绑定到此网关的共享机器人。';
+
+  @override
+  String get ng_h1mg_relay_not_ready => 'Messaging Relay 尚未就绪。请确认网关正在运行后重试。';
+
+  @override
+  String get ng_h1mg_relay_not_configured => '此实例上没有启用的共享机器人中继平台。';
+
+  @override
+  String get ng_h1mg_relay_portal_managed => '此代理的账号通过 Nous Portal 进行绑定。';
+
+  @override
+  String get ng_h1mg_relay_open_portal => '打开 Portal';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => '已绑定账号';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts => '尚未绑定任何账号。';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return '绑定 $platform';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return '绑定另一个 $platform 账号';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint => '将此一次性命令发送给共享机器人：';
+
+  @override
+  String get ng_h1mg_relay_copy_command => '复制命令';
+
+  @override
+  String get ng_h1mg_relay_copied => '已复制命令。';
+
+  @override
+  String get ng_h1mg_relay_open_bot => '打开共享机器人';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return '用于打开 $platform 共享机器人的二维码';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => '正在等待绑定确认…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return '已绑定 $platform 账号。';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired => '绑定码已过期。请重新开始以获取新码。';
+
+  @override
+  String get ng_h1mg_relay_link_refused => '绑定请求已被拒绝。';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return '未绑定新的 $platform 账号。';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => '取消绑定';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => '解除绑定';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => '解除账号绑定？';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return '从 $platform 移除 $account？在重新绑定之前，该账号将无法访问此代理。';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => '已解除账号绑定。';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed => '无法在浏览器中打开链接。';
+
+  @override
+  String get ng_h1mg_relay_request_failed => '无法完成中继操作。';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => '云端机器';
+
+  @override
+  String get ng_h1cp_cloud_refresh => '刷新';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      '让 Hermes 登录 Nous Portal 后即可在此查看你的云端机器。';
+
+  @override
+  String get ng_h1cp_cloud_no_machines => '该团队还没有云端机器。';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      '此登录早于 Hermes Cloud 权限。请重新登录 Nous 以管理云端机器。';
+
+  @override
+  String get ng_h1cp_cloud_list_stale => '无法刷新机器列表，正在显示上次缓存的列表。';
+
+  @override
+  String get ng_h1cp_cloud_load_failed => '无法加载 Hermes Cloud 机器。';
+
+  @override
+  String get ng_h1cp_cloud_status_running => '运行中';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => '休眠中';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => '启动中';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => '已停止';
+
+  @override
+  String get ng_h1cp_cloud_status_error => '错误';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => '性能下降';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => '异常';
+
+  @override
+  String get ng_h1cp_cloud_this_device => '此设备';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc => '你当前连接的网关。';
+
+  @override
+  String get ng_h1cp_cloud_missing => '已不在此团队中';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => '已断开';
+
+  @override
+  String get ng_h1cp_cloud_connect => '连接';
+
+  @override
+  String get ng_h1cp_cloud_start => '启动';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => '重新连接';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title => '启动云端机器？';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return '启动 $name 将在 Hermes Cloud 上唤醒它，并在运行时消耗你的 Nous Cloud 余额。';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return '服务器报告的最低所需余额：$amount。';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name 已运行。';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return '$name 正在启动。请稍后刷新并在就绪后连接。';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return '已保存并授权 $name。';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return '已重新连接 $name。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      '余额不足，无法启动此机器。请在 Nous Portal 充值后重试。';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return '启动此机器至少需要 $amount 余额。请在 Nous Portal 充值后重试。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited => '向 Hermes Cloud 发送的请求过多，请稍后重试。';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'Hermes Cloud 正在限流，请在 $seconds 秒后重试。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      '你的 Nous Portal 登录已过期，请在网关上重新登录。';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden => '你的账户无权对此机器执行此操作。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready => '此机器尚未就绪，请刷新列表后重试。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found => '此机器已不在此团队中，请刷新列表。';
+
+  @override
+  String get ng_h1cp_cloud_err_busy => '此机器正在处理另一项更改，请稍后重试。';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable => '无法连接到 Nous Portal，请检查网关连接后重试。';
+
+  @override
+  String get ng_h1cp_billing_usage_title => '用量';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => '套餐';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => '充值余额';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return '剩余 $remaining / 共 $total（已用 $spent）';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return '已使用 $pct%';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return '可用总额：$amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return '续订日期：$when';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => '查看用量';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => '刷新用量';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => '授权远程消费';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed => '此操作需要先在 Nous Portal 完成计费授权。';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => '在浏览器中授权';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting => '正在等待网关返回验证码…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return '请打开 Nous Portal 并输入验证码 $code 以批准计费访问权限。';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => '打开授权页面';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => '复制验证码';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied => '已复制验证码。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => '取消授权';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted => '已批准远程消费。现在可以重试更改。';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      '未获得远程消费授权。请确认你是管理员并在 Nous Portal 中允许远程消费。';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired => '授权码在确认前已过期。请重新发起授权。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled => '已取消远程消费授权。';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      '当前网关不支持在应用内授权计费。请前往 Nous Portal 管理计费。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready => '此次升级将立即从你的银行卡扣款。确认前请核对金额。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => '立即升级套餐';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title => '确认升级套餐';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return '确认升级至 $plan（$price/月）并立即从已绑定银行卡扣款 $amount？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return '确认升级至 $plan（$price/月）并立即从已绑定银行卡按比例扣款？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return '确认升级至 $plan 并立即从已绑定银行卡扣款 $amount？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return '确认升级至 $plan 并立即从已绑定银行卡按比例扣款？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return '每月额度变化：$delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return '已升级至 $plan。';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return '当前已在使用 $plan。';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      '需要在浏览器中完成额外支付验证才能完成升级。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery => '在浏览器中完成验证';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      '升级扣款失败。请在 Nous Portal 更新支付方式后重试。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown => '无法确认升级状态。请先刷新状态再重试，以免重复扣款。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => '重试同一升级请求';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      '使用相同的幂等键重试该升级请求？这不会发起第二次升级。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      '当前网关不支持在应用内升级套餐。请在 Nous Portal 完成升级。';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return '你的 $plan 套餐将于 $when 取消。';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return '你的套餐计划于 $when 切换为 $plan。';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => '恢复订阅';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => '保留当前套餐';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => '恢复订阅？';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return '取消已计划的变更并保持 $plan（$price/月）自动续订？';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return '取消已计划的变更并保持 $plan 自动续订？';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done => '订阅已恢复。当前套餐继续生效。';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      '你的 Nous Portal 计费会话已过期或被撤销。请在 Nous Portal 重新连接后刷新。';
+
+  @override
+  String get ng_h1cp_billing_open_portal => '打开 Nous Portal';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => '刷新状态';
+
+  @override
+  String get ng_h1xm_peer_bots_section => '其他网关上的机器人';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      '选择一个已保存的网关以发现可加入此房间的对端机器人。当前活动聊天连接不会被切换。';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => '对端网关';
+
+  @override
+  String get ng_h1xm_peer_discover_action => '发现对端机器人';
+
+  @override
+  String get ng_h1xm_peer_discovering => '正在检查对端网关能力…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return '无法检查 $gateway：$reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return '在 $gateway 上未找到机器人。';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => '就绪';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return '$gateway 尚不能借出此机器人：$reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      '请在该主机启用 API 服务器（gateway.platforms.api_server）并重启 Hermes。';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage => '请确保 Hermes 可在该主机写入持久化运行记录并重启。';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key => '请确保 Hermes 可在该主机创建 RoomLink 授权密钥。';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals => '请在该主机启用手动或智能审批（approvals.mode）。';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      '请在该主机配置可访问的 HTTPS 或回环地址 gateway.room_link_url。';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      '请在该主机运行常驻网关（hermes gateway run 或系统服务）。';
+
+  @override
+  String get ng_h1xm_peer_setup_update => '请更新该主机上的 Hermes 后重新检查。';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      '请更新该主机上的 Hermes，启用带 gateway.room_link_url 的 API 服务器，并保持审批开启。';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title => '授权跨机房间访问？';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return '在所选对端网关上签发房间级 RoomLink 授权并注册到 $home：$targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => '授权并加入';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return '房间已创建，但 $names 尚未完成加入。请在房间内使用“重新加入对端”。';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return '主控网关：$gateway · 纪元 $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => '已连接';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => '未加入';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => '授权已过期';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => '离线';
+
+  @override
+  String get ng_h1xm_peer_join_section => '跨机成员';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return '$name 尚未加入此房间。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return '$name 的访问授权已过期。请选择其网关并确认以签发新授权。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return '无法连接到 $name 的网关。下一条消息会自动重试，你也可以手动重新加入。';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => '重新加入对端';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return '为 $name 选择已保存的网关';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved => '请先添加并登录此成员所在的网关，然后重试。';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return '无法加入 $name：$reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return '$name 已加入房间。';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return '新建不含 $name 的房间';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return '新建不含 $name 的房间？';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      '将使用其余成员创建新房间。只有在所有剩余对端成员加入并确认停止与撤销授权后，原房间才会被解散。历史消息不会被复制。';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button => '创建新房间';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept => '已创建新房间，但因部分成员未能完成迁移，原房间已保留。';
+
+  @override
+  String get ng_h1xm_room_authority_lost => '房间主控权已变更';
+
+  @override
+  String get ng_h1xm_room_authority_claimed => '已接管房间主控权';
+
+  @override
+  String get ng_h1xm_bots_relay_action => '跨网关中继与投递';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => '跨网关中继与投递';
+
+  @override
+  String get ng_h1xm_waits_title => '等待队友';
+
+  @override
+  String get ng_h1xm_waits_empty => '暂无未完成的队友投递。';
+
+  @override
+  String get ng_h1xm_waits_queued => '排队中';
+
+  @override
+  String get ng_h1xm_waits_claimed => '已接收';
+
+  @override
+  String get ng_h1xm_waits_working => '处理中';
+
+  @override
+  String get ng_h1xm_waits_approval => '等待你 — 请批准或拒绝';
+
+  @override
+  String get ng_h1xm_waits_clarify => '等待你 — 请回答它的问题';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return '失败：$reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => '结果未知';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      '这里的请求永远不会自动重发。结果未知表示队友可能已经执行——再次请求前请先打开它的聊天查看。';
+
+  @override
+  String get ng_h1xm_waits_stale => '无法刷新——显示的是上次已知的状态。';
+
+  @override
+  String get ng_h1xm_waits_open => '打开';
+
+  @override
+  String get ng_h1xm_waits_dismiss => '忽略';
+
+  @override
+  String get ng_h1xm_waits_unsupported => '此网关不支持队友投递状态查询。';
+
+  @override
+  String get ng_h1xm_dm_section => '跨网关机器人私信';
+
+  @override
+  String get ng_h1xm_dm_target_bot => '目标机器人';
+
+  @override
+  String get ng_h1xm_dm_message_label => '消息';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return '从 @$sender 向所选对端网关上的机器人发送私信';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => '发送跨网关私信';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => '发送跨网关机器人私信？';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return '确认将此消息从 @$sender（$home）投递到 $peer 上的 @$target？';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return '已投递给 @$target：$reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return '@$target 已接收（$status）。请在其聊天中查看回复。';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return '投递给 @$target 失败：$reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return '投递给 @$target 的结果未知。请勿自动重发，先检查目标机器人的聊天记录。';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section => '对端名册同步与发件箱中继';
+
+  @override
+  String get ng_h1xm_relay_sync_action => '同步对端名册';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title => '在网关间同步代理名册？';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return '在 $home 与 $peer 之间共享代理标识与名称，使机器人可以跨网关互相通信？';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return '已同步 $homeCount 个本地代理与 $peerCount 个对端代理。';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => '中继待发信箱';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge => '有待发消息';
+
+  @override
+  String get ng_h1xm_relay_drain_empty => '发件箱中没有待处理的跨网关信封。';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return '已处理 $count 个发件箱信封。';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers => '请先添加另一个已登录的网关连接，以使用跨网关房间和机器人中继。';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh => '已保存的对等连接已更改。请重新选择并确认刷新后的对等节点。';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      '已禁用成对名册同步，因为网关在同步时会替换整个远程名册，导致丢失其他对等节点。';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => '迁移进行中';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready => '可以完成迁移';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain => '正在确认迁移完成';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked => '迁移需要注意';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return '原房间：$room（$status）';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return '活跃 · 修订 $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => '已解散';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => '已在服务器上变更';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => '状态未验证';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return '完成迁移前请重新加入所有保留的 peer 机器人（$peers）。仅重新加入不会结束原房间。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return '此替代房间不再包含所有保留的 peer 机器人（$peers）。原房间已保留。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      '所有保留的 peer 机器人都已连接。准备好结束原房间时，请确认并完成迁移。';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => '完成迁移';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action => '重试完成迁移';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action => '检查原房间';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action => '打开原房间';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => '忽略迁移';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title => '完成迁移并结束原房间？';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return '替代房间 $replacement 已连接所有保留的 peer。结束原房间 $original 将停止其任务、撤销 peer 访问权限并永久解散该房间。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button => '结束原房间';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title => '忽略迁移跟踪？';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return '原房间 $original 不会被结束，仍将在服务器上保持原样。要从此设备清除此迁移提示吗？';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => '忽略';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return '迁移已完成 — 原房间 $original 已结束。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return '自迁移开始以来原房间 $original 已发生变化（$detail）。迁移已安全中止，不会结束已变更的房间。请打开原房间查看或忽略此提示。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return '原房间 $original 已解散，无需进一步操作。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return '无法确认 $original 是否已完成结束。请重试以先安全检查原房间状态，再继续操作。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority => '权威网关已变更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch => '权威纪元已变更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => '修订版本已变更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => '成员已变更';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return '无法结束原房间 $original：$reason。原房间仍已保留；准备好后请重试。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      '连接或账号已切换。请在所属账号下重新打开该房间以管理迁移。';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      '此替代房间已解散，无法从此处完成迁移。';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return '无法验证原房间 $original：$reason。请重试检查状态。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return '已为此房间创建替代房间（$replacement，已移除 $removed）。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action => '打开替代房间';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      '无法在此设备上保存群聊迁移状态。请在设备存储可用时重试。';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      '无法验证此连接的客户端证书或凭据身份以进行群聊迁移。';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return '缓存预热 · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => '缓存已冷';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return '提示词缓存预热中，剩余 $time';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => '提示词缓存已冷';
+
+  @override
+  String get ng_cacheui_setting_status_title => '提示词缓存状态';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle => '在上下文用量条上方显示提示词缓存的预热或冷却状态';
+
+  @override
+  String get ng_cacheui_setting_animate_title => '缓存图标动画';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle => '为缓存图标播放柔和的火焰与雪花动画';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint => '开启提示词缓存状态以启用图标动画';
+
+  @override
+  String get ng_discover_title => '发现';
+
+  @override
+  String get ng_discover_more_subtitle => '浏览并安装插件、工具与技能';
+
+  @override
+  String get ng_discover_skills_tab => '技能';
+
+  @override
+  String get ng_discover_plugins_tab => '插件';
+
+  @override
+  String get ng_discover_filter_all => '全部';
+
+  @override
+  String get ng_discover_filter_available => '可用';
+
+  @override
+  String get ng_discover_filter_installed => '已安装';
+
+  @override
+  String get ng_discover_search_skills_hint => '搜索技能';
+
+  @override
+  String get ng_discover_search_plugins_hint => '搜索插件';
+
+  @override
+  String get ng_discover_source_filter_label => '来源';
+
+  @override
+  String get ng_discover_source_all => '所有来源';
+
+  @override
+  String get ng_discover_tier_filter_label => '层级';
+
+  @override
+  String get ng_discover_tier_all => '所有层级';
+
+  @override
+  String get ng_discover_category_filter_label => '分类';
+
+  @override
+  String get ng_discover_category_all => '所有分类';
+
+  @override
+  String get ng_discover_status_installed => '已安装';
+
+  @override
+  String get ng_discover_status_enabled => '已启用';
+
+  @override
+  String get ng_discover_status_disabled => '已禁用';
+
+  @override
+  String get ng_discover_status_needs_setup => '需要配置';
+
+  @override
+  String get ng_discover_status_restart_required => '需要重启';
+
+  @override
+  String get ng_discover_status_update_available => '有可用更新';
+
+  @override
+  String get ng_discover_badge_featured => '精选';
+
+  @override
+  String get ng_discover_source_gateway => '网关目录';
+
+  @override
+  String get ng_discover_source_public_feed => 'Hermes 官方目录';
+
+  @override
+  String get ng_discover_check_updates => '检查更新';
+
+  @override
+  String get ng_discover_checking_updates => '正在检查更新…';
+
+  @override
+  String get ng_discover_no_updates => '均已是最新版本。';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个可用更新',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return '检查更新失败：$error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable => '无法完成检查。请检查连接后重试。';
+
+  @override
+  String get ng_discover_update_check_partial => '部分已安装插件无法检查。请稍后重试。';
+
+  @override
+  String get ng_discover_empty_title => '暂无内容';
+
+  @override
+  String get ng_discover_empty_filtered => '没有符合当前搜索或筛选条件的项目。';
+
+  @override
+  String get ng_discover_clear_filters => '清除筛选';
+
+  @override
+  String get ng_discover_error_title => '无法加载目录';
+
+  @override
+  String get ng_discover_permission_denied_title => '权限被拒绝';
+
+  @override
+  String get ng_discover_permission_denied_body => '此网关拒绝访问目录。请检查您的账户权限后重试。';
+
+  @override
+  String get ng_discover_unsupported_skills => '此网关不支持技能发现中心。已安装的技能仍可使用。';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return '无法从此网关或官方插件源加载目录（$detail）。您仍可通过受信任的 Git 仓库安装或在下方管理已安装的插件。';
+  }
+
+  @override
+  String get ng_discover_retry => '重试';
+
+  @override
+  String get ng_discover_refresh => '刷新';
+
+  @override
+  String get ng_discover_details => '详情';
+
+  @override
+  String get ng_discover_install => '安装';
+
+  @override
+  String get ng_discover_installing => '正在安装…';
+
+  @override
+  String get ng_discover_enable => '启用';
+
+  @override
+  String get ng_discover_disable => '禁用';
+
+  @override
+  String get ng_discover_update => '更新';
+
+  @override
+  String get ng_discover_remove => '移除';
+
+  @override
+  String get ng_discover_install_from_git => '从 Git 安装';
+
+  @override
+  String get ng_discover_git_source_label => '仓库地址或 owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo 或 owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label => '固定提交 SHA（可选 40 位十六进制）';
+
+  @override
+  String get ng_discover_git_ref_hint => '留空将先解析精确提交。不允许填写分支名。';
+
+  @override
+  String get ng_discover_git_ref_invalid => '提交引用必须是完整的 40 位十六进制 SHA。不允许使用分支名。';
+
+  @override
+  String get ng_discover_inspect_action => '检查来源';
+
+  @override
+  String get ng_discover_inspecting => '正在检查来源…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      '此 URL 使用未加密或本地协议。建议使用 https:// 或 git@。';
+
+  @override
+  String get ng_discover_detail_origin => '来源';
+
+  @override
+  String get ng_discover_detail_version => '版本';
+
+  @override
+  String get ng_discover_detail_commit_ref => '固定提交';
+
+  @override
+  String get ng_discover_detail_installed_ref => '已安装提交';
+
+  @override
+  String get ng_discover_detail_platforms => '平台';
+
+  @override
+  String get ng_discover_detail_requires_hermes => '需要 Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => '能力与权限';
+
+  @override
+  String get ng_discover_detail_setup_env => '需要配置（环境变量）';
+
+  @override
+  String get ng_discover_detail_known_issues => '配置与已知说明';
+
+  @override
+  String get ng_discover_detail_instructions => '技能说明（只读预览）';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return '文件（$count）';
+  }
+
+  @override
+  String get ng_discover_detail_docs => '打开文档';
+
+  @override
+  String get ng_discover_detail_components => '检测到的组件';
+
+  @override
+  String get ng_discover_detail_component_agent => '智能体插件';
+
+  @override
+  String get ng_discover_detail_component_desktop => '桌面端 UI 部分（不在移动端运行）';
+
+  @override
+  String get ng_discover_plugin_code_warning => '插件会在网关主机上执行代码，可能需要手动重启网关才能生效。';
+
+  @override
+  String get ng_discover_not_running_note => '已安装不代表已运行，需先启用并完成所需的网关重启。';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return '目标网关：$target\n来源：$source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return '固定提交：$sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return '移除 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return '这将从 $target 移除 $name。网关上该项目的已安装文件和配置可能会被删除或禁用。';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      '安装结果未知（连接中断或超时）。请先刷新列表再决定是否重试。';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return '已在 $target 上启动安装。请刷新以确认完成。';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return '$name 已安装到 $target。';
+  }
+
+  @override
+  String get ng_discover_restart_banner => '需要重启网关以使更改生效。准备好后请在主机操作中手动重启网关。';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return '$name 需要配置：请设置 $items。';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return '已被目录屏蔽：$reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed => '所选网关或账户已切换，已关闭待处理详情。';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return '$name 的安全提示';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return '目标网关：$target\n检查结果：$findings\n\n仍然安装吗？';
+  }
+
+  @override
+  String get ng_discover_pending_install => '等待中…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => '结果未知';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return '正在 $target 上运行安装。刷新以确认完成。';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return '安装失败：$detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return '此网关不支持带风险提示的强制安装（远程 --yes 不会传递 --force）。\n\n请在网关主机上审查扫描结果，确认可信后手动运行：\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return '已在配置中禁用 $name；在手动重启网关之前，活动处理程序仍会继续运行。';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      '配置已禁用；活动处理程序在手动重启网关前仍会运行。';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return '$name 已写入磁盘，但缺少依赖项，需要手动重启网关：$deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return '$name 已在磁盘更新。准备好后请手动重启网关以启用。';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return '$name 的目录源在发送前已变更。请刷新并重新确认。';
+  }
+
+  @override
+  String get ng_discover_notice_title => '浏览公共目录？';
+
+  @override
+  String get ng_discover_notice_body =>
+      '“发现”会连接 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 以及 GitHub 和媒体主机以加载图片和演示视频。仅发送您的搜索查询——绝不发送凭据、Cookie、聊天内容或设备 ID。';
+
+  @override
+  String get ng_discover_notice_continue => '继续';
+
+  @override
+  String get ng_discover_notice_not_now => '暂不';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return '将安装到 $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => '切换';
+
+  @override
+  String get ng_discover_disconnected_banner => '未连接到 Hermes。你可以继续浏览，但暂时无法安装。';
+
+  @override
+  String get ng_discover_disconnected_reason => '连接 Hermes 后即可安装';
+
+  @override
+  String get ng_discover_search_hint => '搜索插件、工具和技能';
+
+  @override
+  String get ng_discover_kind_all => '全部';
+
+  @override
+  String get ng_discover_kind_plugins => '插件';
+
+  @override
+  String get ng_discover_kind_tools => '工具';
+
+  @override
+  String get ng_discover_kind_skills => '技能';
+
+  @override
+  String get ng_discover_kind_plugin_singular => '插件';
+
+  @override
+  String get ng_discover_kind_tool_singular => '工具';
+
+  @override
+  String get ng_discover_kind_skill_singular => '技能';
+
+  @override
+  String get ng_discover_cat_browser => '浏览器';
+
+  @override
+  String get ng_discover_cat_writing => '写作';
+
+  @override
+  String get ng_discover_cat_design => '设计';
+
+  @override
+  String get ng_discover_cat_coding => '编程';
+
+  @override
+  String get ng_discover_cat_research => '研究';
+
+  @override
+  String get ng_discover_cat_data => '数据';
+
+  @override
+  String get ng_discover_cat_productivity => '效率';
+
+  @override
+  String get ng_discover_cat_media => '媒体';
+
+  @override
+  String get ng_discover_cat_voice => '语音';
+
+  @override
+  String get ng_discover_cat_memory => '记忆';
+
+  @override
+  String get ng_discover_cat_automation => '自动化';
+
+  @override
+  String get ng_discover_cat_models => '模型';
+
+  @override
+  String get ng_discover_cat_messaging => '消息';
+
+  @override
+  String get ng_discover_cat_desktop => '桌面';
+
+  @override
+  String get ng_discover_section_for_you => '为你推荐';
+
+  @override
+  String get ng_discover_section_popular => '热门';
+
+  @override
+  String get ng_discover_section_official_verified => '官方与已验证';
+
+  @override
+  String get ng_discover_section_new => '最新';
+
+  @override
+  String get ng_discover_section_new_catalogue => '自上次访问以来新增';
+
+  @override
+  String get ng_discover_section_browse_sh => '网站技能 (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'Hermes 技能中心';
+
+  @override
+  String get ng_discover_section_search_results => '搜索结果';
+
+  @override
+  String get ng_discover_tier_official => '官方';
+
+  @override
+  String get ng_discover_tier_verified => '已验证';
+
+  @override
+  String get ng_discover_tier_community => '社区';
+
+  @override
+  String get ng_discover_tier_unknown => '未验证';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      '由 Nous Research 维护，并固定在已审核的提交版本。';
+
+  @override
+  String get ng_discover_tier_verified_desc => '已由 Nous Research 审核或由所属目录验证。';
+
+  @override
+  String get ng_discover_tier_community_desc => '由社区发布。Hermes 会在安装前进行扫描。';
+
+  @override
+  String get ng_discover_tier_unknown_desc => '目录未提供信任级别。Hermes 会在安装前进行扫描。';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'Hermes 目录';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'Hermes 中心';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '$count 次下载';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '$count 次安装';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '$count 颗星';
+  }
+
+  @override
+  String get ng_discover_stale_cache => '离线副本';
+
+  @override
+  String get ng_discover_section_error => '无法加载此目录。';
+
+  @override
+  String get ng_discover_no_results => '没有匹配的插件、工具或技能。';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return '作者：$maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => '新增内容';
+
+  @override
+  String get ng_discover_adds_tools => '工具';
+
+  @override
+  String get ng_discover_adds_hooks => '钩子';
+
+  @override
+  String get ng_discover_adds_middleware => '中间件';
+
+  @override
+  String get ng_discover_requires_env => '所需环境变量';
+
+  @override
+  String get ng_discover_known_issues => '已知问题';
+
+  @override
+  String get ng_discover_screenshots => '截图';
+
+  @override
+  String get ng_discover_demo => '演示';
+
+  @override
+  String get ng_discover_play_demo => '播放演示';
+
+  @override
+  String get ng_discover_open_external_video => '在外部打开视频';
+
+  @override
+  String get ng_discover_open_docs => '打开文档';
+
+  @override
+  String get ng_discover_skill_preview => 'SKILL.md 预览';
+
+  @override
+  String get ng_discover_installed => '已安装';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return '安装 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return '将从 $directory（$tier）把 $name 安装到 $target。';
+  }
+
+  @override
+  String get ng_discover_community_warning => '未经 Nous 审核；Hermes 会在安装前进行扫描。';
+
+  @override
+  String get ng_discover_install_refused => '安装被拒绝';
+
+  @override
+  String get ng_discover_scan_blocked => '已被安全扫描拦截';
+
+  @override
+  String get ng_discover_consent_title => '需要额外功能权限';
+
+  @override
+  String get ng_discover_consent_accept => '接受并安装';
+
+  @override
+  String get ng_discover_close => '关闭';
+
+  @override
+  String get ng_discover_setting_title => '发现公开目录';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      '允许“发现”连接 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 及 GitHub/媒体主机。关闭后将立即停止外部目录请求。';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return '输入 $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return '输出 $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个工具',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported => '附加图片需要活动的网关会话。';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed => '无法上传图片。请移除它或重试。';
+
+  @override
+  String get ng_gap_clarify_request_expired => '此问题已失效。';
+
+  @override
+  String get ng_gap_clarify_picker_busy => '请先完成当前图片选择，再打开另一个。';
+
+  @override
+  String get ng_free_models_title => '免费模型';
+
+  @override
+  String get ng_free_models_subtitle => '监控已配置提供商的免费模型与分配状态';
+
+  @override
+  String get ng_free_models_notify_new_title => '新免费模型';
+
+  @override
+  String get ng_free_models_notify_new_hint => '当已配置的提供商上架新的免费模型时通知';
+
+  @override
+  String get ng_free_models_notify_unavailable_title => '已分配的免费模型不可用';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint => '当已分配的免费模型被移除或转为付费时通知';
+
+  @override
+  String get ng_free_models_consent_title => '直接检查提供商目录';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'Ares 仅向提供商的公开模型目录发送未经身份验证的 GET 请求。不会发送任何聊天内容、查询、API 密钥、网关令牌或 Cookie。';
+
+  @override
+  String get ng_free_models_consent_accept => '继续并加载目录';
+
+  @override
+  String get ng_free_models_consent_enable => '允许并启用';
+
+  @override
+  String get ng_free_models_automotive_blocked => '在驻车车载模式下无法浏览免费模型目录或进行后台轮询。';
+
+  @override
+  String get ng_free_models_refresh => '刷新目录';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return '上次检查：$time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => '尚未检查';
+
+  @override
+  String get ng_free_models_checking => '正在检查目录…';
+
+  @override
+  String get ng_free_models_stale => '已过期';
+
+  @override
+  String get ng_free_models_search_hint => '搜索模型、ID 或提供商';
+
+  @override
+  String get ng_free_models_filter_all_providers => '所有提供商';
+
+  @override
+  String get ng_free_models_filter_all => '全部可用';
+
+  @override
+  String get ng_free_models_filter_new => '新增';
+
+  @override
+  String get ng_free_models_filter_assigned => '已分配';
+
+  @override
+  String get ng_free_models_filter_removed => '已移除';
+
+  @override
+  String get ng_free_models_filter_paid => '不再免费';
+
+  @override
+  String get ng_free_models_providers_heading => '已配置的提供商';
+
+  @override
+  String get ng_free_models_no_providers => '在此网关配置文件中未找到已配置的提供商。';
+
+  @override
+  String get ng_free_models_unsupported_pricing => '不支持价格目录';
+
+  @override
+  String get ng_free_models_provider_error => '检查失败 — 显示上次有效快照';
+
+  @override
+  String get ng_free_models_assigned_heading => '已分配的免费模型';
+
+  @override
+  String get ng_free_models_available_heading => '可用的免费模型';
+
+  @override
+  String get ng_free_models_empty_models => '未找到匹配的免费模型。';
+
+  @override
+  String get ng_free_models_status_free => '免费';
+
+  @override
+  String get ng_free_models_status_new => '新免费';
+
+  @override
+  String get ng_free_models_status_removed => '已移除';
+
+  @override
+  String get ng_free_models_status_paid => '不再免费';
+
+  @override
+  String get ng_free_models_status_rate_limited => '有速率限制';
+
+  @override
+  String get ng_free_models_status_unknown => '价格未知';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return '$count 上下文';
+  }
+
+  @override
+  String get ng_free_models_tools => '工具';
+
+  @override
+  String get ng_free_models_reasoning => '推理';
+
+  @override
+  String get ng_free_models_allocations_heading => 'Ares 分配';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return '部分盘点：$reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => '打开提供商定价页';
+
+  @override
+  String get ng_free_models_open_models => '打开模型管理';
+
+  @override
+  String get ng_free_models_open_agents => '打开智能体';
+
+  @override
+  String get ng_free_models_open_providers => '打开提供商';
+
+  @override
+  String get ng_free_models_master_off_hint => '设备通知已在“设置 → 通知”中关闭。';
+
+  @override
+  String get ng_free_models_open_settings => '通知设置';
+
+  @override
+  String get ng_free_models_permission_denied_hint => '系统已拒绝通知权限。';
+
+  @override
+  String get ng_free_models_grant_permission => '允许通知';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      '检查约每 60 分钟运行一次（由系统尽力调度；强行停止或电池限制会暂停），并在数据过期回到前台时检查。公开限制不保证账户额度。';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$provider 上线 $count 个新免费模型';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return '$provider 有新免费模型';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title => '已分配的免费模型已移除';
+
+  @override
+  String get ng_free_models_paid_alert_title => '已分配的免费模型已转为付费';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — 使用方：$targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account => '请切换回原网关和配置文件以查看此提醒。';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return '别名 $alias → $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => '浏览免费模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '没有匹配的群聊。使用 + 创建或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此网关不支持群聊。';
+
+  @override
+  String get ng_group_workspace_expand => '显示工作中的智能体';
+
+  @override
+  String get ng_group_workspace_collapse => '隐藏工作中的智能体';
+
+  @override
+  String get ng_group_workspace_no_active => '没有工作中的智能体';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '当前聊天不可用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此网关不提供房间任务链接。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 个活跃智能体';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展开群聊';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收起群聊';
+
+  @override
+  String get ng_group_feedback_checking => '正在检查执行状态';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新不可用 · 正在重试';
+
+  @override
+  String get ng_group_feedback_stopping => '正在停止';
+
+  @override
+  String get ng_group_feedback_attention => '需要处理';
+
+  @override
+  String get ng_group_feedback_round_limit => '已暂停 · 达到轮次上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '已暂停 · 达到消息上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '已暂停 · 达到时间上限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '已暂停 · 达到提供商限制';
+
+  @override
+  String get ng_group_feedback_quiescent => '没有可执行的回合 · 尚未确认完成';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '检查时间 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最近活动：$activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '没有可执行的回合';
+
+  @override
+  String get ng_room_tasks_empty => '没有已确认的房间任务';
+
+  @override
+  String get ng_room_tasks_failed => '无法读取房间任务链接或详情';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 个已阻塞';
+  }
+
+  @override
+  String get managed_server_title => '独立的 Ares 托管服务器';
+
+  @override
+  String get managed_server_existing_core =>
+      '现有主机更新器遵循已安装的来源，无法安装 Ares 共享上下文核心。你可以自愿安装独立的托管服务器，原连接将保留。';
+
+  @override
+  String get managed_server_body =>
+      '通过已验证主机密钥的 SSH 自愿安装。需要非 root 的 Linux/macOS 账户以及 Python 3.11+、Git、Bash 和 Curl。创建独立的运行环境和数据目录，不复制或修改现有 Hermes、提供商凭据、历史记录、配置档案或服务。提供商需另行设置。不支持内置 Android、Docker/系统安装或公共监听。版本 1 仅在回环地址启动；远程访问需要另行配置安全隧道。不会自动添加连接。现有托管版本以及繁忙或状态未知的事务将被拒绝，不会覆盖。';
+
+  @override
+  String get managed_server_install => '安装独立服务器';
+
+  @override
+  String get managed_server_start => '在回环地址启动（另行同意）';
+
+  @override
+  String get managed_server_receipt => '读取现有操作回执';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return '请确认 SSH 账户 $identity 及通过独立渠道验证的主机密钥：\n$fingerprint\n\n仅在 ~/.local/share/ares-server 中安装 $release。下载和依赖项也使用该专用目录。不使用 root/sudo 安装，不自动迁移。关闭界面后，已获准的远程步骤仍可能完成；请读取回执，不要重试安装。安装不会启动服务器。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '仅在经过身份验证的回环地址启动已暂存并验证的 Ares 托管服务器。不重启原服务器，不开放公共/LAN 监听，不设置提供商、不启用共享，也不添加连接。新会话并非原聊天。若响应丢失，请读取操作回执，不要启动第二个副本。';
+
+  @override
+  String get managed_server_progress => '操作已获准。正在等待持久回执和原生接口核验…';
+
+  @override
+  String get managed_server_staged =>
+      '独立服务器已暂存。在临时数据目录中，经过身份验证的 runtime.describe 和 chat.bridge.describe 核验已通过。托管实例尚未启动，启动需要另行同意。';
+
+  @override
+  String get managed_server_ready =>
+      '托管实例已在回环地址启动。原生身份核验已通过，共享仍然关闭。提供商和安全隧道需要另行设置。原连接未改变。';
+
+  @override
+  String get managed_server_unknown =>
+      '没有经过验证的结果。主机、密钥、下载或回执可能不可用，或者账户已变更。请勿重装或启动第二个副本。请使用同一个已验证 SSH 账户读取现有回执。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '托管操作被拒绝：$reason。尚未确认兼容性或连接。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '可自愿通过已验证的 SSH 安装独立的 Ares 共享上下文服务器。现有服务器、提供商和历史记录保持不变。安装和回环启动分别需要同意；不会自动迁移或开放公共监听。';
+
+  @override
+  String get ng_host_browser_trackpad => '触控板';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '拖动以移动光标，轻触以点击。';
+
+  @override
+  String get ng_host_browser_click => '点击';
+
+  @override
+  String get whats_new_531_html_files => 'HTML 文件现在以渲染后的预览打开，并可切换查看源代码。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '在设有组长的群组中，已完成的工作会在房间限制内自动返回组长。需要更新后的服务器。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '远程浏览器控制现已加入触控板。更新后的浏览器插件可保留准确的点击位置。';
+
+  @override
+  String get group_hide_idle => '隐藏空闲/跳过记录';
+
+  @override
+  String get group_push_messages => '后台群组消息';
+
+  @override
+  String get group_push_idle => '通知跳过事件（所有已订阅群组）';
+
+  @override
+  String get group_push_disclosure =>
+      '请先在设置中启用后台通知。需要更新后的服务器，以及操作员对此房间的明确授权。更改选择会更新加密同意，并丢弃之前的通知。';
+
+  @override
+  String get group_task_actions => '任务';
+
+  @override
+  String get group_task_create => '创建任务';
+
+  @override
+  String get group_task_assign => '分配 / 重新分配任务';
+
+  @override
+  String get group_task_board => '看板';
+
+  @override
+  String get group_task_card => '任务';
+
+  @override
+  String get group_task_title => '标题';
+
+  @override
+  String get group_task_description => '描述';
+
+  @override
+  String get group_task_agent => '智能体';
+
+  @override
+  String get group_task_close => '关闭';
+
+  @override
+  String get group_task_scheduling =>
+      '服务器会调度已分配的任务。重新分配可能停止当前执行者。保存并不表示智能体已开始运行。';
+
+  @override
+  String get group_task_board_only =>
+      '仅创建看板任务：此服务器无法将手动创建的任务关联到此群组。看板和任务 ID 将显示至此对话框关闭。';
+
+  @override
+  String get group_task_peer => '此服务器的本地 Kanban API 不支持分配远程智能体。';
+
+  @override
+  String get group_task_saved => '已保存并验证';
+
+  @override
+  String get group_task_failed => '不可用或已更改。请关闭后重新打开以刷新权限和目标。';
+
+  @override
+  String get group_task_unverified => '无法验证写入结果。创建其他任务前请先检查看板。';
+
+  @override
+  String get group_task_open_board => '打开看板任务';
+
+  @override
+  String get ng_wheel_list_view => '列表视图';
+
+  @override
+  String get ng_wheel_picker_view => '滚轮视图';
+
+  @override
+  String get ng_wheel_previous => '上一个';
+
+  @override
+  String get ng_wheel_next => '下一个';
+
+  @override
+  String get maintenance_title => '通过 SSH 维护服务器';
+
+  @override
+  String get maintenance_body =>
+      '更新现有服务器，而非另建服务器。已审核增量保留无关的提供商修改和设置。支持发现归您所有的 macOS launchd gateway 和 dashboard、正常的 Linux 用户级 systemd 服务及经过验证的手动原生 gateway。拒绝 Windows 服务器以及未知或忙碌的进程。仅接受 ~/.hermes/hermes-agent 中的 750c82d8 基线。请使用当前连接的主机名。暂存不会更改 Core。停止并应用与重启分别需要批准。';
+
+  @override
+  String get maintenance_stage => '暂存已验证增量';
+
+  @override
+  String get maintenance_stop_apply => '停止服务器并应用';
+
+  @override
+  String get maintenance_activate => '批准重启';
+
+  @override
+  String get maintenance_rollback => '回滚已验证文件；保持服务器停止';
+
+  @override
+  String get maintenance_staged => '已暂存。Core 未更改，服务器未停止。';
+
+  @override
+  String get maintenance_applied => '已应用。服务器已离线。重启需要单独批准。';
+
+  @override
+  String get maintenance_activated => '已启动，但尚未验证经过身份认证的运行功能。请读取回执，不要再次重启。';
+
+  @override
+  String get maintenance_unknown =>
+      '结果不确定。请读取已保存的回执。不要重复执行修改操作。部分修改将保持停止状态，需要所有者审核。';
+
+  @override
+  String get maintenance_apply_consent =>
+      '这会使 gateway、归您所有的 dashboard 及所有服务中的配置档离线。使用原生停止命令，不批准中断，也不更改进程管理器的关闭策略。仅在证明所有已知进程均已停止后应用增量。忙碌、未知或冲突状态均被拒绝。不自动重启。批准停止并应用吗？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '使用已验证文件重启原来的归您所有的服务吗？Ares 将检查实际运行进程和经过身份认证的 Core 功能。不会更改模型、提供商、设置或房间。';
+
+  @override
+  String get maintenance_restart_old => '批准重启已恢复的 Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '使用精确恢复的旧文件重启原来的服务吗？Ares 将验证旧哈希和实际运行进程。这是回滚，不表示新的 Core 功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '已恢复的 Core 正在运行且已验证。不会标记为新功能已就绪。';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '旧文件已恢复并验证。服务器仍离线；重启旧 Core 需要单独批准。';
+
+  @override
+  String get maintenance_new_action => '验证已完成操作并允许新请求';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '结束此已完成操作前，重新检查最终回执、当前文件哈希及运行中的服务器。不会停止、应用或重启任何内容。未知或未完成的修改仍保持封锁。新请求需要单独批准。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '群聊现已显示常驻看板条（黄色表示进行中，红色表示已阻塞），展开可查看任务与智能体，并在兼容网关支持时打开经验证的工作会话。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '群组活动展开列表现可显示所有运行中的智能体，并改进了键盘布局与导航隔离保护。';
+
+  @override
+  String get maintenance_inspect => '检查就绪状态';
+
+  @override
+  String get maintenance_inspect_consent =>
+      '通过 SSH 运行只读就绪检查？不会停止任何服务，也不会修改任何文件。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '就绪检查通过。没有独立运行的 Voice 服务；请使用标准更新流程。';
+
+  @override
+  String get maintenance_voice_available =>
+      '就绪检查通过。已知的空闲 Voice 服务可在维护期间暂时暂停，并在验证激活或回滚后恢复。';
+
+  @override
+  String get maintenance_voice_busy =>
+      '就绪检查发现服务器或 Voice 服务正在处理任务。请等待空闲；未停止任何服务。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '就绪检查已阻止。未知、外部或未验证的服务或文件无法使用 Voice 协作。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '在暂存前暂时暂停已验证的 Voice 服务，并在验证完成或取消后恢复';
+
+  @override
+  String get maintenance_stage_voice => '暂停 Voice 并暂存已验证增量';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '重新检查所有基线文件、所有者绑定和空闲状态，然后仅通过公开 CLI 停止已验证的独立 Voice 服务，再暂存备份。此步骤不会修改 Core 文件。确认批准？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '已验证的 Voice 服务已为此维护操作暂停。请在验证 Core 激活、回滚或取消后恢复。';
+
+  @override
+  String get maintenance_voice_restored => '已验证的 Voice 服务已恢复并确认正在运行。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice 已停止，但在修改任何 Core 文件前暂存被拒绝。Core 未变更；请使用恢复 Voice 进行恢复。';
+
+  @override
+  String get maintenance_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      '在确认 Core 文件和运行中的服务器后，仅启动已验证的独立 Voice 服务？Ares 会验证新的 Voice 进程和状态新鲜度，不会自动重试。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      '取消而不修改 Core，并仅恢复已验证的独立 Voice 服务？已保存的维护回执会保留在记录中供核查。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      '已在应用 Core 之前取消更新。旧版 Core 与已验证的 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_title => '更新你的服务器';
+
+  @override
+  String get maintenance_ux_benefit =>
+      '添加群组任务链接、完成报告及最大 256 MiB 的流式上传。上传超过 25 MiB 的文件需要此服务器更新。';
+
+  @override
+  String get maintenance_ux_target_label => '目标服务器';
+
+  @override
+  String get maintenance_ux_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '检查你的服务器以开始。检查为只读操作，不会停止服务或更改文件。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '上次检查时间：$time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '来自上次会话的本地记录 — 请重新检查以确认服务器当前状态。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '尚未检查';
+
+  @override
+  String get maintenance_ux_badge_checking => '进行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '可以准备';
+
+  @override
+  String get maintenance_ux_badge_busy => '服务器忙碌';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未就绪';
+
+  @override
+  String get maintenance_ux_badge_prepared => '文件已准备';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '需要重启';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '等待验证';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 已暂停';
+
+  @override
+  String get maintenance_ux_badge_updated => '已更新';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '已恢复旧版本';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '已取消更新';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '需要检查状态';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新步骤';
+
+  @override
+  String get maintenance_ux_step_check => '检查';
+
+  @override
+  String get maintenance_ux_step_prepare => '准备';
+
+  @override
+  String get maintenance_ux_step_install => '安装';
+
+  @override
+  String get maintenance_ux_step_restart => '重启并验证';
+
+  @override
+  String get maintenance_ux_step_restore_voice => '恢复 Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing => '正在准备验证检查...';
+
+  @override
+  String get maintenance_ux_phase_connecting => '正在通过 SSH 连接...';
+
+  @override
+  String get maintenance_ux_phase_sending => '正在向服务器发送请求...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '正在等待服务器结果...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '正在验证已认证的服务器运行状态...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '已用时：$seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '检查服务器';
+
+  @override
+  String get maintenance_ux_cta_check_again => '重新检查服务器';
+
+  @override
+  String get maintenance_ux_cta_prepare => '准备更新';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => '暂停 Voice 并准备';
+
+  @override
+  String get maintenance_ux_cta_install => '停止服务器并安装';
+
+  @override
+  String get maintenance_ux_cta_restart => '重启并验证服务器';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => '恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '取消更新并恢复 Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => '检查更新状态';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '检查待处理的 Voice 状态';
+
+  @override
+  String get maintenance_ux_cta_rollback => '回滚到旧文件';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '重启旧版本服务器';
+
+  @override
+  String get maintenance_ux_cta_finish => '验证并允许后续更新';
+
+  @override
+  String get maintenance_ux_cta_recheck => '重新检查';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '服务器检查已通过。现在可以准备更新备份，此步骤不会停止服务器，也不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '服务器检查已通过。独立 Voice 服务当前空闲，可在更新期间安全暂停。准备阶段不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '服务器或 Voice 服务正在忙碌。请等待当前任务完成后重新检查。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '当前服务器环境暂不支持自动更新。未停止任何服务，也未修改文件。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新文件已准备就绪。服务器仍保持旧版本运行且未修改。安装会短暂停止服务器，重启需要单独确认。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice 服务已为此更新暂停。你可以立即安装，或取消并恢复 Voice（不修改 Core）。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice 已暂停，但在修改 Core 之前准备被拒绝。Core 未被更改，请立即恢复 Voice。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新文件已安装，服务器当前已离线。请批准重启以恢复上线并验证群组任务功能。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '服务器已重启，但新功能尚未确认。请检查更新状态，不要重复重启。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '服务器更新已验证，但 Voice 仍处于暂停状态。请恢复 Voice 以完成更新。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '你的服务器已完成更新并验证通过。群组任务链接与完成功能现已可用。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note => '你的 Voice 服务也已恢复并确认运行。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '旧版服务器文件已恢复并验证。服务器当前离线且未更新。准备好后请重启旧版本服务器。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '服务器正在运行已恢复的旧版本。新更新尚未安装。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      '更新已在修改 Core 前取消。旧版服务器与 Voice 服务均在运行。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '在此设备上发现早期的更新记录。这只是本地保存的记录，并非服务器实时状态 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '无法确认上一步结果。请勿重复操作，先检查服务器上保存的回执。';
+
+  @override
+  String get maintenance_ux_state_refused_body =>
+      '为保护你的安装环境，服务器拒绝了此步骤。请查看下方原因。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '通过 SSH 登录到 $host。你的密码仅使用一次，绝不保存。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '必须与此服务器主机一致：$host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '目标：$target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect => '对此服务器执行只读检查？不会停止服务或修改文件。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '在此服务器上准备已验证的更新备份？服务器保持在线，Core 文件不会变更。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '暂停空闲的 Voice 服务并准备更新备份？此步骤不会修改 Core 文件。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '暂时停止服务器和控制台以安装更新文件？设置、模型与房间均会保留。重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '使用更新后的文件重启服务器并验证群组任务功能？设置、模型与房间保持不变。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice => '重新启动独立 Voice 服务并验证其运行？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      '不修改 Core 文件，取消更新并重启 Voice 服务？';
+
+  @override
+  String get maintenance_ux_confirm_receipt =>
+      '读取服务器保存的更新回执？此操作为只读，不会停止或更改任何内容。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '在不重复操作的情况下检查待处理的 Voice 步骤？不会停止或启动任何服务。';
+
+  @override
+  String get maintenance_ux_confirm_rollback => '恢复旧版 Core 文件并保持服务器离线？重启需单独确认。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old => '使用恢复的旧版本重启服务器？新更新不会生效。';
+
+  @override
+  String get maintenance_ux_confirm_renew => '验证已完成的更新并清除此记录？不会停止或重启任何服务。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '输入的服务器主机不正确';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '此连接要求准确主机 $host。请在 SSH 对话框中输入 $host。未对服务器做任何更改。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 信息无效';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '请检查主机、端口、用户名与 SHA256 指纹格式后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => '需要 SSH 密码';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '请输入 SSH 密码以连接。密码绝不保存。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 主机密钥指纹不匹配';
+
+  @override
+  String get maintenance_ux_err_host_key_body =>
+      '服务器密钥与输入的固定指纹不匹配。请核实后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 登录失败';
+
+  @override
+  String get maintenance_ux_err_auth_body => '请检查 SSH 用户名和密码后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_title => '无法连接到服务器';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '请确认服务器在线且网络可达后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '发送更新步骤后连接中断。切勿假定服务器未变 — 请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '服务器响应超时';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '检查超时未完成。请检查网络后重试。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '请求发送后超时。继续前请先检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 目标或保存记录已变化';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '请使用发起更新时的同一 SSH 主机、端口、用户和指纹，或先重新检查。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '存在其他版本的未完成更新';
+
+  @override
+  String get maintenance_ux_err_diff_release_body => '开始新更新前，请先检查更新状态以完成早期记录。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '已阻止此操作以保护服务器';
+
+  @override
+  String get maintenance_ux_err_blocked_body => '已有未完成的更新记录。请检查更新状态，不要重复执行。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title => '必须先恢复 Voice 服务';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '结束此更新记录前，请先恢复暂停的 Voice 服务。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '无法验证正在运行的服务器';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '无法通过认证连接确认服务器进程。请待启动完成后检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '无法验证服务器响应';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '服务器返回了无法读取或不匹配的回执。未做任何更改。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '步骤发送后服务器返回了无法读取的回执。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_err_stale_title => '活动服务器连接已切换';
+
+  @override
+  String get maintenance_ux_err_stale_body => '请返回“服务器插件”并为当前服务器重新打开此页面。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '发生错误';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '无法完成检查。未对服务器做任何更改。你可以在下方复制安全的诊断报告。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '在收到确认前步骤已结束。继续前请检查更新状态。';
+
+  @override
+  String get maintenance_ux_reason_busy => '服务器或 Voice 服务正在处理活动任务。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env => '此服务器安装方式或服务管理器不支持自动更新。';
+
+  @override
+  String get maintenance_ux_reason_baseline => '服务器当前文件与预期基线版本不匹配。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => '服务器未能确认已正常停止或启动。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail => '无法自动控制独立 Voice 服务。';
+
+  @override
+  String get maintenance_ux_reason_generic => '为保护你的环境，服务器拒绝了此步骤。';
+
+  @override
+  String get maintenance_ux_details_title => '技术详情与恢复';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '复制诊断报告';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '已复制诊断报告（不含任何密码）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新版本';
+
+  @override
+  String get maintenance_ux_details_action_id => '操作 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '原始状态';
+
+  @override
+  String get maintenance_ux_details_raw_code => '诊断代码';
+
+  @override
+  String get maintenance_ux_details_recovery => '恢复操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '通过经验证的 SSH 进行引导式服务器维护时，现可显示真实步骤进度、清晰的错误说明与安全的下一步操作，并继续对每一步保留明确批准。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '群聊现可准确显示服务器提供的作者标签，并将群组文件显示为带有保存和分享操作的卡片。';
+
+  @override
+  String get ng_room_sender_automated => '自动更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知发送者';
+
+  @override
+  String get ng_room_media_unavailable => '文件不可用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此发送者的文件在当前网关上不可用。';
+
+  @override
+  String get attachment_unauthorized => '无权下载此文件。';
+
+  @override
+  String get attachment_not_found => '在网关上未找到该文件。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下载。';
+
+  @override
+  String get attachment_cancel_download => '取消下载';
+
+  @override
+  String get attachment_save_file => '保存文件';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '文件超过了 $limitMb MB 的上传限制。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此浏览器仅支持在内存中上传不超过 $limitMb MB 的文件。';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '免费模型后台检查现在会在时间预算到期时干净地停止，不再发出额外的机器人请求。';
+
+  @override
+  String get whats_new_534_video_cleanup => '视频预览现在会安全清理其临时文件。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -33087,11 +42053,193 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
+  String get ng_discover_operation_preparing => '正在準備操作…';
+
+  @override
+  String get ng_discover_operation_confirm => '檢查並確認';
+
+  @override
+  String get ng_discover_operation_updating => '正在閘道上更新…';
+
+  @override
+  String get ng_discover_operation_verifying => '正在檢查閘道狀態…';
+
+  @override
+  String get ng_discover_operation_ready => '已在閘道上就緒';
+
+  @override
+  String get ng_discover_operation_unknown => '結果未知。重試前請先檢查閘道。';
+
+  @override
+  String get ng_discover_operation_failed => '操作失敗';
+
+  @override
+  String get ng_discover_operation_check => '檢查閘道狀態';
+
+  @override
+  String get ng_discover_operation_setup_help =>
+      '請在閘道上設定所列金鑰或服務。如有需要，請啟用此項目或手動重新啟動閘道。';
+
+  @override
+  String get ng_discover_operation_no_percentage => '閘道未提供進度百分比。';
+
+  @override
+  String get ng_discover_operation_not_started => '操作尚未開始。請重新整理並檢查權限。';
+
+  @override
+  String ng_discover_operation_confirm_update(String name) {
+    return '更新 $name？';
+  }
+
+  @override
+  String get ng_discover_operation_update_ref_notice =>
+      '閘道會選擇更新版本。顯示的提交是目前目錄的參照；更新後請檢查已安裝的版本。';
+
+  @override
+  String get ng_shared_title => '機器人上下文與同步';
+
+  @override
+  String get ng_shared_legacy => '僅本機 · 文字、目前裝置';
+
+  @override
+  String get ng_shared_sync => '共用歷史與附件 · 同步關聯';
+
+  @override
+  String get ng_shared_scope =>
+      '共用回合可接收截至提及訊息的公開使用者／助理歷史、圖片及 UTF-8 文字、Markdown、CSV 或 JSON。每個機器人使用自己的模型、工具和正常額度。不匯入來源代理的憑證、系統原則或工具，回覆也不會自動寫入主聊天。請在上傳檔案前啟用；舊的未驗證檔案須重新附加。不支援 PDF、辦公文件、音訊或影片。';
+
+  @override
+  String get ng_shared_consent =>
+      '我同意向所選本機設定檔共用歷史及符合條件的附件、額外的正常模型用量，以及修改此伺服器的目標允許清單。';
+
+  @override
+  String get ng_shared_prerequisite =>
+      '需要相容的已發佈 Hermes 版本。主機更新遵循伺服器發佈管道，無法安裝此尚未發佈的功能提交。請使用現有維護檢查，審閱並確認更新；如提供重新啟動，請單獨確認，然後重新連線並在此複查。';
+
+  @override
+  String get ng_shared_maintenance => '伺服器更新與維護';
+
+  @override
+  String get ng_shared_enable => '啟用並使用共用機器人回合';
+
+  @override
+  String get ng_shared_disable => '停用伺服器共用';
+
+  @override
+  String get ng_shared_recheck => '複查伺服器與同步回合';
+
+  @override
+  String get ng_shared_targets => '允許的本機目標設定檔（最多 8 個）';
+
+  @override
+  String get ng_shared_enabled => '伺服器共用已啟用';
+
+  @override
+  String get ng_shared_disabled => '伺服器共用已停用';
+
+  @override
+  String get ng_shared_unavailable => '共用回合需要相容的伺服器更新。未啟動任何本機備援。';
+
+  @override
+  String get ng_shared_protocol_error => '伺服器傳回了不相容的共用回應。未啟動任何本機備援。';
+
+  @override
+  String get ng_shared_unknown => '無法確認共用狀態。請複查伺服器；本裝置不會自動重試機器人提交。';
+
+  @override
+  String ng_shared_refused(String reason) {
+    return '伺服器拒絕共用（$reason）。未啟動任何本機備援。';
+  }
+
+  @override
+  String get ng_shared_pending => '正在等候來源或伺服器確認。不會自動重試機器人提交。';
+
+  @override
+  String ng_shared_receipt(int rows, int tokens, int attachments) {
+    return '來源快照：$rows 個儲存列 · 估計約 $tokens 個詞元 · $attachments 個附件';
+  }
+
+  @override
+  String get ng_shared_truncated => '為符合來源快照限制，已省略較早的歷史。';
+
+  @override
+  String ng_shared_omitted(int count) {
+    return '因上下文限制省略的公開訊息：$count';
+  }
+
+  @override
+  String get ng_shared_preview_error => '無法讀取或驗證已授權附件。請複查伺服器存取權限。';
+
+  @override
+  String get whats_new_530_rooms =>
+      '房間以即時代理對話開啟，提供公開活動、固定輸入框、更早的歷史記錄和房間代理 @ 選擇器。';
+
+  @override
+  String get whats_new_530_browser => '使用代理瀏覽器瀏覽，將頁面標註加入聊天，並在本機縮放主機瀏覽器檢視。';
+
+  @override
+  String get whats_new_530_discover => '探索技能和外掛程式，管理 MCP 伺服器，並透過更清楚的重試提示檢查更新。';
+
+  @override
+  String get whats_new_530_workspace => '搜尋「更多」和設定，整理代理聊天，透過參照和時間軸瀏覽長對話。';
+
+  @override
+  String get whats_new_530_voice => '閘道支援時可使用串流聽寫和語音回覆，並提供語音播放備用方式。';
+
+  @override
+  String get whats_new_530_models => '瀏覽免費模型並監測可用性；裝置端模型仍取決於裝置和組建版本。';
+
+  @override
+  String get whats_new_530_tailnet => '原生元件可用時，可設定內嵌 Tailscale 連線。';
+
+  @override
   String get attachment_audio_failed =>
       '無法播放此音訊。格式或編解碼器可能不受支援，或超出了預覽大小限制。請重試，或儲存、分享原始檔案。';
 
   @override
   String get attachment_audio_seek => '音訊位置';
+
+  @override
+  String get maintenance_core_verified_awaiting_voice =>
+      'Core 已更新並驗證。Voice 仍處於暫停狀態；請明確還原它以完成操作。';
+
+  @override
+  String get maintenance_reconcile_voice => '驗證待定的 Voice 操作';
+
+  @override
+  String get maintenance_reconcile_voice_consent =>
+      '僅觀察待定的 Voice 停止或還原操作，不會重複執行。不會停止或啟動任何服務，也不會更改 Core 檔案。若驗證結果不確定，操作將保持封鎖狀態。';
+
+  @override
+  String get whats_new_531_inline_bots =>
+      '在一般聊天中標記機器人，即可由各自的模型獨立回覆並產生正常用量；主模型仍會回覆。';
+
+  @override
+  String get whats_new_531_bot_limits =>
+      '舊版本機專用模式不接收先前記錄或附件。其關聯僅儲存在此裝置，不進入來源聊天的伺服器記錄或匯出。';
+
+  @override
+  String get whats_new_531_shared_context =>
+      '使用相容的已發布伺服器並同意後，可向選定機器人分享公開記錄、圖片和 UTF-8 文字/Markdown/CSV/JSON，並跨裝置同步關聯。這會增加模型用量；PDF、Office、音訊和影片會被拒絕。';
+
+  @override
+  String get whats_new_531_group_feedback =>
+      '群組聊天新增側欄分區、豐富文字、統一輸入框和目前代理狀態；精確的工作階段/任務連結需要相容伺服器支援。討論暫時結束不代表專案完成。';
+
+  @override
+  String get whats_new_531_maintenance =>
+      '在設定中透過已驗證的 SSH 連線更新相容的現有伺服器。停止並套用、重新啟動及回復均需分別明確核准。';
+
+  @override
+  String get whats_new_531_picker_polish =>
+      '新增波蘭語翻譯、改善目錄快取，並提供更清楚、更容易操作的無障礙模型選擇控制項。';
+
+  @override
+  String get whats_new_531_discover_feedback =>
+      'Discover 改善目錄載入回應，並顯示安裝/更新進度、待設定事項及不確定結果。';
+
+  @override
+  String get ng_inline_bot_text_only => '獨立機器人回合 · 僅文字';
 
   @override
   String get workspace_workers => '即時工作者';
@@ -38202,6 +47350,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_sign_in_with_browser => '使用瀏覽器登入';
 
   @override
+  String get ng_sign_in_use_default_browser => '改用預設瀏覽器';
+
+  @override
   String get ng_finish_signing_in_on_the_page =>
       '請在開啟的頁面上完成登入。完成後 Hermes 會自動返回。';
 
@@ -38455,6 +47606,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_more => '更多';
+
+  @override
+  String get ng_more_search => '搜尋更多功能';
+
+  @override
+  String get ng_more_search_empty => '沒有符合的項目';
+
+  @override
+  String get ng_history_line => '歷史記錄線';
+
+  @override
+  String get ng_history_line_right => '右側';
+
+  @override
+  String get ng_history_line_left => '左側';
 
   @override
   String get ng_archived_chats => '已封存聊天';
@@ -39831,6 +48997,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get catalog_kind_skill => '技能';
+
+  @override
+  String get catalog_kind_mcp => 'MCP 伺服器';
 
   @override
   String get catalog_tier_official => '官方';
@@ -49628,4 +58797,4286 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ng_room_send_unsupported => '此閘道不支援聊天室訊息。請更新閘道，然後重新檢查。';
+
+  @override
+  String get ng_room_send_denied => '閘道拒絕了這則聊天室訊息。請檢查連線權限，然後重新檢查。';
+
+  @override
+  String get ng_room_send_owner_unreachable => '管理此聊天室的閘道沒有回應。請檢查其可用狀態，然後重新檢查。';
+
+  @override
+  String get ng_room_send_worker_unavailable =>
+      '聊天室執行程序無法使用。請讓閘道管理員檢查該程序，然後重新檢查。聊天室的控制狀態並不代表執行程序已就緒。';
+
+  @override
+  String get ng_room_send_runtime_required =>
+      '聊天室執行程序無法使用。請讓閘道管理員檢查該程序，然後重新檢查。';
+
+  @override
+  String get ng_room_send_account_denied => '閘道拒絕了這則聊天室訊息。請檢查連線權限和所選帳號，然後重新檢查。';
+
+  @override
+  String get ng_room_send_approval_pending => '聊天室正在等待核准。請查看待處理操作，然後重新檢查。';
+
+  @override
+  String get ng_room_send_room_missing => '此聊天室已無法使用。請在傳送前重新檢查聊天室。';
+
+  @override
+  String get ng_room_send_unconfirmed => '閘道無法確認這則聊天室訊息。請在重試前重新檢查聊天室。';
+
+  @override
+  String get ng_room_send_not_admitted => '此次嘗試未被接收處理。草稿和檔案均已保留。';
+
+  @override
+  String get ng_room_send_unknown_kept =>
+      '尚未確認送達。草稿和檔案均已保留。重試會使用相同的訊息 ID，而不會建立新訊息。';
+
+  @override
+  String ng_room_send_rpc_code(String explanation, int code) {
+    return '$explanation（RPC $code）';
+  }
+
+  @override
+  String get ng_room_execution_problem => '聊天室執行時回報了問題。請重新檢查聊天室狀態。';
+
+  @override
+  String get ng_host_browser_zoom_in => '放大';
+
+  @override
+  String get ng_host_browser_zoom_out => '縮小';
+
+  @override
+  String get ng_host_browser_zoom_reset => '重設為完整顯示';
+
+  @override
+  String get ng_host_browser_title => '主機瀏覽器';
+
+  @override
+  String get ng_host_browser_more_subtitle => '查看 Hermes 在自己電腦上使用的瀏覽器';
+
+  @override
+  String get ng_host_browser_not_installed_title => '此 Hermes 尚未設定';
+
+  @override
+  String get ng_host_browser_not_installed_body =>
+      '此 Hermes 伺服器需要 ares_browser_view 外掛程式。請將它複製到伺服器的外掛程式資料夾，啟用後重新啟動儀表板。';
+
+  @override
+  String get ng_host_browser_open_guide => '開啟設定指南';
+
+  @override
+  String get ng_host_browser_not_configured_title => '此 Hermes 上沒有瀏覽器';
+
+  @override
+  String get ng_host_browser_not_configured_body =>
+      '此 Hermes 設定檔未設定 Camofox 瀏覽器（CAMOFOX_URL）。';
+
+  @override
+  String get ng_host_browser_unreachable_title => '瀏覽器沒有回應';
+
+  @override
+  String get ng_host_browser_unreachable_body =>
+      'Hermes 無法連線到其 Camofox 瀏覽器。請確認它正在 Hermes 的電腦上執行。';
+
+  @override
+  String get ng_host_browser_no_tabs_title => '沒有開啟的頁面';
+
+  @override
+  String get ng_host_browser_no_tabs_body => 'Hermes 用瀏覽器工具開啟頁面後，會顯示在這裡。';
+
+  @override
+  String get ng_host_browser_error_title => '無法載入主機瀏覽器';
+
+  @override
+  String get ng_host_browser_untitled => '無標題頁面';
+
+  @override
+  String get ng_host_browser_pages => '開啟的頁面';
+
+  @override
+  String get ng_host_browser_control => '控制';
+
+  @override
+  String get ng_host_browser_control_off => '僅觀看。開啟後可在頁面中點按、捲動和輸入。';
+
+  @override
+  String get ng_host_browser_control_on =>
+      '你的點按和輸入會傳送到 Hermes 電腦上的瀏覽器。Hermes 可能同時在使用它。';
+
+  @override
+  String ng_host_browser_picture_of(String title) {
+    return '$title 的即時畫面';
+  }
+
+  @override
+  String get ng_host_browser_address_hint => '網址';
+
+  @override
+  String get ng_host_browser_go => '前往';
+
+  @override
+  String get ng_host_browser_type_hint => '在頁面中輸入';
+
+  @override
+  String get ng_host_browser_send_text => '傳送文字';
+
+  @override
+  String get ng_host_browser_back => '上一頁';
+
+  @override
+  String get ng_host_browser_forward => '下一頁';
+
+  @override
+  String get ng_host_browser_reload => '重新載入';
+
+  @override
+  String ng_host_browser_press_key(String key) {
+    return '按下 $key';
+  }
+
+  @override
+  String get ng_host_browser_tab_closed => '該頁面已關閉。';
+
+  @override
+  String get ng_host_browser_address_refused => '只能開啟網址（http 或 https）。';
+
+  @override
+  String get ng_host_browser_input_refused => '瀏覽器未接受該操作。';
+
+  @override
+  String get ng_sidebar_agents_setting_title => '在側邊欄顯示智慧代理';
+
+  @override
+  String get ng_sidebar_agents_setting_subtitle => '在最近聊天上方列出智慧代理、群組聊天和代理工作階段';
+
+  @override
+  String get ng_sidebar_agents_expand => '展開智慧代理區塊';
+
+  @override
+  String get ng_sidebar_agents_collapse => '收合智慧代理區塊';
+
+  @override
+  String get ng_sidebar_agents_open_menu => '開啟智慧代理';
+
+  @override
+  String get ng_sidebar_order => '側邊欄順序';
+
+  @override
+  String get ng_sidebar_groups_first => '群組優先';
+
+  @override
+  String get ng_sidebar_agents_first => '智慧體優先';
+
+  @override
+  String get ng_sidebar_agents_group_chats => '群組聊天';
+
+  @override
+  String get ng_sidebar_agents_sessions => '代理工作階段';
+
+  @override
+  String ng_sidebar_agents_show_all(int count) {
+    return '顯示全部（$count）';
+  }
+
+  @override
+  String get ng_sidebar_agents_show_less => '顯示較少';
+
+  @override
+  String get ng_sidebar_agents_loading => '正在載入智慧代理…';
+
+  @override
+  String get ng_sidebar_agents_empty => '尚無智慧代理';
+
+  @override
+  String get ng_sidebar_agents_load_failed => '無法載入智慧代理';
+
+  @override
+  String get ng_agent_browser_title => '代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_settings_subtitle =>
+      '允許 Hermes 在你觀看的同時於 Ares 內開啟並操作網頁';
+
+  @override
+  String get ng_agent_browser_search_terms => '代理 瀏覽器 webview 預覽 點擊 輸入 自動化';
+
+  @override
+  String get ng_agent_browser_settings_desc =>
+      'Hermes 可在你觀看的同時於 Ares 內開啟網頁、讀取內容並點擊或輸入。網頁會執行於此裝置上 Ares 專屬的瀏覽器儲存空間。Hermes 永遠無法看到密碼或信用卡欄位，且你隨時都能接管。';
+
+  @override
+  String get ng_agent_browser_not_available_linux => '不支援 Linux';
+
+  @override
+  String get ng_agent_browser_clear_data => '清除瀏覽資料';
+
+  @override
+  String get ng_agent_browser_clear_data_subtitle =>
+      '移除此裝置上代理瀏覽器保存的 Cookie 與網站儲存資料';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_title => '清除代理瀏覽器資料？';
+
+  @override
+  String get ng_agent_browser_clear_data_confirm_body =>
+      '這會登出你在代理瀏覽器中開啟的網站，並移除此裝置上的 Cookie 與本機儲存資料。';
+
+  @override
+  String get ng_agent_browser_clear_data_done => '已清除代理瀏覽器資料';
+
+  @override
+  String get ng_agent_browser_hermes_driving => 'Hermes 正在操作';
+
+  @override
+  String get ng_agent_browser_user_control => '由你控制';
+
+  @override
+  String get ng_agent_browser_take_over => '接管';
+
+  @override
+  String get ng_agent_browser_hand_back => '交回控制';
+
+  @override
+  String get ng_agent_browser_take_over_hint => '接管後即可互動';
+
+  @override
+  String get ng_agent_browser_back => '上一頁';
+
+  @override
+  String get ng_agent_browser_forward => '下一頁';
+
+  @override
+  String get ng_agent_browser_reload => '重新載入';
+
+  @override
+  String get ng_agent_browser_stop => '停止載入';
+
+  @override
+  String get ng_agent_browser_open_external => '在系統瀏覽器中開啟';
+
+  @override
+  String get ng_agent_browser_close => '關閉代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_collapse => '最小化代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_expand => '開啟代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_url_hint => '輸入網址';
+
+  @override
+  String get ng_agent_browser_edit_url => '編輯網址';
+
+  @override
+  String get ng_agent_browser_activity_title => '代理活動';
+
+  @override
+  String get ng_agent_browser_activity_empty => '此頁面尚無代理操作。';
+
+  @override
+  String get ng_agent_browser_consent_title => 'Hermes 想在 Ares 中開啟頁面';
+
+  @override
+  String get ng_agent_browser_consent_body =>
+      '開啟代理瀏覽器，讓 Hermes 可以在聊天旁開啟並操作網頁。密碼與信用卡欄位會保持隱藏，你隨時都能接管。';
+
+  @override
+  String get ng_agent_browser_consent_turn_on => '開啟代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_consent_not_now => '暫時不要';
+
+  @override
+  String get ng_agent_browser_linux_notice => '代理瀏覽器在 Linux 上無法使用。';
+
+  @override
+  String get ng_agent_browser_empty_hint => '在上方輸入網址以登入或瀏覽，準備好後再交回給 Hermes。';
+
+  @override
+  String get ng_agent_browser_open_menu => '開啟代理瀏覽器';
+
+  @override
+  String get ng_agent_browser_enable_prompt_title => '開啟代理瀏覽器？';
+
+  @override
+  String get ng_agent_browser_enable_and_open => '開啟並瀏覽';
+
+  @override
+  String get ng_agent_browser_dismiss => '關閉';
+
+  @override
+  String ng_agent_browser_act_clicked(String target) {
+    return '點擊了「$target」';
+  }
+
+  @override
+  String ng_agent_browser_act_typed(String target) {
+    return '輸入到「$target」';
+  }
+
+  @override
+  String ng_agent_browser_act_hovered(String target) {
+    return '停留在「$target」';
+  }
+
+  @override
+  String ng_agent_browser_act_pressed(String target) {
+    return '按下了「$target」';
+  }
+
+  @override
+  String get ng_agent_browser_act_scrolled => '捲動了頁面';
+
+  @override
+  String get ng_agent_browser_act_read => '讀取了頁面';
+
+  @override
+  String get ng_host_browser_chat_setting_title => '在聊天中顯示主機瀏覽器';
+
+  @override
+  String get ng_host_browser_chat_setting_subtitle =>
+      'Hermes 使用它自己電腦上的瀏覽器時，在訊息框上方顯示一個橫條。點一下即可觀看。';
+
+  @override
+  String get ng_host_browser_dock_open => '查看主機瀏覽器';
+
+  @override
+  String get ng_host_browser_dock_using => 'Hermes 正在使用瀏覽器';
+
+  @override
+  String get ng_host_browser_install => '安裝到此伺服器';
+
+  @override
+  String get ng_host_browser_install_confirm_title => '安裝主機瀏覽器外掛？';
+
+  @override
+  String get ng_host_browser_install_confirm_body =>
+      'Ares 會請這台 Hermes 伺服器從 github.com/rusty4444/ares 下載 ares_browser_view 外掛並啟用。該外掛新增 Ares 讀取瀏覽器畫面的頁面，位於儀表板本身的登入之後。它不新增工具，也不會改變模型的任何行為。';
+
+  @override
+  String get ng_host_browser_installing => '正在安裝…';
+
+  @override
+  String get ng_host_browser_install_failed => '外掛未能安裝。';
+
+  @override
+  String get ng_host_browser_restart_title => '已安裝，重新啟動後完成';
+
+  @override
+  String get ng_host_browser_restart_body =>
+      '外掛已在伺服器上，但這台 Hermes 只在啟動時載入它。請在「主機」中重新啟動閘道，然後回到這裡。重新啟動會中斷進行中的聊天。';
+
+  @override
+  String get ng_host_browser_open_host => '開啟「主機」';
+
+  @override
+  String get ng_host_browser_setup_link => '在伺服器上設定';
+
+  @override
+  String get ng_core_handoff_title => '群組任務完成';
+
+  @override
+  String get ng_core_handoff_supported => '目前連線的伺服器支援群組任務完成交接。';
+
+  @override
+  String get ng_core_handoff_update =>
+      '缺少 Core 支援。請使用下方 SSH 維護，檢查能否安全更新此伺服器。外掛無法新增此 Core 功能。';
+
+  @override
+  String get ng_core_handoff_unknown => '無法驗證此伺服器的 Core 功能。未嘗試更新。';
+
+  @override
+  String get ng_server_plugins_title => '伺服器外掛';
+
+  @override
+  String get ng_server_plugins_more_subtitle => '在你的 Hermes 上安裝 Ares 功能所需的外掛';
+
+  @override
+  String get ng_server_plugins_intro =>
+      '這些外掛在你的 Hermes 伺服器上執行。Ares 會請 Hermes 下載並啟用外掛；在你確認之前不會安裝任何內容。';
+
+  @override
+  String get ng_server_plugins_restart_note =>
+      '如果外掛安裝後無法使用，請在「主機」中重新啟動閘道。重新啟動會中斷進行中的聊天。';
+
+  @override
+  String get ng_server_plugins_state_on => '已安裝';
+
+  @override
+  String get ng_server_plugins_state_off => '已安裝，未啟用';
+
+  @override
+  String get ng_server_plugins_state_missing => '未安裝';
+
+  @override
+  String get ng_server_plugins_enable => '啟用';
+
+  @override
+  String ng_server_plugins_confirm_title(String name) {
+    return '安裝 $name？';
+  }
+
+  @override
+  String ng_server_plugins_confirm_body(String name, String source) {
+    return 'Ares 會請這台 Hermes 伺服器從 $source 下載 $name 並啟用。';
+  }
+
+  @override
+  String ng_server_plugins_installed(String name) {
+    return '$name 已安裝。';
+  }
+
+  @override
+  String get ng_server_plugins_unavailable => '這台 Hermes 不支援從 Ares 列出或安裝外掛。';
+
+  @override
+  String get ng_server_plugins_also_needed => '還需要';
+
+  @override
+  String get ng_server_plugins_host_browser_for =>
+      '主機瀏覽器：顯示 Hermes 在它自己電腦上使用的瀏覽器。';
+
+  @override
+  String get ng_server_plugins_camofox_for => 'Hermes 操控的瀏覽器，主機瀏覽器顯示的就是它。';
+
+  @override
+  String get ng_server_plugins_camofox_note =>
+      '一台 Camofox 瀏覽器伺服器，並在 Hermes 伺服器上設定 CAMOFOX_URL。';
+
+  @override
+  String get ng_server_plugins_mobile_push_for => '透過 UnifiedPush 傳送背景通知。';
+
+  @override
+  String get ng_server_plugins_mobile_push_note => '伺服器上的簽署金鑰和設定。請參閱推播設定指南。';
+
+  @override
+  String get ng_server_plugins_connector_for => '為推播通知配對此裝置。';
+
+  @override
+  String get ng_server_plugins_connector_note => '連接器可以連上的推播中繼，例如 Ares 推播中繼。';
+
+  @override
+  String get ng_server_plugins_relay_for => '把連接器的通知送到 Ares。';
+
+  @override
+  String get ng_server_plugins_relay_note =>
+      '中繼服務本身，需在伺服器上用 Ares 儲存庫中的 install.sh 啟動。';
+
+  @override
+  String get ng_server_plugins_phone_for => '聊天在此伺服器而非手機上執行時的手機操作。';
+
+  @override
+  String get ng_server_plugins_phone_note =>
+      '支援用戶端工具的 Hermes。較舊的伺服器需要手機操作指南中的修補檔。';
+
+  @override
+  String ng_sidebar_agent_sessions_show(String name) {
+    return '顯示 $name 的工作階段';
+  }
+
+  @override
+  String ng_sidebar_agent_sessions_hide(String name) {
+    return '隱藏 $name 的工作階段';
+  }
+
+  @override
+  String get ng_room_settings => '群組設定';
+
+  @override
+  String get ng_room_image_section => '群組圖片';
+
+  @override
+  String get ng_room_image_choose => '選擇圖片';
+
+  @override
+  String get ng_room_image_use_faces => '使用成員頭像';
+
+  @override
+  String get ng_room_image_device_only => '此圖片僅保存在這部裝置上。';
+
+  @override
+  String get ng_room_image_too_large => '圖片過大，請選擇小於 15 MB 的圖片。';
+
+  @override
+  String get ng_room_image_unreadable => '無法讀取該圖片，請選擇 PNG、JPEG、WebP 或 GIF。';
+
+  @override
+  String get ng_room_image_save_failed => '無法儲存群組圖片。';
+
+  @override
+  String get ng_room_name_section => '群組名稱';
+
+  @override
+  String get ng_room_name_save => '儲存名稱';
+
+  @override
+  String get ng_room_name_saved => '已重新命名群組。';
+
+  @override
+  String get ng_room_context_section => '群組上下文';
+
+  @override
+  String get ng_room_context_optional => '選填';
+
+  @override
+  String get ng_room_purpose_label => '用途';
+
+  @override
+  String get ng_room_purpose_hint => '此群組的用途';
+
+  @override
+  String get ng_room_notes_label => '共享備註';
+
+  @override
+  String get ng_room_notes_hint => '每位成員都應留意的背景資訊';
+
+  @override
+  String get ng_room_who_replies => '由誰回覆';
+
+  @override
+  String get ng_room_routing_everyone => '所有人';
+
+  @override
+  String get ng_room_routing_lead => '負責人';
+
+  @override
+  String get ng_room_routing_auto => '自動';
+
+  @override
+  String get ng_room_lead_label => '負責成員';
+
+  @override
+  String get ng_room_lead_required => '請選擇一位負責成員。';
+
+  @override
+  String get ng_room_context_next_message => '成員將從下一則訊息開始看到這些變更。';
+
+  @override
+  String get ng_room_context_save => '儲存上下文';
+
+  @override
+  String get ng_room_context_saved => '已儲存群組上下文。';
+
+  @override
+  String ng_room_context_create_failed(String error) {
+    return '已建立群組，但無法儲存上下文：$error';
+  }
+
+  @override
+  String get ng_room_members_section => '成員';
+
+  @override
+  String get ng_room_members_idle_note => '僅可在群組閒置時變更成員。';
+
+  @override
+  String get ng_room_members_peer_locked => '來自其他閘道的代理會保留在此群組中。';
+
+  @override
+  String get ng_room_members_save => '儲存成員';
+
+  @override
+  String get ng_room_members_saved => '已更新群組成員。';
+
+  @override
+  String get ng_room_changed_reloaded => '此群組已變更，已重新載入最新設定。';
+
+  @override
+  String get ng_room_disband_section => '危險操作';
+
+  @override
+  String get ng_room_disband => '解散群組';
+
+  @override
+  String get ng_room_disband_hint => '解散會永久關閉此群組並停止其工作。';
+
+  @override
+  String ng_room_disband_confirm_title(String name) {
+    return '解散「$name」？';
+  }
+
+  @override
+  String get ng_room_disband_confirm_body => '此操作為永久性且無法復原，群組中所有進行中的工作都會停止。';
+
+  @override
+  String get ng_room_disbanded => '群組已解散。';
+
+  @override
+  String ng_room_options(String name) {
+    return '$name 的選項';
+  }
+
+  @override
+  String get ng_room_no_server_settings => '此 Hermes 伺服器不支援從 Ares 變更群組設定。';
+
+  @override
+  String get ng_h1se_inbox_title => '收件匣';
+
+  @override
+  String get ng_h1se_inbox_running => '執行中';
+
+  @override
+  String get ng_h1se_inbox_unread => '未讀';
+
+  @override
+  String ng_h1se_inbox_unread_count(int count) {
+    return '$count 則未讀';
+  }
+
+  @override
+  String get ng_h1se_inbox_no_preview => '尚無預覽';
+
+  @override
+  String get ng_h1se_inbox_empty_title => '收件匣是空的';
+
+  @override
+  String get ng_h1se_inbox_empty_body => '設定為傳送至收件匣的排程工作執行結果會顯示在這裡。';
+
+  @override
+  String get ng_h1se_inbox_load_failed => '無法載入收件匣';
+
+  @override
+  String get ng_h1se_inbox_mark_read => '標示為已讀';
+
+  @override
+  String get ng_h1se_inbox_mark_unread => '標示為未讀';
+
+  @override
+  String get ng_h1se_inbox_mark_read_failed => '無法更新已讀狀態';
+
+  @override
+  String get ng_h1se_inbox_search_hint => '篩選收件匣執行';
+
+  @override
+  String get ng_h1se_inbox_refresh => '重新整理收件匣';
+
+  @override
+  String get ng_h1se_hk_title => '工作階段整理';
+
+  @override
+  String get ng_h1se_hk_subtitle => '統計、批次刪除、依時間清理、匯出與匯入';
+
+  @override
+  String get ng_h1se_hk_stats_section => '儲存統計';
+
+  @override
+  String get ng_h1se_hk_stat_total => '總計';
+
+  @override
+  String get ng_h1se_hk_stat_active => '作用中';
+
+  @override
+  String get ng_h1se_hk_stat_archived => '已封存';
+
+  @override
+  String get ng_h1se_hk_stat_messages => '訊息數';
+
+  @override
+  String get ng_h1se_hk_actions_section => '維護作業';
+
+  @override
+  String ng_h1se_hk_delete_empty(int count) {
+    return '刪除空白聊天（$count）';
+  }
+
+  @override
+  String get ng_h1se_hk_delete_empty_none => '沒有可刪除的空白聊天';
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_title(int count) {
+    return '刪除 $count 個空白聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_delete_empty_confirm_body(int count) {
+    return '這將永久移除 $count 個已結束的空白聊天。作用中與已封存的聊天會保留。';
+  }
+
+  @override
+  String ng_h1se_hk_deleted_empty_result(int count) {
+    return '已刪除 $count 個空白聊天。';
+  }
+
+  @override
+  String get ng_h1se_hk_prune => '清理舊聊天';
+
+  @override
+  String get ng_h1se_hk_prune_subtitle => '移除早於指定天數的已結束聊天';
+
+  @override
+  String get ng_h1se_hk_prune_days_label => '早於（天）';
+
+  @override
+  String get ng_h1se_hk_prune_include_archived => '包含已封存聊天';
+
+  @override
+  String get ng_h1se_hk_prune_preview => '查看符合數量';
+
+  @override
+  String get ng_h1se_hk_prune_invalid_days => '請輸入至少 1 天。';
+
+  @override
+  String get ng_h1se_hk_prune_none_matched => '沒有符合該期限的已結束聊天。';
+
+  @override
+  String ng_h1se_hk_prune_confirm_title(int count) {
+    return '清理 $count 個聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_body(int count, int days) {
+    return '將永久刪除 $count 個早於 $days 天的已結束聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_confirm_skipped(int skipped) {
+    return '將略過 $skipped 個作用中聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_prune_done(int count) {
+    return '已清理 $count 個聊天。';
+  }
+
+  @override
+  String get ng_h1se_hk_import => '匯入聊天（JSON）';
+
+  @override
+  String get ng_h1se_hk_import_subtitle => '將匯出的工作階段 JSON 檔案還原至此設定檔';
+
+  @override
+  String ng_h1se_hk_import_done(int imported, int skipped) {
+    return '已匯入 $imported 個聊天（略過 $skipped 個）。';
+  }
+
+  @override
+  String get ng_h1se_hk_import_invalid => '該檔案不是有效的工作階段 JSON 匯出檔。';
+
+  @override
+  String get ng_h1se_hk_export_chat => '將聊天匯出為 JSON';
+
+  @override
+  String get ng_h1se_hk_export_saved => '已將聊天匯出為 JSON。';
+
+  @override
+  String get ng_h1se_hk_chats_section => '聊天';
+
+  @override
+  String get ng_h1se_hk_select_all => '全選';
+
+  @override
+  String get ng_h1se_hk_clear_selection => '清除';
+
+  @override
+  String ng_h1se_hk_delete_selected(int count) {
+    return '刪除所選（$count）';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_title(int count) {
+    return '刪除 $count 個聊天？';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_confirm_body(int count) {
+    return '將永久刪除所選的 $count 個聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted(int count) {
+    return '已刪除 $count 個聊天。';
+  }
+
+  @override
+  String ng_h1se_hk_bulk_deleted_with_skipped(int deleted, int skipped) {
+    return '已刪除 $deleted 個聊天（略過 $skipped 個作用中聊天）。';
+  }
+
+  @override
+  String get ng_h1se_hk_unavailable => '工作階段整理無法使用';
+
+  @override
+  String get ng_h1se_hk_unavailable_body => '此 Hermes 伺服器不支援工作階段整理端點。';
+
+  @override
+  String get ng_h1se_hk_load_failed => '無法載入工作階段整理資料';
+
+  @override
+  String get ng_h1se_undo_last_turn => '復原上一輪';
+
+  @override
+  String ng_h1se_undo_done(int count) {
+    return '已復原上一輪（移除 $count 則訊息）。';
+  }
+
+  @override
+  String get ng_h1se_undo_nothing => '沒有可復原的內容。';
+
+  @override
+  String get ng_h1se_undo_usage => '用法：/undo [N]（正整數輪數）。';
+
+  @override
+  String get ng_h1se_undo_busy_running => '請先停止目前回覆，再執行復原。';
+
+  @override
+  String get ng_h1se_undo_busy_compressing => '正在執行 /compress，請在完成後再復原。';
+
+  @override
+  String get ng_h1se_queue_held_banner => '停止後佇列已暫停';
+
+  @override
+  String ng_h1se_queue_held_count(int count) {
+    return '停止後佇列已暫停（$count 則等待中）';
+  }
+
+  @override
+  String get ng_h1se_queue_resume => '恢復佇列';
+
+  @override
+  String get ng_h1se_queue_resumed => '佇列已恢復。';
+
+  @override
+  String get ng_h1se_queue_held_subtitle => '排隊中的訊息將維持暫停，直到您恢復佇列或傳送新訊息。';
+
+  @override
+  String get ng_h1tt_show_all => '顯示全部';
+
+  @override
+  String ng_h1tt_show_all_with_size(String size) {
+    return '顯示全部 ($size)';
+  }
+
+  @override
+  String get ng_h1tt_loading_full_message => '正在載入完整訊息…';
+
+  @override
+  String get ng_h1tt_full_message_failed => '無法載入完整訊息';
+
+  @override
+  String get ng_h1tt_retry => '重試';
+
+  @override
+  String get ng_h1tt_load_more_prompts => '載入更多提問';
+
+  @override
+  String get ng_h1tt_viewing_earlier_history => '正在檢視較早紀錄';
+
+  @override
+  String get ng_h1tt_jump_to_latest => '跳至最新';
+
+  @override
+  String ng_h1tt_timeline_count(int loaded, int total) {
+    return '已載入 $loaded/$total 則提問';
+  }
+
+  @override
+  String get ng_h1tt_timeline_loading_page => '正在跳轉至提問…';
+
+  @override
+  String get ng_h1tt_timeline_jump_failed => '無法載入該段對話紀錄';
+
+  @override
+  String ng_h1tt_sticky_prompt_label(String preview) {
+    return '跳轉至提問：$preview';
+  }
+
+  @override
+  String get ng_h1tt_timeline_rail_label => '對話時間軸';
+
+  @override
+  String ng_h1tt_timeline_marker_label(int index, int total, String preview) {
+    return '第 $index/$total 則提問：$preview';
+  }
+
+  @override
+  String ng_h1tt_timeline_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get ng_h1pa_search_hint => '搜尋指令或貼上工作階段 ID';
+
+  @override
+  String ng_h1pa_cache_warm(String time) {
+    return '提示詞快取有效：剩餘 $time';
+  }
+
+  @override
+  String get ng_h1pa_cache_cold => '提示詞快取已失效';
+
+  @override
+  String ng_h1pa_turn_time(String time) {
+    return '本輪耗時：$time';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_title(String name) {
+    return '移除 $name？';
+  }
+
+  @override
+  String ng_h1ad_mcp_remove_server_body(String name) {
+    return '這將從此設定檔的 MCP 伺服器中移除 $name。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_sign_in => '登入';
+
+  @override
+  String ng_h1ad_mcp_oauth_title(String name) {
+    return '登入至 $name';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_starting => '正在啟動 OAuth 登入...';
+
+  @override
+  String get ng_h1ad_mcp_oauth_waiting => '請在瀏覽器中完成登入，然後返回此處。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_open_browser => '在瀏覽器中開啟';
+
+  @override
+  String get ng_h1ad_mcp_oauth_browser_failed => '無法自動開啟瀏覽器。請手動開啟此連結：';
+
+  @override
+  String ng_h1ad_mcp_oauth_approved(String name) {
+    return '已登入至 $name。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_approved_tools(String name, int count) {
+    return '已登入至 $name（可用 $count 個工具）。';
+  }
+
+  @override
+  String ng_h1ad_mcp_oauth_failed(String error) {
+    return '登入失敗：$error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_timeout => '等待瀏覽器授權逾時。';
+
+  @override
+  String get ng_h1ad_mcp_oauth_cancelled => '已取消登入。';
+
+  @override
+  String get ng_h1ad_mcp_tool_filter => '工具篩選';
+
+  @override
+  String ng_h1ad_mcp_tool_filter_title(String name) {
+    return '$name 的工具篩選';
+  }
+
+  @override
+  String get ng_h1ad_mcp_filter_mode => '篩選模式';
+
+  @override
+  String get ng_h1ad_mcp_filter_all => '所有工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_include => '僅包含列出的工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_exclude => '排除列出的工具';
+
+  @override
+  String get ng_h1ad_mcp_filter_names_label => '工具名稱（每行一個或以逗號分隔）';
+
+  @override
+  String get ng_h1ad_mcp_filter_load_tools => '載入伺服器工具';
+
+  @override
+  String ng_h1ad_mcp_filter_summary_include(int count) {
+    return '包含：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_filter_summary_exclude(int count) {
+    return '排除：$count';
+  }
+
+  @override
+  String ng_h1ad_mcp_plugin_badge(String plugin) {
+    return '外掛：$plugin';
+  }
+
+  @override
+  String get ng_h1ad_mcp_oauth_badge => 'OAuth';
+
+  @override
+  String get ng_h1ad_mcp_error_not_removed => '未能移除伺服器。';
+
+  @override
+  String get ng_h1ad_mcp_error_oauth_missing => '閘道未傳回 OAuth 流程。';
+
+  @override
+  String get ng_h1ad_mcp_error_invalid_auth_url => '閘道傳回了無效的授權連結。';
+
+  @override
+  String get ng_h1ad_mcp_error_filter_not_saved => '未能儲存工具篩選設定。';
+
+  @override
+  String get ng_h1ad_ts_api_keys => 'API 金鑰';
+
+  @override
+  String get ng_h1ad_ts_api_keys_note => '金鑰僅供寫入，絕不會讀回應用程式中。';
+
+  @override
+  String get ng_h1ad_ts_key_set => '已設定';
+
+  @override
+  String get ng_h1ad_ts_key_not_set => '未設定';
+
+  @override
+  String get ng_h1ad_ts_key_hint_replace => '輸入新值以取代';
+
+  @override
+  String get ng_h1ad_ts_key_hint_enter => '輸入 API 金鑰';
+
+  @override
+  String get ng_h1ad_ts_save_keys => '儲存 API 金鑰';
+
+  @override
+  String get ng_h1ad_ts_keys_saved => '已儲存 API 金鑰。';
+
+  @override
+  String get ng_h1ad_ts_model_section => '模型';
+
+  @override
+  String get ng_h1ad_ts_model_label => '生成模型';
+
+  @override
+  String get ng_h1ad_ts_model_saved => '模型已更新。';
+
+  @override
+  String get ng_h1ad_ts_error_enter_key => '請至少輸入一個 API 金鑰。';
+
+  @override
+  String get ng_h1ad_ts_error_toggle_failed => '未能更新工具組。';
+
+  @override
+  String get ng_h1ad_ts_error_keys_not_saved => '未能儲存 API 金鑰。';
+
+  @override
+  String get ng_h1ad_ts_error_choose_model => '請選擇一個模型。';
+
+  @override
+  String get ng_h1ad_ts_error_model_not_saved => '未能儲存模型。';
+
+  @override
+  String get ng_h1ad_hub_check_updates => '檢查更新';
+
+  @override
+  String get ng_h1ad_hub_checking_updates => '正在檢查更新...';
+
+  @override
+  String ng_h1ad_hub_updates_available(int count) {
+    return '有 $count 個技能更新可用';
+  }
+
+  @override
+  String get ng_h1ad_hub_no_updates => '所有技能中心技能均為最新版本。';
+
+  @override
+  String get ng_h1ad_hub_update_badge => '有可用更新';
+
+  @override
+  String get ng_h1ad_hub_section_title => 'Skills Hub';
+
+  @override
+  String get ng_h1ad_hub_tab_official => '官方目錄';
+
+  @override
+  String get ng_h1ad_hub_tab_search => '搜尋技能中心';
+
+  @override
+  String get ng_h1ad_hub_source_label => '來源';
+
+  @override
+  String get ng_h1ad_hub_source_all => '所有來源';
+
+  @override
+  String ng_h1ad_hub_source_rate_limited(String label) {
+    return '$label（受速率限制）';
+  }
+
+  @override
+  String get ng_h1ad_hub_search_label => '搜尋技能';
+
+  @override
+  String get ng_h1ad_hub_search_button => '搜尋';
+
+  @override
+  String get ng_h1ad_hub_featured => '精選';
+
+  @override
+  String get ng_h1ad_hub_no_results => '找不到相符的技能。';
+
+  @override
+  String get ng_h1ad_hub_empty_official => '找不到官方可選技能。';
+
+  @override
+  String ng_h1ad_hub_timed_out(String sources) {
+    return '部分來源逾時：$sources';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview => '預覽';
+
+  @override
+  String get ng_h1ad_hub_preview_loading => '正在載入技能預覽...';
+
+  @override
+  String ng_h1ad_hub_preview_files(int count) {
+    return '檔案（$count）';
+  }
+
+  @override
+  String get ng_h1ad_hub_preview_empty_md => '此技能沒有 SKILL.md 內容。';
+
+  @override
+  String get ng_h1ad_hub_installed => '已安裝';
+
+  @override
+  String ng_h1ad_hub_uninstall_title(String name) {
+    return '解除安裝 $name？';
+  }
+
+  @override
+  String ng_h1ad_hub_uninstall_body(String name) {
+    return '這將從此設定檔中移除技能中心技能 $name。';
+  }
+
+  @override
+  String get ng_h1ad_hub_uninstall => '解除安裝';
+
+  @override
+  String get ng_h1ad_hub_error_preview_missing => '未傳回技能預覽。';
+
+  @override
+  String get ng_h1ad_mcp_edit_config => '編輯設定';
+
+  @override
+  String get ng_h1ad_mcp_config_title => 'MCP 設定';
+
+  @override
+  String get ng_h1ad_mcp_config_hint =>
+      '編輯 config.yaml 中的 mcp_servers 區段。外掛提供的伺服器會分開管理。';
+
+  @override
+  String get ng_h1ad_mcp_config_loading => '正在載入設定...';
+
+  @override
+  String get ng_h1ad_mcp_config_save => '儲存';
+
+  @override
+  String get ng_h1ad_mcp_config_saving => '正在儲存...';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_title => '捨棄未儲存的變更？';
+
+  @override
+  String get ng_h1ad_mcp_config_discard_body => '你對 MCP 設定的編輯尚未儲存。';
+
+  @override
+  String get ng_h1ad_mcp_config_keep_editing => '繼續編輯';
+
+  @override
+  String get ng_h1ad_mcp_config_discard => '捨棄';
+
+  @override
+  String ng_h1ad_mcp_config_parse_error(int line, int column, String error) {
+    return '第 $line 行第 $column 欄的 JSON 無效：$error';
+  }
+
+  @override
+  String get ng_h1ad_mcp_config_root_object => '設定必須是 JSON 物件。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrap_server =>
+      '請將伺服器項目放入 mcpServers 底下並提供伺服器名稱。';
+
+  @override
+  String get ng_h1ad_mcp_config_wrapper_object =>
+      'mcpServers 必須是將伺服器名稱對應到設定的 JSON 物件。';
+
+  @override
+  String get ng_h1ad_mcp_config_entry_name_empty => '每個 MCP 伺服器都必須有非空名稱。';
+
+  @override
+  String ng_h1ad_mcp_config_entry_object(String name) {
+    return '伺服器「$name」必須是 JSON 物件。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_notice(String fields) {
+    return '載入時部分憑證值已遮罩（$fields）。儲存前請將每個遮罩值替換為真實金鑰或環境變數參照。';
+  }
+
+  @override
+  String ng_h1ad_mcp_config_redacted_refuse(String fields) {
+    return '無法儲存已遮罩的憑證值（$fields）。請替換為真實金鑰或環境變數參照。';
+  }
+
+  @override
+  String get ng_h1ad_mcp_error_config_not_saved => '無法儲存 MCP 設定。';
+
+  @override
+  String get ng_h1ad_mcp_error_redacted_credentials =>
+      '無法儲存已遮罩的憑證值。請替換為真實金鑰或環境變數參照。';
+
+  @override
+  String get ng_h1ad_skill_new => '新增技能';
+
+  @override
+  String get ng_h1ad_skill_create_title => '新增技能';
+
+  @override
+  String get ng_h1ad_skill_create_hint => '為此設定檔建立本機 SKILL.md。';
+
+  @override
+  String get ng_h1ad_skill_name_label => '名稱';
+
+  @override
+  String get ng_h1ad_skill_name_hint => 'my-skill';
+
+  @override
+  String get ng_h1ad_skill_category_label => '分類（選填）';
+
+  @override
+  String get ng_h1ad_skill_category_hint => 'devops';
+
+  @override
+  String get ng_h1ad_skill_description_label => '描述';
+
+  @override
+  String get ng_h1ad_skill_description_helper =>
+      '簡短的觸發說明（預設索引上限 60 個字元，最多 1024 個字元）。';
+
+  @override
+  String get ng_h1ad_skill_body_label => '指示（SKILL.md 內容）';
+
+  @override
+  String get ng_h1ad_skill_create_button => '建立技能';
+
+  @override
+  String get ng_h1ad_skill_creating => '正在建立...';
+
+  @override
+  String get ng_h1ad_skill_discard_title => '捨棄新技能？';
+
+  @override
+  String get ng_h1ad_skill_discard_body => '你的技能草稿尚未建立。';
+
+  @override
+  String get ng_h1ad_skill_err_name_required => '必須填寫技能名稱。';
+
+  @override
+  String ng_h1ad_skill_err_name_too_long(int max) {
+    return '技能名稱最多 $max 個字元。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_name_invalid =>
+      '請使用小寫字母、數字、連字號、點號和底線，並以字母或數字開頭。';
+
+  @override
+  String ng_h1ad_skill_err_category_too_long(int max) {
+    return '分類最多 $max 個字元。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_category_invalid =>
+      '分類必須是由小寫字母、數字、連字號、點號和底線組成的單一名稱。';
+
+  @override
+  String get ng_h1ad_skill_err_description_required => '必須填寫描述。';
+
+  @override
+  String ng_h1ad_skill_err_description_too_long(int max) {
+    return '描述最多 $max 個字元。';
+  }
+
+  @override
+  String get ng_h1ad_skill_err_body_required => '必須填寫技能指示。';
+
+  @override
+  String ng_h1ad_skill_err_content_too_long(int max) {
+    return 'SKILL.md 內容超過 $max 個字元。';
+  }
+
+  @override
+  String get ng_h1ad_skill_error_not_created => '無法建立技能。';
+
+  @override
+  String ng_h1cr_remove_reference(String label) {
+    return '移除 $label';
+  }
+
+  @override
+  String get ng_h1cr_mention_session_meta => '連結先前的對話';
+
+  @override
+  String get ng_h1cr_no_matching_sessions => '沒有符合的對話';
+
+  @override
+  String get ng_h1cr_untitled_chat => '未命名對話';
+
+  @override
+  String get ng_h1cr_add_to_chat => '新增至對話';
+
+  @override
+  String get ng_h1ev_restoring_history => '正在還原聊天記錄…';
+
+  @override
+  String get ng_h1ev_restore_history_failed => '無法還原聊天記錄。';
+
+  @override
+  String get ng_h1vs_streaming_dictation_live => '即時轉寫';
+
+  @override
+  String get ng_h1vs_streaming_tts_speaking => '正在即時朗讀';
+
+  @override
+  String get ng_h1vs_stop_speaking => '停止朗讀';
+
+  @override
+  String get ng_h1ba_annotate_button => '標註';
+
+  @override
+  String get ng_h1ba_annotate_stop => '停止標註';
+
+  @override
+  String get ng_h1ba_annotate_banner_hint => '點按元素或拖曳選框以新增標記';
+
+  @override
+  String ng_h1ba_annotate_add_to_chat(int count) {
+    return '加入聊天 ($count)';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_area(int width, int height) {
+    return '區域 ($width×$height)';
+  }
+
+  @override
+  String ng_h1ba_annotate_remove_pin(int number) {
+    return '移除標記 $number';
+  }
+
+  @override
+  String ng_h1ba_annotate_pin_dialog_title(int number) {
+    return '標記 $number';
+  }
+
+  @override
+  String get ng_h1ba_annotate_note_hint => '為 Hermes 新增標註說明…';
+
+  @override
+  String get ng_h1ba_annotate_save_note => '儲存';
+
+  @override
+  String ng_h1ba_annotate_cap_reached(int max) {
+    return '已達標記上限 ($max)';
+  }
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_platform => '此平台不支援區域截圖';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_secret => '已略過截圖（含敏感欄位）';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_failed => '無法取得截圖';
+
+  @override
+  String get ng_h1ba_annotate_added_to_chat => '已加入聊天草稿';
+
+  @override
+  String get ng_h1ba_annotate_failed => '無法啟動標註模式';
+
+  @override
+  String get ng_h1ba_annotate_done => '完成';
+
+  @override
+  String get ng_h1ba_annotate_no_screenshot_zoom => '已略過截圖（頁面縮放或檢視區不符）';
+
+  @override
+  String get ng_h1mg_wa_setup_title => '透過 QR 碼連結 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_setup_subtitle => '在此設定檔中使用 QR 碼配對 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_mode_label => 'WhatsApp 模式';
+
+  @override
+  String get ng_h1mg_wa_mode_bot => '專用機器人';
+
+  @override
+  String get ng_h1mg_wa_mode_self_chat => '自我對話';
+
+  @override
+  String get ng_h1mg_wa_allowed_users_label => '允許的電話號碼（選填，以逗號分隔）';
+
+  @override
+  String get ng_h1mg_wa_reset_session => '取代現有的 WhatsApp 工作階段';
+
+  @override
+  String get ng_h1mg_wa_start => '開始 QR 配對';
+
+  @override
+  String get ng_h1mg_wa_cancel => '取消配對';
+
+  @override
+  String get ng_h1mg_wa_starting => '正在啟動 WhatsApp 配對…';
+
+  @override
+  String get ng_h1mg_wa_installing => '正在安裝 WhatsApp 橋接元件…';
+
+  @override
+  String get ng_h1mg_wa_scan_hint => '在手機上開啟 WhatsApp，點選「已連結裝置」，然後掃描此 QR 碼。';
+
+  @override
+  String get ng_h1mg_wa_qr_semantics => 'WhatsApp 配對 QR 碼';
+
+  @override
+  String get ng_h1mg_wa_connected => 'WhatsApp 已連結';
+
+  @override
+  String ng_h1mg_wa_linked_account(String account) {
+    return '已連結帳號：$account';
+  }
+
+  @override
+  String get ng_h1mg_wa_apply => '儲存並啟用 WhatsApp';
+
+  @override
+  String get ng_h1mg_wa_expired => '此 WhatsApp QR 碼已過期。請重新開始配對。';
+
+  @override
+  String get ng_h1mg_wa_start_again => '重新開始';
+
+  @override
+  String get ng_h1mg_wa_busy => '另一個 WhatsApp 設定正在進行中，或 WhatsApp 目前正在使用。';
+
+  @override
+  String get ng_h1mg_wa_not_ready => 'WhatsApp 仍在完成配對。請稍候片刻再試著儲存。';
+
+  @override
+  String get ng_h1mg_wa_failed => 'WhatsApp 配對失敗。請重新開始配對。';
+
+  @override
+  String get ng_h1mg_wa_saved_restarting => '已儲存並啟用 WhatsApp。已要求重新啟動閘道。';
+
+  @override
+  String get ng_h1mg_wa_saved_restart_required => '已儲存並啟用 WhatsApp。仍需重新啟動閘道。';
+
+  @override
+  String get ng_h1mg_wa_cancelled => '已取消 WhatsApp 配對。';
+
+  @override
+  String get ng_h1mg_wa_poll_retrying => '仍在等待 WhatsApp。正在重試…';
+
+  @override
+  String get ng_h1mg_wa_close => '關閉';
+
+  @override
+  String get ng_h1mg_room_members_range_note => '群組聊天室可容納 2 至 6 名成員。';
+
+  @override
+  String get ng_h1mg_room_members_max_reached => '已選取最多 6 名成員。';
+
+  @override
+  String get ng_h1mg_room_pending_actions_title => '待處理的聊天室操作';
+
+  @override
+  String ng_h1mg_room_approval_prompt(String name) {
+    return '$name 需要核准';
+  }
+
+  @override
+  String get ng_h1mg_room_approval_action_label => '操作';
+
+  @override
+  String get ng_h1mg_room_approval_command_label => '指令';
+
+  @override
+  String get ng_h1mg_room_approval_details_missing => '核准詳細資訊不完整。請先重新整理再允許。';
+
+  @override
+  String get ng_h1mg_room_approval_allow_once => '允許一次';
+
+  @override
+  String get ng_h1mg_room_approval_deny => '拒絕';
+
+  @override
+  String get ng_h1mg_room_approval_blocks_send => '傳送新訊息前，請先處理待處理的核准。';
+
+  @override
+  String ng_h1mg_room_retry_prompt(String name) {
+    return '$name 需要確認以重試';
+  }
+
+  @override
+  String get ng_h1mg_room_retry_action => '重試';
+
+  @override
+  String ng_h1mg_room_discard_prompt(String name) {
+    return '$name 有狀態不確定的回合';
+  }
+
+  @override
+  String get ng_h1mg_room_discard_action => '捨棄';
+
+  @override
+  String get ng_h1mg_room_discard_confirm_title => '捨棄不確定的回合？';
+
+  @override
+  String ng_h1mg_room_discard_confirm_body(String name) {
+    return '$name 的回合可能已經開始。捨棄會將其從此聊天室移除。';
+  }
+
+  @override
+  String ng_h1mg_room_continue_paused(int count) {
+    return '傳送 $count 則訊息後已暫停';
+  }
+
+  @override
+  String get ng_h1mg_room_continue_action => '繼續';
+
+  @override
+  String get ng_h1mg_room_continued_notice => '討論已繼續';
+
+  @override
+  String get ng_h1mg_room_attach_file => '附加檔案';
+
+  @override
+  String get ng_h1mg_room_uploading_attachment => '正在上傳附件…';
+
+  @override
+  String get ng_h1mg_room_attachment_too_large => '附件超過 15 MB 上限。';
+
+  @override
+  String get ng_h1mg_room_attachment_limit_reached => '每則訊息最多可附加 8 個檔案。';
+
+  @override
+  String get ng_h1mg_room_attachment_upload_failed => '無法上傳附件。';
+
+  @override
+  String ng_h1mg_room_attachment_download(String name) {
+    return '下載 $name';
+  }
+
+  @override
+  String ng_h1mg_room_attachment_saved(String name) {
+    return '已儲存 $name。';
+  }
+
+  @override
+  String get ng_h1mg_room_attachment_download_failed => '無法下載附件。';
+
+  @override
+  String ng_h1mg_room_remove_attachment(String name) {
+    return '移除 $name';
+  }
+
+  @override
+  String ng_h1mg_room_action_failed(String detail) {
+    return '聊天室操作失敗：$detail';
+  }
+
+  @override
+  String get ng_h1mg_room_disbanded_notice => '此聊天室已解散，目前為唯讀狀態。';
+
+  @override
+  String get ng_h1mg_channel_test_action => '測試連線';
+
+  @override
+  String get ng_h1mg_channel_testing => '測試中…';
+
+  @override
+  String get ng_h1mg_channel_test_unsupported => '此閘道不支援連線測試。';
+
+  @override
+  String get ng_h1mg_channel_test_failed => '無法測試連線。';
+
+  @override
+  String get ng_h1mg_channel_relay_managed_badge => '共享機器人中繼';
+
+  @override
+  String get ng_h1mg_catalog_section_title => '可用的訊息平台';
+
+  @override
+  String get ng_h1mg_catalog_badge_official => '官方';
+
+  @override
+  String get ng_h1mg_catalog_badge_verified => '已驗證';
+
+  @override
+  String get ng_h1mg_catalog_disclosure_label => '備註';
+
+  @override
+  String get ng_h1mg_catalog_install_action => '安裝';
+
+  @override
+  String get ng_h1mg_catalog_installing => '安裝中…';
+
+  @override
+  String ng_h1mg_catalog_install_confirm_title(String title) {
+    return '安裝 $title？';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_confirm_body(String title, String scope) {
+    return '要在 $scope 上安裝並啟用 $title 訊息外掛嗎？';
+  }
+
+  @override
+  String ng_h1mg_catalog_blocked_command(String command) {
+    return '從終端機安裝：$command';
+  }
+
+  @override
+  String ng_h1mg_catalog_installed_success(String title) {
+    return '已安裝並啟用 $title。';
+  }
+
+  @override
+  String ng_h1mg_catalog_install_failed(String title) {
+    return '無法安裝 $title。';
+  }
+
+  @override
+  String get ng_h1mg_relay_section_title => 'Messaging Relay';
+
+  @override
+  String get ng_h1mg_relay_section_subtitle => '將聊天帳號連結到此閘道的共享機器人。';
+
+  @override
+  String get ng_h1mg_relay_not_ready => 'Messaging Relay 尚未就緒。請確認閘道正在執行後再試。';
+
+  @override
+  String get ng_h1mg_relay_not_configured => '此執行個體上沒有啟用的共享機器人中繼平台。';
+
+  @override
+  String get ng_h1mg_relay_portal_managed => '此代理的帳號透過 Nous Portal 進行連結。';
+
+  @override
+  String get ng_h1mg_relay_open_portal => '開啟 Portal';
+
+  @override
+  String get ng_h1mg_relay_linked_accounts => '已連結帳號';
+
+  @override
+  String get ng_h1mg_relay_no_linked_accounts => '尚未連結任何帳號。';
+
+  @override
+  String ng_h1mg_relay_link_action(String platform) {
+    return '連結 $platform';
+  }
+
+  @override
+  String ng_h1mg_relay_link_another(String platform) {
+    return '連結另一個 $platform 帳號';
+  }
+
+  @override
+  String get ng_h1mg_relay_send_command_hint => '將此一次性指令傳送給共享機器人：';
+
+  @override
+  String get ng_h1mg_relay_copy_command => '複製指令';
+
+  @override
+  String get ng_h1mg_relay_copied => '已複製指令。';
+
+  @override
+  String get ng_h1mg_relay_open_bot => '開啟共享機器人';
+
+  @override
+  String ng_h1mg_relay_qr_semantics(String platform) {
+    return '開啟 $platform 共享機器人的 QR 碼';
+  }
+
+  @override
+  String get ng_h1mg_relay_waiting => '正在等待連結確認…';
+
+  @override
+  String ng_h1mg_relay_linked_success(String platform) {
+    return '已連結 $platform 帳號。';
+  }
+
+  @override
+  String get ng_h1mg_relay_link_expired => '連結碼已過期。請重新開始以取得新代碼。';
+
+  @override
+  String get ng_h1mg_relay_link_refused => '連結請求遭到拒絕。';
+
+  @override
+  String ng_h1mg_relay_link_no_new_account(String platform) {
+    return '未連結新的 $platform 帳號。';
+  }
+
+  @override
+  String get ng_h1mg_relay_cancel_link => '取消連結';
+
+  @override
+  String get ng_h1mg_relay_unlink_action => '取消連結';
+
+  @override
+  String get ng_h1mg_relay_unlink_confirm_title => '取消連結帳號？';
+
+  @override
+  String ng_h1mg_relay_unlink_confirm_body(String account, String platform) {
+    return '要從 $platform 移除 $account 嗎？重新連結前，該帳號將無法聯繫此代理。';
+  }
+
+  @override
+  String get ng_h1mg_relay_unlinked_success => '已取消帳號連結。';
+
+  @override
+  String get ng_h1mg_relay_open_url_failed => '無法在瀏覽器中開啟連結。';
+
+  @override
+  String get ng_h1mg_relay_request_failed => '無法完成中繼操作。';
+
+  @override
+  String get ng_h1cp_cloud_machines_title => '雲端機器';
+
+  @override
+  String get ng_h1cp_cloud_refresh => '重新整理';
+
+  @override
+  String get ng_h1cp_cloud_no_accounts =>
+      '讓 Hermes 登入 Nous Portal 後即可在此檢視你的雲端機器。';
+
+  @override
+  String get ng_h1cp_cloud_no_machines => '此團隊尚未有雲端機器。';
+
+  @override
+  String get ng_h1cp_cloud_scope_required =>
+      '此登入早於 Hermes Cloud 權限。請重新登入 Nous 以管理雲端機器。';
+
+  @override
+  String get ng_h1cp_cloud_list_stale => '無法重新整理機器清單，目前顯示上次快取的清單。';
+
+  @override
+  String get ng_h1cp_cloud_load_failed => '無法載入 Hermes Cloud 機器。';
+
+  @override
+  String get ng_h1cp_cloud_status_running => '執行中';
+
+  @override
+  String get ng_h1cp_cloud_status_sleeping => '休眠中';
+
+  @override
+  String get ng_h1cp_cloud_status_starting => '啟動中';
+
+  @override
+  String get ng_h1cp_cloud_status_stopped => '已停止';
+
+  @override
+  String get ng_h1cp_cloud_status_error => '錯誤';
+
+  @override
+  String get ng_h1cp_cloud_health_degraded => '效能下降';
+
+  @override
+  String get ng_h1cp_cloud_health_unhealthy => '異常';
+
+  @override
+  String get ng_h1cp_cloud_this_device => '此裝置';
+
+  @override
+  String get ng_h1cp_cloud_this_device_desc => '你目前連線的閘道器。';
+
+  @override
+  String get ng_h1cp_cloud_missing => '已不在此團隊中';
+
+  @override
+  String get ng_h1cp_cloud_disconnected => '已中斷連線';
+
+  @override
+  String get ng_h1cp_cloud_connect => '連線';
+
+  @override
+  String get ng_h1cp_cloud_start => '啟動';
+
+  @override
+  String get ng_h1cp_cloud_reconnect => '重新連線';
+
+  @override
+  String get ng_h1cp_cloud_start_confirm_title => '啟動雲端機器？';
+
+  @override
+  String ng_h1cp_cloud_start_confirm_body(String name) {
+    return '啟動 $name 會在 Hermes Cloud 上喚醒它，並在執行期間消耗你的 Nous Cloud 餘額。';
+  }
+
+  @override
+  String ng_h1cp_cloud_start_min_balance(String amount) {
+    return '伺服器回報的最低所需餘額：$amount。';
+  }
+
+  @override
+  String ng_h1cp_cloud_started(String name) {
+    return '$name 已在執行。';
+  }
+
+  @override
+  String ng_h1cp_cloud_starting_notice(String name) {
+    return '$name 正在啟動。請稍後重新整理並在就緒後連線。';
+  }
+
+  @override
+  String ng_h1cp_cloud_connected(String name) {
+    return '已儲存並授權 $name。';
+  }
+
+  @override
+  String ng_h1cp_cloud_reconnected(String name) {
+    return '已重新連線 $name。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_insufficient_balance =>
+      '餘額不足，無法啟動此機器。請至 Nous Portal 加值後再試。';
+
+  @override
+  String ng_h1cp_cloud_err_insufficient_balance_min(String amount) {
+    return '啟動此機器至少需要 $amount 餘額。請至 Nous Portal 加值後再試。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_rate_limited => '向 Hermes Cloud 發送的請求過多，請稍後再試。';
+
+  @override
+  String ng_h1cp_cloud_err_rate_limited_wait(int seconds) {
+    return 'Hermes Cloud 正在限流，請於 $seconds 秒後再試。';
+  }
+
+  @override
+  String get ng_h1cp_cloud_err_signin_required =>
+      '你的 Nous Portal 登入已過期，請在閘道器上重新登入。';
+
+  @override
+  String get ng_h1cp_cloud_err_forbidden => '你的帳戶無權對此機器執行此操作。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_ready => '此機器尚未就緒，請重新整理清單後再試。';
+
+  @override
+  String get ng_h1cp_cloud_err_not_found => '此機器已不在此團隊中，請重新整理清單。';
+
+  @override
+  String get ng_h1cp_cloud_err_busy => '此機器正在處理另一項變更，請稍後再試。';
+
+  @override
+  String get ng_h1cp_cloud_err_unreachable => '無法連線至 Nous Portal，請檢查閘道器連線後再試。';
+
+  @override
+  String get ng_h1cp_billing_usage_title => '用量';
+
+  @override
+  String get ng_h1cp_billing_usage_plan => '方案';
+
+  @override
+  String get ng_h1cp_billing_usage_topup => '加值餘額';
+
+  @override
+  String ng_h1cp_billing_usage_bar_summary(
+    String remaining,
+    String total,
+    String spent,
+  ) {
+    return '剩餘 $remaining / 共 $total（已用 $spent）';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_pct_used(int pct) {
+    return '已使用 $pct%';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_total_spendable(String amount) {
+    return '可用總額：$amount';
+  }
+
+  @override
+  String ng_h1cp_billing_usage_renews(String when) {
+    return '續訂日期：$when';
+  }
+
+  @override
+  String get ng_h1cp_billing_usage_load => '查看用量';
+
+  @override
+  String get ng_h1cp_billing_usage_refresh => '重新整理用量';
+
+  @override
+  String get ng_h1cp_billing_step_up_title => '授權遠端消費';
+
+  @override
+  String get ng_h1cp_billing_step_up_needed => '此操作需要先在 Nous Portal 完成計費授權。';
+
+  @override
+  String get ng_h1cp_billing_step_up_start => '在瀏覽器中授權';
+
+  @override
+  String get ng_h1cp_billing_step_up_waiting => '正在等待閘道傳回驗證碼…';
+
+  @override
+  String ng_h1cp_billing_step_up_enter_code(String code) {
+    return '請開啟 Nous Portal 並輸入驗證碼 $code 以核准計費存取權限。';
+  }
+
+  @override
+  String get ng_h1cp_billing_step_up_open => '開啟授權頁面';
+
+  @override
+  String get ng_h1cp_billing_step_up_copy_code => '複製驗證碼';
+
+  @override
+  String get ng_h1cp_billing_step_up_code_copied => '已複製驗證碼。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancel => '取消授權';
+
+  @override
+  String get ng_h1cp_billing_step_up_granted => '已核准遠端消費。現在可以重試變更。';
+
+  @override
+  String get ng_h1cp_billing_step_up_denied =>
+      '未取得遠端消費授權。請確認你是管理員並在 Nous Portal 中允許遠端消費。';
+
+  @override
+  String get ng_h1cp_billing_step_up_expired => '授權碼在確認前已過期。請重新開始授權。';
+
+  @override
+  String get ng_h1cp_billing_step_up_cancelled => '已取消遠端消費授權。';
+
+  @override
+  String get ng_h1cp_billing_step_up_unsupported =>
+      '此閘道不支援在應用程式內授權計費。請前往 Nous Portal 管理計費。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_ready => '此次升級會立即從你的卡片扣款。確認前請先核對金額。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_action => '立即升級方案';
+
+  @override
+  String get ng_h1cp_billing_upgrade_confirm_title => '確認升級方案';
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount(
+    String plan,
+    String price,
+    String amount,
+  ) {
+    return '確認升級至 $plan（$price/月）並立即從已綁定卡片扣款 $amount？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated(String plan, String price) {
+    return '確認升級至 $plan（$price/月）並立即從已綁定卡片按比例扣款？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_amount_no_price(
+    String plan,
+    String amount,
+  ) {
+    return '確認升級至 $plan 並立即從已綁定卡片扣款 $amount？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_confirm_prorated_no_price(String plan) {
+    return '確認升級至 $plan 並立即從已綁定卡片按比例扣款？';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_credits_delta(String delta) {
+    return '每月額度變更：$delta';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_done(String plan) {
+    return '已升級至 $plan。';
+  }
+
+  @override
+  String ng_h1cp_billing_upgrade_already(String plan) {
+    return '目前已使用 $plan。';
+  }
+
+  @override
+  String get ng_h1cp_billing_upgrade_requires_action =>
+      '需要在瀏覽器中完成額外付款驗證才能完成升級。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_open_recovery => '在瀏覽器中完成驗證';
+
+  @override
+  String get ng_h1cp_billing_upgrade_payment_failed =>
+      '升級扣款失敗。請在 Nous Portal 更新付款方式後再試一次。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unknown => '無法確認升級狀態。請先重新整理狀態再重試，以免重複扣款。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry => '重試同一升級請求';
+
+  @override
+  String get ng_h1cp_billing_upgrade_retry_body =>
+      '使用相同的冪等金鑰重試此升級請求？這不會啟動第二次升級。';
+
+  @override
+  String get ng_h1cp_billing_upgrade_unsupported =>
+      '此閘道不支援在應用程式內升級方案。請在 Nous Portal 完成升級。';
+
+  @override
+  String ng_h1cp_billing_pending_cancel(String plan, String when) {
+    return '你的 $plan 方案預計於 $when 取消。';
+  }
+
+  @override
+  String ng_h1cp_billing_pending_downgrade(String plan, String when) {
+    return '你的方案預計於 $when 切換為 $plan。';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_action => '恢復訂閱';
+
+  @override
+  String get ng_h1cp_billing_keep_plan_action => '保留目前方案';
+
+  @override
+  String get ng_h1cp_billing_resume_confirm_title => '恢復訂閱？';
+
+  @override
+  String ng_h1cp_billing_resume_confirm_price(String plan, String price) {
+    return '取消排定的變更並維持 $plan（$price/月）自動續訂？';
+  }
+
+  @override
+  String ng_h1cp_billing_resume_confirm(String plan) {
+    return '取消排定的變更並維持 $plan 自動續訂？';
+  }
+
+  @override
+  String get ng_h1cp_billing_resume_done => '訂閱已恢復。目前方案維持有效。';
+
+  @override
+  String get ng_h1cp_billing_auth_expired =>
+      '你的 Nous Portal 計費工作階段已過期或遭到撤銷。請在 Nous Portal 重新連線後重新整理。';
+
+  @override
+  String get ng_h1cp_billing_open_portal => '開啟 Nous Portal';
+
+  @override
+  String get ng_h1cp_billing_recheck_status => '重新整理狀態';
+
+  @override
+  String get ng_h1xm_peer_bots_section => '其他閘道器上的機器人';
+
+  @override
+  String get ng_h1xm_peer_bots_hint =>
+      '選擇已儲存的閘道器以探索可加入此房間的對端機器人。目前作用中的聊天連線不會被切換。';
+
+  @override
+  String get ng_h1xm_peer_gateway_label => '對端閘道器';
+
+  @override
+  String get ng_h1xm_peer_discover_action => '探索對端機器人';
+
+  @override
+  String get ng_h1xm_peer_discovering => '正在檢查對端閘道器能力…';
+
+  @override
+  String ng_h1xm_peer_discover_failed(String gateway, String reason) {
+    return '無法檢查 $gateway：$reason';
+  }
+
+  @override
+  String ng_h1xm_peer_no_bots(String gateway) {
+    return '在 $gateway 上找不到機器人。';
+  }
+
+  @override
+  String get ng_h1xm_peer_ready_badge => '就緒';
+
+  @override
+  String ng_h1xm_peer_setup_needed(String gateway, String reason) {
+    return '$gateway 尚無法借出此機器人：$reason';
+  }
+
+  @override
+  String get ng_h1xm_peer_setup_api_server =>
+      '請在該主機啟用 API 伺服器（gateway.platforms.api_server）並重新啟動 Hermes。';
+
+  @override
+  String get ng_h1xm_peer_setup_run_storage =>
+      '請確保 Hermes 可在該主機寫入持久化執行紀錄並重新啟動。';
+
+  @override
+  String get ng_h1xm_peer_setup_room_key => '請確保 Hermes 可在該主機建立 RoomLink 授權金鑰。';
+
+  @override
+  String get ng_h1xm_peer_setup_approvals => '請在該主機啟用手動或智慧核准（approvals.mode）。';
+
+  @override
+  String get ng_h1xm_peer_setup_address =>
+      '請在該主機設定可連線的 HTTPS 或迴路位址 gateway.room_link_url。';
+
+  @override
+  String get ng_h1xm_peer_setup_background =>
+      '請在該主機執行常駐閘道器（hermes gateway run 或系統服務）。';
+
+  @override
+  String get ng_h1xm_peer_setup_update => '請更新該主機上的 Hermes 後重新檢查。';
+
+  @override
+  String get ng_h1xm_peer_setup_generic =>
+      '請更新該主機上的 Hermes，啟用附帶 gateway.room_link_url 的 API 伺服器，並保持核准開啟。';
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_title => '授權跨機房間存取？';
+
+  @override
+  String ng_h1xm_peer_grant_confirm_body(String home, String targets) {
+    return '在所選對端閘道器上核發房間限定 RoomLink 授權並註冊至 $home：$targets';
+  }
+
+  @override
+  String get ng_h1xm_peer_grant_confirm_action => '授權並加入';
+
+  @override
+  String ng_h1xm_peer_created_unjoined(String names) {
+    return '房間已建立，但 $names 尚未完成加入。請在房間內使用「重新加入對端」。';
+  }
+
+  @override
+  String ng_h1xm_room_authority_line(String gateway, String epoch) {
+    return '主控閘道器：$gateway · 紀元 $epoch';
+  }
+
+  @override
+  String get ng_h1xm_peer_badge_ready => '已連線';
+
+  @override
+  String get ng_h1xm_peer_badge_missing => '未加入';
+
+  @override
+  String get ng_h1xm_peer_badge_reauth => '授權已過期';
+
+  @override
+  String get ng_h1xm_peer_badge_offline => '離線';
+
+  @override
+  String get ng_h1xm_peer_join_section => '跨機成員';
+
+  @override
+  String ng_h1xm_peer_status_missing(String name) {
+    return '$name 尚未加入此房間。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_reauth(String name) {
+    return '$name 的存取授權已過期。請選擇其閘道器並確認以核發新授權。';
+  }
+
+  @override
+  String ng_h1xm_peer_status_offline(String name) {
+    return '無法連線到 $name 的閘道器。下一則訊息會自動重試，您也可以手動重新加入。';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_action => '重新加入對端';
+
+  @override
+  String ng_h1xm_peer_rejoin_select_gateway(String name) {
+    return '為 $name 選擇已儲存的閘道器';
+  }
+
+  @override
+  String get ng_h1xm_peer_rejoin_no_saved => '請先新增並登入此成員所在的閘道器，然後重試。';
+
+  @override
+  String ng_h1xm_peer_rejoin_failed(String name, String reason) {
+    return '無法加入 $name：$reason';
+  }
+
+  @override
+  String ng_h1xm_peer_rejoin_success(String name) {
+    return '$name 已加入房間。';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_action(String name) {
+    return '建立不含 $name 的新房間';
+  }
+
+  @override
+  String ng_h1xm_peer_start_without_confirm_title(String name) {
+    return '建立不含 $name 的新房間？';
+  }
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_body =>
+      '將使用其餘成員建立新房間。只有在所有剩餘對端成員加入並確認停止與撤銷授權後，原房間才會解散。歷史訊息不會被複製。';
+
+  @override
+  String get ng_h1xm_peer_start_without_confirm_button => '建立新房間';
+
+  @override
+  String get ng_h1xm_peer_start_without_kept => '已建立新房間，但因部分成員未能完成遷移，原房間已保留。';
+
+  @override
+  String get ng_h1xm_room_authority_lost => '房間主控權已變更';
+
+  @override
+  String get ng_h1xm_room_authority_claimed => '已接管房間主控權';
+
+  @override
+  String get ng_h1xm_bots_relay_action => '跨閘道器中繼與投遞';
+
+  @override
+  String get ng_h1xm_relay_sheet_title => '跨閘道器中繼與投遞';
+
+  @override
+  String get ng_h1xm_waits_title => '等待隊友';
+
+  @override
+  String get ng_h1xm_waits_empty => '目前沒有未完成的隊友投遞。';
+
+  @override
+  String get ng_h1xm_waits_queued => '排隊中';
+
+  @override
+  String get ng_h1xm_waits_claimed => '已接收';
+
+  @override
+  String get ng_h1xm_waits_working => '處理中';
+
+  @override
+  String get ng_h1xm_waits_approval => '等待你 — 請核准或拒絕';
+
+  @override
+  String get ng_h1xm_waits_clarify => '等待你 — 請回答它的問題';
+
+  @override
+  String ng_h1xm_waits_failed(String reason) {
+    return '失敗：$reason';
+  }
+
+  @override
+  String get ng_h1xm_waits_unknown_outcome => '結果未知';
+
+  @override
+  String get ng_h1xm_waits_never_resent =>
+      '這裡的請求永遠不會自動重送。結果未知表示隊友可能已經執行——再次請求前請先開啟它的聊天查看。';
+
+  @override
+  String get ng_h1xm_waits_stale => '無法重新整理——顯示的是上次已知的狀態。';
+
+  @override
+  String get ng_h1xm_waits_open => '開啟';
+
+  @override
+  String get ng_h1xm_waits_dismiss => '忽略';
+
+  @override
+  String get ng_h1xm_waits_unsupported => '此閘道器不支援隊友投遞狀態查詢。';
+
+  @override
+  String get ng_h1xm_dm_section => '跨閘道器機器人私訊';
+
+  @override
+  String get ng_h1xm_dm_target_bot => '目標機器人';
+
+  @override
+  String get ng_h1xm_dm_message_label => '訊息';
+
+  @override
+  String ng_h1xm_dm_message_hint(String sender) {
+    return '從 @$sender 向所選對端閘道器上的機器人發送私訊';
+  }
+
+  @override
+  String get ng_h1xm_dm_send_action => '發送跨閘道器私訊';
+
+  @override
+  String get ng_h1xm_dm_confirm_title => '發送跨閘道器機器人私訊？';
+
+  @override
+  String ng_h1xm_dm_confirm_body(
+    String sender,
+    String home,
+    String target,
+    String peer,
+  ) {
+    return '確認將此訊息從 @$sender（$home）投遞至 $peer 上的 @$target？';
+  }
+
+  @override
+  String ng_h1xm_dm_settled(String target, String reply) {
+    return '已投遞給 @$target：$reply';
+  }
+
+  @override
+  String ng_h1xm_dm_in_progress(String target, String status) {
+    return '@$target 已接收（$status）。請在其聊天中查看回覆。';
+  }
+
+  @override
+  String ng_h1xm_dm_failed(String target, String reason) {
+    return '投遞給 @$target 失敗：$reason';
+  }
+
+  @override
+  String ng_h1xm_dm_unknown(String target) {
+    return '投遞給 @$target 的結果未知。請勿自動重送，先檢查目標機器人的聊天紀錄。';
+  }
+
+  @override
+  String get ng_h1xm_relay_ops_section => '對端名冊同步與寄件匣中繼';
+
+  @override
+  String get ng_h1xm_relay_sync_action => '同步對端名冊';
+
+  @override
+  String get ng_h1xm_relay_sync_confirm_title => '在閘道器間同步代理名冊？';
+
+  @override
+  String ng_h1xm_relay_sync_confirm_body(String home, String peer) {
+    return '在 $home 與 $peer 之間共享代理識別與名稱，讓機器人可跨閘道器互相通訊？';
+  }
+
+  @override
+  String ng_h1xm_relay_sync_done(String homeCount, String peerCount) {
+    return '已同步 $homeCount 個本機代理與 $peerCount 個對端代理。';
+  }
+
+  @override
+  String get ng_h1xm_relay_drain_action => '中繼待寄信箱';
+
+  @override
+  String get ng_h1xm_relay_outbox_pending_badge => '有待寄訊息';
+
+  @override
+  String get ng_h1xm_relay_drain_empty => '寄件匣中沒有待處理的跨閘道器信封。';
+
+  @override
+  String ng_h1xm_relay_drain_summary(String count) {
+    return '已處理 $count 個寄件匣信封。';
+  }
+
+  @override
+  String get ng_h1xm_relay_no_peers => '請先新增另一個已登入的閘道器連線，以使用跨閘道器房間與機器人中繼。';
+
+  @override
+  String get ng_h1xm_peer_changed_refresh => '已儲存的對等連線已變更。請重新選擇並確認重新整理後的對等節點。';
+
+  @override
+  String get ng_h1xm_relay_sync_unavailable =>
+      '已停用成對名冊同步，因為閘道器在同步時會取代整個遠端名冊，導致遺失其他對等節點。';
+
+  @override
+  String get ng_h1mg_room_migration_title_pending => '遷移進行中';
+
+  @override
+  String get ng_h1mg_room_migration_title_ready => '可以完成遷移';
+
+  @override
+  String get ng_h1mg_room_migration_title_uncertain => '正在確認遷移完成';
+
+  @override
+  String get ng_h1mg_room_migration_title_blocked => '遷移需要注意';
+
+  @override
+  String ng_h1mg_room_migration_original_line(String room, String status) {
+    return '原房間：$room（$status）';
+  }
+
+  @override
+  String ng_h1mg_room_migration_status_active(String revision) {
+    return '活躍 · 修訂 $revision';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_status_disbanded => '已解散';
+
+  @override
+  String get ng_h1mg_room_migration_status_drifted => '已在伺服器上變更';
+
+  @override
+  String get ng_h1mg_room_migration_status_unknown => '狀態未驗證';
+
+  @override
+  String ng_h1mg_room_migration_waiting_peers(String peers) {
+    return '完成遷移前請重新加入所有保留的 peer 機器人（$peers）。僅重新加入不會結束原房間。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_missing_members(String peers) {
+    return '此替代房間不再包含所有保留的 peer 機器人（$peers）。原房間已保留。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_ready_hint =>
+      '所有保留的 peer 機器人都已連線。準備好結束原房間時，請確認並完成遷移。';
+
+  @override
+  String get ng_h1mg_room_migration_finish_action => '完成遷移';
+
+  @override
+  String get ng_h1mg_room_migration_retry_finish_action => '重試完成遷移';
+
+  @override
+  String get ng_h1mg_room_migration_recheck_action => '檢查原房間';
+
+  @override
+  String get ng_h1mg_room_migration_open_original_action => '開啟原房間';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_action => '忽略遷移';
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_title => '完成遷移並結束原房間？';
+
+  @override
+  String ng_h1mg_room_migration_finish_confirm_body(
+    String replacement,
+    String original,
+  ) {
+    return '替代房間 $replacement 已連線所有保留的 peer。結束原房間 $original 將停止其任務、撤銷 peer 存取權限並永久解散該房間。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_finish_confirm_button => '結束原房間';
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_title => '忽略遷移追蹤？';
+
+  @override
+  String ng_h1mg_room_migration_abandon_confirm_body(String original) {
+    return '原房間 $original 不會被結束，仍將在伺服器上保持原樣。要從此裝置清除此遷移提示嗎？';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_abandon_confirm_button => '忽略';
+
+  @override
+  String ng_h1mg_room_migration_completed_banner(String original) {
+    return '遷移已完成 — 原房間 $original 已結束。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_drifted(String original, String detail) {
+    return '自遷移開始以來原房間 $original 已發生變化（$detail）。遷移已安全中止，不會結束已變更的房間。請開啟原房間查看或忽略此提示。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_source_already_disbanded(String original) {
+    return '原房間 $original 已解散，無需進一步操作。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_uncertain_disband(String original) {
+    return '無法確認 $original 是否已完成結束。請重試以先安全檢查原房間狀態，再繼續操作。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_drift_authority => '權威閘道已變更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_epoch => '權威紀元已變更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_revision => '修訂版本已變更';
+
+  @override
+  String get ng_h1mg_room_migration_drift_members => '成員已變更';
+
+  @override
+  String ng_h1mg_room_migration_disband_refused(
+    String original,
+    String reason,
+  ) {
+    return '無法結束原房間 $original：$reason。原房間仍已保留；準備好後請重試。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_owner_switched =>
+      '連線或帳號已切換。請在所屬帳號下重新開啟該房間以管理遷移。';
+
+  @override
+  String get ng_h1mg_room_migration_replacement_disbanded =>
+      '此替代房間已解散，無法從此處完成遷移。';
+
+  @override
+  String ng_h1mg_room_migration_original_probe_failed(
+    String original,
+    String reason,
+  ) {
+    return '無法驗證原房間 $original：$reason。請重試檢查狀態。';
+  }
+
+  @override
+  String ng_h1mg_room_migration_outgoing_banner(
+    String replacement,
+    String removed,
+  ) {
+    return '已為此房間建立替代房間（$replacement，已移除 $removed）。';
+  }
+
+  @override
+  String get ng_h1mg_room_migration_open_replacement_action => '開啟替代房間';
+
+  @override
+  String get ng_h1mg_room_migration_storage_failed =>
+      '無法在此裝置上儲存群聊遷移狀態。請在裝置儲存空間可用時重試。';
+
+  @override
+  String get ng_h1mg_room_migration_identity_unavailable =>
+      '無法驗證此連線的用戶端憑證或憑證身分以進行群聊遷移。';
+
+  @override
+  String ng_cacheui_warm(String time) {
+    return '快取預熱 · $time';
+  }
+
+  @override
+  String get ng_cacheui_cold => '快取已冷';
+
+  @override
+  String ng_cacheui_warm_semantics(String time) {
+    return '提示詞快取預熱中，剩餘 $time';
+  }
+
+  @override
+  String get ng_cacheui_cold_semantics => '提示詞快取已冷';
+
+  @override
+  String get ng_cacheui_setting_status_title => '提示詞快取狀態';
+
+  @override
+  String get ng_cacheui_setting_status_subtitle => '在上下文用量條上方顯示提示詞快取的預熱或冷卻狀態';
+
+  @override
+  String get ng_cacheui_setting_animate_title => '快取圖示動畫';
+
+  @override
+  String get ng_cacheui_setting_animate_subtitle => '為快取圖示播放柔和的火焰與雪花動畫';
+
+  @override
+  String get ng_cacheui_setting_animate_disabled_hint => '開啟提示詞快取狀態以啟用圖示動畫';
+
+  @override
+  String get ng_discover_title => '探索';
+
+  @override
+  String get ng_discover_more_subtitle => '瀏覽並安裝外掛、工具與技能';
+
+  @override
+  String get ng_discover_skills_tab => '技能';
+
+  @override
+  String get ng_discover_plugins_tab => '外掛';
+
+  @override
+  String get ng_discover_filter_all => '全部';
+
+  @override
+  String get ng_discover_filter_available => '可用';
+
+  @override
+  String get ng_discover_filter_installed => '已安裝';
+
+  @override
+  String get ng_discover_search_skills_hint => '搜尋技能';
+
+  @override
+  String get ng_discover_search_plugins_hint => '搜尋外掛';
+
+  @override
+  String get ng_discover_source_filter_label => '來源';
+
+  @override
+  String get ng_discover_source_all => '所有來源';
+
+  @override
+  String get ng_discover_tier_filter_label => '層級';
+
+  @override
+  String get ng_discover_tier_all => '所有層級';
+
+  @override
+  String get ng_discover_category_filter_label => '分類';
+
+  @override
+  String get ng_discover_category_all => '所有分類';
+
+  @override
+  String get ng_discover_status_installed => '已安裝';
+
+  @override
+  String get ng_discover_status_enabled => '已啟用';
+
+  @override
+  String get ng_discover_status_disabled => '已停用';
+
+  @override
+  String get ng_discover_status_needs_setup => '需要設定';
+
+  @override
+  String get ng_discover_status_restart_required => '需要重新啟動';
+
+  @override
+  String get ng_discover_status_update_available => '有可用更新';
+
+  @override
+  String get ng_discover_badge_featured => '精選';
+
+  @override
+  String get ng_discover_source_gateway => '閘道目錄';
+
+  @override
+  String get ng_discover_source_public_feed => 'Hermes 官方目錄';
+
+  @override
+  String get ng_discover_check_updates => '檢查更新';
+
+  @override
+  String get ng_discover_checking_updates => '正在檢查更新…';
+
+  @override
+  String get ng_discover_no_updates => '皆已是最新版本。';
+
+  @override
+  String ng_discover_updates_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個可用更新',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ng_discover_update_check_failed(String error) {
+    return '檢查更新失敗：$error';
+  }
+
+  @override
+  String get ng_discover_update_check_unavailable => '無法完成檢查。請檢查連線後重試。';
+
+  @override
+  String get ng_discover_update_check_partial => '部分已安裝外掛程式無法檢查。請稍後重試。';
+
+  @override
+  String get ng_discover_empty_title => '尚無內容';
+
+  @override
+  String get ng_discover_empty_filtered => '沒有符合目前搜尋或篩選條件的項目。';
+
+  @override
+  String get ng_discover_clear_filters => '清除篩選';
+
+  @override
+  String get ng_discover_error_title => '無法載入目錄';
+
+  @override
+  String get ng_discover_permission_denied_title => '權限遭拒';
+
+  @override
+  String get ng_discover_permission_denied_body => '此閘道拒絕存取目錄。請檢查您的帳戶權限後重試。';
+
+  @override
+  String get ng_discover_unsupported_skills => '此閘道不支援技能探索中心。已安裝的技能仍可使用。';
+
+  @override
+  String ng_discover_unsupported_plugins(String detail) {
+    return '無法從此閘道或官方外掛來源載入目錄（$detail）。您仍可透過受信任的 Git 儲存庫安裝或在下方管理已安裝的外掛。';
+  }
+
+  @override
+  String get ng_discover_retry => '重試';
+
+  @override
+  String get ng_discover_refresh => '重新整理';
+
+  @override
+  String get ng_discover_details => '詳情';
+
+  @override
+  String get ng_discover_install => '安裝';
+
+  @override
+  String get ng_discover_installing => '正在安裝…';
+
+  @override
+  String get ng_discover_enable => '啟用';
+
+  @override
+  String get ng_discover_disable => '停用';
+
+  @override
+  String get ng_discover_update => '更新';
+
+  @override
+  String get ng_discover_remove => '移除';
+
+  @override
+  String get ng_discover_install_from_git => '從 Git 安裝';
+
+  @override
+  String get ng_discover_git_source_label => '儲存庫位址或 owner/repo';
+
+  @override
+  String get ng_discover_git_source_hint =>
+      'https://github.com/owner/repo 或 owner/repo#subdir';
+
+  @override
+  String get ng_discover_git_ref_label => '固定提交 SHA（選填 40 位十六進位）';
+
+  @override
+  String get ng_discover_git_ref_hint => '留空將先解析精確提交。不允許填寫分支名稱。';
+
+  @override
+  String get ng_discover_git_ref_invalid =>
+      '提交參照必須是完整的 40 位十六進位 SHA。不允許使用分支名稱。';
+
+  @override
+  String get ng_discover_inspect_action => '檢查來源';
+
+  @override
+  String get ng_discover_inspecting => '正在檢查來源…';
+
+  @override
+  String get ng_discover_insecure_scheme_warning =>
+      '此 URL 使用未加密或本機協定。建議使用 https:// 或 git@。';
+
+  @override
+  String get ng_discover_detail_origin => '來源';
+
+  @override
+  String get ng_discover_detail_version => '版本';
+
+  @override
+  String get ng_discover_detail_commit_ref => '固定提交';
+
+  @override
+  String get ng_discover_detail_installed_ref => '已安裝提交';
+
+  @override
+  String get ng_discover_detail_platforms => '平台';
+
+  @override
+  String get ng_discover_detail_requires_hermes => '需要 Hermes';
+
+  @override
+  String get ng_discover_detail_permissions => '能力與權限';
+
+  @override
+  String get ng_discover_detail_setup_env => '需要設定（環境變數）';
+
+  @override
+  String get ng_discover_detail_known_issues => '設定與已知說明';
+
+  @override
+  String get ng_discover_detail_instructions => '技能說明（唯讀預覽）';
+
+  @override
+  String ng_discover_detail_files(int count) {
+    return '檔案（$count）';
+  }
+
+  @override
+  String get ng_discover_detail_docs => '開啟文件';
+
+  @override
+  String get ng_discover_detail_components => '偵測到的元件';
+
+  @override
+  String get ng_discover_detail_component_agent => '代理外掛';
+
+  @override
+  String get ng_discover_detail_component_desktop => '桌面端 UI 部分（不在行動裝置執行）';
+
+  @override
+  String get ng_discover_plugin_code_warning =>
+      '外掛會在閘道主機上執行程式碼，可能需要手動重新啟動閘道才能啟用。';
+
+  @override
+  String get ng_discover_not_running_note => '已安裝不代表已執行，需先啟用並完成所需的閘道重新啟動。';
+
+  @override
+  String ng_discover_confirm_install_title(String name) {
+    return '安裝 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_install_body(String target, String source) {
+    return '目標閘道：$target\n來源：$source';
+  }
+
+  @override
+  String ng_discover_confirm_install_commit(String sha) {
+    return '固定提交：$sha';
+  }
+
+  @override
+  String ng_discover_confirm_remove_title(String name) {
+    return '移除 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_remove_body(String name, String target) {
+    return '這將從 $target 移除 $name。閘道上此項目的已安裝檔案與設定可能會被刪除或停用。';
+  }
+
+  @override
+  String get ng_discover_install_outcome_unknown =>
+      '安裝結果未知（連線中斷或逾時）。請先重新整理清單再決定是否重試。';
+
+  @override
+  String ng_discover_install_spawned(String target) {
+    return '已在 $target 上啟動安裝。請重新整理以確認完成。';
+  }
+
+  @override
+  String ng_discover_install_success(String name, String target) {
+    return '$name 已安裝到 $target。';
+  }
+
+  @override
+  String get ng_discover_restart_banner =>
+      '需要重新啟動閘道才能使變更生效。準備好後請在主機操作中手動重新啟動閘道。';
+
+  @override
+  String ng_discover_setup_banner(String name, String items) {
+    return '$name 需要設定：請設定 $items。';
+  }
+
+  @override
+  String ng_discover_removed_blocked(String reason) {
+    return '已被目錄封鎖：$reason';
+  }
+
+  @override
+  String get ng_discover_owner_changed => '所選閘道或帳戶已變更，已關閉待處理詳情。';
+
+  @override
+  String ng_discover_skill_scan_caution_title(String name) {
+    return '$name 的安全提示';
+  }
+
+  @override
+  String ng_discover_skill_scan_caution_body(String target, String findings) {
+    return '目標閘道：$target\n檢查結果：$findings\n\n仍要安裝嗎？';
+  }
+
+  @override
+  String get ng_discover_pending_install => '等待中…';
+
+  @override
+  String get ng_discover_outcome_unknown_button => '結果未知';
+
+  @override
+  String ng_discover_install_spawned_pending(String target) {
+    return '正在 $target 上執行安裝。重新整理以確認完成。';
+  }
+
+  @override
+  String ng_discover_install_failed(String detail) {
+    return '安裝失敗：$detail';
+  }
+
+  @override
+  String ng_discover_skill_caution_unavailable(String command) {
+    return '此閘道不支援帶風險提示的強制安裝（遠端 --yes 不會傳遞 --force）。\n\n請在閘道主機上審查掃描結果，確認可信後手動執行：\n$command';
+  }
+
+  @override
+  String ng_discover_disable_still_running(String name) {
+    return '已在設定中停用 $name；在手動重啟閘道之前，活動處理常式仍會繼續執行。';
+  }
+
+  @override
+  String get ng_discover_disabled_still_running_note =>
+      '設定已停用；活動處理常式在手動重啟閘道前仍會執行。';
+
+  @override
+  String ng_discover_missing_deps_banner(String name, String deps) {
+    return '$name 已寫入磁碟，但缺少相依套件，需要手動重啟閘道：$deps';
+  }
+
+  @override
+  String ng_discover_update_restart_banner(String name) {
+    return '$name 已在磁碟更新。準備好後請手動重啟閘道以啟用。';
+  }
+
+  @override
+  String ng_discover_source_drifted(String name) {
+    return '$name 的目錄來源在傳送前已變更。請重新整理並再次確認。';
+  }
+
+  @override
+  String get ng_discover_notice_title => '瀏覽公開目錄？';
+
+  @override
+  String get ng_discover_notice_body =>
+      '「探索」會連線至 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 以及 GitHub 和媒體主機以載入圖片與示範影片。僅會傳送您的搜尋查詢，絕不傳送憑證、Cookie、對話內容或裝置 ID。';
+
+  @override
+  String get ng_discover_notice_continue => '繼續';
+
+  @override
+  String get ng_discover_notice_not_now => '暫時不要';
+
+  @override
+  String ng_discover_installs_go_to(String target) {
+    return '將安裝至 $target';
+  }
+
+  @override
+  String get ng_discover_switch_target => '切換';
+
+  @override
+  String get ng_discover_disconnected_banner => '未連線至 Hermes。你可以瀏覽目錄，但目前無法安裝。';
+
+  @override
+  String get ng_discover_disconnected_reason => '連線至 Hermes 後即可安裝';
+
+  @override
+  String get ng_discover_search_hint => '搜尋外掛、工具與技能';
+
+  @override
+  String get ng_discover_kind_all => '全部';
+
+  @override
+  String get ng_discover_kind_plugins => '外掛';
+
+  @override
+  String get ng_discover_kind_tools => '工具';
+
+  @override
+  String get ng_discover_kind_skills => '技能';
+
+  @override
+  String get ng_discover_kind_plugin_singular => '外掛';
+
+  @override
+  String get ng_discover_kind_tool_singular => '工具';
+
+  @override
+  String get ng_discover_kind_skill_singular => '技能';
+
+  @override
+  String get ng_discover_cat_browser => '瀏覽器';
+
+  @override
+  String get ng_discover_cat_writing => '寫作';
+
+  @override
+  String get ng_discover_cat_design => '設計';
+
+  @override
+  String get ng_discover_cat_coding => '程式開發';
+
+  @override
+  String get ng_discover_cat_research => '研究';
+
+  @override
+  String get ng_discover_cat_data => '資料';
+
+  @override
+  String get ng_discover_cat_productivity => '生產力';
+
+  @override
+  String get ng_discover_cat_media => '媒體';
+
+  @override
+  String get ng_discover_cat_voice => '語音';
+
+  @override
+  String get ng_discover_cat_memory => '記憶';
+
+  @override
+  String get ng_discover_cat_automation => '自動化';
+
+  @override
+  String get ng_discover_cat_models => '模型';
+
+  @override
+  String get ng_discover_cat_messaging => '訊息';
+
+  @override
+  String get ng_discover_cat_desktop => '桌面';
+
+  @override
+  String get ng_discover_section_for_you => '為你推薦';
+
+  @override
+  String get ng_discover_section_popular => '熱門';
+
+  @override
+  String get ng_discover_section_official_verified => '官方與已驗證';
+
+  @override
+  String get ng_discover_section_new => '最新';
+
+  @override
+  String get ng_discover_section_new_catalogue => '自上次造訪以來新增';
+
+  @override
+  String get ng_discover_section_browse_sh => '網站技能 (browse.sh)';
+
+  @override
+  String get ng_discover_section_hub => 'Hermes 技能中心';
+
+  @override
+  String get ng_discover_section_search_results => '搜尋結果';
+
+  @override
+  String get ng_discover_tier_official => '官方';
+
+  @override
+  String get ng_discover_tier_verified => '已驗證';
+
+  @override
+  String get ng_discover_tier_community => '社群';
+
+  @override
+  String get ng_discover_tier_unknown => '未驗證';
+
+  @override
+  String get ng_discover_tier_official_desc =>
+      '由 Nous Research 維護，並固定於已審核的提交版本。';
+
+  @override
+  String get ng_discover_tier_verified_desc => '已由 Nous Research 審核或由所屬目錄驗證。';
+
+  @override
+  String get ng_discover_tier_community_desc => '由社群發布。Hermes 會在安裝前進行掃描。';
+
+  @override
+  String get ng_discover_tier_unknown_desc => '目錄未提供信任層級。Hermes 會在安裝前進行掃描。';
+
+  @override
+  String get ng_discover_dir_hermes_catalogue => 'Hermes 目錄';
+
+  @override
+  String get ng_discover_dir_clawhub => 'ClawHub';
+
+  @override
+  String get ng_discover_dir_browse_sh => 'browse.sh';
+
+  @override
+  String get ng_discover_dir_hermes_hub => 'Hermes 中心';
+
+  @override
+  String ng_discover_stat_downloads(String count) {
+    return '$count 次下載';
+  }
+
+  @override
+  String ng_discover_stat_installs(String count) {
+    return '$count 次安裝';
+  }
+
+  @override
+  String ng_discover_stat_stars(String count) {
+    return '$count 顆星';
+  }
+
+  @override
+  String get ng_discover_stale_cache => '離線複本';
+
+  @override
+  String get ng_discover_section_error => '無法載入此目錄。';
+
+  @override
+  String get ng_discover_no_results => '沒有符合的外掛、工具或技能。';
+
+  @override
+  String ng_discover_by_maintainer(String maintainer) {
+    return '作者：$maintainer';
+  }
+
+  @override
+  String ng_discover_version(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get ng_discover_what_it_adds => '新增項目';
+
+  @override
+  String get ng_discover_adds_tools => '工具';
+
+  @override
+  String get ng_discover_adds_hooks => '掛鉤';
+
+  @override
+  String get ng_discover_adds_middleware => '中介軟體';
+
+  @override
+  String get ng_discover_requires_env => '所需環境變數';
+
+  @override
+  String get ng_discover_known_issues => '已知問題';
+
+  @override
+  String get ng_discover_screenshots => '螢幕截圖';
+
+  @override
+  String get ng_discover_demo => '示範';
+
+  @override
+  String get ng_discover_play_demo => '播放示範';
+
+  @override
+  String get ng_discover_open_external_video => '在外部開啟影片';
+
+  @override
+  String get ng_discover_open_docs => '開啟文件';
+
+  @override
+  String get ng_discover_skill_preview => 'SKILL.md 預覽';
+
+  @override
+  String get ng_discover_installed => '已安裝';
+
+  @override
+  String ng_discover_confirm_title(String name) {
+    return '安裝 $name？';
+  }
+
+  @override
+  String ng_discover_confirm_body(
+    String name,
+    String directory,
+    String tier,
+    String target,
+  ) {
+    return '將從 $directory（$tier）把 $name 安裝至 $target。';
+  }
+
+  @override
+  String get ng_discover_community_warning => '未經 Nous 審核；Hermes 會在安裝前進行掃描。';
+
+  @override
+  String get ng_discover_install_refused => '安裝遭拒';
+
+  @override
+  String get ng_discover_scan_blocked => '已被安全掃描封鎖';
+
+  @override
+  String get ng_discover_consent_title => '需要額外功能權限';
+
+  @override
+  String get ng_discover_consent_accept => '接受並安裝';
+
+  @override
+  String get ng_discover_close => '關閉';
+
+  @override
+  String get ng_discover_setting_title => '探索公開目錄';
+
+  @override
+  String get ng_discover_setting_subtitle =>
+      '允許「探索」連線至 hermes-agent.nousresearch.com、nousresearch.github.io、clawhub.ai、browse.sh 及 GitHub/媒體主機。關閉後將立即停止外部目錄請求。';
+
+  @override
+  String ng_gap_verbose_in_tokens(String count) {
+    return '輸入 $count';
+  }
+
+  @override
+  String ng_gap_verbose_out_tokens(String count) {
+    return '輸出 $count';
+  }
+
+  @override
+  String ng_gap_verbose_tools_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個工具',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_gap_clarify_images_unsupported => '附加圖片需要作用中的閘道工作階段。';
+
+  @override
+  String get ng_gap_clarify_image_upload_failed => '無法上傳圖片。請移除或重試。';
+
+  @override
+  String get ng_gap_clarify_request_expired => '此問題已不再有效。';
+
+  @override
+  String get ng_gap_clarify_picker_busy => '請先完成目前的圖片選取，再開啟另一個。';
+
+  @override
+  String get ng_free_models_title => '免費模型';
+
+  @override
+  String get ng_free_models_subtitle => '監控已設定供應商的免費模型與分配狀態';
+
+  @override
+  String get ng_free_models_notify_new_title => '新免費模型';
+
+  @override
+  String get ng_free_models_notify_new_hint => '當已設定的供應商上架新的免費模型時通知';
+
+  @override
+  String get ng_free_models_notify_unavailable_title => '已分配的免費模型不可用';
+
+  @override
+  String get ng_free_models_notify_unavailable_hint => '當已分配的免費模型被移除或轉為付費時通知';
+
+  @override
+  String get ng_free_models_consent_title => '直接檢查供應商目錄';
+
+  @override
+  String get ng_free_models_consent_body =>
+      'Ares 僅向供應商的公開模型目錄發送未驗證的 GET 請求。不會傳送任何對話、查詢、API 金鑰、閘道權杖或 Cookie。';
+
+  @override
+  String get ng_free_models_consent_accept => '繼續並載入目錄';
+
+  @override
+  String get ng_free_models_consent_enable => '允許並啟用';
+
+  @override
+  String get ng_free_models_automotive_blocked => '在駐停車載模式下無法瀏覽免費模型目錄或進行背景輪詢。';
+
+  @override
+  String get ng_free_models_refresh => '重新整理目錄';
+
+  @override
+  String ng_free_models_last_checked(String time) {
+    return '上次檢查：$time';
+  }
+
+  @override
+  String get ng_free_models_never_checked => '尚未檢查';
+
+  @override
+  String get ng_free_models_checking => '正在檢查目錄…';
+
+  @override
+  String get ng_free_models_stale => '已過期';
+
+  @override
+  String get ng_free_models_search_hint => '搜尋模型、ID 或供應商';
+
+  @override
+  String get ng_free_models_filter_all_providers => '所有供應商';
+
+  @override
+  String get ng_free_models_filter_all => '全部可用';
+
+  @override
+  String get ng_free_models_filter_new => '新增';
+
+  @override
+  String get ng_free_models_filter_assigned => '已分配';
+
+  @override
+  String get ng_free_models_filter_removed => '已移除';
+
+  @override
+  String get ng_free_models_filter_paid => '不再免費';
+
+  @override
+  String get ng_free_models_providers_heading => '已設定的供應商';
+
+  @override
+  String get ng_free_models_no_providers => '此閘道設定檔中找不到已設定的供應商。';
+
+  @override
+  String get ng_free_models_unsupported_pricing => '不支援價格目錄';
+
+  @override
+  String get ng_free_models_provider_error => '檢查失敗 — 顯示上次有效快照';
+
+  @override
+  String get ng_free_models_assigned_heading => '已分配的免費模型';
+
+  @override
+  String get ng_free_models_available_heading => '可用的免費模型';
+
+  @override
+  String get ng_free_models_empty_models => '找不到符合的免費模型。';
+
+  @override
+  String get ng_free_models_status_free => '免費';
+
+  @override
+  String get ng_free_models_status_new => '新免費';
+
+  @override
+  String get ng_free_models_status_removed => '已移除';
+
+  @override
+  String get ng_free_models_status_paid => '不再免費';
+
+  @override
+  String get ng_free_models_status_rate_limited => '有速率限制';
+
+  @override
+  String get ng_free_models_status_unknown => '價格未知';
+
+  @override
+  String ng_free_models_context_tokens(String count) {
+    return '$count 上下文';
+  }
+
+  @override
+  String get ng_free_models_tools => '工具';
+
+  @override
+  String get ng_free_models_reasoning => '推理';
+
+  @override
+  String get ng_free_models_allocations_heading => 'Ares 分配';
+
+  @override
+  String ng_free_models_coverage_partial(String reasons) {
+    return '部分清查：$reasons';
+  }
+
+  @override
+  String get ng_free_models_open_pricing => '開啟供應商定價頁';
+
+  @override
+  String get ng_free_models_open_models => '開啟模型管理';
+
+  @override
+  String get ng_free_models_open_agents => '開啟代理人';
+
+  @override
+  String get ng_free_models_open_providers => '開啟供應商';
+
+  @override
+  String get ng_free_models_master_off_hint => '裝置通知已在「設定 → 通知」中關閉。';
+
+  @override
+  String get ng_free_models_open_settings => '通知設定';
+
+  @override
+  String get ng_free_models_permission_denied_hint => '系統已拒絕通知權限。';
+
+  @override
+  String get ng_free_models_grant_permission => '允許通知';
+
+  @override
+  String get ng_free_models_schedule_note =>
+      '檢查約每 60 分鐘執行一次（依系統盡力排程；強制停止或電池限制會暫停），並在資料過期恢復前景時檢查。公開限制不保證帳號額度。';
+
+  @override
+  String ng_free_models_batch_new_title(String count, String provider) {
+    return '$provider 新增 $count 個免費模型';
+  }
+
+  @override
+  String ng_free_models_single_new_title(String provider) {
+    return '$provider 有新免費模型';
+  }
+
+  @override
+  String get ng_free_models_removed_alert_title => '已分配的免費模型已移除';
+
+  @override
+  String get ng_free_models_paid_alert_title => '已分配的免費模型已轉為付費';
+
+  @override
+  String ng_free_models_alert_affected(
+    String model,
+    String provider,
+    String targets,
+  ) {
+    return '$model ($provider) — 使用於：$targets';
+  }
+
+  @override
+  String get ng_free_models_tap_wrong_account => '請切換回原來的閘道與設定檔以查看此通知。';
+
+  @override
+  String ng_free_models_alias_mapping(String alias, String canonical) {
+    return '別名 $alias → $canonical';
+  }
+
+  @override
+  String get ng_free_models_open_monitor => '瀏覽免費模型';
+
+  @override
+  String get ng_group_workspace_no_rooms => '沒有符合的群組聊天。使用 + 建立或加入。';
+
+  @override
+  String get ng_group_workspace_rooms_unsupported => '此閘道不支援群組聊天。';
+
+  @override
+  String get ng_group_workspace_expand => '顯示工作中的代理';
+
+  @override
+  String get ng_group_workspace_collapse => '隱藏工作中的代理';
+
+  @override
+  String get ng_group_workspace_no_active => '沒有工作中的代理';
+
+  @override
+  String get ng_group_workspace_chat_unavailable => '目前的聊天無法使用';
+
+  @override
+  String get ng_group_workspace_kanban_unavailable => '此閘道不提供房間任務連結。';
+
+  @override
+  String ng_group_workspace_active(int count) {
+    return '$count 個活躍代理';
+  }
+
+  @override
+  String get ng_group_workspace_expand_groups => '展開群組聊天';
+
+  @override
+  String get ng_group_workspace_collapse_groups => '收合群組聊天';
+
+  @override
+  String get ng_group_feedback_checking => '正在檢查執行狀態';
+
+  @override
+  String get ng_group_feedback_unavailable => '更新無法取得 · 正在重試';
+
+  @override
+  String get ng_group_feedback_stopping => '正在停止';
+
+  @override
+  String get ng_group_feedback_attention => '需要處理';
+
+  @override
+  String get ng_group_feedback_round_limit => '已暫停 · 達到輪次上限';
+
+  @override
+  String get ng_group_feedback_message_limit => '已暫停 · 達到訊息上限';
+
+  @override
+  String get ng_group_feedback_time_limit => '已暫停 · 達到時間上限';
+
+  @override
+  String get ng_group_feedback_provider_limit => '已暫停 · 達到供應商限制';
+
+  @override
+  String get ng_group_feedback_quiescent => '沒有可執行的回合 · 尚未確認完成';
+
+  @override
+  String ng_group_feedback_checked(String time) {
+    return '檢查時間 $time';
+  }
+
+  @override
+  String ng_group_feedback_last_activity(String activity) {
+    return '最近活動：$activity';
+  }
+
+  @override
+  String get ng_group_feedback_quiet_short => '沒有可執行的回合';
+
+  @override
+  String get ng_room_tasks_empty => '沒有已確認的房間任務';
+
+  @override
+  String get ng_room_tasks_failed => '無法讀取房間任務連結或詳細資料';
+
+  @override
+  String ng_room_tasks_blocked(int count) {
+    return '$count 個已封鎖';
+  }
+
+  @override
+  String get managed_server_title => '獨立的 Ares 託管伺服器';
+
+  @override
+  String get managed_server_existing_core =>
+      '現有主機更新器遵循已安裝的來源，無法安裝 Ares 共用內容脈絡核心。你可以自願安裝獨立的託管伺服器，原連線將保留。';
+
+  @override
+  String get managed_server_body =>
+      '透過已驗證主機金鑰的 SSH 自願安裝。需要非 root 的 Linux/macOS 帳號，以及 Python 3.11+、Git、Bash 和 Curl。建立獨立的執行環境和資料目錄，不複製或修改現有 Hermes、供應商憑證、歷史紀錄、設定檔或服務。供應商需另行設定。不支援內建 Android、Docker/系統安裝或公開接聽。版本 1 僅在回環位址啟動；遠端存取需要另行設定安全通道。不會自動新增連線。現有託管版本以及忙碌或狀態不明的交易將被拒絕，不會覆寫。';
+
+  @override
+  String get managed_server_install => '安裝獨立伺服器';
+
+  @override
+  String get managed_server_start => '在回環位址啟動（另行同意）';
+
+  @override
+  String get managed_server_receipt => '讀取現有操作回執';
+
+  @override
+  String managed_server_consent(
+    String identity,
+    String fingerprint,
+    String release,
+  ) {
+    return '請確認 SSH 帳號 $identity 及透過獨立管道驗證的主機金鑰：\n$fingerprint\n\n僅在 ~/.local/share/ares-server 中安裝 $release。下載和相依項目也使用該專用目錄。不使用 root/sudo 安裝，不自動移轉。關閉介面後，已獲准的遠端步驟仍可能完成；請讀取回執，不要重試安裝。安裝不會啟動伺服器。';
+  }
+
+  @override
+  String get managed_server_start_consent =>
+      '僅在經過身分驗證的回環位址啟動已暫存並驗證的 Ares 託管伺服器。不重新啟動原伺服器，不開放公開/LAN 接聽，不設定供應商、不啟用共用，也不新增連線。新工作階段並非原聊天。若回應遺失，請讀取操作回執，不要啟動第二個副本。';
+
+  @override
+  String get managed_server_progress => '操作已獲准。正在等待持久回執及原生介面核驗…';
+
+  @override
+  String get managed_server_staged =>
+      '獨立伺服器已暫存。在臨時資料目錄中，經過身分驗證的 runtime.describe 和 chat.bridge.describe 核驗已通過。託管執行個體尚未啟動，啟動需要另行同意。';
+
+  @override
+  String get managed_server_ready =>
+      '託管執行個體已在回環位址啟動。原生身分核驗已通過，共用仍然關閉。供應商和安全通道需要另行設定。原連線未改變。';
+
+  @override
+  String get managed_server_unknown =>
+      '沒有經過驗證的結果。主機、金鑰、下載或回執可能無法使用，或帳號已變更。請勿重新安裝或啟動第二個副本。請使用同一個已驗證 SSH 帳號讀取現有回執。';
+
+  @override
+  String managed_server_refused(String reason) {
+    return '託管操作遭拒：$reason。尚未確認相容性或連線。';
+  }
+
+  @override
+  String get whats_new_531_managed_server =>
+      '可自願透過已驗證的 SSH 安裝獨立的 Ares 共用內容脈絡伺服器。現有伺服器、供應商和歷史紀錄保持不變。安裝和回環啟動分別需要同意；不會自動移轉或開放公開接聽。';
+
+  @override
+  String get ng_host_browser_trackpad => '觸控板';
+
+  @override
+  String get ng_host_browser_trackpad_hint => '拖曳以移動游標，輕觸以點擊。';
+
+  @override
+  String get ng_host_browser_click => '點擊';
+
+  @override
+  String get whats_new_531_html_files => 'HTML 檔案現在以算繪後的預覽開啟，並可切換檢視原始碼。';
+
+  @override
+  String get whats_new_531_group_completion =>
+      '在設有組長的群組中，已完成的工作會在聊天室限制內自動返回組長。需要更新後的伺服器。';
+
+  @override
+  String get whats_new_531_browser_precision =>
+      '遠端瀏覽器控制現已加入觸控板。更新後的瀏覽器外掛可保留準確的點擊位置。';
+
+  @override
+  String get group_hide_idle => '隱藏閒置/跳過紀錄';
+
+  @override
+  String get group_push_messages => '背景群組訊息';
+
+  @override
+  String get group_push_idle => '通知跳過事件（所有已訂閱群組）';
+
+  @override
+  String get group_push_disclosure =>
+      '請先在設定中啟用背景通知。需要更新後的伺服器，以及操作員對此房間的明確授權。更改選擇會更新加密同意，並捨棄先前的通知。';
+
+  @override
+  String get group_task_actions => '任務';
+
+  @override
+  String get group_task_create => '建立任務';
+
+  @override
+  String get group_task_assign => '分配 / 重新分配任務';
+
+  @override
+  String get group_task_board => '看板';
+
+  @override
+  String get group_task_card => '任務';
+
+  @override
+  String get group_task_title => '標題';
+
+  @override
+  String get group_task_description => '描述';
+
+  @override
+  String get group_task_agent => '智慧代理';
+
+  @override
+  String get group_task_close => '關閉';
+
+  @override
+  String get group_task_scheduling =>
+      '伺服器會排程已分配的任務。重新分配可能停止目前的執行者。儲存不表示智慧代理已開始執行。';
+
+  @override
+  String get group_task_board_only =>
+      '僅建立看板任務：此伺服器無法將手動建立的任務連結到此群組。看板和任務 ID 將顯示至此對話框關閉。';
+
+  @override
+  String get group_task_peer => '此伺服器的本機 Kanban API 不支援分配遠端智慧代理。';
+
+  @override
+  String get group_task_saved => '已儲存並驗證';
+
+  @override
+  String get group_task_failed => '無法使用或已變更。請關閉後重新開啟以更新權限和目標。';
+
+  @override
+  String get group_task_unverified => '無法驗證寫入結果。建立其他任務前請先檢查看板。';
+
+  @override
+  String get group_task_open_board => '開啟看板任務';
+
+  @override
+  String get ng_wheel_list_view => '列表檢視';
+
+  @override
+  String get ng_wheel_picker_view => '滾輪檢視';
+
+  @override
+  String get ng_wheel_previous => '上一個';
+
+  @override
+  String get ng_wheel_next => '下一個';
+
+  @override
+  String get maintenance_title => '透過 SSH 維護伺服器';
+
+  @override
+  String get maintenance_body =>
+      '更新現有伺服器，而非另建伺服器。已審核增量保留無關的供應商修改與設定。支援探索屬於您的 macOS launchd gateway 與 dashboard、正常的 Linux 使用者級 systemd 服務，以及經過驗證的手動原生 gateway。拒絕 Windows 伺服器以及未知或忙碌的程序。僅接受 ~/.hermes/hermes-agent 中的 750c82d8 基準。請使用此連線的主機名稱。暫存不會變更 Core。停止並套用與重新啟動需要分別核准。';
+
+  @override
+  String get maintenance_stage => '暫存已驗證增量';
+
+  @override
+  String get maintenance_stop_apply => '停止伺服器並套用';
+
+  @override
+  String get maintenance_activate => '核准重新啟動';
+
+  @override
+  String get maintenance_rollback => '還原已驗證檔案；保持伺服器停止';
+
+  @override
+  String get maintenance_staged => '已暫存。Core 未變更，伺服器未停止。';
+
+  @override
+  String get maintenance_applied => '已套用。伺服器已離線。重新啟動需要另外核准。';
+
+  @override
+  String get maintenance_activated => '已啟動，但尚未驗證已通過身分驗證的執行功能。請讀取回執，不要再次重新啟動。';
+
+  @override
+  String get maintenance_unknown =>
+      '結果不確定。請讀取已儲存的回執。不要重複執行修改操作。部分修改將維持停止狀態，需要擁有者審核。';
+
+  @override
+  String get maintenance_apply_consent =>
+      '這會讓 gateway、屬於您的 dashboard 與所有服務中的設定檔離線。使用原生停止命令，不核准中斷，也不變更程序管理器的關閉原則。僅在證明所有已知程序皆已停止後套用增量。忙碌、未知或衝突狀態皆會被拒絕。不自動重新啟動。核准停止並套用嗎？';
+
+  @override
+  String get maintenance_activate_consent =>
+      '以已驗證檔案重新啟動原來屬於您的服務嗎？Ares 將檢查實際執行程序與已通過身分驗證的 Core 功能。不會變更模型、供應商、設定或聊天室。';
+
+  @override
+  String get maintenance_restart_old => '核准重新啟動已還原的 Core';
+
+  @override
+  String get maintenance_restart_old_consent =>
+      '以精確還原的舊檔案重新啟動原來的服務嗎？Ares 將驗證舊雜湊與實際執行程序。這是還原操作，不代表新的 Core 功能已就緒。';
+
+  @override
+  String get maintenance_rolled_back_running =>
+      '已還原的 Core 正在執行且已驗證。不會標記為新功能已就緒。';
+
+  @override
+  String get maintenance_rolled_back_stopped =>
+      '舊檔案已還原並驗證。伺服器仍離線；重新啟動舊 Core 需要另外核准。';
+
+  @override
+  String get maintenance_new_action => '驗證已完成操作並允許新請求';
+
+  @override
+  String get maintenance_new_action_consent =>
+      '結束此已完成操作前，重新檢查最終回執、目前檔案雜湊與執行中的伺服器。不會停止、套用或重新啟動任何內容。未知或未完成的修改仍保持封鎖。新請求需要另外核准。';
+
+  @override
+  String get whats_new_532_kanban_bar =>
+      '群組聊天現已顯示常駐看板列（黃色表示進行中，紅色表示已封鎖），展開可檢視任務與代理，並在相容閘道支援時開啟經查驗的工作者聊天。';
+
+  @override
+  String get whats_new_532_group_activity =>
+      '群組活動展開清單現可列出所有運作中的代理，並改善鍵盤版面與更安全的導覽隔離。';
+
+  @override
+  String get maintenance_inspect => '檢查就緒狀態';
+
+  @override
+  String get maintenance_inspect_consent =>
+      '透過 SSH 執行唯讀就緒檢查？不會停止任何服務，也不會修改任何檔案。';
+
+  @override
+  String get maintenance_voice_not_needed =>
+      '就緒檢查通過。沒有獨立執行的 Voice 服務；請使用標準更新流程。';
+
+  @override
+  String get maintenance_voice_available =>
+      '就緒檢查通過。已知的閒置 Voice 服務可在維護期間暫時暫停，並在驗證啟用或回復後恢復。';
+
+  @override
+  String get maintenance_voice_busy =>
+      '就緒檢查發現伺服器或 Voice 服務正在處理工作。請等待閒置；未停止任何服務。';
+
+  @override
+  String get maintenance_voice_unsupported =>
+      '就緒檢查已封鎖。未知、外部或未驗證的服務或檔案無法使用 Voice 協作。';
+
+  @override
+  String get maintenance_voice_consent_checkbox =>
+      '在暫存前暫時暫停已驗證的 Voice 服務，並在驗證完成或取消後恢復';
+
+  @override
+  String get maintenance_stage_voice => '暫停 Voice 並暫存已驗證增量';
+
+  @override
+  String get maintenance_stage_voice_consent =>
+      '重新檢查所有基準檔案、擁有者綁定與閒置狀態，然後僅透過公開 CLI 停止已驗證的獨立 Voice 服務，再暫存備份。此步驟不會修改 Core 檔案。確認核准？';
+
+  @override
+  String get maintenance_voice_paused =>
+      '已驗證的 Voice 服務已為此維護操作暫停。請在驗證 Core 啟用、回復或取消後恢復。';
+
+  @override
+  String get maintenance_voice_restored => '已驗證的 Voice 服務已恢復並確認正在執行。';
+
+  @override
+  String get maintenance_voice_stopped_staging =>
+      'Voice 已停止，但在修改任何 Core 檔案前暫存遭到拒絕。Core 未變更；請使用恢復 Voice 進行復原。';
+
+  @override
+  String get maintenance_restore_voice => '恢復 Voice 服務';
+
+  @override
+  String get maintenance_restore_voice_consent =>
+      '在確認 Core 檔案與執行中的伺服器後，僅啟動已驗證的獨立 Voice 服務？Ares 會驗證新的 Voice 程序與狀態新鮮度，不會自動重試。';
+
+  @override
+  String get maintenance_cancel_restore_voice => '取消更新並恢復 Voice';
+
+  @override
+  String get maintenance_cancel_restore_voice_consent =>
+      '取消而不修改 Core，並僅恢復已驗證的獨立 Voice 服務？已儲存的維護收據會保留在記錄中供檢視。';
+
+  @override
+  String get maintenance_cancelled_voice_restored =>
+      '已在套用 Core 之前取消更新。舊版 Core 與已驗證的 Voice 服務皆在執行中。';
+
+  @override
+  String get maintenance_ux_title => '更新你的伺服器';
+
+  @override
+  String get maintenance_ux_benefit =>
+      '新增群組任務連結、完成報告及最大 256 MiB 的串流上傳。上傳超過 25 MiB 的檔案需要此伺服器更新。';
+
+  @override
+  String get maintenance_ux_target_label => '目標伺服器';
+
+  @override
+  String get maintenance_ux_not_checked => '尚未檢查';
+
+  @override
+  String get maintenance_ux_not_checked_hint =>
+      '檢查你的伺服器以開始。檢查為唯讀操作，不會停止服務或變更檔案。';
+
+  @override
+  String maintenance_ux_last_checked(String time) {
+    return '上次檢查時間：$time';
+  }
+
+  @override
+  String get maintenance_ux_saved_record_banner =>
+      '來自上次工作階段的本機紀錄 — 請重新檢查以確認伺服器目前狀態。';
+
+  @override
+  String get maintenance_ux_badge_not_checked => '尚未檢查';
+
+  @override
+  String get maintenance_ux_badge_checking => '進行中';
+
+  @override
+  String get maintenance_ux_badge_ready_to_prepare => '可以準備';
+
+  @override
+  String get maintenance_ux_badge_busy => '伺服器忙碌';
+
+  @override
+  String get maintenance_ux_badge_blocked => '未就緒';
+
+  @override
+  String get maintenance_ux_badge_prepared => '檔案已準備';
+
+  @override
+  String get maintenance_ux_badge_restart_required => '需要重新啟動';
+
+  @override
+  String get maintenance_ux_badge_awaiting_verify => '等待驗證';
+
+  @override
+  String get maintenance_ux_badge_voice_paused => 'Voice 已暫停';
+
+  @override
+  String get maintenance_ux_badge_updated => '已更新';
+
+  @override
+  String get maintenance_ux_badge_rolled_back => '已還原舊版本';
+
+  @override
+  String get maintenance_ux_badge_cancelled => '已取消更新';
+
+  @override
+  String get maintenance_ux_badge_uncertain => '需要檢查狀態';
+
+  @override
+  String get maintenance_ux_steps_heading => '更新步驟';
+
+  @override
+  String get maintenance_ux_step_check => '檢查';
+
+  @override
+  String get maintenance_ux_step_prepare => '準備';
+
+  @override
+  String get maintenance_ux_step_install => '安裝';
+
+  @override
+  String get maintenance_ux_step_restart => '重啟並驗證';
+
+  @override
+  String get maintenance_ux_step_restore_voice => '還原 Voice';
+
+  @override
+  String get maintenance_ux_phase_preparing => '正在準備驗證檢查...';
+
+  @override
+  String get maintenance_ux_phase_connecting => '正在透過 SSH 連線...';
+
+  @override
+  String get maintenance_ux_phase_sending => '正在傳送請求至伺服器...';
+
+  @override
+  String get maintenance_ux_phase_waiting => '正在等待伺服器結果...';
+
+  @override
+  String get maintenance_ux_phase_verifying => '正在驗證已認證的伺服器執行狀態...';
+
+  @override
+  String maintenance_ux_elapsed_seconds(int seconds) {
+    return '已用時：$seconds秒';
+  }
+
+  @override
+  String get maintenance_ux_cta_check => '檢查伺服器';
+
+  @override
+  String get maintenance_ux_cta_check_again => '重新檢查伺服器';
+
+  @override
+  String get maintenance_ux_cta_prepare => '準備更新';
+
+  @override
+  String get maintenance_ux_cta_prepare_voice => '暫停 Voice 並準備';
+
+  @override
+  String get maintenance_ux_cta_install => '停止伺服器並安裝';
+
+  @override
+  String get maintenance_ux_cta_restart => '重啟並驗證伺服器';
+
+  @override
+  String get maintenance_ux_cta_restore_voice => '還原 Voice 服務';
+
+  @override
+  String get maintenance_ux_cta_cancel_voice => '取消更新並還原 Voice';
+
+  @override
+  String get maintenance_ux_cta_check_status => '檢查更新狀態';
+
+  @override
+  String get maintenance_ux_cta_reconcile_voice => '檢查待處理的 Voice 狀態';
+
+  @override
+  String get maintenance_ux_cta_rollback => '還原至舊檔案';
+
+  @override
+  String get maintenance_ux_cta_restart_old => '重啟舊版本伺服器';
+
+  @override
+  String get maintenance_ux_cta_finish => '驗證並允許後續更新';
+
+  @override
+  String get maintenance_ux_cta_recheck => '重新檢查';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_body =>
+      '伺服器檢查通過。現在可準備更新備份，此步驟不會停止伺服器或修改 Core 檔案。';
+
+  @override
+  String get maintenance_ux_state_ready_prepare_voice_body =>
+      '伺服器檢查通過。獨立 Voice 服務目前閒置，可在更新期間安全暫停。準備階段不會修改 Core 檔案。';
+
+  @override
+  String get maintenance_ux_state_busy_body =>
+      '伺服器或 Voice 服務忙碌中。請等工作完成後再檢查。未停止任何服務或修改檔案。';
+
+  @override
+  String get maintenance_ux_state_unsupported_body =>
+      '此伺服器設定目前不支援自動更新。未停止任何服務或修改檔案。';
+
+  @override
+  String get maintenance_ux_state_staged_body =>
+      '更新檔案已準備完成。伺服器仍維持舊版本運行。安裝會短暫停止伺服器，重啟需要另外確認。';
+
+  @override
+  String get maintenance_ux_state_staged_voice_note =>
+      'Voice 服務已為此更新暫停。你可以立即安裝，或取消並還原 Voice（不修改 Core）。';
+
+  @override
+  String get maintenance_ux_state_voice_stopped_body =>
+      'Voice 已暫停，但在修改 Core 前準備遭到拒絕。Core 未變更，請立即還原 Voice。';
+
+  @override
+  String get maintenance_ux_state_applied_body =>
+      '更新檔案已安裝，伺服器目前離線。請批准重新啟動以恢復上線並驗證功能。';
+
+  @override
+  String get maintenance_ux_state_activated_body =>
+      '伺服器已重新啟動，但新功能尚未確認。請檢查更新狀態，切勿再次重啟。';
+
+  @override
+  String get maintenance_ux_state_core_verified_voice_body =>
+      '伺服器更新已驗證，但 Voice 仍處於暫停狀態。請還原 Voice 以完成更新。';
+
+  @override
+  String get maintenance_ux_state_ready_body =>
+      '你的伺服器已更新並驗證通過。群組任務連結與完成功能現已可用。';
+
+  @override
+  String get maintenance_ux_state_ready_voice_note => '你的 Voice 服務也已還原並確認執行中。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_stopped_body =>
+      '舊版伺服器檔案已還原並驗證。伺服器目前離線且未更新。準備好後請重啟舊版本伺服器。';
+
+  @override
+  String get maintenance_ux_state_rolled_back_running_body =>
+      '伺服器正在執行已還原的舊版本。新更新尚未安裝。';
+
+  @override
+  String get maintenance_ux_state_cancelled_body =>
+      '更新已在修改 Core 前取消。舊版伺服器與 Voice 服務皆在執行。';
+
+  @override
+  String get maintenance_ux_state_pending_local_body =>
+      '在此裝置發現先前的更新紀錄。這是本機紀錄而非即時狀態 — 請先檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_state_unknown_body =>
+      '無法確認上一步結果。請勿重複操作，先檢查伺服器保存的回執。';
+
+  @override
+  String get maintenance_ux_state_refused_body => '為保護你的安裝，伺服器拒絕了此步驟。請檢視下方原因。';
+
+  @override
+  String maintenance_ux_ssh_body(String host) {
+    return '透過 SSH 登入 $host。你的密碼僅使用一次，絕不儲存。';
+  }
+
+  @override
+  String maintenance_ux_ssh_host_helper(String host) {
+    return '必須符合此伺服器主機：$host';
+  }
+
+  @override
+  String maintenance_ux_confirm_target(String target) {
+    return '目標：$target';
+  }
+
+  @override
+  String get maintenance_ux_confirm_inspect => '對此伺服器執行唯讀檢查？不會停止服務或修改檔案。';
+
+  @override
+  String get maintenance_ux_confirm_stage =>
+      '在此伺服器準備已驗證的更新備份？伺服器保持上線且 Core 檔案不變。';
+
+  @override
+  String get maintenance_ux_confirm_stage_voice =>
+      '暫停閒置的 Voice 服務並準備更新備份？此步驟不修改 Core 檔案。';
+
+  @override
+  String get maintenance_ux_confirm_apply =>
+      '暫時停止伺服器與控制台以安裝更新檔案？設定、模型與房間會保留。重啟需另外確認。';
+
+  @override
+  String get maintenance_ux_confirm_activate =>
+      '使用更新檔案重啟伺服器並驗證群組任務功能？設定、模型與房間維持不變。';
+
+  @override
+  String get maintenance_ux_confirm_restore_voice => '重新啟動獨立 Voice 服務並驗證運作？';
+
+  @override
+  String get maintenance_ux_confirm_cancel_voice =>
+      '不修改 Core 檔案，取消更新並重啟 Voice 服務？';
+
+  @override
+  String get maintenance_ux_confirm_receipt => '讀取伺服器保存的更新回執？此為唯讀操作，不會變更任何內容。';
+
+  @override
+  String get maintenance_ux_confirm_reconcile_voice =>
+      '在不重複執行的情況下檢查待處理的 Voice 步驟？不會停止或啟動任何服務。';
+
+  @override
+  String get maintenance_ux_confirm_rollback => '還原舊版 Core 檔案並維持伺服器離線？重啟需另外確認。';
+
+  @override
+  String get maintenance_ux_confirm_restart_old => '使用還原的舊版本重啟伺服器？新更新不會啟用。';
+
+  @override
+  String get maintenance_ux_confirm_renew => '驗證已完成的更新並清除此紀錄？不會停止或重啟任何服務。';
+
+  @override
+  String get maintenance_ux_err_wrong_host_title => '輸入的伺服器主機不正確';
+
+  @override
+  String maintenance_ux_err_wrong_host_body(String host) {
+    return '此連線需要確切主機 $host。請在 SSH 對話框輸入 $host。未做任何變更。';
+  }
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_title => 'SSH 資訊無效';
+
+  @override
+  String get maintenance_ux_err_invalid_ssh_body =>
+      '請檢查主機、連接埠、使用者名稱與 SHA256 指紋格式後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_missing_password_title => '需要 SSH 密碼';
+
+  @override
+  String get maintenance_ux_err_missing_password_body =>
+      '請輸入 SSH 密碼以連線。密碼絕不儲存。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_host_key_title => 'SSH 主機金鑰指紋不符';
+
+  @override
+  String get maintenance_ux_err_host_key_body => '伺服器金鑰與輸入的指紋不符。請核實後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_auth_title => 'SSH 登入失敗';
+
+  @override
+  String get maintenance_ux_err_auth_body => '請檢查 SSH 使用者名稱與密碼後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_connection_title => '無法連線至伺服器';
+
+  @override
+  String get maintenance_ux_err_connection_body_readonly =>
+      '請確認伺服器在線上且網路可達後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_connection_body_uncertain =>
+      '送出更新步驟後連線中斷。切勿假設伺服器未變 — 請先檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_timeout_title => '伺服器回應逾時';
+
+  @override
+  String get maintenance_ux_err_timeout_body_readonly =>
+      '檢查逾時未完成。請檢查網路後重試。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_timeout_body_uncertain =>
+      '請求送出後逾時。繼續前請先檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_target_changed_title => 'SSH 目標或紀錄已變更';
+
+  @override
+  String get maintenance_ux_err_target_changed_body =>
+      '請使用開始更新時的同一 SSH 主機、連接埠、使用者與指紋，或先重新檢查。';
+
+  @override
+  String get maintenance_ux_err_diff_release_title => '有其他版本的未完成更新';
+
+  @override
+  String get maintenance_ux_err_diff_release_body => '開始新更新前，請先檢查更新狀態以完成先前紀錄。';
+
+  @override
+  String get maintenance_ux_err_blocked_title => '已封鎖操作以保護伺服器';
+
+  @override
+  String get maintenance_ux_err_blocked_body => '已有未完成的更新紀錄。請檢查更新狀態而非重複執行。';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_title => '必須先還原 Voice 服務';
+
+  @override
+  String get maintenance_ux_err_voice_not_restored_body =>
+      '結束此更新紀錄前，請先還原暫停的 Voice 服務。';
+
+  @override
+  String get maintenance_ux_err_unverified_title => '無法驗證執行中的伺服器';
+
+  @override
+  String get maintenance_ux_err_unverified_body =>
+      '無法透過認證連線確認伺服器程序。請待啟動完成後檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_malformed_title => '無法驗證伺服器回應';
+
+  @override
+  String get maintenance_ux_err_malformed_body_readonly =>
+      '伺服器回傳了無法讀取或不符的回執。未做任何變更。';
+
+  @override
+  String get maintenance_ux_err_malformed_body_uncertain =>
+      '步驟送出後回傳了無法讀取的回執。繼續前請檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_err_stale_title => '活動伺服器連線已切換';
+
+  @override
+  String get maintenance_ux_err_stale_body => '請返回「伺服器外掛」並為目前伺服器重新開啟此畫面。';
+
+  @override
+  String get maintenance_ux_err_unknown_title => '發生錯誤';
+
+  @override
+  String get maintenance_ux_err_unknown_body_readonly =>
+      '無法完成檢查。未對伺服器做任何變更。你可在下方複製安全的診斷報告。';
+
+  @override
+  String get maintenance_ux_err_unknown_body_uncertain =>
+      '在收到確認前步驟已結束。繼續前請檢查更新狀態。';
+
+  @override
+  String get maintenance_ux_reason_busy => '伺服器或 Voice 服務正在執行活動任務。';
+
+  @override
+  String get maintenance_ux_reason_other_gateway => '此伺服器上正執行另一個閘道程序。';
+
+  @override
+  String get maintenance_ux_reason_unsupported_env => '此伺服器安裝或服務管理員不支援自動更新。';
+
+  @override
+  String get maintenance_ux_reason_baseline => '伺服器目前檔案與預期基準版本不符。';
+
+  @override
+  String get maintenance_ux_reason_lifecycle => '伺服器未確認正常停止或啟動。';
+
+  @override
+  String get maintenance_ux_reason_voice_unavail => '無法自動控制獨立 Voice 服務。';
+
+  @override
+  String get maintenance_ux_reason_generic => '為保護你的設定，伺服器拒絕了此步驟。';
+
+  @override
+  String get maintenance_ux_details_title => '技術詳情與還原';
+
+  @override
+  String get maintenance_ux_copy_diagnostic => '複製診斷報告';
+
+  @override
+  String get maintenance_ux_diagnostic_copied => '已複製診斷報告（不含密碼）。';
+
+  @override
+  String get maintenance_ux_details_version => '更新版本';
+
+  @override
+  String get maintenance_ux_details_action_id => '操作 ID';
+
+  @override
+  String get maintenance_ux_details_raw_state => '原始狀態';
+
+  @override
+  String get maintenance_ux_details_raw_code => '診斷代碼';
+
+  @override
+  String get maintenance_ux_details_recovery => '還原操作';
+
+  @override
+  String get whats_new_533_guided_maintenance =>
+      '透過經查驗的 SSH 進行引導式伺服器維護時，現可顯示真實步驟進度、清楚的錯誤說明與安全的下一步操作，並持續為每個步驟保留明確核准。';
+
+  @override
+  String get whats_new_533_group_labels_files =>
+      '群組聊天現可準確顯示伺服器提供的作者標籤，並將群組檔案顯示為附帶儲存與分享操作的卡片。';
+
+  @override
+  String get ng_room_sender_automated => '自動更新';
+
+  @override
+  String get ng_room_sender_unknown => '未知傳送者';
+
+  @override
+  String get ng_room_media_unavailable => '檔案無法使用';
+
+  @override
+  String get ng_room_media_unavailable_origin => '此傳送者的檔案在目前閘道上無法使用。';
+
+  @override
+  String get attachment_unauthorized => '無權下載此檔案。';
+
+  @override
+  String get attachment_not_found => '在閘道上找不到此檔案。';
+
+  @override
+  String get attachment_download_cancelled => '已取消下載。';
+
+  @override
+  String get attachment_cancel_download => '取消下載';
+
+  @override
+  String get attachment_save_file => '儲存檔案';
+
+  @override
+  String attachment_kanban_label(String id) {
+    return '看板附件 #$id';
+  }
+
+  @override
+  String ng_board_upload_too_large(int limitMb) {
+    return '檔案超過 $limitMb MB 的上傳上限。';
+  }
+
+  @override
+  String ng_board_upload_memory_limit(int limitMb) {
+    return '此瀏覽器僅支援在記憶體中上傳不超過 $limitMb MB 的檔案。';
+  }
+
+  @override
+  String get whats_new_534_free_models_deadline =>
+      '免費模型背景檢查現在會在時間預算到期時確實停止，不再發出額外的機器人請求。';
+
+  @override
+  String get whats_new_534_video_cleanup => '影片預覽現在會安全清理其暫存檔案。';
 }

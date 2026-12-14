@@ -1,0 +1,12 @@
+    NotificationRecord(0x0d1a1661: pkg=com.hermesagent.hermes_android.dev user=UserHandle{0} id=378156052 tag=null importance=3 key=0|com.hermesagent.hermes_android.dev|378156052|null|10208: Notification(channel=hermes_notices shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE))
+      opPkg=com.hermesagent.hermes_android.dev
+      icon=Icon(typ=RESOURCE pkg=com.hermesagent.hermes_android.dev id=0x7f070066)
+      key=0|com.hermesagent.hermes_android.dev|378156052|null|10208
+      groupKey=0|com.hermesagent.hermes_android.dev|378156052|null|10208
+            contentIntent=PendingIntent{6f34586: PendingIntentRecord{6687ad6 com.hermesagent.hermes_android.dev startActivity (allowlist: 50de292:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+                android.title=String (New free model on OpenRouter)
+                android.appInfo=ApplicationInfo (ApplicationInfo{679e47 com.hermesagent.hermes_android.dev})
+      mSoundNotificationKey=0|com.hermesagent.hermes_android.dev|378156052|null|10208
+      mVibrateNotificationKey=0|com.hermesagent.hermes_android.dev|378156052|null|10208
+      AppSettings: com.hermesagent.hermes_android.dev (10208) importance=DEFAULT userSet=false
+      key='com.hermesagent.hermes_android.dev',

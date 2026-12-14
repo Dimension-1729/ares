@@ -5,11 +5,13 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show ChangeNotifier;
 import 'package:flutter/services.dart' show MethodChannel;
+import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../utils/media_tags.dart';
-import 'connection_manager.dart' show DownloadSizeLimitException;
+import 'connection_manager.dart'
+    show DashboardHttpException, DownloadSizeLimitException;
 import 'remote_files_client.dart';
 
 enum AttachmentFeedback {
@@ -18,6 +20,9 @@ enum AttachmentFeedback {
 
   /// Over [maxLargeAttachmentBytes] (1 GiB); only the dashboard can fetch it.
   overPhoneLimit,
+  unauthorized,
+  notFound,
+  cancelled,
   downloadFailed,
   saved,
   saveCancelled,
@@ -74,6 +79,8 @@ class AttachmentController extends ChangeNotifier {
   int? _largeTotal;
   Completer<Uint8List?>? _download;
   RemoteFilesClient? _activeClient;
+  RemoteFilesClient? _largeClient;
+  String? _resolvedFilename;
   var _generation = 0;
   var _active = true;
   var _acting = false;
@@ -85,6 +92,68 @@ class AttachmentController extends ChangeNotifier {
   bool get loading => _download != null;
   bool get acting => _acting;
   AttachmentFeedback? get feedback => _feedback;
+  String get effectiveFilename => _resolvedFilename ?? ref.filename;
+  MediaTagRef get effectiveRef => _resolvedFilename == null
+      ? ref
+      : MediaTagRef(
+          path: ref.path,
+          quoted: ref.quoted,
+          suggestedFilename: _resolvedFilename,
+          byteSize: ref.byteSize,
+        );
+
+  static String? _cleanResolvedFilename(String? candidate) {
+    if (candidate == null) return null;
+    final clean = candidate
+        .split(RegExp(r'[/\\]'))
+        .last
+        .replaceAll(RegExp(r'[\x00-\x1f\x7f]'), '')
+        .trim();
+    if (clean.isEmpty || clean == '.' || clean == '..') return null;
+    return clean;
+  }
+
+  void _adoptFilename(String? candidate) {
+    // Only adopt a server-supplied Content-Disposition filename when the
+    // reference itself has no concrete file extension (e.g. an opaque
+    // `/api/plugins/kanban/attachments/221` URL). Never let a server header
+    // rename a concrete file reference like `report.csv` or `generated.png`.
+    if (ref.extension.isNotEmpty) return;
+    final clean = _cleanResolvedFilename(candidate);
+    if (clean == null) return;
+    // Do not overwrite a meaningful name with a generic fallback.
+    if (clean == 'attachment' && ref.filename != 'attachment') return;
+    _resolvedFilename = clean;
+  }
+
+  static AttachmentFeedback _classifyError(
+    Object error, {
+    required bool largeStream,
+  }) {
+    if (error is DownloadSizeLimitException) {
+      return largeStream
+          ? AttachmentFeedback.overPhoneLimit
+          : AttachmentFeedback.downloadedTooLarge;
+    }
+    if (error is DashboardHttpException) {
+      if (error.statusCode == 401 || error.statusCode == 403) {
+        return AttachmentFeedback.unauthorized;
+      }
+      if (error.statusCode == 404) {
+        return AttachmentFeedback.notFound;
+      }
+    }
+    if (error is http.ClientException) {
+      final msg = error.message;
+      if (msg.contains('HTTP 401') || msg.contains('HTTP 403')) {
+        return AttachmentFeedback.unauthorized;
+      }
+      if (msg.contains('HTTP 404')) {
+        return AttachmentFeedback.notFound;
+      }
+    }
+    return AttachmentFeedback.downloadFailed;
+  }
 
   /// 0..1 while a large delivery streams to disk with a known length.
   double? get largeProgress {
@@ -121,6 +190,7 @@ class AttachmentController extends ChangeNotifier {
       if (client is RemoteFilesClient) _activeClient = client;
       final result = await client.download(ref.path);
       if (!_current(generation)) return;
+      _adoptFilename(result.filename);
       // The real client caps the streaming response. This second check also
       // protects previews/native rendering from custom data sources.
       if (result.bytes.length > maxAttachmentDownloadBytes) {
@@ -131,9 +201,7 @@ class AttachmentController extends ChangeNotifier {
     } catch (error) {
       if (!_current(generation)) return;
       lastError = error;
-      _feedback = error is DownloadSizeLimitException
-          ? AttachmentFeedback.downloadedTooLarge
-          : AttachmentFeedback.downloadFailed;
+      _feedback = _classifyError(error, largeStream: false);
     } finally {
       if (client is RemoteFilesClient && identical(_activeClient, client)) {
         _activeClient = null;
@@ -165,10 +233,13 @@ class AttachmentController extends ChangeNotifier {
     try {
       client = filesClient();
       if (client is! RemoteFileStreamingSource) return null;
+      if (client is RemoteFilesClient) _largeClient = client;
       final root = await getTemporaryDirectory();
       if (!_current(generation)) return null;
       directory = await root.createTemp('hermes-attachment-large-');
-      final file = File('${directory.path}/${_safeFilename(ref.filename)}');
+      final initialFile = File(
+        '${directory.path}/${_safeFilename(effectiveFilename)}',
+      );
       _largeReceived = 0;
       _largeTotal = null;
       _feedback = null;
@@ -176,7 +247,7 @@ class AttachmentController extends ChangeNotifier {
       notifyListeners();
       final name = await (client as RemoteFileStreamingSource).downloadToFile(
         ref.path,
-        file,
+        initialFile,
         isCancelled: () => !_current(generation),
         onProgress: (received, total) {
           if (!_current(generation)) return;
@@ -193,18 +264,34 @@ class AttachmentController extends ChangeNotifier {
         await _deleteDirectory(directory);
         return null;
       }
+      _adoptFilename(name);
+      var finalFile = initialFile;
+      final resolvedSafe = _safeFilename(effectiveFilename);
+      final targetPath = '${directory.path}/$resolvedSafe';
+      if (finalFile.path != targetPath && await finalFile.exists()) {
+        try {
+          finalFile = await finalFile.rename(targetPath);
+        } catch (_) {
+          // Keep the downloaded file if rename fails on a restrictive FS.
+        }
+      }
+      if (!_current(generation)) {
+        await _deleteDirectory(directory);
+        return null;
+      }
       _largeDirectory = directory;
-      return _largeFile = file;
+      return _largeFile = finalFile;
     } catch (error) {
       if (directory != null) await _deleteDirectory(directory);
       if (!_current(generation)) return null;
       lastError = error;
-      _feedback = error is DownloadSizeLimitException
-          ? AttachmentFeedback.overPhoneLimit
-          : AttachmentFeedback.downloadFailed;
+      _feedback = _classifyError(error, largeStream: true);
       return null;
     } finally {
-      if (client is RemoteFilesClient) client.close();
+      if (client is RemoteFilesClient) {
+        if (identical(_largeClient, client)) _largeClient = null;
+        client.close();
+      }
       if (_current(generation)) {
         _largeDownload = null;
         _largeReceived = null;
@@ -212,6 +299,29 @@ class AttachmentController extends ChangeNotifier {
         notifyListeners();
       }
     }
+  }
+
+  /// Cancels any active preview or streamed download immediately and cleans up
+  /// partial temp state.
+  void cancel() {
+    if (!_active) return;
+    if (_download == null && _largeDownload == null && !_acting) return;
+    _generation++;
+    final activeClient = _activeClient;
+    _activeClient = null;
+    activeClient?.close();
+    final largeClient = _largeClient;
+    _largeClient = null;
+    largeClient?.close();
+    final download = _download;
+    _download = null;
+    if (download != null && !download.isCompleted) download.complete(null);
+    _largeDownload = null;
+    _largeReceived = null;
+    _largeTotal = null;
+    _acting = false;
+    _feedback = AttachmentFeedback.cancelled;
+    notifyListeners();
   }
 
   Future<void> save({
@@ -222,17 +332,21 @@ class AttachmentController extends ChangeNotifier {
     final generation = _generation;
     bool current() => _current(generation) && (isOwnerCurrent?.call() ?? true);
     if (!current()) return;
+    final alreadyTooLarge = _shouldStreamLarge() || _largeFile != null;
     _acting = true;
     _feedback = null;
     notifyListeners();
     try {
-      final bytes = await ensureBytes();
+      final bytes = alreadyTooLarge ? null : await ensureBytes();
       if (!current()) return;
       if (bytes == null) {
-        if (!_shouldStreamLarge()) return;
+        if (!alreadyTooLarge && !_shouldStreamLarge()) return;
         final file = await _ensureLargeFile(generation);
         if (!current() || file == null) return;
-        final destination = await _fileSaveHandler(file: file, ref: ref);
+        final destination = await _fileSaveHandler(
+          file: file,
+          ref: effectiveRef,
+        );
         if (!current()) return;
         _feedback = destination == null || destination.isEmpty
             ? AttachmentFeedback.saveCancelled
@@ -243,7 +357,7 @@ class AttachmentController extends ChangeNotifier {
       // just a destination-path picker, and a null destination means Cancel.
       final destination = await FilePicker.saveFile(
         dialogTitle: dialogTitle,
-        fileName: ref.filename,
+        fileName: effectiveRef.filename,
         type: FileType.any,
         bytes: bytes,
       );
@@ -268,20 +382,29 @@ class AttachmentController extends ChangeNotifier {
     final generation = _generation;
     bool current() => _current(generation) && (isOwnerCurrent?.call() ?? true);
     if (!current()) return;
+    final alreadyTooLarge = _shouldStreamLarge() || _largeFile != null;
     _acting = true;
     _feedback = null;
     notifyListeners();
     try {
-      final bytes = await ensureBytes();
+      final bytes = alreadyTooLarge ? null : await ensureBytes();
       if (!current()) return;
       if (bytes == null) {
-        if (!_shouldStreamLarge()) return;
+        if (!alreadyTooLarge && !_shouldStreamLarge()) return;
         final file = await _ensureLargeFile(generation);
         if (!current() || file == null) return;
-        await _fileShareHandler(file: file, ref: ref, isCurrent: current);
+        await _fileShareHandler(
+          file: file,
+          ref: effectiveRef,
+          isCurrent: current,
+        );
         return;
       }
-      await _shareHandler(bytes: bytes, ref: ref, isCurrent: current);
+      await _shareHandler(
+        bytes: bytes,
+        ref: effectiveRef,
+        isCurrent: current,
+      );
       if (!current()) return;
     } catch (error) {
       if (!current()) return;
@@ -303,6 +426,9 @@ class AttachmentController extends ChangeNotifier {
     final client = _activeClient;
     _activeClient = null;
     client?.close();
+    final largeClient = _largeClient;
+    _largeClient = null;
+    largeClient?.close();
     final download = _download;
     _download = null;
     if (download != null && !download.isCompleted) download.complete(null);

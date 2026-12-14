@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "full-private-candidate",
+  "abi": "arm64-v8a",
+  "target_platform": "android-arm64",
+  "split_per_abi": false,
+  "environment": {
+    "ARES_BUILD_PROFILE": "full-private-candidate",
+    "ARES_LOCAL_RUNTIME": "true",
+    "ARES_EMBEDDED_TAILSCALE": "true",
+    "ARES_GITHUB_UPGRADE": "true",
+    "ARES_PLAY_BUILD": "false",
+    "ARES_PARKED_AUTOMOTIVE": "false"
+  },
+  "dart_defines": {
+    "ARES_LOCAL_RUNTIME": "true",
+    "ARES_EMBEDDED_TAILSCALE": "true",
+    "ARES_PLAY_BUILD": "false",
+    "ARES_PARKED_AUTOMOTIVE": "false"
+  },
+  "candidate_package": "com.hermesagent.hermes_android",
+  "proof_package": "com.hermesagent.ares.localdebug"
+}

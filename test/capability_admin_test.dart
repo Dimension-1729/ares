@@ -25,7 +25,7 @@ void main() {
     expect(calls, ['GET skills/hub/scan']);
   });
 
-  test('a caution scan waits for an explicit force', () async {
+  test('a caution scan refuses remote install even when force is requested', () async {
     final calls = <String>[];
     final admin = _admin(
       calls,
@@ -46,11 +46,11 @@ void main() {
 
     expect(held.installed, isFalse);
     expect(held.scan.caution, isTrue);
-    expect(forced.installed, isTrue);
+    expect(forced.installed, isFalse);
+    expect(forced.scan.caution, isTrue);
     expect(calls, [
       'GET skills/hub/scan',
       'GET skills/hub/scan',
-      'POST skills/hub/install',
     ]);
   });
 

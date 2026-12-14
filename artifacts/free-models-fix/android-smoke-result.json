@@ -1,0 +1,12 @@
+{
+  "serial": "emulator-5582",
+  "source_commit": "174b8c8ec8aa58472768f439e1e11092fc98c2ea",
+  "apk_sha256": "1af9edca95a2f47b9c3b65fc70e2d1442f352b79fb2d7bb247771acc683da71c",
+  "avd": "AresShowcase35",
+  "production_entrypoint": true,
+  "silent_seed": true,
+  "physical_local_alert_from_controlled_baseline_delta": true,
+  "model_id": "meta/muse-ember-1.1:free",
+  "optout_preflight_cancelled_job": true,
+  "limits": "Loopback metadata fixture; real public catalogue. Forced OS job invocation, not natural timing or physical-device force-stop delivery."
+}

@@ -396,6 +396,48 @@ class CanonicalWire {
     return id is String && _prompts.remove(id) != null ? id : null;
   }
 
+  /// Drops cached approval prompts matching an `approval.cancelled` broadcast
+  /// (`hermes-agent/tui_gateway/contracts/events.py:605-622`). When
+  /// [requestIds] is non-empty, only those ids are cleared (sparing a newer
+  /// prompt on the same session); when empty, every approval for [sessionId]
+  /// is cleared. Returns the removed prompt ids.
+  List<String> cancelApprovals({
+    required String sessionId,
+    Iterable<String> requestIds = const [],
+  }) {
+    final ids = requestIds.toSet();
+    final removed = <String>[];
+    _prompts.removeWhere((id, prompt) {
+      if (prompt.kind != 'approval') return false;
+      if (sessionId.isNotEmpty && prompt.sessionId != sessionId) return false;
+      if (ids.isNotEmpty && !ids.contains(id)) return false;
+      removed.add(id);
+      return true;
+    });
+    return removed;
+  }
+
+  /// Drops all cached canonical state for a reclaimed runtime session
+  /// (`session.reclaimed`, `events.py:594-602`), so stale revisions, prompts
+  /// and pending edits cannot outlive the reaped runtime.
+  void clearSession(String sessionId) {
+    if (sessionId.isEmpty) return;
+    _prompts.removeWhere((_, prompt) => prompt.sessionId == sessionId);
+    _revisions.removeWhere((owner, _) {
+      final parts = jsonDecode(owner) as List;
+      return parts.length >= 2 && parts[1] == sessionId;
+    });
+    _mutations.removeWhere(
+      (_, mutation) => mutation['session_id'] == sessionId,
+    );
+    _modelConfirmations.removeWhere((key, _) {
+      final parts = jsonDecode(key) as List;
+      if (parts.isEmpty) return false;
+      final owner = jsonDecode(parts.first as String) as List;
+      return owner.length >= 2 && owner[1] == sessionId;
+    });
+  }
+
   /// Revisions the owner announces between this socket's own requests:
   /// `session.info` states it, `session.updated` is another viewer's
   /// committed edit (never moves it backwards).
@@ -681,6 +723,13 @@ class CanonicalWire {
         return same({...params, 'submission_id': _newId()});
       case 'bot_relay.deliver':
         return same(_botDelivery(params));
+      case 'client.hello' || 'runtime.describe' || 'gateway.capabilities':
+        // Connection-scoped closed contracts that forbid `profile`.
+        if (!params.containsKey('profile')) return same();
+        return same({
+          for (final entry in params.entries)
+            if (entry.key != 'profile') entry.key: entry.value,
+        });
     }
     final owner = params['owner'];
     if (canonicalUnservedMethods.contains(method) ||

@@ -101,8 +101,16 @@ List<String> checkCatalogs({String directory = 'lib/l10n'}) {
         .where((key) => !key.startsWith('@'))
         .toList();
     if (actualOrder.join('\n') != keys.join('\n')) {
+      var position = 0;
+      while (position < actualOrder.length &&
+          position < keys.length &&
+          actualOrder[position] == keys[position]) {
+        position++;
+      }
       failures.add(
-        '${file.path}: message keys missing, extra or out of source order',
+        '${file.path}: message keys missing, extra or out of source order '
+        '(at $position: expected ${position < keys.length ? keys[position] : '<end>'}, '
+        'found ${position < actualOrder.length ? actualOrder[position] : '<end>'})',
       );
     }
     for (final key in keys) {
@@ -134,8 +142,8 @@ List<String> checkCatalogs({String directory = 'lib/l10n'}) {
       }
     }
   }
-  if (catalogs.length != 13) {
-    failures.add('Expected 13 translated catalogs, found ${catalogs.length}');
+  if (catalogs.length != 14) {
+    failures.add('Expected 14 translated catalogs, found ${catalogs.length}');
   }
   return failures;
 }
@@ -147,7 +155,7 @@ void main() {
     exitCode = 1;
   } else {
     stdout.writeln(
-      'All 13 locales: complete source-ordered keys and matching placeholders/ICU structure.',
+      'All 14 locales: complete source-ordered keys and matching placeholders/ICU structure.',
     );
   }
 }

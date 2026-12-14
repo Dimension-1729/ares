@@ -1,0 +1,7 @@
+Running job [FORCED]
+
+--------- beginning of main
+12-11 13:07:49.693  4650  4650 I AresFreeModels: JobScheduler headless start
+12-11 13:07:49.754  4650  4668 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-11 13:07:49.959  4650  4650 I flutter : FreeModels headless Dart entrypoint
+12-11 13:07:50.420  4650  4650 I AresFreeModels: Headless cleanup; reschedule=false

@@ -9,6 +9,7 @@ import 'tailnet_settings.dart';
 
 const bool tailnetNativeBuildEnabled = bool.fromEnvironment(
   'ARES_EMBEDDED_TAILSCALE',
+  defaultValue: true,
 );
 
 final class TailnetNodeStatus {

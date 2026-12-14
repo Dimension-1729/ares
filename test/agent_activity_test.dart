@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/bots/agent_activity.dart';
+import 'package:hermes_android/nextgen/data/agent_activity_feed.dart';
 import 'package:hermes_android/core/bots/pantheon.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
@@ -34,6 +35,45 @@ void main() {
   });
 
   group('board', () {
+    test(
+      'scoped source reports aggregate by profile, not transcript row key',
+      () {
+        final scoped = NgAgentActivityFeed.boardForConnection(
+          botsReviewConnection,
+        );
+        scoped.reset();
+        final first = Object(), second = Object();
+        scoped.reportSource(
+          'researchbot',
+          source: first,
+          running: true,
+          waiting: false,
+          failed: false,
+        );
+        scoped.reportSource(
+          'researchbot',
+          source: second,
+          running: false,
+          waiting: true,
+          failed: false,
+        );
+        expect(scoped.of('researchbot', const []), AgentActivity.waiting);
+        scoped.closeSource('researchbot', source: second);
+        expect(scoped.of('researchbot', const []), AgentActivity.working);
+        scoped.reportSource(
+          'researchbot',
+          source: first,
+          running: false,
+          waiting: false,
+          failed: true,
+        );
+        scoped.closeSource('researchbot', source: first);
+        expect(scoped.of('researchbot', const []), AgentActivity.error);
+        expect(board.of('researchbot', const []), AgentActivity.idle);
+        scoped.reset();
+      },
+    );
+
     test('reads Hermes session.active_list by stored session id', () {
       final live = AgentActivityBoard.parseActiveList({
         'sessions': [
@@ -192,6 +232,10 @@ void main() {
     tester.view.physicalSize = const Size(900, 1400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
+    final scopedBoard = NgAgentActivityFeed.boardForConnection(
+      botsReviewConnection,
+    );
+    scopedBoard.reset();
     final gateway = BotsReviewGateway();
     final owner = botsReviewOwner(gateway);
     addTearDown(owner.close);
@@ -213,8 +257,21 @@ void main() {
       failed: false,
     );
     await tester.pump();
+    expect(
+      face().activity,
+      AgentActivity.idle,
+      reason: 'unscoped activity cannot cross into this owner',
+    );
+    board.reset();
+    scopedBoard.reportChat(
+      'researchbot',
+      running: true,
+      waiting: false,
+      failed: false,
+    );
+    await tester.pump();
     expect(face().activity, AgentActivity.working);
-    board.reportChat(
+    scopedBoard.reportChat(
       'researchbot',
       running: false,
       waiting: true,
@@ -222,7 +279,7 @@ void main() {
     );
     await tester.pump();
     expect(face().activity, AgentActivity.waiting);
-    board.reportChat(
+    scopedBoard.reportChat(
       'researchbot',
       running: false,
       waiting: false,
@@ -230,7 +287,7 @@ void main() {
     );
     await tester.pump();
     expect(face().activity, AgentActivity.error);
-    board.reset();
+    scopedBoard.reset();
     await tester.pump();
     await tester.pumpWidget(const SizedBox());
   });

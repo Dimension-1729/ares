@@ -1,0 +1,51 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/discover-update-crash/test/discover_update_check_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: unknown plugin results do not claim everything is up to date
+00:00 +1: server failure is inline, retryable and never exposes private error detail
+00:01 +2: malformed skill update envelope is a recoverable error not fake up-to-date
+00:01 +3: plugin check stays single-flight while refreshing installed inventory
+00:01 +4: captured check callback cannot issue a request after controller disposal
+00:01 +5: skills: 401 is safe and never a fake successful check
+00:01 +6: skills: 403 is safe and never a fake successful check
+00:01 +7: skills: 404 is safe and never a fake successful check
+00:01 +8: skills: 405 is safe and never a fake successful check
+00:01 +9: skills: 500 is safe and never a fake successful check
+00:01 +10: skills: 504 is safe and never a fake successful check
+00:01 +11: skills: timeout is safe and never a fake successful check
+00:02 +12: skills: disconnect is safe and never a fake successful check
+00:02 +13: skills: missing is safe and never a fake successful check
+00:02 +14: skills: null is safe and never a fake successful check
+00:02 +15: skills: mixed is safe and never a fake successful check
+00:02 +16: skills: bad-field is safe and never a fake successful check
+00:02 +17: plugins: 401 is safe and never a fake successful check
+00:02 +18: plugins: 403 is safe and never a fake successful check
+00:02 +19: plugins: 404 is safe and never a fake successful check
+00:02 +20: plugins: 405 is safe and never a fake successful check
+00:02 +21: plugins: 500 is safe and never a fake successful check
+00:02 +22: plugins: 504 is safe and never a fake successful check
+00:03 +23: plugins: timeout is safe and never a fake successful check
+00:03 +24: plugins: disconnect is safe and never a fake successful check
+00:03 +25: plugins: missing is safe and never a fake successful check
+00:03 +26: plugins: null is safe and never a fake successful check
+00:03 +27: plugins: mixed is safe and never a fake successful check
+00:03 +28: plugins: bad-field is safe and never a fake successful check
+00:03 +29: plugins: rpc-missing is safe and never a fake successful check
+00:03 +30: plugins: rpc-old-action is safe and never a fake successful check
+00:03 +31: plugins: rpc-denied is safe and never a fake successful check
+00:03 +32: older bare skill lists remain supported and mixed plugin results stay truthful
+00:03 +33: legacy plugin inventory responses preserve explicit availability without inventing it
+00:03 +34: late owner replies cannot replace a new profile check or clear its busy state
+00:04 +35: disconnection fences a captured check callback
+00:04 +36: update check makes no new public requests consent=false and tolerates revoke/pop
+00:04 +37: update check makes no new public requests consent=true and tolerates revoke/pop
+00:04 +38: pending failure retry and success paint without losing filters or search draft
+00:04 +39: narrow RTL large text update errors remain usable
+00:04 +40: owned view disposal also fences its captured toolbar callback
+00:04 +41: unexpected programmer errors are reported without private detail and release busy state
+00:04 +42: update-check copy is translated in all 14 ARBs
+00:04 +43: actual all toolbar checks are read-only and keep cards lazy
+00:05 +44: actual plugins toolbar checks are read-only and keep cards lazy
+00:06 +45: actual tools toolbar checks are read-only and keep cards lazy
+00:06 +46: actual skills toolbar checks are read-only and keep cards lazy
+00:06 +47: (tearDownAll)
+00:06 +47: All tests passed!

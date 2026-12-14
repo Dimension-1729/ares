@@ -13,6 +13,12 @@ enum ProfileDashboardOp {
   importArchive('POST', 'profiles/import'),
   channels('GET', 'messaging/platforms'),
   channel('PUT', 'messaging/platforms/#'),
+  channelTest('POST', 'messaging/platforms/#/test'),
+  catalogInstall('POST', 'messaging/catalog/#/install'),
+  relayLinks('GET', 'messaging/relay'),
+  relayRequestLink('POST', 'messaging/relay/#/link'),
+  relayLinkState('GET', 'messaging/relay/link/#'),
+  relayUnlink('DELETE', 'messaging/relay/#/accounts/\$'),
   pairs('GET', 'pairing'),
   approve('POST', 'pairing/approve'),
   revoke('POST', 'pairing/revoke'),
@@ -20,6 +26,10 @@ enum ProfileDashboardOp {
   telegramStatus('GET', 'messaging/telegram/onboarding/#'),
   telegramApply('POST', 'messaging/telegram/onboarding/#/apply'),
   telegramCancel('DELETE', 'messaging/telegram/onboarding/#'),
+  whatsappStart('POST', 'messaging/whatsapp/onboarding/start'),
+  whatsappStatus('GET', 'messaging/whatsapp/onboarding/#'),
+  whatsappApply('POST', 'messaging/whatsapp/onboarding/#/apply'),
+  whatsappCancel('DELETE', 'messaging/whatsapp/onboarding/#'),
   hooks('GET', 'webhooks'),
   enableHooks('POST', 'webhooks/enable'),
   createHook('POST', 'webhooks'),
@@ -122,6 +132,7 @@ extension ProfileDashboardTransport on DashboardClient {
     ProfileDashboardOp op, {
     required void Function() check,
     String? key,
+    String? subkey,
     Map<String, Object?>? fields,
     Map<String, String> query = const {},
   }) {
@@ -137,6 +148,9 @@ extension ProfileDashboardTransport on DashboardClient {
       ProfileDashboardOp.approve,
       ProfileDashboardOp.revoke,
       ProfileDashboardOp.telegramApply,
+      ProfileDashboardOp.whatsappStart,
+      ProfileDashboardOp.whatsappApply,
+      ProfileDashboardOp.catalogInstall,
     }.contains(op);
     return _workspaceExchange(
       [
@@ -144,6 +158,7 @@ extension ProfileDashboardTransport on DashboardClient {
           switch (segment) {
             '@' => profile,
             '#' => key ?? '',
+            '\$' => subkey ?? '',
             _ => segment,
           },
       ],

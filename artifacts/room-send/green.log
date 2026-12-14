@@ -1,0 +1,26 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/room-send-fix/test/room_send_recovery_test.dart
+00:00 +0: canonical owner reason in message is allowlisted: runtime_coordination_required
+00:00 +1: canonical owner reason in message is allowlisted: permission_denied
+00:00 +2: canonical owner reason in message is allowlisted: profile_mismatch
+00:00 +3: approval state blocks dispatch without claiming worker readiness
+00:00 +4: safe typed send refusal: worker absent
+00:00 +5: safe typed send refusal: unsupported
+00:00 +6: safe typed send refusal: permission denied
+00:00 +7: safe typed send refusal: forwarded owner unreachable
+00:00 +8: safe typed send refusal: post-commit validation error is unknown
+00:00 +9: safe typed send refusal: unsafe gateway data
+00:00 +10: unconfirmed receipt retains uncertainty: {}
+00:00 +11: unconfirmed receipt retains uncertainty: {accepted: false, client_event_id: intent}
+00:00 +12: unconfirmed receipt retains uncertainty: {accepted: true, client_event_id: different-intent}
+00:00 +13: worker refusal is persistent, safe, and recheck performs reads only (fixture capture)
+00:01 +14: definitive capability absence blocks send before dispatch
+00:01 +15: held acceptance cannot affect replacement: new draft
+00:01 +16: held acceptance cannot affect replacement: room
+00:01 +17: held acceptance cannot affect replacement: owner
+00:02 +18: held acceptance cannot affect replacement: account
+00:02 +19: held acceptance cannot affect replacement: dispose
+00:02 +20: transport uncertainty retains attachment manifest and locks edits until exact receipt
+00:03 +21: worker refusal retains typed gateway code instead of generic unavailable
+00:03 +22: missing acceptance flag is not delivery confirmation
+00:03 +23: lost reply retains draft and retries the same id without duplicate admission
+00:03 +24: All tests passed!

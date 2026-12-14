@@ -2,14 +2,19 @@
 // Keep its nested navigation and repository in one gateway-owned subtree: a
 // changed connection/profile discards both drill-in routes and pending reads.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/models/hermes_project.dart';
 import '../../core/models/session.dart';
+import '../../core/services/chat_space_store.dart';
+import '../../core/services/live_change_refresher.dart';
 import '../../core/services/project_folder_discovery.dart';
 import '../../core/services/projects_repository.dart';
+import '../../core/services/server_profile_switcher.dart';
 import '../../core/widgets/project_detail_screen.dart';
 import '../../core/widgets/projects_pane.dart';
 import '../data/nextgen_gateway.dart';
@@ -20,9 +25,11 @@ class NgProjectsPage extends StatelessWidget {
     super.key,
     required this.onOpenSession,
     required this.onNewProjectChat,
+    this.initialProjectId,
   });
 
   final ValueChanged<Session> onOpenSession;
+  final String? initialProjectId;
   final ValueChanged<HermesProject>? onNewProjectChat;
 
   @override
@@ -32,6 +39,7 @@ class NgProjectsPage extends StatelessWidget {
       key: ObjectKey(scope.gateway),
       gateway: scope.gateway,
       preferences: scope.prefs,
+      initialProjectId: initialProjectId,
       onOpenSession: onOpenSession,
       onNewProjectChat: onNewProjectChat,
       onBack: () => Navigator.of(context).pop(),
@@ -43,6 +51,7 @@ class _ProjectsBrowser extends StatefulWidget {
   const _ProjectsBrowser({
     super.key,
     required this.gateway,
+    required this.initialProjectId,
     required this.preferences,
     required this.onOpenSession,
     required this.onNewProjectChat,
@@ -50,6 +59,7 @@ class _ProjectsBrowser extends StatefulWidget {
   });
 
   final NextGenGateway gateway;
+  final String? initialProjectId;
   final SharedPreferences preferences;
   final ValueChanged<Session> onOpenSession;
   final ValueChanged<HermesProject>? onNewProjectChat;
@@ -59,10 +69,16 @@ class _ProjectsBrowser extends StatefulWidget {
   State<_ProjectsBrowser> createState() => _ProjectsBrowserState();
 }
 
-class _ProjectsBrowserState extends State<_ProjectsBrowser> {
+class _ProjectsBrowserState extends State<_ProjectsBrowser>
+    with WidgetsBindingObserver {
   final _navigator = GlobalKey<NavigatorState>();
   late final ProjectsRepository _repository;
   late final ProjectFolderDiscovery _folderDiscovery;
+  late final ChatSpaceStore _spaceStore;
+  final _broadcasts = BroadcastIdDeduper();
+  StreamSubscription<dynamic>? _eventsSub;
+  LiveChangeRefresher? _refresher;
+  bool _appActive = true;
 
   bool get _isCurrent =>
       mounted && identical(NgScope.of(context).gateway, widget.gateway);
@@ -70,9 +86,58 @@ class _ProjectsBrowserState extends State<_ProjectsBrowser> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final projects = widget.gateway.projects(widget.preferences);
     _repository = projects.repository;
     _folderDiscovery = projects.folderDiscovery;
+    _spaceStore = ChatSpaceStore(
+      widget.preferences,
+      connectionId: connectionProfileScopeKey(
+        widget.gateway.connection.id,
+        widget.gateway.profile,
+      ),
+    );
+    _refresher = LiveChangeRefresher(
+      refresh: () async {
+        if (!_isCurrent) return;
+        await _repository.refresh();
+      },
+      isVisible: () =>
+          _navigator.currentState?.canPop() != true &&
+          isWidgetRouteVisible(
+            context,
+            mounted: mounted,
+            appActive: _appActive,
+          ),
+    );
+    _eventsSub = widget.gateway.events.listen((event) {
+      if (event.type != 'projects.changed') return;
+      if (!_broadcasts.accept(event.data['broadcast_id'])) return;
+      if (!matchesProjectsChanged(
+        event.data,
+        profile: widget.gateway.profile,
+      )) {
+        return;
+      }
+      _refresher?.notify();
+    });
+    if (widget.initialProjectId case final id?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openProject(id));
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appActive = state == AppLifecycleState.resumed;
+    if (!_appActive) _refresher?.cancelPending();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_eventsSub?.cancel());
+    _refresher?.dispose();
+    super.dispose();
   }
 
   void _openSession(Session session) {
@@ -151,6 +216,7 @@ class _ProjectsBrowserState extends State<_ProjectsBrowser> {
               workspace: widget.gateway.workspace,
               repository: _repository,
               folderDiscovery: _folderDiscovery,
+              spaceStore: _spaceStore,
               onProjectSelected: _openProject,
             ),
           ),

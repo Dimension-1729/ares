@@ -1,0 +1,13 @@
+{
+  "variant": "parked",
+  "suite": {
+    "name": "com.hermesagent.hermes_android.FreeModelsBackgroundJobTest",
+    "tests": "5",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-11T02:45:32.624Z",
+    "hostname": "Mac-mini.local",
+    "time": "1.076"
+  }
+}

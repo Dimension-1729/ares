@@ -1,0 +1,57 @@
+00:00 +0: loading /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/settings_redesign_test.dart
+00:00 +0: nested text size and notification changes survive reopening settings
+
+Warning: A call to tap() with finder "Found 1 widget with key [<'mute-app-sounds'>]: [
+  SwitchListTile-[<'mute-app-sounds'>](dependencies: [InheritedCupertinoTheme, _InheritedTheme, _LocalizationsScope-[GlobalKey#3d235], _ScrollableScope]),
+]" derived an Offset (Offset(400.0, 782.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+Indeed, Offset(400.0, 782.5) is outside the bounds of the root of the render tree, Size(800.0, 600.0).
+The finder corresponds to this RenderBox: RenderMergeSemantics#c255f relayoutBoundary=up18
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#ee634(_ReusableRenderView#cc66e), HitTestEntry<HitTestTarget>#5710b(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/settings_redesign_test.dart:187:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/settings_redesign_test.dart:189:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/settings_redesign_test.dart line 189
+The test description was:
+  nested text size and notification changes survive reopening settings
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: nested text size and notification changes survive reopening settings [E]
+  Test failed. See exception logs above.
+  The test description was: nested text size and notification changes survive reopening settings
+  
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:01 +0 -1: Some tests failed.
+
+Failing tests:
+  /Volumes/Storage/Hermes/workspace/ares-h1-parity/lanes/free-models-fix/test/settings_redesign_test.dart: nested text size and notification changes survive reopening settings

@@ -6,6 +6,7 @@ app was installed from, so no build may regain that path by accident.
 """
 
 import json
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -22,6 +23,28 @@ ALLOWED_HERMES_AGENT_RELEASE_LOOKUP = {
         "https://api.github.com/repos/NousResearch/hermes-agent/releases/latest"
     ),
 }
+SERVER_INSTALLER_METADATA = "lib/core/services/managed_server_release.dart"
+
+
+def server_installer_url(text):
+    """Allow only a pinned remote-server Python installer, never an app update."""
+    values = {}
+    for name in ("managedServerRelease", "managedServerSourceCommit", "managedServerInstallerUrl", "managedServerInstallerSha256"):
+        match = re.findall(r"const " + name + r"\s*=\s*'([^']+)';", text)
+        if len(match) != 1:
+            raise ValueError("missing_or_ambiguous_server_pin")
+        values[name] = match[0]
+    if not re.fullmatch(r"ares-shared-context-v[0-9]+\.[0-9]+\.[0-9]+", values["managedServerRelease"]):
+        raise ValueError("invalid_server_release")
+    for name, length in (("managedServerSourceCommit", 40), ("managedServerInstallerSha256", 64)):
+        if not re.fullmatch(r"[0-9a-f]{" + str(length) + r"}", values[name]) or set(values[name]) == {"0"}:
+            raise ValueError("invalid_server_pin")
+    expected = "https://github.com/rusty4444/ares/releases/download/" + values["managedServerRelease"] + "/installer.py"
+    if values["managedServerInstallerUrl"] != expected:
+        raise ValueError("not_a_pinned_remote_server_installer")
+    return expected
+
+
 REMOVED_SOURCES = (
     "lib/core/services/app_update_service.dart",
     "lib/core/services/apk_update_installer.dart",
@@ -85,11 +108,29 @@ class ApkUpdateGuardrailsTest(unittest.TestCase):
                 if "api.github.com" in line:
                     hits.append((path.relative_to(ROOT).as_posix(), line.strip().strip("';")))
         self.assertEqual(hits, list(ALLOWED_HERMES_AGENT_RELEASE_LOOKUP.items()))
-        # Nothing in the app points at Ares's own releases.
+        # App-update endpoints stay banned. The separately pinned remote-server
+        # installer is allowed only in its generated metadata file, not elsewhere.
         for path in (ROOT / "lib").rglob("*.dart"):
             text = path.read_text(encoding="utf-8")
+            if path.relative_to(ROOT).as_posix() == SERVER_INSTALLER_METADATA:
+                allowed = server_installer_url(text)
+                self.assertEqual(text.count(allowed), 1)
+                text = text.replace(allowed, "", 1)
             for repo in ("rusty4444/ares/releases", "mordekai-lab/hermes-android/releases"):
                 self.assertNotIn(repo, text, path.relative_to(ROOT))
+
+    def test_remote_server_exception_rejects_app_updates_and_unpinned_sources(self):
+        text = (ROOT / SERVER_INSTALLER_METADATA).read_text(encoding="utf-8")
+        url = server_installer_url(text)
+        for bad in (url.replace("installer.py", "ares.apk"),
+                    url.replace("/download/", "/latest/download/"),
+                    url.replace("github.com", "untrusted.example")):
+            with self.subTest(url=bad), self.assertRaises(ValueError):
+                server_installer_url(text.replace(url, bad))
+        for constant, length in (("managedServerSourceCommit", 40), ("managedServerInstallerSha256", 64)):
+            changed = re.sub(r"(const " + constant + r"\s*=\s*)'[^']+'", r"\g<1>'" + "0" * length + "'", text)
+            with self.subTest(constant=constant), self.assertRaises(ValueError):
+                server_installer_url(changed)
 
     def test_retired_update_strings_are_absent_in_every_locale(self):
         removed_keys = {
@@ -101,7 +142,7 @@ class ApkUpdateGuardrailsTest(unittest.TestCase):
             "later", "release_notes",
         }
         catalogues = list((ROOT / "lib/l10n").glob("*.arb"))
-        self.assertEqual(len(catalogues), 14)  # English plus 13 translated locales.
+        self.assertEqual(len(catalogues), 15)  # English plus 14 translated locales.
         for catalogue in catalogues:
             keys = {key.removeprefix("@") for key in json.loads(catalogue.read_text())}
             self.assertFalse(keys & removed_keys, catalogue.name)

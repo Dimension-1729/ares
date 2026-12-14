@@ -1,9 +1,10 @@
 # Embedded Tailscale native foundation (#409)
 
-This module is **disabled by default**. Normal builds contain no native library,
-proxy, or enabled control. The opt-in Android lane packages the generated
-library and exposes the per-connection editor only after native capability
-probing succeeds.
+Android builds include this module **by default**, including GitHub, Play,
+F-Droid and parked profiles. Inclusion does not start a node: account consent
+and connection selection remain opt-in. Both environment and Dart flags default
+true; an explicit opt-out requires BOTH to be false. Other platforms remain
+unavailable because they have no packaged native library/private-state bridge.
 
 ## Security boundary
 
@@ -45,11 +46,18 @@ ARES_EMBEDDED_TAILSCALE=true flutter build apk \
   --dart-define=ARES_EMBEDDED_TAILSCALE=true
 ```
 
+`tools/prepare_tailscale_android.py --ndk "$ANDROID_NDK_HOME"` is the
+bounded default Gradle preparer (20-minute subprocess deadline; no prebuilt
+binary downloads). Install Go 1.27.4 and NDK 28.2.13676358 first. CI and the
+F-Droid template pin those tools. The F-Droid metadata still names a historical
+release; this is not a new F-Droid submission.
+
 The script builds arm64-v8a, armeabi-v7a, and x86_64 with `-trimpath`, empty
 Go/linker build IDs, and 16 KiB maximum page alignment. `--verify` performs two
-clean builds and byte-compares every library. Gradle refuses the opt-in lane if
-any ABI library is missing. Without both matching build flags the generated
-directory is excluded and Dart capability probing returns unavailable.
+clean builds and byte-compares every library. Gradle prepares missing native inputs using the pinned toolchain and verifies
+all generated ABI hashes against `android-artifacts.lock.json`, including source
+input hashes. It rejects stale/corrupt caches. Explicitly disabling both matching
+build flags excludes the library and makes capability probing unavailable.
 
 ## Locally verified build results
 

@@ -12,16 +12,36 @@ typedef SshLogin = ({
 
 /// Credentials entered here are never saved or borrowed from a gateway.
 class SshTerminalDialog extends StatefulWidget {
-  const SshTerminalDialog({super.key});
+  const SshTerminalDialog({
+    super.key,
+    this.title,
+    this.body,
+    this.initialHost,
+    this.initialPort,
+    this.initialUser,
+    this.initialPin,
+    this.hostHelperText,
+  });
+  final String? title;
+  final String? body;
+  final String? initialHost;
+  final int? initialPort;
+  final String? initialUser;
+  final String? initialPin;
+  final String? hostHelperText;
   @override
   State<SshTerminalDialog> createState() => _SshState();
 }
 
 class _SshState extends State<SshTerminalDialog> {
-  final values = List.generate(
-    5,
-    (i) => TextEditingController(text: i == 1 ? '22' : ''),
-  );
+  late final List<TextEditingController> values = [
+    TextEditingController(text: widget.initialHost ?? ''),
+    TextEditingController(text: '${widget.initialPort ?? 22}'),
+    TextEditingController(text: widget.initialUser ?? ''),
+    TextEditingController(text: widget.initialPin ?? ''),
+    // Password is NEVER prefilled or cached.
+    TextEditingController(),
+  ];
   @override
   void dispose() {
     for (final c in values) {
@@ -32,12 +52,15 @@ class _SshState extends State<SshTerminalDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(context.sharedL10n.rel_ops_term_ssh_dialog_title),
+    title: Text(
+      widget.title ?? context.sharedL10n.rel_ops_term_ssh_dialog_title,
+    ),
     content: SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.sharedL10n.rel_ops_term_ssh_dialog_body),
+          Text(widget.body ?? context.sharedL10n.rel_ops_term_ssh_dialog_body),
           for (final (i, label) in [
             context.sharedL10n.rel_ops_term_ssh_host,
             context.sharedL10n.rel_ops_term_ssh_port,
@@ -50,7 +73,12 @@ class _SshState extends State<SshTerminalDialog> {
               obscureText: i == 4,
               autocorrect: false,
               enableSuggestions: false,
-              decoration: InputDecoration(labelText: label),
+              keyboardType: i == 1 ? TextInputType.number : TextInputType.text,
+              decoration: InputDecoration(
+                labelText: label,
+                helperText: i == 0 ? widget.hostHelperText : null,
+                helperMaxLines: 2,
+              ),
             ),
         ],
       ),

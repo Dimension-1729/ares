@@ -64,6 +64,71 @@ class MobilePushReceiverTest {
         assertEquals(1, manager.activeNotifications.size)
         assertEquals(1, MobilePushStore.read(context).getJSONArray("seen").length())
     }
+    @Test fun capturedCompanionGroupHintPostsHeadlesslyOnlyWithSealedRoomConsent() {
+        // Captured from test_groups.py using the real public native source and
+        // production companion outbox. Rebase expiry only; encryption success
+        // and AES key acquisition remain explicit Robolectric fixture seams.
+        val captured = javaClass.getResourceAsStream("/group-push-hint.json")!!.bufferedReader().use { JSONObject(it.readText()) }
+        captured.put("expires_at", expiry)
+        val state = MobilePushStore.read(context)
+            .put("generation", captured.getLong("generation"))
+            .put("nonce", captured.getString("registration_nonce"))
+            .put("kinds", JSONArray(listOf("group_message", "group_idle")))
+        MobilePushStore.write(context, state)
+        deliver(captured)
+        assertEquals(0, manager.activeNotifications.size) // ordinary session consent isn't room consent
+        state.put("group_rooms", JSONArray(listOf("room-a"))).put("group_idle", false)
+        MobilePushStore.write(context, state)
+        MobilePushBridge.detach()
+        deliver(captured, decrypted = false)
+        assertEquals(0, manager.activeNotifications.size)
+        deliver(captured)
+        assertEquals(1, manager.activeNotifications.size)
+        assertEquals(1, MobilePushStore.read(context).getJSONArray("issued").length())
+        deliver(captured) // recreated Service, sealed dedup is authoritative
+        assertEquals(1, manager.activeNotifications.size)
+        val idle = JSONObject(captured.toString()).put("event_id", "typed-idle").put("kind", "group_idle")
+        deliver(idle)
+        assertEquals(1, manager.activeNotifications.size) // default off independently of transcript
+        val opted = MobilePushStore.read(context).put("group_idle", true)
+        MobilePushStore.write(context, opted)
+        deliver(idle)
+        assertEquals(2, manager.activeNotifications.size)
+        MobilePushBridge.command(context, "connectionChanged", mapOf("connection" to "c"))
+        MobilePushBridge.detach()
+        deliver(JSONObject(captured.toString()).put("event_id", "old-account"))
+        assertEquals(0, manager.activeNotifications.size)
+    }
+    @Test fun groupHintsRespectMasterActivationAndRenewalFencesHeadlessly() {
+        val state = MobilePushStore.read(context).put("group_rooms", JSONArray(listOf("room-a")))
+            .put("group_idle", false).put("kinds", JSONArray(listOf("group_message")))
+            .put("master", false)
+        MobilePushStore.write(context, state)
+        deliver(payload("group_message"))
+        assertEquals(0, manager.activeNotifications.size)
+        state.put("master", true).put("active", false)
+        MobilePushStore.write(context, state)
+        deliver(payload("group_message"))
+        assertEquals(0, manager.activeNotifications.size)
+        state.put("active", true)
+        MobilePushStore.write(context, state)
+        deliver(payload("group_message", generation = 2))
+        assertEquals(0, manager.activeNotifications.size)
+        deliver(payload("group_message"))
+        assertEquals(1, manager.activeNotifications.size)
+        MobilePushBridge.endpoint(context, PushEndpoint("https://renewed.invalid/endpoint", PublicKeySet("new-public", "new-auth"), false), "i")
+        MobilePushBridge.detach()
+        deliver(payload("group_message").put("event_id", "stale-renewed"))
+        assertEquals(0, manager.activeNotifications.size)
+        assertEquals("room-a", MobilePushStore.read(context).getJSONArray("group_rooms").getString(0))
+    }
+    @Test fun malformedGroupConsentFailsClosedAfterSealedReload() {
+        val state = MobilePushStore.read(context).put("group_rooms", JSONArray(listOf("bad/id"))).put("group_idle", false)
+        MobilePushStore.write(context, state)
+        MobilePushBridge.detach()
+        deliver(payload("group_message"))
+        assertEquals(0, manager.activeNotifications.size)
+    }
     @Test fun plaintextNeverPostsEvenWhenJsonLooksValid() {
         deliver(decrypted = false)
         assertEquals(0, manager.activeNotifications.size)

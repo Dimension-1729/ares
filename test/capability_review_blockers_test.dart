@@ -73,7 +73,7 @@ void main() {
     },
   );
 
-  test('an ask policy sends force only after named confirmation', () async {
+  test('an ask policy does not send unsupported force override to gateway', () async {
     final bodies = <Object?>[];
     final admin = CapabilityAdmin(
       rest: (method, path, {query, body, timeout}) async {
@@ -91,10 +91,9 @@ void main() {
     expect(held.installed, isFalse);
     expect(held.scan.caution, isTrue);
     expect(held.scan.verdict, 'caution');
-    expect(forced.installed, isTrue);
-    expect(bodies, hasLength(1));
-    expect((bodies.single! as Map)['identifier'], 'fixture/skill');
-    expect((bodies.single! as Map)['force'], isTrue);
+    expect(forced.installed, isFalse);
+    expect(forced.scan.caution, isTrue);
+    expect(bodies, isEmpty);
   });
 
   test('a spawned install is not reported as installed', () async {
@@ -148,7 +147,7 @@ void main() {
     expect(calls.where((call) => call.contains('install')), isEmpty);
   });
 
-  testWidgets('Install anyway stays bound to the scanned identifier', (
+  testWidgets('Caution scan shows host CLI guidance and never offers hub-force', (
     tester,
   ) async {
     final installed = <Object?>[];
@@ -165,7 +164,11 @@ void main() {
       },
     );
     await tester.pumpWidget(
-      MaterialApp(home: CapabilityAdminScreen(admin: admin)),
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CapabilityAdminScreen(admin: admin),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.enterText(
@@ -174,16 +177,8 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('hub-install')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('hub-force')), findsOneWidget);
-    expect(find.textContaining('fixture/skill'), findsWidgets);
-
-    await tester.enterText(
-      find.byKey(const Key('hub-identifier')),
-      'other/skill',
-    );
-    await tester.pump();
-
     expect(find.byKey(const Key('hub-force')), findsNothing);
+    expect(find.textContaining('hermes skills install fixture/skill --force'), findsOneWidget);
     expect(installed, isEmpty);
   });
 
