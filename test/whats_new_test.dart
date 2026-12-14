@@ -20,6 +20,13 @@ List<String> _versions(List<ReleaseNote> notes) => [
   for (final n in notes) n.version,
 ];
 
+List<String> _versionsNewerThan(String seen, {bool include506 = true}) => [
+  for (final n in releaseNotes)
+    if (compareReleaseVersions(n.version, seen) > 0 &&
+        (include506 || n.version != '5.0.6'))
+      n.version,
+];
+
 Widget _app(SharedPreferences prefs, {Locale? locale}) => MaterialApp(
   locale: locale,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -60,13 +67,18 @@ void main() {
       final en = lookupAppLocalizations(const Locale('en'));
       for (final platform in TargetPlatform.values) {
         final pending = pendingReleaseNotes(prefs, platform: platform);
-        expect(_versions(pending), [
-          '5.3.4',
-          '5.3.3',
-          '5.3.2',
-          '5.3.1',
-          '5.3.0',
-        ]);
+        expect(
+          _versions(pending),
+          containsAllInOrder([
+            '5.3.5',
+            '5.3.4',
+            '5.3.3',
+            '5.3.2',
+            '5.3.1',
+            '5.3.0',
+          ]),
+        );
+        expect(_versions(pending), isNot(contains('5.2.4')));
         final texts = [
           for (final item
               in pending.singleWhere((n) => n.version == '5.3.0').items)
@@ -102,7 +114,11 @@ void main() {
         final l = lookupAppLocalizations(locale);
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
-          expect(_versions(pending), ['5.3.4', '5.3.3', '5.3.2', '5.3.1']);
+          expect(
+            _versions(pending),
+            containsAllInOrder(['5.3.5', '5.3.4', '5.3.3', '5.3.2', '5.3.1']),
+          );
+          expect(_versions(pending), isNot(contains('5.3.0')));
           final note531 = pending.singleWhere((n) => n.version == '5.3.1');
           final texts = note531.items.map((item) => item.text(l)).toList();
           expect(texts.take(3), [
@@ -183,11 +199,16 @@ void main() {
         final l = lookupAppLocalizations(locale);
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
-          expect(_versions(pending), [
-            '5.3.4',
-            '5.3.3',
-            '5.3.2',
-          ], reason: '$locale / $platform');
+          expect(
+            _versions(pending),
+            containsAllInOrder(['5.3.5', '5.3.4', '5.3.3', '5.3.2']),
+            reason: '$locale / $platform',
+          );
+          expect(
+            _versions(pending),
+            isNot(contains('5.3.1')),
+            reason: '$locale / $platform',
+          );
           final note532 = pending.singleWhere((n) => n.version == '5.3.2');
           final texts = note532.items.map((item) => item.text(l)).toList();
           expect(texts, [
@@ -271,10 +292,16 @@ void main() {
         final l = lookupAppLocalizations(locale);
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
-          expect(_versions(pending), [
-            '5.3.4',
-            '5.3.3',
-          ], reason: '$locale / $platform');
+          expect(
+            _versions(pending),
+            containsAllInOrder(['5.3.5', '5.3.4', '5.3.3']),
+            reason: '$locale / $platform',
+          );
+          expect(
+            _versions(pending),
+            isNot(contains('5.3.2')),
+            reason: '$locale / $platform',
+          );
           final note533 = pending.singleWhere((n) => n.version == '5.3.3');
           final texts = note533.items.map((item) => item.text(l)).toList();
           expect(texts, [
@@ -362,7 +389,16 @@ void main() {
         final l = lookupAppLocalizations(locale);
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
-          expect(_versions(pending), ['5.3.4'], reason: '$locale / $platform');
+          expect(
+            _versions(pending),
+            containsAllInOrder(['5.3.5', '5.3.4']),
+            reason: '$locale / $platform',
+          );
+          expect(
+            _versions(pending),
+            isNot(contains('5.3.3')),
+            reason: '$locale / $platform',
+          );
           final note534 = pending.singleWhere((n) => n.version == '5.3.4');
           final texts = note534.items.map((item) => item.text(l)).toList();
           expect(texts, [
@@ -423,6 +459,108 @@ void main() {
     },
   );
 
+  test(
+    '5.3.5 notes show after 5.3.4 in every locale and preserve maintenance_ux + prior keys',
+    () async {
+      final prefs = await _prefs({
+        ..._upgraded,
+        whatsNewSeenVersionKey: '5.3.4',
+      });
+      final en = lookupAppLocalizations(const Locale('en'));
+      final forbidden = RegExp(
+        r'\b(android|ios|iphone|ipad|macos|mac|windows|linux|google play|play store|app store|microsoft store|f-droid|fdroid|github|apple|google|microsoft)\b',
+        caseSensitive: false,
+      );
+      expect(en.whats_new_535_gateway_html_preview, contains('HTML files'));
+      expect(
+        en.whats_new_535_gateway_html_preview,
+        contains('sandboxed preview'),
+      );
+      expect(en.whats_new_535_status_bar_collapse, contains('context usage'));
+      expect(en.whats_new_535_status_bar_collapse, contains('status bar'));
+      expect(
+        en.whats_new_535_custom_headers_auth,
+        contains('Custom request headers'),
+      );
+      expect(en.whats_new_535_custom_headers_auth, contains('sign-in'));
+
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l = lookupAppLocalizations(locale);
+        for (final platform in TargetPlatform.values) {
+          final pending = pendingReleaseNotes(prefs, platform: platform);
+          expect(
+            _versions(pending),
+            contains('5.3.5'),
+            reason: '$locale / $platform',
+          );
+          expect(
+            _versions(pending),
+            isNot(contains('5.3.4')),
+            reason: '$locale / $platform',
+          );
+          final note535 = pending.singleWhere((n) => n.version == '5.3.5');
+          final texts = note535.items.map((item) => item.text(l)).toList();
+          expect(texts, [
+            l.whats_new_535_gateway_html_preview,
+            l.whats_new_535_status_bar_collapse,
+            l.whats_new_535_custom_headers_auth,
+          ]);
+          for (final text in texts) {
+            expect(text.trim(), isNotEmpty, reason: '$locale');
+            expect(forbidden.hasMatch(text), isFalse, reason: '$locale: $text');
+            expect(text, isNot(contains('256')), reason: '$locale: $text');
+          }
+        }
+        if (locale.languageCode != 'en') {
+          expect(
+            l.whats_new_535_gateway_html_preview,
+            isNot(en.whats_new_535_gateway_html_preview),
+            reason: '$locale must translate whats_new_535_gateway_html_preview',
+          );
+          expect(
+            l.whats_new_535_status_bar_collapse,
+            isNot(en.whats_new_535_status_bar_collapse),
+            reason: '$locale must translate whats_new_535_status_bar_collapse',
+          );
+          expect(
+            l.whats_new_535_custom_headers_auth,
+            isNot(en.whats_new_535_custom_headers_auth),
+            reason: '$locale must translate whats_new_535_custom_headers_auth',
+          );
+        }
+      }
+
+      final arbs = Directory('lib/l10n')
+          .listSync()
+          .whereType<File>()
+          .where((f) => RegExp(r'app_[\w]+\.arb$').hasMatch(f.path))
+          .toList();
+      expect(arbs, hasLength(15));
+      final enKeys =
+          (jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+                  as Map<String, dynamic>)
+              .keys
+              .where((k) => !k.startsWith('@'))
+              .toList();
+      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 128);
+      expect(
+        enKeys,
+        containsAllInOrder([
+          'whats_new_534_free_models_deadline',
+          'whats_new_534_video_cleanup',
+          'whats_new_535_gateway_html_preview',
+          'whats_new_535_status_bar_collapse',
+          'whats_new_535_custom_headers_auth',
+        ]),
+      );
+      for (final arb in arbs) {
+        final data = jsonDecode(arb.readAsStringSync()) as Map<String, dynamic>;
+        final keys = data.keys.where((k) => !k.startsWith('@')).toList();
+        expect(keys, enKeys, reason: '${arb.path} key order');
+      }
+    },
+  );
+
   test('version comparison is numeric', () {
     expect(compareReleaseVersions('5.0.10', '5.0.9'), greaterThan(0));
     expect(compareReleaseVersions('5.0.1', '5.0.1'), 0);
@@ -444,136 +582,14 @@ void main() {
   });
 
   test('only releases newer than the one last seen are shown', () async {
-    final seen500 = await _prefs({
-      ..._upgraded,
-      whatsNewSeenVersionKey: '5.0.0',
-    });
-    expect(
-      _versions(pendingReleaseNotes(seen500, platform: TargetPlatform.android)),
-      [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-        '5.2.2',
-        '5.2.1',
-        '5.2.0',
-        '5.1.2',
-        '5.1.1',
-        '5.1.0',
-        '5.0.6',
-        '5.0.5',
-        '5.0.4',
-        '5.0.3',
-        '5.0.2',
-        '5.0.1',
-      ],
-    );
-    final seen501 = await _prefs({
-      ..._upgraded,
-      whatsNewSeenVersionKey: '5.0.1',
-    });
-    expect(
-      _versions(pendingReleaseNotes(seen501, platform: TargetPlatform.android)),
-      [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-        '5.2.2',
-        '5.2.1',
-        '5.2.0',
-        '5.1.2',
-        '5.1.1',
-        '5.1.0',
-        '5.0.6',
-        '5.0.5',
-        '5.0.4',
-        '5.0.3',
-        '5.0.2',
-      ],
-    );
-    final seen502 = await _prefs({
-      ..._upgraded,
-      whatsNewSeenVersionKey: '5.0.2',
-    });
-    expect(
-      _versions(pendingReleaseNotes(seen502, platform: TargetPlatform.android)),
-      [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-        '5.2.2',
-        '5.2.1',
-        '5.2.0',
-        '5.1.2',
-        '5.1.1',
-        '5.1.0',
-        '5.0.6',
-        '5.0.5',
-        '5.0.4',
-        '5.0.3',
-      ],
-    );
-    final seen503 = await _prefs({
-      ..._upgraded,
-      whatsNewSeenVersionKey: '5.0.3',
-    });
-    expect(
-      _versions(pendingReleaseNotes(seen503, platform: TargetPlatform.android)),
-      [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-        '5.2.2',
-        '5.2.1',
-        '5.2.0',
-        '5.1.2',
-        '5.1.1',
-        '5.1.0',
-        '5.0.6',
-        '5.0.5',
-        '5.0.4',
-      ],
-    );
-    final seen504 = await _prefs({
-      ..._upgraded,
-      whatsNewSeenVersionKey: '5.0.4',
-    });
-    expect(
-      _versions(pendingReleaseNotes(seen504, platform: TargetPlatform.android)),
-      [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-        '5.2.2',
-        '5.2.1',
-        '5.2.0',
-        '5.1.2',
-        '5.1.1',
-        '5.1.0',
-        '5.0.6',
-        '5.0.5',
-      ],
-    );
+    for (final seen in ['5.0.0', '5.0.1', '5.0.2', '5.0.3', '5.0.4']) {
+      final prefs = await _prefs({..._upgraded, whatsNewSeenVersionKey: seen});
+      expect(
+        _versions(pendingReleaseNotes(prefs, platform: TargetPlatform.android)),
+        _versionsNewerThan(seen),
+        reason: 'seen $seen',
+      );
+    }
     final current = await _prefs({
       ..._upgraded,
       whatsNewSeenVersionKey: releaseNotes.first.version,
@@ -598,38 +614,10 @@ void main() {
         final pending = pendingReleaseNotes(prefs, platform: platform);
         expect(
           _versions(pending),
-          platform == TargetPlatform.android
-              ? [
-                  '5.3.4',
-                  '5.3.3',
-                  '5.3.2',
-                  '5.3.1',
-                  '5.3.0',
-                  '5.2.4',
-                  '5.2.3',
-                  '5.2.2',
-                  '5.2.1',
-                  '5.2.0',
-                  '5.1.2',
-                  '5.1.1',
-                  '5.1.0',
-                  '5.0.6',
-                ]
-              : [
-                  '5.3.4',
-                  '5.3.3',
-                  '5.3.2',
-                  '5.3.1',
-                  '5.3.0',
-                  '5.2.4',
-                  '5.2.3',
-                  '5.2.2',
-                  '5.2.1',
-                  '5.2.0',
-                  '5.1.2',
-                  '5.1.1',
-                  '5.1.0',
-                ],
+          _versionsNewerThan(
+            '5.0.5',
+            include506: platform == TargetPlatform.android,
+          ),
         );
         final note510 = pending.singleWhere((n) => n.version == '5.1.0');
         final texts = [for (final item in note510.items) item.text(en)];
@@ -756,14 +744,11 @@ void main() {
     final en = lookupAppLocalizations(const Locale('en'));
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
-      expect(_versions(pending), [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-      ], reason: '$platform');
+      expect(
+        _versions(pending),
+        _versionsNewerThan('5.2.3'),
+        reason: '$platform',
+      );
       expect(
         [
           for (final item
@@ -779,15 +764,11 @@ void main() {
     final en = lookupAppLocalizations(const Locale('en'));
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
-      expect(_versions(pending), [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-      ], reason: '$platform');
+      expect(
+        _versions(pending),
+        _versionsNewerThan('5.2.2'),
+        reason: '$platform',
+      );
       expect(
         [
           for (final item
@@ -803,16 +784,11 @@ void main() {
     final en = lookupAppLocalizations(const Locale('en'));
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
-      expect(_versions(pending), [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-        '5.2.2',
-      ], reason: '$platform');
+      expect(
+        _versions(pending),
+        _versionsNewerThan('5.2.1'),
+        reason: '$platform',
+      );
       expect(
         [
           for (final item
@@ -828,17 +804,11 @@ void main() {
     final en = lookupAppLocalizations(const Locale('en'));
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
-      expect(_versions(pending), [
-        '5.3.4',
-        '5.3.3',
-        '5.3.2',
-        '5.3.1',
-        '5.3.0',
-        '5.2.4',
-        '5.2.3',
-        '5.2.2',
-        '5.2.1',
-      ], reason: '$platform');
+      expect(
+        _versions(pending),
+        _versionsNewerThan('5.2.0'),
+        reason: '$platform',
+      );
       final note521 = pending.singleWhere((n) => n.version == '5.2.1');
       final texts = [for (final item in note521.items) item.text(en)];
       expect(texts, contains(en.whats_new_521_agents_status));

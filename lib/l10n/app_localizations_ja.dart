@@ -21489,4 +21489,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       '動画プレビューが一時ファイルを安全にクリーンアップするようになりました。';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'エージェントが Hermes サーバー上に作成した HTML ファイルが、エラーではなく Ares のサンドボックスプレビューで開くようになりました。';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'ステータスバー設定でコンテキスト使用量をオフにすると、メーターとその内訳が非表示になります。すべてのステータス項目をオフにすると、ステータスバーはスペースを取らなくなります。';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'ゲートウェイに追加したカスタムリクエストヘッダーが、サインイントークンの更新、フォールバックのヘルスチェック、パスワードサインイン時にも送信されるようになりました。';
 }

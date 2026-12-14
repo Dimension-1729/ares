@@ -22447,4 +22447,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       'Las vistas previas de vídeo limpian sus archivos temporales de forma segura.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'Los archivos HTML que tu agente crea en tu servidor Hermes ahora se abren en la vista previa aislada de Ares, en lugar de mostrar un error.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'Desactivar el uso de contexto en los ajustes de la barra de estado ahora oculta el medidor y su desglose. Cuando todos los elementos están desactivados, la barra de estado no ocupa espacio.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'Los encabezados de solicitud personalizados que añades para tu puerta de enlace ahora también se envían al renovar el token de inicio de sesión, en la comprobación de estado alternativa y al iniciar sesión con contraseña.';
 }

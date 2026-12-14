@@ -22422,4 +22422,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       'Videovorschauen bereinigen ihre temporären Dateien sicher.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'HTML-Dateien, die dein Agent auf deinem Hermes-Server erstellt, öffnen sich jetzt in der isolierten Vorschau von Ares statt einen Fehler anzuzeigen.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'Das Deaktivieren der Kontextnutzung in den Statusleisteneinstellungen blendet jetzt die Anzeige und ihre Aufschlüsselung aus. Sind alle Statuselemente ausgeschaltet, beansprucht die Statusleiste keinen Platz mehr.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'Benutzerdefinierte Anfrage-Header für dein Gateway werden jetzt auch beim Aktualisieren des Anmelde-Tokens, bei der Ausweich-Zustandsprüfung und bei der Passwort-Anmeldung mitgesendet.';
 }

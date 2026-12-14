@@ -10108,5 +10108,8 @@
   "ng_board_upload_too_large": "O arquivo excede o limite de envio de {limitMb} MB.",
   "ng_board_upload_memory_limit": "Este navegador só pode enviar arquivos de até {limitMb} MB em memória.",
   "whats_new_534_free_models_deadline": "As verificações em segundo plano de modelos gratuitos agora param de forma limpa quando o limite de tempo expira, sem enviar solicitações extras de bots.",
-  "whats_new_534_video_cleanup": "As pré-visualizações de vídeo limpam seus arquivos temporários com segurança."
+  "whats_new_534_video_cleanup": "As pré-visualizações de vídeo limpam seus arquivos temporários com segurança.",
+  "whats_new_535_gateway_html_preview": "Arquivos HTML criados pelo seu agente no servidor Hermes agora abrem na pré-visualização isolada do Ares, em vez de mostrar um erro.",
+  "whats_new_535_status_bar_collapse": "Desativar o uso de contexto nas configurações da barra de status agora oculta o medidor e seu detalhamento. Com todos os itens de status desativados, a barra de status não ocupa espaço.",
+  "whats_new_535_custom_headers_auth": "Cabeçalhos de solicitação personalizados adicionados para seu gateway agora também são enviados ao atualizar o token de login, na verificação de integridade alternativa e no login com senha."
 }

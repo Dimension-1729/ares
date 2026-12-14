@@ -11066,5 +11066,8 @@
   "ng_board_upload_too_large": "檔案超過 {limitMb} MB 的上傳上限。",
   "ng_board_upload_memory_limit": "此瀏覽器僅支援在記憶體中上傳不超過 {limitMb} MB 的檔案。",
   "whats_new_534_free_models_deadline": "免費模型背景檢查現在會在時間預算到期時確實停止，不再發出額外的機器人請求。",
-  "whats_new_534_video_cleanup": "影片預覽現在會安全清理其暫存檔案。"
+  "whats_new_534_video_cleanup": "影片預覽現在會安全清理其暫存檔案。",
+  "whats_new_535_gateway_html_preview": "代理程式在 Hermes 伺服器上建立的 HTML 檔案現在會在 Ares 的沙盒預覽中開啟，而不再顯示錯誤。",
+  "whats_new_535_status_bar_collapse": "在狀態列設定中關閉內容用量後，現在會隱藏計量條與其明細。關閉所有狀態項目後，狀態列不再佔用空間。",
+  "whats_new_535_custom_headers_auth": "您為閘道新增的自訂要求標頭現在也會在重新整理登入權杖、執行備援健康檢查及密碼登入時一併傳送。"
 }

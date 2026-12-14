@@ -22441,6 +22441,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       'As pré-visualizações de vídeo limpam os ficheiros temporários em segurança.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'Os ficheiros HTML que o seu agente cria no servidor Hermes abrem agora na pré-visualização isolada do Ares, em vez de mostrarem um erro.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'Desativar a utilização de contexto nas definições da barra de estado oculta agora o medidor e o respetivo detalhe. Com todos os itens de estado desativados, a barra de estado não ocupa espaço.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'Os cabeçalhos de pedido personalizados adicionados para o gateway são agora também enviados ao atualizar o token de início de sessão, na verificação de estado alternativa e no início de sessão com palavra-passe.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -44852,4 +44864,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_534_video_cleanup =>
       'As pré-visualizações de vídeo limpam seus arquivos temporários com segurança.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'Arquivos HTML criados pelo seu agente no servidor Hermes agora abrem na pré-visualização isolada do Ares, em vez de mostrar um erro.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'Desativar o uso de contexto nas configurações da barra de status agora oculta o medidor e seu detalhamento. Com todos os itens de status desativados, a barra de status não ocupa espaço.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'Cabeçalhos de solicitação personalizados adicionados para seu gateway agora também são enviados ao atualizar o token de login, na verificação de integridade alternativa e no login com senha.';
 }

@@ -21024,6 +21024,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whats_new_534_video_cleanup => '视频预览现在会安全清理其临时文件。';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      '智能体在 Hermes 服务器上创建的 HTML 文件现在会在 Ares 的沙盒预览中打开，而不再显示错误。';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      '在状态栏设置中关闭上下文用量后，现在会隐藏计量条及其明细。关闭所有状态项后，状态栏不再占用空间。';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      '您为网关添加的自定义请求头现在也会在刷新登录令牌、执行备用健康检查以及密码登录时一并发送。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42046,6 +42058,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get whats_new_534_video_cleanup => '视频预览现在会安全清理其临时文件。';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      '智能体在 Hermes 服务器上创建的 HTML 文件现在会在 Ares 的沙盒预览中打开，而不再显示错误。';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      '在状态栏设置中关闭上下文用量后，现在会隐藏计量条及其明细。关闭所有状态项后，状态栏不再占用空间。';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      '您为网关添加的自定义请求头现在也会在刷新登录令牌、执行备用健康检查以及密码登录时一并发送。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63079,4 +63103,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get whats_new_534_video_cleanup => '影片預覽現在會安全清理其暫存檔案。';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      '代理程式在 Hermes 伺服器上建立的 HTML 檔案現在會在 Ares 的沙盒預覽中開啟，而不再顯示錯誤。';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      '在狀態列設定中關閉內容用量後，現在會隱藏計量條與其明細。關閉所有狀態項目後，狀態列不再佔用空間。';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      '您為閘道新增的自訂要求標頭現在也會在重新整理登入權杖、執行備援健康檢查及密碼登入時一併傳送。';
 }

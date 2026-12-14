@@ -21497,4 +21497,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get whats_new_534_video_cleanup => '동영상 미리보기가 임시 파일을 안전하게 정리합니다.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      '에이전트가 Hermes 서버에 만든 HTML 파일이 이제 오류 대신 Ares의 샌드박스 미리보기에서 열립니다.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      '상태 표시줄 설정에서 컨텍스트 사용량을 끄면 이제 측정기와 세부 내역이 숨겨집니다. 모든 상태 항목을 끄면 상태 표시줄이 공간을 차지하지 않습니다.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      '게이트웨이에 추가한 사용자 지정 요청 헤더가 이제 로그인 토큰 갱신, 대체 상태 확인 및 비밀번호 로그인 시에도 전송됩니다.';
 }

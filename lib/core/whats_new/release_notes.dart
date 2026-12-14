@@ -24,6 +24,12 @@ class ReleaseNote {
   final List<ReleaseNoteItem> items;
 }
 
+String _gatewayHtmlPreview535(AppLocalizations l) =>
+    l.whats_new_535_gateway_html_preview;
+String _statusBarCollapse535(AppLocalizations l) =>
+    l.whats_new_535_status_bar_collapse;
+String _customHeadersAuth535(AppLocalizations l) =>
+    l.whats_new_535_custom_headers_auth;
 String _freeModelsDeadline534(AppLocalizations l) =>
     l.whats_new_534_free_models_deadline;
 String _videoCleanup534(AppLocalizations l) => l.whats_new_534_video_cleanup;
@@ -102,6 +108,11 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.3.5', [
+    ReleaseNoteItem(_gatewayHtmlPreview535),
+    ReleaseNoteItem(_statusBarCollapse535),
+    ReleaseNoteItem(_customHeadersAuth535),
+  ]),
   ReleaseNote('5.3.4', [
     ReleaseNoteItem(_freeModelsDeadline534),
     ReleaseNoteItem(_videoCleanup534),

@@ -10108,5 +10108,8 @@
   "ng_board_upload_too_large": "Le fichier dépasse la limite d’envoi de {limitMb} Mo.",
   "ng_board_upload_memory_limit": "Ce navigateur ne peut envoyer en mémoire que des fichiers jusqu’à {limitMb} Mo.",
   "whats_new_534_free_models_deadline": "Les vérifications en arrière-plan des modèles gratuits s’arrêtent désormais proprement à l’expiration de leur délai sans envoyer de requêtes de bot supplémentaires.",
-  "whats_new_534_video_cleanup": "Les aperçus vidéo nettoient leurs fichiers temporaires en toute sécurité."
+  "whats_new_534_video_cleanup": "Les aperçus vidéo nettoient leurs fichiers temporaires en toute sécurité.",
+  "whats_new_535_gateway_html_preview": "Les fichiers HTML créés par votre agent sur votre serveur Hermes s’ouvrent désormais dans l’aperçu isolé d’Ares au lieu d’afficher une erreur.",
+  "whats_new_535_status_bar_collapse": "Désactiver l’utilisation du contexte dans les réglages de la barre d’état masque désormais la jauge et son détail. Lorsque tous les éléments d’état sont désactivés, la barre d’état n’occupe plus d’espace.",
+  "whats_new_535_custom_headers_auth": "Les en-têtes de requête personnalisés ajoutés pour votre passerelle sont désormais aussi envoyés lors du renouvellement du jeton de connexion, lors du contrôle d’état de secours et lors de la connexion par mot de passe."
 }

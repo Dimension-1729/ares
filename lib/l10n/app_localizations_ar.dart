@@ -22101,4 +22101,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       'تُنظّف معاينات الفيديو ملفاتها المؤقتة بأمان.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'ملفات HTML التي ينشئها وكيلك على خادم Hermes تفتح الآن في المعاينة المعزولة داخل Ares بدلاً من إظهار خطأ.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'إيقاف استخدام السياق في إعدادات شريط الحالة يخفي الآن المقياس وتفاصيله. وعند إيقاف جميع عناصر الحالة، لا يشغل شريط الحالة أي مساحة.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'رؤوس الطلبات المخصصة التي تضيفها للبوابة تُرسل الآن أيضاً عند تحديث رمز تسجيل الدخول وفي فحص الحالة الاحتياطي وعند تسجيل الدخول بكلمة المرور.';
 }

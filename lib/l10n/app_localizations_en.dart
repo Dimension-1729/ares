@@ -22119,4 +22119,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       'Video previews clean up their temporary files safely.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'HTML files your agent creates on your Hermes server now open in Ares\'s sandboxed preview, instead of showing an error.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'Turning off context usage in the status bar settings now hides the meter and its breakdown. With every status item turned off, the status bar takes no space.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'Custom request headers you add for your gateway are now also sent when refreshing your sign-in token, on the fallback health check and on password sign-in.';
 }

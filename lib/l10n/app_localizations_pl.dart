@@ -22402,4 +22402,16 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       'Podglądy wideo bezpiecznie usuwają swoje pliki tymczasowe.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'Pliki HTML utworzone przez agenta na serwerze Hermes otwierają się teraz w izolowanym podglądzie Ares zamiast wyświetlać błąd.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'Wyłączenie zużycia kontekstu w ustawieniach paska stanu ukrywa teraz wskaźnik i jego szczegóły. Gdy wszystkie elementy stanu są wyłączone, pasek stanu nie zajmuje miejsca.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'Niestandardowe nagłówki żądań dodane dla bramy są teraz wysyłane także podczas odświeżania tokenu logowania, awaryjnego sprawdzania stanu oraz logowania hasłem.';
 }

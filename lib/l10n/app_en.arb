@@ -16955,5 +16955,17 @@
     }
   },
   "whats_new_534_free_models_deadline": "Free-model background checks now stop cleanly when their time budget expires without issuing extra bot requests.",
-  "whats_new_534_video_cleanup": "Video previews clean up their temporary files safely."
+  "whats_new_534_video_cleanup": "Video previews clean up their temporary files safely.",
+  "whats_new_535_gateway_html_preview": "HTML files your agent creates on your Hermes server now open in Ares's sandboxed preview, instead of showing an error.",
+  "@whats_new_535_gateway_html_preview": {
+    "description": "What's new item for 5.3.5 describing sandboxed preview support for HTML files created on the Hermes server."
+  },
+  "whats_new_535_status_bar_collapse": "Turning off context usage in the status bar settings now hides the meter and its breakdown. With every status item turned off, the status bar takes no space.",
+  "@whats_new_535_status_bar_collapse": {
+    "description": "What's new item for 5.3.5 describing hiding the context usage meter and collapsing the status bar when all items are off."
+  },
+  "whats_new_535_custom_headers_auth": "Custom request headers you add for your gateway are now also sent when refreshing your sign-in token, on the fallback health check and on password sign-in.",
+  "@whats_new_535_custom_headers_auth": {
+    "description": "What's new item for 5.3.5 describing custom gateway request headers being sent on token refresh, fallback health check and password sign-in."
+  }
 }

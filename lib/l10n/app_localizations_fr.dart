@@ -22513,4 +22513,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_534_video_cleanup =>
       'Les aperçus vidéo nettoient leurs fichiers temporaires en toute sécurité.';
+
+  @override
+  String get whats_new_535_gateway_html_preview =>
+      'Les fichiers HTML créés par votre agent sur votre serveur Hermes s’ouvrent désormais dans l’aperçu isolé d’Ares au lieu d’afficher une erreur.';
+
+  @override
+  String get whats_new_535_status_bar_collapse =>
+      'Désactiver l’utilisation du contexte dans les réglages de la barre d’état masque désormais la jauge et son détail. Lorsque tous les éléments d’état sont désactivés, la barre d’état n’occupe plus d’espace.';
+
+  @override
+  String get whats_new_535_custom_headers_auth =>
+      'Les en-têtes de requête personnalisés ajoutés pour votre passerelle sont désormais aussi envoyés lors du renouvellement du jeton de connexion, lors du contrôle d’état de secours et lors de la connexion par mot de passe.';
 }

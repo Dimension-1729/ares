@@ -36139,6 +36139,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Video previews clean up their temporary files safely.'**
   String get whats_new_534_video_cleanup;
+
+  /// What's new item for 5.3.5 describing sandboxed preview support for HTML files created on the Hermes server.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML files your agent creates on your Hermes server now open in Ares\'s sandboxed preview, instead of showing an error.'**
+  String get whats_new_535_gateway_html_preview;
+
+  /// What's new item for 5.3.5 describing hiding the context usage meter and collapsing the status bar when all items are off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning off context usage in the status bar settings now hides the meter and its breakdown. With every status item turned off, the status bar takes no space.'**
+  String get whats_new_535_status_bar_collapse;
+
+  /// What's new item for 5.3.5 describing custom gateway request headers being sent on token refresh, fallback health check and password sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom request headers you add for your gateway are now also sent when refreshing your sign-in token, on the fallback health check and on password sign-in.'**
+  String get whats_new_535_custom_headers_auth;
 }
 
 class _AppLocalizationsDelegate

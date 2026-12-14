@@ -1,3 +1,11 @@
+## 5.3.5 public release preparation — base 6052 (pending CI, builds and store gates)
+
+- **Gateway HTML file previews:** HTML files your agent creates on your Hermes server now open in Ares's sandboxed preview, instead of showing an error (`lib/core/preview/gateway_html_preview_controller.dart`, `lib/nextgen/ui/gateway_html_preview_pane.dart`).
+- **Hide context usage and collapse status bar (#519, PR #521):** turning off context usage in the status bar settings now hides the meter and its breakdown. With every status item turned off, the status bar takes no space. Thanks to contributor Mastadon85 for PR #521.
+- **Custom gateway headers on auth and fallback requests (#500):** custom request headers you add for your gateway (for example for an access proxy) are now also sent when Ares refreshes its sign-in token, on the fallback health check and on password sign-in.
+- **Server, CI and documentation:** the push relay server plugin rejects malformed input more strictly and its tests run in CI (#520, #526 moves the plugin pin); README documents the embedded Tailscale connection option (#523, issue #409).
+- Prepared identity `5.3.5+6052`: official splits `60521`/`60522`/`60523`, full-runtime ARM64 `60524`, Play phone bundle `60529`, Play Automotive bundle `1000006052`, Apple `5.3.5` / `6052`, Windows `5.3.5.0` (`ares.iss` `5.3.5`), Linux `5.3.5` — all strictly above `5.3.4+6051` (`6051*`).
+
 ## 5.3.4 public release preparation — base 6051 (pending parent integration, fresh CI, builds and store gates)
 
 - Includes locked-handle host-key verification and request-owned resized-thumbnail decoder cleanup from `23524311`. Strict pinning, composer-file isolation and the existing localized 5.3.4 What's New entry remain intact. New build family `6051` replaces held `6050` artifacts; none of those older artifacts is relabelled. A late Discover fixture response is guarded without hiding serialization or unrelated protocol errors. Final-head full tests and store gates are still pending.
@@ -61,6 +69,39 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.5] - 2026-12-14
+
+Prepared for public release (`5.3.5+6052`, pending CI, builds and store gates)
+across Android, iOS, iPadOS, macOS and Windows, with Linux source support
+retained. Windows uses `5.3.5.0` (`ares.iss` `5.3.5`); Apple inherits marketing
+version `5.3.5` and base build `6052`. Android splits `60521`/`60522`/`60523`,
+full-runtime ARM64 `60524`, Play phone bundle `60529` and Play Automotive bundle
+`1000006052` strictly upgrade `5.3.4` (`6051*`) and all earlier builds.
+
+### Added
+- **Gateway HTML file previews:** HTML files your agent creates on your Hermes
+  server now open in Ares's sandboxed preview, instead of showing an error
+  (`lib/core/preview/gateway_html_preview_controller.dart`,
+  `lib/nextgen/ui/gateway_html_preview_pane.dart`).
+
+### Fixed
+- **Status bar context usage toggle (#519, PR #521):** turning off context usage
+  in the status bar settings now hides the meter and its breakdown. With every
+  status item turned off, the status bar takes no space. Thanks to Mastadon85.
+- **Custom gateway headers on auth and fallback requests (#500):** custom
+  request headers you add for your gateway (for example for an access proxy) are
+  now also sent when Ares refreshes its sign-in token, on the fallback health
+  check and on password sign-in.
+
+### Server, CI and documentation
+- **Push relay hardening and CI tests (#520, #526):** the push relay server
+  plugin rejects malformed input more strictly and its tests run in CI; #526
+  updates the shipped plugin pin.
+- **Embedded Tailscale documentation (#523, issue #409):** README documents the
+  embedded Tailscale connection option.
+
+Full details: [docs/releases/5.3.5.md](docs/releases/5.3.5.md).
 
 ## [5.3.4] - 2026-12-14
 
