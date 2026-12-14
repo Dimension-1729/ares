@@ -19,7 +19,16 @@ void main() {
   testWidgets(
     'serialized Python producer reaches native context header over actual WS; replay and account fences',
     (tester) async {
-      SharedPreferences.setMockInitialValues({});
+      // This test exercises the context meter header speed readout and
+      // breakdown toggle, so opt into context-usage (hidden by default, #519).
+      SharedPreferences.setMockInitialValues({
+        'composer_status_hidden_v1': [
+          'cache-hit-rate',
+          'running-timer',
+          'session-timer',
+          'tokens-per-second',
+        ],
+      });
       mockChatImageRecovery();
       final oldHttp = HttpOverrides.current;
       HttpOverrides.global = null;
@@ -152,6 +161,14 @@ void main() {
       ended['sample'] = null;
       await deliver(nextEnd);
       expect(find.text('Last 30.0 tok/s'), findsOneWidget);
+      // On a wide pane with context-usage visible, the breakdown starts open;
+      // fold and re-open via the toggle to exercise it before asserting stats.
+      expect(find.text('Session avg · 20.0 tok/s'), findsOneWidget);
+      await tester.tap(
+        find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+      );
+      await tester.pump();
+      expect(find.text('Session avg · 20.0 tok/s'), findsNothing);
       await tester.tap(
         find.byKey(const ValueKey('composer-context-breakdown-toggle')),
       );

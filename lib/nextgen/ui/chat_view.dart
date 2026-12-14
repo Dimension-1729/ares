@@ -4954,13 +4954,16 @@ class _NgChatViewState extends State<NgChatView>
                       key: ObjectKey(chat),
                       layout: _status,
                       usage: _usageReading,
-                      cacheStatus: PromptCacheStatus(
-                        until: chat.promptCacheWarmUntil,
-                        turnStartedAt:
-                            chat.running && !_status.visible('running-timer')
-                            ? chat.turnStartedAt
-                            : null,
-                      ),
+                      cacheStatus: chat.promptCacheWarmUntil != null
+                          ? PromptCacheStatus(
+                              until: chat.promptCacheWarmUntil,
+                              turnStartedAt:
+                                  chat.running &&
+                                      !_status.visible('running-timer')
+                                  ? chat.turnStartedAt
+                                  : null,
+                            )
+                          : null,
                       breakdown: _breakdown,
                       breakdownLoading: _breakdownLoading,
                       preferUsageContext:

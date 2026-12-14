@@ -212,15 +212,18 @@ class _ContextBarPainter extends CustomPainter {
       old.ratio != ratio || old.colors != colors;
 }
 
-/// Persistent live context meter and customisable status items. The context
-/// meter stays visible above the composer; optional diagnostic items stay off
-/// until chosen.
+/// Customisable composer status bar with an optional live context meter and
+/// diagnostic chips. Every status item honours [StatusBarLayout.visible] (all
+/// stay hidden by default until chosen); hiding `context-usage` hides both the
+/// meter and its breakdown, and when the meter, chips and [showMenu] are all
+/// off, the status bar collapses to zero height (an independent [cacheStatus]
+/// or [promptCacheWarmUntil] row remains governed by its own preference).
 ///
 /// It sits above the composer, so its height is bounded by [maxHeight]
 /// (the caller passes its keyboard-aware share) and it scrolls inside. With
 /// [showMenu] false the Status control lives in the composer's own menu
 /// ([showComposerStatusSheet]). On a [compact] (narrow) pane the context
-/// breakdown starts folded.
+/// breakdown starts folded when `context-usage` is shown.
 class ComposerContextStatus extends StatefulWidget {
   const ComposerContextStatus({
     super.key,
@@ -446,8 +449,9 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
   void didUpdateWidget(covariant ComposerContextStatus oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.nowMs != null) _now = widget.nowMs!;
-    if (oldWidget.layout.visible('context-usage') !=
-        widget.layout.visible('context-usage')) {
+    if (!widget.layout.visible('context-usage') ||
+        oldWidget.layout.visible('context-usage') !=
+            widget.layout.visible('context-usage')) {
       _expanded = null;
     }
     _arm();
@@ -480,7 +484,8 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.sharedL10n;
-    final speed = GenerationSpeedScope.of(context);
+    final showMeter = widget.layout.visible('context-usage');
+    final speed = showMeter ? GenerationSpeedScope.of(context) : null;
     final reading = resolveContextUsageReading(
       usage: widget.usage,
       breakdown: widget.breakdown,
@@ -526,17 +531,6 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
           formatDuration(_now - widget.sessionSinceMs!),
         ),
     ];
-    const showBreakdown = true;
-    final showMeter = widget.layout.visible('context-usage');
-    if (!showMeter && chips.isEmpty && !widget.showMenu) {
-      // Nothing in the bar is wanted. The Status sheet stays reachable from
-      // the + menu, which lives outside this widget, so hiding everything
-      // is never a dead end.
-      return const SizedBox.shrink();
-    }
-    final expanded =
-        _expanded ??
-        (widget.layout.visible('context-usage') && !widget.compact);
     final above =
         widget.cacheStatus ??
         (widget.promptCacheWarmUntil != null
@@ -545,12 +539,26 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
                 now: widget.cacheNow,
               )
             : null);
+    final hasStatusBar = showMeter || chips.isNotEmpty || widget.showMenu;
+    if (!hasStatusBar) {
+      if (above == null) {
+        // Nothing in the bar is wanted. The Status sheet stays reachable from
+        // the + menu, which lives outside this widget, so hiding everything
+        // is never a dead end.
+        return const SizedBox.shrink();
+      }
+      return ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: widget.maxHeight),
+        child: SingleChildScrollView(child: above),
+      );
+    }
+    final expanded = showMeter && (_expanded ?? !widget.compact);
     final bar = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ?above,
-        if (showMeter)
+        if (showMeter) ...[
           MergeSemantics(
             child: Semantics(
               button: true,
@@ -633,7 +641,8 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
               ),
             ),
           ),
-        ?widget.meterDetail,
+          ?widget.meterDetail,
+        ],
         if (chips.isNotEmpty || widget.showMenu)
           Wrap(
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -651,7 +660,7 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             bar,
-            if (showBreakdown && expanded)
+            if (showMeter && expanded)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 child: Column(
