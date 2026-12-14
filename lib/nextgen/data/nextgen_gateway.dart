@@ -168,6 +168,7 @@ class NextGenGateway extends ChangeNotifier {
     int? maxDownloadBytes,
   }) => RemoteFilesClient.fromConnection(
     connection,
+    profile: profile,
     sessionId: sessionId,
     maxDownloadBytes: maxDownloadBytes,
   );

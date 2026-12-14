@@ -18,6 +18,7 @@ import '../../core/bots/agent_activity.dart';
 import '../../core/agent_browser/agent_browser_controller.dart';
 import '../../core/agent_browser/agent_browser_platform.dart';
 import '../../core/agent_browser/agent_browser_url.dart';
+import '../../core/preview/gateway_html_preview_controller.dart';
 import '../../core/models/attachment_draft.dart';
 import '../../core/models/background_report.dart';
 import '../../core/models/legacy_lcm_summary.dart';
@@ -938,6 +939,43 @@ class NgChatController extends ChangeNotifier
 
   /// Per-chat live Agent Browser controller (one page per chat).
   late final AgentBrowserController agentBrowser = AgentBrowserController();
+  GatewayHtmlPreviewController? _gatewayHtmlPreview;
+
+  /// Per-chat sandboxed local gateway HTML preview controller (for explicit
+  /// `preview.open` host HTML file paths). Distinct from the live web
+  /// [agentBrowser] and never requires Agent Browser to be switched on.
+  GatewayHtmlPreviewController get gatewayHtmlPreview =>
+      _gatewayHtmlPreview ??= GatewayHtmlPreviewController(
+        createFilesClient:
+            ({required String? sessionId, required int maxDownloadBytes}) =>
+                gateway.createFilesClient(
+                  sessionId: sessionId,
+                  maxDownloadBytes: maxDownloadBytes,
+                ),
+        captureScope: () => GatewayHtmlPreviewScope(
+          connectionId: gateway.connection.id,
+          accountEpoch: ConnectionMutationBarrier.capture(
+            gateway.connection.id,
+          ),
+          profile: gateway.profile,
+          storedSessionId: storedId,
+          runtimeId: runtimeId,
+          bindingEpoch: _bindingEpoch,
+        ),
+        isScopeCurrent: (scope) =>
+            !_disposed &&
+            draftOwnerCurrent &&
+            receiveOwner?.call() != false &&
+            gateway.connection.id == scope.connectionId &&
+            ConnectionMutationBarrier.isCurrent(
+              scope.connectionId,
+              scope.accountEpoch,
+            ) &&
+            gateway.profile == scope.profile &&
+            storedId == scope.storedSessionId &&
+            runtimeId == scope.runtimeId &&
+            _bindingEpoch == scope.bindingEpoch,
+      );
   void Function()? _unregisterPreviewHandler;
 
   /// One-time per-chat consent prompt when Hermes calls `preview.open` while
@@ -957,6 +995,7 @@ class NgChatController extends ChangeNotifier
     await AgentBrowserPlatform.instance.setEnabled(true, prefs);
     if (_disposed) return;
     if (pending != null) {
+      _gatewayHtmlPreview?.close();
       unawaited(agentBrowser.openUrl(pending.url, label: pending.label));
     }
     _changedNow();
@@ -987,9 +1026,18 @@ class NgChatController extends ChangeNotifier
     if (sid == null || sid.isEmpty || rt == null || sid != rt) return false;
 
     if (!fallbackOnly) {
-      if (!agentBrowser.isOpen) return false;
-      unawaited(_executeAgentBrowserRequest(req, expectedRuntimeId: rt));
-      return true;
+      if (agentBrowser.isOpen) {
+        unawaited(_executeAgentBrowserRequest(req, expectedRuntimeId: rt));
+        return true;
+      }
+      if (_gatewayHtmlPreview?.isOpen == true) {
+        final err = GatewayHtmlPreviewController.unsupportedActionError();
+        if (req.respond({'value': jsonEncode(err)})) {
+          gateway.forgetPreviewRequest(req.id);
+        }
+        return true;
+      }
+      return false;
     }
 
     final platform = AgentBrowserPlatform.instance;
@@ -1205,11 +1253,15 @@ class NgChatController extends ChangeNotifier
   @override
   String? get storedId => _storedId;
   set storedId(String? value) {
-    if (_storedId != value) {
+    final changed = _storedId != value;
+    if (changed) {
       _bindingEpoch++;
       if (_storedId != null && !inlineBotChild) _inlineBots.dispose();
     }
     _storedId = value;
+    if (changed) {
+      _gatewayHtmlPreview?.invalidateForScopeChange();
+    }
   }
 
   /// The live session id on the current socket.
@@ -1217,10 +1269,14 @@ class NgChatController extends ChangeNotifier
   String? _runtimeId;
   String? get runtimeId => _runtimeId;
   set runtimeId(String? value) {
-    if (_runtimeId != value) {
+    final changed = _runtimeId != value;
+    if (changed) {
       _bindingEpoch++;
     }
     _runtimeId = value;
+    if (changed) {
+      _gatewayHtmlPreview?.invalidateForScopeChange();
+    }
   }
 
   String title;
@@ -3464,8 +3520,22 @@ class NgChatController extends ChangeNotifier
       case 'preview.open':
         final platform = AgentBrowserPlatform.instance;
         if (platform.isParkedBuild) return;
+        if (!draftOwnerCurrent || receiveOwner?.call() == false) return;
         final rawUrl = s('url') ?? '';
         final label = (s('label') ?? '').trim();
+        final localHtml = GatewayHtmlPreviewTarget.tryParse(rawUrl);
+        if (localHtml != null) {
+          if (localHtml.isRelative &&
+              (storedId == null || storedId!.trim().isEmpty)) {
+            _addNotice(ngL.release_preview_page_unreadable);
+            break;
+          }
+          agentBrowserConsentPrompt = null;
+          agentBrowserUnsupportedNotice = null;
+          agentBrowser.close();
+          unawaited(gatewayHtmlPreview.open(localHtml, label: label));
+          break;
+        }
         final validated = AgentBrowserUrl.validate(rawUrl);
         if (validated.uri == null) {
           final msg = validated.error ?? 'Ares can only open web pages.';
@@ -3474,6 +3544,7 @@ class NgChatController extends ChangeNotifier
         }
         final targetUrl = validated.uri!.toString();
         if (!platform.isSupportedPlatform) {
+          _gatewayHtmlPreview?.close();
           agentBrowserUnsupportedNotice = (url: targetUrl, label: label);
           break;
         }
@@ -3483,6 +3554,7 @@ class NgChatController extends ChangeNotifier
           }
           break;
         }
+        _gatewayHtmlPreview?.close();
         agentBrowserConsentPrompt = null;
         agentBrowserUnsupportedNotice = null;
         unawaited(agentBrowser.openUrl(targetUrl, label: label));
@@ -3503,6 +3575,7 @@ class NgChatController extends ChangeNotifier
           agentBrowserUnsupportedNotice = null;
         }
         agentBrowser.close(url: closeUrl);
+        _gatewayHtmlPreview?.close(target: closeUrl);
       default:
         return;
     }
@@ -6123,6 +6196,7 @@ class NgChatController extends ChangeNotifier
     _unregisterPreviewHandler?.call();
     _unregisterPreviewHandler = null;
     agentBrowser.dispose();
+    _gatewayHtmlPreview?.dispose();
     gateway.unregisterChat(this);
     SystemSleepGate.instance.removeListener(_onSleepGate);
     SystemSleepGate.instance.releaseReconcile(this);
