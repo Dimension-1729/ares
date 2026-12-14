@@ -205,8 +205,19 @@ def finalise(directory: Path, target: str, llama_source: Path, repository: str) 
     subprocess.run(['gh', 'release', 'edit', tag, '--repo', repository,
                     '--draft=false', '--prerelease=false', '--latest=true'], check=True)
     after = view()
-    if after.get('isDraft') is not False or after.get('isPrerelease') is not False or after.get('tagName') != tag or after.get('assets') != before['assets']:
+    if after.get('isDraft') is not False or after.get('isPrerelease') is not False or after.get('tagName') != tag:
         raise ValueError('Publication read-back failed')
+    # Publishing rewrites each asset's download URL (untagged draft path ->
+    # /download/<tag>/), so compare the durable identity, not whole records.
+    if asset_identity(after['assets']) != asset_identity(before['assets']):
+        raise ValueError('Publication read-back failed: asset set changed')
+    for asset in after['assets']:
+        if asset.get('digest') not in (None, 'sha256:' + sha(directory / asset['name'])):
+            raise ValueError('Published asset digest mismatch: ' + asset['name'])
+
+
+def asset_identity(assets) -> list:
+    return sorted((a.get('name'), a.get('size'), a.get('digest'), a.get('state')) for a in assets)
 
 
 def main():

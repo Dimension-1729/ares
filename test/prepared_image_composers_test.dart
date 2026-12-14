@@ -20,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'normal_gateway_alias_handoff_wire_test.dart' show widgetUntil;
 import 'support/pump_chat_updates.dart';
 import 'support/strict_nextgen_gateway.dart';
+import 'support/released_temp_dir.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this.dir);
@@ -93,7 +94,7 @@ void main() {
     PaintingBinding.instance.imageCache.clearLiveImages();
     HttpOverrides.global = overrides;
     PathProviderPlatform.instance = old;
-    if (await root.exists()) await root.delete(recursive: true);
+    await deleteTempDirWhenReleased(root);
   });
   for (final mode in ['nextgen-empty', 'nextgen-restore', 'nextgen-edited']) {
     testWidgets('$mode: real composer tap and stock submission identity', (

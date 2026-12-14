@@ -242,6 +242,38 @@ class FullReleaseGateTest(unittest.TestCase):
                         self.assertIn('--latest=true', edit)
                 self.root = old
 
+    def _finalise_with_readback(self, mutate_after):
+        receipt = self.inventory()
+        names = sorted(p.name for p in self.root.iterdir())
+        def record(n, url):
+            return {'name': n, 'size': (self.root/n).stat().st_size, 'state': 'uploaded',
+                    'digest': 'sha256:' + gate.sha(self.root/n), 'url': url + n}
+        before = {'isDraft': True, 'isPrerelease': False, 'tagName': 'v5.3.5',
+                  'assets': [record(n, 'https://github.com/o/r/releases/download/untagged-1/') for n in names]}
+        # Real GitHub publication rewrites every asset URL to /download/<tag>/.
+        after = dict(before, isDraft=False,
+                     assets=[record(n, 'https://github.com/o/r/releases/download/v5.3.5/') for n in names])
+        mutate_after(after)
+        def run(command, **kwargs):
+            if command[:3] == ['gh', 'release', 'download']:
+                dest = Path(command[command.index('--dir') + 1])
+                for name in names:
+                    (dest/name).write_bytes((self.root/name).read_bytes())
+        with mock.patch.object(gate, 'verify_payloads', return_value=receipt), mock.patch.object(gate, 'remote_tag_commit', return_value=self.target), mock.patch.object(gate.subprocess, 'check_output', side_effect=[json.dumps(before), json.dumps(before), json.dumps(after)]), mock.patch.object(gate.subprocess, 'run', side_effect=run):
+            gate.finalise(self.root, self.target, Path('fixture'), 'fixture/repo')
+
+    def test_readback_accepts_publication_url_rewrite(self):
+        self._finalise_with_readback(lambda after: None)
+
+    def test_readback_rejects_changed_published_digest_or_set(self):
+        def wrong_digest(after):
+            after['assets'][0]['digest'] = 'sha256:' + 'c'*64
+        def missing(after):
+            after['assets'].pop()
+        for mutate in (wrong_digest, missing):
+            with self.subTest(mutate=mutate.__name__), self.assertRaisesRegex(ValueError, 'read-back failed|digest mismatch'):
+                self._finalise_with_readback(mutate)
+
     def test_optional_native_assets_are_hash_bound_not_extra_apks(self):
         receipt = self.inventory()
         path = self.root/'Ares.dmg'

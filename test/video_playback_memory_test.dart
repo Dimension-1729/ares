@@ -27,6 +27,7 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
     as platform;
 
 import 'support/pump_chat_updates.dart';
+import 'support/released_temp_dir.dart';
 
 class _File implements AttachmentVideoFile {
   _File(this.id);
@@ -318,9 +319,9 @@ void main() {
     final previousPaths = PathProviderPlatform.instance;
     final temporary = Directory.systemTemp.createTempSync('video-memory-');
     PathProviderPlatform.instance = _Paths(temporary);
-    addTearDown(() {
+    addTearDown(() async {
       PathProviderPlatform.instance = previousPaths;
-      temporary.deleteSync(recursive: true);
+      await deleteTempDirWhenReleased(temporary);
     });
   }
 

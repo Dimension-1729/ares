@@ -16,6 +16,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/strict_nextgen_gateway.dart';
+import 'support/released_temp_dir.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this.root);
@@ -121,7 +122,7 @@ void main() {
   });
   tearDown(() async {
     PathProviderPlatform.instance = oldPaths;
-    await dir.delete(recursive: true);
+    await deleteTempDirWhenReleased(dir);
   });
   Future<void> flush(WidgetTester t) async {
     for (var i = 0; i < 30; i++) {
@@ -176,6 +177,21 @@ void main() {
           await t.pumpAndSettle();
           await t.tap(find.text('Discard'));
           await t.pumpAndSettle();
+          // Discard retires the entry with real file I/O (flush, rename,
+          // recursive delete) started in the fake-async zone. It only advances
+          // while the test alternates real time with pumps, and a fixed number
+          // of 2 ms windows cannot outlast a slow disk. Keep doing both until
+          // the store itself reports the entry gone (bounded), then flush.
+          final deadline = DateTime.now().add(const Duration(seconds: 10));
+          while ((await t.runAsync(() => store.hasRecoverable(target)))!) {
+            if (DateTime.now().isAfter(deadline)) {
+              fail('discarded entry still recoverable after 10 s');
+            }
+            await t.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 2)),
+            );
+            await t.pump();
+          }
           await flush(t);
         } else {
           await t.runAsync(() => PreparedImageStore.retire(entry));
