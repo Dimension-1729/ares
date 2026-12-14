@@ -4764,7 +4764,6 @@ class _UserBubble extends StatelessWidget {
                   ],
                 ),
               ),
-            MessageReaction(messageId: item.key),
             if (item.failure != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -5168,120 +5167,132 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final reading = widget.readAloud.isReading(item.key);
     return transcriptDirection(
       context,
-      Padding(
-        padding: const EdgeInsets.only(top: 12, bottom: 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (item.reasoning.trim().isNotEmpty)
-              _Disclosure(
-                icon: Icons.psychology_outlined,
-                label: item.open && item.text.isEmpty
-                    ? ngL.ng_thinking
-                    : ngL.ng_thought,
-                open: _showThinking,
-                onTap: () => setState(() => _showThinking = !_showThinking),
-                child: Text(
-                  item.reasoning.trim(),
-                  style: NgType.bodySmall.copyWith(color: c.text3),
+      MessageReaction(
+        messageId: item.key,
+        removeLabel: ngL.ng_remove,
+        builder: (context, bubble, onReact) => Padding(
+          padding: const EdgeInsets.only(top: 12, bottom: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (item.reasoning.trim().isNotEmpty)
+                _Disclosure(
+                  icon: Icons.psychology_outlined,
+                  label: item.open && item.text.isEmpty
+                      ? ngL.ng_thinking
+                      : ngL.ng_thought,
+                  open: _showThinking,
+                  onTap: () => setState(() => _showThinking = !_showThinking),
+                  child: Text(
+                    item.reasoning.trim(),
+                    style: NgType.bodySmall.copyWith(color: c.text3),
+                  ),
                 ),
-              ),
-            if (tools.isNotEmpty)
-              _Disclosure(
-                icon: Icons.build_outlined,
-                label: runningTool != null
-                    ? runningTool.detail == null
-                          ? runningTool.name
-                          : ngL.ng_rel_chat_tool_detail(
-                              runningTool.name,
-                              runningTool.detail!,
-                            )
-                    : tools.length == 1
-                    ? ngL.ng_used(tools.first.name)
-                    : ngL.ng_used_tools(tools.length),
-                busy: runningTool != null,
-                open: _showTools,
-                onTap: () => setState(() => _showTools = !_showTools),
-                child: Column(
-                  children: [for (final t in tools) _ToolRow(tool: t)],
+              if (tools.isNotEmpty)
+                _Disclosure(
+                  icon: Icons.build_outlined,
+                  label: runningTool != null
+                      ? runningTool.detail == null
+                            ? runningTool.name
+                            : ngL.ng_rel_chat_tool_detail(
+                                runningTool.name,
+                                runningTool.detail!,
+                              )
+                      : tools.length == 1
+                      ? ngL.ng_used(tools.first.name)
+                      : ngL.ng_used_tools(tools.length),
+                  busy: runningTool != null,
+                  open: _showTools,
+                  onTap: () => setState(() => _showTools = !_showTools),
+                  child: Column(
+                    children: [for (final t in tools) _ToolRow(tool: t)],
+                  ),
                 ),
-              ),
-            if (item.text.isNotEmpty)
-              // One SelectionArea spans the whole reply so a single drag can
-              // select across paragraphs, lists and code fences — as much of
-              // the response as the user wants, not just one block.
-              SelectionArea(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: _content(c, item),
-                ),
-              ),
-            if (!item.open && item.text.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    _ActionIcon(
-                      icon: Icons.copy_rounded,
-                      tooltip: ngL.ng_copy,
-                      onTap: () {
-                        Clipboard.setData(ClipboardData(text: item.text));
-                        ngToast(context, ngL.ng_copied);
-                      },
+              if (item.text.isNotEmpty)
+                // One SelectionArea spans the whole reply so a single drag can
+                // select across paragraphs, lists and code fences — as much of
+                // the response as the user wants, not just one block.
+                bubble(
+                  SelectionArea(
+                    key: const ValueKey('message-reaction-content'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: _content(c, item),
                     ),
-                    if (!isParkedAutomotive)
+                  ),
+                ),
+              if (!item.open && item.text.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
                       _ActionIcon(
-                        icon: reading
-                            ? Icons.stop_circle_outlined
-                            : Icons.volume_up_outlined,
-                        tooltip: reading ? ngL.ng_stop : ngL.ng_read_aloud,
+                        icon: Icons.copy_rounded,
+                        tooltip: ngL.ng_copy,
                         onTap: () {
-                          if (reading) {
-                            unawaited(widget.readAloud.stop());
-                          } else {
-                            unawaited(
-                              widget.readAloud.read(item.key, item.text),
-                            );
-                          }
+                          Clipboard.setData(ClipboardData(text: item.text));
+                          ngToast(context, ngL.ng_copied);
                         },
                       ),
-                    _ActionIcon(
-                      icon: Icons.flag_outlined,
-                      tooltip: ngL.report_ai_output,
-                      onTap: reportAresAiOutput,
-                    ),
-                    if (widget.onRetry != null)
+                      if (!isParkedAutomotive)
+                        _ActionIcon(
+                          icon: reading
+                              ? Icons.stop_circle_outlined
+                              : Icons.volume_up_outlined,
+                          tooltip: reading ? ngL.ng_stop : ngL.ng_read_aloud,
+                          onTap: () {
+                            if (reading) {
+                              unawaited(widget.readAloud.stop());
+                            } else {
+                              unawaited(
+                                widget.readAloud.read(item.key, item.text),
+                              );
+                            }
+                          },
+                        ),
                       _ActionIcon(
-                        icon: Icons.refresh_rounded,
-                        tooltip: ngL.ng_retry,
-                        onTap: widget.onRetry!,
+                        icon: Icons.flag_outlined,
+                        tooltip: ngL.report_ai_output,
+                        onTap: reportAresAiOutput,
                       ),
-                    if (item.outputTokens != null && item.outputTokens! > 0)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: Text(
-                          ngL.ng_models_token_count(
-                            ngCompactNumber(item.outputTokens!),
+                      if (onReact != null)
+                        _ActionIcon(
+                          icon: Icons.add_reaction_outlined,
+                          tooltip: ngL.appearance_emoji_reactions,
+                          onTap: onReact,
+                        ),
+                      if (widget.onRetry != null)
+                        _ActionIcon(
+                          icon: Icons.refresh_rounded,
+                          tooltip: ngL.ng_retry,
+                          onTap: widget.onRetry!,
+                        ),
+                      if (item.outputTokens != null && item.outputTokens! > 0)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: Text(
+                            ngL.ng_models_token_count(
+                              ngCompactNumber(item.outputTokens!),
+                            ),
+                            style: NgType.caption.copyWith(color: c.textMuted),
                           ),
-                          style: NgType.caption.copyWith(color: c.textMuted),
                         ),
-                      ),
-                    if (item.time != null)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: Text(
-                          ngStamp(context, item.time!),
-                          key: const ValueKey('ng-reply-time'),
-                          style: NgType.caption.copyWith(color: c.textMuted),
+                      if (item.time != null)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: Text(
+                            ngStamp(context, item.time!),
+                            key: const ValueKey('ng-reply-time'),
+                            style: NgType.caption.copyWith(color: c.textMuted),
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            MessageReaction(messageId: item.key),
-          ],
+            ],
+          ),
         ),
       ),
     );

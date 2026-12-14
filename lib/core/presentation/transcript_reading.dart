@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/hermes_theme.dart';
@@ -100,11 +102,23 @@ abstract final class _ReactionStore {
 /// surrounding [ReactionScope]. Without a scope or an id it lasts only as
 /// long as this widget.
 class MessageReaction extends StatefulWidget {
-  const MessageReaction({super.key, required this.messageId});
+  const MessageReaction({
+    super.key,
+    required this.messageId,
+    required this.removeLabel,
+    required this.builder,
+  });
 
   final String? messageId;
+  final String removeLabel;
+  final Widget Function(
+    BuildContext context,
+    Widget Function(Widget) bubble,
+    VoidCallback? onReact,
+  )
+  builder;
 
-  static const choices = <String>['👍', '👀', '✅'];
+  static const choices = <String>['👍', '👎', '✅', '👀', '❓'];
 
   @override
   State<MessageReaction> createState() => _MessageReactionState();
@@ -112,35 +126,118 @@ class MessageReaction extends StatefulWidget {
 
 class _MessageReactionState extends State<MessageReaction> {
   String? _local;
+  final _bubbleKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
-    if (!(ReadingControls.maybeOf(context)?.emojiReactions ?? false)) {
-      return const SizedBox.shrink();
-    }
+    final enabled = ReadingControls.maybeOf(context)?.emojiReactions ?? false;
     final chat = ReactionScope.maybeOf(context);
     final id = widget.messageId;
     final saved = chat == null || id == null ? null : _ReactionStore.of(chat);
     final selected = saved == null ? _local : saved[id];
-    return Wrap(
-      spacing: 4,
-      children: [
-        for (final emoji in MessageReaction.choices)
-          ChoiceChip(
-            label: Text(emoji),
-            selected: selected == emoji,
-            onSelected: (_) => setState(() {
-              final next = selected == emoji ? null : emoji;
-              if (saved == null) {
-                _local = next;
-              } else if (next == null) {
-                saved.remove(id);
-              } else {
-                saved[id!] = next;
-              }
-            }),
+
+    return widget.builder(
+      context,
+      (child) => Stack(
+        key: _bubbleKey,
+        clipBehavior: Clip.none,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: enabled && selected != null ? 8 : 0,
+            ),
+            child: child,
           ),
-      ],
+          if (enabled && selected != null)
+            Positioned(
+              right: 0,
+              bottom: 0,
+              child: DecoratedBox(
+                key: const ValueKey('message-reaction-badge'),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Theme.of(context).dividerColor),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(selected, style: const TextStyle(fontSize: 14)),
+                ),
+              ),
+            ),
+        ],
+      ),
+      !enabled
+          ? null
+          : () async {
+              final box = _bubbleKey.currentContext?.findRenderObject();
+              if (box is! RenderBox || !box.hasSize) return;
+              final overlay = Overlay.of(
+                context,
+                rootOverlay: true,
+              ).context.findRenderObject();
+              if (overlay is! RenderBox) return;
+              final origin = box.localToGlobal(Offset.zero, ancestor: overlay);
+              final width = math.min(overlay.size.width - 16, 320.0);
+              if (width <= 0) return;
+              final left = origin.dx.clamp(8.0, overlay.size.width - width - 8);
+              final top = math.max(
+                MediaQuery.paddingOf(context).top + 8,
+                origin.dy - 56,
+              );
+              final choice = await showDialog<String>(
+                context: context,
+                barrierColor: Colors.transparent,
+                useSafeArea: false,
+                builder: (dialogContext) => Stack(
+                  children: [
+                    Positioned(
+                      left: left,
+                      top: top,
+                      width: width,
+                      child: Material(
+                        key: const ValueKey('message-reaction-picker'),
+                        elevation: 4,
+                        borderRadius: BorderRadius.circular(24),
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (final emoji in MessageReaction.choices)
+                                IconButton(
+                                  tooltip: emoji,
+                                  onPressed: () =>
+                                      Navigator.pop(dialogContext, emoji),
+                                  icon: Text(emoji),
+                                ),
+                              if (selected != null)
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(dialogContext, ''),
+                                  child: Text(widget.removeLabel),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+              if (!mounted || choice == null || widget.messageId != id) return;
+              if (ReactionScope.maybeOf(context) != chat) return;
+              setState(() {
+                final next = choice.isEmpty ? null : choice;
+                if (saved == null) {
+                  _local = next;
+                } else if (next == null) {
+                  saved.remove(id);
+                } else {
+                  saved[id!] = next;
+                }
+              });
+            },
     );
   }
 }
