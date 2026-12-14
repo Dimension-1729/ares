@@ -39,7 +39,7 @@ class BotFixture {
       model: 'main/paid',
     ),
   ];
-  bool failFallback = false, failAuxiliary = false;
+  bool failFallback = false, failAuxiliary = false, timeoutFallback = false;
   Completer<http.Response>? heldFallback;
   final fallbackEntered = Completer<void>();
   Duration delay = Duration.zero;
@@ -86,6 +86,9 @@ class BotFixture {
             if (botRead && heldFallback != null) {
               if (!fallbackEntered.isCompleted) fallbackEntered.complete();
               return await heldFallback!.future;
+            }
+            if (botRead && timeoutFallback) {
+              throw TimeoutException('per-request HTTP timeout');
             }
             if (botRead && failFallback) return http.Response('{}', 503);
             body = {
@@ -617,6 +620,78 @@ void main() {
               r.url.queryParameters['profile'] == 'helper',
         ),
         isFalse,
+      );
+    },
+  );
+
+  test(
+    'early bot budget timeout callback before wall-clock deadline still blocks auxiliary HTTP',
+    () async {
+      final gate = Completer<http.Response>();
+      fixture.heldFallback = gate;
+      const budget = Duration(milliseconds: 250);
+      final stopwatch = Stopwatch()..start();
+      Timer? capturedTimer;
+      void Function()? capturedCallback;
+      Zone? capturedZone;
+      final run = runZoned(
+        () => fixture.collect(prefs, budget: budget),
+        zoneSpecification: ZoneSpecification(
+          createTimer: (self, parent, zone, duration, f) {
+            final timer = parent.createTimer(zone, duration, f);
+            if (duration > Duration.zero && duration <= budget) {
+              capturedTimer = timer;
+              capturedCallback = f;
+              capturedZone = zone;
+            }
+            return timer;
+          },
+        ),
+      );
+      await fixture.fallbackEntered.future;
+      expect(capturedTimer?.isActive, isTrue);
+      // Fire the bot budget timeout callback early while wall-clock time is
+      // still before deadline (simulating timer/wall-clock drift or precision).
+      capturedTimer!.cancel();
+      capturedZone!.run(capturedCallback!);
+
+      final collected = await run;
+      expect(stopwatch.elapsed, lessThan(budget));
+      expect(collected.coverage.botsChecked, isFalse);
+      gate.complete(http.Response('{"fallback_providers":[]}', 200));
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        fixture.requests.any(
+          (r) =>
+              r.url.path == '/api/model/auxiliary' &&
+              r.url.queryParameters['profile'] == 'helper',
+        ),
+        isFalse,
+      );
+    },
+  );
+
+  test(
+    'pre-deadline individual fallback HTTP timeout does not trip global bot budget latch',
+    () async {
+      fixture.timeoutFallback = true;
+      final collected = await fixture.collect(prefs);
+      expect(collected.coverage.botsChecked, isFalse);
+      expect(
+        collected.assignments.any(
+          (a) =>
+              a.slotId == 'bot:helper:aux:compression' &&
+              a.modelId == 'bot-aux/free',
+        ),
+        isTrue,
+      );
+      expect(
+        fixture.requests.any(
+          (r) =>
+              r.url.path == '/api/model/auxiliary' &&
+              r.url.queryParameters['profile'] == 'helper',
+        ),
+        isTrue,
       );
     },
   );

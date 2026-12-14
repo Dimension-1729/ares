@@ -289,14 +289,27 @@ abstract final class FreeModelsAssignmentInventory {
       var botsChecked = false;
       if (readBots != null) {
         final deadline = DateTime.now().toUtc().add(botReadBudget);
+        var budgetExpired = false;
         bool botCurrent() =>
-            current() && DateTime.now().toUtc().isBefore(deadline);
+            !budgetExpired &&
+            current() &&
+            DateTime.now().toUtc().isBefore(deadline);
         Future<T> boundedBotRead<T>(Future<T> Function() read) async {
           if (!botCurrent()) {
             throw const FormatException('Bot inventory expired');
           }
           final remaining = deadline.difference(DateTime.now().toUtc());
-          final result = await checked(read).timeout(remaining);
+          if (remaining <= Duration.zero) {
+            budgetExpired = true;
+            throw const FormatException('Bot inventory expired');
+          }
+          final result = await checked(read).timeout(
+            remaining,
+            onTimeout: () {
+              budgetExpired = true;
+              throw TimeoutException('Bot inventory budget expired', remaining);
+            },
+          );
           if (!botCurrent()) {
             throw const FormatException('Bot inventory expired');
           }

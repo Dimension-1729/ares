@@ -51,8 +51,39 @@ class _ConnectedGateway extends NextGenGateway {
 
 const _captureFont = 'Roboto';
 const _captureKey = ValueKey('cache-ui-capture');
-const _defaultOutDir =
-    '/Volumes/Storage/Hermes/workspace/ares-h1-parity/artifacts/cache-status-ui';
+const _artifactDirEnvKey = 'HERMES_CACHE_UI_ARTIFACT_DIR';
+
+class _ArtifactOutputScope {
+  _ArtifactOutputScope({required this.directory, required this.ownedTemp});
+
+  final Directory directory;
+  final bool ownedTemp;
+
+  static _ArtifactOutputScope resolve({
+    Map<String, String>? environment,
+    Directory? systemTemp,
+  }) {
+    final env = environment ?? Platform.environment;
+    final override = env[_artifactDirEnvKey]?.trim();
+    if (override != null && override.isNotEmpty) {
+      return _ArtifactOutputScope(
+        directory: Directory(override),
+        ownedTemp: false,
+      );
+    }
+    final root = systemTemp ?? Directory.systemTemp;
+    return _ArtifactOutputScope(
+      directory: root.createTempSync('hermes_prompt_cache_ui_'),
+      ownedTemp: true,
+    );
+  }
+
+  Future<void> dispose() async {
+    if (ownedTemp && await directory.exists()) {
+      await directory.delete(recursive: true);
+    }
+  }
+}
 
 InlineSpan _readableSpan(InlineSpan span) {
   if (span is! TextSpan) return span;
@@ -93,9 +124,9 @@ Future<void> _loadFonts(WidgetTester tester) async {
 Future<void> _captureBoundary(
   WidgetTester tester,
   Key key,
+  Directory outDir,
   String filename,
 ) async {
-  final dir = Platform.environment['HERMES_CACHE_UI_ARTIFACT_DIR'] ?? _defaultOutDir;
   for (final paragraph
       in tester.allRenderObjects.whereType<RenderParagraph>()) {
     paragraph.text = _readableSpan(paragraph.text);
@@ -104,11 +135,29 @@ Future<void> _captureBoundary(
   expect(tester.takeException(), isNull);
   final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
   await tester.runAsync(() async {
-    await Directory(dir).create(recursive: true);
+    await outDir.create(recursive: true);
     final image = await boundary.toImage(pixelRatio: 1);
-    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    await File('$dir/$filename').writeAsBytes(bytes!.buffer.asUint8List());
-    image.dispose();
+    try {
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      expect(bytes, isNotNull);
+      final png = bytes!.buffer.asUint8List();
+      expect(png.length, greaterThan(8));
+      expect(png.sublist(0, 8), const [
+        0x89,
+        0x50,
+        0x4E,
+        0x47,
+        0x0D,
+        0x0A,
+        0x1A,
+        0x0A,
+      ]);
+      final file = File('${outDir.path}${Platform.pathSeparator}$filename');
+      await file.writeAsBytes(png);
+      expect(await file.exists(), isTrue);
+    } finally {
+      image.dispose();
+    }
   });
 }
 
@@ -117,6 +166,7 @@ Future<void> _captureChatFooter({
   required Size size,
   required Brightness brightness,
   required bool warm,
+  required Directory outDir,
   required String filename,
 }) async {
   tester.view.physicalSize = size;
@@ -215,13 +265,23 @@ Future<void> _captureChatFooter({
     find.byKey(const ValueKey('composer-prompt-cache-status')),
     findsOneWidget,
   );
-  await _captureBoundary(tester, _captureKey, filename);
+  await _captureBoundary(tester, _captureKey, outDir, filename);
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pump();
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  late _ArtifactOutputScope outputScope;
+
+  setUpAll(() {
+    outputScope = _ArtifactOutputScope.resolve();
+  });
+
+  tearDownAll(() async {
+    await outputScope.dispose();
+  });
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -235,6 +295,55 @@ void main() {
     promptCacheAnimationEnabled.value = true;
   });
 
+  test(
+    'artifact output defaults to owned temp dir and preserves explicit override',
+    () async {
+      final tempRoot = Directory.systemTemp.createTempSync(
+        'hermes_prompt_cache_scope_test_',
+      );
+      addTearDown(() async {
+        if (await tempRoot.exists()) {
+          await tempRoot.delete(recursive: true);
+        }
+      });
+
+      final defaultScope = _ArtifactOutputScope.resolve(
+        environment: const {},
+        systemTemp: tempRoot,
+      );
+      expect(defaultScope.ownedTemp, isTrue);
+      expect(defaultScope.directory.existsSync(), isTrue);
+      expect(defaultScope.directory.parent.path, tempRoot.path);
+      await defaultScope.dispose();
+      expect(defaultScope.directory.existsSync(), isFalse);
+
+      final blankOverrideScope = _ArtifactOutputScope.resolve(
+        environment: const {_artifactDirEnvKey: '   '},
+        systemTemp: tempRoot,
+      );
+      expect(blankOverrideScope.ownedTemp, isTrue);
+      expect(blankOverrideScope.directory.parent.path, tempRoot.path);
+      await blankOverrideScope.dispose();
+      expect(blankOverrideScope.directory.existsSync(), isFalse);
+
+      final explicitDir = Directory(
+        '${tempRoot.path}${Platform.pathSeparator}manual-capture',
+      )..createSync();
+      final sentinel = File(
+        '${explicitDir.path}${Platform.pathSeparator}keep.txt',
+      )..writeAsStringSync('keep');
+      final overrideScope = _ArtifactOutputScope.resolve(
+        environment: {_artifactDirEnvKey: ' ${explicitDir.path} '},
+        systemTemp: tempRoot,
+      );
+      expect(overrideScope.ownedTemp, isFalse);
+      expect(overrideScope.directory.path, explicitDir.path);
+      await overrideScope.dispose();
+      expect(explicitDir.existsSync(), isTrue);
+      expect(sentinel.existsSync(), isTrue);
+    },
+  );
+
   testWidgets('captures mobile dark warm and cold chat footers', (
     tester,
   ) async {
@@ -243,6 +352,7 @@ void main() {
       size: const Size(390, 844),
       brightness: Brightness.dark,
       warm: true,
+      outDir: outputScope.directory,
       filename: 'mobile-dark-warm.png',
     );
     await _captureChatFooter(
@@ -250,6 +360,7 @@ void main() {
       size: const Size(390, 844),
       brightness: Brightness.dark,
       warm: false,
+      outDir: outputScope.directory,
       filename: 'mobile-dark-cold.png',
     );
   });
@@ -262,6 +373,7 @@ void main() {
       size: const Size(1280, 800),
       brightness: Brightness.light,
       warm: true,
+      outDir: outputScope.directory,
       filename: 'desktop-light-warm.png',
     );
     await _captureChatFooter(
@@ -269,6 +381,7 @@ void main() {
       size: const Size(1280, 800),
       brightness: Brightness.light,
       warm: false,
+      outDir: outputScope.directory,
       filename: 'desktop-light-cold.png',
     );
   });
@@ -305,7 +418,12 @@ void main() {
         find.byKey(const ValueKey('settings-prompt-cache-animation-switch')),
         findsOneWidget,
       );
-      await _captureBoundary(tester, settingsCaptureKey, spec.$3);
+      await _captureBoundary(
+        tester,
+        settingsCaptureKey,
+        outputScope.directory,
+        spec.$3,
+      );
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
     }
