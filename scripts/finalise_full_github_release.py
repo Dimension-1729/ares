@@ -107,13 +107,13 @@ def checked_names(additional=()) -> set[str]:
 
 def verify_payloads(directory: Path, target: str, llama_source: Path, additional=()) -> dict:
     asset_names = checked_names(additional)
-    if committed_identity(Path('.'), target) != ('5.3.4', 6050):
-        raise ValueError('This release gate is reserved for 5.3.4+6050 / full 60504')
+    if committed_identity(Path('.'), target) != ('5.3.4', 6051):
+        raise ValueError('This release gate is reserved for 5.3.4+6051 / full 60514')
     full = directory / FULL
     report = verify_full(full)
     validate_report(report)
     aapt, signer = sdk_tools()
-    verify_badging(tool_output([str(aapt), 'dump', 'badging', str(full)]), 'arm64-v8a', '5.3.4', 60504)
+    verify_badging(tool_output([str(aapt), 'dump', 'badging', str(full)]), 'arm64-v8a', '5.3.4', 60514)
     verify_signer(tool_output([str(signer), 'verify', '--print-certs', str(full)]))
     verify_packaged_assets(full, committed_assets(Path('.'), target))
     with tempfile.TemporaryDirectory(prefix='ares-remote-verify-') as tmp:
@@ -138,7 +138,7 @@ def verify_payloads(directory: Path, target: str, llama_source: Path, additional
     verify_table(directory, 'SHA256SUMS-linux', {'ares-5.3.4-linux-x86_64.tar.gz', 'Ares-5.3.4-x86_64.AppImage'})
     report['apk'] = FULL  # receipt is path-independent, all other fields are actual inspection
     return {'application_commit': target, 'version_name': '5.3.4',
-            'full_version_code': 60504, 'actual_artifact_profile': 'full-private-candidate',
+            'full_version_code': 60514, 'actual_artifact_profile': 'full-private-candidate',
             'full': report, 'remote': remote,
             'assets': {name: {'sha256': sha(directory / name), 'bytes': (directory / name).stat().st_size} for name in sorted(asset_names)},
             'qualification': 'Native/payload/source inspection; not installed-device smoke, legal clearance or store approval.'}

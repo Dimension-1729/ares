@@ -176,9 +176,19 @@ class _SyntheticGatewayServer {
         final result = await _handleRpc(method, params, ws);
         if (result == null) return;
         if (ws.readyState == WebSocket.open) {
-          ws.add(
-            jsonEncode({'jsonrpc': '2.0', 'id': frame['id'], 'result': result}),
-          );
+          // Serialization failures remain real fixture failures. Dart's
+          // Windows socket can close its sink before readyState changes when
+          // this delayed reply races peer teardown.
+          final encoded = jsonEncode({
+            'jsonrpc': '2.0',
+            'id': frame['id'],
+            'result': result,
+          });
+          try {
+            ws.add(encoded);
+          } on StateError catch (error) {
+            if (error.message != 'StreamSink is closed') rethrow;
+          }
         }
       });
       return;
