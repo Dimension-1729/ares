@@ -127,11 +127,10 @@ class AttachmentVideoDirectoryOwner {
   }
 
   Future<void> _releaseMarker() async {
-    try {
-      await _marker.close();
-    } finally {
-      _liveMarkers.remove(_marker);
-    }
+    // Keep custody if native handle closure fails; dropping the strong
+    // reference is safe only after the OS confirms the descriptor is closed.
+    await _marker.close();
+    _liveMarkers.remove(_marker);
   }
 
   static File _markerFile(Directory directory) =>
