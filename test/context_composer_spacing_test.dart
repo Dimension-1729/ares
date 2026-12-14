@@ -55,6 +55,8 @@ Widget _app({required double width, double scale = 1, bool rtl = false}) =>
                         ],
                       ),
                       compact: false,
+                      // These checks are about the open breakdown.
+                      initiallyExpanded: true,
                       showMenu: false,
                       onLayout: (_) {},
                     ),

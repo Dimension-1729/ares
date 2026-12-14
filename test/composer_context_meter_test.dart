@@ -681,10 +681,19 @@ void main() {
       await _drainNg(tester);
       expect(find.text('25%'), findsOneWidget);
       expect(find.text('91%'), findsNothing);
-      // With context-usage visible (seeded above) the wide-pane breakdown
-      // opens on the fresh chat, showing chat B's own breakdown — only
-      // chat A's late reply had to be dropped.
+      // Opening the breakdown on the fresh chat shows chat B's own
+      // breakdown — only chat A's late reply had to be dropped.
+      if (find
+          .byKey(const ValueKey('composer-context-breakdown'))
+          .evaluate()
+          .isEmpty) {
+        await tester.tap(
+          find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+        );
+        await tester.pump();
+      }
       expect(find.text('Chat B prompt 500'), findsOneWidget);
+      expect(find.text('Stale A 9100'), findsNothing);
 
       // Start a turn on chat B, let 5s poll go in flight, end turn mid-flight.
       gateway.debugEmit(
@@ -958,16 +967,15 @@ void main() {
           await tester.pumpWidget(buildBar(bothVisible));
           final initialState = tester.state(find.byType(ComposerContextStatus));
 
-          if (compact) {
-            expect(
-              find.byKey(const ValueKey('composer-context-breakdown')),
-              findsNothing,
-            );
-            await tester.tap(
-              find.byKey(const ValueKey('composer-context-breakdown-toggle')),
-            );
-            await tester.pump();
-          }
+          // The breakdown starts folded on any pane; open it.
+          expect(
+            find.byKey(const ValueKey('composer-context-breakdown')),
+            findsNothing,
+          );
+          await tester.tap(
+            find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+          );
+          await tester.pump();
 
           // Visible + expanded: meter, breakdown, speed readout/breakdown and
           // independent throughput chip all render.

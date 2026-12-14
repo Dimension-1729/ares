@@ -161,8 +161,13 @@ void main() {
       ended['sample'] = null;
       await deliver(nextEnd);
       expect(find.text('Last 30.0 tok/s'), findsOneWidget);
-      // On a wide pane with context-usage visible, the breakdown starts open;
-      // fold and re-open via the toggle to exercise it before asserting stats.
+      // The breakdown starts folded; open, fold and re-open it via the
+      // toggle to exercise it before asserting stats.
+      expect(find.text('Session avg · 20.0 tok/s'), findsNothing);
+      await tester.tap(
+        find.byKey(const ValueKey('composer-context-breakdown-toggle')),
+      );
+      await tester.pump();
       expect(find.text('Session avg · 20.0 tok/s'), findsOneWidget);
       await tester.tap(
         find.byKey(const ValueKey('composer-context-breakdown-toggle')),

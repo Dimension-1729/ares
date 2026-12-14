@@ -214,8 +214,9 @@ class _ContextBarPainter extends CustomPainter {
 }
 
 /// Customisable composer status bar with an optional live context meter and
-/// diagnostic chips. Every status item honours [StatusBarLayout.visible] (all
-/// stay hidden by default until chosen); hiding `context-usage` hides both the
+/// diagnostic chips. Every status item honours [StatusBarLayout.visible] (the
+/// meter is shown by default, the diagnostics stay hidden until chosen);
+/// hiding `context-usage` hides both the
 /// meter and its breakdown, and when the meter, chips and [showMenu] are all
 /// off, the status bar collapses to zero height (an independent [cacheStatus]
 /// or [promptCacheWarmUntil] row remains governed by its own preference).
@@ -223,8 +224,8 @@ class _ContextBarPainter extends CustomPainter {
 /// It sits above the composer, so its height is bounded by [maxHeight]
 /// (the caller passes its keyboard-aware share) and it scrolls inside. With
 /// [showMenu] false the Status control lives in the composer's own menu
-/// ([showComposerStatusSheet]). On a [compact] (narrow) pane the context
-/// breakdown starts folded when `context-usage` is shown.
+/// ([showComposerStatusSheet]). The context breakdown starts folded; turning
+/// `context-usage` on from Status opens it on a wide (not [compact]) pane.
 class ComposerContextStatus extends StatefulWidget {
   const ComposerContextStatus({
     super.key,
@@ -244,6 +245,7 @@ class ComposerContextStatus extends StatefulWidget {
     this.meterDetail,
     this.showMenu = true,
     this.maxHeight = double.infinity,
+    this.initiallyExpanded = false,
   });
 
   final StatusBarLayout layout;
@@ -262,6 +264,10 @@ class ComposerContextStatus extends StatefulWidget {
   final Widget? meterDetail;
   final bool showMenu;
   final double maxHeight;
+
+  /// Whether the context breakdown starts open when the meter is shown.
+  /// The composer leaves it folded until the person opens it.
+  final bool initiallyExpanded;
 
   @override
   State<ComposerContextStatus> createState() => _ComposerContextStatusState();
@@ -450,10 +456,13 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
   void didUpdateWidget(covariant ComposerContextStatus oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.nowMs != null) _now = widget.nowMs!;
-    if (!widget.layout.visible('context-usage') ||
-        oldWidget.layout.visible('context-usage') !=
-            widget.layout.visible('context-usage')) {
+    final shown = widget.layout.visible('context-usage');
+    if (!shown) {
       _expanded = null;
+    } else if (!oldWidget.layout.visible('context-usage')) {
+      // Turning the meter on from Status opens its breakdown on a wide pane;
+      // a narrow pane keeps it folded.
+      _expanded = widget.compact ? null : true;
     }
     _arm();
   }
@@ -553,7 +562,9 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
         child: SingleChildScrollView(child: above),
       );
     }
-    final expanded = showMeter && (_expanded ?? !widget.compact);
+    // The meter is on by default with its breakdown folded (as in 5.3.4), so
+    // it never takes the transcript's room until asked for.
+    final expanded = showMeter && (_expanded ?? widget.initiallyExpanded);
     final rows = <Widget>[
       ?above,
       if (showMeter) ...[

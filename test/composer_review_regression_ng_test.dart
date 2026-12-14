@@ -935,21 +935,16 @@ void main() {
 
         await remount();
 
+        // After a restart the meter is back with its breakdown folded on any
+        // pane (opened only on request, as in 5.3.4).
         expect(
           find.byKey(const ValueKey('composer-context-meter')),
           findsOneWidget,
         );
-        if (narrow) {
-          expect(
-            find.byKey(const ValueKey('composer-context-breakdown')),
-            findsNothing,
-          );
-        } else {
-          expect(
-            find.byKey(const ValueKey('composer-context-breakdown')),
-            findsOneWidget,
-          );
-        }
+        expect(
+          find.byKey(const ValueKey('composer-context-breakdown')),
+          findsNothing,
+        );
       },
     );
   }
