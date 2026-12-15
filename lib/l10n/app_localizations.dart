@@ -27186,6 +27186,48 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get ng_connector_refresh;
 
+  /// No description provided for @ng_push_previews_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show message previews in notifications'**
+  String get ng_push_previews_title;
+
+  /// No description provided for @ng_push_previews_off_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications only say there is new activity, without any message text.'**
+  String get ng_push_previews_off_hint;
+
+  /// No description provided for @ng_push_previews_on_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications show up to 240 characters of each finished reply. Only your Hermes server and this phone can read the text.'**
+  String get ng_push_previews_on_hint;
+
+  /// No description provided for @ng_push_previews_lock_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show previews on the lock screen'**
+  String get ng_push_previews_lock_title;
+
+  /// No description provided for @ng_push_previews_lock_off_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock screen only shows that there is new activity.'**
+  String get ng_push_previews_lock_off_hint;
+
+  /// No description provided for @ng_push_previews_lock_on_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who can see your lock screen can read the previews.'**
+  String get ng_push_previews_lock_on_hint;
+
+  /// No description provided for @ng_push_previews_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Message previews need server push paired with this connection, from a server that supports them. Pair above, or update the server push plugin.'**
+  String get ng_push_previews_unavailable;
+
   /// No description provided for @ng_connector_relay.
   ///
   /// In en, this message translates to:

@@ -16813,6 +16813,34 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ng_connector_refresh => 'Odśwież';
 
   @override
+  String get ng_push_previews_title =>
+      'Pokazuj podgląd wiadomości w powiadomieniach';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'Powiadomienia informują tylko o nowej aktywności, bez treści wiadomości.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'Powiadomienia pokazują do 240 znaków każdej ukończonej odpowiedzi. Tekst mogą odczytać tylko Twój serwer Hermes i ten telefon.';
+
+  @override
+  String get ng_push_previews_lock_title =>
+      'Pokazuj podgląd na ekranie blokady';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'Ekran blokady pokazuje tylko, że jest nowa aktywność.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Każdy, kto widzi Twój ekran blokady, może przeczytać podgląd.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'Podgląd wiadomości wymaga powiadomień push z serwera sparowanych z tym połączeniem, z serwera, który je obsługuje. Sparuj powyżej lub zaktualizuj wtyczkę push serwera.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Przekaźnik $relay ($source)';
   }

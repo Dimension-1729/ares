@@ -49,6 +49,24 @@ internal object MobilePushPolicy {
         }
         return state.optBoolean("active") && hint.optLong("generation") == state.optLong("generation")
     }
+    const val PREVIEW_MAX = 240
+    /** Reply text to show (docs/push-previews.md), or null for the generic notice.
+     * Needs the device's preview switch, a completed reply and bounded plain text. */
+    fun preview(state: JSONObject, hint: JSONObject): String? {
+        if (!state.optBoolean("previews") || hint.optString("kind") != "turn_done") return null
+        val raw = hint.opt("preview") as? String ?: return null
+        val text = buildString {
+            raw.forEach { c ->
+                when {
+                    c.isWhitespace() -> append(' ')
+                    Character.isISOControl(c) || Character.getType(c) == Character.FORMAT.toInt() -> {}
+                    else -> append(c)
+                }
+            }
+        }.trim()
+        if (text.isEmpty() || text.codePointCount(0, text.length) > PREVIEW_MAX) return null
+        return text
+    }
     fun current(state: JSONObject, expected: JSONObject): Boolean =
         validScope(state) && state.optInt("registration_fence") == 1 && state.optBoolean("enabled") && state.optString("installation") == expected.optString("installation") &&
             state.optString("nonce") == expected.optString("nonce") && state.optLong("revision") == expected.optLong("revision")

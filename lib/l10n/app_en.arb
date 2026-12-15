@@ -13455,6 +13455,13 @@
   "ng_connector_plugin_page": "Plugin page",
   "ng_connector_announcement": "Announcement",
   "ng_connector_refresh": "Refresh",
+  "ng_push_previews_title": "Show message previews in notifications",
+  "ng_push_previews_off_hint": "Notifications only say there is new activity, without any message text.",
+  "ng_push_previews_on_hint": "Notifications show up to 240 characters of each finished reply. Only your Hermes server and this phone can read the text.",
+  "ng_push_previews_lock_title": "Show previews on the lock screen",
+  "ng_push_previews_lock_off_hint": "The lock screen only shows that there is new activity.",
+  "ng_push_previews_lock_on_hint": "Anyone who can see your lock screen can read the previews.",
+  "ng_push_previews_unavailable": "Message previews need server push paired with this connection, from a server that supports them. Pair above, or update the server push plugin.",
   "ng_connector_relay": "Relay {relay} ({source})",
   "@ng_connector_relay": {
     "placeholders": {

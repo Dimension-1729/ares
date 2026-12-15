@@ -7629,6 +7629,13 @@
   "ng_connector_plugin_page": "Plugin page",
   "ng_connector_announcement": "Announcement",
   "ng_connector_refresh": "Refresh",
+  "ng_push_previews_title": "在通知中显示消息预览",
+  "ng_push_previews_off_hint": "通知只会提示有新的活动，不含任何消息内容。",
+  "ng_push_previews_on_hint": "通知会显示每条完成回复的前 240 个字符。只有你的 Hermes 服务器和这部手机能读取内容。",
+  "ng_push_previews_lock_title": "在锁定屏幕上显示预览",
+  "ng_push_previews_lock_off_hint": "锁定屏幕只会显示有新的活动。",
+  "ng_push_previews_lock_on_hint": "任何能看到你锁定屏幕的人都能读取预览。",
+  "ng_push_previews_unavailable": "消息预览需要与此连接配对、且服务器支持预览的服务器推送。请在上方配对，或更新服务器推送插件。",
   "ng_connector_relay": "Relay {relay} ({source})",
   "@ng_connector_relay": {
     "placeholders": {

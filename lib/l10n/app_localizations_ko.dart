@@ -16181,6 +16181,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '알림에 메시지 미리보기 표시';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      '알림에는 새 활동이 있다는 사실만 표시되며 메시지 내용은 포함되지 않습니다.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '알림에 완료된 각 응답의 최대 240자가 표시됩니다. 텍스트는 Hermes 서버와 이 휴대전화만 읽을 수 있습니다.';
+
+  @override
+  String get ng_push_previews_lock_title => '잠금 화면에 미리보기 표시';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '잠금 화면에는 새 활동이 있다는 사실만 표시됩니다.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      '잠금 화면을 볼 수 있는 사람은 누구나 미리보기를 읽을 수 있습니다.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '메시지 미리보기를 사용하려면 이 연결과 페어링된 서버 푸시가 필요하며, 서버가 미리보기를 지원해야 합니다. 위에서 페어링하거나 서버 푸시 플러그인을 업데이트하세요.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }

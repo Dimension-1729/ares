@@ -7629,6 +7629,13 @@
   "ng_connector_plugin_page": "Plugin page",
   "ng_connector_announcement": "Announcement",
   "ng_connector_refresh": "Refresh",
+  "ng_push_previews_title": "Mostrar vistas previas de mensajes en las notificaciones",
+  "ng_push_previews_off_hint": "Las notificaciones solo indican que hay actividad nueva, sin texto del mensaje.",
+  "ng_push_previews_on_hint": "Las notificaciones muestran hasta 240 caracteres de cada respuesta terminada. Solo tu servidor Hermes y este teléfono pueden leer el texto.",
+  "ng_push_previews_lock_title": "Mostrar vistas previas en la pantalla de bloqueo",
+  "ng_push_previews_lock_off_hint": "La pantalla de bloqueo solo muestra que hay actividad nueva.",
+  "ng_push_previews_lock_on_hint": "Cualquiera que vea tu pantalla de bloqueo puede leer las vistas previas.",
+  "ng_push_previews_unavailable": "Las vistas previas necesitan push del servidor vinculado a esta conexión, desde un servidor que las admita. Vincula arriba o actualiza el plugin de push del servidor.",
   "ng_connector_relay": "Relay {relay} ({source})",
   "@ng_connector_relay": {
     "placeholders": {

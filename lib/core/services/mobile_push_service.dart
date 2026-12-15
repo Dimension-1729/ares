@@ -89,6 +89,13 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
   bool get hasPendingTap => _tap != null;
   int get pendingRevocations => (_state['revocations'] as List? ?? []).length;
 
+  /// Whether the bound server advertised opt-in previews; null = not checked.
+  bool? serverPreviews;
+  // "installation:generation:value" last confirmed by the server.
+  String? _previewSync;
+  String? _previewCapsKey;
+  bool? _lastPreviewChoice;
+
   static DashboardClient _dashboard(SavedConnection c) =>
       DashboardClient.fromConnection(c);
   static String binding(SavedConnection c) => sha256
@@ -148,8 +155,19 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _preferencesChanged() {
-    unawaited(syncPreferences(notificationPrefs.value));
+    final prefs = notificationPrefs.value;
+    unawaited(syncPreferences(prefs));
+    final changed =
+        _lastPreviewChoice != null && _lastPreviewChoice != prefs.pushPreviews;
+    _lastPreviewChoice = prefs.pushPreviews;
+    // Tell the server promptly; native display already follows the switch.
+    if (changed && active) unawaited(refresh());
   }
+
+  static Map<String, dynamic> _previewArgs(NotificationPrefs prefs) => {
+    'previews': prefs.pushPreviews,
+    'lock_previews': prefs.pushLockScreen,
+  };
 
   /// Explicit parity hook for the app's current master/per-kind preferences.
   /// Await this when settings change so headless delivery uses the same policy.
@@ -157,8 +175,10 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
   /// that only suppresses local notifications.
   Future<void> syncPreferences(NotificationPrefs prefs) async {
     if (!supported || _closed) return;
+    _lastPreviewChoice ??= prefs.pushPreviews;
     try {
       await _call('preferences', {
+        ..._previewArgs(prefs),
         'master': prefs.enabled,
         'kinds': [
           'group_message',
@@ -272,6 +292,7 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
             groups: rooms.isNotEmpty,
           );
       if (!current()) return;
+      serverPreviews = MobilePushApi.supportsPreviews(caps);
       for (final room in rooms) {
         await MobilePushApi(client).groupAccess(room);
         if (!current()) return;
@@ -298,6 +319,7 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
         'group_rooms': rooms,
         'group_idle': idle,
         'vapid': caps['vapid_public_key'],
+        ..._previewArgs(prefs),
         'master': prefs.enabled,
         'kinds': [
           'group_message',
@@ -426,6 +448,9 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
     _enablingConnection = null;
     _tap = null;
     events = [];
+    serverPreviews = null;
+    _previewSync = null;
+    _previewCapsKey = null;
     status = _strings.off;
     error = null;
     notifyListeners();
@@ -463,10 +488,11 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
       if (!await _refreshCredentialCache(connection.id) || !current()) {
         return null;
       }
-      await MobilePushApi(
+      final caps = await MobilePushApi(
         client,
         localizations: _strings,
       ).capabilities(authorized: true);
+      if (current()) serverPreviews = MobilePushApi.supportsPreviews(caps);
       return current()
           ? MobilePushAvailability._(
               _strings.rel_svc_push_status_off_api_ready,
@@ -737,6 +763,8 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
         }
         if (!await _current(state, epoch)) return;
         events = reconciled;
+        await _syncServerPreviews(api, state, epoch);
+        if (!await _current(state, epoch)) return;
         final rawTap = await _channel.invokeMapMethod<String, dynamic>(
           'takeTap',
         );
@@ -746,6 +774,44 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
       notifyListeners();
     } finally {
       client.close();
+    }
+  }
+
+  /// Mirrors the device switch onto the active server generation. Failure is
+  /// not fatal: the phone still drops any text while previews are off here.
+  Future<void> _syncServerPreviews(
+    MobilePushApi api,
+    Map<String, dynamic> state,
+    int epoch,
+  ) async {
+    final wanted = notificationPrefs.value.pushPreviews;
+    final key = '${state['installation']}:${state['generation']}';
+    try {
+      // Read support once per generation, so Settings can offer the switch
+      // (or its update note) even while previews are still off.
+      if (_previewCapsKey != key) {
+        final caps = await api.capabilities(
+          authorized: MobilePushApi.sessionScope(state) == 'authorized',
+        );
+        if (!await _current(state, epoch)) return;
+        serverPreviews = MobilePushApi.supportsPreviews(caps);
+        _previewCapsKey = key;
+      }
+      if (serverPreviews != true || _previewSync == '$key:$wanted') return;
+      // A new server generation starts with previews off: nothing to undo.
+      if (!wanted && _previewSync?.startsWith('$key:') != true) {
+        _previewSync = '$key:false';
+        return;
+      }
+      await api.setPreviews(
+        state['installation'] as String,
+        state['generation'] as int,
+        wanted,
+      );
+      if (!await _current(state, epoch)) return;
+      _previewSync = '$key:$wanted';
+    } catch (_) {
+      /* retried on the next foreground reconciliation */
     }
   }
 

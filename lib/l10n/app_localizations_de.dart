@@ -16853,6 +16853,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title =>
+      'Nachrichtenvorschau in Benachrichtigungen anzeigen';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'Benachrichtigungen melden nur neue Aktivität, ohne Nachrichtentext.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'Benachrichtigungen zeigen bis zu 240 Zeichen jeder fertigen Antwort. Nur dein Hermes-Server und dieses Telefon können den Text lesen.';
+
+  @override
+  String get ng_push_previews_lock_title =>
+      'Vorschau auf dem Sperrbildschirm anzeigen';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'Der Sperrbildschirm zeigt nur, dass es neue Aktivität gibt.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Wer deinen Sperrbildschirm sehen kann, kann die Vorschau lesen.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'Nachrichtenvorschauen brauchen einen mit dieser Verbindung gekoppelten Server-Push von einem Server, der sie unterstützt. Koppele oben oder aktualisiere das Server-Push-Plugin.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }

@@ -7629,6 +7629,13 @@
   "ng_connector_plugin_page": "Plugin page",
   "ng_connector_announcement": "Announcement",
   "ng_connector_refresh": "Refresh",
+  "ng_push_previews_title": "Mostrar prévias de mensagens nas notificações",
+  "ng_push_previews_off_hint": "As notificações só indicam que há atividade nova, sem texto da mensagem.",
+  "ng_push_previews_on_hint": "As notificações mostram até 240 caracteres de cada resposta concluída. Só o seu servidor Hermes e este celular conseguem ler o texto.",
+  "ng_push_previews_lock_title": "Mostrar prévias na tela de bloqueio",
+  "ng_push_previews_lock_off_hint": "A tela de bloqueio só mostra que há atividade nova.",
+  "ng_push_previews_lock_on_hint": "Qualquer pessoa que veja sua tela de bloqueio pode ler as prévias.",
+  "ng_push_previews_unavailable": "As prévias precisam de push do servidor pareado com esta conexão, de um servidor que as suporte. Faça o pareamento acima ou atualize o plugin de push do servidor.",
   "ng_connector_relay": "Relay {relay} ({source})",
   "@ng_connector_relay": {
     "placeholders": {

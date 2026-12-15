@@ -16874,6 +16874,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title =>
+      'Mostrar vistas previas de mensajes en las notificaciones';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'Las notificaciones solo indican que hay actividad nueva, sin texto del mensaje.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'Las notificaciones muestran hasta 240 caracteres de cada respuesta terminada. Solo tu servidor Hermes y este teléfono pueden leer el texto.';
+
+  @override
+  String get ng_push_previews_lock_title =>
+      'Mostrar vistas previas en la pantalla de bloqueo';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'La pantalla de bloqueo solo muestra que hay actividad nueva.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Cualquiera que vea tu pantalla de bloqueo puede leer las vistas previas.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'Las vistas previas necesitan push del servidor vinculado a esta conexión, desde un servidor que las admita. Vincula arriba o actualiza el plugin de push del servidor.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
