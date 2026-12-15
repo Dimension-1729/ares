@@ -587,6 +587,46 @@ class MaintenanceQueueTest(unittest.TestCase):
                 commands,
             )
 
+    def test_darwin_self_uninstall_removes_plist_before_bootout_kills_the_tick(self):
+        # The tick runs AS the queue job: real `launchctl bootout` of its own label
+        # SIGTERMs the calling process. The plist must already be gone by then, or it
+        # is reloaded at every login forever.
+        user_home = self.fixture.directory
+        python_bin = self.core / "venv/bin/python"
+        python_bin.parent.mkdir(parents=True, exist_ok=True)
+        python_bin.write_text("#!/bin/sh\n")
+        python_bin.chmod(0o700)
+        copied_runner = self.home / ".ares-maintenance/queue/runner.py"
+        copied_runner.parent.mkdir(parents=True, exist_ok=True)
+        copied_runner.write_text("# runner\n")
+        copied_runner.chmod(0o600)
+        action = str(uuid.uuid4())
+        plist_path = user_home / "Library/LaunchAgents/ai.hermes.ares-maintenance-queue.plist"
+
+        class Killed(BaseException):
+            pass
+
+        def install_run(argv, **_kwargs):
+            return subprocess.CompletedProcess(argv, 0, b"", b"")
+
+        def self_kill_run(argv, **_kwargs):
+            if list(argv[:2]) == ["/bin/launchctl", "bootout"]:
+                raise Killed()
+            return subprocess.CompletedProcess(argv, 0, b"", b"")
+
+        with (
+            patch.object(self.runner.sys, "platform", "darwin"),
+            patch.object(self.runner.Path, "home", return_value=user_home),
+        ):
+            with patch.object(self.runner.subprocess, "run", side_effect=install_run):
+                host = self.runner.lifecycle(self.home, self.core)
+                host.install_queue_job(copied_runner, action)
+            self.assertTrue(plist_path.exists())
+            with patch.object(self.runner.subprocess, "run", side_effect=self_kill_run):
+                with self.assertRaises(Killed):
+                    host.uninstall_queue_job()
+            self.assertFalse(plist_path.exists())
+
     def test_lifecycle_scheduler_job_install_and_uninstall_linux_systemd(self):
         user_home = self.fixture.directory
         python_bin = self.core / "venv/bin/python"

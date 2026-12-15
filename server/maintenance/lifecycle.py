@@ -1296,15 +1296,18 @@ class Lifecycle:
         if sys.platform == "darwin":
             plist_path = Path.home() / "Library/LaunchAgents" / f"{QUEUE_JOB_LABEL}.plist"
             target = f"gui/{os.getuid()}/{QUEUE_JOB_LABEL}"
+            # Remove the plist BEFORE bootout: when the tick itself is the queue
+            # job, bootout SIGTERMs this process, and a surviving plist would be
+            # reloaded at every login.
+            if plist_path.exists() or plist_path.is_symlink():
+                self.owned(plist_path)
+                plist_path.unlink()
             subprocess.run(
                 ["/bin/launchctl", "bootout", target],
                 stdin=subprocess.DEVNULL,
                 capture_output=True,
                 timeout=15,
             )
-            if plist_path.exists() or plist_path.is_symlink():
-                self.owned(plist_path)
-                plist_path.unlink()
             return {"platform": "darwin", "label": QUEUE_JOB_LABEL, "uninstalled": True}
         if sys.platform == "linux":
             unit_dir = Path.home() / ".config/systemd/user"

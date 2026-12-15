@@ -61,7 +61,7 @@ completion checks.
 - Payload SHA-256 (`schema: 2`, canonical manifest 1,079,119 bytes):
   `b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6`
 - Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 616,833 bytes):
-  `b98c949660a10a0e0c250375d12517914265fbbd485f2fb25263cfda0ddf296b`
+  `15c94a996af6d6e375acf7132b812b632cda0ab49000c8ae354342b111881707`
 - Frozen embedded readiness checker (`server/maintenance/operator_readiness.py`):
   `eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e`
 
