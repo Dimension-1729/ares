@@ -20,10 +20,19 @@ void main() {
       messageAsksTheUser('```\ncan you?\n```\nThe log is attached.'),
       isFalse,
     );
-    expect(
-      messageAsksTheUser('The log is attached.\n\nCan you look?'),
-      isTrue,
-    );
+    expect(messageAsksTheUser('The log is attached.\n\nCan you look?'), isTrue);
+    expect(messageAsksTheUser('Waiting on you.'), isTrue);
+    expect(messageAsksTheUser('Waiting for you to pick one.'), isTrue);
+    expect(messageAsksTheUser('This is a decision for you.'), isTrue);
+    expect(messageAsksTheUser('This is your decision.'), isTrue);
+    expect(messageAsksTheUser('Your call.'), isTrue);
+    expect(messageAsksTheUser("It's up to you."), isTrue);
+    expect(messageAsksTheUser('I need your approval.'), isTrue);
+    expect(messageAsksTheUser('Need you to decide.'), isTrue);
+    expect(messageAsksTheUser('I made the decision for you.'), isFalse);
+    expect(messageAsksTheUser('Waiting on the build.'), isFalse);
+    expect(messageAsksTheUser('Your call stack overflowed.'), isFalse);
+    expect(messageAsksTheUser('@ares is waiting on you.'), isFalse);
   });
 
   testWidgets('a known @ tag is accented and opens the agent card', (
@@ -60,101 +69,109 @@ void main() {
     expect(find.byKey(const ValueKey('opened-ares')), findsOneWidget);
   });
 
-  testWidgets('a group message asking you is marked, and the tag opens status', (
-    tester,
-  ) async {
-    const members = [
-      RoomMember(
-        memberId: 'ares',
-        profile: 'ares',
-        handle: 'ares',
-        displayName: 'Ares',
-      ),
-    ];
-    final presentation = RoomConversationPresentation(
-      room: const RoomSummary(
-        roomId: 'room-1',
-        name: 'Pantheon',
-        members: members,
-      ),
-      driver: const RoomDriverStatus(
-        running: true,
-        memberActivityAvailable: true,
-        observation: RoomDiscussionObservation(
-          status: RoomObservationStatus.running,
+  testWidgets(
+    'a group message asking you is marked, and the tag opens status',
+    (tester) async {
+      const members = [
+        RoomMember(
+          memberId: 'ares',
+          profile: 'ares',
+          handle: 'ares',
+          displayName: 'Ares',
         ),
-        memberActivity: [
-          RoomMemberActivity(
-            memberId: 'ares',
-            status: 'working',
-            tool: '',
+      ];
+      final presentation = RoomConversationPresentation(
+        room: const RoomSummary(
+          roomId: 'room-1',
+          name: 'Pantheon',
+          members: members,
+        ),
+        driver: const RoomDriverStatus(
+          running: true,
+          memberActivityAvailable: true,
+          observation: RoomDiscussionObservation(
+            status: RoomObservationStatus.running,
           ),
-        ],
-      ),
-      events: const [],
-      roster: const [],
-      avatars: const {},
-      looks: const {},
-      fresh: true,
-      authoritativeObservation: true,
-    );
-    final asking = RoomLogEvent.fromJson({
-      'seq': 1,
-      'event_id': 'ask',
-      'kind': 'message.member',
-      'actor': {'id': 'ares', 'kind': 'member', 'profile': 'ares'},
-      'payload': {'member_id': 'ares', 'text': 'Can you review this?'},
-    });
-    final tagging = RoomLogEvent.fromJson({
-      'seq': 2,
-      'event_id': 'tag',
-      'kind': 'message.member',
-      'actor': {'id': 'ares', 'kind': 'member', 'profile': 'ares'},
-      'payload': {
-        'member_id': 'ares',
-        'text': '@ares can you take the next one?',
-      },
-    });
-    final mine = RoomLogEvent.fromJson({
-      'seq': 3,
-      'event_id': 'mine',
-      'kind': 'message.user',
-      'actor': {'id': 'desktop', 'kind': 'user'},
-      'payload': {'text': 'Can you see this?'},
-    });
+          memberActivity: [
+            RoomMemberActivity(memberId: 'ares', status: 'working', tool: ''),
+          ],
+        ),
+        events: const [],
+        roster: const [],
+        avatars: const {},
+        looks: const {},
+        fresh: true,
+        authoritativeObservation: true,
+      );
+      final asking = RoomLogEvent.fromJson({
+        'seq': 1,
+        'event_id': 'ask',
+        'kind': 'message.member',
+        'actor': {'id': 'ares', 'kind': 'member', 'profile': 'ares'},
+        'payload': {'member_id': 'ares', 'text': 'Can you review this?'},
+      });
+      final tagging = RoomLogEvent.fromJson({
+        'seq': 2,
+        'event_id': 'tag',
+        'kind': 'message.member',
+        'actor': {'id': 'ares', 'kind': 'member', 'profile': 'ares'},
+        'payload': {
+          'member_id': 'ares',
+          'text': '@ares can you take the next one?',
+        },
+      });
+      final mine = RoomLogEvent.fromJson({
+        'seq': 3,
+        'event_id': 'mine',
+        'kind': 'message.user',
+        'actor': {'id': 'desktop', 'kind': 'user'},
+        'payload': {'text': 'Can you see this?'},
+      });
 
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: ListView(
-            children: [
-              RoomConversationEvent(event: asking, presentation: presentation),
-              RoomConversationEvent(event: tagging, presentation: presentation),
-              RoomConversationEvent(event: mine, presentation: presentation),
-            ],
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ListView(
+              children: [
+                RoomConversationEvent(
+                  event: asking,
+                  presentation: presentation,
+                ),
+                RoomConversationEvent(
+                  event: tagging,
+                  presentation: presentation,
+                ),
+                RoomConversationEvent(event: mine, presentation: presentation),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pump();
+      );
+      await tester.pump();
 
-    expect(find.byKey(const ValueKey('asks-you-1')), findsOneWidget);
-    expect(find.text('Asking you'), findsOneWidget);
-    expect(find.byKey(const ValueKey('asks-you-2')), findsNothing);
-    expect(find.byKey(const ValueKey('asks-you-3')), findsNothing);
-    expect(find.byKey(const ValueKey('agent-mention-ares')), findsOneWidget);
+      expect(find.byKey(const ValueKey('asks-you-1')), findsOneWidget);
+      expect(find.text('Asking you'), findsOneWidget);
+      expect(find.byKey(const ValueKey('asks-you-2')), findsNothing);
+      expect(find.byKey(const ValueKey('asks-you-3')), findsNothing);
+      expect(find.byKey(const ValueKey('agent-mention-ares')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('agent-mention-ares')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('agent-mention-popup')), findsOneWidget);
-    expect(find.text('Ares'), findsWidgets);
-    expect(find.byKey(const ValueKey('agent-mention-status')), findsOneWidget);
-    expect(
-      tester.widget<Text>(find.byKey(const ValueKey('agent-mention-status'))).data,
-      'Working',
-    );
-  });
+      await tester.tap(find.byKey(const ValueKey('agent-mention-ares')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('agent-mention-popup')), findsOneWidget);
+      expect(find.text('Ares'), findsWidgets);
+      expect(
+        find.byKey(const ValueKey('agent-mention-status')),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('agent-mention-status')))
+            .data,
+        'Working',
+      );
+    },
+  );
 }
