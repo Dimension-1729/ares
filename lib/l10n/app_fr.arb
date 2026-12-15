@@ -2331,6 +2331,8 @@
   "ng_voice_tts_unreachable": "Impossible de joindre {provider} pour la lecture à voix haute. Vérifiez la connexion de cet appareil.",
   "ng_voice_tts_key_rejected": "{provider} a refusé la clé d’API vocale (HTTP {status}). Vérifiez la clé sur votre serveur Hermes.",
   "ng_voice_tts_rate_limited": "{provider} limite actuellement les requêtes vocales (HTTP 429). Réessayez dans un instant.",
+  "ng_voice_stream_segments_title": "Commencer à parler plus tôt",
+  "ng_voice_stream_segments_subtitle": "Lire les longues réponses par segments, pour que la lecture commence pendant que la suite se prépare",
   "ng_wake_status_listening": "À l’écoute (« {phrase} »)",
   "ng_wake_status_off": "Désactivé (« {phrase} »)",
   "ng_wire_setting_unavailable": "La modification de {setting} n’est pas encore disponible sur la passerelle partagée",

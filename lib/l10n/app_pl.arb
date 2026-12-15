@@ -3768,6 +3768,8 @@
   "ng_voice_tts_unreachable": "Nie można połączyć się z {provider}, aby czytać na głos. Sprawdź połączenie tego urządzenia.",
   "ng_voice_tts_key_rejected": "{provider} odrzucił klucz API głosu (HTTP {status}). Sprawdź klucz na serwerze Hermes.",
   "ng_voice_tts_rate_limited": "{provider} ogranicza teraz żądania głosowe (HTTP 429). Spróbuj ponownie za chwilę.",
+  "ng_voice_stream_segments_title": "Zaczynaj mówić szybciej",
+  "ng_voice_stream_segments_subtitle": "Czytaj długie odpowiedzi fragmentami, aby odtwarzanie zaczęło się, zanim reszta będzie gotowa",
   "@voice_direct_tts_error": {
     "placeholders": {
       "provider": {

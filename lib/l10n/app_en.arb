@@ -3812,6 +3812,8 @@
       }
     }
   },
+  "ng_voice_stream_segments_title": "Start speaking sooner",
+  "ng_voice_stream_segments_subtitle": "Read long replies in segments, so playback starts while the rest is still being prepared",
   "ng_wake_status_listening": "Listening (\"{phrase}\")",
   "@ng_wake_status_listening": {
     "placeholders": {

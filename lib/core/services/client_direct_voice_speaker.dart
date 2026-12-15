@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 import 'client_direct_voice.dart';
 import '../controllers/hands_free_conversation_controller.dart';
 import 'hands_free_speech.dart';
+import 'read_aloud_preference.dart';
 import 'streaming_tts_speaker.dart';
 
 /// Playback boundary for provider-synthesised MP3 bytes. Kept injectable so a
@@ -90,13 +91,19 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
     required this.fallback,
     DirectVoiceAudioSink? sink,
     this.ownsFallback = false,
-  }) : _ownedSink = sink == null ? FlutterDirectVoiceAudioSink() : null,
+    bool Function()? segmented,
+  }) : segmented = segmented ?? (() => readAloudSegmentsEnabled.value),
+       _ownedSink = sink == null ? FlutterDirectVoiceAudioSink() : null,
        _injectedSink = sink;
 
   final VoiceClientConfigStore store;
   final String scopeKey;
   final VoiceReplySpeaker fallback;
   final bool ownsFallback;
+
+  /// Whether a reply is synthesised in segments (start speaking sooner) or
+  /// in one request. Read at the start of every reply.
+  final bool Function() segmented;
 
   /// The sink this speaker made, and so disposes. An injected sink belongs
   /// to whoever injected it.
@@ -125,9 +132,19 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
     if (voice == null) {
       return fallback.speak(text, isCurrent: isCurrent);
     }
-    final segments = splitForDirectTts(text);
+    // Off: one request for the whole reply, as before segmenting existed.
+    final segments = segmented()
+        ? splitForDirectTts(text)
+        : [if (text.trim().isNotEmpty) text.trim()];
     if (segments.isEmpty) return HandsFreeSpeechOutcome.canceled;
-    Future<Uint8List?> fetch(int index) => store.synthesize(segments[index]);
+    // A prefetch can fail, or be abandoned by a stop, before anyone awaits
+    // it: mark its error handled so it is never an uncaught zone error. A
+    // later await still receives the error.
+    Future<Uint8List?> fetch(int index) {
+      final flight = store.synthesize(segments[index]);
+      unawaited(flight.then<void>((_) {}, onError: (Object _) {}));
+      return flight;
+    }
 
     var bytes = await fetch(0);
     if (bytes == null || bytes.isEmpty) {
@@ -137,6 +154,7 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
       return HandsFreeSpeechOutcome.canceled;
     }
 
+    // At most the playing segment and the next one are held in memory.
     Future<Uint8List?>? pending = segments.length > 1 ? fetch(1) : null;
     for (var index = 0; index < segments.length; index++) {
       if (!isCurrent()) return HandsFreeSpeechOutcome.canceled;
@@ -149,6 +167,9 @@ class ClientDirectVoiceReplySpeaker implements StreamingReplySpeaker {
       if (!isCurrent()) return HandsFreeSpeechOutcome.canceled;
       if (index + 1 >= segments.length) break;
       bytes = await (pending ?? fetch(index + 1));
+      pending = null;
+      // Stopped while the next segment was being fetched: start no more.
+      if (!isCurrent()) return HandsFreeSpeechOutcome.canceled;
       if (bytes == null || bytes.isEmpty) {
         return HandsFreeSpeechOutcome.failed;
       }
@@ -257,12 +278,14 @@ List<String> _sentences(String text) {
   var start = 0;
   for (var i = 0; i < text.length; i++) {
     final char = text[i];
-    if (char != '.' && char != '!' && char != '?') continue;
+    // Full-width terminators end a sentence without a following space.
+    final fullWidth = char == '。' || char == '！' || char == '？';
+    if (!fullWidth && char != '.' && char != '!' && char != '?') continue;
     var end = i + 1;
-    while (end < text.length && '"\')]'.contains(text[end])) {
+    while (end < text.length && '"\')]」』）'.contains(text[end])) {
       end++;
     }
-    if (end < text.length && text[end] != ' ') continue;
+    if (!fullWidth && end < text.length && text[end] != ' ') continue;
     final sentence = text.substring(start, end).trim();
     if (sentence.isNotEmpty) sentences.add(sentence);
     start = end;
@@ -277,18 +300,22 @@ List<String> _sentences(String text) {
 }
 
 List<String> _splitLongSentence(String sentence, int limit) {
-  final pieces = sentence.split(RegExp(r',\s*'));
+  final pieces = sentence.split(RegExp(r'(?<=[，、])|,\s*'));
   final chunks = <String>[];
   var current = '';
   for (var i = 0; i < pieces.length; i++) {
-    final piece = i == pieces.length - 1 ? pieces[i] : '${pieces[i]},';
+    final raw = pieces[i];
+    // A full-width comma stays on its clause; an ASCII one was consumed.
+    final piece = i == pieces.length - 1 || RegExp(r'[，、]$').hasMatch(raw)
+        ? raw
+        : '$raw,';
     if (piece.length > limit) {
       if (current.isNotEmpty) {
         chunks.add(current);
         current = '';
       }
       var wordLine = '';
-      for (final word in piece.split(RegExp(r'\s+'))) {
+      for (final word in _hardCut(piece.split(RegExp(r'\s+')), limit)) {
         final candidate = wordLine.isEmpty ? word : '$wordLine $word';
         if (candidate.length > limit && wordLine.isNotEmpty) {
           chunks.add(wordLine);
@@ -310,4 +337,19 @@ List<String> _splitLongSentence(String sentence, int limit) {
   }
   if (current.isNotEmpty) chunks.add(current);
   return chunks;
+}
+
+/// Text with no spaces (CJK, a long URL) still has to fit the limit: a word
+/// longer than [limit] is cut into [limit]-sized pieces.
+Iterable<String> _hardCut(Iterable<String> words, int limit) sync* {
+  for (final word in words) {
+    if (word.length <= limit) {
+      yield word;
+      continue;
+    }
+    for (var start = 0; start < word.length; start += limit) {
+      final end = start + limit < word.length ? start + limit : word.length;
+      yield word.substring(start, end);
+    }
+  }
 }

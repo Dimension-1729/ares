@@ -13503,6 +13503,18 @@ abstract class AppLocalizations {
   /// **'{provider} is limiting voice requests (HTTP 429). Try again in a moment.'**
   String ng_voice_tts_rate_limited(String provider);
 
+  /// No description provided for @ng_voice_stream_segments_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start speaking sooner'**
+  String get ng_voice_stream_segments_title;
+
+  /// No description provided for @ng_voice_stream_segments_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read long replies in segments, so playback starts while the rest is still being prepared'**
+  String get ng_voice_stream_segments_subtitle;
+
   /// No description provided for @ng_wake_status_listening.
   ///
   /// In en, this message translates to:

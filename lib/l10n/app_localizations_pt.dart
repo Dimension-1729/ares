@@ -8120,6 +8120,13 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get ng_voice_stream_segments_title => 'Começar a falar mais cedo';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Ler respostas longas por partes, para que a reprodução comece enquanto o resto ainda está a ser preparado';
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'A ouvir (\"$phrase\")';
   }
@@ -31075,6 +31082,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String ng_voice_tts_rate_limited(String provider) {
     return '$provider está limitando as solicitações de voz (HTTP 429). Tente novamente em instantes.';
   }
+
+  @override
+  String get ng_voice_stream_segments_title => 'Começar a falar mais cedo';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Ler respostas longas em partes, para que a reprodução comece enquanto o resto ainda está sendo preparado';
 
   @override
   String ng_wake_status_listening(String phrase) {

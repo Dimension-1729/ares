@@ -2331,6 +2331,8 @@
   "ng_voice_tts_unreachable": "Не удалось связаться с {provider} для чтения вслух. Проверьте подключение этого устройства.",
   "ng_voice_tts_key_rejected": "{provider} отклонил ключ API для голоса (HTTP {status}). Проверьте ключ на сервере Hermes.",
   "ng_voice_tts_rate_limited": "{provider} ограничивает голосовые запросы (HTTP 429). Повторите попытку чуть позже.",
+  "ng_voice_stream_segments_title": "Начинать говорить раньше",
+  "ng_voice_stream_segments_subtitle": "Читать длинные ответы частями, чтобы воспроизведение начиналось, пока готовится остальное",
   "ng_wake_status_listening": "Слушает («{phrase}»)",
   "ng_wake_status_off": "Выкл. («{phrase}»)",
   "ng_wire_setting_unavailable": "Изменение параметра {setting} пока недоступно на общем шлюзе",

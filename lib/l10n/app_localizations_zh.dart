@@ -7701,6 +7701,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get ng_voice_stream_segments_title => '更快开始朗读';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '正在监听（“$phrase”）';
   }
@@ -29214,6 +29220,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String ng_voice_tts_rate_limited(String provider) {
     return '$provider 正在限制语音请求（HTTP 429）。请稍后再试。';
   }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快开始朗读';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
 
   @override
   String ng_wake_status_listening(String phrase) {
@@ -50735,6 +50747,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String ng_voice_tts_rate_limited(String provider) {
     return '$provider 正在限制語音請求（HTTP 429）。請稍後再試。';
   }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快開始朗讀';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗讀較長的回覆，在準備其餘內容時就開始播放';
 
   @override
   String ng_wake_status_listening(String phrase) {

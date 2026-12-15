@@ -360,6 +360,12 @@
     "target": "voice.barge-in"
   },
   {
+    "id": "voice.read-aloud",
+    "category": "voice",
+    "scope": "shared",
+    "target": "voice.read-aloud"
+  },
+  {
     "id": "voice.engine",
     "category": "voice",
     "scope": "shared",

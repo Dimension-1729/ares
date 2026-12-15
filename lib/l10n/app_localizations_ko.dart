@@ -7858,6 +7858,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get ng_voice_stream_segments_title => '더 빨리 말하기 시작';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      '긴 답변을 구간별로 읽어 나머지를 준비하는 동안 재생을 시작합니다';
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '듣는 중(\"$phrase\")';
   }

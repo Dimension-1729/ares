@@ -2331,6 +2331,8 @@
   "ng_voice_tts_unreachable": "无法连接 {provider} 进行朗读。请检查此设备的网络连接。",
   "ng_voice_tts_key_rejected": "{provider} 拒绝了语音 API 密钥（HTTP {status}）。请检查 Hermes 服务器上的密钥。",
   "ng_voice_tts_rate_limited": "{provider} 正在限制语音请求（HTTP 429）。请稍后再试。",
+  "ng_voice_stream_segments_title": "更快开始朗读",
+  "ng_voice_stream_segments_subtitle": "分段朗读较长的回复，在准备其余内容时就开始播放",
   "ng_wake_status_listening": "正在监听（“{phrase}”）",
   "ng_wake_status_off": "已关闭（“{phrase}”）",
   "ng_wire_setting_unavailable": "共享网关暂不支持更改 {setting}",

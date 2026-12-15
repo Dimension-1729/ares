@@ -7844,6 +7844,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get ng_voice_stream_segments_title => '早く話し始める';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      '長い返信を区切って読み上げ、残りを準備している間に再生を始めます';
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '待機中（「$phrase」）';
   }

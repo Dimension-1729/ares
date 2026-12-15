@@ -3268,6 +3268,8 @@
   "ng_voice_tts_unreachable": "無法連線至 {provider} 進行朗讀。請檢查此裝置的網路連線。",
   "ng_voice_tts_key_rejected": "{provider} 拒絕了語音 API 金鑰（HTTP {status}）。請檢查 Hermes 伺服器上的金鑰。",
   "ng_voice_tts_rate_limited": "{provider} 正在限制語音請求（HTTP 429）。請稍後再試。",
+  "ng_voice_stream_segments_title": "更快開始朗讀",
+  "ng_voice_stream_segments_subtitle": "分段朗讀較長的回覆，在準備其餘內容時就開始播放",
   "ng_wake_status_listening": "正在聆聽（「{phrase}」）",
   "ng_wake_status_off": "已關閉（「{phrase}」）",
   "ng_wire_setting_unavailable": "共用閘道尚不支援變更 {setting}",

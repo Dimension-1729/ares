@@ -8137,6 +8137,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get ng_voice_stream_segments_title => 'Commencer à parler plus tôt';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Lire les longues réponses par segments, pour que la lecture commence pendant que la suite se prépare';
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'À l’écoute (« $phrase »)';
   }

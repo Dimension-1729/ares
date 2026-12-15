@@ -8121,6 +8121,13 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get ng_voice_stream_segments_title => 'Zaczynaj mówić szybciej';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Czytaj długie odpowiedzi fragmentami, aby odtwarzanie zaczęło się, zanim reszta będzie gotowa';
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Nasłuchiwanie („$phrase”)';
   }

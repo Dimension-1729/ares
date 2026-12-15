@@ -8108,6 +8108,13 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get ng_voice_stream_segments_title => 'Починати говорити раніше';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Читати довгі відповіді частинами, щоб відтворення починалося, поки готується решта';
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Слухає («$phrase»)';
   }

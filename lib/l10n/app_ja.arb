@@ -2331,6 +2331,8 @@
   "ng_voice_tts_unreachable": "読み上げのために {provider} に接続できませんでした。このデバイスの接続を確認してください。",
   "ng_voice_tts_key_rejected": "{provider} が音声 API キーを拒否しました（HTTP {status}）。Hermes サーバーのキーを確認してください。",
   "ng_voice_tts_rate_limited": "{provider} が音声リクエストを制限しています（HTTP 429）。しばらくしてからもう一度お試しください。",
+  "ng_voice_stream_segments_title": "早く話し始める",
+  "ng_voice_stream_segments_subtitle": "長い返信を区切って読み上げ、残りを準備している間に再生を始めます",
   "ng_wake_status_listening": "待機中（「{phrase}」）",
   "ng_wake_status_off": "オフ（「{phrase}」）",
   "ng_wire_setting_unavailable": "{setting} の変更は、共有ゲートウェイではまだ利用できません",
