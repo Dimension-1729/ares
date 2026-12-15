@@ -16,7 +16,6 @@ import 'fake_voice_composer_adapter.dart';
 class NgMigrationD2ApiGateway extends NextGenGateway {
   NgMigrationD2ApiGateway(super.connection, this.client);
   final ApiClient client;
-  @override
   ApiClient get sessionApi => client;
 }
 
