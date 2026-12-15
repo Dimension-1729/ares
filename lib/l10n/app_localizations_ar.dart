@@ -5691,6 +5691,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'تمييز الردود والتحديثات غير المقروءة. تبقى طلبات الإدخال أو الموافقة ومؤشرات التشغيل ظاهرة.';
 
   @override
+  String get ng_render_typeset_maths => 'تنسيق المعادلات الرياضية (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'اعرض ‎\$…\$‎ و‎\$\$…\$\$‎ في الردود كمعادلات منسّقة. عند الإيقاف يظهر النص المصدر كما هو.';
+
+  @override
   String get ng_bubbles_title => 'فقاعات الوكلاء';
 
   @override

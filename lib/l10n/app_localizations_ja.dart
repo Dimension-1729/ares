@@ -5556,6 +5556,13 @@ class AppLocalizationsJa extends AppLocalizations {
       '未読の返信と更新を強調表示します。入力や承認の依頼、実行中の表示は常に見えます。';
 
   @override
+  String get ng_render_typeset_maths => '数式を組版（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '返信内の \$…\$ と \$\$…\$\$ を整形された数式で表示します。オフにするとソースをそのまま表示します。';
+
+  @override
   String get ng_bubbles_title => 'エージェントバブル';
 
   @override

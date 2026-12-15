@@ -5693,6 +5693,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.';
 
   @override
+  String get ng_render_typeset_maths => 'Typeset maths (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Show \$…\$ and \$\$…\$\$ in replies as formatted equations. Off shows the source as written.';
+
+  @override
   String get ng_bubbles_title => 'Agent bubbles';
 
   @override

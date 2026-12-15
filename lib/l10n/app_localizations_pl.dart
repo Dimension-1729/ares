@@ -5742,6 +5742,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wyróżniaj nieprzeczytane odpowiedzi i aktualizacje. Prośby o dane lub zatwierdzenie i wskaźniki działania pozostają widoczne.';
 
   @override
+  String get ng_render_typeset_maths => 'Składaj wzory matematyczne (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Pokazuje \$…\$ i \$\$…\$\$ w odpowiedziach jako sformatowane wzory. Po wyłączeniu widać kod źródłowy bez zmian.';
+
+  @override
   String get ng_bubbles_title => 'Bąbelki agentów';
 
   @override

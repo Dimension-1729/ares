@@ -5748,6 +5748,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ungelesene Antworten und Updates hervorheben. Anfragen nach Eingaben oder Freigaben sowie Laufanzeigen bleiben sichtbar.';
 
   @override
+  String get ng_render_typeset_maths => 'Mathematik setzen (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Zeigt \$…\$ und \$\$…\$\$ in Antworten als gesetzte Formeln. Aus zeigt den Quelltext unverändert.';
+
+  @override
   String get ng_bubbles_title => 'Agenten-Bubbles';
 
   @override

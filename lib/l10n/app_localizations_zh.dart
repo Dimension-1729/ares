@@ -5451,6 +5451,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_highlight_replies_hint => '突出显示未读回复和更新。输入或批准请求以及运行指示始终可见。';
 
   @override
+  String get ng_render_typeset_maths => '排版数学公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '将回复中的 \$…\$ 和 \$\$…\$\$ 显示为排版后的公式。关闭后按原样显示源码。';
+
+  @override
   String get ng_bubbles_title => '智能体气泡';
 
   @override
@@ -26946,6 +26953,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_highlight_replies_hint => '突出显示未读回复和更新。输入或批准请求以及运行指示始终可见。';
 
   @override
+  String get ng_render_typeset_maths => '排版数学公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '将回复中的 \$…\$ 和 \$\$…\$\$ 显示为排版后的公式。关闭后按原样显示源码。';
+
+  @override
   String get ng_bubbles_title => '智能体气泡';
 
   @override
@@ -48439,6 +48453,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_highlight_replies_hint => '醒目顯示未讀回覆與更新。輸入或核准要求以及執行中指示會一直顯示。';
+
+  @override
+  String get ng_render_typeset_maths => '排版數學公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '將回覆中的 \$…\$ 和 \$\$…\$\$ 顯示為排版後的公式。關閉後按原樣顯示原始碼。';
 
   @override
   String get ng_bubbles_title => '智慧體氣泡';

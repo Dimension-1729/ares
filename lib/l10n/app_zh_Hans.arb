@@ -1642,6 +1642,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "突出显示有回复的聊天",
   "ng_highlight_replies_hint": "突出显示未读回复和更新。输入或批准请求以及运行指示始终可见。",
+  "ng_render_typeset_maths": "排版数学公式（LaTeX）",
+  "ng_render_typeset_maths_hint": "将回复中的 $…$ 和 $$…$$ 显示为排版后的公式。关闭后按原样显示源码。",
   "ng_bubbles_title": "智能体气泡",
   "ng_bubbles_subtitle": "Ares 最小化时，以悬浮气泡显示已固定的智能体。点按气泡即可在其他应用上方打开快速聊天。",
   "ng_bubbles_none_pinned": "还没有固定任何智能体。在智能体菜单中固定后即可显示为气泡。",

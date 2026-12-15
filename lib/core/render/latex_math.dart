@@ -4,28 +4,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:markdown/markdown.dart' as md;
 
+import 'latex_math_preference.dart';
+
+export 'latex_math_preference.dart';
+
 /// Maximum TeX source length parsed into a widget tree. Longer inputs fall
 /// back to raw text so huge replies stay responsive.
 const int maxLatexMathChars = 4096;
 const int _maxLatexDepth = 16;
 
 /// Markdown block syntaxes for display LaTeX (`$$...$$` and `\[...\]`).
-List<md.BlockSyntax> latexMarkdownBlockSyntaxes() => [
-  LatexBlockMathSyntax(),
-];
+/// Empty while [latexMathTypesetting] is off, so the source stays plain
+/// Markdown exactly as before maths support. Callers that must follow a
+/// live change rebuild on [latexMathTypesetting].
+List<md.BlockSyntax> latexMarkdownBlockSyntaxes() =>
+    latexMathTypesetting.value ? [LatexBlockMathSyntax()] : const [];
 
 /// Markdown inline syntaxes for inline and inline-written display LaTeX.
-List<md.InlineSyntax> latexMarkdownInlineSyntaxes() => [
-  LatexDisplayInlineMathSyntax(),
-  LatexInlineMathSyntax(),
-];
+List<md.InlineSyntax> latexMarkdownInlineSyntaxes() =>
+    latexMathTypesetting.value
+    ? [LatexDisplayInlineMathSyntax(), LatexInlineMathSyntax()]
+    : const [];
 
 /// Element builders paired with [latexMarkdownBlockSyntaxes] and
 /// [latexMarkdownInlineSyntaxes].
-Map<String, MarkdownElementBuilder> latexMarkdownBuilders() => {
-  'mathblock': LatexMathBlockBuilder(),
-  'math': LatexMathInlineBuilder(),
-};
+Map<String, MarkdownElementBuilder> latexMarkdownBuilders() =>
+    latexMathTypesetting.value
+    ? {'mathblock': LatexMathBlockBuilder(), 'math': LatexMathInlineBuilder()}
+    : const {};
+
+/// TeX inside `$$…$$` never holds a bare `$`; one there means a run of
+/// dollar signs or prices, not maths.
+bool _hasBareDollar(String source) => _findUnescaped(source, r'$') >= 0;
+
+/// A display-maths node carrying its TeX in an attribute, with no text
+/// child: flutter_markdown leaves a dangling inline (a debug assertion) when
+/// a block element's builder renders its text itself.
+md.Element _displayMath(String tex) =>
+    md.Element.empty('mathblock')..attributes['tex'] = tex;
 
 /// Parses block-level `$$...$$` and `\[...\]` math expressions.
 class LatexBlockMathSyntax extends md.BlockSyntax {
@@ -44,12 +60,11 @@ class LatexBlockMathSyntax extends md.BlockSyntax {
     final singleClose = _findUnescaped(rest, closer);
     if (singleClose >= 0) {
       final trailing = rest.substring(singleClose + closer.length).trim();
-      if (trailing.isEmpty) {
+      final body = rest.substring(0, singleClose).trim();
+      // `$$$$` or `$$ $5 $$` is not maths: leave the line to prose.
+      if (trailing.isEmpty && body.isNotEmpty && !_hasBareDollar(body)) {
         parser.advance();
-        return md.Element.text(
-          'mathblock',
-          rest.substring(0, singleClose).trim(),
-        );
+        return _displayMath(body);
       }
       return null;
     }
@@ -58,12 +73,11 @@ class LatexBlockMathSyntax extends md.BlockSyntax {
     if (rest.trim().isNotEmpty) {
       buffer.writeln(rest);
     }
-    final lines = <String>[firstLine];
+    var consumed = 1;
     parser.advance();
     var closed = false;
     while (!parser.isDone) {
       final line = parser.current.content;
-      lines.add(line);
       final closeAt = _findUnescaped(line, closer);
       if (closeAt >= 0) {
         final before = line.substring(0, closeAt);
@@ -71,19 +85,24 @@ class LatexBlockMathSyntax extends md.BlockSyntax {
         if (after.isEmpty) {
           if (before.trim().isNotEmpty) buffer.writeln(before);
           parser.advance();
+          consumed++;
           closed = true;
           break;
         }
       }
       buffer.writeln(line);
       parser.advance();
+      consumed++;
       if (buffer.length > maxLatexMathChars) break;
     }
-    if (!closed) {
-      // Unclosed display math while streaming: render as ordinary prose.
-      return md.Element.text('p', lines.join('\n'));
+    final body = buffer.toString().trim();
+    if (!closed || body.isEmpty || _hasBareDollar(body)) {
+      // Unclosed while streaming (or not maths at all): hand the lines back
+      // so they render as ordinary Markdown, untypeset, until it closes.
+      parser.retreatBy(consumed);
+      return null;
     }
-    return md.Element.text('mathblock', buffer.toString().trim());
+    return _displayMath(body);
   }
 }
 
@@ -99,9 +118,11 @@ class LatexDisplayInlineMathSyntax extends md.InlineSyntax {
     if (match == null) return false;
     final source = (match[1] ?? match[2] ?? '').trim();
     if (source.isEmpty || source.length > maxLatexMathChars) return false;
-    if (match[1] != null && source.endsWith(r'\')) return false;
+    if (match[1] != null && (source.endsWith(r'\') || _hasBareDollar(source))) {
+      return false;
+    }
     parser.writeText();
-    parser.addNode(md.Element.text('mathblock', source));
+    parser.addNode(_displayMath(source));
     parser.consume(match[0]!.length);
     return true;
   }
@@ -179,7 +200,7 @@ class LatexMathBlockBuilder extends MarkdownElementBuilder {
     TextStyle? preferredStyle,
     TextStyle? parentStyle,
   ) {
-    final source = element.textContent.trim();
+    final source = (element.attributes['tex'] ?? element.textContent).trim();
     if (source.isEmpty) return const SizedBox.shrink();
     final baseStyle = preferredStyle ?? DefaultTextStyle.of(context).style;
     return Padding(
@@ -187,11 +208,7 @@ class LatexMathBlockBuilder extends MarkdownElementBuilder {
       child: Center(
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: LatexMathView(
-            source: source,
-            display: true,
-            style: baseStyle,
-          ),
+          child: LatexMathView(source: source, display: true, style: baseStyle),
         ),
       ),
     );
@@ -213,16 +230,22 @@ class LatexMathInlineBuilder extends MarkdownElementBuilder {
   ) {
     final source = element.textContent.trim();
     if (source.isEmpty) return null;
-    final style = parentStyle ?? preferredStyle ?? DefaultTextStyle.of(context).style;
+    final style =
+        parentStyle ?? preferredStyle ?? DefaultTextStyle.of(context).style;
     return Text.rich(
       TextSpan(
         children: [
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
-            child: LatexMathView(
-              source: source,
-              display: false,
-              style: style,
+            // An expression wider than the line scrolls instead of
+            // overflowing the paragraph.
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: LatexMathView(
+                source: source,
+                display: false,
+                style: style,
+              ),
             ),
           ),
         ],
@@ -250,7 +273,8 @@ class LatexMathView extends StatelessWidget {
     final baseStyle = (style ?? DefaultTextStyle.of(context).style);
     final effectiveStyle = baseStyle.copyWith(
       fontSize: baseStyle.fontSize ?? 15,
-      color: baseStyle.color ??
+      color:
+          baseStyle.color ??
           DefaultTextStyle.of(context).style.color ??
           Theme.of(context).colorScheme.onSurface,
     );
@@ -263,7 +287,10 @@ class LatexMathView extends StatelessWidget {
     }
     return Semantics(
       label: source,
-      child: _MathRenderer(style: effectiveStyle, display: display).render(parsed),
+      child: _MathRenderer(
+        style: effectiveStyle,
+        display: display,
+      ).render(parsed),
     );
   }
 }
@@ -280,7 +307,12 @@ class _MathSeq extends _MathNode {
 }
 
 class _MathAtom extends _MathNode {
-  const _MathAtom(this.text, {this.italic = false, this.bold = false, this.mono = false});
+  const _MathAtom(
+    this.text, {
+    this.italic = false,
+    this.bold = false,
+    this.mono = false,
+  });
   final String text;
   final bool italic;
   final bool bold;
@@ -366,8 +398,10 @@ class _LatexParser {
     }
   }
 
-  static bool _isSpace(int c) => c == 0x20 || c == 0x09 || c == 0x0a || c == 0x0d;
-  static bool _isAlpha(int c) => (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a);
+  static bool _isSpace(int c) =>
+      c == 0x20 || c == 0x09 || c == 0x0a || c == 0x0d;
+  static bool _isAlpha(int c) =>
+      (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a);
   static bool _isDigit(int c) => c >= 0x30 && c <= 0x39;
 
   _MathNode parseSequence({
@@ -415,7 +449,11 @@ class _LatexParser {
     }
     if (sub == null && sup == null) return base;
     if (base is _MathBigOp) {
-      return _MathBigOp(base.symbol, sub: sub ?? base.sub, sup: sup ?? base.sup);
+      return _MathBigOp(
+        base.symbol,
+        sub: sub ?? base.sub,
+        sup: sup ?? base.sup,
+      );
     }
     return _MathScripts(base, sub: sub, sup: sup);
   }
@@ -658,11 +696,7 @@ class _LatexParser {
       if (input.startsWith(endTag, pos)) {
         pos += endTag.length;
         if (currentRow.isNotEmpty) rows.add(currentRow);
-        return _MathMatrix(
-          rows,
-          left: delimiters.$1,
-          right: delimiters.$2,
-        );
+        return _MathMatrix(rows, left: delimiters.$1, right: delimiters.$2);
       }
       final cell = parseSequence(
         stopToken: endTag,
@@ -1046,10 +1080,7 @@ class _MathRenderer {
           offset: Offset(0, size * 0.28),
           child: Text(
             accent,
-            style: style.copyWith(
-              fontSize: size * 0.72,
-              height: 0.7,
-            ),
+            style: style.copyWith(fontSize: size * 0.72, height: 0.7),
           ),
         ),
         render(base, scale: scale),
@@ -1064,10 +1095,7 @@ class _MathRenderer {
     double scale,
   ) {
     final opSize = math.max(11.0, _fontSize * scale * (display ? 1.35 : 1.1));
-    final opText = Text(
-      symbol,
-      style: style.copyWith(fontSize: opSize),
-    );
+    final opText = Text(symbol, style: style.copyWith(fontSize: opSize));
     if (sub == null && sup == null) return opText;
     if (!display) {
       return _renderScripts(_MathAtom(symbol), sub, sup, scale);

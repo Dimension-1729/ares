@@ -5758,6 +5758,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Met en évidence les réponses et mises à jour non lues. Les demandes de saisie ou d’approbation et les indicateurs d’exécution restent visibles.';
 
   @override
+  String get ng_render_typeset_maths => 'Composer les maths (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Affiche \$…\$ et \$\$…\$\$ dans les réponses sous forme d’équations mises en forme. Désactivé, la source s’affiche telle quelle.';
+
+  @override
   String get ng_bubbles_title => 'Bulles d\'agents';
 
   @override

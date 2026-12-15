@@ -5,6 +5,7 @@
 // migration.
 import 'package:flutter/material.dart';
 import '../core/agent_browser/agent_browser_platform.dart';
+import '../core/render/latex_math_preference.dart';
 import '../core/services/notification_approval_authority.dart';
 import '../core/services/prompt_cache_ui_preference.dart';
 import '../core/services/server_profile_switcher.dart';
@@ -308,6 +309,7 @@ abstract final class NextGenPreferences {
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
+    LatexMathPreference.loadFromPrefs(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>

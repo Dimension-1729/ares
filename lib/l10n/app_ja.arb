@@ -1642,6 +1642,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "返信のあるチャットを強調表示",
   "ng_highlight_replies_hint": "未読の返信と更新を強調表示します。入力や承認の依頼、実行中の表示は常に見えます。",
+  "ng_render_typeset_maths": "数式を組版（LaTeX）",
+  "ng_render_typeset_maths_hint": "返信内の $…$ と $$…$$ を整形された数式で表示します。オフにするとソースをそのまま表示します。",
   "ng_bubbles_title": "エージェントバブル",
   "ng_bubbles_subtitle": "Ares を最小化しているとき、ピン留めしたエージェントをフローティングバブルで表示します。バブルをタップすると、他のアプリの上で簡単なチャットを開けます。",
   "ng_bubbles_none_pinned": "ピン留めしたエージェントはまだありません。エージェントメニューからピン留めするとバブルで表示されます。",

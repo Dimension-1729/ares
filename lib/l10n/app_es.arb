@@ -1642,6 +1642,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "Resaltar chats con respuestas",
   "ng_highlight_replies_hint": "Resalta respuestas y novedades sin leer. Las solicitudes de datos o aprobación y los indicadores de ejecución siguen visibles.",
+  "ng_render_typeset_maths": "Componer matemáticas (LaTeX)",
+  "ng_render_typeset_maths_hint": "Muestra $…$ y $$…$$ en las respuestas como ecuaciones con formato. Desactivado muestra el código tal cual.",
   "ng_bubbles_title": "Burbujas de agentes",
   "ng_bubbles_subtitle": "Muestra burbujas flotantes de los agentes fijados cuando Ares está minimizado. Toca una burbuja para abrir un chat rápido sobre otras apps.",
   "ng_bubbles_none_pinned": "Aún no hay agentes fijados. Fija agentes desde el menú Agentes para verlos como burbujas.",

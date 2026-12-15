@@ -5563,6 +5563,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '읽지 않은 답장과 업데이트를 강조합니다. 입력이나 승인 요청, 실행 중 표시는 계속 보입니다.';
 
   @override
+  String get ng_render_typeset_maths => '수식 조판(LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '답장의 \$…\$ 및 \$\$…\$\$를 서식 있는 수식으로 표시합니다. 끄면 원본을 그대로 표시합니다.';
+
+  @override
   String get ng_bubbles_title => '에이전트 버블';
 
   @override

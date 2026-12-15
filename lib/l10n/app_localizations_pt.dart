@@ -5744,6 +5744,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Destaca respostas e atualizações não lidas. Pedidos de dados ou aprovação e indicadores de execução continuam visíveis.';
 
   @override
+  String get ng_render_typeset_maths => 'Compor matemática (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Mostra \$…\$ e \$\$…\$\$ nas respostas como equações formatadas. Desligado mostra o código tal como foi escrito.';
+
+  @override
   String get ng_bubbles_title => 'Bolhas de agentes';
 
   @override
@@ -28681,6 +28688,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_highlight_replies_hint =>
       'Destaca respostas e atualizações não lidas. Pedidos de informação ou aprovação e indicadores de execução continuam visíveis.';
+
+  @override
+  String get ng_render_typeset_maths => 'Formatar matemática (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Mostra \$…\$ e \$\$…\$\$ nas respostas como equações formatadas. Desativado mostra o código como foi escrito.';
 
   @override
   String get ng_bubbles_title => 'Bolhas de agentes';

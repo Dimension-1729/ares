@@ -5726,6 +5726,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Виділяє непрочитані відповіді й оновлення. Запити на введення чи схвалення та індикатори виконання залишаються видимими.';
 
   @override
+  String get ng_render_typeset_maths => 'Верстання формул (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Показує \$…\$ і \$\$…\$\$ у відповідях як зверстані формули. Якщо вимкнено, видно вихідний текст.';
+
+  @override
   String get ng_bubbles_title => 'Бульбашки агентів';
 
   @override

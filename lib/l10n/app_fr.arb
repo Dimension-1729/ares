@@ -1642,6 +1642,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "Mettre en évidence les discussions avec réponses",
   "ng_highlight_replies_hint": "Met en évidence les réponses et mises à jour non lues. Les demandes de saisie ou d’approbation et les indicateurs d’exécution restent visibles.",
+  "ng_render_typeset_maths": "Composer les maths (LaTeX)",
+  "ng_render_typeset_maths_hint": "Affiche $…$ et $$…$$ dans les réponses sous forme d’équations mises en forme. Désactivé, la source s’affiche telle quelle.",
   "ng_bubbles_title": "Bulles d'agents",
   "ng_bubbles_subtitle": "Affiche des bulles flottantes pour les agents épinglés quand Ares est réduit. Touchez une bulle pour ouvrir un chat rapide par-dessus les autres apps.",
   "ng_bubbles_none_pinned": "Aucun agent épinglé. Épinglez des agents depuis le menu Agents pour les afficher en bulles.",

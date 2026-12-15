@@ -1642,6 +1642,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "Chats mit Antworten hervorheben",
   "ng_highlight_replies_hint": "Ungelesene Antworten und Updates hervorheben. Anfragen nach Eingaben oder Freigaben sowie Laufanzeigen bleiben sichtbar.",
+  "ng_render_typeset_maths": "Mathematik setzen (LaTeX)",
+  "ng_render_typeset_maths_hint": "Zeigt $…$ und $$…$$ in Antworten als gesetzte Formeln. Aus zeigt den Quelltext unverändert.",
   "ng_bubbles_title": "Agenten-Bubbles",
   "ng_bubbles_subtitle": "Zeigt schwebende Bubbles für angeheftete Agenten, wenn Ares minimiert ist. Tippe auf eine Bubble, um über anderen Apps einen kurzen Chat zu öffnen.",
   "ng_bubbles_none_pinned": "Noch keine Agenten angeheftet. Hefte Agenten im Agenten-Menü an, um sie als Bubbles zu zeigen.",

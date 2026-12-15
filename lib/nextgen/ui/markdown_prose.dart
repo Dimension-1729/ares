@@ -23,10 +23,19 @@ class NgMarkdownProse extends StatelessWidget {
   final void Function(String? href)? onTapLink;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    // Settings > Typeset maths: re-parse when it flips either way.
+    valueListenable: latexMathTypesetting,
+    builder: (context, typeset, _) => _body(context, typeset),
+  );
+
+  Widget _body(BuildContext context, bool typeset) {
     final c = NgColors.of(context);
     final theme = Theme.of(context);
     return MarkdownBody(
+      // MarkdownBody re-parses only when its data changes: a new key makes
+      // the switch take effect at once.
+      key: ValueKey(typeset),
       data: text,
       blockSyntaxes: latexMarkdownBlockSyntaxes(),
       inlineSyntaxes: [...inlineSyntaxes, ...latexMarkdownInlineSyntaxes()],

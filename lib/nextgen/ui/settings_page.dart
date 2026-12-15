@@ -42,6 +42,7 @@ import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
 import 'agent_browser_settings.dart';
 import 'phone_use_settings.dart';
+import 'render_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
 import 'sidebar_shortcuts_ui.dart';
@@ -477,6 +478,14 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                   },
                 ),
               ),
+            ),
+            SettingsItem(
+              id: 'ng.chat.typesetMaths',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_render_typeset_maths,
+              summary: (l) => l.ng_render_typeset_maths_hint,
+              terms: (l) => '${l.ng_render_typeset_maths_hint} latex tex math',
+              builder: (_) => NgTypesetMathsSetting(prefs: scope.prefs),
             ),
             SettingsItem(
               id: 'ng.chat.reopen',

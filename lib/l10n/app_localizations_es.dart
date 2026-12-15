@@ -5744,6 +5744,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Resalta respuestas y novedades sin leer. Las solicitudes de datos o aprobación y los indicadores de ejecución siguen visibles.';
 
   @override
+  String get ng_render_typeset_maths => 'Componer matemáticas (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Muestra \$…\$ y \$\$…\$\$ en las respuestas como ecuaciones con formato. Desactivado muestra el código tal cual.';
+
+  @override
   String get ng_bubbles_title => 'Burbujas de agentes';
 
   @override

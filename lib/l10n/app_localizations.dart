@@ -9561,6 +9561,18 @@ abstract class AppLocalizations {
   /// **'Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.'**
   String get ng_highlight_replies_hint;
 
+  /// No description provided for @ng_render_typeset_maths.
+  ///
+  /// In en, this message translates to:
+  /// **'Typeset maths (LaTeX)'**
+  String get ng_render_typeset_maths;
+
+  /// No description provided for @ng_render_typeset_maths_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show \$…\$ and \$\$…\$\$ in replies as formatted equations. Off shows the source as written.'**
+  String get ng_render_typeset_maths_hint;
+
   /// No description provided for @ng_bubbles_title.
   ///
   /// In en, this message translates to:
