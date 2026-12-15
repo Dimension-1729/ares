@@ -143,6 +143,7 @@ import 'gateway_html_preview_pane.dart';
 import 'sticky_prompt_header.dart';
 import '../nextgen_preferences.dart';
 import 'timeline_scrubber.dart';
+import 'transcript_follow.dart';
 import 'transcript_history_banner.dart';
 import 'transcript_selection_to_composer.dart';
 import 'widgets.dart';
@@ -542,148 +543,7 @@ class _NgChatViewState extends State<NgChatView>
   final _focus = FocusNode();
   final _reader = GlobalKey<TranscriptReaderState>();
   final _scroll = ScrollController();
-  final _transcriptViewport = GlobalKey();
-  final _transcriptRows = <String, GlobalKey>{};
-  bool _followReply = true;
-  bool _transcriptFramePending = false;
-  bool _preservingTranscript = false;
-  int _transcriptNavigation = 0;
-  String? _lastAnchorTailKey;
-  int _lastAnchorTailSize = 0;
-
-  static int _itemTailSize(NgItem item) => switch (item) {
-    NgAssistantItem() =>
-      item.text.length + item.reasoning.length + item.tools.length,
-    NgInlineBotItem() =>
-      item.chat?.items.fold<int>(
-            0,
-            (size, child) => size + _itemTailSize(child),
-          ) ??
-          0,
-    NgUserItem() => item.text.length,
-    NgNoticeItem() => item.text.length,
-    _ => 0,
-  };
-
-  void _pauseReplyFollowing() {
-    _followReply = false;
-    _transcriptNavigation++;
-  }
-
-  void _alignReplyStart() {
-    if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
-    final row = _transcriptRows[chat.transcriptItems.last.key]?.currentContext
-        ?.findRenderObject();
-    final viewport = _transcriptViewport.currentContext?.findRenderObject();
-    if (row is! RenderBox ||
-        viewport is! RenderBox ||
-        !row.attached ||
-        !viewport.attached ||
-        !row.hasSize ||
-        !viewport.hasSize) {
-      return;
-    }
-    final overflow =
-        viewport.localToGlobal(Offset.zero).dy +
-        12 -
-        row.localToGlobal(Offset.zero).dy;
-    final position = _scroll.position;
-    final target = (position.pixels + overflow)
-        .clamp(position.minScrollExtent, position.maxScrollExtent)
-        .toDouble();
-    if ((target - position.pixels).abs() > 0.5) _scroll.jumpTo(target);
-  }
-
-  /// Reverse lists anchor a growing row's bottom. Keep its start, or the
-  /// reader's visible passage, in place instead of following streamed text.
-  void _queueTranscriptAnchor() {
-    if (_transcriptFramePending ||
-        _preservingTranscript ||
-        _reader.currentState?.isNavigating == true) {
-      return;
-    }
-    final tail = chat.transcriptItems.lastOrNull;
-    final tailKey = tail?.key;
-    final tailSize = tail == null ? 0 : _itemTailSize(tail);
-    final tailGrew =
-        tailKey != null &&
-        (tailKey != _lastAnchorTailKey || tailSize > _lastAnchorTailSize);
-    _lastAnchorTailKey = tailKey;
-    _lastAnchorTailSize = tailSize;
-    _transcriptFramePending = true;
-    final owner = chat;
-    final navigation = _transcriptNavigation;
-    final viewport = _transcriptViewport.currentContext?.findRenderObject();
-    final top = viewport is RenderBox && viewport.attached && viewport.hasSize
-        ? viewport.localToGlobal(Offset.zero).dy
-        : 0.0;
-    final anchors = <({String id, GlobalKey key, double top})>[
-      for (final entry in _transcriptRows.entries)
-        if (entry.value.currentContext?.findRenderObject()
-            case final RenderBox box)
-          if (box.attached && box.hasSize)
-            (
-              id: entry.key,
-              key: entry.value,
-              top: box.localToGlobal(Offset.zero).dy,
-            ),
-    ]..sort((a, b) => (a.top - top).abs().compareTo((b.top - top).abs()));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _transcriptFramePending = false;
-      if (!mounted ||
-          owner != chat ||
-          navigation != _transcriptNavigation ||
-          _reader.currentState?.isNavigating == true) {
-        return;
-      }
-      if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
-      if (_followReply) {
-        if (chat.viewingHistoryWindow) return;
-        if (_transcriptRows[chat.transcriptItems.last.key]?.currentContext !=
-            null) {
-          _alignReplyStart();
-          return;
-        }
-        _scroll.jumpTo(0);
-        // A new tail may be outside the old reading position's lazy window.
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted &&
-              owner == chat &&
-              navigation == _transcriptNavigation &&
-              _followReply &&
-              !chat.viewingHistoryWindow) {
-            _alignReplyStart();
-          }
-        });
-        WidgetsBinding.instance.scheduleFrame();
-        return;
-      }
-      for (final anchor in anchors) {
-        final row = anchor.key.currentContext?.findRenderObject();
-        if (row is! RenderBox || !row.attached || !row.hasSize) continue;
-        final delta = anchor.top - row.localToGlobal(Offset.zero).dy;
-        final position = _scroll.position;
-        final target = (position.pixels + delta)
-            .clamp(position.minScrollExtent, position.maxScrollExtent)
-            .toDouble();
-        if ((target - position.pixels).abs() > 0.5) _scroll.jumpTo(target);
-        return;
-      }
-      // A large, non-streamed reply can evict every old visible row. Reuse
-      // the reader's bounded lazy seek rather than estimating row heights.
-      if (!tailGrew) return;
-      final anchor = anchors.firstOrNull;
-      final reader = _reader.currentState;
-      if (anchor != null && reader != null) {
-        _preservingTranscript = true;
-        unawaited(
-          reader
-              .preserveEntry(anchor.id, anchor.top)
-              .whenComplete(() => _preservingTranscript = false),
-        );
-      }
-    });
-  }
+  final _follow = NgTranscriptFollow();
 
   /// Files picked for the next message.
   final List<AttachmentDraft> _drafts = [];
@@ -948,14 +808,11 @@ class _NgChatViewState extends State<NgChatView>
   @override
   void initState() {
     super.initState();
-    _lastAnchorTailKey = chat.items.lastOrNull?.key;
-    _lastAnchorTailSize = chat.items.lastOrNull == null
-        ? 0
-        : _itemTailSize(chat.items.lastOrNull!);
     _input.sessionLabelResolver = _resolveSessionLabel;
     WidgetsBinding.instance.addObserver(this);
     verboseModeEnabled.addListener(_onChatDisplayPrefChanged);
     nextGenHistoryLinePosition.addListener(_onChatDisplayPrefChanged);
+    nextGenReplyStartInView.addListener(_onChatDisplayPrefChanged);
     CompanionDraft.pending.addListener(_applyCompanionDraft);
     _openDraft();
     _voiceComposer = VoiceComposerController(
@@ -1140,13 +997,7 @@ class _NgChatViewState extends State<NgChatView>
     if (old.chat != chat) {
       _composerSending = false;
       _composerAttempt = null;
-      _pauseReplyFollowing();
-      _followReply = true;
-      _transcriptRows.clear();
-      _lastAnchorTailKey = chat.items.lastOrNull?.key;
-      _lastAnchorTailSize = chat.items.lastOrNull == null
-          ? 0
-          : _itemTailSize(chat.items.lastOrNull!);
+      _follow.reset();
       _transcriptSelection.clear();
       _reasoningExpansions.clear();
       _toolsGroupExpansions.clear();
@@ -1600,13 +1451,11 @@ class _NgChatViewState extends State<NgChatView>
         _wasRunning == chat.running &&
         _lastBreakdownRuntimeId == chat.runtimeId &&
         !_companionLeftDuringTurn) {
-      _queueTranscriptAnchor();
       _feedNextGenLiveReply();
       _maybeAutoReadReply();
       _activeReplyRevision.value++;
       return;
     }
-    _queueTranscriptAnchor();
     _wake.bindSessionId(chat.storedId ?? chat.runtimeId);
     // A link for this already-open chat (main page offers it here).
     final offered = chat.consumeInitialText();
@@ -1914,6 +1763,7 @@ class _NgChatViewState extends State<NgChatView>
     WidgetsBinding.instance.removeObserver(this);
     verboseModeEnabled.removeListener(_onChatDisplayPrefChanged);
     nextGenHistoryLinePosition.removeListener(_onChatDisplayPrefChanged);
+    nextGenReplyStartInView.removeListener(_onChatDisplayPrefChanged);
     CompanionDraft.pending.removeListener(_applyCompanionDraft);
     chat.removeListener(_onChat);
     chat.agentBrowser.removeListener(_onAgentBrowserChanged);
@@ -1950,6 +1800,7 @@ class _NgChatViewState extends State<NgChatView>
     _slashCatalog.dispose();
     _focus.dispose();
     _scroll.dispose();
+    _follow.dispose();
     _disposeLiveEngine();
     // Unsent picks only live in the app cache.
     if (_drafts.isNotEmpty) {
@@ -2352,7 +2203,7 @@ class _NgChatViewState extends State<NgChatView>
         ngToast(context, error.message);
         return;
       }
-      _followReply = true;
+      _follow.startReply(_scroll);
       await _sendComposerPrompt(text, withAttachments: true);
       return;
     }
@@ -2382,17 +2233,17 @@ class _NgChatViewState extends State<NgChatView>
       _input.clear();
       switch (choice) {
         case 'steer':
-          _followReply = true;
+          _follow.startReply(_scroll);
           await chat.steer(text);
         case 'queue':
           chat.enqueue(text);
         case 'stop':
-          _followReply = true;
+          _follow.startReply(_scroll);
           await chat.stopAndSend(text);
       }
       return;
     }
-    _followReply = true;
+    _follow.startReply(_scroll);
     await _sendComposerPrompt(text);
   }
 
@@ -4128,7 +3979,7 @@ class _NgChatViewState extends State<NgChatView>
   /// the prompt comes back to an empty composer so the person can send it
   /// deliberately, and newer typing is never replaced.
   Future<void> _retry() async {
-    _followReply = true;
+    _follow.startReply(_scroll);
     final owner = chat;
     final last = owner.items
         .whereType<NgUserItem>()
@@ -4493,11 +4344,17 @@ class _NgChatViewState extends State<NgChatView>
       );
     }
     final items = chat.transcriptItems;
-    final itemKeys = items.map((i) => i.key).toSet();
-    _transcriptRows.removeWhere((key, _) => !itemKeys.contains(key));
     final lastUserIndex = items.lastIndexWhere((i) => i is NgUserItem);
     final lead = chat.running ? 1 : 0;
     final older = chat.hasOlder || chat.loadingOlder ? 1 : 0;
+    final holdReplyStart = nextGenReplyStartInView.value;
+    // The newest reply's first row, held at the top while it streams.
+    final replyIndex =
+        lastUserIndex >= 0 &&
+            lastUserIndex + 1 < items.length &&
+            !chat.viewingHistoryWindow
+        ? items.length - 1 - (lastUserIndex + 1) + lead
+        : null;
     // Stable keys let rows keep their state (open tool rows, thinking) and
     // their place when a reply grows or an earlier page arrives.
     final indexOf = <Object, int>{
@@ -4526,10 +4383,9 @@ class _NgChatViewState extends State<NgChatView>
       owner: chat,
       scroll: _scroll,
       reverse: true,
-      onNavigate: _pauseReplyFollowing,
+      onNavigate: _follow.read,
       onLatest: () {
-        _pauseReplyFollowing();
-        _followReply = true;
+        _follow.resume();
         if (chat.viewingHistoryWindow) {
           unawaited(chat.returnToLatest());
         } else if (_scroll.hasClients) {
@@ -4606,61 +4462,72 @@ class _NgChatViewState extends State<NgChatView>
                     )
                   : null,
               child: NotificationListener<ScrollNotification>(
-                onNotification: (notification) {
-                  if (notification.depth != 0) return false;
-                  if (notification is ScrollStartNotification &&
-                          notification.dragDetails != null ||
-                      notification is ScrollUpdateNotification &&
-                          notification.dragDetails != null ||
-                      notification is UserScrollNotification &&
-                          notification.direction != ScrollDirection.idle) {
-                    _pauseReplyFollowing();
-                  }
-                  return false;
-                },
-                child: SizedBox(
-                  key: _transcriptViewport,
-                  child: ListView.builder(
-                    key: const ValueKey('ng-transcript'),
-                    controller: _scroll,
-                    reverse: true,
-                    padding: EdgeInsets.fromLTRB(
-                      showHistoryLine && historyOnLeft ? historySpace : 14,
-                      12,
-                      showHistoryLine && !historyOnLeft ? historySpace : 14,
-                      12,
-                    ),
-                    itemCount: items.length + lead + older,
-                    findChildIndexCallback: (key) => indexOf[key],
-                    itemBuilder: (context, index) {
-                      if (chat.running && index == 0) return _statusLine(c);
-                      if (older == 1 && index == items.length + lead) {
-                        return const Padding(
-                          key: ValueKey('ng-loading-older'),
-                          padding: EdgeInsets.symmetric(vertical: 16),
-                          child: Center(
-                            child: SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                onNotification: _follow.handleScrollNotification,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    NgTranscriptListView(
+                      key: const ValueKey('ng-transcript'),
+                      controller: _scroll,
+                      follow: _follow,
+                      holdReplyStart: holdReplyStart,
+                      replyIndex: replyIndex,
+                      keyAt: (index) {
+                        final i = items.length - 1 - (index - lead);
+                        return index >= lead && i >= 0 ? items[i].key : null;
+                      },
+                      indexOfKey: (key) =>
+                          key is String ? indexOf[ValueKey<String>(key)] : null,
+                      padding: EdgeInsets.fromLTRB(
+                        showHistoryLine && historyOnLeft ? historySpace : 14,
+                        12,
+                        showHistoryLine && !historyOnLeft ? historySpace : 14,
+                        12,
+                      ),
+                      itemCount: items.length + lead + older,
+                      findChildIndexCallback: (key) => indexOf[key],
+                      itemBuilder: (context, index) {
+                        if (chat.running && index == 0) return _statusLine(c);
+                        if (older == 1 && index == items.length + lead) {
+                          return const Padding(
+                            key: ValueKey('ng-loading-older'),
+                            padding: EdgeInsets.symmetric(vertical: 16),
+                            child: Center(
+                              child: SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              ),
                             ),
-                          ),
-                        );
-                      }
-                      final i = items.length - 1 - (index - lead);
-                      final item = items[i];
-                      return KeyedSubtree(
-                        key: ValueKey(item.key),
-                        child: SizedBox(
-                          key: _transcriptRows.putIfAbsent(
-                            item.key,
-                            GlobalKey.new,
-                          ),
+                          );
+                        }
+                        final i = items.length - 1 - (index - lead);
+                        final item = items[i];
+                        return KeyedSubtree(
+                          key: ValueKey(item.key),
                           child: _row(c, item, i, lastUserIndex),
+                        );
+                      },
+                    ),
+                    if (holdReplyStart && !chat.viewingHistoryWindow)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 8,
+                        child: Center(
+                          child: NgJumpToLatestButton(
+                            away: _follow.awayFromLatest,
+                            label: context
+                                .sharedL10n
+                                .release_core_transcript_reader_jump_to_latest,
+                            onPressed: () =>
+                                _reader.currentState?.jumpToLatest(),
+                          ),
                         ),
-                      );
-                    },
-                  ),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -4671,7 +4538,7 @@ class _NgChatViewState extends State<NgChatView>
   }
 
   Future<void> _jumpToTimelinePrompt(NgTimelinePrompt entry) async {
-    _pauseReplyFollowing();
+    _follow.read();
     final key = await chat.jumpToTimelinePrompt(entry);
     if (!mounted) return;
     if (key == null) {
@@ -4691,8 +4558,6 @@ class _NgChatViewState extends State<NgChatView>
 
   Widget _row(NgColors c, NgItem item, int i, int lastUserIndex) {
     final items = chat.transcriptItems;
-    final itemKeys = items.map((i) => i.key).toSet();
-    _transcriptRows.removeWhere((key, _) => !itemKeys.contains(key));
     final verbose = verboseModeEnabled.value;
     return switch (item) {
       NgInlineBotItem() => _inlineBotRow(c, item),
