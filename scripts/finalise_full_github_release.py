@@ -30,7 +30,7 @@ REQUIRED = {
     FULL, REMOTE, 'app-armeabi-v7a-release.apk', 'app-x86_64-release.apk',
     'hermes-android-remote-source-relink.zip', 'SHA256SUMS-remote',
     'hermes-android-source-relink.zip', RUNTIME_SOURCE,
-    'ares-5.3.8-linux-x86_64.tar.gz', 'Ares-5.3.8-x86_64.AppImage',
+    'ares-5.3.9-linux-x86_64.tar.gz', 'Ares-5.3.9-x86_64.AppImage',
     'SHA256SUMS-linux',
 }
 
@@ -107,13 +107,13 @@ def checked_names(additional=()) -> set[str]:
 
 def verify_payloads(directory: Path, target: str, llama_source: Path, additional=()) -> dict:
     asset_names = checked_names(additional)
-    if committed_identity(Path('.'), target) != ('5.3.8', 6055):
-        raise ValueError('This release gate is reserved for 5.3.8+6055 / full 60554')
+    if committed_identity(Path('.'), target) != ('5.3.9', 6056):
+        raise ValueError('This release gate is reserved for 5.3.9+6056 / full 60564')
     full = directory / FULL
     report = verify_full(full)
     validate_report(report)
     aapt, signer = sdk_tools()
-    verify_badging(tool_output([str(aapt), 'dump', 'badging', str(full)]), 'arm64-v8a', '5.3.8', 60554)
+    verify_badging(tool_output([str(aapt), 'dump', 'badging', str(full)]), 'arm64-v8a', '5.3.9', 60564)
     verify_signer(tool_output([str(signer), 'verify', '--print-certs', str(full)]))
     verify_packaged_assets(full, committed_assets(Path('.'), target))
     with tempfile.TemporaryDirectory(prefix='ares-remote-verify-') as tmp:
@@ -135,10 +135,10 @@ def verify_payloads(directory: Path, target: str, llama_source: Path, additional
                 raise ValueError('Runtime source/relink bytes mismatch: ' + name)
     verify_table(directory, 'SHA256SUMS-remote', {REMOTE, *set(APK_NAMES) - {FULL}, 'hermes-android-remote-source-relink.zip'})
     # Linux workflow's sha256sum glob order is the same lexical order.
-    verify_table(directory, 'SHA256SUMS-linux', {'ares-5.3.8-linux-x86_64.tar.gz', 'Ares-5.3.8-x86_64.AppImage'})
+    verify_table(directory, 'SHA256SUMS-linux', {'ares-5.3.9-linux-x86_64.tar.gz', 'Ares-5.3.9-x86_64.AppImage'})
     report['apk'] = FULL  # receipt is path-independent, all other fields are actual inspection
-    return {'application_commit': target, 'version_name': '5.3.8',
-            'full_version_code': 60554, 'actual_artifact_profile': 'full-private-candidate',
+    return {'application_commit': target, 'version_name': '5.3.9',
+            'full_version_code': 60564, 'actual_artifact_profile': 'full-private-candidate',
             'full': report, 'remote': remote,
             'assets': {name: {'sha256': sha(directory / name), 'bytes': (directory / name).stat().st_size} for name in sorted(asset_names)},
             'qualification': 'Native/payload/source inspection; not installed-device smoke, legal clearance or store approval.'}
@@ -183,7 +183,7 @@ def finalise(directory: Path, target: str, llama_source: Path, repository: str) 
     additional = set(receipt['assets']) - REQUIRED
     if receipt != verify_payloads(directory, target, llama_source, additional):
         raise ValueError('Actual artifact receipt differs; do not rewrite an uploaded receipt')
-    tag = 'v5.3.8'
+    tag = 'v5.3.9'
     if remote_tag_commit(repository, tag) != target:
         raise ValueError('Remote tag does not match the verified source commit')
     def view():

@@ -1,3 +1,9 @@
+## 5.3.9 public release preparation — base 6056 (pending CI, builds and store gates)
+
+- **Server maintenance › Run when idle:** queue the group-chat Core update so the server installs it by itself once no chats or tasks are running (5-minute checks, automatic rollback on a failed post-check, 7-day expiry, cancellable, self-removing scheduler job). Payload unchanged; runner rebuilt.
+- **README:** new *Server installs from Ares* guide.
+- Prepared identity `5.3.9+6056` for every platform. Windows uses `5.3.9.0` (`ares.iss` `5.3.9`). Reserved codes `60561`–`60564`, `60569` and `1000006056` stay above `5.3.8` (`6055*`) and `5.3.7` (`6054*`).
+
 ## 5.3.8 public release preparation — base 6055 (pending CI, builds and store gates)
 
 - **Quota booster:** a Models-page section shows and pauses the gateway's optional `model-booster` plugin, and More › Server plugins installs, updates, switches on or removes it over SSH with a pinned runner, pinned host key and typed operations only (`server/model-booster/`).
@@ -87,6 +93,18 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.9] - 2026-12-15
+
+Prepared for release (`5.3.9+6056`, pending CI, builds and store gates) for
+every platform. Windows uses `5.3.9.0` (`ares.iss` `5.3.9`). Reserved Android
+codes `60561`/`60562`/`60563`, `60564`, `60569` and `1000006056` strictly
+exceed `5.3.8` (`6055*`) and `5.3.7` (`6054*`).
+
+### Added
+- **Run when idle** in Server maintenance: a one-time server job installs the
+  group-chat Core update once the server is idle, then removes itself.
+- **Server installs from Ares** guide in the README.
 
 ## [5.3.8] - 2026-12-15
 

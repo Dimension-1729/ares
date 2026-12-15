@@ -58,7 +58,7 @@ class FullReleaseGateTest(unittest.TestCase):
         gate.verify_table(stage, 'SHA256SUMS-remote', expected_names - {'SHA256SUMS-remote'})
 
     def test_53_is_draft_not_latest_including_rc(self):
-        for tag in ('v5.3.0', 'v5.3.0-rc.1', 'v5.3.1', 'v5.3.2', 'v5.3.3', 'v5.3.4', 'v5.3.5', 'v5.3.6', 'v5.3.7', 'v5.3.8'):
+        for tag in ('v5.3.0', 'v5.3.0-rc.1', 'v5.3.1', 'v5.3.2', 'v5.3.3', 'v5.3.4', 'v5.3.5', 'v5.3.6', 'v5.3.7', 'v5.3.8', 'v5.3.9'):
             command = release_command(tag, self.target, [])
             self.assertIn('--draft=true', command)
             self.assertIn('--latest=false', command)
@@ -66,13 +66,13 @@ class FullReleaseGateTest(unittest.TestCase):
             self.assertNotIn('--clobber', command)
 
     def test_current_candidate_reaches_payload_verifier(self):
-        with mock.patch.object(gate, 'committed_identity', return_value=('5.3.8', 6055)), \
+        with mock.patch.object(gate, 'committed_identity', return_value=('5.3.9', 6056)), \
              mock.patch.object(gate, 'verify_full', side_effect=RuntimeError('payload-verifier-reached')):
             with self.assertRaisesRegex(RuntimeError, 'payload-verifier-reached'):
                 gate.verify_payloads(self.root, self.target, Path('fixture'))
 
     def test_predecessor_identity_refused_before_reading_payload(self):
-        for old_identity in (('5.3.0', 6041), ('5.3.1', 6045), ('5.3.2', 6046), ('5.3.3', 6047), ('5.3.3', 6048), ('5.3.4', 6049), ('5.3.4', 6050), ('5.3.4', 6051), ('5.3.5', 6052), ('5.3.6', 6053), ('5.3.7', 6054)):
+        for old_identity in (('5.3.0', 6041), ('5.3.1', 6045), ('5.3.2', 6046), ('5.3.3', 6047), ('5.3.3', 6048), ('5.3.4', 6049), ('5.3.4', 6050), ('5.3.4', 6051), ('5.3.5', 6052), ('5.3.6', 6053), ('5.3.7', 6054), ('5.3.8', 6055)):
             with self.subTest(old_identity=old_identity), \
                  mock.patch.object(gate, 'committed_identity', return_value=old_identity), \
                  mock.patch.object(gate, 'verify_full') as payload:
@@ -84,16 +84,16 @@ class FullReleaseGateTest(unittest.TestCase):
         report = {'verified_python_requirements': 84, 'verified_elf_count': 92,
                   'compiled_contract': {'fullPrivateCandidate': True, 'localRuntime': True,
                       'embeddedTailscale': True, 'play': False, 'parked': False, 'githubUpgrade': True}}
-        for code in (60447, 60454, 60464, 60474, 60484, 60494, 60502, 60504, 60512, 60514, 60522, 60524, 60532, 60534, 60542, 60544, 60552, 60554):
+        for code in (60447, 60454, 60464, 60474, 60484, 60494, 60502, 60504, 60512, 60514, 60522, 60524, 60532, 60534, 60542, 60544, 60552, 60554, 60562, 60564):
             metadata = (f"package: name='com.hermesagent.hermes_android' versionCode='{code}' "
-                        "versionName='5.3.8'\nnative-code: 'arm64-v8a'\n")
+                        "versionName='5.3.9'\nnative-code: 'arm64-v8a'\n")
             with self.subTest(code=code), \
-                 mock.patch.object(gate, 'committed_identity', return_value=('5.3.8', 6055)), \
+                 mock.patch.object(gate, 'committed_identity', return_value=('5.3.9', 6056)), \
                  mock.patch.object(gate, 'verify_full', return_value=report), \
                  mock.patch.object(gate, 'sdk_tools', return_value=(Path('aapt'), Path('signer'))), \
                  mock.patch.object(gate, 'tool_output', return_value=metadata), \
                  mock.patch.object(gate, 'verify_signer', side_effect=RuntimeError('badging-passed')) as signer:
-                if code == 60554:
+                if code == 60564:
                     with self.assertRaisesRegex(RuntimeError, 'badging-passed'):
                         gate.verify_payloads(self.root, self.target, Path('fixture'))
                 else:
@@ -102,8 +102,9 @@ class FullReleaseGateTest(unittest.TestCase):
                     signer.assert_not_called()
 
     def test_linux_assets_match_current_marketing_version(self):
-        self.assertIn('ares-5.3.8-linux-x86_64.tar.gz', gate.REQUIRED)
-        self.assertIn('Ares-5.3.8-x86_64.AppImage', gate.REQUIRED)
+        self.assertIn('ares-5.3.9-linux-x86_64.tar.gz', gate.REQUIRED)
+        self.assertIn('Ares-5.3.9-x86_64.AppImage', gate.REQUIRED)
+        self.assertNotIn('ares-5.3.8-linux-x86_64.tar.gz', gate.REQUIRED)
         self.assertNotIn('ares-5.3.7-linux-x86_64.tar.gz', gate.REQUIRED)
         self.assertNotIn('ares-5.3.6-linux-x86_64.tar.gz', gate.REQUIRED)
         self.assertNotIn('ares-5.3.5-linux-x86_64.tar.gz', gate.REQUIRED)
@@ -224,7 +225,7 @@ class FullReleaseGateTest(unittest.TestCase):
                 self.root = Path(tmp)
                 receipt = self.inventory()
                 names = sorted(p.name for p in self.root.iterdir())
-                before = {'isDraft': True, 'isPrerelease': False, 'tagName': 'v5.3.8', 'assets': [{'name': n} for n in names]}
+                before = {'isDraft': True, 'isPrerelease': False, 'tagName': 'v5.3.9', 'assets': [{'name': n} for n in names]}
                 after = dict(before, isDraft=False)
                 def run(command, **kwargs):
                     if command[:3] == ['gh', 'release', 'download']:
@@ -251,11 +252,11 @@ class FullReleaseGateTest(unittest.TestCase):
         def record(n, url):
             return {'name': n, 'size': (self.root/n).stat().st_size, 'state': 'uploaded',
                     'digest': 'sha256:' + gate.sha(self.root/n), 'url': url + n}
-        before = {'isDraft': True, 'isPrerelease': False, 'tagName': 'v5.3.8',
+        before = {'isDraft': True, 'isPrerelease': False, 'tagName': 'v5.3.9',
                   'assets': [record(n, 'https://github.com/o/r/releases/download/untagged-1/') for n in names]}
         # Real GitHub publication rewrites every asset URL to /download/<tag>/.
         after = dict(before, isDraft=False,
-                     assets=[record(n, 'https://github.com/o/r/releases/download/v5.3.8/') for n in names])
+                     assets=[record(n, 'https://github.com/o/r/releases/download/v5.3.9/') for n in names])
         mutate_after(after)
         def run(command, **kwargs):
             if command[:3] == ['gh', 'release', 'download']:
