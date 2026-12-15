@@ -220,6 +220,30 @@ class AppLocalizationsPt extends AppLocalizations {
       'Remover ligação à tarefa principal';
 
   @override
+  String get ng_shell_gateway_label => 'Nome';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Mostrado na lista e no seletor de gateways. Só este telemóvel o usa.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Mudar o nome do gateway';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Mudar o nome do gateway';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Introduza um nome';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Outro gateway já tem este nome. Pode mantê-lo, mas vão parecer iguais.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Não foi possível guardar o novo nome. Tente novamente.';
+
+  @override
   String get attachment_audio_seek => 'Posição do áudio';
 
   @override
@@ -23213,6 +23237,30 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_shell_remove_parent_link =>
       'Remover vínculo com a tarefa principal';
+
+  @override
+  String get ng_shell_gateway_label => 'Nome';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Mostrado na lista e no seletor de gateways. Só este celular o usa.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Renomear gateway';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Renomear gateway';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Digite um nome';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Outro gateway já tem este nome. Você pode mantê-lo, mas eles vão parecer iguais.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Não foi possível salvar o novo nome. Tente novamente.';
 
   @override
   String get attachment_audio_seek => 'Posição do áudio';

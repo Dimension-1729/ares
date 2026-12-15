@@ -222,6 +222,30 @@ class AppLocalizationsPl extends AppLocalizations {
       'Usuń powiązanie z zadaniem nadrzędnym';
 
   @override
+  String get ng_shell_gateway_label => 'Nazwa';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Widoczna na liście bram i w przełączniku. Używa jej tylko ten telefon.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Zmień nazwę bramy';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Zmień nazwę bramy';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Wpisz nazwę';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Inna brama ma już tę nazwę. Możesz ją zostawić, ale będą wyglądać tak samo.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Nie udało się zapisać nowej nazwy. Spróbuj ponownie.';
+
+  @override
   String get attachment_audio_seek => 'Pozycja dźwięku';
 
   @override

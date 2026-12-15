@@ -220,6 +220,30 @@ class AppLocalizationsUk extends AppLocalizations {
       'Вилучити зв\'язок із батьківським завданням';
 
   @override
+  String get ng_shell_gateway_label => 'Назва';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Показується у списку шлюзів і перемикачі. Використовується лише на цьому телефоні.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Перейменувати шлюз';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Перейменувати шлюз';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Введіть назву';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Інший шлюз уже має таку назву. Можна залишити, але їх буде важко розрізнити.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Не вдалося зберегти нову назву. Спробуйте ще раз.';
+
+  @override
   String get attachment_audio_seek => 'Позиція аудіо';
 
   @override

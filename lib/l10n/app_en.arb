@@ -130,6 +130,34 @@
   "@ng_shell_remove_parent_link": {
     "description": "Tooltip for the button that unlinks a parent task from a Kanban task."
   },
+  "ng_shell_gateway_label": "Name",
+  "@ng_shell_gateway_label": {
+    "description": "Label of the text field holding a saved gateway's display name (Add a gateway, sign-in, rename prompt)."
+  },
+  "ng_shell_gateway_label_hint": "Shown in the gateway list and switcher. Only this phone uses it.",
+  "@ng_shell_gateway_label_hint": {
+    "description": "Helper under the gateway Name field in the connect screen."
+  },
+  "ng_shell_gateway_rename": "Rename gateway",
+  "@ng_shell_gateway_rename": {
+    "description": "Tooltip / menu action that renames a saved gateway."
+  },
+  "ng_shell_gateway_rename_title": "Rename gateway",
+  "@ng_shell_gateway_rename_title": {
+    "description": "Title of the rename-gateway prompt."
+  },
+  "ng_shell_gateway_label_required": "Enter a name",
+  "@ng_shell_gateway_label_required": {
+    "description": "Error under the gateway name field when it is empty."
+  },
+  "ng_shell_gateway_label_duplicate": "Another gateway already has this name. You can keep it, but they will look the same.",
+  "@ng_shell_gateway_label_duplicate": {
+    "description": "Warning (not an error) when another saved gateway already has the same name."
+  },
+  "ng_shell_gateway_rename_failed": "Couldn't save the new name. Try again.",
+  "@ng_shell_gateway_rename_failed": {
+    "description": "Toast when renaming a saved gateway could not be saved."
+  },
   "attachment_audio_seek": "Audio position",
   "maintenance_core_verified_awaiting_voice": "Core updated and verified. Voice is still paused; restore it explicitly to finish.",
   "maintenance_reconcile_voice": "Verify pending Voice action",

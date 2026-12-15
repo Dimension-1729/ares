@@ -36,6 +36,7 @@ import '../data/sidebar_shortcuts.dart';
 import '../../core/widgets/group_task_actions.dart';
 import '../data/sidebar_room_status.dart';
 import '../icon_scale.dart';
+import 'gateway_label.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
 import 'nextgen_scope.dart';
@@ -2451,8 +2452,13 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   ),
                 ),
               ),
-              for (final conn in scope.connections)
+              // Read the live scope so a rename shows while the sheet is open.
+              for (final conn
+                  in (NgScope.maybeOf(context) ?? scope).connections)
                 ListTile(
+                  key: ValueKey('ng-gateway-switch-${conn.id}'),
+                  // Long-press renames (#547).
+                  onLongPress: () => ngRenameGateway(context, conn),
                   leading: Icon(
                     conn.id == scope.connection.id
                         ? Icons.radio_button_checked

@@ -218,6 +218,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_shell_remove_parent_link => 'إزالة ربط المهمة الأصل';
 
   @override
+  String get ng_shell_gateway_label => 'الاسم';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'يظهر في قائمة البوابات ومبدّلها. يستخدمه هذا الهاتف فقط.';
+
+  @override
+  String get ng_shell_gateway_rename => 'إعادة تسمية البوابة';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'إعادة تسمية البوابة';
+
+  @override
+  String get ng_shell_gateway_label_required => 'أدخل اسمًا';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'توجد بوابة أخرى بهذا الاسم. يمكنك الإبقاء عليه، لكنهما ستبدوان متشابهتين.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'تعذّر حفظ الاسم الجديد. حاول مرة أخرى.';
+
+  @override
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override

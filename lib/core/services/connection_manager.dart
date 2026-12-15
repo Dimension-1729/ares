@@ -7,6 +7,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -1243,6 +1244,31 @@ class ConnectionManager {
       }
     });
     return updated;
+  }
+
+  /// Longest display name a saved connection may be given.
+  static const maxLabelLength = 40;
+
+  /// Renames saved connection [connId] (#547). Only the display label
+  /// changes: id, origin, credentials, profile and list position are kept,
+  /// and no mutation barrier fires because the account is unchanged.
+  /// [label] is trimmed; empty or longer than [maxLabelLength] is rejected.
+  /// Returns the renamed metadata snapshot, or null for an unknown id.
+  Future<SavedConnection?> renameConnection(String connId, String label) async {
+    final clean = label.trim();
+    if (clean.isEmpty || clean.characters.length > maxLabelLength) {
+      throw ArgumentError.value(label, 'label', 'Invalid connection label');
+    }
+    SavedConnection? renamed;
+    await _withSavedListTransaction([], () async {
+      final list = _connectionsFromMaps(_readConnectionMaps());
+      final idx = list.indexWhere((c) => c.id == connId);
+      if (idx < 0) return;
+      list[idx] = list[idx].copyWith(label: clean);
+      await _saveAll(list);
+      renamed = list[idx];
+    });
+    return renamed;
   }
 
   Future<void> deleteConnection(String id) =>

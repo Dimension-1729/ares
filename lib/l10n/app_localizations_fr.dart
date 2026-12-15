@@ -223,6 +223,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Retirer le lien vers la tâche parente';
 
   @override
+  String get ng_shell_gateway_label => 'Nom';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Affiché dans la liste et le sélecteur de passerelles. Seul ce téléphone l\'utilise.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Renommer la passerelle';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Renommer la passerelle';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Saisissez un nom';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Une autre passerelle porte déjà ce nom. Vous pouvez le garder, mais elles se ressembleront.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Impossible d\'enregistrer le nouveau nom. Réessayez.';
+
+  @override
   String get attachment_audio_seek => 'Position audio';
 
   @override

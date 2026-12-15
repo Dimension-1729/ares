@@ -200,6 +200,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_shell_remove_parent_link => '移除父任务链接';
 
   @override
+  String get ng_shell_gateway_label => '名称';
+
+  @override
+  String get ng_shell_gateway_label_hint => '显示在网关列表和切换器中。仅此手机使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_label_required => '请输入名称';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他网关使用此名称。可以保留，但它们看起来会一样。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '无法保存新名称。请重试。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -21742,6 +21763,27 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_shell_remove_parent_link => '移除父任务链接';
 
   @override
+  String get ng_shell_gateway_label => '名称';
+
+  @override
+  String get ng_shell_gateway_label_hint => '显示在网关列表和切换器中。仅此手机使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_label_required => '请输入名称';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他网关使用此名称。可以保留，但它们看起来会一样。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '无法保存新名称。请重试。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -43282,6 +43324,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_shell_remove_parent_link => '移除父任務連結';
+
+  @override
+  String get ng_shell_gateway_label => '名稱';
+
+  @override
+  String get ng_shell_gateway_label_hint => '顯示在閘道清單和切換器中。只有這支手機使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重新命名閘道';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重新命名閘道';
+
+  @override
+  String get ng_shell_gateway_label_required => '請輸入名稱';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他閘道使用此名稱。可以保留，但它們看起來會一樣。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '無法儲存新名稱。請再試一次。';
 
   @override
   String get attachment_audio_seek => '音訊位置';

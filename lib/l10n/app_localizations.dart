@@ -469,6 +469,48 @@ abstract class AppLocalizations {
   /// **'Remove parent link'**
   String get ng_shell_remove_parent_link;
 
+  /// Label of the text field holding a saved gateway's display name (Add a gateway, sign-in, rename prompt).
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get ng_shell_gateway_label;
+
+  /// Helper under the gateway Name field in the connect screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in the gateway list and switcher. Only this phone uses it.'**
+  String get ng_shell_gateway_label_hint;
+
+  /// Tooltip / menu action that renames a saved gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename gateway'**
+  String get ng_shell_gateway_rename;
+
+  /// Title of the rename-gateway prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename gateway'**
+  String get ng_shell_gateway_rename_title;
+
+  /// Error under the gateway name field when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get ng_shell_gateway_label_required;
+
+  /// Warning (not an error) when another saved gateway already has the same name.
+  ///
+  /// In en, this message translates to:
+  /// **'Another gateway already has this name. You can keep it, but they will look the same.'**
+  String get ng_shell_gateway_label_duplicate;
+
+  /// Toast when renaming a saved gateway could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the new name. Try again.'**
+  String get ng_shell_gateway_rename_failed;
+
   /// No description provided for @attachment_audio_seek.
   ///
   /// In en, this message translates to:

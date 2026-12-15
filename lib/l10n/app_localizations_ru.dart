@@ -221,6 +221,30 @@ class AppLocalizationsRu extends AppLocalizations {
       'Удалить связь с родительской задачей';
 
   @override
+  String get ng_shell_gateway_label => 'Название';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Показывается в списке шлюзов и переключателе. Используется только на этом телефоне.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Переименовать шлюз';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Переименовать шлюз';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Введите название';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Другой шлюз уже так называется. Можно оставить, но их будет трудно различить.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Не удалось сохранить новое название. Попробуйте ещё раз.';
+
+  @override
   String get attachment_audio_seek => 'Позиция аудио';
 
   @override

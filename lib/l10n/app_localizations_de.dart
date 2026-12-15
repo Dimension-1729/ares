@@ -223,6 +223,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verknüpfung zur übergeordneten Aufgabe entfernen';
 
   @override
+  String get ng_shell_gateway_label => 'Name';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Wird in der Gateway-Liste und beim Wechseln angezeigt. Nur dieses Telefon verwendet ihn.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Gateway umbenennen';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Gateway umbenennen';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Gib einen Namen ein';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Ein anderes Gateway heißt bereits so. Du kannst den Namen behalten, aber beide sehen dann gleich aus.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Der neue Name konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
   String get attachment_audio_seek => 'Audioposition';
 
   @override

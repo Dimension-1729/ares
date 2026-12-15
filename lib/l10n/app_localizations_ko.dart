@@ -215,6 +215,29 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_shell_remove_parent_link => '상위 작업 연결 해제';
 
   @override
+  String get ng_shell_gateway_label => '이름';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      '게이트웨이 목록과 전환기에 표시됩니다. 이 휴대폰에서만 사용됩니다.';
+
+  @override
+  String get ng_shell_gateway_rename => '게이트웨이 이름 바꾸기';
+
+  @override
+  String get ng_shell_gateway_rename_title => '게이트웨이 이름 바꾸기';
+
+  @override
+  String get ng_shell_gateway_label_required => '이름을 입력하세요';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      '같은 이름의 다른 게이트웨이가 있습니다. 그대로 두어도 되지만 구분하기 어렵습니다.';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '새 이름을 저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override

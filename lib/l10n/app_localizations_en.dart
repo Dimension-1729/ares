@@ -217,6 +217,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_shell_remove_parent_link => 'Remove parent link';
 
   @override
+  String get ng_shell_gateway_label => 'Name';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Shown in the gateway list and switcher. Only this phone uses it.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Rename gateway';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Rename gateway';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Enter a name';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Another gateway already has this name. You can keep it, but they will look the same.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Couldn\'t save the new name. Try again.';
+
+  @override
   String get attachment_audio_seek => 'Audio position';
 
   @override

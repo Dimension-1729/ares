@@ -42,6 +42,7 @@ import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
 import 'agent_browser_settings.dart';
 import 'chat_toolbar_settings.dart';
+import 'gateway_label.dart';
 import 'icon_scale_setting.dart';
 import 'phone_use_settings.dart';
 import 'models_page.dart';
@@ -755,17 +756,10 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                               subtitle: other.singleLogin
                                   ? (other.singleLoginUrl ?? other.baseUrl)
                                   : ngL.ng_classic_connection(other.baseUrl),
-                              trailing: other.id == conn.id
-                                  ? ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        maxWidth: 96,
-                                      ),
-                                      child: NgPill(
-                                        ngL.ng_in_use,
-                                        tone: NgTone.accent,
-                                      ),
-                                    )
-                                  : null,
+                              trailing: NgGatewayRowTrailing(
+                                connection: other,
+                                inUse: other.id == conn.id,
+                              ),
                               onTap: other.id == conn.id
                                   ? null
                                   : () => scope.switchTo(other.id),

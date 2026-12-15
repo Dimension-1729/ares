@@ -118,6 +118,7 @@ import '../../core/services/voice_composer_adapter.dart';
 import '../data/chat_controller.dart';
 import '../chat_toolbar_selection.dart';
 import '../icon_scale.dart';
+import 'gateway_label.dart' show ngSavedGatewayLabel;
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
 import '../data/sidebar_agents.dart';
@@ -3570,7 +3571,7 @@ class _NgChatViewState extends State<NgChatView>
                   if (session != null) {
                     WorkspaceWorkersScreen.capture(
                       chat.gateway.workspace,
-                      chat.gateway.connection.label,
+                      ngSavedGatewayLabel(context, chat.gateway.connection),
                       storedSessionId: session,
                     ).open(context);
                   }

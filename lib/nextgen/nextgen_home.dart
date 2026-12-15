@@ -304,7 +304,8 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
     try {
       updated = await _localRuntime.ensureRunningAndBind(
         _manager,
-        label: gateway.connection.label,
+        // A rename since the gateway opened lives in the saved list.
+        label: _savedLabel(gateway.connection),
         isCurrent: owns,
       );
     } catch (e) {
@@ -1345,6 +1346,35 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
     _use(updated);
   }
 
+  String _savedLabel(SavedConnection connection) =>
+      _connections?.where((c) => c.id == connection.id).firstOrNull?.label ??
+      connection.label;
+
+  /// Renames a saved gateway (#547): label only, persisted, then shown by
+  /// every surface through the refreshed list and [NgScope.connection].
+  Future<bool> _renameConnection(
+    SavedConnection connection,
+    String label,
+  ) async {
+    final SavedConnection? renamed;
+    try {
+      renamed = await _manager.renameConnection(connection.id, label);
+    } catch (_) {
+      return false;
+    }
+    if (renamed == null || !mounted) return false;
+    final list = _connections;
+    if (list != null) {
+      setState(() {
+        _connections = [
+          for (final item in list)
+            item.id == renamed!.id ? item.copyWith(label: renamed.label) : item,
+        ];
+      });
+    }
+    return true;
+  }
+
   Future<void> _connectFlow({SavedConnection? existing}) async {
     final nav = _navigator.currentState;
     if (nav == null) return;
@@ -1495,7 +1525,12 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       addGateway: () => _connectFlow(),
       signOut: _signOut,
       reload: _reload,
-      signInAgain: () => _connectFlow(existing: gateway.connection),
+      signInAgain: () => _connectFlow(
+        existing: gateway.connection.copyWith(
+          label: _savedLabel(gateway.connection),
+        ),
+      ),
+      renameConnection: _renameConnection,
       localRuntime: _localRuntime,
       useLocalConnection: _useLocalConnection,
       freeModelsMonitor: _freeModelsMonitor,

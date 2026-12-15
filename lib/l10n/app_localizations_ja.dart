@@ -212,6 +212,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_shell_remove_parent_link => '親タスクへのリンクを解除';
 
   @override
+  String get ng_shell_gateway_label => '名前';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'ゲートウェイの一覧と切り替えに表示されます。この端末でのみ使われます。';
+
+  @override
+  String get ng_shell_gateway_rename => 'ゲートウェイ名を変更';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'ゲートウェイ名を変更';
+
+  @override
+  String get ng_shell_gateway_label_required => '名前を入力してください';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      '同じ名前のゲートウェイが既にあります。このままでも構いませんが、見分けがつかなくなります。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '新しい名前を保存できませんでした。もう一度お試しください。';
+
+  @override
   String get attachment_audio_seek => '音声の再生位置';
 
   @override
