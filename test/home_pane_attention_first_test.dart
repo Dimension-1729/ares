@@ -4,7 +4,6 @@
 // NextGen sessions sidebar must keep that intent after the shell replacement.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hermes_android/core/models/session.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/ws_client.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
@@ -31,7 +30,7 @@ SavedConnection _conn() => SavedConnection(
   label: 'Home',
   host: '10.0.0.5',
   port: 9119,
-  apiKey: 'k' + '1',
+  apiKey: 'k1',
   desktopGatewayUrl: 'http://10.0.0.5:9119',
   singleLogin: true,
   signInMethod: 'none',
