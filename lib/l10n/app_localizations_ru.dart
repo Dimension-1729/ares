@@ -22884,6 +22884,20 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title =>
+      'Отдельный пузырь для каждого сообщения';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Показывать каждое сообщение, которое ассистент отправляет между вызовами инструментов, в отдельном пузыре со своей кнопкой «Копировать». «Копировать всё» остаётся в меню ⋯ ответа.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Копировать всё';
+
+  @override
+  String get ng_bubbles_more_actions => 'Другие действия';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Выберите, что открывают ярлыки боковой панели, например Kanban или Агенты: удерживайте ярлык или откройте Настройки › Чаты и сеансы.';
 

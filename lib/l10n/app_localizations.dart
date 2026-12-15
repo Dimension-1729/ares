@@ -36920,6 +36920,30 @@ abstract class AppLocalizations {
   /// **'Shortcut {number}'**
   String ng_sidebar_shortcuts_slot(int number);
 
+  /// Settings > Appearance switch: show each message the assistant sends between tool calls in its own bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate bubble for each message'**
+  String get ng_bubbles_setting_title;
+
+  /// Settings > Appearance: explanation under the separate-bubble switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show each message the assistant sends between tool calls in its own bubble, with its own Copy. Copy all stays in the reply\'s ⋯ menu.'**
+  String get ng_bubbles_setting_subtitle;
+
+  /// Reply overflow menu item: copy the whole assistant turn (every message) to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get ng_bubbles_copy_all;
+
+  /// Tooltip for the assistant reply overflow (⋯) button.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get ng_bubbles_more_actions;
+
   /// What's new item for 5.3.10: Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.
   ///
   /// In en, this message translates to:

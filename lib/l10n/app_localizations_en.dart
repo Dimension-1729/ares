@@ -22615,6 +22615,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title => 'Separate bubble for each message';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Show each message the assistant sends between tool calls in its own bubble, with its own Copy. Copy all stays in the reply\'s ⋯ menu.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Copy all';
+
+  @override
+  String get ng_bubbles_more_actions => 'More actions';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.';
 

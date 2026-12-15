@@ -22949,6 +22949,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title => 'Burbuja separada para cada mensaje';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Muestra cada mensaje que el asistente envía entre llamadas a herramientas en su propia burbuja, con su propio Copiar. Copiar todo sigue en el menú ⋯ de la respuesta.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Copiar todo';
+
+  @override
+  String get ng_bubbles_more_actions => 'Más acciones';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Elige qué abren los accesos directos de la barra lateral, como Kanban o Agentes: mantén pulsado un acceso directo o ve a Configuración › Chat y sesiones.';
 

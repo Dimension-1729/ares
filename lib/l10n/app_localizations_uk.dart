@@ -22871,6 +22871,20 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title =>
+      'Окрема бульбашка для кожного повідомлення';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Показувати кожне повідомлення, яке асистент надсилає між викликами інструментів, в окремій бульбашці з власною кнопкою «Копіювати». «Копіювати все» лишається в меню ⋯ відповіді.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Копіювати все';
+
+  @override
+  String get ng_bubbles_more_actions => 'Інші дії';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Виберіть, що відкривають ярлики бічної панелі, наприклад Kanban чи Агенти: утримуйте ярлик або відкрийте Налаштування › Чати й сеанси.';
 

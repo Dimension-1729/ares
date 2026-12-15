@@ -10256,6 +10256,10 @@
   "ng_sidebar_shortcuts_fixed": "“更多”和“设置”始终保留在侧边栏中。",
   "ng_sidebar_shortcuts_reset": "恢复默认",
   "ng_sidebar_shortcuts_slot": "快捷方式 {number}",
+  "ng_bubbles_setting_title": "每条消息使用单独气泡",
+  "ng_bubbles_setting_subtitle": "将助手在工具调用之间发送的每条消息显示在单独的气泡中，并各自带有复制按钮。“全部复制”仍在回复的 ⋯ 菜单中。",
+  "ng_bubbles_copy_all": "全部复制",
+  "ng_bubbles_more_actions": "更多操作",
   "whats_new_5310_sidebar_shortcuts": "选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。",
   "whats_new_5310_run_when_idle_sign_in": "仪表盘需要登录的服务器现在也会显示“空闲时运行”。"
 }

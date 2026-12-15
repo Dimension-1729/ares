@@ -117,6 +117,7 @@ import '../../core/services/voice_composer_adapter.dart';
 import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
+import '../data/reply_segments.dart';
 import '../data/sidebar_agents.dart';
 import '../data/agent_activity_feed.dart';
 import '../data/slash_catalog.dart';
@@ -152,6 +153,7 @@ import '../../core/services/android_share_intent_service.dart';
 import '../../core/desktop/screen_capture.dart';
 
 part 'inline_bot_turn_view.dart';
+part 'reply_bubbles_view.dart';
 
 /// The agent a chat belongs to (Agents menu): its avatar and name stand in
 /// for the chat title, and greet an empty chat.
@@ -5944,6 +5946,20 @@ class _AssistantBlock extends StatefulWidget {
 class _AssistantBlockState extends State<_AssistantBlock> {
   final _previewOwner = GlobalKey<InlineMediaPreviewOwner>();
 
+  @override
+  void initState() {
+    super.initState();
+    nextGenSeparateReplyBubbles.addListener(_layoutChanged);
+  }
+
+  @override
+  void dispose() {
+    nextGenSeparateReplyBubbles.removeListener(_layoutChanged);
+    super.dispose();
+  }
+
+  void _layoutChanged() => setState(() {});
+
   /// Rendered content by source text. Returning the same widget lets Flutter
   /// skip it, so typing, the turn timer and streamed tokens re-parse only
   /// the block that changed instead of the whole transcript.
@@ -5953,7 +5969,16 @@ class _AssistantBlockState extends State<_AssistantBlock> {
   /// The reply text with the agent's `MEDIA:/path` deliveries as file cards
   /// (download, open, share), like the classic chat. Mid-line refs and
   /// Markdown links to delivered files stay links that open the same card.
-  List<Widget> _content(NgColors c, NgAssistantItem item) {
+  ///
+  /// [text] draws one message of the reply instead of all of it; the caller
+  /// then passes [keep], collects what each message used, and prunes the
+  /// cache itself.
+  List<Widget> _content(
+    NgColors c,
+    NgAssistantItem item, {
+    String? text,
+    Set<String>? keep,
+  }) {
     final isFinal = !item.open;
     // Theme.of can hand back an equal but new ThemeData on each build, so
     // the cache keys on what the style sheet below reads.
@@ -5977,7 +6002,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
       _prose.clear();
       _proseLook = look;
     }
-    final used = <String>{};
+    final used = keep ?? <String>{};
     Widget parse(String text) => NgMarkdownProse(
       text: text,
       inlineSyntaxes: [_SessionChipSyntax()],
@@ -6077,7 +6102,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
       ),
     );
 
-    final text = item.text;
+    text ??= item.text;
     final out = <Widget>[];
     final cardPaths = <String>{};
     final seen = <String, int>{};
@@ -6162,7 +6187,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
         }
       }
     }
-    _prose.removeWhere((key, _) => !used.contains(key));
+    if (keep == null) _prose.removeWhere((key, _) => !used.contains(key));
     return out;
   }
 
@@ -6260,6 +6285,9 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final tools = item.tools;
     final runningTool = tools.where((t) => t.running).lastOrNull;
     final reading = widget.readAloud.isReading(item.key);
+    final bubbles = nextGenSeparateReplyBubbles.value
+        ? _replyBubbles(c, item)
+        : null;
     return transcriptDirection(
       context,
       Padding(
@@ -6284,7 +6312,8 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ),
                 );
               }),
-            if (tools.isNotEmpty)
+            if (bubbles != null) ...bubbles.children,
+            if (bubbles == null && tools.isNotEmpty)
               _withExpansion((context) {
                 final open = widget.isToolsOpen?.call() ?? widget.showTools;
                 return _Disclosure(
@@ -6341,7 +6370,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ),
                 );
               }),
-            if (item.text.isNotEmpty)
+            if (bubbles == null && item.text.isNotEmpty)
               // One SelectionArea spans the whole reply so a single drag can
               // select across paragraphs, lists and code fences — as much of
               // the response as the user wants, not just one block.
@@ -6392,7 +6421,11 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                       icon: Icons.copy_rounded,
                       tooltip: ngL.ng_copy,
                       onTap: () {
-                        Clipboard.setData(ClipboardData(text: item.text));
+                        Clipboard.setData(
+                          ClipboardData(
+                            text: bubbles?.lastMessage ?? item.text,
+                          ),
+                        );
                         ngToast(context, ngL.ng_copied);
                       },
                     ),
@@ -6423,6 +6456,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                         tooltip: ngL.ng_retry,
                         onTap: widget.onRetry!,
                       ),
+                    if (bubbles != null) _ReplyOverflow(text: item.text),
                     if (item.outputTokens != null && item.outputTokens! > 0)
                       Padding(
                         padding: const EdgeInsets.only(left: 6),

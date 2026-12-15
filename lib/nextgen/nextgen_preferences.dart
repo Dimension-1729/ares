@@ -174,6 +174,11 @@ final ValueNotifier<NgHistoryLinePosition> nextGenHistoryLinePosition =
 /// uses the browser on its own computer. Default ON.
 final ValueNotifier<bool> nextGenHostBrowserInChat = ValueNotifier(true);
 
+/// Whether an assistant reply shows one bubble per message it sent between
+/// tool calls (with its own Copy) instead of one bubble per turn. Default
+/// OFF; loaded at startup by [NextGenPreferences.load].
+final ValueNotifier<bool> nextGenSeparateReplyBubbles = ValueNotifier(false);
+
 /// Whether the user has consented to Discover contacting public extension
 /// directories. Default OFF until the one-time notice is accepted.
 final ValueNotifier<bool> nextGenDiscoverNoticeAccepted = ValueNotifier(false);
@@ -305,6 +310,7 @@ abstract final class NextGenPreferences {
     loadSidebarShortcuts(prefs);
     nextGenHistoryLinePosition.value = historyLinePosition(prefs);
     nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
+    nextGenSeparateReplyBubbles.value = separateReplyBubbles(prefs);
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
@@ -414,6 +420,24 @@ abstract final class NextGenPreferences {
   ) async {
     nextGenHostBrowserInChat.value = value;
     await prefs.setBool(hostBrowserInChatKey, value);
+  }
+
+  static const separateReplyBubblesKey = 'nextgen_separate_reply_bubbles';
+
+  static bool separateReplyBubbles(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(separateReplyBubblesKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> setSeparateReplyBubbles(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenSeparateReplyBubbles.value = value;
+    await prefs.setBool(separateReplyBubblesKey, value);
   }
 
   static bool sidebarAgentsCollapsed(SharedPreferences prefs) {

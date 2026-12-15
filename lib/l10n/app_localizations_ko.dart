@@ -21980,6 +21980,19 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title => '메시지마다 별도 말풍선';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '도구 호출 사이에 어시스턴트가 보내는 각 메시지를 자체 복사 버튼이 있는 별도 말풍선으로 표시합니다. 모두 복사는 답장의 ⋯ 메뉴에 있습니다.';
+
+  @override
+  String get ng_bubbles_copy_all => '모두 복사';
+
+  @override
+  String get ng_bubbles_more_actions => '추가 작업';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       '칸반이나 에이전트처럼 사이드바 바로 가기가 열 화면을 선택하세요. 바로 가기를 길게 누르거나 설정 › 채팅 및 세션으로 이동하세요.';
 

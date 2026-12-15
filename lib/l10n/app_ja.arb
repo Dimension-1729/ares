@@ -10256,6 +10256,10 @@
   "ng_sidebar_shortcuts_fixed": "「もっと見る」と「設定」は常にサイドバーに表示されます。",
   "ng_sidebar_shortcuts_reset": "既定に戻す",
   "ng_sidebar_shortcuts_slot": "ショートカット {number}",
+  "ng_bubbles_setting_title": "メッセージごとに別の吹き出し",
+  "ng_bubbles_setting_subtitle": "アシスタントがツール呼び出しの合間に送る各メッセージを、それぞれのコピー付きの吹き出しで表示します。「すべてコピー」は返信の ⋯ メニューにあります。",
+  "ng_bubbles_copy_all": "すべてコピー",
+  "ng_bubbles_more_actions": "その他の操作",
   "whats_new_5310_sidebar_shortcuts": "サイドバーのショートカットで開く画面（カンバンやエージェントなど）を選べます。ショートカットを長押しするか、設定 › チャットとセッションを開いてください。",
   "whats_new_5310_run_when_idle_sign_in": "ダッシュボードにサインインが必要なサーバーでも「アイドル時に実行」が表示されるようになりました。"
 }
