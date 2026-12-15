@@ -37351,6 +37351,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run when idle now appears for servers whose dashboard needs sign-in.'**
   String get whats_new_5310_run_when_idle_sign_in;
+
+  /// What's new item for 5.4.0: Chat toolbar: choose which actions show as icons in Settings › Chat. Until you choose, they all sit in the menu; you can switch the old layout back on there too.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat toolbar: choose which actions show as icons in Settings › Chat. Until you choose, they all sit in the menu; you can switch the old layout back on there too.'**
+  String get whats_new_540_toolbar;
+
+  /// What's new item for 5.4.0: Server push notifications no longer show message text unless you turn on message previews in Settings › Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Server push notifications no longer show message text unless you turn on message previews in Settings › Notifications.'**
+  String get whats_new_540_push_previews;
+
+  /// What's new item for 5.4.0: Replies no longer flicker while they stream, and a new reply stops at its first line with a Jump to latest button (Settings › Chat).
+  ///
+  /// In en, this message translates to:
+  /// **'Replies no longer flicker while they stream, and a new reply stops at its first line with a Jump to latest button (Settings › Chat).'**
+  String get whats_new_540_scroll;
+
+  /// What's new item for 5.4.0: Optional separate bubble for each message in a reply (Settings › Appearance), and emoji reactions now sit behind one React button.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional separate bubble for each message in a reply (Settings › Appearance), and emoji reactions now sit behind one React button.'**
+  String get whats_new_540_bubbles;
+
+  /// What's new item for 5.4.0: Read aloud starts sooner on long replies, can be paused and resumed, highlights the sentence being read, and says why it failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud starts sooner on long replies, can be paused and resumed, highlights the sentence being read, and says why it failed.'**
+  String get whats_new_540_read_aloud;
+
+  /// What's new item for 5.4.0: Questions from Hermes stay on screen until you answer them, and subagent cards and Live workers no longer get stuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions from Hermes stay on screen until you answer them, and subagent cards and Live workers no longer get stuck.'**
+  String get whats_new_540_questions;
+
+  /// What's new item for 5.4.0: Replies that only say [SILENT] are hidden. New switches for typeset maths and for session links in chat (Settings › Chat).
+  ///
+  /// In en, this message translates to:
+  /// **'Replies that only say [SILENT] are hidden. New switches for typeset maths and for session links in chat (Settings › Chat).'**
+  String get whats_new_540_render;
+
+  /// What's new item for 5.4.0: New Match system accent, larger touch targets, an option to scale icons with text size, and you can rename saved gateways.
+  ///
+  /// In en, this message translates to:
+  /// **'New Match system accent, larger touch targets, an option to scale icons with text size, and you can rename saved gateways.'**
+  String get whats_new_540_look;
+
+  /// What's new item for 5.4.0: Connections that use built-in Tailscale now connect for chat and voice, and the Kanban unavailable notice can be dismissed or turned off. Shown on Android only (built-in Tailscale is Android-only).
+  ///
+  /// In en, this message translates to:
+  /// **'Connections that use built-in Tailscale now connect for chat and voice, and the Kanban unavailable notice can be dismissed or turned off.'**
+  String get whats_new_540_tailnet;
+
+  /// What's new item for 5.4.0: While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications). Shown on Android only.
+  ///
+  /// In en, this message translates to:
+  /// **'While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications).'**
+  String get whats_new_540_car;
 }
 
 class _AppLocalizationsDelegate

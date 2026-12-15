@@ -23186,4 +23186,44 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '„Bei Leerlauf ausführen“ erscheint jetzt auch bei Servern, deren Dashboard eine Anmeldung verlangt.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Chat-Symbolleiste: Wähle unter Einstellungen › Chat, welche Aktionen als Symbole erscheinen. Bis dahin liegen alle im Menü; dort kannst du auch das alte Layout wieder einschalten.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'Server-Push-Benachrichtigungen zeigen keinen Nachrichtentext mehr, außer du schaltest unter Einstellungen › Benachrichtigungen die Nachrichtenvorschau ein.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'Antworten flackern beim Streamen nicht mehr, und eine neue Antwort hält bei ihrer ersten Zeile an, mit der Schaltfläche „Zum Neuesten springen“ (Einstellungen › Chat).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Optional eine eigene Blase für jede Nachricht einer Antwort (Einstellungen › Erscheinungsbild); Emoji-Reaktionen liegen jetzt hinter einer Schaltfläche „Reagieren“.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Vorlesen startet bei langen Antworten schneller, lässt sich pausieren und fortsetzen, hebt den gelesenen Satz hervor und nennt den Grund, wenn es fehlschlägt.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Fragen von Hermes bleiben sichtbar, bis du sie beantwortest, und Subagent-Karten sowie aktive Unteragenten bleiben nicht mehr hängen.';
+
+  @override
+  String get whats_new_540_render =>
+      'Antworten, die nur [SILENT] enthalten, werden ausgeblendet. Neue Schalter für gesetzte Formeln und für Sitzungslinks im Chat (Einstellungen › Chat).';
+
+  @override
+  String get whats_new_540_look =>
+      'Neue Akzentfarbe „Wie System“, größere Tippflächen, eine Option, Symbole mit der Textgröße zu skalieren, und gespeicherte Gateways lassen sich umbenennen.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Verbindungen über das integrierte Tailscale funktionieren jetzt für Chat und Sprache, und der Hinweis „Kanban nicht verfügbar“ lässt sich schließen oder abschalten.';
+
+  @override
+  String get whats_new_540_car =>
+      'Solange dein Auto verbunden ist, erreichen Antworten es zum Vorlesen, auch wenn Ares auf deinem Telefon geöffnet ist (Einstellungen › Benachrichtigungen).';
 }

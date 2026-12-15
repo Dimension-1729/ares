@@ -157,20 +157,23 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.10** (base build **6057**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.3.10**:
+**5.4.0** (base build **6058**) is prepared for release (pending CI, signed
+builds and store gates) for every platform. In **5.4.0**:
 
-- Choose what the four sidebar shortcuts open, such as Kanban or Agents:
-  long-press a shortcut, or go to **Settings › Chat & sessions › Sidebar
-  shortcuts**. More and Settings always stay.
-- **Run when idle** now appears for servers whose dashboard needs sign-in.
+- Choose which chat toolbar actions show as icons in **Settings › Chat**.
+  Until you choose, they all sit in the menu.
+- Server push notifications no longer show message text unless you turn on
+  message previews in **Settings › Notifications**.
+- Replies no longer flicker while they stream, read aloud starts sooner and
+  can be paused, and questions from Hermes stay until you answer them.
 
-Windows uses `5.3.10.0` (`ares.iss` `5.3.10`). The Android codes reserved from
-base `6057` (`60571`/`60572`/`60573`, full-runtime ARM64 **60574**, Play phone
-bundle **60579**, Play Automotive bundle `1000006057`) are all strictly above
-`5.3.9` (`6056*`), `5.3.8` (`6055*`) and earlier builds (historical minimum
-`2127` preserved). Do not distribute an unsplit installed code `6057` as an
-upgrade. See [5.3.10 release notes](docs/releases/5.3.10.md).
+Windows uses `5.4.0.0` (`ares.iss` `5.4.0`). The Android codes reserved from
+base `6058` (`60581`/`60582`/`60583`, full-runtime ARM64 **60584**, Play phone
+bundle **60589**, Play Automotive bundle `1000006058`) are all strictly above
+`5.3.10` (`6057*`, prepared but never tagged or submitted), `5.3.9` (`6056*`,
+tagged but not submitted) and earlier builds (historical minimum `2127`
+preserved). Do not distribute an unsplit installed code `6058` as an upgrade.
+See [5.4.0 release notes](docs/releases/5.4.0.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -503,6 +506,29 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.4.0
+
+- **Chat toolbar:** choose which actions show as icons in **Settings ›
+  Chat**. Until you choose, they all sit in the menu, and you can switch the
+  old layout back on there too.
+- **Push previews:** server push notifications no longer show message text
+  unless you turn on message previews in **Settings › Notifications**.
+- **Smoother replies:** no flicker while a reply streams, and a new reply
+  stops at its first line with a **Jump to latest** button.
+- **Bubbles and reactions:** an optional separate bubble for each message,
+  and emoji reactions behind one **React** button.
+- **Read aloud** starts sooner on long replies, can be paused and resumed,
+  highlights the sentence being read and says why it failed.
+- **Questions** from Hermes stay on screen until you answer them; subagent
+  cards and Live workers no longer get stuck.
+- **More choices:** `[SILENT]` replies are hidden; new switches for typeset
+  maths and session links, a **Match system** accent, larger touch targets,
+  icons that scale with text, and you can rename saved gateways.
+- **Android:** built-in Tailscale connections work for chat and voice, and
+  replies reach Android Auto while Ares is open on your phone.
+
+See [5.4.0 release notes](docs/releases/5.4.0.md).
+
 ## What's new in v5.3.10
 
 - **Sidebar shortcuts:** the four tiles above More and Settings can open
@@ -521,15 +547,6 @@ See [5.3.10 release notes](docs/releases/5.3.10.md).
   waits, expires after 7 days and removes itself when finished.
 
 See [5.3.9 release notes](docs/releases/5.3.9.md).
-
-## What's new in v5.3.8
-
-- **Quota booster:** an optional server plugin that uses subscription
-  allowances about to reset first, at high effort, and then switches back.
-  Watch and pause it on the Models page; install it over SSH from More ›
-  Server plugins.
-
-See [5.3.8 release notes](docs/releases/5.3.8.md).
 
 ## Features
 

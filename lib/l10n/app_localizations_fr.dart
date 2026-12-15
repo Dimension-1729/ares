@@ -23282,4 +23282,44 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '« Exécuter dès l\'inactivité » apparaît désormais pour les serveurs dont le tableau de bord demande une connexion.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Barre d’outils de discussion : choisissez les actions affichées en icônes dans Paramètres › Discussion. Tant que vous n’avez pas choisi, elles sont toutes dans le menu ; vous pouvez aussi y réactiver l’ancienne disposition.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'Les notifications push du serveur n’affichent plus le texte des messages, sauf si vous activez les aperçus dans Paramètres › Notifications.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'Les réponses ne clignotent plus pendant leur diffusion, et une nouvelle réponse s’arrête à sa première ligne avec un bouton Aller au plus récent (Paramètres › Discussion).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Option d’une bulle distincte pour chaque message d’une réponse (Paramètres › Apparence), et les réactions emoji sont désormais regroupées derrière un bouton Réagir.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'La lecture à voix haute démarre plus tôt sur les longues réponses, peut être mise en pause puis reprise, surligne la phrase lue et indique pourquoi elle a échoué.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Les questions de Hermes restent à l’écran jusqu’à votre réponse, et les cartes de sous-agents et les sous-agents actifs ne restent plus bloqués.';
+
+  @override
+  String get whats_new_540_render =>
+      'Les réponses qui ne disent que [SILENT] sont masquées. Nouveaux interrupteurs pour la composition des formules mathématiques et pour les liens de session dans la discussion (Paramètres › Discussion).';
+
+  @override
+  String get whats_new_540_look =>
+      'Nouvel accent Comme le système, zones tactiles plus grandes, option pour adapter les icônes à la taille du texte, et vous pouvez renommer les passerelles enregistrées.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Les connexions qui utilisent Tailscale intégré fonctionnent désormais pour la discussion et la voix, et l’avis Kanban indisponible peut être fermé ou désactivé.';
+
+  @override
+  String get whats_new_540_car =>
+      'Tant que votre voiture est connectée, les réponses lui parviennent pour être lues à voix haute, même quand Ares est ouvert sur votre téléphone (Paramètres › Notifications).';
 }

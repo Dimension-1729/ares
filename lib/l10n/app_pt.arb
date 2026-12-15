@@ -10327,5 +10327,15 @@
   "ng_bubbles_reaction_looking": "A ver",
   "ng_bubbles_reaction_question": "Pergunta",
   "whats_new_5310_sidebar_shortcuts": "Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: mantenha premido um atalho ou vá a Definições › Conversa e sessões.",
-  "whats_new_5310_run_when_idle_sign_in": "«Executar quando estiver inativo» aparece agora em servidores cujo painel exige início de sessão."
+  "whats_new_5310_run_when_idle_sign_in": "«Executar quando estiver inativo» aparece agora em servidores cujo painel exige início de sessão.",
+  "whats_new_540_toolbar": "Barra de ferramentas da conversa: escolha que ações aparecem como ícones em Definições › Conversa. Até escolher, ficam todas no menu; também pode voltar a ativar aí o esquema antigo.",
+  "whats_new_540_push_previews": "As notificações push do servidor deixam de mostrar o texto das mensagens, a menos que ative as pré-visualizações em Definições › Notificações.",
+  "whats_new_540_scroll": "As respostas já não piscam enquanto são transmitidas, e uma resposta nova para na primeira linha com um botão Ir para o mais recente (Definições › Conversa).",
+  "whats_new_540_bubbles": "Opção de um balão separado para cada mensagem de uma resposta (Definições › Aspeto), e as reações com emoji ficam agora atrás de um único botão Reagir.",
+  "whats_new_540_read_aloud": "Ler em voz alta começa mais cedo em respostas longas, pode ser pausado e retomado, realça a frase que está a ser lida e indica porque falhou.",
+  "whats_new_540_questions": "As perguntas do Hermes ficam no ecrã até as responder, e os cartões de subagentes e os subagentes ativos já não ficam bloqueados.",
+  "whats_new_540_render": "As respostas que só dizem [SILENT] ficam ocultas. Novos interruptores para fórmulas matemáticas compostas e para ligações de sessão na conversa (Definições › Conversa).",
+  "whats_new_540_look": "Novo destaque Igual ao sistema, áreas de toque maiores, opção para ajustar os ícones ao tamanho do texto, e pode mudar o nome dos gateways guardados.",
+  "whats_new_540_tailnet": "As ligações que usam o Tailscale integrado já funcionam para conversa e voz, e o aviso de Kanban indisponível pode ser fechado ou desativado.",
+  "whats_new_540_car": "Enquanto o carro estiver ligado, as respostas chegam até ele para serem lidas em voz alta, mesmo com o Ares aberto no telemóvel (Definições › Notificações)."
 }
