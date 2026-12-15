@@ -76,6 +76,8 @@
   "whats_new_530_models": "Przeglądaj bezpłatne modele i monitoruj ich dostępność; modele na urządzeniu nadal zależą od urządzenia i wersji aplikacji.",
   "whats_new_530_tailnet": "Skonfiguruj wbudowane połączenie Tailscale tam, gdzie dostępny jest składnik natywny.",
   "attachment_audio_failed": "Tego dźwięku nie udało się odtworzyć. Format lub kodek mogą nie być obsługiwane albo przekroczono limit rozmiaru podglądu. Spróbuj ponownie lub zapisz albo udostępnij oryginalny plik.",
+  "ng_chat_toolbar_actions": "Akcje paska narzędzi czatu",
+  "ng_chat_toolbar_actions_hint": "Wybierz, które narzędzia czatu mają być widoczne jako ikony. Pozostałe dostępne narzędzia zostaną w menu Więcej narzędzi czatu.",
   "attachment_audio_seek": "Pozycja dźwięku",
   "maintenance_core_verified_awaiting_voice": "Core zaktualizowany i zweryfikowany. Voice nadal jest wstrzymany; jawnie go przywróć, aby zakończyć.",
   "maintenance_reconcile_voice": "Sprawdź oczekującą akcję Voice",

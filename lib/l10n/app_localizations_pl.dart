@@ -170,6 +170,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Tego dźwięku nie udało się odtworzyć. Format lub kodek mogą nie być obsługiwane albo przekroczono limit rozmiaru podglądu. Spróbuj ponownie lub zapisz albo udostępnij oryginalny plik.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Akcje paska narzędzi czatu';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Wybierz, które narzędzia czatu mają być widoczne jako ikony. Pozostałe dostępne narzędzia zostaną w menu Więcej narzędzi czatu.';
+
+  @override
   String get attachment_audio_seek => 'Pozycja dźwięku';
 
   @override
