@@ -10,6 +10,10 @@ updates:
       interval: weekly
       time: "06:00"
     open-pull-requests-limit: 10
+    ignore:
+      # The Flutter SDK pins intl through flutter_localizations, so any other
+      # version fails dependency resolution. It moves with the Flutter upgrade.
+      - dependency-name: "intl"
   # Android build: Gradle plugins, libraries and the wrapper
   - package-ecosystem: "gradle"
     directory: "/android"
@@ -19,6 +23,12 @@ updates:
       interval: weekly
       time: "06:00"
     open-pull-requests-limit: 10
+    ignore:
+      # Kotlin 2.5 fails the flutter_tts plugin's Kotlin Gradle Plugin
+      # configuration check. Take new Kotlin minors with the Flutter upgrade
+      # once the bundled plugins support them; patch releases still come through.
+      - dependency-name: "org.jetbrains.kotlin*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   # Build adapter for the embedded push distributor
   - package-ecosystem: "gradle"
     directory: "/tools/embedded-push-rebuild"
