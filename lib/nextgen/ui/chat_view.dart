@@ -118,6 +118,7 @@ import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
 import '../data/sidebar_agents.dart';
+import '../data/silent_reply.dart';
 import '../data/agent_activity_feed.dart';
 import '../data/slash_catalog.dart';
 import '../data/slash_exec.dart';
@@ -550,6 +551,7 @@ class _NgChatViewState extends State<NgChatView>
   int _transcriptNavigation = 0;
   String? _lastAnchorTailKey;
   int _lastAnchorTailSize = 0;
+  bool _activeReplySilent = false;
 
   static int _itemTailSize(NgItem item) => switch (item) {
     NgAssistantItem() =>
@@ -1320,7 +1322,7 @@ class _NgChatViewState extends State<NgChatView>
     for (var i = start; i < chat.items.length; i++) {
       final item = chat.items[i];
       if (item is! NgAssistantItem) continue;
-      if (!item.isEmpty) {
+      if (!item.isEmpty && !ngSilentReplyText(item)) {
         parts.add(item.text.trim());
         _autoReadServed.add(item.key);
       }
@@ -1595,8 +1597,15 @@ class _NgChatViewState extends State<NgChatView>
   void _onChat() {
     if (!mounted) return;
     final deltaKey = chat.streamingDeltaOnlyItemKey;
+    // A reply leaving (or entering) its `[SILENT]` prefix adds or removes
+    // its row, which the delta-only path below cannot do (#540).
+    final tail = chat.items.lastOrNull;
+    final silentRow = tail != null && ngIsSilentReplyItem(tail);
+    final silentChanged = silentRow != _activeReplySilent;
+    _activeReplySilent = silentRow;
     if (deltaKey != null &&
         deltaKey == _activeReplyKey &&
+        !silentChanged &&
         _wasRunning == chat.running &&
         _lastBreakdownRuntimeId == chat.runtimeId &&
         !_companionLeftDuringTurn) {
@@ -1728,6 +1737,8 @@ class _NgChatViewState extends State<NgChatView>
       if (chat.items.isEmpty) return;
       final last = chat.items.last;
       if (last is! NgAssistantItem || last.isEmpty) return;
+      // `[SILENT]` (or a streaming prefix of it) is never spoken (#540).
+      if (ngSilentReplyText(last)) return;
       if (_autoReadServed.contains(last.key)) return;
       final text = last.text;
       if (_autoStreamKey != last.key) {
@@ -1747,7 +1758,11 @@ class _NgChatViewState extends State<NgChatView>
       return;
     }
     final last = chat.items.last;
-    if (last is! NgAssistantItem || last.isEmpty) {
+    if (last is! NgAssistantItem || last.isEmpty || ngSilentReplyText(last)) {
+      if (last is NgAssistantItem && ngSilentReplyText(last)) {
+        _autoReadTurnSeen = false;
+        _autoReadServed.add(last.key);
+      }
       _autoStreamKey = null;
       _autoStreamCursor = 0;
       return;
@@ -6260,6 +6275,9 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final tools = item.tools;
     final runningTool = tools.where((t) => t.running).lastOrNull;
     final reading = widget.readAloud.isReading(item.key);
+    // A reply that thought or used tools keeps its row; a `[SILENT]` answer
+    // only hides its text and actions (#540).
+    final showText = item.text.isNotEmpty && !ngSilentReplyText(item);
     return transcriptDirection(
       context,
       Padding(
@@ -6341,7 +6359,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ),
                 );
               }),
-            if (item.text.isNotEmpty)
+            if (showText)
               // One SelectionArea spans the whole reply so a single drag can
               // select across paragraphs, lists and code fences — as much of
               // the response as the user wants, not just one block.
@@ -6382,7 +6400,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ],
                 ),
               ),
-            if (!item.open && item.text.isNotEmpty)
+            if (!item.open && showText)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Wrap(

@@ -38,6 +38,7 @@ import '../data/nextgen_gateway.dart';
 import '../data/chat_controller.dart';
 import '../data/routines_inbox.dart';
 import '../data/sidebar_agents.dart';
+import '../data/silent_reply.dart';
 import '../data/agent_activity_feed.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
@@ -952,6 +953,27 @@ class _NgMainPageState extends State<_NgMainContent>
         'skipped',
         detail: 'Ares was on screen',
       );
+      return;
+    }
+    if (ngTurnEndedSilently(chat)) {
+      // `[SILENT]` means nothing to report: no alert, no unread mark (#540).
+      TurnNotificationService.recordAttempt(
+        'reply',
+        label,
+        'skipped',
+        detail: 'silent reply',
+      );
+      final sessions = _sessions;
+      final id = chat.storedId;
+      if (sessions != null && id != null && id.isNotEmpty) {
+        final row = sessions.sessions.where((s) => s.id == id).firstOrNull;
+        ngKeepSilentTurnSeen(
+          sessions.seen,
+          id,
+          row: row,
+          wasUnread: row != null && sessions.isUnread(row),
+        );
+      }
       return;
     }
     if (chat.lastTurnInterrupted) {
