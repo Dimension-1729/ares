@@ -3,11 +3,18 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../services/background_work_prefs.dart';
 
+enum BackgroundPushSettings { connector, classic }
+
 /// Device-local controls, intentionally independent of dashboard/model reads.
 class BackgroundWorkSettings extends StatefulWidget {
   final Future<bool> Function()? openBatterySettings;
+  final BackgroundPushSettings? pushSettings;
 
-  const BackgroundWorkSettings({super.key, this.openBatterySettings});
+  const BackgroundWorkSettings({
+    super.key,
+    this.openBatterySettings,
+    this.pushSettings,
+  });
 
   @override
   State<BackgroundWorkSettings> createState() => _BackgroundWorkSettingsState();
@@ -59,7 +66,7 @@ class _BackgroundWorkSettingsState extends State<BackgroundWorkSettings> {
           builder: (context, enabled, _) => SwitchListTile(
             secondary: const Icon(Icons.sync_outlined),
             title: Text(context.l10n.keep_chats_active_in_background),
-            subtitle: Text(context.l10n.background_work_description),
+            subtitle: Text(context.l10n.ng_keep_running_hint),
             value: enabled,
             onChanged: _saving ? null : _setEnabled,
           ),
@@ -69,7 +76,20 @@ class _BackgroundWorkSettingsState extends State<BackgroundWorkSettings> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(context.l10n.background_work_description),
+              const SizedBox(height: 8),
               Text(context.l10n.background_work_limits),
+              if (widget.pushSettings != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  widget.pushSettings == BackgroundPushSettings.connector
+                      ? '${context.l10n.notifications} → '
+                            '${context.l10n.ng_notify_section_server} → '
+                            '${context.l10n.ng_connector_title}'
+                      : '${context.l10n.notifications} → '
+                            '${context.l10n.rel_svc_push_background_notifications}',
+                ),
+              ],
               const SizedBox(height: 8),
               Text(context.l10n.background_work_disclosure),
             ],
