@@ -11,6 +11,7 @@ import '../../core/services/chat_kanban_dock.dart';
 import '../../core/widgets/kanban_dock.dart';
 import '../../core/widgets/keyboard_room.dart';
 import '../data/chat_controller.dart';
+import '../data/kanban_block_notice_setting.dart';
 import '../data/session_control.dart';
 import '../nextgen_l10n.dart';
 import '../nextgen_preferences.dart';
@@ -127,7 +128,7 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
     final kanban = widget.kanban;
     if (kanban == null) return _build(context, null);
     return ListenableBuilder(
-      listenable: kanban,
+      listenable: Listenable.merge([kanban, nextGenKanbanBlockNotice]),
       builder: (context, _) => _build(context, kanban),
     );
   }
@@ -144,13 +145,16 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
       if (agents.isNotEmpty) _subagentSection(c, agents),
       if (todos != null && todos.items.isNotEmpty) _taskSection(c, todos),
       if (kanban != null && cards.isNotEmpty) _kanbanSection(c, kanban, cards),
-      if (kanban?.block case final block? when cards.isEmpty)
+      if (kanban?.blockNotice case final block?
+          when cards.isEmpty && nextGenKanbanBlockNotice.value)
         Padding(
           key: const ValueKey('ng-dock-kanban-unavailable'),
-          padding: const EdgeInsets.all(10),
-          child: Text(
-            kanbanBlockReason(ngL, block),
+          padding: const EdgeInsetsDirectional.only(start: 10),
+          child: KanbanBlockNotice(
+            text: kanbanBlockReason(ngL, block),
             style: NgType.caption.copyWith(color: c.text3),
+            iconColor: c.text3,
+            onDismiss: kanban!.dismissBlockNotice,
           ),
         ),
     ];
@@ -560,6 +564,7 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
         style: style,
         onOpen: widget.onOpenKanbanCard ?? (_) {},
         onShowAll: widget.onShowAllKanban ?? () {},
+        showBlockNotice: nextGenKanbanBlockNotice.value,
       ),
     );
   }

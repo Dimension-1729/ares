@@ -8531,6 +8531,18 @@ class AppLocalizationsPl extends AppLocalizations {
       'Połączenie się zmieniło. Otwórz ten czat ponownie, aby widzieć status kart na żywo.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ukryj to powiadomienie w tym czacie';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Ostrzegaj, gdy Kanban jest niedostępny';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Pokazuje w czatach wiersz wyjaśniający, dlaczego status kart Kanban nie jest aktualizowany na żywo.';
+
+  @override
   String get ng_bots_tab_roster => 'Agenci';
 
   @override

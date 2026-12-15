@@ -8252,6 +8252,16 @@ class AppLocalizationsKo extends AppLocalizations {
       '연결이 변경되었습니다. 카드의 실시간 상태를 보려면 이 채팅을 다시 여세요.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss => '이 채팅에서 이 알림 숨기기';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban을 사용할 수 없을 때 경고';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Kanban 카드 상태가 실시간이 아닌 이유를 채팅에 한 줄로 표시합니다.';
+
+  @override
   String get ng_bots_tab_roster => '봇 목록';
 
   @override

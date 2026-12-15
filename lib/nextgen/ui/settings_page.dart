@@ -38,6 +38,7 @@ import '../../core/services/phone_use_platform.dart';
 import '../data/local_background_controller.dart';
 import 'cloud_providers_page.dart';
 import 'host_browser_page.dart';
+import 'kanban_block_notice_settings.dart';
 import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
 import 'agent_browser_settings.dart';
@@ -375,6 +376,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 ),
               ),
             ),
+            ngKanbanBlockNoticeSettingsItem(scope.prefs),
             SettingsItem(
               id: 'ng.chat.sidebarAgents',
               category: SettingsCategory.chat,

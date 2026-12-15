@@ -8078,6 +8078,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_kanban_block_stale => '连接已更改。请重新打开此聊天，以查看卡片的实时状态。';
 
   @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隐藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 不可用时提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
+
+  @override
   String get ng_bots_tab_roster => '名单';
 
   @override
@@ -29574,6 +29584,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_kanban_block_stale => '连接已更改。请重新打开此聊天，以查看卡片的实时状态。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隐藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 不可用时提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
 
   @override
   String get ng_bots_tab_roster => '名单';
@@ -51077,6 +51097,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_kanban_block_stale => '連線已變更。請重新開啟此聊天，以查看卡片的即時狀態。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隱藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 無法使用時提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中顯示一行說明，解釋 Kanban 卡片狀態為何不是即時的。';
 
   @override
   String get ng_bots_tab_roster => '名單';

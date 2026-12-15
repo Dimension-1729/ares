@@ -8439,6 +8439,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'تغيّر الاتصال. أعد فتح هذه المحادثة لعرض الحالة المباشرة للبطاقات.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss => 'إخفاء هذا التنبيه لهذه الدردشة';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'التنبيه عند عدم توفر Kanban';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'عرض سطر في الدردشات يشرح سبب عدم تحديث حالة بطاقات Kanban مباشرة.';
+
+  @override
   String get ng_bots_tab_roster => 'قائمة البوتات';
 
   @override

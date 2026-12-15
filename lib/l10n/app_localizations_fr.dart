@@ -8548,6 +8548,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'La connexion a changé. Rouvrez cette discussion pour voir l’état en direct des cartes.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Masquer cet avis pour cette conversation';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avertir quand Kanban est indisponible';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Affiche une ligne dans les conversations expliquant pourquoi le statut des cartes Kanban n\'est pas en direct.';
+
+  @override
   String get ng_bots_tab_roster => 'Équipe';
 
   @override

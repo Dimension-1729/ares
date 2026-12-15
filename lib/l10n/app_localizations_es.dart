@@ -8525,6 +8525,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'La conexión ha cambiado. Vuelve a abrir este chat para ver el estado en vivo de las tarjetas.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ocultar este aviso en este chat';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avisar cuando Kanban no esté disponible';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Muestra una línea en los chats que explica por qué el estado de las tarjetas de Kanban no está en directo.';
+
+  @override
   String get ng_bots_tab_roster => 'Equipo';
 
   @override

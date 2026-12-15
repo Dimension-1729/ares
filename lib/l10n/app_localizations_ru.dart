@@ -8520,6 +8520,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подключение изменилось. Откройте этот чат заново, чтобы видеть статус карточек в реальном времени.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Скрыть это уведомление в этом чате';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Предупреждать, когда Kanban недоступен';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Показывать в чатах строку с объяснением, почему статус карточек Kanban не обновляется в реальном времени.';
+
+  @override
   String get ng_bots_tab_roster => 'Состав';
 
   @override

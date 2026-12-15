@@ -8239,6 +8239,16 @@ class AppLocalizationsJa extends AppLocalizations {
       '接続が変更されました。カードのリアルタイムの状態を確認するには、このチャットを開き直してください。';
 
   @override
+  String get ng_cards_kanban_notice_dismiss => 'このチャットではこのお知らせを非表示にする';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban が利用できないときに警告する';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Kanban カードの状態がライブでない理由をチャット内に表示します。';
+
+  @override
   String get ng_bots_tab_roster => 'ボット一覧';
 
   @override

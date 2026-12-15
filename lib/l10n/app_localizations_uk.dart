@@ -8517,6 +8517,18 @@ class AppLocalizationsUk extends AppLocalizations {
       'Підключення змінилося. Відкрийте цей чат знову, щоб бачити стан карток наживо.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Приховати це сповіщення в цьому чаті';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Попереджати, коли Kanban недоступний';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Показувати в чатах рядок із поясненням, чому статус карток Kanban не оновлюється в реальному часі.';
+
+  @override
   String get ng_bots_tab_roster => 'Склад';
 
   @override

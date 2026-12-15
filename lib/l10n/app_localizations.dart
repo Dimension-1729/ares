@@ -14157,6 +14157,24 @@ abstract class AppLocalizations {
   /// **'The connection changed. Reopen this chat to see live card status.'**
   String get ng_kanban_block_stale;
 
+  /// Tooltip for the x on the Kanban-unavailable notice in a chat: hides it for this chat until the reason changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this notice for this chat'**
+  String get ng_cards_kanban_notice_dismiss;
+
+  /// Settings switch title: show a line in chats when Kanban card status cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn when Kanban is unavailable'**
+  String get ng_cards_kanban_notice_setting_title;
+
+  /// Settings switch subtitle for ng_cards_kanban_notice_setting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a line in chats explaining why Kanban card status is not live.'**
+  String get ng_cards_kanban_notice_setting_subtitle;
+
   /// No description provided for @ng_bots_tab_roster.
   ///
   /// In en, this message translates to:

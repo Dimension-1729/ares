@@ -4078,6 +4078,18 @@
   "ng_kanban_block_insecure": "Kanban needs HTTPS or a local connection, so card status is not live and the board cannot open.",
   "ng_kanban_block_unreachable": "Could not reach Kanban on this gateway. Card status may be out of date.",
   "ng_kanban_block_stale": "The connection changed. Reopen this chat to see live card status.",
+  "ng_cards_kanban_notice_dismiss": "Hide this notice for this chat",
+  "@ng_cards_kanban_notice_dismiss": {
+    "description": "Tooltip for the x on the Kanban-unavailable notice in a chat: hides it for this chat until the reason changes."
+  },
+  "ng_cards_kanban_notice_setting_title": "Warn when Kanban is unavailable",
+  "@ng_cards_kanban_notice_setting_title": {
+    "description": "Settings switch title: show a line in chats when Kanban card status cannot be read."
+  },
+  "ng_cards_kanban_notice_setting_subtitle": "Show a line in chats explaining why Kanban card status is not live.",
+  "@ng_cards_kanban_notice_setting_subtitle": {
+    "description": "Settings switch subtitle for ng_cards_kanban_notice_setting_title."
+  },
   "ng_bots_tab_roster": "Roster",
   "ng_bots_tab_rooms": "Rooms",
   "ng_bots_tab_screen": "Screen",

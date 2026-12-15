@@ -8530,6 +8530,18 @@ class AppLocalizationsPt extends AppLocalizations {
       'A ligação mudou. Reabra esta conversa para ver o estado em direto dos cartões.';
 
   @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ocultar este aviso nesta conversa';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avisar quando o Kanban não estiver disponível';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Mostra uma linha nas conversas a explicar porque o estado dos cartões Kanban não está em direto.';
+
+  @override
   String get ng_bots_tab_roster => 'Equipa';
 
   @override
@@ -31469,6 +31481,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_kanban_block_stale =>
       'A conexão mudou. Reabra este chat para ver o status dos cartões em tempo real.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ocultar este aviso nesta conversa';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avisar quando o Kanban estiver indisponível';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Mostra uma linha nas conversas explicando por que o status dos cartões do Kanban não está ao vivo.';
 
   @override
   String get ng_bots_tab_roster => 'Equipe';
