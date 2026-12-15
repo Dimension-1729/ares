@@ -31,6 +31,7 @@ import '../../core/services/ws_client.dart';
 import '../nextgen_l10n.dart';
 import 'nextgen_projects.dart';
 import '../../core/services/system_sleep_gate.dart';
+import '../../core/services/tailnet_runtime.dart';
 
 enum NgConnectionPhase {
   idle,
@@ -1214,6 +1215,9 @@ class NextGenGateway extends ChangeNotifier {
           if (ticket == null) return;
         }
         if (!_running || _disposed) return;
+        // Same transport as [dashboard]: an embedded-Tailscale connection
+        // dials `/api/ws` through its node, never the system network (#409).
+        final tls = TailnetRuntime.factoryForConnection(connection);
         client = !useSubprotocolTicket
             ? WsClient(
                 dashboard.baseUrl,
@@ -1221,6 +1225,7 @@ class NextGenGateway extends ChangeNotifier {
                 profile: profile,
                 clientCertificate: connection.clientCertificate,
                 customHeaders: connection.customHeaders,
+                tlsClientFactory: tls,
                 helloTimeout: helloTimeout,
               )
             : WsClient(
@@ -1229,6 +1234,7 @@ class NextGenGateway extends ChangeNotifier {
                 profile: profile,
                 clientCertificate: connection.clientCertificate,
                 customHeaders: connection.customHeaders,
+                tlsClientFactory: tls,
                 helloTimeout: helloTimeout,
                 ticketInSubprotocol: true,
               );

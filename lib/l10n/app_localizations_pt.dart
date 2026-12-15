@@ -4786,6 +4786,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Verifique o endereço e a ligação VPN ou Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'O Tailscale integrado não está em execução para esta ligação, por isso o Ares não tentou a rede normal. Volte a iniciá-lo em Definições → Ligações.';
+
+  @override
   String get ng_not_checked_yet => 'Ainda não verificado.';
 
   @override
@@ -6220,6 +6224,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_accent => 'Cor de destaque';
 
   @override
+  String get ng_misc_accent_match_system => 'Igual ao sistema';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '«Igual ao sistema» não está disponível aqui: este dispositivo não fornece uma cor do sistema, por isso é usada a cor de destaque predefinida.';
+
+  @override
   String get ng_pure_black => 'Preto puro';
 
   @override
@@ -6652,6 +6663,13 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       'Mantém a ligação aberta em segundo plano até a resposta terminar, com uma notificação discreta';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Notificações com o Ares fechado';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'O interruptor acima apenas mantém em curso uma resposta que iniciou. Para ser notificado com o Ares fechado, configure as notificações push do servidor em Notificações.';
 
   @override
   String get ng_battery_settings => 'Otimização da bateria';
@@ -27840,6 +27858,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Verifique o endereço e a conexão VPN ou Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'O Tailscale integrado não está em execução para esta conexão, então o Ares não tentou a rede normal. Inicie-o novamente em Configurações → Conexões.';
+
+  @override
   String get ng_not_checked_yet => 'Ainda não verificado.';
 
   @override
@@ -29268,6 +29290,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get ng_accent => 'Cor de destaque';
 
   @override
+  String get ng_misc_accent_match_system => 'Igual ao sistema';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '\"Igual ao sistema\" não está disponível aqui: este dispositivo não fornece uma cor do sistema, então a cor de destaque padrão é usada.';
+
+  @override
   String get ng_pure_black => 'Preto puro';
 
   @override
@@ -29699,6 +29728,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_keep_running_hint =>
       'Mantém a conexão ativa em segundo plano até a resposta terminar, com uma notificação silenciosa';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Notificações com o Ares fechado';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'A chave acima só mantém em andamento uma resposta que você iniciou. Para ser notificado com o Ares fechado, configure as notificações push do servidor em Notificações.';
 
   @override
   String get ng_battery_settings => 'Otimização da bateria';

@@ -4642,6 +4642,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '주소, VPN 또는 Tailscale 연결을 확인하세요.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '이 연결의 내장 Tailscale이 실행 중이 아니어서 Ares가 일반 네트워크를 시도하지 않았습니다. 설정 → 연결에서 다시 시작하세요.';
+
+  @override
   String get ng_not_checked_yet => '아직 확인하지 않았습니다.';
 
   @override
@@ -6023,6 +6027,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_accent => '강조색';
 
   @override
+  String get ng_misc_accent_match_system => '시스템과 일치';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '여기서는 \'시스템과 일치\'를 사용할 수 없습니다. 이 기기는 시스템 색상을 제공하지 않으므로 기본 강조색을 사용합니다.';
+
+  @override
   String get ng_pure_black => '순수 검정';
 
   @override
@@ -6448,6 +6459,13 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       '응답이 완료될 때까지 백그라운드에서 연결을 유지하며 조용한 알림을 표시합니다';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares가 닫혀 있을 때 알림';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '위 스위치는 시작한 답장이 계속 진행되도록만 합니다. Ares를 닫은 뒤에도 알림을 받으려면 알림에서 서버 푸시를 설정하세요.';
 
   @override
   String get ng_battery_settings => '배터리 최적화';

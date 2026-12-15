@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../models/provider_account_usage.dart';
 import '../services/connection_manager.dart';
 import '../services/desktop_gateway_client.dart';
+import '../services/tailnet_runtime.dart';
 
 /// Preserve recorded retired models; Codex and API rows remain distinguishable.
 List<Map<String, dynamic>> providerUsageRows(
@@ -93,6 +94,9 @@ class _ProviderUsageScreenState extends State<ProviderUsageScreen> {
           clientCertificate: widget.connection.clientCertificate,
           deploymentToken: widget.connection.deploymentToken,
           customHeaders: widget.connection.customHeaders,
+          tlsClientFactory: TailnetRuntime.factoryForConnection(
+            widget.connection,
+          ),
         );
   }
 

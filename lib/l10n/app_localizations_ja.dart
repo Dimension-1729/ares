@@ -4635,6 +4635,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'アドレス、VPN、または Tailscale の接続を確認してください。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'この接続の組み込み Tailscale が動作していないため、Ares は通常のネットワークを使いませんでした。設定 → 接続 から再起動してください。';
+
+  @override
   String get ng_not_checked_yet => '未確認です。';
 
   @override
@@ -6017,6 +6021,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_accent => 'アクセント';
 
   @override
+  String get ng_misc_accent_match_system => 'システムに合わせる';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'ここでは「システムに合わせる」を使えません。このデバイスはシステムカラーを提供しないため、既定のアクセントを使います。';
+
+  @override
   String get ng_pure_black => 'ピュアブラック';
 
   @override
@@ -6437,6 +6448,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_keep_running_hint => '返信が完了するまでバックグラウンドで接続を維持し、目立たない通知を表示します';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares を閉じているときの通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上のスイッチは、開始した返信を続けるだけです。Ares を閉じた後も通知を受け取るには、「通知」でサーバープッシュを設定してください。';
 
   @override
   String get ng_battery_settings => 'バッテリー最適化';

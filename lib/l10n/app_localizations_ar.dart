@@ -4742,6 +4742,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تحقّق من العنوان أو من اتصال VPN أو Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'خدمة Tailscale المدمجة لا تعمل لهذا الاتصال، لذا لم يحاول Ares استخدام الشبكة العادية. شغّلها مجددًا من الإعدادات ← الاتصالات.';
+
+  @override
   String get ng_not_checked_yet => 'لم يجرِ التحقق بعد.';
 
   @override
@@ -6163,6 +6167,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_accent => 'لون التمييز';
 
   @override
+  String get ng_misc_accent_match_system => 'مطابقة النظام';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'خيار مطابقة النظام غير متاح هنا: هذا الجهاز لا يوفّر لون نظام، لذا يُستخدم لون التمييز الافتراضي.';
+
+  @override
   String get ng_pure_black => 'أسود خالص';
 
   @override
@@ -6595,6 +6606,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       'يبقى الاتصال مفتوحًا في الخلفية حتى يكتمل الردّ، ويظهر إشعار صامت خلال ذلك';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'الإشعارات عندما يكون Ares مغلقًا';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'المفتاح أعلاه يُبقي فقط ردًا بدأته قيد التشغيل. لتلقي الإشعارات بعد إغلاق Ares، فعّل الإشعارات من الخادم ضمن الإشعارات.';
 
   @override
   String get ng_battery_settings => 'تحسين استهلاك البطارية';

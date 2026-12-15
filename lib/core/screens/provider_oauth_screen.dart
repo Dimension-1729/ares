@@ -12,6 +12,7 @@ import '../services/connection_manager.dart';
 import '../services/desktop_gateway_client.dart';
 import '../services/local_runtime_platform.dart';
 import '../services/provider_oauth_flow_store.dart';
+import '../services/tailnet_runtime.dart';
 import 'provider_browser_oauth_screen.dart';
 
 void _ignorePreferenceWrite(Future<void> operation) {
@@ -115,6 +116,9 @@ class _ProviderOAuthScreenState extends State<ProviderOAuthScreen>
             clientCertificate: widget.connection.clientCertificate,
             deploymentToken: widget.connection.deploymentToken,
             customHeaders: widget.connection.customHeaders,
+            tlsClientFactory: TailnetRuntime.factoryForConnection(
+              widget.connection,
+            ),
           );
       _unavailable = switch (_client!.providerOAuthUnavailableReason) {
         OAuthTransportUnavailableReason.httpsRequired =>

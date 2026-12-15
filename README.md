@@ -759,14 +759,22 @@ If using Memory/Cron/Skills/Settings remotely, keep the dashboard reachable on t
 
 ### Embedded Tailscale (no Android VPN)
 
-Builds that include embedded Tailscale can join your tailnet from inside Ares,
-without the Tailscale app or an Android VPN (#409). Only the saved Hermes host
-and port for that connection go through the in-app node; other apps, external
-links, browser sign-in, WebRTC and radio are not routed.
+On Android, Ares can join your tailnet from inside the app, without the
+Tailscale app or an Android VPN (#409). Only the saved Hermes host and port for
+that connection go through the in-app node: the chat connection, the dashboard
+and voice streams all use it, while other apps, external links, browser
+sign-in, WebRTC and radio are not routed.
 
-1. Save the connection first (host and port as above).
-2. Open **Settings → Connections**. The **Embedded Tailscale** card appears
-   only in builds that include it, or when a connection already has it on.
+Which builds include it: Android builds include the embedded node by default,
+including the release APKs and the Play build; a self-built APK leaves it out
+only when both build switches described in
+[`native/tailscale/README.md`](native/tailscale/README.md) are turned off. The
+iOS, macOS, Windows and Linux apps do not include it; there the card only says
+native Tailscale support is not present, so use the Tailscale app steps above.
+
+1. Save the connection first (host and port as above). The connection must
+   not use browser sign-in or a separate dashboard address or port.
+2. Open **Settings → Connections → Embedded Tailscale**.
 3. Turn on **Use embedded Tailscale for this connection** and paste a Tailscale
    auth key (`tskey-…`). The key is needed for the first registration and is
    cleared after it succeeds.
@@ -776,9 +784,9 @@ links, browser sign-in, WebRTC and radio are not routed.
 Use a tagged, reusable auth key restricted to this device, and make your
 tailnet ACL allow this node to reach only the Hermes host and port.
 **Forget node** logs the node out, disables the option and erases the saved
-key. Builds without embedded Tailscale leave the connection unchanged; use the
-Tailscale app steps above instead. Build details are in
-[`native/tailscale/README.md`](native/tailscale/README.md).
+key. If the node is not running, Ares does not fall back to your normal
+network for that connection; the connection check says so. Build details are
+in [`native/tailscale/README.md`](native/tailscale/README.md).
 
 ## Connect over HTTPS
 

@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import '../models/client_certificate.dart';
@@ -3148,6 +3149,11 @@ class DashboardClient {
   Map<String, String> get customHeaders => _customHeaders;
 
   String get baseUrl => _baseUrl;
+
+  /// A fresh client with no dashboard auth on this dashboard's transport
+  /// (TLS identity, and the embedded Tailscale node when the connection
+  /// opted in). The caller closes it.
+  http.Client createTransportClient() => IOClient(_upgradeClient());
 
   /// Selected connection profile; generic API helpers deliberately do not add it.
   String? get gatewayProfile => _gatewayProfile;

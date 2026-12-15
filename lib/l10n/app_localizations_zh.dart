@@ -4541,6 +4541,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '请检查地址、VPN 或 Tailscale 连接。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '此连接的内置 Tailscale 未运行，因此 Ares 没有尝试普通网络。请在“设置 → 连接”中重新启动它。';
+
+  @override
   String get ng_not_checked_yet => '尚未检查。';
 
   @override
@@ -5907,6 +5911,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_accent => '强调色';
 
   @override
+  String get ng_misc_accent_match_system => '跟随系统颜色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此处无法使用“跟随系统颜色”：此设备不提供系统颜色，因此使用默认强调色。';
+
+  @override
   String get ng_pure_black => '纯黑';
 
   @override
@@ -6324,6 +6335,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_keep_running_hint => '在背景保持連線，直到回覆完成，並顯示一則靜音通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 关闭时的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。';
 
   @override
   String get ng_battery_settings => '電池最佳化';
@@ -26138,6 +26156,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '请检查地址、VPN 或 Tailscale 连接。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '此连接的内置 Tailscale 未运行，因此 Ares 没有尝试普通网络。请在“设置 → 连接”中重新启动它。';
+
+  @override
   String get ng_not_checked_yet => '尚未检查。';
 
   @override
@@ -27504,6 +27526,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_accent => '强调色';
 
   @override
+  String get ng_misc_accent_match_system => '跟随系统颜色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此处无法使用“跟随系统颜色”：此设备不提供系统颜色，因此使用默认强调色。';
+
+  @override
   String get ng_pure_black => '纯黑';
 
   @override
@@ -27921,6 +27950,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_keep_running_hint => '在后台保持连接，直到回复完成，并显示一条静默通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 关闭时的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。';
 
   @override
   String get ng_battery_settings => '电池优化';
@@ -47736,6 +47772,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '請檢查位址、VPN 或 Tailscale 連線。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '此連線的內建 Tailscale 未執行，因此 Ares 沒有嘗試一般網路。請在「設定 → 連線」中重新啟動它。';
+
+  @override
   String get ng_not_checked_yet => '尚未檢查。';
 
   @override
@@ -49101,6 +49141,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_accent => '強調色';
 
   @override
+  String get ng_misc_accent_match_system => '跟隨系統顏色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此處無法使用「跟隨系統顏色」：此裝置不提供系統顏色，因此使用預設強調色。';
+
+  @override
   String get ng_pure_black => '純黑';
 
   @override
@@ -49519,6 +49566,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_keep_running_hint => '在背景保持連線，直到回覆完成，並顯示一條靜默通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 關閉時的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方開關只會讓你已開始的回覆繼續進行。若要在 Ares 關閉後收到通知，請在「通知」中設定伺服器推播。';
 
   @override
   String get ng_battery_settings => '電池優化';

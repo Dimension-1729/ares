@@ -1781,6 +1781,10 @@
   "ng_check_the_address_and_that_the": "Check the address and that the proxy forwards to the dashboard.",
   "ng_use_the_same_network_as_the": "Use the same network as the server, and start the dashboard with --host 0.0.0.0 so other devices can reach it.",
   "ng_check_the_address_vpn_or_tailscale": "Check the address, VPN or Tailscale connection.",
+  "ng_misc_tailnet_not_running": "Embedded Tailscale isn't running for this connection, so Ares didn't try the normal network. Start it again from Settings → Connections.",
+  "@ng_misc_tailnet_not_running": {
+    "description": "Connection check: the connection uses embedded Tailscale but the in-app node is not running, so nothing was sent over the normal network."
+  },
   "ng_not_checked_yet": "Not checked yet.",
   "ng_checking": "Checking…",
   "ng_hermes_answers_at": "Hermes {version} answers at {address}.",
@@ -2587,6 +2591,14 @@
   "ng_light": "Light",
   "ng_dark": "Dark",
   "ng_accent": "Accent",
+  "ng_misc_accent_match_system": "Match system",
+  "@ng_misc_accent_match_system": {
+    "description": "Accent picker entry: use the device's wallpaper / system accent colour."
+  },
+  "ng_misc_accent_match_system_unavailable": "Match system isn't available here: this device doesn't share a system colour, so the default accent is used.",
+  "@ng_misc_accent_match_system_unavailable": {
+    "description": "Shown under the accent picker when the device offers no system/wallpaper colour, so Match system cannot be used."
+  },
   "ng_pure_black": "Pure black",
   "ng_dark_theme_uses_true_black_oled": "Dark theme uses true black (OLED)",
   "ng_glow": "Glow",
@@ -2909,6 +2921,14 @@
   "ng_notify_requests_hint": "A heads-up when the agent waits on you, with Allow once and Deny",
   "ng_keep_running": "Stay connected while a reply runs",
   "ng_keep_running_hint": "Keeps the connection open in the background until the reply finishes, with a quiet notification",
+  "ng_misc_push_shortcut_title": "Notifications when Ares is closed",
+  "@ng_misc_push_shortcut_title": {
+    "description": "Settings > Background work: row that opens the server push setup under Notifications."
+  },
+  "ng_misc_push_shortcut_hint": "The switch above only keeps a reply you started running. To be notified after Ares is closed, set up server push under Notifications.",
+  "@ng_misc_push_shortcut_hint": {
+    "description": "Settings > Background work: explains that the keep-alive switch only covers a reply in progress and that push setup lives under Notifications."
+  },
   "ng_battery_settings": "Battery optimisation",
   "ng_battery_settings_hint": "Let Ares run in the background so notifications arrive on time",
   "ng_send_test_notification": "Send a test notification",

@@ -66,6 +66,7 @@ import 'slash_suggestions.dart';
 import '../nextgen_l10n.dart';
 import '../../core/desktop/desktop_integration.dart';
 import '../../core/desktop/quick_entry.dart';
+import '../theme/system_accent.dart';
 
 /// A room is not a stored chat session. Capture its exact workspace authority.
 final class _MainRoomTarget {
@@ -1250,6 +1251,10 @@ class _NgMainPageState extends State<_NgMainContent>
         );
         return;
       }
+      if (action.id == 'accent:${NextGenPreferences.systemAccentValue}') {
+        unawaited(NextGenPreferences.setMatchSystem(scope.prefs));
+        return;
+      }
       if (action.id.startsWith('accent:')) {
         unawaited(
           NextGenPreferences.setAccent(
@@ -1373,6 +1378,14 @@ class _NgMainPageState extends State<_NgMainContent>
                   hint: ngL.ng_accent,
                   keywords: [ngL.ng_theme],
                   icon: Icons.palette_outlined,
+                ),
+              if (NgSystemAccent.instance.available.value == true)
+                PaletteAction(
+                  id: 'accent:${NextGenPreferences.systemAccentValue}',
+                  label: ngL.ng_misc_accent_match_system,
+                  hint: ngL.ng_accent,
+                  keywords: [ngL.ng_theme],
+                  icon: Icons.wallpaper_outlined,
                 ),
               for (final project
                   in (snapshot.data ?? projects.current).projects)

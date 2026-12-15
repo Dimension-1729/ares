@@ -815,7 +815,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                     children: [
                       for (final a in NgAccent.values)
                         Semantics(
-                          selected: a == look.accent,
+                          selected: !look.matchSystem && a == look.accent,
                           child: IconButton(
                             tooltip: a.name,
                             onPressed: () =>
@@ -823,7 +823,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                             icon: CircleAvatar(
                               radius: 18,
                               backgroundColor: ngAccentSwatch(a, brightness),
-                              child: a == look.accent
+                              child: !look.matchSystem && a == look.accent
                                   ? Icon(
                                       Icons.check,
                                       size: 18,

@@ -7959,6 +7959,12 @@ abstract class AppLocalizations {
   /// **'Check the address, VPN or Tailscale connection.'**
   String get ng_check_the_address_vpn_or_tailscale;
 
+  /// Connection check: the connection uses embedded Tailscale but the in-app node is not running, so nothing was sent over the normal network.
+  ///
+  /// In en, this message translates to:
+  /// **'Embedded Tailscale isn\'t running for this connection, so Ares didn\'t try the normal network. Start it again from Settings → Connections.'**
+  String get ng_misc_tailnet_not_running;
+
   /// No description provided for @ng_not_checked_yet.
   ///
   /// In en, this message translates to:
@@ -10395,6 +10401,18 @@ abstract class AppLocalizations {
   /// **'Accent'**
   String get ng_accent;
 
+  /// Accent picker entry: use the device's wallpaper / system accent colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Match system'**
+  String get ng_misc_accent_match_system;
+
+  /// Shown under the accent picker when the device offers no system/wallpaper colour, so Match system cannot be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Match system isn\'t available here: this device doesn\'t share a system colour, so the default accent is used.'**
+  String get ng_misc_accent_match_system_unavailable;
+
   /// No description provided for @ng_pure_black.
   ///
   /// In en, this message translates to:
@@ -11078,6 +11096,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keeps the connection open in the background until the reply finishes, with a quiet notification'**
   String get ng_keep_running_hint;
+
+  /// Settings > Background work: row that opens the server push setup under Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications when Ares is closed'**
+  String get ng_misc_push_shortcut_title;
+
+  /// Settings > Background work: explains that the keep-alive switch only covers a reply in progress and that push setup lives under Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'The switch above only keeps a reply you started running. To be notified after Ares is closed, set up server push under Notifications.'**
+  String get ng_misc_push_shortcut_hint;
 
   /// No description provided for @ng_battery_settings.
   ///

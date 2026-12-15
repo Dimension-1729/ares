@@ -4748,6 +4748,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check the address, VPN or Tailscale connection.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'Embedded Tailscale isn\'t running for this connection, so Ares didn\'t try the normal network. Start it again from Settings → Connections.';
+
+  @override
   String get ng_not_checked_yet => 'Not checked yet.';
 
   @override
@@ -6166,6 +6170,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_accent => 'Accent';
 
   @override
+  String get ng_misc_accent_match_system => 'Match system';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'Match system isn\'t available here: this device doesn\'t share a system colour, so the default accent is used.';
+
+  @override
   String get ng_pure_black => 'Pure black';
 
   @override
@@ -6595,6 +6606,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       'Keeps the connection open in the background until the reply finishes, with a quiet notification';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Notifications when Ares is closed';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'The switch above only keeps a reply you started running. To be notified after Ares is closed, set up server push under Notifications.';
 
   @override
   String get ng_battery_settings => 'Battery optimisation';

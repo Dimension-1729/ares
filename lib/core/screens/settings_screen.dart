@@ -339,7 +339,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             id: 'background',
             category: SettingsCategory.device,
             title: (l) => l.background_work,
-            builder: (_) => const BackgroundWorkSettings(),
+            // The shortcut opens the push enrolment that exists here (#543).
+            builder: (_) => BackgroundWorkSettings(
+              pushSettings: isParkedAutomotive || !supportsEmbeddedMobilePush
+                  ? null
+                  : extraIds.contains('ng.notifications')
+                  ? widget.connection.isLocalDevice
+                        ? null
+                        : BackgroundPushSettings.connector
+                  : BackgroundPushSettings.classic,
+            ),
           ),
         ],
         SettingsItem(
