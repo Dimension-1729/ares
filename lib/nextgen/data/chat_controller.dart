@@ -3813,7 +3813,12 @@ class NgChatController extends ChangeNotifier
     status = null;
     thinkingFrame = null;
     turnStartedAt = null;
-    request = null;
+    final pending = request;
+    if (pending == null ||
+        pending.kind != NgRequestKind.clarify ||
+        !gateway.awaitsAnswer(pending.request.id)) {
+      request = null;
+    }
     kanban.turnEnded();
     onTurnFinished?.call();
     // The goal's judge runs after the turn; pick up its verdict.
