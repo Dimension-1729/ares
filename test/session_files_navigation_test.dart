@@ -78,14 +78,11 @@ Future<void> _tap(WidgetTester tester, Finder match) async {
 }
 
 Future<void> _tapSessionFiles(WidgetTester tester) async {
-  final icon = find.byTooltip('Session files');
-  if (icon.evaluate().isNotEmpty) {
-    await _tap(tester, icon);
-  } else {
-    await _tap(tester, find.byKey(const ValueKey('chat-tools-menu')));
-    await tester.pumpAndSettle();
-    await _tap(tester, find.text('Session files'));
-  }
+  // Default toolbar: Session files is an overflow-menu command.
+  expect(find.byTooltip('Session files'), findsNothing);
+  await _tap(tester, find.byKey(const ValueKey('chat-tools-menu')));
+  await tester.pumpAndSettle();
+  await _tap(tester, find.text('Session files'));
 }
 
 Future<void> _withChat(

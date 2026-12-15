@@ -265,16 +265,11 @@ void main() {
         await tester.pumpWidget(app);
         await tester.pump(const Duration(milliseconds: 200));
 
-        if (find
-            .byKey(const ValueKey('session-history'))
-            .evaluate()
-            .isNotEmpty) {
-          await tester.tap(find.byKey(const ValueKey('session-history')));
-        } else {
-          await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text('Import Claude or Codex'));
-        }
+        // Default toolbar: history/import is an overflow-menu command.
+        expect(find.byKey(const ValueKey('session-history')), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Import Claude or Codex'));
         await _settle(tester);
 
         // Filter directly to Codex source (session.foreign.list with source='codex').

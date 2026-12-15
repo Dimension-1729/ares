@@ -349,19 +349,14 @@ void main() {
           await tester.tap(find.byKey(const Key('ng-brand-new-chat')));
           await advance();
           Future<void> pick(String query, String title) async {
-            // The optional palette icon may be folded into the overflow menu.
-            if (find
-                .byKey(const ValueKey('app-command-palette-button'))
-                .evaluate()
-                .isNotEmpty) {
-              await tester.tap(
-                find.byKey(const ValueKey('app-command-palette-button')),
-              );
-            } else {
-              await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
-              await tester.pumpAndSettle();
-              await tester.tap(find.text('App command palette'));
-            }
+            // Default toolbar: the palette is an overflow-menu command.
+            expect(
+              find.byKey(const ValueKey('app-command-palette-button')),
+              findsNothing,
+            );
+            await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+            await tester.pumpAndSettle();
+            await tester.tap(find.text('App command palette'));
             await advance();
             await tester.enterText(
               find.byKey(const Key('app-command-palette-query')),
@@ -575,19 +570,14 @@ void main() {
           expect(find.byKey(const Key('ng-brand-new-chat')), findsOneWidget);
           await tester.tap(find.byKey(const Key('ng-brand-new-chat')));
           await tester.pumpAndSettle();
-          // Either icon or the same overflow command routes to the palette.
-          if (find
-              .byKey(const ValueKey('app-command-palette-button'))
-              .evaluate()
-              .isNotEmpty) {
-            await tester.tap(
-              find.byKey(const ValueKey('app-command-palette-button')),
-            );
-          } else {
-            await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
-            await tester.pumpAndSettle();
-            await tester.tap(find.text('App command palette'));
-          }
+          // Default toolbar on the wide pane too: the palette is in the menu.
+          expect(
+            find.byKey(const ValueKey('app-command-palette-button')),
+            findsNothing,
+          );
+          await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('App command palette'));
           await tester.pumpAndSettle();
           expect(find.byType(CommandPalette), findsOneWidget);
           expect(find.byType(Dialog), findsOneWidget);
@@ -733,20 +723,15 @@ void main() {
           expect(fixture.promptSubmissions, 0);
 
           // On <480 px, App command palette is inside 'More chat tools', never overflowing.
-          if (find
-              .byKey(const ValueKey('app-command-palette-button'))
-              .evaluate()
-              .isNotEmpty) {
-            await tester.tap(
-              find.byKey(const ValueKey('app-command-palette-button')),
-            );
-          } else {
-            await tester.tap(find.byTooltip('More chat tools'));
-            await tester.pump();
-            await tester.pump(const Duration(milliseconds: 400));
-            expect(find.text('App command palette'), findsOneWidget);
-            await tester.tap(find.text('App command palette'));
-          }
+          expect(
+            find.byKey(const ValueKey('app-command-palette-button')),
+            findsNothing,
+          );
+          await tester.tap(find.byTooltip('More chat tools'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          expect(find.text('App command palette'), findsOneWidget);
+          await tester.tap(find.text('App command palette'));
           await tester.pumpAndSettle();
 
           expect(find.byType(CommandPalette), findsOneWidget);

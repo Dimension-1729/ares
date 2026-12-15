@@ -21,13 +21,11 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _openTranscriptFind(WidgetTester tester) async {
-  if (find.byTooltip('Find in transcript').evaluate().isNotEmpty) {
-    await tester.tap(find.byTooltip('Find in transcript'));
-  } else {
-    await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Find in transcript'));
-  }
+  // Default toolbar: Find is an overflow-menu command, not an icon.
+  expect(find.byTooltip('Find in transcript'), findsNothing);
+  await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Find in transcript'));
   await tester.pumpAndSettle();
 }
 
