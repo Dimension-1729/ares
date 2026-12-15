@@ -1368,6 +1368,7 @@
   "ng_check_the_address_and_that_the": "アドレスと、プロキシがダッシュボードに転送していることを確認してください。",
   "ng_use_the_same_network_as_the": "サーバーと同じネットワークに接続し、他のデバイスからアクセスできるように --host 0.0.0.0 を指定してダッシュボードを起動してください。",
   "ng_check_the_address_vpn_or_tailscale": "アドレス、VPN、または Tailscale の接続を確認してください。",
+  "ng_misc_tailnet_not_running": "この接続の組み込み Tailscale が動作していないため、Ares は通常のネットワークを使いませんでした。設定 → 接続 から再起動してください。",
   "ng_not_checked_yet": "未確認です。",
   "ng_checking": "確認中…",
   "ng_hermes_answers_at": "Hermes {version} に接続できます: {address}",

@@ -4642,6 +4642,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '주소, VPN 또는 Tailscale 연결을 확인하세요.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '이 연결의 내장 Tailscale이 실행 중이 아니어서 Ares가 일반 네트워크를 시도하지 않았습니다. 설정 → 연결에서 다시 시작하세요.';
+
+  @override
   String get ng_not_checked_yet => '아직 확인하지 않았습니다.';
 
   @override

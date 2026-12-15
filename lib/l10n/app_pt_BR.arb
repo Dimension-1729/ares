@@ -1368,6 +1368,7 @@
   "ng_check_the_address_and_that_the": "Verifique o endereço e se o proxy encaminha para o painel.",
   "ng_use_the_same_network_as_the": "Use a mesma rede do servidor e inicie o painel com --host 0.0.0.0 para que outros dispositivos possam acessá-lo.",
   "ng_check_the_address_vpn_or_tailscale": "Verifique o endereço e a conexão VPN ou Tailscale.",
+  "ng_misc_tailnet_not_running": "O Tailscale integrado não está em execução para esta conexão, então o Ares não tentou a rede normal. Inicie-o novamente em Configurações → Conexões.",
   "ng_not_checked_yet": "Ainda não verificado.",
   "ng_checking": "Verificando…",
   "ng_hermes_answers_at": "O Hermes {version} responde em {address}.",

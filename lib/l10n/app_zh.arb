@@ -1368,6 +1368,7 @@
   "ng_check_the_address_and_that_the": "请检查地址，并确认代理已转发到仪表盘。",
   "ng_use_the_same_network_as_the": "请使用与服务器相同的网络，并使用 --host 0.0.0.0 启动仪表盘，以便其他设备访问。",
   "ng_check_the_address_vpn_or_tailscale": "请检查地址、VPN 或 Tailscale 连接。",
+  "ng_misc_tailnet_not_running": "此连接的内置 Tailscale 未运行，因此 Ares 没有尝试普通网络。请在“设置 → 连接”中重新启动它。",
   "ng_not_checked_yet": "尚未检查。",
   "ng_checking": "正在检查…",
   "ng_hermes_answers_at": "Hermes {version} 可通过 {address} 访问。",

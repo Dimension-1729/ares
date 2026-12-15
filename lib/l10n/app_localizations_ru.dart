@@ -4782,6 +4782,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Проверьте адрес, VPN или подключение Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'Встроенный Tailscale не запущен для этого подключения, поэтому Ares не стал использовать обычную сеть. Запустите его снова в разделе «Настройки → Подключения».';
+
+  @override
   String get ng_not_checked_yet => 'Ещё не проверено.';
 
   @override

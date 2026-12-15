@@ -4774,6 +4774,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Перевірте адресу, VPN або з’єднання Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'Вбудований Tailscale не працює для цього з’єднання, тож Ares не пробував звичайну мережу. Запустіть його знову в «Налаштування → З’єднання».';
+
+  @override
   String get ng_not_checked_yet => 'Ще не перевірено.';
 
   @override

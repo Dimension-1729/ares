@@ -4786,6 +4786,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Verifique o endereço e a ligação VPN ou Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'O Tailscale integrado não está em execução para esta ligação, por isso o Ares não tentou a rede normal. Volte a iniciá-lo em Definições → Ligações.';
+
+  @override
   String get ng_not_checked_yet => 'Ainda não verificado.';
 
   @override
@@ -27728,6 +27732,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_check_the_address_vpn_or_tailscale =>
       'Verifique o endereço e a conexão VPN ou Tailscale.';
+
+  @override
+  String get ng_misc_tailnet_not_running =>
+      'O Tailscale integrado não está em execução para esta conexão, então o Ares não tentou a rede normal. Inicie-o novamente em Configurações → Conexões.';
 
   @override
   String get ng_not_checked_yet => 'Ainda não verificado.';

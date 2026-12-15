@@ -4799,6 +4799,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vérifiez l\'adresse, le VPN ou la connexion Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'Tailscale intégré ne fonctionne pas pour cette connexion, donc Ares n\'a pas essayé le réseau normal. Relancez-le dans Réglages → Connexions.';
+
+  @override
   String get ng_not_checked_yet => 'Pas encore vérifié.';
 
   @override

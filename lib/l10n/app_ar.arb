@@ -1648,6 +1648,7 @@
   "ng_check_the_address_and_that_the": "تحقّق من العنوان وتأكّد من أن الوكيل يعيد توجيه الطلبات إلى لوحة التحكم.",
   "ng_use_the_same_network_as_the": "اتصل بالشبكة نفسها التي يتصل بها الخادم، وشغّل لوحة التحكم باستخدام --host 0.0.0.0 لتتمكن الأجهزة الأخرى من الوصول إليها.",
   "ng_check_the_address_vpn_or_tailscale": "تحقّق من العنوان أو من اتصال VPN أو Tailscale.",
+  "ng_misc_tailnet_not_running": "خدمة Tailscale المدمجة لا تعمل لهذا الاتصال، لذا لم يحاول Ares استخدام الشبكة العادية. شغّلها مجددًا من الإعدادات ← الاتصالات.",
   "ng_not_checked_yet": "لم يجرِ التحقق بعد.",
   "ng_checking": "جارٍ التحقق…",
   "ng_hermes_answers_at": "يستجيب Hermes {version} على العنوان {address}.",

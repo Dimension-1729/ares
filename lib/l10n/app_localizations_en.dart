@@ -4748,6 +4748,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check the address, VPN or Tailscale connection.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'Embedded Tailscale isn\'t running for this connection, so Ares didn\'t try the normal network. Start it again from Settings → Connections.';
+
+  @override
   String get ng_not_checked_yet => 'Not checked yet.';
 
   @override

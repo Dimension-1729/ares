@@ -4541,6 +4541,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '请检查地址、VPN 或 Tailscale 连接。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '此连接的内置 Tailscale 未运行，因此 Ares 没有尝试普通网络。请在“设置 → 连接”中重新启动它。';
+
+  @override
   String get ng_not_checked_yet => '尚未检查。';
 
   @override
@@ -26034,6 +26038,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get ng_check_the_address_vpn_or_tailscale =>
       '请检查地址、VPN 或 Tailscale 连接。';
+
+  @override
+  String get ng_misc_tailnet_not_running =>
+      '此连接的内置 Tailscale 未运行，因此 Ares 没有尝试普通网络。请在“设置 → 连接”中重新启动它。';
 
   @override
   String get ng_not_checked_yet => '尚未检查。';
@@ -47530,6 +47538,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get ng_check_the_address_vpn_or_tailscale =>
       '請檢查位址、VPN 或 Tailscale 連線。';
+
+  @override
+  String get ng_misc_tailnet_not_running =>
+      '此連線的內建 Tailscale 未執行，因此 Ares 沒有嘗試一般網路。請在「設定 → 連線」中重新啟動它。';
 
   @override
   String get ng_not_checked_yet => '尚未檢查。';

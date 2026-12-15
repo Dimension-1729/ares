@@ -7959,6 +7959,12 @@ abstract class AppLocalizations {
   /// **'Check the address, VPN or Tailscale connection.'**
   String get ng_check_the_address_vpn_or_tailscale;
 
+  /// Connection check: the connection uses embedded Tailscale but the in-app node is not running, so nothing was sent over the normal network.
+  ///
+  /// In en, this message translates to:
+  /// **'Embedded Tailscale isn\'t running for this connection, so Ares didn\'t try the normal network. Start it again from Settings → Connections.'**
+  String get ng_misc_tailnet_not_running;
+
   /// No description provided for @ng_not_checked_yet.
   ///
   /// In en, this message translates to:

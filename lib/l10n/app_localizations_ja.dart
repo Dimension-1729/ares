@@ -4635,6 +4635,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'アドレス、VPN、または Tailscale の接続を確認してください。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'この接続の組み込み Tailscale が動作していないため、Ares は通常のネットワークを使いませんでした。設定 → 接続 から再起動してください。';
+
+  @override
   String get ng_not_checked_yet => '未確認です。';
 
   @override

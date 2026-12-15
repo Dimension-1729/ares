@@ -1781,6 +1781,7 @@
   "ng_check_the_address_and_that_the": "Sprawdź adres i to, czy proxy przekazuje ruch do dashboardu.",
   "ng_use_the_same_network_as_the": "Użyj tej samej sieci co serwer i uruchom dashboard z opcją --host 0.0.0.0, aby inne urządzenia mogły się z nim połączyć.",
   "ng_check_the_address_vpn_or_tailscale": "Sprawdź adres, VPN lub połączenie Tailscale.",
+  "ng_misc_tailnet_not_running": "Wbudowany Tailscale nie działa dla tego połączenia, więc Ares nie próbował zwykłej sieci. Uruchom go ponownie w Ustawienia → Połączenia.",
   "ng_not_checked_yet": "Jeszcze nie sprawdzono.",
   "ng_checking": "Sprawdzanie…",
   "ng_hermes_answers_at": "Hermes {version} odpowiada pod adresem {address}.",

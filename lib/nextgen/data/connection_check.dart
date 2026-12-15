@@ -9,6 +9,7 @@ import '../../core/services/connection_manager.dart';
 import '../../core/services/dashboard_api_client.dart';
 import '../../core/services/desktop_gateway_client.dart';
 import '../../core/services/hermes_sign_in.dart';
+import '../../core/services/tailnet_runtime.dart';
 import '../../core/services/ws_client.dart';
 import '../nextgen_l10n.dart';
 
@@ -82,11 +83,23 @@ Future<ConnectionReport> runConnectionCheck(
     CheckStage.server,
     StageResult(CheckOutcome.checking, ngL.ng_checking),
   );
-  final probe = await GatewayProbe().probe(
-    url,
-    certificate: connection.clientCertificate,
-    customHeaders: connection.customHeaders,
-  );
+  ProbeResult probe;
+  try {
+    // An embedded-Tailscale connection is only reachable through its node;
+    // a stopped node fails closed instead of probing the system network.
+    probe =
+        await GatewayProbe(
+          clientFactory: connection.tailnetEnabled
+              ? TailnetRuntime.factoryForConnection(connection).createRestClient
+              : null,
+        ).probe(
+          url,
+          certificate: connection.clientCertificate,
+          customHeaders: connection.customHeaders,
+        );
+  } on StateError {
+    probe = ProbeUnreachable(url, ngL.ng_misc_tailnet_not_running);
+  }
   switch (probe) {
     case ProbeReachable(:final status):
       record(
@@ -261,6 +274,9 @@ Future<ConnectionReport> runConnectionCheck(
       // Same transport as the live chat: `?token=` for a deployment token
       // (as Hermes Desktop), otherwise a single-use ticket.
       final deploymentToken = dashboard.deploymentToken;
+      // The socket uses the dashboard's transport: through the embedded
+      // Tailscale node when this connection opted in (#409).
+      final tls = TailnetRuntime.factoryForConnection(connection);
       if (deploymentToken != null) {
         client = WsClient(
           dashboard.baseUrl,
@@ -268,6 +284,7 @@ Future<ConnectionReport> runConnectionCheck(
           profile: connection.gatewayProfile,
           clientCertificate: connection.clientCertificate,
           customHeaders: connection.customHeaders,
+          tlsClientFactory: tls,
         );
       } else {
         final ticketRes = await dashboard.apiRequest('POST', 'auth/ws-ticket');
@@ -291,6 +308,7 @@ Future<ConnectionReport> runConnectionCheck(
           profile: connection.gatewayProfile,
           clientCertificate: connection.clientCertificate,
           customHeaders: connection.customHeaders,
+          tlsClientFactory: tls,
           ticketInSubprotocol: true,
         );
       }
