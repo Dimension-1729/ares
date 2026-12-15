@@ -876,12 +876,14 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           surfaceTintColor: Colors.transparent,
           leading: _signInStep
               ? IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   icon: const Icon(Icons.arrow_back),
                   onPressed: _leaveSignIn,
                 )
               : widget.onCancel == null
               ? null
               : IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   icon: const Icon(Icons.close),
                   onPressed: () {
                     _cancelTailnet();
@@ -1580,6 +1582,9 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                     textInputAction: TextInputAction.go,
                     onSubmitted: (_) => _passwordSignIn(),
                     suffix: IconButton(
+                      tooltip: _obscure
+                          ? ngL.ng_shell_show_password
+                          : ngL.ng_shell_hide_password,
                       icon: Icon(
                         _obscure ? Icons.visibility : Icons.visibility_off,
                         size: 20,
@@ -1662,6 +1667,9 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
               textInputAction: TextInputAction.go,
               onSubmitted: (_) => _tokenSignIn(),
               suffix: IconButton(
+                tooltip: _obscureToken
+                    ? ngL.ng_shell_show_token
+                    : ngL.ng_shell_hide_token,
                 icon: Icon(
                   _obscureToken ? Icons.visibility : Icons.visibility_off,
                   size: 20,

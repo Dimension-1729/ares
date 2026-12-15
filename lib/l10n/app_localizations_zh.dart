@@ -173,6 +173,33 @@ class AppLocalizationsZh extends AppLocalizations {
       '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
 
   @override
+  String get ng_shell_scale_icons => '图标随文字大小缩放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字变大时，图标及其点按区域也会随之变大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '显示密码';
+
+  @override
+  String get ng_shell_hide_password => '隐藏密码';
+
+  @override
+  String get ng_shell_show_token => '显示令牌';
+
+  @override
+  String get ng_shell_hide_token => '隐藏令牌';
+
+  @override
+  String get ng_shell_star_model => '为模型加星标';
+
+  @override
+  String get ng_shell_unstar_model => '取消星标';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任务链接';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -21688,6 +21715,33 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
 
   @override
+  String get ng_shell_scale_icons => '图标随文字大小缩放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字变大时，图标及其点按区域也会随之变大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '显示密码';
+
+  @override
+  String get ng_shell_hide_password => '隐藏密码';
+
+  @override
+  String get ng_shell_show_token => '显示令牌';
+
+  @override
+  String get ng_shell_hide_token => '隐藏令牌';
+
+  @override
+  String get ng_shell_star_model => '为模型加星标';
+
+  @override
+  String get ng_shell_unstar_model => '取消星标';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任务链接';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -43201,6 +43255,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get ng_shell_toolbar_customisable_hint =>
       '在下方選擇圖示。關閉後，只要放得下，每個可用工具都會像以前一樣顯示為圖示。';
+
+  @override
+  String get ng_shell_scale_icons => '圖示隨文字大小縮放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字變大時，圖示及其點按區域也會隨之變大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '顯示密碼';
+
+  @override
+  String get ng_shell_hide_password => '隱藏密碼';
+
+  @override
+  String get ng_shell_show_token => '顯示權杖';
+
+  @override
+  String get ng_shell_hide_token => '隱藏權杖';
+
+  @override
+  String get ng_shell_star_model => '為模型加上星號';
+
+  @override
+  String get ng_shell_unstar_model => '取消星號';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任務連結';
 
   @override
   String get attachment_audio_seek => '音訊位置';

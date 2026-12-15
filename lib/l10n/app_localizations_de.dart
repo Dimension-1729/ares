@@ -194,6 +194,35 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle die Symbole unten. Aus: Jedes verfügbare Werkzeug erscheint als Symbol, solange Platz ist, wie bisher.';
 
   @override
+  String get ng_shell_scale_icons => 'Symbole mit der Textgröße skalieren';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Größerer Text vergrößert auch Symbole und ihre Tippflächen, bis zum 1,3-Fachen.';
+
+  @override
+  String get ng_shell_show_password => 'Passwort anzeigen';
+
+  @override
+  String get ng_shell_hide_password => 'Passwort verbergen';
+
+  @override
+  String get ng_shell_show_token => 'Token anzeigen';
+
+  @override
+  String get ng_shell_hide_token => 'Token verbergen';
+
+  @override
+  String get ng_shell_star_model => 'Modell markieren';
+
+  @override
+  String get ng_shell_unstar_model => 'Markierung entfernen';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Verknüpfung zur übergeordneten Aufgabe entfernen';
+
+  @override
   String get attachment_audio_seek => 'Audioposition';
 
   @override

@@ -13,6 +13,7 @@ import '../core/services/turn_notification_service.dart'
     show WindowsToastTarget;
 import '../core/theme/hermes_theme.dart';
 import 'data/sidebar_shortcuts.dart';
+import 'icon_scale.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A chat a notification tap asked NextGen to open, carrying its immutable
@@ -315,6 +316,7 @@ abstract final class NextGenPreferences {
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
+    NgIconScale.load(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>

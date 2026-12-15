@@ -192,6 +192,35 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выберите значки ниже. Если выключено, каждый доступный инструмент показывается значком, пока хватает места, как раньше.';
 
   @override
+  String get ng_shell_scale_icons => 'Масштабировать значки вместе с текстом';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Крупный текст также увеличивает значки и области нажатия, до 1,3 раза.';
+
+  @override
+  String get ng_shell_show_password => 'Показать пароль';
+
+  @override
+  String get ng_shell_hide_password => 'Скрыть пароль';
+
+  @override
+  String get ng_shell_show_token => 'Показать токен';
+
+  @override
+  String get ng_shell_hide_token => 'Скрыть токен';
+
+  @override
+  String get ng_shell_star_model => 'Отметить модель звёздочкой';
+
+  @override
+  String get ng_shell_unstar_model => 'Убрать звёздочку';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Удалить связь с родительской задачей';
+
+  @override
   String get attachment_audio_seek => 'Позиция аудио';
 
   @override

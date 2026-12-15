@@ -42,6 +42,7 @@ import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
 import 'agent_browser_settings.dart';
 import 'chat_toolbar_settings.dart';
+import 'icon_scale_setting.dart';
 import 'phone_use_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
@@ -298,6 +299,13 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                   ),
                 ],
               ),
+            ),
+            SettingsItem(
+              id: 'ng.scaleIcons',
+              category: SettingsCategory.appearance,
+              title: (l) => l.ng_shell_scale_icons,
+              summary: (l) => l.ng_shell_scale_icons_hint,
+              builder: (_) => NgIconScaleSetting(prefs: scope.prefs),
             ),
             SettingsItem(
               id: 'ng.wheelModelPicker',

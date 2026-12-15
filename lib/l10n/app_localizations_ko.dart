@@ -188,6 +188,33 @@ class AppLocalizationsKo extends AppLocalizations {
       '아래에서 아이콘을 선택하세요. 끄면 이전처럼 공간이 허락하는 한 모든 도구가 아이콘으로 표시됩니다.';
 
   @override
+  String get ng_shell_scale_icons => '텍스트 크기에 맞춰 아이콘 크기 조정';
+
+  @override
+  String get ng_shell_scale_icons_hint => '텍스트를 키우면 아이콘과 탭 영역도 최대 1.3배까지 커집니다.';
+
+  @override
+  String get ng_shell_show_password => '비밀번호 표시';
+
+  @override
+  String get ng_shell_hide_password => '비밀번호 숨기기';
+
+  @override
+  String get ng_shell_show_token => '토큰 표시';
+
+  @override
+  String get ng_shell_hide_token => '토큰 숨기기';
+
+  @override
+  String get ng_shell_star_model => '모델에 별표 표시';
+
+  @override
+  String get ng_shell_unstar_model => '별표 해제';
+
+  @override
+  String get ng_shell_remove_parent_link => '상위 작업 연결 해제';
+
+  @override
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override

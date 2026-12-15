@@ -193,6 +193,35 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wybierz ikony poniżej. Po wyłączeniu każde dostępne narzędzie jest ikoną, dopóki się mieści, jak wcześniej.';
 
   @override
+  String get ng_shell_scale_icons => 'Skaluj ikony razem z rozmiarem tekstu';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Większy tekst powiększa też ikony i ich obszary dotyku, maksymalnie 1,3 razy.';
+
+  @override
+  String get ng_shell_show_password => 'Pokaż hasło';
+
+  @override
+  String get ng_shell_hide_password => 'Ukryj hasło';
+
+  @override
+  String get ng_shell_show_token => 'Pokaż token';
+
+  @override
+  String get ng_shell_hide_token => 'Ukryj token';
+
+  @override
+  String get ng_shell_star_model => 'Oznacz model gwiazdką';
+
+  @override
+  String get ng_shell_unstar_model => 'Usuń gwiazdkę';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Usuń powiązanie z zadaniem nadrzędnym';
+
+  @override
   String get attachment_audio_seek => 'Pozycja dźwięku';
 
   @override

@@ -189,6 +189,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the icons below. Off shows every available tool as an icon while it fits, as before.';
 
   @override
+  String get ng_shell_scale_icons => 'Scale icons with text size';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Larger text also makes icons and their tap areas bigger, up to 1.3 times.';
+
+  @override
+  String get ng_shell_show_password => 'Show password';
+
+  @override
+  String get ng_shell_hide_password => 'Hide password';
+
+  @override
+  String get ng_shell_show_token => 'Show token';
+
+  @override
+  String get ng_shell_hide_token => 'Hide token';
+
+  @override
+  String get ng_shell_star_model => 'Star model';
+
+  @override
+  String get ng_shell_unstar_model => 'Remove star';
+
+  @override
+  String get ng_shell_remove_parent_link => 'Remove parent link';
+
+  @override
   String get attachment_audio_seek => 'Audio position';
 
   @override

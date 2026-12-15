@@ -184,6 +184,34 @@ class AppLocalizationsJa extends AppLocalizations {
       '下でアイコンを選びます。オフにすると、以前と同じく収まる限りすべてのツールをアイコンで表示します。';
 
   @override
+  String get ng_shell_scale_icons => '文字サイズに合わせてアイコンを拡大';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      '文字を大きくすると、アイコンとタップ領域も最大 1.3 倍まで大きくなります。';
+
+  @override
+  String get ng_shell_show_password => 'パスワードを表示';
+
+  @override
+  String get ng_shell_hide_password => 'パスワードを隠す';
+
+  @override
+  String get ng_shell_show_token => 'トークンを表示';
+
+  @override
+  String get ng_shell_hide_token => 'トークンを隠す';
+
+  @override
+  String get ng_shell_star_model => 'モデルにスターを付ける';
+
+  @override
+  String get ng_shell_unstar_model => 'スターを外す';
+
+  @override
+  String get ng_shell_remove_parent_link => '親タスクへのリンクを解除';
+
+  @override
   String get attachment_audio_seek => '音声の再生位置';
 
   @override

@@ -190,6 +190,34 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختر الأيقونات أدناه. عند الإيقاف تظهر كل أداة متاحة كأيقونة ما دامت المساحة تسمح، كما في السابق.';
 
   @override
+  String get ng_shell_scale_icons => 'تكبير الأيقونات مع حجم النص';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'النص الأكبر يكبّر أيضًا الأيقونات ومناطق النقر عليها، حتى 1.3 مرة.';
+
+  @override
+  String get ng_shell_show_password => 'إظهار كلمة المرور';
+
+  @override
+  String get ng_shell_hide_password => 'إخفاء كلمة المرور';
+
+  @override
+  String get ng_shell_show_token => 'إظهار الرمز المميز';
+
+  @override
+  String get ng_shell_hide_token => 'إخفاء الرمز المميز';
+
+  @override
+  String get ng_shell_star_model => 'تمييز النموذج بنجمة';
+
+  @override
+  String get ng_shell_unstar_model => 'إزالة النجمة';
+
+  @override
+  String get ng_shell_remove_parent_link => 'إزالة ربط المهمة الأصل';
+
+  @override
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override

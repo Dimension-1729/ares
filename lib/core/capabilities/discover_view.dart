@@ -1437,6 +1437,7 @@ class _DiscoverCatalogueViewState extends State<DiscoverCatalogueView> {
             suffixIcon: _searchController.text.isNotEmpty
                 ? IconButton(
                     key: const Key('discover-search-clear'),
+                    tooltip: l10n.clear_search,
                     onPressed: () {
                       _searchController.clear();
                       _controller.setQuery('');
@@ -1445,6 +1446,7 @@ class _DiscoverCatalogueViewState extends State<DiscoverCatalogueView> {
                   )
                 : IconButton(
                     key: const Key('discover-search-submit'),
+                    tooltip: l10n.search,
                     onPressed: _submitSearch,
                     icon: const Icon(Icons.arrow_forward, size: 18),
                   ),

@@ -191,6 +191,35 @@ class AppLocalizationsPt extends AppLocalizations {
       'Escolha os ícones abaixo. Desligado, cada ferramenta disponível aparece como ícone enquanto couber, como antes.';
 
   @override
+  String get ng_shell_scale_icons => 'Ajustar ícones ao tamanho do texto';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Texto maior também aumenta os ícones e as áreas de toque, até 1,3 vezes.';
+
+  @override
+  String get ng_shell_show_password => 'Mostrar palavra-passe';
+
+  @override
+  String get ng_shell_hide_password => 'Ocultar palavra-passe';
+
+  @override
+  String get ng_shell_show_token => 'Mostrar token';
+
+  @override
+  String get ng_shell_hide_token => 'Ocultar token';
+
+  @override
+  String get ng_shell_star_model => 'Marcar modelo com estrela';
+
+  @override
+  String get ng_shell_unstar_model => 'Remover estrela';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Remover ligação à tarefa principal';
+
+  @override
   String get attachment_audio_seek => 'Posição do áudio';
 
   @override
@@ -23155,6 +23184,35 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_shell_toolbar_customisable_hint =>
       'Escolha os ícones abaixo. Desligado, cada ferramenta disponível aparece como ícone enquanto couber, como antes.';
+
+  @override
+  String get ng_shell_scale_icons => 'Ajustar ícones ao tamanho do texto';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Texto maior também aumenta os ícones e as áreas de toque, até 1,3 vez.';
+
+  @override
+  String get ng_shell_show_password => 'Mostrar senha';
+
+  @override
+  String get ng_shell_hide_password => 'Ocultar senha';
+
+  @override
+  String get ng_shell_show_token => 'Exibir token';
+
+  @override
+  String get ng_shell_hide_token => 'Esconder token';
+
+  @override
+  String get ng_shell_star_model => 'Favoritar modelo';
+
+  @override
+  String get ng_shell_unstar_model => 'Desfavoritar';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Remover vínculo com a tarefa principal';
 
   @override
   String get attachment_audio_seek => 'Posição do áudio';

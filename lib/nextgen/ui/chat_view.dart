@@ -117,6 +117,7 @@ import '../../core/services/prepared_image_store.dart';
 import '../../core/services/voice_composer_adapter.dart';
 import '../data/chat_controller.dart';
 import '../chat_toolbar_selection.dart';
+import '../icon_scale.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
 import '../data/sidebar_agents.dart';
@@ -6550,10 +6551,15 @@ class _ActionIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
+    // The glyph stays small; the hit area is a full 48 dp target (#541).
     return IconButton(
       tooltip: tooltip,
-      visualDensity: VisualDensity.compact,
-      iconSize: 17,
+      iconSize: NgIconScale.size(context, 17),
+      constraints: const BoxConstraints(
+        minWidth: kNgMinTapTarget,
+        minHeight: kNgMinTapTarget,
+      ),
+      style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.padded),
       color: c.text3,
       icon: Icon(icon),
       onPressed: onTap,

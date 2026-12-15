@@ -415,6 +415,60 @@ abstract class AppLocalizations {
   /// **'Choose the icons below. Off shows every available tool as an icon while it fits, as before.'**
   String get ng_shell_toolbar_customisable_hint;
 
+  /// Settings > Appearance switch: icons (and their touch targets) grow with the text size setting, up to 1.3x.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale icons with text size'**
+  String get ng_shell_scale_icons;
+
+  /// Subtitle for the 'Scale icons with text size' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text also makes icons and their tap areas bigger, up to 1.3 times.'**
+  String get ng_shell_scale_icons_hint;
+
+  /// Tooltip/semantic label for the eye button that reveals a password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get ng_shell_show_password;
+
+  /// Tooltip/semantic label for the eye button that hides a revealed password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get ng_shell_hide_password;
+
+  /// Tooltip/semantic label for the eye button that reveals a token or API key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show token'**
+  String get ng_shell_show_token;
+
+  /// Tooltip/semantic label for the eye button that hides a revealed token or API key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide token'**
+  String get ng_shell_hide_token;
+
+  /// Tooltip for the star button that adds a model to the starred list.
+  ///
+  /// In en, this message translates to:
+  /// **'Star model'**
+  String get ng_shell_star_model;
+
+  /// Tooltip for the star button that removes a model from the starred list.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove star'**
+  String get ng_shell_unstar_model;
+
+  /// Tooltip for the button that unlinks a parent task from a Kanban task.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove parent link'**
+  String get ng_shell_remove_parent_link;
+
   /// No description provided for @attachment_audio_seek.
   ///
   /// In en, this message translates to:

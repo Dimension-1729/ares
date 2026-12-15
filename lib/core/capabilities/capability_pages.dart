@@ -1123,6 +1123,7 @@ class _CreateSkillPageState extends State<_CreateSkillPage> {
           ),
           leading: IconButton(
             key: const Key('skill-create-back'),
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             icon: const Icon(Icons.arrow_back),
             onPressed: _creating ? null : _handleCancel,
           ),
@@ -2429,6 +2430,7 @@ class _McpConfigEditorPageState extends State<_McpConfigEditorPage> {
           ),
           leading: IconButton(
             key: const Key('mcp-config-back'),
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             icon: const Icon(Icons.arrow_back),
             onPressed: _saving ? null : _handleCancel,
           ),

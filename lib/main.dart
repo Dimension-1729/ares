@@ -64,6 +64,7 @@ import 'core/widgets/keyboard_room.dart';
 import 'core/workspace/popout_bootstrap.dart';
 import 'core/workspace/popout_protocol.dart';
 import 'nextgen/data/nextgen_gateway.dart';
+import 'nextgen/icon_scale.dart';
 import 'nextgen/nextgen_home.dart';
 import 'nextgen/nextgen_l10n.dart';
 import 'nextgen/nextgen_preferences.dart';
@@ -1219,7 +1220,9 @@ class HermesAppState extends State<HermesApp> with WidgetsBindingObserver {
                     child: DesktopShortcuts(
                       store: _shortcutsStore,
                       child: ServiceStringsScope(
-                        child: NgLocalizationScope(child: child!),
+                        child: NgLocalizationScope(
+                          child: NgIconScaleScope(child: child!),
+                        ),
                       ),
                     ),
                   ),

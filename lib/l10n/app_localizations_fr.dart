@@ -194,6 +194,35 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez les icônes ci-dessous. Désactivé, chaque outil disponible s\'affiche en icône tant qu\'il y a de la place, comme avant.';
 
   @override
+  String get ng_shell_scale_icons => 'Adapter les icônes à la taille du texte';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Un texte plus grand agrandit aussi les icônes et leurs zones tactiles, jusqu\'à 1,3 fois.';
+
+  @override
+  String get ng_shell_show_password => 'Afficher le mot de passe';
+
+  @override
+  String get ng_shell_hide_password => 'Masquer le mot de passe';
+
+  @override
+  String get ng_shell_show_token => 'Afficher le jeton';
+
+  @override
+  String get ng_shell_hide_token => 'Masquer le jeton';
+
+  @override
+  String get ng_shell_star_model => 'Ajouter le modèle aux favoris';
+
+  @override
+  String get ng_shell_unstar_model => 'Retirer des favoris';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Retirer le lien vers la tâche parente';
+
+  @override
   String get attachment_audio_seek => 'Position audio';
 
   @override
