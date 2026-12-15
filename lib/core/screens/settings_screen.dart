@@ -315,6 +315,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             id: 'background',
             category: SettingsCategory.device,
             title: (l) => l.background_work,
+            // The shortcut opens the push enrolment that exists here (#543).
             builder: (_) => BackgroundWorkSettings(
               pushSettings: isParkedAutomotive || !supportsEmbeddedMobilePush
                   ? null

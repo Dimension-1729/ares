@@ -1896,6 +1896,8 @@
   "ng_notify_requests_hint": "에이전트가 사용자의 응답을 기다리면 한 번 허용 또는 거부할 수 있도록 알립니다",
   "ng_keep_running": "응답이 진행되는 동안 연결 유지",
   "ng_keep_running_hint": "응답이 완료될 때까지 백그라운드에서 연결을 유지하며 조용한 알림을 표시합니다",
+  "ng_misc_push_shortcut_title": "Ares가 닫혀 있을 때 알림",
+  "ng_misc_push_shortcut_hint": "위 스위치는 시작한 답장이 계속 진행되도록만 합니다. Ares를 닫은 뒤에도 알림을 받으려면 알림에서 서버 푸시를 설정하세요.",
   "ng_battery_settings": "배터리 최적화",
   "ng_battery_settings_hint": "알림을 제때 받을 수 있도록 Ares가 백그라운드에서 실행되게 합니다",
   "ng_send_test_notification": "테스트 알림 보내기",

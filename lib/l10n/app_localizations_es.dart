@@ -6658,6 +6658,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mantiene la conexión abierta en segundo plano hasta que termine la respuesta, con una notificación silenciosa';
 
   @override
+  String get ng_misc_push_shortcut_title => 'Notificaciones con Ares cerrado';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'El interruptor de arriba solo mantiene en marcha una respuesta que hayas iniciado. Para recibir avisos con Ares cerrado, configura las notificaciones push del servidor en Notificaciones.';
+
+  @override
   String get ng_battery_settings => 'Optimización de batería';
 
   @override

@@ -6658,6 +6658,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mantém a ligação aberta em segundo plano até a resposta terminar, com uma notificação discreta';
 
   @override
+  String get ng_misc_push_shortcut_title => 'Notificações com o Ares fechado';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'O interruptor acima apenas mantém em curso uma resposta que iniciou. Para ser notificado com o Ares fechado, configure as notificações push do servidor em Notificações.';
+
+  @override
   String get ng_battery_settings => 'Otimização da bateria';
 
   @override
@@ -29597,6 +29604,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_keep_running_hint =>
       'Mantém a conexão ativa em segundo plano até a resposta terminar, com uma notificação silenciosa';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Notificações com o Ares fechado';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'A chave acima só mantém em andamento uma resposta que você iniciou. Para ser notificado com o Ares fechado, configure as notificações push do servidor em Notificações.';
 
   @override
   String get ng_battery_settings => 'Otimização da bateria';

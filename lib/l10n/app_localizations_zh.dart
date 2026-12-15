@@ -6330,6 +6330,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_keep_running_hint => '在背景保持連線，直到回覆完成，並顯示一則靜音通知';
 
   @override
+  String get ng_misc_push_shortcut_title => 'Ares 关闭时的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。';
+
+  @override
   String get ng_battery_settings => '電池最佳化';
 
   @override
@@ -27827,6 +27834,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_keep_running_hint => '在后台保持连接，直到回复完成，并显示一条静默通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 关闭时的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。';
 
   @override
   String get ng_battery_settings => '电池优化';
@@ -49327,6 +49341,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_keep_running_hint => '在背景保持連線，直到回覆完成，並顯示一條靜默通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 關閉時的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方開關只會讓你已開始的回覆繼續進行。若要在 Ares 關閉後收到通知，請在「通知」中設定伺服器推播。';
 
   @override
   String get ng_battery_settings => '電池優化';

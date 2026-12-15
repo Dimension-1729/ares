@@ -2910,6 +2910,8 @@
   "ng_notify_requests_hint": "Sygnał, gdy agent czeka na ciebie, z „Zezwól raz” i „Odmów”",
   "ng_keep_running": "Pozostań połączony, gdy trwa odpowiedź",
   "ng_keep_running_hint": "Utrzymuje połączenie w tle do końca odpowiedzi, z cichym powiadomieniem",
+  "ng_misc_push_shortcut_title": "Powiadomienia, gdy Ares jest zamknięty",
+  "ng_misc_push_shortcut_hint": "Przełącznik powyżej tylko podtrzymuje rozpoczętą przez Ciebie odpowiedź. Aby dostawać powiadomienia po zamknięciu Ares, skonfiguruj push z serwera w sekcji Powiadomienia.",
   "ng_battery_settings": "Optymalizacja baterii",
   "ng_battery_settings_hint": "Pozwól Aresowi działać w tle, aby powiadomienia przychodziły na czas",
   "ng_send_test_notification": "Wyślij testowe powiadomienie",

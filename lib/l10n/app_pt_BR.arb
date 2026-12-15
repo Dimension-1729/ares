@@ -1896,6 +1896,8 @@
   "ng_notify_requests_hint": "Um aviso quando o agente estiver aguardando você, com as opções Permitir uma vez e Negar",
   "ng_keep_running": "Manter conexão enquanto uma resposta é gerada",
   "ng_keep_running_hint": "Mantém a conexão ativa em segundo plano até a resposta terminar, com uma notificação silenciosa",
+  "ng_misc_push_shortcut_title": "Notificações com o Ares fechado",
+  "ng_misc_push_shortcut_hint": "A chave acima só mantém em andamento uma resposta que você iniciou. Para ser notificado com o Ares fechado, configure as notificações push do servidor em Notificações.",
   "ng_battery_settings": "Otimização da bateria",
   "ng_battery_settings_hint": "Permite que o Ares funcione em segundo plano para que as notificações cheguem no horário certo",
   "ng_send_test_notification": "Enviar notificação de teste",

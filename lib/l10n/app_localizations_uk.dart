@@ -6644,6 +6644,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Підтримує з’єднання у фоновому режимі, доки відповідь не буде готова, і показує тихе сповіщення';
 
   @override
+  String get ng_misc_push_shortcut_title => 'Сповіщення, коли Ares закрито';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'Перемикач вище лише не дає перерватися розпочатій вами відповіді. Щоб отримувати сповіщення, коли Ares закрито, налаштуйте push-сповіщення сервера в розділі «Сповіщення».';
+
+  @override
   String get ng_battery_settings => 'Оптимізація акумулятора';
 
   @override

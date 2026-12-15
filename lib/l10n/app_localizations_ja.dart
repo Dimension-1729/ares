@@ -6443,6 +6443,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_keep_running_hint => '返信が完了するまでバックグラウンドで接続を維持し、目立たない通知を表示します';
 
   @override
+  String get ng_misc_push_shortcut_title => 'Ares を閉じているときの通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上のスイッチは、開始した返信を続けるだけです。Ares を閉じた後も通知を受け取るには、「通知」でサーバープッシュを設定してください。';
+
+  @override
   String get ng_battery_settings => 'バッテリー最適化';
 
   @override

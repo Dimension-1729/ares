@@ -11085,6 +11085,18 @@ abstract class AppLocalizations {
   /// **'Keeps the connection open in the background until the reply finishes, with a quiet notification'**
   String get ng_keep_running_hint;
 
+  /// Settings > Background work: row that opens the server push setup under Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications when Ares is closed'**
+  String get ng_misc_push_shortcut_title;
+
+  /// Settings > Background work: explains that the keep-alive switch only covers a reply in progress and that push setup lives under Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'The switch above only keeps a reply you started running. To be notified after Ares is closed, set up server push under Notifications.'**
+  String get ng_misc_push_shortcut_hint;
+
   /// No description provided for @ng_battery_settings.
   ///
   /// In en, this message translates to:

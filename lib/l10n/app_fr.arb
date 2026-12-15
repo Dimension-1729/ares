@@ -1896,6 +1896,8 @@
   "ng_notify_requests_hint": "Une notification lorsque l’agent attend votre réponse, avec les boutons « Autoriser une fois » et « Refuser »",
   "ng_keep_running": "Rester connecté pendant la génération d’une réponse",
   "ng_keep_running_hint": "Maintient la connexion en arrière-plan jusqu’à la fin de la réponse, avec une notification discrète",
+  "ng_misc_push_shortcut_title": "Notifications quand Ares est fermé",
+  "ng_misc_push_shortcut_hint": "L'interrupteur ci-dessus ne fait que poursuivre une réponse que vous avez lancée. Pour être averti quand Ares est fermé, configurez les notifications push du serveur dans Notifications.",
   "ng_battery_settings": "Optimisation de la batterie",
   "ng_battery_settings_hint": "Autorisez Ares à fonctionner en arrière-plan pour recevoir les notifications à temps",
   "ng_send_test_notification": "Envoyer une notification de test",

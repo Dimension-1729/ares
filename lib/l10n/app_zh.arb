@@ -1896,6 +1896,8 @@
   "ng_notify_requests_hint": "代理程式等待您回應時提醒您，並提供「允許一次」和「拒絕」選項",
   "ng_keep_running": "回覆執行期間保持連線",
   "ng_keep_running_hint": "在背景保持連線，直到回覆完成，並顯示一則靜音通知",
+  "ng_misc_push_shortcut_title": "Ares 关闭时的通知",
+  "ng_misc_push_shortcut_hint": "上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。",
   "ng_battery_settings": "電池最佳化",
   "ng_battery_settings_hint": "允許 Ares 在背景執行，讓通知準時送達",
   "ng_send_test_notification": "傳送測試通知",

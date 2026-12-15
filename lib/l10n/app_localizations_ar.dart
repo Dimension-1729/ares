@@ -6601,6 +6601,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'يبقى الاتصال مفتوحًا في الخلفية حتى يكتمل الردّ، ويظهر إشعار صامت خلال ذلك';
 
   @override
+  String get ng_misc_push_shortcut_title => 'الإشعارات عندما يكون Ares مغلقًا';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'المفتاح أعلاه يُبقي فقط ردًا بدأته قيد التشغيل. لتلقي الإشعارات بعد إغلاق Ares، فعّل الإشعارات من الخادم ضمن الإشعارات.';
+
+  @override
   String get ng_battery_settings => 'تحسين استهلاك البطارية';
 
   @override

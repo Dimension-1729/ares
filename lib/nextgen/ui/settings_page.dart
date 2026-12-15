@@ -544,6 +544,15 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 id: 'ng.notifications',
                 category: SettingsCategory.notifications,
                 title: (l) => l.ng_notifications,
+                // Background work links here: push enrolment (#543).
+                targets: [
+                  if (!conn.isLocalDevice)
+                    SettingsTarget(
+                      'ng.notifications.server_push',
+                      (l) => l.ng_notify_section_server,
+                      const ValueKey('ng-notify-server-push'),
+                    ),
+                ],
                 // The NextGen notification panel lost its mount when settings
                 // moved into scoped categories (only Classic registered one).
                 builder: (_) => const NgNotificationSettings(),
@@ -1546,7 +1555,10 @@ class NgNotificationSettings extends StatelessWidget {
             // Server push via Nous's connector plugin and the Ares relay. Not
             // for the on-device loopback: there is no second device to push to.
             if (!scope.connection.isLocalDevice) ...[
-              NgSectionLabel(ngL.ng_notify_section_server),
+              NgSectionLabel(
+                ngL.ng_notify_section_server,
+                key: const ValueKey('ng-notify-server-push'),
+              ),
               // The connector's push relay is Android-only (ConnectorPush
               // returns early elsewhere), so other platforms show only the
               // activity share, which any gateway notification plugin reads.

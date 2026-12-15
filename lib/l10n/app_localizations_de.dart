@@ -6660,6 +6660,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Hält die Verbindung im Hintergrund offen, bis die Antwort fertig ist, und zeigt eine unaufdringliche Benachrichtigung';
 
   @override
+  String get ng_misc_push_shortcut_title =>
+      'Benachrichtigungen, wenn Ares geschlossen ist';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'Der Schalter oben hält nur eine von dir gestartete Antwort am Laufen. Um auch bei geschlossenem Ares benachrichtigt zu werden, richte Server-Push unter Benachrichtigungen ein.';
+
+  @override
   String get ng_battery_settings => 'Akkuoptimierung';
 
   @override

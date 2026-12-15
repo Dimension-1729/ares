@@ -2913,6 +2913,14 @@
   "ng_notify_requests_hint": "A heads-up when the agent waits on you, with Allow once and Deny",
   "ng_keep_running": "Stay connected while a reply runs",
   "ng_keep_running_hint": "Keeps the connection open in the background until the reply finishes, with a quiet notification",
+  "ng_misc_push_shortcut_title": "Notifications when Ares is closed",
+  "@ng_misc_push_shortcut_title": {
+    "description": "Settings > Background work: row that opens the server push setup under Notifications."
+  },
+  "ng_misc_push_shortcut_hint": "The switch above only keeps a reply you started running. To be notified after Ares is closed, set up server push under Notifications.",
+  "@ng_misc_push_shortcut_hint": {
+    "description": "Settings > Background work: explains that the keep-alive switch only covers a reply in progress and that push setup lives under Notifications."
+  },
   "ng_battery_settings": "Battery optimisation",
   "ng_battery_settings_hint": "Let Ares run in the background so notifications arrive on time",
   "ng_send_test_notification": "Send a test notification",

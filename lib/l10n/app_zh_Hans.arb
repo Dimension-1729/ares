@@ -1896,6 +1896,8 @@
   "ng_notify_requests_hint": "智能体等待你处理时提醒你，并提供“允许一次”和“拒绝”选项",
   "ng_keep_running": "回复生成期间保持连接",
   "ng_keep_running_hint": "在后台保持连接，直到回复完成，并显示一条静默通知",
+  "ng_misc_push_shortcut_title": "Ares 关闭时的通知",
+  "ng_misc_push_shortcut_hint": "上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。",
   "ng_battery_settings": "电池优化",
   "ng_battery_settings_hint": "允许 Ares 在后台运行，以便及时收到通知",
   "ng_send_test_notification": "发送测试通知",

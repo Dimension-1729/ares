@@ -2,8 +2,23 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../services/background_work_prefs.dart';
+import '../settings/settings_browser.dart';
 
-enum BackgroundPushSettings { connector, classic }
+/// Where this device enrols for server push, which (unlike the keep-alive
+/// switch) notifies after Ares is closed.
+enum BackgroundPushSettings {
+  /// NextGen: Notifications → Server push (Hermes Mobile connector).
+  connector('ng.notifications.server_push'),
+
+  /// Without NextGen's notification panel: Notifications → Background
+  /// notifications.
+  classic('notifications.push');
+
+  const BackgroundPushSettings(this.settingsTarget);
+
+  /// The [SettingsBrowser] item or target id the shortcut opens.
+  final String settingsTarget;
+}
 
 /// Device-local controls, intentionally independent of dashboard/model reads.
 class BackgroundWorkSettings extends StatefulWidget {
@@ -79,22 +94,25 @@ class _BackgroundWorkSettingsState extends State<BackgroundWorkSettings> {
               Text(context.l10n.background_work_description),
               const SizedBox(height: 8),
               Text(context.l10n.background_work_limits),
-              if (widget.pushSettings != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  widget.pushSettings == BackgroundPushSettings.connector
-                      ? '${context.l10n.notifications} → '
-                            '${context.l10n.ng_notify_section_server} → '
-                            '${context.l10n.ng_connector_title}'
-                      : '${context.l10n.notifications} → '
-                            '${context.l10n.rel_svc_push_background_notifications}',
-                ),
-              ],
               const SizedBox(height: 8),
               Text(context.l10n.background_work_disclosure),
             ],
           ),
         ),
+        if (widget.pushSettings case final push?) ...[
+          const Divider(height: 1),
+          // The keep-alive switch is turn-scoped; notifications after Ares is
+          // closed need server push, which lives under Notifications (#543).
+          ListTile(
+            key: const ValueKey('background-work-push-shortcut'),
+            leading: const Icon(Icons.notifications_active_outlined),
+            title: Text(context.l10n.ng_misc_push_shortcut_title),
+            subtitle: Text(context.l10n.ng_misc_push_shortcut_hint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () =>
+                SettingsBrowser.openTarget(context, push.settingsTarget),
+          ),
+        ],
         const Divider(height: 1),
         ListTile(
           leading: const Icon(Icons.battery_saver_outlined),

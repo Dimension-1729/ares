@@ -6454,6 +6454,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '응답이 완료될 때까지 백그라운드에서 연결을 유지하며 조용한 알림을 표시합니다';
 
   @override
+  String get ng_misc_push_shortcut_title => 'Ares가 닫혀 있을 때 알림';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '위 스위치는 시작한 답장이 계속 진행되도록만 합니다. Ares를 닫은 뒤에도 알림을 받으려면 알림에서 서버 푸시를 설정하세요.';
+
+  @override
   String get ng_battery_settings => '배터리 최적화';
 
   @override

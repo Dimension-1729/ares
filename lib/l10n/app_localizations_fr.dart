@@ -6674,6 +6674,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Maintient la connexion en arrière-plan jusqu’à la fin de la réponse, avec une notification discrète';
 
   @override
+  String get ng_misc_push_shortcut_title =>
+      'Notifications quand Ares est fermé';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'L\'interrupteur ci-dessus ne fait que poursuivre une réponse que vous avez lancée. Pour être averti quand Ares est fermé, configurez les notifications push du serveur dans Notifications.';
+
+  @override
   String get ng_battery_settings => 'Optimisation de la batterie';
 
   @override

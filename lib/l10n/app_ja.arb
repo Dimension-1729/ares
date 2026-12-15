@@ -1896,6 +1896,8 @@
   "ng_notify_requests_hint": "エージェントがあなたの対応を待っているときに通知します。「今回のみ許可」と「拒否」を選べます",
   "ng_keep_running": "返信の生成中も接続を維持",
   "ng_keep_running_hint": "返信が完了するまでバックグラウンドで接続を維持し、目立たない通知を表示します",
+  "ng_misc_push_shortcut_title": "Ares を閉じているときの通知",
+  "ng_misc_push_shortcut_hint": "上のスイッチは、開始した返信を続けるだけです。Ares を閉じた後も通知を受け取るには、「通知」でサーバープッシュを設定してください。",
   "ng_battery_settings": "バッテリー最適化",
   "ng_battery_settings_hint": "通知が遅れず届くよう、Aresのバックグラウンド実行を許可します",
   "ng_send_test_notification": "テスト通知を送信",

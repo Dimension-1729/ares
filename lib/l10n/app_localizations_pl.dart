@@ -6657,6 +6657,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Utrzymuje połączenie w tle do końca odpowiedzi, z cichym powiadomieniem';
 
   @override
+  String get ng_misc_push_shortcut_title =>
+      'Powiadomienia, gdy Ares jest zamknięty';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'Przełącznik powyżej tylko podtrzymuje rozpoczętą przez Ciebie odpowiedź. Aby dostawać powiadomienia po zamknięciu Ares, skonfiguruj push z serwera w sekcji Powiadomienia.';
+
+  @override
   String get ng_battery_settings => 'Optymalizacja baterii';
 
   @override
