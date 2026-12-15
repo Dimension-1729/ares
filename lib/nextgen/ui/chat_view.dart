@@ -587,9 +587,14 @@ class _NgChatViewState extends State<NgChatView>
     _pauseReplyFollowing();
     _followReply = true;
     _pinLatestTail = true;
+    final navigation = _transcriptNavigation;
     if (chat.viewingHistoryWindow) {
       unawaited(
         chat.returnToLatest().then((_) {
+          // The reload may land after the reader has already navigated
+          // (e.g. swiped back up mid-fetch); only pin if nothing moved
+          // since the jump, or the stale pin yanks them to the bottom.
+          if (!mounted || navigation != _transcriptNavigation) return;
           if (_scroll.hasClients) {
             _scroll.jumpTo(_scroll.position.minScrollExtent);
           }

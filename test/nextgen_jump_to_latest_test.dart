@@ -2,6 +2,7 @@
 // last message, not the last prompt anchor. The timeline is prompt-scoped by
 // construction, so the landing pin has to be explicit on both surfaces (the
 // scrubber dialog and the history-window banner).
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -52,8 +53,8 @@ class _FakeDashboard extends DashboardClient {
   }) => handler(method, endpoint, queryParameters);
 }
 
-_FakeDashboard _tailServingDashboard() => _FakeDashboard(
-  (method, endpoint, query) async {
+_FakeDashboard _tailServingDashboard({Completer<void>? tailGate}) =>
+    _FakeDashboard((method, endpoint, query) async {
     if (endpoint == 'sessions/s1/timeline') {
       return http.Response(
         jsonEncode({
@@ -90,15 +91,15 @@ _FakeDashboard _tailServingDashboard() => _FakeDashboard(
             {
               'id': 2,
               'role': 'assistant',
-              'content': 'Old reply from around page',
+              'content': 'Old reply from around page. ' * 8,
             },
             {'id': 3, 'role': 'user', 'content': 'Second prompt'},
-            {'id': 4, 'role': 'assistant', 'content': 'Second reply'},
+            {'id': 4, 'role': 'assistant', 'content': 'Second reply. ' * 8},
             {'id': 5, 'role': 'user', 'content': 'Third prompt'},
             {
               'id': 6,
               'role': 'assistant',
-              'content': 'Third reply in the window',
+              'content': 'Third reply in the window. ' * 8,
             },
           ],
           'pagination': {
@@ -119,7 +120,10 @@ _FakeDashboard _tailServingDashboard() => _FakeDashboard(
     if (endpoint == 'sessions/s1/messages') {
       // The tail page reloadTranscript() fetches: the newest turn is a
       // multi-bubble reply, so landing on the last prompt alone would leave
-      // the final bubble below the fold.
+      // the final bubble below the fold. When a tailGate is supplied the
+      // fetch stays pending until the gate completes, so a test can swipe
+      // mid-reload (issue #562 bounce regression).
+      if (tailGate != null) await tailGate.future;
       return http.Response(
         jsonEncode({
           'session_id': 's1',
