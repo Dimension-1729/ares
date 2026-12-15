@@ -124,7 +124,7 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         )
         self.assertEqual(
             manifest["runner_sha256"],
-            "15c94a996af6d6e375acf7132b812b632cda0ab49000c8ae354342b111881707",
+            "3bc4f0987bf412e58427af094e60573c2ff5c4879a2a74d1b5de085ea5108b5b",
         )
         prev = re.findall(r"^## \[([^\]]+)\]", (ROOT / "CHANGELOG.md").read_text(), re.M)
         if prev and len(prev) > 1:

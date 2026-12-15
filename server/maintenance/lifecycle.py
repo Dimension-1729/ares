@@ -409,6 +409,15 @@ class Lifecycle:
             capture_output=True,
             timeout=100,
         )
+        if result.returncode != 0:
+            # Kept for the caller's local refusal note. Never sent to the App.
+            self.last_cli_refusal = {
+                "args": list(args),
+                "returncode": result.returncode,
+                "stderr": bytes(result.stderr or b"")[-2000:].decode(
+                    "utf-8", "replace"
+                ),
+            }
         self.require(result.returncode == 0, "native_cli_refused")
 
     def _service(self, service):
@@ -700,7 +709,14 @@ class Lifecycle:
         self.idle()
         self.require(not previous or previous == self.admitted, "consumers_changed")
         # Preserve native non-TTY busy/session guards. NEVER --yes/--interrupt.
-        self.cli("gateway", "stop")
+        try:
+            self.cli("gateway", "stop")
+        except Exception as error:
+            if str(error) != "native_cli_refused":
+                raise
+            # The FIRST stop command said no (work started after the idle
+            # check). Nothing has been stopped yet; the caller verifies that.
+            self.require(False, "gateway_stop_refused")
         for service in self.services:
             if service["role"] == "gateway" and self.kind == "launchd":
                 # The native CLI normally unloads it. For a declared wrapper

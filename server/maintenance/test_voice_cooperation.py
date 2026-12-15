@@ -347,6 +347,15 @@ class _VoiceLifecycleHarness:
         self.stop_calls += 1
         if self.on_apply_stop_fail:
             raise self.runner.Refused("stop_refused")
+        if getattr(self, "gateway_stop_refusals", 0) > 0:
+            # The CLI's own busy guard said no: nothing is stopped.
+            self.gateway_stop_refusals -= 1
+            self.last_cli_refusal = {
+                "args": ["gateway", "stop"],
+                "returncode": 1,
+                "stderr": "Refusing to stop: 1 cron job running",
+            }
+            raise self.runner.Refused("gateway_stop_refused")
         self.root_state = "stopped"
 
     def start(self):

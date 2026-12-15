@@ -27,14 +27,7 @@ enum MaintenanceOperation {
   cancelQueue,
 }
 
-enum MaintenanceQueueState {
-  queued,
-  running,
-  done,
-  failed,
-  expired,
-  cancelled,
-}
+enum MaintenanceQueueState { queued, running, done, failed, expired, cancelled }
 
 enum MaintenanceState {
   inspected,
@@ -142,8 +135,9 @@ class MaintenanceQueueStatus {
     final action = raw['action'];
     if (action is! String || !_uuidRe.hasMatch(action)) return null;
     final rawLinked = raw['linked_action'];
-    final linkedAction =
-        rawLinked is String && _uuidRe.hasMatch(rawLinked) ? rawLinked : action;
+    final linkedAction = rawLinked is String && _uuidRe.hasMatch(rawLinked)
+        ? rawLinked
+        : action;
     final state = switch (raw['state']) {
       'queued' => MaintenanceQueueState.queued,
       'running' => MaintenanceQueueState.running,
@@ -154,8 +148,7 @@ class MaintenanceQueueStatus {
       _ => null,
     };
     if (state == null) return null;
-    DateTime? parseTime(Object? v) =>
-        v is String ? DateTime.tryParse(v) : null;
+    DateTime? parseTime(Object? v) => v is String ? DateTime.tryParse(v) : null;
     String? parseReason(Object? v) =>
         v is String && _reasonRe.hasMatch(v) ? v : null;
     var linkedVoiceWasRunning = false;
@@ -184,10 +177,9 @@ class MaintenanceQueueStatus {
       lastWaitingReason: parseReason(raw['last_waiting_reason']),
       outcome: parseReason(raw['outcome']),
       linkedState: parseReason(raw['linked_state']),
-      linkedPid:
-          raw['linked_pid'] is int && (raw['linked_pid'] as int) > 1
-              ? raw['linked_pid'] as int
-              : null,
+      linkedPid: raw['linked_pid'] is int && (raw['linked_pid'] as int) > 1
+          ? raw['linked_pid'] as int
+          : null,
       linkedVoiceWasRunning: linkedVoiceWasRunning,
       linkedVoiceState: linkedVoiceState,
     );
@@ -447,7 +439,10 @@ class MaintenanceReceipt {
       final onlyRootBusy = _reasonsOnlyRootBusy(reasons);
       var queueEligible = false;
       var voiceQueueEligible = false;
-      if (reasonsValid && bindingDigest != null && !queueActive && onlyRootBusy) {
+      if (reasonsValid &&
+          bindingDigest != null &&
+          !queueActive &&
+          onlyRootBusy) {
         if (data['queue_eligible'] is bool) {
           queueEligible =
               data['queue_eligible'] == true &&
@@ -1149,7 +1144,17 @@ class ServerMaintenanceController {
         if (receipt.state == MaintenanceState.terminalVerified) {
           throw const FormatException('unexpected_terminal_receipt');
         }
-        if (ledger['voiceWasRunning'] == true && !receipt.voiceWasRunning) {
+        // A queue that ended with no action left on the server has nothing to
+        // restore from, so a missing Voice block is expected there and must
+        // not hold this device's ledger for ever.
+        final queueEndedWithoutAction =
+            receipt.state == MaintenanceState.queueCancelled ||
+            receipt.state == MaintenanceState.queueExpired ||
+            (receipt.state == MaintenanceState.queueFailed &&
+                receipt.queue?.linkedState == null);
+        if (ledger['voiceWasRunning'] == true &&
+            !receipt.voiceWasRunning &&
+            !queueEndedWithoutAction) {
           throw const FormatException('voice_receipt_missing');
         }
         if (receipt.state == MaintenanceState.rolledBackRunning ||
@@ -1203,8 +1208,15 @@ class ServerMaintenanceController {
                 (receipt.state == MaintenanceState.voiceStoppedStaging &&
                     receipt.voiceWasRunning &&
                     receipt.voiceState == MaintenanceVoiceState.stopped),
+          // The server's own answer to THIS Install said its stop was refused
+          // and it returned to the prepared step: nothing was stopped or
+          // written, so Install may be tried again. A later "staged" readback
+          // alone never clears an uncertain Install.
           'apply' =>
-            receipt.state == MaintenanceState.appliedAwaitingActivation,
+            receipt.state == MaintenanceState.appliedAwaitingActivation ||
+                (operation == MaintenanceOperation.apply &&
+                    receipt.state == MaintenanceState.staged &&
+                    receipt.reason == 'gateway_stop_refused'),
           'activate' =>
             receipt.state == MaintenanceState.activatedAwaitingFeature,
           'rollback' => receipt.state == MaintenanceState.rolledBackStopped,

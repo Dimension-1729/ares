@@ -1702,7 +1702,30 @@ class Maintenance:
             )
             value["state"] = "stopping"
             replace(receipt_path, canonical(value))
-            host.stop()
+            try:
+                host.stop()
+            except Refused as error:
+                if str(error) != "gateway_stop_refused":
+                    raise
+                # The gateway's own guard refused the stop before anything was
+                # stopped. Only when the SAME gateway is provably still running
+                # and Core is untouched does the action return to "staged";
+                # any doubt leaves "stopping" exactly as before.
+                try:
+                    still = host.running()
+                    self.baseline(
+                        host,
+                        current_action=action,
+                        expected_prior_action=prior_action,
+                    )
+                    self.preserved(value)
+                    unchanged = still == value.get("pid")
+                except Exception:
+                    unchanged = False
+                if unchanged:
+                    value["state"] = "staged"
+                    replace(receipt_path, canonical(value))
+                raise
             self.preserved(value)
         with self.stopped_lock(host):
             # Fence producer/user read races between prior validation, stop, and
@@ -1765,6 +1788,63 @@ class Maintenance:
             )
             replace(receipt_path, canonical(value))
         return value
+
+    def _write_refusal_note(self, host, action):
+        """Keep the CLI's own refusal text beside the queue. Local file only."""
+        try:
+            note = getattr(host, "last_cli_refusal", None)
+            if not isinstance(note, dict):
+                return
+            data = canonical(
+                {
+                    "action": action,
+                    "at": _iso_utc(int(self._clock())),
+                    "args": note.get("args"),
+                    "returncode": note.get("returncode"),
+                    "stderr": note.get("stderr"),
+                }
+            )
+            path = self.queue_dir / "last-refusal.json"
+            if path.exists() or path.is_symlink():
+                owned(path)
+                replace(path, data, 0o600)
+            else:
+                write_new(path, data, 0o600)
+        except Exception:
+            pass
+
+    def _discard_staged_action(self, action):
+        """Remove a staged action that never stopped anything or wrote Core.
+
+        Only the files staging itself created are removed, and only while the
+        receipt still says "staged" with no paused Voice. Returns True when the
+        directory is gone, so the queue can stage afresh later.
+        """
+        try:
+            directory = self.store / action
+            owned(directory, directory=True)
+            rec = json.loads(read(directory / "receipt.json"))
+            voice = rec.get("voice") if isinstance(rec, dict) else None
+            if (
+                not isinstance(rec, dict)
+                or rec.get("action") != action
+                or rec.get("state") != "staged"
+                or (isinstance(voice, dict) and voice.get("was_running") is True)
+            ):
+                return False
+            names = sorted(p.name for p in directory.iterdir())
+            staged = re.compile(r"^(receipt\.json|manifest\.json|LICENSE|NOTICE|backup-[0-9]{1,4})$")
+            if not all(staged.fullmatch(name) for name in names):
+                return False
+            for name in names:
+                if name != "receipt.json":
+                    owned(directory / name)
+                    (directory / name).unlink()
+            (directory / "receipt.json").unlink()
+            directory.rmdir()
+            return True
+        except Exception:
+            return False
 
     def _safe_uninstall_queue_job(self, host=None):
         try:
@@ -2070,6 +2150,35 @@ class Maintenance:
             self._run("apply", action)
         except Exception as err:
             reason = str(err) if isinstance(err, Refused) else "operation_unknown"
+            if reason == "gateway_stop_refused":
+                self._write_refusal_note(host, action)
+            current = self._read_action_receipt_readonly(action)
+            if isinstance(current, dict) and current.get("state") == "staged":
+                # Nothing was stopped and Core was not written.
+                if use_voice:
+                    # Bring Voice back; the action ends as a verified no-op
+                    # ("cancelled_voice_restored") that never blocks later ones.
+                    try:
+                        self._run("restoreVoice", action)
+                    except Exception:
+                        pass
+                elif self._discard_staged_action(action):
+                    if reason == "gateway_stop_refused":
+                        # Work began between the idle check and the stop.
+                        # Wait and try again on the next tick.
+                        queue_rec["state"] = "queued"
+                        queue_rec["last_waiting_reason"] = reason
+                        queue_rec["last_check_at"] = _iso_utc(int(self._clock()))
+                        self._write_queue_record(queue_rec)
+                        return {
+                            "schema": 1,
+                            "action": action,
+                            "state": "queued",
+                            "source": SOURCE,
+                            "payload": PAYLOAD_SHA256,
+                            "reason": reason,
+                            "queue": _queue_public_summary(queue_rec),
+                        }
             return _fail_terminal(reason)
 
         # Step 3: activate (on verification failure, run consented rollback path)

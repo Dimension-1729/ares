@@ -266,11 +266,13 @@ class LaunchdFrameworkTest(unittest.TestCase):
         with patch.object(
             self.host, "cli", side_effect=self.runner.Refused("native_cli_refused")
         ):
-            with self.assertRaisesRegex(self.runner.Refused, "native_cli_refused"):
+            with self.assertRaisesRegex(self.runner.Refused, "gateway_stop_refused"):
                 self.fixture.engine.run("apply", self.fixture.action)
         self.fixture.engine.hashes("old")
+        # The same gateway is still running, so the action is back at "staged"
+        # and can be applied later instead of being stuck at "stopping".
         self.assertEqual(
-            self.fixture.engine.run("receipt", self.fixture.action)["state"], "stopping"
+            self.fixture.engine.run("receipt", self.fixture.action)["state"], "staged"
         )
 
     def test_separate_activation_bootstraps_both_frozen_definitions_once(self):

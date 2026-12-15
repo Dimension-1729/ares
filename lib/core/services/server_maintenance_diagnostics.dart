@@ -256,6 +256,7 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'queue_already_pending' ||
       'queue_running' ||
       'active_turns' ||
+      'gateway_stop_refused' ||
       'unknown_work' => MaintenanceBackendReasonGroup.busy,
       'other_gateway_running' ||
       'unknown_other_gateway' ||
@@ -268,7 +269,6 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'foreign_process' ||
       'unsupported_platform' ||
       'native_probe_unknown' ||
-      'native_cli_refused' ||
       'queue_runner_hash_mismatch' ||
       'queue_runner_path_mismatch' ||
       'invalid_queue_record' ||
@@ -278,6 +278,7 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'unknown_source' ||
       'hash_mismatch' => MaintenanceBackendReasonGroup.baselineMismatch,
       'not_stopped' ||
+      'native_cli_refused' ||
       'stop_readback_unknown' ||
       'activation_readback_unknown' =>
         MaintenanceBackendReasonGroup.lifecycleUnconfirmed,

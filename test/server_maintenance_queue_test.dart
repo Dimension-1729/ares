@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/screens/server_maintenance_screen.dart';
 import 'package:hermes_android/core/services/managed_server_installer.dart';
 import 'package:hermes_android/core/services/server_maintenance.dart';
+import 'package:hermes_android/core/services/server_maintenance_diagnostics.dart';
 import 'package:hermes_android/core/services/server_maintenance_release.dart';
 import 'package:hermes_android/core/workspace/ssh_terminal_dialog.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
@@ -463,7 +464,10 @@ void main() {
         ),
       };
       await tapAndConfirm(tester, const Key('maintenance-receipt'));
-      expect(find.byKey(const Key('maintenance-queue-outcome')), findsOneWidget);
+      expect(
+        find.byKey(const Key('maintenance-queue-outcome')),
+        findsOneWidget,
+      );
       expect(
         find.text(
           l.maint_queue_outcome_failed(l.maintenance_ux_reason_lifecycle),
@@ -565,11 +569,7 @@ void main() {
       final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
       for (final key in requiredKeys) {
         final value = data[key];
-        expect(
-          value,
-          isA<String>(),
-          reason: 'Missing $key in ${file.path}',
-        );
+        expect(value, isA<String>(), reason: 'Missing $key in ${file.path}');
         expect(
           (value as String).trim(),
           isNotEmpty,
@@ -579,64 +579,202 @@ void main() {
     }
   });
 
-  test('controller enforces queue_not_eligible and voice_consent_required', () async {
-    final ctrl = makeController();
+  test(
+    'controller enforces queue_not_eligible and voice_consent_required',
+    () async {
+      final ctrl = makeController();
+      const host = ManagedServerHost(_targetHost, 22, 'sam', _validPin);
+      final notEligible = MaintenanceReceipt(
+        '11111111-2222-4333-8444-555555555555',
+        MaintenanceState.inspected,
+        pid: 12345,
+        voiceCooperation: MaintenanceVoiceCooperation.unsupported,
+        readinessReasons: const ['other_gateway_running'],
+        hostIdentity: host.identity,
+        bindingDigest: 'a' * 64,
+        queueEligible: false,
+        voiceQueueEligible: false,
+      );
+      await expectLater(
+        ctrl.run(
+          operation: MaintenanceOperation.queueWhenIdle,
+          host: host,
+          password: 'pw',
+          consent: true,
+          verifiedInspection: notEligible,
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            'queue_not_eligible',
+          ),
+        ),
+      );
+      final rootBusyNoVoice = MaintenanceReceipt(
+        '11111111-2222-4333-8444-555555555555',
+        MaintenanceState.inspected,
+        pid: 12345,
+        voiceCooperation: MaintenanceVoiceCooperation.busy,
+        readinessReasons: const ['root_busy'],
+        hostIdentity: host.identity,
+        bindingDigest: 'a' * 64,
+        queueEligible: true,
+        voiceQueueEligible: false,
+      );
+      await expectLater(
+        ctrl.run(
+          operation: MaintenanceOperation.queueWhenIdleWithVoice,
+          host: host,
+          password: 'pw',
+          consent: true,
+          voiceConsent: true,
+          verifiedInspection: rootBusyNoVoice,
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            'voice_consent_required',
+          ),
+        ),
+      );
+      expect(channel.operations, isEmpty);
+    },
+  );
+
+  group('5.4.1 refused gateway stop', () {
     const host = ManagedServerHost(_targetHost, 22, 'sam', _validPin);
-    final notEligible = MaintenanceReceipt(
-      '11111111-2222-4333-8444-555555555555',
-      MaintenanceState.inspected,
-      pid: 12345,
-      voiceCooperation: MaintenanceVoiceCooperation.unsupported,
-      readinessReasons: const ['other_gateway_running'],
-      hostIdentity: host.identity,
-      bindingDigest: 'a' * 64,
-      queueEligible: false,
-      voiceQueueEligible: false,
-    );
-    await expectLater(
-      ctrl.run(
-        operation: MaintenanceOperation.queueWhenIdle,
+    const action = '11111111-2222-4333-8444-555555555555';
+
+    Future<void> seedLedger(Map<String, dynamic> extra) async {
+      SharedPreferences.setMockInitialValues({
+        _ledgerKey(_scope): jsonEncode({
+          'identity': host.identity,
+          'action': action,
+          'source': maintenanceSource,
+          'payload': maintenancePayloadSha256,
+          'base': maintenanceBase,
+          ...extra,
+        }),
+      });
+    }
+
+    test('a failed queue with no action left releases a ledger that '
+        'remembered paused Voice', () async {
+      await seedLedger({
+        'state': MaintenanceState.unknown.name,
+        'uncertain': true,
+        'operation': 'queueWhenIdleWithVoice',
+        'voiceWasRunning': true,
+        'voiceState': MaintenanceVoiceState.paused.name,
+      });
+      channel.handler = (op, a) => {
+        'state': 'queue_failed',
+        'reason': 'native_cli_refused',
+        'queue': _queuePayload(
+          action: a,
+          state: 'failed',
+          voice: true,
+          outcome: 'native_cli_refused',
+        ),
+      };
+      final receipt = await makeController().run(
+        operation: MaintenanceOperation.receipt,
         host: host,
         password: 'pw',
         consent: true,
-        verifiedInspection: notEligible,
-      ),
-      throwsA(
-        isA<StateError>().having(
-          (e) => e.message,
-          'message',
-          'queue_not_eligible',
-        ),
-      ),
+      );
+      expect(receipt.state, MaintenanceState.queueFailed);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey(_ledgerKey(_scope)), isFalse);
+    });
+
+    test(
+      'a missing Voice block is still refused while the action exists',
+      () async {
+        await seedLedger({
+          'state': MaintenanceState.unknown.name,
+          'uncertain': true,
+          'operation': 'queueWhenIdleWithVoice',
+          'voiceWasRunning': true,
+          'voiceState': MaintenanceVoiceState.paused.name,
+        });
+        channel.handler = (op, a) => {
+          'state': 'queue_failed',
+          'queue': _queuePayload(
+            action: a,
+            state: 'failed',
+            voice: true,
+            outcome: 'native_cli_refused',
+            linkedState: 'stopping',
+          ),
+        };
+        await expectLater(
+          makeController().run(
+            operation: MaintenanceOperation.receipt,
+            host: host,
+            password: 'pw',
+            consent: true,
+          ),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              'voice_receipt_missing',
+            ),
+          ),
+        );
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.containsKey(_ledgerKey(_scope)), isTrue);
+      },
     );
-    final rootBusyNoVoice = MaintenanceReceipt(
-      '11111111-2222-4333-8444-555555555555',
-      MaintenanceState.inspected,
-      pid: 12345,
-      voiceCooperation: MaintenanceVoiceCooperation.busy,
-      readinessReasons: const ['root_busy'],
-      hostIdentity: host.identity,
-      bindingDigest: 'a' * 64,
-      queueEligible: true,
-      voiceQueueEligible: false,
-    );
-    await expectLater(
-      ctrl.run(
-        operation: MaintenanceOperation.queueWhenIdleWithVoice,
+
+    test('Install refused by a busy gateway returns to prepared and can be '
+        'tried again', () async {
+      await seedLedger({
+        'state': MaintenanceState.staged.name,
+        'uncertain': false,
+        'operation': 'stage',
+      });
+      var refuse = true;
+      channel.handler = (op, a) => refuse
+          ? {'state': 'staged', 'pid': 4242, 'reason': 'gateway_stop_refused'}
+          : {'state': 'applied_awaiting_activation', 'pid': 4242};
+      final ctrl = makeController();
+      final first = await ctrl.run(
+        operation: MaintenanceOperation.apply,
         host: host,
         password: 'pw',
         consent: true,
-        voiceConsent: true,
-        verifiedInspection: rootBusyNoVoice,
-      ),
-      throwsA(
-        isA<StateError>().having(
-          (e) => e.message,
-          'message',
-          'voice_consent_required',
-        ),
-      ),
-    );
-    expect(channel.operations, isEmpty);
+      );
+      expect(first.state, MaintenanceState.staged);
+      expect(first.reason, 'gateway_stop_refused');
+      final prefs = await SharedPreferences.getInstance();
+      final ledger =
+          jsonDecode(prefs.getString(_ledgerKey(_scope))!)
+              as Map<String, dynamic>;
+      expect(ledger['uncertain'], isFalse);
+      expect(ledger['state'], MaintenanceState.staged.name);
+      refuse = false;
+      final second = await ctrl.run(
+        operation: MaintenanceOperation.apply,
+        host: host,
+        password: 'pw',
+        consent: true,
+      );
+      expect(second.state, MaintenanceState.appliedAwaitingActivation);
+    });
+
+    test('a refused stop reads as busy, never as an unsupported server', () {
+      expect(
+        classifyBackendReason('gateway_stop_refused'),
+        MaintenanceBackendReasonGroup.busy,
+      );
+      expect(
+        classifyBackendReason('native_cli_refused'),
+        MaintenanceBackendReasonGroup.lifecycleUnconfirmed,
+      );
+    });
   });
 }
