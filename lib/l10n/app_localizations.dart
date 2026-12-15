@@ -37034,6 +37034,66 @@ abstract class AppLocalizations {
   /// **'Shortcut {number}'**
   String ng_sidebar_shortcuts_slot(int number);
 
+  /// Settings > Appearance switch: show each message the assistant sends between tool calls in its own bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate bubble for each message'**
+  String get ng_bubbles_setting_title;
+
+  /// Settings > Appearance: explanation under the separate-bubble switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show each message the assistant sends between tool calls in its own bubble, with its own Copy. Copy all stays in the reply\'s ⋯ menu.'**
+  String get ng_bubbles_setting_subtitle;
+
+  /// Reply overflow menu item: copy the whole assistant turn (every message) to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get ng_bubbles_copy_all;
+
+  /// Tooltip for the assistant reply overflow (⋯) button.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get ng_bubbles_more_actions;
+
+  /// Tooltip for the assistant reply action that opens the emoji reaction strip.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get ng_bubbles_react;
+
+  /// Name of the 👍 reaction (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs up'**
+  String get ng_bubbles_reaction_thumbs_up;
+
+  /// Name of the 👎 reaction (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs down'**
+  String get ng_bubbles_reaction_thumbs_down;
+
+  /// Name of the ✅ reaction: the reply resolved the request (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ng_bubbles_reaction_done;
+
+  /// Name of the 👀 reaction: parked, will look at it (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at it'**
+  String get ng_bubbles_reaction_looking;
+
+  /// Name of the ❓ reaction: please explain again (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get ng_bubbles_reaction_question;
+
   /// What's new item for 5.3.10: Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.
   ///
   /// In en, this message translates to:

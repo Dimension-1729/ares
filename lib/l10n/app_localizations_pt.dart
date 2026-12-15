@@ -23020,6 +23020,37 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title => 'Balão separado para cada mensagem';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Mostra cada mensagem que o assistente envia entre chamadas de ferramentas no seu próprio balão, com o seu próprio Copiar. Copiar tudo continua no menu ⋯ da resposta.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Copiar tudo';
+
+  @override
+  String get ng_bubbles_more_actions => 'Mais ações';
+
+  @override
+  String get ng_bubbles_react => 'Reagir';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Polegar para cima';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Polegar para baixo';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Resolvido';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'A ver';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Pergunta';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: mantenha premido um atalho ou vá a Definições › Conversa e sessões.';
 
@@ -46013,6 +46044,37 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String ng_sidebar_shortcuts_slot(int number) {
     return 'Atalho $number';
   }
+
+  @override
+  String get ng_bubbles_setting_title => 'Balão separado para cada mensagem';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Mostra cada mensagem que o assistente envia entre chamadas de ferramentas em um balão próprio, com seu próprio Copiar. Copiar tudo continua no menu ⋯ da resposta.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Copiar tudo';
+
+  @override
+  String get ng_bubbles_more_actions => 'Mais ações';
+
+  @override
+  String get ng_bubbles_react => 'Reagir';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Joinha';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Não curti';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Resolvido';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Vou olhar';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Pergunta';
 
   @override
   String get whats_new_5310_sidebar_shortcuts =>

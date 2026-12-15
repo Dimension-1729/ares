@@ -17018,6 +17018,16 @@
   "ng_sidebar_shortcuts_fixed": "Więcej i Ustawienia zawsze zostają na pasku bocznym.",
   "ng_sidebar_shortcuts_reset": "Przywróć domyślne",
   "ng_sidebar_shortcuts_slot": "Skrót {number}",
+  "ng_bubbles_setting_title": "Osobny dymek dla każdej wiadomości",
+  "ng_bubbles_setting_subtitle": "Pokazuj każdą wiadomość wysłaną przez asystenta między wywołaniami narzędzi w osobnym dymku z własnym przyciskiem Kopiuj. Kopiuj wszystko zostaje w menu ⋯ odpowiedzi.",
+  "ng_bubbles_copy_all": "Kopiuj wszystko",
+  "ng_bubbles_more_actions": "Więcej działań",
+  "ng_bubbles_react": "Zareaguj",
+  "ng_bubbles_reaction_thumbs_up": "Kciuk w górę",
+  "ng_bubbles_reaction_thumbs_down": "Kciuk w dół",
+  "ng_bubbles_reaction_done": "Załatwione",
+  "ng_bubbles_reaction_looking": "Przyglądam się",
+  "ng_bubbles_reaction_question": "Pytanie",
   "whats_new_5310_sidebar_shortcuts": "Wybierz, co otwierają skróty na pasku bocznym, np. Kanban lub Agenci: przytrzymaj skrót albo przejdź do Ustawienia › Czat i sesje.",
   "whats_new_5310_run_when_idle_sign_in": "Opcja „Uruchom, gdy serwer będzie bezczynny” pojawia się teraz także na serwerach, których panel wymaga logowania."
 }

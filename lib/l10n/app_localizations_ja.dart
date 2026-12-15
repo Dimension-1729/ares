@@ -22044,6 +22044,37 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title => 'メッセージごとに別の吹き出し';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'アシスタントがツール呼び出しの合間に送る各メッセージを、それぞれのコピー付きの吹き出しで表示します。「すべてコピー」は返信の ⋯ メニューにあります。';
+
+  @override
+  String get ng_bubbles_copy_all => 'すべてコピー';
+
+  @override
+  String get ng_bubbles_more_actions => 'その他の操作';
+
+  @override
+  String get ng_bubbles_react => 'リアクション';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'いいね';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'よくない';
+
+  @override
+  String get ng_bubbles_reaction_done => '解決';
+
+  @override
+  String get ng_bubbles_reaction_looking => '確認中';
+
+  @override
+  String get ng_bubbles_reaction_question => '質問';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'サイドバーのショートカットで開く画面（カンバンやエージェントなど）を選べます。ショートカットを長押しするか、設定 › チャットとセッションを開いてください。';
 

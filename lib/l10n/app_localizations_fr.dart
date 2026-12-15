@@ -23093,6 +23093,38 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title =>
+      'Une bulle séparée pour chaque message';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Affiche chaque message envoyé par l’assistant entre deux appels d’outils dans sa propre bulle, avec son propre bouton Copier. Tout copier reste dans le menu ⋯ de la réponse.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Tout copier';
+
+  @override
+  String get ng_bubbles_more_actions => 'Plus d’actions';
+
+  @override
+  String get ng_bubbles_react => 'Réagir';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Pouce levé';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Pouce baissé';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Résolu';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Je regarde';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Question';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Choisissez ce qu’ouvrent les raccourcis de la barre latérale, comme Kanban ou Agents : appui long sur un raccourci, ou Paramètres › Discussion et sessions.';
 

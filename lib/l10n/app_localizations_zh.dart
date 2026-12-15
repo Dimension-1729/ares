@@ -21562,6 +21562,37 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title => '每条消息使用单独气泡';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '将助手在工具调用之间发送的每条消息显示在单独的气泡中，并各自带有复制按钮。“全部复制”仍在回复的 ⋯ 菜单中。';
+
+  @override
+  String get ng_bubbles_copy_all => '全部复制';
+
+  @override
+  String get ng_bubbles_more_actions => '更多操作';
+
+  @override
+  String get ng_bubbles_react => '回应';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '赞';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '踩';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解决';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑问';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       '选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。';
 
@@ -43126,6 +43157,37 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String ng_sidebar_shortcuts_slot(int number) {
     return '快捷方式 $number';
   }
+
+  @override
+  String get ng_bubbles_setting_title => '每条消息使用单独气泡';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '将助手在工具调用之间发送的每条消息显示在单独的气泡中，并各自带有复制按钮。“全部复制”仍在回复的 ⋯ 菜单中。';
+
+  @override
+  String get ng_bubbles_copy_all => '全部复制';
+
+  @override
+  String get ng_bubbles_more_actions => '更多操作';
+
+  @override
+  String get ng_bubbles_react => '回应';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '赞';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '踩';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解决';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑问';
 
   @override
   String get whats_new_5310_sidebar_shortcuts =>
@@ -64703,6 +64765,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String ng_sidebar_shortcuts_slot(int number) {
     return '捷徑 $number';
   }
+
+  @override
+  String get ng_bubbles_setting_title => '每則訊息使用獨立氣泡';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '將助理在工具呼叫之間傳送的每則訊息顯示在獨立的氣泡中，並各自附有複製按鈕。「全部複製」仍在回覆的 ⋯ 選單中。';
+
+  @override
+  String get ng_bubbles_copy_all => '全部複製';
+
+  @override
+  String get ng_bubbles_more_actions => '更多動作';
+
+  @override
+  String get ng_bubbles_react => '回應';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '讚';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '倒讚';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解決';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑問';
 
   @override
   String get whats_new_5310_sidebar_shortcuts =>

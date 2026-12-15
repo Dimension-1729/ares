@@ -23000,6 +23000,37 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get ng_bubbles_setting_title => 'Eigene Blase für jede Nachricht';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Jede Nachricht, die der Assistent zwischen Werkzeugaufrufen sendet, in einer eigenen Blase mit eigenem Kopieren zeigen. „Alles kopieren“ bleibt im ⋯-Menü der Antwort.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Alles kopieren';
+
+  @override
+  String get ng_bubbles_more_actions => 'Weitere Aktionen';
+
+  @override
+  String get ng_bubbles_react => 'Reagieren';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Daumen hoch';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Daumen runter';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Erledigt';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Schaue ich mir an';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Frage';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Wähle, was die Verknüpfungen in der Seitenleiste öffnen, etwa Kanban oder Agenten: Verknüpfung lange drücken oder Einstellungen › Chat & Sitzungen öffnen.';
 

@@ -47,6 +47,7 @@ import 'android_auto_settings.dart';
 import 'phone_use_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
+import 'reply_bubbles_setting.dart';
 import 'sidebar_shortcuts_ui.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
@@ -334,6 +335,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 ),
               ),
             ),
+            ngSeparateReplyBubblesSettingsItem(scope.prefs),
             SettingsItem(
               id: 'ng.chat.hostBrowser',
               category: SettingsCategory.chat,

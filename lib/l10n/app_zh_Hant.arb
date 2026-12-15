@@ -11233,6 +11233,16 @@
   "ng_sidebar_shortcuts_fixed": "「更多」和「設定」一律保留在側邊欄中。",
   "ng_sidebar_shortcuts_reset": "還原預設值",
   "ng_sidebar_shortcuts_slot": "捷徑 {number}",
+  "ng_bubbles_setting_title": "每則訊息使用獨立氣泡",
+  "ng_bubbles_setting_subtitle": "將助理在工具呼叫之間傳送的每則訊息顯示在獨立的氣泡中，並各自附有複製按鈕。「全部複製」仍在回覆的 ⋯ 選單中。",
+  "ng_bubbles_copy_all": "全部複製",
+  "ng_bubbles_more_actions": "更多動作",
+  "ng_bubbles_react": "回應",
+  "ng_bubbles_reaction_thumbs_up": "讚",
+  "ng_bubbles_reaction_thumbs_down": "倒讚",
+  "ng_bubbles_reaction_done": "已解決",
+  "ng_bubbles_reaction_looking": "正在看",
+  "ng_bubbles_reaction_question": "疑問",
   "whats_new_5310_sidebar_shortcuts": "選擇側邊欄捷徑要開啟的頁面，例如看板或智慧代理：長按捷徑，或前往 設定 › 聊天與工作階段。",
   "whats_new_5310_run_when_idle_sign_in": "儀表板需要登入的伺服器現在也會顯示「閒置時執行」。"
 }

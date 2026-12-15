@@ -10275,6 +10275,16 @@
   "ng_sidebar_shortcuts_fixed": "„Mehr“ und „Einstellungen“ bleiben immer in der Seitenleiste.",
   "ng_sidebar_shortcuts_reset": "Auf Standard zurücksetzen",
   "ng_sidebar_shortcuts_slot": "Verknüpfung {number}",
+  "ng_bubbles_setting_title": "Eigene Blase für jede Nachricht",
+  "ng_bubbles_setting_subtitle": "Jede Nachricht, die der Assistent zwischen Werkzeugaufrufen sendet, in einer eigenen Blase mit eigenem Kopieren zeigen. „Alles kopieren“ bleibt im ⋯-Menü der Antwort.",
+  "ng_bubbles_copy_all": "Alles kopieren",
+  "ng_bubbles_more_actions": "Weitere Aktionen",
+  "ng_bubbles_react": "Reagieren",
+  "ng_bubbles_reaction_thumbs_up": "Daumen hoch",
+  "ng_bubbles_reaction_thumbs_down": "Daumen runter",
+  "ng_bubbles_reaction_done": "Erledigt",
+  "ng_bubbles_reaction_looking": "Schaue ich mir an",
+  "ng_bubbles_reaction_question": "Frage",
   "whats_new_5310_sidebar_shortcuts": "Wähle, was die Verknüpfungen in der Seitenleiste öffnen, etwa Kanban oder Agenten: Verknüpfung lange drücken oder Einstellungen › Chat & Sitzungen öffnen.",
   "whats_new_5310_run_when_idle_sign_in": "„Bei Leerlauf ausführen“ erscheint jetzt auch bei Servern, deren Dashboard eine Anmeldung verlangt."
 }

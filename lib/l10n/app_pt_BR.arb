@@ -10275,6 +10275,16 @@
   "ng_sidebar_shortcuts_fixed": "Mais e Configurações sempre ficam na barra lateral.",
   "ng_sidebar_shortcuts_reset": "Restaurar padrão",
   "ng_sidebar_shortcuts_slot": "Atalho {number}",
+  "ng_bubbles_setting_title": "Balão separado para cada mensagem",
+  "ng_bubbles_setting_subtitle": "Mostra cada mensagem que o assistente envia entre chamadas de ferramentas em um balão próprio, com seu próprio Copiar. Copiar tudo continua no menu ⋯ da resposta.",
+  "ng_bubbles_copy_all": "Copiar tudo",
+  "ng_bubbles_more_actions": "Mais ações",
+  "ng_bubbles_react": "Reagir",
+  "ng_bubbles_reaction_thumbs_up": "Joinha",
+  "ng_bubbles_reaction_thumbs_down": "Não curti",
+  "ng_bubbles_reaction_done": "Resolvido",
+  "ng_bubbles_reaction_looking": "Vou olhar",
+  "ng_bubbles_reaction_question": "Pergunta",
   "whats_new_5310_sidebar_shortcuts": "Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: toque e segure um atalho ou acesse Configurações › Conversa e sessões.",
   "whats_new_5310_run_when_idle_sign_in": "\"Executar quando ficar ocioso\" agora aparece em servidores cujo painel exige login."
 }
