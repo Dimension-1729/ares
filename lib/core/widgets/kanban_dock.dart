@@ -154,11 +154,15 @@ class KanbanDockRows extends StatelessWidget {
     required this.style,
     required this.onOpen,
     required this.onShowAll,
+    this.showBlockNotice = true,
   });
   final ChatKanbanDockController dock;
   final KanbanDockStyle style;
   final ValueChanged<ChatKanbanCard> onOpen;
   final VoidCallback onShowAll;
+
+  /// Off when the user turned off "Warn when Kanban is unavailable".
+  final bool showBlockNotice;
 
   @override
   Widget build(BuildContext context) {
@@ -189,18 +193,56 @@ class KanbanDockRows extends StatelessWidget {
               child: Text(l.ng_kanban_show_all(cards.length)),
             ),
           ),
-        if (dock.block case final block?)
+        if (dock.blockNotice case final block? when showBlockNotice)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              kanbanBlockReason(l, block),
-              key: const ValueKey('kanban-dock-reason'),
+            child: KanbanBlockNotice(
+              text: kanbanBlockReason(l, block),
+              textKey: const ValueKey('kanban-dock-reason'),
               style: style.meta.copyWith(color: style.warning),
+              iconColor: style.dim,
+              onDismiss: dock.dismissBlockNotice,
             ),
           ),
       ],
     );
   }
+}
+
+/// Why Kanban is unavailable for a chat, with a compact dismiss (#546).
+class KanbanBlockNotice extends StatelessWidget {
+  const KanbanBlockNotice({
+    super.key,
+    required this.text,
+    required this.style,
+    required this.iconColor,
+    required this.onDismiss,
+    this.textKey,
+  });
+  final String text;
+  final TextStyle style;
+  final Color iconColor;
+  final VoidCallback onDismiss;
+  final Key? textKey;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Expanded(
+        child: Text(text, key: textKey, style: style),
+      ),
+      IconButton(
+        key: const ValueKey('kanban-dock-reason-dismiss'),
+        tooltip: context.sharedL10n.ng_cards_kanban_notice_dismiss,
+        icon: Icon(Icons.close, size: 16, color: iconColor),
+        padding: EdgeInsets.zero,
+        // A compact glyph with a full-size touch target.
+        constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+        onPressed: onDismiss,
+      ),
+    ],
+  );
 }
 
 class _KanbanDockRow extends StatelessWidget {

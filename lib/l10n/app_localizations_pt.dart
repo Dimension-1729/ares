@@ -296,6 +296,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Apenas contagens. Para orientar um subagente, escolha Subagentes ativos na conversa principal ligada.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'A conversa ou a ligação mudou desde que esta lista foi lida. Toque em atualizar para a carregar de novo.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'O gateway indicou uma sessão, um perfil ou uma pasta diferente para esta conversa. Toque em atualizar; se continuar, reabra a conversa.';
+
+  @override
   String get slash_local_arguments =>
       'Este atalho não aceita argumentos aqui. Use os controlos da aplicação; o rascunho foi mantido.';
 
@@ -6692,6 +6700,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_subagent_starting => 'A iniciar…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Concluído · estado não verificado, estado em direto indisponível';
+
+  @override
   String get ng_subagent_running => 'Em execução';
 
   @override
@@ -8686,6 +8698,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'A ligação mudou. Reabra esta conversa para ver o estado em direto dos cartões.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ocultar este aviso nesta conversa';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avisar quando o Kanban não estiver disponível';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Mostra uma linha nas conversas a explicar porque o estado dos cartões Kanban não está em direto.';
 
   @override
   String get ng_bots_tab_roster => 'Equipa';
@@ -23474,6 +23498,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Apenas contagens. Para orientar um subagente, selecione Subagentes ativos na conversa principal conectada.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'A conversa ou a conexão mudou desde que esta lista foi lida. Toque em atualizar para carregá-la de novo.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'O gateway informou uma sessão, um perfil ou uma pasta diferente para esta conversa. Toque em atualizar; se continuar, reabra a conversa.';
+
+  @override
   String get slash_local_arguments =>
       'Este atalho não aceita argumentos aqui. Use os controles do aplicativo; seu rascunho foi mantido.';
 
@@ -29863,6 +29895,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get ng_subagent_starting => 'Iniciando…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Concluído · status não verificado, status ao vivo indisponível';
+
+  @override
   String get ng_subagent_running => 'Em execução';
 
   @override
@@ -31856,6 +31892,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_kanban_block_stale =>
       'A conexão mudou. Reabra este chat para ver o status dos cartões em tempo real.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ocultar este aviso nesta conversa';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avisar quando o Kanban estiver indisponível';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Mostra uma linha nas conversas explicando por que o status dos cartões do Kanban não está ao vivo.';
 
   @override
   String get ng_bots_tab_roster => 'Equipe';

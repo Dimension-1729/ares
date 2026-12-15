@@ -595,6 +595,18 @@ abstract class AppLocalizations {
   /// **'Counts only. To steer a worker, choose Live workers in its attached parent chat.'**
   String get workers_unattached;
 
+  /// Live workers screen: the chat, its live session or the saved connection changed after the list was read.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat or connection changed since this list was read. Tap refresh to load it again.'**
+  String get ng_cards_workers_stale;
+
+  /// Live workers screen: the gateway reported a different session, profile or folder than the chat expected (identity check failed).
+  ///
+  /// In en, this message translates to:
+  /// **'The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.'**
+  String get ng_cards_workers_mismatch;
+
   /// No description provided for @slash_local_arguments.
   ///
   /// In en, this message translates to:
@@ -11163,6 +11175,12 @@ abstract class AppLocalizations {
   /// **'Starting…'**
   String get ng_subagent_starting;
 
+  /// Subagent dock row: the parent transcript reported this delegation finished, but no live status source confirmed it.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished · status unverified, live status unavailable'**
+  String get ng_cards_subagent_status_unverified;
+
   /// No description provided for @ng_subagent_running.
   ///
   /// In en, this message translates to:
@@ -14414,6 +14432,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The connection changed. Reopen this chat to see live card status.'**
   String get ng_kanban_block_stale;
+
+  /// Tooltip for the x on the Kanban-unavailable notice in a chat: hides it for this chat until the reason changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this notice for this chat'**
+  String get ng_cards_kanban_notice_dismiss;
+
+  /// Settings switch title: show a line in chats when Kanban card status cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn when Kanban is unavailable'**
+  String get ng_cards_kanban_notice_setting_title;
+
+  /// Settings switch subtitle for ng_cards_kanban_notice_setting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a line in chats explaining why Kanban card status is not live.'**
+  String get ng_cards_kanban_notice_setting_subtitle;
 
   /// No description provided for @ng_bots_tab_roster.
   ///

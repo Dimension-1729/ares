@@ -298,6 +298,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показано только количество. Чтобы дать указание, выберите «Активные субагенты» в подключённом родительском чате.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'Чат или подключение изменились после загрузки этого списка. Нажмите «Обновить», чтобы загрузить его снова.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'Шлюз сообщил о другом сеансе, профиле или папке для этого чата. Нажмите «Обновить»; если это повторяется, откройте чат заново.';
+
+  @override
   String get slash_local_arguments =>
       'Этот ярлык здесь не поддерживает аргументы. Используйте элементы управления приложения; черновик сохранён.';
 
@@ -6679,6 +6687,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_subagent_starting => 'Запускается…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Завершено · статус не подтверждён, текущий статус недоступен';
+
+  @override
   String get ng_subagent_running => 'Работает';
 
   @override
@@ -8676,6 +8688,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'Подключение изменилось. Откройте этот чат заново, чтобы видеть статус карточек в реальном времени.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Скрыть это уведомление в этом чате';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Предупреждать, когда Kanban недоступен';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Показывать в чатах строку с объяснением, почему статус карточек Kanban не обновляется в реальном времени.';
 
   @override
   String get ng_bots_tab_roster => 'Состав';

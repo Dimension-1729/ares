@@ -172,6 +172,14 @@
   "ng_inline_bot_text_only": "Separate bot turn · text only",
   "workspace_workers": "Live workers",
   "workers_unattached": "Counts only. To steer a worker, choose Live workers in its attached parent chat.",
+  "ng_cards_workers_stale": "The chat or connection changed since this list was read. Tap refresh to load it again.",
+  "@ng_cards_workers_stale": {
+    "description": "Live workers screen: the chat, its live session or the saved connection changed after the list was read."
+  },
+  "ng_cards_workers_mismatch": "The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.",
+  "@ng_cards_workers_mismatch": {
+    "description": "Live workers screen: the gateway reported a different session, profile or folder than the chat expected (identity check failed)."
+  },
   "slash_local_arguments": "This shortcut does not accept arguments here. Use the app controls; your draft was kept.",
   "fallback_title": "Fallback models",
   "fallback_notice": "Tried in order when the main model is unavailable. Changes apply to this profile only; save the complete list explicitly.",
@@ -2986,6 +2994,10 @@
   "ng_subagent": "Subagent",
   "ng_subagent_queued": "Queued",
   "ng_subagent_starting": "Starting…",
+  "ng_cards_subagent_status_unverified": "Finished · status unverified, live status unavailable",
+  "@ng_cards_subagent_status_unverified": {
+    "description": "Subagent dock row: the parent transcript reported this delegation finished, but no live status source confirmed it."
+  },
   "ng_subagent_running": "Running",
   "ng_subagent_done": "Done",
   "ng_subagent_failed": "Failed",
@@ -4245,6 +4257,18 @@
   "ng_kanban_block_insecure": "Kanban needs HTTPS or a local connection, so card status is not live and the board cannot open.",
   "ng_kanban_block_unreachable": "Could not reach Kanban on this gateway. Card status may be out of date.",
   "ng_kanban_block_stale": "The connection changed. Reopen this chat to see live card status.",
+  "ng_cards_kanban_notice_dismiss": "Hide this notice for this chat",
+  "@ng_cards_kanban_notice_dismiss": {
+    "description": "Tooltip for the x on the Kanban-unavailable notice in a chat: hides it for this chat until the reason changes."
+  },
+  "ng_cards_kanban_notice_setting_title": "Warn when Kanban is unavailable",
+  "@ng_cards_kanban_notice_setting_title": {
+    "description": "Settings switch title: show a line in chats when Kanban card status cannot be read."
+  },
+  "ng_cards_kanban_notice_setting_subtitle": "Show a line in chats explaining why Kanban card status is not live.",
+  "@ng_cards_kanban_notice_setting_subtitle": {
+    "description": "Settings switch subtitle for ng_cards_kanban_notice_setting_title."
+  },
   "ng_bots_tab_roster": "Roster",
   "ng_bots_tab_rooms": "Rooms",
   "ng_bots_tab_screen": "Screen",

@@ -303,6 +303,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo se muestran cantidades. Para dirigir un subagente, elige Subagentes activos en el chat principal conectado.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'El chat o la conexión cambió desde que se leyó esta lista. Toca actualizar para cargarla de nuevo.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'El gateway informó de una sesión, un perfil o una carpeta diferentes para este chat. Toca actualizar; si sigue ocurriendo, vuelve a abrir el chat.';
+
+  @override
   String get slash_local_arguments =>
       'Este atajo no admite argumentos aquí. Usa los controles de la aplicación; se conservó tu borrador.';
 
@@ -6693,6 +6701,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_subagent_starting => 'Iniciando…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Terminado · estado sin verificar, estado en directo no disponible';
+
+  @override
   String get ng_subagent_running => 'En ejecución';
 
   @override
@@ -8683,6 +8695,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'La conexión ha cambiado. Vuelve a abrir este chat para ver el estado en vivo de las tarjetas.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ocultar este aviso en este chat';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avisar cuando Kanban no esté disponible';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Muestra una línea en los chats que explica por qué el estado de las tarjetas de Kanban no está en directo.';
 
   @override
   String get ng_bots_tab_roster => 'Equipo';

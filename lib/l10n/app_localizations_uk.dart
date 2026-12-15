@@ -296,6 +296,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показано лише кількість. Щоб дати вказівку, виберіть «Активні субагенти» в підключеному батьківському чаті.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'Чат або з’єднання змінилися після завантаження цього списку. Натисніть «Оновити», щоб завантажити його знову.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'Шлюз повідомив про інший сеанс, профіль або теку для цього чату. Натисніть «Оновити»; якщо це повторюється, відкрийте чат знову.';
+
+  @override
   String get slash_local_arguments =>
       'Цей ярлик тут не підтримує аргументи. Скористайтеся елементами керування застосунку; чернетку збережено.';
 
@@ -6674,6 +6682,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_subagent_starting => 'Запускається…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Завершено · статус не підтверджено, поточний статус недоступний';
+
+  @override
   String get ng_subagent_running => 'Виконується';
 
   @override
@@ -8673,6 +8685,18 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'Підключення змінилося. Відкрийте цей чат знову, щоб бачити стан карток наживо.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Приховати це сповіщення в цьому чаті';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Попереджати, коли Kanban недоступний';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Показувати в чатах рядок із поясненням, чому статус карток Kanban не оновлюється в реальному часі.';
 
   @override
   String get ng_bots_tab_roster => 'Склад';

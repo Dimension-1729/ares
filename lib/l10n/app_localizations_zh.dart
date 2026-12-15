@@ -272,6 +272,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get workers_unattached => '仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。';
 
   @override
+  String get ng_cards_workers_stale => '读取此列表后，聊天或连接已发生变化。点按刷新重新加载。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '网关为此聊天报告了不同的会话、配置文件或文件夹。点按刷新；如果仍然出现，请重新打开聊天。';
+
+  @override
   String get slash_local_arguments => '此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。';
 
   @override
@@ -6362,6 +6369,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_subagent_starting => '啟動中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 状态未验证，实时状态不可用';
+
+  @override
   String get ng_subagent_running => '執行中';
 
   @override
@@ -8225,6 +8235,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_kanban_block_stale => '连接已更改。请重新打开此聊天，以查看卡片的实时状态。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隐藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 不可用时提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
 
   @override
   String get ng_bots_tab_roster => '名单';
@@ -21984,6 +22004,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get workers_unattached => '仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。';
 
   @override
+  String get ng_cards_workers_stale => '读取此列表后，聊天或连接已发生变化。点按刷新重新加载。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '网关为此聊天报告了不同的会话、配置文件或文件夹。点按刷新；如果仍然出现，请重新打开聊天。';
+
+  @override
   String get slash_local_arguments => '此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。';
 
   @override
@@ -28074,6 +28101,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_subagent_starting => '启动中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 状态未验证，实时状态不可用';
+
+  @override
   String get ng_subagent_running => '运行中';
 
   @override
@@ -29937,6 +29967,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_kanban_block_stale => '连接已更改。请重新打开此聊天，以查看卡片的实时状态。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隐藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 不可用时提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
 
   @override
   String get ng_bots_tab_roster => '名单';
@@ -43696,6 +43736,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get workers_unattached => '僅顯示數量。若要引導工作者，請在其所屬的上層聊天中選擇「即時工作者」。';
 
   @override
+  String get ng_cards_workers_stale => '讀取此清單後，聊天或連線已變更。點按重新整理以再次載入。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '閘道為此聊天回報了不同的工作階段、設定檔或資料夾。點按重新整理；如果持續發生，請重新開啟聊天。';
+
+  @override
   String get slash_local_arguments => '此處的快捷指令不支援參數。請使用應用程式中的控制項；草稿已保留。';
 
   @override
@@ -49787,6 +49834,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_subagent_starting => '啟動中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 狀態未驗證，即時狀態無法使用';
+
+  @override
   String get ng_subagent_running => '執行中';
 
   @override
@@ -51655,6 +51705,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_kanban_block_stale => '連線已變更。請重新開啟此聊天，以查看卡片的即時狀態。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隱藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 無法使用時提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中顯示一行說明，解釋 Kanban 卡片狀態為何不是即時的。';
 
   @override
   String get ng_bots_tab_roster => '名單';

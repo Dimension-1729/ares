@@ -307,6 +307,15 @@ void main() {
       await pumpEventQueue();
       expect(chat.lastTurnFailed, isTrue);
     });
+
+    test('an error frame fails the turn, for its notification', () async {
+      gateway.debugEmit(ev(1, 'message.start'));
+      gateway.debugEmit(ev(2, 'error', {'message': 'upstream died'}));
+      await pumpEventQueue();
+      expect(chat.running, isFalse);
+      expect(chat.lastTurnFailed, isTrue);
+      expect(chat.lastTurnInterrupted, isFalse);
+    });
   });
 
   test(
@@ -372,6 +381,86 @@ void main() {
         'last_seen': 2,
       });
       expect(gateway.callsTo('prompt.submit'), isEmpty);
+    },
+  );
+
+  test(
+    'a turn that ended while away does not inherit the last failure',
+    () async {
+      final live = await greetingSocket(_legacyReady);
+      addTearDown(() async {
+        live.socket.close();
+        await live.server.close(force: true);
+      });
+      var resumes = 0;
+      final gateway = FixtureGateway(
+        readyFrame: _legacyReady,
+        liveSocket: live.socket,
+        history: [
+          {'id': 1, 'role': 'user', 'content': 'Say legacy'},
+        ],
+        handlers: {
+          // Resume order: open's attach, the reconnect's attach (turn 2
+          // still running), the reconnect's reconcile (it ended while away —
+          // that gap is what catch-up settles).
+          'session.resume': (_) => {
+            'session_id': 'legacy-runtime-1',
+            'running': resumes++ == 1,
+          },
+          // The link dropped again before the replay could answer.
+          'session.events.since': (_) => throw StateError('Not connected'),
+        },
+      );
+      var finished = 0;
+      final chat = NgChatController(
+        gateway,
+        sessionId: 'stored-legacy',
+        onTurnFinished: () => finished++,
+      );
+      addTearDown(() {
+        chat.dispose();
+        gateway.dispose();
+      });
+      await chat.open();
+
+      // Turn 1 fails live.
+      gateway.debugEmit(
+        WsClient.parseGatewayEvent(
+          _frame(1, 'message.start', null, 'legacy-runtime-1'),
+        )!,
+      );
+      gateway.debugEmit(
+        WsClient.parseGatewayEvent(
+          _frame(2, 'message.complete', {
+            'status': 'error',
+          }, 'legacy-runtime-1'),
+        )!,
+      );
+      await pumpEventQueue(times: 50);
+      expect(chat.lastTurnFailed, isTrue);
+      expect(finished, 1);
+
+      // Turn 2 starts, then the link drops and the turn ends while away.
+      gateway.debugEmit(
+        WsClient.parseGatewayEvent(
+          _frame(3, 'message.start', null, 'legacy-runtime-1'),
+        )!,
+      );
+      await pumpEventQueue();
+      expect(chat.running, isTrue);
+      gateway.rest.rows = [
+        {'id': 1, 'role': 'user', 'content': 'Say legacy'},
+        {'id': 2, 'role': 'assistant', 'content': 'Legacy'},
+      ];
+      gateway.reconnects.add(null);
+      await pumpEventQueue(times: 100);
+
+      // Catch-up settled it: the notification must not report turn 1's
+      // failure for turn 2.
+      expect(chat.running, isFalse);
+      expect(finished, 2);
+      expect(chat.lastTurnFailed, isFalse);
+      expect(chat.lastTurnInterrupted, isFalse);
     },
   );
 

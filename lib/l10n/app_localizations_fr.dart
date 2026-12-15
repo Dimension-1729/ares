@@ -301,6 +301,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Seul le nombre est affiché. Pour guider un sous-agent, choisissez Sous-agents actifs dans la conversation parente connectée.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'La conversation ou la connexion a changé depuis la lecture de cette liste. Touchez Actualiser pour la recharger.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'La passerelle a indiqué une session, un profil ou un dossier différent pour cette conversation. Touchez Actualiser ; si cela continue, rouvrez la conversation.';
+
+  @override
   String get slash_local_arguments =>
       'Ce raccourci n’accepte pas d’arguments ici. Utilisez les commandes de l’application ; votre brouillon a été conservé.';
 
@@ -6711,6 +6719,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ng_subagent_starting => 'Démarrage…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Terminé · statut non vérifié, statut en direct indisponible';
+
+  @override
   String get ng_subagent_running => 'En cours';
 
   @override
@@ -8709,6 +8721,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'La connexion a changé. Rouvrez cette discussion pour voir l’état en direct des cartes.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Masquer cet avis pour cette conversation';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Avertir quand Kanban est indisponible';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Affiche une ligne dans les conversations expliquant pourquoi le statut des cartes Kanban n\'est pas en direct.';
 
   @override
   String get ng_bots_tab_roster => 'Équipe';

@@ -5,6 +5,13 @@
 // (tui_gateway/methods_session_control.py). Parsed leniently: a malformed
 // part is dropped on its own, numbers may arrive as int or float.
 
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+
+import '../../core/models/background_report.dart';
+import '../../core/models/legacy_background_message.dart';
+
 enum NgTodoStatus { pending, inProgress, completed, cancelled }
 
 class NgTodoItem {
@@ -410,9 +417,12 @@ class NgSubagent {
 
   final String id;
   String? parentId;
+  String? delegationId;
+  bool completionUnverified = false;
   String goal;
   NgSubagentStatus status = NgSubagentStatus.running;
   int taskIndex = 0;
+  int? taskCount;
   String? model;
   int? toolCount;
 
@@ -461,11 +471,13 @@ NgSubagent? ngApplySubagentEvent(
       '${str('parent_id') ?? 'root'}:${p['task_index'] ?? 0}:${str('goal') ?? ''}';
   var agent = list.where((a) => a.id == id).firstOrNull;
   final terminal = type == 'subagent.complete';
+  if (agent != null && !agent.status.live && !terminal) return agent;
   if (agent == null) {
     agent = NgSubagent(id, parentId: str('parent_id'));
     list.add(agent);
   }
   agent.parentId = str('parent_id') ?? agent.parentId;
+  agent.delegationId = str('delegation_id') ?? agent.delegationId;
   final goal = str('goal');
   if (goal != null) {
     agent.goal = goal;
@@ -480,6 +492,9 @@ NgSubagent? ngApplySubagentEvent(
       : NgSubagent.eventStatus(p['status'], terminal: terminal);
   if (p['task_index'] is num) {
     agent.taskIndex = (p['task_index'] as num).toInt();
+  }
+  if (p['task_count'] is num) {
+    agent.taskCount = (p['task_count'] as num).toInt();
   }
   agent.model = str('model') ?? agent.model;
   if (p['tool_count'] is num) {
@@ -513,6 +528,7 @@ NgSubagent? ngApplySubagentEvent(
     _ => agent.thinking,
   };
   if (terminal) {
+    agent.completionUnverified = false;
     agent.summary = str('summary') ?? agent.summary;
     agent.finishedAt = DateTime.now();
   }
@@ -520,6 +536,68 @@ NgSubagent? ngApplySubagentEvent(
     agent.durationSeconds = (p['duration_seconds'] as num).toDouble();
   }
   return agent;
+}
+
+/// A complete report settles only its explicitly identified delegation.
+/// This is presentation evidence, not proof of success or board state.
+({String delegationId, int taskCount, String identity})? ngDelegationCompletion(
+  Map<String, dynamic> row,
+) {
+  final report = BackgroundReport.fromMessage(row);
+  if (report == null ||
+      report.kind != BackgroundReportKind.task ||
+      !LegacyBackgroundMessage.isTask(report.body)) {
+    return null;
+  }
+  final header = RegExp(
+    r'^\[ASYNC DELEGATION (?:BATCH )?COMPLETE — ([^\]\r\n]{1,512})\]\r?\n',
+  ).firstMatch(report.body);
+  if (header == null) return null;
+  final delegationId = header.group(1)!;
+  final batchSize = RegExp(
+    r'A background fan-out unit you dispatched earlier — ([1-9][0-9]*) subagent\(s\) — ',
+  ).matchAsPrefix(report.body, header.end);
+  final reportedCount =
+      report.body.startsWith('[ASYNC DELEGATION BATCH COMPLETE')
+      ? int.tryParse(batchSize?.group(1) ?? '')
+      : 1;
+  return reportedCount == null
+      ? null
+      : (
+          delegationId: delegationId,
+          taskCount: reportedCount,
+          identity: sha256
+              .convert(utf8.encode(report.body.replaceAll('\r\n', '\n').trim()))
+              .toString(),
+        );
+}
+
+void ngApplyDelegationCompletions(
+  List<NgSubagent> list,
+  Map<String, Map<String, int>> completions,
+) {
+  for (final completion in completions.entries) {
+    final delegation = list
+        .where((agent) => agent.delegationId == completion.key)
+        .toList();
+    final counts = completion.value.values;
+    final reportedCount = counts.fold(0, (total, count) => total + count);
+    if ((!counts.contains(delegation.length) &&
+            reportedCount != delegation.length) ||
+        delegation.any(
+          (agent) =>
+              agent.taskCount != null && agent.taskCount != delegation.length,
+        )) {
+      continue;
+    }
+    for (final agent in delegation) {
+      if (!agent.status.live) continue;
+      agent.status = NgSubagentStatus.done;
+      agent.completionUnverified = true;
+      agent.thinking = null;
+      agent.finishedAt = DateTime.now();
+    }
+  }
 }
 
 /// `subagent.list` snapshots, for children already running on attach.
@@ -534,11 +612,20 @@ void ngApplySubagentSnapshots(List<NgSubagent> list, Object? snapshots) {
       agent = NgSubagent(id);
       list.add(agent);
     }
+    final status = s['status'] == null
+        ? null
+        : NgSubagent.eventStatus(s['status'], terminal: false);
+    if (!agent.status.live && (status == null || status.live)) continue;
     agent.parentId = s['parent_id']?.toString() ?? agent.parentId;
+    agent.delegationId = s['delegation_id']?.toString() ?? agent.delegationId;
+    if (s['task_count'] is num) {
+      agent.taskCount = (s['task_count'] as num).toInt();
+    }
     final goal = s['goal']?.toString().trim() ?? '';
     if (goal.isNotEmpty) agent.goal = goal;
-    if (s['status'] != null) {
-      agent.status = NgSubagent.eventStatus(s['status'], terminal: false);
+    if (status != null) {
+      agent.status = status;
+      if (!status.live) agent.completionUnverified = false;
     }
     agent.model = s['model']?.toString() ?? agent.model;
     if (s['tool_count'] is num) {

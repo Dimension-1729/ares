@@ -298,6 +298,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Tylko liczby. Aby sterować workerem, wybierz Aktywne workery w powiązanym czacie nadrzędnym.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'Czat lub połączenie zmieniły się od odczytania tej listy. Stuknij Odśwież, aby wczytać ją ponownie.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'Brama zgłosiła inną sesję, profil lub folder dla tego czatu. Stuknij Odśwież; jeśli to się powtarza, otwórz czat ponownie.';
+
+  @override
   String get slash_local_arguments =>
       'Ten skrót nie przyjmuje tu argumentów. Użyj kontrolek aplikacji; twój szkic został zachowany.';
 
@@ -6690,6 +6698,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ng_subagent_starting => 'Uruchamianie…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Zakończono · status niepotwierdzony, status na żywo niedostępny';
+
+  @override
   String get ng_subagent_running => 'Działa';
 
   @override
@@ -8690,6 +8702,18 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'Połączenie się zmieniło. Otwórz ten czat ponownie, aby widzieć status kart na żywo.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Ukryj to powiadomienie w tym czacie';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Ostrzegaj, gdy Kanban jest niedostępny';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Pokazuje w czatach wiersz wyjaśniający, dlaczego status kart Kanban nie jest aktualizowany na żywo.';
 
   @override
   String get ng_bots_tab_roster => 'Agenci';

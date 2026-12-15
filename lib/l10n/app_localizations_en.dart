@@ -293,6 +293,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Counts only. To steer a worker, choose Live workers in its attached parent chat.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'The chat or connection changed since this list was read. Tap refresh to load it again.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.';
+
+  @override
   String get slash_local_arguments =>
       'This shortcut does not accept arguments here. Use the app controls; your draft was kept.';
 
@@ -6635,6 +6643,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_subagent_starting => 'Starting…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Finished · status unverified, live status unavailable';
+
+  @override
   String get ng_subagent_running => 'Running';
 
   @override
@@ -8608,6 +8620,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'The connection changed. Reopen this chat to see live card status.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => 'Hide this notice for this chat';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Warn when Kanban is unavailable';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Show a line in chats explaining why Kanban card status is not live.';
 
   @override
   String get ng_bots_tab_roster => 'Roster';

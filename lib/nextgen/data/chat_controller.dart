@@ -30,6 +30,7 @@ import '../../core/services/attachment_draft_service.dart';
 import '../../core/services/chat_kanban_dock.dart';
 import '../../core/services/clarify_attachment_owner.dart';
 import '../../core/services/completion_cue_player.dart';
+import '../../core/services/delegated_task_history.dart';
 import '../../core/services/gateway_handshake.dart';
 import '../../core/services/live_change_refresher.dart';
 import '../../core/services/remote_workspace.dart';
@@ -1799,6 +1800,7 @@ class NgChatController extends ChangeNotifier
 
   /// Delegated child agents this chat has seen (Kyllene's subagent dock).
   final List<NgSubagent> subagents = [];
+  final Map<String, Map<String, int>> _delegationCompletions = {};
 
   /// When the current batch of subagents started: the dock lists those
   /// since, so one delegation's finished siblings stay beside its live ones.
@@ -1829,14 +1831,18 @@ class NgChatController extends ChangeNotifier
   @visibleForTesting
   ChatKanbanSource Function()? debugKanbanSource;
 
-  /// The subagents the dock shows while any of them is still live.
+  /// Keep transcript-only completions visible until the next batch, so their
+  /// unverified status does not silently disappear with the last live child.
   List<NgSubagent> get dockSubagents {
     final start = subagentBatchStart;
-    if (start == null || !subagents.any((a) => a.status.live)) return const [];
-    return [
+    if (start == null) return const [];
+    final batch = [
       for (final a in subagents)
         if (a.status.live || !a.startedAt.isBefore(start)) a,
     ];
+    return batch.any((a) => a.status.live || a.completionUnverified)
+        ? batch
+        : const [];
   }
 
   bool _controlUnsupported = false;
@@ -2034,6 +2040,9 @@ class NgChatController extends ChangeNotifier
             if (result[key] case final String alias) alias,
         ],
       );
+      for (final key in const ['stored_session_id', 'resumed']) {
+        if (result[key] case final String alias) _adoptContinuationId(alias);
+      }
       final wasRunning = running;
       running = result['running'] == true;
       _restoreTurnClock(result);
@@ -2190,6 +2199,7 @@ class NgChatController extends ChangeNotifier
     final stored = raw['stored_session_id'];
     if (stored is String && stored.trim().isNotEmpty) {
       kanban.setChat(primaryId: storedId, aliases: [stored]);
+      _adoptContinuationId(stored);
     }
     _adoptQueueState(raw);
   }
@@ -2479,6 +2489,7 @@ class NgChatController extends ChangeNotifier
   }
 
   List<NgItem> _itemsFrom(List<Map<String, dynamic>> messages) {
+    _observeDelegationRows(messages);
     final items = <NgItem>[];
     NgAssistantItem? reply;
     final toolsById = <String, NgTool>{};
@@ -2495,6 +2506,7 @@ class NgChatController extends ChangeNotifier
       // other runtime notices arrive as rows; show them collapsed.
       final system = ngSystemItemFor(_key('s'), m);
       if (system != null) {
+        _observeDelegationCompletion(m);
         // A user-role row ends the reply before it, so the card sits where
         // it happened and the next answer starts a new block.
         reply?.open = false;
@@ -2657,6 +2669,77 @@ class NgChatController extends ChangeNotifier
       }
     }
     return items;
+  }
+
+  void _observeDelegationRows(List<Map<String, dynamic>> rows) {
+    final wasLive = subagents.any((agent) => agent.status.live);
+    final visible = [
+      for (final row in rows)
+        if (row['display_kind'] != 'hidden' &&
+            !(row['display_metadata'] is Map &&
+                (row['display_metadata'] as Map)['model_only'] == true))
+          if (row.containsKey('display_content'))
+            {...row, 'content': row['display_content']}
+          else
+            row,
+    ];
+    final tasks = recoverDelegatedTasks(visible);
+    for (final task in tasks) {
+      if (task.delegationId == null) continue;
+      ngApplySubagentEvent(
+        subagents,
+        task.isComplete ? 'subagent.complete' : 'subagent.start',
+        {
+          'subagent_id': task.id,
+          'delegation_id': task.delegationId,
+          'goal': task.goal,
+          'status': task.status,
+          'model': task.model,
+          'task_count':
+              task.taskCount ??
+              tasks
+                  .where((other) => other.delegationId == task.delegationId)
+                  .map((other) => other.id)
+                  .toSet()
+                  .length,
+        },
+      );
+    }
+    if (!wasLive && subagents.any((agent) => agent.status.live)) {
+      subagentBatchStart = subagents
+          .where((agent) => agent.status.live)
+          .map((agent) => agent.startedAt)
+          .reduce((a, b) => a.isBefore(b) ? a : b);
+    }
+    ngApplyDelegationCompletions(subagents, _delegationCompletions);
+    _trimSubagents();
+  }
+
+  void _observeDelegationCompletion(Map<String, dynamic> row) {
+    final completion = ngDelegationCompletion(row);
+    if (completion == null) return;
+    final reports = _delegationCompletions.putIfAbsent(
+      completion.delegationId,
+      () => {},
+    );
+    reports[completion.identity] = completion.taskCount;
+    if (reports.length > 100) reports.remove(reports.keys.first);
+    if (_delegationCompletions.length > 100) {
+      _delegationCompletions.remove(_delegationCompletions.keys.first);
+    }
+    ngApplyDelegationCompletions(subagents, _delegationCompletions);
+  }
+
+  void _observeDelegationResult(String name, String id, Object? result) {
+    if (name != 'delegate_task') return;
+    _observeDelegationRows([
+      {
+        'role': 'tool',
+        'tool_call_id': id,
+        'tool_name': name,
+        'content': result,
+      },
+    ]);
   }
 
   static String? _firstLine(String? text) => ngFirstLine(text);
@@ -3164,7 +3247,10 @@ class NgChatController extends ChangeNotifier
     } else {
       if (!canonical) _legacyDropSettledTurn = true;
       if (wasRunning) {
-        // It ended while the app was away.
+        // It ended while the app was away. The resume snapshot says the turn
+        // is over but carries no outcome field, so a failed or stopped turn
+        // cannot be told from a clean one here; the reset at least keeps the
+        // previous turn's flags from leaking into this turn's notification.
         lastTurnFailed = false;
         lastTurnInterrupted = false;
         _finishTurn();
@@ -3286,6 +3372,11 @@ class NgChatController extends ChangeNotifier
         if (id == null) return;
         final result = p['result'];
         if (viewingHistoryWindow) {
+          _observeDelegationResult(
+            s('name') ?? 'tool',
+            id,
+            result ?? s('result_text'),
+          );
           kanban.observeToolCall(
             name: s('name') ?? 'tool',
             args: p['args'],
@@ -3307,6 +3398,11 @@ class NgChatController extends ChangeNotifier
           _openReply().addTool(t);
           return t;
         }();
+        _observeDelegationResult(
+          s('name') ?? tool.name,
+          id,
+          result ?? s('result_text'),
+        );
         tool.running = false;
         tool.finishedAt = DateTime.now();
         tool.summary = s('summary') ?? tool.summary;
@@ -3346,6 +3442,7 @@ class NgChatController extends ChangeNotifier
         if (!wasLive && agent != null && agent.status.live) {
           subagentBatchStart = agent.startedAt;
         }
+        ngApplyDelegationCompletions(subagents, _delegationCompletions);
         _trimSubagents();
       case 'session.control.update':
         if (p.containsKey('control')) {
@@ -3402,12 +3499,17 @@ class NgChatController extends ChangeNotifier
         if (t != null && t.trim().isNotEmpty) title = t;
       case 'notice':
         final message = s('message')?.trim();
-        if (message != null && message.isNotEmpty) _addNotice(message);
+        if (message != null && message.isNotEmpty) {
+          _observeDelegationCompletion({'role': 'user', 'content': message});
+          _addNotice(message);
+        }
       case 'error':
         error = s('message') ?? ngL.ng_the_turn_failed;
         turnFailure = FailureSurface.parse(
           p['surface'] ?? p['error_surface'] ?? p,
         );
+        lastTurnFailed = true;
+        lastTurnInterrupted = false;
         _finishTurn(failed: true);
       case 'message.complete' || 'turn.end':
         final live = running;
@@ -3449,6 +3551,7 @@ class NgChatController extends ChangeNotifier
         if (id != null) {
           gateway.forgetRequest(id);
           if (request?.request.id == id) request = null;
+          _surfacePendingRequest();
         }
       case 'approval.cancelled':
         final cancelled = ApprovalCancelledEvent.fromEvent(event);
@@ -3468,6 +3571,7 @@ class NgChatController extends ChangeNotifier
           if (matches) {
             gateway.forgetRequest(reqId);
             request = null;
+            _surfacePendingRequest();
             gateway.noteChatActivityChanged();
           }
         }
@@ -3529,6 +3633,12 @@ class NgChatController extends ChangeNotifier
         // place it can be shown. A replay of the same answer is not another.
         final answer = SideAnswer.fromEvent(event.type, p);
         if (answer == null || !_sideAnswers.add(answer.identity)) return;
+        if (event.type == 'background.complete') {
+          _observeDelegationCompletion({
+            'role': 'user',
+            'content': answer.text,
+          });
+        }
         items.add(
           NgCommandItem(_key('c'), answer.header, time: DateTime.now())
             ..output = answer.text
@@ -3741,6 +3851,7 @@ class NgChatController extends ChangeNotifier
             .map((a) => a.startedAt)
             .reduce((a, b) => a.isBefore(b) ? a : b);
       }
+      ngApplyDelegationCompletions(subagents, _delegationCompletions);
       _changed();
     } catch (_) {
       // Best effort: older gateways have no list; events still arrive.
@@ -3838,7 +3949,12 @@ class NgChatController extends ChangeNotifier
     status = null;
     thinkingFrame = null;
     turnStartedAt = null;
-    request = null;
+    final pending = request;
+    if (pending == null ||
+        pending.kind != NgRequestKind.clarify ||
+        !gateway.awaitsAnswer(pending.request.id)) {
+      request = null;
+    }
     kanban.turnEnded();
     onTurnFinished?.call();
     // The goal's judge runs after the turn; pick up its verdict.
@@ -3916,6 +4032,7 @@ class NgChatController extends ChangeNotifier
   void forgetRequest(String id) {
     if (request?.request.id != id) return;
     request = null;
+    _surfacePendingRequest();
     gateway.noteChatActivityChanged();
     _changed();
   }
@@ -3925,7 +4042,10 @@ class NgChatController extends ChangeNotifier
       return;
     }
     final id = req.sessionId;
-    if (id == null || (id != runtimeId && id != storedId)) return;
+    if (id == null ||
+        (id != runtimeId && id != storedId && !_continuationIds.contains(id))) {
+      return;
+    }
     if (PhoneToolRequestBroker.handles(req)) {
       _acceptPhoneTool(req);
       return;
@@ -5640,11 +5760,40 @@ class NgChatController extends ChangeNotifier
       );
       ok = true;
     }
+    // Not sent: the card stays so "try again" can (#531).
+    if (!ok) return false;
     gateway.forgetRequest(current.request.id);
     request = null;
+    _surfacePendingRequest();
     gateway.noteChatActivityChanged();
     _changed();
     return ok;
+  }
+
+  /// Session ids the gateway moved this chat to (context compression):
+  /// prompts naming one are still this chat's (#531).
+  final Set<String> _continuationIds = {};
+
+  void _adoptContinuationId(String raw) {
+    final id = raw.trim();
+    if (id.isEmpty || id == storedId || !_continuationIds.add(id)) return;
+    if (_continuationIds.length > 16) {
+      _continuationIds.remove(_continuationIds.first);
+    }
+    // A prompt that arrived under the new id before this chat knew it.
+    _surfacePendingRequest();
+  }
+
+  /// Shows the next request this chat still owes an answer to, once the one
+  /// on screen is gone: a second prompt that arrived meanwhile replaced or
+  /// queued behind it and must not be lost (#531).
+  void _surfacePendingRequest() {
+    if (request != null || _disposed) return;
+    for (final pending in gateway.openRequests.values.toList()) {
+      if (PhoneToolRequestBroker.handles(pending)) continue;
+      _onServerRequest(pending);
+      if (request != null) return;
+    }
   }
 
   final Set<String> _acknowledgedApprovals = <String>{};

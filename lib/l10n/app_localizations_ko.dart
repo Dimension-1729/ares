@@ -290,6 +290,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '개수만 표시됩니다. 지시를 보내려면 연결된 상위 채팅에서 ‘실행 중인 하위 에이전트’를 선택하세요.';
 
   @override
+  String get ng_cards_workers_stale =>
+      '이 목록을 읽은 뒤 채팅이나 연결이 바뀌었습니다. 새로 고침을 눌러 다시 불러오세요.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '게이트웨이가 이 채팅에 대해 다른 세션, 프로필 또는 폴더를 보고했습니다. 새로 고침을 누르고, 계속되면 채팅을 다시 여세요.';
+
+  @override
   String get slash_local_arguments =>
       '이 바로 가기는 여기서 인수를 지원하지 않습니다. 앱의 컨트롤을 사용하세요. 초안은 보관되었습니다.';
 
@@ -6487,6 +6495,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_subagent_starting => '시작 중…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      '완료 · 상태 미확인, 실시간 상태를 사용할 수 없음';
+
+  @override
   String get ng_subagent_running => '실행 중';
 
   @override
@@ -8404,6 +8416,16 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       '연결이 변경되었습니다. 카드의 실시간 상태를 보려면 이 채팅을 다시 여세요.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '이 채팅에서 이 알림 숨기기';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban을 사용할 수 없을 때 경고';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Kanban 카드 상태가 실시간이 아닌 이유를 채팅에 한 줄로 표시합니다.';
 
   @override
   String get ng_bots_tab_roster => '봇 목록';

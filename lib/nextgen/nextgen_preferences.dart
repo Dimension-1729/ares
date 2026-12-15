@@ -16,6 +16,7 @@ import '../core/services/turn_notification_service.dart'
     show WindowsToastTarget;
 import '../core/theme/hermes_theme.dart';
 import 'data/session_links.dart';
+import 'data/kanban_block_notice_setting.dart';
 import 'data/sidebar_shortcuts.dart';
 import 'icon_scale.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -339,6 +340,7 @@ abstract final class NextGenPreferences {
     nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
     nextGenSeparateReplyBubbles.value = separateReplyBubbles(prefs);
     nextGenReplyStartInView.value = replyStartInView(prefs);
+    nextGenKanbanBlockNotice.value = ngKanbanBlockNoticeEnabled(prefs);
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);

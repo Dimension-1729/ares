@@ -294,6 +294,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'أعداد فقط. لتوجيه عامل، اختر «العمّال النشطون» في المحادثة الأم المرتبط بها.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'تغيّرت الدردشة أو الاتصال منذ قراءة هذه القائمة. اضغط على التحديث لتحميلها مجددًا.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'أبلغت البوابة عن جلسة أو ملف تعريف أو مجلد مختلف لهذه الدردشة. اضغط على التحديث؛ وإذا تكرر ذلك، فأعد فتح الدردشة.';
+
+  @override
   String get slash_local_arguments =>
       'لا يقبل هذا الاختصار معاملات هنا. استخدم عناصر التحكم في التطبيق. لم تتغير مسودتك.';
 
@@ -6635,6 +6643,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_subagent_starting => 'جارٍ البدء…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'انتهى · الحالة غير مؤكدة، الحالة المباشرة غير متاحة';
+
+  @override
   String get ng_subagent_running => 'قيد التشغيل';
 
   @override
@@ -8594,6 +8606,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'تغيّر الاتصال. أعد فتح هذه المحادثة لعرض الحالة المباشرة للبطاقات.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => 'إخفاء هذا التنبيه لهذه الدردشة';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'التنبيه عند عدم توفر Kanban';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'عرض سطر في الدردشات يشرح سبب عدم تحديث حالة بطاقات Kanban مباشرة.';
 
   @override
   String get ng_bots_tab_roster => 'قائمة البوتات';

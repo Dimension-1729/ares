@@ -113,7 +113,6 @@ import '../../core/widgets/client_held_queue_bar.dart';
 import '../../core/widgets/keyboard_room.dart';
 import '../../core/widgets/prepared_image_recovery.dart';
 import '../../core/services/live_change_refresher.dart';
-import '../../core/services/prepared_image_store.dart';
 import '../../core/services/voice_composer_adapter.dart';
 import '../data/chat_controller.dart';
 import '../chat_toolbar_selection.dart';
@@ -189,6 +188,27 @@ class NgChatAgent {
 
   /// A back button in the bar (the chat is its own pushed page).
   final bool showBack;
+}
+
+// The dialog, not the originating view's Future, owns this registration.
+// Navigator teardown can dispose a route without resolving showDialog's Future.
+class _ErrorDetailsLifetime extends StatefulWidget {
+  const _ErrorDetailsLifetime({required this.child, required this.onDispose});
+  final Widget child;
+  final VoidCallback onDispose;
+  @override
+  State<_ErrorDetailsLifetime> createState() => _ErrorDetailsLifetimeState();
+}
+
+class _ErrorDetailsLifetimeState extends State<_ErrorDetailsLifetime> {
+  @override
+  void dispose() {
+    widget.onDispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class NgChatView extends StatefulWidget {
@@ -1034,11 +1054,16 @@ class _NgChatViewState extends State<NgChatView>
       _showSessionFiles = false;
       _preview.close();
       _composerRevision.value++;
-      final recovered = _drafts.where(PreparedImageStore.isRestored).toList();
-      if (recovered.isNotEmpty) {
-        _drafts.removeWhere(PreparedImageStore.isRestored);
+      // Staged drafts belong to the chat they were staged in. The intake
+      // queue already drops a draft whose chat was swapped out from under
+      // it (see _queueDraft); the same holds once a draft is staged: the
+      // swap drops every one of them, restored or freshly staged, so the
+      // next send can never upload the old chat's files into the new one.
+      final staged = List.of(_drafts);
+      if (staged.isNotEmpty) {
+        _drafts.clear();
         _input.clear();
-        unawaited(old.chat.attachmentService.removeAll(recovered));
+        unawaited(old.chat.attachmentService.removeAll(staged));
       }
       old.chat.removeListener(_onChat);
       old.chat.agentBrowser.removeListener(_onAgentBrowserChanged);
@@ -2083,6 +2108,7 @@ class _NgChatViewState extends State<NgChatView>
       );
       return;
     }
+    final owner = chat;
     await captureScreenIntoDraft(
       context,
       controller: widget.screenCapture,
@@ -2090,14 +2116,23 @@ class _NgChatViewState extends State<NgChatView>
         if (!mounted) return;
         setState(() => _preparing = true);
         try {
-          final draft = await chat.attachmentService.prepareImage(
+          final draft = await owner.attachmentService.prepareImage(
             sourcePath: png.path,
             displayName: name,
             existingDrafts: _drafts,
             mode: AttachmentDraftMode.remoteGateway,
             maxTotalBytes: maxNextGenAttachmentDraftBytes,
           );
-          if (mounted) setState(() => _drafts.add(draft));
+          if (!mounted) return;
+          if (!identical(owner, chat)) {
+            // The host swapped the chat while the capture was in flight.
+            // The draft belongs to the chat that asked for the capture:
+            // it is dropped, never staged in the other chat — the same
+            // invariant _queueDraft holds for file intake.
+            unawaited(owner.attachmentService.removeAll([draft]));
+            return;
+          }
+          setState(() => _drafts.add(draft));
         } on AttachmentDraftException catch (e) {
           if (mounted) ngToast(context, e.message);
         } finally {
@@ -3946,8 +3981,14 @@ class _NgChatViewState extends State<NgChatView>
           onRewound: (text) {
             if (!mounted) return;
             chat.resync();
-            _input.text = text;
-            _input.selection = TextSelection.collapsed(offset: text.length);
+            // Never write over newer typing: like the session-files hand-off
+            // beside it, append to a draft the user already typed instead of
+            // silently discarding it.
+            final current = _input.text.trim();
+            _input.text = current.isEmpty ? text : '$current\n$text';
+            _input.selection = TextSelection.collapsed(
+              offset: _input.text.length,
+            );
           },
           onRestored: () {
             if (mounted) chat.resync();
@@ -4208,38 +4249,45 @@ class _NgChatViewState extends State<NgChatView>
     final source = chat;
     source.beginLocalEdit(row);
     var draft = row.text;
-    try {
-      final result = await showDialog<String>(
+    // The release lives in the dialog's own dispose, not a finally here:
+    // Navigator teardown can dispose the route without resolving
+    // showDialog's Future, and a lock stranded by that skips this row in
+    // every later drain. On a normal pop the Future completes before the
+    // route disposes, so the edit lands while the lock is still held.
+    unawaited(
+      showDialog<String>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: Text(
-            context
-                .sharedL10n
-                .release_core_client_held_queue_bar_edit_unsent_prompt,
-          ),
-          content: TextFormField(
-            initialValue: draft,
-            onChanged: (v) => draft = v,
-            maxLines: 4,
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(context.sharedL10n.cancel),
+        builder: (context) => _ErrorDetailsLifetime(
+          onDispose: () => source.endLocalEdit(row),
+          child: AlertDialog(
+            title: Text(
+              context
+                  .sharedL10n
+                  .release_core_client_held_queue_bar_edit_unsent_prompt,
             ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, draft),
-              child: Text(context.sharedL10n.save),
+            content: TextFormField(
+              initialValue: draft,
+              onChanged: (v) => draft = v,
+              maxLines: 4,
             ),
-          ],
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(context.sharedL10n.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, draft),
+                child: Text(context.sharedL10n.save),
+              ),
+            ],
+          ),
         ),
-      );
-      if (mounted && source == chat && result != null) {
-        source.editLocalQueue(row, result);
-      }
-    } finally {
-      source.endLocalEdit(row);
-    }
+      ).then((result) {
+        if (mounted && source == chat && result != null) {
+          source.editLocalQueue(row, result);
+        }
+      }),
+    );
   }
 
   NgQueued? _queuedByKey(String id) {

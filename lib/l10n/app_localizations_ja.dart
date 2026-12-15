@@ -287,6 +287,14 @@ class AppLocalizationsJa extends AppLocalizations {
       '件数のみ表示しています。指示を送るには、接続中の親チャットで「実行中のサブエージェント」を選んでください。';
 
   @override
+  String get ng_cards_workers_stale =>
+      'このリストを読み込んだ後にチャットまたは接続が変わりました。更新をタップして読み込み直してください。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'ゲートウェイがこのチャットについて別のセッション、プロファイル、またはフォルダーを報告しました。更新をタップし、繰り返す場合はチャットを開き直してください。';
+
+  @override
   String get slash_local_arguments =>
       'ここではこのショートカットに引数を指定できません。アプリの操作画面を使用してください。下書きは保持されています。';
 
@@ -6480,6 +6488,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_subagent_starting => '開始中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '完了 · 状態は未確認、ライブ状態を取得できません';
+
+  @override
   String get ng_subagent_running => '実行中';
 
   @override
@@ -8392,6 +8403,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       '接続が変更されました。カードのリアルタイムの状態を確認するには、このチャットを開き直してください。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => 'このチャットではこのお知らせを非表示にする';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban が利用できないときに警告する';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Kanban カードの状態がライブでない理由をチャット内に表示します。';
 
   @override
   String get ng_bots_tab_roster => 'ボット一覧';

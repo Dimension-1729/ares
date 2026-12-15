@@ -299,6 +299,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur Anzahl. Wähle zum Steuern im verbundenen übergeordneten Chat „Aktive Unteragenten“.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'Der Chat oder die Verbindung hat sich geändert, seit diese Liste gelesen wurde. Tippe auf Aktualisieren, um sie neu zu laden.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'Das Gateway meldet für diesen Chat eine andere Sitzung, ein anderes Profil oder einen anderen Ordner. Tippe auf Aktualisieren; wenn es weiter passiert, öffne den Chat erneut.';
+
+  @override
   String get slash_local_arguments =>
       'Diese Verknüpfung unterstützt hier keine Argumente. Verwende die App-Steuerelemente; dein Entwurf wurde beibehalten.';
 
@@ -6696,6 +6704,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ng_subagent_starting => 'Wird gestartet…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Fertig · Status nicht bestätigt, Live-Status nicht verfügbar';
+
+  @override
   String get ng_subagent_running => 'Läuft';
 
   @override
@@ -8693,6 +8705,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'Die Verbindung hat sich geändert. Öffne diesen Chat erneut, um den Live-Status der Karten zu sehen.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Diesen Hinweis für diesen Chat ausblenden';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Warnen, wenn Kanban nicht verfügbar ist';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Zeigt in Chats eine Zeile, die erklärt, warum der Kanban-Kartenstatus nicht live ist.';
 
   @override
   String get ng_bots_tab_roster => 'Team';

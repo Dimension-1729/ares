@@ -475,6 +475,9 @@ class ChatKanbanDockController extends ChangeNotifier {
   static const _maxCardReads = 8;
   static const _maxMisses = 3;
   static const _dismissedKey = 'kanban_dock.dismissed.v1';
+
+  /// Per chat scope: the block reason whose notice the user dismissed.
+  static const blockNoticeDismissedKey = 'kanban_dock.block_dismissed.v1';
   static const _maxDismissedChats = 60;
   static const _maxDismissedPerChat = 200;
 
@@ -549,6 +552,22 @@ class ChatKanbanDockController extends ChangeNotifier {
 
   /// Why live status and the board are unavailable, when they are.
   ChatKanbanBlock? get block => _block;
+
+  /// The block whose notice this chat should still show: null once the user
+  /// dismissed the notice for this same reason (#546).
+  ChatKanbanBlock? get blockNotice =>
+      _block == null || _block == _dismissedBlock ? null : _block;
+
+  ChatKanbanBlock? _dismissedBlock;
+
+  /// Hides the current block notice for this chat until the reason changes.
+  void dismissBlockNotice() {
+    final block = _block;
+    if (_disposed || block == null || block == _dismissedBlock) return;
+    _dismissedBlock = block;
+    _changed();
+    unawaited(_saveDismissedBlock());
+  }
 
   /// The board [card] is on: its own, else the gateway's current board.
   String? boardFor(ChatKanbanCard card) => card.board ?? _currentBoard;
@@ -678,6 +697,7 @@ class ChatKanbanDockController extends ChangeNotifier {
     if (_primaryId == null && primary.isNotEmpty) {
       _primaryId = primary;
       unawaited(_loadDismissed());
+      unawaited(_loadDismissedBlock());
     }
     if (added && discover && _attached) unawaited(refresh());
   }
@@ -872,6 +892,11 @@ class ChatKanbanDockController extends ChangeNotifier {
     }
     if (_block == block) return;
     _block = block;
+    // A different reason is news: an earlier dismissal no longer applies.
+    if (_dismissedBlock != null && _dismissedBlock != block) {
+      _dismissedBlock = null;
+      unawaited(_saveDismissedBlock());
+    }
     _changed();
   }
 
@@ -1234,6 +1259,47 @@ class ChatKanbanDockController extends ChangeNotifier {
     } catch (_) {
       // Dismissals are a convenience: without them the rows simply return.
     }
+  }
+
+  Future<void> _loadDismissedBlock() async {
+    final scope = _dismissedScope;
+    if (scope == null) return;
+    try {
+      final prefs = await _preferences();
+      if (_disposed || scope != _dismissedScope) return;
+      // Dismissed before the chat had an id: keep that choice now.
+      if (_dismissedBlock != null) return _saveDismissedBlock();
+      final stored = _jsonMap(prefs.getString(blockNoticeDismissedKey))?[scope];
+      final block = ChatKanbanBlock.values
+          .where((b) => b.name == stored)
+          .firstOrNull;
+      if (block == null) return;
+      // The reason already changed since the dismissal: it no longer holds.
+      if (_block != null && _block != block) {
+        unawaited(_saveDismissedBlock());
+        return;
+      }
+      _dismissedBlock = block;
+      _changed();
+    } catch (_) {
+      // Without it the notice simply shows again.
+    }
+  }
+
+  Future<void> _saveDismissedBlock() async {
+    final scope = _dismissedScope;
+    if (scope == null) return;
+    final reason = _dismissedBlock?.name;
+    try {
+      final prefs = await _preferences();
+      final all = _jsonMap(prefs.getString(blockNoticeDismissedKey)) ?? {};
+      all.remove(scope);
+      if (reason != null) all[scope] = reason;
+      while (all.length > _maxDismissedChats) {
+        all.remove(all.keys.first);
+      }
+      await prefs.setString(blockNoticeDismissedKey, jsonEncode(all));
+    } catch (_) {}
   }
 
   Future<void> _saveDismissed() async {
