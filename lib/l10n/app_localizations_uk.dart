@@ -22847,4 +22847,34 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'Обслуговування сервера тепер може зачекати й автоматично встановити оновлення групових чатів, щойно на сервері нічого не виконуватиметься.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Ярлики бічної панелі';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Виберіть чотири ярлики над пунктами «Ще» та «Налаштування». Також можна натиснути й утримувати ярлик на бічній панелі.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Змінити ярлик';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      '«Ще» та «Налаштування» завжди залишаються на бічній панелі.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Скинути до типових';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Ярлик $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Виберіть, що відкривають ярлики бічної панелі, наприклад Kanban чи Агенти: утримуйте ярлик або відкрийте Налаштування › Чати й сеанси.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '«Запустити під час простою» тепер з’являється й для серверів, панель яких вимагає входу.';
 }

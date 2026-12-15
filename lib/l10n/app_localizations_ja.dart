@@ -21947,4 +21947,33 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'サーバーメンテナンスで、サーバーに実行中の処理がなくなるまで待機し、グループチャットの更新を自動でインストールできるようになりました。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'サイドバーのショートカット';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '「もっと見る」と「設定」の上にある4つのショートカットを選びます。サイドバーのショートカットを長押ししても変更できます。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'ショートカットを変更';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '「もっと見る」と「設定」は常にサイドバーに表示されます。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '既定に戻す';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'ショートカット $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'サイドバーのショートカットで開く画面（カンバンやエージェントなど）を選べます。ショートカットを長押しするか、設定 › チャットとセッションを開いてください。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      'ダッシュボードにサインインが必要なサーバーでも「アイドル時に実行」が表示されるようになりました。';
 }

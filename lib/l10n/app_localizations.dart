@@ -36883,6 +36883,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.'**
   String get whats_new_539_run_when_idle;
+
+  /// Sidebar shortcut setting: Sidebar shortcuts
+  ///
+  /// In en, this message translates to:
+  /// **'Sidebar shortcuts'**
+  String get ng_sidebar_shortcuts_title;
+
+  /// Sidebar shortcut setting: Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar.'**
+  String get ng_sidebar_shortcuts_subtitle;
+
+  /// Sidebar shortcut setting: Change shortcut
+  ///
+  /// In en, this message translates to:
+  /// **'Change shortcut'**
+  String get ng_sidebar_shortcuts_change;
+
+  /// Sidebar shortcut setting: More and Settings always stay in the sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'More and Settings always stay in the sidebar.'**
+  String get ng_sidebar_shortcuts_fixed;
+
+  /// Sidebar shortcut setting: Reset to default
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get ng_sidebar_shortcuts_reset;
+
+  /// Sidebar shortcut setting: Shortcut {number}
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut {number}'**
+  String ng_sidebar_shortcuts_slot(int number);
+
+  /// What's new item for 5.3.10: Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.'**
+  String get whats_new_5310_sidebar_shortcuts;
+
+  /// What's new item for 5.3.10: Run when idle now appears for servers whose dashboard needs sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Run when idle now appears for servers whose dashboard needs sign-in.'**
+  String get whats_new_5310_run_when_idle_sign_in;
 }
 
 class _AppLocalizationsDelegate

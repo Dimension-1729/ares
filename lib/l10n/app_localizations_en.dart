@@ -22591,4 +22591,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Sidebar shortcuts';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Change shortcut';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'More and Settings always stay in the sidebar.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Reset to default';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Shortcut $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      'Run when idle now appears for servers whose dashboard needs sign-in.';
 }

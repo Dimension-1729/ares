@@ -44,6 +44,7 @@ import 'agent_browser_settings.dart';
 import 'phone_use_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
+import 'sidebar_shortcuts_ui.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
 
@@ -397,6 +398,18 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                     },
                   ),
                 ),
+              ),
+            ),
+            SettingsItem(
+              id: 'ng.chat.sidebarShortcuts',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_sidebar_shortcuts_title,
+              summary: (l) => l.ng_sidebar_shortcuts_subtitle,
+              terms: (l) =>
+                  '${l.ng_sidebar_shortcuts_title} ${l.ng_more_kanban} ${l.ng_agents} ${l.ng_scheduled} ${l.ng_insights}',
+              builder: (_) => NgSidebarShortcutsSetting(
+                prefs: scope.prefs,
+                parkedAutomotive: isParkedAutomotive,
               ),
             ),
             SettingsItem(

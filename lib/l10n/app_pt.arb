@@ -10249,5 +10249,13 @@
   "maint_queue_outcome_expired": "A atualização em fila expirou após 7 dias sem encontrar uma janela de inatividade e removeu a tarefa agendada. Nada foi alterado.",
   "maint_queue_outcome_cancelled": "A atualização em fila foi cancelada e a tarefa agendada foi removida. Nada foi alterado.",
   "maint_queue_details_state": "Estado da fila",
-  "whats_new_539_run_when_idle": "A manutenção do servidor pode agora aguardar e instalar automaticamente a atualização de chat de grupo assim que nada estiver em execução no servidor."
+  "whats_new_539_run_when_idle": "A manutenção do servidor pode agora aguardar e instalar automaticamente a atualização de chat de grupo assim que nada estiver em execução no servidor.",
+  "ng_sidebar_shortcuts_title": "Atalhos da barra lateral",
+  "ng_sidebar_shortcuts_subtitle": "Escolha os quatro atalhos acima de Mais e Definições. Também pode manter premido um atalho na barra lateral.",
+  "ng_sidebar_shortcuts_change": "Alterar atalho",
+  "ng_sidebar_shortcuts_fixed": "Mais e Definições ficam sempre na barra lateral.",
+  "ng_sidebar_shortcuts_reset": "Repor predefinições",
+  "ng_sidebar_shortcuts_slot": "Atalho {number}",
+  "whats_new_5310_sidebar_shortcuts": "Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: mantenha premido um atalho ou vá a Definições › Conversa e sessões.",
+  "whats_new_5310_run_when_idle_sign_in": "«Executar quando estiver inativo» aparece agora em servidores cujo painel exige início de sessão."
 }

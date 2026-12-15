@@ -10249,5 +10249,13 @@
   "maint_queue_outcome_expired": "La mise à jour en attente a expiré après 7 jours sans créneau d'inactivité et a supprimé sa tâche planifiée. Rien n'a été modifié.",
   "maint_queue_outcome_cancelled": "La mise à jour en attente a été annulée et sa tâche planifiée supprimée. Rien n'a été modifié.",
   "maint_queue_details_state": "État de la file",
-  "whats_new_539_run_when_idle": "La maintenance du serveur peut désormais attendre et installer automatiquement la mise à jour des discussions de groupe dès que plus rien ne tourne sur votre serveur."
+  "whats_new_539_run_when_idle": "La maintenance du serveur peut désormais attendre et installer automatiquement la mise à jour des discussions de groupe dès que plus rien ne tourne sur votre serveur.",
+  "ng_sidebar_shortcuts_title": "Raccourcis de la barre latérale",
+  "ng_sidebar_shortcuts_subtitle": "Choisissez les quatre raccourcis au-dessus de Plus et Paramètres. Vous pouvez aussi appuyer longuement sur un raccourci dans la barre latérale.",
+  "ng_sidebar_shortcuts_change": "Modifier le raccourci",
+  "ng_sidebar_shortcuts_fixed": "Plus et Paramètres restent toujours dans la barre latérale.",
+  "ng_sidebar_shortcuts_reset": "Rétablir les valeurs par défaut",
+  "ng_sidebar_shortcuts_slot": "Raccourci {number}",
+  "whats_new_5310_sidebar_shortcuts": "Choisissez ce qu’ouvrent les raccourcis de la barre latérale, comme Kanban ou Agents : appui long sur un raccourci, ou Paramètres › Discussion et sessions.",
+  "whats_new_5310_run_when_idle_sign_in": "« Exécuter dès l'inactivité » apparaît désormais pour les serveurs dont le tableau de bord demande une connexion."
 }

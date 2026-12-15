@@ -32,11 +32,13 @@ import '../../core/widgets/session_organisation.dart';
 import '../data/routines_inbox.dart';
 import '../data/seen_chats.dart';
 import '../data/sidebar_agents.dart';
+import '../data/sidebar_shortcuts.dart';
 import '../../core/widgets/group_task_actions.dart';
 import '../data/sidebar_room_status.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
 import 'nextgen_scope.dart';
+import 'sidebar_shortcuts_ui.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
 
@@ -56,6 +58,11 @@ enum NgDestination {
   archived,
   housekeeping,
   agents,
+  kanban,
+  projects,
+  memory,
+  skills,
+  models,
   more,
   settings,
 }
@@ -1318,74 +1325,96 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
   }
 
   Widget _tiles(NgColors c) {
-    Widget tile(IconData icon, String label, NgDestination d) => Expanded(
+    Widget tile(
+      IconData icon,
+      String label,
+      NgDestination d, {
+      Key? key,
+      VoidCallback? onLongPress,
+    }) => Expanded(
       child: Padding(
         padding: const EdgeInsets.all(3),
         child: Material(
           color: c.surface,
           borderRadius: BorderRadius.circular(NgRadii.md),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(NgRadii.md),
-            onTap: () => widget.onDestination(d),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Column(
-                children: [
-                  Icon(icon, size: 20, color: c.text2),
-                  const SizedBox(height: 6),
-                  Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: NgType.caption.copyWith(color: c.text2),
-                  ),
-                ],
+          child: Semantics(
+            onLongPressHint: onLongPress == null
+                ? null
+                : ngL.ng_sidebar_shortcuts_change,
+            child: InkWell(
+              key: key,
+              borderRadius: BorderRadius.circular(NgRadii.md),
+              onTap: () => widget.onDestination(d),
+              onLongPress: onLongPress,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Column(
+                  children: [
+                    Icon(icon, size: 20, color: c.text2),
+                    const SizedBox(height: 6),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: NgType.caption.copyWith(color: c.text2),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
     );
+    Widget shortcut(List<NgSidebarShortcut> shortcuts, int slot) {
+      final info = sidebarShortcutInfo(
+        effectiveSidebarShortcut(
+          shortcuts[slot],
+          parkedAutomotive: isParkedAutomotive,
+        ),
+      );
+      return tile(
+        info.icon,
+        info.label,
+        info.destination,
+        key: ValueKey('ng-sidebar-shortcut-$slot'),
+        onLongPress: () => showSidebarShortcutPicker(
+          context,
+          prefs: widget.model.scope.prefs,
+          slot: slot,
+          parkedAutomotive: isParkedAutomotive,
+        ),
+      );
+    }
+
     return Column(
       children: [
-        Row(
-          children: [
-            tile(Icons.schedule, ngL.ng_scheduled, NgDestination.scheduled),
-            tile(
-              Icons.insights_outlined,
-              ngL.ng_insights,
-              NgDestination.insights,
-            ),
-            tile(
-              Icons.extension_outlined,
-              ngL.ng_capabilities,
-              NgDestination.capabilities,
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            // Discover replaces Agents in the grid; Agents remains in the
-            // section header and under More.
-            if (isParkedAutomotive)
-              tile(
-                Icons.smart_toy_outlined,
-                ngL.ng_agents,
-                NgDestination.agents,
-              )
-            else
-              tile(
-                Icons.explore_outlined,
-                ngL.ng_discover_title,
-                NgDestination.discover,
+        // Four tiles the user chooses (long-press, or Settings > Chat);
+        // More and Settings always stay.
+        ValueListenableBuilder<List<NgSidebarShortcut>>(
+          valueListenable: nextGenSidebarShortcuts,
+          builder: (context, shortcuts, _) => Column(
+            children: [
+              Row(
+                children: [
+                  shortcut(shortcuts, 0),
+                  shortcut(shortcuts, 1),
+                  shortcut(shortcuts, 2),
+                ],
               ),
-            tile(Icons.apps, ngL.ng_more, NgDestination.more),
-            tile(
-              Icons.settings_outlined,
-              ngL.ng_settings,
-              NgDestination.settings,
-            ),
-          ],
+              Row(
+                children: [
+                  shortcut(shortcuts, 3),
+                  tile(Icons.apps, ngL.ng_more, NgDestination.more),
+                  tile(
+                    Icons.settings_outlined,
+                    ngL.ng_settings,
+                    NgDestination.settings,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
         if (widget.inboxModel != null)
           ListenableBuilder(

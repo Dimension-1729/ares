@@ -22881,4 +22881,34 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'Konserwacja serwera może teraz poczekać i automatycznie zainstalować aktualizację czatów grupowych, gdy na serwerze nic nie działa.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Skróty na pasku bocznym';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Wybierz cztery skróty nad pozycjami Więcej i Ustawienia. Możesz też przytrzymać skrót na pasku bocznym.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Zmień skrót';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'Więcej i Ustawienia zawsze zostają na pasku bocznym.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Przywróć domyślne';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Skrót $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Wybierz, co otwierają skróty na pasku bocznym, np. Kanban lub Agenci: przytrzymaj skrót albo przejdź do Ustawienia › Czat i sesje.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      'Opcja „Uruchom, gdy serwer będzie bezczynny” pojawia się teraz także na serwerach, których panel wymaga logowania.';
 }

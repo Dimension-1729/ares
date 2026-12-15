@@ -22574,4 +22574,34 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'يمكن لصيانة الخادم الآن الانتظار وتثبيت تحديث الدردشة الجماعية تلقائياً بمجرد عدم وجود أي مهام قيد التشغيل على الخادم.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'اختصارات الشريط الجانبي';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'اختر الاختصارات الأربعة الموجودة فوق «المزيد» و«الإعدادات». يمكنك أيضًا الضغط مطولًا على اختصار في الشريط الجانبي.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'تغيير الاختصار';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'يبقى «المزيد» و«الإعدادات» دائمًا في الشريط الجانبي.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'إعادة التعيين إلى الافتراضي';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'الاختصار $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'اختر ما تفتحه اختصارات الشريط الجانبي، مثل Kanban أو الوكلاء: اضغط مطولًا على اختصار أو انتقل إلى الإعدادات › الدردشة والجلسات.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      'يظهر الآن خيار «تشغيل عند الخمول» للخوادم التي تتطلب لوحة التحكم فيها تسجيل الدخول.';
 }

@@ -21957,4 +21957,33 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       '이제 서버 유지 관리에서 서버에 실행 중인 작업이 없을 때까지 기다렸다가 그룹 채팅 업데이트를 자동으로 설치할 수 있습니다.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '사이드바 바로 가기';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '더 보기와 설정 위에 있는 바로 가기 4개를 선택하세요. 사이드바에서 바로 가기를 길게 눌러도 됩니다.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '바로 가기 변경';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '더 보기와 설정은 항상 사이드바에 표시됩니다.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '기본값으로 재설정';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '바로 가기 $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '칸반이나 에이전트처럼 사이드바 바로 가기가 열 화면을 선택하세요. 바로 가기를 길게 누르거나 설정 › 채팅 및 세션으로 이동하세요.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '대시보드 로그인이 필요한 서버에서도 이제 \'유휴 상태일 때 실행\'이 표시됩니다.';
 }

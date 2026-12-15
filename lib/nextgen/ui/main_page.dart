@@ -49,6 +49,10 @@ import 'inbox_page.dart';
 import 'insights_page.dart';
 import '../../core/screens/bots_screen.dart';
 import 'more_page.dart';
+import '../../core/screens/kanban_board_screen.dart';
+import '../../core/screens/memory_screen.dart';
+import '../../core/screens/skills_screen.dart';
+import 'models_page.dart';
 import 'projects_page.dart';
 import 'nextgen_scope.dart';
 import 'scheduled_page.dart';
@@ -1677,6 +1681,35 @@ class _NgMainPageState extends State<_NgMainContent>
             Navigator.of(context).pop();
             _openRoom(room, initialBanner: initialBanner);
           },
+        );
+      }(),
+      NgDestination.kanban => () {
+        final scope = NgScope.of(context);
+        return KanbanBoardScreen(
+          owner: scope.gateway.workspace,
+          route: scope.gateway.workspace.route(),
+          connection: scope.connection,
+        );
+      }(),
+      NgDestination.projects => NgProjectsPage(
+        onOpenSession: _open,
+        onNewProjectChat: _newProjectChat,
+      ),
+      NgDestination.memory => MemoryScreen(
+        connection: NgScope.of(context).connection,
+      ),
+      NgDestination.skills => () {
+        final scope = NgScope.of(context);
+        return SkillsScreen(
+          connection: scope.connection,
+          events: scope.gateway.events,
+        );
+      }(),
+      NgDestination.models => () {
+        final scope = NgScope.of(context);
+        return NgModelsPage(
+          connection: scope.connection,
+          client: scope.gateway.dashboard,
         );
       }(),
       NgDestination.more => NgMorePage(

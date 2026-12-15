@@ -21468,6 +21468,35 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       '服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '侧边栏快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '选择“更多”和“设置”上方的四个快捷方式。也可以在侧边栏中长按快捷方式进行更改。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '更改快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '“更多”和“设置”始终保留在侧边栏中。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '恢复默认';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '快捷方式 $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '仪表盘需要登录的服务器现在也会显示“空闲时运行”。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42934,6 +42963,35 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_539_run_when_idle =>
       '服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '侧边栏快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '选择“更多”和“设置”上方的四个快捷方式。也可以在侧边栏中长按快捷方式进行更改。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '更改快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '“更多”和“设置”始终保留在侧边栏中。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '恢复默认';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '快捷方式 $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '仪表盘需要登录的服务器现在也会显示“空闲时运行”。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -64411,4 +64469,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_539_run_when_idle =>
       '伺服器維護現在可以等待並在伺服器沒有任何執行中的工作時自動安裝群組聊天更新。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '側邊欄捷徑';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '選擇「更多」和「設定」上方的四個捷徑。也可以在側邊欄中長按捷徑進行變更。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '變更捷徑';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '「更多」和「設定」一律保留在側邊欄中。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '還原預設值';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '捷徑 $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '選擇側邊欄捷徑要開啟的頁面，例如看板或智慧代理：長按捷徑，或前往 設定 › 聊天與工作階段。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '儀表板需要登入的伺服器現在也會顯示「閒置時執行」。';
 }

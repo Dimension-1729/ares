@@ -22917,6 +22917,36 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'A manutenção do servidor pode agora aguardar e instalar automaticamente a atualização de chat de grupo assim que nada estiver em execução no servidor.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Atalhos da barra lateral';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Escolha os quatro atalhos acima de Mais e Definições. Também pode manter premido um atalho na barra lateral.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Alterar atalho';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'Mais e Definições ficam sempre na barra lateral.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Repor predefinições';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Atalho $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: mantenha premido um atalho ou vá a Definições › Conversa e sessões.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '«Executar quando estiver inativo» aparece agora em servidores cujo painel exige início de sessão.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45803,4 +45833,34 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_539_run_when_idle =>
       'A manutenção do servidor agora pode aguardar e instalar automaticamente a atualização de chat em grupo assim que nada estiver rodando no seu servidor.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Atalhos da barra lateral';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Escolha os quatro atalhos acima de Mais e Configurações. Você também pode tocar e segurar um atalho na barra lateral.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Alterar atalho';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'Mais e Configurações sempre ficam na barra lateral.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Restaurar padrão';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Atalho $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: toque e segure um atalho ou acesse Configurações › Conversa e sessões.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '\"Executar quando ficar ocioso\" agora aparece em servidores cujo painel exige login.';
 }

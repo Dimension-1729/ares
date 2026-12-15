@@ -11207,5 +11207,13 @@
   "maint_queue_outcome_expired": "排程更新在 7 天內未等到閒置時段而到期，並移除了排程工作。未做任何變更。",
   "maint_queue_outcome_cancelled": "排程更新已取消，並移除了排程工作。未做任何變更。",
   "maint_queue_details_state": "佇列狀態",
-  "whats_new_539_run_when_idle": "伺服器維護現在可以等待並在伺服器沒有任何執行中的工作時自動安裝群組聊天更新。"
+  "whats_new_539_run_when_idle": "伺服器維護現在可以等待並在伺服器沒有任何執行中的工作時自動安裝群組聊天更新。",
+  "ng_sidebar_shortcuts_title": "側邊欄捷徑",
+  "ng_sidebar_shortcuts_subtitle": "選擇「更多」和「設定」上方的四個捷徑。也可以在側邊欄中長按捷徑進行變更。",
+  "ng_sidebar_shortcuts_change": "變更捷徑",
+  "ng_sidebar_shortcuts_fixed": "「更多」和「設定」一律保留在側邊欄中。",
+  "ng_sidebar_shortcuts_reset": "還原預設值",
+  "ng_sidebar_shortcuts_slot": "捷徑 {number}",
+  "whats_new_5310_sidebar_shortcuts": "選擇側邊欄捷徑要開啟的頁面，例如看板或智慧代理：長按捷徑，或前往 設定 › 聊天與工作階段。",
+  "whats_new_5310_run_when_idle_sign_in": "儀表板需要登入的伺服器現在也會顯示「閒置時執行」。"
 }

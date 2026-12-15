@@ -10249,5 +10249,13 @@
   "maint_queue_outcome_expired": "A atualização na fila expirou após 7 dias sem encontrar um período ocioso e removeu a tarefa agendada. Nada foi alterado.",
   "maint_queue_outcome_cancelled": "A atualização na fila foi cancelada e a tarefa agendada foi removida. Nada foi alterado.",
   "maint_queue_details_state": "Status da fila",
-  "whats_new_539_run_when_idle": "A manutenção do servidor agora pode aguardar e instalar automaticamente a atualização de chat em grupo assim que nada estiver rodando no seu servidor."
+  "whats_new_539_run_when_idle": "A manutenção do servidor agora pode aguardar e instalar automaticamente a atualização de chat em grupo assim que nada estiver rodando no seu servidor.",
+  "ng_sidebar_shortcuts_title": "Atalhos da barra lateral",
+  "ng_sidebar_shortcuts_subtitle": "Escolha os quatro atalhos acima de Mais e Configurações. Você também pode tocar e segurar um atalho na barra lateral.",
+  "ng_sidebar_shortcuts_change": "Alterar atalho",
+  "ng_sidebar_shortcuts_fixed": "Mais e Configurações sempre ficam na barra lateral.",
+  "ng_sidebar_shortcuts_reset": "Restaurar padrão",
+  "ng_sidebar_shortcuts_slot": "Atalho {number}",
+  "whats_new_5310_sidebar_shortcuts": "Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: toque e segure um atalho ou acesse Configurações › Conversa e sessões.",
+  "whats_new_5310_run_when_idle_sign_in": "\"Executar quando ficar ocioso\" agora aparece em servidores cujo painel exige login."
 }

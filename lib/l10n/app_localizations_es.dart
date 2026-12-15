@@ -22923,4 +22923,36 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'El mantenimiento del servidor ahora puede esperar e instalar automáticamente la actualización del chat grupal en cuanto no haya nada en ejecución en tu servidor.';
+
+  @override
+  String get ng_sidebar_shortcuts_title =>
+      'Accesos directos de la barra lateral';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Elige los cuatro accesos directos que aparecen sobre Más y Configuración. También puedes mantener pulsado un acceso directo en la barra lateral.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Cambiar acceso directo';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'Más y Configuración siempre permanecen en la barra lateral.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset =>
+      'Restablecer valores predeterminados';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Acceso directo $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Elige qué abren los accesos directos de la barra lateral, como Kanban o Agentes: mantén pulsado un acceso directo o ve a Configuración › Chat y sesiones.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '«Ejecutar al quedar inactivo» ahora aparece en servidores cuyo panel requiere iniciar sesión.';
 }

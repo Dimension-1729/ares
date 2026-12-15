@@ -10249,5 +10249,13 @@
   "maint_queue_outcome_expired": "排队更新在 7 天内未等到空闲窗口而过期，并移除了计划任务。未做任何更改。",
   "maint_queue_outcome_cancelled": "排队更新已取消，并移除了计划任务。未做任何更改。",
   "maint_queue_details_state": "队列状态",
-  "whats_new_539_run_when_idle": "服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。"
+  "whats_new_539_run_when_idle": "服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。",
+  "ng_sidebar_shortcuts_title": "侧边栏快捷方式",
+  "ng_sidebar_shortcuts_subtitle": "选择“更多”和“设置”上方的四个快捷方式。也可以在侧边栏中长按快捷方式进行更改。",
+  "ng_sidebar_shortcuts_change": "更改快捷方式",
+  "ng_sidebar_shortcuts_fixed": "“更多”和“设置”始终保留在侧边栏中。",
+  "ng_sidebar_shortcuts_reset": "恢复默认",
+  "ng_sidebar_shortcuts_slot": "快捷方式 {number}",
+  "whats_new_5310_sidebar_shortcuts": "选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。",
+  "whats_new_5310_run_when_idle_sign_in": "仪表盘需要登录的服务器现在也会显示“空闲时运行”。"
 }

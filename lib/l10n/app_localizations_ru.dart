@@ -22860,4 +22860,34 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'Обслуживание сервера теперь может подождать и автоматически установить обновление групповых чатов, как только на сервере ничего не будет запущено.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Ярлыки боковой панели';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Выберите четыре ярлыка над пунктами «Ещё» и «Настройки». Также можно нажать и удерживать ярлык на боковой панели.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Изменить ярлык';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      '«Ещё» и «Настройки» всегда остаются на боковой панели.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Сбросить по умолчанию';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Ярлык $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Выберите, что открывают ярлыки боковой панели, например Kanban или Агенты: удерживайте ярлык или откройте Настройки › Чаты и сеансы.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '«Запустить при простое» теперь доступно и для серверов, панель которых требует входа.';
 }

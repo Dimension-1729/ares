@@ -16992,5 +16992,13 @@
   "maint_queue_outcome_expired": "Zaplanowana aktualizacja wygasła po 7 dniach bez okna bezczynności i usunęła zadanie z harmonogramu. Nic nie zostało zmienione.",
   "maint_queue_outcome_cancelled": "Zaplanowana aktualizacja została anulowana, a zadanie usunięte z harmonogramu. Nic nie zostało zmienione.",
   "maint_queue_details_state": "Stan kolejki",
-  "whats_new_539_run_when_idle": "Konserwacja serwera może teraz poczekać i automatycznie zainstalować aktualizację czatów grupowych, gdy na serwerze nic nie działa."
+  "whats_new_539_run_when_idle": "Konserwacja serwera może teraz poczekać i automatycznie zainstalować aktualizację czatów grupowych, gdy na serwerze nic nie działa.",
+  "ng_sidebar_shortcuts_title": "Skróty na pasku bocznym",
+  "ng_sidebar_shortcuts_subtitle": "Wybierz cztery skróty nad pozycjami Więcej i Ustawienia. Możesz też przytrzymać skrót na pasku bocznym.",
+  "ng_sidebar_shortcuts_change": "Zmień skrót",
+  "ng_sidebar_shortcuts_fixed": "Więcej i Ustawienia zawsze zostają na pasku bocznym.",
+  "ng_sidebar_shortcuts_reset": "Przywróć domyślne",
+  "ng_sidebar_shortcuts_slot": "Skrót {number}",
+  "whats_new_5310_sidebar_shortcuts": "Wybierz, co otwierają skróty na pasku bocznym, np. Kanban lub Agenci: przytrzymaj skrót albo przejdź do Ustawienia › Czat i sesje.",
+  "whats_new_5310_run_when_idle_sign_in": "Opcja „Uruchom, gdy serwer będzie bezczynny” pojawia się teraz także na serwerach, których panel wymaga logowania."
 }

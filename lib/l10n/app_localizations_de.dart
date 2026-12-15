@@ -22896,4 +22896,34 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'Die Serverwartung kann jetzt warten und das Gruppenchat-Update automatisch installieren, sobald auf deinem Server nichts mehr läuft.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Seitenleisten-Verknüpfungen';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Wähle die vier Verknüpfungen über „Mehr“ und „Einstellungen“. Du kannst eine Verknüpfung in der Seitenleiste auch lange drücken.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Verknüpfung ändern';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      '„Mehr“ und „Einstellungen“ bleiben immer in der Seitenleiste.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Auf Standard zurücksetzen';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Verknüpfung $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Wähle, was die Verknüpfungen in der Seitenleiste öffnen, etwa Kanban oder Agenten: Verknüpfung lange drücken oder Einstellungen › Chat & Sitzungen öffnen.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '„Bei Leerlauf ausführen“ erscheint jetzt auch bei Servern, deren Dashboard eine Anmeldung verlangt.';
 }

@@ -10249,5 +10249,13 @@
   "maint_queue_outcome_expired": "Das geplante Update ist nach 7 Tagen ohne Leerlaufzeitfenster abgelaufen und hat seinen Job entfernt. Nichts wurde geändert.",
   "maint_queue_outcome_cancelled": "Das geplante Update wurde abgebrochen und sein Job entfernt. Nichts wurde geändert.",
   "maint_queue_details_state": "Warteschlangenstatus",
-  "whats_new_539_run_when_idle": "Die Serverwartung kann jetzt warten und das Gruppenchat-Update automatisch installieren, sobald auf deinem Server nichts mehr läuft."
+  "whats_new_539_run_when_idle": "Die Serverwartung kann jetzt warten und das Gruppenchat-Update automatisch installieren, sobald auf deinem Server nichts mehr läuft.",
+  "ng_sidebar_shortcuts_title": "Seitenleisten-Verknüpfungen",
+  "ng_sidebar_shortcuts_subtitle": "Wähle die vier Verknüpfungen über „Mehr“ und „Einstellungen“. Du kannst eine Verknüpfung in der Seitenleiste auch lange drücken.",
+  "ng_sidebar_shortcuts_change": "Verknüpfung ändern",
+  "ng_sidebar_shortcuts_fixed": "„Mehr“ und „Einstellungen“ bleiben immer in der Seitenleiste.",
+  "ng_sidebar_shortcuts_reset": "Auf Standard zurücksetzen",
+  "ng_sidebar_shortcuts_slot": "Verknüpfung {number}",
+  "whats_new_5310_sidebar_shortcuts": "Wähle, was die Verknüpfungen in der Seitenleiste öffnen, etwa Kanban oder Agenten: Verknüpfung lange drücken oder Einstellungen › Chat & Sitzungen öffnen.",
+  "whats_new_5310_run_when_idle_sign_in": "„Bei Leerlauf ausführen“ erscheint jetzt auch bei Servern, deren Dashboard eine Anmeldung verlangt."
 }

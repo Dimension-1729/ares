@@ -12,6 +12,7 @@ import '../core/services/theme_preference.dart';
 import '../core/services/turn_notification_service.dart'
     show WindowsToastTarget;
 import '../core/theme/hermes_theme.dart';
+import 'data/sidebar_shortcuts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A chat a notification tap asked NextGen to open, carrying its immutable
@@ -301,6 +302,7 @@ abstract final class NextGenPreferences {
     look.glow = prefs.getBool(glowKey) ?? true;
     nextGenSidebarAgentsEnabled.value = showSidebarAgents(prefs);
     nextGenSidebarGroupsFirst.value = sidebarGroupsFirst(prefs);
+    loadSidebarShortcuts(prefs);
     nextGenHistoryLinePosition.value = historyLinePosition(prefs);
     nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);

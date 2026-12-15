@@ -17278,5 +17278,42 @@
   "whats_new_539_run_when_idle": "Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.",
   "@whats_new_539_run_when_idle": {
     "description": "What's new item for 5.3.9: Server maintenance can now wait and install the group-chat update automatically once your server has nothing running."
+  },
+  "ng_sidebar_shortcuts_title": "Sidebar shortcuts",
+  "@ng_sidebar_shortcuts_title": {
+    "description": "Sidebar shortcut setting: Sidebar shortcuts"
+  },
+  "ng_sidebar_shortcuts_subtitle": "Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar.",
+  "@ng_sidebar_shortcuts_subtitle": {
+    "description": "Sidebar shortcut setting: Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar."
+  },
+  "ng_sidebar_shortcuts_change": "Change shortcut",
+  "@ng_sidebar_shortcuts_change": {
+    "description": "Sidebar shortcut setting: Change shortcut"
+  },
+  "ng_sidebar_shortcuts_fixed": "More and Settings always stay in the sidebar.",
+  "@ng_sidebar_shortcuts_fixed": {
+    "description": "Sidebar shortcut setting: More and Settings always stay in the sidebar."
+  },
+  "ng_sidebar_shortcuts_reset": "Reset to default",
+  "@ng_sidebar_shortcuts_reset": {
+    "description": "Sidebar shortcut setting: Reset to default"
+  },
+  "ng_sidebar_shortcuts_slot": "Shortcut {number}",
+  "@ng_sidebar_shortcuts_slot": {
+    "description": "Sidebar shortcut setting: Shortcut {number}",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "whats_new_5310_sidebar_shortcuts": "Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.",
+  "@whats_new_5310_sidebar_shortcuts": {
+    "description": "What's new item for 5.3.10: Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions."
+  },
+  "whats_new_5310_run_when_idle_sign_in": "Run when idle now appears for servers whose dashboard needs sign-in.",
+  "@whats_new_5310_run_when_idle_sign_in": {
+    "description": "What's new item for 5.3.10: Run when idle now appears for servers whose dashboard needs sign-in."
   }
 }

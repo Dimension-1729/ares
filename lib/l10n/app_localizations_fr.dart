@@ -22989,4 +22989,34 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_539_run_when_idle =>
       'La maintenance du serveur peut désormais attendre et installer automatiquement la mise à jour des discussions de groupe dès que plus rien ne tourne sur votre serveur.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Raccourcis de la barre latérale';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Choisissez les quatre raccourcis au-dessus de Plus et Paramètres. Vous pouvez aussi appuyer longuement sur un raccourci dans la barre latérale.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Modifier le raccourci';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'Plus et Paramètres restent toujours dans la barre latérale.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Rétablir les valeurs par défaut';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Raccourci $number';
+  }
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Choisissez ce qu’ouvrent les raccourcis de la barre latérale, comme Kanban ou Agents : appui long sur un raccourci, ou Paramètres › Discussion et sessions.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '« Exécuter dès l\'inactivité » apparaît désormais pour les serveurs dont le tableau de bord demande une connexion.';
 }
