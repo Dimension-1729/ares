@@ -242,8 +242,8 @@ class ClientDirectVoiceException implements SurfacedVoiceException {
   const ClientDirectVoiceException(this.message, {this.category});
   final String message;
 
-  /// Why a direct TTS request failed, when known. The message is built only
-  /// from this category, the provider label and a number (status/seconds).
+  /// The cause of a failed direct TTS call, when known. The message is built
+  /// only from this category, the provider label and a number.
   final DirectVoiceFailure? category;
   @override
   String get surfacedMessage => message;
