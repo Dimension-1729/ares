@@ -499,7 +499,7 @@ class CappedHttpsImage extends ImageProvider<CappedHttpsImage> {
         throw StateError('Embed image too large.');
       }
       final scale = math.min(1.0, maxEdge / math.max(width, height));
-      return descriptor.instantiateCodec(
+      return await descriptor.instantiateCodec(
         targetWidth: math.max(1, (width * scale).round()),
         targetHeight: math.max(1, (height * scale).round()),
       );

@@ -60,7 +60,7 @@ jobs:
       # Enhanced caching in v6 is proprietary; never load or opt into it.
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.9.2'
+          gradle-version: '9.9.4'
           cache-provider: basic
           cache-disabled: true
       - name: Cache open-source Gradle dependencies
