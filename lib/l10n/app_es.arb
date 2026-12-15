@@ -57,6 +57,8 @@
   "ng_inline_bot_text_only": "Turno de bot independiente · solo texto",
   "workspace_workers": "Subagentes activos",
   "workers_unattached": "Solo se muestran cantidades. Para dirigir un subagente, elige Subagentes activos en el chat principal conectado.",
+  "ng_cards_workers_stale": "El chat o la conexión cambió desde que se leyó esta lista. Toca actualizar para cargarla de nuevo.",
+  "ng_cards_workers_mismatch": "El gateway informó de una sesión, un perfil o una carpeta diferentes para este chat. Toca actualizar; si sigue ocurriendo, vuelve a abrir el chat.",
   "slash_local_arguments": "Este atajo no admite argumentos aquí. Usa los controles de la aplicación; se conservó tu borrador.",
   "fallback_title": "Modelos de respaldo",
   "fallback_notice": "Se prueban en orden cuando el modelo principal no está disponible. Los cambios solo afectan a este perfil; guarda explícitamente la lista completa.",

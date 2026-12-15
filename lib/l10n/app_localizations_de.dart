@@ -224,6 +224,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur Anzahl. Wähle zum Steuern im verbundenen übergeordneten Chat „Aktive Unteragenten“.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'Der Chat oder die Verbindung hat sich geändert, seit diese Liste gelesen wurde. Tippe auf Aktualisieren, um sie neu zu laden.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'Das Gateway meldet für diesen Chat eine andere Sitzung, ein anderes Profil oder einen anderen Ordner. Tippe auf Aktualisieren; wenn es weiter passiert, öffne den Chat erneut.';
+
+  @override
   String get slash_local_arguments =>
       'Diese Verknüpfung unterstützt hier keine Argumente. Verwende die App-Steuerelemente; dein Entwurf wurde beibehalten.';
 

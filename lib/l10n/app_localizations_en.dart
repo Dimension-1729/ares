@@ -220,6 +220,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Counts only. To steer a worker, choose Live workers in its attached parent chat.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'The chat or connection changed since this list was read. Tap refresh to load it again.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.';
+
+  @override
   String get slash_local_arguments =>
       'This shortcut does not accept arguments here. Use the app controls; your draft was kept.';
 

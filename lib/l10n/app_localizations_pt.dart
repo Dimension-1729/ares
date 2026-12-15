@@ -222,6 +222,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Apenas contagens. Para orientar um subagente, escolha Subagentes ativos na conversa principal ligada.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'A conversa ou a ligação mudou desde que esta lista foi lida. Toque em atualizar para a carregar de novo.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'O gateway indicou uma sessão, um perfil ou uma pasta diferente para esta conversa. Toque em atualizar; se continuar, reabra a conversa.';
+
+  @override
   String get slash_local_arguments =>
       'Este atalho não aceita argumentos aqui. Use os controlos da aplicação; o rascunho foi mantido.';
 
@@ -23181,6 +23189,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get workers_unattached =>
       'Apenas contagens. Para orientar um subagente, selecione Subagentes ativos na conversa principal conectada.';
+
+  @override
+  String get ng_cards_workers_stale =>
+      'A conversa ou a conexão mudou desde que esta lista foi lida. Toque em atualizar para carregá-la de novo.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'O gateway informou uma sessão, um perfil ou uma pasta diferente para esta conversa. Toque em atualizar; se continuar, reabra a conversa.';
 
   @override
   String get slash_local_arguments =>

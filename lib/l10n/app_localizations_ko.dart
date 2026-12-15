@@ -219,6 +219,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '개수만 표시됩니다. 지시를 보내려면 연결된 상위 채팅에서 ‘실행 중인 하위 에이전트’를 선택하세요.';
 
   @override
+  String get ng_cards_workers_stale =>
+      '이 목록을 읽은 뒤 채팅이나 연결이 바뀌었습니다. 새로 고침을 눌러 다시 불러오세요.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '게이트웨이가 이 채팅에 대해 다른 세션, 프로필 또는 폴더를 보고했습니다. 새로 고침을 누르고, 계속되면 채팅을 다시 여세요.';
+
+  @override
   String get slash_local_arguments =>
       '이 바로 가기는 여기서 인수를 지원하지 않습니다. 앱의 컨트롤을 사용하세요. 초안은 보관되었습니다.';
 

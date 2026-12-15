@@ -204,6 +204,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get workers_unattached => '仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。';
 
   @override
+  String get ng_cards_workers_stale => '读取此列表后，聊天或连接已发生变化。点按刷新重新加载。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '网关为此聊天报告了不同的会话、配置文件或文件夹。点按刷新；如果仍然出现，请重新打开聊天。';
+
+  @override
   String get slash_local_arguments => '此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。';
 
   @override
@@ -21712,6 +21719,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get workers_unattached => '仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。';
 
   @override
+  String get ng_cards_workers_stale => '读取此列表后，聊天或连接已发生变化。点按刷新重新加载。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '网关为此聊天报告了不同的会话、配置文件或文件夹。点按刷新；如果仍然出现，请重新打开聊天。';
+
+  @override
   String get slash_local_arguments => '此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。';
 
   @override
@@ -43218,6 +43232,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get workers_unattached => '僅顯示數量。若要引導工作者，請在其所屬的上層聊天中選擇「即時工作者」。';
+
+  @override
+  String get ng_cards_workers_stale => '讀取此清單後，聊天或連線已變更。點按重新整理以再次載入。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '閘道為此聊天回報了不同的工作階段、設定檔或資料夾。點按重新整理；如果持續發生，請重新開啟聊天。';
 
   @override
   String get slash_local_arguments => '此處的快捷指令不支援參數。請使用應用程式中的控制項；草稿已保留。';

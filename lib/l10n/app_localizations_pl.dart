@@ -222,6 +222,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Tylko liczby. Aby sterować workerem, wybierz Aktywne workery w powiązanym czacie nadrzędnym.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'Czat lub połączenie zmieniły się od odczytania tej listy. Stuknij Odśwież, aby wczytać ją ponownie.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'Brama zgłosiła inną sesję, profil lub folder dla tego czatu. Stuknij Odśwież; jeśli to się powtarza, otwórz czat ponownie.';
+
+  @override
   String get slash_local_arguments =>
       'Ten skrót nie przyjmuje tu argumentów. Użyj kontrolek aplikacji; twój szkic został zachowany.';
 

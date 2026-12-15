@@ -57,6 +57,8 @@
   "ng_inline_bot_text_only": "Separater Bot-Durchlauf · nur Text",
   "workspace_workers": "Aktive Unteragenten",
   "workers_unattached": "Nur Anzahl. Wähle zum Steuern im verbundenen übergeordneten Chat „Aktive Unteragenten“.",
+  "ng_cards_workers_stale": "Der Chat oder die Verbindung hat sich geändert, seit diese Liste gelesen wurde. Tippe auf Aktualisieren, um sie neu zu laden.",
+  "ng_cards_workers_mismatch": "Das Gateway meldet für diesen Chat eine andere Sitzung, ein anderes Profil oder einen anderen Ordner. Tippe auf Aktualisieren; wenn es weiter passiert, öffne den Chat erneut.",
   "slash_local_arguments": "Diese Verknüpfung unterstützt hier keine Argumente. Verwende die App-Steuerelemente; dein Entwurf wurde beibehalten.",
   "fallback_title": "Ausweichmodelle",
   "fallback_notice": "Werden der Reihe nach versucht, wenn das Hauptmodell nicht verfügbar ist. Änderungen gelten nur für dieses Profil; speichere die vollständige Liste ausdrücklich.",

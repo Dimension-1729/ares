@@ -463,6 +463,18 @@ abstract class AppLocalizations {
   /// **'Counts only. To steer a worker, choose Live workers in its attached parent chat.'**
   String get workers_unattached;
 
+  /// Live workers screen: the chat, its live session or the saved connection changed after the list was read.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat or connection changed since this list was read. Tap refresh to load it again.'**
+  String get ng_cards_workers_stale;
+
+  /// Live workers screen: the gateway reported a different session, profile or folder than the chat expected (identity check failed).
+  ///
+  /// In en, this message translates to:
+  /// **'The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.'**
+  String get ng_cards_workers_mismatch;
+
   /// No description provided for @slash_local_arguments.
   ///
   /// In en, this message translates to:

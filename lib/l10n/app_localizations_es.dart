@@ -228,6 +228,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo se muestran cantidades. Para dirigir un subagente, elige Subagentes activos en el chat principal conectado.';
 
   @override
+  String get ng_cards_workers_stale =>
+      'El chat o la conexión cambió desde que se leyó esta lista. Toca actualizar para cargarla de nuevo.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'El gateway informó de una sesión, un perfil o una carpeta diferentes para este chat. Toca actualizar; si sigue ocurriendo, vuelve a abrir el chat.';
+
+  @override
   String get slash_local_arguments =>
       'Este atajo no admite argumentos aquí. Usa los controles de la aplicación; se conservó tu borrador.';
 

@@ -72,8 +72,12 @@ enum WorkspaceFailure {
 }
 
 final class WorkspaceException implements Exception {
-  const WorkspaceException(this.reason);
+  const WorkspaceException(this.reason, {this.socketGone = false});
   final WorkspaceFailure reason;
+
+  /// A [WorkspaceFailure.stale] whose cause is the pinned socket having
+  /// closed, not a changed chat or account: callers can say so (#451).
+  final bool socketGone;
   @override
   String toString() => 'Remote workspace: ${reason.name}';
 }
@@ -237,7 +241,14 @@ final class WorkspacePane {
           !identical(selected, _selection) ||
           (pinned != null &&
               (pinned!.socketEpoch != epoch || !_owner._ownsSocket(pinned!)))) {
-        _fail(WorkspaceFailure.stale);
+        // Only the pane's own socket closing is a dropped connection (#451).
+        throw WorkspaceException(
+          WorkspaceFailure.stale,
+          socketGone:
+              !_closed &&
+              identical(selected, _selection) &&
+              _socketClosed(pinned),
+        );
       }
     }
 
@@ -387,10 +398,19 @@ final class WorkspaceTarget {
     }
     if (_binding != null &&
         ((_binding.profile != null && _binding.profile != effectiveProfile) ||
-            (_binding.cwd != null && _binding.cwd != canonicalCwd))) {
+            !_sameCwd(_binding.cwd, canonicalCwd))) {
       _fail(WorkspaceFailure.mismatch);
     }
   }
+
+  /// A stored row with no cwd is not a different folder: nothing that needs
+  /// a folder can run without one (it fails `unbound`), so it must not fence
+  /// off folder-free reads such as Live workers (#451). One trailing
+  /// separator is the same directory; any other difference is a mismatch.
+  static bool _sameCwd(String? live, String? stored) =>
+      live == null ||
+      stored == null ||
+      normalizeWorkspaceCwd(live) == normalizeWorkspaceCwd(stored);
 
   /// Observe this exact target becoming stale, including same-owner runtime
   /// replacement. Cleanup detaches from the captured socket, never a successor.
@@ -415,10 +435,22 @@ final class WorkspaceTarget {
 
   /// Refresh the authenticated session owner before an independently confirmed
   /// operation. Not a server-side CAS or authority to mutate anything.
-  Future<void> verifySession() => _guard(checkCurrent, () async {
-    if (_row == null) _fail(WorkspaceFailure.unbound);
-    if (await _readRow() != _row) _fail(WorkspaceFailure.mismatch);
-  });
+  ///
+  /// [gitGeneration] false is for live runtime reads (workers, approvals,
+  /// processes) that do not depend on Git metadata: the host bumps that
+  /// generation on its own while an agent works, which used to fail every
+  /// Live workers read with a false mismatch (#451).
+  Future<void> verifySession({bool gitGeneration = true}) =>
+      _guard(checkCurrent, () async {
+        final row = _row;
+        if (row == null) _fail(WorkspaceFailure.unbound);
+        final now = await _readRow();
+        if (now.profile != row.profile ||
+            now.cwd != row.cwd ||
+            (gitGeneration && now.generation != row.generation)) {
+          _fail(WorkspaceFailure.mismatch);
+        }
+      });
 
   bool get isCurrent {
     try {
@@ -499,10 +531,10 @@ final class WorkspaceTarget {
     bool live = false,
   }) => _guard(checkCurrent, () async {
     if (live && runtimeSessionId == null) _fail(WorkspaceFailure.unbound);
-    if (session || live) await verifySession();
+    if (session || live) await verifySession(gitGeneration: session);
     checkCurrent();
     final value = await operation();
-    if (session || live) await verifySession();
+    if (session || live) await verifySession(gitGeneration: session);
     return value;
   });
 
@@ -657,6 +689,15 @@ bool _canonicalPath(String path) {
   final rest = components.skip(unc ? 2 : 1).toList();
   if (rest.length == 1 && rest.single.isEmpty) return true;
   return rest.every((part) => part.isNotEmpty && part != '.' && part != '..');
+}
+
+bool _socketClosed(WsClient? socket) {
+  if (socket == null) return false;
+  try {
+    return !socket.isConnected;
+  } catch (_) {
+    return false; // A transport that cannot say is not reported as closed.
+  }
 }
 
 Future<T> _guard<T>(void Function() check, Future<T> Function() run) async {

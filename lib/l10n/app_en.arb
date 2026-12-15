@@ -90,6 +90,14 @@
   "ng_inline_bot_text_only": "Separate bot turn · text only",
   "workspace_workers": "Live workers",
   "workers_unattached": "Counts only. To steer a worker, choose Live workers in its attached parent chat.",
+  "ng_cards_workers_stale": "The chat or connection changed since this list was read. Tap refresh to load it again.",
+  "@ng_cards_workers_stale": {
+    "description": "Live workers screen: the chat, its live session or the saved connection changed after the list was read."
+  },
+  "ng_cards_workers_mismatch": "The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.",
+  "@ng_cards_workers_mismatch": {
+    "description": "Live workers screen: the gateway reported a different session, profile or folder than the chat expected (identity check failed)."
+  },
   "slash_local_arguments": "This shortcut does not accept arguments here. Use the app controls; your draft was kept.",
   "fallback_title": "Fallback models",
   "fallback_notice": "Tried in order when the main model is unavailable. Changes apply to this profile only; save the complete list explicitly.",

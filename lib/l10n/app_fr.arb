@@ -57,6 +57,8 @@
   "ng_inline_bot_text_only": "Tour de bot distinct · texte uniquement",
   "workspace_workers": "Sous-agents actifs",
   "workers_unattached": "Seul le nombre est affiché. Pour guider un sous-agent, choisissez Sous-agents actifs dans la conversation parente connectée.",
+  "ng_cards_workers_stale": "La conversation ou la connexion a changé depuis la lecture de cette liste. Touchez Actualiser pour la recharger.",
+  "ng_cards_workers_mismatch": "La passerelle a indiqué une session, un profil ou un dossier différent pour cette conversation. Touchez Actualiser ; si cela continue, rouvrez la conversation.",
   "slash_local_arguments": "Ce raccourci n’accepte pas d’arguments ici. Utilisez les commandes de l’application ; votre brouillon a été conservé.",
   "fallback_title": "Modèles de secours",
   "fallback_notice": "Essayés dans cet ordre si le modèle principal est indisponible. Les modifications concernent uniquement ce profil ; enregistrez explicitement la liste complète.",

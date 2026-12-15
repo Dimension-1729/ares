@@ -215,6 +215,14 @@ class AppLocalizationsJa extends AppLocalizations {
       '件数のみ表示しています。指示を送るには、接続中の親チャットで「実行中のサブエージェント」を選んでください。';
 
   @override
+  String get ng_cards_workers_stale =>
+      'このリストを読み込んだ後にチャットまたは接続が変わりました。更新をタップして読み込み直してください。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'ゲートウェイがこのチャットについて別のセッション、プロファイル、またはフォルダーを報告しました。更新をタップし、繰り返す場合はチャットを開き直してください。';
+
+  @override
   String get slash_local_arguments =>
       'ここではこのショートカットに引数を指定できません。アプリの操作画面を使用してください。下書きは保持されています。';
 

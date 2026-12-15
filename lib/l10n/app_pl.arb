@@ -90,6 +90,8 @@
   "ng_inline_bot_text_only": "Osobna tura bota · tylko tekst",
   "workspace_workers": "Aktywne workery",
   "workers_unattached": "Tylko liczby. Aby sterować workerem, wybierz Aktywne workery w powiązanym czacie nadrzędnym.",
+  "ng_cards_workers_stale": "Czat lub połączenie zmieniły się od odczytania tej listy. Stuknij Odśwież, aby wczytać ją ponownie.",
+  "ng_cards_workers_mismatch": "Brama zgłosiła inną sesję, profil lub folder dla tego czatu. Stuknij Odśwież; jeśli to się powtarza, otwórz czat ponownie.",
   "slash_local_arguments": "Ten skrót nie przyjmuje tu argumentów. Użyj kontrolek aplikacji; twój szkic został zachowany.",
   "fallback_title": "Modele zapasowe",
   "fallback_notice": "Wypróbowywane po kolei, gdy główny model jest niedostępny. Zmiany dotyczą tylko tego profilu; zapisz pełną listę jawnie.",

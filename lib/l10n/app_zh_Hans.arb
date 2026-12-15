@@ -57,6 +57,8 @@
   "ng_inline_bot_text_only": "独立机器人回合 · 仅文本",
   "workspace_workers": "运行中的子代理",
   "workers_unattached": "仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。",
+  "ng_cards_workers_stale": "读取此列表后，聊天或连接已发生变化。点按刷新重新加载。",
+  "ng_cards_workers_mismatch": "网关为此聊天报告了不同的会话、配置文件或文件夹。点按刷新；如果仍然出现，请重新打开聊天。",
   "slash_local_arguments": "此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。",
   "fallback_title": "备用模型",
   "fallback_notice": "主模型不可用时按顺序尝试。更改仅适用于此配置；请明确保存完整列表。",

@@ -57,6 +57,8 @@
   "ng_inline_bot_text_only": "獨立機器人回合 · 僅文字",
   "workspace_workers": "即時工作者",
   "workers_unattached": "僅顯示數量。若要引導工作者，請在其所屬的上層聊天中選擇「即時工作者」。",
+  "ng_cards_workers_stale": "讀取此清單後，聊天或連線已變更。點按重新整理以再次載入。",
+  "ng_cards_workers_mismatch": "閘道為此聊天回報了不同的工作階段、設定檔或資料夾。點按重新整理；如果持續發生，請重新開啟聊天。",
   "slash_local_arguments": "此處的快捷指令不支援參數。請使用應用程式中的控制項；草稿已保留。",
   "fallback_title": "備用模型",
   "fallback_notice": "主模型無法使用時，會依序嘗試清單中的模型。變更只適用於此設定檔；編輯後請儲存整份清單。",

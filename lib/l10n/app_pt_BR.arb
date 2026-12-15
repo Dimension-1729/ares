@@ -57,6 +57,8 @@
   "ng_inline_bot_text_only": "Turno de bot separado · somente texto",
   "workspace_workers": "Subagentes ativos",
   "workers_unattached": "Apenas contagens. Para orientar um subagente, selecione Subagentes ativos na conversa principal conectada.",
+  "ng_cards_workers_stale": "A conversa ou a conexão mudou desde que esta lista foi lida. Toque em atualizar para carregá-la de novo.",
+  "ng_cards_workers_mismatch": "O gateway informou uma sessão, um perfil ou uma pasta diferente para esta conversa. Toque em atualizar; se continuar, reabra a conversa.",
   "slash_local_arguments": "Este atalho não aceita argumentos aqui. Use os controles do aplicativo; seu rascunho foi mantido.",
   "fallback_title": "Modelos alternativos",
   "fallback_notice": "São tentados em ordem quando o modelo principal está indisponível. As alterações se aplicam apenas a este perfil; salve explicitamente a lista completa.",
