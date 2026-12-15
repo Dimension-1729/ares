@@ -58,7 +58,7 @@ class FullReleaseGateTest(unittest.TestCase):
         gate.verify_table(stage, 'SHA256SUMS-remote', expected_names - {'SHA256SUMS-remote'})
 
     def test_53_is_draft_not_latest_including_rc(self):
-        for tag in ('v5.3.0', 'v5.3.0-rc.1', 'v5.3.1', 'v5.3.2', 'v5.3.3', 'v5.3.4', 'v5.3.5', 'v5.3.6', 'v5.3.7', 'v5.3.8', 'v5.3.9', 'v5.3.10'):
+        for tag in ('v5.3.0', 'v5.3.0-rc.1', 'v5.3.1', 'v5.3.2', 'v5.3.3', 'v5.3.4', 'v5.3.5', 'v5.3.6', 'v5.3.7', 'v5.3.8', 'v5.3.9', 'v5.3.10', 'v5.4.0', 'v5.4.0-rc.1'):
             command = release_command(tag, self.target, [])
             self.assertIn('--draft=true', command)
             self.assertIn('--latest=false', command)

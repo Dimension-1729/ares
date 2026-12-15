@@ -436,7 +436,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF_NAME" == v5.3.* ]]; then
+          if [[ "$GITHUB_REF_NAME" == v5.3.* || "$GITHUB_REF_NAME" == v5.4.* ]]; then
             # The native full ARM64 is attached and verified locally later.
             test "$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
           fi
