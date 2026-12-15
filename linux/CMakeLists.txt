@@ -153,6 +153,12 @@ install(CODE "
   " COMPONENT Runtime)
 install(DIRECTORY "${PROJECT_BUILD_DIR}/${FLUTTER_ASSET_DIR_NAME}"
   DESTINATION "${INSTALL_BUNDLE_DATA_DIR}" COMPONENT Runtime)
+# The runner's BundleIconPath() (tray and window icon) reads this file. It is
+# installed here, after the asset copy above, rather than listed as a pubspec
+# asset, which would ship the 1024 px PNG in every platform's bundle (#456).
+install(FILES "${PROJECT_SOURCE_DIR}/../assets/icon/icon.png"
+  DESTINATION "${INSTALL_BUNDLE_DATA_DIR}/${FLUTTER_ASSET_DIR_NAME}/assets/icon"
+  COMPONENT Runtime)
 
 # Install the AOT library on non-Debug builds only.
 if(NOT CMAKE_BUILD_TYPE MATCHES "Debug")
