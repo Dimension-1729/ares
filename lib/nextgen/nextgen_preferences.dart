@@ -182,6 +182,9 @@ final ValueNotifier<bool> nextGenHostBrowserInChat = ValueNotifier(true);
 /// tool calls (with its own Copy) instead of one bubble per turn. Default
 /// OFF; loaded at startup by [NextGenPreferences.load].
 final ValueNotifier<bool> nextGenSeparateReplyBubbles = ValueNotifier(false);
+/// Whether a streaming reply stops at its first line once that line reaches
+/// the top of the chat, instead of following the newest text. Default ON.
+final ValueNotifier<bool> nextGenReplyStartInView = ValueNotifier(true);
 
 /// Whether the user has consented to Discover contacting public extension
 /// directories. Default OFF until the one-time notice is accepted.
@@ -233,6 +236,7 @@ abstract final class NextGenPreferences {
   static const wheelModelPickerKey = 'nextgen_wheel_model_picker';
   static const sidebarAgentsKey = 'nextgen_sidebar_agents';
   static const hostBrowserInChatKey = 'nextgen_host_browser_in_chat';
+  static const replyStartInViewKey = 'nextgen_reply_start_in_view';
   static const sidebarAgentsCollapsedKey = 'nextgen_sidebar_agents_collapsed';
   static const sidebarCollapsedAgentsKeyPrefix =
       'nextgen_sidebar_agents_folded.';
@@ -326,6 +330,7 @@ abstract final class NextGenPreferences {
     nextGenHistoryLinePosition.value = historyLinePosition(prefs);
     nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
     nextGenSeparateReplyBubbles.value = separateReplyBubbles(prefs);
+    nextGenReplyStartInView.value = replyStartInView(prefs);
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
@@ -472,6 +477,22 @@ abstract final class NextGenPreferences {
   ) async {
     nextGenSeparateReplyBubbles.value = value;
     await prefs.setBool(separateReplyBubblesKey, value);
+  }
+
+  static bool replyStartInView(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(replyStartInViewKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> setReplyStartInView(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenReplyStartInView.value = value;
+    await prefs.setBool(replyStartInViewKey, value);
   }
 
   static bool sidebarAgentsCollapsed(SharedPreferences prefs) {

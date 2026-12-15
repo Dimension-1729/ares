@@ -2323,6 +2323,8 @@
   "ng_render_session_links_hint": "Sprawia, że wzmianki @session: i linki do sesji w odpowiedziach można stuknąć. Otwierają się tylko na tej bramie i w tym profilu.",
   "ng_render_session_other_profile": "Ta sesja jest w profilu {profile}. Przełącz się na ten profil, aby ją otworzyć.",
   "ng_render_session_not_available": "Ta sesja nie jest jeszcze dostępna. Jeśli nadal trwa, spróbuj ponownie po jej zakończeniu.",
+  "ng_scroll_reply_start_title": "Pokazuj początek nowych odpowiedzi",
+  "ng_scroll_reply_start_hint": "Gdy odpowiedź napływa, widok przestaje za nią podążać, gdy jej pierwszy wiersz dotrze do góry, aby czytać ją od początku. Wyłączone: widok podąża do końca odpowiedzi.",
   "ng_bubbles_title": "Bąbelki agentów",
   "ng_bubbles_subtitle": "Pokazuj pływające bąbelki przypiętych agentów, gdy Ares jest zminimalizowany. Dotknij bąbelka, aby otworzyć szybki czat nad innymi aplikacjami.",
   "ng_bubbles_none_pinned": "Nie przypięto jeszcze żadnych agentów. Przypnij agentów w menu Agentów, aby pokazywać ich jako bąbelki.",

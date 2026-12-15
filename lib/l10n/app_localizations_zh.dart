@@ -5477,6 +5477,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_render_session_not_available => '此会话暂不可用。如果它仍在运行，请在结束后重试。';
 
   @override
+  String get ng_scroll_reply_start_title => '保持新回复的开头可见';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '回复输出期间，当第一行到达顶部时停止跟随，以便从头阅读。关闭后会一直跟随到回复末尾。';
+
+  @override
   String get ng_bubbles_title => '智能体气泡';
 
   @override
@@ -27112,6 +27119,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_render_session_not_available => '此会话暂不可用。如果它仍在运行，请在结束后重试。';
+
+  @override
+  String get ng_scroll_reply_start_title => '保持新回复的开头可见';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '回复输出期间，当第一行到达顶部时停止跟随，以便从头阅读。关闭后会一直跟随到回复末尾。';
 
   @override
   String get ng_bubbles_title => '智能体气泡';
@@ -48750,6 +48764,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get ng_render_session_not_available =>
       '此工作階段暫時無法使用。如果它仍在執行，請在結束後再試一次。';
+
+  @override
+  String get ng_scroll_reply_start_title => '保持新回覆的開頭可見';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '回覆輸出期間，當第一行到達頂端時停止跟隨，以便從頭閱讀。關閉後會一直跟隨到回覆結尾。';
 
   @override
   String get ng_bubbles_title => '智慧體氣泡';

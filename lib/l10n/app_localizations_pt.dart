@@ -5771,6 +5771,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Esta sessão ainda não está disponível. Se ainda estiver em curso, tente novamente quando terminar.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Manter o início das novas respostas visível';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Enquanto uma resposta chega, a vista deixa de a acompanhar quando a primeira linha atinge o topo, para a ler desde o início. Desligado: acompanha as respostas até ao fim.';
+
+  @override
   String get ng_bubbles_title => 'Bolhas de agentes';
 
   @override
@@ -28859,6 +28867,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_render_session_not_available =>
       'Esta sessão ainda não está disponível. Se ainda estiver em andamento, tente novamente quando terminar.';
+
+  @override
+  String get ng_scroll_reply_start_title =>
+      'Manter o início das novas respostas visível';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Enquanto uma resposta chega, a tela para de acompanhá-la quando a primeira linha alcança o topo, para você ler desde o começo. Desligado: acompanha as respostas até o fim.';
 
   @override
   String get ng_bubbles_title => 'Bolhas de agentes';

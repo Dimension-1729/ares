@@ -5775,6 +5775,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Sitzung ist noch nicht verfügbar. Wenn sie noch läuft, versuche es erneut, sobald sie fertig ist.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Anfang neuer Antworten im Blick behalten';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Während eine Antwort eintrifft, folgt die Ansicht ihr nur, bis ihre erste Zeile oben ankommt, damit du sie von Anfang an liest. Aus: Antworten werden bis zum Ende verfolgt.';
+
+  @override
   String get ng_bubbles_title => 'Agenten-Bubbles';
 
   @override

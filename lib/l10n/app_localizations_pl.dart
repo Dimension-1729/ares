@@ -5769,6 +5769,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ta sesja nie jest jeszcze dostępna. Jeśli nadal trwa, spróbuj ponownie po jej zakończeniu.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Pokazuj początek nowych odpowiedzi';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Gdy odpowiedź napływa, widok przestaje za nią podążać, gdy jej pierwszy wiersz dotrze do góry, aby czytać ją od początku. Wyłączone: widok podąża do końca odpowiedzi.';
+
+  @override
   String get ng_bubbles_title => 'Bąbelki agentów';
 
   @override

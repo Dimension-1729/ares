@@ -5720,6 +5720,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This session isn\'t available yet. If it\'s still running, try again when it finishes.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Keep the start of new replies in view';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'While a reply streams, stop following it once its first line reaches the top, so it reads from the start. Off follows replies to the end.';
+
+  @override
   String get ng_bubbles_title => 'Agent bubbles';
 
   @override

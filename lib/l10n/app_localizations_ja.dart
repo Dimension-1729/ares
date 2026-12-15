@@ -5583,6 +5583,13 @@ class AppLocalizationsJa extends AppLocalizations {
       'このセッションはまだ利用できません。実行中の場合は、終了してからもう一度お試しください。';
 
   @override
+  String get ng_scroll_reply_start_title => '新しい返信の冒頭を表示したままにする';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '返信の受信中、最初の行が上端に届いたら追従を止め、冒頭から読めるようにします。オフにすると返信の末尾まで追従します。';
+
+  @override
   String get ng_bubbles_title => 'エージェントバブル';
 
   @override

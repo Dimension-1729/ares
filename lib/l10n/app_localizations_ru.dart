@@ -5759,6 +5759,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Этот сеанс пока недоступен. Если он ещё выполняется, повторите попытку после его завершения.';
 
   @override
+  String get ng_scroll_reply_start_title => 'Показывать начало новых ответов';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Пока ответ поступает, экран перестаёт следовать за ним, когда его первая строка доходит до верха, чтобы читать с начала. Если выключено, экран следует за ответом до конца.';
+
+  @override
   String get ng_bubbles_title => 'Пузыри агентов';
 
   @override

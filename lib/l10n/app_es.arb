@@ -1649,6 +1649,8 @@
   "ng_render_session_links_hint": "Hace que las menciones @session: y los enlaces de sesión de las respuestas se puedan tocar. Solo se abren en esta pasarela y este perfil.",
   "ng_render_session_other_profile": "Esta sesión está en el perfil {profile}. Cambia a ese perfil para abrirla.",
   "ng_render_session_not_available": "Esta sesión aún no está disponible. Si sigue en curso, vuelve a intentarlo cuando termine.",
+  "ng_scroll_reply_start_title": "Mantener visible el inicio de las respuestas nuevas",
+  "ng_scroll_reply_start_hint": "Mientras llega una respuesta, la vista deja de seguirla cuando su primera línea alcanza la parte superior, para leerla desde el principio. Desactivado: sigue las respuestas hasta el final.",
   "ng_bubbles_title": "Burbujas de agentes",
   "ng_bubbles_subtitle": "Muestra burbujas flotantes de los agentes fijados cuando Ares está minimizado. Toca una burbuja para abrir un chat rápido sobre otras apps.",
   "ng_bubbles_none_pinned": "Aún no hay agentes fijados. Fija agentes desde el menú Agentes para verlos como burbujas.",

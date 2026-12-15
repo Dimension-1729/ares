@@ -1649,6 +1649,8 @@
   "ng_render_session_links_hint": "Rend touchables les mentions @session: et les liens de session dans les réponses. Ils ne s’ouvrent que sur cette passerelle et ce profil.",
   "ng_render_session_other_profile": "Cette session se trouve dans le profil {profile}. Passez à ce profil pour l’ouvrir.",
   "ng_render_session_not_available": "Cette session n’est pas encore disponible. Si elle est toujours en cours, réessayez quand elle sera terminée.",
+  "ng_scroll_reply_start_title": "Garder le début des nouvelles réponses visible",
+  "ng_scroll_reply_start_hint": "Pendant qu’une réponse arrive, l’affichage cesse de la suivre dès que sa première ligne atteint le haut, pour la lire depuis le début. Désactivé : suit les réponses jusqu’à la fin.",
   "ng_bubbles_title": "Bulles d'agents",
   "ng_bubbles_subtitle": "Affiche des bulles flottantes pour les agents épinglés quand Ares est réduit. Touchez une bulle pour ouvrir un chat rapide par-dessus les autres apps.",
   "ng_bubbles_none_pinned": "Aucun agent épinglé. Épinglez des agents depuis le menu Agents pour les afficher en bulles.",

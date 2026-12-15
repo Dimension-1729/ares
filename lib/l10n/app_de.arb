@@ -1649,6 +1649,8 @@
   "ng_render_session_links_hint": "Macht @session:-Erwähnungen und Sitzungslinks in Antworten antippbar. Sie öffnen sich nur auf diesem Gateway und Profil.",
   "ng_render_session_other_profile": "Diese Sitzung gehört zum Profil {profile}. Wechsle zu diesem Profil, um sie zu öffnen.",
   "ng_render_session_not_available": "Diese Sitzung ist noch nicht verfügbar. Wenn sie noch läuft, versuche es erneut, sobald sie fertig ist.",
+  "ng_scroll_reply_start_title": "Anfang neuer Antworten im Blick behalten",
+  "ng_scroll_reply_start_hint": "Während eine Antwort eintrifft, folgt die Ansicht ihr nur, bis ihre erste Zeile oben ankommt, damit du sie von Anfang an liest. Aus: Antworten werden bis zum Ende verfolgt.",
   "ng_bubbles_title": "Agenten-Bubbles",
   "ng_bubbles_subtitle": "Zeigt schwebende Bubbles für angeheftete Agenten, wenn Ares minimiert ist. Tippe auf eine Bubble, um über anderen Apps einen kurzen Chat zu öffnen.",
   "ng_bubbles_none_pinned": "Noch keine Agenten angeheftet. Hefte Agenten im Agenten-Menü an, um sie als Bubbles zu zeigen.",

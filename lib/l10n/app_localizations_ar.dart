@@ -5718,6 +5718,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذه الجلسة غير متاحة بعد. إذا كانت لا تزال قيد التشغيل، فحاول مرة أخرى عند انتهائها.';
 
   @override
+  String get ng_scroll_reply_start_title => 'إبقاء بداية الردود الجديدة ظاهرة';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'أثناء بث الرد، يتوقف التمرير عن متابعته عندما يصل سطره الأول إلى الأعلى، لتقرأه من بدايته. عند الإيقاف تتابع الشاشة الردود حتى نهايتها.';
+
+  @override
   String get ng_bubbles_title => 'فقاعات الوكلاء';
 
   @override

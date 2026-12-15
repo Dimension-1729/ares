@@ -2188,6 +2188,8 @@
   "ng_render_session_links_hint": "讓回覆中的 @session: 提及和工作階段連結可點按。它們只會在目前的閘道和設定檔中開啟。",
   "ng_render_session_other_profile": "此工作階段屬於 {profile} 設定檔。請切換到該設定檔後再開啟。",
   "ng_render_session_not_available": "此工作階段暫時無法使用。如果它仍在執行，請在結束後再試一次。",
+  "ng_scroll_reply_start_title": "保持新回覆的開頭可見",
+  "ng_scroll_reply_start_hint": "回覆輸出期間，當第一行到達頂端時停止跟隨，以便從頭閱讀。關閉後會一直跟隨到回覆結尾。",
   "ng_bubbles_title": "智慧體氣泡",
   "ng_bubbles_subtitle": "Ares 最小化時，以懸浮氣泡顯示已固定的智慧體。點按氣泡即可在其他 App 上方開啟快速聊天。",
   "ng_bubbles_none_pinned": "尚未固定任何智慧體。在智慧體選單中固定後即可顯示為氣泡。",

@@ -9603,6 +9603,18 @@ abstract class AppLocalizations {
   /// **'This session isn\'t available yet. If it\'s still running, try again when it finishes.'**
   String get ng_render_session_not_available;
 
+  /// No description provided for @ng_scroll_reply_start_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the start of new replies in view'**
+  String get ng_scroll_reply_start_title;
+
+  /// No description provided for @ng_scroll_reply_start_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'While a reply streams, stop following it once its first line reaches the top, so it reads from the start. Off follows replies to the end.'**
+  String get ng_scroll_reply_start_hint;
+
   /// No description provided for @ng_bubbles_title.
   ///
   /// In en, this message translates to:

@@ -5786,6 +5786,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette session n’est pas encore disponible. Si elle est toujours en cours, réessayez quand elle sera terminée.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Garder le début des nouvelles réponses visible';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Pendant qu’une réponse arrive, l’affichage cesse de la suivre dès que sa première ligne atteint le haut, pour la lire depuis le début. Désactivé : suit les réponses jusqu’à la fin.';
+
+  @override
   String get ng_bubbles_title => 'Bulles d\'agents';
 
   @override

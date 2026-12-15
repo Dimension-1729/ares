@@ -219,6 +219,9 @@ class TranscriptReaderState extends State<TranscriptReader> {
     }
   }
 
+  /// Closes find and returns to the newest message.
+  void jumpToLatest() => _latest();
+
   void _latest() {
     _close();
     rememberLatest();
@@ -415,16 +418,7 @@ class TranscriptReaderState extends State<TranscriptReader> {
     return result;
   }
 
-  /// Keeps a passage stationary if newly inserted rows evict its lazy child.
-  Future<void> preserveEntry(Object id, double globalTop) =>
-      _reveal(++_generation, id, globalTop: globalTop);
-
-  Future<void> _reveal(
-    int epoch,
-    Object id, {
-    double alignment = 0.32,
-    double? globalTop,
-  }) async {
+  Future<void> _reveal(int epoch, Object id, {double alignment = 0.32}) async {
     double? lower, upper;
     for (var frame = 0; frame < 48; frame++) {
       await WidgetsBinding.instance.endOfFrame;
@@ -435,15 +429,17 @@ class TranscriptReaderState extends State<TranscriptReader> {
       final pos = widget.scroll.position;
       final row = _boxAt(sliver, target.index);
       if (row != null) {
-        final glyphs = globalTop == null ? _glyphs(row) : null;
+        final glyphs = _glyphs(row);
         final box = glyphs?.box ?? row;
-        final off = globalTop != null
-            ? pos.pixels +
-                  (widget.reverse ? 1 : -1) *
-                      (globalTop - row.localToGlobal(Offset.zero).dy)
-            : RenderAbstractViewport.of(box)
-                  .getOffsetToReveal(box, alignment, rect: glyphs?.rects.first)
-                  .offset;
+        final off = RenderAbstractViewport.of(box)
+            .getOffsetToReveal(
+              box,
+              // [alignment] is measured from the top of the viewport;
+              // a reversed list's leading edge is its bottom.
+              widget.reverse ? 1 - alignment : alignment,
+              rect: glyphs?.rects.first,
+            )
+            .offset;
         pos.jumpTo(
           off.clamp(pos.minScrollExtent, pos.maxScrollExtent).toDouble(),
         );
@@ -479,7 +475,7 @@ class TranscriptReaderState extends State<TranscriptReader> {
       if ((next - pos.pixels).abs() < 0.5) break;
       pos.jumpTo(next);
     }
-    if (globalTop == null && mounted && epoch == _generation) {
+    if (mounted && epoch == _generation) {
       setState(() => _passageUnavailable = true);
     }
   }

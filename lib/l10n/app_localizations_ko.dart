@@ -5590,6 +5590,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 세션은 아직 사용할 수 없습니다. 아직 실행 중이면 끝난 뒤 다시 시도하세요.';
 
   @override
+  String get ng_scroll_reply_start_title => '새 답장의 시작 부분을 화면에 유지';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '답장이 들어오는 동안 첫 줄이 위쪽에 닿으면 따라가기를 멈춰 처음부터 읽을 수 있게 합니다. 끄면 답장 끝까지 따라갑니다.';
+
+  @override
   String get ng_bubbles_title => '에이전트 버블';
 
   @override

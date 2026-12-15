@@ -392,6 +392,13 @@ void main() {
     await _choose(tester, _react, '👍');
     expect(tester.takeException(), isNull);
     expect(_badgeWith('👍'), findsOneWidget);
+    // The badge makes the reply taller than this screen, so its first line is
+    // held at the top (#494) and Jump to latest sits over the action row.
+    final jump = find.byKey(const ValueKey('ng-jump-to-latest'));
+    if (jump.evaluate().isNotEmpty) {
+      await tester.tap(jump);
+      await tester.pumpAndSettle();
+    }
     await tester.tap(_react);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
