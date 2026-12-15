@@ -148,12 +148,22 @@ void main() {
     testWidgets('background settings have shipped strings for $locale', (
       tester,
     ) async {
-      await tester.pumpWidget(host(locale: locale));
+      await tester.pumpWidget(
+        host(locale: locale, pushSettings: BackgroundPushSettings.connector),
+      );
       final context = tester.element(find.byType(BackgroundWorkSettings));
       expect(context.l10n.background_work, isNotEmpty);
       expect(context.l10n.background_work_limits, isNotEmpty);
       expect(context.l10n.background_work_disclosure, isNotEmpty);
       expect(find.text(context.l10n.ng_keep_running_hint), findsOneWidget);
+      expect(
+        find.text(
+          '${context.l10n.notifications} → '
+          '${context.l10n.ng_notify_section_server} → '
+          '${context.l10n.ng_connector_title}',
+        ),
+        findsOneWidget,
+      );
       expect(
         find.text(context.l10n.keep_chats_active_in_background),
         findsOneWidget,
@@ -204,6 +214,12 @@ void main() {
         alignment: 0.5,
       );
       await tester.pump(const Duration(milliseconds: 300));
+      expect(
+        tester.widget<BackgroundWorkSettings>(
+          find.byType(BackgroundWorkSettings),
+        ).pushSettings,
+        BackgroundPushSettings.classic,
+      );
       await tester.tap(find.text('Keep chats active in the background'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
