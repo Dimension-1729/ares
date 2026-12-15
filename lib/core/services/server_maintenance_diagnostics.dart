@@ -82,6 +82,11 @@ const _stateErrorAllowlist = <String, MaintenanceErrorCategory>{
   'gateway_process_mismatch': MaintenanceErrorCategory.unverifiedRuntime,
   'stale_admission': MaintenanceErrorCategory.staleSession,
   'not_admitted': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_not_eligible': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_already_pending': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_running': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_not_cancellable': MaintenanceErrorCategory.pendingActionBlocked,
+  'missing_queue': MaintenanceErrorCategory.pendingActionBlocked,
 };
 
 const _formatErrorAllowlist = <String, MaintenanceErrorCategory>{
@@ -246,6 +251,10 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'root_active_work_unknown' ||
       'root_active_agents_unknown' ||
       'voice_active_work_unknown' ||
+      'root_status_stale' ||
+      'voice_status_stale' ||
+      'queue_already_pending' ||
+      'queue_running' ||
       'active_turns' ||
       'unknown_work' => MaintenanceBackendReasonGroup.busy,
       'other_gateway_running' ||
@@ -260,6 +269,9 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'unsupported_platform' ||
       'native_probe_unknown' ||
       'native_cli_refused' ||
+      'queue_runner_hash_mismatch' ||
+      'queue_runner_path_mismatch' ||
+      'invalid_queue_record' ||
       'command_refused' => MaintenanceBackendReasonGroup.unsupportedEnvironment,
       'baseline_mismatch' ||
       'dirty_checkout' ||

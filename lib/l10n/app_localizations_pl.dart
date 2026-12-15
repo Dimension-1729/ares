@@ -22788,4 +22788,97 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Wzmacniacz limitów: serwer może przełączyć się na model subskrypcji, którego limit zaraz się odnowi, używać go z wysokim wysiłkiem, aż limit się wyczerpie lub odnowi, a potem wrócić do poprzedniego. Skonfiguruj go w Więcej › Wtyczki serwera, a obserwuj lub wstrzymuj na stronie Modele.';
+
+  @override
+  String get maint_queue_cta_run_when_idle =>
+      'Uruchom, gdy serwer będzie bezczynny';
+
+  @override
+  String get maint_queue_cta_cancel => 'Anuluj zaplanowaną aktualizację';
+
+  @override
+  String get maint_queue_confirm_title =>
+      'Uruchomić aktualizację w bezczynności?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares będzie sprawdzać serwer co 5 minut i zainstaluje aktualizację, gdy nic nie będzie działać (brama uruchomi się krótko ponownie). Jeśli aktualizacja nie przejdzie weryfikacji, zostanie automatycznie cofnięta. Kolejka wygasa po 7 dniach i usuwa się po zakończeniu.';
+
+  @override
+  String get maint_queue_confirm_cancel_title =>
+      'Anulować zaplanowaną aktualizację?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Usunąć zaplanowane zadanie aktualizacji z serwera? Nic nie zostało zatrzymane ani zmienione.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Wstrzymaj także bezczynną usługę Voice podczas aktualizacji, a potem uruchom ją ponownie';
+
+  @override
+  String get maint_queue_badge_waiting => 'Oczekiwanie na bezczynność';
+
+  @override
+  String get maint_queue_badge_running => 'Trwa aktualizacja';
+
+  @override
+  String get maint_queue_badge_failed =>
+      'Zaplanowana aktualizacja nie powiodła się';
+
+  @override
+  String get maint_queue_badge_expired => 'Kolejka wygasła';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Kolejka anulowana';
+
+  @override
+  String get maint_queue_waiting_title => 'Oczekiwanie na bezczynność serwera';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Serwer sprawdza stan co 5 minut i zainstaluje aktualizację automatycznie, gdy nic nie będzie uruchomione, a następnie usunie to zadanie.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Serwer jest bezczynny i właśnie instaluje aktualizację. Sprawdź status ponownie za chwilę.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Ostatnie sprawdzenie: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Powód oczekiwania: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Wygasa: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'Zaplanowana aktualizacja zakończyła się automatycznie i usunęła zadanie z harmonogramu.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'Zaplanowana aktualizacja zatrzymała się i usunęła zadanie z harmonogramu. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'Zaplanowana aktualizacja wygasła po 7 dniach bez okna bezczynności i usunęła zadanie z harmonogramu. Nic nie zostało zmienione.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'Zaplanowana aktualizacja została anulowana, a zadanie usunięte z harmonogramu. Nic nie zostało zmienione.';
+
+  @override
+  String get maint_queue_details_state => 'Stan kolejki';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'Konserwacja serwera może teraz poczekać i automatycznie zainstalować aktualizację czatów grupowych, gdy na serwerze nic nie działa.';
 }

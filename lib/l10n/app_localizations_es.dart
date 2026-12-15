@@ -22831,4 +22831,96 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Potenciador de cuota: tu servidor puede cambiar a un modelo de suscripción cuya cuota esté a punto de restablecerse, usarlo con esfuerzo alto hasta que la cuota se agote o se restablezca y luego volver al anterior. Configúralo en Más › Plugins del servidor y vigílalo o páusalo en la página Modelos.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Ejecutar al quedar inactivo';
+
+  @override
+  String get maint_queue_cta_cancel => 'Cancelar actualización en cola';
+
+  @override
+  String get maint_queue_confirm_title =>
+      '¿Ejecutar actualización al quedar inactivo?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares comprobará cada 5 minutos e instalará la actualización cuando no haya nada en ejecución (tu gateway se reiniciará brevemente). Si la comprobación falla, se revertirá automáticamente. La cola caduca a los 7 días y se elimina sola al terminar.';
+
+  @override
+  String get maint_queue_confirm_cancel_title =>
+      '¿Cancelar actualización en cola?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      '¿Eliminar la tarea programada de actualización de tu servidor? No se ha detenido ni cambiado nada.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Pausar también mi servicio Voice inactivo durante la actualización y reiniciarlo después';
+
+  @override
+  String get maint_queue_badge_waiting => 'Esperando inactividad';
+
+  @override
+  String get maint_queue_badge_running => 'Actualizando ahora';
+
+  @override
+  String get maint_queue_badge_failed => 'Error en la actualización en cola';
+
+  @override
+  String get maint_queue_badge_expired => 'Cola caducada';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Cola cancelada';
+
+  @override
+  String get maint_queue_waiting_title =>
+      'Esperando a que el servidor quede inactivo';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Tu servidor comprueba cada 5 minutos e instalará la actualización automáticamente en cuanto no haya nada en ejecución, y luego eliminará esta tarea.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Tu servidor está inactivo y está instalando la actualización ahora. Vuelve a comprobar el estado en un momento.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Última comprobación: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Esperando porque: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Caduca: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'La actualización en cola terminó automáticamente y eliminó su tarea programada.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'La actualización en cola se detuvo y eliminó su tarea programada. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'La actualización en cola caducó tras 7 días sin encontrar un momento de inactividad y eliminó su tarea programada. No se cambió nada.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'La actualización en cola se canceló y se eliminó su tarea programada. No se cambió nada.';
+
+  @override
+  String get maint_queue_details_state => 'Estado de la cola';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'El mantenimiento del servidor ahora puede esperar e instalar automáticamente la actualización del chat grupal en cuanto no haya nada en ejecución en tu servidor.';
 }

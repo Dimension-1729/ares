@@ -17223,5 +17223,60 @@
   "whats_new_538_quota_booster": "Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.",
   "@whats_new_538_quota_booster": {
     "description": "What's new item for 5.3.8 (all platforms): the optional quota booster uses expiring subscription allowances first. Keep More, Server plugins and Models as the app's own names."
+  },
+  "maint_queue_cta_run_when_idle": "Run when idle",
+  "maint_queue_cta_cancel": "Cancel queued update",
+  "maint_queue_confirm_title": "Run update when idle?",
+  "maint_queue_confirm_body": "Ares will check every 5 minutes and install the update once nothing is running (your gateway will restart briefly). If the update fails its check, it rolls back automatically. The queue expires after 7 days and removes itself afterwards.",
+  "maint_queue_confirm_cancel_title": "Cancel queued update?",
+  "maint_queue_confirm_cancel_body": "Remove the scheduled update job from your server? Nothing has been stopped or changed.",
+  "maint_queue_voice_checkbox": "Also pause my idle Voice service when updating, then restart it afterwards",
+  "maint_queue_badge_waiting": "Waiting for idle",
+  "maint_queue_badge_running": "Updating now",
+  "maint_queue_badge_failed": "Queued update failed",
+  "maint_queue_badge_expired": "Queue expired",
+  "maint_queue_badge_cancelled": "Queue cancelled",
+  "maint_queue_waiting_title": "Waiting for the server to be idle",
+  "maint_queue_waiting_body": "Your server is checking every 5 minutes and will install the update automatically once nothing is running, then remove this job.",
+  "maint_queue_running_body": "Your server is idle and installing the update now. Check status again in a moment.",
+  "maint_queue_last_checked": "Last checked: {time}",
+  "@maint_queue_last_checked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maint_queue_waiting_reason": "Waiting because: {reason}",
+  "@maint_queue_waiting_reason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "maint_queue_expires": "Expires: {time}",
+  "@maint_queue_expires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maint_queue_outcome_done": "The queued update finished automatically and removed its scheduled job.",
+  "maint_queue_outcome_failed": "The queued update stopped and removed its scheduled job. {reason}",
+  "@maint_queue_outcome_failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "maint_queue_outcome_expired": "The queued update expired after 7 days without finding an idle window and removed its scheduled job. Nothing was changed.",
+  "maint_queue_outcome_cancelled": "The queued update was cancelled and its scheduled job was removed. Nothing was changed.",
+  "maint_queue_details_state": "Queue state",
+  "whats_new_539_run_when_idle": "Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.",
+  "@whats_new_539_run_when_idle": {
+    "description": "What's new item for 5.3.9: Server maintenance can now wait and install the group-chat update automatically once your server has nothing running."
   }
 }

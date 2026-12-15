@@ -21384,6 +21384,90 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       '配额加速器：服务器可以切换到额度即将重置的订阅模型，以高推理强度使用它，直到额度用完或重置，然后再切换回来。在“更多”›“服务器插件”中设置，并在模型页面查看或暂停。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '空闲时运行';
+
+  @override
+  String get maint_queue_cta_cancel => '取消排队更新';
+
+  @override
+  String get maint_queue_confirm_title => '空闲时运行更新？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares 将每 5 分钟检查一次，在没有任何任务运行时自动安装更新（网关会短暂重启）。若更新检查失败，系统会自动回滚。该队列将在 7 天后过期，并在完成后自动移除自身。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '取消排队更新？';
+
+  @override
+  String get maint_queue_confirm_cancel_body => '从服务器上移除计划更新任务？目前未停止或更改任何内容。';
+
+  @override
+  String get maint_queue_voice_checkbox => '更新时也暂停空闲的 Voice 服务，完成后再重新启动';
+
+  @override
+  String get maint_queue_badge_waiting => '等待空闲';
+
+  @override
+  String get maint_queue_badge_running => '正在更新';
+
+  @override
+  String get maint_queue_badge_failed => '排队更新失败';
+
+  @override
+  String get maint_queue_badge_expired => '队列已过期';
+
+  @override
+  String get maint_queue_badge_cancelled => '队列已取消';
+
+  @override
+  String get maint_queue_waiting_title => '正在等待服务器空闲';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '服务器每 5 分钟检查一次，在没有任何任务运行时会自动安装更新，随后移除此任务。';
+
+  @override
+  String get maint_queue_running_body => '服务器已空闲，正在安装更新。请稍后再次检查状态。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '上次检查：$time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '等待原因：$reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '过期时间：$time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '排队更新已自动完成，并移除了计划任务。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '排队更新已停止，并移除了计划任务。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '排队更新在 7 天内未等到空闲窗口而过期，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_outcome_cancelled => '排队更新已取消，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_details_state => '队列状态';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42766,6 +42850,90 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_538_quota_booster =>
       '配额加速器：服务器可以切换到额度即将重置的订阅模型，以高推理强度使用它，直到额度用完或重置，然后再切换回来。在“更多”›“服务器插件”中设置，并在模型页面查看或暂停。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '空闲时运行';
+
+  @override
+  String get maint_queue_cta_cancel => '取消排队更新';
+
+  @override
+  String get maint_queue_confirm_title => '空闲时运行更新？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares 将每 5 分钟检查一次，在没有任何任务运行时自动安装更新（网关会短暂重启）。若更新检查失败，系统会自动回滚。该队列将在 7 天后过期，并在完成后自动移除自身。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '取消排队更新？';
+
+  @override
+  String get maint_queue_confirm_cancel_body => '从服务器上移除计划更新任务？目前未停止或更改任何内容。';
+
+  @override
+  String get maint_queue_voice_checkbox => '更新时也暂停空闲的 Voice 服务，完成后再重新启动';
+
+  @override
+  String get maint_queue_badge_waiting => '等待空闲';
+
+  @override
+  String get maint_queue_badge_running => '正在更新';
+
+  @override
+  String get maint_queue_badge_failed => '排队更新失败';
+
+  @override
+  String get maint_queue_badge_expired => '队列已过期';
+
+  @override
+  String get maint_queue_badge_cancelled => '队列已取消';
+
+  @override
+  String get maint_queue_waiting_title => '正在等待服务器空闲';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '服务器每 5 分钟检查一次，在没有任何任务运行时会自动安装更新，随后移除此任务。';
+
+  @override
+  String get maint_queue_running_body => '服务器已空闲，正在安装更新。请稍后再次检查状态。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '上次检查：$time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '等待原因：$reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '过期时间：$time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '排队更新已自动完成，并移除了计划任务。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '排队更新已停止，并移除了计划任务。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '排队更新在 7 天内未等到空闲窗口而过期，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_outcome_cancelled => '排队更新已取消，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_details_state => '队列状态';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -64159,4 +64327,88 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_538_quota_booster =>
       '配額加速器：伺服器可以切換到額度即將重設的訂閱模型，以高推理強度使用它，直到額度用完或重設，然後再切換回來。在「更多」›「伺服器外掛」中設定，並在模型頁面查看或暫停。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '閒置時執行';
+
+  @override
+  String get maint_queue_cta_cancel => '取消排程更新';
+
+  @override
+  String get maint_queue_confirm_title => '閒置時執行更新？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares 會每 5 分鐘檢查一次，在沒有任何工作執行時自動安裝更新（閘道器會短暫重啟）。若更新檢查失敗，系統會自動回復。此佇列將於 7 天後到期，並在完成後自動移除自身。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '取消排程更新？';
+
+  @override
+  String get maint_queue_confirm_cancel_body => '從伺服器移除排程更新工作？目前未停止或變更任何內容。';
+
+  @override
+  String get maint_queue_voice_checkbox => '更新時也暫停閒置的 Voice 服務，完成後再重新啟動';
+
+  @override
+  String get maint_queue_badge_waiting => '等待閒置';
+
+  @override
+  String get maint_queue_badge_running => '正在更新';
+
+  @override
+  String get maint_queue_badge_failed => '排程更新失敗';
+
+  @override
+  String get maint_queue_badge_expired => '佇列已到期';
+
+  @override
+  String get maint_queue_badge_cancelled => '佇列已取消';
+
+  @override
+  String get maint_queue_waiting_title => '正在等待伺服器閒置';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '伺服器每 5 分鐘檢查一次，在沒有任何工作執行時會自動安裝更新，隨後移除此工作。';
+
+  @override
+  String get maint_queue_running_body => '伺服器已閒置，正在安裝更新。請稍後再檢查狀態。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '上次檢查：$time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '等待原因：$reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '到期時間：$time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '排程更新已自動完成，並移除了排程工作。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '排程更新已停止，並移除了排程工作。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '排程更新在 7 天內未等到閒置時段而到期，並移除了排程工作。未做任何變更。';
+
+  @override
+  String get maint_queue_outcome_cancelled => '排程更新已取消，並移除了排程工作。未做任何變更。';
+
+  @override
+  String get maint_queue_details_state => '佇列狀態';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '伺服器維護現在可以等待並在伺服器沒有任何執行中的工作時自動安裝群組聊天更新。';
 }

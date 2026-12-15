@@ -222,6 +222,9 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
       }
 
       final capturedInspection = inspection;
+      final isQueueOp =
+          operation == MaintenanceOperation.queueWhenIdle ||
+          operation == MaintenanceOperation.queueWhenIdleWithVoice;
       final capturedVoiceConsent =
           operation == MaintenanceOperation.stageWithVoice && voiceConsent;
       if (operation == MaintenanceOperation.stageWithVoice &&
@@ -229,6 +232,10 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
               capturedInspection == null ||
               capturedInspection.voiceCooperation !=
                   MaintenanceVoiceCooperation.available)) {
+        return;
+      }
+      if (isQueueOp &&
+          (capturedInspection == null || !capturedInspection.queueEligible)) {
         return;
       }
 
@@ -267,7 +274,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         pin,
       );
 
-      if (operation == MaintenanceOperation.stageWithVoice &&
+      if ((operation == MaintenanceOperation.stageWithVoice || isQueueOp) &&
           capturedInspection?.hostIdentity != targetHost.identity) {
         setState(() {
           inspection = null;
@@ -286,21 +293,44 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         return;
       }
 
-      final agreed = await _confirmOperation(
-        l,
-        operation: operation,
-        target: '${targetHost.user}@${targetHost.host}:${targetHost.port}',
-      );
-      if (agreed != true || !_isActive(gen)) return;
+      var effectiveOperation = operation;
+      var effectiveVoiceConsent = capturedVoiceConsent;
+      if (isQueueOp) {
+        final queueDecision = await _confirmQueueOperation(
+          l,
+          target: '${targetHost.user}@${targetHost.host}:${targetHost.port}',
+          showVoiceCheckbox: capturedInspection?.voiceQueueEligible == true,
+        );
+        if (queueDecision == null ||
+            !queueDecision.confirmed ||
+            !_isActive(gen)) {
+          return;
+        }
+        if (queueDecision.withVoice &&
+            capturedInspection?.voiceQueueEligible == true) {
+          effectiveOperation = MaintenanceOperation.queueWhenIdleWithVoice;
+          effectiveVoiceConsent = true;
+        } else {
+          effectiveOperation = MaintenanceOperation.queueWhenIdle;
+          effectiveVoiceConsent = false;
+        }
+      } else {
+        final agreed = await _confirmOperation(
+          l,
+          operation: operation,
+          target: '${targetHost.user}@${targetHost.host}:${targetHost.port}',
+        );
+        if (agreed != true || !_isActive(gen)) return;
+      }
 
       MaintenancePhase? latestPhase;
       setState(() {
         busy = true;
         _failure = null;
-        _lastOperation = operation;
+        _lastOperation = effectiveOperation;
         _lastPhase = MaintenancePhase.preparing;
         _progress = MaintenanceProgress(
-          operation: operation,
+          operation: effectiveOperation,
           phase: MaintenancePhase.preparing,
           startedAt: DateTime.now(),
           phaseStartedAt: DateTime.now(),
@@ -310,12 +340,18 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
 
       try {
         final result = await controller.run(
-          operation: operation,
+          operation: effectiveOperation,
           host: targetHost,
           password: login.password,
           consent: true,
-          voiceConsent: capturedVoiceConsent,
-          verifiedInspection: operation == MaintenanceOperation.stageWithVoice
+          voiceConsent: effectiveVoiceConsent,
+          verifiedInspection:
+              (effectiveOperation == MaintenanceOperation.stageWithVoice ||
+                  effectiveOperation == MaintenanceOperation.queueWhenIdle ||
+                  effectiveOperation ==
+                      MaintenanceOperation.queueWhenIdleWithVoice ||
+                  (effectiveOperation == MaintenanceOperation.cancelQueue &&
+                      _pendingAction == null))
               ? capturedInspection
               : null,
           onProgress: (update) {
@@ -335,8 +371,9 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
           _lastObservedAt = observedAt;
           _pendingAction = latestPending;
           _fromLocalLedger = false;
-          if (operation == MaintenanceOperation.inspect) {
+          if (effectiveOperation == MaintenanceOperation.inspect) {
             inspection = result;
+            receipt = null;
             voiceConsent = false;
             _failure = null;
           } else {
@@ -353,7 +390,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                       category:
                           MaintenanceErrorCategory.remoteDispatchUncertain,
                       code: result.reason ?? 'remote_result_uncertain',
-                      operation: operation,
+                      operation: effectiveOperation,
                       phase: latestPhase ?? _lastPhase,
                       mayHaveExecutedRemotely: true,
                       occurredAt: observedAt,
@@ -366,7 +403,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         if (!_isActive(gen)) return;
         final classified = classifyMaintenanceError(
           error,
-          operation: operation,
+          operation: effectiveOperation,
           phase: latestPhase ?? _lastPhase,
           gatewayHost: widget.gatewayHost,
         );
@@ -402,6 +439,101 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     }
   }
 
+  Future<({bool confirmed, bool withVoice})?> _confirmQueueOperation(
+    AppLocalizations l, {
+    required String target,
+    required bool showVoiceCheckbox,
+  }) {
+    final c = _colors(context);
+    var withVoice = false;
+    return showDialog<({bool confirmed, bool withVoice})>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(l.maint_queue_confirm_title),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.maint_queue_confirm_body),
+                if (showVoiceCheckbox) ...[
+                  const SizedBox(height: 12),
+                  Material(
+                    color: c.surface2,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      side: BorderSide(color: c.stroke),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: CheckboxListTile(
+                      key: const Key('maintenance-queue-voice-consent'),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 2,
+                      ),
+                      value: withVoice,
+                      onChanged: (value) {
+                        setDialogState(() => withVoice = value == true);
+                      },
+                      title: Text(
+                        l.maint_queue_voice_checkbox,
+                        style: NgType.bodySmall.copyWith(color: c.text),
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: c.surface2,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: c.stroke),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.maintenance_ux_confirm_target(target),
+                        textDirection: TextDirection.ltr,
+                        style: NgType.caption.copyWith(color: c.text2),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${shortMaintenanceHash(maintenanceBase)} → ${shortMaintenanceHash(maintenanceSource)}',
+                        textDirection: TextDirection.ltr,
+                        style: NgType.caption.copyWith(color: c.text3),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l.rel_ops_host_cancel),
+            ),
+            FilledButton(
+              key: const Key('maintenance-confirm'),
+              onPressed: () => Navigator.pop(ctx, (
+                confirmed: true,
+                withVoice: withVoice,
+              )),
+              child: Text(l.maint_queue_cta_run_when_idle),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<bool?> _confirmOperation(
     AppLocalizations l, {
     required MaintenanceOperation operation,
@@ -411,7 +543,11 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     return showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(_operationTitle(l, operation)),
+        title: Text(
+          operation == MaintenanceOperation.cancelQueue
+              ? l.maint_queue_confirm_cancel_title
+              : _operationTitle(l, operation),
+        ),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -493,6 +629,16 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     return '$hh:$mm:$ss';
   }
 
+  String _formatDateTime(DateTime dt) {
+    final local = dt.toLocal();
+    final y = local.year.toString().padLeft(4, '0');
+    final mo = local.month.toString().padLeft(2, '0');
+    final d = local.day.toString().padLeft(2, '0');
+    final hh = local.hour.toString().padLeft(2, '0');
+    final mm = local.minute.toString().padLeft(2, '0');
+    return '$y-$mo-$d $hh:$mm';
+  }
+
   String _operationTitle(
     AppLocalizations l,
     MaintenanceOperation op,
@@ -511,6 +657,10 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     MaintenanceOperation.reconcileVoice => l.maintenance_ux_cta_reconcile_voice,
     MaintenanceOperation.renew => l.maintenance_ux_cta_finish,
     MaintenanceOperation.receipt => l.maintenance_ux_cta_check_status,
+    MaintenanceOperation.queueWhenIdle ||
+    MaintenanceOperation.queueWhenIdleWithVoice =>
+      l.maint_queue_cta_run_when_idle,
+    MaintenanceOperation.cancelQueue => l.maint_queue_cta_cancel,
   };
 
   String _operationButtonLabel(AppLocalizations l, MaintenanceOperation op) =>
@@ -535,6 +685,10 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
           l.maintenance_ux_confirm_reconcile_voice,
         MaintenanceOperation.renew => l.maintenance_ux_confirm_renew,
         MaintenanceOperation.receipt => l.maintenance_ux_confirm_receipt,
+        MaintenanceOperation.queueWhenIdle ||
+        MaintenanceOperation.queueWhenIdleWithVoice =>
+          l.maint_queue_confirm_body,
+        MaintenanceOperation.cancelQueue => l.maint_queue_confirm_cancel_body,
       };
 
   /// The host key to pin for [login]: the one typed in, else the key the
@@ -763,6 +917,13 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
       );
     }
     if (_fromLocalLedger && receipt != null) {
+      if (receipt!.state == MaintenanceState.queued) {
+        return (
+          l.maint_queue_badge_waiting,
+          _BadgeTone.accent,
+          Icons.schedule_rounded,
+        );
+      }
       return (
         l.maintenance_ux_badge_uncertain,
         _BadgeTone.warning,
@@ -772,6 +933,36 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     final state = receipt?.state;
     if (state != null) {
       return switch (state) {
+        MaintenanceState.queued => (
+          l.maint_queue_badge_waiting,
+          _BadgeTone.accent,
+          Icons.schedule_rounded,
+        ),
+        MaintenanceState.queueRunning => (
+          l.maint_queue_badge_running,
+          _BadgeTone.accent,
+          Icons.sync_rounded,
+        ),
+        MaintenanceState.queueDone => (
+          l.maintenance_ux_badge_updated,
+          _BadgeTone.success,
+          Icons.check_circle_outline_rounded,
+        ),
+        MaintenanceState.queueFailed => (
+          l.maint_queue_badge_failed,
+          _BadgeTone.danger,
+          Icons.error_outline_rounded,
+        ),
+        MaintenanceState.queueExpired => (
+          l.maint_queue_badge_expired,
+          _BadgeTone.neutral,
+          Icons.schedule_rounded,
+        ),
+        MaintenanceState.queueCancelled => (
+          l.maint_queue_badge_cancelled,
+          _BadgeTone.neutral,
+          Icons.cancel_outlined,
+        ),
         MaintenanceState.staged => (
           l.maintenance_ux_badge_prepared,
           _BadgeTone.accent,
@@ -833,6 +1024,37 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
       };
     }
     if (inspection case final inspected?) {
+      if (inspected.queue case final q?) {
+        switch (q.state) {
+          case MaintenanceQueueState.queued:
+            return (
+              l.maint_queue_badge_waiting,
+              _BadgeTone.accent,
+              Icons.schedule_rounded,
+            );
+          case MaintenanceQueueState.running:
+            return (
+              l.maint_queue_badge_running,
+              _BadgeTone.accent,
+              Icons.sync_rounded,
+            );
+          case MaintenanceQueueState.done:
+            return (
+              l.maintenance_ux_badge_updated,
+              _BadgeTone.success,
+              Icons.check_circle_outline_rounded,
+            );
+          case MaintenanceQueueState.failed:
+            return (
+              l.maint_queue_badge_failed,
+              _BadgeTone.danger,
+              Icons.error_outline_rounded,
+            );
+          case MaintenanceQueueState.expired:
+          case MaintenanceQueueState.cancelled:
+            break;
+        }
+      }
       return switch (inspected.voiceCooperation) {
         MaintenanceVoiceCooperation.notNeeded ||
         MaintenanceVoiceCooperation.available => (
@@ -930,6 +1152,32 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     } else {
       checkStatus = _StepStatus.completed;
       switch (state) {
+        case MaintenanceState.queued:
+          prepareStatus = _StepStatus.current;
+          installStatus = _StepStatus.pending;
+          restartStatus = _StepStatus.pending;
+          voiceStatus = _StepStatus.pending;
+        case MaintenanceState.queueRunning:
+          prepareStatus = _StepStatus.running;
+          installStatus = _StepStatus.pending;
+          restartStatus = _StepStatus.pending;
+          voiceStatus = _StepStatus.pending;
+        case MaintenanceState.queueDone:
+          prepareStatus = _StepStatus.completed;
+          installStatus = _StepStatus.completed;
+          restartStatus = _StepStatus.completed;
+          voiceStatus = _StepStatus.completed;
+        case MaintenanceState.queueFailed:
+          prepareStatus = _StepStatus.blocked;
+          installStatus = _StepStatus.blocked;
+          restartStatus = _StepStatus.blocked;
+          voiceStatus = _StepStatus.blocked;
+        case MaintenanceState.queueExpired:
+        case MaintenanceState.queueCancelled:
+          prepareStatus = _StepStatus.pending;
+          installStatus = _StepStatus.pending;
+          restartStatus = _StepStatus.pending;
+          voiceStatus = _StepStatus.pending;
         case MaintenanceState.staged:
           prepareStatus = _StepStatus.completed;
           installStatus = busy && activeOp == MaintenanceOperation.apply
@@ -1027,6 +1275,14 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     if (state == null) {
       final inspected = inspection;
       if (inspected != null && inspected.state == MaintenanceState.inspected) {
+        if (inspected.queue?.state == MaintenanceQueueState.queued ||
+            inspected.queue?.state == MaintenanceQueueState.running) {
+          return (
+            key: const Key('maintenance-inspect'),
+            label: l.maintenance_ux_cta_check_status,
+            operation: MaintenanceOperation.inspect,
+          );
+        }
         if (inspected.voiceCooperation ==
                 MaintenanceVoiceCooperation.notNeeded ||
             inspected.voiceCooperation ==
@@ -1040,6 +1296,13 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
             operation: withVoice
                 ? MaintenanceOperation.stageWithVoice
                 : MaintenanceOperation.stage,
+          );
+        }
+        if (inspected.queueEligible) {
+          return (
+            key: const Key('maintenance-queue'),
+            label: l.maint_queue_cta_run_when_idle,
+            operation: MaintenanceOperation.queueWhenIdle,
           );
         }
         return (
@@ -1058,6 +1321,19 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     }
 
     return switch (state) {
+      MaintenanceState.queued || MaintenanceState.queueRunning => (
+        key: const Key('maintenance-receipt'),
+        label: l.maintenance_ux_cta_check_status,
+        operation: MaintenanceOperation.receipt,
+      ),
+      MaintenanceState.queueDone ||
+      MaintenanceState.queueFailed ||
+      MaintenanceState.queueExpired ||
+      MaintenanceState.queueCancelled => (
+        key: const Key('maintenance-inspect'),
+        label: l.maintenance_ux_cta_check_again,
+        operation: MaintenanceOperation.inspect,
+      ),
       MaintenanceState.staged => (
         key: const Key('maintenance-apply'),
         label: l.maintenance_ux_cta_install,
@@ -1116,6 +1392,14 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     AppLocalizations l,
   ) {
     if (_fromLocalLedger && receipt != null) {
+      if (receipt!.state == MaintenanceState.queued &&
+          _pendingAction?.uncertain != true) {
+        return (
+          key: const Key('maintenance-cancel-queue'),
+          label: l.maint_queue_cta_cancel,
+          operation: MaintenanceOperation.cancelQueue,
+        );
+      }
       if (_canReconcileVoice) {
         return (
           key: const Key('maintenance-reconcile-voice'),
@@ -1128,19 +1412,40 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     final state = receipt?.state;
     if (state == null) {
       final inspected = inspection;
-      if (inspected != null &&
-          inspected.state == MaintenanceState.inspected &&
-          (inspected.voiceCooperation ==
-                  MaintenanceVoiceCooperation.notNeeded ||
-              inspected.voiceCooperation ==
-                  MaintenanceVoiceCooperation.available)) {
-        return (
-          key: const Key('maintenance-inspect'),
-          label: l.maintenance_ux_cta_recheck,
-          operation: MaintenanceOperation.inspect,
-        );
+      if (inspected != null && inspected.state == MaintenanceState.inspected) {
+        if (inspected.queue?.state == MaintenanceQueueState.queued) {
+          return (
+            key: const Key('maintenance-cancel-queue'),
+            label: l.maint_queue_cta_cancel,
+            operation: MaintenanceOperation.cancelQueue,
+          );
+        }
+        if (inspected.voiceCooperation ==
+                MaintenanceVoiceCooperation.notNeeded ||
+            inspected.voiceCooperation ==
+                MaintenanceVoiceCooperation.available) {
+          return (
+            key: const Key('maintenance-inspect'),
+            label: l.maintenance_ux_cta_recheck,
+            operation: MaintenanceOperation.inspect,
+          );
+        }
+        if (inspected.queueEligible) {
+          return (
+            key: const Key('maintenance-inspect'),
+            label: l.maintenance_ux_cta_check_again,
+            operation: MaintenanceOperation.inspect,
+          );
+        }
       }
       return null;
+    }
+    if (state == MaintenanceState.queued) {
+      return (
+        key: const Key('maintenance-cancel-queue'),
+        label: l.maint_queue_cta_cancel,
+        operation: MaintenanceOperation.cancelQueue,
+      );
     }
     if (state == MaintenanceState.staged && _canRestoreVoice) {
       return (
@@ -1633,8 +1938,82 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     );
   }
 
+  List<Widget> _buildQueueMetaWidgets(
+    AppLocalizations l,
+    NgColors c,
+    MaintenanceQueueStatus queue,
+  ) => [
+    if (queue.lastCheckAt != null) ...[
+      const SizedBox(height: 6),
+      Text(
+        l.maint_queue_last_checked(_formatDateTime(queue.lastCheckAt!)),
+        style: NgType.caption.copyWith(color: c.text2),
+      ),
+    ],
+    if (queue.lastWaitingReason != null) ...[
+      const SizedBox(height: 4),
+      Text(
+        l.maint_queue_waiting_reason(_reasonText(l, queue.lastWaitingReason)),
+        style: NgType.bodySmall.copyWith(color: c.text2),
+      ),
+    ],
+    if (queue.expiresAt != null) ...[
+      const SizedBox(height: 4),
+      Text(
+        l.maint_queue_expires(_formatDateTime(queue.expiresAt!)),
+        style: NgType.caption.copyWith(color: c.text3),
+      ),
+    ],
+  ];
+
+  Widget? _buildQueueOutcomeWidget(
+    AppLocalizations l,
+    NgColors c,
+    MaintenanceQueueStatus? queue,
+  ) {
+    if (queue == null) return null;
+    return switch (queue.state) {
+      MaintenanceQueueState.done => Text(
+        l.maint_queue_outcome_done,
+        key: const Key('maintenance-queue-outcome'),
+        style: NgType.bodySmall.copyWith(color: c.success),
+      ),
+      MaintenanceQueueState.failed => Text(
+        l.maint_queue_outcome_failed(_reasonText(l, queue.outcome)),
+        key: const Key('maintenance-queue-outcome'),
+        style: NgType.bodySmall.copyWith(color: c.danger),
+      ),
+      MaintenanceQueueState.expired => Text(
+        l.maint_queue_outcome_expired,
+        key: const Key('maintenance-queue-outcome'),
+        style: NgType.bodySmall.copyWith(color: c.text2),
+      ),
+      MaintenanceQueueState.cancelled => Text(
+        l.maint_queue_outcome_cancelled,
+        key: const Key('maintenance-queue-outcome'),
+        style: NgType.bodySmall.copyWith(color: c.text2),
+      ),
+      MaintenanceQueueState.queued || MaintenanceQueueState.running => null,
+    };
+  }
+
   List<Widget> _buildStateNarrative(AppLocalizations l, NgColors c) {
     if (_fromLocalLedger && receipt != null) {
+      if (receipt!.state == MaintenanceState.queued && receipt!.queue != null) {
+        return [
+          Text(
+            l.maint_queue_waiting_title,
+            key: const Key('maintenance-queue-title'),
+            style: NgType.label.copyWith(color: c.text),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l.maint_queue_waiting_body,
+            style: NgType.bodySmall.copyWith(color: c.text),
+          ),
+          ..._buildQueueMetaWidgets(l, c, receipt!.queue!),
+        ];
+      }
       return [
         Text(
           l.maintenance_ux_state_pending_local_body,
@@ -1655,6 +2034,38 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
           ),
         ];
       }
+      if (inspected.queue case final q?) {
+        if (q.state == MaintenanceQueueState.queued) {
+          return [
+            Text(
+              l.maint_queue_waiting_title,
+              key: const Key('maintenance-queue-title'),
+              style: NgType.label.copyWith(color: c.text),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              l.maint_queue_waiting_body,
+              style: NgType.bodySmall.copyWith(color: c.text),
+            ),
+            ..._buildQueueMetaWidgets(l, c, q),
+          ];
+        }
+        if (q.state == MaintenanceQueueState.running) {
+          return [
+            Text(
+              l.maint_queue_running_body,
+              key: const Key('maintenance-queue-running'),
+              style: NgType.bodySmall.copyWith(color: c.text),
+            ),
+          ];
+        }
+        if (q.state == MaintenanceQueueState.done ||
+            q.state == MaintenanceQueueState.failed) {
+          final outcome = _buildQueueOutcomeWidget(l, c, q);
+          return [?outcome];
+        }
+      }
+      final queueNote = _buildQueueOutcomeWidget(l, c, inspected.queue);
       final reasons = inspected.readinessReasons
           .map((code) => _reasonText(l, code))
           .toSet()
@@ -1669,6 +2080,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         null => l.maintenance_ux_state_unsupported_body,
       };
       return [
+        if (queueNote != null) ...[queueNote, const SizedBox(height: 8)],
         Text(body, style: NgType.bodySmall.copyWith(color: c.text)),
         for (final reason in reasons) ...[
           const SizedBox(height: 6),
@@ -1689,140 +2101,192 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
       ];
     }
 
-    switch (current.state) {
-      case MaintenanceState.staged:
-        return [
-          Text(
-            l.maintenance_ux_state_staged_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
+    final queueBanner = _buildQueueOutcomeWidget(l, c, current.queue);
+    final bodyWidgets = switch (current.state) {
+      MaintenanceState.queued => [
+        Text(
+          l.maint_queue_waiting_title,
+          key: const Key('maintenance-queue-title'),
+          style: NgType.label.copyWith(color: c.text),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l.maint_queue_waiting_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+        if (current.queue != null)
+          ..._buildQueueMetaWidgets(l, c, current.queue!),
+      ],
+      MaintenanceState.queueRunning => [
+        Text(
+          l.maint_queue_running_body,
+          key: const Key('maintenance-queue-running'),
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+      ],
+      MaintenanceState.queueDone => [
+        Text(
+          l.maint_queue_outcome_done,
+          key: const Key('maintenance-queue-outcome'),
+          style: NgType.bodySmall.copyWith(color: c.success),
+        ),
+      ],
+      MaintenanceState.queueFailed => [
+        Text(
+          l.maint_queue_outcome_failed(
+            _reasonText(l, current.queue?.outcome ?? current.reason),
           ),
-          if (current.voiceWasRunning) ...[
-            const SizedBox(height: 8),
-            Text(
-              l.maintenance_ux_state_staged_voice_note,
-              style: NgType.bodySmall.copyWith(color: c.warning),
-            ),
-          ],
-        ];
-      case MaintenanceState.voiceStoppedStaging:
-        return [
+          key: const Key('maintenance-queue-outcome'),
+          style: NgType.bodySmall.copyWith(color: c.danger),
+        ),
+      ],
+      MaintenanceState.queueExpired => [
+        Text(
+          l.maint_queue_outcome_expired,
+          key: const Key('maintenance-queue-outcome'),
+          style: NgType.bodySmall.copyWith(color: c.text2),
+        ),
+      ],
+      MaintenanceState.queueCancelled => [
+        Text(
+          l.maint_queue_outcome_cancelled,
+          key: const Key('maintenance-queue-outcome'),
+          style: NgType.bodySmall.copyWith(color: c.text2),
+        ),
+      ],
+      MaintenanceState.staged => [
+        Text(
+          l.maintenance_ux_state_staged_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+        if (current.voiceWasRunning) ...[
+          const SizedBox(height: 8),
           Text(
-            l.maintenance_ux_state_voice_stopped_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
+            l.maintenance_ux_state_staged_voice_note,
+            style: NgType.bodySmall.copyWith(color: c.warning),
           ),
-        ];
-      case MaintenanceState.appliedAwaitingActivation:
-        return [
+        ],
+      ],
+      MaintenanceState.voiceStoppedStaging => [
+        Text(
+          l.maintenance_ux_state_voice_stopped_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+      ],
+      MaintenanceState.appliedAwaitingActivation => [
+        Text(
+          l.maintenance_ux_state_applied_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+        if (current.voiceWasRunning) ...[
+          const SizedBox(height: 8),
           Text(
-            l.maintenance_ux_state_applied_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
+            l.maintenance_voice_paused,
+            style: NgType.caption.copyWith(color: c.warning),
           ),
-          if (current.voiceWasRunning) ...[
-            const SizedBox(height: 8),
-            Text(
-              l.maintenance_voice_paused,
-              style: NgType.caption.copyWith(color: c.warning),
-            ),
-          ],
-        ];
-      case MaintenanceState.activatedAwaitingFeature:
-        return [
-          Text(
-            l.maintenance_ux_state_activated_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
-          ),
-        ];
-      case MaintenanceState.coreVerifiedAwaitingVoiceRestore:
-        return [
-          Text(
-            l.maintenance_core_verified_awaiting_voice,
-            style: NgType.label.copyWith(color: c.warning),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l.maintenance_ux_state_core_verified_voice_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
-          ),
-        ];
-      case MaintenanceState.ready:
-        return [
-          Row(
-            children: [
-              Icon(Icons.check_circle_rounded, size: 20, color: c.success),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l.ng_core_handoff_supported,
-                  style: NgType.label.copyWith(color: c.success),
-                ),
+        ],
+      ],
+      MaintenanceState.activatedAwaitingFeature => [
+        Text(
+          l.maintenance_ux_state_activated_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+      ],
+      MaintenanceState.coreVerifiedAwaitingVoiceRestore => [
+        Text(
+          l.maintenance_core_verified_awaiting_voice,
+          style: NgType.label.copyWith(color: c.warning),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l.maintenance_ux_state_core_verified_voice_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+      ],
+      MaintenanceState.ready => [
+        Row(
+          children: [
+            Icon(Icons.check_circle_rounded, size: 20, color: c.success),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l.ng_core_handoff_supported,
+                style: NgType.label.copyWith(color: c.success),
               ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l.maintenance_ux_state_ready_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
-          ),
-          if (current.voiceWasRunning &&
-              current.voiceState == MaintenanceVoiceState.restored) ...[
-            const SizedBox(height: 6),
-            Text(
-              l.maintenance_ux_state_ready_voice_note,
-              style: NgType.bodySmall.copyWith(color: c.text2),
             ),
           ],
-        ];
-      case MaintenanceState.rolledBackStopped:
-        return [
-          Text(
-            l.maintenance_ux_state_rolled_back_stopped_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
-          ),
-        ];
-      case MaintenanceState.rolledBackRunning:
-        return [
-          Text(
-            l.maintenance_ux_state_rolled_back_running_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
-          ),
-          if (_canRestoreVoice) ...[
-            const SizedBox(height: 6),
-            Text(
-              l.maintenance_voice_paused,
-              style: NgType.bodySmall.copyWith(color: c.warning),
-            ),
-          ],
-        ];
-      case MaintenanceState.cancelledVoiceRestored:
-        return [
-          Text(
-            l.maintenance_ux_state_cancelled_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
-          ),
-        ];
-      case MaintenanceState.refused:
-        return [
-          Text(
-            l.maintenance_ux_state_refused_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
-          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l.maintenance_ux_state_ready_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+        if (current.voiceWasRunning &&
+            current.voiceState == MaintenanceVoiceState.restored) ...[
           const SizedBox(height: 6),
           Text(
-            _reasonText(l, current.reason),
-            style: NgType.bodySmall.copyWith(color: c.danger),
+            l.maintenance_ux_state_ready_voice_note,
+            style: NgType.bodySmall.copyWith(color: c.text2),
           ),
-        ];
-      case MaintenanceState.unknown:
-      case MaintenanceState.inspected:
-      case MaintenanceState.terminalVerified:
-      case MaintenanceState.newActionReady:
-        return [
+        ],
+      ],
+      MaintenanceState.rolledBackStopped => [
+        Text(
+          l.maintenance_ux_state_rolled_back_stopped_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+      ],
+      MaintenanceState.rolledBackRunning => [
+        Text(
+          l.maintenance_ux_state_rolled_back_running_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+        if (_canRestoreVoice) ...[
+          const SizedBox(height: 6),
           Text(
-            l.maintenance_ux_state_unknown_body,
-            style: NgType.bodySmall.copyWith(color: c.text),
+            l.maintenance_voice_paused,
+            style: NgType.bodySmall.copyWith(color: c.warning),
           ),
-        ];
+        ],
+      ],
+      MaintenanceState.cancelledVoiceRestored => [
+        Text(
+          l.maintenance_ux_state_cancelled_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+      ],
+      MaintenanceState.refused => [
+        Text(
+          l.maintenance_ux_state_refused_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          _reasonText(l, current.reason),
+          style: NgType.bodySmall.copyWith(color: c.danger),
+        ),
+      ],
+      MaintenanceState.unknown ||
+      MaintenanceState.inspected ||
+      MaintenanceState.terminalVerified ||
+      MaintenanceState.newActionReady => [
+        Text(
+          l.maintenance_ux_state_unknown_body,
+          style: NgType.bodySmall.copyWith(color: c.text),
+        ),
+      ],
+    };
+    final isStandaloneQueueState =
+        current.state == MaintenanceState.queued ||
+        current.state == MaintenanceState.queueRunning ||
+        current.state == MaintenanceState.queueDone ||
+        current.state == MaintenanceState.queueFailed ||
+        current.state == MaintenanceState.queueExpired ||
+        current.state == MaintenanceState.queueCancelled;
+    if (queueBanner != null && !isStandaloneQueueState) {
+      return [queueBanner, const SizedBox(height: 8), ...bodyWidgets];
     }
+    return bodyWidgets;
   }
 
   Widget _buildDetailsCard(
@@ -1838,6 +2302,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         receipt != null && primaryOp != MaintenanceOperation.receipt;
     final rawCode = _failure?.code ?? receipt?.reason;
     final actionId = receipt?.action ?? _pendingAction?.action;
+    final queueInfo = receipt?.queue ?? inspection?.queue ?? _pendingAction?.queue;
 
     return Material(
       color: c.surface,
@@ -1873,6 +2338,13 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                 c,
                 l.maintenance_ux_details_raw_state,
                 '${receipt!.state.name}${receipt!.voiceWasRunning ? ' (voice: ${receipt!.voiceState.name})' : ''}',
+              ),
+            if (queueInfo != null)
+              _detailRow(
+                c,
+                l.maint_queue_details_state,
+                '${queueInfo.state.name}'
+                '${queueInfo.outcome != null ? ' (${queueInfo.outcome})' : (queueInfo.lastWaitingReason != null ? ' (${queueInfo.lastWaitingReason})' : '')}',
               ),
             if (rawCode != null && rawCode.isNotEmpty)
               _detailRow(c, l.maintenance_ux_details_raw_code, rawCode),

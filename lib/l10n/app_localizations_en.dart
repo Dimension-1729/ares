@@ -22502,4 +22502,93 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Run when idle';
+
+  @override
+  String get maint_queue_cta_cancel => 'Cancel queued update';
+
+  @override
+  String get maint_queue_confirm_title => 'Run update when idle?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares will check every 5 minutes and install the update once nothing is running (your gateway will restart briefly). If the update fails its check, it rolls back automatically. The queue expires after 7 days and removes itself afterwards.';
+
+  @override
+  String get maint_queue_confirm_cancel_title => 'Cancel queued update?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Remove the scheduled update job from your server? Nothing has been stopped or changed.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Also pause my idle Voice service when updating, then restart it afterwards';
+
+  @override
+  String get maint_queue_badge_waiting => 'Waiting for idle';
+
+  @override
+  String get maint_queue_badge_running => 'Updating now';
+
+  @override
+  String get maint_queue_badge_failed => 'Queued update failed';
+
+  @override
+  String get maint_queue_badge_expired => 'Queue expired';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Queue cancelled';
+
+  @override
+  String get maint_queue_waiting_title => 'Waiting for the server to be idle';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Your server is checking every 5 minutes and will install the update automatically once nothing is running, then remove this job.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Your server is idle and installing the update now. Check status again in a moment.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Last checked: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Waiting because: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Expires: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'The queued update finished automatically and removed its scheduled job.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'The queued update stopped and removed its scheduled job. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'The queued update expired after 7 days without finding an idle window and removed its scheduled job. Nothing was changed.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'The queued update was cancelled and its scheduled job was removed. Nothing was changed.';
+
+  @override
+  String get maint_queue_details_state => 'Queue state';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.';
 }

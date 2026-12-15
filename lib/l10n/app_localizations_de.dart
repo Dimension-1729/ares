@@ -22807,4 +22807,93 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Kontingent-Booster: Dein Server kann zu einem Abo-Modell wechseln, dessen Kontingent bald zurückgesetzt wird, es mit hohem Aufwand nutzen, bis das Kontingent aufgebraucht ist oder zurückgesetzt wird, und dann zurückwechseln. Richte ihn unter Mehr › Server-Plugins ein und beobachte oder pausiere ihn auf der Modellseite.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Bei Leerlauf ausführen';
+
+  @override
+  String get maint_queue_cta_cancel => 'Geplantes Update abbrechen';
+
+  @override
+  String get maint_queue_confirm_title => 'Update bei Leerlauf ausführen?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares prüft alle 5 Minuten und installiert das Update, sobald nichts mehr läuft (dein Gateway startet kurz neu). Schlägt die Prüfung fehl, wird automatisch zurückgerollt. Die Warteschlange läuft nach 7 Tagen ab und entfernt sich danach selbst.';
+
+  @override
+  String get maint_queue_confirm_cancel_title => 'Geplantes Update abbrechen?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Den geplanten Update-Job vom Server entfernen? Es wurde nichts gestoppt oder geändert.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Auch den inaktiven Voice-Dienst während des Updates pausieren und danach neu starten';
+
+  @override
+  String get maint_queue_badge_waiting => 'Wartet auf Leerlauf';
+
+  @override
+  String get maint_queue_badge_running => 'Wird aktualisiert';
+
+  @override
+  String get maint_queue_badge_failed => 'Geplantes Update fehlgeschlagen';
+
+  @override
+  String get maint_queue_badge_expired => 'Warteschlange abgelaufen';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Warteschlange abgebrochen';
+
+  @override
+  String get maint_queue_waiting_title => 'Wartet auf Leerlauf des Servers';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Dein Server prüft alle 5 Minuten, installiert das Update automatisch, sobald nichts mehr läuft, und entfernt diesen Job danach.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Dein Server ist im Leerlauf und installiert das Update gerade. Prüfe den Status gleich noch einmal.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Zuletzt geprüft: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Wartet wegen: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Läuft ab: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'Das geplante Update wurde automatisch abgeschlossen und hat seinen Job entfernt.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'Das geplante Update wurde angehalten und hat seinen Job entfernt. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'Das geplante Update ist nach 7 Tagen ohne Leerlaufzeitfenster abgelaufen und hat seinen Job entfernt. Nichts wurde geändert.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'Das geplante Update wurde abgebrochen und sein Job entfernt. Nichts wurde geändert.';
+
+  @override
+  String get maint_queue_details_state => 'Warteschlangenstatus';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'Die Serverwartung kann jetzt warten und das Gruppenchat-Update automatisch installieren, sobald auf deinem Server nichts mehr läuft.';
 }

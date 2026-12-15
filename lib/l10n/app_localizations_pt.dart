@@ -22825,6 +22825,98 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Impulsionador de quota: o seu servidor pode mudar para um modelo de subscrição cuja quota está prestes a ser reposta, usá-lo com esforço elevado até a quota se esgotar ou ser reposta e depois voltar atrás. Configure-o em Mais › Plugins do servidor e acompanhe-o ou pause-o na página Modelos.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Executar quando estiver inativo';
+
+  @override
+  String get maint_queue_cta_cancel => 'Cancelar atualização em fila';
+
+  @override
+  String get maint_queue_confirm_title =>
+      'Executar atualização quando estiver inativo?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'O Ares verificará a cada 5 minutos e instalará a atualização assim que nada estiver em execução (o gateway reiniciará brevemente). Se a verificação falhar, reverte automaticamente. A fila expira após 7 dias e remove-se depois.';
+
+  @override
+  String get maint_queue_confirm_cancel_title =>
+      'Cancelar atualização em fila?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Remover a tarefa agendada de atualização do servidor? Nada foi parado nem alterado.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Pausar também o serviço Voice inativo durante a atualização e reiniciá-lo depois';
+
+  @override
+  String get maint_queue_badge_waiting => 'A aguardar inatividade';
+
+  @override
+  String get maint_queue_badge_running => 'A atualizar agora';
+
+  @override
+  String get maint_queue_badge_failed => 'Falha na atualização em fila';
+
+  @override
+  String get maint_queue_badge_expired => 'Fila expirada';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Fila cancelada';
+
+  @override
+  String get maint_queue_waiting_title =>
+      'A aguardar que o servidor fique inativo';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'O servidor verifica a cada 5 minutos e instalará a atualização automaticamente assim que nada estiver em execução, removendo esta tarefa depois.';
+
+  @override
+  String get maint_queue_running_body =>
+      'O servidor está inativo e a instalar a atualização agora. Verifique o estado novamente num instante.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Última verificação: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'A aguardar porque: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Expira em: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'A atualização em fila terminou automaticamente e removeu a tarefa agendada.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'A atualização em fila parou e removeu a tarefa agendada. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'A atualização em fila expirou após 7 dias sem encontrar uma janela de inatividade e removeu a tarefa agendada. Nada foi alterado.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'A atualização em fila foi cancelada e a tarefa agendada foi removida. Nada foi alterado.';
+
+  @override
+  String get maint_queue_details_state => 'Estado da fila';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'A manutenção do servidor pode agora aguardar e instalar automaticamente a atualização de chat de grupo assim que nada estiver em execução no servidor.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45620,4 +45712,95 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_538_quota_booster =>
       'Impulsionador de cota: seu servidor pode mudar para um modelo de assinatura cuja cota está para renovar, usar esse modelo com esforço alto até a cota acabar ou renovar e depois voltar ao anterior. Configure em Mais › Plugins do servidor e acompanhe ou pause na página Modelos.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Executar quando ficar ocioso';
+
+  @override
+  String get maint_queue_cta_cancel => 'Cancelar atualização na fila';
+
+  @override
+  String get maint_queue_confirm_title =>
+      'Executar atualização quando ficar ocioso?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'O Ares vai verificar a cada 5 minutos e instalar a atualização assim que nada estiver em execução (seu gateway será reiniciado brevemente). Se a verificação falhar, ele reverte automaticamente. A fila expira após 7 dias e se remove depois.';
+
+  @override
+  String get maint_queue_confirm_cancel_title =>
+      'Cancelar atualização na fila?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Remover a tarefa agendada de atualização do seu servidor? Nada foi parado ou alterado.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Pausar também meu serviço Voice ocioso durante a atualização e reiniciá-lo depois';
+
+  @override
+  String get maint_queue_badge_waiting => 'Aguardando ociosidade';
+
+  @override
+  String get maint_queue_badge_running => 'Atualizando agora';
+
+  @override
+  String get maint_queue_badge_failed => 'Falha na atualização na fila';
+
+  @override
+  String get maint_queue_badge_expired => 'Fila expirada';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Fila cancelada';
+
+  @override
+  String get maint_queue_waiting_title => 'Aguardando o servidor ficar ocioso';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Seu servidor está verificando a cada 5 minutos e instalará a atualização automaticamente assim que nada estiver rodando, removendo esta tarefa depois.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Seu servidor está ocioso e instalando a atualização agora. Verifique o status novamente em um instante.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Última verificação: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Aguardando porque: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Expira em: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'A atualização na fila terminou automaticamente e removeu a tarefa agendada.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'A atualização na fila parou e removeu a tarefa agendada. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'A atualização na fila expirou após 7 dias sem encontrar um período ocioso e removeu a tarefa agendada. Nada foi alterado.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'A atualização na fila foi cancelada e a tarefa agendada foi removida. Nada foi alterado.';
+
+  @override
+  String get maint_queue_details_state => 'Status da fila';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'A manutenção do servidor agora pode aguardar e instalar automaticamente a atualização de chat em grupo assim que nada estiver rodando no seu servidor.';
 }

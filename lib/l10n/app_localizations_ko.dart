@@ -21869,4 +21869,92 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       '할당량 부스터: 서버가 곧 초기화될 구독 모델로 전환해 할당량을 다 쓰거나 초기화될 때까지 높은 추론 수준으로 사용한 뒤 원래대로 돌아갈 수 있습니다. 더보기 › 서버 플러그인에서 설정하고, 모델 페이지에서 상태를 보거나 일시 중지하세요.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '유휴 상태일 때 실행';
+
+  @override
+  String get maint_queue_cta_cancel => '예약된 업데이트 취소';
+
+  @override
+  String get maint_queue_confirm_title => '유휴 상태일 때 업데이트를 실행할까요?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares가 5분마다 확인하여 실행 중인 작업이 없을 때 업데이트를 설치합니다(게이트웨이가 잠시 재시작됩니다). 업데이트 확인에 실패하면 자동으로 롤백됩니다. 대기열은 7일 후 만료되며 완료 후 자동으로 제거됩니다.';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '예약된 업데이트를 취소할까요?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      '서버에서 예약된 업데이트 작업을 제거할까요? 아직 중지되거나 변경된 내용은 없습니다.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      '업데이트 중 유휴 상태의 Voice 서비스도 잠시 중지한 뒤 다시 시작';
+
+  @override
+  String get maint_queue_badge_waiting => '유휴 대기 중';
+
+  @override
+  String get maint_queue_badge_running => '업데이트 중';
+
+  @override
+  String get maint_queue_badge_failed => '예약 업데이트 실패';
+
+  @override
+  String get maint_queue_badge_expired => '대기열 만료됨';
+
+  @override
+  String get maint_queue_badge_cancelled => '대기열 취소됨';
+
+  @override
+  String get maint_queue_waiting_title => '서버가 유휴 상태가 되기를 기다리는 중';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '서버가 5분마다 확인하며 실행 중인 작업이 없으면 자동으로 업데이트를 설치한 뒤 이 작업을 제거합니다.';
+
+  @override
+  String get maint_queue_running_body =>
+      '서버가 유휴 상태가 되어 지금 업데이트를 설치하고 있습니다. 잠시 후 상태를 다시 확인하세요.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '마지막 확인: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '대기 이유: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '만료: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '예약된 업데이트가 자동으로 완료되었고 예약 작업이 제거되었습니다.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '예약된 업데이트가 중단되었고 예약 작업이 제거되었습니다. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '예약된 업데이트가 7일 동안 유휴 시간을 찾지 못해 만료되었고 예약 작업이 제거되었습니다. 변경된 내용은 없습니다.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      '예약된 업데이트가 취소되었고 예약 작업이 제거되었습니다. 변경된 내용은 없습니다.';
+
+  @override
+  String get maint_queue_details_state => '대기열 상태';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '이제 서버 유지 관리에서 서버에 실행 중인 작업이 없을 때까지 기다렸다가 그룹 채팅 업데이트를 자동으로 설치할 수 있습니다.';
 }

@@ -21859,4 +21859,92 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'クォータブースター: 利用枠のリセットが近いサブスクリプションのモデルにサーバーが切り替え、利用枠を使い切るかリセットされるまで高い推論レベルで使い、その後元に戻します。「その他」›「サーバープラグイン」から設定し、モデルページで状況の確認や一時停止ができます。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'アイドル時に実行';
+
+  @override
+  String get maint_queue_cta_cancel => '予約済みの更新をキャンセル';
+
+  @override
+  String get maint_queue_confirm_title => 'アイドル時に更新を実行しますか？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Aresは5分ごとに確認し、実行中の処理がなくなると更新をインストールします（ゲートウェイが一時的に再起動します）。更新チェックに失敗した場合は自動でロールバックされます。キューは7日後に期限切れとなり、終了後に自動で削除されます。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '予約済みの更新をキャンセルしますか？';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'サーバーから予約済みの更新ジョブを削除しますか？まだ何も停止・変更されていません。';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      '更新中にアイドル状態のVoiceサービスも一時停止し、完了後に再起動する';
+
+  @override
+  String get maint_queue_badge_waiting => 'アイドル待機中';
+
+  @override
+  String get maint_queue_badge_running => '更新中';
+
+  @override
+  String get maint_queue_badge_failed => '予約更新に失敗';
+
+  @override
+  String get maint_queue_badge_expired => '期限切れ';
+
+  @override
+  String get maint_queue_badge_cancelled => 'キャンセル済み';
+
+  @override
+  String get maint_queue_waiting_title => 'サーバーがアイドルになるのを待っています';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'サーバーは5分ごとに確認し、実行中の処理がなくなると自動で更新をインストールして、このジョブを削除します。';
+
+  @override
+  String get maint_queue_running_body =>
+      'サーバーがアイドルになり、現在更新をインストールしています。しばらくしてから状態を再確認してください。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '最終確認: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '待機理由: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '有効期限: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '予約されていた更新は自動で完了し、スケジュールジョブを削除しました。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '予約されていた更新は停止し、スケジュールジョブを削除しました。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '予約されていた更新は7日間アイドル状態にならず期限切れとなり、スケジュールジョブを削除しました。何も変更されていません。';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      '予約されていた更新はキャンセルされ、スケジュールジョブを削除しました。何も変更されていません。';
+
+  @override
+  String get maint_queue_details_state => 'キューの状態';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'サーバーメンテナンスで、サーバーに実行中の処理がなくなるまで待機し、グループチャットの更新を自動でインストールできるようになりました。';
 }

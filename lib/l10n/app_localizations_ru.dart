@@ -22770,4 +22770,94 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Ускоритель квот: сервер может переключиться на модель подписки, квота которой скоро обнулится, использовать её с высоким усилием, пока квота не закончится или не обнулится, а затем вернуться обратно. Настройте его в разделе «Ещё» › «Плагины сервера», а следите за ним или приостанавливайте на странице «Модели».';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Запустить при простое';
+
+  @override
+  String get maint_queue_cta_cancel => 'Отменить запланированное обновление';
+
+  @override
+  String get maint_queue_confirm_title => 'Запустить обновление при простое?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares будет проверять сервер каждые 5 минут и установит обновление, как только ничего не будет запущено (шлюз ненадолго перезапустится). Если проверка не пройдёт, обновление автоматически откатится. Очередь истекает через 7 дней и затем удаляется сама.';
+
+  @override
+  String get maint_queue_confirm_cancel_title =>
+      'Отменить запланированное обновление?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Удалить запланированную задачу обновления с сервера? Ничего не было остановлено или изменено.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Также приостановить простаивающую службу Voice во время обновления и перезапустить её потом';
+
+  @override
+  String get maint_queue_badge_waiting => 'Ожидание простоя';
+
+  @override
+  String get maint_queue_badge_running => 'Идёт обновление';
+
+  @override
+  String get maint_queue_badge_failed => 'Ошибка запланированного обновления';
+
+  @override
+  String get maint_queue_badge_expired => 'Срок очереди истёк';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Очередь отменена';
+
+  @override
+  String get maint_queue_waiting_title => 'Ожидание простоя сервера';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Сервер проверяет состояние каждые 5 минут и автоматически установит обновление, как только ничего не будет выполняться, а затем удалит эту задачу.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Сервер освободился и сейчас устанавливает обновление. Проверьте статус ещё раз через мгновение.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Последняя проверка: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Причина ожидания: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Истекает: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'Запланированное обновление завершилось автоматически и удалило свою задачу.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'Запланированное обновление остановилось и удалило свою задачу. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'Запланированное обновление истекло через 7 дней без окна простоя и удалило свою задачу. Ничего не было изменено.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'Запланированное обновление отменено, а его задача удалена. Ничего не было изменено.';
+
+  @override
+  String get maint_queue_details_state => 'Состояние очереди';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'Обслуживание сервера теперь может подождать и автоматически установить обновление групповых чатов, как только на сервере ничего не будет запущено.';
 }

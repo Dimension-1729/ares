@@ -22897,4 +22897,96 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Booster de quota : votre serveur peut passer à un modèle d\'abonnement dont le quota va bientôt se réinitialiser, l\'utiliser avec un effort élevé jusqu\'à épuisement ou réinitialisation du quota, puis revenir en arrière. Configurez-le dans Plus › Plugins du serveur, et suivez-le ou mettez-le en pause sur la page Modèles.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Exécuter dès l\'inactivité';
+
+  @override
+  String get maint_queue_cta_cancel => 'Annuler la mise à jour en attente';
+
+  @override
+  String get maint_queue_confirm_title =>
+      'Exécuter la mise à jour dès l\'inactivité ?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares vérifiera toutes les 5 minutes et installera la mise à jour dès que plus rien ne tourne (votre passerelle redémarrera brièvement). Si la vérification échoue, la mise à jour revient automatiquement en arrière. La file expire après 7 jours et se supprime ensuite.';
+
+  @override
+  String get maint_queue_confirm_cancel_title =>
+      'Annuler la mise à jour en attente ?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Supprimer la tâche planifiée de mise à jour de votre serveur ? Rien n\'a été arrêté ni modifié.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Mettre aussi en pause mon service Voice inactif pendant la mise à jour, puis le redémarrer ensuite';
+
+  @override
+  String get maint_queue_badge_waiting => 'En attente d\'inactivité';
+
+  @override
+  String get maint_queue_badge_running => 'Mise à jour en cours';
+
+  @override
+  String get maint_queue_badge_failed => 'Échec de la mise à jour en attente';
+
+  @override
+  String get maint_queue_badge_expired => 'File expirée';
+
+  @override
+  String get maint_queue_badge_cancelled => 'File annulée';
+
+  @override
+  String get maint_queue_waiting_title =>
+      'En attente de l\'inactivité du serveur';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Votre serveur vérifie toutes les 5 minutes et installera la mise à jour automatiquement dès que plus rien ne tourne, puis supprimera cette tâche.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Votre serveur est inactif et installe la mise à jour maintenant. Vérifiez à nouveau le statut dans un instant.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Dernière vérification : $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'En attente car : $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Expire le : $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'La mise à jour en attente s\'est terminée automatiquement et a supprimé sa tâche planifiée.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'La mise à jour en attente s\'est arrêtée et a supprimé sa tâche planifiée. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'La mise à jour en attente a expiré après 7 jours sans créneau d\'inactivité et a supprimé sa tâche planifiée. Rien n\'a été modifié.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'La mise à jour en attente a été annulée et sa tâche planifiée supprimée. Rien n\'a été modifié.';
+
+  @override
+  String get maint_queue_details_state => 'État de la file';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'La maintenance du serveur peut désormais attendre et installer automatiquement la mise à jour des discussions de groupe dès que plus rien ne tourne sur votre serveur.';
 }

@@ -22485,4 +22485,93 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'معزّز الحصة: يستطيع خادمك التبديل إلى نموذج اشتراك ستُعاد حصته قريبًا، وتشغيله بجهد مرتفع حتى تنفد الحصة أو تُعاد، ثم العودة إلى النموذج السابق. اضبطه من «المزيد» ثم «إضافات الخادم»، وراقبه أو أوقفه مؤقتًا من صفحة «النماذج».';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'تشغيل عند الخمول';
+
+  @override
+  String get maint_queue_cta_cancel => 'إلغاء التحديث المجدول';
+
+  @override
+  String get maint_queue_confirm_title => 'تشغيل التحديث عند الخمول؟';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'سيتحقق Ares كل 5 دقائق ويثبت التحديث بمجرد عدم وجود أي عمل قيد التشغيل (سيُعاد تشغيل البوابة لفترة وجيزة). إذا فشل فحص التحديث، فسيتم التراجع تلقائياً. تنتهي صلاحية قائمة الانتظار بعد 7 أيام وتزيل نفسها بعد ذلك.';
+
+  @override
+  String get maint_queue_confirm_cancel_title => 'إلغاء التحديث المجدول؟';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'هل تريد إزالة مهمة التحديث المجدولة من الخادم؟ لم يتم إيقاف أو تغيير أي شيء.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'إيقاف خدمة Voice الخاملة مؤقتاً أثناء التحديث، ثم إعادة تشغيلها بعد ذلك';
+
+  @override
+  String get maint_queue_badge_waiting => 'بانتظار الخمول';
+
+  @override
+  String get maint_queue_badge_running => 'جارٍ التحديث الآن';
+
+  @override
+  String get maint_queue_badge_failed => 'فشل التحديث المجدول';
+
+  @override
+  String get maint_queue_badge_expired => 'انتهت صلاحية القائمة';
+
+  @override
+  String get maint_queue_badge_cancelled => 'تم إلغاء القائمة';
+
+  @override
+  String get maint_queue_waiting_title => 'بانتظار أن يصبح الخادم خاملاً';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'يتحقق الخادم كل 5 دقائق وسيثبت التحديث تلقائياً بمجرد عدم وجود أي مهام قيد التشغيل، ثم يزيل هذه المهمة.';
+
+  @override
+  String get maint_queue_running_body =>
+      'الخادم خامل ويثبت التحديث الآن. تحقق من الحالة مجدداً بعد لحظة.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'آخر فحص: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'سبب الانتظار: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'تنتهي الصلاحية: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'اكتمل التحديث المجدول تلقائياً وأزال مهمته المجدولة.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'توقف التحديث المجدول وأزال مهمته المجدولة. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'انتهت صلاحية التحديث المجدول بعد 7 أيام دون العثور على وقت خمول وأزال مهمته المجدولة. لم يتغير شيء.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'تم إلغاء التحديث المجدول وإزالة مهمته المجدولة. لم يتغير شيء.';
+
+  @override
+  String get maint_queue_details_state => 'حالة القائمة';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'يمكن لصيانة الخادم الآن الانتظار وتثبيت تحديث الدردشة الجماعية تلقائياً بمجرد عدم وجود أي مهام قيد التشغيل على الخادم.';
 }

@@ -36739,6 +36739,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.'**
   String get whats_new_538_quota_booster;
+
+  /// No description provided for @maint_queue_cta_run_when_idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run when idle'**
+  String get maint_queue_cta_run_when_idle;
+
+  /// No description provided for @maint_queue_cta_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel queued update'**
+  String get maint_queue_cta_cancel;
+
+  /// No description provided for @maint_queue_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Run update when idle?'**
+  String get maint_queue_confirm_title;
+
+  /// No description provided for @maint_queue_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Ares will check every 5 minutes and install the update once nothing is running (your gateway will restart briefly). If the update fails its check, it rolls back automatically. The queue expires after 7 days and removes itself afterwards.'**
+  String get maint_queue_confirm_body;
+
+  /// No description provided for @maint_queue_confirm_cancel_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel queued update?'**
+  String get maint_queue_confirm_cancel_title;
+
+  /// No description provided for @maint_queue_confirm_cancel_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the scheduled update job from your server? Nothing has been stopped or changed.'**
+  String get maint_queue_confirm_cancel_body;
+
+  /// No description provided for @maint_queue_voice_checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Also pause my idle Voice service when updating, then restart it afterwards'**
+  String get maint_queue_voice_checkbox;
+
+  /// No description provided for @maint_queue_badge_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for idle'**
+  String get maint_queue_badge_waiting;
+
+  /// No description provided for @maint_queue_badge_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating now'**
+  String get maint_queue_badge_running;
+
+  /// No description provided for @maint_queue_badge_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued update failed'**
+  String get maint_queue_badge_failed;
+
+  /// No description provided for @maint_queue_badge_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue expired'**
+  String get maint_queue_badge_expired;
+
+  /// No description provided for @maint_queue_badge_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue cancelled'**
+  String get maint_queue_badge_cancelled;
+
+  /// No description provided for @maint_queue_waiting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the server to be idle'**
+  String get maint_queue_waiting_title;
+
+  /// No description provided for @maint_queue_waiting_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is checking every 5 minutes and will install the update automatically once nothing is running, then remove this job.'**
+  String get maint_queue_waiting_body;
+
+  /// No description provided for @maint_queue_running_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is idle and installing the update now. Check status again in a moment.'**
+  String get maint_queue_running_body;
+
+  /// No description provided for @maint_queue_last_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked: {time}'**
+  String maint_queue_last_checked(String time);
+
+  /// No description provided for @maint_queue_waiting_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting because: {reason}'**
+  String maint_queue_waiting_reason(String reason);
+
+  /// No description provided for @maint_queue_expires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {time}'**
+  String maint_queue_expires(String time);
+
+  /// No description provided for @maint_queue_outcome_done.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update finished automatically and removed its scheduled job.'**
+  String get maint_queue_outcome_done;
+
+  /// No description provided for @maint_queue_outcome_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update stopped and removed its scheduled job. {reason}'**
+  String maint_queue_outcome_failed(String reason);
+
+  /// No description provided for @maint_queue_outcome_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update expired after 7 days without finding an idle window and removed its scheduled job. Nothing was changed.'**
+  String get maint_queue_outcome_expired;
+
+  /// No description provided for @maint_queue_outcome_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update was cancelled and its scheduled job was removed. Nothing was changed.'**
+  String get maint_queue_outcome_cancelled;
+
+  /// No description provided for @maint_queue_details_state.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue state'**
+  String get maint_queue_details_state;
+
+  /// What's new item for 5.3.9: Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.
+  ///
+  /// In en, this message translates to:
+  /// **'Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.'**
+  String get whats_new_539_run_when_idle;
 }
 
 class _AppLocalizationsDelegate
