@@ -17,6 +17,7 @@ def register(ctx):
     runtime = Runtime(profile)
     ctx.on_unload(runtime.stop)  # teardown recorded BEFORE resources or callbacks
     runtime.initialise()
+    ctx.register_hook("post_llm_call", runtime.post_llm_call)
     ctx.register_hook("on_session_end", runtime.session_end)
     ctx.register_hook("on_human_input_request", runtime.human_input)
     ctx.register_hook("on_human_input_resolved", runtime.human_resolved)

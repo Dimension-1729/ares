@@ -44,6 +44,7 @@ def test_capabilities_default_deny_and_explicit_enable(env):
         "schema": 1,
         "registration_fence": 1,
         "session_scope_modes": ["explicit", "authorized"],
+        "previews": {"schema": 1, "max_chars": 240, "kinds": ["turn_done"]},
         "enabled": True,
         "transports": ["webpush"],
         "vapid_public_key": env.profile.policy().public_key(),

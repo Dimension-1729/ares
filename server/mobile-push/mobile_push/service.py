@@ -11,6 +11,8 @@ import threading
 from .config import Rejected, identifier
 from .groups import permitted_group, poll_groups
 from .inbox import Inbox
+from .preview import KINDS as PREVIEW_KINDS
+from .preview import PreviewCache
 from .scope import SessionScope
 from .store import Store
 from .transport import Sender
@@ -26,6 +28,7 @@ class Runtime:
         self.sender = sender or Sender()
         self.stopping = threading.Event()
         self.thread = None
+        self.previews = PreviewCache()
 
     def initialise(self):
         self.store = Store(self.profile.database)
@@ -40,6 +43,7 @@ class Runtime:
 
     def stop(self):
         self.stopping.set()
+        self.previews.clear()
         if self.thread and self.thread is not threading.current_thread():
             self.thread.join(timeout=12)
 
@@ -170,7 +174,11 @@ class Runtime:
         try:
             policy = self.profile.policy()
             if policy.enabled and self.profile.durable(event["session_id"]):
-                event = {**event, "registration_generations": self.store.targets(event, policy)}
+                targets = self.store.targets(event, policy)
+                event = {**event, "registration_generations": targets}
+                if "preview" in event and not self.store.wants_previews(targets):
+                    # Nobody captured here opted in: the text never reaches inbox/outbox.
+                    event.pop("preview")
                 # Even an empty delivery target map must retain resolution/turn
                 # cancellation, independently of subscriptions to those kinds.
                 try:
@@ -207,6 +215,9 @@ class Runtime:
         # Ignore incomplete legacy hooks: no turn IDs/outcome flags means no safe dedup/outcome.
         if not all(identifier(kwargs.get(key)) for key in ("session_id", "turn_id")):
             return
+        sid, turn = kwargs["session_id"], kwargs["turn_id"]
+        # Always consume the cached text, even for a turn that emits nothing.
+        text = self.previews.take(sid, turn)
         if not all(
             isinstance(kwargs.get(key), bool) for key in ("completed", "failed", "interrupted")
         ):
@@ -215,15 +226,29 @@ class Runtime:
             return
         kind = "turn_error" if kwargs["failed"] else "turn_done" if kwargs["completed"] else None
         if kind:
-            sid, turn = kwargs["session_id"], kwargs["turn_id"]
-            self._record(
-                {
-                    "kind": kind,
-                    "session_id": sid,
-                    "turn_id": turn,
-                    "dedup": json.dumps([kind, sid, turn], separators=(",", ":")),
-                }
-            )
+            event = {
+                "kind": kind,
+                "session_id": sid,
+                "turn_id": turn,
+                # One dedup key for interactive replies and scheduled/background turns.
+                "dedup": json.dumps([kind, sid, turn], separators=(",", ":")),
+            }
+            if text is not None and kind in PREVIEW_KINDS:
+                event["preview"] = text
+            self._record(event)
+
+    def post_llm_call(self, **kwargs):
+        """Caches the bounded reply text for this turn's on_session_end; memory only."""
+        if self.stopping.is_set() or self.store is None:
+            return
+        try:
+            if not self.store.any_previews():
+                return
+        except sqlite3.Error:
+            return
+        self.previews.put(
+            kwargs.get("session_id"), kwargs.get("turn_id"), kwargs.get("assistant_response")
+        )
 
     def human_input(self, resolved=False, **kwargs):
         if (
