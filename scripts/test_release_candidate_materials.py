@@ -60,12 +60,13 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             6051, 60511, 60512, 60513, 60514, 60519, 1000006051,
             6052, 60521, 60522, 60523, 60524, 60529, 1000006052,
             6053, 60531, 60532, 60533, 60534, 60539, 1000006053,
+            6054, 60541, 60542, 60543, 60544, 60549, 1000006054,
         ):
             self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
-        self.assertEqual(self.version, "5.3.7")
-        self.assertEqual(self.base, 6054)
+        self.assertEqual(self.version, "5.3.8")
+        self.assertEqual(self.base, 6055)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
@@ -74,12 +75,13 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn("f-droid.org", readme.lower())
         self.assertIn(f"docs/releases/{self.version}.md", readme)
         self.assertIn(f"## What's new in v{self.version}", readme)
+        self.assertIn("## What's new in v5.3.7", readme)
         self.assertIn("## What's new in v5.3.6", readme)
-        self.assertIn("## What's new in v5.3.5", readme)
         patch_notes_path = ROOT / f"docs/releases/{self.version}.md"
         self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
         patch_notes = patch_notes_path.read_text()
         self.assertTrue(patch_notes.strip())
+        self.assertIn("6054", patch_notes)
         self.assertIn("6053", patch_notes)
         self.assertIn("6052", patch_notes)
         self.assertIn("6051", patch_notes)
@@ -91,6 +93,7 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn(str(self.base * 10 + 9), patch_notes)
         self.assertIn(str(self.base + 1_000_000_000), patch_notes)
         self.assertIn(f"{self.version}.0", patch_notes)
+        self.assertIn("5.3.7", patch_notes)
         self.assertIn("5.3.6", patch_notes)
         self.assertIn("5.3.5", patch_notes)
         self.assertIn("5.3.4", patch_notes)

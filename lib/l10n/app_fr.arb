@@ -10224,5 +10224,6 @@
   "ng_boosterhost_err_import": "Le plugin n’a pas pu démarrer avec le Python de Hermes de ce serveur. Rien n’a été modifié.",
   "ng_boosterhost_err_not_installed": "Le booster n’est pas installé sur ce serveur.",
   "ng_boosterhost_err_settings": "Les paramètres du booster sur le serveur ne sont pas valides.",
-  "ng_boosterhost_err_other": "Le serveur n’a pas pu terminer ({code})."
+  "ng_boosterhost_err_other": "Le serveur n’a pas pu terminer ({code}).",
+  "whats_new_538_quota_booster": "Booster de quota : votre serveur peut passer à un modèle d'abonnement dont le quota va bientôt se réinitialiser, l'utiliser avec un effort élevé jusqu'à épuisement ou réinitialisation du quota, puis revenir en arrière. Configurez-le dans Plus › Plugins du serveur, et suivez-le ou mettez-le en pause sur la page Modèles."
 }

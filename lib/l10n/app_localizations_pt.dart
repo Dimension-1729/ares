@@ -22821,6 +22821,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'O servidor não conseguiu concluir isto ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'Impulsionador de quota: o seu servidor pode mudar para um modelo de subscrição cuja quota está prestes a ser reposta, usá-lo com esforço elevado até a quota se esgotar ou ser reposta e depois voltar atrás. Configure-o em Mais › Plugins do servidor e acompanhe-o ou pause-o na página Modelos.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45612,4 +45616,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String ng_boosterhost_err_other(String code) {
     return 'O servidor não conseguiu terminar isto ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'Impulsionador de cota: seu servidor pode mudar para um modelo de assinatura cuja cota está para renovar, usar esse modelo com esforço alto até a cota acabar ou renovar e depois voltar ao anterior. Configure em Mais › Plugins do servidor e acompanhe ou pause na página Modelos.';
 }

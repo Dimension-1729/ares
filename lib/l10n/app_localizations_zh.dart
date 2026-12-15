@@ -21380,6 +21380,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return '服务器无法完成此操作（$code）。';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      '配额加速器：服务器可以切换到额度即将重置的订阅模型，以高推理强度使用它，直到额度用完或重置，然后再切换回来。在“更多”›“服务器插件”中设置，并在模型页面查看或暂停。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42758,6 +42762,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String ng_boosterhost_err_other(String code) {
     return '服务器无法完成此操作（$code）。';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      '配额加速器：服务器可以切换到额度即将重置的订阅模型，以高推理强度使用它，直到额度用完或重置，然后再切换回来。在“更多”›“服务器插件”中设置，并在模型页面查看或暂停。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -64147,4 +64155,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String ng_boosterhost_err_other(String code) {
     return '伺服器無法完成此操作（$code）。';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      '配額加速器：伺服器可以切換到額度即將重設的訂閱模型，以高推理強度使用它，直到額度用完或重設，然後再切換回來。在「更多」›「伺服器外掛」中設定，並在模型頁面查看或暫停。';
 }

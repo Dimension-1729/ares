@@ -22893,4 +22893,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'Le serveur n’a pas pu terminer ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'Booster de quota : votre serveur peut passer à un modèle d\'abonnement dont le quota va bientôt se réinitialiser, l\'utiliser avec un effort élevé jusqu\'à épuisement ou réinitialisation du quota, puis revenir en arrière. Configurez-le dans Plus › Plugins du serveur, et suivez-le ou mettez-le en pause sur la page Modèles.';
 }

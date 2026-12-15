@@ -1,3 +1,8 @@
+## 5.3.8 public release preparation — base 6055 (pending CI, builds and store gates)
+
+- **Quota booster:** a Models-page section shows and pauses the gateway's optional `model-booster` plugin, and More › Server plugins installs, updates, switches on or removes it over SSH with a pinned runner, pinned host key and typed operations only (`server/model-booster/`).
+- Prepared identity `5.3.8+6055` for every platform. Windows uses `5.3.8.0` (`ares.iss` `5.3.8`). Reserved codes `60551`–`60554`, `60559` and `1000006055` stay above `5.3.7` (`6054*`) and `5.3.6` (`6053*`).
+
 ## 5.3.7 public release preparation — base 6054 (pending CI, builds and store gates)
 
 - **Enter sends on computers, every time:** the composer now checks for text at the key press (`SendOnEnter.canSend`), so text typed into an empty message box sends on Enter; group chats gained Enter-to-send; Shift+Enter still adds a new line.
@@ -82,6 +87,18 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.8] - 2026-12-15
+
+Prepared for release (`5.3.8+6055`, pending CI, builds and store gates) for
+every platform. Windows uses `5.3.8.0` (`ares.iss` `5.3.8`). Reserved Android
+codes `60551`/`60552`/`60553`, `60554`, `60559` and `1000006055` strictly
+exceed `5.3.7` (`6054*`) and `5.3.6` (`6053*`).
+
+### Added
+- **Quota booster monitor** on the Models page, with Pause and Resume.
+- **Quota booster installer** under More › Server plugins (SSH, pinned runner
+  and host key, typed operations).
 
 ## [5.3.7] - 2026-12-15
 

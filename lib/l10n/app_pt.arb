@@ -10224,5 +10224,6 @@
   "ng_boosterhost_err_import": "O plugin não arrancou com o Python do Hermes deste servidor. Nada foi alterado.",
   "ng_boosterhost_err_not_installed": "O impulsionador não está instalado neste servidor.",
   "ng_boosterhost_err_settings": "As definições do impulsionador no servidor não são válidas.",
-  "ng_boosterhost_err_other": "O servidor não conseguiu concluir isto ({code})."
+  "ng_boosterhost_err_other": "O servidor não conseguiu concluir isto ({code}).",
+  "whats_new_538_quota_booster": "Impulsionador de quota: o seu servidor pode mudar para um modelo de subscrição cuja quota está prestes a ser reposta, usá-lo com esforço elevado até a quota se esgotar ou ser reposta e depois voltar atrás. Configure-o em Mais › Plugins do servidor e acompanhe-o ou pause-o na página Modelos."
 }

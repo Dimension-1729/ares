@@ -10224,5 +10224,6 @@
   "ng_boosterhost_err_import": "Das Plugin ließ sich mit dem Hermes-Python dieses Servers nicht starten. Es wurde nichts geändert.",
   "ng_boosterhost_err_not_installed": "Der Booster ist auf diesem Server nicht installiert.",
   "ng_boosterhost_err_settings": "Die Booster-Einstellungen auf dem Server sind ungültig.",
-  "ng_boosterhost_err_other": "Der Server konnte das nicht abschließen ({code})."
+  "ng_boosterhost_err_other": "Der Server konnte das nicht abschließen ({code}).",
+  "whats_new_538_quota_booster": "Kontingent-Booster: Dein Server kann zu einem Abo-Modell wechseln, dessen Kontingent bald zurückgesetzt wird, es mit hohem Aufwand nutzen, bis das Kontingent aufgebraucht ist oder zurückgesetzt wird, und dann zurückwechseln. Richte ihn unter Mehr › Server-Plugins ein und beobachte oder pausiere ihn auf der Modellseite."
 }

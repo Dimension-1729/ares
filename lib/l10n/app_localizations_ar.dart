@@ -22481,4 +22481,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'تعذّر على الخادم إكمال ذلك ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'معزّز الحصة: يستطيع خادمك التبديل إلى نموذج اشتراك ستُعاد حصته قريبًا، وتشغيله بجهد مرتفع حتى تنفد الحصة أو تُعاد، ثم العودة إلى النموذج السابق. اضبطه من «المزيد» ثم «إضافات الخادم»، وراقبه أو أوقفه مؤقتًا من صفحة «النماذج».';
 }

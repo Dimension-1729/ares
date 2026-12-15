@@ -36733,6 +36733,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server couldn\'t finish this ({code}).'**
   String ng_boosterhost_err_other(String code);
+
+  /// What's new item for 5.3.8 (all platforms): the optional quota booster uses expiring subscription allowances first. Keep More, Server plugins and Models as the app's own names.
+  ///
+  /// In en, this message translates to:
+  /// **'Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.'**
+  String get whats_new_538_quota_booster;
 }
 
 class _AppLocalizationsDelegate

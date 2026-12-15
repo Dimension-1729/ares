@@ -21855,4 +21855,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'サーバーで完了できませんでした ($code)。';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'クォータブースター: 利用枠のリセットが近いサブスクリプションのモデルにサーバーが切り替え、利用枠を使い切るかリセットされるまで高い推論レベルで使い、その後元に戻します。「その他」›「サーバープラグイン」から設定し、モデルページで状況の確認や一時停止ができます。';
 }

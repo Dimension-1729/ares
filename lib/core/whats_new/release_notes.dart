@@ -24,6 +24,7 @@ class ReleaseNote {
   final List<ReleaseNoteItem> items;
 }
 
+String _quotaBooster538(AppLocalizations l) => l.whats_new_538_quota_booster;
 const _desktop537 = {
   TargetPlatform.macOS,
   TargetPlatform.windows,
@@ -122,6 +123,7 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.3.8', [ReleaseNoteItem(_quotaBooster538)]),
   ReleaseNote('5.3.7', [
     ReleaseNoteItem(_enterSends537, platforms: _desktop537),
     ReleaseNoteItem(_sendButtonSpacing537, platforms: _desktop537),

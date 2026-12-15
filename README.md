@@ -157,24 +157,22 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.7** (base build **6054**) is prepared for release (pending CI, signed
-builds and store gates) for Mac and Windows. It changes only how Ares behaves
-on computers with a keyboard, so Android, iPhone and iPad stay on **5.3.6**.
-In **5.3.7**:
+**5.3.8** (base build **6055**) is prepared for release (pending CI, signed
+builds and store gates) for every platform. In **5.3.8**:
 
-- Enter sends your message every time, including text you have just typed and
-  messages in group chats. Shift+Enter adds a new line.
-- A new "Enter adds a new line" switch under Keyboard shortcuts in Settings,
-  for people who prefer to send with Ctrl+Enter or Cmd+Enter.
-- The send button no longer touches the edge of the message box.
+- An optional quota booster: your Hermes server can use a subscription
+  allowance that is about to reset first, at high effort, then switch back.
+  The Models page shows what it is doing and can pause it.
+- More › Server plugins › Quota booster installs, updates, switches on or
+  removes it over SSH, the same way Server maintenance updates the group-chat
+  Core.
 
-Windows uses `5.3.7.0` (`ares.iss` `5.3.7`); the Mac build uses marketing
-version `5.3.7` and build `6054`. The Android codes reserved from base `6054`
-(`60541`/`60542`/`60543`, full-runtime ARM64 **60544**, Play phone bundle
-**60549**, Play Automotive bundle `1000006054`) are all strictly above `5.3.6`
-(`6053*`) and earlier builds (historical minimum `2127` preserved). Do not
-distribute an unsplit installed code `6054` as an upgrade. See
-[5.3.7 release notes](docs/releases/5.3.7.md).
+Windows uses `5.3.8.0` (`ares.iss` `5.3.8`). The Android codes reserved from
+base `6055` (`60551`/`60552`/`60553`, full-runtime ARM64 **60554**, Play phone
+bundle **60559**, Play Automotive bundle `1000006055`) are all strictly above
+`5.3.7` (`6054*`), `5.3.6` (`6053*`) and earlier builds (historical minimum
+`2127` preserved). Do not distribute an unsplit installed code `6055` as an
+upgrade. See [5.3.8 release notes](docs/releases/5.3.8.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -408,6 +406,15 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.3.8
+
+- **Quota booster:** an optional server plugin that uses subscription
+  allowances about to reset first, at high effort, and then switches back.
+  Watch and pause it on the Models page; install it over SSH from More ›
+  Server plugins.
+
+See [5.3.8 release notes](docs/releases/5.3.8.md).
+
 ## What's new in v5.3.7
 
 - **Enter sends, every time (Mac and Windows):** text typed into an empty
@@ -430,23 +437,6 @@ See [5.3.7 release notes](docs/releases/5.3.7.md).
   there is room.
 
 See [5.3.6 release notes](docs/releases/5.3.6.md).
-
-## What's new in v5.3.5
-
-- **Gateway HTML file previews:** HTML files your agent creates on your Hermes
-  server now open in Ares's sandboxed preview, instead of showing an error.
-- **Status bar context usage toggle (#519, PR #521):** turning off context usage
-  in the status bar settings now hides the meter and its breakdown. With every
-  status item turned off, the status bar takes no space. Thanks to Mastadon85.
-- **Custom gateway headers on auth and fallback requests (#500):** custom
-  request headers you add for your gateway (for example for an access proxy) are
-  now also sent when Ares refreshes its sign-in token, on the fallback health
-  check and on password sign-in.
-- **Server, CI and documentation:** the push relay server plugin rejects
-  malformed input more strictly and runs its tests in CI (#520, #526); README
-  documents the embedded Tailscale connection option (#523, #409).
-
-See [5.3.5 release notes](docs/releases/5.3.5.md).
 
 ## Features
 

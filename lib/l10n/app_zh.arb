@@ -10224,5 +10224,6 @@
   "ng_boosterhost_err_import": "无法用此服务器的 Hermes Python 启动插件。未做任何更改。",
   "ng_boosterhost_err_not_installed": "此服务器上未安装加速器。",
   "ng_boosterhost_err_settings": "服务器上的加速器设置无效。",
-  "ng_boosterhost_err_other": "服务器无法完成此操作（{code}）。"
+  "ng_boosterhost_err_other": "服务器无法完成此操作（{code}）。",
+  "whats_new_538_quota_booster": "配额加速器：服务器可以切换到额度即将重置的订阅模型，以高推理强度使用它，直到额度用完或重置，然后再切换回来。在“更多”›“服务器插件”中设置，并在模型页面查看或暂停。"
 }

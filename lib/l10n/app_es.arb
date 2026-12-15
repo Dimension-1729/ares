@@ -10224,5 +10224,6 @@
   "ng_boosterhost_err_import": "El plugin no pudo iniciarse con el Python de Hermes de este servidor. No se cambió nada.",
   "ng_boosterhost_err_not_installed": "El potenciador no está instalado en este servidor.",
   "ng_boosterhost_err_settings": "Los ajustes del potenciador en el servidor no son válidos.",
-  "ng_boosterhost_err_other": "El servidor no pudo terminar esto ({code})."
+  "ng_boosterhost_err_other": "El servidor no pudo terminar esto ({code}).",
+  "whats_new_538_quota_booster": "Potenciador de cuota: tu servidor puede cambiar a un modelo de suscripción cuya cuota esté a punto de restablecerse, usarlo con esfuerzo alto hasta que la cuota se agote o se restablezca y luego volver al anterior. Configúralo en Más › Plugins del servidor y vigílalo o páusalo en la página Modelos."
 }

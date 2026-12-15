@@ -10224,5 +10224,6 @@
   "ng_boosterhost_err_import": "O plugin não iniciou com o Python do Hermes deste servidor. Nada foi alterado.",
   "ng_boosterhost_err_not_installed": "O impulsionador não está instalado neste servidor.",
   "ng_boosterhost_err_settings": "As configurações do impulsionador no servidor não são válidas.",
-  "ng_boosterhost_err_other": "O servidor não conseguiu terminar isto ({code})."
+  "ng_boosterhost_err_other": "O servidor não conseguiu terminar isto ({code}).",
+  "whats_new_538_quota_booster": "Impulsionador de cota: seu servidor pode mudar para um modelo de assinatura cuja cota está para renovar, usar esse modelo com esforço alto até a cota acabar ou renovar e depois voltar ao anterior. Configure em Mais › Plugins do servidor e acompanhe ou pause na página Modelos."
 }

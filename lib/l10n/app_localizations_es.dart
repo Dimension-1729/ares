@@ -22827,4 +22827,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'El servidor no pudo terminar esto ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'Potenciador de cuota: tu servidor puede cambiar a un modelo de suscripción cuya cuota esté a punto de restablecerse, usarlo con esfuerzo alto hasta que la cuota se agote o se restablezca y luego volver al anterior. Configúralo en Más › Plugins del servidor y vigílalo o páusalo en la página Modelos.';
 }

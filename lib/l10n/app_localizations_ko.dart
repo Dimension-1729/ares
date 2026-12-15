@@ -21865,4 +21865,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return '서버에서 이 작업을 끝내지 못했습니다($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      '할당량 부스터: 서버가 곧 초기화될 구독 모델로 전환해 할당량을 다 쓰거나 초기화될 때까지 높은 추론 수준으로 사용한 뒤 원래대로 돌아갈 수 있습니다. 더보기 › 서버 플러그인에서 설정하고, 모델 페이지에서 상태를 보거나 일시 중지하세요.';
 }

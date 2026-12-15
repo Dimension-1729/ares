@@ -22498,4 +22498,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'The server couldn\'t finish this ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.';
 }

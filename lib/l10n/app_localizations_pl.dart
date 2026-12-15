@@ -22784,4 +22784,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'Serwer nie mógł tego dokończyć ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'Wzmacniacz limitów: serwer może przełączyć się na model subskrypcji, którego limit zaraz się odnowi, używać go z wysokim wysiłkiem, aż limit się wyczerpie lub odnowi, a potem wrócić do poprzedniego. Skonfiguruj go w Więcej › Wtyczki serwera, a obserwuj lub wstrzymuj na stronie Modele.';
 }

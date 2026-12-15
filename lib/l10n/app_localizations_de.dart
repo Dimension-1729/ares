@@ -22803,4 +22803,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String ng_boosterhost_err_other(String code) {
     return 'Der Server konnte das nicht abschließen ($code).';
   }
+
+  @override
+  String get whats_new_538_quota_booster =>
+      'Kontingent-Booster: Dein Server kann zu einem Abo-Modell wechseln, dessen Kontingent bald zurückgesetzt wird, es mit hohem Aufwand nutzen, bis das Kontingent aufgebraucht ist oder zurückgesetzt wird, und dann zurückwechseln. Richte ihn unter Mehr › Server-Plugins ein und beobachte oder pausiere ihn auf der Modellseite.';
 }

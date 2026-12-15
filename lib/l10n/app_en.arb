@@ -17041,7 +17041,13 @@
   },
   "ng_booster_title": "Quota booster",
   "ng_booster_intro": "When a subscription allowance resets within {hours} h and still has quota left, the gateway makes that model the default at high effort, then switches back when the allowance runs out or resets.",
-  "@ng_booster_intro": {"placeholders": {"hours": {"type": "int"}}},
+  "@ng_booster_intro": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "ng_booster_state_boosting": "Boosting",
   "ng_booster_state_watching": "Watching",
   "ng_booster_state_observe": "Observe only",
@@ -17053,22 +17059,67 @@
   "ng_booster_action_failed": "Couldn't change the booster. Try again.",
   "ng_booster_unavailable": "Couldn't load the quota booster.",
   "ng_booster_active": "Using {model} at {effort} effort",
-  "@ng_booster_active": {"placeholders": {"model": {"type": "String"}, "effort": {"type": "String"}}},
+  "@ng_booster_active": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "effort": {
+        "type": "String"
+      }
+    }
+  },
   "ng_booster_active_reason": "{window}: {percent}% left, resets {time}",
-  "@ng_booster_active_reason": {"placeholders": {"window": {"type": "String"}, "percent": {"type": "String"}, "time": {"type": "String"}}},
+  "@ng_booster_active_reason": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "ng_booster_returns_to": "Then back to {model}",
-  "@ng_booster_returns_to": {"placeholders": {"model": {"type": "String"}}},
+  "@ng_booster_returns_to": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
   "ng_booster_not_run": "The booster hasn't run on this gateway yet.",
   "ng_booster_observe_note": "Observe only: it logs what it would do and leaves the default model alone.",
   "ng_booster_usage_stale": "Usage data is missing or out of date, so no new boost will start.",
   "ng_booster_error": "Last run reported a problem: {message}",
-  "@ng_booster_error": {"placeholders": {"message": {"type": "String"}}},
+  "@ng_booster_error": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "ng_booster_watched": "Watched allowances",
   "ng_booster_eligible": "Ready",
   "ng_booster_left": "{percent}% left",
-  "@ng_booster_left": {"placeholders": {"percent": {"type": "String"}}},
+  "@ng_booster_left": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "ng_booster_resets": "resets {time}",
-  "@ng_booster_resets": {"placeholders": {"time": {"type": "String"}}},
+  "@ng_booster_resets": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "ng_booster_unknown": "unknown",
   "ng_booster_recent": "Recent changes",
   "ng_booster_event_start": "Boosted",
@@ -17093,25 +17144,61 @@
   "ng_boosterhost_remove_title": "Remove the quota booster?",
   "ng_boosterhost_remove_body": "Any active boost is undone first, so the default model goes back to what it was. Its settings and change log stay on the server.",
   "ng_boosterhost_installed": "Installed: {version}",
-  "@ng_boosterhost_installed": {"placeholders": {"version": {"type": "String"}}},
+  "@ng_boosterhost_installed": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "ng_boosterhost_not_installed": "Not installed",
   "ng_boosterhost_update_available": "An update is available ({version}).",
-  "@ng_boosterhost_update_available": {"placeholders": {"version": {"type": "String"}}},
+  "@ng_boosterhost_update_available": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "ng_boosterhost_unmanaged": "A copy that Ares didn't install is there. Installing replaces it and keeps the old copy on the server.",
   "ng_boosterhost_schedule": "Schedule: {state}",
-  "@ng_boosterhost_schedule": {"placeholders": {"state": {"type": "String"}}},
+  "@ng_boosterhost_schedule": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "ng_boosterhost_sched_loaded": "runs every 5 minutes",
   "ng_boosterhost_sched_stopped": "installed but not running",
   "ng_boosterhost_sched_missing": "not set up",
   "ng_boosterhost_sched_unsupported": "this server has neither launchd nor systemd",
   "ng_boosterhost_mode": "Mode: {mode}",
-  "@ng_boosterhost_mode": {"placeholders": {"mode": {"type": "String"}}},
+  "@ng_boosterhost_mode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
   "ng_boosterhost_mode_active": "Active",
   "ng_boosterhost_rules": "{count, plural, =0{No allowances watched} one{Watching 1 allowance} other{Watching {count} allowances}}",
-  "@ng_boosterhost_rules": {"placeholders": {"count": {"type": "int"}}},
+  "@ng_boosterhost_rules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_boosterhost_no_rules": "Add rules to ~/.hermes/plugin-data/model-booster/settings.json on the server to choose which allowances it watches.",
   "ng_boosterhost_main_model": "Default model: {model}",
-  "@ng_boosterhost_main_model": {"placeholders": {"model": {"type": "String"}}},
+  "@ng_boosterhost_main_model": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
   "ng_boosterhost_working": "Working on the server…",
   "ng_boosterhost_done": "Done.",
   "ng_boosterhost_err_connect": "Couldn't connect over SSH. Check the host, port, username, password and fingerprint.",
@@ -17126,5 +17213,15 @@
   "ng_boosterhost_err_not_installed": "The booster isn't installed on this server.",
   "ng_boosterhost_err_settings": "The booster's settings on the server aren't valid.",
   "ng_boosterhost_err_other": "The server couldn't finish this ({code}).",
-  "@ng_boosterhost_err_other": {"placeholders": {"code": {"type": "String"}}}
+  "@ng_boosterhost_err_other": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "whats_new_538_quota_booster": "Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.",
+  "@whats_new_538_quota_booster": {
+    "description": "What's new item for 5.3.8 (all platforms): the optional quota booster uses expiring subscription allowances first. Keep More, Server plugins and Models as the app's own names."
+  }
 }
