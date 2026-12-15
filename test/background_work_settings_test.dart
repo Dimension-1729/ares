@@ -21,13 +21,17 @@ void main() {
   Widget host({
     Locale locale = const Locale('en'),
     Future<bool> Function()? open,
+    BackgroundPushSettings? pushSettings,
   }) => MaterialApp(
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: SingleChildScrollView(
-        child: BackgroundWorkSettings(openBatterySettings: open),
+        child: BackgroundWorkSettings(
+          openBatterySettings: open,
+          pushSettings: pushSettings,
+        ),
       ),
     ),
   );
@@ -35,6 +39,12 @@ void main() {
   testWidgets('honest background controls persist an opt-out', (tester) async {
     await tester.pumpWidget(host());
     expect(find.text('Keep chats active in the background'), findsOneWidget);
+    expect(
+      find.text(
+        'Keeps the connection open in the background until the reply finishes, with a quiet notification',
+      ),
+      findsOneWidget,
+    );
     expect(
       find.textContaining('Idle connections may disconnect'),
       findsOneWidget,
@@ -56,6 +66,25 @@ void main() {
     expect(backgroundWorkEnabled.value, isFalse);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(BackgroundWorkPrefsStore.storageKey), isFalse);
+  });
+
+  testWidgets('push setup directions match the available settings', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(pushSettings: BackgroundPushSettings.connector),
+    );
+    expect(
+      find.text('Notifications → Server push → Hermes Mobile connector'),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(host(pushSettings: BackgroundPushSettings.classic));
+    expect(
+      find.text('Notifications → Background notifications'),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(host());
+    expect(find.textContaining('Notifications →'), findsNothing);
   });
 
   testWidgets('unavailable battery platform never claims success', (
@@ -124,6 +153,7 @@ void main() {
       expect(context.l10n.background_work, isNotEmpty);
       expect(context.l10n.background_work_limits, isNotEmpty);
       expect(context.l10n.background_work_disclosure, isNotEmpty);
+      expect(find.text(context.l10n.ng_keep_running_hint), findsOneWidget);
       expect(
         find.text(context.l10n.keep_chats_active_in_background),
         findsOneWidget,
