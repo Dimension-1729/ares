@@ -181,6 +181,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elige los iconos de la barra. Las demás herramientas disponibles siguen en el menú.';
 
   @override
+  String get ng_shell_toolbar_show_title =>
+      'Mostrar el título del chat en la barra';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Reserva espacio para el título antes de añadir iconos de herramientas. Desactivado, los iconos pueden usar ese espacio.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Barra del chat personalizable';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Elige los iconos de abajo. Desactivado, cada herramienta disponible aparece como icono si cabe, como antes.';
+
+  @override
   String get attachment_audio_seek => 'Posición del audio';
 
   @override

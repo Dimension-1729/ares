@@ -178,6 +178,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez les icônes de la barre. Les autres outils disponibles restent dans le menu.';
 
   @override
+  String get ng_shell_toolbar_show_title =>
+      'Afficher le titre de la discussion dans la barre';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Garde de la place pour le titre avant d\'ajouter les icônes d\'outils. Désactivé, les icônes peuvent utiliser cet espace.';
+
+  @override
+  String get ng_shell_toolbar_customisable =>
+      'Barre de discussion personnalisable';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Choisissez les icônes ci-dessous. Désactivé, chaque outil disponible s\'affiche en icône tant qu\'il y a de la place, comme avant.';
+
+  @override
   String get attachment_audio_seek => 'Position audio';
 
   @override

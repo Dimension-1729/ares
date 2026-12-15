@@ -174,6 +174,20 @@ class AppLocalizationsKo extends AppLocalizations {
       '표시할 아이콘을 선택하세요. 나머지 사용 가능한 도구는 메뉴에 남습니다.';
 
   @override
+  String get ng_shell_toolbar_show_title => '도구 모음에 채팅 제목 표시';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '도구 아이콘을 추가하기 전에 제목 공간을 확보합니다. 끄면 아이콘이 그 공간을 사용할 수 있습니다.';
+
+  @override
+  String get ng_shell_toolbar_customisable => '채팅 도구 모음 사용자 지정';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '아래에서 아이콘을 선택하세요. 끄면 이전처럼 공간이 허락하는 한 모든 도구가 아이콘으로 표시됩니다.';
+
+  @override
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override

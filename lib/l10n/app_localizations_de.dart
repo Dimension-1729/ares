@@ -179,6 +179,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle die Symbole für die Chat-Leiste. Weitere verfügbare Werkzeuge bleiben im Menü.';
 
   @override
+  String get ng_shell_toolbar_show_title =>
+      'Chat-Titel in der Symbolleiste anzeigen';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Hält Platz für den Titel frei, bevor Werkzeugsymbole hinzukommen. Aus: Symbole dürfen diesen Platz nutzen.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Anpassbare Chat-Symbolleiste';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Wähle die Symbole unten. Aus: Jedes verfügbare Werkzeug erscheint als Symbol, solange Platz ist, wie bisher.';
+
+  @override
   String get attachment_audio_seek => 'Audioposition';
 
   @override

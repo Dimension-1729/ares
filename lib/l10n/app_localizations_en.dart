@@ -175,6 +175,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose which chat tools appear as icons. Other available tools remain in More chat tools.';
 
   @override
+  String get ng_shell_toolbar_show_title => 'Show chat title in the toolbar';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Keeps room for the title before tool icons are added. Off lets icons use that space.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Customisable chat toolbar';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Choose the icons below. Off shows every available tool as an icon while it fits, as before.';
+
+  @override
   String get attachment_audio_seek => 'Audio position';
 
   @override

@@ -177,6 +177,20 @@ class AppLocalizationsUk extends AppLocalizations {
       'Виберіть кнопки панелі чату. Інші доступні інструменти залишаються в меню.';
 
   @override
+  String get ng_shell_toolbar_show_title => 'Показувати назву чату на панелі';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Залишає місце для назви перед додаванням значків інструментів. Якщо вимкнено, значки можуть зайняти це місце.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Налаштовувана панель чату';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Виберіть значки нижче. Якщо вимкнено, кожен доступний інструмент показано значком, поки вистачає місця, як раніше.';
+
+  @override
   String get attachment_audio_seek => 'Позиція аудіо';
 
   @override

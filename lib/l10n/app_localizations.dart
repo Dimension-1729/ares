@@ -391,6 +391,30 @@ abstract class AppLocalizations {
   /// **'Choose which chat tools appear as icons. Other available tools remain in More chat tools.'**
   String get ng_chat_toolbar_actions_hint;
 
+  /// Settings > Chat switch: keep room for the chat title in the chat toolbar before tool icons are placed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show chat title in the toolbar'**
+  String get ng_shell_toolbar_show_title;
+
+  /// Subtitle for the 'Show chat title in the toolbar' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps room for the title before tool icons are added. Off lets icons use that space.'**
+  String get ng_shell_toolbar_show_title_hint;
+
+  /// Settings > Chat switch: let the user choose which chat tools appear as toolbar icons. Off shows every available tool as an icon, as earlier versions did.
+  ///
+  /// In en, this message translates to:
+  /// **'Customisable chat toolbar'**
+  String get ng_shell_toolbar_customisable;
+
+  /// Subtitle for the 'Customisable chat toolbar' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the icons below. Off shows every available tool as an icon while it fits, as before.'**
+  String get ng_shell_toolbar_customisable_hint;
+
   /// No description provided for @attachment_audio_seek.
   ///
   /// In en, this message translates to:

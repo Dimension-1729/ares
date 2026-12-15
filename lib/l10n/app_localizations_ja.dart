@@ -170,6 +170,20 @@ class AppLocalizationsJa extends AppLocalizations {
       '表示するアイコンを選択します。その他の利用可能なツールはメニューに残ります。';
 
   @override
+  String get ng_shell_toolbar_show_title => 'ツールバーにチャットのタイトルを表示';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'ツールアイコンを追加する前にタイトルの領域を確保します。オフにするとアイコンがその領域を使えます。';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'チャットのツールバーをカスタマイズ';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '下でアイコンを選びます。オフにすると、以前と同じく収まる限りすべてのツールをアイコンで表示します。';
+
+  @override
   String get attachment_audio_seek => '音声の再生位置';
 
   @override

@@ -78,6 +78,22 @@
   "attachment_audio_failed": "This audio could not be played. Its format or codec may not be supported, or the preview size limit was exceeded. Retry, or save or share the original file.",
   "ng_chat_toolbar_actions": "Chat toolbar actions",
   "ng_chat_toolbar_actions_hint": "Choose which chat tools appear as icons. Other available tools remain in More chat tools.",
+  "ng_shell_toolbar_show_title": "Show chat title in the toolbar",
+  "@ng_shell_toolbar_show_title": {
+    "description": "Settings > Chat switch: keep room for the chat title in the chat toolbar before tool icons are placed."
+  },
+  "ng_shell_toolbar_show_title_hint": "Keeps room for the title before tool icons are added. Off lets icons use that space.",
+  "@ng_shell_toolbar_show_title_hint": {
+    "description": "Subtitle for the 'Show chat title in the toolbar' switch."
+  },
+  "ng_shell_toolbar_customisable": "Customisable chat toolbar",
+  "@ng_shell_toolbar_customisable": {
+    "description": "Settings > Chat switch: let the user choose which chat tools appear as toolbar icons. Off shows every available tool as an icon, as earlier versions did."
+  },
+  "ng_shell_toolbar_customisable_hint": "Choose the icons below. Off shows every available tool as an icon while it fits, as before.",
+  "@ng_shell_toolbar_customisable_hint": {
+    "description": "Subtitle for the 'Customisable chat toolbar' switch."
+  },
   "attachment_audio_seek": "Audio position",
   "maintenance_core_verified_awaiting_voice": "Core updated and verified. Voice is still paused; restore it explicitly to finish.",
   "maintenance_reconcile_voice": "Verify pending Voice action",

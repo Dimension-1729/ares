@@ -40,13 +40,18 @@ class NgChatToolbarSelection extends ChangeNotifier {
              NextGenPreferences.chatToolbarActionsKey,
              ids,
            )),
-       _confirmed = parse(prefs.get(NextGenPreferences.chatToolbarActionsKey)) {
+       _confirmed = parse(prefs.get(NextGenPreferences.chatToolbarActionsKey)),
+       _customisable = NextGenPreferences.chatToolbarCustomisable(prefs),
+       _showTitle = NextGenPreferences.chatToolbarShowTitle(prefs) {
     _selected = _confirmed;
   }
 
   static final _stores = Expando<NgChatToolbarSelection>();
   static NgChatToolbarSelection forPrefs(SharedPreferences prefs) =>
       _stores[prefs] ??= NgChatToolbarSelection(prefs);
+
+  /// Minimum width the chat title keeps before optional icons are placed.
+  static const titleReserve = 120.0;
 
   static Set<String> parse(Object? raw) {
     if (raw is! List) return const {};
@@ -59,9 +64,64 @@ class NgChatToolbarSelection extends ChangeNotifier {
   final Future<bool> Function(List<String>) _writer;
   late Set<String> _selected;
   Set<String> _confirmed;
+  bool _customisable;
+  bool _showTitle;
   bool busy = false;
 
   Set<String> get selected => _selected;
+
+  /// Whether the per-icon choice applies. Off restores the earlier toolbar:
+  /// every available tool gets an icon while it fits, and the user's own
+  /// choice is kept for when the switch is turned back on.
+  bool get customisable => _customisable;
+
+  /// Whether the title keeps [titleReserve] before icons are placed. Off lets
+  /// icons use that width, as the toolbar did before the title was reserved.
+  bool get showTitle => _showTitle;
+
+  /// The actions that should get an icon when there is room.
+  Set<String> get effective =>
+      _customisable ? _selected : const {...NgChatToolbarAction.ordered};
+
+  /// Width the toolbar keeps for the title before placing optional icons.
+  double get reservedTitleWidth => _showTitle ? titleReserve : 0;
+
+  Future<bool> setCustomisable(bool value) => _setFlag(
+    NextGenPreferences.chatToolbarCustomisableKey,
+    value,
+    () => _customisable,
+    (v) => _customisable = v,
+  );
+
+  Future<bool> setShowTitle(bool value) => _setFlag(
+    NextGenPreferences.chatToolbarShowTitleKey,
+    value,
+    () => _showTitle,
+    (v) => _showTitle = v,
+  );
+
+  Future<bool> _setFlag(
+    String key,
+    bool value,
+    bool Function() read,
+    void Function(bool) write,
+  ) async {
+    if (read() == value) return true;
+    final previous = read();
+    write(value);
+    notifyListeners();
+    var ok = false;
+    try {
+      ok = await prefs.setBool(key, value);
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok) {
+      write(previous);
+      notifyListeners();
+    }
+    return ok;
+  }
 
   Future<bool> setSelected(String id, bool value) async {
     if (busy || !NgChatToolbarAction.ordered.contains(id)) return false;

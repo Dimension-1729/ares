@@ -221,6 +221,12 @@ abstract final class NextGenPreferences {
   static const starredModelsKey = 'nextgen_starred_models';
   static const recentModelsKey = 'nextgen_recent_models';
   static const chatToolbarActionsKey = 'nextgen_chat_toolbar_actions';
+  static const chatToolbarCustomisableKey = 'nextgen_chat_toolbar_customisable';
+  static bool chatToolbarCustomisable(SharedPreferences prefs) =>
+      prefs.getBool(chatToolbarCustomisableKey) ?? true;
+  static const chatToolbarShowTitleKey = 'nextgen_chat_toolbar_show_title';
+  static bool chatToolbarShowTitle(SharedPreferences prefs) =>
+      prefs.getBool(chatToolbarShowTitleKey) ?? true;
   static const lastSessionKeyPrefix = 'nextgen_last_session.';
 
   /// The connection manager's saved-connection list.

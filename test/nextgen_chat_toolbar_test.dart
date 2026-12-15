@@ -110,7 +110,15 @@ void main() {
     await tester.pumpWidget(fixture.app(category: SettingsCategory.chat));
     await tester.pumpAndSettle();
     final row = find.byKey(const ValueKey('ng-toolbar-history'));
-    await tester.ensureVisible(row);
+    final list = find.descendant(
+      of: find.byKey(const ValueKey('settings-list-chat')),
+      matching: find.byType(Scrollable),
+    );
+    // The card also holds the two toolbar switches; scroll the row clear of
+    // the viewport edge instead of relying on ensureVisible's minimum scroll.
+    await tester.scrollUntilVisible(row, 150, scrollable: list);
+    await tester.pumpAndSettle();
+    expect(row.hitTestable(), findsOneWidget);
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(prefs.getStringList(NextGenPreferences.chatToolbarActionsKey), [
@@ -119,7 +127,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(fixture.app(category: SettingsCategory.chat));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(row);
+    await tester.scrollUntilVisible(row, 150, scrollable: list);
     expect(tester.widget<CheckboxListTile>(row).value, isTrue);
   });
 

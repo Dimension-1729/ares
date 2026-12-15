@@ -175,6 +175,21 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختر الأدوات التي تظهر كأيقونات. تبقى الأدوات الأخرى المتاحة في القائمة.';
 
   @override
+  String get ng_shell_toolbar_show_title =>
+      'إظهار عنوان المحادثة في شريط الأدوات';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'يحتفظ بمساحة للعنوان قبل إضافة أيقونات الأدوات. عند الإيقاف تستخدم الأيقونات هذه المساحة.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'شريط أدوات محادثة قابل للتخصيص';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'اختر الأيقونات أدناه. عند الإيقاف تظهر كل أداة متاحة كأيقونة ما دامت المساحة تسمح، كما في السابق.';
+
+  @override
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override

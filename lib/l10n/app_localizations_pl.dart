@@ -177,6 +177,22 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wybierz, które narzędzia czatu mają być widoczne jako ikony. Pozostałe dostępne narzędzia zostaną w menu Więcej narzędzi czatu.';
 
   @override
+  String get ng_shell_toolbar_show_title =>
+      'Pokazuj tytuł czatu na pasku narzędzi';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Zostawia miejsce na tytuł przed dodaniem ikon narzędzi. Po wyłączeniu ikony mogą zająć to miejsce.';
+
+  @override
+  String get ng_shell_toolbar_customisable =>
+      'Konfigurowalny pasek narzędzi czatu';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Wybierz ikony poniżej. Po wyłączeniu każde dostępne narzędzie jest ikoną, dopóki się mieści, jak wcześniej.';
+
+  @override
   String get attachment_audio_seek => 'Pozycja dźwięku';
 
   @override

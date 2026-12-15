@@ -177,6 +177,20 @@ class AppLocalizationsPt extends AppLocalizations {
       'Escolha os ícones da barra. As outras ferramentas disponíveis continuam no menu.';
 
   @override
+  String get ng_shell_toolbar_show_title => 'Mostrar o título do chat na barra';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Reserva espaço para o título antes de adicionar ícones de ferramentas. Desligado, os ícones podem usar esse espaço.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Barra do chat personalizável';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Escolha os ícones abaixo. Desligado, cada ferramenta disponível aparece como ícone enquanto couber, como antes.';
+
+  @override
   String get attachment_audio_seek => 'Posição do áudio';
 
   @override
@@ -23127,6 +23141,20 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_chat_toolbar_actions_hint =>
       'Escolha os ícones da barra. As outras ferramentas disponíveis continuam no menu.';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'Mostrar o título do chat na barra';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Reserva espaço para o título antes de adicionar ícones de ferramentas. Desligado, os ícones podem usar esse espaço.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Barra do chat personalizável';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Escolha os ícones abaixo. Desligado, cada ferramenta disponível aparece como ícone enquanto couber, como antes.';
 
   @override
   String get attachment_audio_seek => 'Posição do áudio';

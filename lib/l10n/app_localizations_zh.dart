@@ -159,6 +159,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
 
   @override
+  String get ng_shell_toolbar_show_title => '在工具栏中显示聊天标题';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在添加工具图标前为标题保留空间。关闭后图标可以使用该空间。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自定义的聊天工具栏';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -21660,6 +21674,20 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
 
   @override
+  String get ng_shell_toolbar_show_title => '在工具栏中显示聊天标题';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在添加工具图标前为标题保留空间。关闭后图标可以使用该空间。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自定义的聊天工具栏';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -43159,6 +43187,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_chat_toolbar_actions_hint => '選擇要顯示的圖示。其他可用工具仍在選單中。';
+
+  @override
+  String get ng_shell_toolbar_show_title => '在工具列中顯示聊天標題';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在加入工具圖示前為標題保留空間。關閉後圖示可以使用該空間。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自訂的聊天工具列';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方選擇圖示。關閉後，只要放得下，每個可用工具都會像以前一樣顯示為圖示。';
 
   @override
   String get attachment_audio_seek => '音訊位置';

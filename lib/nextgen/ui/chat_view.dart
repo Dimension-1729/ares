@@ -3440,20 +3440,21 @@ class _NgChatViewState extends State<NgChatView>
                 _companionUnread &&
                 (presentation?.reading.celebrationHearts ?? false);
             final chromePet = pet ? 48.0 + (hearts ? 28 : 0) : 0.0;
-            final collapsePet = base < 120 + chromePet;
+            final titleRoom = selection.reservedTitleWidth;
+            final collapsePet = base < titleRoom + chromePet;
             final foldRadio =
                 radioEnabled &&
                 (collapsePet ||
                     box.maxWidth < 480 ||
-                    base - chromePet - 148 - 2 * slot < 120);
+                    base - chromePet - 148 - 2 * slot < titleRoom);
             _toolbarPetFolded = collapsePet;
             _toolbarRadioFolded = foldRadio;
             final chromeWidth = collapsePet
                 ? 0.0
                 : chromePet + (radioEnabled && !foldRadio ? 148 + 2 * slot : 0);
-            final iconBudget = ((base - chromeWidth - 120) / slot)
+            final iconBudget = ((base - chromeWidth - titleRoom) / slot)
                 .floor()
-                .clamp(0, 10);
+                .clamp(0, NgChatToolbarAction.ordered.length + 2);
             const agentBrowserToolValue = 'agent-browser';
             const undoToolValue = 'undo';
             bool eligible(String id) => switch (id) {
@@ -3488,7 +3489,7 @@ class _NgChatViewState extends State<NgChatView>
               if (eligible(agentBrowserToolValue)) agentBrowserToolValue,
               if (eligible(undoToolValue)) undoToolValue,
               for (final id in NgChatToolbarAction.ordered)
-                if (selection.selected.contains(id) && eligible(id)) id,
+                if (selection.effective.contains(id) && eligible(id)) id,
             ].take(iconBudget).toSet();
             final menu = [
               if (eligible(agentBrowserToolValue) &&
