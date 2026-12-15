@@ -24300,6 +24300,18 @@ abstract class AppLocalizations {
   /// **'Host key fingerprint (SHA256:…)'**
   String get rel_ops_term_ssh_fingerprint;
 
+  /// No description provided for @rel_ops_term_ssh_fingerprint_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Host key fingerprint (optional)'**
+  String get rel_ops_term_ssh_fingerprint_optional;
+
+  /// No description provided for @rel_ops_term_ssh_fingerprint_auto_helper.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank: Ares confirms the server with your gateway, or asks you once.'**
+  String get rel_ops_term_ssh_fingerprint_auto_helper;
+
   /// SSH terminal dialog: ssh password. Keep SSH/SHA256 protocol notation unchanged.
   ///
   /// In en, this message translates to:
@@ -34844,6 +34856,12 @@ abstract class AppLocalizations {
   /// **'Operation admitted. Waiting for the exact durable receipt and native readback…'**
   String get managed_server_progress;
 
+  /// No description provided for @managed_server_progress_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get managed_server_progress_short;
+
   /// Opt-in separate managed-server installer. No migration or automatic activation.
   ///
   /// In en, this message translates to:
@@ -35285,7 +35303,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenance_ux_benefit.
   ///
   /// In en, this message translates to:
-  /// **'Adds group task links, completion reports and streamed uploads up to 256 MiB. Uploads above 25 MiB need this server update.'**
+  /// **'Updates the Hermes software on your server so group chats can hand tasks to agents and get a report back when each one is done, and so you can upload files up to 256 MiB (files over 25 MiB need this update).'**
   String get maintenance_ux_benefit;
 
   /// No description provided for @maintenance_ux_target_label.
@@ -35432,6 +35450,78 @@ abstract class AppLocalizations {
   /// **'Restore Voice'**
   String get maintenance_ux_step_restore_voice;
 
+  /// No description provided for @maintenance_ux_how_it_works.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works: Ares signs in to your server over SSH and runs each step only after you approve it. Checking changes nothing. Your settings, models, chats and rooms are kept, and you can restore the previous version if anything goes wrong.'**
+  String get maintenance_ux_how_it_works;
+
+  /// No description provided for @maintenance_ux_step_check_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'looks at your server without changing anything, and makes sure no chats or tasks are running.'**
+  String get maintenance_ux_step_check_desc;
+
+  /// No description provided for @maintenance_ux_step_prepare_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'downloads the update and backs up your current files. Your server keeps running.'**
+  String get maintenance_ux_step_prepare_desc;
+
+  /// No description provided for @maintenance_ux_step_install_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'stops your server for a moment and puts the new files in place.'**
+  String get maintenance_ux_step_install_desc;
+
+  /// No description provided for @maintenance_ux_step_restart_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'starts your server again and checks that the update works.'**
+  String get maintenance_ux_step_restart_desc;
+
+  /// No description provided for @maintenance_ux_progress_step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String maintenance_ux_progress_step(int step, int total);
+
+  /// No description provided for @maintenance_ux_trust_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this server?'**
+  String get maintenance_ux_trust_title;
+
+  /// No description provided for @maintenance_ux_trust_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the first time Ares has connected to {host} over SSH, and your gateway could not confirm which machine it is. This is the server\'s SSH key fingerprint:'**
+  String maintenance_ux_trust_body(String host);
+
+  /// No description provided for @maintenance_ux_trust_note.
+  ///
+  /// In en, this message translates to:
+  /// **'To check it, run ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub on the server. Ares remembers your answer and stops if this server\'s key ever changes.'**
+  String get maintenance_ux_trust_note;
+
+  /// No description provided for @maintenance_ux_trust_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust and continue'**
+  String get maintenance_ux_trust_accept;
+
+  /// No description provided for @maintenance_ux_err_host_key_gateway_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The server at this address is not the machine your gateway runs on: its SSH key does not match the keys your gateway reports. Ares stopped before signing in. If you reach the server through another address or a container, enter its fingerprint in the SSH dialog.'**
+  String get maintenance_ux_err_host_key_gateway_body;
+
+  /// No description provided for @maintenance_ux_err_host_key_changed_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This server\'s SSH key is different from the one you approved before. That can happen after reinstalling the server, but it can also mean someone is intercepting the connection. Ares stopped before signing in. If you expected the change, enter the new fingerprint in the SSH dialog.'**
+  String get maintenance_ux_err_host_key_changed_body;
+
   /// No description provided for @maintenance_ux_phase_preparing.
   ///
   /// In en, this message translates to:
@@ -35567,7 +35657,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenance_ux_state_busy_body.
   ///
   /// In en, this message translates to:
-  /// **'The server or Voice service is currently busy. Wait until active work finishes, then check again. No services were stopped and no files were changed.'**
+  /// **'Hermes is busy: chats or tasks are running on your server, including chats open in this app. Wait until they finish, then check again. Nothing was stopped or changed.'**
   String get maintenance_ux_state_busy_body;
 
   /// No description provided for @maintenance_ux_state_unsupported_body.
@@ -35663,7 +35753,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenance_ux_ssh_body.
   ///
   /// In en, this message translates to:
-  /// **'Sign in over SSH to {host}. Your password is used once and never saved.'**
+  /// **'Sign in to {host} with the username and password you use for SSH on that machine. Ares uses the password once and never saves it.'**
   String maintenance_ux_ssh_body(String host);
 
   /// No description provided for @maintenance_ux_ssh_host_helper.
@@ -35771,7 +35861,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenance_ux_err_invalid_ssh_body.
   ///
   /// In en, this message translates to:
-  /// **'Check the host, port, username, and SHA256 fingerprint format and try again. No changes were made to your server.'**
+  /// **'Check the host, port and username. A fingerprint is optional; if you enter one it must be SHA256: followed by 43 characters. No changes were made to your server.'**
   String get maintenance_ux_err_invalid_ssh_body;
 
   /// No description provided for @maintenance_ux_err_missing_password_title.
@@ -35957,7 +36047,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenance_ux_reason_busy.
   ///
   /// In en, this message translates to:
-  /// **'Active work is running on the server or Voice service.'**
+  /// **'Chats or tasks are still running on your server or Voice service.'**
   String get maintenance_ux_reason_busy;
 
   /// No description provided for @maintenance_ux_reason_other_gateway.
@@ -36169,6 +36259,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status chips above the message box are no longer cut off when the keyboard is open. If there isn\'t room, a row hides until the keyboard closes.'**
   String get whats_new_536_status_chips_keyboard;
+
+  /// What's new item for 5.3.6: the server update no longer needs a typed SSH fingerprint, explains each step and shows a context-style progress bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating your server no longer needs an SSH fingerprint: Ares confirms the server with your gateway, or asks you once. Each step now says what it does, and progress uses the same bar as the context meter.'**
+  String get whats_new_536_server_update_ssh;
 }
 
 class _AppLocalizationsDelegate

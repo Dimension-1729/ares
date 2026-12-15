@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/screens/server_maintenance_screen.dart';
 import 'package:hermes_android/core/services/server_maintenance.dart';
 import 'package:hermes_android/core/services/server_maintenance_release.dart';
+import 'package:hermes_android/core/services/ssh_host_key_trust.dart';
 import 'package:hermes_android/core/workspace/ssh_terminal_dialog.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -85,6 +86,7 @@ void main() {
   Completer<void>? holdVerify;
   Object? connectError;
   int promptCalls = 0;
+  final connectedPins = <String>[];
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -96,6 +98,7 @@ void main() {
     holdVerify = null;
     connectError = null;
     promptCalls = 0;
+    connectedPins.clear();
   });
 
   Widget buildApp({
@@ -105,6 +108,8 @@ void main() {
     Locale locale = const Locale('en'),
     double textScale = 1.0,
     Brightness brightness = Brightness.dark,
+    GatewayHostKeysLoader? gatewayHostKeys,
+    HostKeyResolver? hostKeyResolver,
   }) {
     final controller = ServerMaintenanceController.testing(
       scope: scope,
@@ -118,6 +123,7 @@ void main() {
       },
       connect: (host, password, check) async {
         check();
+        connectedPins.add(host.fingerprint);
         if (holdConnect case final held?) {
           await held.future;
           check();
@@ -153,6 +159,8 @@ void main() {
         isCurrent: () => current,
         verifyRuntime: (_, _) async => runtimeVerified,
         controller: controller,
+        gatewayHostKeys: gatewayHostKeys,
+        hostKeyResolver: hostKeyResolver,
         promptLogin: useDefaultDialog
             ? null
             : (_) async {
@@ -368,7 +376,10 @@ void main() {
       await tapAndConfirm(tester, const Key('maintenance-inspect'));
 
       expect(find.textContaining('passed'), findsAtLeastNWidgets(1));
-      expect(find.byKey(const Key('maintenance-voice-consent')), findsOneWidget);
+      expect(
+        find.byKey(const Key('maintenance-voice-consent')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('maintenance-stage')), findsOneWidget);
       expect(countPrimaryButtons(tester), 1);
     },
@@ -413,7 +424,9 @@ void main() {
 
       // Phase 1: Connecting over SSH
       expect(find.textContaining('Connecting'), findsAtLeastNWidgets(1));
-      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.byKey(const Key('maintenance-progress-bar')), findsOneWidget);
+      expect(find.textContaining('Step 2 of 5'), findsOneWidget);
       // Primary button on the screen is disabled while busy
       final busyButtons = tester
           .widgetList<FilledButton>(
@@ -453,7 +466,7 @@ void main() {
       // Complete verification
       holdVerify!.complete();
       await tester.pumpAndSettle();
-      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.byKey(const Key('maintenance-progress-bar')), findsNothing);
       expect(find.byKey(const Key('maintenance-stage')), findsOneWidget);
     },
   );
@@ -569,7 +582,10 @@ void main() {
       await tapAndConfirm(tester, const Key('maintenance-stage'));
       expect(countPrimaryButtons(tester), 1);
       expect(find.byKey(const Key('maintenance-apply')), findsOneWidget);
-      expect(find.byKey(const Key('maintenance-restore-voice')), findsOneWidget);
+      expect(
+        find.byKey(const Key('maintenance-restore-voice')),
+        findsOneWidget,
+      );
 
       // Apply -> appliedAwaitingActivation (restart required)
       await tapAndConfirm(tester, const Key('maintenance-apply'));
@@ -581,7 +597,10 @@ void main() {
       await tapAndConfirm(tester, const Key('maintenance-activate'));
       expect(countPrimaryButtons(tester), 1);
       expect(find.text(l.ng_core_handoff_supported), findsNothing);
-      expect(find.byKey(const Key('maintenance-restore-voice')), findsOneWidget);
+      expect(
+        find.byKey(const Key('maintenance-restore-voice')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('maintenance-new-action')), findsNothing);
 
       // Restore Voice -> Ready (verified success)
@@ -765,4 +784,202 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  group('5.3.6 host key without a typed fingerprint', () {
+    const presented = 'SHA256:qE7DINQygLvL65rC8Sg9X6JJCR6CfWr9J/+JuQGheCg';
+    const other = 'SHA256:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB';
+    const blankPin = (
+      host: _targetHost,
+      port: 22,
+      user: 'sam',
+      pin: '',
+      password: 'synthetic-test-password',
+    );
+    Map<String, dynamic> inspected(String _, String _) => {
+      'state': 'inspected',
+      'pid': 12345,
+      'binding_digest': 'd' * 64,
+      'voice_cooperation': 'not_needed',
+      'voice_eligible': false,
+      'voice_running': false,
+      'voice_idle': true,
+      'root_idle': true,
+      'readiness_reasons': <String>[],
+    };
+    HostKeyResolver resolver({String? key = presented}) =>
+        HostKeyResolver(probe: (_, _) async => key);
+
+    testWidgets('gateway-reported key is pinned with no prompt', (
+      tester,
+    ) async {
+      nextLogin = blankPin;
+      channel.handler = (op, a) => inspected('', a);
+      await tester.pumpWidget(
+        buildApp(
+          gatewayHostKeys: () async => {other, presented},
+          hostKeyResolver: resolver(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tapAndConfirm(tester, const Key('maintenance-inspect'));
+      expect(find.byKey(const Key('maintenance-trust-host-key')), findsNothing);
+      expect(connectedPins, [presented]);
+      expect(channel.operations, [MaintenanceOperation.inspect]);
+    });
+
+    testWidgets('key the gateway does not report stops before signing in', (
+      tester,
+    ) async {
+      nextLogin = blankPin;
+      channel.handler = (op, a) => inspected('', a);
+      await tester.pumpWidget(
+        buildApp(
+          gatewayHostKeys: () async => {other},
+          hostKeyResolver: resolver(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('maintenance-inspect')));
+      await tester.pumpAndSettle();
+      final l = AppLocalizations.of(
+        tester.element(find.byType(ServerMaintenanceScreen)),
+      )!;
+      expect(
+        find.text(l.maintenance_ux_err_host_key_gateway_body),
+        findsOneWidget,
+      );
+      expect(connectedPins, isEmpty);
+      expect(channel.operations, isEmpty);
+    });
+
+    testWidgets('first connection asks once, then remembers the key', (
+      tester,
+    ) async {
+      nextLogin = blankPin;
+      channel.handler = (op, a) => inspected('', a);
+      await tester.pumpWidget(buildApp(hostKeyResolver: resolver()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('maintenance-inspect')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('maintenance-trust-host-key')),
+        findsOneWidget,
+      );
+      expect(find.text(presented), findsOneWidget);
+      await tester.tap(
+        find.byKey(const Key('maintenance-trust-host-key-accept')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('maintenance-confirm')));
+      await tester.pumpAndSettle();
+      expect(connectedPins, [presented]);
+      expect(await const SshHostPinStore().read(_targetHost, 22), presented);
+
+      // Second check: remembered, no prompt.
+      await tapAndConfirm(tester, const Key('maintenance-inspect'));
+      expect(find.byKey(const Key('maintenance-trust-host-key')), findsNothing);
+      expect(connectedPins, [presented, presented]);
+    });
+
+    testWidgets('declining the first-connection prompt changes nothing', (
+      tester,
+    ) async {
+      nextLogin = blankPin;
+      await tester.pumpWidget(buildApp(hostKeyResolver: resolver()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('maintenance-inspect')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('maintenance-confirm')), findsNothing);
+      expect(connectedPins, isEmpty);
+      expect(await const SshHostPinStore().read(_targetHost, 22), isNull);
+    });
+
+    testWidgets('a key that changed since approval stops with a warning', (
+      tester,
+    ) async {
+      await const SshHostPinStore().remember(_targetHost, 22, other);
+      nextLogin = blankPin;
+      await tester.pumpWidget(buildApp(hostKeyResolver: resolver()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('maintenance-inspect')));
+      await tester.pumpAndSettle();
+      final l = AppLocalizations.of(
+        tester.element(find.byType(ServerMaintenanceScreen)),
+      )!;
+      expect(
+        find.text(l.maintenance_ux_err_host_key_changed_body),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('maintenance-trust-host-key')), findsNothing);
+      expect(connectedPins, isEmpty);
+    });
+
+    testWidgets('a typed fingerprint is used as-is without probing', (
+      tester,
+    ) async {
+      var probed = false;
+      channel.handler = (op, a) => inspected('', a);
+      await tester.pumpWidget(
+        buildApp(
+          hostKeyResolver: HostKeyResolver(
+            probe: (_, _) async {
+              probed = true;
+              return presented;
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tapAndConfirm(tester, const Key('maintenance-inspect'));
+      expect(probed, isFalse);
+      expect(connectedPins, [_validPin]);
+    });
+  });
+
+  testWidgets(
+    'busy-only readiness (root busy, work unknown) shows a wait, not unsupported',
+    (tester) async {
+      channel.handler = (_, _) => {
+        'state': 'inspected',
+        'pid': 12345,
+        'binding_digest': 'e' * 64,
+        'voice_cooperation': 'unsupported',
+        'voice_eligible': false,
+        'voice_running': false,
+        'voice_idle': true,
+        'root_idle': false,
+        'readiness_reasons': ['root_active_work_unknown', 'root_busy'],
+      };
+      await tester.pumpWidget(buildApp());
+      await tester.pumpAndSettle();
+      await tapAndConfirm(tester, const Key('maintenance-inspect'));
+      final l = AppLocalizations.of(
+        tester.element(find.byType(ServerMaintenanceScreen)),
+      )!;
+      expect(find.text(l.maintenance_ux_badge_busy), findsAtLeastNWidgets(1));
+      expect(find.text(l.maintenance_ux_state_busy_body), findsOneWidget);
+      expect(find.text(l.maintenance_ux_state_unsupported_body), findsNothing);
+      expect(find.text(l.maintenance_ux_reason_generic), findsNothing);
+      expect(find.byKey(const Key('maintenance-stage')), findsNothing);
+    },
+  );
+
+  testWidgets('screen explains what the update does and the step at hand', (
+    tester,
+  ) async {
+    await tester.pumpWidget(buildApp());
+    await tester.pumpAndSettle();
+    final l = AppLocalizations.of(
+      tester.element(find.byType(ServerMaintenanceScreen)),
+    )!;
+    expect(find.text(l.maintenance_ux_how_it_works), findsOneWidget);
+    expect(
+      find.text(
+        '1. ${l.maintenance_ux_step_check}: ${l.maintenance_ux_step_check_desc}',
+      ),
+      findsOneWidget,
+    );
+  });
 }

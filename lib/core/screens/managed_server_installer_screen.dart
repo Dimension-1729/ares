@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../services/managed_server_installer.dart';
 import '../services/managed_server_release.dart';
+import '../widgets/composer_context_status.dart' show ContextUsageBar;
 import '../workspace/ssh_terminal_dialog.dart';
 
 class ManagedServerInstallerScreen extends StatefulWidget {
@@ -108,7 +109,19 @@ class _ManagedServerInstallerScreenState
           const SizedBox(height: 16),
           SelectableText('$managedServerRelease\n~/.local/share/ares-server'),
           if (busy) ...[
-            const LinearProgressIndicator(),
+            // No measurable progress here: the context-style bar stays full
+            // and its moving starfield shows the step is still running.
+            ContextUsageBar(
+              key: const Key('managed-server-progress-bar'),
+              value: 1,
+              color: Theme.of(context).colorScheme.primary,
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHighest,
+              label: l.managed_server_progress_short,
+              percent: '',
+            ),
+            const SizedBox(height: 6),
             Text(l.managed_server_progress),
           ],
           if (failed) Text(l.managed_server_unknown),

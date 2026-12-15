@@ -76,6 +76,39 @@ Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
 
+## [5.3.6] - 2026-12-15
+
+Prepared for public release (`5.3.6+6053`, pending CI, builds and store gates)
+across Android, iOS, iPadOS, macOS and Windows, with Linux source support
+retained. Windows uses `5.3.6.0` (`ares.iss` `5.3.6`); Apple inherits marketing
+version `5.3.6` and base build `6053`. Android splits `60531`/`60532`/`60533`,
+full-runtime ARM64 `60534`, Play phone bundle `60539` and Play Automotive bundle
+`1000006053` strictly upgrade `5.3.5` (`6052*`), local test builds
+`60525`–`60528` and all earlier builds. Replaces 5.3.5 in the Apple and Play
+review queues.
+
+### Fixed
+- **Context meter on by default again (5.3.5 regression):** the meter shows
+  after updating, with its breakdown folded as in 5.3.4; + → Status still hides
+  it and the choice is kept.
+- **Status chips no longer cut off by the message box:** with the keyboard
+  open, a row of chips that does not fit hides whole until there is room.
+- **Server update says "busy", not "not supported", while Hermes is working:**
+  running chats or tasks now show as a wait-and-check-again state.
+
+### Changed
+- **Server update without an SSH fingerprint:** Ares confirms the server's SSH
+  host key with the signed-in gateway (its public `/etc/ssh/ssh_host_*.pub`
+  keys), or asks once on first connection and remembers the answer. A key
+  that does not match the gateway, or that changed since it was approved,
+  still stops the update before signing in. A typed fingerprint is still
+  accepted.
+- **Clearer server update screen:** plain-language description of what the
+  update does and how it works, a description for the current step, and
+  progress shown with the context meter's bar instead of a loading line.
+
+Full details: [docs/releases/5.3.6.md](docs/releases/5.3.6.md).
+
 ## [5.3.5] - 2026-12-14
 
 Prepared for public release (`5.3.5+6052`, pending CI, builds and store gates)

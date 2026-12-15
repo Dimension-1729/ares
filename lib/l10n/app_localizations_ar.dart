@@ -14811,6 +14811,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rel_ops_term_ssh_fingerprint => 'بصمة مفتاح المضيف (SHA256:…)';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional =>
+      'بصمة مفتاح المضيف (اختياري)';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      'اتركه فارغًا: يؤكد Ares الخادم عبر بوابتك أو يسألك مرة واحدة.';
+
+  @override
   String get rel_ops_term_ssh_password => 'كلمة مرور SSH (لا تُحفظ)';
 
   @override
@@ -21319,6 +21327,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم السماح بالعملية. بانتظار الإيصال الدائم المحدد والتحقق عبر الواجهات الأصلية…';
 
   @override
+  String get managed_server_progress_short => 'جارٍ العمل…';
+
+  @override
   String get managed_server_staged =>
       'تم تجهيز الخادم المستقل. نجح التحقق من runtime.describe وchat.bridge.describe مع المصادقة في مجلد بيانات مؤقت. لم يبدأ الخادم المُدار بعد؛ ويتطلب البدء موافقة منفصلة.';
 
@@ -21585,7 +21596,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'يضيف روابط المهام الجماعية وتقارير الإكمال والرفع المتدفق حتى 256 MiB. يتطلب رفع ملفات أكبر من 25 MiB تحديث الخادم هذا.';
+      'يحدّث برنامج Hermes على خادمك حتى تتمكن الدردشات الجماعية من إسناد المهام إلى الوكلاء وتلقي تقرير عند انتهاء كل مهمة، وحتى تتمكن من رفع ملفات حتى 256 MiB (الملفات الأكبر من 25 MiB تحتاج إلى هذا التحديث).';
 
   @override
   String get maintenance_ux_target_label => 'الخادم المستهدف';
@@ -21664,6 +21675,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maintenance_ux_step_restore_voice => 'استعادة الصوت';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      'طريقة العمل: يسجّل Ares الدخول إلى خادمك عبر SSH ولا ينفّذ أي خطوة إلا بعد موافقتك. الفحص لا يغيّر شيئًا. تبقى إعداداتك ونماذجك ودردشاتك وغرفك كما هي، ويمكنك استعادة الإصدار السابق إذا حدث خطأ.';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      'يفحص خادمك دون تغيير أي شيء، ويتأكد من عدم وجود دردشات أو مهام قيد التشغيل.';
+
+  @override
+  String get maintenance_ux_step_prepare_desc =>
+      'ينزّل التحديث وينسخ ملفاتك الحالية احتياطيًا. يستمر خادمك في العمل.';
+
+  @override
+  String get maintenance_ux_step_install_desc =>
+      'يوقف خادمك لحظة ويضع الملفات الجديدة مكانها.';
+
+  @override
+  String get maintenance_ux_step_restart_desc =>
+      'يشغّل خادمك من جديد ويتحقق من أن التحديث يعمل.';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return 'الخطوة $step من $total';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => 'هل تثق بهذا الخادم؟';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return 'هذه أول مرة يتصل فيها Ares بـ $host عبر SSH، ولم تتمكن البوابة من تأكيد هوية هذا الجهاز. هذه بصمة مفتاح SSH للخادم:';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      'للتحقق منها، شغّل ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub على الخادم. يتذكّر Ares إجابتك ويتوقف إذا تغيّر مفتاح هذا الخادم يومًا.';
+
+  @override
+  String get maintenance_ux_trust_accept => 'الوثوق والمتابعة';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      'الخادم على هذا العنوان ليس الجهاز الذي تعمل عليه بوابتك: مفتاح SSH الخاص به لا يطابق المفاتيح التي تبلّغ عنها البوابة. توقف Ares قبل تسجيل الدخول. إذا كنت تصل إلى الخادم عبر عنوان آخر أو حاوية، فأدخل بصمته في نافذة SSH.';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      'مفتاح SSH لهذا الخادم مختلف عن المفتاح الذي وافقت عليه سابقًا. قد يحدث هذا بعد إعادة تثبيت الخادم، لكنه قد يعني أيضًا أن أحدًا يعترض الاتصال. توقف Ares قبل تسجيل الدخول. إذا كنت تتوقع هذا التغيير، فأدخل البصمة الجديدة في نافذة SSH.';
+
+  @override
   String get maintenance_ux_phase_preparing => 'جارٍ تجهيز فحص التحديث...';
 
   @override
@@ -21735,7 +21794,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      'الخادم أو خدمة الصوت مشغولان حاليًا. انتظر حتى ينتهي العمل ثم افحص مجددًا. لم يتغير شيء.';
+      'Hermes مشغول: توجد دردشات أو مهام قيد التشغيل على خادمك، بما في ذلك الدردشات المفتوحة في هذا التطبيق. انتظر حتى تنتهي ثم تحقّق مرة أخرى. لم يتم إيقاف أو تغيير أي شيء.';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -21799,7 +21858,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return 'سجّل الدخول عبر SSH إلى $host. تُستخدم كلمة المرور مرة واحدة ولا تُحفظ أبدًا.';
+    return 'سجّل الدخول إلى $host باسم المستخدم وكلمة المرور اللذين تستخدمهما لـ SSH على ذلك الجهاز. يستخدم Ares كلمة المرور مرة واحدة ولا يحفظها أبدًا.';
   }
 
   @override
@@ -21873,7 +21932,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      'تحقق من المضيف والمنفذ واسم المستخدم وبصمة SHA256 وحاول مجددًا. لم يتم تغيير شيء.';
+      'تحقّق من المضيف والمنفذ واسم المستخدم. البصمة اختيارية؛ وإن أدخلتها فيجب أن تكون SHA256: متبوعة بـ 43 حرفًا. لم يتم إجراء أي تغيير على خادمك.';
 
   @override
   String get maintenance_ux_err_missing_password_title =>
@@ -21992,7 +22051,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenance_ux_reason_busy =>
-      'يوجد عمل نشط على الخادم أو خدمة الصوت.';
+      'لا تزال هناك دردشات أو مهام قيد التشغيل على خادمك أو خدمة Voice.';
 
   @override
   String get maintenance_ux_reason_other_gateway =>
@@ -22121,4 +22180,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_536_status_chips_keyboard =>
       'لم تعد شارات الحالة فوق مربع الرسالة تُقتطع عندما تكون لوحة المفاتيح مفتوحة. إذا لم تتوفر مساحة كافية، يُخفى الصف حتى تُغلق لوحة المفاتيح.';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      'لم يعد تحديث خادمك يتطلب بصمة SSH: يؤكد Ares الخادم عبر بوابتك أو يسألك مرة واحدة. تشرح كل خطوة ما تفعله، ويستخدم التقدم الشريط نفسه الذي يستخدمه مقياس السياق.';
 }

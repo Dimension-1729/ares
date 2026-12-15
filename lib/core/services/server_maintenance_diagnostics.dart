@@ -241,6 +241,11 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'busy' ||
       'maintenance_busy' ||
       'voice_busy' ||
+      'root_busy' ||
+      'backend_busy' ||
+      'root_active_work_unknown' ||
+      'root_active_agents_unknown' ||
+      'voice_active_work_unknown' ||
       'active_turns' ||
       'unknown_work' => MaintenanceBackendReasonGroup.busy,
       'other_gateway_running' ||
@@ -296,7 +301,8 @@ String formatMaintenanceDiagnosticReport({
       'none';
   final errorCategory = failure?.category.name ?? 'none';
   final errorCode = failure?.code ?? receipt?.reason ?? 'none';
-  final readinessCodes = inspection != null && inspection.readinessReasons.isNotEmpty
+  final readinessCodes =
+      inspection != null && inspection.readinessReasons.isNotEmpty
       ? inspection.readinessReasons.join(',')
       : 'none';
   final timestamp = (recordedAt ?? DateTime.now()).toUtc().toIso8601String();

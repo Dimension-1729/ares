@@ -14983,6 +14983,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get rel_ops_term_ssh_fingerprint => 'Отпечаток ключа хоста (SHA256:…)';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional =>
+      'Отпечаток ключа хоста (необязательно)';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      'Оставьте пустым: Ares подтвердит сервер через шлюз или спросит вас один раз.';
+
+  @override
   String get rel_ops_term_ssh_password => 'Пароль SSH (не сохраняется)';
 
   @override
@@ -21593,6 +21601,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Операция допущена. Ожидание точной постоянной квитанции и нативной проверки…';
 
   @override
+  String get managed_server_progress_short => 'Выполняется…';
+
+  @override
   String get managed_server_staged =>
       'Отдельный сервер подготовлен. Аутентифицированные runtime.describe и chat.bridge.describe проверены во временном каталоге данных. Управляемая среда ещё не запущена. Для запуска нужно отдельное согласие.';
 
@@ -21860,7 +21871,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Добавляет ссылки на групповые задачи, отчёты о завершении и потоковую загрузку до 256 МиБ. Для загрузки файлов больше 25 МиБ нужно это обновление сервера.';
+      'Обновляет ПО Hermes на вашем сервере, чтобы групповые чаты могли передавать задачи агентам и получать отчёт о выполнении каждой, а также чтобы можно было загружать файлы до 256 МиБ (для файлов больше 25 МиБ нужно это обновление).';
 
   @override
   String get maintenance_ux_target_label => 'Целевой сервер';
@@ -21939,6 +21950,54 @@ class AppLocalizationsRu extends AppLocalizations {
   String get maintenance_ux_step_restore_voice => 'Восстановить Voice';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      'Как это работает: Ares входит на сервер по SSH и выполняет каждый шаг только после вашего подтверждения. Проверка ничего не меняет. Настройки, модели, чаты и комнаты сохраняются, а при проблеме можно вернуть предыдущую версию.';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      'осматривает сервер, ничего не меняя, и убеждается, что никакие чаты или задачи не выполняются.';
+
+  @override
+  String get maintenance_ux_step_prepare_desc =>
+      'скачивает обновление и создаёт резервную копию текущих файлов. Сервер продолжает работать.';
+
+  @override
+  String get maintenance_ux_step_install_desc =>
+      'ненадолго останавливает сервер и устанавливает новые файлы.';
+
+  @override
+  String get maintenance_ux_step_restart_desc =>
+      'снова запускает сервер и проверяет, что обновление работает.';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return 'Шаг $step из $total';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => 'Доверять этому серверу?';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return 'Ares впервые подключается к $host по SSH, и ваш шлюз не смог подтвердить, что это за машина. Отпечаток SSH-ключа сервера:';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      'Чтобы проверить его, выполните на сервере ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub. Ares запомнит ваш ответ и остановится, если ключ этого сервера изменится.';
+
+  @override
+  String get maintenance_ux_trust_accept => 'Доверять и продолжить';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      'Сервер по этому адресу — не та машина, на которой работает ваш шлюз: его SSH-ключ не совпадает с ключами, которые сообщает шлюз. Ares остановился до входа. Если вы подключаетесь к серверу через другой адрес или контейнер, введите его отпечаток в окне SSH.';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      'SSH-ключ этого сервера отличается от ранее подтверждённого. Так бывает после переустановки сервера, но это также может означать, что соединение перехватывают. Ares остановился до входа. Если вы ожидали изменения, введите новый отпечаток в окне SSH.';
+
+  @override
   String get maintenance_ux_phase_preparing =>
       'Подготовка проверки обновления...';
 
@@ -22015,7 +22074,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      'Сервер или служба Voice сейчас заняты. Дождитесь завершения работы и проверьте снова. Ничего не изменено.';
+      'Hermes занят: на сервере идут чаты или задачи, включая чаты, открытые в этом приложении. Дождитесь их завершения и проверьте снова. Ничего не было остановлено или изменено.';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -22079,7 +22138,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return 'Войдите по SSH на $host. Пароль используется один раз и никогда не сохраняется.';
+    return 'Войдите на $host с именем пользователя и паролем, которые вы используете для SSH на этой машине. Ares использует пароль один раз и никогда его не сохраняет.';
   }
 
   @override
@@ -22154,7 +22213,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      'Проверьте хост, порт, пользователя и формат отпечатка SHA256. Изменения не вносились.';
+      'Проверьте хост, порт и имя пользователя. Отпечаток необязателен; если вы его вводите, он должен иметь вид SHA256: и 43 символа. На сервере ничего не изменено.';
 
   @override
   String get maintenance_ux_err_missing_password_title =>
@@ -22275,7 +22334,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get maintenance_ux_reason_busy =>
-      'На сервере или в службе Voice выполняются активные задачи.';
+      'На сервере или в службе Voice ещё идут чаты или задачи.';
 
   @override
   String get maintenance_ux_reason_other_gateway =>
@@ -22405,4 +22464,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_536_status_chips_keyboard =>
       'Значки состояния над полем сообщения больше не обрезаются при открытой клавиатуре. Если места не хватает, строка скрывается, пока клавиатура не закроется.';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      'Для обновления сервера больше не нужен отпечаток SSH: Ares подтверждает сервер через шлюз или спрашивает вас один раз. Каждый шаг объясняет, что он делает, а прогресс показывает та же полоса, что и индикатор контекста.';
 }

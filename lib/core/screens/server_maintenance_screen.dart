@@ -10,6 +10,8 @@ import '../services/managed_server_installer.dart';
 import '../services/server_maintenance.dart';
 import '../services/server_maintenance_diagnostics.dart';
 import '../services/server_maintenance_release.dart';
+import '../services/ssh_host_key_trust.dart';
+import '../widgets/composer_context_status.dart' show ContextUsageBar;
 import '../workspace/ssh_terminal_dialog.dart';
 
 enum _StepStatus { pending, current, running, completed, blocked }
@@ -26,6 +28,8 @@ class ServerMaintenanceScreen extends StatefulWidget {
     required this.verifyRuntime,
     this.controller,
     this.promptLogin,
+    this.gatewayHostKeys,
+    this.hostKeyResolver,
   });
 
   final String scope;
@@ -34,6 +38,11 @@ class ServerMaintenanceScreen extends StatefulWidget {
   final Future<bool> Function(int pid, bool requireFeature) verifyRuntime;
   final ServerMaintenanceController? controller;
   final Future<SshLogin?> Function(BuildContext context)? promptLogin;
+
+  /// SSH host key fingerprints the signed-in gateway reports for its own
+  /// machine, so the user never has to find one. Null when unavailable.
+  final GatewayHostKeysLoader? gatewayHostKeys;
+  final HostKeyResolver? hostKeyResolver;
 
   @override
   State<ServerMaintenanceScreen> createState() =>
@@ -235,6 +244,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                 initialPort: _lastPort ?? _pendingAction?.sshPort ?? 22,
                 initialUser: _lastUser ?? _pendingAction?.sshUser,
                 initialPin: _lastPin ?? _pendingAction?.sshFingerprint,
+                fingerprintOptional: true,
                 hostHelperText: l.maintenance_ux_ssh_host_helper(
                   widget.gatewayHost,
                 ),
@@ -247,11 +257,14 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
       if (login.user.isNotEmpty) _lastUser = login.user;
       if (login.pin.isNotEmpty) _lastPin = login.pin;
 
+      final pin = await _resolveHostKey(l, login, operation);
+      if (pin == null || !mounted || !_isActive(gen)) return;
+
       final targetHost = ManagedServerHost(
         login.host.trim(),
         login.port,
         login.user.trim(),
-        login.pin.trim(),
+        pin,
       );
 
       if (operation == MaintenanceOperation.stageWithVoice &&
@@ -480,26 +493,25 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     return '$hh:$mm:$ss';
   }
 
-  String _operationTitle(AppLocalizations l, MaintenanceOperation op) =>
-      switch (op) {
-        MaintenanceOperation.inspect => l.maintenance_ux_cta_check,
-        MaintenanceOperation.stage => l.maintenance_ux_cta_prepare,
-        MaintenanceOperation.stageWithVoice =>
-          l.maintenance_ux_cta_prepare_voice,
-        MaintenanceOperation.apply => l.maintenance_ux_cta_install,
-        MaintenanceOperation.activate => l.maintenance_ux_cta_restart,
-        MaintenanceOperation.rollback => l.maintenance_ux_cta_rollback,
-        MaintenanceOperation.activateRollback =>
-          l.maintenance_ux_cta_restart_old,
-        MaintenanceOperation.restoreVoice =>
-          _isCancelVoiceRestore
-              ? l.maintenance_ux_cta_cancel_voice
-              : l.maintenance_ux_cta_restore_voice,
-        MaintenanceOperation.reconcileVoice =>
-          l.maintenance_ux_cta_reconcile_voice,
-        MaintenanceOperation.renew => l.maintenance_ux_cta_finish,
-        MaintenanceOperation.receipt => l.maintenance_ux_cta_check_status,
-      };
+  String _operationTitle(
+    AppLocalizations l,
+    MaintenanceOperation op,
+  ) => switch (op) {
+    MaintenanceOperation.inspect => l.maintenance_ux_cta_check,
+    MaintenanceOperation.stage => l.maintenance_ux_cta_prepare,
+    MaintenanceOperation.stageWithVoice => l.maintenance_ux_cta_prepare_voice,
+    MaintenanceOperation.apply => l.maintenance_ux_cta_install,
+    MaintenanceOperation.activate => l.maintenance_ux_cta_restart,
+    MaintenanceOperation.rollback => l.maintenance_ux_cta_rollback,
+    MaintenanceOperation.activateRollback => l.maintenance_ux_cta_restart_old,
+    MaintenanceOperation.restoreVoice =>
+      _isCancelVoiceRestore
+          ? l.maintenance_ux_cta_cancel_voice
+          : l.maintenance_ux_cta_restore_voice,
+    MaintenanceOperation.reconcileVoice => l.maintenance_ux_cta_reconcile_voice,
+    MaintenanceOperation.renew => l.maintenance_ux_cta_finish,
+    MaintenanceOperation.receipt => l.maintenance_ux_cta_check_status,
+  };
 
   String _operationButtonLabel(AppLocalizations l, MaintenanceOperation op) =>
       _operationTitle(l, op);
@@ -524,6 +536,102 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         MaintenanceOperation.renew => l.maintenance_ux_confirm_renew,
         MaintenanceOperation.receipt => l.maintenance_ux_confirm_receipt,
       };
+
+  /// The host key to pin for [login]: the one typed in, else the key the
+  /// server presents when the gateway vouches for it or it was approved here
+  /// before, else the user's one-time approval. Null stops the operation (a
+  /// failure is shown when there is something to say). The real connection
+  /// still refuses every other key.
+  Future<String?> _resolveHostKey(
+    AppLocalizations l,
+    SshLogin login,
+    MaintenanceOperation operation,
+  ) async {
+    final host = login.host.trim();
+    final port = login.port;
+    final manual = login.pin.trim();
+    // Malformed details are reported by the normal validation, not probed.
+    if (manual.isNotEmpty || host.isEmpty || port < 1 || port > 65535) {
+      return manual;
+    }
+    void fail(MaintenanceErrorCategory category, String code) {
+      if (!mounted) return;
+      setState(() {
+        _lastOperation = operation;
+        _lastPhase = MaintenancePhase.connecting;
+        _failure = MaintenanceFailure(
+          category: category,
+          code: code,
+          operation: operation,
+          phase: MaintenancePhase.connecting,
+          mayHaveExecutedRemotely: false,
+          occurredAt: DateTime.now(),
+        );
+      });
+    }
+
+    final sameHost = host.toLowerCase() == widget.gatewayHost.toLowerCase();
+    final resolver = widget.hostKeyResolver ?? const HostKeyResolver();
+    final result = await resolver.resolve(
+      host: host,
+      port: port,
+      manualFingerprint: '',
+      gatewayKeys: sameHost ? widget.gatewayHostKeys : null,
+    );
+    if (!mounted) return null;
+    switch (result) {
+      case HostKeyTrusted(:final fingerprint):
+        return fingerprint;
+      case HostKeyUnreachable():
+        fail(MaintenanceErrorCategory.connectionFailed, 'host_key_unreachable');
+        return null;
+      case HostKeyMismatch(:final againstGateway):
+        fail(
+          MaintenanceErrorCategory.hostKeyMismatch,
+          againstGateway ? 'host_key_gateway_mismatch' : 'host_key_changed',
+        );
+        return null;
+      case HostKeyNeedsConfirmation(:final fingerprint):
+        final trusted = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            key: const Key('maintenance-trust-host-key'),
+            title: Text(l.maintenance_ux_trust_title),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.maintenance_ux_trust_body(host)),
+                  const SizedBox(height: 10),
+                  SelectableText(
+                    fingerprint,
+                    textDirection: TextDirection.ltr,
+                    style: NgType.code,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(l.maintenance_ux_trust_note),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(l.rel_ops_term_cancel),
+              ),
+              FilledButton(
+                key: const Key('maintenance-trust-host-key-accept'),
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(l.maintenance_ux_trust_accept),
+              ),
+            ],
+          ),
+        );
+        if (trusted != true || !mounted) return null;
+        await resolver.store.remember(host, port, fingerprint);
+        return fingerprint;
+    }
+  }
 
   String _phaseLabel(AppLocalizations l, MaintenancePhase phase) =>
       switch (phase) {
@@ -571,7 +679,12 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     ),
     MaintenanceErrorCategory.hostKeyMismatch => (
       l.maintenance_ux_err_host_key_title,
-      l.maintenance_ux_err_host_key_body,
+      switch (failure.code) {
+        'host_key_gateway_mismatch' =>
+          l.maintenance_ux_err_host_key_gateway_body,
+        'host_key_changed' => l.maintenance_ux_err_host_key_changed_body,
+        _ => l.maintenance_ux_err_host_key_body,
+      },
     ),
     MaintenanceErrorCategory.authFailed => (
       l.maintenance_ux_err_auth_title,
@@ -1131,10 +1244,7 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 4,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: badgeBg,
                   borderRadius: BorderRadius.circular(999),
@@ -1171,6 +1281,12 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
             l.maintenance_ux_benefit,
             style: NgType.bodySmall.copyWith(color: c.text2),
           ),
+          const SizedBox(height: 4),
+          Text(
+            l.maintenance_ux_how_it_works,
+            key: const Key('maintenance-how-it-works'),
+            style: NgType.caption.copyWith(color: c.text3),
+          ),
           if (observationText != null) ...[
             const SizedBox(height: 4),
             Text(
@@ -1185,8 +1301,32 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     );
   }
 
+  String? _stepDescription(AppLocalizations l, String label) {
+    if (label == l.maintenance_ux_step_check) {
+      return l.maintenance_ux_step_check_desc;
+    }
+    if (label == l.maintenance_ux_step_prepare) {
+      return l.maintenance_ux_step_prepare_desc;
+    }
+    if (label == l.maintenance_ux_step_install) {
+      return l.maintenance_ux_step_install_desc;
+    }
+    if (label == l.maintenance_ux_step_restart) {
+      return l.maintenance_ux_step_restart_desc;
+    }
+    return null;
+  }
+
   Widget _buildStepperCard(AppLocalizations l, NgColors c) {
     final items = _steps(l);
+    // Say what the step at hand does, in plain words.
+    final at = items.indexed
+        .where(
+          (e) =>
+              e.$2.$2 == _StepStatus.running || e.$2.$2 == _StepStatus.current,
+        )
+        .firstOrNull;
+    final description = at == null ? null : _stepDescription(l, at.$2.$1);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
@@ -1194,12 +1334,25 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         borderRadius: BorderRadius.circular(NgRadii.lg),
         border: Border.all(color: c.stroke),
       ),
-      child: Wrap(
-        spacing: 6,
-        runSpacing: 6,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (index, step) in items.indexed)
-            _buildStepChip(c, index + 1, step.$1, step.$2),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final (index, step) in items.indexed)
+                _buildStepChip(c, index + 1, step.$1, step.$2),
+            ],
+          ),
+          if (at != null && description != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              '${at.$1 + 1}. ${at.$2.$1}: $description',
+              key: const Key('maintenance-step-description'),
+              style: NgType.caption.copyWith(color: c.text2),
+            ),
+          ],
         ],
       ),
     );
@@ -1273,15 +1426,18 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
     );
   }
 
+  static String _elapsedLabel(int seconds) {
+    final s = seconds < 0 ? 0 : seconds;
+    return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+  }
+
   Widget _buildBusyCard(AppLocalizations l, NgColors c) {
     final progress = _progress;
     final opTitle = progress != null
         ? _operationTitle(l, progress.operation)
         : l.maintenance_ux_badge_checking;
-    final phaseText = _phaseLabel(
-      l,
-      progress?.phase ?? MaintenancePhase.preparing,
-    );
+    final phase = progress?.phase ?? MaintenancePhase.preparing;
+    final phaseText = _phaseLabel(l, phase);
     return Semantics(
       liveRegion: true,
       child: Container(
@@ -1295,21 +1451,22 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              opTitle,
-              style: NgType.label.copyWith(color: c.text),
-            ),
+            Text(opTitle, style: NgType.label.copyWith(color: c.text)),
             const SizedBox(height: 6),
-            Text(
-              phaseText,
-              style: NgType.bodySmall.copyWith(color: c.text2),
-            ),
+            Text(phaseText, style: NgType.bodySmall.copyWith(color: c.text2)),
             const SizedBox(height: 10),
-            const LinearProgressIndicator(),
-            const SizedBox(height: 6),
-            Text(
-              l.maintenance_ux_elapsed_seconds(_elapsedSeconds),
-              style: NgType.caption.copyWith(color: c.text3),
+            // The same starfield bar as the context meter: filled to the
+            // phase reached, with the elapsed time at its end.
+            ContextUsageBar(
+              key: const Key('maintenance-progress-bar'),
+              value: (phase.index + 1) / MaintenancePhase.values.length,
+              color: c.accent,
+              backgroundColor: c.surface2,
+              label: l.maintenance_ux_progress_step(
+                phase.index + 1,
+                MaintenancePhase.values.length,
+              ),
+              percent: _elapsedLabel(_elapsedSeconds),
             ),
           ],
         ),
@@ -1352,18 +1509,12 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    title,
-                    style: NgType.label.copyWith(color: fg),
-                  ),
+                  child: Text(title, style: NgType.label.copyWith(color: fg)),
                 ),
               ],
             ),
             const SizedBox(height: 4),
-            Text(
-              body,
-              style: NgType.bodySmall.copyWith(color: c.text),
-            ),
+            Text(body, style: NgType.bodySmall.copyWith(color: c.text)),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
@@ -1514,8 +1665,8 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         MaintenanceVoiceCooperation.available =>
           l.maintenance_ux_state_ready_prepare_voice_body,
         MaintenanceVoiceCooperation.busy => l.maintenance_ux_state_busy_body,
-        MaintenanceVoiceCooperation.unsupported || null =>
-          l.maintenance_ux_state_unsupported_body,
+        MaintenanceVoiceCooperation.unsupported ||
+        null => l.maintenance_ux_state_unsupported_body,
       };
       return [
         Text(body, style: NgType.bodySmall.copyWith(color: c.text)),

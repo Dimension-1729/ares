@@ -14436,6 +14436,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rel_ops_term_ssh_fingerprint => '호스트 키 지문 (SHA256:…)';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional => '호스트 키 지문(선택 사항)';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      '비워 두세요. Ares가 게이트웨이로 서버를 확인하거나 한 번 물어봅니다.';
+
+  @override
   String get rel_ops_term_ssh_password => 'SSH 비밀번호 (저장되지 않음)';
 
   @override
@@ -20734,6 +20741,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get managed_server_progress => '작업이 허용되었습니다. 영구 영수증과 네이티브 확인을 기다리는 중…';
 
   @override
+  String get managed_server_progress_short => '진행 중…';
+
+  @override
   String get managed_server_staged =>
       '별도 서버를 준비했습니다. 임시 데이터 디렉터리에서 인증된 runtime.describe 및 chat.bridge.describe 확인을 통과했습니다. 관리 인스턴스는 아직 시작되지 않았습니다. 시작에는 별도 동의가 필요합니다.';
 
@@ -20992,7 +21002,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      '그룹 작업 링크, 완료 보고서 및 최대 256 MiB의 스트리밍 업로드를 추가합니다. 25 MiB를 초과하는 업로드에는 이 서버 업데이트가 필요합니다.';
+      '서버의 Hermes 소프트웨어를 업데이트하여 그룹 채팅이 에이전트에게 작업을 맡기고 각 작업이 끝나면 보고를 받을 수 있게 하고, 최대 256 MiB 파일을 업로드할 수 있게 합니다(25 MiB를 넘는 파일은 이 업데이트가 필요합니다).';
 
   @override
   String get maintenance_ux_target_label => '대상 서버';
@@ -21071,6 +21081,53 @@ class AppLocalizationsKo extends AppLocalizations {
   String get maintenance_ux_step_restore_voice => 'Voice 복원';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      '작동 방식: Ares는 SSH로 서버에 로그인하고, 각 단계를 승인한 후에만 실행합니다. 확인 단계는 아무것도 바꾸지 않습니다. 설정, 모델, 채팅, 방은 유지되며 문제가 생기면 이전 버전으로 되돌릴 수 있습니다.';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      '아무것도 바꾸지 않고 서버를 살펴보며, 실행 중인 채팅이나 작업이 없는지 확인합니다.';
+
+  @override
+  String get maintenance_ux_step_prepare_desc =>
+      '업데이트를 내려받고 현재 파일을 백업합니다. 서버는 계속 실행됩니다.';
+
+  @override
+  String get maintenance_ux_step_install_desc => '서버를 잠시 멈추고 새 파일을 설치합니다.';
+
+  @override
+  String get maintenance_ux_step_restart_desc =>
+      '서버를 다시 시작하고 업데이트가 작동하는지 확인합니다.';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return '$total단계 중 $step단계';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => '이 서버를 신뢰할까요?';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return 'Ares가 SSH로 $host에 처음 연결하며, 게이트웨이가 어떤 컴퓨터인지 확인하지 못했습니다. 서버의 SSH 키 지문은 다음과 같습니다:';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      '확인하려면 서버에서 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub 를 실행하세요. Ares는 응답을 기억하고, 이 서버의 키가 바뀌면 중단합니다.';
+
+  @override
+  String get maintenance_ux_trust_accept => '신뢰하고 계속';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      '이 주소의 서버는 게이트웨이가 실행되는 컴퓨터가 아닙니다. SSH 키가 게이트웨이가 알려 준 키와 일치하지 않습니다. Ares는 로그인 전에 중단했습니다. 다른 주소나 컨테이너를 통해 서버에 접속한다면 SSH 대화 상자에 지문을 입력하세요.';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      '이 서버의 SSH 키가 이전에 승인한 키와 다릅니다. 서버를 다시 설치한 경우일 수 있지만, 누군가 연결을 가로채고 있다는 뜻일 수도 있습니다. Ares는 로그인 전에 중단했습니다. 예상한 변경이라면 SSH 대화 상자에 새 지문을 입력하세요.';
+
+  @override
   String get maintenance_ux_phase_preparing => '검증된 업데이트 확인 준비 중...';
 
   @override
@@ -21142,7 +21199,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      '서버 또는 Voice 서비스가 현재 작업 중입니다. 완료 후 다시 확인하세요. 아무것도 중지되거나 변경되지 않았습니다.';
+      'Hermes가 사용 중입니다. 이 앱에서 열려 있는 채팅을 포함해 서버에서 채팅이나 작업이 실행 중입니다. 끝날 때까지 기다린 뒤 다시 확인하세요. 아무것도 중지되거나 변경되지 않았습니다.';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -21206,7 +21263,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return '$host에 SSH로 로그인합니다. 비밀번호는 한 번만 사용되며 절대 저장되지 않습니다.';
+    return '해당 컴퓨터의 SSH에 쓰는 사용자 이름과 비밀번호로 $host에 로그인하세요. Ares는 비밀번호를 한 번만 사용하고 저장하지 않습니다.';
   }
 
   @override
@@ -21280,7 +21337,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      '호스트, 포트, 사용자 이름, SHA256 지문 형식을 확인하고 다시 시도하세요. 변경 사항이 없습니다.';
+      '호스트, 포트, 사용자 이름을 확인하세요. 지문은 선택 사항이며, 입력할 경우 SHA256: 뒤에 43자가 와야 합니다. 서버에는 아무것도 변경되지 않았습니다.';
 
   @override
   String get maintenance_ux_err_missing_password_title => 'SSH 비밀번호 필요';
@@ -21391,7 +21448,8 @@ class AppLocalizationsKo extends AppLocalizations {
       '확인을 받기 전에 단계가 종료되었습니다. 계속하기 전에 상태를 확인하세요.';
 
   @override
-  String get maintenance_ux_reason_busy => '서버 또는 Voice 서비스에서 작업이 실행 중입니다.';
+  String get maintenance_ux_reason_busy =>
+      '서버 또는 Voice 서비스에서 채팅이나 작업이 아직 실행 중입니다.';
 
   @override
   String get maintenance_ux_reason_other_gateway =>
@@ -21517,4 +21575,8 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_536_status_chips_keyboard =>
       '키보드가 열려 있을 때 메시지 입력란 위의 상태 칩이 더 이상 잘리지 않습니다. 공간이 부족하면 키보드를 닫을 때까지 해당 줄이 숨겨집니다.';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      '이제 서버 업데이트에 SSH 지문이 필요 없습니다. Ares가 게이트웨이로 서버를 확인하거나 한 번 물어봅니다. 각 단계가 하는 일을 알려 주며, 진행률은 컨텍스트 미터와 같은 막대로 표시됩니다.';
 }

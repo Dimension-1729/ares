@@ -21,6 +21,7 @@ class SshTerminalDialog extends StatefulWidget {
     this.initialUser,
     this.initialPin,
     this.hostHelperText,
+    this.fingerprintOptional = false,
   });
   final String? title;
   final String? body;
@@ -29,6 +30,10 @@ class SshTerminalDialog extends StatefulWidget {
   final String? initialUser;
   final String? initialPin;
   final String? hostHelperText;
+
+  /// The caller can find and confirm the host key itself, so the fingerprint
+  /// field is labelled optional and explained.
+  final bool fingerprintOptional;
   @override
   State<SshTerminalDialog> createState() => _SshState();
 }
@@ -65,7 +70,9 @@ class _SshState extends State<SshTerminalDialog> {
             context.sharedL10n.rel_ops_term_ssh_host,
             context.sharedL10n.rel_ops_term_ssh_port,
             context.sharedL10n.rel_ops_term_ssh_user,
-            context.sharedL10n.rel_ops_term_ssh_fingerprint,
+            widget.fingerprintOptional
+                ? context.sharedL10n.rel_ops_term_ssh_fingerprint_optional
+                : context.sharedL10n.rel_ops_term_ssh_fingerprint,
             context.sharedL10n.rel_ops_term_ssh_password,
           ].indexed)
             TextField(
@@ -76,8 +83,14 @@ class _SshState extends State<SshTerminalDialog> {
               keyboardType: i == 1 ? TextInputType.number : TextInputType.text,
               decoration: InputDecoration(
                 labelText: label,
-                helperText: i == 0 ? widget.hostHelperText : null,
-                helperMaxLines: 2,
+                helperText: i == 0
+                    ? widget.hostHelperText
+                    : i == 3 && widget.fingerprintOptional
+                    ? context
+                          .sharedL10n
+                          .rel_ops_term_ssh_fingerprint_auto_helper
+                    : null,
+                helperMaxLines: 3,
               ),
             ),
         ],

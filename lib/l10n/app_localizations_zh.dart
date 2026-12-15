@@ -14163,6 +14163,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rel_ops_term_ssh_fingerprint => '主机密钥指纹（SHA256:…）';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional => '主机密钥指纹（可选）';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      '留空即可：Ares 会通过网关确认服务器，或询问你一次。';
+
+  @override
   String get rel_ops_term_ssh_password => 'SSH 密码（不保存）';
 
   @override
@@ -20283,6 +20290,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get managed_server_progress => '操作已获准。正在等待持久回执和原生接口核验…';
 
   @override
+  String get managed_server_progress_short => '处理中…';
+
+  @override
   String get managed_server_staged =>
       '独立服务器已暂存。在临时数据目录中，经过身份验证的 runtime.describe 和 chat.bridge.describe 核验已通过。托管实例尚未启动，启动需要另行同意。';
 
@@ -20536,7 +20546,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      '添加群组任务链接、完成报告及最大 256 MiB 的流式上传。上传超过 25 MiB 的文件需要此服务器更新。';
+      '更新服务器上的 Hermes 软件，让群聊可以把任务交给智能体并在每项任务完成时收到报告，并可上传最大 256 MiB 的文件（超过 25 MiB 的文件需要此更新）。';
 
   @override
   String get maintenance_ux_target_label => '目标服务器';
@@ -20615,6 +20625,51 @@ class AppLocalizationsZh extends AppLocalizations {
   String get maintenance_ux_step_restore_voice => '恢复 Voice';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      '工作方式：Ares 通过 SSH 登录服务器，每一步都在你确认后才执行。检查不会更改任何内容。你的设置、模型、聊天和房间都会保留，出现问题时可以恢复到之前的版本。';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      '在不做任何更改的情况下检查服务器，并确认没有正在运行的聊天或任务。';
+
+  @override
+  String get maintenance_ux_step_prepare_desc => '下载更新并备份当前文件。服务器继续运行。';
+
+  @override
+  String get maintenance_ux_step_install_desc => '短暂停止服务器并放入新文件。';
+
+  @override
+  String get maintenance_ux_step_restart_desc => '重新启动服务器并确认更新正常工作。';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return '第 $step 步，共 $total 步';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => '信任此服务器？';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return '这是 Ares 第一次通过 SSH 连接 $host，你的网关无法确认它是哪台机器。以下是服务器的 SSH 密钥指纹：';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      '如需核对，请在服务器上运行 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub。Ares 会记住你的选择，如果此服务器的密钥发生变化就会停止。';
+
+  @override
+  String get maintenance_ux_trust_accept => '信任并继续';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      '此地址上的服务器不是运行你网关的那台机器：它的 SSH 密钥与网关报告的密钥不符。Ares 已在登录前停止。如果你通过其他地址或容器访问服务器，请在 SSH 对话框中输入它的指纹。';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      '此服务器的 SSH 密钥与你之前确认的不同。重装服务器后可能会这样，但也可能意味着有人在拦截连接。Ares 已在登录前停止。如果这是预期的变化，请在 SSH 对话框中输入新指纹。';
+
+  @override
   String get maintenance_ux_phase_preparing => '正在准备验证检查...';
 
   @override
@@ -20686,7 +20741,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      '服务器或 Voice 服务正在忙碌。请等待当前任务完成后重新检查。未停止任何服务，也未修改文件。';
+      'Hermes 正忙：服务器上有聊天或任务正在运行，包括在此应用中打开的聊天。请等它们完成后再检查。没有停止或更改任何内容。';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -20749,7 +20804,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return '通过 SSH 登录到 $host。你的密码仅使用一次，绝不保存。';
+    return '使用你在该机器上用于 SSH 的用户名和密码登录 $host。Ares 只使用一次密码，绝不保存。';
   }
 
   @override
@@ -20818,7 +20873,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      '请检查主机、端口、用户名与 SHA256 指纹格式后重试。未做任何更改。';
+      '请检查主机、端口和用户名。指纹是可选的；如果填写，必须是 SHA256: 后跟 43 个字符。服务器未做任何更改。';
 
   @override
   String get maintenance_ux_err_missing_password_title => '需要 SSH 密码';
@@ -20924,7 +20979,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '在收到确认前步骤已结束。继续前请检查更新状态。';
 
   @override
-  String get maintenance_ux_reason_busy => '服务器或 Voice 服务正在处理活动任务。';
+  String get maintenance_ux_reason_busy => '服务器或 Voice 服务上仍有聊天或任务在运行。';
 
   @override
   String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
@@ -21044,6 +21099,10 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_536_status_chips_keyboard =>
       '键盘打开时，消息框上方的状态标签不再被截断。空间不足时，该行会隐藏，直到键盘收起。';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      '更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -35205,6 +35264,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get rel_ops_term_ssh_fingerprint => '主机密钥指纹（SHA256:…）';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional => '主机密钥指纹（可选）';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      '留空即可：Ares 会通过网关确认服务器，或询问你一次。';
+
+  @override
   String get rel_ops_term_ssh_password => 'SSH 密码（不保存）';
 
   @override
@@ -41325,6 +41391,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get managed_server_progress => '操作已获准。正在等待持久回执和原生接口核验…';
 
   @override
+  String get managed_server_progress_short => '处理中…';
+
+  @override
   String get managed_server_staged =>
       '独立服务器已暂存。在临时数据目录中，经过身份验证的 runtime.describe 和 chat.bridge.describe 核验已通过。托管实例尚未启动，启动需要另行同意。';
 
@@ -41578,7 +41647,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_benefit =>
-      '添加群组任务链接、完成报告及最大 256 MiB 的流式上传。上传超过 25 MiB 的文件需要此服务器更新。';
+      '更新服务器上的 Hermes 软件，让群聊可以把任务交给智能体并在每项任务完成时收到报告，并可上传最大 256 MiB 的文件（超过 25 MiB 的文件需要此更新）。';
 
   @override
   String get maintenance_ux_target_label => '目标服务器';
@@ -41657,6 +41726,51 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get maintenance_ux_step_restore_voice => '恢复 Voice';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      '工作方式：Ares 通过 SSH 登录服务器，每一步都在你确认后才执行。检查不会更改任何内容。你的设置、模型、聊天和房间都会保留，出现问题时可以恢复到之前的版本。';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      '在不做任何更改的情况下检查服务器，并确认没有正在运行的聊天或任务。';
+
+  @override
+  String get maintenance_ux_step_prepare_desc => '下载更新并备份当前文件。服务器继续运行。';
+
+  @override
+  String get maintenance_ux_step_install_desc => '短暂停止服务器并放入新文件。';
+
+  @override
+  String get maintenance_ux_step_restart_desc => '重新启动服务器并确认更新正常工作。';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return '第 $step 步，共 $total 步';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => '信任此服务器？';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return '这是 Ares 第一次通过 SSH 连接 $host，你的网关无法确认它是哪台机器。以下是服务器的 SSH 密钥指纹：';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      '如需核对，请在服务器上运行 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub。Ares 会记住你的选择，如果此服务器的密钥发生变化就会停止。';
+
+  @override
+  String get maintenance_ux_trust_accept => '信任并继续';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      '此地址上的服务器不是运行你网关的那台机器：它的 SSH 密钥与网关报告的密钥不符。Ares 已在登录前停止。如果你通过其他地址或容器访问服务器，请在 SSH 对话框中输入它的指纹。';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      '此服务器的 SSH 密钥与你之前确认的不同。重装服务器后可能会这样，但也可能意味着有人在拦截连接。Ares 已在登录前停止。如果这是预期的变化，请在 SSH 对话框中输入新指纹。';
+
+  @override
   String get maintenance_ux_phase_preparing => '正在准备验证检查...';
 
   @override
@@ -41728,7 +41842,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      '服务器或 Voice 服务正在忙碌。请等待当前任务完成后重新检查。未停止任何服务，也未修改文件。';
+      'Hermes 正忙：服务器上有聊天或任务正在运行，包括在此应用中打开的聊天。请等它们完成后再检查。没有停止或更改任何内容。';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -41791,7 +41905,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return '通过 SSH 登录到 $host。你的密码仅使用一次，绝不保存。';
+    return '使用你在该机器上用于 SSH 的用户名和密码登录 $host。Ares 只使用一次密码，绝不保存。';
   }
 
   @override
@@ -41860,7 +41974,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      '请检查主机、端口、用户名与 SHA256 指纹格式后重试。未做任何更改。';
+      '请检查主机、端口和用户名。指纹是可选的；如果填写，必须是 SHA256: 后跟 43 个字符。服务器未做任何更改。';
 
   @override
   String get maintenance_ux_err_missing_password_title => '需要 SSH 密码';
@@ -41966,7 +42080,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '在收到确认前步骤已结束。继续前请检查更新状态。';
 
   @override
-  String get maintenance_ux_reason_busy => '服务器或 Voice 服务正在处理活动任务。';
+  String get maintenance_ux_reason_busy => '服务器或 Voice 服务上仍有聊天或任务在运行。';
 
   @override
   String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
@@ -42086,6 +42200,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_536_status_chips_keyboard =>
       '键盘打开时，消息框上方的状态标签不再被截断。空间不足时，该行会隐藏，直到键盘收起。';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      '更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -56254,6 +56372,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get rel_ops_term_ssh_fingerprint => '主機金鑰指紋（SHA256:…）';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional => '主機金鑰指紋（選填）';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      '留空即可：Ares 會透過閘道確認伺服器，或詢問你一次。';
+
+  @override
   String get rel_ops_term_ssh_password => 'SSH 密碼（不儲存）';
 
   @override
@@ -62381,6 +62506,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get managed_server_progress => '操作已獲准。正在等待持久回執及原生介面核驗…';
 
   @override
+  String get managed_server_progress_short => '處理中…';
+
+  @override
   String get managed_server_staged =>
       '獨立伺服器已暫存。在臨時資料目錄中，經過身分驗證的 runtime.describe 和 chat.bridge.describe 核驗已通過。託管執行個體尚未啟動，啟動需要另行同意。';
 
@@ -62634,7 +62762,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_benefit =>
-      '新增群組任務連結、完成報告及最大 256 MiB 的串流上傳。上傳超過 25 MiB 的檔案需要此伺服器更新。';
+      '更新伺服器上的 Hermes 軟體，讓群組聊天可以把任務交給代理並在每項任務完成時收到報告，並可上傳最大 256 MiB 的檔案（超過 25 MiB 的檔案需要此更新）。';
 
   @override
   String get maintenance_ux_target_label => '目標伺服器';
@@ -62713,6 +62841,51 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get maintenance_ux_step_restore_voice => '還原 Voice';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      '運作方式：Ares 透過 SSH 登入伺服器，每個步驟都在你確認後才執行。檢查不會變更任何內容。你的設定、模型、聊天和房間都會保留，出現問題時可以還原到先前的版本。';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      '在不做任何變更的情況下檢查伺服器，並確認沒有正在執行的聊天或任務。';
+
+  @override
+  String get maintenance_ux_step_prepare_desc => '下載更新並備份目前的檔案。伺服器繼續執行。';
+
+  @override
+  String get maintenance_ux_step_install_desc => '短暫停止伺服器並放入新檔案。';
+
+  @override
+  String get maintenance_ux_step_restart_desc => '重新啟動伺服器並確認更新正常運作。';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return '第 $step 步，共 $total 步';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => '信任此伺服器？';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return '這是 Ares 第一次透過 SSH 連線到 $host，你的閘道無法確認它是哪台機器。以下是伺服器的 SSH 金鑰指紋：';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      '如需核對，請在伺服器上執行 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub。Ares 會記住你的選擇，如果此伺服器的金鑰改變就會停止。';
+
+  @override
+  String get maintenance_ux_trust_accept => '信任並繼續';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      '此位址上的伺服器不是執行你閘道的那台機器：它的 SSH 金鑰與閘道回報的金鑰不符。Ares 已在登入前停止。如果你透過其他位址或容器存取伺服器，請在 SSH 對話框中輸入它的指紋。';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      '此伺服器的 SSH 金鑰與你先前確認的不同。重新安裝伺服器後可能會這樣，但也可能表示有人在攔截連線。Ares 已在登入前停止。如果這是預期的變更，請在 SSH 對話框中輸入新指紋。';
+
+  @override
   String get maintenance_ux_phase_preparing => '正在準備驗證檢查...';
 
   @override
@@ -62784,7 +62957,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      '伺服器或 Voice 服務忙碌中。請等工作完成後再檢查。未停止任何服務或修改檔案。';
+      'Hermes 忙碌中：伺服器上有聊天或任務正在執行，包括在此應用程式中開啟的聊天。請等它們完成後再檢查。沒有停止或變更任何內容。';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -62846,7 +63019,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return '透過 SSH 登入 $host。你的密碼僅使用一次，絕不儲存。';
+    return '使用你在該機器上用於 SSH 的使用者名稱和密碼登入 $host。Ares 只使用一次密碼，絕不儲存。';
   }
 
   @override
@@ -62914,7 +63087,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      '請檢查主機、連接埠、使用者名稱與 SHA256 指紋格式後重試。未做任何變更。';
+      '請檢查主機、連接埠和使用者名稱。指紋為選填；如果填寫，必須是 SHA256: 後接 43 個字元。伺服器未做任何變更。';
 
   @override
   String get maintenance_ux_err_missing_password_title => '需要 SSH 密碼';
@@ -63019,7 +63192,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '在收到確認前步驟已結束。繼續前請檢查更新狀態。';
 
   @override
-  String get maintenance_ux_reason_busy => '伺服器或 Voice 服務正在執行活動任務。';
+  String get maintenance_ux_reason_busy => '伺服器或 Voice 服務上仍有聊天或任務在執行。';
 
   @override
   String get maintenance_ux_reason_other_gateway => '此伺服器上正執行另一個閘道程序。';
@@ -63139,4 +63312,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_536_status_chips_keyboard =>
       '鍵盤開啟時，訊息框上方的狀態標籤不再被截斷。空間不足時，該列會隱藏，直到鍵盤收起。';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      '更新伺服器不再需要 SSH 指紋：Ares 會透過閘道確認伺服器，或詢問你一次。每個步驟都會說明它做什麼，進度列與上下文計量列樣式相同。';
 }

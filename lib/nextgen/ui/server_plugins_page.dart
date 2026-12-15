@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/screens/host_operations_screen.dart';
 import '../../core/screens/server_maintenance_screen.dart';
+import '../../core/services/ssh_host_key_trust.dart';
 import '../../core/services/ws_client.dart' show JsonRpcError;
 import '../../core/services/connection_mutation_barrier.dart';
 import '../data/nextgen_gateway.dart';
@@ -259,6 +260,27 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
               '${gateway.connection.id}:${gateway.dashboard.baseUrl}:${gateway.connection.gatewayProfile}',
           gatewayHost: Uri.parse(gateway.dashboard.baseUrl).host,
           isCurrent: current,
+          // Public host keys of the gateway's own machine, read over the
+          // signed-in gateway connection, so no fingerprint has to be typed.
+          gatewayHostKeys: () async {
+            final texts = <String>[];
+            for (final path in sshHostPublicKeyPaths) {
+              if (!current()) return const {};
+              try {
+                final data = await gateway.dashboard.apiGet(
+                  'fs/read-text',
+                  queryParameters: {'path': path},
+                );
+                final text = data['text'];
+                if (data['binary'] != true && text is String) texts.add(text);
+              } catch (_) {
+                // Missing file or older gateway: the other keys may still do.
+              }
+            }
+            return current()
+                ? sshFingerprintsFromPublicKeyFiles(texts)
+                : const {};
+          },
           verifyRuntime: (pid, requireFeature) async {
             if (!current()) return false;
             final status = await gateway.dashboard.apiGet(

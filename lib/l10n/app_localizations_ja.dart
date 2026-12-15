@@ -14430,6 +14430,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rel_ops_term_ssh_fingerprint => 'ホスト鍵のフィンガープリント（SHA256:…）';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional => 'ホスト鍵のフィンガープリント（任意）';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      '空欄のままで構いません。Ares がゲートウェイでサーバーを確認するか、一度だけ確認を求めます。';
+
+  @override
   String get rel_ops_term_ssh_password => 'SSHパスワード（保存されません）';
 
   @override
@@ -20727,6 +20734,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get managed_server_progress => '操作を受け付けました。永続記録とネイティブ API の確認を待っています…';
 
   @override
+  String get managed_server_progress_short => '処理中…';
+
+  @override
   String get managed_server_staged =>
       '独立サーバーを準備しました。一時データ領域で認証付き runtime.describe と chat.bridge.describe の確認に成功しました。管理インスタンスは未起動です。起動には別途同意が必要です。';
 
@@ -20983,7 +20993,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'グループタスクのリンク、完了レポート、最大256 MiBのストリーミングアップロードを追加します。25 MiBを超えるアップロードには、このサーバー更新が必要です。';
+      'サーバーの Hermes ソフトウェアを更新します。グループチャットからエージェントにタスクを渡し、完了ごとに報告を受け取れるようになり、256 MiB までのファイルをアップロードできます（25 MiB を超えるファイルにはこの更新が必要です）。';
 
   @override
   String get maintenance_ux_target_label => '対象サーバー';
@@ -21062,6 +21072,52 @@ class AppLocalizationsJa extends AppLocalizations {
   String get maintenance_ux_step_restore_voice => 'Voice を復元';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      '仕組み：Ares は SSH でサーバーにサインインし、各ステップをあなたが承認してから実行します。確認では何も変更しません。設定、モデル、チャット、ルームは保持され、問題があれば以前のバージョンに戻せます。';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      '何も変更せずにサーバーを確認し、チャットやタスクが実行中でないことを確かめます。';
+
+  @override
+  String get maintenance_ux_step_prepare_desc =>
+      '更新をダウンロードし、現在のファイルをバックアップします。サーバーは動作を続けます。';
+
+  @override
+  String get maintenance_ux_step_install_desc => 'サーバーを一時的に停止し、新しいファイルを配置します。';
+
+  @override
+  String get maintenance_ux_step_restart_desc => 'サーバーを再起動し、更新が動作することを確認します。';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return 'ステップ $step/$total';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => 'このサーバーを信頼しますか？';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return 'Ares が $host に SSH で接続するのは初めてで、ゲートウェイはどのマシンかを確認できませんでした。サーバーの SSH 鍵のフィンガープリントは次のとおりです：';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      '確認するには、サーバーで ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub を実行します。Ares はこの回答を記憶し、このサーバーの鍵が変わった場合は停止します。';
+
+  @override
+  String get maintenance_ux_trust_accept => '信頼して続行';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      'このアドレスのサーバーは、ゲートウェイが動いているマシンではありません。SSH 鍵がゲートウェイの報告する鍵と一致しません。Ares はサインイン前に停止しました。別のアドレスやコンテナー経由で接続する場合は、SSH ダイアログにフィンガープリントを入力してください。';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      'このサーバーの SSH 鍵が、以前承認した鍵と異なります。サーバーの再インストール後に起こることもありますが、通信が傍受されている可能性もあります。Ares はサインイン前に停止しました。変更が想定どおりなら、SSH ダイアログに新しいフィンガープリントを入力してください。';
+
+  @override
   String get maintenance_ux_phase_preparing => '検証済みチェックを準備中...';
 
   @override
@@ -21133,7 +21189,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      'サーバーまたは Voice サービスが処理中です。完了を待ってから再確認してください。変更は行われていません。';
+      'Hermes は使用中です。このアプリで開いているチャットを含め、サーバーでチャットやタスクが実行されています。終わるまで待ってから、もう一度確認してください。何も停止・変更されていません。';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -21197,7 +21253,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return '$host に SSH サインインします。パスワードは一度だけ使用され、保存されません。';
+    return '$host に、そのマシンの SSH で使うユーザー名とパスワードでサインインします。Ares はパスワードを一度だけ使い、保存しません。';
   }
 
   @override
@@ -21271,7 +21327,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      'ホスト・ポート・ユーザー名・SHA256 フィンガープリント形式を確認して再試行してください。変更はありません。';
+      'ホスト、ポート、ユーザー名を確認してください。フィンガープリントは任意です。入力する場合は SHA256: に続く 43 文字にしてください。サーバーには何も変更されていません。';
 
   @override
   String get maintenance_ux_err_missing_password_title => 'SSH パスワードが必要です';
@@ -21382,7 +21438,8 @@ class AppLocalizationsJa extends AppLocalizations {
       '確認を受信する前に終了しました。続行前に更新状態を確認してください。';
 
   @override
-  String get maintenance_ux_reason_busy => 'サーバーまたは Voice サービスで処理が実行中です。';
+  String get maintenance_ux_reason_busy =>
+      'サーバーまたは Voice サービスで、チャットやタスクがまだ実行中です。';
 
   @override
   String get maintenance_ux_reason_other_gateway =>
@@ -21509,4 +21566,8 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_536_status_chips_keyboard =>
       'キーボードを開いているときに、メッセージ欄の上のステータスチップが途中で切れなくなりました。スペースが足りない場合は、キーボードを閉じるまでその行が非表示になります。';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      'サーバーの更新に SSH フィンガープリントは不要になりました。Ares がゲートウェイでサーバーを確認するか、一度だけ確認を求めます。各ステップの内容が表示され、進行状況はコンテキストメーターと同じバーで表示されます。';
 }

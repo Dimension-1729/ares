@@ -54,6 +54,22 @@ enum MaintenanceVoiceState {
 }
 
 /// Real phases reached by [ServerMaintenanceController.run].
+/// True when every readiness reason only says the server or Voice is busy
+/// (or, because it is busy, cannot list its work) and at least one says busy.
+@visibleForTesting
+bool maintenanceReasonsOnlyBusy(List<String> reasons) {
+  const busy = {'root_busy', 'backend_busy', 'voice_busy'};
+  const becauseBusy = {
+    ...busy,
+    'root_active_work_unknown',
+    'root_active_agents_unknown',
+    'voice_active_work_unknown',
+  };
+  return reasons.isNotEmpty &&
+      reasons.every(becauseBusy.contains) &&
+      reasons.any(busy.contains);
+}
+
 enum MaintenancePhase {
   preparing,
   connecting,
@@ -258,6 +274,12 @@ class MaintenanceReceipt {
         if (!eligible) {
           cooperation = MaintenanceVoiceCooperation.unsupported;
         }
+      } else if (cooperation == MaintenanceVoiceCooperation.unsupported &&
+          maintenanceReasonsOnlyBusy(reasons)) {
+        // While Hermes has work running it does not list that work, so the
+        // server adds "work unknown" beside "busy" and calls the setup
+        // unsupported. That is a wait, not a blocked setup. Still not eligible.
+        cooperation = MaintenanceVoiceCooperation.busy;
       }
       return MaintenanceReceipt(
         action,

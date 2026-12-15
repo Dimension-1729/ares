@@ -11528,6 +11528,8 @@
   "@rel_ops_term_ssh_fingerprint": {
     "description": "SSH terminal dialog: ssh fingerprint. Keep SSH/SHA256 protocol notation unchanged."
   },
+  "rel_ops_term_ssh_fingerprint_optional": "Odcisk klucza hosta (opcjonalnie)",
+  "rel_ops_term_ssh_fingerprint_auto_helper": "Zostaw puste: Ares potwierdzi serwer przez bramkę lub zapyta Cię raz.",
   "rel_ops_term_ssh_password": "Hasło SSH (nie jest zapisywane)",
   "@rel_ops_term_ssh_password": {
     "description": "SSH terminal dialog: ssh password. Keep SSH/SHA256 protocol notation unchanged."
@@ -16598,6 +16600,7 @@
   "@managed_server_progress": {
     "description": "Opt-in separate managed-server installer. No migration or automatic activation."
   },
+  "managed_server_progress_short": "Trwa…",
   "managed_server_staged": "Przygotowano osobny serwer. Uwierzytelnione runtime.describe i chat.bridge.describe zakończyły się pomyślnie w jednorazowym katalogu domowym. Instancja zarządzana nie została uruchomiona. Wymagana jest osobna zgoda na uruchomienie.",
   "@managed_server_staged": {
     "description": "Opt-in separate managed-server installer. No migration or automatic activation."
@@ -16709,7 +16712,7 @@
   "maintenance_cancel_restore_voice_consent": "Anulować bez zmieniania Core i przywrócić wyłącznie zweryfikowaną niezależną usługę Voice? Zapisane potwierdzenie konserwacji pozostaje w rejestrze do wglądu.",
   "maintenance_cancelled_voice_restored": "Aktualizacja anulowana przed zastosowaniem w Core. Stary Core i zweryfikowana usługa Voice działają.",
   "maintenance_ux_title": "Zaktualizuj serwer",
-  "maintenance_ux_benefit": "Dodaje linki zadań grupowych, raporty ukończenia i przesyłanie strumieniowe do 256 MiB. Pliki powyżej 25 MiB wymagają tej aktualizacji serwera.",
+  "maintenance_ux_benefit": "Aktualizuje oprogramowanie Hermes na Twoim serwerze, aby czaty grupowe mogły przekazywać zadania agentom i dostawać raport po zakończeniu każdego z nich, oraz aby można było wysyłać pliki do 256 MiB (pliki powyżej 25 MiB wymagają tej aktualizacji).",
   "maintenance_ux_target_label": "Serwer docelowy",
   "maintenance_ux_not_checked": "Jeszcze niesprawdzono",
   "maintenance_ux_not_checked_hint": "Sprawdź serwer, aby rozpocząć. Sprawdzenie jest tylko do odczytu — nic nie zostanie zatrzymane ani zmienione.",
@@ -16734,6 +16737,18 @@
   "maintenance_ux_step_install": "Zainstaluj",
   "maintenance_ux_step_restart": "Restart i weryfikacja",
   "maintenance_ux_step_restore_voice": "Przywróć Voice",
+  "maintenance_ux_how_it_works": "Jak to działa: Ares loguje się do serwera przez SSH i wykonuje każdy krok dopiero po Twojej zgodzie. Sprawdzenie niczego nie zmienia. Ustawienia, modele, czaty i pokoje zostają zachowane, a w razie problemu możesz przywrócić poprzednią wersję.",
+  "maintenance_ux_step_check_desc": "sprawdza serwer bez zmieniania czegokolwiek i upewnia się, że nie trwają żadne czaty ani zadania.",
+  "maintenance_ux_step_prepare_desc": "pobiera aktualizację i tworzy kopię obecnych plików. Serwer dalej działa.",
+  "maintenance_ux_step_install_desc": "na chwilę zatrzymuje serwer i podmienia pliki na nowe.",
+  "maintenance_ux_step_restart_desc": "ponownie uruchamia serwer i sprawdza, czy aktualizacja działa.",
+  "maintenance_ux_progress_step": "Krok {step} z {total}",
+  "maintenance_ux_trust_title": "Zaufać temu serwerowi?",
+  "maintenance_ux_trust_body": "Ares po raz pierwszy łączy się z {host} przez SSH, a Twoja bramka nie mogła potwierdzić, który to komputer. Oto odcisk klucza SSH serwera:",
+  "maintenance_ux_trust_note": "Aby go sprawdzić, uruchom na serwerze ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub. Ares zapamięta odpowiedź i zatrzyma się, jeśli klucz tego serwera kiedykolwiek się zmieni.",
+  "maintenance_ux_trust_accept": "Zaufaj i kontynuuj",
+  "maintenance_ux_err_host_key_gateway_body": "Serwer pod tym adresem nie jest komputerem, na którym działa Twoja bramka: jego klucz SSH nie pasuje do kluczy zgłaszanych przez bramkę. Ares przerwał przed zalogowaniem. Jeśli łączysz się z serwerem przez inny adres lub kontener, wpisz jego odcisk w oknie SSH.",
+  "maintenance_ux_err_host_key_changed_body": "Klucz SSH tego serwera różni się od zatwierdzonego wcześniej. Może się tak zdarzyć po ponownej instalacji serwera, ale może też oznaczać, że ktoś przechwytuje połączenie. Ares przerwał przed zalogowaniem. Jeśli spodziewałeś się zmiany, wpisz nowy odcisk w oknie SSH.",
   "maintenance_ux_phase_preparing": "Przygotowywanie zweryfikowanego sprawdzenia...",
   "maintenance_ux_phase_connecting": "Łączenie przez SSH...",
   "maintenance_ux_phase_sending": "Wysyłanie żądania do serwera...",
@@ -16756,7 +16771,7 @@
   "maintenance_ux_cta_recheck": "Sprawdź ponownie",
   "maintenance_ux_state_ready_prepare_body": "Sprawdzenie powiodło się. Serwer jest gotowy do przygotowania aktualizacji bez zatrzymywania go i bez zmian w Core.",
   "maintenance_ux_state_ready_prepare_voice_body": "Sprawdzenie powiodło się. Usługa Voice jest bezczynna i można ją bezpiecznie wstrzymać. Przygotowanie nie zmienia plików Core.",
-  "maintenance_ux_state_busy_body": "Serwer lub usługa Voice są zajęte. Poczekaj na zakończenie aktywnych zadań i sprawdź ponownie. Nic nie zmieniono.",
+  "maintenance_ux_state_busy_body": "Hermes jest zajęty: na serwerze trwają czaty lub zadania, w tym czaty otwarte w tej aplikacji. Poczekaj, aż się skończą, i sprawdź ponownie. Nic nie zostało zatrzymane ani zmienione.",
   "maintenance_ux_state_unsupported_body": "Ta konfiguracja serwera nie jest gotowa na automatyczną aktualizację. Nic nie zatrzymano ani nie zmieniono.",
   "maintenance_ux_state_staged_body": "Pliki aktualizacji są przygotowane. Serwer działa bez zmian na poprzedniej wersji. Instalacja zatrzyma go na chwilę, a restart wymaga osobnej zgody.",
   "maintenance_ux_state_staged_voice_note": "Usługa Voice jest wstrzymana. Możesz teraz zainstalować albo anulować i przywrócić Voice bez zmian w Core.",
@@ -16772,7 +16787,7 @@
   "maintenance_ux_state_pending_local_body": "Na tym urządzeniu znaleziono wcześniejszy zapis aktualizacji. To zapis lokalny, nie bieżący stan — sprawdź stan aktualizacji przed kolejnym krokiem.",
   "maintenance_ux_state_unknown_body": "Nie udało się potwierdzić ostatniego kroku. Nie powtarzaj go. Sprawdź zapisane potwierdzenie na serwerze.",
   "maintenance_ux_state_refused_body": "Serwer odrzucił ten krok, aby chronić instalację. Sprawdź powód poniżej.",
-  "maintenance_ux_ssh_body": "Zaloguj się przez SSH do {host}. Hasło jest używane jednorazowo i nigdy nie jest zapisywane.",
+  "maintenance_ux_ssh_body": "Zaloguj się do {host} nazwą użytkownika i hasłem, których używasz do SSH na tym komputerze. Ares używa hasła jeden raz i nigdy go nie zapisuje.",
   "maintenance_ux_ssh_host_helper": "Musi dokładnie odpowiadać hostowi: {host}",
   "maintenance_ux_confirm_target": "Cel: {target}",
   "maintenance_ux_confirm_inspect": "Wykonać sprawdzenie tylko do odczytu? Nic nie zostanie zatrzymane ani zmienione.",
@@ -16790,7 +16805,7 @@
   "maintenance_ux_err_wrong_host_title": "Wpisano niewłaściwy host serwera",
   "maintenance_ux_err_wrong_host_body": "To połączenie wymaga dokładnie hosta {host}. Wpisz {host} w oknie SSH. Nie wprowadzono żadnych zmian.",
   "maintenance_ux_err_invalid_ssh_title": "Nieprawidłowe dane SSH",
-  "maintenance_ux_err_invalid_ssh_body": "Sprawdź host, port, użytkownika i odcisk SHA256, a następnie spróbuj ponownie. Nic nie zmieniono.",
+  "maintenance_ux_err_invalid_ssh_body": "Sprawdź host, port i nazwę użytkownika. Odcisk jest opcjonalny; jeśli go wpiszesz, musi mieć postać SHA256: i 43 znaki. Na serwerze nic nie zmieniono.",
   "maintenance_ux_err_missing_password_title": "Wymagane hasło SSH",
   "maintenance_ux_err_missing_password_body": "Wpisz hasło SSH, aby się połączyć. Hasła nigdy nie są zapisywane. Nic nie zmieniono.",
   "maintenance_ux_err_host_key_title": "Niezgodny odcisk klucza SSH",
@@ -16821,7 +16836,7 @@
   "maintenance_ux_err_unknown_title": "Coś poszło nie tak",
   "maintenance_ux_err_unknown_body_readonly": "Nie udało się ukończyć sprawdzenia. Nie wprowadzono zmian. Poniżej możesz skopiować bezpieczny raport diagnostyczny.",
   "maintenance_ux_err_unknown_body_uncertain": "Krok zakończył się bez potwierdzenia. Sprawdź stan aktualizacji przed kontynuowaniem.",
-  "maintenance_ux_reason_busy": "Na serwerze lub w usłudze Voice trwają aktywne zadania.",
+  "maintenance_ux_reason_busy": "Na serwerze lub w usłudze Voice nadal trwają czaty lub zadania.",
   "maintenance_ux_reason_other_gateway": "Na tym serwerze działa inny proces bramy.",
   "maintenance_ux_reason_unsupported_env": "Ta instalacja lub menedżer usług nie obsługuje automatycznych aktualizacji.",
   "maintenance_ux_reason_baseline": "Obecne pliki serwera nie odpowiadają oczekiwanej wersji bazowej.",
@@ -16856,5 +16871,6 @@
   "whats_new_535_status_bar_collapse": "Wyłączenie zużycia kontekstu w ustawieniach paska stanu ukrywa teraz wskaźnik i jego szczegóły. Gdy wszystkie elementy stanu są wyłączone, pasek stanu nie zajmuje miejsca.",
   "whats_new_535_custom_headers_auth": "Niestandardowe nagłówki żądań dodane dla bramy są teraz wysyłane także podczas odświeżania tokenu logowania, awaryjnego sprawdzania stanu oraz logowania hasłem.",
   "whats_new_536_context_meter_default": "Wskaźnik kontekstu znów jest domyślnie widoczny. Nadal możesz go ukryć w Status w menu +, a Ares zapamięta Twój wybór.",
-  "whats_new_536_status_chips_keyboard": "Etykiety stanu nad polem wiadomości nie są już ucinane przy otwartej klawiaturze. Gdy brakuje miejsca, wiersz jest ukrywany do czasu zamknięcia klawiatury."
+  "whats_new_536_status_chips_keyboard": "Etykiety stanu nad polem wiadomości nie są już ucinane przy otwartej klawiaturze. Gdy brakuje miejsca, wiersz jest ukrywany do czasu zamknięcia klawiatury.",
+  "whats_new_536_server_update_ssh": "Aktualizacja serwera nie wymaga już odcisku SSH: Ares potwierdza serwer przez bramkę albo pyta Cię raz. Każdy krok wyjaśnia, co robi, a postęp pokazuje ten sam pasek co wskaźnik kontekstu."
 }

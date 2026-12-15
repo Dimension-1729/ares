@@ -14978,6 +14978,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get rel_ops_term_ssh_fingerprint => 'Odcisk klucza hosta (SHA256:…)';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional =>
+      'Odcisk klucza hosta (opcjonalnie)';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      'Zostaw puste: Ares potwierdzi serwer przez bramkę lub zapyta Cię raz.';
+
+  @override
   String get rel_ops_term_ssh_password => 'Hasło SSH (nie jest zapisywane)';
 
   @override
@@ -21607,6 +21615,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Operacja przyjęta. Oczekiwanie na dokładne trwałe potwierdzenie i natywny odczyt weryfikacyjny…';
 
   @override
+  String get managed_server_progress_short => 'Trwa…';
+
+  @override
   String get managed_server_staged =>
       'Przygotowano osobny serwer. Uwierzytelnione runtime.describe i chat.bridge.describe zakończyły się pomyślnie w jednorazowym katalogu domowym. Instancja zarządzana nie została uruchomiona. Wymagana jest osobna zgoda na uruchomienie.';
 
@@ -21875,7 +21886,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Dodaje linki zadań grupowych, raporty ukończenia i przesyłanie strumieniowe do 256 MiB. Pliki powyżej 25 MiB wymagają tej aktualizacji serwera.';
+      'Aktualizuje oprogramowanie Hermes na Twoim serwerze, aby czaty grupowe mogły przekazywać zadania agentom i dostawać raport po zakończeniu każdego z nich, oraz aby można było wysyłać pliki do 256 MiB (pliki powyżej 25 MiB wymagają tej aktualizacji).';
 
   @override
   String get maintenance_ux_target_label => 'Serwer docelowy';
@@ -21956,6 +21967,54 @@ class AppLocalizationsPl extends AppLocalizations {
   String get maintenance_ux_step_restore_voice => 'Przywróć Voice';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      'Jak to działa: Ares loguje się do serwera przez SSH i wykonuje każdy krok dopiero po Twojej zgodzie. Sprawdzenie niczego nie zmienia. Ustawienia, modele, czaty i pokoje zostają zachowane, a w razie problemu możesz przywrócić poprzednią wersję.';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      'sprawdza serwer bez zmieniania czegokolwiek i upewnia się, że nie trwają żadne czaty ani zadania.';
+
+  @override
+  String get maintenance_ux_step_prepare_desc =>
+      'pobiera aktualizację i tworzy kopię obecnych plików. Serwer dalej działa.';
+
+  @override
+  String get maintenance_ux_step_install_desc =>
+      'na chwilę zatrzymuje serwer i podmienia pliki na nowe.';
+
+  @override
+  String get maintenance_ux_step_restart_desc =>
+      'ponownie uruchamia serwer i sprawdza, czy aktualizacja działa.';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return 'Krok $step z $total';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => 'Zaufać temu serwerowi?';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return 'Ares po raz pierwszy łączy się z $host przez SSH, a Twoja bramka nie mogła potwierdzić, który to komputer. Oto odcisk klucza SSH serwera:';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      'Aby go sprawdzić, uruchom na serwerze ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub. Ares zapamięta odpowiedź i zatrzyma się, jeśli klucz tego serwera kiedykolwiek się zmieni.';
+
+  @override
+  String get maintenance_ux_trust_accept => 'Zaufaj i kontynuuj';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      'Serwer pod tym adresem nie jest komputerem, na którym działa Twoja bramka: jego klucz SSH nie pasuje do kluczy zgłaszanych przez bramkę. Ares przerwał przed zalogowaniem. Jeśli łączysz się z serwerem przez inny adres lub kontener, wpisz jego odcisk w oknie SSH.';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      'Klucz SSH tego serwera różni się od zatwierdzonego wcześniej. Może się tak zdarzyć po ponownej instalacji serwera, ale może też oznaczać, że ktoś przechwytuje połączenie. Ares przerwał przed zalogowaniem. Jeśli spodziewałeś się zmiany, wpisz nowy odcisk w oknie SSH.';
+
+  @override
   String get maintenance_ux_phase_preparing =>
       'Przygotowywanie zweryfikowanego sprawdzenia...';
 
@@ -22032,7 +22091,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      'Serwer lub usługa Voice są zajęte. Poczekaj na zakończenie aktywnych zadań i sprawdź ponownie. Nic nie zmieniono.';
+      'Hermes jest zajęty: na serwerze trwają czaty lub zadania, w tym czaty otwarte w tej aplikacji. Poczekaj, aż się skończą, i sprawdź ponownie. Nic nie zostało zatrzymane ani zmienione.';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -22096,7 +22155,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return 'Zaloguj się przez SSH do $host. Hasło jest używane jednorazowo i nigdy nie jest zapisywane.';
+    return 'Zaloguj się do $host nazwą użytkownika i hasłem, których używasz do SSH na tym komputerze. Ares używa hasła jeden raz i nigdy go nie zapisuje.';
   }
 
   @override
@@ -22171,7 +22230,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      'Sprawdź host, port, użytkownika i odcisk SHA256, a następnie spróbuj ponownie. Nic nie zmieniono.';
+      'Sprawdź host, port i nazwę użytkownika. Odcisk jest opcjonalny; jeśli go wpiszesz, musi mieć postać SHA256: i 43 znaki. Na serwerze nic nie zmieniono.';
 
   @override
   String get maintenance_ux_err_missing_password_title => 'Wymagane hasło SSH';
@@ -22291,7 +22350,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get maintenance_ux_reason_busy =>
-      'Na serwerze lub w usłudze Voice trwają aktywne zadania.';
+      'Na serwerze lub w usłudze Voice nadal trwają czaty lub zadania.';
 
   @override
   String get maintenance_ux_reason_other_gateway =>
@@ -22422,4 +22481,8 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_536_status_chips_keyboard =>
       'Etykiety stanu nad polem wiadomości nie są już ucinane przy otwartej klawiaturze. Gdy brakuje miejsca, wiersz jest ukrywany do czasu zamknięcia klawiatury.';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      'Aktualizacja serwera nie wymaga już odcisku SSH: Ares potwierdza serwer przez bramkę albo pyta Cię raz. Każdy krok wyjaśnia, co robi, a postęp pokazuje ten sam pasek co wskaźnik kontekstu.';
 }

@@ -15019,6 +15019,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Impressão digital da chave do anfitrião (SHA256:…)';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional =>
+      'Impressão digital da chave do anfitrião (opcional)';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      'Deixe em branco: o Ares confirma o servidor com o seu gateway ou pergunta-lhe uma vez.';
+
+  @override
   String get rel_ops_term_ssh_password => 'Palavra-passe SSH (não é guardada)';
 
   @override
@@ -21647,6 +21655,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Operação autorizada. Aguardando o recibo persistente exato e a verificação nativa…';
 
   @override
+  String get managed_server_progress_short => 'A trabalhar…';
+
+  @override
   String get managed_server_staged =>
       'Servidor separado preparado. runtime.describe e chat.bridge.describe autenticados verificados em um diretório temporário. A instância gerenciada ainda não foi iniciada. É necessário consentimento separado para iniciar.';
 
@@ -21914,7 +21925,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get maintenance_ux_benefit =>
-      'Adiciona ligações de tarefas de grupo, relatórios de conclusão e carregamentos em fluxo até 256 MiB. Acima de 25 MiB, é necessária esta atualização do servidor.';
+      'Atualiza o software Hermes no seu servidor para que os chats de grupo possam atribuir tarefas a agentes e receber um relatório quando cada uma terminar, e para que possa enviar ficheiros até 256 MiB (ficheiros acima de 25 MiB precisam desta atualização).';
 
   @override
   String get maintenance_ux_target_label => 'Servidor de destino';
@@ -21993,6 +22004,54 @@ class AppLocalizationsPt extends AppLocalizations {
   String get maintenance_ux_step_restore_voice => 'Restaurar Voice';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      'Como funciona: o Ares inicia sessão no seu servidor por SSH e só executa cada passo depois de o aprovar. A verificação não altera nada. As suas definições, modelos, chats e salas são mantidos, e pode restaurar a versão anterior se algo correr mal.';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      'analisa o seu servidor sem alterar nada e confirma que não há chats nem tarefas a decorrer.';
+
+  @override
+  String get maintenance_ux_step_prepare_desc =>
+      'transfere a atualização e faz cópia de segurança dos ficheiros atuais. O seu servidor continua a funcionar.';
+
+  @override
+  String get maintenance_ux_step_install_desc =>
+      'para o seu servidor por um momento e coloca os novos ficheiros.';
+
+  @override
+  String get maintenance_ux_step_restart_desc =>
+      'volta a iniciar o seu servidor e confirma que a atualização funciona.';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return 'Passo $step de $total';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => 'Confiar neste servidor?';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return 'É a primeira vez que o Ares se liga a $host por SSH, e o seu gateway não conseguiu confirmar que máquina é. Esta é a impressão digital da chave SSH do servidor:';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      'Para a verificar, execute ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub no servidor. O Ares lembra-se da sua resposta e para se a chave deste servidor mudar.';
+
+  @override
+  String get maintenance_ux_trust_accept => 'Confiar e continuar';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      'O servidor neste endereço não é a máquina onde o seu gateway corre: a chave SSH não corresponde às chaves que o gateway indica. O Ares parou antes de iniciar sessão. Se acede ao servidor por outro endereço ou por um contentor, introduza a impressão digital na janela SSH.';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      'A chave SSH deste servidor é diferente da que aprovou antes. Pode acontecer após reinstalar o servidor, mas também pode significar que alguém está a intercetar a ligação. O Ares parou antes de iniciar sessão. Se esperava a mudança, introduza a nova impressão digital na janela SSH.';
+
+  @override
   String get maintenance_ux_phase_preparing => 'A preparar verificação...';
 
   @override
@@ -22069,7 +22128,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      'O servidor ou o serviço Voice está ocupado. Aguarda a conclusão e verifica novamente. Nada foi alterado.';
+      'O Hermes está ocupado: há chats ou tarefas a decorrer no seu servidor, incluindo chats abertos nesta app. Aguarde que terminem e verifique de novo. Nada foi parado nem alterado.';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -22133,7 +22192,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return 'Inicia sessão por SSH em $host. A palavra-passe é usada uma vez e nunca é guardada.';
+    return 'Inicie sessão em $host com o nome de utilizador e a palavra-passe que usa para SSH nessa máquina. O Ares usa a palavra-passe uma vez e nunca a guarda.';
   }
 
   @override
@@ -22208,7 +22267,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      'Verifica host, porta, utilizador e impressão digital SHA256 e tenta novamente. Sem alterações.';
+      'Verifique o anfitrião, a porta e o nome de utilizador. A impressão digital é opcional; se a introduzir, deve ser SHA256: seguido de 43 caracteres. Nada foi alterado no seu servidor.';
 
   @override
   String get maintenance_ux_err_missing_password_title =>
@@ -22330,7 +22389,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get maintenance_ux_reason_busy =>
-      'Há tarefas ativas no servidor ou no serviço Voice.';
+      'Ainda há chats ou tarefas a decorrer no seu servidor ou no serviço Voice.';
 
   @override
   String get maintenance_ux_reason_other_gateway =>
@@ -22461,6 +22520,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_536_status_chips_keyboard =>
       'As etiquetas de estado acima da caixa de mensagem já não ficam cortadas com o teclado aberto. Se não houver espaço, uma linha fica oculta até o teclado fechar.';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      'Atualizar o servidor já não exige uma impressão digital SSH: o Ares confirma o servidor com o seu gateway ou pergunta-lhe uma vez. Cada passo explica o que faz, e o progresso usa a mesma barra do medidor de contexto.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -37453,6 +37516,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Impressão digital da chave do host (SHA256:…)';
 
   @override
+  String get rel_ops_term_ssh_fingerprint_optional =>
+      'Impressão digital da chave do host (opcional)';
+
+  @override
+  String get rel_ops_term_ssh_fingerprint_auto_helper =>
+      'Deixe em branco: o Ares confirma o servidor com seu gateway ou pergunta uma vez.';
+
+  @override
   String get rel_ops_term_ssh_password => 'Senha SSH (não é salva)';
 
   @override
@@ -44078,6 +44149,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Operação autorizada. Aguardando o recibo persistente exato e a verificação nativa…';
 
   @override
+  String get managed_server_progress_short => 'Trabalhando…';
+
+  @override
   String get managed_server_staged =>
       'Servidor separado preparado. runtime.describe e chat.bridge.describe autenticados verificados em um diretório temporário. A instância gerenciada ainda não foi iniciada. É necessário consentimento separado para iniciar.';
 
@@ -44345,7 +44419,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get maintenance_ux_benefit =>
-      'Adiciona links de tarefas de grupo, relatórios de conclusão e uploads em fluxo de até 256 MiB. Acima de 25 MiB, é necessária esta atualização do servidor.';
+      'Atualiza o software Hermes no seu servidor para que os chats em grupo possam passar tarefas para agentes e receber um relatório quando cada uma terminar, e para que você possa enviar arquivos de até 256 MiB (arquivos acima de 25 MiB precisam desta atualização).';
 
   @override
   String get maintenance_ux_target_label => 'Servidor de destino';
@@ -44424,6 +44498,54 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get maintenance_ux_step_restore_voice => 'Restaurar Voice';
 
   @override
+  String get maintenance_ux_how_it_works =>
+      'Como funciona: o Ares entra no seu servidor por SSH e só executa cada etapa depois que você aprova. A verificação não altera nada. Suas configurações, modelos, chats e salas são mantidos, e você pode restaurar a versão anterior se algo der errado.';
+
+  @override
+  String get maintenance_ux_step_check_desc =>
+      'olha o seu servidor sem alterar nada e confirma que não há chats nem tarefas em andamento.';
+
+  @override
+  String get maintenance_ux_step_prepare_desc =>
+      'baixa a atualização e faz backup dos seus arquivos atuais. Seu servidor continua funcionando.';
+
+  @override
+  String get maintenance_ux_step_install_desc =>
+      'para o seu servidor por um instante e coloca os novos arquivos no lugar.';
+
+  @override
+  String get maintenance_ux_step_restart_desc =>
+      'inicia o seu servidor de novo e confirma que a atualização funciona.';
+
+  @override
+  String maintenance_ux_progress_step(int step, int total) {
+    return 'Etapa $step de $total';
+  }
+
+  @override
+  String get maintenance_ux_trust_title => 'Confiar neste servidor?';
+
+  @override
+  String maintenance_ux_trust_body(String host) {
+    return 'É a primeira vez que o Ares se conecta a $host por SSH, e seu gateway não conseguiu confirmar qual máquina é. Esta é a impressão digital da chave SSH do servidor:';
+  }
+
+  @override
+  String get maintenance_ux_trust_note =>
+      'Para conferir, execute ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub no servidor. O Ares lembra sua resposta e para se a chave deste servidor mudar.';
+
+  @override
+  String get maintenance_ux_trust_accept => 'Confiar e continuar';
+
+  @override
+  String get maintenance_ux_err_host_key_gateway_body =>
+      'O servidor neste endereço não é a máquina onde seu gateway roda: a chave SSH dele não bate com as chaves que seu gateway informa. O Ares parou antes de entrar. Se você acessa o servidor por outro endereço ou por um contêiner, digite a impressão digital na janela SSH.';
+
+  @override
+  String get maintenance_ux_err_host_key_changed_body =>
+      'A chave SSH deste servidor é diferente da que você aprovou antes. Isso pode acontecer depois de reinstalar o servidor, mas também pode significar que alguém está interceptando a conexão. O Ares parou antes de entrar. Se você esperava a mudança, digite a nova impressão digital na janela SSH.';
+
+  @override
   String get maintenance_ux_phase_preparing => 'A preparar verificação...';
 
   @override
@@ -44500,7 +44622,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get maintenance_ux_state_busy_body =>
-      'O servidor ou o serviço Voice está ocupado. Aguarda a conclusão e verifica novamente. Nada foi alterado.';
+      'O Hermes está ocupado: há chats ou tarefas em andamento no seu servidor, incluindo chats abertos neste app. Espere terminarem e verifique de novo. Nada foi parado nem alterado.';
 
   @override
   String get maintenance_ux_state_unsupported_body =>
@@ -44564,7 +44686,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String maintenance_ux_ssh_body(String host) {
-    return 'Entre por SSH em $host. Sua senha é usada uma vez e nunca é salva.';
+    return 'Entre em $host com o usuário e a senha que você usa para SSH nessa máquina. O Ares usa a senha uma vez e nunca a salva.';
   }
 
   @override
@@ -44639,7 +44761,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get maintenance_ux_err_invalid_ssh_body =>
-      'Verifica host, porta, utilizador e impressão digital SHA256 e tenta novamente. Sem alterações.';
+      'Confira o host, a porta e o usuário. A impressão digital é opcional; se você digitar uma, ela deve ser SHA256: seguido de 43 caracteres. Nada foi alterado no seu servidor.';
 
   @override
   String get maintenance_ux_err_missing_password_title =>
@@ -44761,7 +44883,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get maintenance_ux_reason_busy =>
-      'Há tarefas ativas no servidor ou no serviço Voice.';
+      'Ainda há chats ou tarefas em andamento no seu servidor ou no serviço Voice.';
 
   @override
   String get maintenance_ux_reason_other_gateway =>
@@ -44892,4 +45014,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_536_status_chips_keyboard =>
       'Os chips de status acima da caixa de mensagem não ficam mais cortados com o teclado aberto. Se não houver espaço, uma linha fica oculta até o teclado fechar.';
+
+  @override
+  String get whats_new_536_server_update_ssh =>
+      'Atualizar seu servidor não exige mais uma impressão digital SSH: o Ares confirma o servidor com seu gateway ou pergunta uma vez. Cada etapa explica o que faz, e o progresso usa a mesma barra do medidor de contexto.';
 }
