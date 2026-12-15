@@ -17,7 +17,7 @@ dependencies:
   cupertino_icons: ^2.0.0
   flutter_markdown: ^0.7.6
   markdown: ^7.3.0
-  html: 0.15.7 # Already locked; MIT. Inert preview DOM, not a script engine.
+  html: 0.15.8 # Already locked; MIT. Inert preview DOM, not a script engine.
   video_player: 2.14.1
   video_player_win: ^3.2.2
   pdfx: ^2.11.1
