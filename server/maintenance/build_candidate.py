@@ -9,6 +9,7 @@ The full-source publisher and its Google client-default audit are not modified.
 """
 
 import argparse
+import ast
 import base64
 import hashlib
 import json
@@ -31,6 +32,9 @@ PRIOR_TARGET_ANCESTOR = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
 # cancel-safe file handle ownership, bounded per-event parsing/flushes, and
 # full multipart completion checks in attachment_stream.py.
 TARGET = "3495ad50f2a15193cc81de0ad2e77ff4ead62062"
+EXPECTED_PAYLOAD_SHA256 = (
+    "b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6"
+)
 OPERATOR_READINESS_SHA256 = (
     "eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e"
 )
@@ -106,6 +110,7 @@ FEATURES = (
 )
 
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def canonical(value):
@@ -208,11 +213,247 @@ def _verify_prior_overlay(baseline_core):
     return prior_overlay_files
 
 
-def build(core, output, *, baseline_core=None, target_sha=TARGET):
+def _is_hex64(value):
+    return isinstance(value, str) and bool(HEX64_RE.fullmatch(value))
+
+
+def _extract_reused_payload(existing_runner_path, target_sha):
+    source_text = Path(existing_runner_path).read_text()
+    tree = ast.parse(source_text, filename=str(existing_runner_path))
+    extracted = {}
+    for node in tree.body:
+        if (
+            isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in ("PAYLOAD_B64", "PAYLOAD_SHA256")
+            and isinstance(node.value, ast.Constant)
+            and isinstance(node.value.value, str)
+        ):
+            extracted[node.targets[0].id] = node.value.value
+    payload_b64 = extracted.get("PAYLOAD_B64")
+    declared_sha = extracted.get("PAYLOAD_SHA256")
+    if not isinstance(payload_b64, str) or not isinstance(declared_sha, str):
+        raise ValueError("reused_runner_missing_payload")
+    payload = zlib.decompress(base64.b64decode(payload_b64, validate=True))
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest != EXPECTED_PAYLOAD_SHA256 or declared_sha != EXPECTED_PAYLOAD_SHA256:
+        raise ValueError("reused_payload_sha256_mismatch")
+    manifest = json.loads(payload)
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("schema") != 2
+        or manifest.get("base") != CHECKOUT_BASE
+        or manifest.get("checkout_base") != CHECKOUT_BASE
+        or manifest.get("file_baseline_source") != FILE_BASELINE_SOURCE
+        or manifest.get("source") != target_sha
+        or manifest.get("feature") != "kanban_completion_handoff_v1"
+        or manifest.get("features") != list(FEATURES)
+        or manifest.get("notice") != PRIOR_NOTICE
+    ):
+        raise ValueError("reused_manifest_header_mismatch")
+    license_text = manifest.get("license")
+    if (
+        not isinstance(license_text, str)
+        or not license_text.startswith("MIT License\n")
+        or "Third-Party Credentials and Fork Notice" not in license_text
+    ):
+        raise ValueError("unreviewed_license")
+    prior = manifest.get("prior_overlay")
+    if (
+        not isinstance(prior, dict)
+        or prior.get("checkout_base") != CHECKOUT_BASE
+        or prior.get("source") != PRIOR_SOURCE
+        or prior.get("payload_sha256") != PRIOR_PAYLOAD_SHA256
+        or not isinstance(prior.get("files"), dict)
+        or set(prior["files"]) != set(PRIOR_PATHS)
+    ):
+        raise ValueError("reused_prior_overlay_mismatch")
+    for path, meta in prior["files"].items():
+        _validate_rel_path(path)
+        if (
+            not isinstance(meta, dict)
+            or not _is_hex64(meta.get("expected"))
+            or (meta.get("checkout_old") is not None and not _is_hex64(meta.get("checkout_old")))
+            or meta.get("checkout_old") == meta.get("expected")
+        ):
+            raise ValueError(f"reused_prior_overlay_entry_invalid:{path}")
+    files = manifest.get("files")
+    if not isinstance(files, dict) or set(files) != set(DELTA_PATHS):
+        raise ValueError("reused_delta_paths_mismatch")
+    for path, entry in files.items():
+        _validate_rel_path(path)
+        if (
+            not isinstance(entry, dict)
+            or not _is_hex64(entry.get("new"))
+            or (entry.get("old") is not None and not _is_hex64(entry.get("old")))
+            or entry.get("old") == entry.get("new")
+            or not isinstance(entry.get("bytes"), str)
+        ):
+            raise ValueError(f"reused_delta_entry_invalid:{path}")
+        if path in prior["files"] and entry["old"] != prior["files"][path]["expected"]:
+            raise ValueError(f"prior_overlay_preimage_mismatch:{path}")
+        raw = base64.b64decode(entry["bytes"], validate=True)
+        _audit_google_markers(raw)
+        if hashlib.sha256(raw).hexdigest() != entry["new"]:
+            raise ValueError(f"reused_delta_digest_mismatch:{path}")
+    if canonical(manifest) != payload:
+        raise ValueError("reused_payload_noncanonical")
+    return manifest, payload, license_text.encode()
+
+
+def _emit_candidate(manifest, payload, license_bytes, output, *, target_sha):
+    digest = hashlib.sha256(payload).hexdigest()
+    prior_overlay_files = manifest["prior_overlay"]["files"]
+    files = manifest["files"]
+
+    runner_source = Path(__file__).with_name("runner.py").read_text()
+    lifecycle_source = Path(__file__).with_name("lifecycle.py").read_text()
+    operator_readiness_bytes = Path(__file__).with_name(
+        "operator_readiness.py"
+    ).read_bytes()
+    if hashlib.sha256(operator_readiness_bytes).hexdigest() != OPERATOR_READINESS_SHA256:
+        raise ValueError("operator_readiness_sha256_mismatch")
+    for required_const in (
+        f'CHECKOUT_BASE = "{CHECKOUT_BASE}"',
+        f'FILE_BASELINE_SOURCE = "{FILE_BASELINE_SOURCE}"',
+        f'PRIOR_PAYLOAD_SHA256 = "{PRIOR_PAYLOAD_SHA256}"',
+        f'SOURCE = "{target_sha}"',
+    ):
+        if required_const not in runner_source:
+            raise ValueError(f"runner_constant_mismatch:{required_const}")
+
+    payload_b64 = base64.b64encode(zlib.compress(payload, 9)).decode()
+    op_readiness_b64 = base64.b64encode(
+        zlib.compress(operator_readiness_bytes, 9)
+    ).decode()
+    skeleton = runner_source.replace(
+        "from lifecycle import Lifecycle, PROCESS_PROBE", lifecycle_source, 1
+    )
+    has_self_skeleton = "_SELF_SKELETON_B64 = None" in skeleton
+    skeleton_b64 = (
+        base64.b64encode(zlib.compress(skeleton.encode(), 9)).decode()
+        if has_self_skeleton
+        else None
+    )
+
+    runner = (
+        skeleton.replace("PAYLOAD_B64 = None", "PAYLOAD_B64 = " + repr(payload_b64), 1)
+        .replace("PAYLOAD_SHA256 = None", "PAYLOAD_SHA256 = " + repr(digest), 1)
+        .replace(
+            "OPERATOR_READINESS_B64 = None",
+            "OPERATOR_READINESS_B64 = " + repr(op_readiness_b64),
+            1,
+        )
+        .replace(
+            "OPERATOR_READINESS_SHA256 = None",
+            "OPERATOR_READINESS_SHA256 = " + repr(OPERATOR_READINESS_SHA256),
+            1,
+        )
+    )
+    if has_self_skeleton:
+        runner = runner.replace(
+            "_SELF_SKELETON_B64 = None",
+            "_SELF_SKELETON_B64 = " + repr(skeleton_b64),
+            1,
+        )
+        reconstructed = (
+            zlib.decompress(base64.b64decode(skeleton_b64))
+            .decode()
+            .replace("PAYLOAD_B64 = None", "PAYLOAD_B64 = " + repr(payload_b64), 1)
+            .replace("PAYLOAD_SHA256 = None", "PAYLOAD_SHA256 = " + repr(digest), 1)
+            .replace(
+                "OPERATOR_READINESS_B64 = None",
+                "OPERATOR_READINESS_B64 = " + repr(op_readiness_b64),
+                1,
+            )
+            .replace(
+                "OPERATOR_READINESS_SHA256 = None",
+                "OPERATOR_READINESS_SHA256 = " + repr(OPERATOR_READINESS_SHA256),
+                1,
+            )
+            .replace(
+                "_SELF_SKELETON_B64 = None",
+                "_SELF_SKELETON_B64 = " + repr(skeleton_b64),
+                1,
+            )
+        )
+        if reconstructed != runner:
+            raise ValueError("self_skeleton_reconstruction_mismatch")
+    if "'''" in runner:
+        raise ValueError("runner_contains_triple_single_quotes")
+    runner_sha256 = hashlib.sha256(runner.encode()).hexdigest()
+
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "manifest.json").write_bytes(payload)
+    (output / "maintenance.py").write_text(runner)
+    (output / "LICENSE").write_bytes(license_bytes)
+    (output / "NOTICE").write_text(manifest["notice"] + "\n")
+
+    source_manifest = {
+        "schema": 2,
+        "base": CHECKOUT_BASE,
+        "checkout_base": CHECKOUT_BASE,
+        "file_baseline_source": FILE_BASELINE_SOURCE,
+        "source": target_sha,
+        "payload_sha256": digest,
+        "runner_sha256": runner_sha256,
+        "published": False,
+        "features": list(FEATURES),
+        "prior_overlay": {
+            "checkout_base": CHECKOUT_BASE,
+            "source": PRIOR_SOURCE,
+            "payload_sha256": PRIOR_PAYLOAD_SHA256,
+            "files": {
+                path: prior_overlay_files[path] for path in sorted(prior_overlay_files)
+            },
+        },
+        "files": {
+            path: {"old": files[path]["old"], "new": files[path]["new"]}
+            for path in sorted(files)
+        },
+    }
+    (output / "source-manifest.json").write_text(
+        json.dumps(source_manifest, indent=2) + "\n"
+    )
+
+    result = {
+        "base": CHECKOUT_BASE,
+        "checkout_base": CHECKOUT_BASE,
+        "file_baseline_source": FILE_BASELINE_SOURCE,
+        "files": len(files),
+        "payload_sha256": digest,
+        "prior_files": len(prior_overlay_files),
+        "prior_payload_sha256": PRIOR_PAYLOAD_SHA256,
+        "prior_source": PRIOR_SOURCE,
+        "published": False,
+        "runner_sha256": runner_sha256,
+        "source": target_sha,
+        "union_files": len(ALLOWED_PATHS),
+    }
+    (output / "receipt.json").write_bytes(canonical(result))
+    print(json.dumps(result, indent=2))
+    return result
+
+
+def build(core=None, output=None, *, baseline_core=None, target_sha=TARGET, reuse_payload_from=None):
+    if output is None:
+        raise ValueError("missing_output")
     if not isinstance(target_sha, str) or not SHA40_RE.fullmatch(target_sha):
         raise ValueError("invalid_target_sha_literal")
     if target_sha != TARGET:
         raise ValueError("unreviewed_target_sha")
+    if reuse_payload_from is not None:
+        if core is not None:
+            raise ValueError("mutually_exclusive_core_and_reuse_payload")
+        manifest, payload, license_bytes = _extract_reused_payload(
+            reuse_payload_from, target_sha
+        )
+        return _emit_candidate(
+            manifest, payload, license_bytes, Path(output), target_sha=target_sha
+        )
+    if core is None:
+        raise ValueError("missing_core_or_reuse_payload")
 
     target_repo = Path(core)
     baseline_repo = Path(baseline_core) if baseline_core is not None else target_repo
@@ -328,98 +569,9 @@ def build(core, output, *, baseline_core=None, target_sha=TARGET):
         "notice": PRIOR_NOTICE,
     }
     payload = canonical(manifest)
-    digest = hashlib.sha256(payload).hexdigest()
-
-    runner_source = Path(__file__).with_name("runner.py").read_text()
-    lifecycle_source = Path(__file__).with_name("lifecycle.py").read_text()
-    operator_readiness_bytes = Path(__file__).with_name(
-        "operator_readiness.py"
-    ).read_bytes()
-    if hashlib.sha256(operator_readiness_bytes).hexdigest() != OPERATOR_READINESS_SHA256:
-        raise ValueError("operator_readiness_sha256_mismatch")
-    for required_const in (
-        f'CHECKOUT_BASE = "{CHECKOUT_BASE}"',
-        f'FILE_BASELINE_SOURCE = "{FILE_BASELINE_SOURCE}"',
-        f'PRIOR_PAYLOAD_SHA256 = "{PRIOR_PAYLOAD_SHA256}"',
-        f'SOURCE = "{target_sha}"',
-    ):
-        if required_const not in runner_source:
-            raise ValueError(f"runner_constant_mismatch:{required_const}")
-
-    runner = (
-        runner_source.replace(
-            "from lifecycle import Lifecycle, PROCESS_PROBE", lifecycle_source
-        )
-        .replace(
-            "PAYLOAD_B64 = None",
-            "PAYLOAD_B64 = "
-            + repr(base64.b64encode(zlib.compress(payload, 9)).decode()),
-        )
-        .replace("PAYLOAD_SHA256 = None", "PAYLOAD_SHA256 = " + repr(digest))
-        .replace(
-            "OPERATOR_READINESS_B64 = None",
-            "OPERATOR_READINESS_B64 = "
-            + repr(
-                base64.b64encode(zlib.compress(operator_readiness_bytes, 9)).decode()
-            ),
-        )
-        .replace(
-            "OPERATOR_READINESS_SHA256 = None",
-            "OPERATOR_READINESS_SHA256 = " + repr(OPERATOR_READINESS_SHA256),
-        )
+    return _emit_candidate(
+        manifest, payload, license_bytes, Path(output), target_sha=target_sha
     )
-    runner_sha256 = hashlib.sha256(runner.encode()).hexdigest()
-
-    output.mkdir(parents=True, exist_ok=False)
-    (output / "manifest.json").write_bytes(payload)
-    (output / "maintenance.py").write_text(runner)
-    (output / "LICENSE").write_bytes(license_bytes)
-    (output / "NOTICE").write_text(manifest["notice"] + "\n")
-
-    source_manifest = {
-        "schema": 2,
-        "base": CHECKOUT_BASE,
-        "checkout_base": CHECKOUT_BASE,
-        "file_baseline_source": FILE_BASELINE_SOURCE,
-        "source": target_sha,
-        "payload_sha256": digest,
-        "runner_sha256": runner_sha256,
-        "published": False,
-        "features": list(FEATURES),
-        "prior_overlay": {
-            "checkout_base": CHECKOUT_BASE,
-            "source": PRIOR_SOURCE,
-            "payload_sha256": PRIOR_PAYLOAD_SHA256,
-            "files": {
-                path: prior_overlay_files[path] for path in sorted(prior_overlay_files)
-            },
-        },
-        "files": {
-            path: {"old": files[path]["old"], "new": files[path]["new"]}
-            for path in sorted(files)
-        },
-    }
-    (output / "source-manifest.json").write_text(
-        json.dumps(source_manifest, indent=2) + "\n"
-    )
-
-    result = {
-        "base": CHECKOUT_BASE,
-        "checkout_base": CHECKOUT_BASE,
-        "file_baseline_source": FILE_BASELINE_SOURCE,
-        "files": len(files),
-        "payload_sha256": digest,
-        "prior_files": len(prior_overlay_files),
-        "prior_payload_sha256": PRIOR_PAYLOAD_SHA256,
-        "prior_source": PRIOR_SOURCE,
-        "published": False,
-        "runner_sha256": runner_sha256,
-        "source": target_sha,
-        "union_files": len(ALLOWED_PATHS),
-    }
-    (output / "receipt.json").write_bytes(canonical(result))
-    print(json.dumps(result, indent=2))
-    return result
 
 
 if __name__ == "__main__":
@@ -427,8 +579,14 @@ if __name__ == "__main__":
     parser.add_argument(
         "--core",
         type=Path,
-        required=True,
+        default=None,
         help="Read-only target donor repository whose HEAD must equal --target-sha.",
+    )
+    parser.add_argument(
+        "--reuse-payload-from",
+        type=Path,
+        default=None,
+        help="Extract and verify the pinned Core payload from an existing embedded-runner.py instead of reading a donor Git checkout.",
     )
     parser.add_argument(
         "--baseline-core",
@@ -448,4 +606,5 @@ if __name__ == "__main__":
         args.output,
         baseline_core=args.baseline_core,
         target_sha=args.target_sha,
+        reuse_payload_from=args.reuse_payload_from,
     )

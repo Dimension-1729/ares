@@ -253,7 +253,7 @@ void main() {
       );
       expect(
         manifest['runner_sha256'],
-        'dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6',
+        'b98c949660a10a0e0c250375d12517914265fbbd485f2fb25263cfda0ddf296b',
       );
     },
   );
