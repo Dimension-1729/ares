@@ -570,6 +570,30 @@ class _NgChatViewState extends State<NgChatView>
     _transcriptNavigation++;
   }
 
+  /// Returns to the live tail and pins the viewport to the true last row.
+  ///
+  /// The timeline is prompt-scoped by construction, so "latest" on the
+  /// scrubber names the last *prompt* — but the landing must be the newest
+  /// message, not the prompt anchor (issue #562). The history-window reload
+  /// swaps the tail page in without touching the scroll offset, so the pin
+  /// has to happen after it lands; both the scrubber dialog and the
+  /// history-window banner route through here so the two surfaces agree.
+  void _jumpToLatest() {
+    _pauseReplyFollowing();
+    _followReply = true;
+    if (chat.viewingHistoryWindow) {
+      unawaited(
+        chat.returnToLatest().then((_) {
+          if (_scroll.hasClients) {
+            _scroll.jumpTo(_scroll.position.minScrollExtent);
+          }
+        }),
+      );
+    } else if (_scroll.hasClients) {
+      _scroll.jumpTo(_scroll.position.minScrollExtent);
+    }
+  }
+
   void _alignReplyStart() {
     if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
     final row = _transcriptRows[chat.transcriptItems.last.key]?.currentContext
@@ -4527,15 +4551,7 @@ class _NgChatViewState extends State<NgChatView>
       scroll: _scroll,
       reverse: true,
       onNavigate: _pauseReplyFollowing,
-      onLatest: () {
-        _pauseReplyFollowing();
-        _followReply = true;
-        if (chat.viewingHistoryWindow) {
-          unawaited(chat.returnToLatest());
-        } else if (_scroll.hasClients) {
-          _scroll.jumpTo(_scroll.position.minScrollExtent);
-        }
-      },
+      onLatest: _jumpToLatest,
       timelineEntries: () => [
         for (final entry in chat.timelinePrompts)
           (loadedId: entry.itemKey, rowId: entry.rowId, preview: entry.preview),
@@ -4587,7 +4603,7 @@ class _NgChatViewState extends State<NgChatView>
           if (chat.viewingHistoryWindow)
             NgHistoryWindowBanner(
               loading: chat.loadingHistory,
-              onJumpToLatest: () => unawaited(chat.returnToLatest()),
+              onJumpToLatest: _jumpToLatest,
             ),
           Expanded(
             child: NgStickyPromptOverlay(
