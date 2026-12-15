@@ -17832,6 +17832,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'متصفح الوكيل webview معاينة نقر كتابة أتمتة';
 
   @override
+  String get ng_auto_notifications_title => 'إشعارات الرسائل في Android Auto';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'أثناء اتصال Android Auto، تُرسَل الردود إلى السيارة لتُقرأ بصوت عالٍ مع إمكانية الرد صوتيًا، حتى عندما يكون Ares مفتوحًا على هذا الهاتف.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto سيارة قيادة رسائل قراءة بصوت عال رد صوتي إشعارات';
+
+  @override
   String get ng_agent_browser_settings_desc =>
       'يمكن لـ Hermes فتح صفحات الويب داخل Ares وقراءتها والنقر أو الكتابة فيها أثناء مشاهدتك. تعمل الصفحات في مساحة تخزين المتصفح الخاصة بـ Ares على هذا الجهاز. لا يرى Hermes كلمات المرور أو حقول البطاقات أبدًا، ويمكنك تولي التحكم في أي وقت.';
 

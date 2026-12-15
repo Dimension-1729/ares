@@ -13,6 +13,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../core/services/android_auto_notifications.dart';
 import '../core/services/android_share_intent_service.dart';
 import '../core/services/android_launch_intent_service.dart';
 import '../core/services/client_direct_voice.dart';
@@ -919,34 +920,21 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       _evictOverflowSettledRetained();
     }
     final label = chat.title.isEmpty ? ngL.ng_hermes_replied : chat.title;
-    if (_foreground) {
+    // As the main page: a projected car still gets its conversation (#252).
+    final route = AndroidAutoNotifications.replyRoute(
+      onScreen: _foreground,
+      stopped: chat.lastTurnInterrupted,
+      serverPush: ConnectorPush.instance.state.value.deliversRepliesFor(
+        gw.connection.id,
+      ),
+      failed: chat.lastTurnFailed,
+    );
+    if (route.skip case final reason?) {
       TurnNotificationService.recordAttempt(
         'reply',
         label,
         'skipped',
-        detail: 'Ares was on screen',
-      );
-      return;
-    }
-    if (chat.lastTurnInterrupted) {
-      TurnNotificationService.recordAttempt(
-        'reply',
-        label,
-        'skipped',
-        detail: 'the turn was stopped',
-      );
-      return;
-    }
-    if (ConnectorPush.instance.state.value.deliversRepliesFor(
-      gw.connection.id,
-    )) {
-      // hermes-mobile-app-connector pushes this reply from the server, even
-      // when this socket is asleep; one notification, not two.
-      TurnNotificationService.recordAttempt(
-        'reply',
-        label,
-        'skipped',
-        detail: 'server push delivers replies',
+        detail: reason,
       );
       return;
     }
@@ -989,6 +977,7 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
               sessionId: stored,
               connectionId: gw.connection.id,
               conversation: conversation,
+              carOnlyElse: route.carOnlyElse,
             ),
     );
     if (stored != null) gw.postedReplySessionIds.add(stored);

@@ -162,5 +162,8 @@
         <intent>
             <data android:scheme="http" />
         </intent>
+        <!-- Android Auto projection state (androidx.car.app CarConnection's
+             provider), read only to decide car conversation notifications. -->
+        <provider android:authorities="androidx.car.app.connection" />
     </queries>
 </manifest>

@@ -18093,6 +18093,18 @@ class AppLocalizationsPt extends AppLocalizations {
       'navegador agente webview pré-visualização clicar escrever automatizar';
 
   @override
+  String get ng_auto_notifications_title =>
+      'Notificações de mensagens no Android Auto';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'Enquanto o Android Auto estiver ligado, as respostas são enviadas para o carro para serem lidas em voz alta, com resposta por voz, mesmo com o Ares aberto neste telemóvel.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto carro condução mensagens ler em voz alta resposta por voz notificações';
+
+  @override
   String get ng_agent_browser_settings_desc =>
       'O Hermes pode abrir páginas web no Ares, lê-las e clicar ou escrever nelas enquanto observa. As páginas correm no armazenamento de navegador próprio do Ares neste dispositivo. O Hermes nunca vê palavras-passe nem campos de cartão, e pode assumir o controlo a qualquer momento.';
 
@@ -41011,6 +41023,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_agent_browser_search_terms =>
       'navegador agente webview visualização clicar digitar automatizar';
+
+  @override
+  String get ng_auto_notifications_title =>
+      'Notificações de mensagens no Android Auto';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'Enquanto o Android Auto estiver conectado, as respostas são enviadas para o carro para serem lidas em voz alta, com resposta por voz, mesmo com o Ares aberto neste celular.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto carro dirigir mensagens ler em voz alta resposta por voz notificações';
 
   @override
   String get ng_agent_browser_settings_desc =>

@@ -17334,6 +17334,17 @@ class AppLocalizationsJa extends AppLocalizations {
       'エージェント ブラウザー webview プレビュー クリック 入力 自動操作';
 
   @override
+  String get ng_auto_notifications_title => 'Android Auto のメッセージ通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'Android Auto に接続中は、このスマートフォンで Ares を開いていても、返信が車に送られて読み上げられ、音声で返信できます。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 車 運転 メッセージ 読み上げ 音声返信 通知';
+
+  @override
   String get ng_agent_browser_settings_desc =>
       'Hermes は Ares 内で Web ページを開き、見守りながら閲覧・クリック・入力できます。ページはこの端末上の Ares 独自のブラウザー領域で動作します。パスワードやカード欄は Hermes に決して見えず、いつでも操作を引き継げます。';
 

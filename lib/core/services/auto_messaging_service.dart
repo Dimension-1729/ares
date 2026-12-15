@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../parked_automotive.dart';
 import '../../nextgen/data/seen_chats.dart';
 import '../../nextgen/nextgen_preferences.dart';
+import 'android_auto_notifications.dart';
 import 'connection_manager.dart';
 import 'server_profile_switcher.dart';
 import 'connection_mutation_barrier.dart';
@@ -91,9 +92,17 @@ class AutoMessagingService {
       if (call.method == 'changed') {
         if (_ownsPlatform) _ownerAvailable = true;
         unawaited(drain());
+      } else if (call.method == 'carConnection' && _ownsPlatform) {
+        AndroidAutoNotifications.carProjected.value = call.arguments == true;
       }
     });
     unawaited(drain());
+    // Eager, not on the first reply: a reply that never posted left no
+    // channel behind, which hid why the car showed nothing (#252).
+    if (_ownsPlatform) {
+      unawaited(AndroidAutoNotifications.ensureChannel());
+      unawaited(AndroidAutoNotifications.refreshCarConnection());
+    }
   }
 
   Future<void> drain() {

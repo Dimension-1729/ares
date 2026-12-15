@@ -16965,6 +16965,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
 
   @override
+  String get ng_auto_notifications_title => 'Android Auto 消息通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      '连接 Android Auto 时，即使在此手机上打开了 Ares，回复也会发送到车上朗读，并可语音回复。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 汽车 驾驶 消息 朗读 语音回复 通知';
+
+  @override
   String get ng_agent_browser_settings_desc =>
       'Hermes 可在你观看的同时于 Ares 内打开网页、读取内容并进行点击或输入。网页运行在此设备上 Ares 独立的浏览器存储中。Hermes 永远不会看到密码或银行卡字段，且你可随时接管。';
 
@@ -38458,6 +38469,17 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
+
+  @override
+  String get ng_auto_notifications_title => 'Android Auto 消息通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      '连接 Android Auto 时，即使在此手机上打开了 Ares，回复也会发送到车上朗读，并可语音回复。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 汽车 驾驶 消息 朗读 语音回复 通知';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -59963,6 +59985,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_agent_browser_search_terms => '代理 瀏覽器 webview 預覽 點擊 輸入 自動化';
+
+  @override
+  String get ng_auto_notifications_title => 'Android Auto 訊息通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      '連接 Android Auto 時，即使在這支手機上開啟了 Ares，回覆也會傳送到車上朗讀，並可語音回覆。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 汽車 駕駛 訊息 朗讀 語音回覆 通知';
 
   @override
   String get ng_agent_browser_settings_desc =>

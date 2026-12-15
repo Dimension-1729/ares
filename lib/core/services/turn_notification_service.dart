@@ -17,6 +17,7 @@ import 'notification_prefs.dart';
 import 'server_profile_switcher.dart';
 import 'windows_toast_ledger.dart';
 import 'notification_approval_authority.dart';
+import 'android_auto_notifications.dart';
 import 'auto_messaging_service.dart';
 import 'connection_manager.dart';
 import 'connection_mutation_barrier.dart';
@@ -1214,9 +1215,14 @@ class TurnNotificationService {
     String? sessionId,
     String? connectionId,
     ConversationNotificationTarget? conversation,
+    String? carOnlyElse,
   }) async {
     if (!notificationKindEnabled(HermesNotificationKind.turnDone)) {
       recordAttempt('reply', title, 'skipped', detail: 'replies are off');
+      return;
+    }
+    if (carOnlyElse != null && !_carOnlyAdmitted(conversation)) {
+      recordAttempt('reply', title, 'skipped', detail: carOnlyElse);
       return;
     }
     final identity = _turnIdentity(
@@ -1256,8 +1262,32 @@ class TurnNotificationService {
             _ConversationPost.unavailable) {
       return;
     }
+    // A car-only alert never falls back to the phone shade.
+    if (carOnlyElse != null) {
+      recordAttempt('reply', title, 'skipped', detail: carOnlyElse);
+      return;
+    }
     await _post('reply', notification);
   }
+
+  /// Car-only replies: a projected car must be connected, and one session
+  /// gets one car conversation per burst even when both the NextGen chat and
+  /// the background session owner settle the same reply.
+  bool _carOnlyAdmitted(ConversationNotificationTarget? conversation) {
+    if (conversation == null || !AndroidAutoNotifications.carActive) {
+      return false;
+    }
+    final key =
+        '${conversation.data['connectionId']}\n${conversation.data['sessionId']}';
+    final now = DateTime.now().millisecondsSinceEpoch;
+    _carOnlyPostedAt.removeWhere((_, at) => now - at >= _carOnlyWindowMs);
+    if (_carOnlyPostedAt.containsKey(key)) return false;
+    _carOnlyPostedAt[key] = now;
+    return true;
+  }
+
+  static const _carOnlyWindowMs = 15000;
+  final Map<String, int> _carOnlyPostedAt = {};
 
   /// Posts an application-owned classic final as a native car conversation.
   ///
@@ -1273,9 +1303,14 @@ class TurnNotificationService {
     required ConversationNotificationTarget conversation,
     String? sessionId,
     String? connectionId,
+    String? carOnlyElse,
   }) async {
     if (!notificationKindEnabled(HermesNotificationKind.turnDone)) {
       recordAttempt('reply', title, 'skipped', detail: 'replies are off');
+      return true;
+    }
+    if (carOnlyElse != null && !_carOnlyAdmitted(conversation)) {
+      recordAttempt('reply', title, 'skipped', detail: carOnlyElse);
       return true;
     }
     final effectiveOrigin = origin ?? conversation.origin;
@@ -1313,7 +1348,8 @@ class TurnNotificationService {
     ConversationNotificationTarget conversation,
   ) async {
     if (defaultTargetPlatform != TargetPlatform.android ||
-        !AutoMessagingService.ownerAvailable) {
+        !AutoMessagingService.ownerAvailable ||
+        !AndroidAutoNotifications.conversationsAllowed) {
       return _ConversationPost.unavailable;
     }
     if (!_initialized) await ensureInitialized(refreshPermission: false);

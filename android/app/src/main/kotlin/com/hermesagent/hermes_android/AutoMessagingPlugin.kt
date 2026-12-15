@@ -1,5 +1,7 @@
 package com.hermesagent.hermes_android
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodChannel
@@ -8,6 +10,8 @@ import io.flutter.plugin.common.MethodChannel
 internal class AutoMessagingPlugin : FlutterPlugin {
     private var channel: MethodChannel? = null
     private var attached = false
+    private var context: Context? = null
+    private var carWatch: BroadcastReceiver? = null
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         attached = true
         val c = binding.applicationContext
@@ -21,9 +25,14 @@ internal class AutoMessagingPlugin : FlutterPlugin {
                 try {
                     check(attached) { "Detached conversation owner" }
                     val args = call.arguments as? Map<*, *> ?: emptyMap<Any, Any>()
+                    if (call.method == "carConnected") {
+                        CarProjection.read(c) { result.success(it) }
+                        return@setMethodCallHandler
+                    }
                     result.success(when (call.method) {
                         "ticket" -> HermesAutoNotifications.ticket(c, args)
                         "show" -> HermesAutoNotifications.post(c, args)
+                        "ensureChannel" -> HermesAutoNotifications.ensureChannel(c, args["channelLabel"] as? String)
                         "claim" -> HermesAutoNotifications.claim(c)
                         "current" -> HermesAutoNotifications.current(c, args["token"] as String)
                         "cancel" -> { HermesAutoNotifications.cancel(c, (args["id"] as Number).toInt()); null }
@@ -34,9 +43,17 @@ internal class AutoMessagingPlugin : FlutterPlugin {
                 } catch (_: Exception) { result.error("auto_unavailable", "Conversation action unavailable. Open Ares to review; do not resend an uncertain reply.", null) }
             }
         }
+        // Projection changes reach this engine's Dart owner (#252).
+        context = c
+        carWatch = CarProjection.watch(c) { connected ->
+            if (attached) channel?.invokeMethod("carConnection", connected)
+        }
     }
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         attached = false
+        carWatch?.let { receiver -> runCatching { context?.unregisterReceiver(receiver) } }
+        carWatch = null
+        context = null
         channel?.let { synchronized(channels) { channels.remove(it) }; it.setMethodCallHandler(null) }
         channel = null
     }

@@ -11,6 +11,7 @@ import '../../core/free_models/free_models_entry.dart';
 import '../../core/free_models/free_models_page.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/parked_automotive.dart';
+import '../../core/services/android_auto_notifications.dart';
 import '../../core/services/android_share_intent_service.dart';
 import '../../core/services/android_launch_intent_service.dart';
 import '../../core/models/hermes_project.dart';
@@ -945,34 +946,23 @@ class _NgMainPageState extends State<_NgMainContent>
     }
     unawaited(_sessions?.refresh());
     final label = chat.title.isEmpty ? ngL.ng_hermes_replied : chat.title;
-    if (_foreground && _plainChatVisible && identical(chat, _chat)) {
+    // On screen, stopped, or server push (hermes-mobile-app-connector) owning
+    // the phone alert: nothing for the shade, but a projected car still gets
+    // its readable conversation (#252).
+    final route = AndroidAutoNotifications.replyRoute(
+      onScreen: _foreground && _plainChatVisible && identical(chat, _chat),
+      stopped: chat.lastTurnInterrupted,
+      serverPush: ConnectorPush.instance.state.value.deliversRepliesFor(
+        chat.gateway.connection.id,
+      ),
+      failed: chat.lastTurnFailed,
+    );
+    if (route.skip case final reason?) {
       TurnNotificationService.recordAttempt(
         'reply',
         label,
         'skipped',
-        detail: 'Ares was on screen',
-      );
-      return;
-    }
-    if (chat.lastTurnInterrupted) {
-      TurnNotificationService.recordAttempt(
-        'reply',
-        label,
-        'skipped',
-        detail: 'the turn was stopped',
-      );
-      return;
-    }
-    if (ConnectorPush.instance.state.value.deliversRepliesFor(
-      chat.gateway.connection.id,
-    )) {
-      // hermes-mobile-app-connector pushes this reply from the server, even
-      // when this socket is asleep; one notification, not two.
-      TurnNotificationService.recordAttempt(
-        'reply',
-        label,
-        'skipped',
-        detail: 'server push delivers replies',
+        detail: reason,
       );
       return;
     }
@@ -1021,6 +1011,7 @@ class _NgMainPageState extends State<_NgMainContent>
               sessionId: stored,
               connectionId: connectionId,
               conversation: conversation,
+              carOnlyElse: route.carOnlyElse,
             ),
     );
     if (stored != null) chat.gateway.postedReplySessionIds.add(stored);
