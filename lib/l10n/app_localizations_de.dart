@@ -5755,6 +5755,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zeigt \$…\$ und \$\$…\$\$ in Antworten als gesetzte Formeln. Aus zeigt den Quelltext unverändert.';
 
   @override
+  String get ng_render_session_links => 'Sitzungslinks im Chat öffnen';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Macht @session:-Erwähnungen und Sitzungslinks in Antworten antippbar. Sie öffnen sich nur auf diesem Gateway und Profil.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Diese Sitzung gehört zum Profil $profile. Wechsle zu diesem Profil, um sie zu öffnen.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Diese Sitzung ist noch nicht verfügbar. Wenn sie noch läuft, versuche es erneut, sobald sie fertig ist.';
+
+  @override
   String get ng_bubbles_title => 'Agenten-Bubbles';
 
   @override

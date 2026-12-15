@@ -20,7 +20,6 @@ import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:markdown/markdown.dart' as md;
 
 import '../../core/agent_browser/agent_browser_annotate_models.dart';
 import '../../core/agent_browser/agent_browser_platform.dart';
@@ -118,6 +117,7 @@ import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
 import '../data/sidebar_agents.dart';
+import '../data/session_links.dart';
 import '../data/silent_reply.dart';
 import '../data/agent_activity_feed.dart';
 import '../data/slash_catalog.dart';
@@ -129,6 +129,7 @@ import 'model_sheet.dart';
 import 'provider_logos.dart';
 import '../data/model_capabilities.dart';
 import 'nextgen_scope.dart';
+import 'session_link_open.dart';
 import 'project_greeting.dart';
 import 'session_dock.dart';
 import 'composer_primitives.dart';
@@ -5837,64 +5838,6 @@ String ngCapShown(String text) => text.length <= ngShownChars
     ? text
     : '${text.substring(0, ngShownChars)}\n…';
 
-final _sessionIdPattern = RegExp(r'^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$');
-
-bool _validSessionId(String id) =>
-    id.length <= 128 && _sessionIdPattern.hasMatch(id);
-
-class _SessionChipSyntax extends md.InlineSyntax {
-  _SessionChipSyntax()
-    : super(r'@session:([A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)');
-
-  @override
-  bool tryMatch(md.InlineParser parser, [int? startMatchPos]) {
-    startMatchPos ??= parser.pos;
-    final match = pattern.matchAsPrefix(parser.source, startMatchPos);
-    if (match == null) return false;
-    final id = match[1]!;
-    if (!_validSessionId(id) ||
-        (match.start > 0 &&
-            RegExp(
-              r'[A-Za-z0-9_@]',
-            ).hasMatch(parser.source[match.start - 1]))) {
-      return false;
-    }
-    parser.writeText();
-    parser.addNode(
-      md.Element.text('a', match[0]!)
-        ..attributes['href'] = 'conduit://session/$id',
-    );
-    parser.consume(match[0]!.length);
-    return true;
-  }
-
-  @override
-  bool onMatch(md.InlineParser parser, Match match) => true;
-}
-
-({String id, String? profile})? _sessionLink(String? href) {
-  if (href == null ||
-      !RegExp(r'^conduit://session/[A-Za-z0-9._-]+(?:\?|$)').hasMatch(href)) {
-    return null;
-  }
-  final uri = Uri.tryParse(href);
-  if (uri == null ||
-      uri.scheme != 'conduit' ||
-      uri.host != 'session' ||
-      uri.userInfo.isNotEmpty ||
-      uri.hasPort ||
-      uri.hasFragment ||
-      uri.pathSegments.length != 1 ||
-      !_validSessionId(uri.pathSegments.single) ||
-      uri.queryParametersAll.keys.any((key) => key != 'profile') ||
-      (uri.queryParametersAll['profile']?.length ?? 0) > 1) {
-    return null;
-  }
-  final profile = uri.queryParameters['profile'];
-  if (profile != null && !_validSessionId(profile)) return null;
-  return (id: uri.pathSegments.single, profile: profile);
-}
-
 class _AssistantBlock extends StatefulWidget {
   const _AssistantBlock({
     super.key,
@@ -5987,58 +5930,29 @@ class _AssistantBlockState extends State<_AssistantBlock> {
       reading?.terminalFont,
       reading?.embedMode,
       isFinal,
+      nextGenSessionLinksInChat.value,
     );
     if (look != _proseLook) {
       _prose.clear();
       _proseLook = look;
     }
     final used = <String>{};
+    final sessionLinks = nextGenSessionLinksInChat.value;
     Widget parse(String text) => NgMarkdownProse(
+      // A new key re-parses when the session-links switch flips.
+      key: ValueKey(sessionLinks),
       text: text,
-      inlineSyntaxes: [_SessionChipSyntax()],
+      inlineSyntaxes: [if (sessionLinks) NgSessionChipSyntax()],
       onTapLink: (href) {
         if (_openDelivered(href)) return;
-        final target = _sessionLink(href);
-        if (target != null) {
-          final scope = NgScope.of(context);
-          final currentProfile = scope.gateway.profile;
-          final profile = target.profile ?? currentProfile;
-          if (profile == currentProfile) {
-            final open = widget.onOpenSessionId;
-            if (open != null) {
-              open(target.id);
-              return;
-            }
+        if (nextGenSessionLinksInChat.value) {
+          final target = ngParseSessionLink(href);
+          if (target != null) {
+            unawaited(
+              ngOpenSessionLink(context, target, open: widget.onOpenSessionId),
+            );
+            return;
           }
-          unawaited(
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => NgScope(
-                  connManager: scope.connManager,
-                  gateway: scope.gateway,
-                  connections: scope.connections,
-                  switchTo: scope.switchTo,
-                  addGateway: scope.addGateway,
-                  signOut: scope.signOut,
-                  reload: scope.reload,
-                  signInAgain: scope.signInAgain,
-                  switchServerProfile: scope.switchServerProfile,
-                  testProfileLoader: scope.testProfileLoader,
-                  onTurnActivityChanged: scope.onTurnActivityChanged,
-                  localRuntime: scope.localRuntime,
-                  useLocalConnection: scope.useLocalConnection,
-                  child: BotChatPage(
-                    connection: scope.connection,
-                    storedId: target.id,
-                    title: target.id,
-                    profile: profile ?? '',
-                    reportActivity: false,
-                  ),
-                ),
-              ),
-            ),
-          );
-          return;
         }
         // Web links only: handing any other scheme to the system makes
         // Windows offer the Store ("get an app to open this link").
@@ -6363,11 +6277,15 @@ class _AssistantBlockState extends State<_AssistantBlock> {
               // One SelectionArea spans the whole reply so a single drag can
               // select across paragraphs, lists and code fences — as much of
               // the response as the user wants, not just one block.
-              TranscriptSelectionArea(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: _content(c, item),
+              ValueListenableBuilder<bool>(
+                // Settings > Open session links in chat, both ways (#498).
+                valueListenable: nextGenSessionLinksInChat,
+                builder: (context, _, _) => TranscriptSelectionArea(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: _content(c, item),
+                  ),
                 ),
               ),
             if (widget.onShowAllAssistant != null)

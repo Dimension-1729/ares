@@ -488,6 +488,15 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
               builder: (_) => NgTypesetMathsSetting(prefs: scope.prefs),
             ),
             SettingsItem(
+              id: 'ng.chat.sessionLinks',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_render_session_links,
+              summary: (l) => l.ng_render_session_links_hint,
+              terms: (l) =>
+                  '${l.ng_render_session_links_hint} workstream conduit',
+              builder: (_) => NgSessionLinksSetting(prefs: scope.prefs),
+            ),
+            SettingsItem(
               id: 'ng.chat.reopen',
               category: SettingsCategory.chat,
               title: (l) => l.settings_reopen_chat,

@@ -2318,6 +2318,18 @@
   "ng_highlight_replies_hint": "Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.",
   "ng_render_typeset_maths": "Typeset maths (LaTeX)",
   "ng_render_typeset_maths_hint": "Show $…$ and $$…$$ in replies as formatted equations. Off shows the source as written.",
+  "ng_render_session_links": "Open session links in chat",
+  "ng_render_session_links_hint": "Make @session: mentions and session links in replies tappable. They open only on this gateway and profile.",
+  "ng_render_session_other_profile": "This session is in the {profile} profile. Switch to that profile to open it.",
+  "@ng_render_session_other_profile": {
+    "description": "Toast when a tapped session link names another server profile. The app never switches profile on its own. profile is the raw profile name.",
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_render_session_not_available": "This session isn't available yet. If it's still running, try again when it finishes.",
   "ng_bubbles_title": "Agent bubbles",
   "ng_bubbles_subtitle": "Show floating bubbles for pinned agents when Ares is minimised. Tap a bubble to open a quick chat over other apps.",
   "ng_bubbles_none_pinned": "No agents pinned yet. Pin agents from the Agents menu to show them as bubbles.",

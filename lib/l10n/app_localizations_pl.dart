@@ -5749,6 +5749,22 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pokazuje \$…\$ i \$\$…\$\$ w odpowiedziach jako sformatowane wzory. Po wyłączeniu widać kod źródłowy bez zmian.';
 
   @override
+  String get ng_render_session_links => 'Otwieraj linki do sesji w czacie';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Sprawia, że wzmianki @session: i linki do sesji w odpowiedziach można stuknąć. Otwierają się tylko na tej bramie i w tym profilu.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Ta sesja jest w profilu $profile. Przełącz się na ten profil, aby ją otworzyć.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Ta sesja nie jest jeszcze dostępna. Jeśli nadal trwa, spróbuj ponownie po jej zakończeniu.';
+
+  @override
   String get ng_bubbles_title => 'Bąbelki agentów';
 
   @override

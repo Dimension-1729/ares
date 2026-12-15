@@ -5563,6 +5563,22 @@ class AppLocalizationsJa extends AppLocalizations {
       '返信内の \$…\$ と \$\$…\$\$ を整形された数式で表示します。オフにするとソースをそのまま表示します。';
 
   @override
+  String get ng_render_session_links => 'チャット内のセッションリンクを開く';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '返信内の @session: メンションとセッションリンクをタップできるようにします。このゲートウェイとプロファイルでのみ開きます。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'このセッションは $profile プロファイルにあります。開くにはそのプロファイルに切り替えてください。';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'このセッションはまだ利用できません。実行中の場合は、終了してからもう一度お試しください。';
+
+  @override
   String get ng_bubbles_title => 'エージェントバブル';
 
   @override

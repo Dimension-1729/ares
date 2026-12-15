@@ -175,13 +175,19 @@ void main() {
     );
     await tester.pump();
     _tapLink(tester, 'Open W5');
+    await tester.pump();
     _tapLink(tester, '@session:local-123');
+    await tester.pump();
     expect(opened, ['local-123', 'local-123']);
     await tester.pump();
     await tester.pump();
+    // One availability check per tap, then each opened chat's history load
+    // (#498): both on the same history channel, current profile only.
     expect(
-      requests.where((uri) => uri.path.endsWith('/sessions/local-123/messages')),
-      hasLength(2),
+      requests.where(
+        (uri) => uri.path.endsWith('/sessions/local-123/messages'),
+      ),
+      hasLength(4),
     );
     expect(
       targets.first.items.whereType<NgAssistantItem>().single.text,
@@ -189,7 +195,9 @@ void main() {
     );
     expect(_tappableLink(tester, '@session:code'), isFalse);
     expect(_tappableLink(tester, '@session:not-a-chip'), isFalse);
-    final markdown = tester.widget<MarkdownBody>(find.byType(MarkdownBody).first);
+    final markdown = tester.widget<MarkdownBody>(
+      find.byType(MarkdownBody).first,
+    );
     for (final href in [
       'conduit://session/../other',
       'conduit://session/local-123/extra',
@@ -201,15 +209,14 @@ void main() {
       markdown.onTapLink!('', href, '');
     }
     expect(opened, ['local-123', 'local-123']);
+    // Another profile is never switched to or opened: it only explains.
+    final before = requests.length;
     markdown.onTapLink!('', 'conduit://session/local-456?profile=other', '');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    final page = tester.widget<BotChatPage>(find.byType(BotChatPage));
-    expect(page.storedId, 'local-456');
-    expect(page.profile, 'other');
-    expect(page.reportActivity, isFalse);
-    expect(page.connection.id, connection.id);
-    expect(page.connection.host, connection.host);
+    expect(find.byType(BotChatPage), findsNothing);
+    expect(find.textContaining('other profile'), findsOneWidget);
+    expect(requests.length, before);
     expect(opened, ['local-123', 'local-123']);
     await tester.pumpWidget(const SizedBox());
     for (final target in targets) {

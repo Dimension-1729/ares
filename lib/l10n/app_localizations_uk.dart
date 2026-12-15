@@ -5733,6 +5733,22 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показує \$…\$ і \$\$…\$\$ у відповідях як зверстані формули. Якщо вимкнено, видно вихідний текст.';
 
   @override
+  String get ng_render_session_links => 'Відкривати посилання на сеанси в чаті';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Робить згадки @session: і посилання на сеанси у відповідях натискними. Вони відкриваються лише на цьому шлюзі та в цьому профілі.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Цей сеанс у профілі $profile. Перейдіть до цього профілю, щоб відкрити його.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Цей сеанс поки недоступний. Якщо він ще триває, спробуйте знову, коли він завершиться.';
+
+  @override
   String get ng_bubbles_title => 'Бульбашки агентів';
 
   @override

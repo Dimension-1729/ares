@@ -5698,6 +5698,22 @@ class AppLocalizationsAr extends AppLocalizations {
       'اعرض ‎\$…\$‎ و‎\$\$…\$\$‎ في الردود كمعادلات منسّقة. عند الإيقاف يظهر النص المصدر كما هو.';
 
   @override
+  String get ng_render_session_links => 'فتح روابط الجلسات في المحادثة';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'اجعل إشارات ‎@session:‎ وروابط الجلسات في الردود قابلة للنقر. تُفتح على هذه البوابة وهذا الملف الشخصي فقط.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'هذه الجلسة في الملف الشخصي $profile. انتقل إلى ذلك الملف لفتحها.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'هذه الجلسة غير متاحة بعد. إذا كانت لا تزال قيد التشغيل، فحاول مرة أخرى عند انتهائها.';
+
+  @override
   String get ng_bubbles_title => 'فقاعات الوكلاء';
 
   @override

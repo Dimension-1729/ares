@@ -9573,6 +9573,30 @@ abstract class AppLocalizations {
   /// **'Show \$…\$ and \$\$…\$\$ in replies as formatted equations. Off shows the source as written.'**
   String get ng_render_typeset_maths_hint;
 
+  /// No description provided for @ng_render_session_links.
+  ///
+  /// In en, this message translates to:
+  /// **'Open session links in chat'**
+  String get ng_render_session_links;
+
+  /// No description provided for @ng_render_session_links_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make @session: mentions and session links in replies tappable. They open only on this gateway and profile.'**
+  String get ng_render_session_links_hint;
+
+  /// Toast when a tapped session link names another server profile. The app never switches profile on its own. profile is the raw profile name.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is in the {profile} profile. Switch to that profile to open it.'**
+  String ng_render_session_other_profile(String profile);
+
+  /// No description provided for @ng_render_session_not_available.
+  ///
+  /// In en, this message translates to:
+  /// **'This session isn\'t available yet. If it\'s still running, try again when it finishes.'**
+  String get ng_render_session_not_available;
+
   /// No description provided for @ng_bubbles_title.
   ///
   /// In en, this message translates to:
