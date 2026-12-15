@@ -1,3 +1,9 @@
+## 5.3.10 public release preparation — base 6057 (pending CI, builds and store gates)
+
+- **Sidebar shortcuts:** choose what the four sidebar tiles above More and Settings open (long-press, or Settings › Chat & sessions).
+- **Run when idle on sign-in dashboards:** the gateway cross-check accepts the SSH-confirmed gateway when the dashboard hides `gateway_pid` behind sign-in.
+- Prepared identity `5.3.10+6057` for every platform. Windows uses `5.3.10.0` (`ares.iss` `5.3.10`). Reserved codes `60571`–`60574`, `60579` and `1000006057` stay above `5.3.9` (`6056*`) and `5.3.8` (`6055*`).
+
 ## 5.3.9 public release preparation — base 6056 (pending CI, builds and store gates)
 
 - **Server maintenance › Run when idle:** queue the group-chat Core update so the server installs it by itself once no chats or tasks are running (5-minute checks, automatic rollback on a failed post-check, 7-day expiry, cancellable, self-removing scheduler job). Payload unchanged; runner rebuilt.
@@ -93,6 +99,20 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.10] - 2026-12-15
+
+Prepared for release (`5.3.10+6057`, pending CI, builds and store gates) for
+every platform. Windows uses `5.3.10.0` (`ares.iss` `5.3.10`). Reserved Android
+codes `60571`/`60572`/`60573`, `60574`, `60579` and `1000006057` strictly
+exceed `5.3.9` (`6056*`) and `5.3.8` (`6055*`).
+
+### Added
+- **Sidebar shortcuts:** choose what the four sidebar shortcut tiles open,
+  including Kanban and Agents. More and Settings stay fixed.
+
+### Fixed
+- **Run when idle** now appears for servers whose dashboard requires sign-in.
 
 ## [5.3.9] - 2026-12-15
 

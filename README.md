@@ -157,20 +157,20 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.9** (base build **6056**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.3.9**:
+**5.3.10** (base build **6057**) is prepared for release (pending CI, signed
+builds and store gates) for every platform. In **5.3.10**:
 
-- Server maintenance can queue the group-chat Core update with **Run when
-  idle**: your server checks every 5 minutes, installs the update once no
-  chats or tasks are running, and removes the job afterwards. See
-  [Server installs from Ares](#server-installs-from-ares).
+- Choose what the four sidebar shortcuts open, such as Kanban or Agents:
+  long-press a shortcut, or go to **Settings › Chat & sessions › Sidebar
+  shortcuts**. More and Settings always stay.
+- **Run when idle** now appears for servers whose dashboard needs sign-in.
 
-Windows uses `5.3.9.0` (`ares.iss` `5.3.9`). The Android codes reserved from
-base `6056` (`60561`/`60562`/`60563`, full-runtime ARM64 **60564**, Play phone
-bundle **60569**, Play Automotive bundle `1000006056`) are all strictly above
-`5.3.8` (`6055*`), `5.3.7` (`6054*`) and earlier builds (historical minimum
-`2127` preserved). Do not distribute an unsplit installed code `6056` as an
-upgrade. See [5.3.9 release notes](docs/releases/5.3.9.md).
+Windows uses `5.3.10.0` (`ares.iss` `5.3.10`). The Android codes reserved from
+base `6057` (`60571`/`60572`/`60573`, full-runtime ARM64 **60574**, Play phone
+bundle **60579**, Play Automotive bundle `1000006057`) are all strictly above
+`5.3.9` (`6056*`), `5.3.8` (`6055*`) and earlier builds (historical minimum
+`2127` preserved). Do not distribute an unsplit installed code `6057` as an
+upgrade. See [5.3.10 release notes](docs/releases/5.3.10.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -503,6 +503,16 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.3.10
+
+- **Sidebar shortcuts:** the four tiles above More and Settings can open
+  whatever you use most: Scheduled, Insights, Capabilities, Discover, Agents,
+  Kanban, Projects, Archived chats, Memory, Skills or Models. Long-press a
+  tile, or go to **Settings › Chat & sessions › Sidebar shortcuts**.
+- **Run when idle** now appears when your server's dashboard needs sign-in.
+
+See [5.3.10 release notes](docs/releases/5.3.10.md).
+
 ## What's new in v5.3.9
 
 - **Run when idle:** Server maintenance can wait until your server has
@@ -520,18 +530,6 @@ See [5.3.9 release notes](docs/releases/5.3.9.md).
   Server plugins.
 
 See [5.3.8 release notes](docs/releases/5.3.8.md).
-
-## What's new in v5.3.7
-
-- **Enter sends, every time (Mac and Windows):** text typed into an empty
-  message box now sends on Enter, group chats send on Enter too, and
-  Shift+Enter adds a new line.
-- **"Enter adds a new line" setting:** under Keyboard shortcuts in Settings;
-  with it on, Ctrl+Enter or Cmd+Enter sends.
-- **Send button spacing:** the send button no longer touches the edge of the
-  message box.
-
-See [5.3.7 release notes](docs/releases/5.3.7.md).
 
 ## Features
 
