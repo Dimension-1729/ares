@@ -17838,6 +17838,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'agent browser webview preview click type automate';
 
   @override
+  String get ng_auto_notifications_title =>
+      'Android Auto message notifications';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'While Android Auto is connected, replies are sent to the car to be read aloud, with voice reply, even when Ares is open on this phone.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto car driving messages read aloud voice reply notifications';
+
+  @override
   String get ng_agent_browser_settings_desc =>
       'Hermes can open web pages inside Ares, read them and click or type in them while you watch. Pages run in Ares’s own browser storage on this device. Hermes never sees passwords or card fields, and you can take over at any time.';
 

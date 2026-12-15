@@ -29160,6 +29160,24 @@ abstract class AppLocalizations {
   /// **'agent browser webview preview click type automate'**
   String get ng_agent_browser_search_terms;
 
+  /// No description provided for @ng_auto_notifications_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Android Auto message notifications'**
+  String get ng_auto_notifications_title;
+
+  /// No description provided for @ng_auto_notifications_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'While Android Auto is connected, replies are sent to the car to be read aloud, with voice reply, even when Ares is open on this phone.'**
+  String get ng_auto_notifications_hint;
+
+  /// No description provided for @ng_auto_notifications_search_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'android auto car driving messages read aloud voice reply notifications'**
+  String get ng_auto_notifications_search_terms;
+
   /// No description provided for @ng_agent_browser_settings_desc.
   ///
   /// In en, this message translates to:

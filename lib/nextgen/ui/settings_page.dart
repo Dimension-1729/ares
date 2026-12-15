@@ -17,6 +17,7 @@ import '../../core/models/connection.dart';
 import '../../core/screens/model_picker_settings_screen.dart';
 import '../../core/screens/settings_screen.dart';
 import '../../core/settings/settings_browser.dart';
+import '../../core/services/android_auto_notifications.dart';
 import '../../core/services/notification_prefs.dart';
 import '../../core/services/session_source_filter_preference.dart';
 import '../../core/services/verbose_mode_preference.dart';
@@ -41,6 +42,7 @@ import 'host_browser_page.dart';
 import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
 import 'agent_browser_settings.dart';
+import 'android_auto_settings.dart';
 import 'phone_use_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
@@ -547,6 +549,17 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 // The NextGen notification panel lost its mount when settings
                 // moved into scoped categories (only Classic registered one).
                 builder: (_) => const NgNotificationSettings(),
+              ),
+            if (AndroidAutoNotifications.available)
+              SettingsItem(
+                id: 'ng.notifications.androidAuto',
+                category: SettingsCategory.notifications,
+                title: (l) => l.ng_auto_notifications_title,
+                summary: (l) => l.ng_auto_notifications_hint,
+                terms: (l) => l.ng_auto_notifications_search_terms,
+                builder: (_) => AndroidAutoNotificationsSettingsCard(
+                  preferences: scope.prefs,
+                ),
               ),
             if (!isParkedAutomotive)
               SettingsItem(
