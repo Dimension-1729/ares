@@ -2015,6 +2015,9 @@ class NgChatController extends ChangeNotifier
             if (result[key] case final String alias) alias,
         ],
       );
+      for (final key in const ['stored_session_id', 'resumed']) {
+        if (result[key] case final String alias) _adoptContinuationId(alias);
+      }
       final wasRunning = running;
       running = result['running'] == true;
       _restoreTurnClock(result);
@@ -2171,6 +2174,7 @@ class NgChatController extends ChangeNotifier
     final stored = raw['stored_session_id'];
     if (stored is String && stored.trim().isNotEmpty) {
       kanban.setChat(primaryId: storedId, aliases: [stored]);
+      _adoptContinuationId(stored);
     }
     _adoptQueueState(raw);
   }
@@ -3468,10 +3472,7 @@ class NgChatController extends ChangeNotifier
       case 'notice':
         final message = s('message')?.trim();
         if (message != null && message.isNotEmpty) {
-          _observeDelegationCompletion({
-            'role': 'user',
-            'content': message,
-          });
+          _observeDelegationCompletion({'role': 'user', 'content': message});
           _addNotice(message);
         }
       case 'error':
@@ -3520,6 +3521,7 @@ class NgChatController extends ChangeNotifier
         if (id != null) {
           gateway.forgetRequest(id);
           if (request?.request.id == id) request = null;
+          _surfacePendingRequest();
         }
       case 'approval.cancelled':
         final cancelled = ApprovalCancelledEvent.fromEvent(event);
@@ -3539,6 +3541,7 @@ class NgChatController extends ChangeNotifier
           if (matches) {
             gateway.forgetRequest(reqId);
             request = null;
+            _surfacePendingRequest();
             gateway.noteChatActivityChanged();
           }
         }
@@ -3999,6 +4002,7 @@ class NgChatController extends ChangeNotifier
   void forgetRequest(String id) {
     if (request?.request.id != id) return;
     request = null;
+    _surfacePendingRequest();
     gateway.noteChatActivityChanged();
     _changed();
   }
@@ -4008,7 +4012,10 @@ class NgChatController extends ChangeNotifier
       return;
     }
     final id = req.sessionId;
-    if (id == null || (id != runtimeId && id != storedId)) return;
+    if (id == null ||
+        (id != runtimeId && id != storedId && !_continuationIds.contains(id))) {
+      return;
+    }
     if (PhoneToolRequestBroker.handles(req)) {
       _acceptPhoneTool(req);
       return;
@@ -5723,11 +5730,40 @@ class NgChatController extends ChangeNotifier
       );
       ok = true;
     }
+    // Not sent: the card stays so "try again" can (#531).
+    if (!ok) return false;
     gateway.forgetRequest(current.request.id);
     request = null;
+    _surfacePendingRequest();
     gateway.noteChatActivityChanged();
     _changed();
     return ok;
+  }
+
+  /// Session ids the gateway moved this chat to (context compression):
+  /// prompts naming one are still this chat's (#531).
+  final Set<String> _continuationIds = {};
+
+  void _adoptContinuationId(String raw) {
+    final id = raw.trim();
+    if (id.isEmpty || id == storedId || !_continuationIds.add(id)) return;
+    if (_continuationIds.length > 16) {
+      _continuationIds.remove(_continuationIds.first);
+    }
+    // A prompt that arrived under the new id before this chat knew it.
+    _surfacePendingRequest();
+  }
+
+  /// Shows the next request this chat still owes an answer to, once the one
+  /// on screen is gone: a second prompt that arrived meanwhile replaced or
+  /// queued behind it and must not be lost (#531).
+  void _surfacePendingRequest() {
+    if (request != null || _disposed) return;
+    for (final pending in gateway.openRequests.values.toList()) {
+      if (PhoneToolRequestBroker.handles(pending)) continue;
+      _onServerRequest(pending);
+      if (request != null) return;
+    }
   }
 
   final Set<String> _acknowledgedApprovals = <String>{};

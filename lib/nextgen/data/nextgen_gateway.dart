@@ -1013,8 +1013,10 @@ class NextGenGateway extends ChangeNotifier {
         p['id']?.toString().trim() ??
         '';
     if (id.isEmpty) return false;
-    if (openRequests.containsKey(id) || _dropped.containsKey(id)) return false;
+    if (openRequests.containsKey(id)) return false;
     if (_events.isClosed) return false;
+    // One a dropped socket took is redelivered here: still open (#531).
+    _dropped.remove(id);
     final request = GatewayServerRequest.synthetic(
       id: id,
       method: 'clarify',
@@ -1026,7 +1028,10 @@ class NextGenGateway extends ChangeNotifier {
     final wrapped = NgServerRequest(request);
     openRequests[id] = wrapped;
     if (!_requests.isClosed) _requests.add(wrapped);
-    if (!_disposed) notifyListeners();
+    if (!_disposed) {
+      notifyListeners();
+      noteChatActivityChanged();
+    }
     return true;
   }
 
@@ -1038,14 +1043,33 @@ class NextGenGateway extends ChangeNotifier {
     Map<String, dynamic> result, {
     bool Function()? maySend,
   }) {
-    final socket = _ws;
+    final socket = this.socket;
     if (socket == null || !socket.isConnected) return false;
-    final answer = result['answer']?.toString() ?? '';
-    unawaited(
-      socket
-          .respondToClarify(requestId: id, answer: answer, maySend: maySend)
-          .then<void>((_) {}, onError: (_, _) {}),
-    );
+    // A stock batch (`questions[]`) is answered per question with its qid;
+    // reading only `answer` sent one empty reply for the whole batch (#531).
+    final answers = result['answers'];
+    final List<({String? questionId, String answer})> replies =
+        answers is Map && answers.isNotEmpty
+        ? [
+            for (final entry in answers.entries)
+              (
+                questionId: entry.key.toString(),
+                answer: entry.value?.toString() ?? '',
+              ),
+          ]
+        : [(questionId: null, answer: result['answer']?.toString() ?? '')];
+    for (final reply in replies) {
+      unawaited(
+        socket
+            .respondToClarify(
+              requestId: id,
+              answer: reply.answer,
+              questionId: reply.questionId,
+              maySend: maySend,
+            )
+            .then<void>((_) {}, onError: (_, _) {}),
+      );
+    }
     return true;
   }
 

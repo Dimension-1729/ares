@@ -74,7 +74,12 @@ void main() {
     expect(chat.error, isNull);
   });
 
-  testWidgets('answering a canonical clarify clears the card', (tester) async {
+  // #531: with no socket nothing can be sent, so the card must stay for a
+  // retry; answering over a live socket is covered by
+  // nextgen_clarify_lifecycle_test.dart.
+  testWidgets('answering a canonical clarify with no socket keeps the card', (
+    tester,
+  ) async {
     final gateway = NextGenGateway(_connection());
     final chat = NgChatController(gateway, sessionId: 'stored-1')
       ..runtimeId = 'rt-1';
@@ -94,11 +99,15 @@ void main() {
     await tester.pump();
     expect(chat.request, isNotNull);
 
-    chat.answerClarify(const [
-      ['a'],
-    ]);
+    expect(
+      chat.answerClarify(const [
+        ['a'],
+      ]),
+      isFalse,
+    );
     await tester.pump();
-    expect(chat.request, isNull);
+    expect(chat.request?.request.id, 'p1');
+    expect(gateway.awaitsAnswer('p1'), isTrue);
   });
 
   testWidgets('a canonical request.cancel clears the card', (tester) async {
