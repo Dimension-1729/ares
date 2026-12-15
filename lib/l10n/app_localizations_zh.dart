@@ -21734,6 +21734,45 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '仪表盘需要登录的服务器现在也会显示“空闲时运行”。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      '聊天工具栏：可在 设置 › 聊天 中选择哪些操作显示为图标。在你选择之前，它们都在菜单中；也可以在那里重新启用旧布局。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '服务器推送通知不再显示消息内容，除非你在 设置 › 通知 中开启消息预览。';
+
+  @override
+  String get whats_new_540_scroll =>
+      '回复在流式输出时不再闪烁，新回复会停在第一行，并显示“跳至最新”按钮（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '可选为回复中的每条消息使用单独的气泡（设置 › 外观），表情回应现在收在一个“回应”按钮后面。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '朗读在长回复上开始得更快，可以暂停和继续，会高亮正在朗读的句子，并说明失败原因。';
+
+  @override
+  String get whats_new_540_questions =>
+      '来自 Hermes 的问题会一直留在屏幕上直到你回答，子代理卡片和运行中的子代理也不会再卡住。';
+
+  @override
+  String get whats_new_540_render =>
+      '只包含 [SILENT] 的回复会被隐藏。新增数学公式排版和聊天中会话链接的开关（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新增“跟随系统颜色”强调色、更大的触控区域、图标随文字大小缩放的选项，并可重命名已保存的网关。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '使用内置 Tailscale 的连接现在可以用于聊天和语音，Kanban 不可用提示也可以关闭或停用。';
+
+  @override
+  String get whats_new_540_car => '车辆连接期间，即使手机上开着 Ares，回复也会发送到车上朗读（设置 › 通知）。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -43466,6 +43505,45 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '仪表盘需要登录的服务器现在也会显示“空闲时运行”。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      '聊天工具栏：可在 设置 › 聊天 中选择哪些操作显示为图标。在你选择之前，它们都在菜单中；也可以在那里重新启用旧布局。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '服务器推送通知不再显示消息内容，除非你在 设置 › 通知 中开启消息预览。';
+
+  @override
+  String get whats_new_540_scroll =>
+      '回复在流式输出时不再闪烁，新回复会停在第一行，并显示“跳至最新”按钮（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '可选为回复中的每条消息使用单独的气泡（设置 › 外观），表情回应现在收在一个“回应”按钮后面。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '朗读在长回复上开始得更快，可以暂停和继续，会高亮正在朗读的句子，并说明失败原因。';
+
+  @override
+  String get whats_new_540_questions =>
+      '来自 Hermes 的问题会一直留在屏幕上直到你回答，子代理卡片和运行中的子代理也不会再卡住。';
+
+  @override
+  String get whats_new_540_render =>
+      '只包含 [SILENT] 的回复会被隐藏。新增数学公式排版和聊天中会话链接的开关（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新增“跟随系统颜色”强调色、更大的触控区域、图标随文字大小缩放的选项，并可重命名已保存的网关。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '使用内置 Tailscale 的连接现在可以用于聊天和语音，Kanban 不可用提示也可以关闭或停用。';
+
+  @override
+  String get whats_new_540_car => '车辆连接期间，即使手机上开着 Ares，回复也会发送到车上朗读（设置 › 通知）。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -65210,4 +65288,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '儀表板需要登入的伺服器現在也會顯示「閒置時執行」。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      '聊天工具列：可在 設定 › 聊天 中選擇哪些操作顯示為圖示。在你選擇之前，它們都在選單中；也可以在那裡重新啟用舊版面。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '伺服器推播通知不再顯示訊息內容，除非你在 設定 › 通知 中開啟訊息預覽。';
+
+  @override
+  String get whats_new_540_scroll =>
+      '回覆在串流輸出時不再閃爍，新回覆會停在第一行，並顯示「跳至最新」按鈕（設定 › 聊天）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '可選擇讓回覆中的每則訊息使用獨立的泡泡（設定 › 外觀），表情回應現在收在一個「回應」按鈕後面。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '朗讀在長回覆上開始得更快，可以暫停和繼續，會醒目標示正在朗讀的句子，並說明失敗原因。';
+
+  @override
+  String get whats_new_540_questions =>
+      '來自 Hermes 的問題會一直留在畫面上直到你回答，子代理卡片和即時工作者也不會再卡住。';
+
+  @override
+  String get whats_new_540_render =>
+      '只包含 [SILENT] 的回覆會被隱藏。新增數學公式排版和聊天中工作階段連結的開關（設定 › 聊天）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新增「跟隨系統顏色」強調色、更大的觸控區域、圖示隨文字大小縮放的選項，並可重新命名已儲存的閘道。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '使用內建 Tailscale 的連線現在可以用於聊天和語音，Kanban 無法使用的提示也可以關閉或停用。';
+
+  @override
+  String get whats_new_540_car => '車輛連線期間，即使手機上開著 Ares，回覆也會傳送到車上朗讀（設定 › 通知）。';
 }

@@ -23214,4 +23214,44 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '«Ejecutar al quedar inactivo» ahora aparece en servidores cuyo panel requiere iniciar sesión.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Barra de herramientas del chat: elige qué acciones se muestran como iconos en Configuración › Chat. Hasta que elijas, todas están en el menú; ahí también puedes volver a activar el diseño anterior.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'Las notificaciones push del servidor ya no muestran el texto de los mensajes salvo que actives las vistas previas en Configuración › Notificaciones.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'Las respuestas ya no parpadean mientras se transmiten, y una respuesta nueva se detiene en su primera línea con un botón Ir al más reciente (Configuración › Chat).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Opción de una burbuja separada para cada mensaje de una respuesta (Configuración › Apariencia), y las reacciones con emoji ahora están tras un único botón Reaccionar.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Leer en voz alta empieza antes en respuestas largas, se puede pausar y reanudar, resalta la frase que se lee y explica por qué falló.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Las preguntas de Hermes siguen en pantalla hasta que las respondes, y las tarjetas de subagentes y los subagentes activos ya no se quedan atascados.';
+
+  @override
+  String get whats_new_540_render =>
+      'Se ocultan las respuestas que solo dicen [SILENT]. Nuevos interruptores para fórmulas matemáticas tipografiadas y para enlaces de sesión en el chat (Configuración › Chat).';
+
+  @override
+  String get whats_new_540_look =>
+      'Nuevo acento Igual que el sistema, áreas táctiles más grandes, opción de escalar los iconos con el tamaño del texto y ahora puedes cambiar el nombre de las pasarelas guardadas.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Las conexiones que usan Tailscale integrado ahora funcionan para chat y voz, y el aviso de Kanban no disponible se puede cerrar o desactivar.';
+
+  @override
+  String get whats_new_540_car =>
+      'Mientras tu coche está conectado, las respuestas le llegan para leerse en voz alta aunque Ares esté abierta en tu teléfono (Configuración › Notificaciones).';
 }

@@ -23204,6 +23204,46 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '«Executar quando estiver inativo» aparece agora em servidores cujo painel exige início de sessão.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Barra de ferramentas da conversa: escolha que ações aparecem como ícones em Definições › Conversa. Até escolher, ficam todas no menu; também pode voltar a ativar aí o esquema antigo.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'As notificações push do servidor deixam de mostrar o texto das mensagens, a menos que ative as pré-visualizações em Definições › Notificações.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'As respostas já não piscam enquanto são transmitidas, e uma resposta nova para na primeira linha com um botão Ir para o mais recente (Definições › Conversa).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Opção de um balão separado para cada mensagem de uma resposta (Definições › Aspeto), e as reações com emoji ficam agora atrás de um único botão Reagir.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Ler em voz alta começa mais cedo em respostas longas, pode ser pausado e retomado, realça a frase que está a ser lida e indica porque falhou.';
+
+  @override
+  String get whats_new_540_questions =>
+      'As perguntas do Hermes ficam no ecrã até as responder, e os cartões de subagentes e os subagentes ativos já não ficam bloqueados.';
+
+  @override
+  String get whats_new_540_render =>
+      'As respostas que só dizem [SILENT] ficam ocultas. Novos interruptores para fórmulas matemáticas compostas e para ligações de sessão na conversa (Definições › Conversa).';
+
+  @override
+  String get whats_new_540_look =>
+      'Novo destaque Igual ao sistema, áreas de toque maiores, opção para ajustar os ícones ao tamanho do texto, e pode mudar o nome dos gateways guardados.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'As ligações que usam o Tailscale integrado já funcionam para conversa e voz, e o aviso de Kanban indisponível pode ser fechado ou desativado.';
+
+  @override
+  String get whats_new_540_car =>
+      'Enquanto o carro estiver ligado, as respostas chegam até ele para serem lidas em voz alta, mesmo com o Ares aberto no telemóvel (Definições › Notificações).';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -46377,4 +46417,44 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       '\"Executar quando ficar ocioso\" agora aparece em servidores cujo painel exige login.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Barra de ferramentas do chat: escolha quais ações aparecem como ícones em Configurações › Chat. Até você escolher, todas ficam no menu; lá também dá para reativar o layout antigo.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'As notificações push do servidor não mostram mais o texto das mensagens, a menos que você ative as prévias em Configurações › Notificações.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'As respostas não piscam mais durante o streaming, e uma resposta nova para na primeira linha com um botão Ir para o mais recente (Configurações › Chat).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Opção de um balão separado para cada mensagem de uma resposta (Configurações › Aparência), e as reações com emoji agora ficam atrás de um único botão Reagir.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Ler em voz alta começa mais rápido em respostas longas, pode ser pausado e retomado, destaca a frase que está sendo lida e informa por que falhou.';
+
+  @override
+  String get whats_new_540_questions =>
+      'As perguntas do Hermes ficam na tela até você respondê-las, e os cartões de subagentes e os subagentes ativos não travam mais.';
+
+  @override
+  String get whats_new_540_render =>
+      'Respostas que dizem apenas [SILENT] ficam ocultas. Novas chaves para fórmulas matemáticas formatadas e para links de sessão no chat (Configurações › Chat).';
+
+  @override
+  String get whats_new_540_look =>
+      'Nova cor de destaque Igual ao sistema, áreas de toque maiores, opção de ajustar os ícones ao tamanho do texto, e agora você pode renomear os gateways salvos.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Conexões que usam o Tailscale integrado agora funcionam para chat e voz, e o aviso de Kanban indisponível pode ser dispensado ou desativado.';
+
+  @override
+  String get whats_new_540_car =>
+      'Enquanto o carro estiver conectado, as respostas chegam a ele para serem lidas em voz alta, mesmo com o Ares aberto no celular (Configurações › Notificações).';
 }

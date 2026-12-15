@@ -22222,4 +22222,44 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       'ダッシュボードにサインインが必要なサーバーでも「アイドル時に実行」が表示されるようになりました。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'チャットツールバー：設定 › チャットで、アイコンとして表示する操作を選べます。選ぶまではすべてメニューに入っています。以前のレイアウトもそこで戻せます。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '設定 › 通知でメッセージのプレビューをオンにしない限り、サーバーのプッシュ通知にメッセージ本文が表示されなくなりました。';
+
+  @override
+  String get whats_new_540_scroll =>
+      'ストリーミング中の返信がちらつかなくなりました。新しい返信は最初の行で止まり、「最新へ移動」ボタンが表示されます（設定 › チャット）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '返信内のメッセージごとに吹き出しを分けられるようになりました（設定 › 外観）。絵文字リアクションは「リアクション」ボタンひとつにまとめました。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '長い返信でも読み上げがすぐに始まり、一時停止と再開ができ、読んでいる文を強調表示し、失敗した理由も伝えます。';
+
+  @override
+  String get whats_new_540_questions =>
+      'Hermes からの質問は回答するまで画面に残り、サブエージェントのカードと実行中のサブエージェントが止まったままにならなくなりました。';
+
+  @override
+  String get whats_new_540_render =>
+      '[SILENT] だけの返信は非表示になります。数式の組版とチャット内のセッションリンク用のスイッチを追加しました（設定 › チャット）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新しいアクセント「システムに合わせる」、大きくなったタップ領域、文字サイズに合わせてアイコンを拡大するオプションを追加し、保存したゲートウェイの名前も変更できます。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '内蔵の Tailscale を使う接続で、チャットと音声がつながるようになりました。Kanban が使えないという通知は閉じたりオフにしたりできます。';
+
+  @override
+  String get whats_new_540_car =>
+      '車が接続されている間は、スマートフォンで Ares を開いていても返信が車に届き、読み上げられます（設定 › 通知）。';
 }

@@ -23171,4 +23171,44 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       'Opcja „Uruchom, gdy serwer będzie bezczynny” pojawia się teraz także na serwerach, których panel wymaga logowania.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Pasek narzędzi czatu: wybierz w Ustawienia › Czat, które akcje mają być widoczne jako ikony. Dopóki nie wybierzesz, wszystkie są w menu; tam też możesz przywrócić stary układ.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'Powiadomienia push z serwera nie pokazują już treści wiadomości, chyba że włączysz podgląd wiadomości w Ustawienia › Powiadomienia.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'Odpowiedzi nie migają już podczas strumieniowania, a nowa odpowiedź zatrzymuje się na pierwszym wierszu z przyciskiem Przejdź do najnowszych (Ustawienia › Czat).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Opcjonalny osobny dymek dla każdej wiadomości w odpowiedzi (Ustawienia › Wygląd), a reakcje emoji są teraz pod jednym przyciskiem Zareaguj.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Czytanie na głos zaczyna się szybciej przy długich odpowiedziach, można je wstrzymać i wznowić, podświetla czytane zdanie i podaje przyczynę błędu.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Pytania od Hermes zostają na ekranie, dopóki na nie nie odpowiesz, a karty podagentów i aktywne workery już się nie zawieszają.';
+
+  @override
+  String get whats_new_540_render =>
+      'Odpowiedzi zawierające tylko [SILENT] są ukrywane. Nowe przełączniki dla składu wzorów matematycznych i dla linków do sesji w czacie (Ustawienia › Czat).';
+
+  @override
+  String get whats_new_540_look =>
+      'Nowy akcent Jak w systemie, większe obszary dotyku, opcja skalowania ikon razem z rozmiarem tekstu, a zapisanym bramom można teraz zmieniać nazwy.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Połączenia korzystające z wbudowanego Tailscale działają teraz dla czatu i głosu, a komunikat o niedostępności Kanban można zamknąć lub wyłączyć.';
+
+  @override
+  String get whats_new_540_car =>
+      'Gdy samochód jest połączony, odpowiedzi trafiają do niego i są czytane na głos, nawet gdy Ares jest otwarty na telefonie (Ustawienia › Powiadomienia).';
 }

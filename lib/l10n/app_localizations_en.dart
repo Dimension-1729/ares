@@ -22874,4 +22874,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_5310_run_when_idle_sign_in =>
       'Run when idle now appears for servers whose dashboard needs sign-in.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Chat toolbar: choose which actions show as icons in Settings › Chat. Until you choose, they all sit in the menu; you can switch the old layout back on there too.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'Server push notifications no longer show message text unless you turn on message previews in Settings › Notifications.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'Replies no longer flicker while they stream, and a new reply stops at its first line with a Jump to latest button (Settings › Chat).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Optional separate bubble for each message in a reply (Settings › Appearance), and emoji reactions now sit behind one React button.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Read aloud starts sooner on long replies, can be paused and resumed, highlights the sentence being read, and says why it failed.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Questions from Hermes stay on screen until you answer them, and subagent cards and Live workers no longer get stuck.';
+
+  @override
+  String get whats_new_540_render =>
+      'Replies that only say [SILENT] are hidden. New switches for typeset maths and for session links in chat (Settings › Chat).';
+
+  @override
+  String get whats_new_540_look =>
+      'New Match system accent, larger touch targets, an option to scale icons with text size, and you can rename saved gateways.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Connections that use built-in Tailscale now connect for chat and voice, and the Kanban unavailable notice can be dismissed or turned off.';
+
+  @override
+  String get whats_new_540_car =>
+      'While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications).';
 }

@@ -30,6 +30,16 @@ String _sidebarShortcuts5310(AppLocalizations l) =>
     l.whats_new_5310_sidebar_shortcuts;
 String _runWhenIdleSignIn5310(AppLocalizations l) =>
     l.whats_new_5310_run_when_idle_sign_in;
+String _toolbar540(AppLocalizations l) => l.whats_new_540_toolbar;
+String _pushPreviews540(AppLocalizations l) => l.whats_new_540_push_previews;
+String _scroll540(AppLocalizations l) => l.whats_new_540_scroll;
+String _bubbles540(AppLocalizations l) => l.whats_new_540_bubbles;
+String _readAloud540(AppLocalizations l) => l.whats_new_540_read_aloud;
+String _questions540(AppLocalizations l) => l.whats_new_540_questions;
+String _render540(AppLocalizations l) => l.whats_new_540_render;
+String _look540(AppLocalizations l) => l.whats_new_540_look;
+String _tailnet540(AppLocalizations l) => l.whats_new_540_tailnet;
+String _car540(AppLocalizations l) => l.whats_new_540_car;
 const _desktop537 = {
   TargetPlatform.macOS,
   TargetPlatform.windows,
@@ -128,6 +138,19 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.4.0', [
+    ReleaseNoteItem(_toolbar540),
+    ReleaseNoteItem(_pushPreviews540),
+    ReleaseNoteItem(_scroll540),
+    ReleaseNoteItem(_bubbles540),
+    ReleaseNoteItem(_readAloud540),
+    ReleaseNoteItem(_questions540),
+    ReleaseNoteItem(_render540),
+    ReleaseNoteItem(_look540),
+    // Built-in Tailscale is only in the Android builds, like 5.3.0's note.
+    ReleaseNoteItem(_tailnet540, platforms: {TargetPlatform.android}),
+    ReleaseNoteItem(_car540, platforms: {TargetPlatform.android}),
+  ]),
   ReleaseNote('5.3.10', [
     ReleaseNoteItem(_sidebarShortcuts5310),
     ReleaseNoteItem(_runWhenIdleSignIn5310),
