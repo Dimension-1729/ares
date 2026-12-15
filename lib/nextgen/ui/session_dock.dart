@@ -827,10 +827,7 @@ class _SubagentRowState extends State<_SubagentRow> {
       ),
     };
     final line = switch (a.status) {
-      _ when a.completionUnverified => [
-        ngL.ng_background_task_finished,
-        ngL.ng_h1mg_room_migration_status_unknown,
-      ].join(' · '),
+      _ when a.completionUnverified => ngL.ng_cards_subagent_status_unverified,
       NgSubagentStatus.queued => ngL.ng_subagent_queued,
       NgSubagentStatus.running => a.current ?? ngL.ng_subagent_starting,
       _ => a.summary ?? a.current ?? ngSubagentStatusLabel(a.status),

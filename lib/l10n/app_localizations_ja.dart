@@ -6367,6 +6367,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_subagent_starting => '開始中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '完了 · 状態は未確認、ライブ状態を取得できません';
+
+  @override
   String get ng_subagent_running => '実行中';
 
   @override

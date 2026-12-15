@@ -6572,6 +6572,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ng_subagent_starting => 'Uruchamianie…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Zakończono · status niepotwierdzony, status na żywo niedostępny';
+
+  @override
   String get ng_subagent_running => 'Działa';
 
   @override

@@ -6375,6 +6375,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_subagent_starting => '시작 중…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      '완료 · 상태 미확인, 실시간 상태를 사용할 수 없음';
+
+  @override
   String get ng_subagent_running => '실행 중';
 
   @override

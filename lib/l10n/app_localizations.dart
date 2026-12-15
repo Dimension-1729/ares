@@ -10965,6 +10965,12 @@ abstract class AppLocalizations {
   /// **'Starting…'**
   String get ng_subagent_starting;
 
+  /// Subagent dock row: the parent transcript reported this delegation finished, but no live status source confirmed it.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished · status unverified, live status unavailable'**
+  String get ng_cards_subagent_status_unverified;
+
   /// No description provided for @ng_subagent_running.
   ///
   /// In en, this message translates to:

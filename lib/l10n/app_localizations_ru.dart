@@ -6563,6 +6563,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_subagent_starting => 'Запускается…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Завершено · статус не подтверждён, текущий статус недоступен';
+
+  @override
   String get ng_subagent_running => 'Работает';
 
   @override

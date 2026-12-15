@@ -60,9 +60,13 @@ const _control = {
 };
 
 Map<String, dynamic> _completionRow(String name) {
-  final fixture = jsonDecode(
-    File('test/fixtures/internal_background_messages.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
+  final fixture =
+      jsonDecode(
+            File(
+              'test/fixtures/internal_background_messages.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>;
   return Map<String, dynamic>.from(fixture['cases'][name]['row'] as Map);
 }
 
@@ -234,14 +238,18 @@ void main() {
       'delegation_batch',
     ]) {
       test('$name settles only its delegation without Dashboard', () async {
-        gateway.debugEmit(ev('subagent.start', {
-          'subagent_id': 'child',
-          'delegation_id': 'deleg_fixture',
-        }));
-        gateway.debugEmit(ev('subagent.start', {
-          'subagent_id': 'sibling',
-          'delegation_id': 'other',
-        }));
+        gateway.debugEmit(
+          ev('subagent.start', {
+            'subagent_id': 'child',
+            'delegation_id': 'deleg_fixture',
+          }),
+        );
+        gateway.debugEmit(
+          ev('subagent.start', {
+            'subagent_id': 'sibling',
+            'delegation_id': 'other',
+          }),
+        );
         await pumpEventQueue();
         chat.debugApplyHistory([_completionRow(name)]);
         final child = chat.subagents.first;
@@ -252,10 +260,12 @@ void main() {
         expect(chat.dockSubagents, hasLength(2));
         expect(chat.running, isFalse);
 
-        gateway.debugEmit(ev('subagent.progress', {
-          'subagent_id': 'child',
-          'status': 'running',
-        }));
+        gateway.debugEmit(
+          ev('subagent.progress', {
+            'subagent_id': 'child',
+            'status': 'running',
+          }),
+        );
         await pumpEventQueue();
         ngApplySubagentSnapshots(chat.subagents, [
           {'subagent_id': 'child', 'status': 'running'},
@@ -263,10 +273,9 @@ void main() {
         expect(child.status, NgSubagentStatus.done);
         expect(child.completionUnverified, isTrue);
 
-        gateway.debugEmit(ev('subagent.complete', {
-          'subagent_id': 'child',
-          'status': 'failed',
-        }));
+        gateway.debugEmit(
+          ev('subagent.complete', {'subagent_id': 'child', 'status': 'failed'}),
+        );
         await pumpEventQueue();
         expect(child.status, NgSubagentStatus.failed);
         expect(child.completionUnverified, isFalse);
@@ -293,7 +302,10 @@ void main() {
     test('private dispatch carriers do not create visible subagents', () {
       for (final row in [
         {..._dispatchRow(), 'display_kind': 'hidden'},
-        {..._dispatchRow(), 'display_metadata': {'model_only': true}},
+        {
+          ..._dispatchRow(),
+          'display_metadata': {'model_only': true},
+        },
         {..._dispatchRow(), 'display_content': null},
       ]) {
         chat.debugApplyHistory([row]);
@@ -301,27 +313,32 @@ void main() {
       }
     });
 
-    test('completion before dispatch recovery is retained for later history',
-        () {
-      chat.debugApplyHistory([_completionRow('delegation_single')]);
-      expect(chat.subagents, isEmpty);
-      chat.debugApplyHistory([_dispatchRow()]);
-      expect(chat.subagents.single.status, NgSubagentStatus.done);
-      expect(chat.dockSubagents.single.completionUnverified, isTrue);
-    });
+    test(
+      'completion before dispatch recovery is retained for later history',
+      () {
+        chat.debugApplyHistory([_completionRow('delegation_single')]);
+        expect(chat.subagents, isEmpty);
+        chat.debugApplyHistory([_dispatchRow()]);
+        expect(chat.subagents.single.status, NgSubagentStatus.done);
+        expect(chat.dockSubagents.single.completionUnverified, isTrue);
+      },
+    );
 
     test('live dispatch plus completion notice needs no task API', () async {
-      gateway.debugEmit(ev('tool.start', {
-        'tool_id': 'dispatch',
-        'name': 'delegate_task',
-      }));
-      gateway.debugEmit(ev('tool.complete', {
-        'tool_id': 'dispatch',
-        'result': jsonDecode(_dispatchRow()['content'] as String),
-      }));
-      gateway.debugEmit(ev('notice', {
-        'message': _completionRow('delegation_single')['content'],
-      }));
+      gateway.debugEmit(
+        ev('tool.start', {'tool_id': 'dispatch', 'name': 'delegate_task'}),
+      );
+      gateway.debugEmit(
+        ev('tool.complete', {
+          'tool_id': 'dispatch',
+          'result': jsonDecode(_dispatchRow()['content'] as String),
+        }),
+      );
+      gateway.debugEmit(
+        ev('notice', {
+          'message': _completionRow('delegation_single')['content'],
+        }),
+      );
       await pumpEventQueue();
       expect(chat.subagents.single.status, NgSubagentStatus.done);
       expect(chat.dockSubagents.single.completionUnverified, isTrue);
@@ -329,32 +346,36 @@ void main() {
       chat.debugApplyHistory([_completionRow('delegation_single')]);
       expect(chat.subagents.single.finishedAt, finishedAt);
 
-      gateway.debugEmit(ev('subagent.start', {
-        'subagent_id': 'next',
-        'delegation_id': 'next-delegation',
-      }));
+      gateway.debugEmit(
+        ev('subagent.start', {
+          'subagent_id': 'next',
+          'delegation_id': 'next-delegation',
+        }),
+      );
       await pumpEventQueue();
       expect(chat.dockSubagents.map((a) => a.id), ['next']);
     });
 
-    test('human text, hidden carriers and early failure do not settle a batch',
-        () {
-      ngApplySubagentEvent(chat.subagents, 'subagent.start', {
-        'subagent_id': 'child',
-        'delegation_id': 'deleg_fixture',
-      });
-      final report = _completionRow('delegation_single');
-      for (final row in [
-        {...report, 'display_kind': 'human'},
-        {...report, 'display_content': null},
-        {...report, 'content': 'Quoted:\n${report['content']}'},
-        _completionRow('delegation_failed'),
-      ]) {
-        chat.debugApplyHistory([row]);
-        expect(chat.subagents.single.status, NgSubagentStatus.running);
-        expect(chat.subagents.single.completionUnverified, isFalse);
-      }
-    });
+    test(
+      'human text, hidden carriers and early failure do not settle a batch',
+      () {
+        ngApplySubagentEvent(chat.subagents, 'subagent.start', {
+          'subagent_id': 'child',
+          'delegation_id': 'deleg_fixture',
+        });
+        final report = _completionRow('delegation_single');
+        for (final row in [
+          {...report, 'display_kind': 'human'},
+          {...report, 'display_content': null},
+          {...report, 'content': 'Quoted:\n${report['content']}'},
+          _completionRow('delegation_failed'),
+        ]) {
+          chat.debugApplyHistory([row]);
+          expect(chat.subagents.single.status, NgSubagentStatus.running);
+          expect(chat.subagents.single.completionUnverified, isFalse);
+        }
+      },
+    );
 
     for (final name in ['delegation_single', 'delegation_batch']) {
       test('$name cannot settle other children of the same call', () {
@@ -371,9 +392,7 @@ void main() {
           {
             ...batch,
             'content':
-                '${(batch['content'] as String)
-                    .replaceFirst('1 subagent(s)', '2 subagent(s)')
-                    .replaceFirst('TASK 1/1', 'TASK 1/2')}\n'
+                '${(batch['content'] as String).replaceFirst('1 subagent(s)', '2 subagent(s)').replaceFirst('TASK 1/1', 'TASK 1/2')}\n'
                 '--- ✓ TASK 2/2: Inspect sibling  (status=completed) ---\n'
                 'Sibling result',
           },
@@ -411,8 +430,10 @@ void main() {
         {
           ...report,
           'message_uid': 'sibling-completion',
-          'content': (report['content'] as String)
-              .replaceFirst('Inspect fixture', 'Inspect sibling'),
+          'content': (report['content'] as String).replaceFirst(
+            'Inspect fixture',
+            'Inspect sibling',
+          ),
         },
       ]);
       expect(

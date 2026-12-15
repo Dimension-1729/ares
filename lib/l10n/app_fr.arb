@@ -1876,6 +1876,7 @@
   "ng_subagent": "Sous-agent",
   "ng_subagent_queued": "En file d’attente",
   "ng_subagent_starting": "Démarrage…",
+  "ng_cards_subagent_status_unverified": "Terminé · statut non vérifié, statut en direct indisponible",
   "ng_subagent_running": "En cours",
   "ng_subagent_done": "Terminé",
   "ng_subagent_failed": "Échec",

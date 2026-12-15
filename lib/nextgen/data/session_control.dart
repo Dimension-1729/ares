@@ -557,9 +557,8 @@ NgSubagent? ngApplySubagentEvent(
   final batchSize = RegExp(
     r'A background fan-out unit you dispatched earlier — ([1-9][0-9]*) subagent\(s\) — ',
   ).matchAsPrefix(report.body, header.end);
-  final reportedCount = report.body.startsWith(
-    '[ASYNC DELEGATION BATCH COMPLETE',
-  )
+  final reportedCount =
+      report.body.startsWith('[ASYNC DELEGATION BATCH COMPLETE')
       ? int.tryParse(batchSize?.group(1) ?? '')
       : 1;
   return reportedCount == null

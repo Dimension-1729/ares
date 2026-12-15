@@ -1876,6 +1876,7 @@
   "ng_subagent": "Subagent",
   "ng_subagent_queued": "In der Warteschlange",
   "ng_subagent_starting": "Wird gestartet…",
+  "ng_cards_subagent_status_unverified": "Fertig · Status nicht bestätigt, Live-Status nicht verfügbar",
   "ng_subagent_running": "Läuft",
   "ng_subagent_done": "Abgeschlossen",
   "ng_subagent_failed": "Fehlgeschlagen",

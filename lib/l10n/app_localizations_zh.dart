@@ -6254,6 +6254,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_subagent_starting => '啟動中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 状态未验证，实时状态不可用';
+
+  @override
   String get ng_subagent_running => '執行中';
 
   @override
@@ -27749,6 +27752,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_subagent_starting => '启动中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 状态未验证，实时状态不可用';
+
+  @override
   String get ng_subagent_running => '运行中';
 
   @override
@@ -49242,6 +49248,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_subagent_starting => '啟動中…';
+
+  @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 狀態未驗證，即時狀態無法使用';
 
   @override
   String get ng_subagent_running => '執行中';

@@ -6520,6 +6520,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_subagent_starting => 'جارٍ البدء…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'انتهى · الحالة غير مؤكدة، الحالة المباشرة غير متاحة';
+
+  @override
   String get ng_subagent_running => 'قيد التشغيل';
 
   @override

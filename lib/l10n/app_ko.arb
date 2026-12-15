@@ -1876,6 +1876,7 @@
   "ng_subagent": "하위 에이전트",
   "ng_subagent_queued": "대기 중",
   "ng_subagent_starting": "시작 중…",
+  "ng_cards_subagent_status_unverified": "완료 · 상태 미확인, 실시간 상태를 사용할 수 없음",
   "ng_subagent_running": "실행 중",
   "ng_subagent_done": "완료",
   "ng_subagent_failed": "실패",

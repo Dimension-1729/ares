@@ -2876,6 +2876,10 @@
   "ng_subagent": "Subagent",
   "ng_subagent_queued": "Queued",
   "ng_subagent_starting": "Starting…",
+  "ng_cards_subagent_status_unverified": "Finished · status unverified, live status unavailable",
+  "@ng_cards_subagent_status_unverified": {
+    "description": "Subagent dock row: the parent transcript reported this delegation finished, but no live status source confirmed it."
+  },
   "ng_subagent_running": "Running",
   "ng_subagent_done": "Done",
   "ng_subagent_failed": "Failed",

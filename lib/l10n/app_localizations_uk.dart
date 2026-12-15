@@ -6558,6 +6558,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_subagent_starting => 'Запускається…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Завершено · статус не підтверджено, поточний статус недоступний';
+
+  @override
   String get ng_subagent_running => 'Виконується';
 
   @override

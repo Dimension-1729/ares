@@ -6576,6 +6576,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_subagent_starting => 'A iniciar…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Concluído · estado não verificado, estado em direto indisponível';
+
+  @override
   String get ng_subagent_running => 'Em execução';
 
   @override
@@ -29512,6 +29516,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_subagent_starting => 'Iniciando…';
+
+  @override
+  String get ng_cards_subagent_status_unverified =>
+      'Concluído · status não verificado, status ao vivo indisponível';
 
   @override
   String get ng_subagent_running => 'Em execução';
