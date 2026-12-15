@@ -6557,7 +6557,13 @@
     "description": "SSH terminal dialog: ssh fingerprint. Keep SSH/SHA256 protocol notation unchanged."
   },
   "rel_ops_term_ssh_fingerprint_optional": "Huella de la clave del host (opcional)",
+  "@rel_ops_term_ssh_fingerprint_optional": {
+    "description": "SSH terminal dialog: label for the optional host key fingerprint field. Keep SSH/SHA256 protocol notation unchanged."
+  },
   "rel_ops_term_ssh_fingerprint_auto_helper": "Déjalo en blanco: Ares confirma el servidor con tu gateway o te pregunta una vez.",
+  "@rel_ops_term_ssh_fingerprint_auto_helper": {
+    "description": "SSH terminal dialog: helper under the optional fingerprint field explaining it can be left blank. Keep Ares and gateway product terms."
+  },
   "rel_ops_term_ssh_password": "Contraseña SSH (no se guarda)",
   "@rel_ops_term_ssh_password": {
     "description": "SSH terminal dialog: ssh password. Keep SSH/SHA256 protocol notation unchanged."

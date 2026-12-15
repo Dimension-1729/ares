@@ -395,6 +395,12 @@ void main() {
             ),
           );
       await pasteAtCaret(tester, 'see ', pasted.path);
+      // Real file reads race here; wait for the last slot to fill (then a
+      // few quiet frames so a second, over-limit chip would still show).
+      await _drain(
+        tester,
+        done: () => _chips().length >= maxRemoteAttachmentDrafts,
+      );
       await _drain(tester);
       expect(_chips(), hasLength(maxRemoteAttachmentDrafts));
       // Only a staged path leaves the text: whichever lost keeps its text.

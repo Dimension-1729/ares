@@ -6557,7 +6557,13 @@
     "description": "SSH terminal dialog: ssh fingerprint. Keep SSH/SHA256 protocol notation unchanged."
   },
   "rel_ops_term_ssh_fingerprint_optional": "호스트 키 지문(선택 사항)",
+  "@rel_ops_term_ssh_fingerprint_optional": {
+    "description": "SSH terminal dialog: label for the optional host key fingerprint field. Keep SSH/SHA256 protocol notation unchanged."
+  },
   "rel_ops_term_ssh_fingerprint_auto_helper": "비워 두세요. Ares가 게이트웨이로 서버를 확인하거나 한 번 물어봅니다.",
+  "@rel_ops_term_ssh_fingerprint_auto_helper": {
+    "description": "SSH terminal dialog: helper under the optional fingerprint field explaining it can be left blank. Keep Ares and gateway product terms."
+  },
   "rel_ops_term_ssh_password": "SSH 비밀번호 (저장되지 않음)",
   "@rel_ops_term_ssh_password": {
     "description": "SSH terminal dialog: ssh password. Keep SSH/SHA256 protocol notation unchanged."

@@ -30,9 +30,9 @@ void main() {
   ];
 
   test(
-    'operations registry has descriptions and all 351 keys in source order',
+    'operations registry has descriptions and all 353 keys in source order',
     () {
-      expect(keys, hasLength(351));
+      expect(keys, hasLength(353));
       for (final locale in locales) {
         final arb = catalogue(locale);
         expect(

@@ -24300,13 +24300,13 @@ abstract class AppLocalizations {
   /// **'Host key fingerprint (SHA256:…)'**
   String get rel_ops_term_ssh_fingerprint;
 
-  /// No description provided for @rel_ops_term_ssh_fingerprint_optional.
+  /// SSH terminal dialog: label for the optional host key fingerprint field. Keep SSH/SHA256 protocol notation unchanged.
   ///
   /// In en, this message translates to:
   /// **'Host key fingerprint (optional)'**
   String get rel_ops_term_ssh_fingerprint_optional;
 
-  /// No description provided for @rel_ops_term_ssh_fingerprint_auto_helper.
+  /// SSH terminal dialog: helper under the optional fingerprint field explaining it can be left blank. Keep Ares and gateway product terms.
   ///
   /// In en, this message translates to:
   /// **'Leave blank: Ares confirms the server with your gateway, or asks you once.'**
