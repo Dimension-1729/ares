@@ -5892,11 +5892,14 @@ class _AssistantBlockState extends State<_AssistantBlock> {
   void initState() {
     super.initState();
     nextGenSeparateReplyBubbles.addListener(_layoutChanged);
+    // The separate-bubbles layout builds its prose outside the builder below.
+    nextGenSessionLinksInChat.addListener(_layoutChanged);
   }
 
   @override
   void dispose() {
     nextGenSeparateReplyBubbles.removeListener(_layoutChanged);
+    nextGenSessionLinksInChat.removeListener(_layoutChanged);
     super.dispose();
   }
 
@@ -6209,8 +6212,8 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     // only hides its text and actions (#540), in either bubble layout.
     final silent = ngSilentReplyText(item);
     final showText = item.text.isNotEmpty && !silent;
-    final bubbles = nextGenSeparateReplyBubbles.value && !silent
-        ? _replyBubbles(c, item)
+    final bubbles = nextGenSeparateReplyBubbles.value
+        ? _replyBubbles(c, item, hideText: silent)
         : null;
     // Reactions are offered once the reply is finished; no hashing per token.
     final reactionId = item.open ? '' : ngReactionId(item);

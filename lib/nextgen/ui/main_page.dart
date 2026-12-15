@@ -993,7 +993,15 @@ class _NgMainPageState extends State<_NgMainContent>
       return;
     }
     // On screen with a car projecting: a silent turn has nothing to read out.
-    if (ngTurnEndedSilently(chat)) return;
+    if (ngTurnEndedSilently(chat)) {
+      TurnNotificationService.recordAttempt(
+        'reply',
+        label,
+        'skipped',
+        detail: 'silent reply',
+      );
+      return;
+    }
     final stored = chat.storedId;
     final reply = chat.items.whereType<NgAssistantItem>().lastOrNull;
     var text = reply?.text.trim() ?? '';

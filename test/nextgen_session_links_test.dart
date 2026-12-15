@@ -327,6 +327,26 @@ void main() {
       expect(h.opened, ['local-123']);
       await h.dispose(tester);
     });
+
+    testWidgets('flips live in the separate-bubbles layout too', (
+      tester,
+    ) async {
+      nextGenSeparateReplyBubbles.value = true;
+      addTearDown(() => nextGenSeparateReplyBubbles.value = false);
+      final h = _Harness();
+      await h.show(tester, reply);
+      expect(_link(tester, '@session:local-123'), isNotNull);
+
+      nextGenSessionLinksInChat.value = false;
+      await tester.pump();
+      expect(_link(tester, '@session:local-123'), isNull);
+      expect(_shown(tester), contains('@session:local-123'));
+
+      nextGenSessionLinksInChat.value = true;
+      await tester.pump();
+      expect(_link(tester, '@session:local-123'), isNotNull);
+      await h.dispose(tester);
+    });
   });
 
   group('settings', () {

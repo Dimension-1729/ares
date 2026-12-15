@@ -17,7 +17,13 @@ typedef _ReplyBubbles = ({
 });
 
 extension _SeparateReplyBubbles on _AssistantBlockState {
-  _ReplyBubbles _replyBubbles(NgColors c, NgAssistantItem item) {
+  /// [hideText] keeps the tool rows but drops the message bubbles, for a
+  /// reply whose text is the `[SILENT]` token (#540).
+  _ReplyBubbles _replyBubbles(
+    NgColors c,
+    NgAssistantItem item, {
+    bool hideText = false,
+  }) {
     final parts = ngReplyParts(item);
     final keep = <String>{};
     final last = parts.lastIndexWhere((part) => part.isMessage);
@@ -44,6 +50,7 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
         );
         continue;
       }
+      if (hideText) continue;
       final react = item.open
           ? null
           : MessageReaction.action(
