@@ -163,6 +163,78 @@ class AppLocalizationsJa extends AppLocalizations {
       'この音声を再生できませんでした。形式やコーデックが非対応か、プレビューのサイズ制限を超えています。再試行するか、元のファイルを保存または共有してください。';
 
   @override
+  String get ng_chat_toolbar_actions => 'チャットのツールバー';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      '表示するアイコンを選択します。その他の利用可能なツールはメニューに残ります。';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'ツールバーにチャットのタイトルを表示';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'ツールアイコンを追加する前にタイトルの領域を確保します。オフにするとアイコンがその領域を使えます。';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'チャットのツールバーをカスタマイズ';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '下でアイコンを選びます。オフにすると、以前と同じく収まる限りすべてのツールをアイコンで表示します。';
+
+  @override
+  String get ng_shell_scale_icons => '文字サイズに合わせてアイコンを拡大';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      '文字を大きくすると、アイコンとタップ領域も最大 1.3 倍まで大きくなります。';
+
+  @override
+  String get ng_shell_show_password => 'パスワードを表示';
+
+  @override
+  String get ng_shell_hide_password => 'パスワードを隠す';
+
+  @override
+  String get ng_shell_show_token => 'トークンを表示';
+
+  @override
+  String get ng_shell_hide_token => 'トークンを隠す';
+
+  @override
+  String get ng_shell_star_model => 'モデルにスターを付ける';
+
+  @override
+  String get ng_shell_unstar_model => 'スターを外す';
+
+  @override
+  String get ng_shell_remove_parent_link => '親タスクへのリンクを解除';
+
+  @override
+  String get ng_shell_gateway_label => '名前';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'ゲートウェイの一覧と切り替えに表示されます。この端末でのみ使われます。';
+
+  @override
+  String get ng_shell_gateway_rename => 'ゲートウェイ名を変更';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'ゲートウェイ名を変更';
+
+  @override
+  String get ng_shell_gateway_label_required => '名前を入力してください';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      '同じ名前のゲートウェイが既にあります。このままでも構いませんが、見分けがつかなくなります。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '新しい名前を保存できませんでした。もう一度お試しください。';
+
+  @override
   String get attachment_audio_seek => '音声の再生位置';
 
   @override

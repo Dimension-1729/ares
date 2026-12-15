@@ -1030,15 +1030,56 @@ Future<String?> ngPromptText(
   required String title,
   String initial = '',
   String? confirm,
-}) async {
-  final controller = TextEditingController(text: initial);
-  final result = await showDialog<String>(
+}) {
+  return showDialog<String>(
     context: context,
     useRootNavigator: false,
-    builder: (context) => AlertDialog(
-      title: Text(title),
+    builder: (context) => _PromptTextDialog(
+      title: title,
+      initial: initial,
+      confirm: confirm,
+    ),
+  );
+}
+
+/// Owns its [TextEditingController] for the dialog's whole lifetime, so the
+/// text stays editable while the route's exit transition is still running and
+/// the controller is disposed only after the route is unmounted. Disposing it
+/// as soon as `showDialog` resolves (on pop) leaves the still-mounted exit
+/// transition listening to a dead controller, tripping the framework's
+/// `InheritedElement.debugDeactivated` assertion on the way out.
+class _PromptTextDialog extends StatefulWidget {
+  const _PromptTextDialog({
+    required this.title,
+    this.initial = '',
+    this.confirm,
+  });
+
+  final String title;
+  final String initial;
+  final String? confirm;
+
+  @override
+  State<_PromptTextDialog> createState() => _PromptTextDialogState();
+}
+
+class _PromptTextDialogState extends State<_PromptTextDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
       content: TextField(
-        controller: controller,
+        controller: _controller,
         autofocus: true,
         onSubmitted: (v) => Navigator.pop(context, v),
       ),
@@ -1048,14 +1089,12 @@ Future<String?> ngPromptText(
           child: Text(ngL.ng_cancel),
         ),
         FilledButton(
-          onPressed: () => Navigator.pop(context, controller.text),
-          child: Text(confirm ?? ngL.ng_save),
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: Text(widget.confirm ?? ngL.ng_save),
         ),
       ],
-    ),
-  );
-  controller.dispose();
-  return result;
+    );
+  }
 }
 
 /// Asks to confirm a destructive action.

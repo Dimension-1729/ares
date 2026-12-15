@@ -527,6 +527,9 @@ class _ModelSheetState extends State<_ModelSheet> {
           null => providerLabel,
         },
         trailing: IconButton(
+          tooltip: isStarred
+              ? ngL.ng_shell_unstar_model
+              : ngL.ng_shell_star_model,
           icon: Icon(
             isStarred ? Icons.star : Icons.star_border,
             color: isStarred ? c.warning : c.text3,

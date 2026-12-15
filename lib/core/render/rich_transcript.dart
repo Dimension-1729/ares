@@ -1162,6 +1162,9 @@ class _SandboxPreviewCardState extends State<SandboxPreviewCard> {
         builder: (routeContext) => Scaffold(
           appBar: AppBar(
             leading: IconButton(
+              tooltip: MaterialLocalizations.of(
+                routeContext,
+              ).closeButtonTooltip,
               icon: const Icon(Icons.close),
               onPressed: () => Navigator.of(routeContext).pop(),
             ),

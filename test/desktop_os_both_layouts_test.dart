@@ -349,9 +349,14 @@ void main() {
           await tester.tap(find.byKey(const Key('ng-brand-new-chat')));
           await advance();
           Future<void> pick(String query, String title) async {
-            await tester.tap(
+            // Default toolbar: the palette is an overflow-menu command.
+            expect(
               find.byKey(const ValueKey('app-command-palette-button')),
+              findsNothing,
             );
+            await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+            await tester.pumpAndSettle();
+            await tester.tap(find.text('App command palette'));
             await advance();
             await tester.enterText(
               find.byKey(const Key('app-command-palette-query')),
@@ -565,14 +570,14 @@ void main() {
           expect(find.byKey(const Key('ng-brand-new-chat')), findsOneWidget);
           await tester.tap(find.byKey(const Key('ng-brand-new-chat')));
           await tester.pumpAndSettle();
-          // Wide pane renders the App command palette IconButton directly.
+          // Default toolbar on the wide pane too: the palette is in the menu.
           expect(
             find.byKey(const ValueKey('app-command-palette-button')),
-            findsOneWidget,
+            findsNothing,
           );
-          await tester.tap(
-            find.byKey(const ValueKey('app-command-palette-button')),
-          );
+          await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('App command palette'));
           await tester.pumpAndSettle();
           expect(find.byType(CommandPalette), findsOneWidget);
           expect(find.byType(Dialog), findsOneWidget);

@@ -324,7 +324,9 @@ void main() {
       testWidgets('hovering a row swaps its time for a ⋯ button that opens '
           'the same menu under it', (tester) async {
         await _on(platform, () async {
-          final h = await _pump(tester);
+          // 48 dp rows (#541) push this row lower; a taller window keeps the
+          // menu room to open below its ⋯ as asserted further down.
+          final h = await _pump(tester, size: const Size(1280, 1000));
           // The open chat keeps its ⋯ on desktop; other rows show none
           // until hovered.
           expect(_more('open'), findsOneWidget);
@@ -609,18 +611,20 @@ void main() {
 }
 
 /// Original phone geometry, except the intentional 14px working halo and
-/// its 4px wider leading slot. Hovering must not move any of these rects.
+/// its 4px wider leading slot, and rows grown to a 48 dp touch target (#541:
+/// x positions are unchanged; titles sit centred in the taller rows).
+/// Hovering must not move any of these rects.
 const _kAndroidRects = <String, Rect>{
-  'On screen': Rect.fromLTRB(22.0, 407.0, 280.13999938964844, 424.0),
-  'On screen time': Rect.fromLTRB(288.13999938964844, 407.5, 312.0, 423.5),
-  'Alpha': Rect.fromLTRB(22.0, 446.0, 280.13999938964844, 463.0),
-  'Alpha time': Rect.fromLTRB(288.13999938964844, 446.5, 312.0, 462.5),
-  'Beta': Rect.fromLTRB(22.0, 326.0, 280.13999938964844, 343.0),
-  'Beta time': Rect.fromLTRB(288.13999938964844, 326.5, 312.0, 342.5),
-  'Unread one': Rect.fromLTRB(22.0, 485.0, 264.13999938964844, 502.0),
-  'Unread one time': Rect.fromLTRB(272.13999938964844, 485.5, 296.0, 501.5),
-  'Running job': Rect.fromLTRB(46.0, 524.0, 280.13999938964844, 541.0),
-  'Running job time': Rect.fromLTRB(288.13999938964844, 524.5, 312.0, 540.5),
-  'dot': Rect.fromLTRB(304.0, 489.5, 312.0, 497.5),
-  'spinner': Rect.fromLTRB(22.0, 525.5, 36.0, 539.5),
+  'On screen': Rect.fromLTRB(22.0, 423.5, 280.13999938964844, 440.5),
+  'On screen time': Rect.fromLTRB(288.13999938964844, 424.0, 312.0, 440.0),
+  'Alpha': Rect.fromLTRB(22.0, 473.5, 280.13999938964844, 490.5),
+  'Alpha time': Rect.fromLTRB(288.13999938964844, 474.0, 312.0, 490.0),
+  'Beta': Rect.fromLTRB(22.0, 331.5, 280.13999938964844, 348.5),
+  'Beta time': Rect.fromLTRB(288.13999938964844, 332.0, 312.0, 348.0),
+  'Unread one': Rect.fromLTRB(22.0, 523.5, 264.13999938964844, 540.5),
+  'Unread one time': Rect.fromLTRB(272.13999938964844, 524.0, 296.0, 540.0),
+  'Running job': Rect.fromLTRB(46.0, 573.5, 280.13999938964844, 590.5),
+  'Running job time': Rect.fromLTRB(288.13999938964844, 574.0, 312.0, 590.0),
+  'dot': Rect.fromLTRB(304.0, 528.0, 312.0, 536.0),
+  'spinner': Rect.fromLTRB(22.0, 575.0, 36.0, 589.0),
 };

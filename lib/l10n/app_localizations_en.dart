@@ -168,6 +168,79 @@ class AppLocalizationsEn extends AppLocalizations {
       'This audio could not be played. Its format or codec may not be supported, or the preview size limit was exceeded. Retry, or save or share the original file.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Chat toolbar actions';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Choose which chat tools appear as icons. Other available tools remain in More chat tools.';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'Show chat title in the toolbar';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Keeps room for the title before tool icons are added. Off lets icons use that space.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Customisable chat toolbar';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Choose the icons below. Off shows every available tool as an icon while it fits, as before.';
+
+  @override
+  String get ng_shell_scale_icons => 'Scale icons with text size';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Larger text also makes icons and their tap areas bigger, up to 1.3 times.';
+
+  @override
+  String get ng_shell_show_password => 'Show password';
+
+  @override
+  String get ng_shell_hide_password => 'Hide password';
+
+  @override
+  String get ng_shell_show_token => 'Show token';
+
+  @override
+  String get ng_shell_hide_token => 'Hide token';
+
+  @override
+  String get ng_shell_star_model => 'Star model';
+
+  @override
+  String get ng_shell_unstar_model => 'Remove star';
+
+  @override
+  String get ng_shell_remove_parent_link => 'Remove parent link';
+
+  @override
+  String get ng_shell_gateway_label => 'Name';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Shown in the gateway list and switcher. Only this phone uses it.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Rename gateway';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Rename gateway';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Enter a name';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Another gateway already has this name. You can keep it, but they will look the same.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Couldn\'t save the new name. Try again.';
+
+  @override
   String get attachment_audio_seek => 'Audio position';
 
   @override

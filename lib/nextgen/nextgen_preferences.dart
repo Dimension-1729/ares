@@ -17,6 +17,7 @@ import '../core/services/turn_notification_service.dart'
 import '../core/theme/hermes_theme.dart';
 import 'data/session_links.dart';
 import 'data/sidebar_shortcuts.dart';
+import 'icon_scale.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A chat a notification tap asked NextGen to open, carrying its immutable
@@ -243,6 +244,13 @@ abstract final class NextGenPreferences {
   static const discoverNoticeAcceptedKey = 'nextgen_discover_notice_accepted';
   static const starredModelsKey = 'nextgen_starred_models';
   static const recentModelsKey = 'nextgen_recent_models';
+  static const chatToolbarActionsKey = 'nextgen_chat_toolbar_actions';
+  static const chatToolbarCustomisableKey = 'nextgen_chat_toolbar_customisable';
+  static bool chatToolbarCustomisable(SharedPreferences prefs) =>
+      prefs.getBool(chatToolbarCustomisableKey) ?? true;
+  static const chatToolbarShowTitleKey = 'nextgen_chat_toolbar_show_title';
+  static bool chatToolbarShowTitle(SharedPreferences prefs) =>
+      prefs.getBool(chatToolbarShowTitleKey) ?? true;
   static const lastSessionKeyPrefix = 'nextgen_last_session.';
 
   /// The connection manager's saved-connection list.
@@ -338,6 +346,7 @@ abstract final class NextGenPreferences {
     ReadAloudPreferenceStore.loadFromPrefs(prefs);
     LatexMathPreference.loadFromPrefs(prefs);
     NgSessionLinksPreference.loadFromPrefs(prefs);
+    NgIconScale.load(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>

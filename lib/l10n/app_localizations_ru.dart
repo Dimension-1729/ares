@@ -170,6 +170,81 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось воспроизвести аудио. Возможно, формат или кодек не поддерживается либо превышен размер предпросмотра. Повторите попытку, сохраните исходный файл или поделитесь им.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Кнопки панели чата';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Выберите кнопки для панели чата. Остальные доступные инструменты остаются в меню.';
+
+  @override
+  String get ng_shell_toolbar_show_title =>
+      'Показывать название чата на панели';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Оставляет место для названия перед добавлением значков инструментов. Если выключено, значки могут занять это место.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Настраиваемая панель чата';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Выберите значки ниже. Если выключено, каждый доступный инструмент показывается значком, пока хватает места, как раньше.';
+
+  @override
+  String get ng_shell_scale_icons => 'Масштабировать значки вместе с текстом';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Крупный текст также увеличивает значки и области нажатия, до 1,3 раза.';
+
+  @override
+  String get ng_shell_show_password => 'Показать пароль';
+
+  @override
+  String get ng_shell_hide_password => 'Скрыть пароль';
+
+  @override
+  String get ng_shell_show_token => 'Показать токен';
+
+  @override
+  String get ng_shell_hide_token => 'Скрыть токен';
+
+  @override
+  String get ng_shell_star_model => 'Отметить модель звёздочкой';
+
+  @override
+  String get ng_shell_unstar_model => 'Убрать звёздочку';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Удалить связь с родительской задачей';
+
+  @override
+  String get ng_shell_gateway_label => 'Название';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Показывается в списке шлюзов и переключателе. Используется только на этом телефоне.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Переименовать шлюз';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Переименовать шлюз';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Введите название';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Другой шлюз уже так называется. Можно оставить, но их будет трудно различить.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Не удалось сохранить новое название. Попробуйте ещё раз.';
+
+  @override
   String get attachment_audio_seek => 'Позиция аудио';
 
   @override

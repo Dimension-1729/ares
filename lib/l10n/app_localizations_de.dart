@@ -172,6 +172,81 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Audio konnte nicht abgespielt werden. Format oder Codec werden möglicherweise nicht unterstützt oder die Vorschau ist zu groß. Erneut versuchen oder die Originaldatei speichern oder teilen.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Chat-Symbolleiste';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Wähle die Symbole für die Chat-Leiste. Weitere verfügbare Werkzeuge bleiben im Menü.';
+
+  @override
+  String get ng_shell_toolbar_show_title =>
+      'Chat-Titel in der Symbolleiste anzeigen';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Hält Platz für den Titel frei, bevor Werkzeugsymbole hinzukommen. Aus: Symbole dürfen diesen Platz nutzen.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Anpassbare Chat-Symbolleiste';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Wähle die Symbole unten. Aus: Jedes verfügbare Werkzeug erscheint als Symbol, solange Platz ist, wie bisher.';
+
+  @override
+  String get ng_shell_scale_icons => 'Symbole mit der Textgröße skalieren';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Größerer Text vergrößert auch Symbole und ihre Tippflächen, bis zum 1,3-Fachen.';
+
+  @override
+  String get ng_shell_show_password => 'Passwort anzeigen';
+
+  @override
+  String get ng_shell_hide_password => 'Passwort verbergen';
+
+  @override
+  String get ng_shell_show_token => 'Token anzeigen';
+
+  @override
+  String get ng_shell_hide_token => 'Token verbergen';
+
+  @override
+  String get ng_shell_star_model => 'Modell markieren';
+
+  @override
+  String get ng_shell_unstar_model => 'Markierung entfernen';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Verknüpfung zur übergeordneten Aufgabe entfernen';
+
+  @override
+  String get ng_shell_gateway_label => 'Name';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Wird in der Gateway-Liste und beim Wechseln angezeigt. Nur dieses Telefon verwendet ihn.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Gateway umbenennen';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Gateway umbenennen';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Gib einen Namen ein';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Ein anderes Gateway heißt bereits so. Du kannst den Namen behalten, aber beide sehen dann gleich aus.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Der neue Name konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
   String get attachment_audio_seek => 'Audioposition';
 
   @override

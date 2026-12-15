@@ -344,7 +344,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 50));
       }
       final toggle = find.byKey(const ValueKey('ng-session-links-setting'));
+      // The Chat page is longer than this window; the scroll needs a frame.
       await tester.ensureVisible(toggle);
+      await tester.pump();
+      expect(toggle.hitTestable(), findsOneWidget);
       expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
       expect(tester.getSize(toggle).height, greaterThanOrEqualTo(48));
       await tester.tap(toggle);

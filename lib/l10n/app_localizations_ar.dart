@@ -168,6 +168,80 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تشغيل هذا الصوت. قد يكون التنسيق أو الترميز غير مدعوم، أو تم تجاوز حد حجم المعاينة. أعد المحاولة أو احفظ الملف الأصلي أو شاركه.';
 
   @override
+  String get ng_chat_toolbar_actions => 'أدوات شريط المحادثة';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'اختر الأدوات التي تظهر كأيقونات. تبقى الأدوات الأخرى المتاحة في القائمة.';
+
+  @override
+  String get ng_shell_toolbar_show_title =>
+      'إظهار عنوان المحادثة في شريط الأدوات';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'يحتفظ بمساحة للعنوان قبل إضافة أيقونات الأدوات. عند الإيقاف تستخدم الأيقونات هذه المساحة.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'شريط أدوات محادثة قابل للتخصيص';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'اختر الأيقونات أدناه. عند الإيقاف تظهر كل أداة متاحة كأيقونة ما دامت المساحة تسمح، كما في السابق.';
+
+  @override
+  String get ng_shell_scale_icons => 'تكبير الأيقونات مع حجم النص';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'النص الأكبر يكبّر أيضًا الأيقونات ومناطق النقر عليها، حتى 1.3 مرة.';
+
+  @override
+  String get ng_shell_show_password => 'إظهار كلمة المرور';
+
+  @override
+  String get ng_shell_hide_password => 'إخفاء كلمة المرور';
+
+  @override
+  String get ng_shell_show_token => 'إظهار الرمز المميز';
+
+  @override
+  String get ng_shell_hide_token => 'إخفاء الرمز المميز';
+
+  @override
+  String get ng_shell_star_model => 'تمييز النموذج بنجمة';
+
+  @override
+  String get ng_shell_unstar_model => 'إزالة النجمة';
+
+  @override
+  String get ng_shell_remove_parent_link => 'إزالة ربط المهمة الأصل';
+
+  @override
+  String get ng_shell_gateway_label => 'الاسم';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'يظهر في قائمة البوابات ومبدّلها. يستخدمه هذا الهاتف فقط.';
+
+  @override
+  String get ng_shell_gateway_rename => 'إعادة تسمية البوابة';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'إعادة تسمية البوابة';
+
+  @override
+  String get ng_shell_gateway_label_required => 'أدخل اسمًا';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'توجد بوابة أخرى بهذا الاسم. يمكنك الإبقاء عليه، لكنهما ستبدوان متشابهتين.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'تعذّر حفظ الاسم الجديد. حاول مرة أخرى.';
+
+  @override
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override

@@ -210,6 +210,7 @@ class _NgInboxPageState extends State<NgInboxPage> {
                   suffixIcon: _query.isEmpty
                       ? null
                       : IconButton(
+                          tooltip: ngL.clear_search,
                           icon: Icon(Icons.close, size: 18, color: c.text3),
                           onPressed: () {
                             _search.clear();

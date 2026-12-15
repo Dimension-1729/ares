@@ -170,6 +170,80 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível reproduzir este áudio. O formato ou codec pode não ser compatível, ou o limite de tamanho da pré-visualização foi excedido. Tente novamente, guarde ou partilhe o ficheiro original.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Ações da barra de chat';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Escolha os ícones da barra. As outras ferramentas disponíveis continuam no menu.';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'Mostrar o título do chat na barra';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Reserva espaço para o título antes de adicionar ícones de ferramentas. Desligado, os ícones podem usar esse espaço.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Barra do chat personalizável';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Escolha os ícones abaixo. Desligado, cada ferramenta disponível aparece como ícone enquanto couber, como antes.';
+
+  @override
+  String get ng_shell_scale_icons => 'Ajustar ícones ao tamanho do texto';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Texto maior também aumenta os ícones e as áreas de toque, até 1,3 vezes.';
+
+  @override
+  String get ng_shell_show_password => 'Mostrar palavra-passe';
+
+  @override
+  String get ng_shell_hide_password => 'Ocultar palavra-passe';
+
+  @override
+  String get ng_shell_show_token => 'Mostrar token';
+
+  @override
+  String get ng_shell_hide_token => 'Ocultar token';
+
+  @override
+  String get ng_shell_star_model => 'Marcar modelo com estrela';
+
+  @override
+  String get ng_shell_unstar_model => 'Remover estrela';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Remover ligação à tarefa principal';
+
+  @override
+  String get ng_shell_gateway_label => 'Nome';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Mostrado na lista e no seletor de gateways. Só este telemóvel o usa.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Mudar o nome do gateway';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Mudar o nome do gateway';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Introduza um nome';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Outro gateway já tem este nome. Pode mantê-lo, mas vão parecer iguais.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Não foi possível guardar o novo nome. Tente novamente.';
+
+  @override
   String get attachment_audio_seek => 'Posição do áudio';
 
   @override
@@ -23272,6 +23346,80 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get attachment_audio_failed =>
       'Não foi possível reproduzir este áudio. O formato ou codec pode não ser compatível, ou o limite de tamanho da prévia foi excedido. Tente novamente, salve ou compartilhe o arquivo original.';
+
+  @override
+  String get ng_chat_toolbar_actions => 'Ações da barra de chat';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Escolha os ícones da barra. As outras ferramentas disponíveis continuam no menu.';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'Mostrar o título do chat na barra';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Reserva espaço para o título antes de adicionar ícones de ferramentas. Desligado, os ícones podem usar esse espaço.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Barra do chat personalizável';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Escolha os ícones abaixo. Desligado, cada ferramenta disponível aparece como ícone enquanto couber, como antes.';
+
+  @override
+  String get ng_shell_scale_icons => 'Ajustar ícones ao tamanho do texto';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Texto maior também aumenta os ícones e as áreas de toque, até 1,3 vez.';
+
+  @override
+  String get ng_shell_show_password => 'Mostrar senha';
+
+  @override
+  String get ng_shell_hide_password => 'Ocultar senha';
+
+  @override
+  String get ng_shell_show_token => 'Exibir token';
+
+  @override
+  String get ng_shell_hide_token => 'Esconder token';
+
+  @override
+  String get ng_shell_star_model => 'Favoritar modelo';
+
+  @override
+  String get ng_shell_unstar_model => 'Desfavoritar';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Remover vínculo com a tarefa principal';
+
+  @override
+  String get ng_shell_gateway_label => 'Nome';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Mostrado na lista e no seletor de gateways. Só este celular o usa.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Renomear gateway';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Renomear gateway';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Digite um nome';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Outro gateway já tem este nome. Você pode mantê-lo, mas eles vão parecer iguais.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Não foi possível salvar o novo nome. Tente novamente.';
 
   @override
   String get attachment_audio_seek => 'Posição do áudio';

@@ -379,6 +379,138 @@ abstract class AppLocalizations {
   /// **'This audio could not be played. Its format or codec may not be supported, or the preview size limit was exceeded. Retry, or save or share the original file.'**
   String get attachment_audio_failed;
 
+  /// No description provided for @ng_chat_toolbar_actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat toolbar actions'**
+  String get ng_chat_toolbar_actions;
+
+  /// No description provided for @ng_chat_toolbar_actions_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which chat tools appear as icons. Other available tools remain in More chat tools.'**
+  String get ng_chat_toolbar_actions_hint;
+
+  /// Settings > Chat switch: keep room for the chat title in the chat toolbar before tool icons are placed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show chat title in the toolbar'**
+  String get ng_shell_toolbar_show_title;
+
+  /// Subtitle for the 'Show chat title in the toolbar' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps room for the title before tool icons are added. Off lets icons use that space.'**
+  String get ng_shell_toolbar_show_title_hint;
+
+  /// Settings > Chat switch: let the user choose which chat tools appear as toolbar icons. Off shows every available tool as an icon, as earlier versions did.
+  ///
+  /// In en, this message translates to:
+  /// **'Customisable chat toolbar'**
+  String get ng_shell_toolbar_customisable;
+
+  /// Subtitle for the 'Customisable chat toolbar' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the icons below. Off shows every available tool as an icon while it fits, as before.'**
+  String get ng_shell_toolbar_customisable_hint;
+
+  /// Settings > Appearance switch: icons (and their touch targets) grow with the text size setting, up to 1.3x.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale icons with text size'**
+  String get ng_shell_scale_icons;
+
+  /// Subtitle for the 'Scale icons with text size' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text also makes icons and their tap areas bigger, up to 1.3 times.'**
+  String get ng_shell_scale_icons_hint;
+
+  /// Tooltip/semantic label for the eye button that reveals a password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get ng_shell_show_password;
+
+  /// Tooltip/semantic label for the eye button that hides a revealed password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get ng_shell_hide_password;
+
+  /// Tooltip/semantic label for the eye button that reveals a token or API key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show token'**
+  String get ng_shell_show_token;
+
+  /// Tooltip/semantic label for the eye button that hides a revealed token or API key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide token'**
+  String get ng_shell_hide_token;
+
+  /// Tooltip for the star button that adds a model to the starred list.
+  ///
+  /// In en, this message translates to:
+  /// **'Star model'**
+  String get ng_shell_star_model;
+
+  /// Tooltip for the star button that removes a model from the starred list.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove star'**
+  String get ng_shell_unstar_model;
+
+  /// Tooltip for the button that unlinks a parent task from a Kanban task.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove parent link'**
+  String get ng_shell_remove_parent_link;
+
+  /// Label of the text field holding a saved gateway's display name (Add a gateway, sign-in, rename prompt).
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get ng_shell_gateway_label;
+
+  /// Helper under the gateway Name field in the connect screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in the gateway list and switcher. Only this phone uses it.'**
+  String get ng_shell_gateway_label_hint;
+
+  /// Tooltip / menu action that renames a saved gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename gateway'**
+  String get ng_shell_gateway_rename;
+
+  /// Title of the rename-gateway prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename gateway'**
+  String get ng_shell_gateway_rename_title;
+
+  /// Error under the gateway name field when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get ng_shell_gateway_label_required;
+
+  /// Warning (not an error) when another saved gateway already has the same name.
+  ///
+  /// In en, this message translates to:
+  /// **'Another gateway already has this name. You can keep it, but they will look the same.'**
+  String get ng_shell_gateway_label_duplicate;
+
+  /// Toast when renaming a saved gateway could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the new name. Try again.'**
+  String get ng_shell_gateway_rename_failed;
+
   /// No description provided for @attachment_audio_seek.
   ///
   /// In en, this message translates to:

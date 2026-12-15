@@ -416,7 +416,11 @@ class _FilesScreenState extends State<FilesScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      leading: IconButton(onPressed: _back, icon: const Icon(Icons.arrow_back)),
+      leading: IconButton(
+        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+        onPressed: _back,
+        icon: const Icon(Icons.arrow_back),
+      ),
       title: Text(context.l10n.files),
       bottom: _selected == null && _path != null
           ? PreferredSize(

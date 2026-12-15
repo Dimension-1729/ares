@@ -35,6 +35,8 @@ import '../data/sidebar_agents.dart';
 import '../data/sidebar_shortcuts.dart';
 import '../../core/widgets/group_task_actions.dart';
 import '../data/sidebar_room_status.dart';
+import '../icon_scale.dart';
+import 'gateway_label.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
 import 'nextgen_scope.dart';
@@ -1714,7 +1716,8 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   style: TextButton.styleFrom(
                     minimumSize: const Size(40, 40),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    // 40 dp visual, 48 dp hit area (#541).
+                    tapTargetSize: MaterialTapTargetSize.padded,
                   ),
                   onPressed: agents.refresh,
                   child: Text(ngL.ng_retry),
@@ -2151,7 +2154,9 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                 onTap: () => widget.onOpen(s),
                 onLongPress: () => _actions(s),
                 onSecondaryTapUp: (d) => openMenu(d.globalPosition),
-                child: Padding(
+                // Rows are at least one 48 dp touch target tall (#541).
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: kNgMinTapTarget),
                   padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
                   child: Row(
                     children: [
@@ -2208,13 +2213,24 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                       ),
                       const SizedBox(width: 8),
                       // The ⋯ button takes the time's place rather than
-                      // adding width, so the title never moves.
-                      Visibility(
-                        visible: !showMore,
-                        maintainSize: true,
-                        maintainAnimation: true,
-                        maintainState: true,
-                        child: time,
+                      // adding width, so the title never moves. Where a
+                      // pointer can show ⋯, the slot is wide enough for its
+                      // 48 dp target to clear the title (#541).
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minWidth: _desktopPointer ? 40 : 0,
+                        ),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          widthFactor: 1,
+                          child: Visibility(
+                            visible: !showMore,
+                            maintainSize: true,
+                            maintainAnimation: true,
+                            maintainState: true,
+                            child: time,
+                          ),
+                        ),
                       ),
                       if (marked)
                         Padding(
@@ -2243,16 +2259,17 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   right: marked ? 20 : 4,
                   child: Center(
                     child: Builder(
+                      // An 18 dp glyph in a 48 dp hit area (#541).
                       builder: (context) => IconButton(
                         key: ValueKey('ng-session-more-${s.id}'),
                         tooltip: ngL.chat_actions,
                         icon: const Icon(Icons.more_horiz),
-                        iconSize: 18,
+                        iconSize: NgIconScale.size(context, 18),
                         color: c.text2,
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints.tightFor(
-                          width: 28,
-                          height: 28,
+                          width: kNgMinTapTarget,
+                          height: kNgMinTapTarget,
                         ),
                         style: IconButton.styleFrom(
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -2435,8 +2452,13 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                   ),
                 ),
               ),
-              for (final conn in scope.connections)
+              // Read the live scope so a rename shows while the sheet is open.
+              for (final conn
+                  in (NgScope.maybeOf(context) ?? scope).connections)
                 ListTile(
+                  key: ValueKey('ng-gateway-switch-${conn.id}'),
+                  // Long-press renames (#547).
+                  onLongPress: () => ngRenameGateway(context, conn),
                   leading: Icon(
                     conn.id == scope.connection.id
                         ? Icons.radio_button_checked

@@ -153,6 +153,74 @@ class AppLocalizationsZh extends AppLocalizations {
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
+  String get ng_chat_toolbar_actions => '聊天工具栏';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
+
+  @override
+  String get ng_shell_toolbar_show_title => '在工具栏中显示聊天标题';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在添加工具图标前为标题保留空间。关闭后图标可以使用该空间。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自定义的聊天工具栏';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
+
+  @override
+  String get ng_shell_scale_icons => '图标随文字大小缩放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字变大时，图标及其点按区域也会随之变大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '显示密码';
+
+  @override
+  String get ng_shell_hide_password => '隐藏密码';
+
+  @override
+  String get ng_shell_show_token => '显示令牌';
+
+  @override
+  String get ng_shell_hide_token => '隐藏令牌';
+
+  @override
+  String get ng_shell_star_model => '为模型加星标';
+
+  @override
+  String get ng_shell_unstar_model => '取消星标';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任务链接';
+
+  @override
+  String get ng_shell_gateway_label => '名称';
+
+  @override
+  String get ng_shell_gateway_label_hint => '显示在网关列表和切换器中。仅此手机使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_label_required => '请输入名称';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他网关使用此名称。可以保留，但它们看起来会一样。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '无法保存新名称。请重试。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -21797,6 +21865,74 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
+  String get ng_chat_toolbar_actions => '聊天工具栏';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
+
+  @override
+  String get ng_shell_toolbar_show_title => '在工具栏中显示聊天标题';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在添加工具图标前为标题保留空间。关闭后图标可以使用该空间。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自定义的聊天工具栏';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
+
+  @override
+  String get ng_shell_scale_icons => '图标随文字大小缩放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字变大时，图标及其点按区域也会随之变大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '显示密码';
+
+  @override
+  String get ng_shell_hide_password => '隐藏密码';
+
+  @override
+  String get ng_shell_show_token => '显示令牌';
+
+  @override
+  String get ng_shell_hide_token => '隐藏令牌';
+
+  @override
+  String get ng_shell_star_model => '为模型加星标';
+
+  @override
+  String get ng_shell_unstar_model => '取消星标';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任务链接';
+
+  @override
+  String get ng_shell_gateway_label => '名称';
+
+  @override
+  String get ng_shell_gateway_label_hint => '显示在网关列表和切换器中。仅此手机使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_label_required => '请输入名称';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他网关使用此名称。可以保留，但它们看起来会一样。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '无法保存新名称。请重试。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -43439,6 +43575,74 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get attachment_audio_failed =>
       '無法播放此音訊。格式或編解碼器可能不受支援，或超出了預覽大小限制。請重試，或儲存、分享原始檔案。';
+
+  @override
+  String get ng_chat_toolbar_actions => '聊天工具列';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '選擇要顯示的圖示。其他可用工具仍在選單中。';
+
+  @override
+  String get ng_shell_toolbar_show_title => '在工具列中顯示聊天標題';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在加入工具圖示前為標題保留空間。關閉後圖示可以使用該空間。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自訂的聊天工具列';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方選擇圖示。關閉後，只要放得下，每個可用工具都會像以前一樣顯示為圖示。';
+
+  @override
+  String get ng_shell_scale_icons => '圖示隨文字大小縮放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字變大時，圖示及其點按區域也會隨之變大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '顯示密碼';
+
+  @override
+  String get ng_shell_hide_password => '隱藏密碼';
+
+  @override
+  String get ng_shell_show_token => '顯示權杖';
+
+  @override
+  String get ng_shell_hide_token => '隱藏權杖';
+
+  @override
+  String get ng_shell_star_model => '為模型加上星號';
+
+  @override
+  String get ng_shell_unstar_model => '取消星號';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任務連結';
+
+  @override
+  String get ng_shell_gateway_label => '名稱';
+
+  @override
+  String get ng_shell_gateway_label_hint => '顯示在閘道清單和切換器中。只有這支手機使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重新命名閘道';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重新命名閘道';
+
+  @override
+  String get ng_shell_gateway_label_required => '請輸入名稱';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他閘道使用此名稱。可以保留，但它們看起來會一樣。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '無法儲存新名稱。請再試一次。';
 
   @override
   String get attachment_audio_seek => '音訊位置';

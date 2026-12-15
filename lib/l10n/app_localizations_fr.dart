@@ -171,6 +171,82 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de lire cet audio. Le format ou le codec peut être incompatible, ou la taille limite de l’aperçu a été dépassée. Réessayez, enregistrez ou partagez le fichier original.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Actions de la barre de discussion';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Choisissez les icônes de la barre. Les autres outils disponibles restent dans le menu.';
+
+  @override
+  String get ng_shell_toolbar_show_title =>
+      'Afficher le titre de la discussion dans la barre';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Garde de la place pour le titre avant d\'ajouter les icônes d\'outils. Désactivé, les icônes peuvent utiliser cet espace.';
+
+  @override
+  String get ng_shell_toolbar_customisable =>
+      'Barre de discussion personnalisable';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Choisissez les icônes ci-dessous. Désactivé, chaque outil disponible s\'affiche en icône tant qu\'il y a de la place, comme avant.';
+
+  @override
+  String get ng_shell_scale_icons => 'Adapter les icônes à la taille du texte';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Un texte plus grand agrandit aussi les icônes et leurs zones tactiles, jusqu\'à 1,3 fois.';
+
+  @override
+  String get ng_shell_show_password => 'Afficher le mot de passe';
+
+  @override
+  String get ng_shell_hide_password => 'Masquer le mot de passe';
+
+  @override
+  String get ng_shell_show_token => 'Afficher le jeton';
+
+  @override
+  String get ng_shell_hide_token => 'Masquer le jeton';
+
+  @override
+  String get ng_shell_star_model => 'Ajouter le modèle aux favoris';
+
+  @override
+  String get ng_shell_unstar_model => 'Retirer des favoris';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Retirer le lien vers la tâche parente';
+
+  @override
+  String get ng_shell_gateway_label => 'Nom';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Affiché dans la liste et le sélecteur de passerelles. Seul ce téléphone l\'utilise.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Renommer la passerelle';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Renommer la passerelle';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Saisissez un nom';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Une autre passerelle porte déjà ce nom. Vous pouvez le garder, mais elles se ressembleront.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Impossible d\'enregistrer le nouveau nom. Réessayez.';
+
+  @override
   String get attachment_audio_seek => 'Position audio';
 
   @override

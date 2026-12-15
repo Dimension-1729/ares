@@ -167,6 +167,77 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 오디오를 재생할 수 없습니다. 형식 또는 코덱이 지원되지 않거나 미리 보기 크기 제한을 초과했을 수 있습니다. 다시 시도하거나 원본 파일을 저장 또는 공유하세요.';
 
   @override
+  String get ng_chat_toolbar_actions => '채팅 도구 모음';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      '표시할 아이콘을 선택하세요. 나머지 사용 가능한 도구는 메뉴에 남습니다.';
+
+  @override
+  String get ng_shell_toolbar_show_title => '도구 모음에 채팅 제목 표시';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '도구 아이콘을 추가하기 전에 제목 공간을 확보합니다. 끄면 아이콘이 그 공간을 사용할 수 있습니다.';
+
+  @override
+  String get ng_shell_toolbar_customisable => '채팅 도구 모음 사용자 지정';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '아래에서 아이콘을 선택하세요. 끄면 이전처럼 공간이 허락하는 한 모든 도구가 아이콘으로 표시됩니다.';
+
+  @override
+  String get ng_shell_scale_icons => '텍스트 크기에 맞춰 아이콘 크기 조정';
+
+  @override
+  String get ng_shell_scale_icons_hint => '텍스트를 키우면 아이콘과 탭 영역도 최대 1.3배까지 커집니다.';
+
+  @override
+  String get ng_shell_show_password => '비밀번호 표시';
+
+  @override
+  String get ng_shell_hide_password => '비밀번호 숨기기';
+
+  @override
+  String get ng_shell_show_token => '토큰 표시';
+
+  @override
+  String get ng_shell_hide_token => '토큰 숨기기';
+
+  @override
+  String get ng_shell_star_model => '모델에 별표 표시';
+
+  @override
+  String get ng_shell_unstar_model => '별표 해제';
+
+  @override
+  String get ng_shell_remove_parent_link => '상위 작업 연결 해제';
+
+  @override
+  String get ng_shell_gateway_label => '이름';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      '게이트웨이 목록과 전환기에 표시됩니다. 이 휴대폰에서만 사용됩니다.';
+
+  @override
+  String get ng_shell_gateway_rename => '게이트웨이 이름 바꾸기';
+
+  @override
+  String get ng_shell_gateway_rename_title => '게이트웨이 이름 바꾸기';
+
+  @override
+  String get ng_shell_gateway_label_required => '이름을 입력하세요';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      '같은 이름의 다른 게이트웨이가 있습니다. 그대로 두어도 되지만 구분하기 어렵습니다.';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '새 이름을 저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override

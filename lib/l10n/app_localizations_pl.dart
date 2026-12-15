@@ -170,6 +170,82 @@ class AppLocalizationsPl extends AppLocalizations {
       'Tego dźwięku nie udało się odtworzyć. Format lub kodek mogą nie być obsługiwane albo przekroczono limit rozmiaru podglądu. Spróbuj ponownie lub zapisz albo udostępnij oryginalny plik.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Akcje paska narzędzi czatu';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Wybierz, które narzędzia czatu mają być widoczne jako ikony. Pozostałe dostępne narzędzia zostaną w menu Więcej narzędzi czatu.';
+
+  @override
+  String get ng_shell_toolbar_show_title =>
+      'Pokazuj tytuł czatu na pasku narzędzi';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Zostawia miejsce na tytuł przed dodaniem ikon narzędzi. Po wyłączeniu ikony mogą zająć to miejsce.';
+
+  @override
+  String get ng_shell_toolbar_customisable =>
+      'Konfigurowalny pasek narzędzi czatu';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Wybierz ikony poniżej. Po wyłączeniu każde dostępne narzędzie jest ikoną, dopóki się mieści, jak wcześniej.';
+
+  @override
+  String get ng_shell_scale_icons => 'Skaluj ikony razem z rozmiarem tekstu';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Większy tekst powiększa też ikony i ich obszary dotyku, maksymalnie 1,3 razy.';
+
+  @override
+  String get ng_shell_show_password => 'Pokaż hasło';
+
+  @override
+  String get ng_shell_hide_password => 'Ukryj hasło';
+
+  @override
+  String get ng_shell_show_token => 'Pokaż token';
+
+  @override
+  String get ng_shell_hide_token => 'Ukryj token';
+
+  @override
+  String get ng_shell_star_model => 'Oznacz model gwiazdką';
+
+  @override
+  String get ng_shell_unstar_model => 'Usuń gwiazdkę';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Usuń powiązanie z zadaniem nadrzędnym';
+
+  @override
+  String get ng_shell_gateway_label => 'Nazwa';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Widoczna na liście bram i w przełączniku. Używa jej tylko ten telefon.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Zmień nazwę bramy';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Zmień nazwę bramy';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Wpisz nazwę';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Inna brama ma już tę nazwę. Możesz ją zostawić, ale będą wyglądać tak samo.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Nie udało się zapisać nowej nazwy. Spróbuj ponownie.';
+
+  @override
   String get attachment_audio_seek => 'Pozycja dźwięku';
 
   @override
