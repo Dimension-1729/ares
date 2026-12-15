@@ -152,7 +152,9 @@ Future<void> showSidebarShortcutPicker(
   }
 }
 
-/// Settings card: one row per changeable tile, plus reset.
+/// Settings row: one compact line listing the four tiles. Tapping it opens a
+/// sheet with one row per changeable tile, plus reset. Kept to a single row so
+/// the Chat & sessions settings below it stay where they were.
 class NgSidebarShortcutsSetting extends StatelessWidget {
   const NgSidebarShortcutsSetting({
     super.key,
@@ -163,17 +165,49 @@ class NgSidebarShortcutsSetting extends StatelessWidget {
   final SharedPreferences prefs;
   final bool parkedAutomotive;
 
+  String _labels(List<NgSidebarShortcut> shortcuts) => [
+    for (final s in shortcuts)
+      sidebarShortcutInfo(
+        effectiveSidebarShortcut(s, parkedAutomotive: parkedAutomotive),
+      ).label,
+  ].join(' · ');
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<List<NgSidebarShortcut>>(
       valueListenable: nextGenSidebarShortcuts,
       builder: (context, shortcuts, _) => Card(
-        key: const ValueKey('ng-sidebar-shortcuts-setting'),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: ListTile(
+          key: const ValueKey('ng-sidebar-shortcuts-setting'),
+          title: Text(ngL.ng_sidebar_shortcuts_title),
+          subtitle: Text(
+            _labels(shortcuts),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _openSlots(context),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openSlots(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (sheetContext) => SafeArea(
+      child: ValueListenableBuilder<List<NgSidebarShortcut>>(
+        valueListenable: nextGenSidebarShortcuts,
+        builder: (context, shortcuts, _) => ListView(
+          key: const ValueKey('ng-sidebar-shortcuts-slots'),
+          shrinkWrap: true,
           children: [
             ListTile(
-              title: Text(ngL.ng_sidebar_shortcuts_title),
+              title: Text(
+                ngL.ng_sidebar_shortcuts_title,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               subtitle: Text(ngL.ng_sidebar_shortcuts_subtitle),
             ),
             for (var i = 0; i < shortcuts.length; i++)
@@ -198,21 +232,17 @@ class NgSidebarShortcutsSetting extends StatelessWidget {
                   ),
                 );
               }(),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-                child: TextButton(
-                  key: const ValueKey('ng-sidebar-shortcuts-reset'),
-                  onPressed: () =>
-                      saveSidebarShortcuts(prefs, ngDefaultSidebarShortcuts),
-                  child: Text(ngL.ng_sidebar_shortcuts_reset),
-                ),
-              ),
+            const Divider(),
+            ListTile(
+              key: const ValueKey('ng-sidebar-shortcuts-reset'),
+              leading: const Icon(Icons.restart_alt),
+              title: Text(ngL.ng_sidebar_shortcuts_reset),
+              onTap: () =>
+                  saveSidebarShortcuts(prefs, ngDefaultSidebarShortcuts),
             ),
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }

@@ -401,18 +401,6 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
               ),
             ),
             SettingsItem(
-              id: 'ng.chat.sidebarShortcuts',
-              category: SettingsCategory.chat,
-              title: (l) => l.ng_sidebar_shortcuts_title,
-              summary: (l) => l.ng_sidebar_shortcuts_subtitle,
-              terms: (l) =>
-                  '${l.ng_sidebar_shortcuts_title} ${l.ng_more_kanban} ${l.ng_agents} ${l.ng_scheduled} ${l.ng_insights}',
-              builder: (_) => NgSidebarShortcutsSetting(
-                prefs: scope.prefs,
-                parkedAutomotive: isParkedAutomotive,
-              ),
-            ),
-            SettingsItem(
               id: 'ng.chat.sidebarOrder',
               category: SettingsCategory.chat,
               title: (l) => l.ng_sidebar_order,
@@ -806,6 +794,19 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                     ),
                   );
                 },
+              ),
+            ),
+            // Last in Chat & sessions so the settings above keep their places.
+            SettingsItem(
+              id: 'ng.chat.sidebarShortcuts',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_sidebar_shortcuts_title,
+              summary: (l) => l.ng_sidebar_shortcuts_subtitle,
+              terms: (l) =>
+                  '${l.ng_sidebar_shortcuts_title} ${l.ng_more_kanban} ${l.ng_agents} ${l.ng_scheduled} ${l.ng_insights}',
+              builder: (_) => NgSidebarShortcutsSetting(
+                prefs: scope.prefs,
+                parkedAutomotive: isParkedAutomotive,
               ),
             ),
             if (!conn.isLocalDevice)
