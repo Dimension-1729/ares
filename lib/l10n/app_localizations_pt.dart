@@ -8712,6 +8712,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mostra uma linha nas conversas a explicar porque o estado dos cartões Kanban não está em direto.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'Mostrar primeiro as conversas que precisam de si';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'Na barra lateral, mostra primeiro as conversas à espera de uma aprovação ou de uma resposta e indica o que cada uma precisa.';
+
+  @override
   String get ng_bots_tab_roster => 'Equipa';
 
   @override
@@ -23211,7 +23219,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'As notificações push do servidor deixam de mostrar o texto das mensagens, a menos que ative as pré-visualizações em Definições › Notificações.';
+      'As notificações push do servidor podem mostrar o início de uma resposta. Desative as pré-visualizações ou permita-as no ecrã de bloqueio em Definições › Notificações.';
 
   @override
   String get whats_new_540_scroll =>
@@ -31944,6 +31952,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_cards_kanban_notice_setting_subtitle =>
       'Mostra uma linha nas conversas explicando por que o status dos cartões do Kanban não está ao vivo.';
+
+  @override
+  String get ng_sidebar_attention_first_title =>
+      'Mostrar primeiro as conversas que precisam de você';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'Na barra lateral, mostra primeiro as conversas que aguardam uma aprovação ou uma resposta e indica o que cada uma precisa.';
 
   @override
   String get ng_bots_tab_roster => 'Equipe';
@@ -46424,7 +46440,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get whats_new_540_push_previews =>
-      'As notificações push do servidor não mostram mais o texto das mensagens, a menos que você ative as prévias em Configurações › Notificações.';
+      'As notificações push do servidor podem mostrar o início de uma resposta. Desative as prévias ou permita-as na tela de bloqueio em Configurações › Notificações.';
 
   @override
   String get whats_new_540_scroll =>

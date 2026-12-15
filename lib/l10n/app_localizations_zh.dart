@@ -8247,6 +8247,13 @@ class AppLocalizationsZh extends AppLocalizations {
       '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
 
   @override
+  String get ng_sidebar_attention_first_title => '优先显示需要你处理的聊天';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '在侧边栏中，将等待批准或回答的聊天排在最前，并说明各自需要什么。';
+
+  @override
   String get ng_bots_tab_roster => '名单';
 
   @override
@@ -21741,7 +21748,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      '服务器推送通知不再显示消息内容，除非你在 设置 › 通知 中开启消息预览。';
+      '服务器推送通知可以显示回复的开头。可在 设置 › 通知 中关闭消息预览，或允许在锁定屏幕上显示。';
 
   @override
   String get whats_new_540_scroll =>
@@ -30016,6 +30023,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get ng_cards_kanban_notice_setting_subtitle =>
       '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
+
+  @override
+  String get ng_sidebar_attention_first_title => '优先显示需要你处理的聊天';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '在侧边栏中，将等待批准或回答的聊天排在最前，并说明各自需要什么。';
 
   @override
   String get ng_bots_tab_roster => '名单';
@@ -43512,7 +43526,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get whats_new_540_push_previews =>
-      '服务器推送通知不再显示消息内容，除非你在 设置 › 通知 中开启消息预览。';
+      '服务器推送通知可以显示回复的开头。可在 设置 › 通知 中关闭消息预览，或允许在锁定屏幕上显示。';
 
   @override
   String get whats_new_540_scroll =>
@@ -51793,6 +51807,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get ng_cards_kanban_notice_setting_subtitle =>
       '在聊天中顯示一行說明，解釋 Kanban 卡片狀態為何不是即時的。';
+
+  @override
+  String get ng_sidebar_attention_first_title => '優先顯示需要你處理的聊天';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '在側邊欄中，將等待核准或回答的聊天排在最前，並說明各自需要什麼。';
 
   @override
   String get ng_bots_tab_roster => '名單';
@@ -65295,7 +65316,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get whats_new_540_push_previews =>
-      '伺服器推播通知不再顯示訊息內容，除非你在 設定 › 通知 中開啟訊息預覽。';
+      '伺服器推播通知可以顯示回覆的開頭。可在 設定 › 通知 中關閉訊息預覽，或允許在鎖定畫面上顯示。';
 
   @override
   String get whats_new_540_scroll =>

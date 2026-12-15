@@ -8716,6 +8716,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pokazuje w czatach wiersz wyjaśniający, dlaczego status kart Kanban nie jest aktualizowany na żywo.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'Najpierw czaty, które na ciebie czekają';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'Na pasku bocznym najpierw pokazuje czaty czekające na zatwierdzenie lub odpowiedź i podaje, czego każdy potrzebuje.';
+
+  @override
   String get ng_bots_tab_roster => 'Agenci';
 
   @override
@@ -23178,7 +23186,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'Powiadomienia push z serwera nie pokazują już treści wiadomości, chyba że włączysz podgląd wiadomości w Ustawienia › Powiadomienia.';
+      'Powiadomienia push z serwera mogą pokazywać początek odpowiedzi. Podgląd wiadomości wyłączysz lub dopuścisz na ekranie blokady w Ustawienia › Powiadomienia.';
 
   @override
   String get whats_new_540_scroll =>

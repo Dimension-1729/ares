@@ -8719,6 +8719,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zeigt in Chats eine Zeile, die erklärt, warum der Kanban-Kartenstatus nicht live ist.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'Chats, die dich brauchen, zuerst anzeigen';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'Zeigt in der Seitenleiste zuerst Chats, die auf eine Genehmigung oder Antwort warten, und nennt, was jeder braucht.';
+
+  @override
   String get ng_bots_tab_roster => 'Team';
 
   @override
@@ -23193,7 +23201,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'Server-Push-Benachrichtigungen zeigen keinen Nachrichtentext mehr, außer du schaltest unter Einstellungen › Benachrichtigungen die Nachrichtenvorschau ein.';
+      'Server-Push-Benachrichtigungen können den Anfang einer Antwort zeigen. Unter Einstellungen › Benachrichtigungen kannst du die Nachrichtenvorschau ausschalten oder für den Sperrbildschirm erlauben.';
 
   @override
   String get whats_new_540_scroll =>

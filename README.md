@@ -162,8 +162,9 @@ builds and store gates) for every platform. In **5.4.0**:
 
 - Choose which chat toolbar actions show as icons in **Settings › Chat**.
   Until you choose, they all sit in the menu.
-- Server push notifications no longer show message text unless you turn on
-  message previews in **Settings › Notifications**.
+- Server push notifications can show the start of a reply; turn message
+  previews off, or allow them on the lock screen, in **Settings ›
+  Notifications**.
 - Replies no longer flicker while they stream, read aloud starts sooner and
   can be paused, and questions from Hermes stay until you answer them.
 
@@ -511,8 +512,9 @@ See [4.0.0 release notes](docs/releases/4.0.0.md).
 - **Chat toolbar:** choose which actions show as icons in **Settings ›
   Chat**. Until you choose, they all sit in the menu, and you can switch the
   old layout back on there too.
-- **Push previews:** server push notifications no longer show message text
-  unless you turn on message previews in **Settings › Notifications**.
+- **Push previews:** server push notifications can show the start of a
+  reply. Turn message previews off, or allow them on the lock screen, in
+  **Settings › Notifications**.
 - **Smoother replies:** no flicker while a reply streams, and a new reply
   stops at its first line with a **Jump to latest** button.
 - **Bubbles and reactions:** an optional separate bubble for each message,

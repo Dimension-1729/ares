@@ -8633,6 +8633,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show a line in chats explaining why Kanban card status is not live.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'Show chats that need you first';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'In the sidebar, list chats waiting for an approval or an answer first and say what each one needs.';
+
+  @override
   String get ng_bots_tab_roster => 'Roster';
 
   @override
@@ -22881,7 +22889,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'Server push notifications no longer show message text unless you turn on message previews in Settings › Notifications.';
+      'Server push notifications can show the start of a reply. Turn message previews off, or allow them on the lock screen, in Settings › Notifications.';
 
   @override
   String get whats_new_540_scroll =>

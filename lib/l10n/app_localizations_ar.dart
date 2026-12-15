@@ -8619,6 +8619,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'عرض سطر في الدردشات يشرح سبب عدم تحديث حالة بطاقات Kanban مباشرة.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'عرض المحادثات التي تحتاج إليك أولاً';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'في الشريط الجانبي، اعرض أولاً المحادثات التي تنتظر موافقة أو إجابة مع بيان ما تحتاجه كل منها.';
+
+  @override
   String get ng_bots_tab_roster => 'قائمة البوتات';
 
   @override
@@ -22863,7 +22871,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'لم تعد إشعارات الدفع من الخادم تعرض نص الرسائل ما لم تشغّل معاينات الرسائل من الإعدادات › الإشعارات.';
+      'يمكن لإشعارات الدفع من الخادم عرض بداية الرد. أوقف معاينات الرسائل أو اسمح بها على شاشة القفل من الإعدادات › الإشعارات.';
 
   @override
   String get whats_new_540_scroll =>

@@ -8415,6 +8415,13 @@ class AppLocalizationsJa extends AppLocalizations {
       'Kanban カードの状態がライブでない理由をチャット内に表示します。';
 
   @override
+  String get ng_sidebar_attention_first_title => '対応が必要なチャットを先に表示';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'サイドバーで、承認または回答を待っているチャットを先頭に表示し、それぞれ何が必要かを示します。';
+
+  @override
   String get ng_bots_tab_roster => 'ボット一覧';
 
   @override
@@ -22229,7 +22236,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      '設定 › 通知でメッセージのプレビューをオンにしない限り、サーバーのプッシュ通知にメッセージ本文が表示されなくなりました。';
+      'サーバーのプッシュ通知に返信の冒頭を表示できます。設定 › 通知でメッセージのプレビューをオフにしたり、ロック画面での表示を許可したりできます。';
 
   @override
   String get whats_new_540_scroll =>

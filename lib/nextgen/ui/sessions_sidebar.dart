@@ -32,6 +32,7 @@ import '../../core/widgets/session_organisation.dart';
 import '../data/routines_inbox.dart';
 import '../data/chat_controller.dart' show NgInputRequest, NgRequestKind;
 import '../data/seen_chats.dart';
+import '../data/sidebar_attention_first_setting.dart';
 import '../data/sidebar_agents.dart';
 import '../data/sidebar_shortcuts.dart';
 import '../../core/widgets/group_task_actions.dart';
@@ -797,9 +798,15 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     _loadGroupsFold();
     _loadCollapsedAgents();
     _syncAgentsVisibility();
+    nextGenSidebarAttentionFirst.addListener(_onAttentionFirstChanged);
     _scroll.addListener(() {
       if (_scroll.position.extentAfter < 400) widget.model.loadMore();
     });
+  }
+
+  // Rebuild on both transitions so an open sidebar follows the switch.
+  void _onAttentionFirstChanged() {
+    if (mounted) setState(() {});
   }
 
   void _syncSearchOwner() {
@@ -832,6 +839,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
 
   @override
   void dispose() {
+    nextGenSidebarAttentionFirst.removeListener(_onAttentionFirstChanged);
     widget.agentsModel?.setSidebarOpen(false);
     _search.dispose();
     _searchFocus.dispose();
@@ -1128,7 +1136,9 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
           // The classic Home ranked attention work above idle recency; that
           // intent survives the shell replacement for the default recent
           // order. An explicit sort stays literal — the user asked for it.
-          if (widget.model.sort == SessionSort.recent) {
+          // Only with "Show chats that need you first" on (default off).
+          if (nextGenSidebarAttentionFirst.value &&
+              widget.model.sort == SessionSort.recent) {
             final waiting = rest.where((s) => needsYou.contains(s.id)).toList();
             if (waiting.isNotEmpty) {
               rest = [
@@ -2221,7 +2231,8 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                                     : FontWeight.w500,
                               ),
                             ),
-                            if (attention == NgChatAttention.waiting)
+                            if (nextGenSidebarAttentionFirst.value &&
+                                attention == NgChatAttention.waiting)
                               Text(
                                 _attentionReason(NgScope.of(context), s),
                                 key: ValueKey('ng-session-${s.id}-reason'),

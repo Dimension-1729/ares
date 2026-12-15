@@ -106,11 +106,14 @@ class PushPreviewTest {
         assertNull(MobilePushPolicy.preview(JSONObject(), hint()))
     }
 
-    @Test fun connectorPreviewPolicyDefaultsOffAndNeedsBothSwitchesForTheLockScreen() {
-        assertEquals(ConnectorPush.PreviewPolicy(false, false), ConnectorPush.previewPolicy(null))
-        assertEquals(ConnectorPush.PreviewPolicy(false, false), ConnectorPush.previewPolicy("not json"))
-        assertEquals(ConnectorPush.PreviewPolicy(false, false), ConnectorPush.previewPolicy("{\"enabled\":true}"))
+    @Test fun connectorPreviewPolicyDefaultsOnAndNeedsBothSwitchesForTheLockScreen() {
+        assertEquals(ConnectorPush.PreviewPolicy(true, false), ConnectorPush.previewPolicy(null))
+        assertEquals(ConnectorPush.PreviewPolicy(true, false), ConnectorPush.previewPolicy("not json"))
+        assertEquals(ConnectorPush.PreviewPolicy(true, false), ConnectorPush.previewPolicy("{\"enabled\":true}"))
+        assertEquals(ConnectorPush.PreviewPolicy(false, false), ConnectorPush.previewPolicy("{\"pushPreviews\":false}"))
         assertEquals(ConnectorPush.PreviewPolicy(false, false),
+            ConnectorPush.previewPolicy("{\"pushPreviews\":false,\"pushPreviewsLockScreen\":true}"))
+        assertEquals(ConnectorPush.PreviewPolicy(true, true),
             ConnectorPush.previewPolicy("{\"pushPreviewsLockScreen\":true}"))
         assertEquals(ConnectorPush.PreviewPolicy(true, false), ConnectorPush.previewPolicy("{\"pushPreviews\":true}"))
         val both = ConnectorPush.previewPolicy("{\"pushPreviews\":true,\"pushPreviewsLockScreen\":true}")

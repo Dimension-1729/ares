@@ -8699,6 +8699,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показувати в чатах рядок із поясненням, чому статус карток Kanban не оновлюється в реальному часі.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'Спочатку чати, які чекають на вас';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'На бічній панелі спочатку показує чати, що чекають на підтвердження або відповідь, і зазначає, що потрібно кожному.';
+
+  @override
   String get ng_bots_tab_roster => 'Склад';
 
   @override
@@ -23142,7 +23150,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'Push-сповіщення сервера більше не показують текст повідомлень, якщо не ввімкнути попередній перегляд у Налаштування › Сповіщення.';
+      'Push-сповіщення сервера можуть показувати початок відповіді. Вимкнути попередній перегляд або дозволити його на екрані блокування можна в Налаштування › Сповіщення.';
 
   @override
   String get whats_new_540_scroll =>

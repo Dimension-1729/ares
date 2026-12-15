@@ -14451,6 +14451,18 @@ abstract class AppLocalizations {
   /// **'Show a line in chats explaining why Kanban card status is not live.'**
   String get ng_cards_kanban_notice_setting_subtitle;
 
+  /// Settings switch title: list chats waiting for the user first in the sessions sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show chats that need you first'**
+  String get ng_sidebar_attention_first_title;
+
+  /// Settings switch subtitle for ng_sidebar_attention_first_title.
+  ///
+  /// In en, this message translates to:
+  /// **'In the sidebar, list chats waiting for an approval or an answer first and say what each one needs.'**
+  String get ng_sidebar_attention_first_subtitle;
+
   /// No description provided for @ng_bots_tab_roster.
   ///
   /// In en, this message translates to:
@@ -37361,7 +37373,7 @@ abstract class AppLocalizations {
   /// What's new item for 5.4.0: Server push notifications no longer show message text unless you turn on message previews in Settings › Notifications.
   ///
   /// In en, this message translates to:
-  /// **'Server push notifications no longer show message text unless you turn on message previews in Settings › Notifications.'**
+  /// **'Server push notifications can show the start of a reply. Turn message previews off, or allow them on the lock screen, in Settings › Notifications.'**
   String get whats_new_540_push_previews;
 
   /// What's new item for 5.4.0: Replies no longer flicker while they stream, and a new reply stops at its first line with a Jump to latest button (Settings › Chat).

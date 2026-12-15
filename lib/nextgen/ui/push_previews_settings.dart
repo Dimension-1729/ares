@@ -67,10 +67,12 @@ class NgPushPreviewSettings extends StatelessWidget {
                 key: const ValueKey('ng-push-previews'),
                 contentPadding: EdgeInsets.zero,
                 title: Text(l.ng_push_previews_title),
-                // The privacy wording follows the switch: never claims
+                // The privacy wording follows what is shown: never claims
                 // "activity only" while text is included, or vice versa.
+                // Previews default on, so without server support the
+                // switch reads on while notifications stay activity-only.
                 subtitle: Text(
-                  previews
+                  previews && supported
                       ? l.ng_push_previews_on_hint
                       : l.ng_push_previews_off_hint,
                 ),

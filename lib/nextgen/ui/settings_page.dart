@@ -53,6 +53,7 @@ import 'render_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
 import 'reply_bubbles_setting.dart';
+import 'sidebar_attention_first_settings.dart';
 import 'sidebar_shortcuts_ui.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
@@ -897,6 +898,8 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 parkedAutomotive: isParkedAutomotive,
               ),
             ),
+            // After Sidebar shortcuts: also last, for the same reason.
+            ngSidebarAttentionFirstSettingsItem(scope.prefs),
             if (!conn.isLocalDevice)
               SettingsItem(
                 id: 'ng.tailscale',

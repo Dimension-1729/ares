@@ -17,6 +17,7 @@ import '../core/services/turn_notification_service.dart'
 import '../core/theme/hermes_theme.dart';
 import 'data/session_links.dart';
 import 'data/kanban_block_notice_setting.dart';
+import 'data/sidebar_attention_first_setting.dart';
 import 'data/sidebar_shortcuts.dart';
 import 'icon_scale.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -184,6 +185,7 @@ final ValueNotifier<bool> nextGenHostBrowserInChat = ValueNotifier(true);
 /// tool calls (with its own Copy) instead of one bubble per turn. Default
 /// OFF; loaded at startup by [NextGenPreferences.load].
 final ValueNotifier<bool> nextGenSeparateReplyBubbles = ValueNotifier(false);
+
 /// Whether a streaming reply stops at its first line once that line reaches
 /// the top of the chat, instead of following the newest text. Default ON.
 final ValueNotifier<bool> nextGenReplyStartInView = ValueNotifier(true);
@@ -341,6 +343,7 @@ abstract final class NextGenPreferences {
     nextGenSeparateReplyBubbles.value = separateReplyBubbles(prefs);
     nextGenReplyStartInView.value = replyStartInView(prefs);
     nextGenKanbanBlockNotice.value = ngKanbanBlockNoticeEnabled(prefs);
+    nextGenSidebarAttentionFirst.value = ngSidebarAttentionFirstEnabled(prefs);
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);

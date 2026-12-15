@@ -97,15 +97,20 @@ void main() {
   });
 
   group('preference', () {
-    test('defaults off; lock screen counts only with previews on', () {
+    test('previews default on, lock screen off; lock needs previews on', () {
       const d = NotificationPrefs.defaults;
-      expect(d.pushPreviews, isFalse);
+      expect(d.pushPreviews, isTrue);
       expect(d.pushPreviewsLockScreen, isFalse);
       expect(d.pushLockScreen, isFalse);
-      // Unchanged storage for anyone who never opts in.
+      // Unchanged storage for anyone who never touches the switches.
       expect(d.toJson().containsKey('pushPreviews'), isFalse);
       expect(d.toJson().containsKey('pushPreviewsLockScreen'), isFalse);
-      final lockOnly = d.copyWith(pushPreviewsLockScreen: true);
+      expect(NotificationPrefs.fromJson(d.toJson()).pushPreviews, isTrue);
+      // Off is stored, and survives a reload.
+      final off = d.copyWith(pushPreviews: false);
+      expect(off.toJson()['pushPreviews'], isFalse);
+      expect(NotificationPrefs.fromJson(off.toJson()).pushPreviews, isFalse);
+      final lockOnly = off.copyWith(pushPreviewsLockScreen: true);
       expect(lockOnly.pushLockScreen, isFalse);
       expect(lockOnly.copyWith(pushPreviews: true).pushLockScreen, isTrue);
     });
@@ -117,14 +122,21 @@ void main() {
       final raw =
           jsonDecode(store.getString(NotificationPrefsStore.storageKey)!)
               as Map<String, dynamic>;
-      // Native push code reads exactly these keys headlessly.
-      expect(raw['pushPreviews'], isTrue);
+      // Native push code reads exactly these keys headlessly. Previews on is
+      // the default, so only the lock-screen opt-in is written.
+      expect(raw.containsKey('pushPreviews'), isFalse);
       expect(raw['pushPreviewsLockScreen'], isTrue);
       notificationPrefs.value = NotificationPrefs.defaults; // "restart"
       await NotificationPrefsStore.load();
       expect(notificationPrefs.value.pushPreviews, isTrue);
       expect(notificationPrefs.value.pushLockScreen, isTrue);
       await NotificationPrefsStore.setPushPreviews(false);
+      expect(
+        jsonDecode(
+          store.getString(NotificationPrefsStore.storageKey)!,
+        )['pushPreviews'],
+        isFalse,
+      );
       notificationPrefs.value = NotificationPrefs.defaults;
       await NotificationPrefsStore.load();
       expect(notificationPrefs.value.pushPreviews, isFalse);
@@ -133,16 +145,32 @@ void main() {
   });
 
   group('settings', () {
-    testWidgets('default off, not offered without server support', (
+    testWidgets('default on; without server support it says activity only', (
       tester,
     ) async {
       final connector = _Connector();
       await _pump(tester, connector);
+      expect(_tile(tester, 'ng-push-previews').value, isTrue);
+      // Turning off always works.
+      expect(_tile(tester, 'ng-push-previews').onChanged, isNotNull);
+      expect(_tile(tester, 'ng-push-previews-lock').onChanged, isNull);
+      // No text can arrive, so the wording must not claim it does.
+      expect(find.text(en.ng_push_previews_off_hint), findsOneWidget);
+      expect(find.text(en.ng_push_previews_on_hint), findsNothing);
+      expect(find.text(en.ng_push_previews_unavailable), findsOneWidget);
+    });
+
+    testWidgets('switched off, not offered without server support', (
+      tester,
+    ) async {
+      notificationPrefs.value = NotificationPrefs.defaults.copyWith(
+        pushPreviews: false,
+      );
+      await _pump(tester, _Connector());
       expect(_tile(tester, 'ng-push-previews').value, isFalse);
       expect(_tile(tester, 'ng-push-previews').onChanged, isNull);
       expect(_tile(tester, 'ng-push-previews-lock').onChanged, isNull);
       expect(find.text(en.ng_push_previews_off_hint), findsOneWidget);
-      expect(find.text(en.ng_push_previews_unavailable), findsOneWidget);
     });
 
     testWidgets('on/off rebuilds wording, persists and clears visible text', (
@@ -151,7 +179,16 @@ void main() {
       final connector = _Connector(paired: true);
       await _pump(tester, connector);
       expect(find.text(en.ng_push_previews_unavailable), findsNothing);
+      // On by default, with the lock-screen switch offered and off.
+      expect(_tile(tester, 'ng-push-previews').value, isTrue);
+      expect(_tile(tester, 'ng-push-previews-lock').value, isFalse);
+
+      await tester.tap(find.byKey(const ValueKey('ng-push-previews')));
+      await tester.pumpAndSettle();
+      expect(notificationPrefs.value.pushPreviews, isFalse);
+      expect(find.text(en.ng_push_previews_off_hint), findsOneWidget);
       expect(_tile(tester, 'ng-push-previews-lock').onChanged, isNull);
+      expect(connector.cancels, 1);
 
       await tester.tap(find.byKey(const ValueKey('ng-push-previews')));
       await tester.pumpAndSettle();
@@ -164,7 +201,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(notificationPrefs.value.pushLockScreen, isTrue);
       expect(find.text(en.ng_push_previews_lock_on_hint), findsOneWidget);
-      expect(connector.cancels, 0);
+      expect(connector.cancels, 1);
 
       await tester.tap(find.byKey(const ValueKey('ng-push-previews')));
       await tester.pumpAndSettle();
@@ -173,14 +210,14 @@ void main() {
       expect(_tile(tester, 'ng-push-previews-lock').value, isFalse);
       expect(find.text(en.ng_push_previews_off_hint), findsOneWidget);
       expect(find.text(en.ng_push_previews_lock_off_hint), findsOneWidget);
-      expect(connector.cancels, 1);
+      expect(connector.cancels, 2);
 
       final store = await SharedPreferences.getInstance();
       expect(
         jsonDecode(
           store.getString(NotificationPrefsStore.storageKey)!,
         )['pushPreviews'],
-        isNull,
+        isFalse,
       );
     });
 
@@ -243,6 +280,9 @@ void main() {
     tearDown(() => f.close());
 
     test('off: native and server stay exactly as before', () async {
+      notificationPrefs.value = NotificationPrefs.defaults.copyWith(
+        pushPreviews: false,
+      );
       f.onCapabilities = (_) async => http.Response(jsonEncode(_caps()), 200);
       f.seed(active: true);
       await f.service.initialize(f.manager);

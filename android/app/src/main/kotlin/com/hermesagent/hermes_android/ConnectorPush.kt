@@ -186,10 +186,10 @@ object ConnectorPush {
     /** Device switches from Settings > Notifications (docs/push-previews.md). */
     internal data class PreviewPolicy(val show: Boolean, val lockScreen: Boolean)
 
-    /** Previews are off unless explicitly enabled; the lock-screen opt-in needs both. */
+    /** Previews are on unless switched off; the lock-screen opt-in is off unless enabled and needs both. */
     internal fun previewPolicy(raw: String?): PreviewPolicy {
-        val prefs = raw?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return PreviewPolicy(false, false)
-        val show = prefs.optBoolean("pushPreviews", false)
+        val prefs = raw?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return PreviewPolicy(true, false)
+        val show = prefs.optBoolean("pushPreviews", true)
         return PreviewPolicy(show, show && prefs.optBoolean("pushPreviewsLockScreen", false))
     }
 

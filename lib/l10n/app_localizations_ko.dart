@@ -8428,6 +8428,13 @@ class AppLocalizationsKo extends AppLocalizations {
       'Kanban 카드 상태가 실시간이 아닌 이유를 채팅에 한 줄로 표시합니다.';
 
   @override
+  String get ng_sidebar_attention_first_title => '내 확인이 필요한 채팅 먼저 표시';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '사이드바에서 승인이나 답변을 기다리는 채팅을 먼저 표시하고 각 채팅에 무엇이 필요한지 알려 줍니다.';
+
+  @override
   String get ng_bots_tab_roster => '봇 목록';
 
   @override
@@ -22240,7 +22247,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      '설정 › 알림에서 메시지 미리 보기를 켜지 않으면 서버 푸시 알림에 메시지 내용이 더 이상 표시되지 않습니다.';
+      '서버 푸시 알림에 답변의 첫 부분을 표시할 수 있습니다. 설정 › 알림에서 메시지 미리 보기를 끄거나 잠금 화면에 표시하도록 허용할 수 있습니다.';
 
   @override
   String get whats_new_540_scroll =>

@@ -1,7 +1,8 @@
 ## 5.4.0 public release preparation — base 6058 (pending CI, builds and store gates)
 
 - **Chat toolbar:** choose which actions show as icons (Settings › Chat); no optional icons until chosen, old layout switchable back on (PR #517).
-- **Server push previews, opt-in:** connector push no longer shows message text unless message previews are turned on (#260).
+- **Server push previews:** a switch for message text in server push, on by default, plus a lock-screen switch, off by default (#260).
+- **Chats that need you first:** optional sidebar order that lists chats waiting for an approval or an answer first, with the reason; off by default (PR #478).
 - **Scrolling and rendering:** no flicker while streaming (#549), new replies stop at their first line with Jump to latest (#494), [SILENT] replies hidden (#540), typeset maths and session-link switches (#418, #498).
 - **Bubbles, read aloud, agents, appearance:** per-message bubbles and a React button (#530, #529), faster, pausable read aloud with sentence highlight (PRs #472, #548, #550), answerable questions and settled subagent cards (#531, #542), Match system accent (#544), rename saved gateways (#547), built-in Tailscale for chat and voice (#409), Android Auto replies while on screen (#252, partial).
 - Prepared identity `5.4.0+6058` for every platform. Windows uses `5.4.0.0` (`ares.iss` `5.4.0`). Reserved codes `60581`–`60584`, `60589` and `1000006058` stay above the never-submitted `5.3.10` (`6057*`) and `5.3.9` (`6056*`).
@@ -131,8 +132,10 @@ exceed `5.3.10` (`6057*`, prepared but never tagged or submitted), `5.3.9`
 - **Warn when Kanban is unavailable** (on); the notice can be dismissed (#546).
 - **Match system** accent (#544; new dependency `dynamic_color` 2.1.0,
   Apache-2.0); Background work guidance (#543, PR #560).
-- **Server push message previews, opt-in** (#260): **Show message previews in
-  notifications** and **Show previews on the lock screen** (both off).
+- **Server push message previews** (#260): **Show message previews in
+  notifications** (on) and **Show previews on the lock screen** (off).
+- **Show chats that need you first** (off): the sidebar lists chats waiting
+  for an approval or an answer first and says why (PR #478, @Thaeland).
   API-only push is documented, not built.
 - **Android Auto message notifications** (on): replies reach the car while
   Ares is on screen (#252, partial).

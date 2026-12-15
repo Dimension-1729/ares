@@ -41,7 +41,7 @@ class NotificationPrefs {
   final bool muteAppSounds;
 
   /// Server push may show the start of a reply (docs/push-previews.md).
-  /// Off: notifications say only that there is new activity.
+  /// On by default. Off: notifications say only that there is new activity.
   final bool pushPreviews;
 
   /// Lets [pushPreviews] text show on the lock screen; see [pushLockScreen].
@@ -57,7 +57,7 @@ class NotificationPrefs {
     this.completionSound = WindowsCompletionSound.system,
     this.shareWindowActivity = false,
     this.muteAppSounds = false,
-    this.pushPreviews = false,
+    this.pushPreviews = true,
     this.pushPreviewsLockScreen = false,
   });
 
@@ -138,7 +138,7 @@ class NotificationPrefs {
       kinds: kinds,
       shareWindowActivity: json['shareWindowActivity'] == true,
       muteAppSounds: json['muteAppSounds'] == true,
-      pushPreviews: json['pushPreviews'] == true,
+      pushPreviews: json['pushPreviews'] != false,
       pushPreviewsLockScreen: json['pushPreviewsLockScreen'] == true,
       completionSound:
           WindowsCompletionSound.values
@@ -154,7 +154,7 @@ class NotificationPrefs {
     if (shareWindowActivity) 'shareWindowActivity': true,
     if (muteAppSounds) 'muteAppSounds': true,
     // Native push code reads these two keys headlessly from this same JSON.
-    if (pushPreviews) 'pushPreviews': true,
+    if (!pushPreviews) 'pushPreviews': false,
     if (pushPreviewsLockScreen) 'pushPreviewsLockScreen': true,
     if (completionSound != WindowsCompletionSound.system)
       'windowsSound': completionSound.name,

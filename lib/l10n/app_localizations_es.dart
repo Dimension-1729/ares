@@ -8709,6 +8709,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Muestra una línea en los chats que explica por qué el estado de las tarjetas de Kanban no está en directo.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'Mostrar primero los chats que te necesitan';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'En la barra lateral, muestra primero los chats que esperan una aprobación o una respuesta e indica qué necesita cada uno.';
+
+  @override
   String get ng_bots_tab_roster => 'Equipo';
 
   @override
@@ -23221,7 +23229,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'Las notificaciones push del servidor ya no muestran el texto de los mensajes salvo que actives las vistas previas en Configuración › Notificaciones.';
+      'Las notificaciones push del servidor pueden mostrar el inicio de una respuesta. Desactiva las vistas previas o permítelas en la pantalla de bloqueo en Configuración › Notificaciones.';
 
   @override
   String get whats_new_540_scroll =>

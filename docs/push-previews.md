@@ -1,10 +1,10 @@
 # Message previews in push notifications
 
-Status: implemented for Ares 5.4.0 on Android (issue #260). **Off by default.**
+Status: implemented for Ares 5.4.0 on Android (issue #260). **On by default; the lock-screen switch is off by default.**
 The API-only half is a proposal only; see the last section.
 
-Ares has two optional server-push paths. Both stay activity-only unless the user
-switches previews on, and this is an extension of those paths, not a third push
+Ares has two optional server-push paths. Both go back to activity-only when the user
+switches previews off, and this is an extension of those paths, not a third push
 system:
 
 | Path | Server side | Phone side |
@@ -18,13 +18,14 @@ Settings → Notifications → Server push (Android, remote connections):
 
 | Switch | Default | Stored in | Effect |
 |---|---|---|---|
-| Show message previews in notifications | off | `hermes_notification_prefs` → `pushPreviews` | Off: generic "new activity" text only. On: up to 240 characters of a finished reply. |
+| Show message previews in notifications | on | `hermes_notification_prefs` → `pushPreviews` | Off: generic "new activity" text only. On: up to 240 characters of a finished reply. |
 | Show previews on the lock screen | off | `hermes_notification_prefs` → `pushPreviewsLockScreen` | Only effective while previews are on. Off: Android `VISIBILITY_PRIVATE` with a redacted public version (the lock screen shows "new activity" only). On: `VISIBILITY_PUBLIC`. |
 
 Both live in the device's existing notification-preferences JSON, so the
-headless Android receivers read the same values as the Flutter UI. The keys are
-written only when true, so an untouched install stores exactly what it stored
-before.
+headless Android receivers read the same values as the Flutter UI. Each key is
+written only when it differs from its default (`pushPreviews: false`,
+`pushPreviewsLockScreen: true`), so an untouched install stores exactly what it
+stored before.
 
 The subtitle under each switch changes with the switch, so the app never says
 "activity only" while text is included, or the reverse.
@@ -132,7 +133,7 @@ cannot read it. That is unchanged and outside this repository. What changed is
 on the phone: the text is shown only when the previews switch is on. Otherwise
 the phone still opens the envelope **for routing only** (session id, profile)
 and posts the generic "New activity" notice. Before 5.4.0 this path always
-showed the text; previews now follow the off-by-default switch.
+showed the text; it still does by default, and now follows the switch.
 
 ## Key rotation, revocation and logout
 
@@ -163,7 +164,7 @@ notifications list.
 
 | Check | Where |
 |---|---|
-| Off by default, payload unchanged | `server/mobile-push/tests/test_previews.py`, `test/push_previews_test.dart`, `PushPreviewTest.kt` |
+| Default (previews on, lock screen off), switching off, payload unchanged while off | `server/mobile-push/tests/test_previews.py`, `test/push_previews_test.dart`, `PushPreviewTest.kt` |
 | On: bounded text, completed replies only | `test_previews.py`, `PushPreviewTest.kt` |
 | Lock screen PRIVATE + redacted public vs PUBLIC | `PushPreviewTest.kt` |
 | Duplicate turn end → one hint | `test_previews.py` |

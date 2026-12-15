@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/ws_client.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
+import 'package:hermes_android/nextgen/data/sidebar_attention_first_setting.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
@@ -41,6 +42,9 @@ void main() {
     'attention-first Home intent: a blocked older chat outranks recent '
     'idle work and states its reason',
     (tester) async {
+      // The order is behind "Show chats that need you first" (default off).
+      nextGenSidebarAttentionFirst.value = true;
+      addTearDown(() => nextGenSidebarAttentionFirst.value = false);
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       final conn = _conn();

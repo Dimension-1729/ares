@@ -8735,6 +8735,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Affiche une ligne dans les conversations expliquant pourquoi le statut des cartes Kanban n\'est pas en direct.';
 
   @override
+  String get ng_sidebar_attention_first_title =>
+      'Afficher d’abord les discussions qui vous attendent';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'Dans la barre latérale, affiche d’abord les discussions en attente d’une approbation ou d’une réponse et indique ce dont chacune a besoin.';
+
+  @override
   String get ng_bots_tab_roster => 'Équipe';
 
   @override
@@ -23289,7 +23297,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get whats_new_540_push_previews =>
-      'Les notifications push du serveur n’affichent plus le texte des messages, sauf si vous activez les aperçus dans Paramètres › Notifications.';
+      'Les notifications push du serveur peuvent afficher le début d’une réponse. Désactivez les aperçus ou autorisez-les sur l’écran verrouillé dans Paramètres › Notifications.';
 
   @override
   String get whats_new_540_scroll =>
