@@ -7824,6 +7824,44 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider が $seconds 秒以内に応答しなかったため、読み上げを停止しました';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '読み上げのために $provider に接続できませんでした。このデバイスの接続を確認してください。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider が音声 API キーを拒否しました（HTTP $status）。Hermes サーバーのキーを確認してください。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider が音声リクエストを制限しています（HTTP 429）。しばらくしてからもう一度お試しください。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '早く話し始める';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      '長い返信を区切って読み上げ、残りを準備している間に再生を始めます';
+
+  @override
+  String get ng_voice_highlight_title => '読み上げ中の文を強調表示';
+
+  @override
+  String get ng_voice_highlight_subtitle => '長い返信の読み上げ中、読んでいる部分をその下に表示します';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '$total 中 $current 番目';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '待機中（「$phrase」）';
   }

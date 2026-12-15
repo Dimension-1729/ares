@@ -13479,6 +13479,60 @@ abstract class AppLocalizations {
   /// **'{provider} TTS error (HTTP {status})'**
   String voice_direct_tts_error(String provider, String status);
 
+  /// No description provided for @ng_voice_tts_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} did not answer within {seconds}s, so read aloud stopped'**
+  String ng_voice_tts_timeout(String provider, String seconds);
+
+  /// No description provided for @ng_voice_tts_unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach {provider} for read aloud. Check this device\'s connection.'**
+  String ng_voice_tts_unreachable(String provider);
+
+  /// No description provided for @ng_voice_tts_key_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} rejected the voice API key (HTTP {status}). Check the key on your Hermes server.'**
+  String ng_voice_tts_key_rejected(String provider, String status);
+
+  /// No description provided for @ng_voice_tts_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} is limiting voice requests (HTTP 429). Try again in a moment.'**
+  String ng_voice_tts_rate_limited(String provider);
+
+  /// No description provided for @ng_voice_stream_segments_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start speaking sooner'**
+  String get ng_voice_stream_segments_title;
+
+  /// No description provided for @ng_voice_stream_segments_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read long replies in segments, so playback starts while the rest is still being prepared'**
+  String get ng_voice_stream_segments_subtitle;
+
+  /// No description provided for @ng_voice_highlight_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight the sentence being read'**
+  String get ng_voice_highlight_title;
+
+  /// No description provided for @ng_voice_highlight_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'While a long reply is read aloud, show the part being read under it'**
+  String get ng_voice_highlight_subtitle;
+
+  /// No description provided for @ng_voice_segment_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {current} of {total}'**
+  String ng_voice_segment_progress(String current, String total);
+
   /// No description provided for @ng_wake_status_listening.
   ///
   /// In en, this message translates to:

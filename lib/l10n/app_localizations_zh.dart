@@ -7681,6 +7681,43 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider 未在 $seconds 秒内响应，朗读已停止';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '无法连接 $provider 进行朗读。请检查此设备的网络连接。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider 拒绝了语音 API 密钥（HTTP $status）。请检查 Hermes 服务器上的密钥。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider 正在限制语音请求（HTTP 429）。请稍后再试。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快开始朗读';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
+
+  @override
+  String get ng_voice_highlight_title => '高亮正在朗读的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗读较长的回复时，在其下方显示正在朗读的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '正在监听（“$phrase”）';
   }
@@ -29207,6 +29244,43 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String voice_direct_tts_error(String provider, String status) {
     return '$provider 文字转语音错误（HTTP $status）';
+  }
+
+  @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider 未在 $seconds 秒内响应，朗读已停止';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '无法连接 $provider 进行朗读。请检查此设备的网络连接。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider 拒绝了语音 API 密钥（HTTP $status）。请检查 Hermes 服务器上的密钥。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider 正在限制语音请求（HTTP 429）。请稍后再试。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快开始朗读';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
+
+  @override
+  String get ng_voice_highlight_title => '高亮正在朗读的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗读较长的回复时，在其下方显示正在朗读的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
   }
 
   @override
@@ -50742,6 +50816,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String voice_direct_tts_error(String provider, String status) {
     return '$provider 文字轉語音錯誤（HTTP $status）';
+  }
+
+  @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider 未在 $seconds 秒內回應，朗讀已停止';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '無法連線至 $provider 進行朗讀。請檢查此裝置的網路連線。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider 拒絕了語音 API 金鑰（HTTP $status）。請檢查 Hermes 伺服器上的金鑰。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider 正在限制語音請求（HTTP 429）。請稍後再試。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快開始朗讀';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗讀較長的回覆，在準備其餘內容時就開始播放';
+
+  @override
+  String get ng_voice_highlight_title => '醒目標示正在朗讀的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗讀較長的回覆時，在其下方顯示正在朗讀的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
   }
 
   @override

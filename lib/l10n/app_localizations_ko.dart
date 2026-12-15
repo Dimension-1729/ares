@@ -7838,6 +7838,45 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider이(가) $seconds초 안에 응답하지 않아 소리 내어 읽기를 중지했습니다';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '소리 내어 읽기를 위해 $provider에 연결할 수 없습니다. 이 기기의 연결을 확인하세요.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider이(가) 음성 API 키를 거부했습니다(HTTP $status). Hermes 서버의 키를 확인하세요.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider이(가) 음성 요청을 제한하고 있습니다(HTTP 429). 잠시 후 다시 시도하세요.';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '더 빨리 말하기 시작';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      '긴 답변을 구간별로 읽어 나머지를 준비하는 동안 재생을 시작합니다';
+
+  @override
+  String get ng_voice_highlight_title => '읽고 있는 문장 강조 표시';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      '긴 답변을 소리 내어 읽는 동안 읽고 있는 부분을 그 아래에 표시합니다';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '$total개 중 $current번째';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '듣는 중(\"$phrase\")';
   }

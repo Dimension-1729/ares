@@ -117,6 +117,7 @@ import '../../core/services/voice_composer_adapter.dart';
 import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
+import 'read_aloud_segment_caption.dart';
 import '../data/sidebar_agents.dart';
 import '../data/agent_activity_feed.dart';
 import '../data/slash_catalog.dart';
@@ -1036,6 +1037,11 @@ class _NgChatViewState extends State<NgChatView>
     _readAloud.onUnavailable = () {
       if (mounted) {
         ngToast(context, ngL.read_aloud_is_unavailable_on_this_device);
+      }
+    };
+    _readAloud.onDirectVoiceError = (message) {
+      if (mounted) {
+        ngToast(context, message);
       }
     };
     _input.addListener(_bumpComposerRevision);
@@ -6260,6 +6266,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final tools = item.tools;
     final runningTool = tools.where((t) => t.running).lastOrNull;
     final reading = widget.readAloud.isReading(item.key);
+    final paused = reading && widget.readAloud.paused;
     return transcriptDirection(
       context,
       Padding(
@@ -6382,6 +6389,10 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ],
                 ),
               ),
+            NgReadAloudSegmentCaption(
+              readAloud: widget.readAloud,
+              itemKey: item.key,
+            ),
             if (!item.open && item.text.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -6396,20 +6407,37 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                         ngToast(context, ngL.ng_copied);
                       },
                     ),
-                    if (!isParkedAutomotive)
+                    if (!isParkedAutomotive && reading) ...[
+                      if (widget.readAloud.canPause)
+                        _ActionIcon(
+                          key: const ValueKey('ng-read-aloud-pause'),
+                          fullTarget: true,
+                          icon: paused
+                              ? Icons.play_arrow_rounded
+                              : Icons.pause_rounded,
+                          tooltip: paused ? ngL.ng_resume : ngL.ng_pause,
+                          onTap: () {
+                            if (paused) {
+                              unawaited(widget.readAloud.resume());
+                            } else {
+                              unawaited(widget.readAloud.pause());
+                            }
+                          },
+                        ),
                       _ActionIcon(
-                        icon: reading
-                            ? Icons.stop_circle_outlined
-                            : Icons.volume_up_outlined,
-                        tooltip: reading ? ngL.ng_stop : ngL.ng_read_aloud,
+                        icon: Icons.stop_circle_outlined,
+                        tooltip: ngL.ng_stop,
                         onTap: () {
-                          if (reading) {
-                            unawaited(widget.readAloud.stop());
-                          } else {
-                            unawaited(
-                              widget.readAloud.read(item.key, item.text),
-                            );
-                          }
+                          unawaited(widget.readAloud.stop());
+                        },
+                      ),
+                    ],
+                    if (!isParkedAutomotive && !reading)
+                      _ActionIcon(
+                        icon: Icons.volume_up_outlined,
+                        tooltip: ngL.ng_read_aloud,
+                        onTap: () {
+                          unawaited(widget.readAloud.read(item.key, item.text));
                         },
                       ),
                     _ActionIcon(
@@ -6485,17 +6513,23 @@ class _ActionIcon extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onTap,
+    this.fullTarget = false,
   });
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
+
+  /// A full 48 dp touch target instead of the compact 40 dp one.
+  final bool fullTarget;
 
   @override
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
     return IconButton(
       tooltip: tooltip,
-      visualDensity: VisualDensity.compact,
+      visualDensity: fullTarget
+          ? VisualDensity.standard
+          : VisualDensity.compact,
       iconSize: 17,
       color: c.text3,
       icon: Icon(icon),

@@ -8,6 +8,7 @@ import '../core/agent_browser/agent_browser_platform.dart';
 import '../core/services/android_auto_notifications.dart';
 import '../core/services/notification_approval_authority.dart';
 import '../core/services/prompt_cache_ui_preference.dart';
+import '../core/services/read_aloud_preference.dart';
 import '../core/services/server_profile_switcher.dart';
 import '../core/services/theme_preference.dart';
 import '../core/services/turn_notification_service.dart'
@@ -310,6 +311,7 @@ abstract final class NextGenPreferences {
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
     AndroidAutoNotifications.loadFromPrefs(prefs);
+    ReadAloudPreferenceStore.loadFromPrefs(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>

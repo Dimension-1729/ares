@@ -8117,6 +8117,46 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider n’a pas répondu en $seconds s, la lecture à voix haute a donc été arrêtée';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Impossible de joindre $provider pour la lecture à voix haute. Vérifiez la connexion de cet appareil.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider a refusé la clé d’API vocale (HTTP $status). Vérifiez la clé sur votre serveur Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider limite actuellement les requêtes vocales (HTTP 429). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => 'Commencer à parler plus tôt';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Lire les longues réponses par segments, pour que la lecture commence pendant que la suite se prépare';
+
+  @override
+  String get ng_voice_highlight_title =>
+      'Surligner la phrase en cours de lecture';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Pendant la lecture à voix haute d’une longue réponse, afficher en dessous la partie en cours';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Partie $current sur $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'À l’écoute (« $phrase »)';
   }

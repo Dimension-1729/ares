@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import '../l10n/service_strings.dart';
 import 'connection_manager.dart';
 import 'connection_mutation_barrier.dart';
+import 'voice_error_detail.dart';
 
 /// Process-wide, scope-keyed stores. A store is bound to one saved
 /// connection exactly as it was when the store was made (host, ports,
@@ -197,6 +198,7 @@ class DirectTtsConfig {
     required this.voice,
     required this.speed,
     required this.extraBody,
+    this.timeoutSeconds = 30,
   });
 
   final String wire;
@@ -207,6 +209,7 @@ class DirectTtsConfig {
   final String? voice;
   final double? speed;
   final Map<String, dynamic> extraBody;
+  final double timeoutSeconds;
 
   @override
   String toString() => 'DirectTtsConfig($wire, $provider)'; // never the key
@@ -235,12 +238,50 @@ class VoiceClientConfig {
 /// Provider rejection: callers surface a short, key-free message. A rejected
 /// direct request is NOT retried through the relay — that would repeat the
 /// same failure through a slower path and hide the real error.
-class ClientDirectVoiceException implements Exception {
-  const ClientDirectVoiceException(this.message);
+class ClientDirectVoiceException implements SurfacedVoiceException {
+  const ClientDirectVoiceException(this.message, {this.category});
   final String message;
+
+  /// The cause of a failed direct TTS call, when known. The message is built
+  /// only from this category, the provider label and a number.
+  final DirectVoiceFailure? category;
+  @override
+  String get surfacedMessage => message;
   @override
   String toString() => message;
 }
+
+/// The allow-listed causes a direct TTS failure is reported under.
+enum DirectVoiceFailure {
+  timeout,
+  unreachable,
+  keyRejected,
+  rateLimited,
+  httpStatus,
+  failed,
+}
+
+ClientDirectVoiceException _ttsStatusFailure(String rawProvider, int status) {
+  final provider = safeVoiceProviderLabel(rawProvider);
+  return switch (status) {
+    401 || 403 => ClientDirectVoiceException(
+      serviceStrings.ng_voice_tts_key_rejected(provider, '$status'),
+      category: DirectVoiceFailure.keyRejected,
+    ),
+    429 => ClientDirectVoiceException(
+      serviceStrings.ng_voice_tts_rate_limited(provider),
+      category: DirectVoiceFailure.rateLimited,
+    ),
+    _ => ClientDirectVoiceException(
+      serviceStrings.voice_direct_tts_error(provider, '$status'),
+      category: DirectVoiceFailure.httpStatus,
+    ),
+  };
+}
+
+String _wholeSeconds(double seconds) => seconds == seconds.roundToDouble()
+    ? '${seconds.round()}'
+    : seconds.toStringAsFixed(1);
 
 String _trim(Object? value) => value?.toString().trim() ?? '';
 
@@ -306,6 +347,7 @@ DirectTtsConfig? _parseTts(Object? raw) {
     extraBody: extra is Map
         ? Map<String, dynamic>.from(extra)
         : <String, dynamic>{},
+    timeoutSeconds: _positiveSeconds(raw['timeout_s']) ?? 30,
   );
 }
 
@@ -509,23 +551,41 @@ class VoiceClientConfigStore {
     };
     late final http.Response response;
     try {
-      response = await _http.post(
-        uri,
-        headers: headers,
-        body: jsonEncode(payload),
+      response = await _http
+          .post(uri, headers: headers, body: jsonEncode(payload))
+          .timeout(Duration(milliseconds: (tts.timeoutSeconds * 1000).round()));
+    } on TimeoutException catch (error) {
+      debugPrint(
+        '[client-direct-tts] timeout: '
+        '${sanitizeVoiceErrorDetail(error, provider: tts.provider, apiKey: tts.apiKey, baseUrl: tts.baseUrl, uri: uri)}',
       );
-    } catch (_) {
       throw ClientDirectVoiceException(
-        serviceStrings.voice_direct_tts_failed(tts.provider),
+        serviceStrings.ng_voice_tts_timeout(
+          safeVoiceProviderLabel(tts.provider),
+          _wholeSeconds(tts.timeoutSeconds),
+        ),
+        category: DirectVoiceFailure.timeout,
       );
+    } catch (error) {
+      debugPrint(
+        '[client-direct-tts] failed: '
+        '${sanitizeVoiceErrorDetail(error, provider: tts.provider, apiKey: tts.apiKey, baseUrl: tts.baseUrl, uri: uri)}',
+      );
+      final provider = safeVoiceProviderLabel(tts.provider);
+      throw isVoiceTransportError(error)
+          ? ClientDirectVoiceException(
+              serviceStrings.ng_voice_tts_unreachable(provider),
+              category: DirectVoiceFailure.unreachable,
+            )
+          : ClientDirectVoiceException(
+              serviceStrings.voice_direct_tts_failed(provider),
+              category: DirectVoiceFailure.failed,
+            );
     }
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw ClientDirectVoiceException(
-        serviceStrings.voice_direct_tts_error(
-          tts.provider,
-          '${response.statusCode}',
-        ),
-      );
+      // Allow-listed category plus the numeric status only: the response
+      // body (which can echo the request or the key) never reaches the UI.
+      throw _ttsStatusFailure(tts.provider, response.statusCode);
     }
     return response.bodyBytes.isEmpty ? null : response.bodyBytes;
   }

@@ -30,6 +30,9 @@ class Rig {
       speakHandsFreeReply: (reply) async {
         expectSync(native.audio, 'none');
         replies.add(reply);
+        if (throwing) {
+          throw StateError('provider TTS refused');
+        }
         return speaker.speak(reply.text, isCurrent: () => current);
       },
       cancelSpeech: speaker.stop,
@@ -44,6 +47,7 @@ class Rig {
   bool current = true;
   bool admitted = true;
   bool rejected = false;
+  bool throwing = false;
   Completer<void>? admission;
   Completer<void>? prepare;
   late final HandsFreeConversationController controller;
@@ -471,4 +475,41 @@ void main() {
       await rig.close();
     }
   });
+
+  testWidgets(
+    'HF07 a throwing reply speaker is a ttsError, not engineLoadFailed',
+    (tester) async {
+      final rig = Rig()
+        ..throwing = true;
+      await rig.start();
+      await rig.waiting(tester);
+      rig.complete();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(rig.controller.state, HandsFreeState.error);
+      // 'ttsError' is the canonical speech-flight code, not the non-speech
+      // 'engineLoadFailed' that _run() assigns other flights.
+      expect(rig.controller.errorCode, 'ttsError');
+      expect(rig.native.count('armWake'), 1);
+      await rig.controller.settle();
+      await rig.close();
+    },
+  );
+
+  testWidgets(
+    'HF08 a thrown speech still clears its flight and settles cleanly',
+    (tester) async {
+      final rig = Rig()
+        ..throwing = true;
+      await rig.start();
+      await rig.waiting(tester);
+      rig.complete();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      // Revoke after the failure: settle() must not hang on the thrown flight.
+      await rig.controller.stop(reason: HandsFreeStopReason.user);
+      expect(rig.controller.state, HandsFreeState.idle);
+      await rig.close();
+    },
+  );
 }

@@ -3774,6 +3774,59 @@
       }
     }
   },
+  "ng_voice_tts_timeout": "{provider} did not answer within {seconds}s, so read aloud stopped",
+  "@ng_voice_tts_timeout": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_voice_tts_unreachable": "Could not reach {provider} for read aloud. Check this device's connection.",
+  "@ng_voice_tts_unreachable": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_voice_tts_key_rejected": "{provider} rejected the voice API key (HTTP {status}). Check the key on your Hermes server.",
+  "@ng_voice_tts_key_rejected": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_voice_tts_rate_limited": "{provider} is limiting voice requests (HTTP 429). Try again in a moment.",
+  "@ng_voice_tts_rate_limited": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_voice_stream_segments_title": "Start speaking sooner",
+  "ng_voice_stream_segments_subtitle": "Read long replies in segments, so playback starts while the rest is still being prepared",
+  "ng_voice_highlight_title": "Highlight the sentence being read",
+  "ng_voice_highlight_subtitle": "While a long reply is read aloud, show the part being read under it",
+  "ng_voice_segment_progress": "Part {current} of {total}",
+  "@ng_voice_segment_progress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "ng_wake_status_listening": "Listening (\"{phrase}\")",
   "@ng_wake_status_listening": {
     "placeholders": {
