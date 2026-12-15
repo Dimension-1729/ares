@@ -198,13 +198,21 @@ void main() {
         await tester.pump();
 
         final rebuilt = <String, int>{};
-        debugOnRebuildDirtyWidget = (element, _) {
+        // Rebuilds of widgets that were already built. Since 5.4.0 the
+        // tapped row stays in view when it expands, so the user bubble above
+        // it can be built for the first time here; that is not a rebuild.
+        final rebuiltExisting = <String, int>{};
+        debugOnRebuildDirtyWidget = (element, builtOnce) {
           final name = element.widget.runtimeType.toString();
           rebuilt[name] = (rebuilt[name] ?? 0) + 1;
+          if (builtOnce) {
+            rebuiltExisting[name] = (rebuiltExisting[name] ?? 0) + 1;
+          }
         };
         addTearDown(() => debugOnRebuildDirtyWidget = null);
 
         rebuilt.clear();
+        rebuiltExisting.clear();
         await tester.tap(find.text('vision_analyze'));
         await tester.pump();
         await tester.pump();
@@ -213,9 +221,12 @@ void main() {
         expect(rebuilt['_AssistantBlock'] ?? 0, 0);
         expect(rebuilt['_Disclosure'] ?? 0, 0);
         expect(rebuilt['TranscriptSelectionArea'] ?? 0, 0);
-        expect(rebuilt['SelectableText'] ?? 0, 0);
-        expect(rebuilt['EditableText'] ?? 0, 0);
-        expect(rebuilt.values.fold<int>(0, (a, b) => a + b), lessThan(120));
+        expect(rebuiltExisting['SelectableText'] ?? 0, 0);
+        expect(rebuiltExisting['EditableText'] ?? 0, 0);
+        expect(
+          rebuiltExisting.values.fold<int>(0, (a, b) => a + b),
+          lessThan(120),
+        );
 
         expect(
           find.byKey(const Key('inspected-image-cat.png')),
