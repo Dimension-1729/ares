@@ -10148,5 +10148,7 @@
   "whats_new_535_custom_headers_auth": "Os cabeçalhos de pedido personalizados adicionados para o gateway são agora também enviados ao atualizar o token de início de sessão, na verificação de estado alternativa e no início de sessão com palavra-passe.",
   "whats_new_536_context_meter_default": "O medidor de contexto volta a aparecer por predefinição. Pode continuar a ocultá-lo em Estado no menu +, e o Ares memoriza a sua escolha.",
   "whats_new_536_status_chips_keyboard": "As etiquetas de estado acima da caixa de mensagem já não ficam cortadas com o teclado aberto. Se não houver espaço, uma linha fica oculta até o teclado fechar.",
-  "whats_new_536_server_update_ssh": "Atualizar o servidor já não exige uma impressão digital SSH: o Ares confirma o servidor com o seu gateway ou pergunta-lhe uma vez. Cada passo explica o que faz, e o progresso usa a mesma barra do medidor de contexto."
+  "whats_new_536_server_update_ssh": "Atualizar o servidor já não exige uma impressão digital SSH: o Ares confirma o servidor com o seu gateway ou pergunta-lhe uma vez. Cada passo explica o que faz, e o progresso usa a mesma barra do medidor de contexto.",
+  "whats_new_537_enter_sends": "Enter envia agora a sua mensagem sempre, incluindo nas conversas de grupo, e Shift+Enter adiciona uma nova linha. Para que Enter adicione uma nova linha, ative a opção nas Definições, em Atalhos de teclado.",
+  "whats_new_537_send_button_spacing": "O botão de enviar já não toca na margem da caixa de mensagem."
 }

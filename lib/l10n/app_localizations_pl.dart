@@ -22493,4 +22493,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Aktualizacja serwera nie wymaga już odcisku SSH: Ares potwierdza serwer przez bramkę albo pyta Cię raz. Każdy krok wyjaśnia, co robi, a postęp pokazuje ten sam pasek co wskaźnik kontekstu.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'Enter wysyła teraz wiadomość za każdym razem, także w czatach grupowych, a Shift+Enter dodaje nowy wiersz. Aby Enter dodawał nowy wiersz, włącz to w Ustawieniach, w sekcji Skróty klawiszowe.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'Przycisk wysyłania nie dotyka już krawędzi pola wiadomości.';
 }

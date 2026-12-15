@@ -17030,5 +17030,13 @@
   "whats_new_536_server_update_ssh": "Updating your server no longer needs an SSH fingerprint: Ares confirms the server with your gateway, or asks you once. Each step now says what it does, and progress uses the same bar as the context meter.",
   "@whats_new_536_server_update_ssh": {
     "description": "What's new item for 5.3.6: the server update no longer needs a typed SSH fingerprint, explains each step and shows a context-style progress bar."
+  },
+  "whats_new_537_enter_sends": "Enter now sends your message every time, including in group chats, and Shift+Enter adds a new line. To have Enter add a new line instead, turn it on under Keyboard shortcuts in Settings.",
+  "@whats_new_537_enter_sends": {
+    "description": "What's new item for 5.3.7 (computers with a keyboard): Enter reliably sends, Shift+Enter adds a line, and a setting makes Enter add a line instead. Keep the key names Enter and Shift."
+  },
+  "whats_new_537_send_button_spacing": "The send button no longer touches the edge of the message box.",
+  "@whats_new_537_send_button_spacing": {
+    "description": "What's new item for 5.3.7 (computers): the send button has a gap from the message box outline."
   }
 }

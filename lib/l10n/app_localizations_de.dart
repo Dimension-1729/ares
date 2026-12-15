@@ -22514,4 +22514,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Für das Server-Update ist kein SSH-Fingerabdruck mehr nötig: Ares bestätigt den Server über Ihr Gateway oder fragt Sie einmal. Jeder Schritt erklärt jetzt, was er tut, und der Fortschritt nutzt denselben Balken wie die Kontextanzeige.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'Die Eingabetaste sendet deine Nachricht jetzt jedes Mal, auch in Gruppenchats, und Umschalt+Eingabe fügt eine neue Zeile ein. Soll die Eingabetaste stattdessen eine neue Zeile einfügen, aktiviere das in den Einstellungen unter Tastaturkürzel.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'Die Senden-Schaltfläche berührt den Rand des Nachrichtenfelds nicht mehr.';
 }

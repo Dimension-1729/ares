@@ -22604,4 +22604,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Mettre à jour votre serveur ne demande plus d’empreinte SSH : Ares confirme le serveur via votre passerelle ou vous le demande une fois. Chaque étape explique ce qu’elle fait, et la progression utilise la même barre que l’indicateur de contexte.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'Entrée envoie désormais votre message à chaque fois, y compris dans les discussions de groupe, et Maj+Entrée ajoute une nouvelle ligne. Pour qu\'Entrée ajoute une nouvelle ligne à la place, activez l\'option dans Réglages, sous Raccourcis clavier.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'Le bouton d\'envoi ne touche plus le bord de la zone de message.';
 }

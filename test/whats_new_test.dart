@@ -20,6 +20,12 @@ List<String> _versions(List<ReleaseNote> notes) => [
   for (final n in notes) n.version,
 ];
 
+/// 5.3.7 changed computers only, so its notes show there and nowhere else.
+bool _desktop(TargetPlatform platform) =>
+    platform == TargetPlatform.macOS ||
+    platform == TargetPlatform.windows ||
+    platform == TargetPlatform.linux;
+
 Widget _app(SharedPreferences prefs, {Locale? locale}) => MaterialApp(
   locale: locale,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -61,6 +67,7 @@ void main() {
       for (final platform in TargetPlatform.values) {
         final pending = pendingReleaseNotes(prefs, platform: platform);
         expect(_versions(pending), [
+          if (_desktop(platform)) '5.3.7',
           '5.3.6',
           '5.3.5',
           '5.3.4',
@@ -105,6 +112,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
+            if (_desktop(platform)) '5.3.7',
             '5.3.6',
             '5.3.5',
             '5.3.4',
@@ -193,6 +201,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
+            if (_desktop(platform)) '5.3.7',
             '5.3.6',
             '5.3.5',
             '5.3.4',
@@ -283,6 +292,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
+            if (_desktop(platform)) '5.3.7',
             '5.3.6',
             '5.3.5',
             '5.3.4',
@@ -376,6 +386,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
+            if (_desktop(platform)) '5.3.7',
             '5.3.6',
             '5.3.5',
             '5.3.4',
@@ -470,6 +481,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
+            if (_desktop(platform)) '5.3.7',
             '5.3.6',
             '5.3.5',
           ], reason: '$locale / $platform');
@@ -561,7 +573,10 @@ void main() {
         final l = lookupAppLocalizations(locale);
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
-          expect(_versions(pending), ['5.3.6'], reason: '$locale / $platform');
+          expect(_versions(pending), [
+            if (_desktop(platform)) '5.3.7',
+            '5.3.6',
+          ], reason: '$locale / $platform');
           final note536 = pending.singleWhere((n) => n.version == '5.3.6');
           final texts = note536.items.map((item) => item.text(l)).toList();
           expect(texts, [
@@ -622,6 +637,84 @@ void main() {
     },
   );
 
+  test(
+    '5.3.7 notes show after 5.3.6 on computers only, in every locale',
+    () async {
+      final prefs = await _prefs({
+        ..._upgraded,
+        whatsNewSeenVersionKey: '5.3.6',
+      });
+      final en = lookupAppLocalizations(const Locale('en'));
+      final forbidden = RegExp(
+        r'\b(android|ios|iphone|ipad|macos|mac|windows|linux|google play|play store|app store|microsoft store|f-droid|fdroid|github|apple|google|microsoft)\b',
+        caseSensitive: false,
+      );
+      expect(en.whats_new_537_enter_sends, contains('Enter'));
+      expect(en.whats_new_537_enter_sends, contains('Shift+Enter'));
+      expect(en.whats_new_537_enter_sends, contains('group chats'));
+      expect(en.whats_new_537_enter_sends, contains('Keyboard shortcuts'));
+      expect(en.whats_new_537_send_button_spacing, contains('send button'));
+
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l = lookupAppLocalizations(locale);
+        for (final platform in TargetPlatform.values) {
+          final pending = pendingReleaseNotes(prefs, platform: platform);
+          if (!_desktop(platform)) {
+            expect(pending, isEmpty, reason: '$locale / $platform');
+            continue;
+          }
+          expect(_versions(pending), ['5.3.7'], reason: '$locale / $platform');
+          final texts = pending.single.items
+              .map((item) => item.text(l))
+              .toList();
+          expect(texts, [
+            l.whats_new_537_enter_sends,
+            l.whats_new_537_send_button_spacing,
+          ]);
+          for (final text in texts) {
+            expect(text.trim(), isNotEmpty, reason: '$locale');
+            expect(forbidden.hasMatch(text), isFalse, reason: '$locale: $text');
+          }
+        }
+        if (locale.languageCode != 'en') {
+          expect(
+            l.whats_new_537_enter_sends,
+            isNot(en.whats_new_537_enter_sends),
+            reason: '$locale must translate whats_new_537_enter_sends',
+          );
+          expect(
+            l.whats_new_537_send_button_spacing,
+            isNot(en.whats_new_537_send_button_spacing),
+            reason: '$locale must translate whats_new_537_send_button_spacing',
+          );
+        }
+      }
+
+      final enKeys =
+          (jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+                  as Map<String, dynamic>)
+              .keys
+              .where((k) => !k.startsWith('@'))
+              .toList();
+      expect(
+        enKeys,
+        containsAllInOrder([
+          'whats_new_536_server_update_ssh',
+          'whats_new_537_enter_sends',
+          'whats_new_537_send_button_spacing',
+        ]),
+      );
+      for (final arb
+          in Directory('lib/l10n').listSync().whereType<File>().where(
+            (f) => RegExp(r'app_[\w]+\.arb$').hasMatch(f.path),
+          )) {
+        final data = jsonDecode(arb.readAsStringSync()) as Map<String, dynamic>;
+        final keys = data.keys.where((k) => !k.startsWith('@')).toList();
+        expect(keys, enKeys, reason: '${arb.path} key order');
+      }
+    },
+  );
+
   test('version comparison is numeric', () {
     expect(compareReleaseVersions('5.0.10', '5.0.9'), greaterThan(0));
     expect(compareReleaseVersions('5.0.1', '5.0.1'), 0);
@@ -638,7 +731,11 @@ void main() {
       await _prefs(_upgraded),
       platform: TargetPlatform.android,
     );
-    expect(_versions(pending), _versions(releaseNotes));
+    // Every entry except 5.3.7, whose items are for computers only.
+    expect(_versions(pending), [
+      for (final version in _versions(releaseNotes))
+        if (version != '5.3.7') version,
+    ]);
     expect(_versions(pending), containsAllInOrder(['5.0.1', '5.0.0']));
   });
 
@@ -827,6 +924,7 @@ void main() {
                   '5.0.6',
                 ]
               : [
+                  if (_desktop(platform)) '5.3.7',
                   '5.3.6',
                   '5.3.5',
                   '5.3.4',
@@ -970,6 +1068,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        if (_desktop(platform)) '5.3.7',
         '5.3.6',
         '5.3.5',
         '5.3.4',
@@ -995,6 +1094,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        if (_desktop(platform)) '5.3.7',
         '5.3.6',
         '5.3.5',
         '5.3.4',
@@ -1021,6 +1121,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        if (_desktop(platform)) '5.3.7',
         '5.3.6',
         '5.3.5',
         '5.3.4',
@@ -1048,6 +1149,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
+        if (_desktop(platform)) '5.3.7',
         '5.3.6',
         '5.3.5',
         '5.3.4',

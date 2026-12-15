@@ -22192,4 +22192,12 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'لم يعد تحديث خادمك يتطلب بصمة SSH: يؤكد Ares الخادم عبر بوابتك أو يسألك مرة واحدة. تشرح كل خطوة ما تفعله، ويستخدم التقدم الشريط نفسه الذي يستخدمه مقياس السياق.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'مفتاح Enter يرسل رسالتك الآن في كل مرة، بما في ذلك في المحادثات الجماعية، و Shift+Enter يضيف سطرًا جديدًا. لجعل Enter يضيف سطرًا جديدًا بدلًا من ذلك، فعّل الخيار ضمن اختصارات لوحة المفاتيح في الإعدادات.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'لم يعد زر الإرسال يلامس حافة مربع الرسالة.';
 }

@@ -22538,4 +22538,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Actualizar tu servidor ya no requiere una huella SSH: Ares confirma el servidor con tu gateway o te pregunta una vez. Cada paso explica lo que hace y el progreso usa la misma barra que el medidor de contexto.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'Intro ahora envía tu mensaje siempre, también en los chats de grupo, y Mayús+Intro añade una línea nueva. Para que Intro añada una línea nueva, actívalo en Ajustes, en Atajos de teclado.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'El botón de enviar ya no toca el borde del cuadro de mensaje.';
 }

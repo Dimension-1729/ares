@@ -21111,6 +21111,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       '更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      '现在按 Enter 每次都会发送消息（包括群聊），Shift+Enter 换行。如果想让 Enter 换行，请在设置的“键盘快捷键”中开启。';
+
+  @override
+  String get whats_new_537_send_button_spacing => '发送按钮不再紧贴消息框边缘。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42220,6 +42227,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_536_server_update_ssh =>
       '更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      '现在按 Enter 每次都会发送消息（包括群聊），Shift+Enter 换行。如果想让 Enter 换行，请在设置的“键盘快捷键”中开启。';
+
+  @override
+  String get whats_new_537_send_button_spacing => '发送按钮不再紧贴消息框边缘。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63340,4 +63354,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_536_server_update_ssh =>
       '更新伺服器不再需要 SSH 指紋：Ares 會透過閘道確認伺服器，或詢問你一次。每個步驟都會說明它做什麼，進度列與上下文計量列樣式相同。';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      '現在按 Enter 每次都會傳送訊息（包括群組聊天），Shift+Enter 換行。如果想讓 Enter 換行，請在設定的「鍵盤快速鍵」中開啟。';
+
+  @override
+  String get whats_new_537_send_button_spacing => '傳送按鈕不再緊貼訊息框邊緣。';
 }

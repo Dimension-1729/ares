@@ -1,3 +1,10 @@
+## 5.3.7 public release preparation — base 6054 (pending CI, builds and store gates)
+
+- **Enter sends on computers, every time:** the composer now checks for text at the key press (`SendOnEnter.canSend`), so text typed into an empty message box sends on Enter; group chats gained Enter-to-send; Shift+Enter still adds a new line.
+- **Optional "Enter adds a new line"** in Settings → Keyboard shortcuts (Ctrl+Enter or Cmd+Enter then sends); off by default, device-local, 15 locales.
+- **Send and stop buttons keep a gap** from the message box outline under the compact density used on computers.
+- Prepared identity `5.3.7+6054` for macOS (`5.3.7` / `6054`) and Windows (`5.3.7.0`, `ares.iss` `5.3.7`). Android, iPhone and iPad stay on 5.3.6: nothing in 5.3.7 changes them. Reserved codes `60541`–`60544`, `60549` and `1000006054` stay above `5.3.6` (`6053*`).
+
 ## 5.3.6 public release preparation — base 6053 (pending CI, builds and store gates)
 
 - **Context meter on by default again (5.3.5 regression):** `context-usage` is no longer in the hidden-by-default status set, so the meter shows after updating; + → Status → Context still hides it and the choice is kept. Cache, timers and throughput stay hidden until chosen.
@@ -75,6 +82,25 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.3.7] - 2026-12-15
+
+Prepared for release (`5.3.7+6054`, pending CI, builds and store gates) for
+macOS and Windows. Windows uses `5.3.7.0` (`ares.iss` `5.3.7`); macOS uses
+marketing version `5.3.7` and build `6054`. Android, iPhone and iPad stay on
+5.3.6, which behaves the same there. Reserved Android codes
+`60541`/`60542`/`60543`, `60544`, `60549` and `1000006054` strictly exceed
+`5.3.6` (`6053*`).
+
+### Fixed
+- **Enter sends what you have just typed (computers):** text typed into an
+  empty message box now sends on Enter instead of gaining a new line.
+- **Enter sends in group chats (computers).**
+- **Send button no longer touches the message box outline (computers).**
+
+### Added
+- **"Enter adds a new line" setting (computers):** Settings → Keyboard
+  shortcuts; with it on, Ctrl+Enter or Cmd+Enter sends.
 
 ## [5.3.6] - 2026-12-15
 

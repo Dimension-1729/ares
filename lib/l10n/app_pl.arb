@@ -16891,5 +16891,7 @@
   "whats_new_535_custom_headers_auth": "Niestandardowe nagłówki żądań dodane dla bramy są teraz wysyłane także podczas odświeżania tokenu logowania, awaryjnego sprawdzania stanu oraz logowania hasłem.",
   "whats_new_536_context_meter_default": "Wskaźnik kontekstu znów jest domyślnie widoczny. Nadal możesz go ukryć w Status w menu +, a Ares zapamięta Twój wybór.",
   "whats_new_536_status_chips_keyboard": "Etykiety stanu nad polem wiadomości nie są już ucinane przy otwartej klawiaturze. Gdy brakuje miejsca, wiersz jest ukrywany do czasu zamknięcia klawiatury.",
-  "whats_new_536_server_update_ssh": "Aktualizacja serwera nie wymaga już odcisku SSH: Ares potwierdza serwer przez bramkę albo pyta Cię raz. Każdy krok wyjaśnia, co robi, a postęp pokazuje ten sam pasek co wskaźnik kontekstu."
+  "whats_new_536_server_update_ssh": "Aktualizacja serwera nie wymaga już odcisku SSH: Ares potwierdza serwer przez bramkę albo pyta Cię raz. Każdy krok wyjaśnia, co robi, a postęp pokazuje ten sam pasek co wskaźnik kontekstu.",
+  "whats_new_537_enter_sends": "Enter wysyła teraz wiadomość za każdym razem, także w czatach grupowych, a Shift+Enter dodaje nowy wiersz. Aby Enter dodawał nowy wiersz, włącz to w Ustawieniach, w sekcji Skróty klawiszowe.",
+  "whats_new_537_send_button_spacing": "Przycisk wysyłania nie dotyka już krawędzi pola wiadomości."
 }

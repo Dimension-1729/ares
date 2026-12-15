@@ -36277,6 +36277,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updating your server no longer needs an SSH fingerprint: Ares confirms the server with your gateway, or asks you once. Each step now says what it does, and progress uses the same bar as the context meter.'**
   String get whats_new_536_server_update_ssh;
+
+  /// What's new item for 5.3.7 (computers with a keyboard): Enter reliably sends, Shift+Enter adds a line, and a setting makes Enter add a line instead. Keep the key names Enter and Shift.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter now sends your message every time, including in group chats, and Shift+Enter adds a new line. To have Enter add a new line instead, turn it on under Keyboard shortcuts in Settings.'**
+  String get whats_new_537_enter_sends;
+
+  /// What's new item for 5.3.7 (computers): the send button has a gap from the message box outline.
+  ///
+  /// In en, this message translates to:
+  /// **'The send button no longer touches the edge of the message box.'**
+  String get whats_new_537_send_button_spacing;
 }
 
 class _AppLocalizationsDelegate

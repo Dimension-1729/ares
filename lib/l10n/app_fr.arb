@@ -10148,5 +10148,7 @@
   "whats_new_535_custom_headers_auth": "Les en-têtes de requête personnalisés ajoutés pour votre passerelle sont désormais aussi envoyés lors du renouvellement du jeton de connexion, lors du contrôle d’état de secours et lors de la connexion par mot de passe.",
   "whats_new_536_context_meter_default": "La jauge de contexte s'affiche de nouveau par défaut. Vous pouvez toujours la masquer depuis Statut dans le menu +, et Ares retient votre choix.",
   "whats_new_536_status_chips_keyboard": "Les puces d'état au-dessus de la zone de message ne sont plus coupées lorsque le clavier est ouvert. Faute de place, une ligne est masquée jusqu'à la fermeture du clavier.",
-  "whats_new_536_server_update_ssh": "Mettre à jour votre serveur ne demande plus d’empreinte SSH : Ares confirme le serveur via votre passerelle ou vous le demande une fois. Chaque étape explique ce qu’elle fait, et la progression utilise la même barre que l’indicateur de contexte."
+  "whats_new_536_server_update_ssh": "Mettre à jour votre serveur ne demande plus d’empreinte SSH : Ares confirme le serveur via votre passerelle ou vous le demande une fois. Chaque étape explique ce qu’elle fait, et la progression utilise la même barre que l’indicateur de contexte.",
+  "whats_new_537_enter_sends": "Entrée envoie désormais votre message à chaque fois, y compris dans les discussions de groupe, et Maj+Entrée ajoute une nouvelle ligne. Pour qu'Entrée ajoute une nouvelle ligne à la place, activez l'option dans Réglages, sous Raccourcis clavier.",
+  "whats_new_537_send_button_spacing": "Le bouton d'envoi ne touche plus le bord de la zone de message."
 }

@@ -22461,4 +22461,12 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Для оновлення сервера більше не потрібен відбиток SSH: Ares підтверджує сервер через шлюз або питає вас один раз. Кожен крок пояснює, що він робить, а поступ показує та сама смуга, що й індикатор контексту.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'Enter тепер завжди надсилає повідомлення, зокрема в групових чатах, а Shift+Enter додає новий рядок. Щоб Enter додавав новий рядок, увімкніть це в налаштуваннях у розділі «Сполучення клавіш».';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'Кнопка надсилання більше не торкається краю поля повідомлення.';
 }

@@ -10148,5 +10148,7 @@
   "whats_new_535_custom_headers_auth": "您为网关添加的自定义请求头现在也会在刷新登录令牌、执行备用健康检查以及密码登录时一并发送。",
   "whats_new_536_context_meter_default": "上下文用量条重新默认显示。你仍可在 + 菜单的“状态”中隐藏它，Ares 会记住你的选择。",
   "whats_new_536_status_chips_keyboard": "键盘打开时，消息框上方的状态标签不再被截断。空间不足时，该行会隐藏，直到键盘收起。",
-  "whats_new_536_server_update_ssh": "更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。"
+  "whats_new_536_server_update_ssh": "更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。",
+  "whats_new_537_enter_sends": "现在按 Enter 每次都会发送消息（包括群聊），Shift+Enter 换行。如果想让 Enter 换行，请在设置的“键盘快捷键”中开启。",
+  "whats_new_537_send_button_spacing": "发送按钮不再紧贴消息框边缘。"
 }

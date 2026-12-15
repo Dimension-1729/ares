@@ -21587,4 +21587,12 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       '이제 서버 업데이트에 SSH 지문이 필요 없습니다. Ares가 게이트웨이로 서버를 확인하거나 한 번 물어봅니다. 각 단계가 하는 일을 알려 주며, 진행률은 컨텍스트 미터와 같은 막대로 표시됩니다.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      '이제 Enter를 누르면 그룹 채팅을 포함해 항상 메시지가 전송되고, Shift+Enter는 줄을 바꿉니다. Enter로 줄을 바꾸려면 설정의 키보드 단축키에서 켜세요.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      '보내기 버튼이 더 이상 메시지 입력란 가장자리에 닿지 않습니다.';
 }

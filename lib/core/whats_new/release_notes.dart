@@ -24,6 +24,14 @@ class ReleaseNote {
   final List<ReleaseNoteItem> items;
 }
 
+const _desktop537 = {
+  TargetPlatform.macOS,
+  TargetPlatform.windows,
+  TargetPlatform.linux,
+};
+String _enterSends537(AppLocalizations l) => l.whats_new_537_enter_sends;
+String _sendButtonSpacing537(AppLocalizations l) =>
+    l.whats_new_537_send_button_spacing;
 String _contextMeterDefault536(AppLocalizations l) =>
     l.whats_new_536_context_meter_default;
 String _statusChipsKeyboard536(AppLocalizations l) =>
@@ -114,6 +122,10 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.3.7', [
+    ReleaseNoteItem(_enterSends537, platforms: _desktop537),
+    ReleaseNoteItem(_sendButtonSpacing537, platforms: _desktop537),
+  ]),
   ReleaseNote('5.3.6', [
     ReleaseNoteItem(_contextMeterDefault536),
     ReleaseNoteItem(_statusChipsKeyboard536),

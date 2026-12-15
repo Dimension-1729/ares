@@ -22532,6 +22532,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Atualizar o servidor já não exige uma impressão digital SSH: o Ares confirma o servidor com o seu gateway ou pergunta-lhe uma vez. Cada passo explica o que faz, e o progresso usa a mesma barra do medidor de contexto.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'Enter envia agora a sua mensagem sempre, incluindo nas conversas de grupo, e Shift+Enter adiciona uma nova linha. Para que Enter adicione uma nova linha, ative a opção nas Definições, em Atalhos de teclado.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'O botão de enviar já não toca na margem da caixa de mensagem.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45034,4 +45042,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_536_server_update_ssh =>
       'Atualizar seu servidor não exige mais uma impressão digital SSH: o Ares confirma o servidor com seu gateway ou pergunta uma vez. Cada etapa explica o que faz, e o progresso usa a mesma barra do medidor de contexto.';
+
+  @override
+  String get whats_new_537_enter_sends =>
+      'Enter agora envia sua mensagem sempre, inclusive em conversas em grupo, e Shift+Enter adiciona uma nova linha. Para que Enter adicione uma nova linha, ative a opção em Configurações, em Atalhos de teclado.';
+
+  @override
+  String get whats_new_537_send_button_spacing =>
+      'O botão de enviar não encosta mais na borda da caixa de mensagem.';
 }

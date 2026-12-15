@@ -1,0 +1,1 @@
+With a keyboard on a computer, Enter now sends your message every time, including text you have just typed and messages in group chats; Shift+Enter adds a new line. If you would rather have Enter add a new line, turn that on under Keyboard shortcuts in Settings and send with Ctrl+Enter or Cmd+Enter. The send button no longer touches the edge of the message box.

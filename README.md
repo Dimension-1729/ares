@@ -157,24 +157,24 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.6** (base build **6053**) is prepared for release (pending CI, signed
-builds and store gates) across Android, iPhone, iPad, Mac and Windows, with
-Linux source support retained. In **5.3.6**:
+**5.3.7** (base build **6054**) is prepared for release (pending CI, signed
+builds and store gates) for Mac and Windows. It changes only how Ares behaves
+on computers with a keyboard, so Android, iPhone and iPad stay on **5.3.6**.
+In **5.3.7**:
 
-- The context meter shows again by default after updating (a 5.3.5
-  regression). You can still hide it from Status in the + menu, and Ares
-  remembers your choice.
-- Status chips above the message box are no longer cut off when the keyboard
-  is open. If there isn't room, a row hides until the keyboard closes.
+- Enter sends your message every time, including text you have just typed and
+  messages in group chats. Shift+Enter adds a new line.
+- A new "Enter adds a new line" switch under Keyboard shortcuts in Settings,
+  for people who prefer to send with Ctrl+Enter or Cmd+Enter.
+- The send button no longer touches the edge of the message box.
 
-Official Android splits from base `6053` use `60531`/`60532`/`60533`; the
-full-runtime ARM64 build uses **60534**, the Play phone bundle uses **60539**
-(reserved suffix 9), and the Play Automotive bundle uses `1000006053` — all
-strictly above `5.3.5` (`6052*`) and earlier builds (historical minimum `2127`
-preserved). Do not distribute an unsplit installed code `6053` as an upgrade.
-Windows uses `5.3.6.0` (`ares.iss` `5.3.6`); Apple uses marketing version
-`5.3.6` and base build `6053`. Linux direct assets use `5.3.6` filenames. See
-[5.3.6 release notes](docs/releases/5.3.6.md).
+Windows uses `5.3.7.0` (`ares.iss` `5.3.7`); the Mac build uses marketing
+version `5.3.7` and build `6054`. The Android codes reserved from base `6054`
+(`60541`/`60542`/`60543`, full-runtime ARM64 **60544**, Play phone bundle
+**60549**, Play Automotive bundle `1000006054`) are all strictly above `5.3.6`
+(`6053*`) and earlier builds (historical minimum `2127` preserved). Do not
+distribute an unsplit installed code `6054` as an upgrade. See
+[5.3.7 release notes](docs/releases/5.3.7.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -408,6 +408,18 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.3.7
+
+- **Enter sends, every time (Mac and Windows):** text typed into an empty
+  message box now sends on Enter, group chats send on Enter too, and
+  Shift+Enter adds a new line.
+- **"Enter adds a new line" setting:** under Keyboard shortcuts in Settings;
+  with it on, Ctrl+Enter or Cmd+Enter sends.
+- **Send button spacing:** the send button no longer touches the edge of the
+  message box.
+
+See [5.3.7 release notes](docs/releases/5.3.7.md).
+
 ## What's new in v5.3.6
 
 - **Context meter on by default again:** 5.3.5 hid the context meter for
@@ -435,26 +447,6 @@ See [5.3.6 release notes](docs/releases/5.3.6.md).
   documents the embedded Tailscale connection option (#523, #409).
 
 See [5.3.5 release notes](docs/releases/5.3.5.md).
-
-## What's new in v5.3.4
-
-- **Free-model background check budget expiration fix:** free-model background
-  checks now stop cleanly when their time budget expires instead of issuing
-  extra bot requests (`f7baeeb1`, pre-deadline individual HTTP timeouts/errors
-  unaffected).
-- **Safe temporary-file cleanup for video previews:** video previews clean up
-  their temporary files safely (fixing a production locked-marker cleanup bug
-  on Windows integrated by parent from the parallel Windows repair commit).
-- **Cumulative 5.3.x release preparation:** `5.3.4+6051` (`60511`–`60514`, Play
-  `60519`, Automotive `1000006051`, Apple `5.3.4`/`6051`, Windows `5.3.4.0`
-  unchanged/unbuilt) strictly upgrades delivered immutable private `5.3.3`
-  (`60474`), prepared non-published `6048*` and held baseline `6049*`, carrying
-  all 5.3.3, 5.3.2, 5.3.1 and 5.3.0 features for users upgrading from public
-  stable `5.2.4` (pinned Core target `3495ad50` unchanged). Prepared for release
-  pending parent Windows-repair integration, fresh exact-head CI, signed builds
-  and store gates.
-
-See [5.3.4 release notes](docs/releases/5.3.4.md).
 
 ## Features
 
