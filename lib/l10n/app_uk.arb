@@ -10376,6 +10376,12 @@
   "ng_bubbles_setting_subtitle": "Показувати кожне повідомлення, яке асистент надсилає між викликами інструментів, в окремій бульбашці з власною кнопкою «Копіювати». «Копіювати все» лишається в меню ⋯ відповіді.",
   "ng_bubbles_copy_all": "Копіювати все",
   "ng_bubbles_more_actions": "Інші дії",
+  "ng_bubbles_react": "Реакція",
+  "ng_bubbles_reaction_thumbs_up": "Подобається",
+  "ng_bubbles_reaction_thumbs_down": "Не подобається",
+  "ng_bubbles_reaction_done": "Готово",
+  "ng_bubbles_reaction_looking": "Переглядаю",
+  "ng_bubbles_reaction_question": "Питання",
   "whats_new_5310_sidebar_shortcuts": "Виберіть, що відкривають ярлики бічної панелі, наприклад Kanban чи Агенти: утримуйте ярлик або відкрийте Налаштування › Чати й сеанси.",
   "whats_new_5310_run_when_idle_sign_in": "«Запустити під час простою» тепер з’являється й для серверів, панель яких вимагає входу."
 }

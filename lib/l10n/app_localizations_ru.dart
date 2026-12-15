@@ -22898,6 +22898,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_bubbles_more_actions => 'Другие действия';
 
   @override
+  String get ng_bubbles_react => 'Реакция';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Нравится';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Не нравится';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Готово';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Смотрю';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Вопрос';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Выберите, что открывают ярлыки боковой панели, например Kanban или Агенты: удерживайте ярлык или откройте Настройки › Чаты и сеансы.';
 

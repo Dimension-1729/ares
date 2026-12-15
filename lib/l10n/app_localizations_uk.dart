@@ -22885,6 +22885,24 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_bubbles_more_actions => 'Інші дії';
 
   @override
+  String get ng_bubbles_react => 'Реакція';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Подобається';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Не подобається';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Готово';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Переглядаю';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Питання';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Виберіть, що відкривають ярлики бічної панелі, наприклад Kanban чи Агенти: утримуйте ярлик або відкрийте Налаштування › Чати й сеанси.';
 

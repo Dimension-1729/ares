@@ -22628,6 +22628,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_bubbles_more_actions => 'More actions';
 
   @override
+  String get ng_bubbles_react => 'React';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Thumbs up';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Thumbs down';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Done';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Looking at it';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Question';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.';
 

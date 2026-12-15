@@ -249,7 +249,9 @@ void main() {
         tester.getBottomLeft(_reactionPicker).dy,
         lessThanOrEqualTo(
           tester
-              .getTopLeft(find.byKey(const ValueKey('message-reaction-content')))
+              .getTopLeft(
+                find.byKey(const ValueKey('message-reaction-content')),
+              )
               .dy,
         ),
       );

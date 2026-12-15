@@ -22918,6 +22918,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ng_bubbles_more_actions => 'Więcej działań';
 
   @override
+  String get ng_bubbles_react => 'Zareaguj';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Kciuk w górę';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Kciuk w dół';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Załatwione';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Przyglądam się';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Pytanie';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Wybierz, co otwierają skróty na pasku bocznym, np. Kanban lub Agenci: przytrzymaj skrót albo przejdź do Ustawienia › Czat i sesje.';
 

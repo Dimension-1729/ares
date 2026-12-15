@@ -77,6 +77,7 @@ import '../../core/presentation/companion_draft.dart';
 import '../../core/presentation/petdex.dart';
 import '../../core/presentation/presentation_chrome.dart';
 import '../../core/presentation/radio.dart' show showAresRadioSheet;
+import '../../core/presentation/message_reactions.dart';
 import '../../core/presentation/reading_controls.dart';
 import '../../core/presentation/transcript_reading.dart';
 import '../../core/widgets/session_files_view.dart';
@@ -3852,10 +3853,16 @@ class _NgChatViewState extends State<NgChatView>
         );
       },
     );
-    // Item keys restart in every chat controller, so reactions live with
-    // this chat's controller and never in a map shared by all chats.
+    // Reactions are kept per stored chat on this connection and profile, on
+    // this device; a chat that is not stored yet keeps them with this
+    // visit's controller. Never in a map shared by all chats.
+    final reactionScope = NgScope.of(context);
     return ReactionScope(
-      chat: chat,
+      chat: chat.storedId == null
+          ? chat
+          : 'nextgen|${reactionScope.connection.id}|'
+                '${reactionScope.gateway.profile}|${chat.storedId}',
+      preferences: reactionScope.prefs,
       child: TranscriptSelectionShortcutHost(
         controller: _transcriptSelection,
         shortcutsStore: ShortcutsStore(NgScope.of(context).prefs),
@@ -6278,21 +6285,13 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     );
   }
 
-  Widget Function(Widget) _reactionBubble = _noBubble;
-  VoidCallback? _onReact;
-  static Widget _noBubble(Widget child) => child;
+  /// Where each of this reply's reaction strips opens: 'turn', or
+  /// 'bubble-N' for message N in the separate-bubbles layout.
+  final _reactionAnchors = <String, GlobalKey>{};
+  GlobalKey _reactionAnchor(String id) =>
+      _reactionAnchors.putIfAbsent(id, GlobalKey.new);
 
-  Widget _build(BuildContext context) => MessageReaction(
-    messageId: widget.item.key,
-    removeLabel: ngL.ng_remove,
-    builder: (context, bubble, onReact) {
-      _reactionBubble = bubble;
-      _onReact = onReact;
-      return _buildReply(context);
-    },
-  );
-
-  Widget _buildReply(BuildContext context) {
+  Widget _build(BuildContext context) {
     final c = NgColors.of(context);
     final item = widget.item;
     final tools = item.tools;
@@ -6301,6 +6300,8 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final bubbles = nextGenSeparateReplyBubbles.value
         ? _replyBubbles(c, item)
         : null;
+    // Reactions are offered once the reply is finished; no hashing per token.
+    final reactionId = item.open ? '' : ngReactionId(item);
     return transcriptDirection(
       context,
       Padding(
@@ -6387,8 +6388,10 @@ class _AssistantBlockState extends State<_AssistantBlock> {
               // One SelectionArea spans the whole reply so a single drag can
               // select across paragraphs, lists and code fences — as much of
               // the response as the user wants, not just one block.
-              _reactionBubble(
-                TranscriptSelectionArea(
+              ReactionBubble(
+                id: reactionId,
+                anchor: _reactionAnchor('turn'),
+                child: TranscriptSelectionArea(
                   key: const ValueKey('message-reaction-content'),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -6466,11 +6469,20 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                       tooltip: ngL.report_ai_output,
                       onTap: reportAresAiOutput,
                     ),
-                    if (_onReact != null)
+                    if (MessageReaction.action(
+                          context,
+                          id: bubbles?.lastReactionId ?? reactionId,
+                          anchor: _reactionAnchor(
+                            bubbles?.lastAnchor ?? 'turn',
+                          ),
+                        )
+                        case final react?)
                       _ActionIcon(
+                        key: const ValueKey('ng-reply-react'),
+                        fullTarget: true,
                         icon: Icons.add_reaction_outlined,
-                        tooltip: ngL.appearance_emoji_reactions,
-                        onTap: _onReact!,
+                        tooltip: ngL.ng_bubbles_react,
+                        onTap: react,
                       ),
                     if (widget.onRetry != null)
                       _ActionIcon(
@@ -6540,17 +6552,24 @@ class _ActionIcon extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onTap,
+    this.fullTarget = false,
   });
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
+
+  /// A 48 dp touch target instead of the compact row's.
+  final bool fullTarget;
 
   @override
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
     return IconButton(
       tooltip: tooltip,
-      visualDensity: VisualDensity.compact,
+      visualDensity: fullTarget ? null : VisualDensity.compact,
+      constraints: fullTarget
+          ? const BoxConstraints(minWidth: 48, minHeight: 48)
+          : null,
       iconSize: 17,
       color: c.text3,
       icon: Icon(icon),

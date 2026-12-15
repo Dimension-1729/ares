@@ -10260,6 +10260,12 @@
   "ng_bubbles_setting_subtitle": "Affiche chaque message envoyé par l’assistant entre deux appels d’outils dans sa propre bulle, avec son propre bouton Copier. Tout copier reste dans le menu ⋯ de la réponse.",
   "ng_bubbles_copy_all": "Tout copier",
   "ng_bubbles_more_actions": "Plus d’actions",
+  "ng_bubbles_react": "Réagir",
+  "ng_bubbles_reaction_thumbs_up": "Pouce levé",
+  "ng_bubbles_reaction_thumbs_down": "Pouce baissé",
+  "ng_bubbles_reaction_done": "Résolu",
+  "ng_bubbles_reaction_looking": "Je regarde",
+  "ng_bubbles_reaction_question": "Question",
   "whats_new_5310_sidebar_shortcuts": "Choisissez ce qu’ouvrent les raccourcis de la barre latérale, comme Kanban ou Agents : appui long sur un raccourci, ou Paramètres › Discussion et sessions.",
   "whats_new_5310_run_when_idle_sign_in": "« Exécuter dès l'inactivité » apparaît désormais pour les serveurs dont le tableau de bord demande une connexion."
 }

@@ -70,6 +70,26 @@ List<NgReplyPart> ngReplyParts(NgAssistantItem item) {
 int ngReplyMessageCount(NgAssistantItem item) =>
     ngReplyParts(item).where((part) => part.isMessage).length;
 
+final _anyWhitespace = RegExp(r'\s+');
+
+/// A stable local name for [item]'s reply, or for its message [index] when
+/// the reply is shown as separate messages: what a reaction is kept under.
+/// Built from the text without whitespace, so the live turn and the same
+/// turn reloaded from history (whose messages are joined differently) get
+/// the same name. Two identical replies in one chat share a name.
+String ngReactionId(NgAssistantItem item, [int? index]) {
+  final body = item.text.replaceAll(_anyWhitespace, '');
+  var a = 0x811c9dc5;
+  var b = 0x01000193;
+  for (final unit in body.codeUnits) {
+    a = ((a ^ unit) * 0x01000193) & 0xffffffff;
+    b = ((b + unit) * 0x0001003f) & 0xffffffff;
+  }
+  String hex(int v) => v.toRadixString(16).padLeft(8, '0');
+  final turn = 'r1:${body.length}:${hex(a)}${hex(b)}';
+  return index == null ? turn : '$turn:$index';
+}
+
 /// Keeps each call's place when a reply's text is rewritten from [old] to
 /// [value]: places before the change stay, places after it move with the
 /// text, places inside it go to its start. Appending (the streaming case)

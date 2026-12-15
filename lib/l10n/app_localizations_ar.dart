@@ -22611,6 +22611,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_bubbles_more_actions => 'إجراءات أخرى';
 
   @override
+  String get ng_bubbles_react => 'تفاعل';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'إعجاب';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'عدم إعجاب';
+
+  @override
+  String get ng_bubbles_reaction_done => 'تم';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'قيد الاطلاع';
+
+  @override
+  String get ng_bubbles_reaction_question => 'سؤال';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'اختر ما تفتحه اختصارات الشريط الجانبي، مثل Kanban أو الوكلاء: اضغط مطولًا على اختصار أو انتقل إلى الإعدادات › الدردشة والجلسات.';
 

@@ -21504,6 +21504,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_bubbles_more_actions => '更多操作';
 
   @override
+  String get ng_bubbles_react => '回应';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '赞';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '踩';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解决';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑问';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       '选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。';
 
@@ -43010,6 +43028,24 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_bubbles_more_actions => '更多操作';
+
+  @override
+  String get ng_bubbles_react => '回应';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '赞';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '踩';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解决';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑问';
 
   @override
   String get whats_new_5310_sidebar_shortcuts =>
@@ -64529,6 +64565,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_bubbles_more_actions => '更多動作';
+
+  @override
+  String get ng_bubbles_react => '回應';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '讚';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '倒讚';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解決';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑問';
 
   @override
   String get whats_new_5310_sidebar_shortcuts =>

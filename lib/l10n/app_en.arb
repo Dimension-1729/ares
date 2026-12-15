@@ -17324,6 +17324,30 @@
   "@ng_bubbles_more_actions": {
     "description": "Tooltip for the assistant reply overflow (⋯) button."
   },
+  "ng_bubbles_react": "React",
+  "@ng_bubbles_react": {
+    "description": "Tooltip for the assistant reply action that opens the emoji reaction strip."
+  },
+  "ng_bubbles_reaction_thumbs_up": "Thumbs up",
+  "@ng_bubbles_reaction_thumbs_up": {
+    "description": "Name of the 👍 reaction (tooltip and screen-reader label)."
+  },
+  "ng_bubbles_reaction_thumbs_down": "Thumbs down",
+  "@ng_bubbles_reaction_thumbs_down": {
+    "description": "Name of the 👎 reaction (tooltip and screen-reader label)."
+  },
+  "ng_bubbles_reaction_done": "Done",
+  "@ng_bubbles_reaction_done": {
+    "description": "Name of the ✅ reaction: the reply resolved the request (tooltip and screen-reader label)."
+  },
+  "ng_bubbles_reaction_looking": "Looking at it",
+  "@ng_bubbles_reaction_looking": {
+    "description": "Name of the 👀 reaction: parked, will look at it (tooltip and screen-reader label)."
+  },
+  "ng_bubbles_reaction_question": "Question",
+  "@ng_bubbles_reaction_question": {
+    "description": "Name of the ❓ reaction: please explain again (tooltip and screen-reader label)."
+  },
   "whats_new_5310_sidebar_shortcuts": "Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.",
   "@whats_new_5310_sidebar_shortcuts": {
     "description": "What's new item for 5.3.10: Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions."

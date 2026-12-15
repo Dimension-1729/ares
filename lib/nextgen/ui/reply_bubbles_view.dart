@@ -6,15 +6,28 @@ part of 'chat_view.dart';
 // turn is still one [NgAssistantItem]; this only projects it
 // ([ngReplyParts]), so the switch re-draws a transcript without a reload.
 
-/// The bubbles and tool rows of [item], and the text of its last message
-/// (what the turn's own action row copies in this layout).
-typedef _ReplyBubbles = ({List<Widget> children, String? lastMessage});
+/// The bubbles and tool rows of [item]; the text of its last message (what
+/// the turn's own action row copies in this layout), and that message's
+/// reaction id and anchor (what the turn's own React acts on).
+typedef _ReplyBubbles = ({
+  List<Widget> children,
+  String? lastMessage,
+  String? lastReactionId,
+  String? lastAnchor,
+});
 
 extension _SeparateReplyBubbles on _AssistantBlockState {
   _ReplyBubbles _replyBubbles(NgColors c, NgAssistantItem item) {
     final parts = ngReplyParts(item);
     final keep = <String>{};
     final last = parts.lastIndexWhere((part) => part.isMessage);
+    final single = parts.where((part) => part.isMessage).length == 1;
+    // A one-message reply keeps the reaction it has in the single layout.
+    String reactionId(int index) => item.open
+        ? ''
+        : single
+        ? ngReactionId(item)
+        : ngReactionId(item, index);
     final children = <Widget>[];
     for (final (i, part) in parts.indexed) {
       final text = part.text;
@@ -31,22 +44,33 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
         );
         continue;
       }
+      final react = item.open
+          ? null
+          : MessageReaction.action(
+              context,
+              id: reactionId(part.index),
+              anchor: _reactionAnchor('bubble-${part.index}'),
+            );
       children.add(
-        Container(
-          key: ValueKey('ng-reply-bubble-${part.index}'),
-          width: double.infinity,
-          margin: const EdgeInsets.only(bottom: 6),
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(NgRadii.md),
-            border: Border.all(color: c.stroke),
-          ),
-          child: TranscriptSelectionArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: _content(c, item, text: text, keep: keep),
+        ReactionBubble(
+          id: reactionId(part.index),
+          anchor: _reactionAnchor('bubble-${part.index}'),
+          child: Container(
+            key: ValueKey('ng-reply-bubble-${part.index}'),
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+            decoration: BoxDecoration(
+              color: c.surface,
+              borderRadius: BorderRadius.circular(NgRadii.md),
+              border: Border.all(color: c.stroke),
+            ),
+            child: TranscriptSelectionArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: _content(c, item, text: text, keep: keep),
+              ),
             ),
           ),
         ),
@@ -61,6 +85,7 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
               children: [
                 _ActionIcon(
                   key: ValueKey('ng-reply-bubble-copy-${part.index}'),
+                  fullTarget: true,
                   icon: Icons.copy_rounded,
                   tooltip: ngL.ng_copy,
                   onTap: () {
@@ -68,6 +93,14 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
                     ngToast(context, ngL.ng_copied);
                   },
                 ),
+                if (react != null)
+                  _ActionIcon(
+                    key: ValueKey('ng-reply-bubble-react-${part.index}'),
+                    fullTarget: true,
+                    icon: Icons.add_reaction_outlined,
+                    tooltip: ngL.ng_bubbles_react,
+                    onTap: react,
+                  ),
               ],
             ),
           ),
@@ -78,6 +111,8 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
     return (
       children: children,
       lastMessage: last < 0 ? null : parts[last].text,
+      lastReactionId: last < 0 ? null : reactionId(parts[last].index),
+      lastAnchor: last < 0 ? null : 'bubble-${parts[last].index}',
     );
   }
 

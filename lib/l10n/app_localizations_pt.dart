@@ -22954,6 +22954,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_bubbles_more_actions => 'Mais ações';
 
   @override
+  String get ng_bubbles_react => 'Reagir';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Polegar para cima';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Polegar para baixo';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Resolvido';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'A ver';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Pergunta';
+
+  @override
   String get whats_new_5310_sidebar_shortcuts =>
       'Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: mantenha premido um atalho ou vá a Definições › Conversa e sessões.';
 
@@ -45881,6 +45899,24 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_bubbles_more_actions => 'Mais ações';
+
+  @override
+  String get ng_bubbles_react => 'Reagir';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Joinha';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Não curti';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Resolvido';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Vou olhar';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Pergunta';
 
   @override
   String get whats_new_5310_sidebar_shortcuts =>

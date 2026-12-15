@@ -10260,6 +10260,12 @@
   "ng_bubbles_setting_subtitle": "Mostra cada mensagem que o assistente envia entre chamadas de ferramentas no seu próprio balão, com o seu próprio Copiar. Copiar tudo continua no menu ⋯ da resposta.",
   "ng_bubbles_copy_all": "Copiar tudo",
   "ng_bubbles_more_actions": "Mais ações",
+  "ng_bubbles_react": "Reagir",
+  "ng_bubbles_reaction_thumbs_up": "Polegar para cima",
+  "ng_bubbles_reaction_thumbs_down": "Polegar para baixo",
+  "ng_bubbles_reaction_done": "Resolvido",
+  "ng_bubbles_reaction_looking": "A ver",
+  "ng_bubbles_reaction_question": "Pergunta",
   "whats_new_5310_sidebar_shortcuts": "Escolha o que os atalhos da barra lateral abrem, como Kanban ou Agentes: mantenha premido um atalho ou vá a Definições › Conversa e sessões.",
   "whats_new_5310_run_when_idle_sign_in": "«Executar quando estiver inativo» aparece agora em servidores cujo painel exige início de sessão."
 }

@@ -36944,6 +36944,42 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get ng_bubbles_more_actions;
 
+  /// Tooltip for the assistant reply action that opens the emoji reaction strip.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get ng_bubbles_react;
+
+  /// Name of the 👍 reaction (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs up'**
+  String get ng_bubbles_reaction_thumbs_up;
+
+  /// Name of the 👎 reaction (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs down'**
+  String get ng_bubbles_reaction_thumbs_down;
+
+  /// Name of the ✅ reaction: the reply resolved the request (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ng_bubbles_reaction_done;
+
+  /// Name of the 👀 reaction: parked, will look at it (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at it'**
+  String get ng_bubbles_reaction_looking;
+
+  /// Name of the ❓ reaction: please explain again (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get ng_bubbles_reaction_question;
+
   /// What's new item for 5.3.10: Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.
   ///
   /// In en, this message translates to:
