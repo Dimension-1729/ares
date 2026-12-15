@@ -23,12 +23,24 @@ SavedConnection _connection() => SavedConnection(
   dashboardProxied: true,
 );
 
-/// A gateway whose socket is [live] (a loopback one that records frames).
+/// A gateway whose socket is [live] (a loopback one) and whose RPCs are
+/// recorded in [rpcs], the way [NextGenGateway.callGuarded] dispatches them
+/// when no own socket is wired (test subclasses).
 class _SocketGateway extends NextGenGateway {
   _SocketGateway(this.live) : super(_connection());
   final WsClient? live;
+  final rpcs = <({String method, Map<String, dynamic> params})>[];
   @override
   WsClient? get socket => live;
+  @override
+  Future<Map<String, dynamic>> call(
+    String method,
+    Map<String, dynamic> params, {
+    Duration timeout = const Duration(seconds: 30),
+  }) async {
+    rpcs.add((method: method, params: Map<String, dynamic>.from(params)));
+    return <String, dynamic>{};
+  }
 }
 
 /// A loopback gateway socket that greets, records every frame the client
@@ -324,14 +336,10 @@ void main() {
       ]),
       isTrue,
     );
-    for (var i = 0; i < 40 && live.sent.length < 2; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
+    await _settle();
     final replies = [
-      for (final frame in live.sent)
-        if (frame['method'] == 'clarify.respond')
-          Map<String, dynamic>.from(frame['params'] as Map)
-            ..removeWhere((k, _) => k == 'profile'),
+      for (final rpc in gateway.rpcs)
+        if (rpc.method == 'clarify.respond') rpc.params,
     ];
     expect(replies, [
       {'request_id': 'batch-1', 'answer': 'y', 'question_id': 'q-a'},
