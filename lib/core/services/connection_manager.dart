@@ -4606,7 +4606,7 @@ class DashboardClient {
       ))().timeout(ApiClient.requestTimeout);
       if (response.statusCode == 401 && !retried && _deploymentToken == null) {
         _resetAuth(ifGeneration: generation);
-        return _requireRawFallbackConfig(retried: true, profile: profile);
+        return await _requireRawFallbackConfig(retried: true, profile: profile);
       }
       if (response.statusCode != 200) throw const FormatException();
       final schema = jsonDecode(response.body);
@@ -4946,7 +4946,7 @@ class DashboardClient {
       ))().timeout(ApiClient.requestTimeout);
       if (response.statusCode == 401 && !retried && _deploymentToken == null) {
         _resetAuth(ifGeneration: generation);
-        return _readExplicitModelOptions(retried: true);
+        return await _readExplicitModelOptions(retried: true);
       }
       if (response.statusCode != 200) return false;
       final schema = jsonDecode(response.body);
