@@ -356,34 +356,34 @@ void main() {
       }
     });
 
-    test('a partial report cannot settle other children of the same call', () {
-      for (final id in ['child', 'sibling']) {
-        ngApplySubagentEvent(chat.subagents, 'subagent.start', {
-          'subagent_id': id,
-          'delegation_id': 'deleg_fixture',
-        });
-      }
-      for (final name in ['delegation_single', 'delegation_batch']) {
+    for (final name in ['delegation_single', 'delegation_batch']) {
+      test('$name cannot settle other children of the same call', () {
+        for (final id in ['child', 'sibling']) {
+          ngApplySubagentEvent(chat.subagents, 'subagent.start', {
+            'subagent_id': id,
+            'delegation_id': 'deleg_fixture',
+          });
+        }
         chat.debugApplyHistory([_completionRow(name)]);
         expect(chat.subagents.every((agent) => agent.status.live), isTrue);
-      }
-      final batch = _completionRow('delegation_batch');
-      chat.debugApplyHistory([
-        {
-          ...batch,
-          'content':
-              '${(batch['content'] as String)
-                  .replaceFirst('1 subagent(s)', '2 subagent(s)')
-                  .replaceFirst('TASK 1/1', 'TASK 1/2')}\n'
-              '--- ✓ TASK 2/2: Inspect sibling  (status=completed) ---\n'
-              'Sibling result',
-        },
-      ]);
-      expect(
-        chat.subagents.every((agent) => agent.completionUnverified),
-        isTrue,
-      );
-    });
+        final batch = _completionRow('delegation_batch');
+        chat.debugApplyHistory([
+          {
+            ...batch,
+            'content':
+                '${(batch['content'] as String)
+                    .replaceFirst('1 subagent(s)', '2 subagent(s)')
+                    .replaceFirst('TASK 1/1', 'TASK 1/2')}\n'
+                '--- ✓ TASK 2/2: Inspect sibling  (status=completed) ---\n'
+                'Sibling result',
+          },
+        ]);
+        expect(
+          chat.subagents.every((agent) => agent.completionUnverified),
+          isTrue,
+        );
+      });
+    }
 
     test('reported task count cannot hide an unobserved sibling', () {
       ngApplySubagentEvent(chat.subagents, 'subagent.start', {
@@ -393,6 +393,32 @@ void main() {
       });
       chat.debugApplyHistory([_completionRow('delegation_single')]);
       expect(chat.subagents.single.status, NgSubagentStatus.running);
+    });
+
+    test('separate reports settle a delegation without counting replays', () {
+      for (final id in ['child', 'sibling']) {
+        ngApplySubagentEvent(chat.subagents, 'subagent.start', {
+          'subagent_id': id,
+          'delegation_id': 'deleg_fixture',
+          'task_count': 2,
+        });
+      }
+      final report = _completionRow('delegation_single');
+      chat.debugApplyHistory([report]);
+      chat.debugApplyHistory([report]);
+      expect(chat.subagents.every((agent) => agent.status.live), isTrue);
+      chat.debugApplyHistory([
+        {
+          ...report,
+          'message_uid': 'sibling-completion',
+          'content': (report['content'] as String)
+              .replaceFirst('Inspect fixture', 'Inspect sibling'),
+        },
+      ]);
+      expect(
+        chat.subagents.every((agent) => agent.completionUnverified),
+        isTrue,
+      );
     });
 
     test('session.control.update sets and clears the goal strip', () async {
@@ -614,7 +640,7 @@ void main() {
       _completionRow('delegation_single'),
     )!;
     ngApplyDelegationCompletions(agents, {
-      completion.delegationId: completion.taskCount,
+      completion.delegationId: {completion.identity: completion.taskCount},
     });
     await tester.pumpWidget(host(dock(agents: agents)));
     await tester.pump(const Duration(milliseconds: 300));

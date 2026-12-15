@@ -1775,7 +1775,7 @@ class NgChatController extends ChangeNotifier
 
   /// Delegated child agents this chat has seen (Kyllene's subagent dock).
   final List<NgSubagent> subagents = [];
-  final Map<String, int> _delegationCompletions = {};
+  final Map<String, Map<String, int>> _delegationCompletions = {};
 
   /// When the current batch of subagents started: the dock lists those
   /// since, so one delegation's finished siblings stay beside its live ones.
@@ -2689,7 +2689,12 @@ class NgChatController extends ChangeNotifier
   void _observeDelegationCompletion(Map<String, dynamic> row) {
     final completion = ngDelegationCompletion(row);
     if (completion == null) return;
-    _delegationCompletions[completion.delegationId] = completion.taskCount;
+    final reports = _delegationCompletions.putIfAbsent(
+      completion.delegationId,
+      () => {},
+    );
+    reports[completion.identity] = completion.taskCount;
+    if (reports.length > 100) reports.remove(reports.keys.first);
     if (_delegationCompletions.length > 100) {
       _delegationCompletions.remove(_delegationCompletions.keys.first);
     }

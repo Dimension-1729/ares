@@ -5,6 +5,10 @@
 // (tui_gateway/methods_session_control.py). Parsed leniently: a malformed
 // part is dropped on its own, numbers may arrive as int or float.
 
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+
 import '../../core/models/background_report.dart';
 import '../../core/models/legacy_background_message.dart';
 
@@ -536,7 +540,7 @@ NgSubagent? ngApplySubagentEvent(
 
 /// A complete report settles only its explicitly identified delegation.
 /// This is presentation evidence, not proof of success or board state.
-({String delegationId, int taskCount})? ngDelegationCompletion(
+({String delegationId, int taskCount, String identity})? ngDelegationCompletion(
   Map<String, dynamic> row,
 ) {
   final report = BackgroundReport.fromMessage(row);
@@ -560,21 +564,30 @@ NgSubagent? ngApplySubagentEvent(
       : 1;
   return reportedCount == null
       ? null
-      : (delegationId: delegationId, taskCount: reportedCount);
+      : (
+          delegationId: delegationId,
+          taskCount: reportedCount,
+          identity: sha256
+              .convert(utf8.encode(report.body.replaceAll('\r\n', '\n').trim()))
+              .toString(),
+        );
 }
 
 void ngApplyDelegationCompletions(
   List<NgSubagent> list,
-  Map<String, int> completions,
+  Map<String, Map<String, int>> completions,
 ) {
   for (final completion in completions.entries) {
     final delegation = list
         .where((agent) => agent.delegationId == completion.key)
         .toList();
-    if (completion.value != delegation.length ||
+    final counts = completion.value.values;
+    final reportedCount = counts.fold(0, (total, count) => total + count);
+    if ((!counts.contains(delegation.length) &&
+            reportedCount != delegation.length) ||
         delegation.any(
           (agent) =>
-              agent.taskCount != null && agent.taskCount != completion.value,
+              agent.taskCount != null && agent.taskCount != delegation.length,
         )) {
       continue;
     }
