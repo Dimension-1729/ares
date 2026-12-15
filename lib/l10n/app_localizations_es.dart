@@ -23262,4 +23262,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_540_car =>
       'Mientras tu coche está conectado, las respuestas le llegan para leerse en voz alta aunque Ares esté abierta en tu teléfono (Configuración › Notificaciones).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'Actualización del servidor: si tu servidor se ocupa justo cuando va a instalarse una actualización, Ares ahora espera y vuelve a intentarlo en lugar de detenerse con un error.';
 }

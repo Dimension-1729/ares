@@ -10339,5 +10339,6 @@
   "whats_new_540_render": "Les réponses qui ne disent que [SILENT] sont masquées. Nouveaux interrupteurs pour la composition des formules mathématiques et pour les liens de session dans la discussion (Paramètres › Discussion).",
   "whats_new_540_look": "Nouvel accent Comme le système, zones tactiles plus grandes, option pour adapter les icônes à la taille du texte, et vous pouvez renommer les passerelles enregistrées.",
   "whats_new_540_tailnet": "Les connexions qui utilisent Tailscale intégré fonctionnent désormais pour la discussion et la voix, et l’avis Kanban indisponible peut être fermé ou désactivé.",
-  "whats_new_540_car": "Tant que votre voiture est connectée, les réponses lui parviennent pour être lues à voix haute, même quand Ares est ouvert sur votre téléphone (Paramètres › Notifications)."
+  "whats_new_540_car": "Tant que votre voiture est connectée, les réponses lui parviennent pour être lues à voix haute, même quand Ares est ouvert sur votre téléphone (Paramètres › Notifications).",
+  "whats_new_541_server_update_retry": "Mise à jour du serveur : si votre serveur devient occupé au moment où une mise à jour va s'installer, Ares attend et réessaie au lieu de s'arrêter sur une erreur."
 }

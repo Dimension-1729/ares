@@ -22904,4 +22904,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_540_car =>
       'عندما تكون سيارتك متصلة، تصلها الردود لتُقرأ بصوت عالٍ حتى عندما يكون Ares مفتوحًا على هاتفك (الإعدادات › الإشعارات).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'تحديث الخادم: إذا انشغل خادمك لحظة بدء تثبيت التحديث، ينتظر Ares الآن ويعيد المحاولة بدلًا من التوقف برسالة خطأ.';
 }

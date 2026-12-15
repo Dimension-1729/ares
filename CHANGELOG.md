@@ -1,3 +1,8 @@
+## 5.4.1 public release preparation — base 6059 (pending CI, builds and store gates)
+
+- **Server maintenance:** a gateway stop refused because work started after the idle check no longer strands the update at `stopping`. Run when idle goes back to waiting and tries again; with Voice paused it restores Voice and ends cleanly. The refusal reads as "busy", not "not supported", and the CLI's refusal text is kept on the server. Payload unchanged; runner rebuilt.
+- Prepared identity `5.4.1+6059` for every platform. Windows uses `5.4.1.0` (`ares.iss` `5.4.1`). Reserved codes `60591`–`60594`, `60599` and `1000006059` stay above the never-submitted `5.4.0` (`6058*`) and `5.3.10` (`6057*`).
+
 ## 5.4.0 public release preparation — base 6058 (pending CI, builds and store gates)
 
 - **Chat toolbar:** choose which actions show as icons (Settings › Chat); no optional icons until chosen, old layout switchable back on (PR #517).
@@ -108,6 +113,21 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.4.1] - 2026-12-16
+
+Prepared for release (`5.4.1+6059`, pending CI, builds and store gates) for
+every platform. Windows uses `5.4.1.0` (`ares.iss` `5.4.1`). Reserved Android
+codes `60591`/`60592`/`60593`, `60594`, `60599` and `1000006059` strictly
+exceed `5.4.0` (`6058*`, prepared but never tagged or submitted) and `5.3.10`
+(`6057*`).
+
+### Fixed
+- **Server update no longer gets stuck when the server turns busy as the
+  install starts.** Run when idle waits and tries again; a manual Install can
+  be repeated; an attempt stranded by an earlier version is released.
+- The message for this case says the server is busy instead of "not supported
+  for automatic updates".
 
 ## [5.4.0] - 2026-12-16
 

@@ -22269,4 +22269,8 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_540_car =>
       '車が接続されている間は、スマートフォンで Ares を開いていても返信が車に届き、読み上げられます（設定 › 通知）。';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'サーバーの更新: 更新のインストール直前にサーバーがビジー状態になった場合、Ares はエラーで停止せず、待機して再試行するようになりました。';
 }

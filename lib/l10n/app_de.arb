@@ -10339,5 +10339,6 @@
   "whats_new_540_render": "Antworten, die nur [SILENT] enthalten, werden ausgeblendet. Neue Schalter für gesetzte Formeln und für Sitzungslinks im Chat (Einstellungen › Chat).",
   "whats_new_540_look": "Neue Akzentfarbe „Wie System“, größere Tippflächen, eine Option, Symbole mit der Textgröße zu skalieren, und gespeicherte Gateways lassen sich umbenennen.",
   "whats_new_540_tailnet": "Verbindungen über das integrierte Tailscale funktionieren jetzt für Chat und Sprache, und der Hinweis „Kanban nicht verfügbar“ lässt sich schließen oder abschalten.",
-  "whats_new_540_car": "Solange dein Auto verbunden ist, erreichen Antworten es zum Vorlesen, auch wenn Ares auf deinem Telefon geöffnet ist (Einstellungen › Benachrichtigungen)."
+  "whats_new_540_car": "Solange dein Auto verbunden ist, erreichen Antworten es zum Vorlesen, auch wenn Ares auf deinem Telefon geöffnet ist (Einstellungen › Benachrichtigungen).",
+  "whats_new_541_server_update_retry": "Server-Update: Wenn dein Server genau beim Start der Installation beschäftigt ist, wartet Ares jetzt und versucht es erneut, statt mit einem Fehler abzubrechen."
 }

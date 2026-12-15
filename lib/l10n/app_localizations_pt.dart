@@ -23252,6 +23252,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_540_car =>
       'Enquanto o carro estiver ligado, as respostas chegam até ele para serem lidas em voz alta, mesmo com o Ares aberto no telemóvel (Definições › Notificações).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'Atualização do servidor: se o seu servidor ficar ocupado no momento em que uma atualização vai ser instalada, o Ares agora aguarda e tenta de novo em vez de parar com um erro.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -46473,4 +46477,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_540_car =>
       'Enquanto o carro estiver conectado, as respostas chegam a ele para serem lidas em voz alta, mesmo com o Ares aberto no celular (Configurações › Notificações).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'Atualização do servidor: se o seu servidor ficar ocupado bem na hora de instalar uma atualização, o Ares agora espera e tenta novamente em vez de parar com um erro.';
 }

@@ -37423,6 +37423,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications).'**
   String get whats_new_540_car;
+
+  /// What's new item for 5.4.1: Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.'**
+  String get whats_new_541_server_update_retry;
 }
 
 class _AppLocalizationsDelegate

@@ -22280,4 +22280,8 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_540_car =>
       '차량이 연결되어 있는 동안에는 휴대전화에서 Ares가 열려 있어도 답변이 차량으로 전달되어 소리 내어 읽힙니다(설정 › 알림).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      '서버 업데이트: 업데이트를 설치하려는 순간 서버가 바빠지면, Ares가 오류로 멈추지 않고 기다렸다가 다시 시도합니다.';
 }

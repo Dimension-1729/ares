@@ -17608,5 +17608,9 @@
   "whats_new_540_car": "While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications).",
   "@whats_new_540_car": {
     "description": "What's new item for 5.4.0: While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications). Shown on Android only."
+  },
+  "whats_new_541_server_update_retry": "Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.",
+  "@whats_new_541_server_update_retry": {
+    "description": "What's new item for 5.4.1: Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error."
   }
 }
