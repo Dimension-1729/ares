@@ -8128,6 +8128,18 @@ class AppLocalizationsPl extends AppLocalizations {
       'Czytaj długie odpowiedzi fragmentami, aby odtwarzanie zaczęło się, zanim reszta będzie gotowa';
 
   @override
+  String get ng_voice_highlight_title => 'Wyróżniaj czytane zdanie';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Podczas czytania długiej odpowiedzi pokazuj pod nią aktualnie czytany fragment';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Część $current z $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Nasłuchiwanie („$phrase”)';
   }

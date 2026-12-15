@@ -8039,6 +8039,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'قراءة الردود الطويلة على أجزاء، ليبدأ التشغيل بينما يُجهَّز الباقي';
 
   @override
+  String get ng_voice_highlight_title => 'تمييز الجملة التي تُقرأ';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'أثناء قراءة رد طويل بصوت عالٍ، اعرض الجزء الذي يُقرأ أسفله';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'الجزء $current من $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'جارٍ الاستماع (\"$phrase\")';
   }

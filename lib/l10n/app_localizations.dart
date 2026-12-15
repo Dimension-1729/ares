@@ -13515,6 +13515,24 @@ abstract class AppLocalizations {
   /// **'Read long replies in segments, so playback starts while the rest is still being prepared'**
   String get ng_voice_stream_segments_subtitle;
 
+  /// No description provided for @ng_voice_highlight_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight the sentence being read'**
+  String get ng_voice_highlight_title;
+
+  /// No description provided for @ng_voice_highlight_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'While a long reply is read aloud, show the part being read under it'**
+  String get ng_voice_highlight_subtitle;
+
+  /// No description provided for @ng_voice_segment_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {current} of {total}'**
+  String ng_voice_segment_progress(String current, String total);
+
   /// No description provided for @ng_wake_status_listening.
   ///
   /// In en, this message translates to:

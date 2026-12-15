@@ -116,9 +116,16 @@ class NgReadAloud extends ChangeNotifier {
   int get segmentIndex => _segmentIndex;
   int get segmentCount => _segmentCount;
   bool get paused => _paused;
+
+  /// Pause is offered only while the provider-direct speaker is playing
+  /// this read segment by segment: the relay, the device engine and a live
+  /// stream cannot hold their position, so they keep Stop alone.
   bool get canPause {
     final speaker = _speaker;
-    return speaker is ClientDirectVoiceReplySpeaker && speaker.supportsPause;
+    return _readingKey != null &&
+        _segmentCount > 0 &&
+        speaker is ClientDirectVoiceReplySpeaker &&
+        speaker.supportsPause;
   }
 
   /// The barge-in monitor whose microphone is open for the current read.
@@ -398,7 +405,7 @@ class NgReadAloud extends ChangeNotifier {
 
   /// Pauses the current playback without losing the position.
   Future<void> pause() async {
-    if (_readingKey == null || _paused) return;
+    if (!canPause || _paused) return;
     _paused = true;
     if (!_disposed) notifyListeners();
     try {

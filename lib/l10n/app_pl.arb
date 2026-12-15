@@ -3770,6 +3770,9 @@
   "ng_voice_tts_rate_limited": "{provider} ogranicza teraz żądania głosowe (HTTP 429). Spróbuj ponownie za chwilę.",
   "ng_voice_stream_segments_title": "Zaczynaj mówić szybciej",
   "ng_voice_stream_segments_subtitle": "Czytaj długie odpowiedzi fragmentami, aby odtwarzanie zaczęło się, zanim reszta będzie gotowa",
+  "ng_voice_highlight_title": "Wyróżniaj czytane zdanie",
+  "ng_voice_highlight_subtitle": "Podczas czytania długiej odpowiedzi pokazuj pod nią aktualnie czytany fragment",
+  "ng_voice_segment_progress": "Część {current} z {total}",
   "@voice_direct_tts_error": {
     "placeholders": {
       "provider": {

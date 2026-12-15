@@ -8115,6 +8115,18 @@ class AppLocalizationsUk extends AppLocalizations {
       'Читати довгі відповіді частинами, щоб відтворення починалося, поки готується решта';
 
   @override
+  String get ng_voice_highlight_title => 'Виділяти речення, що читається';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Під час читання довгої відповіді показувати під нею частину, що читається';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Частина $current з $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Слухає («$phrase»)';
   }

@@ -8131,6 +8131,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Lange Antworten in Abschnitten vorlesen, damit die Wiedergabe beginnt, während der Rest noch vorbereitet wird';
 
   @override
+  String get ng_voice_highlight_title => 'Den vorgelesenen Satz hervorheben';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Beim Vorlesen einer langen Antwort den gerade gelesenen Teil darunter anzeigen';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Teil $current von $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Hört zu („$phrase“)';
   }

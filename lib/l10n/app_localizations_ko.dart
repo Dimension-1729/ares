@@ -7865,6 +7865,18 @@ class AppLocalizationsKo extends AppLocalizations {
       '긴 답변을 구간별로 읽어 나머지를 준비하는 동안 재생을 시작합니다';
 
   @override
+  String get ng_voice_highlight_title => '읽고 있는 문장 강조 표시';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      '긴 답변을 소리 내어 읽는 동안 읽고 있는 부분을 그 아래에 표시합니다';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '$total개 중 $current번째';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '듣는 중(\"$phrase\")';
   }

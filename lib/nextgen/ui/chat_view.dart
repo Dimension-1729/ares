@@ -117,6 +117,7 @@ import '../../core/services/voice_composer_adapter.dart';
 import '../data/chat_controller.dart';
 import '../data/nextgen_gateway.dart';
 import '../data/read_aloud.dart';
+import 'read_aloud_segment_caption.dart';
 import '../data/sidebar_agents.dart';
 import '../data/agent_activity_feed.dart';
 import '../data/slash_catalog.dart';
@@ -6266,7 +6267,6 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final runningTool = tools.where((t) => t.running).lastOrNull;
     final reading = widget.readAloud.isReading(item.key);
     final paused = reading && widget.readAloud.paused;
-    final segment = reading ? widget.readAloud.segmentText : null;
     return transcriptDirection(
       context,
       Padding(
@@ -6389,34 +6389,10 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                   ],
                 ),
               ),
-            if (segment != null && segment.isNotEmpty)
-              Container(
-                width: double.infinity,
-                margin: const EdgeInsets.only(top: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                decoration: BoxDecoration(
-                  color: c.accent.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(NgRadii.sm),
-                ),
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text:
-                            '${widget.readAloud.segmentIndex + 1}/${widget.readAloud.segmentCount}  ',
-                        style: NgType.caption.copyWith(color: c.accentText),
-                      ),
-                      TextSpan(
-                        text: segment,
-                        style: NgType.body.copyWith(
-                          color: c.text,
-                          backgroundColor: c.accent.withValues(alpha: 0.18),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            NgReadAloudSegmentCaption(
+              readAloud: widget.readAloud,
+              itemKey: item.key,
+            ),
             if (!item.open && item.text.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -6434,6 +6410,8 @@ class _AssistantBlockState extends State<_AssistantBlock> {
                     if (!isParkedAutomotive && reading) ...[
                       if (widget.readAloud.canPause)
                         _ActionIcon(
+                          key: const ValueKey('ng-read-aloud-pause'),
+                          fullTarget: true,
                           icon: paused
                               ? Icons.play_arrow_rounded
                               : Icons.pause_rounded,
@@ -6535,17 +6513,23 @@ class _ActionIcon extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onTap,
+    this.fullTarget = false,
   });
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
+
+  /// A full 48 dp touch target instead of the compact 40 dp one.
+  final bool fullTarget;
 
   @override
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
     return IconButton(
       tooltip: tooltip,
-      visualDensity: VisualDensity.compact,
+      visualDensity: fullTarget
+          ? VisualDensity.standard
+          : VisualDensity.compact,
       iconSize: 17,
       color: c.text3,
       icon: Icon(icon),

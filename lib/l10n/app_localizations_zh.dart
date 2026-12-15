@@ -7707,6 +7707,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
 
   @override
+  String get ng_voice_highlight_title => '高亮正在朗读的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗读较长的回复时，在其下方显示正在朗读的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '正在监听（“$phrase”）';
   }
@@ -29226,6 +29237,17 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
+
+  @override
+  String get ng_voice_highlight_title => '高亮正在朗读的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗读较长的回复时，在其下方显示正在朗读的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
+  }
 
   @override
   String ng_wake_status_listening(String phrase) {
@@ -50753,6 +50775,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_voice_stream_segments_subtitle => '分段朗讀較長的回覆，在準備其餘內容時就開始播放';
+
+  @override
+  String get ng_voice_highlight_title => '醒目標示正在朗讀的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗讀較長的回覆時，在其下方顯示正在朗讀的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
+  }
 
   @override
   String ng_wake_status_listening(String phrase) {

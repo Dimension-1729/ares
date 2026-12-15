@@ -6,10 +6,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// reply. Default ON. Off restores whole-reply synthesis. Device-local.
 final ValueNotifier<bool> readAloudSegmentsEnabled = ValueNotifier(true);
 
+/// Whether the part of a reply being read aloud is shown, highlighted, under
+/// the reply while a segmented read plays. Default ON. Device-local.
+final ValueNotifier<bool> readAloudHighlightEnabled = ValueNotifier(true);
+
 /// Reads and persists the per-device read-aloud preferences, the same way
 /// the prompt-cache UI preferences are kept.
 abstract final class ReadAloudPreferenceStore {
   static const segmentsStorageKey = 'hermes_read_aloud_segments_enabled';
+  static const highlightStorageKey = 'hermes_read_aloud_highlight_enabled';
 
   static bool _readBoolOrDefault(
     SharedPreferences prefs,
@@ -31,6 +36,10 @@ abstract final class ReadAloudPreferenceStore {
       prefs,
       segmentsStorageKey,
     );
+    readAloudHighlightEnabled.value = _readBoolOrDefault(
+      prefs,
+      highlightStorageKey,
+    );
   }
 
   /// Updates [readAloudSegmentsEnabled] immediately and persists it.
@@ -42,6 +51,20 @@ abstract final class ReadAloudPreferenceStore {
     try {
       final store = prefs ?? await SharedPreferences.getInstance();
       await store.setBool(segmentsStorageKey, enabled);
+    } catch (_) {
+      // The live value already changed; persistence can retry on next write.
+    }
+  }
+
+  /// Updates [readAloudHighlightEnabled] immediately and persists it.
+  static Future<void> setHighlightEnabled(
+    bool enabled, [
+    SharedPreferences? prefs,
+  ]) async {
+    readAloudHighlightEnabled.value = enabled;
+    try {
+      final store = prefs ?? await SharedPreferences.getInstance();
+      await store.setBool(highlightStorageKey, enabled);
     } catch (_) {
       // The live value already changed; persistence can retry on next write.
     }

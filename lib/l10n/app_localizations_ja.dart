@@ -7851,6 +7851,17 @@ class AppLocalizationsJa extends AppLocalizations {
       '長い返信を区切って読み上げ、残りを準備している間に再生を始めます';
 
   @override
+  String get ng_voice_highlight_title => '読み上げ中の文を強調表示';
+
+  @override
+  String get ng_voice_highlight_subtitle => '長い返信の読み上げ中、読んでいる部分をその下に表示します';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '$total 中 $current 番目';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '待機中（「$phrase」）';
   }

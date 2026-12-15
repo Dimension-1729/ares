@@ -8127,6 +8127,18 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ler respostas longas por partes, para que a reprodução comece enquanto o resto ainda está a ser preparado';
 
   @override
+  String get ng_voice_highlight_title => 'Destacar a frase que está a ser lida';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Enquanto uma resposta longa é lida em voz alta, mostrar por baixo a parte que está a ser lida';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Parte $current de $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'A ouvir (\"$phrase\")';
   }
@@ -31089,6 +31101,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_voice_stream_segments_subtitle =>
       'Ler respostas longas em partes, para que a reprodução comece enquanto o resto ainda está sendo preparado';
+
+  @override
+  String get ng_voice_highlight_title => 'Destacar a frase que está sendo lida';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Enquanto uma resposta longa é lida em voz alta, mostrar abaixo a parte que está sendo lida';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Parte $current de $total';
+  }
 
   @override
   String ng_wake_status_listening(String phrase) {

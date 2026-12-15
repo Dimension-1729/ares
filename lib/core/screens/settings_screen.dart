@@ -259,12 +259,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
             summary: (l) => l.ng_voice_stream_segments_subtitle,
             terms: (l) =>
                 '${l.ng_voice_stream_segments_title} '
-                '${l.ng_voice_stream_segments_subtitle} ${l.ng_read_aloud}',
+                '${l.ng_voice_stream_segments_subtitle} ${l.ng_read_aloud} '
+                '${l.ng_voice_highlight_title} ${l.ng_voice_highlight_subtitle}',
             targets: [
               SettingsTarget(
                 'voice.read-aloud.segments',
                 (l) => l.ng_voice_stream_segments_title,
                 ReadAloudSettingsCard.segmentsSwitchKey,
+              ),
+              SettingsTarget(
+                'voice.read-aloud.highlight',
+                (l) => l.ng_voice_highlight_title,
+                ReadAloudSettingsCard.highlightSwitchKey,
               ),
             ],
             builder: (_) => const ReadAloudSettingsCard(),

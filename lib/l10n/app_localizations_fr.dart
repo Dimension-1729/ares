@@ -8144,6 +8144,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lire les longues réponses par segments, pour que la lecture commence pendant que la suite se prépare';
 
   @override
+  String get ng_voice_highlight_title =>
+      'Surligner la phrase en cours de lecture';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Pendant la lecture à voix haute d’une longue réponse, afficher en dessous la partie en cours';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Partie $current sur $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'À l’écoute (« $phrase »)';
   }
