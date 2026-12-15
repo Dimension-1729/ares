@@ -7824,6 +7824,26 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider が $seconds 秒以内に応答しなかったため、読み上げを停止しました';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '読み上げのために $provider に接続できませんでした。このデバイスの接続を確認してください。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider が音声 API キーを拒否しました（HTTP $status）。Hermes サーバーのキーを確認してください。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider が音声リクエストを制限しています（HTTP 429）。しばらくしてからもう一度お試しください。';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '待機中（「$phrase」）';
   }

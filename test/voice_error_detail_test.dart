@@ -13,7 +13,9 @@ import 'package:http/http.dart' as http;
 void main() {
   // Assembled from adjacent literals so this source never holds one
   // complete key-shaped token.
-  const bareKey = 'sk_' 'Zx9yKa1b2c3d4E5f';
+  const bareKey =
+      'sk_'
+      'Zx9yKa1b2c3d4E5f';
 
   test('ClientException keeps the message, drops the URI and its host', () {
     final detail = sanitizeVoiceErrorDetail(
@@ -52,10 +54,7 @@ void main() {
   });
 
   test('an empty typed extraction falls back to the runtime type', () {
-    expect(
-      sanitizeVoiceErrorDetail(TimeoutException('')),
-      'TimeoutException',
-    );
+    expect(sanitizeVoiceErrorDetail(TimeoutException('')), 'TimeoutException');
     expect(
       sanitizeVoiceErrorDetail(const SocketException('failed')),
       'SocketException',
@@ -64,5 +63,31 @@ void main() {
       sanitizeVoiceErrorDetail(const ClientDirectVoiceException('   ')),
       'ClientDirectVoiceException',
     );
+  });
+
+  group('safeVoiceProviderLabel', () {
+    test('keeps a plain provider name', () {
+      expect(safeVoiceProviderLabel(' openai '), 'openai');
+      expect(safeVoiceProviderLabel('ElevenLabs (EU)'), 'ElevenLabs (EU)');
+    });
+
+    test('replaces URL-, credential- and key-shaped names', () {
+      expect(safeVoiceProviderLabel('https://tts.invalid'), 'TTS');
+      expect(safeVoiceProviderLabel('user:pw@host'), 'TTS');
+      expect(safeVoiceProviderLabel('custom?key=1'), 'TTS');
+      expect(safeVoiceProviderLabel(bareKey), 'TTS');
+      expect(safeVoiceProviderLabel('   '), 'TTS');
+    });
+
+    test('drops control characters and caps the length', () {
+      expect(safeVoiceProviderLabel('open\nai'), 'openai');
+      expect(safeVoiceProviderLabel('x' * 80).length, 32);
+    });
+  });
+
+  test('transport errors are told apart from other throws', () {
+    expect(isVoiceTransportError(http.ClientException('refused')), isTrue);
+    expect(isVoiceTransportError(const SocketException('down')), isTrue);
+    expect(isVoiceTransportError(StateError('bug')), isFalse);
   });
 }

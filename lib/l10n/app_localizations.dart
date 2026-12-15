@@ -13479,6 +13479,30 @@ abstract class AppLocalizations {
   /// **'{provider} TTS error (HTTP {status})'**
   String voice_direct_tts_error(String provider, String status);
 
+  /// No description provided for @ng_voice_tts_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} did not answer within {seconds}s, so read aloud stopped'**
+  String ng_voice_tts_timeout(String provider, String seconds);
+
+  /// No description provided for @ng_voice_tts_unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach {provider} for read aloud. Check this device\'s connection.'**
+  String ng_voice_tts_unreachable(String provider);
+
+  /// No description provided for @ng_voice_tts_key_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} rejected the voice API key (HTTP {status}). Check the key on your Hermes server.'**
+  String ng_voice_tts_key_rejected(String provider, String status);
+
+  /// No description provided for @ng_voice_tts_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} is limiting voice requests (HTTP 429). Try again in a moment.'**
+  String ng_voice_tts_rate_limited(String provider);
+
   /// No description provided for @ng_wake_status_listening.
   ///
   /// In en, this message translates to:

@@ -8103,6 +8103,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider hat nicht innerhalb von $seconds s geantwortet, daher wurde das Vorlesen beendet';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '$provider ist zum Vorlesen nicht erreichbar. Prüfen Sie die Verbindung dieses Geräts.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider hat den Sprach-API-Schlüssel abgelehnt (HTTP $status). Prüfen Sie den Schlüssel auf Ihrem Hermes-Server.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider begrenzt gerade Sprachanfragen (HTTP 429). Versuchen Sie es gleich noch einmal.';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Hört zu („$phrase“)';
   }

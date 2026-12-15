@@ -19,6 +19,34 @@ abstract interface class SurfacedVoiceException implements Exception {
   String get surfacedMessage;
 }
 
+/// The provider name as shown to the person in a voice failure message. It
+/// comes from the gateway's config, so it is reduced to a short plain label:
+/// anything URL-, credential- or key-shaped becomes the generic `TTS`.
+String safeVoiceProviderLabel(String raw) {
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty ||
+      RegExp(r'://|[@?=/\\]').hasMatch(trimmed) ||
+      RegExp(
+        r'(?:^|[^A-Za-z0-9])sk[-_]',
+        caseSensitive: false,
+      ).hasMatch(trimmed)) {
+    return 'TTS';
+  }
+  final cleaned = trimmed
+      .replaceAll(RegExp(r'[^\p{L}\p{N} ._()+-]', unicode: true), '')
+      .trim();
+  if (cleaned.isEmpty) return 'TTS';
+  return cleaned.length > 32 ? cleaned.substring(0, 32).trim() : cleaned;
+}
+
+/// Whether [error] is a failure to reach the provider at all (DNS, refused
+/// connection, TLS), as opposed to a programming or encoding error.
+bool isVoiceTransportError(Object error) =>
+    error is http.ClientException ||
+    error is SocketException ||
+    error is TlsException ||
+    error is HttpException;
+
 /// One sanitized log detail for a failed provider call. Typed safe fields
 /// only: TimeoutException keeps just the provider, http.ClientException its
 /// message without the URI, SocketException the OS message without the

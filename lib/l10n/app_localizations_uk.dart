@@ -8088,6 +8088,26 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider не відповів за $seconds с, тому читання вголос зупинено';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Не вдалося зв’язатися з $provider для читання вголос. Перевірте підключення цього пристрою.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider відхилив ключ API для голосу (HTTP $status). Перевірте ключ на сервері Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider обмежує голосові запити (HTTP 429). Спробуйте ще раз трохи згодом.';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Слухає («$phrase»)';
   }

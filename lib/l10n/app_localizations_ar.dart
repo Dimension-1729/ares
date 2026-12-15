@@ -8012,6 +8012,26 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return 'لم يستجب $provider خلال $seconds ث، لذا توقفت القراءة بصوت عالٍ';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'تعذّر الوصول إلى $provider للقراءة بصوت عالٍ. تحقّق من اتصال هذا الجهاز.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return 'رفض $provider مفتاح واجهة برمجة الصوت (HTTP $status). تحقّق من المفتاح على خادم Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return 'يحدّ $provider من طلبات الصوت حاليًا (HTTP 429). حاول مرة أخرى بعد قليل.';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'جارٍ الاستماع (\"$phrase\")';
   }

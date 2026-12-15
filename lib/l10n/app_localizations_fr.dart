@@ -8117,6 +8117,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider n’a pas répondu en $seconds s, la lecture à voix haute a donc été arrêtée';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Impossible de joindre $provider pour la lecture à voix haute. Vérifiez la connexion de cet appareil.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider a refusé la clé d’API vocale (HTTP $status). Vérifiez la clé sur votre serveur Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider limite actuellement les requêtes vocales (HTTP 429). Réessayez dans un instant.';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'À l’écoute (« $phrase »)';
   }

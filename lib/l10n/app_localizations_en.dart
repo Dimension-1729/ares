@@ -8026,6 +8026,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider did not answer within ${seconds}s, so read aloud stopped';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Could not reach $provider for read aloud. Check this device\'s connection.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider rejected the voice API key (HTTP $status). Check the key on your Hermes server.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider is limiting voice requests (HTTP 429). Try again in a moment.';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Listening (\"$phrase\")';
   }

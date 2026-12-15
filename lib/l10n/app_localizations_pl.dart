@@ -8101,6 +8101,26 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider nie odpowiedział w ciągu $seconds s, więc czytanie na głos zostało zatrzymane';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Nie można połączyć się z $provider, aby czytać na głos. Sprawdź połączenie tego urządzenia.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider odrzucił klucz API głosu (HTTP $status). Sprawdź klucz na serwerze Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider ogranicza teraz żądania głosowe (HTTP 429). Spróbuj ponownie za chwilę.';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Nasłuchiwanie („$phrase”)';
   }

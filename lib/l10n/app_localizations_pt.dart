@@ -8100,6 +8100,26 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider não respondeu em $seconds s, por isso a leitura em voz alta parou';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Não foi possível contactar $provider para ler em voz alta. Verifique a ligação deste dispositivo.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider rejeitou a chave de API de voz (HTTP $status). Verifique a chave no seu servidor Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider está a limitar os pedidos de voz (HTTP 429). Tente novamente daqui a pouco.';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'A ouvir (\"$phrase\")';
   }
@@ -31034,6 +31054,26 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String voice_direct_tts_error(String provider, String status) {
     return 'Erro de TTS do $provider (HTTP $status)';
+  }
+
+  @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider não respondeu em $seconds s, então a leitura em voz alta parou';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Não foi possível conectar ao $provider para ler em voz alta. Verifique a conexão deste dispositivo.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider recusou a chave de API de voz (HTTP $status). Verifique a chave no seu servidor Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider está limitando as solicitações de voz (HTTP 429). Tente novamente em instantes.';
   }
 
   @override
