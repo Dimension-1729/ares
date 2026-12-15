@@ -156,6 +156,7 @@ class _StartupAppState extends State<StartupApp> {
         ).catchError((Object _) {});
         NextGenPreferences.load(prefs);
         VerboseModePreferenceStore.read(prefs);
+        loadEnterKeyPreference(prefs);
 
         if (defaultTargetPlatform == TargetPlatform.windows) {
           await NotificationPrefsStore.load();

@@ -7770,6 +7770,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shortcuts_reset_to_default => 'Restablecer valor predeterminado';
 
   @override
+  String get composer_enter_newline_title => 'Intro añade una línea nueva';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Envía con $shortcut. Mayús+Intro siempre añade una línea nueva.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'Paleta de comandos';
 
   @override

@@ -5081,9 +5081,11 @@ class _NgChatViewState extends State<NgChatView>
                   enabled:
                       !_listening &&
                       !_startingDictation &&
-                      !_voiceComposer.starting &&
-                      (_input.text.trim().isNotEmpty ||
-                          (_drafts.isEmpty && chat.queued.isNotEmpty)),
+                      !_voiceComposer.starting,
+                  // Read at the key press: typing does not rebuild this row.
+                  canSend: () =>
+                      _input.text.trim().isNotEmpty ||
+                      (_drafts.isEmpty && chat.queued.isNotEmpty),
                   onNavigate: (event) =>
                       !chat.draftOwnerCurrent ||
                           !_draftWriter.isCurrent ||
@@ -5304,6 +5306,8 @@ class _NgChatViewState extends State<NgChatView>
                                   style: IconButton.styleFrom(
                                     backgroundColor: c.inverse,
                                     foregroundColor: c.onInverse,
+                                    visualDensity: VisualDensity.standard,
+                                    tapTargetSize: MaterialTapTargetSize.padded,
                                   ),
                                   icon: const Icon(Icons.stop_rounded),
                                   onPressed: chat.stop,

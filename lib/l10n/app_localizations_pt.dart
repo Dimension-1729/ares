@@ -7774,6 +7774,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shortcuts_reset_to_default => 'Repor predefinição';
 
   @override
+  String get composer_enter_newline_title => 'Enter adiciona uma nova linha';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Envie com $shortcut. Shift+Enter adiciona sempre uma nova linha.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'Paleta de comandos';
 
   @override
@@ -30286,6 +30294,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get shortcuts_reset_to_default => 'Restaurar padrão';
+
+  @override
+  String get composer_enter_newline_title => 'Enter adiciona uma nova linha';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Envie com $shortcut. Shift+Enter sempre adiciona uma nova linha.';
+  }
 
   @override
   String get shortcut_action_command_palette => 'Paleta de comandos';

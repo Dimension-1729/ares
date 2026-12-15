@@ -7776,6 +7776,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shortcuts_reset_to_default => 'Przywróć domyślny';
 
   @override
+  String get composer_enter_newline_title => 'Enter dodaje nowy wiersz';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Wysyłaj skrótem $shortcut. Shift+Enter zawsze dodaje nowy wiersz.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'Paleta poleceń';
 
   @override

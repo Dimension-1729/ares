@@ -7517,6 +7517,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortcuts_reset_to_default => 'デフォルトに戻す';
 
   @override
+  String get composer_enter_newline_title => 'Enterで改行する';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return '送信は$shortcutで行います。Shift+Enterは常に改行します。';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'コマンドパレット';
 
   @override

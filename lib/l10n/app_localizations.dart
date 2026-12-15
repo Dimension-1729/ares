@@ -12969,6 +12969,18 @@ abstract class AppLocalizations {
   /// **'Reset to default'**
   String get shortcuts_reset_to_default;
 
+  /// Desktop keyboard settings: switch that makes the Enter key insert a new line in the message box instead of sending. Keep the key name Enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter adds a new line'**
+  String get composer_enter_newline_title;
+
+  /// Desktop keyboard settings: explains the switch above. {shortcut} is the key combination that sends, for example Ctrl+Enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Send with {shortcut} instead. Shift+Enter always adds a new line.'**
+  String composer_enter_newline_subtitle(String shortcut);
+
   /// No description provided for @shortcut_action_command_palette.
   ///
   /// In en, this message translates to:

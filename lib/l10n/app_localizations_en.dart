@@ -7703,6 +7703,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcuts_reset_to_default => 'Reset to default';
 
   @override
+  String get composer_enter_newline_title => 'Enter adds a new line';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Send with $shortcut instead. Shift+Enter always adds a new line.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'Command palette';
 
   @override

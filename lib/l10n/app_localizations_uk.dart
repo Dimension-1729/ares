@@ -7764,6 +7764,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shortcuts_reset_to_default => 'Повернути типове';
 
   @override
+  String get composer_enter_newline_title => 'Enter додає новий рядок';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Надсилання — $shortcut. Shift+Enter завжди додає новий рядок.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'Палітра команд';
 
   @override

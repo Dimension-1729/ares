@@ -7767,6 +7767,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shortcuts_reset_to_default => 'Вернуть по умолчанию';
 
   @override
+  String get composer_enter_newline_title => 'Enter добавляет новую строку';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Отправка — $shortcut. Shift+Enter всегда добавляет новую строку.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'Палитра команд';
 
   @override

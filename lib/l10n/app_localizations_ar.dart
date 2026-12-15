@@ -7694,6 +7694,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shortcuts_reset_to_default => 'استعادة الافتراضي';
 
   @override
+  String get composer_enter_newline_title => 'مفتاح Enter يضيف سطرًا جديدًا';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'أرسل باستخدام $shortcut بدلًا من ذلك. Shift+Enter يضيف دائمًا سطرًا جديدًا.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'لوحة الأوامر';
 
   @override

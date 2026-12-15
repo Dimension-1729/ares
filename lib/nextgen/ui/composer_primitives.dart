@@ -56,6 +56,11 @@ class NgComposerSendButton extends StatelessWidget {
         backgroundColor: c.accent,
         foregroundColor: c.onAccent,
         disabledBackgroundColor: c.surface3,
+        // Desktop's compact density would shrink the button to its 40 px
+        // circle and leave it touching the editor outline and the surface
+        // edge; keep the mobile 48 px box so 4 px stays clear all round.
+        visualDensity: VisualDensity.standard,
+        tapTargetSize: MaterialTapTargetSize.padded,
       ),
       icon: const Icon(Icons.arrow_upward_rounded),
       onPressed: onPressed,

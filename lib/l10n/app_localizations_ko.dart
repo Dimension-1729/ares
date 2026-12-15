@@ -7529,6 +7529,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shortcuts_reset_to_default => '기본값으로 재설정';
 
   @override
+  String get composer_enter_newline_title => 'Enter로 줄 바꿈';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return '대신 $shortcut(으)로 보냅니다. Shift+Enter는 항상 줄을 바꿉니다.';
+  }
+
+  @override
   String get shortcut_action_command_palette => '명령 팔레트';
 
   @override

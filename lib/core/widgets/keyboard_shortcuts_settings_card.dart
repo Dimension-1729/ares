@@ -10,7 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
 import '../services/shortcuts_store.dart' as shortcuts_store;
-import 'desktop_shortcuts.dart' show desktopShortcutsAvailable;
+import 'desktop_shortcuts.dart'
+    show desktopShortcutsAvailable, enterInsertsNewline, setEnterInsertsNewline;
 
 /// The localised name of a bindable action.
 String shortcutActionLabel(
@@ -207,6 +208,29 @@ class KeyboardShortcutsSettingsCard extends StatelessWidget {
                       );
                     },
                   ),
+                const Divider(height: 24),
+                ValueListenableBuilder<bool>(
+                  valueListenable: enterInsertsNewline,
+                  builder: (context, newline, _) => SwitchListTile(
+                    key: const Key('composer-enter-newline-switch'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.composer_enter_newline_title),
+                    subtitle: Text(
+                      l10n.composer_enter_newline_subtitle(
+                        chordText(
+                          shortcuts_store.KeyChord(
+                            key: LogicalKeyboardKey.enter,
+                            meta: apple,
+                            ctrl: !apple,
+                          ),
+                        ),
+                      ),
+                    ),
+                    value: newline,
+                    onChanged: (value) =>
+                        setEnterInsertsNewline(preferences, value),
+                  ),
+                ),
               ],
             );
           },

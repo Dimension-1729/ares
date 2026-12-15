@@ -7776,6 +7776,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcuts_reset_to_default => 'Auf Standard zurücksetzen';
 
   @override
+  String get composer_enter_newline_title =>
+      'Eingabetaste fügt eine neue Zeile ein';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return 'Stattdessen mit $shortcut senden. Umschalt+Eingabe fügt immer eine neue Zeile ein.';
+  }
+
+  @override
   String get shortcut_action_command_palette => 'Befehlspalette';
 
   @override

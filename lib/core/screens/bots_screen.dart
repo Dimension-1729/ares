@@ -29,6 +29,7 @@ import '../services/remote_files_client.dart';
 import '../services/remote_workspace.dart';
 import '../theme/hermes_theme.dart';
 import '../widgets/bot_desktop_viewer.dart';
+import '../widgets/desktop_shortcuts.dart' show SendOnEnter;
 import '../widgets/group_conversation_options.dart';
 import '../widgets/group_task_actions.dart';
 import '../../nextgen/data/chat_controller.dart';
@@ -7095,8 +7096,8 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                   10)
                               .clamp(0.0, double.infinity)
                               .toDouble();
-                      final surfaceMaxHeight =
-                          (availableBottom * 0.65).floorToDouble();
+                      final surfaceMaxHeight = (availableBottom * 0.65)
+                          .floorToDouble();
                       final remainingAfterActions = (surfaceMaxHeight - 64.0)
                           .clamp(0.0, surfaceMaxHeight);
                       final anyPanelExpanded =
@@ -7107,8 +7108,8 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                       final kanbanCap = anyPanelExpanded
                           ? (remainingAfterActions * 0.22).clamp(0.0, 56.0)
                           : (remainingAfterActions * 0.50).clamp(0.0, 240.0);
-                      final activeStripCap =
-                          (remainingAfterActions * 0.28).clamp(0.0, 56.0);
+                      final activeStripCap = (remainingAfterActions * 0.28)
+                          .clamp(0.0, 56.0);
                       final kanbanSupported =
                           _caps?.features.contains(
                             RoomObservationFeatures.kanban,
@@ -7205,24 +7206,30 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                                 child: Text(l.refresh),
                               ),
                             ],
-                            RoomMentionInput(
-                              key: ValueKey((
-                                widget.owner,
-                                widget.route,
-                                widget.connection,
-                                room.roomId,
-                              )),
-                              controller: _messageInput,
-                              focusNode: _messageFocus,
-                              enabled: !room.disbanded && !_hasPendingApproval,
-                              readOnly: _sending || _sendUnknown,
-                              canMention: !sendBlocked && !_sendUnknown,
-                              isCurrent: () =>
-                                  _target != null && _owns(_target!),
-                              presentation: presentation,
-                              pickerHeight: (constraints.maxHeight * .2).clamp(
-                                48.0,
-                                180.0,
+                            SendOnEnter(
+                              // Desktop: Enter sends, as in ordinary chats.
+                              canSend: () =>
+                                  _messageInput.text.trim().isNotEmpty ||
+                                  _stagedAttachments.isNotEmpty,
+                              onSend: () => unawaited(_send()),
+                              child: RoomMentionInput(
+                                key: ValueKey((
+                                  widget.owner,
+                                  widget.route,
+                                  widget.connection,
+                                  room.roomId,
+                                )),
+                                controller: _messageInput,
+                                focusNode: _messageFocus,
+                                enabled:
+                                    !room.disbanded && !_hasPendingApproval,
+                                readOnly: _sending || _sendUnknown,
+                                canMention: !sendBlocked && !_sendUnknown,
+                                isCurrent: () =>
+                                    _target != null && _owns(_target!),
+                                presentation: presentation,
+                                pickerHeight: (constraints.maxHeight * .2)
+                                    .clamp(48.0, 180.0),
                               ),
                             ),
                             if (_uploading) ...[

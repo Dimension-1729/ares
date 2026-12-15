@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/shortcuts_store.dart' as shortcuts_store;
 
@@ -122,14 +123,37 @@ class DesktopShortcuts extends StatelessWidget {
   }
 }
 
-/// Wraps a composer field so plain Enter (without Shift) triggers [onSend]
-/// on desktop. Key events from the focused descendant bubble to this Focus.
-class SendOnEnter extends StatelessWidget {
+/// Preference key for [enterInsertsNewline].
+const enterInsertsNewlinePrefKey = 'composer.enter_inserts_newline';
+
+/// Desktop composer preference: when true, plain Enter inserts a new line
+/// and Ctrl+Enter (Cmd+Enter on macOS) sends. Device-local; false by default.
+final ValueNotifier<bool> enterInsertsNewline = ValueNotifier<bool>(false);
+
+/// Reads the stored Enter-key preference. Call once at startup.
+void loadEnterKeyPreference(SharedPreferences prefs) =>
+    enterInsertsNewline.value =
+        prefs.getBool(enterInsertsNewlinePrefKey) ?? false;
+
+Future<void> setEnterInsertsNewline(SharedPreferences prefs, bool value) async {
+  enterInsertsNewline.value = value;
+  if (value) {
+    await prefs.setBool(enterInsertsNewlinePrefKey, true);
+  } else {
+    await prefs.remove(enterInsertsNewlinePrefKey);
+  }
+}
+
+/// Wraps a composer field so Enter triggers [onSend] on desktop (see
+/// [shouldSendOnEnter]). Key events from the focused descendant bubble to
+/// this Focus.
+class SendOnEnter extends StatefulWidget {
   const SendOnEnter({
     required this.child,
     required this.onSend,
     this.onNavigate,
     this.enabled = true,
+    this.canSend,
     super.key,
   });
 
@@ -138,24 +162,53 @@ class SendOnEnter extends StatelessWidget {
   final KeyEventResult Function(KeyEvent)? onNavigate;
   final bool enabled;
 
+  /// Asked when Enter is pressed. Use it for conditions that change without
+  /// rebuilding this widget, such as whether the field has text.
+  final bool Function()? canSend;
+
   @override
-  Widget build(BuildContext context) => Focus(
-    onKeyEvent: (node, event) {
-      if (enabled && shouldSendOnEnter(event)) {
-        onSend();
-        return KeyEventResult.handled;
-      }
-      return onNavigate?.call(event) ?? KeyEventResult.ignored;
-    },
-    child: child,
-  );
+  State<SendOnEnter> createState() => _SendOnEnterState();
+}
+
+class _SendOnEnterState extends State<SendOnEnter> {
+  /// The Enter key whose press sent. Its repeats and key-up are swallowed so
+  /// they neither send again nor add a line to the field just cleared.
+  LogicalKeyboardKey? _sentWith;
+
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent && event.logicalKey == _sentWith) {
+      if (event is KeyUpEvent) _sentWith = null;
+      return KeyEventResult.handled;
+    }
+    if (event is KeyDownEvent &&
+        widget.enabled &&
+        shouldSendOnEnter(event) &&
+        (widget.canSend?.call() ?? true)) {
+      _sentWith = event.logicalKey;
+      widget.onSend();
+      return KeyEventResult.handled;
+    }
+    return widget.onNavigate?.call(event) ?? KeyEventResult.ignored;
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Focus(onKeyEvent: _onKey, child: widget.child);
 }
 
 /// Whether an Enter key event should send the composer rather than insert a
-/// newline: plain Enter sends, Shift+Enter inserts a newline (the desktop
-/// convention; mobile soft keyboards keep their own action button).
-bool shouldSendOnEnter(KeyEvent event) =>
-    desktopShortcutsAvailable() &&
-    (event.logicalKey == LogicalKeyboardKey.enter ||
-        event.logicalKey == LogicalKeyboardKey.numpadEnter) &&
-    !HardwareKeyboard.instance.isShiftPressed;
+/// newline. By default plain Enter sends and Shift+Enter inserts a newline
+/// (the desktop convention; mobile soft keyboards keep their own action
+/// button). With [enterInsertsNewline] on, only Ctrl+Enter or Cmd+Enter sends.
+bool shouldSendOnEnter(KeyEvent event) {
+  if (!desktopShortcutsAvailable()) return false;
+  if (event.logicalKey != LogicalKeyboardKey.enter &&
+      event.logicalKey != LogicalKeyboardKey.numpadEnter) {
+    return false;
+  }
+  final keys = HardwareKeyboard.instance;
+  if (keys.isShiftPressed) return false;
+  return !enterInsertsNewline.value ||
+      keys.isControlPressed ||
+      keys.isMetaPressed;
+}

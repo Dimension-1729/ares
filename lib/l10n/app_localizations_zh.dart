@@ -7378,6 +7378,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shortcuts_reset_to_default => '恢复默认';
 
   @override
+  String get composer_enter_newline_title => '按 Enter 换行';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return '改用 $shortcut 发送。Shift+Enter 始终换行。';
+  }
+
+  @override
   String get shortcut_action_command_palette => '命令面板';
 
   @override
@@ -28477,6 +28485,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get shortcuts_reset_to_default => '恢复默认';
+
+  @override
+  String get composer_enter_newline_title => '按 Enter 换行';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return '改用 $shortcut 发送。Shift+Enter 始终换行。';
+  }
 
   @override
   String get shortcut_action_command_palette => '命令面板';
@@ -49583,6 +49599,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shortcuts_reset_to_default => '還原預設值';
+
+  @override
+  String get composer_enter_newline_title => '按 Enter 換行';
+
+  @override
+  String composer_enter_newline_subtitle(String shortcut) {
+    return '改用 $shortcut 傳送。Shift+Enter 一律換行。';
+  }
 
   @override
   String get shortcut_action_command_palette => '命令面板';

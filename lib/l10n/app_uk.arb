@@ -2347,6 +2347,19 @@
   "keyboard_shortcuts_title": "Сполучення клавіш",
   "shortcuts_reset_all": "Скинути все",
   "shortcuts_reset_to_default": "Повернути типове",
+  "composer_enter_newline_title": "Enter додає новий рядок",
+  "@composer_enter_newline_title": {
+    "description": "Desktop keyboard settings: switch that makes the Enter key insert a new line in the message box instead of sending. Keep the key name Enter."
+  },
+  "composer_enter_newline_subtitle": "Надсилання — {shortcut}. Shift+Enter завжди додає новий рядок.",
+  "@composer_enter_newline_subtitle": {
+    "description": "Desktop keyboard settings: explains the switch above. {shortcut} is the key combination that sends, for example Ctrl+Enter.",
+    "placeholders": {
+      "shortcut": {
+        "type": "String"
+      }
+    }
+  },
   "shortcut_action_command_palette": "Палітра команд",
   "shortcut_action_new_chat": "Новий чат",
   "shortcut_action_search": "Пошук",

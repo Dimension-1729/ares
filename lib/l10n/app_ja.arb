@@ -2231,6 +2231,19 @@
   "keyboard_shortcuts_title": "キーボードショートカット",
   "shortcuts_reset_all": "すべてリセット",
   "shortcuts_reset_to_default": "デフォルトに戻す",
+  "composer_enter_newline_title": "Enterで改行する",
+  "@composer_enter_newline_title": {
+    "description": "Desktop keyboard settings: switch that makes the Enter key insert a new line in the message box instead of sending. Keep the key name Enter."
+  },
+  "composer_enter_newline_subtitle": "送信は{shortcut}で行います。Shift+Enterは常に改行します。",
+  "@composer_enter_newline_subtitle": {
+    "description": "Desktop keyboard settings: explains the switch above. {shortcut} is the key combination that sends, for example Ctrl+Enter.",
+    "placeholders": {
+      "shortcut": {
+        "type": "String"
+      }
+    }
+  },
   "shortcut_action_command_palette": "コマンドパレット",
   "shortcut_action_new_chat": "新しいチャット",
   "shortcut_action_search": "検索",
