@@ -15835,6 +15835,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '在通知中顯示訊息預覽';
+
+  @override
+  String get ng_push_previews_off_hint => '通知只會提示有新的活動，不含任何訊息內容。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知會顯示每則完成回覆的前 240 個字元。只有你的 Hermes 伺服器和這支手機能讀取內容。';
+
+  @override
+  String get ng_push_previews_lock_title => '在鎖定畫面上顯示預覽';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '鎖定畫面只會顯示有新的活動。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => '任何能看到你鎖定畫面的人都能讀取預覽。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '訊息預覽需要與此連線配對、且伺服器支援預覽的伺服器推播。請在上方配對，或更新伺服器推播外掛。';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -37339,6 +37362,29 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_connector_refresh => 'Refresh';
+
+  @override
+  String get ng_push_previews_title => '在通知中显示消息预览';
+
+  @override
+  String get ng_push_previews_off_hint => '通知只会提示有新的活动，不含任何消息内容。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知会显示每条完成回复的前 240 个字符。只有你的 Hermes 服务器和这部手机能读取内容。';
+
+  @override
+  String get ng_push_previews_lock_title => '在锁定屏幕上显示预览';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '锁定屏幕只会显示有新的活动。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => '任何能看到你锁定屏幕的人都能读取预览。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '消息预览需要与此连接配对、且服务器支持预览的服务器推送。请在上方配对，或更新服务器推送插件。';
 
   @override
   String ng_connector_relay(String relay, String source) {
@@ -58854,6 +58900,29 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_connector_refresh => 'Refresh';
+
+  @override
+  String get ng_push_previews_title => '在通知中顯示訊息預覽';
+
+  @override
+  String get ng_push_previews_off_hint => '通知只會提示有新的活動，不含任何訊息內容。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知會顯示每則完成回覆的前 240 個字元。只有你的 Hermes 伺服器和這支手機能讀取內容。';
+
+  @override
+  String get ng_push_previews_lock_title => '在鎖定畫面上顯示預覽';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '鎖定畫面只會顯示有新的活動。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => '任何能看到你鎖定畫面的人都能讀取預覽。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '訊息預覽需要與此連線配對、且伺服器支援預覽的伺服器推播。請在上方配對，或更新伺服器推播外掛。';
 
   @override
   String ng_connector_relay(String relay, String source) {

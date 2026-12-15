@@ -16826,6 +16826,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title =>
+      'Показывать текст сообщений в уведомлениях';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'Уведомления сообщают только о новой активности, без текста сообщений.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'Уведомления показывают до 240 символов каждого завершённого ответа. Прочитать текст могут только ваш сервер Hermes и этот телефон.';
+
+  @override
+  String get ng_push_previews_lock_title =>
+      'Показывать текст на экране блокировки';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'Экран блокировки показывает только, что есть новая активность.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Любой, кто видит ваш экран блокировки, сможет прочитать текст.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'Для предпросмотра нужен серверный push, связанный с этим подключением, от сервера с его поддержкой. Выполните сопряжение выше или обновите плагин серверного push.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }

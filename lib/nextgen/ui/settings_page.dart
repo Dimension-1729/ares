@@ -41,6 +41,7 @@ import 'cloud_providers_page.dart';
 import 'host_browser_page.dart';
 import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
+import 'push_previews_settings.dart';
 import 'agent_browser_settings.dart';
 import 'android_auto_settings.dart';
 import 'phone_use_settings.dart';
@@ -546,6 +547,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 id: 'ng.notifications',
                 category: SettingsCategory.notifications,
                 title: (l) => l.ng_notifications,
+                terms: ngPushPreviewTerms,
                 // The NextGen notification panel lost its mount when settings
                 // moved into scoped categories (only Classic registered one).
                 builder: (_) => const NgNotificationSettings(),
@@ -1569,6 +1571,8 @@ class NgNotificationSettings extends StatelessWidget {
                   connectionId: scope.connection.id,
                   profile: scope.connection.gatewayProfile,
                 ),
+                const SizedBox(height: 10),
+                NgPushPreviewSettings(connectionId: scope.connection.id),
                 const SizedBox(height: 10),
               ],
               NgCard(

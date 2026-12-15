@@ -16867,6 +16867,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title =>
+      'Mostrar pré-visualizações de mensagens nas notificações';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'As notificações só indicam que há atividade nova, sem texto da mensagem.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'As notificações mostram até 240 caracteres de cada resposta concluída. Só o seu servidor Hermes e este telemóvel conseguem ler o texto.';
+
+  @override
+  String get ng_push_previews_lock_title =>
+      'Mostrar pré-visualizações no ecrã de bloqueio';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'O ecrã de bloqueio só mostra que há atividade nova.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Qualquer pessoa que veja o seu ecrã de bloqueio pode ler as pré-visualizações.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'As pré-visualizações precisam de push do servidor emparelhado com esta ligação, de um servidor que as suporte. Emparelhe acima ou atualize o plugin de push do servidor.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -39795,6 +39823,34 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_connector_refresh => 'Refresh';
+
+  @override
+  String get ng_push_previews_title =>
+      'Mostrar prévias de mensagens nas notificações';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'As notificações só indicam que há atividade nova, sem texto da mensagem.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'As notificações mostram até 240 caracteres de cada resposta concluída. Só o seu servidor Hermes e este celular conseguem ler o texto.';
+
+  @override
+  String get ng_push_previews_lock_title =>
+      'Mostrar prévias na tela de bloqueio';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'A tela de bloqueio só mostra que há atividade nova.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Qualquer pessoa que veja sua tela de bloqueio pode ler as prévias.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'As prévias precisam de push do servidor pareado com esta conexão, de um servidor que as suporte. Faça o pareamento acima ou atualize o plugin de push do servidor.';
 
   @override
   String ng_connector_relay(String relay, String source) {

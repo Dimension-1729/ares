@@ -7745,6 +7745,13 @@
   "ng_connector_plugin_page": "Plugin page",
   "ng_connector_announcement": "Announcement",
   "ng_connector_refresh": "Refresh",
+  "ng_push_previews_title": "Показувати текст повідомлень у сповіщеннях",
+  "ng_push_previews_off_hint": "Сповіщення лише повідомляють про нову активність, без тексту повідомлень.",
+  "ng_push_previews_on_hint": "Сповіщення показують до 240 символів кожної завершеної відповіді. Прочитати текст можуть лише ваш сервер Hermes і цей телефон.",
+  "ng_push_previews_lock_title": "Показувати текст на екрані блокування",
+  "ng_push_previews_lock_off_hint": "Екран блокування показує лише, що є нова активність.",
+  "ng_push_previews_lock_on_hint": "Будь-хто, хто бачить ваш екран блокування, зможе прочитати текст.",
+  "ng_push_previews_unavailable": "Для попереднього перегляду потрібен серверний push, пов’язаний із цим підключенням, від сервера з його підтримкою. Виконайте сполучення вище або оновіть плагін серверного push.",
   "ng_connector_relay": "Relay {relay} ({source})",
   "@ng_connector_relay": {
     "placeholders": {

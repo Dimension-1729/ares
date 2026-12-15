@@ -8575,6 +8575,13 @@
   "ng_connector_plugin_page": "Plugin page",
   "ng_connector_announcement": "Announcement",
   "ng_connector_refresh": "Refresh",
+  "ng_push_previews_title": "إظهار معاينات الرسائل في الإشعارات",
+  "ng_push_previews_off_hint": "تشير الإشعارات فقط إلى وجود نشاط جديد، دون أي نص للرسالة.",
+  "ng_push_previews_on_hint": "تعرض الإشعارات حتى 240 حرفًا من كل رد مكتمل. لا يمكن قراءة النص إلا لخادم Hermes الخاص بك وهذا الهاتف.",
+  "ng_push_previews_lock_title": "إظهار المعاينات على شاشة القفل",
+  "ng_push_previews_lock_off_hint": "تعرض شاشة القفل فقط وجود نشاط جديد.",
+  "ng_push_previews_lock_on_hint": "يمكن لأي شخص يرى شاشة القفل قراءة المعاينات.",
+  "ng_push_previews_unavailable": "تحتاج معاينات الرسائل إلى إشعارات خادم مقترنة بهذا الاتصال، من خادم يدعمها. أكمل الاقتران أعلاه، أو حدّث إضافة إشعارات الخادم.",
   "ng_connector_relay": "Relay {relay} ({source})",
   "@ng_connector_relay": {
     "placeholders": {

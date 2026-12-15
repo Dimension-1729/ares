@@ -16168,6 +16168,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '通知にメッセージのプレビューを表示';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      '通知には新しいアクティビティがあることだけが表示され、メッセージ本文は含まれません。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知に完了した各返信の最大240文字が表示されます。テキストを読めるのはHermesサーバーとこのスマートフォンだけです。';
+
+  @override
+  String get ng_push_previews_lock_title => 'ロック画面にプレビューを表示';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'ロック画面には新しいアクティビティがあることだけが表示されます。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => 'ロック画面を見られる人は誰でもプレビューを読めます。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'メッセージのプレビューには、この接続とペアリングされ、プレビューに対応したサーバーからのサーバープッシュが必要です。上でペアリングするか、サーバープッシュプラグインを更新してください。';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
