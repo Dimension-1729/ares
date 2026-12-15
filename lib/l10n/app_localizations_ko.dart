@@ -5563,6 +5563,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '읽지 않은 답장과 업데이트를 강조합니다. 입력이나 승인 요청, 실행 중 표시는 계속 보입니다.';
 
   @override
+  String get ng_scroll_reply_start_title => '새 답장의 시작 부분을 화면에 유지';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '답장이 들어오는 동안 첫 줄이 위쪽에 닿으면 따라가기를 멈춰 처음부터 읽을 수 있게 합니다. 끄면 답장 끝까지 따라갑니다.';
+
+  @override
   String get ng_bubbles_title => '에이전트 버블';
 
   @override

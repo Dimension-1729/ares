@@ -1642,6 +1642,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "답장이 있는 채팅 강조",
   "ng_highlight_replies_hint": "읽지 않은 답장과 업데이트를 강조합니다. 입력이나 승인 요청, 실행 중 표시는 계속 보입니다.",
+  "ng_scroll_reply_start_title": "새 답장의 시작 부분을 화면에 유지",
+  "ng_scroll_reply_start_hint": "답장이 들어오는 동안 첫 줄이 위쪽에 닿으면 따라가기를 멈춰 처음부터 읽을 수 있게 합니다. 끄면 답장 끝까지 따라갑니다.",
   "ng_bubbles_title": "에이전트 버블",
   "ng_bubbles_subtitle": "Ares를 최소화하면 고정한 에이전트를 떠 있는 버블로 보여 줍니다. 버블을 탭하면 다른 앱 위에서 간단한 채팅이 열립니다.",
   "ng_bubbles_none_pinned": "아직 고정한 에이전트가 없습니다. 에이전트 메뉴에서 고정하면 버블로 표시됩니다.",

@@ -5726,6 +5726,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'Виділяє непрочитані відповіді й оновлення. Запити на введення чи схвалення та індикатори виконання залишаються видимими.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Показувати початок нових відповідей';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Поки відповідь надходить, екран перестає стежити за нею, щойно її перший рядок досягає верху, щоб читати з початку. Якщо вимкнено, екран стежить за відповіддю до кінця.';
+
+  @override
   String get ng_bubbles_title => 'Бульбашки агентів';
 
   @override

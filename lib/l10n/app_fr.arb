@@ -1642,6 +1642,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "Mettre en évidence les discussions avec réponses",
   "ng_highlight_replies_hint": "Met en évidence les réponses et mises à jour non lues. Les demandes de saisie ou d’approbation et les indicateurs d’exécution restent visibles.",
+  "ng_scroll_reply_start_title": "Garder le début des nouvelles réponses visible",
+  "ng_scroll_reply_start_hint": "Pendant qu’une réponse arrive, l’affichage cesse de la suivre dès que sa première ligne atteint le haut, pour la lire depuis le début. Désactivé : suit les réponses jusqu’à la fin.",
   "ng_bubbles_title": "Bulles d'agents",
   "ng_bubbles_subtitle": "Affiche des bulles flottantes pour les agents épinglés quand Ares est réduit. Touchez une bulle pour ouvrir un chat rapide par-dessus les autres apps.",
   "ng_bubbles_none_pinned": "Aucun agent épinglé. Épinglez des agents depuis le menu Agents pour les afficher en bulles.",

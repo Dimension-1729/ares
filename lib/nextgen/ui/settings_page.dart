@@ -479,6 +479,29 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
               ),
             ),
             SettingsItem(
+              id: 'ng.chat.replyStartInView',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_scroll_reply_start_title,
+              summary: (l) => l.ng_scroll_reply_start_hint,
+              terms: (l) => l.ng_scroll_reply_start_hint,
+              builder: (_) => ValueListenableBuilder<bool>(
+                valueListenable: nextGenReplyStartInView,
+                builder: (context, enabled, _) => Card(
+                  child: SwitchListTile(
+                    key: const ValueKey('ng-reply-start-in-view'),
+                    title: Text(ngL.ng_scroll_reply_start_title),
+                    subtitle: Text(ngL.ng_scroll_reply_start_hint),
+                    value: enabled,
+                    onChanged: (value) =>
+                        NextGenPreferences.setReplyStartInView(
+                          scope.prefs,
+                          value,
+                        ),
+                  ),
+                ),
+              ),
+            ),
+            SettingsItem(
               id: 'ng.chat.reopen',
               category: SettingsCategory.chat,
               title: (l) => l.settings_reopen_chat,

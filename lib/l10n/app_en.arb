@@ -2316,6 +2316,8 @@
   "ng_wheel_models_hint": "Swipe sideways · Tap a model to select",
   "ng_highlight_replies": "Highlight chats with replies",
   "ng_highlight_replies_hint": "Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.",
+  "ng_scroll_reply_start_title": "Keep the start of new replies in view",
+  "ng_scroll_reply_start_hint": "While a reply streams, stop following it once its first line reaches the top, so it reads from the start. Off follows replies to the end.",
   "ng_bubbles_title": "Agent bubbles",
   "ng_bubbles_subtitle": "Show floating bubbles for pinned agents when Ares is minimised. Tap a bubble to open a quick chat over other apps.",
   "ng_bubbles_none_pinned": "No agents pinned yet. Pin agents from the Agents menu to show them as bubbles.",

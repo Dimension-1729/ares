@@ -5744,6 +5744,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Resalta respuestas y novedades sin leer. Las solicitudes de datos o aprobación y los indicadores de ejecución siguen visibles.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Mantener visible el inicio de las respuestas nuevas';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Mientras llega una respuesta, la vista deja de seguirla cuando su primera línea alcanza la parte superior, para leerla desde el principio. Desactivado: sigue las respuestas hasta el final.';
+
+  @override
   String get ng_bubbles_title => 'Burbujas de agentes';
 
   @override

@@ -5748,6 +5748,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ungelesene Antworten und Updates hervorheben. Anfragen nach Eingaben oder Freigaben sowie Laufanzeigen bleiben sichtbar.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Anfang neuer Antworten im Blick behalten';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Während eine Antwort eintrifft, folgt die Ansicht ihr nur, bis ihre erste Zeile oben ankommt, damit du sie von Anfang an liest. Aus: Antworten werden bis zum Ende verfolgt.';
+
+  @override
   String get ng_bubbles_title => 'Agenten-Bubbles';
 
   @override

@@ -5693,6 +5693,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Keep the start of new replies in view';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'While a reply streams, stop following it once its first line reaches the top, so it reads from the start. Off follows replies to the end.';
+
+  @override
   String get ng_bubbles_title => 'Agent bubbles';
 
   @override

@@ -5744,6 +5744,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Destaca respostas e atualizações não lidas. Pedidos de dados ou aprovação e indicadores de execução continuam visíveis.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Manter o início das novas respostas visível';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Enquanto uma resposta chega, a vista deixa de a acompanhar quando a primeira linha atinge o topo, para a ler desde o início. Desligado: acompanha as respostas até ao fim.';
+
+  @override
   String get ng_bubbles_title => 'Bolhas de agentes';
 
   @override
@@ -28681,6 +28689,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_highlight_replies_hint =>
       'Destaca respostas e atualizações não lidas. Pedidos de informação ou aprovação e indicadores de execução continuam visíveis.';
+
+  @override
+  String get ng_scroll_reply_start_title =>
+      'Manter o início das novas respostas visível';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Enquanto uma resposta chega, a tela para de acompanhá-la quando a primeira linha alcança o topo, para você ler desde o começo. Desligado: acompanha as respostas até o fim.';
 
   @override
   String get ng_bubbles_title => 'Bolhas de agentes';

@@ -5742,6 +5742,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wyróżniaj nieprzeczytane odpowiedzi i aktualizacje. Prośby o dane lub zatwierdzenie i wskaźniki działania pozostają widoczne.';
 
   @override
+  String get ng_scroll_reply_start_title =>
+      'Pokazuj początek nowych odpowiedzi';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Gdy odpowiedź napływa, widok przestaje za nią podążać, gdy jej pierwszy wiersz dotrze do góry, aby czytać ją od początku. Wyłączone: widok podąża do końca odpowiedzi.';
+
+  @override
   String get ng_bubbles_title => 'Bąbelki agentów';
 
   @override

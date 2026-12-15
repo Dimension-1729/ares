@@ -2316,6 +2316,8 @@
   "ng_wheel_models_hint": "Przesuń w bok · dotknij modelu, aby go wybrać",
   "ng_highlight_replies": "Wyróżniaj czaty z odpowiedziami",
   "ng_highlight_replies_hint": "Wyróżniaj nieprzeczytane odpowiedzi i aktualizacje. Prośby o dane lub zatwierdzenie i wskaźniki działania pozostają widoczne.",
+  "ng_scroll_reply_start_title": "Pokazuj początek nowych odpowiedzi",
+  "ng_scroll_reply_start_hint": "Gdy odpowiedź napływa, widok przestaje za nią podążać, gdy jej pierwszy wiersz dotrze do góry, aby czytać ją od początku. Wyłączone: widok podąża do końca odpowiedzi.",
   "ng_bubbles_title": "Bąbelki agentów",
   "ng_bubbles_subtitle": "Pokazuj pływające bąbelki przypiętych agentów, gdy Ares jest zminimalizowany. Dotknij bąbelka, aby otworzyć szybki czat nad innymi aplikacjami.",
   "ng_bubbles_none_pinned": "Nie przypięto jeszcze żadnych agentów. Przypnij agentów w menu Agentów, aby pokazywać ich jako bąbelki.",
