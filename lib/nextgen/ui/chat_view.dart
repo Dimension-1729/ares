@@ -545,6 +545,10 @@ class _NgChatViewState extends State<NgChatView>
   final _transcriptViewport = GlobalKey();
   final _transcriptRows = <String, GlobalKey>{};
   bool _followReply = true;
+  // Set by _jumpToLatest: the anchor pass keeps the newest content pinned
+  // to the bottom of the window instead of anchoring the latest reply's
+  // start at the top (issue #562). Cleared by user navigation.
+  bool _pinLatestTail = false;
   bool _transcriptFramePending = false;
   bool _preservingTranscript = false;
   int _transcriptNavigation = 0;
@@ -567,6 +571,7 @@ class _NgChatViewState extends State<NgChatView>
 
   void _pauseReplyFollowing() {
     _followReply = false;
+    _pinLatestTail = false;
     _transcriptNavigation++;
   }
 
@@ -581,6 +586,7 @@ class _NgChatViewState extends State<NgChatView>
   void _jumpToLatest() {
     _pauseReplyFollowing();
     _followReply = true;
+    _pinLatestTail = true;
     if (chat.viewingHistoryWindow) {
       unawaited(
         chat.returnToLatest().then((_) {
@@ -663,6 +669,15 @@ class _NgChatViewState extends State<NgChatView>
       if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
       if (_followReply) {
         if (chat.viewingHistoryWindow) return;
+        if (_pinLatestTail) {
+          // Jump-to-latest lands on the newest content at the BOTTOM of the
+          // window (issue #562); the start-of-reply anchor is for streaming
+          // follow, not for returning to the live tail.
+          if (_scroll.hasClients) {
+            _scroll.jumpTo(_scroll.position.minScrollExtent);
+          }
+          return;
+        }
         if (_transcriptRows[chat.transcriptItems.last.key]?.currentContext !=
             null) {
           _alignReplyStart();

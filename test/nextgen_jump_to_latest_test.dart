@@ -135,7 +135,10 @@ _FakeDashboard _tailServingDashboard() => _FakeDashboard(
             {
               'id': 12,
               'role': 'assistant',
-              'content': 'Newest reply below the fold',
+              // Tall enough that a start-anchored landing would push the
+              // true bottom below the fold — the distinction issue #562
+              // is about.
+              'content': 'Newest reply below the fold. ' * 30,
             },
           ],
           'pagination': {
@@ -226,7 +229,7 @@ void main() {
   setUpAll(loadMoreCaptureFonts);
 
   void expectNewestReplyVisible(WidgetTester t) {
-    final reply = find.text('Newest reply below the fold');
+    final reply = find.textContaining('Newest reply below the fold');
     expect(
       reply,
       findsOneWidget,
@@ -241,6 +244,21 @@ void main() {
           'prompt anchor (issue #562)',
     );
     expect(rect.top, lessThan(view.bottom));
+
+    // The landing must pin the newest content to the BOTTOM of the chat
+    // window (offset at minScrollExtent on the reverse list), not anchor
+    // the start of the latest reply at the top.
+    final list = t.widget<ListView>(
+      find.byKey(const ValueKey('ng-transcript')),
+    );
+    final controller = list.controller;
+    expect(controller, isNotNull, reason: 'transcript list needs a controller');
+    expect(
+      controller!.offset,
+      controller.position.minScrollExtent,
+      reason: 'jump-to-latest must pin to the bottom of the chat window, '
+          'not the start of the latest reply (issue #562)',
+    );
   }
 
   testWidgets(
