@@ -22202,4 +22202,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Updating your server no longer needs an SSH fingerprint: Ares confirms the server with your gateway, or asks you once. Each step now says what it does, and progress uses the same bar as the context meter.';
+
+  @override
+  String get ng_message_asks_you => 'Asking you';
 }

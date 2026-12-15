@@ -22485,4 +22485,7 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Aktualizacja serwera nie wymaga już odcisku SSH: Ares potwierdza serwer przez bramkę albo pyta Cię raz. Każdy krok wyjaśnia, co robi, a postęp pokazuje ten sam pasek co wskaźnik kontekstu.';
+
+  @override
+  String get ng_message_asks_you => 'Pyta ciebie';
 }

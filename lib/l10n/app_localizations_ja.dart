@@ -21570,4 +21570,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'サーバーの更新に SSH フィンガープリントは不要になりました。Ares がゲートウェイでサーバーを確認するか、一度だけ確認を求めます。各ステップの内容が表示され、進行状況はコンテキストメーターと同じバーで表示されます。';
+
+  @override
+  String get ng_message_asks_you => 'あなたへの質問';
 }

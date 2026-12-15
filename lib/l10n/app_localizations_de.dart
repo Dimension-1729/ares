@@ -22505,4 +22505,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Für das Server-Update ist kein SSH-Fingerabdruck mehr nötig: Ares bestätigt den Server über Ihr Gateway oder fragt Sie einmal. Jeder Schritt erklärt jetzt, was er tut, und der Fortschritt nutzt denselben Balken wie die Kontextanzeige.';
+
+  @override
+  String get ng_message_asks_you => 'Fragt dich';
 }

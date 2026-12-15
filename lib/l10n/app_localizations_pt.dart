@@ -22524,6 +22524,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Atualizar o servidor já não exige uma impressão digital SSH: o Ares confirma o servidor com o seu gateway ou pergunta-lhe uma vez. Cada passo explica o que faz, e o progresso usa a mesma barra do medidor de contexto.';
+
+  @override
+  String get ng_message_asks_you => 'Pergunta-lhe';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45018,4 +45021,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_536_server_update_ssh =>
       'Atualizar seu servidor não exige mais uma impressão digital SSH: o Ares confirma o servidor com seu gateway ou pergunta uma vez. Cada etapa explica o que faz, e o progresso usa a mesma barra do medidor de contexto.';
+
+  @override
+  String get ng_message_asks_you => 'Pergunta a você';
 }

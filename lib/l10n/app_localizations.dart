@@ -36265,6 +36265,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updating your server no longer needs an SSH fingerprint: Ares confirms the server with your gateway, or asks you once. Each step now says what it does, and progress uses the same bar as the context meter.'**
   String get whats_new_536_server_update_ssh;
+
+  /// Label on a message that asks the reader a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking you'**
+  String get ng_message_asks_you;
 }
 
 class _AppLocalizationsDelegate

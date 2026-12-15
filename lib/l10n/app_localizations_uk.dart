@@ -22453,4 +22453,7 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Для оновлення сервера більше не потрібен відбиток SSH: Ares підтверджує сервер через шлюз або питає вас один раз. Кожен крок пояснює, що він робить, а поступ показує та сама смуга, що й індикатор контексту.';
+
+  @override
+  String get ng_message_asks_you => 'Запитує вас';
 }

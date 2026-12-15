@@ -11093,5 +11093,9 @@
   "whats_new_535_custom_headers_auth": "您為閘道新增的自訂要求標頭現在也會在重新整理登入權杖、執行備援健康檢查及密碼登入時一併傳送。",
   "whats_new_536_context_meter_default": "上下文用量條重新預設顯示。你仍可在 + 選單的「狀態」中隱藏它，Ares 會記住你的選擇。",
   "whats_new_536_status_chips_keyboard": "鍵盤開啟時，訊息框上方的狀態標籤不再被截斷。空間不足時，該列會隱藏，直到鍵盤收起。",
-  "whats_new_536_server_update_ssh": "更新伺服器不再需要 SSH 指紋：Ares 會透過閘道確認伺服器，或詢問你一次。每個步驟都會說明它做什麼，進度列與上下文計量列樣式相同。"
+  "whats_new_536_server_update_ssh": "更新伺服器不再需要 SSH 指紋：Ares 會透過閘道確認伺服器，或詢問你一次。每個步驟都會說明它做什麼，進度列與上下文計量列樣式相同。",
+  "ng_message_asks_you": "在問你",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  }
 }

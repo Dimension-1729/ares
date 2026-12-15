@@ -59,10 +59,18 @@ class RoomMessageBody extends StatefulWidget {
     super.key,
     required this.text,
     this.mediaContext,
+    this.isAgentMention,
+    this.onAgentMention,
   });
 
   final String text;
   final RoomMessageMediaContext? mediaContext;
+
+  /// Known agent handles in this room. Only those `@` tags are accented.
+  final bool Function(String handle)? isAgentMention;
+
+  /// Opens the agent card for a highlighted tag.
+  final void Function(String handle)? onAgentMention;
 
   @override
   State<RoomMessageBody> createState() => _RoomMessageBodyState();
@@ -149,7 +157,12 @@ class _RoomMessageBodyState extends State<RoomMessageBody> {
     if (kanban != null && media?.kanbanFilesClient != null) {
       final resolvedRef = _kanbanTagRef(context, kanban);
       return MediaArtifactCard(
-        key: ValueKey(('room-kanban-card', media!.sourceIdentity, kanban.dedupeKey, slot)),
+        key: ValueKey((
+          'room-kanban-card',
+          media!.sourceIdentity,
+          kanban.dedupeKey,
+          slot,
+        )),
         ref: resolvedRef,
         filesClient: media.kanbanFilesClient!,
         sourceIdentity: ('kanban', media.sourceIdentity),
@@ -157,14 +170,20 @@ class _RoomMessageBodyState extends State<RoomMessageBody> {
         isOwnerCurrent: media.isOwnerCurrent,
       );
     }
-    final isHttpUrl = RegExp(r'^https?://', caseSensitive: false).hasMatch(
-      ref.path,
-    );
+    final isHttpUrl = RegExp(
+      r'^https?://',
+      caseSensitive: false,
+    ).hasMatch(ref.path);
     if (!isHttpUrl) {
       final memberClient = media?.memberFilesClient;
       if (memberClient != null) {
         return MediaArtifactCard(
-          key: ValueKey(('room-media-card', media!.sourceIdentity, ref.path, slot)),
+          key: ValueKey((
+            'room-media-card',
+            media!.sourceIdentity,
+            ref.path,
+            slot,
+          )),
           ref: ref,
           filesClient: memberClient,
           sourceIdentity: media.sourceIdentity,
@@ -182,7 +201,8 @@ class _RoomMessageBodyState extends State<RoomMessageBody> {
     // on explicit user tap via the unauthenticated URL client; never sends
     // dashboard auth/cookies/certs. Fail closed if no client context exists.
     final fallbackClient = media?.memberFilesClient ?? media?.kanbanFilesClient;
-    if (fallbackClient != null && ref.path.toLowerCase().startsWith('https://')) {
+    if (fallbackClient != null &&
+        ref.path.toLowerCase().startsWith('https://')) {
       return MediaArtifactCard(
         key: ValueKey(('room-url-card', media!.sourceIdentity, ref.path, slot)),
         ref: ref,
@@ -217,6 +237,8 @@ class _RoomMessageBodyState extends State<RoomMessageBody> {
               builder: (ctx) => NgMarkdownProse(
                 text: chunk,
                 onTapLink: (href) => _handleLinkTap(ctx, href),
+                isAgentMention: widget.isAgentMention,
+                onAgentMention: widget.onAgentMention,
               ),
             ),
           ),
@@ -259,7 +281,11 @@ class _RoomMessageBodyState extends State<RoomMessageBody> {
             cardPaths.add(tag.path);
             final kanban = _parseKanban(tag.path);
             if (kanban != null) kanbanKeys.add(kanban.dedupeKey);
-            final count = seen.update(tag.path, (v) => v + 1, ifAbsent: () => 0);
+            final count = seen.update(
+              tag.path,
+              (v) => v + 1,
+              ifAbsent: () => 0,
+            );
             blocks.add(_mediaCardFor(context, tag, count));
           } else if (segment.text.trim().isNotEmpty) {
             final inlineText = inlineMediaTagsAsLinks(
@@ -306,9 +332,11 @@ class _RoomMessageBodyState extends State<RoomMessageBody> {
         if (kanbanKeys.add(kanban.dedupeKey)) {
           blocks.add(
             MediaArtifactCard(
-              key: ValueKey(
-                ('room-kanban-card', media.sourceIdentity, kanban.dedupeKey),
-              ),
+              key: ValueKey((
+                'room-kanban-card',
+                media.sourceIdentity,
+                kanban.dedupeKey,
+              )),
               ref: tagRef,
               filesClient: media.kanbanFilesClient!,
               sourceIdentity: ('kanban', media.sourceIdentity),

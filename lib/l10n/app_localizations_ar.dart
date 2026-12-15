@@ -22184,4 +22184,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'لم يعد تحديث خادمك يتطلب بصمة SSH: يؤكد Ares الخادم عبر بوابتك أو يسألك مرة واحدة. تشرح كل خطوة ما تفعله، ويستخدم التقدم الشريط نفسه الذي يستخدمه مقياس السياق.';
+
+  @override
+  String get ng_message_asks_you => 'يسألك';
 }

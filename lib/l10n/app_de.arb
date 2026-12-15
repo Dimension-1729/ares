@@ -10135,5 +10135,9 @@
   "whats_new_535_custom_headers_auth": "Benutzerdefinierte Anfrage-Header für dein Gateway werden jetzt auch beim Aktualisieren des Anmelde-Tokens, bei der Ausweich-Zustandsprüfung und bei der Passwort-Anmeldung mitgesendet.",
   "whats_new_536_context_meter_default": "Die Kontextanzeige ist standardmäßig wieder sichtbar. Du kannst sie weiterhin über Status im +-Menü ausblenden, und Ares merkt sich deine Wahl.",
   "whats_new_536_status_chips_keyboard": "Status-Chips über dem Nachrichtenfeld werden bei geöffneter Tastatur nicht mehr abgeschnitten. Fehlt der Platz, wird eine Zeile ausgeblendet, bis die Tastatur geschlossen wird.",
-  "whats_new_536_server_update_ssh": "Für das Server-Update ist kein SSH-Fingerabdruck mehr nötig: Ares bestätigt den Server über Ihr Gateway oder fragt Sie einmal. Jeder Schritt erklärt jetzt, was er tut, und der Fortschritt nutzt denselben Balken wie die Kontextanzeige."
+  "whats_new_536_server_update_ssh": "Für das Server-Update ist kein SSH-Fingerabdruck mehr nötig: Ares bestätigt den Server über Ihr Gateway oder fragt Sie einmal. Jeder Schritt erklärt jetzt, was er tut, und der Fortschritt nutzt denselben Balken wie die Kontextanzeige.",
+  "ng_message_asks_you": "Fragt dich",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  }
 }

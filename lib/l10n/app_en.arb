@@ -17017,5 +17017,9 @@
   "whats_new_536_server_update_ssh": "Updating your server no longer needs an SSH fingerprint: Ares confirms the server with your gateway, or asks you once. Each step now says what it does, and progress uses the same bar as the context meter.",
   "@whats_new_536_server_update_ssh": {
     "description": "What's new item for 5.3.6: the server update no longer needs a typed SSH fingerprint, explains each step and shows a context-style progress bar."
+  },
+  "ng_message_asks_you": "Asking you",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
   }
 }

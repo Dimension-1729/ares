@@ -21103,6 +21103,9 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       '更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。';
+
+  @override
+  String get ng_message_asks_you => '在问你';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42204,6 +42207,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_536_server_update_ssh =>
       '更新服务器不再需要 SSH 指纹：Ares 会通过网关确认服务器，或询问你一次。每一步都会说明它做什么，进度条与上下文计量条样式相同。';
+
+  @override
+  String get ng_message_asks_you => '在问你';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63316,4 +63322,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_536_server_update_ssh =>
       '更新伺服器不再需要 SSH 指紋：Ares 會透過閘道確認伺服器，或詢問你一次。每個步驟都會說明它做什麼，進度列與上下文計量列樣式相同。';
+
+  @override
+  String get ng_message_asks_you => '在問你';
 }

@@ -22530,4 +22530,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Actualizar tu servidor ya no requiere una huella SSH: Ares confirma el servidor con tu gateway o te pregunta una vez. Cada paso explica lo que hace y el progreso usa la misma barra que el medidor de contexto.';
+
+  @override
+  String get ng_message_asks_you => 'Te pregunta';
 }

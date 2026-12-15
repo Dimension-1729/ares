@@ -21579,4 +21579,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       '이제 서버 업데이트에 SSH 지문이 필요 없습니다. Ares가 게이트웨이로 서버를 확인하거나 한 번 물어봅니다. 각 단계가 하는 일을 알려 주며, 진행률은 컨텍스트 미터와 같은 막대로 표시됩니다.';
+
+  @override
+  String get ng_message_asks_you => '질문함';
 }

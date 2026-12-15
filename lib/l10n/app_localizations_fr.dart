@@ -22596,4 +22596,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_536_server_update_ssh =>
       'Mettre à jour votre serveur ne demande plus d’empreinte SSH : Ares confirme le serveur via votre passerelle ou vous le demande une fois. Chaque étape explique ce qu’elle fait, et la progression utilise la même barre que l’indicateur de contexte.';
+
+  @override
+  String get ng_message_asks_you => 'Vous demande';
 }
