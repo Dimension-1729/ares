@@ -750,7 +750,9 @@ class _TeamDots extends StatelessWidget {
             margin: const EdgeInsets.only(right: 3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: _subagentColor(c, a.status),
+              color: a.completionUnverified
+                  ? c.text3
+                  : _subagentColor(c, a.status),
             ),
           ),
         if (extra > 0)
@@ -809,9 +811,9 @@ class _SubagentRowState extends State<_SubagentRow> {
       ),
       NgSubagentStatus.queued => Icon(Icons.schedule, size: 15, color: c.text3),
       NgSubagentStatus.done => Icon(
-        Icons.check_circle,
+        a.completionUnverified ? Icons.help_outline : Icons.check_circle,
         size: 15,
-        color: c.success,
+        color: a.completionUnverified ? c.text3 : c.success,
       ),
       NgSubagentStatus.failed => Icon(
         Icons.error_outline,
@@ -825,6 +827,10 @@ class _SubagentRowState extends State<_SubagentRow> {
       ),
     };
     final line = switch (a.status) {
+      _ when a.completionUnverified => [
+        ngL.ng_background_task_finished,
+        ngL.ng_h1mg_room_migration_status_unknown,
+      ].join(' · '),
       NgSubagentStatus.queued => ngL.ng_subagent_queued,
       NgSubagentStatus.running => a.current ?? ngL.ng_subagent_starting,
       _ => a.summary ?? a.current ?? ngSubagentStatusLabel(a.status),
@@ -856,7 +862,7 @@ class _SubagentRowState extends State<_SubagentRow> {
                 const SizedBox(height: 2),
                 Text(
                   line,
-                  maxLines: 1,
+                  maxLines: a.completionUnverified ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: NgType.caption.copyWith(color: c.text2),
                 ),

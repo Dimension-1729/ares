@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
@@ -54,6 +57,26 @@ const _control = {
     'times': 6,
     'ticks_fired': 2,
   },
+};
+
+Map<String, dynamic> _completionRow(String name) {
+  final fixture = jsonDecode(
+    File('test/fixtures/internal_background_messages.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  return Map<String, dynamic>.from(fixture['cases'][name]['row'] as Map);
+}
+
+Map<String, dynamic> _dispatchRow() => {
+  'id': 1,
+  'role': 'tool',
+  'tool_call_id': 'dispatch',
+  'tool_name': 'delegate_task',
+  'content': jsonEncode({
+    'status': 'dispatched',
+    'delegation_id': 'deleg_fixture',
+    'goals': ['Inspect fixture'],
+    'subagent_ids': ['child'],
+  }),
 };
 
 void main() {
@@ -203,6 +226,173 @@ void main() {
         },
       ]);
       expect(list.last.current, 'read_file');
+    });
+
+    for (final name in [
+      'delegation_single',
+      'legacy_delegation_single',
+      'delegation_batch',
+    ]) {
+      test('$name settles only its delegation without Dashboard', () async {
+        gateway.debugEmit(ev('subagent.start', {
+          'subagent_id': 'child',
+          'delegation_id': 'deleg_fixture',
+        }));
+        gateway.debugEmit(ev('subagent.start', {
+          'subagent_id': 'sibling',
+          'delegation_id': 'other',
+        }));
+        await pumpEventQueue();
+        chat.debugApplyHistory([_completionRow(name)]);
+        final child = chat.subagents.first;
+        expect(child.status, NgSubagentStatus.done);
+        expect(child.completionUnverified, isTrue);
+        expect(child.finishedAt, isNotNull);
+        expect(chat.subagents.last.status, NgSubagentStatus.running);
+        expect(chat.dockSubagents, hasLength(2));
+        expect(chat.running, isFalse);
+
+        gateway.debugEmit(ev('subagent.progress', {
+          'subagent_id': 'child',
+          'status': 'running',
+        }));
+        await pumpEventQueue();
+        ngApplySubagentSnapshots(chat.subagents, [
+          {'subagent_id': 'child', 'status': 'running'},
+        ]);
+        expect(child.status, NgSubagentStatus.done);
+        expect(child.completionUnverified, isTrue);
+
+        gateway.debugEmit(ev('subagent.complete', {
+          'subagent_id': 'child',
+          'status': 'failed',
+        }));
+        await pumpEventQueue();
+        expect(child.status, NgSubagentStatus.failed);
+        expect(child.completionUnverified, isFalse);
+      });
+    }
+
+    test('dispatch and completion restore from parent history', () {
+      chat.debugApplyHistory([
+        _dispatchRow(),
+        _completionRow('delegation_single'),
+      ]);
+      expect(chat.subagents.single.id, 'child');
+      expect(chat.subagents.single.status, NgSubagentStatus.done);
+      expect(chat.dockSubagents.single.completionUnverified, isTrue);
+      // Re-reading the dispatch must not resurrect its finished child.
+      chat.debugApplyHistory([
+        _dispatchRow(),
+        _completionRow('delegation_single'),
+      ]);
+      expect(chat.subagents, hasLength(1));
+      expect(chat.subagents.single.status, NgSubagentStatus.done);
+    });
+
+    test('private dispatch carriers do not create visible subagents', () {
+      for (final row in [
+        {..._dispatchRow(), 'display_kind': 'hidden'},
+        {..._dispatchRow(), 'display_metadata': {'model_only': true}},
+        {..._dispatchRow(), 'display_content': null},
+      ]) {
+        chat.debugApplyHistory([row]);
+        expect(chat.subagents, isEmpty);
+      }
+    });
+
+    test('completion before dispatch recovery is retained for later history',
+        () {
+      chat.debugApplyHistory([_completionRow('delegation_single')]);
+      expect(chat.subagents, isEmpty);
+      chat.debugApplyHistory([_dispatchRow()]);
+      expect(chat.subagents.single.status, NgSubagentStatus.done);
+      expect(chat.dockSubagents.single.completionUnverified, isTrue);
+    });
+
+    test('live dispatch plus completion notice needs no task API', () async {
+      gateway.debugEmit(ev('tool.start', {
+        'tool_id': 'dispatch',
+        'name': 'delegate_task',
+      }));
+      gateway.debugEmit(ev('tool.complete', {
+        'tool_id': 'dispatch',
+        'result': jsonDecode(_dispatchRow()['content'] as String),
+      }));
+      gateway.debugEmit(ev('notice', {
+        'message': _completionRow('delegation_single')['content'],
+      }));
+      await pumpEventQueue();
+      expect(chat.subagents.single.status, NgSubagentStatus.done);
+      expect(chat.dockSubagents.single.completionUnverified, isTrue);
+      final finishedAt = chat.subagents.single.finishedAt;
+      chat.debugApplyHistory([_completionRow('delegation_single')]);
+      expect(chat.subagents.single.finishedAt, finishedAt);
+
+      gateway.debugEmit(ev('subagent.start', {
+        'subagent_id': 'next',
+        'delegation_id': 'next-delegation',
+      }));
+      await pumpEventQueue();
+      expect(chat.dockSubagents.map((a) => a.id), ['next']);
+    });
+
+    test('human text, hidden carriers and early failure do not settle a batch',
+        () {
+      ngApplySubagentEvent(chat.subagents, 'subagent.start', {
+        'subagent_id': 'child',
+        'delegation_id': 'deleg_fixture',
+      });
+      final report = _completionRow('delegation_single');
+      for (final row in [
+        {...report, 'display_kind': 'human'},
+        {...report, 'display_content': null},
+        {...report, 'content': 'Quoted:\n${report['content']}'},
+        _completionRow('delegation_failed'),
+      ]) {
+        chat.debugApplyHistory([row]);
+        expect(chat.subagents.single.status, NgSubagentStatus.running);
+        expect(chat.subagents.single.completionUnverified, isFalse);
+      }
+    });
+
+    test('a partial report cannot settle other children of the same call', () {
+      for (final id in ['child', 'sibling']) {
+        ngApplySubagentEvent(chat.subagents, 'subagent.start', {
+          'subagent_id': id,
+          'delegation_id': 'deleg_fixture',
+        });
+      }
+      for (final name in ['delegation_single', 'delegation_batch']) {
+        chat.debugApplyHistory([_completionRow(name)]);
+        expect(chat.subagents.every((agent) => agent.status.live), isTrue);
+      }
+      final batch = _completionRow('delegation_batch');
+      chat.debugApplyHistory([
+        {
+          ...batch,
+          'content':
+              '${(batch['content'] as String)
+                  .replaceFirst('1 subagent(s)', '2 subagent(s)')
+                  .replaceFirst('TASK 1/1', 'TASK 1/2')}\n'
+              '--- ✓ TASK 2/2: Inspect sibling  (status=completed) ---\n'
+              'Sibling result',
+        },
+      ]);
+      expect(
+        chat.subagents.every((agent) => agent.completionUnverified),
+        isTrue,
+      );
+    });
+
+    test('reported task count cannot hide an unobserved sibling', () {
+      ngApplySubagentEvent(chat.subagents, 'subagent.start', {
+        'subagent_id': 'child',
+        'delegation_id': 'deleg_fixture',
+        'task_count': 2,
+      });
+      chat.debugApplyHistory([_completionRow('delegation_single')]);
+      expect(chat.subagents.single.status, NgSubagentStatus.running);
     });
 
     test('session.control.update sets and clears the goal strip', () async {
@@ -403,6 +593,37 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('ng-subagent-stop-b')));
     await tester.pump();
     expect(stopped, ['b']);
+  });
+
+  testWidgets('transcript completion removes spinner and labels uncertainty', (
+    tester,
+  ) async {
+    final agents = <NgSubagent>[];
+    ngApplySubagentEvent(agents, 'subagent.start', {
+      'subagent_id': 'child',
+      'delegation_id': 'deleg_fixture',
+      'goal': 'Inspect fixture',
+    });
+    await tester.pumpWidget(host(dock(agents: agents)));
+    await tester.tap(find.byKey(const ValueKey('ng-dock-subagents')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    final completion = ngDelegationCompletion(
+      _completionRow('delegation_single'),
+    )!;
+    ngApplyDelegationCompletions(agents, {
+      completion.delegationId: completion.taskCount,
+    });
+    await tester.pumpWidget(host(dock(agents: agents)));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.textContaining('status unverified'), findsOneWidget);
+    expect(find.byIcon(Icons.help_outline), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsNothing);
+    expect(find.byKey(const ValueKey('ng-subagent-stop-child')), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('goal row opens to the goal, its loop and Manage', (
