@@ -22533,4 +22533,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'Te pregunta';
+
+  @override
+  String get ng_asks_you_highlight => 'Resaltar mensajes que te preguntan';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marca una respuesta que necesita una decisión o está esperándote.';
 }

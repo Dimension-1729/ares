@@ -22187,4 +22187,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'يسألك';
+
+  @override
+  String get ng_asks_you_highlight => 'تمييز الرسائل التي تسألك';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'يميز الرد الذي يحتاج إلى قرار أو ينتظرك.';
 }

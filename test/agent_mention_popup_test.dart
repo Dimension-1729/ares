@@ -9,6 +9,10 @@ import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 import 'package:hermes_android/nextgen/ui/markdown_prose.dart';
 
 void main() {
+  tearDown(() {
+    asksYouHighlightEnabled.value = true;
+  });
+
   test('a question to the reader is marked, a question to an agent is not', () {
     expect(messageAsksTheUser('Can you check the build?'), isTrue);
     expect(messageAsksTheUser('Should I ship this?'), isTrue);
@@ -33,6 +37,34 @@ void main() {
     expect(messageAsksTheUser('Waiting on the build.'), isFalse);
     expect(messageAsksTheUser('Your call stack overflowed.'), isFalse);
     expect(messageAsksTheUser('@ares is waiting on you.'), isFalse);
+    expect(
+      messageAsksTheUser("I haven't touched anything \u2014 that's your call."),
+      isTrue,
+    );
+    expect(messageAsksTheUser('Decisions for you:'), isTrue);
+    expect(
+      messageAsksTheUser('I still need your answer on the server.'),
+      isTrue,
+    );
+    expect(messageAsksTheUser('Two things I need from you'), isTrue);
+    expect(messageAsksTheUser('The choice is yours.'), isTrue);
+    expect(messageAsksTheUser('The question is yours, Sam.'), isTrue);
+    expect(
+      messageAsksTheUser('That part is on hold until you answer.'),
+      isTrue,
+    );
+    expect(messageAsksTheUser("This can't be finished without you."), isTrue);
+    expect(
+      messageAsksTheUser("Hera won't copy it without your say-so."),
+      isTrue,
+    );
+    expect(messageAsksTheUser('One item was deferred to you.'), isTrue);
+    expect(messageAsksTheUser('No action needed from you, Sam.'), isFalse);
+    expect(
+      messageAsksTheUser("The other items don't need a decision from you."),
+      isFalse,
+    );
+    expect(messageAsksTheUser("You don't need to press Continue."), isFalse);
   });
 
   testWidgets('a known @ tag is accented and opens the agent card', (
@@ -172,6 +204,13 @@ void main() {
             .data,
         'Working',
       );
+
+      asksYouHighlightEnabled.value = false;
+      await tester.pump();
+      expect(find.byKey(const ValueKey('asks-you-1')), findsNothing);
+      asksYouHighlightEnabled.value = true;
+      await tester.pump();
+      expect(find.byKey(const ValueKey('asks-you-1')), findsOneWidget);
     },
   );
 }

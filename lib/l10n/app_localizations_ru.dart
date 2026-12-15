@@ -22471,4 +22471,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'Спрашивает вас';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Выделять сообщения, которые спрашивают вас';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Отмечает ответ, которому нужно решение или который ждёт вас.';
 }

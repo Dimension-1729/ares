@@ -10139,5 +10139,13 @@
   "ng_message_asks_you": "Pergunta-lhe",
   "@ng_message_asks_you": {
     "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Realçar mensagens que lhe perguntam",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Marca uma resposta que precisa de uma decisão ou está à sua espera.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   }
 }

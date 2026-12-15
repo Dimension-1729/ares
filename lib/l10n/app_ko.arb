@@ -10139,5 +10139,13 @@
   "ng_message_asks_you": "질문함",
   "@ng_message_asks_you": {
     "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "묻는 메시지 강조",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "결정이 필요하거나 당신을 기다리는 답변을 표시합니다.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   }
 }

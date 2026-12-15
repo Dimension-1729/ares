@@ -10255,5 +10255,13 @@
   "ng_message_asks_you": "Запитує вас",
   "@ng_message_asks_you": {
     "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Виділяти повідомлення, які запитують вас",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Позначає відповідь, якій потрібне рішення або яка чекає на вас.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   }
 }

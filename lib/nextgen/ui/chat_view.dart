@@ -4852,46 +4852,48 @@ class _NgChatViewState extends State<NgChatView>
       mentionEpoch: _mentionSignature,
     );
 
-    final asksYou = messageAsksTheUser(item.text);
     final c = NgColors.of(context);
-    return asksYouFrame(
-      context,
-      asks: asksYou,
-      keySuffix: item.key,
-      warning: c.warning,
-      wash: c.warningSoft,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (item.open)
-            ListenableBuilder(
-              listenable: _activeReplyRevision,
-              builder: (context, _) => block(),
-            )
-          else
-            block(),
-          if (!item.open &&
-              _latestAssistant(items, item) &&
-              chat.storedId != null &&
-              identical(chat.gateway, NgScope.of(context).gateway))
-            TurnChangedFilesCard(
-              files: changedFilesFromToolParts([
-                for (final tool in item.tools)
-                  (
-                    name: tool.name,
-                    args: tool.input,
-                    result: tool.output,
-                    failed: tool.failed,
-                    running: tool.running,
-                  ),
-              ]),
-              onOpen: (file) => setState(() {
-                _showSessionFiles = true;
-                _openGit = true;
-                _gitFocus = file.path;
-              }),
-            ),
-        ],
+    return ValueListenableBuilder<bool>(
+      valueListenable: asksYouHighlightEnabled,
+      builder: (context, highlightAsks, _) => asksYouFrame(
+        context,
+        asks: highlightAsks && messageAsksTheUser(item.text),
+        keySuffix: item.key,
+        warning: c.warning,
+        wash: c.warningSoft,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (item.open)
+              ListenableBuilder(
+                listenable: _activeReplyRevision,
+                builder: (context, _) => block(),
+              )
+            else
+              block(),
+            if (!item.open &&
+                _latestAssistant(items, item) &&
+                chat.storedId != null &&
+                identical(chat.gateway, NgScope.of(context).gateway))
+              TurnChangedFilesCard(
+                files: changedFilesFromToolParts([
+                  for (final tool in item.tools)
+                    (
+                      name: tool.name,
+                      args: tool.input,
+                      result: tool.output,
+                      failed: tool.failed,
+                      running: tool.running,
+                    ),
+                ]),
+                onOpen: (file) => setState(() {
+                  _showSessionFiles = true;
+                  _openGit = true;
+                  _gitFocus = file.path;
+                }),
+              ),
+          ],
+        ),
       ),
     );
   }

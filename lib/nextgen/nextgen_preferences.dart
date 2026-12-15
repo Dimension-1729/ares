@@ -173,6 +173,10 @@ final ValueNotifier<NgHistoryLinePosition> nextGenHistoryLinePosition =
 /// uses the browser on its own computer. Default ON.
 final ValueNotifier<bool> nextGenHostBrowserInChat = ValueNotifier(true);
 
+/// Whether replies that need the reader get the "Asking you" frame.
+/// Default ON. Presentation only; it does not change what was sent.
+final ValueNotifier<bool> asksYouHighlightEnabled = ValueNotifier(true);
+
 /// Whether the user has consented to Discover contacting public extension
 /// directories. Default OFF until the one-time notice is accepted.
 final ValueNotifier<bool> nextGenDiscoverNoticeAccepted = ValueNotifier(false);
@@ -213,6 +217,7 @@ abstract final class NextGenPreferences {
   static const wheelModelPickerKey = 'nextgen_wheel_model_picker';
   static const sidebarAgentsKey = 'nextgen_sidebar_agents';
   static const hostBrowserInChatKey = 'nextgen_host_browser_in_chat';
+  static const asksYouHighlightKey = 'nextgen_asks_you_highlight';
   static const sidebarAgentsCollapsedKey = 'nextgen_sidebar_agents_collapsed';
   static const sidebarCollapsedAgentsKeyPrefix =
       'nextgen_sidebar_agents_folded.';
@@ -303,6 +308,7 @@ abstract final class NextGenPreferences {
     nextGenSidebarGroupsFirst.value = sidebarGroupsFirst(prefs);
     nextGenHistoryLinePosition.value = historyLinePosition(prefs);
     nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
+    asksYouHighlightEnabled.value = asksYouHighlight(prefs);
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
@@ -412,6 +418,22 @@ abstract final class NextGenPreferences {
   ) async {
     nextGenHostBrowserInChat.value = value;
     await prefs.setBool(hostBrowserInChatKey, value);
+  }
+
+  static bool asksYouHighlight(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(asksYouHighlightKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> setAsksYouHighlight(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    asksYouHighlightEnabled.value = value;
+    await prefs.setBool(asksYouHighlightKey, value);
   }
 
   static bool sidebarAgentsCollapsed(SharedPreferences prefs) {

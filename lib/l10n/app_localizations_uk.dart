@@ -22456,4 +22456,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'Запитує вас';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Виділяти повідомлення, які запитують вас';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Позначає відповідь, якій потрібне рішення або яка чекає на вас.';
 }

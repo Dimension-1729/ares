@@ -21106,6 +21106,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => '在问你';
+
+  @override
+  String get ng_asks_you_highlight => '标出在问你的消息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42210,6 +42216,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_message_asks_you => '在问你';
+
+  @override
+  String get ng_asks_you_highlight => '标出在问你的消息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63325,4 +63337,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_message_asks_you => '在問你';
+
+  @override
+  String get ng_asks_you_highlight => '標出在問你的訊息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '標出需要你做決定或正在等你的回覆。';
 }

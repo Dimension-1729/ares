@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../nextgen/nextgen_preferences.dart';
 import '../../nextgen/theme/nextgen_theme.dart';
 import '../bots/agent_activity.dart';
 import '../bots/bot_face_builder.dart';
@@ -567,6 +568,14 @@ class RoomConversationEvent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: asksYouHighlightEnabled,
+      builder: (context, highlightAsks, _) =>
+          _buildEvent(context, highlightAsks),
+    );
+  }
+
+  Widget _buildEvent(BuildContext context, bool highlightAsks) {
     final l = context.sharedL10n;
     final c = NgColors.of(context);
     final sender = presentation.senderFor(event);
@@ -588,7 +597,11 @@ class RoomConversationEvent extends StatelessWidget {
               ).toLocal(),
             ),
           );
-    final asksYou = message && !localUser && messageAsksTheUser(event.text);
+    final asksYou =
+        highlightAsks &&
+        message &&
+        !localUser &&
+        messageAsksTheUser(event.text);
     final tools = event.kind == 'turn.tools' && event.payload['tools'] is List
         ? (event.payload['tools'] as List)
               .whereType<Map>()

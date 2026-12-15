@@ -22508,4 +22508,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'Fragt dich';
+
+  @override
+  String get ng_asks_you_highlight => 'Nachrichten markieren, die dich fragen';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Markiert eine Antwort, die eine Entscheidung braucht oder auf dich wartet.';
 }

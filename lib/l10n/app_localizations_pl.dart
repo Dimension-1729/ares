@@ -22488,4 +22488,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'Pyta ciebie';
+
+  @override
+  String get ng_asks_you_highlight => 'Wyróżniaj wiadomości, które cię pytają';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Oznacza odpowiedź, która wymaga decyzji albo na ciebie czeka.';
 }

@@ -21573,4 +21573,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'あなたへの質問';
+
+  @override
+  String get ng_asks_you_highlight => 'あなたへの質問を強調';
+
+  @override
+  String get ng_asks_you_highlight_summary => '判断が必要か、あなたを待っている返信を示します。';
 }

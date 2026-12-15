@@ -11097,5 +11097,13 @@
   "ng_message_asks_you": "在問你",
   "@ng_message_asks_you": {
     "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "標出在問你的訊息",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "標出需要你做決定或正在等你的回覆。",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   }
 }

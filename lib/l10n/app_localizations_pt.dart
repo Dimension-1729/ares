@@ -22527,6 +22527,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'Pergunta-lhe';
+
+  @override
+  String get ng_asks_you_highlight => 'Realçar mensagens que lhe perguntam';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marca uma resposta que precisa de uma decisão ou está à sua espera.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45024,4 +45031,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_message_asks_you => 'Pergunta a você';
+
+  @override
+  String get ng_asks_you_highlight => 'Destacar mensagens que perguntam a você';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marca uma resposta que precisa de uma decisão ou está esperando você.';
 }

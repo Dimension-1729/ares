@@ -22599,4 +22599,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => 'Vous demande';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Surligner les messages qui vous demandent';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marque une réponse qui a besoin d\'une décision ou qui vous attend.';
 }

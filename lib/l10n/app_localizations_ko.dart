@@ -21582,4 +21582,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_message_asks_you => '질문함';
+
+  @override
+  String get ng_asks_you_highlight => '묻는 메시지 강조';
+
+  @override
+  String get ng_asks_you_highlight_summary => '결정이 필요하거나 당신을 기다리는 답변을 표시합니다.';
 }
