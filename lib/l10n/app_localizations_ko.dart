@@ -21595,4 +21595,274 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_537_send_button_spacing =>
       '보내기 버튼이 더 이상 메시지 입력란 가장자리에 닿지 않습니다.';
+
+  @override
+  String get ng_booster_title => '할당량 부스터';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return '구독 사용량이 $hours시간 이내에 초기화되고 남은 할당량이 있으면, 게이트웨이가 해당 모델을 높은 추론 수준의 기본 모델로 지정하고 할당량을 다 쓰거나 초기화되면 원래대로 되돌립니다.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => '부스트 중';
+
+  @override
+  String get ng_booster_state_watching => '감시 중';
+
+  @override
+  String get ng_booster_state_observe => '관찰만';
+
+  @override
+  String get ng_booster_state_paused => '일시 중지됨';
+
+  @override
+  String get ng_booster_pause => '일시 중지';
+
+  @override
+  String get ng_booster_resume => '재개';
+
+  @override
+  String get ng_booster_paused_toast => '부스터를 일시 중지했습니다.';
+
+  @override
+  String get ng_booster_resumed_toast => '부스터를 재개했습니다.';
+
+  @override
+  String get ng_booster_action_failed => '부스터를 변경하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get ng_booster_unavailable => '할당량 부스터를 불러오지 못했습니다.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return '$model 사용 중 (추론 수준: $effort)';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: $percent% 남음, $time 초기화';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return '이후 $model(으)로 돌아갑니다';
+  }
+
+  @override
+  String get ng_booster_not_run => '이 게이트웨이에서 부스터가 아직 실행되지 않았습니다.';
+
+  @override
+  String get ng_booster_observe_note => '관찰만: 할 작업을 기록만 하고 기본 모델은 바꾸지 않습니다.';
+
+  @override
+  String get ng_booster_usage_stale => '사용량 데이터가 없거나 오래되어 새 부스트를 시작하지 않습니다.';
+
+  @override
+  String ng_booster_error(String message) {
+    return '마지막 실행에서 문제가 보고되었습니다: $message';
+  }
+
+  @override
+  String get ng_booster_watched => '감시 중인 할당량';
+
+  @override
+  String get ng_booster_eligible => '준비됨';
+
+  @override
+  String ng_booster_left(String percent) {
+    return '$percent% 남음';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return '$time 초기화';
+  }
+
+  @override
+  String get ng_booster_unknown => '알 수 없음';
+
+  @override
+  String get ng_booster_recent => '최근 변경';
+
+  @override
+  String get ng_booster_event_start => '부스트함';
+
+  @override
+  String get ng_booster_event_switch => '전환함';
+
+  @override
+  String get ng_booster_event_revert => '복원함';
+
+  @override
+  String get ng_booster_event_abandon => '사용자 변경 유지';
+
+  @override
+  String get ng_booster_event_heal => '추론 수준 재적용';
+
+  @override
+  String get ng_booster_event_would => '부스트 예정';
+
+  @override
+  String get ng_booster_event_error => '문제';
+
+  @override
+  String get ng_boosterhost_title => '할당량 부스터';
+
+  @override
+  String get ng_boosterhost_intro =>
+      '서버 유지 관리가 그룹 채팅 Core를 업데이트하는 것과 같은 방식으로 이 게이트웨이의 서버에 SSH로 할당량 부스터를 설치합니다. 5분마다 실행되고 관찰 모드로 시작하며, 켜기 전까지는 기본 모델을 바꾸지 않습니다. 감시할 할당량은 서버의 설정 파일에서 정합니다.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      '곧 초기화되는 구독 할당량을 먼저 사용합니다. SSH로 설치, 업데이트하거나 켤 수 있습니다.';
+
+  @override
+  String get ng_boosterhost_open => '설정';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      '아직 확인하지 않았습니다. \'서버 확인\'은 SSH로 연결만 하고 아무것도 바꾸지 않습니다.';
+
+  @override
+  String get ng_boosterhost_check => '서버 확인';
+
+  @override
+  String get ng_boosterhost_install => '설치';
+
+  @override
+  String get ng_boosterhost_update => '업데이트';
+
+  @override
+  String get ng_boosterhost_activate => '켜기';
+
+  @override
+  String get ng_boosterhost_activate_title => '부스터를 켤까요?';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      '이제부터 할당량 초기화가 다가오면 서버가 스스로 기본 모델을 바꾸고, 이후 다시 되돌립니다. 모델 페이지에서 일시 중지할 수 있습니다.';
+
+  @override
+  String get ng_boosterhost_remove => '제거';
+
+  @override
+  String get ng_boosterhost_remove_title => '할당량 부스터를 제거할까요?';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      '진행 중인 부스트를 먼저 되돌리므로 기본 모델은 이전 모델로 돌아갑니다. 설정과 변경 기록은 서버에 남습니다.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return '설치됨: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => '설치되지 않음';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return '업데이트가 있습니다($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'Ares가 설치하지 않은 사본이 있습니다. 설치하면 교체되며 이전 사본은 서버에 보관됩니다.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return '일정: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => '5분마다 실행';
+
+  @override
+  String get ng_boosterhost_sched_stopped => '설치됐지만 실행 중이 아님';
+
+  @override
+  String get ng_boosterhost_sched_missing => '설정되지 않음';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      '이 서버에는 launchd도 systemd도 없습니다';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return '모드: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => '활성';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '할당량 $count개 감시 중',
+      zero: '감시 중인 할당량 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      '감시할 할당량을 정하려면 서버의 ~/.hermes/plugin-data/model-booster/settings.json에 규칙을 추가하세요.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return '기본 모델: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => '서버에서 작업 중…';
+
+  @override
+  String get ng_boosterhost_done => '완료했습니다.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'SSH로 연결하지 못했습니다. 호스트, 포트, 사용자 이름, 비밀번호, 지문을 확인하세요.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'SSH 정보가 올바르지 않습니다. 호스트, 사용자 이름, 지문(SHA256:…)을 확인하세요.';
+
+  @override
+  String get ng_boosterhost_err_unreachable => '해당 주소와 포트에서 서버가 응답하지 않았습니다.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      '서버의 호스트 키가 일치하지 않습니다. 아무것도 보내지 않았습니다.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      '서버 응답이 이 요청과 맞지 않아 아무것도 가정하지 않습니다. 서버를 다시 확인하세요.';
+
+  @override
+  String get ng_boosterhost_err_hermes => '서버에서 이 계정의 홈 폴더에 Hermes가 없습니다.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      '서버에서 다른 부스터 변경이 진행 중입니다. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get ng_boosterhost_err_enable => '플러그인은 복사했지만 Hermes가 활성화하지 못했습니다.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      '이 서버의 Hermes Python으로 플러그인을 시작하지 못했습니다. 아무것도 바꾸지 않았습니다.';
+
+  @override
+  String get ng_boosterhost_err_not_installed => '이 서버에는 부스터가 설치되어 있지 않습니다.';
+
+  @override
+  String get ng_boosterhost_err_settings => '서버의 부스터 설정이 올바르지 않습니다.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return '서버에서 이 작업을 끝내지 못했습니다($code).';
+  }
 }

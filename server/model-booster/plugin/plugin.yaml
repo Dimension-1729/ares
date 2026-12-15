@@ -1,0 +1,8 @@
+name: model-booster
+label: Model booster
+kind: standalone
+version: "0.2.0"
+manifest_version: 2
+requires_hermes: ">=0.23.6"
+description: "Promotes a subscription model to main model at high reasoning effort while its quota window resets within 24 hours and still has allowance, then restores the previous main model when the window resets or runs out. A launchd ticker does the work; authenticated dashboard routes under /api/plugins/model-booster/ expose status and pause/resume for Ares. No hooks, no tools."
+author: Sam Russell

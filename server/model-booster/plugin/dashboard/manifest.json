@@ -1,0 +1,9 @@
+{
+  "name": "model-booster",
+  "label": "Model booster",
+  "description": "Status and pause/resume for the expiring-quota model booster",
+  "version": "0.2.0",
+  "icon": "Zap",
+  "tab": {"hidden": true},
+  "api": "plugin_api.py"
+}

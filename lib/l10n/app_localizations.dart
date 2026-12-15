@@ -36289,6 +36289,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The send button no longer touches the edge of the message box.'**
   String get whats_new_537_send_button_spacing;
+
+  /// No description provided for @ng_booster_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Quota booster'**
+  String get ng_booster_title;
+
+  /// No description provided for @ng_booster_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'When a subscription allowance resets within {hours} h and still has quota left, the gateway makes that model the default at high effort, then switches back when the allowance runs out or resets.'**
+  String ng_booster_intro(int hours);
+
+  /// No description provided for @ng_booster_state_boosting.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosting'**
+  String get ng_booster_state_boosting;
+
+  /// No description provided for @ng_booster_state_watching.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching'**
+  String get ng_booster_state_watching;
+
+  /// No description provided for @ng_booster_state_observe.
+  ///
+  /// In en, this message translates to:
+  /// **'Observe only'**
+  String get ng_booster_state_observe;
+
+  /// No description provided for @ng_booster_state_paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get ng_booster_state_paused;
+
+  /// No description provided for @ng_booster_pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get ng_booster_pause;
+
+  /// No description provided for @ng_booster_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get ng_booster_resume;
+
+  /// No description provided for @ng_booster_paused_toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Booster paused.'**
+  String get ng_booster_paused_toast;
+
+  /// No description provided for @ng_booster_resumed_toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Booster resumed.'**
+  String get ng_booster_resumed_toast;
+
+  /// No description provided for @ng_booster_action_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the booster. Try again.'**
+  String get ng_booster_action_failed;
+
+  /// No description provided for @ng_booster_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the quota booster.'**
+  String get ng_booster_unavailable;
+
+  /// No description provided for @ng_booster_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Using {model} at {effort} effort'**
+  String ng_booster_active(String model, String effort);
+
+  /// No description provided for @ng_booster_active_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'{window}: {percent}% left, resets {time}'**
+  String ng_booster_active_reason(String window, String percent, String time);
+
+  /// No description provided for @ng_booster_returns_to.
+  ///
+  /// In en, this message translates to:
+  /// **'Then back to {model}'**
+  String ng_booster_returns_to(String model);
+
+  /// No description provided for @ng_booster_not_run.
+  ///
+  /// In en, this message translates to:
+  /// **'The booster hasn\'t run on this gateway yet.'**
+  String get ng_booster_not_run;
+
+  /// No description provided for @ng_booster_observe_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Observe only: it logs what it would do and leaves the default model alone.'**
+  String get ng_booster_observe_note;
+
+  /// No description provided for @ng_booster_usage_stale.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage data is missing or out of date, so no new boost will start.'**
+  String get ng_booster_usage_stale;
+
+  /// No description provided for @ng_booster_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Last run reported a problem: {message}'**
+  String ng_booster_error(String message);
+
+  /// No description provided for @ng_booster_watched.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched allowances'**
+  String get ng_booster_watched;
+
+  /// No description provided for @ng_booster_eligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get ng_booster_eligible;
+
+  /// No description provided for @ng_booster_left.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% left'**
+  String ng_booster_left(String percent);
+
+  /// No description provided for @ng_booster_resets.
+  ///
+  /// In en, this message translates to:
+  /// **'resets {time}'**
+  String ng_booster_resets(String time);
+
+  /// No description provided for @ng_booster_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'unknown'**
+  String get ng_booster_unknown;
+
+  /// No description provided for @ng_booster_recent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent changes'**
+  String get ng_booster_recent;
+
+  /// No description provided for @ng_booster_event_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosted'**
+  String get ng_booster_event_start;
+
+  /// No description provided for @ng_booster_event_switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched'**
+  String get ng_booster_event_switch;
+
+  /// No description provided for @ng_booster_event_revert.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get ng_booster_event_revert;
+
+  /// No description provided for @ng_booster_event_abandon.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept your change'**
+  String get ng_booster_event_abandon;
+
+  /// No description provided for @ng_booster_event_heal.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort reapplied'**
+  String get ng_booster_event_heal;
+
+  /// No description provided for @ng_booster_event_would.
+  ///
+  /// In en, this message translates to:
+  /// **'Would boost'**
+  String get ng_booster_event_would;
+
+  /// No description provided for @ng_booster_event_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get ng_booster_event_error;
+
+  /// No description provided for @ng_boosterhost_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Quota booster'**
+  String get ng_boosterhost_title;
+
+  /// No description provided for @ng_boosterhost_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Installs the quota booster on this gateway\'s server over SSH, the same way Server maintenance updates the group-chat Core. It runs every 5 minutes, starts in observe mode, and only changes the default model after you switch it on. The allowances it watches are set in its settings file on the server.'**
+  String get ng_boosterhost_intro;
+
+  /// No description provided for @ng_boosterhost_card_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses subscription allowances that are about to reset. Install, update or switch it on over SSH.'**
+  String get ng_boosterhost_card_body;
+
+  /// No description provided for @ng_boosterhost_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get ng_boosterhost_open;
+
+  /// No description provided for @ng_boosterhost_not_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet. Check connects over SSH and changes nothing.'**
+  String get ng_boosterhost_not_checked;
+
+  /// No description provided for @ng_boosterhost_check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check server'**
+  String get ng_boosterhost_check;
+
+  /// No description provided for @ng_boosterhost_install.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get ng_boosterhost_install;
+
+  /// No description provided for @ng_boosterhost_update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get ng_boosterhost_update;
+
+  /// No description provided for @ng_boosterhost_activate.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on'**
+  String get ng_boosterhost_activate;
+
+  /// No description provided for @ng_boosterhost_activate_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch the booster on?'**
+  String get ng_boosterhost_activate_title;
+
+  /// No description provided for @ng_boosterhost_activate_body.
+  ///
+  /// In en, this message translates to:
+  /// **'From now on the server changes its own default model while an allowance is about to reset, and changes it back afterwards. You can pause it on the Models page.'**
+  String get ng_boosterhost_activate_body;
+
+  /// No description provided for @ng_boosterhost_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get ng_boosterhost_remove;
+
+  /// No description provided for @ng_boosterhost_remove_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the quota booster?'**
+  String get ng_boosterhost_remove_title;
+
+  /// No description provided for @ng_boosterhost_remove_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Any active boost is undone first, so the default model goes back to what it was. Its settings and change log stay on the server.'**
+  String get ng_boosterhost_remove_body;
+
+  /// No description provided for @ng_boosterhost_installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed: {version}'**
+  String ng_boosterhost_installed(String version);
+
+  /// No description provided for @ng_boosterhost_not_installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed'**
+  String get ng_boosterhost_not_installed;
+
+  /// No description provided for @ng_boosterhost_update_available.
+  ///
+  /// In en, this message translates to:
+  /// **'An update is available ({version}).'**
+  String ng_boosterhost_update_available(String version);
+
+  /// No description provided for @ng_boosterhost_unmanaged.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy that Ares didn\'t install is there. Installing replaces it and keeps the old copy on the server.'**
+  String get ng_boosterhost_unmanaged;
+
+  /// No description provided for @ng_boosterhost_schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule: {state}'**
+  String ng_boosterhost_schedule(String state);
+
+  /// No description provided for @ng_boosterhost_sched_loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'runs every 5 minutes'**
+  String get ng_boosterhost_sched_loaded;
+
+  /// No description provided for @ng_boosterhost_sched_stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'installed but not running'**
+  String get ng_boosterhost_sched_stopped;
+
+  /// No description provided for @ng_boosterhost_sched_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'not set up'**
+  String get ng_boosterhost_sched_missing;
+
+  /// No description provided for @ng_boosterhost_sched_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'this server has neither launchd nor systemd'**
+  String get ng_boosterhost_sched_unsupported;
+
+  /// No description provided for @ng_boosterhost_mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode: {mode}'**
+  String ng_boosterhost_mode(String mode);
+
+  /// No description provided for @ng_boosterhost_mode_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get ng_boosterhost_mode_active;
+
+  /// No description provided for @ng_boosterhost_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No allowances watched} one{Watching 1 allowance} other{Watching {count} allowances}}'**
+  String ng_boosterhost_rules(int count);
+
+  /// No description provided for @ng_boosterhost_no_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rules to ~/.hermes/plugin-data/model-booster/settings.json on the server to choose which allowances it watches.'**
+  String get ng_boosterhost_no_rules;
+
+  /// No description provided for @ng_boosterhost_main_model.
+  ///
+  /// In en, this message translates to:
+  /// **'Default model: {model}'**
+  String ng_boosterhost_main_model(String model);
+
+  /// No description provided for @ng_boosterhost_working.
+  ///
+  /// In en, this message translates to:
+  /// **'Working on the server…'**
+  String get ng_boosterhost_working;
+
+  /// No description provided for @ng_boosterhost_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get ng_boosterhost_done;
+
+  /// No description provided for @ng_boosterhost_err_connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect over SSH. Check the host, port, username, password and fingerprint.'**
+  String get ng_boosterhost_err_connect;
+
+  /// No description provided for @ng_boosterhost_err_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Those SSH details aren\'t valid. Check the host, username and fingerprint (SHA256:…).'**
+  String get ng_boosterhost_err_details;
+
+  /// No description provided for @ng_boosterhost_err_unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The server didn\'t answer on that address and port.'**
+  String get ng_boosterhost_err_unreachable;
+
+  /// No description provided for @ng_boosterhost_err_host_key.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s host key doesn\'t match. Nothing was sent.'**
+  String get ng_boosterhost_err_host_key;
+
+  /// No description provided for @ng_boosterhost_err_receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s reply didn\'t match this request, so nothing is assumed. Check the server again.'**
+  String get ng_boosterhost_err_receipt;
+
+  /// No description provided for @ng_boosterhost_err_hermes.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes wasn\'t found in this account\'s home folder on the server.'**
+  String get ng_boosterhost_err_hermes;
+
+  /// No description provided for @ng_boosterhost_err_busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another booster change is running on the server. Try again in a moment.'**
+  String get ng_boosterhost_err_busy;
+
+  /// No description provided for @ng_boosterhost_err_enable.
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin was copied, but Hermes couldn\'t enable it.'**
+  String get ng_boosterhost_err_enable;
+
+  /// No description provided for @ng_boosterhost_err_import.
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin couldn\'t start with this server\'s Hermes Python. Nothing was changed.'**
+  String get ng_boosterhost_err_import;
+
+  /// No description provided for @ng_boosterhost_err_not_installed.
+  ///
+  /// In en, this message translates to:
+  /// **'The booster isn\'t installed on this server.'**
+  String get ng_boosterhost_err_not_installed;
+
+  /// No description provided for @ng_boosterhost_err_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'The booster\'s settings on the server aren\'t valid.'**
+  String get ng_boosterhost_err_settings;
+
+  /// No description provided for @ng_boosterhost_err_other.
+  ///
+  /// In en, this message translates to:
+  /// **'The server couldn\'t finish this ({code}).'**
+  String ng_boosterhost_err_other(String code);
 }
 
 class _AppLocalizationsDelegate

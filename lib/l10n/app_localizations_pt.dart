@@ -22540,6 +22540,287 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_537_send_button_spacing =>
       'O botão de enviar já não toca na margem da caixa de mensagem.';
+
+  @override
+  String get ng_booster_title => 'Impulsionador de quota';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'Quando a quota de uma subscrição é reposta dentro de $hours h e ainda tem saldo, o gateway torna esse modelo o predefinido com esforço elevado e volta atrás quando a quota se esgota ou é reposta.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'A impulsionar';
+
+  @override
+  String get ng_booster_state_watching => 'A vigiar';
+
+  @override
+  String get ng_booster_state_observe => 'Só observar';
+
+  @override
+  String get ng_booster_state_paused => 'Em pausa';
+
+  @override
+  String get ng_booster_pause => 'Pausar';
+
+  @override
+  String get ng_booster_resume => 'Retomar';
+
+  @override
+  String get ng_booster_paused_toast => 'Impulsionador em pausa.';
+
+  @override
+  String get ng_booster_resumed_toast => 'Impulsionador retomado.';
+
+  @override
+  String get ng_booster_action_failed =>
+      'Não foi possível alterar o impulsionador. Tente novamente.';
+
+  @override
+  String get ng_booster_unavailable =>
+      'Não foi possível carregar o impulsionador de quota.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return 'A usar $model com esforço $effort';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: resta $percent%, reposição $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'Depois volta a $model';
+  }
+
+  @override
+  String get ng_booster_not_run =>
+      'O impulsionador ainda não foi executado neste gateway.';
+
+  @override
+  String get ng_booster_observe_note =>
+      'Só observar: regista o que faria e não altera o modelo predefinido.';
+
+  @override
+  String get ng_booster_usage_stale =>
+      'Os dados de utilização faltam ou estão desatualizados, por isso não começa nenhum novo impulso.';
+
+  @override
+  String ng_booster_error(String message) {
+    return 'A última execução comunicou um problema: $message';
+  }
+
+  @override
+  String get ng_booster_watched => 'Quotas vigiadas';
+
+  @override
+  String get ng_booster_eligible => 'Pronto';
+
+  @override
+  String ng_booster_left(String percent) {
+    return 'Resta $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'reposição $time';
+  }
+
+  @override
+  String get ng_booster_unknown => 'desconhecido';
+
+  @override
+  String get ng_booster_recent => 'Alterações recentes';
+
+  @override
+  String get ng_booster_event_start => 'Impulsionado';
+
+  @override
+  String get ng_booster_event_switch => 'Trocado';
+
+  @override
+  String get ng_booster_event_revert => 'Reposto';
+
+  @override
+  String get ng_booster_event_abandon => 'A sua alteração foi mantida';
+
+  @override
+  String get ng_booster_event_heal => 'Esforço reaplicado';
+
+  @override
+  String get ng_booster_event_would => 'Impulsionaria';
+
+  @override
+  String get ng_booster_event_error => 'Problema';
+
+  @override
+  String get ng_boosterhost_title => 'Impulsionador de quota';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'Instala o impulsionador de quota no servidor deste gateway por SSH, tal como a manutenção do servidor atualiza o Core do chat de grupo. É executado a cada 5 minutos, começa em modo de observação e só altera o modelo predefinido depois de o ligar. As quotas vigiadas definem-se no respetivo ficheiro de definições no servidor.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'Usa as quotas de subscrição que estão prestes a ser repostas. Instale, atualize ou ligue-o por SSH.';
+
+  @override
+  String get ng_boosterhost_open => 'Configurar';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'Ainda não verificado. «Verificar servidor» liga-se por SSH e não altera nada.';
+
+  @override
+  String get ng_boosterhost_check => 'Verificar servidor';
+
+  @override
+  String get ng_boosterhost_install => 'Instalar';
+
+  @override
+  String get ng_boosterhost_update => 'Atualizar';
+
+  @override
+  String get ng_boosterhost_activate => 'Ligar';
+
+  @override
+  String get ng_boosterhost_activate_title => 'Ligar o impulsionador?';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      'A partir de agora o servidor altera o seu próprio modelo predefinido enquanto uma quota estiver prestes a ser reposta e volta atrás depois. Pode pausá-lo na página Modelos.';
+
+  @override
+  String get ng_boosterhost_remove => 'Remover';
+
+  @override
+  String get ng_boosterhost_remove_title => 'Remover o impulsionador de quota?';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      'Qualquer impulso ativo é desfeito primeiro, por isso o modelo predefinido volta ao anterior. As definições e o registo de alterações ficam no servidor.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'Instalado: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => 'Não instalado';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'Há uma atualização disponível ($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'Existe uma cópia que não foi instalada pelo Ares. A instalação substitui-a e guarda a cópia antiga no servidor.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'Agendamento: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => 'executa a cada 5 minutos';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'instalado mas parado';
+
+  @override
+  String get ng_boosterhost_sched_missing => 'não configurado';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'este servidor não tem launchd nem systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'Modo: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => 'Ativo';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A vigiar $count quotas',
+      one: 'A vigiar 1 quota',
+      zero: 'Nenhuma quota vigiada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      'Adicione regras em ~/.hermes/plugin-data/model-booster/settings.json no servidor para escolher as quotas vigiadas.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return 'Modelo predefinido: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'A trabalhar no servidor…';
+
+  @override
+  String get ng_boosterhost_done => 'Concluído.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'Não foi possível ligar por SSH. Verifique o anfitrião, a porta, o utilizador, a palavra-passe e a impressão digital.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'Esses dados de SSH não são válidos. Verifique o anfitrião, o utilizador e a impressão digital (SHA256:…).';
+
+  @override
+  String get ng_boosterhost_err_unreachable =>
+      'O servidor não respondeu nesse endereço e porta.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      'A chave de anfitrião do servidor não corresponde. Nada foi enviado.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'A resposta do servidor não corresponde a este pedido, por isso nada é assumido. Verifique o servidor novamente.';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'O Hermes não foi encontrado na pasta pessoal desta conta no servidor.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'Está em curso outra alteração do impulsionador no servidor. Tente novamente daqui a pouco.';
+
+  @override
+  String get ng_boosterhost_err_enable =>
+      'O plugin foi copiado, mas o Hermes não o conseguiu ativar.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'O plugin não arrancou com o Python do Hermes deste servidor. Nada foi alterado.';
+
+  @override
+  String get ng_boosterhost_err_not_installed =>
+      'O impulsionador não está instalado neste servidor.';
+
+  @override
+  String get ng_boosterhost_err_settings =>
+      'As definições do impulsionador no servidor não são válidas.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'O servidor não conseguiu concluir isto ($code).';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45050,4 +45331,285 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_537_send_button_spacing =>
       'O botão de enviar não encosta mais na borda da caixa de mensagem.';
+
+  @override
+  String get ng_booster_title => 'Impulsionador de cota';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'Quando a cota de uma assinatura é renovada em até $hours h e ainda tem saldo, o gateway torna esse modelo o padrão com esforço alto e volta ao anterior quando a cota acaba ou é renovada.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'Impulsionando';
+
+  @override
+  String get ng_booster_state_watching => 'Monitorando';
+
+  @override
+  String get ng_booster_state_observe => 'Só observar';
+
+  @override
+  String get ng_booster_state_paused => 'Pausado';
+
+  @override
+  String get ng_booster_pause => 'Pausar';
+
+  @override
+  String get ng_booster_resume => 'Retomar';
+
+  @override
+  String get ng_booster_paused_toast => 'Impulsionador pausado.';
+
+  @override
+  String get ng_booster_resumed_toast => 'Impulsionador retomado.';
+
+  @override
+  String get ng_booster_action_failed =>
+      'Não foi possível alterar o impulsionador. Tente de novo.';
+
+  @override
+  String get ng_booster_unavailable =>
+      'Não foi possível carregar o impulsionador de cota.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return 'Usando $model com esforço $effort';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: resta $percent%, renova $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'Depois volta para $model';
+  }
+
+  @override
+  String get ng_booster_not_run =>
+      'O impulsionador ainda não rodou neste gateway.';
+
+  @override
+  String get ng_booster_observe_note =>
+      'Só observar: registra o que faria e não muda o modelo padrão.';
+
+  @override
+  String get ng_booster_usage_stale =>
+      'Os dados de uso estão ausentes ou desatualizados, então nenhum novo impulso vai começar.';
+
+  @override
+  String ng_booster_error(String message) {
+    return 'A última execução relatou um problema: $message';
+  }
+
+  @override
+  String get ng_booster_watched => 'Cotas monitoradas';
+
+  @override
+  String get ng_booster_eligible => 'Pronto';
+
+  @override
+  String ng_booster_left(String percent) {
+    return 'Resta $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'renova $time';
+  }
+
+  @override
+  String get ng_booster_unknown => 'desconhecido';
+
+  @override
+  String get ng_booster_recent => 'Mudanças recentes';
+
+  @override
+  String get ng_booster_event_start => 'Impulsionado';
+
+  @override
+  String get ng_booster_event_switch => 'Trocado';
+
+  @override
+  String get ng_booster_event_revert => 'Restaurado';
+
+  @override
+  String get ng_booster_event_abandon => 'Sua mudança foi mantida';
+
+  @override
+  String get ng_booster_event_heal => 'Esforço reaplicado';
+
+  @override
+  String get ng_booster_event_would => 'Impulsionaria';
+
+  @override
+  String get ng_booster_event_error => 'Problema';
+
+  @override
+  String get ng_boosterhost_title => 'Impulsionador de cota';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'Instala o impulsionador de cota no servidor deste gateway por SSH, do mesmo jeito que a manutenção do servidor atualiza o Core do chat em grupo. Ele roda a cada 5 minutos, começa no modo de observação e só muda o modelo padrão depois que você o liga. As cotas monitoradas ficam no arquivo de configurações dele no servidor.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'Usa as cotas de assinatura que estão para renovar. Instale, atualize ou ligue por SSH.';
+
+  @override
+  String get ng_boosterhost_open => 'Configurar';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'Ainda não verificado. \"Verificar servidor\" conecta por SSH e não muda nada.';
+
+  @override
+  String get ng_boosterhost_check => 'Verificar servidor';
+
+  @override
+  String get ng_boosterhost_install => 'Instalar';
+
+  @override
+  String get ng_boosterhost_update => 'Atualizar';
+
+  @override
+  String get ng_boosterhost_activate => 'Ligar';
+
+  @override
+  String get ng_boosterhost_activate_title => 'Ligar o impulsionador?';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      'De agora em diante o servidor muda o próprio modelo padrão quando uma cota estiver para renovar e depois volta ao anterior. Você pode pausar na página Modelos.';
+
+  @override
+  String get ng_boosterhost_remove => 'Remover';
+
+  @override
+  String get ng_boosterhost_remove_title => 'Remover o impulsionador de cota?';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      'Qualquer impulso ativo é desfeito antes, então o modelo padrão volta ao que era. As configurações e o registro de mudanças ficam no servidor.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'Instalado: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => 'Não instalado';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'Há uma atualização disponível ($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'Há uma cópia que não foi instalada pelo Ares. Instalar substitui essa cópia e guarda a antiga no servidor.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'Agendamento: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => 'roda a cada 5 minutos';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'instalado, mas parado';
+
+  @override
+  String get ng_boosterhost_sched_missing => 'não configurado';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'este servidor não tem launchd nem systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'Modo: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => 'Ativo';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Monitorando $count cotas',
+      one: 'Monitorando 1 cota',
+      zero: 'Nenhuma cota monitorada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      'Adicione regras em ~/.hermes/plugin-data/model-booster/settings.json no servidor para escolher as cotas monitoradas.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return 'Modelo padrão: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'Trabalhando no servidor…';
+
+  @override
+  String get ng_boosterhost_done => 'Pronto.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'Não foi possível conectar por SSH. Confira host, porta, usuário, senha e impressão digital.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'Esses dados de SSH não são válidos. Confira host, usuário e impressão digital (SHA256:…).';
+
+  @override
+  String get ng_boosterhost_err_unreachable =>
+      'O servidor não respondeu nesse endereço e porta.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      'A chave de host do servidor não confere. Nada foi enviado.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'A resposta do servidor não corresponde a esta solicitação, então nada é presumido. Verifique o servidor de novo.';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'O Hermes não foi encontrado na pasta pessoal desta conta no servidor.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'Outra mudança do impulsionador está rodando no servidor. Tente de novo daqui a pouco.';
+
+  @override
+  String get ng_boosterhost_err_enable =>
+      'O plugin foi copiado, mas o Hermes não conseguiu ativá-lo.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'O plugin não iniciou com o Python do Hermes deste servidor. Nada foi alterado.';
+
+  @override
+  String get ng_boosterhost_err_not_installed =>
+      'O impulsionador não está instalado neste servidor.';
+
+  @override
+  String get ng_boosterhost_err_settings =>
+      'As configurações do impulsionador no servidor não são válidas.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'O servidor não conseguiu terminar isto ($code).';
+  }
 }

@@ -22501,4 +22501,287 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_537_send_button_spacing =>
       'Przycisk wysyłania nie dotyka już krawędzi pola wiadomości.';
+
+  @override
+  String get ng_booster_title => 'Wzmacniacz limitów';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'Gdy limit subskrypcji odnawia się w ciągu $hours godz. i wciąż coś w nim zostało, brama ustawia ten model jako domyślny z wysokim wysiłkiem, a potem wraca do poprzedniego, gdy limit się wyczerpie lub odnowi.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'Wzmacnianie';
+
+  @override
+  String get ng_booster_state_watching => 'Obserwowanie';
+
+  @override
+  String get ng_booster_state_observe => 'Tylko obserwacja';
+
+  @override
+  String get ng_booster_state_paused => 'Wstrzymano';
+
+  @override
+  String get ng_booster_pause => 'Wstrzymaj';
+
+  @override
+  String get ng_booster_resume => 'Wznów';
+
+  @override
+  String get ng_booster_paused_toast => 'Wzmacniacz wstrzymany.';
+
+  @override
+  String get ng_booster_resumed_toast => 'Wzmacniacz wznowiony.';
+
+  @override
+  String get ng_booster_action_failed =>
+      'Nie udało się zmienić wzmacniacza. Spróbuj ponownie.';
+
+  @override
+  String get ng_booster_unavailable =>
+      'Nie udało się wczytać wzmacniacza limitów.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return 'Używa $model z wysiłkiem $effort';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: zostało $percent%, odnowienie $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'Potem powrót do $model';
+  }
+
+  @override
+  String get ng_booster_not_run =>
+      'Wzmacniacz nie działał jeszcze na tej bramie.';
+
+  @override
+  String get ng_booster_observe_note =>
+      'Tylko obserwacja: zapisuje, co by zrobił, i nie zmienia modelu domyślnego.';
+
+  @override
+  String get ng_booster_usage_stale =>
+      'Brak danych o użyciu lub są nieaktualne, więc nowe wzmocnienie się nie rozpocznie.';
+
+  @override
+  String ng_booster_error(String message) {
+    return 'Ostatnie uruchomienie zgłosiło problem: $message';
+  }
+
+  @override
+  String get ng_booster_watched => 'Obserwowane limity';
+
+  @override
+  String get ng_booster_eligible => 'Gotowy';
+
+  @override
+  String ng_booster_left(String percent) {
+    return 'Zostało $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'odnowienie $time';
+  }
+
+  @override
+  String get ng_booster_unknown => 'nieznany';
+
+  @override
+  String get ng_booster_recent => 'Ostatnie zmiany';
+
+  @override
+  String get ng_booster_event_start => 'Wzmocniono';
+
+  @override
+  String get ng_booster_event_switch => 'Przełączono';
+
+  @override
+  String get ng_booster_event_revert => 'Przywrócono';
+
+  @override
+  String get ng_booster_event_abandon => 'Zachowano Twoją zmianę';
+
+  @override
+  String get ng_booster_event_heal => 'Przywrócono wysiłek';
+
+  @override
+  String get ng_booster_event_would => 'Wzmocniłby';
+
+  @override
+  String get ng_booster_event_error => 'Problem';
+
+  @override
+  String get ng_boosterhost_title => 'Wzmacniacz limitów';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'Instaluje wzmacniacz limitów na serwerze tej bramy przez SSH, tak jak konserwacja serwera aktualizuje Core czatu grupowego. Działa co 5 minut, startuje w trybie obserwacji i zmienia model domyślny dopiero po włączeniu. Obserwowane limity ustawia się w jego pliku ustawień na serwerze.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'Najpierw zużywa limity subskrypcji, które zaraz się odnowią. Zainstaluj, zaktualizuj lub włącz go przez SSH.';
+
+  @override
+  String get ng_boosterhost_open => 'Skonfiguruj';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'Jeszcze nie sprawdzono. „Sprawdź serwer” łączy się przez SSH i niczego nie zmienia.';
+
+  @override
+  String get ng_boosterhost_check => 'Sprawdź serwer';
+
+  @override
+  String get ng_boosterhost_install => 'Zainstaluj';
+
+  @override
+  String get ng_boosterhost_update => 'Zaktualizuj';
+
+  @override
+  String get ng_boosterhost_activate => 'Włącz';
+
+  @override
+  String get ng_boosterhost_activate_title => 'Włączyć wzmacniacz?';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      'Od teraz serwer sam zmienia swój model domyślny, gdy limit zaraz się odnowi, a potem przywraca poprzedni. Możesz go wstrzymać na stronie Modele.';
+
+  @override
+  String get ng_boosterhost_remove => 'Usuń';
+
+  @override
+  String get ng_boosterhost_remove_title => 'Usunąć wzmacniacz limitów?';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      'Najpierw cofane jest trwające wzmocnienie, więc model domyślny wraca do poprzedniego. Ustawienia i dziennik zmian zostają na serwerze.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'Zainstalowano: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => 'Nie zainstalowano';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'Dostępna jest aktualizacja ($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'Jest tu kopia zainstalowana poza Ares. Instalacja ją zastąpi, a starą kopię zostawi na serwerze.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'Harmonogram: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => 'działa co 5 minut';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'zainstalowany, ale nie działa';
+
+  @override
+  String get ng_boosterhost_sched_missing => 'nie skonfigurowano';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'ten serwer nie ma ani launchd, ani systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'Tryb: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => 'Aktywny';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Obserwuje $count limitu',
+      many: 'Obserwuje $count limitów',
+      few: 'Obserwuje $count limity',
+      one: 'Obserwuje 1 limit',
+      zero: 'Brak obserwowanych limitów',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      'Dodaj reguły w ~/.hermes/plugin-data/model-booster/settings.json na serwerze, aby wybrać obserwowane limity.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return 'Model domyślny: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'Trwa praca na serwerze…';
+
+  @override
+  String get ng_boosterhost_done => 'Gotowe.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'Nie udało się połączyć przez SSH. Sprawdź host, port, nazwę użytkownika, hasło i odcisk.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'Te dane SSH są nieprawidłowe. Sprawdź host, nazwę użytkownika i odcisk (SHA256:…).';
+
+  @override
+  String get ng_boosterhost_err_unreachable =>
+      'Serwer nie odpowiedział pod tym adresem i portem.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      'Klucz hosta serwera się nie zgadza. Niczego nie wysłano.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'Odpowiedź serwera nie pasuje do tego żądania, więc niczego nie zakładamy. Sprawdź serwer ponownie.';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'Nie znaleziono Hermes w folderze domowym tego konta na serwerze.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'Na serwerze trwa inna zmiana wzmacniacza. Spróbuj ponownie za chwilę.';
+
+  @override
+  String get ng_boosterhost_err_enable =>
+      'Wtyczka została skopiowana, ale Hermes nie mógł jej włączyć.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'Wtyczki nie udało się uruchomić z Pythonem Hermes na tym serwerze. Niczego nie zmieniono.';
+
+  @override
+  String get ng_boosterhost_err_not_installed =>
+      'Wzmacniacz nie jest zainstalowany na tym serwerze.';
+
+  @override
+  String get ng_boosterhost_err_settings =>
+      'Ustawienia wzmacniacza na serwerze są nieprawidłowe.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'Serwer nie mógł tego dokończyć ($code).';
+  }
 }

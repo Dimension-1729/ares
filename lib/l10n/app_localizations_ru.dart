@@ -22484,4 +22484,286 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_537_send_button_spacing =>
       'Кнопка отправки больше не касается края поля сообщения.';
+
+  @override
+  String get ng_booster_title => 'Ускоритель квот';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'Если квота подписки обнуляется в течение $hours ч и в ней ещё есть остаток, шлюз делает эту модель моделью по умолчанию с высоким усилием и возвращает прежнюю, когда квота закончится или обнулится.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'Ускорение';
+
+  @override
+  String get ng_booster_state_watching => 'Наблюдение';
+
+  @override
+  String get ng_booster_state_observe => 'Только наблюдение';
+
+  @override
+  String get ng_booster_state_paused => 'Пауза';
+
+  @override
+  String get ng_booster_pause => 'Приостановить';
+
+  @override
+  String get ng_booster_resume => 'Продолжить';
+
+  @override
+  String get ng_booster_paused_toast => 'Ускоритель приостановлен.';
+
+  @override
+  String get ng_booster_resumed_toast => 'Ускоритель возобновлён.';
+
+  @override
+  String get ng_booster_action_failed =>
+      'Не удалось изменить ускоритель. Попробуйте ещё раз.';
+
+  @override
+  String get ng_booster_unavailable => 'Не удалось загрузить ускоритель квот.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return '$model, усилие: $effort';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: осталось $percent%, обнуление $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'Затем возврат к $model';
+  }
+
+  @override
+  String get ng_booster_not_run =>
+      'Ускоритель ещё не запускался на этом шлюзе.';
+
+  @override
+  String get ng_booster_observe_note =>
+      'Только наблюдение: записывает, что сделал бы, и не меняет модель по умолчанию.';
+
+  @override
+  String get ng_booster_usage_stale =>
+      'Данных об использовании нет или они устарели, поэтому новое ускорение не начнётся.';
+
+  @override
+  String ng_booster_error(String message) {
+    return 'Последний запуск сообщил о проблеме: $message';
+  }
+
+  @override
+  String get ng_booster_watched => 'Отслеживаемые квоты';
+
+  @override
+  String get ng_booster_eligible => 'Готово';
+
+  @override
+  String ng_booster_left(String percent) {
+    return 'Осталось $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'обнуление $time';
+  }
+
+  @override
+  String get ng_booster_unknown => 'неизвестно';
+
+  @override
+  String get ng_booster_recent => 'Последние изменения';
+
+  @override
+  String get ng_booster_event_start => 'Ускорено';
+
+  @override
+  String get ng_booster_event_switch => 'Переключено';
+
+  @override
+  String get ng_booster_event_revert => 'Восстановлено';
+
+  @override
+  String get ng_booster_event_abandon => 'Ваше изменение сохранено';
+
+  @override
+  String get ng_booster_event_heal => 'Усилие восстановлено';
+
+  @override
+  String get ng_booster_event_would => 'Ускорил бы';
+
+  @override
+  String get ng_booster_event_error => 'Проблема';
+
+  @override
+  String get ng_boosterhost_title => 'Ускоритель квот';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'Устанавливает ускоритель квот на сервер этого шлюза по SSH — так же, как обслуживание сервера обновляет Core группового чата. Он запускается каждые 5 минут, начинает в режиме наблюдения и меняет модель по умолчанию только после включения. Отслеживаемые квоты задаются в его файле настроек на сервере.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'Сначала тратит квоты подписок, которые скоро обнулятся. Установите, обновите или включите его по SSH.';
+
+  @override
+  String get ng_boosterhost_open => 'Настроить';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'Ещё не проверено. «Проверить сервер» подключается по SSH и ничего не меняет.';
+
+  @override
+  String get ng_boosterhost_check => 'Проверить сервер';
+
+  @override
+  String get ng_boosterhost_install => 'Установить';
+
+  @override
+  String get ng_boosterhost_update => 'Обновить';
+
+  @override
+  String get ng_boosterhost_activate => 'Включить';
+
+  @override
+  String get ng_boosterhost_activate_title => 'Включить ускоритель?';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      'Теперь сервер сам меняет модель по умолчанию, когда квота скоро обнулится, а потом возвращает прежнюю. Приостановить его можно на странице «Модели».';
+
+  @override
+  String get ng_boosterhost_remove => 'Удалить';
+
+  @override
+  String get ng_boosterhost_remove_title => 'Удалить ускоритель квот?';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      'Сначала отменяется текущее ускорение, поэтому модель по умолчанию становится прежней. Настройки и журнал изменений остаются на сервере.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'Установлен: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => 'Не установлен';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'Доступно обновление ($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'Здесь есть копия, установленная не через Ares. Установка заменит её, а старую копию сохранит на сервере.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'Расписание: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => 'запускается каждые 5 минут';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'установлен, но не запущен';
+
+  @override
+  String get ng_boosterhost_sched_missing => 'не настроено';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'на этом сервере нет ни launchd, ни systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'Режим: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => 'Активен';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отслеживается $count квоты',
+      many: 'Отслеживается $count квот',
+      few: 'Отслеживаются $count квоты',
+      one: 'Отслеживается $count квота',
+      zero: 'Квоты не отслеживаются',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      'Добавьте правила в ~/.hermes/plugin-data/model-booster/settings.json на сервере, чтобы выбрать отслеживаемые квоты.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return 'Модель по умолчанию: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'Выполняется на сервере…';
+
+  @override
+  String get ng_boosterhost_done => 'Готово.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'Не удалось подключиться по SSH. Проверьте хост, порт, имя пользователя, пароль и отпечаток.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'Эти данные SSH недействительны. Проверьте хост, имя пользователя и отпечаток (SHA256:…).';
+
+  @override
+  String get ng_boosterhost_err_unreachable =>
+      'Сервер не ответил по этому адресу и порту.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      'Ключ хоста сервера не совпадает. Ничего не отправлено.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'Ответ сервера не соответствует запросу, поэтому ничего не предполагается. Проверьте сервер ещё раз.';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'Hermes не найден в домашней папке этой учётной записи на сервере.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'На сервере уже идёт другое изменение ускорителя. Повторите попытку чуть позже.';
+
+  @override
+  String get ng_boosterhost_err_enable =>
+      'Плагин скопирован, но Hermes не смог его включить.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'Плагин не запустился с Python Hermes на этом сервере. Ничего не изменено.';
+
+  @override
+  String get ng_boosterhost_err_not_installed =>
+      'Ускоритель не установлен на этом сервере.';
+
+  @override
+  String get ng_boosterhost_err_settings =>
+      'Настройки ускорителя на сервере недействительны.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'Сервер не смог это завершить ($code).';
+  }
 }

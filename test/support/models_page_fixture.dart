@@ -186,6 +186,13 @@ class ModelsFixture {
     ],
   };
 
+  /// The `model-booster` plugin's answer. Null: the gateway has no plugin.
+  Map<String, dynamic>? booster;
+  int boosterStatus = 200;
+
+  /// Answer for pause/resume; null answers like [booster] with `ok`.
+  int boosterWriteStatus = 200;
+
   http.Response _json(Object data, [int status = 200]) => http.Response(
     jsonEncode(data),
     status,
@@ -314,6 +321,22 @@ class ModelsFixture {
           }
         }
         return _json({'ok': accept});
+      }
+      if (path.contains('/api/plugins/model-booster/')) {
+        final current = booster;
+        if (current == null) return _json({'detail': 'Not Found'}, 404);
+        if (request.method == 'POST') {
+          if (boosterWriteStatus != 200) {
+            return _json({'detail': 'secret-detail'}, boosterWriteStatus);
+          }
+          final pause = path.endsWith('/pause');
+          booster = {...current, 'paused': pause};
+          return _json({'ok': true, ...booster!});
+        }
+        if (boosterStatus != 200) {
+          return _json({'detail': 'secret-detail'}, boosterStatus);
+        }
+        return _json(current);
       }
       if (path.endsWith('/model/info')) {
         if (heldInfo != null) return heldInfo!.future;

@@ -15,6 +15,7 @@ import '../data/server_plugins.dart';
 import '../nextgen_l10n.dart';
 import '../theme/nextgen_theme.dart';
 import 'nextgen_scope.dart';
+import 'model_booster_install_page.dart';
 import 'widgets.dart';
 
 class NgServerPluginsPage extends StatefulWidget {
@@ -243,6 +244,51 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
     );
   }
 
+  /// Public host keys of the gateway's own machine, read over the signed-in
+  /// gateway connection, so no fingerprint has to be typed.
+  Future<Set<String>> _gatewayHostKeys(
+    NextGenGateway gateway,
+    bool Function() current,
+  ) async {
+    final texts = <String>[];
+    for (final path in sshHostPublicKeyPaths) {
+      if (!current()) return const {};
+      try {
+        final data = await gateway.dashboard.apiGet(
+          'fs/read-text',
+          queryParameters: {'path': path},
+        );
+        final text = data['text'];
+        if (data['binary'] != true && text is String) texts.add(text);
+      } catch (_) {
+        // Missing file or older gateway: the other keys may still do.
+      }
+    }
+    return current() ? sshFingerprintsFromPublicKeyFiles(texts) : const {};
+  }
+
+  void _openBooster() {
+    final gateway = _gateway;
+    final owner = _ownerGeneration;
+    bool current() =>
+        mounted &&
+        owner == _ownerGeneration &&
+        identical(_gateway, gateway) &&
+        _current;
+    if (gateway == null || !current()) return;
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => NgModelBoosterInstallPage(
+            gatewayHost: Uri.parse(gateway.dashboard.baseUrl).host,
+            isCurrent: current,
+            gatewayHostKeys: () => _gatewayHostKeys(gateway, current),
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _openMaintenance() async {
     final gateway = _gateway;
     final host = _host;
@@ -262,25 +308,7 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
           isCurrent: current,
           // Public host keys of the gateway's own machine, read over the
           // signed-in gateway connection, so no fingerprint has to be typed.
-          gatewayHostKeys: () async {
-            final texts = <String>[];
-            for (final path in sshHostPublicKeyPaths) {
-              if (!current()) return const {};
-              try {
-                final data = await gateway.dashboard.apiGet(
-                  'fs/read-text',
-                  queryParameters: {'path': path},
-                );
-                final text = data['text'];
-                if (data['binary'] != true && text is String) texts.add(text);
-              } catch (_) {
-                // Missing file or older gateway: the other keys may still do.
-              }
-            }
-            return current()
-                ? sshFingerprintsFromPublicKeyFiles(texts)
-                : const {};
-          },
+          gatewayHostKeys: () => _gatewayHostKeys(gateway, current),
           verifyRuntime: (pid, requireFeature) async {
             if (!current()) return false;
             final status = await gateway.dashboard.apiGet(
@@ -341,6 +369,8 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
                 children: [
                   _coreCard(c),
                   const SizedBox(height: 12),
+                  _boosterCard(c),
+                  const SizedBox(height: 12),
                   if (_unavailable)
                     NgEmpty(
                       key: const ValueKey('server-plugins-unavailable'),
@@ -387,6 +417,28 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
       ),
     );
   }
+
+  Widget _boosterCard(NgColors c) => NgCard(
+    key: const ValueKey('server-model-booster'),
+    padding: const EdgeInsets.all(14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(ngL.ng_boosterhost_title, style: NgType.label),
+        const SizedBox(height: 6),
+        Text(
+          ngL.ng_boosterhost_card_body,
+          style: NgType.bodySmall.copyWith(color: c.text2),
+        ),
+        const SizedBox(height: 8),
+        FilledButton.tonal(
+          key: const ValueKey('server-model-booster-open'),
+          onPressed: _current && _gateway != null ? _openBooster : null,
+          child: Text(ngL.ng_boosterhost_open),
+        ),
+      ],
+    ),
+  );
 
   Widget _coreCard(NgColors c) => NgCard(
     key: const ValueKey('server-core-handoff'),

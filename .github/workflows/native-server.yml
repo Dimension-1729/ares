@@ -146,6 +146,12 @@ jobs:
         run: >-
           python -m pytest -q -ra server/ares-push-relay/tests/test_relay.py
           python_tests/test_ares_phone_plugin.py
+      - name: Run quota booster plugin and runner regressions
+        run: |
+          python -m pip install pyyaml ruamel.yaml
+          python server/model-booster/build_runner.py --check
+          (cd server/model-booster/plugin && python -B -m unittest discover -s tests -t .)
+          (cd server/model-booster && python -B -m unittest test_runner)
       - name: Run required real Dart HTTP contract
         env:
           MOBILE_PUSH_DART_SMOKE: '1'

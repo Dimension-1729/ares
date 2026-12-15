@@ -11,10 +11,12 @@ import '../../core/screens/provider_oauth_screen.dart';
 import '../../core/services/connection_manager.dart';
 import '../../core/services/provider_oauth_flow_store.dart';
 import '../data/model_catalog.dart';
+import '../data/model_booster.dart';
 import '../data/model_capabilities.dart';
 import '../data/model_settings_controller.dart';
 import '../nextgen_l10n.dart';
 import '../theme/nextgen_theme.dart';
+import 'model_booster_section.dart';
 import 'model_choice_sheet.dart';
 import 'model_sheet.dart' show ngEfforts;
 import 'nextgen_scope.dart';
@@ -76,11 +78,27 @@ class NgModelsPage extends StatefulWidget {
 
 class _NgModelsPageState extends State<NgModelsPage> {
   late NgModelSettingsController _c;
+  late NgModelBoosterController _booster;
 
   @override
   void initState() {
     super.initState();
     _c = NgModelSettingsController(widget.client)..load();
+    _booster = NgModelBoosterController(widget.client)..load();
+  }
+
+  /// A booster pause or resume rewrote the gateway's default model.
+  void _boosterChangedModel() {
+    _c.load();
+    if (!mounted) return;
+    unawaited(
+      NgScope.maybeOf(context)?.freeModelsMonitor?.refreshAssignmentsOnly(),
+    );
+  }
+
+  void _reload() {
+    _c.load();
+    _booster.load();
   }
 
   @override
@@ -91,12 +109,15 @@ class _NgModelsPageState extends State<NgModelsPage> {
       // Answers still on their way for the old gateway die with its controller.
       _c.dispose();
       _c = NgModelSettingsController(widget.client)..load();
+      _booster.dispose();
+      _booster = NgModelBoosterController(widget.client)..load();
     }
   }
 
   @override
   void dispose() {
     _c.dispose();
+    _booster.dispose();
     super.dispose();
   }
 
@@ -282,7 +303,7 @@ class _NgModelsPageState extends State<NgModelsPage> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: _c,
+    listenable: Listenable.merge([_c, _booster]),
     builder: (context, _) => NgPage(
       title: ngL.ng_models,
       actions: [
@@ -290,7 +311,7 @@ class _NgModelsPageState extends State<NgModelsPage> {
           key: const ValueKey('ng-models-refresh'),
           tooltip: ngL.refresh,
           icon: const Icon(Icons.refresh),
-          onPressed: _c.saving ? null : _c.load,
+          onPressed: _c.saving ? null : _reload,
         ),
       ],
       body: Column(
@@ -311,6 +332,11 @@ class _NgModelsPageState extends State<NgModelsPage> {
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
                   children: [
                     ..._defaultSection(context),
+                    ...ngModelBoosterSection(
+                      context,
+                      _booster,
+                      onModelChanged: _boosterChangedModel,
+                    ),
                     ..._fallbackSection(context),
                     ..._auxSection(context),
                     ..._providerSection(context),

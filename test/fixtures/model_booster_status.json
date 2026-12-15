@@ -1,0 +1,74 @@
+{
+  "installed": true,
+  "status": {
+    "schema": 1,
+    "updated_at": "2026-12-14T10:00:00+00:00",
+    "mode": "active",
+    "paused": false,
+    "horizon_hours": 24,
+    "main_model": "openai-codex/gpt-6.1-sol-900k",
+    "active": {
+      "rule_id": "codex-personal",
+      "window_key": "openai-codex|Personal (me@example.com) · Weekly",
+      "reset_at": "2026-12-14T15:00:00+00:00",
+      "started_at": "2026-12-14T09:00:00+00:00",
+      "model_name": "gpt-6.1-sol-900k",
+      "effort": "high",
+      "remaining_at_start": 60.0,
+      "remaining_percent": 41.5,
+      "target": "openai-codex/gpt-6.1-sol-900k"
+    },
+    "baseline_model": "claude-subscription-directsdk-experimental/claude-fable-5-2[1m]",
+    "usage": {
+      "ok": true,
+      "fetched_at": "2026-12-14T10:00:00+00:00",
+      "fresh": true,
+      "error": ""
+    },
+    "last_decision": {
+      "action": "none",
+      "reason": "boosting codex-personal"
+    },
+    "error": "",
+    "rules": [
+      {
+        "id": "codex-personal",
+        "provider": "openai-codex",
+        "window": "Personal (me@example.com) · Weekly",
+        "target": "openai-codex/gpt-6.1-sol-900k",
+        "effort": "high",
+        "remaining_percent": 41.5,
+        "resets_at": "2026-12-14T15:00:00+00:00",
+        "eligible": true,
+        "reason": "",
+        "active": true
+      },
+      {
+        "id": "kimi-monthly",
+        "provider": "kimi-coding",
+        "window": "Monthly total",
+        "target": "kimi-coding/kimi-k3.1-pro",
+        "effort": "high",
+        "remaining_percent": 80.0,
+        "resets_at": "2026-12-15T14:00:00+00:00",
+        "eligible": false,
+        "reason": "resets in 28.0 h (> 24 h)",
+        "active": false
+      }
+    ]
+  },
+  "paused": false,
+  "events": [
+    {
+      "ts": "2026-12-14T09:00:00+00:00",
+      "action": "start",
+      "reason": "codex-personal: 60% left, resets in 6.0 h",
+      "mode": "active",
+      "from": "claude-subscription-directsdk-experimental/claude-fable-5-2[1m]",
+      "to": "openai-codex/gpt-6.1-sol-900k",
+      "effort": "high",
+      "window": "openai-codex|Personal (me@example.com) · Weekly",
+      "reset_at": "2026-12-14T15:00:00+00:00"
+    }
+  ]
+}

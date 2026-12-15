@@ -22546,4 +22546,285 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_537_send_button_spacing =>
       'El botón de enviar ya no toca el borde del cuadro de mensaje.';
+
+  @override
+  String get ng_booster_title => 'Potenciador de cuota';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'Cuando la cuota de una suscripción se restablece en $hours h y aún le queda saldo, el gateway convierte ese modelo en el predeterminado con esfuerzo alto y vuelve al anterior cuando la cuota se agota o se restablece.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'Potenciando';
+
+  @override
+  String get ng_booster_state_watching => 'Vigilando';
+
+  @override
+  String get ng_booster_state_observe => 'Solo observar';
+
+  @override
+  String get ng_booster_state_paused => 'En pausa';
+
+  @override
+  String get ng_booster_pause => 'Pausar';
+
+  @override
+  String get ng_booster_resume => 'Reanudar';
+
+  @override
+  String get ng_booster_paused_toast => 'Potenciador en pausa.';
+
+  @override
+  String get ng_booster_resumed_toast => 'Potenciador reanudado.';
+
+  @override
+  String get ng_booster_action_failed =>
+      'No se pudo cambiar el potenciador. Inténtalo de nuevo.';
+
+  @override
+  String get ng_booster_unavailable =>
+      'No se pudo cargar el potenciador de cuota.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return 'Usando $model con esfuerzo $effort';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: queda un $percent %, se restablece $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'Después vuelve a $model';
+  }
+
+  @override
+  String get ng_booster_not_run =>
+      'El potenciador aún no se ha ejecutado en este gateway.';
+
+  @override
+  String get ng_booster_observe_note =>
+      'Solo observar: registra lo que haría y no cambia el modelo predeterminado.';
+
+  @override
+  String get ng_booster_usage_stale =>
+      'Faltan datos de uso o están desactualizados, así que no empezará ningún nuevo impulso.';
+
+  @override
+  String ng_booster_error(String message) {
+    return 'La última ejecución informó de un problema: $message';
+  }
+
+  @override
+  String get ng_booster_watched => 'Cuotas vigiladas';
+
+  @override
+  String get ng_booster_eligible => 'Listo';
+
+  @override
+  String ng_booster_left(String percent) {
+    return 'Queda un $percent %';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'se restablece $time';
+  }
+
+  @override
+  String get ng_booster_unknown => 'desconocido';
+
+  @override
+  String get ng_booster_recent => 'Cambios recientes';
+
+  @override
+  String get ng_booster_event_start => 'Potenciado';
+
+  @override
+  String get ng_booster_event_switch => 'Cambiado';
+
+  @override
+  String get ng_booster_event_revert => 'Restaurado';
+
+  @override
+  String get ng_booster_event_abandon => 'Se mantuvo tu cambio';
+
+  @override
+  String get ng_booster_event_heal => 'Esfuerzo reaplicado';
+
+  @override
+  String get ng_booster_event_would => 'Potenciaría';
+
+  @override
+  String get ng_booster_event_error => 'Problema';
+
+  @override
+  String get ng_boosterhost_title => 'Potenciador de cuota';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'Instala el potenciador de cuota en el servidor de este gateway por SSH, igual que el mantenimiento del servidor actualiza el Core del chat de grupo. Se ejecuta cada 5 minutos, empieza en modo observación y solo cambia el modelo predeterminado cuando lo activas. Las cuotas que vigila se definen en su archivo de ajustes en el servidor.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'Usa las cuotas de suscripción que están a punto de restablecerse. Instálalo, actualízalo o actívalo por SSH.';
+
+  @override
+  String get ng_boosterhost_open => 'Configurar';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'Aún sin comprobar. «Comprobar» se conecta por SSH y no cambia nada.';
+
+  @override
+  String get ng_boosterhost_check => 'Comprobar servidor';
+
+  @override
+  String get ng_boosterhost_install => 'Instalar';
+
+  @override
+  String get ng_boosterhost_update => 'Actualizar';
+
+  @override
+  String get ng_boosterhost_activate => 'Activar';
+
+  @override
+  String get ng_boosterhost_activate_title => '¿Activar el potenciador?';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      'A partir de ahora el servidor cambia su propio modelo predeterminado mientras una cuota esté a punto de restablecerse y lo devuelve después. Puedes pausarlo en la página Modelos.';
+
+  @override
+  String get ng_boosterhost_remove => 'Quitar';
+
+  @override
+  String get ng_boosterhost_remove_title => '¿Quitar el potenciador de cuota?';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      'Primero se deshace cualquier impulso activo, así que el modelo predeterminado vuelve a ser el de antes. Sus ajustes y su registro de cambios se quedan en el servidor.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'Instalado: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => 'No instalado';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'Hay una actualización disponible ($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'Hay una copia que no instaló Ares. Al instalar se sustituye y la copia anterior se guarda en el servidor.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'Programación: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => 'se ejecuta cada 5 minutos';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'instalado pero sin ejecutarse';
+
+  @override
+  String get ng_boosterhost_sched_missing => 'sin configurar';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'este servidor no tiene launchd ni systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'Modo: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => 'Activo';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vigilando $count cuotas',
+      one: 'Vigilando 1 cuota',
+      zero: 'No se vigila ninguna cuota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      'Añade reglas en ~/.hermes/plugin-data/model-booster/settings.json en el servidor para elegir qué cuotas vigila.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return 'Modelo predeterminado: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'Trabajando en el servidor…';
+
+  @override
+  String get ng_boosterhost_done => 'Listo.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'No se pudo conectar por SSH. Revisa el host, el puerto, el usuario, la contraseña y la huella.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'Esos datos de SSH no son válidos. Revisa el host, el usuario y la huella (SHA256:…).';
+
+  @override
+  String get ng_boosterhost_err_unreachable =>
+      'El servidor no respondió en esa dirección y puerto.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      'La clave de host del servidor no coincide. No se envió nada.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'La respuesta del servidor no coincide con esta solicitud, así que no se da nada por hecho. Vuelve a comprobar el servidor.';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'No se encontró Hermes en la carpeta personal de esta cuenta en el servidor.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'Hay otro cambio del potenciador en curso en el servidor. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get ng_boosterhost_err_enable =>
+      'El plugin se copió, pero Hermes no pudo activarlo.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'El plugin no pudo iniciarse con el Python de Hermes de este servidor. No se cambió nada.';
+
+  @override
+  String get ng_boosterhost_err_not_installed =>
+      'El potenciador no está instalado en este servidor.';
+
+  @override
+  String get ng_boosterhost_err_settings =>
+      'Los ajustes del potenciador en el servidor no son válidos.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'El servidor no pudo terminar esto ($code).';
+  }
 }

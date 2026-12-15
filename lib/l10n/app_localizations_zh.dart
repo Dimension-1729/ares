@@ -21118,6 +21118,268 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whats_new_537_send_button_spacing => '发送按钮不再紧贴消息框边缘。';
+
+  @override
+  String get ng_booster_title => '配额加速器';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return '当某个订阅额度将在 $hours 小时内重置且仍有剩余时，网关会把该模型设为默认模型并使用高推理强度，额度用完或重置后再切换回原来的模型。';
+  }
+
+  @override
+  String get ng_booster_state_boosting => '加速中';
+
+  @override
+  String get ng_booster_state_watching => '监视中';
+
+  @override
+  String get ng_booster_state_observe => '仅观察';
+
+  @override
+  String get ng_booster_state_paused => '已暂停';
+
+  @override
+  String get ng_booster_pause => '暂停';
+
+  @override
+  String get ng_booster_resume => '恢复';
+
+  @override
+  String get ng_booster_paused_toast => '加速器已暂停。';
+
+  @override
+  String get ng_booster_resumed_toast => '加速器已恢复。';
+
+  @override
+  String get ng_booster_action_failed => '无法更改加速器，请重试。';
+
+  @override
+  String get ng_booster_unavailable => '无法加载配额加速器。';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return '正在使用 $model（推理强度：$effort）';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window：剩余 $percent%，$time 重置';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return '之后切换回 $model';
+  }
+
+  @override
+  String get ng_booster_not_run => '加速器尚未在此网关上运行。';
+
+  @override
+  String get ng_booster_observe_note => '仅观察：只记录将要执行的操作，不更改默认模型。';
+
+  @override
+  String get ng_booster_usage_stale => '用量数据缺失或已过期，因此不会开始新的加速。';
+
+  @override
+  String ng_booster_error(String message) {
+    return '上次运行报告了问题：$message';
+  }
+
+  @override
+  String get ng_booster_watched => '监视的额度';
+
+  @override
+  String get ng_booster_eligible => '就绪';
+
+  @override
+  String ng_booster_left(String percent) {
+    return '剩余 $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return '$time 重置';
+  }
+
+  @override
+  String get ng_booster_unknown => '未知';
+
+  @override
+  String get ng_booster_recent => '最近更改';
+
+  @override
+  String get ng_booster_event_start => '已加速';
+
+  @override
+  String get ng_booster_event_switch => '已切换';
+
+  @override
+  String get ng_booster_event_revert => '已恢复';
+
+  @override
+  String get ng_booster_event_abandon => '保留了你的更改';
+
+  @override
+  String get ng_booster_event_heal => '已重新应用推理强度';
+
+  @override
+  String get ng_booster_event_would => '将会加速';
+
+  @override
+  String get ng_booster_event_error => '问题';
+
+  @override
+  String get ng_boosterhost_title => '配额加速器';
+
+  @override
+  String get ng_boosterhost_intro =>
+      '通过 SSH 将配额加速器安装到此网关的服务器上，方式与服务器维护更新群聊 Core 相同。它每 5 分钟运行一次，以仅观察模式启动，只有在你开启后才会更改默认模型。要监视的额度在服务器上的设置文件中配置。';
+
+  @override
+  String get ng_boosterhost_card_body => '优先使用即将重置的订阅额度。可通过 SSH 安装、更新或开启。';
+
+  @override
+  String get ng_boosterhost_open => '设置';
+
+  @override
+  String get ng_boosterhost_not_checked => '尚未检查。“检查服务器”只会通过 SSH 连接，不会更改任何内容。';
+
+  @override
+  String get ng_boosterhost_check => '检查服务器';
+
+  @override
+  String get ng_boosterhost_install => '安装';
+
+  @override
+  String get ng_boosterhost_update => '更新';
+
+  @override
+  String get ng_boosterhost_activate => '开启';
+
+  @override
+  String get ng_boosterhost_activate_title => '开启加速器？';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      '从现在起，当某个额度即将重置时，服务器会自行更改默认模型，之后再改回来。你可以在模型页面暂停它。';
+
+  @override
+  String get ng_boosterhost_remove => '移除';
+
+  @override
+  String get ng_boosterhost_remove_title => '移除配额加速器？';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      '会先撤销正在进行的加速，因此默认模型会恢复为原来的模型。设置和更改记录会保留在服务器上。';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return '已安装：$version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => '未安装';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return '有可用更新（$version）。';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      '此处有一份不是由 Ares 安装的副本。安装会替换它，并在服务器上保留旧副本。';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return '计划：$state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => '每 5 分钟运行一次';
+
+  @override
+  String get ng_boosterhost_sched_stopped => '已安装但未运行';
+
+  @override
+  String get ng_boosterhost_sched_missing => '未设置';
+
+  @override
+  String get ng_boosterhost_sched_unsupported => '此服务器既没有 launchd 也没有 systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return '模式：$mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => '已开启';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在监视 $count 个额度',
+      zero: '未监视任何额度',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      '在服务器的 ~/.hermes/plugin-data/model-booster/settings.json 中添加规则，以选择要监视的额度。';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return '默认模型：$model';
+  }
+
+  @override
+  String get ng_boosterhost_working => '正在服务器上处理…';
+
+  @override
+  String get ng_boosterhost_done => '已完成。';
+
+  @override
+  String get ng_boosterhost_err_connect => '无法通过 SSH 连接。请检查主机、端口、用户名、密码和指纹。';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      '这些 SSH 信息无效。请检查主机、用户名和指纹（SHA256:…）。';
+
+  @override
+  String get ng_boosterhost_err_unreachable => '服务器在该地址和端口上没有响应。';
+
+  @override
+  String get ng_boosterhost_err_host_key => '服务器的主机密钥不匹配。未发送任何内容。';
+
+  @override
+  String get ng_boosterhost_err_receipt => '服务器的回复与此请求不符，因此不做任何假设。请重新检查服务器。';
+
+  @override
+  String get ng_boosterhost_err_hermes => '在服务器上此帐户的主文件夹中找不到 Hermes。';
+
+  @override
+  String get ng_boosterhost_err_busy => '服务器上正在进行另一项加速器更改。请稍后再试。';
+
+  @override
+  String get ng_boosterhost_err_enable => '插件已复制，但 Hermes 无法启用它。';
+
+  @override
+  String get ng_boosterhost_err_import => '无法用此服务器的 Hermes Python 启动插件。未做任何更改。';
+
+  @override
+  String get ng_boosterhost_err_not_installed => '此服务器上未安装加速器。';
+
+  @override
+  String get ng_boosterhost_err_settings => '服务器上的加速器设置无效。';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return '服务器无法完成此操作（$code）。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42234,6 +42496,268 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get whats_new_537_send_button_spacing => '发送按钮不再紧贴消息框边缘。';
+
+  @override
+  String get ng_booster_title => '配额加速器';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return '当某个订阅额度将在 $hours 小时内重置且仍有剩余时，网关会把该模型设为默认模型并使用高推理强度，额度用完或重置后再切换回原来的模型。';
+  }
+
+  @override
+  String get ng_booster_state_boosting => '加速中';
+
+  @override
+  String get ng_booster_state_watching => '监视中';
+
+  @override
+  String get ng_booster_state_observe => '仅观察';
+
+  @override
+  String get ng_booster_state_paused => '已暂停';
+
+  @override
+  String get ng_booster_pause => '暂停';
+
+  @override
+  String get ng_booster_resume => '恢复';
+
+  @override
+  String get ng_booster_paused_toast => '加速器已暂停。';
+
+  @override
+  String get ng_booster_resumed_toast => '加速器已恢复。';
+
+  @override
+  String get ng_booster_action_failed => '无法更改加速器，请重试。';
+
+  @override
+  String get ng_booster_unavailable => '无法加载配额加速器。';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return '正在使用 $model（推理强度：$effort）';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window：剩余 $percent%，$time 重置';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return '之后切换回 $model';
+  }
+
+  @override
+  String get ng_booster_not_run => '加速器尚未在此网关上运行。';
+
+  @override
+  String get ng_booster_observe_note => '仅观察：只记录将要执行的操作，不更改默认模型。';
+
+  @override
+  String get ng_booster_usage_stale => '用量数据缺失或已过期，因此不会开始新的加速。';
+
+  @override
+  String ng_booster_error(String message) {
+    return '上次运行报告了问题：$message';
+  }
+
+  @override
+  String get ng_booster_watched => '监视的额度';
+
+  @override
+  String get ng_booster_eligible => '就绪';
+
+  @override
+  String ng_booster_left(String percent) {
+    return '剩余 $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return '$time 重置';
+  }
+
+  @override
+  String get ng_booster_unknown => '未知';
+
+  @override
+  String get ng_booster_recent => '最近更改';
+
+  @override
+  String get ng_booster_event_start => '已加速';
+
+  @override
+  String get ng_booster_event_switch => '已切换';
+
+  @override
+  String get ng_booster_event_revert => '已恢复';
+
+  @override
+  String get ng_booster_event_abandon => '保留了你的更改';
+
+  @override
+  String get ng_booster_event_heal => '已重新应用推理强度';
+
+  @override
+  String get ng_booster_event_would => '将会加速';
+
+  @override
+  String get ng_booster_event_error => '问题';
+
+  @override
+  String get ng_boosterhost_title => '配额加速器';
+
+  @override
+  String get ng_boosterhost_intro =>
+      '通过 SSH 将配额加速器安装到此网关的服务器上，方式与服务器维护更新群聊 Core 相同。它每 5 分钟运行一次，以仅观察模式启动，只有在你开启后才会更改默认模型。要监视的额度在服务器上的设置文件中配置。';
+
+  @override
+  String get ng_boosterhost_card_body => '优先使用即将重置的订阅额度。可通过 SSH 安装、更新或开启。';
+
+  @override
+  String get ng_boosterhost_open => '设置';
+
+  @override
+  String get ng_boosterhost_not_checked => '尚未检查。“检查服务器”只会通过 SSH 连接，不会更改任何内容。';
+
+  @override
+  String get ng_boosterhost_check => '检查服务器';
+
+  @override
+  String get ng_boosterhost_install => '安装';
+
+  @override
+  String get ng_boosterhost_update => '更新';
+
+  @override
+  String get ng_boosterhost_activate => '开启';
+
+  @override
+  String get ng_boosterhost_activate_title => '开启加速器？';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      '从现在起，当某个额度即将重置时，服务器会自行更改默认模型，之后再改回来。你可以在模型页面暂停它。';
+
+  @override
+  String get ng_boosterhost_remove => '移除';
+
+  @override
+  String get ng_boosterhost_remove_title => '移除配额加速器？';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      '会先撤销正在进行的加速，因此默认模型会恢复为原来的模型。设置和更改记录会保留在服务器上。';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return '已安装：$version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => '未安装';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return '有可用更新（$version）。';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      '此处有一份不是由 Ares 安装的副本。安装会替换它，并在服务器上保留旧副本。';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return '计划：$state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => '每 5 分钟运行一次';
+
+  @override
+  String get ng_boosterhost_sched_stopped => '已安装但未运行';
+
+  @override
+  String get ng_boosterhost_sched_missing => '未设置';
+
+  @override
+  String get ng_boosterhost_sched_unsupported => '此服务器既没有 launchd 也没有 systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return '模式：$mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => '已开启';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在监视 $count 个额度',
+      zero: '未监视任何额度',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      '在服务器的 ~/.hermes/plugin-data/model-booster/settings.json 中添加规则，以选择要监视的额度。';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return '默认模型：$model';
+  }
+
+  @override
+  String get ng_boosterhost_working => '正在服务器上处理…';
+
+  @override
+  String get ng_boosterhost_done => '已完成。';
+
+  @override
+  String get ng_boosterhost_err_connect => '无法通过 SSH 连接。请检查主机、端口、用户名、密码和指纹。';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      '这些 SSH 信息无效。请检查主机、用户名和指纹（SHA256:…）。';
+
+  @override
+  String get ng_boosterhost_err_unreachable => '服务器在该地址和端口上没有响应。';
+
+  @override
+  String get ng_boosterhost_err_host_key => '服务器的主机密钥不匹配。未发送任何内容。';
+
+  @override
+  String get ng_boosterhost_err_receipt => '服务器的回复与此请求不符，因此不做任何假设。请重新检查服务器。';
+
+  @override
+  String get ng_boosterhost_err_hermes => '在服务器上此帐户的主文件夹中找不到 Hermes。';
+
+  @override
+  String get ng_boosterhost_err_busy => '服务器上正在进行另一项加速器更改。请稍后再试。';
+
+  @override
+  String get ng_boosterhost_err_enable => '插件已复制，但 Hermes 无法启用它。';
+
+  @override
+  String get ng_boosterhost_err_import => '无法用此服务器的 Hermes Python 启动插件。未做任何更改。';
+
+  @override
+  String get ng_boosterhost_err_not_installed => '此服务器上未安装加速器。';
+
+  @override
+  String get ng_boosterhost_err_settings => '服务器上的加速器设置无效。';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return '服务器无法完成此操作（$code）。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -63361,4 +63885,266 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get whats_new_537_send_button_spacing => '傳送按鈕不再緊貼訊息框邊緣。';
+
+  @override
+  String get ng_booster_title => '配額加速器';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return '當某個訂閱額度將在 $hours 小時內重設且仍有剩餘時，閘道會把該模型設為預設模型並使用高推理強度，額度用完或重設後再切換回原來的模型。';
+  }
+
+  @override
+  String get ng_booster_state_boosting => '加速中';
+
+  @override
+  String get ng_booster_state_watching => '監視中';
+
+  @override
+  String get ng_booster_state_observe => '僅觀察';
+
+  @override
+  String get ng_booster_state_paused => '已暫停';
+
+  @override
+  String get ng_booster_pause => '暫停';
+
+  @override
+  String get ng_booster_resume => '繼續';
+
+  @override
+  String get ng_booster_paused_toast => '加速器已暫停。';
+
+  @override
+  String get ng_booster_resumed_toast => '加速器已繼續。';
+
+  @override
+  String get ng_booster_action_failed => '無法變更加速器，請再試一次。';
+
+  @override
+  String get ng_booster_unavailable => '無法載入配額加速器。';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return '正在使用 $model（推理強度：$effort）';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window：剩餘 $percent%，$time 重設';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return '之後切換回 $model';
+  }
+
+  @override
+  String get ng_booster_not_run => '加速器尚未在此閘道上執行。';
+
+  @override
+  String get ng_booster_observe_note => '僅觀察：只記錄將要執行的操作，不變更預設模型。';
+
+  @override
+  String get ng_booster_usage_stale => '用量資料缺失或已過期，因此不會開始新的加速。';
+
+  @override
+  String ng_booster_error(String message) {
+    return '上次執行回報了問題：$message';
+  }
+
+  @override
+  String get ng_booster_watched => '監視的額度';
+
+  @override
+  String get ng_booster_eligible => '就緒';
+
+  @override
+  String ng_booster_left(String percent) {
+    return '剩餘 $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return '$time 重設';
+  }
+
+  @override
+  String get ng_booster_unknown => '未知';
+
+  @override
+  String get ng_booster_recent => '最近變更';
+
+  @override
+  String get ng_booster_event_start => '已加速';
+
+  @override
+  String get ng_booster_event_switch => '已切換';
+
+  @override
+  String get ng_booster_event_revert => '已還原';
+
+  @override
+  String get ng_booster_event_abandon => '保留了你的變更';
+
+  @override
+  String get ng_booster_event_heal => '已重新套用推理強度';
+
+  @override
+  String get ng_booster_event_would => '將會加速';
+
+  @override
+  String get ng_booster_event_error => '問題';
+
+  @override
+  String get ng_boosterhost_title => '配額加速器';
+
+  @override
+  String get ng_boosterhost_intro =>
+      '透過 SSH 將配額加速器安裝到此閘道的伺服器上，方式與伺服器維護更新群組聊天 Core 相同。它每 5 分鐘執行一次，以僅觀察模式啟動，只有在你開啟後才會變更預設模型。要監視的額度在伺服器上的設定檔中設定。';
+
+  @override
+  String get ng_boosterhost_card_body => '優先使用即將重設的訂閱額度。可透過 SSH 安裝、更新或開啟。';
+
+  @override
+  String get ng_boosterhost_open => '設定';
+
+  @override
+  String get ng_boosterhost_not_checked => '尚未檢查。「檢查伺服器」只會透過 SSH 連線，不會變更任何內容。';
+
+  @override
+  String get ng_boosterhost_check => '檢查伺服器';
+
+  @override
+  String get ng_boosterhost_install => '安裝';
+
+  @override
+  String get ng_boosterhost_update => '更新';
+
+  @override
+  String get ng_boosterhost_activate => '開啟';
+
+  @override
+  String get ng_boosterhost_activate_title => '開啟加速器？';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      '從現在起，當某個額度即將重設時，伺服器會自行變更預設模型，之後再改回來。你可以在模型頁面暫停它。';
+
+  @override
+  String get ng_boosterhost_remove => '移除';
+
+  @override
+  String get ng_boosterhost_remove_title => '移除配額加速器？';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      '會先撤銷進行中的加速，因此預設模型會恢復為原來的模型。設定和變更記錄會保留在伺服器上。';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return '已安裝：$version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => '未安裝';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return '有可用更新（$version）。';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      '此處有一份不是由 Ares 安裝的副本。安裝會取代它，並在伺服器上保留舊副本。';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return '排程：$state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => '每 5 分鐘執行一次';
+
+  @override
+  String get ng_boosterhost_sched_stopped => '已安裝但未執行';
+
+  @override
+  String get ng_boosterhost_sched_missing => '未設定';
+
+  @override
+  String get ng_boosterhost_sched_unsupported => '此伺服器既沒有 launchd 也沒有 systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return '模式：$mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => '已開啟';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在監視 $count 個額度',
+      zero: '未監視任何額度',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      '在伺服器的 ~/.hermes/plugin-data/model-booster/settings.json 中新增規則，以選擇要監視的額度。';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return '預設模型：$model';
+  }
+
+  @override
+  String get ng_boosterhost_working => '正在伺服器上處理…';
+
+  @override
+  String get ng_boosterhost_done => '已完成。';
+
+  @override
+  String get ng_boosterhost_err_connect => '無法透過 SSH 連線。請檢查主機、連接埠、使用者名稱、密碼和指紋。';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      '這些 SSH 資訊無效。請檢查主機、使用者名稱和指紋（SHA256:…）。';
+
+  @override
+  String get ng_boosterhost_err_unreachable => '伺服器在該位址和連接埠上沒有回應。';
+
+  @override
+  String get ng_boosterhost_err_host_key => '伺服器的主機金鑰不符。未傳送任何內容。';
+
+  @override
+  String get ng_boosterhost_err_receipt => '伺服器的回覆與此要求不符，因此不做任何假設。請重新檢查伺服器。';
+
+  @override
+  String get ng_boosterhost_err_hermes => '在伺服器上此帳戶的主資料夾中找不到 Hermes。';
+
+  @override
+  String get ng_boosterhost_err_busy => '伺服器上正在進行另一項加速器變更。請稍後再試。';
+
+  @override
+  String get ng_boosterhost_err_enable => '外掛已複製，但 Hermes 無法啟用它。';
+
+  @override
+  String get ng_boosterhost_err_import => '無法用此伺服器的 Hermes Python 啟動外掛。未做任何變更。';
+
+  @override
+  String get ng_boosterhost_err_not_installed => '此伺服器上未安裝加速器。';
+
+  @override
+  String get ng_boosterhost_err_settings => '伺服器上的加速器設定無效。';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return '伺服器無法完成此操作（$code）。';
+  }
 }

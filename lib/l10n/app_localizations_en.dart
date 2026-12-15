@@ -22218,4 +22218,284 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_537_send_button_spacing =>
       'The send button no longer touches the edge of the message box.';
+
+  @override
+  String get ng_booster_title => 'Quota booster';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'When a subscription allowance resets within $hours h and still has quota left, the gateway makes that model the default at high effort, then switches back when the allowance runs out or resets.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'Boosting';
+
+  @override
+  String get ng_booster_state_watching => 'Watching';
+
+  @override
+  String get ng_booster_state_observe => 'Observe only';
+
+  @override
+  String get ng_booster_state_paused => 'Paused';
+
+  @override
+  String get ng_booster_pause => 'Pause';
+
+  @override
+  String get ng_booster_resume => 'Resume';
+
+  @override
+  String get ng_booster_paused_toast => 'Booster paused.';
+
+  @override
+  String get ng_booster_resumed_toast => 'Booster resumed.';
+
+  @override
+  String get ng_booster_action_failed =>
+      'Couldn\'t change the booster. Try again.';
+
+  @override
+  String get ng_booster_unavailable => 'Couldn\'t load the quota booster.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return 'Using $model at $effort effort';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: $percent% left, resets $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'Then back to $model';
+  }
+
+  @override
+  String get ng_booster_not_run =>
+      'The booster hasn\'t run on this gateway yet.';
+
+  @override
+  String get ng_booster_observe_note =>
+      'Observe only: it logs what it would do and leaves the default model alone.';
+
+  @override
+  String get ng_booster_usage_stale =>
+      'Usage data is missing or out of date, so no new boost will start.';
+
+  @override
+  String ng_booster_error(String message) {
+    return 'Last run reported a problem: $message';
+  }
+
+  @override
+  String get ng_booster_watched => 'Watched allowances';
+
+  @override
+  String get ng_booster_eligible => 'Ready';
+
+  @override
+  String ng_booster_left(String percent) {
+    return '$percent% left';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'resets $time';
+  }
+
+  @override
+  String get ng_booster_unknown => 'unknown';
+
+  @override
+  String get ng_booster_recent => 'Recent changes';
+
+  @override
+  String get ng_booster_event_start => 'Boosted';
+
+  @override
+  String get ng_booster_event_switch => 'Switched';
+
+  @override
+  String get ng_booster_event_revert => 'Restored';
+
+  @override
+  String get ng_booster_event_abandon => 'Kept your change';
+
+  @override
+  String get ng_booster_event_heal => 'Effort reapplied';
+
+  @override
+  String get ng_booster_event_would => 'Would boost';
+
+  @override
+  String get ng_booster_event_error => 'Problem';
+
+  @override
+  String get ng_boosterhost_title => 'Quota booster';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'Installs the quota booster on this gateway\'s server over SSH, the same way Server maintenance updates the group-chat Core. It runs every 5 minutes, starts in observe mode, and only changes the default model after you switch it on. The allowances it watches are set in its settings file on the server.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'Uses subscription allowances that are about to reset. Install, update or switch it on over SSH.';
+
+  @override
+  String get ng_boosterhost_open => 'Set up';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'Not checked yet. Check connects over SSH and changes nothing.';
+
+  @override
+  String get ng_boosterhost_check => 'Check server';
+
+  @override
+  String get ng_boosterhost_install => 'Install';
+
+  @override
+  String get ng_boosterhost_update => 'Update';
+
+  @override
+  String get ng_boosterhost_activate => 'Switch on';
+
+  @override
+  String get ng_boosterhost_activate_title => 'Switch the booster on?';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      'From now on the server changes its own default model while an allowance is about to reset, and changes it back afterwards. You can pause it on the Models page.';
+
+  @override
+  String get ng_boosterhost_remove => 'Remove';
+
+  @override
+  String get ng_boosterhost_remove_title => 'Remove the quota booster?';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      'Any active boost is undone first, so the default model goes back to what it was. Its settings and change log stay on the server.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'Installed: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => 'Not installed';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'An update is available ($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'A copy that Ares didn\'t install is there. Installing replaces it and keeps the old copy on the server.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'Schedule: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => 'runs every 5 minutes';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'installed but not running';
+
+  @override
+  String get ng_boosterhost_sched_missing => 'not set up';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'this server has neither launchd nor systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'Mode: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => 'Active';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Watching $count allowances',
+      one: 'Watching 1 allowance',
+      zero: 'No allowances watched',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      'Add rules to ~/.hermes/plugin-data/model-booster/settings.json on the server to choose which allowances it watches.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return 'Default model: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'Working on the server…';
+
+  @override
+  String get ng_boosterhost_done => 'Done.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'Couldn\'t connect over SSH. Check the host, port, username, password and fingerprint.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'Those SSH details aren\'t valid. Check the host, username and fingerprint (SHA256:…).';
+
+  @override
+  String get ng_boosterhost_err_unreachable =>
+      'The server didn\'t answer on that address and port.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      'The server\'s host key doesn\'t match. Nothing was sent.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'The server\'s reply didn\'t match this request, so nothing is assumed. Check the server again.';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'Hermes wasn\'t found in this account\'s home folder on the server.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'Another booster change is running on the server. Try again in a moment.';
+
+  @override
+  String get ng_boosterhost_err_enable =>
+      'The plugin was copied, but Hermes couldn\'t enable it.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'The plugin couldn\'t start with this server\'s Hermes Python. Nothing was changed.';
+
+  @override
+  String get ng_boosterhost_err_not_installed =>
+      'The booster isn\'t installed on this server.';
+
+  @override
+  String get ng_boosterhost_err_settings =>
+      'The booster\'s settings on the server aren\'t valid.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'The server couldn\'t finish this ($code).';
+  }
 }

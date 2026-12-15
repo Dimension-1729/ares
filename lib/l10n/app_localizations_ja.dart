@@ -21585,4 +21585,274 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whats_new_537_send_button_spacing => '送信ボタンがメッセージ欄の枠に触れなくなりました。';
+
+  @override
+  String get ng_booster_title => 'クォータブースター';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'サブスクリプションの利用枠が $hours 時間以内にリセットされ、まだ残量がある場合、ゲートウェイはそのモデルを高い推論レベルで既定モデルにし、枠を使い切るかリセットされると元に戻します。';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'ブースト中';
+
+  @override
+  String get ng_booster_state_watching => '監視中';
+
+  @override
+  String get ng_booster_state_observe => '監視のみ';
+
+  @override
+  String get ng_booster_state_paused => '一時停止中';
+
+  @override
+  String get ng_booster_pause => '一時停止';
+
+  @override
+  String get ng_booster_resume => '再開';
+
+  @override
+  String get ng_booster_paused_toast => 'ブースターを一時停止しました。';
+
+  @override
+  String get ng_booster_resumed_toast => 'ブースターを再開しました。';
+
+  @override
+  String get ng_booster_action_failed => 'ブースターを変更できませんでした。もう一度お試しください。';
+
+  @override
+  String get ng_booster_unavailable => 'クォータブースターを読み込めませんでした。';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return '$model（推論レベル: $effort）を使用中';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: 残り $percent%、リセット $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'その後 $model に戻ります';
+  }
+
+  @override
+  String get ng_booster_not_run => 'このゲートウェイではブースターはまだ実行されていません。';
+
+  @override
+  String get ng_booster_observe_note => '監視のみ: 実行内容を記録するだけで、既定モデルは変更しません。';
+
+  @override
+  String get ng_booster_usage_stale => '使用状況データがないか古いため、新しいブーストは開始されません。';
+
+  @override
+  String ng_booster_error(String message) {
+    return '前回の実行で問題が報告されました: $message';
+  }
+
+  @override
+  String get ng_booster_watched => '監視中の利用枠';
+
+  @override
+  String get ng_booster_eligible => '準備完了';
+
+  @override
+  String ng_booster_left(String percent) {
+    return '残り $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'リセット $time';
+  }
+
+  @override
+  String get ng_booster_unknown => '不明';
+
+  @override
+  String get ng_booster_recent => '最近の変更';
+
+  @override
+  String get ng_booster_event_start => 'ブースト';
+
+  @override
+  String get ng_booster_event_switch => '切り替え';
+
+  @override
+  String get ng_booster_event_revert => '復元';
+
+  @override
+  String get ng_booster_event_abandon => 'あなたの変更を維持';
+
+  @override
+  String get ng_booster_event_heal => '推論レベルを再適用';
+
+  @override
+  String get ng_booster_event_would => 'ブースト予定';
+
+  @override
+  String get ng_booster_event_error => '問題';
+
+  @override
+  String get ng_boosterhost_title => 'クォータブースター';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'Server maintenance がグループチャットの Core を更新するのと同じ方法で、このゲートウェイのサーバーに SSH でクォータブースターをインストールします。5 分ごとに実行され、監視のみモードで始まり、オンにするまで既定モデルは変更しません。監視する利用枠はサーバー上の設定ファイルで指定します。';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'まもなくリセットされるサブスクリプションの利用枠を先に使います。SSH でインストール、更新、オンにできます。';
+
+  @override
+  String get ng_boosterhost_open => '設定';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'まだ確認していません。「サーバーを確認」は SSH で接続するだけで何も変更しません。';
+
+  @override
+  String get ng_boosterhost_check => 'サーバーを確認';
+
+  @override
+  String get ng_boosterhost_install => 'インストール';
+
+  @override
+  String get ng_boosterhost_update => '更新';
+
+  @override
+  String get ng_boosterhost_activate => 'オンにする';
+
+  @override
+  String get ng_boosterhost_activate_title => 'ブースターをオンにしますか？';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      '今後、利用枠のリセットが近づくとサーバーが自分で既定モデルを切り替え、その後元に戻します。モデルページで一時停止できます。';
+
+  @override
+  String get ng_boosterhost_remove => '削除';
+
+  @override
+  String get ng_boosterhost_remove_title => 'クォータブースターを削除しますか？';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      '実行中のブーストを先に元に戻すので、既定モデルは以前のものに戻ります。設定と変更ログはサーバーに残ります。';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'インストール済み: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => '未インストール';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'アップデートがあります ($version)。';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'Ares 以外でインストールされたコピーがあります。インストールすると置き換え、古いコピーはサーバーに残します。';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'スケジュール: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => '5 分ごとに実行';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'インストール済みだが停止中';
+
+  @override
+  String get ng_boosterhost_sched_missing => '未設定';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'このサーバーには launchd も systemd もありません';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'モード: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => '有効';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件の利用枠を監視中',
+      zero: '監視中の利用枠なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      '監視する利用枠を選ぶには、サーバーの ~/.hermes/plugin-data/model-booster/settings.json にルールを追加してください。';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return '既定モデル: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'サーバーで処理中…';
+
+  @override
+  String get ng_boosterhost_done => '完了しました。';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'SSH で接続できませんでした。ホスト、ポート、ユーザー名、パスワード、フィンガープリントを確認してください。';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'SSH の入力内容が正しくありません。ホスト、ユーザー名、フィンガープリント (SHA256:…) を確認してください。';
+
+  @override
+  String get ng_boosterhost_err_unreachable => 'そのアドレスとポートでサーバーが応答しませんでした。';
+
+  @override
+  String get ng_boosterhost_err_host_key => 'サーバーのホストキーが一致しません。何も送信していません。';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'サーバーの応答がこのリクエストと一致しないため、何も前提にしていません。もう一度サーバーを確認してください。';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'サーバー上のこのアカウントのホームフォルダーに Hermes が見つかりませんでした。';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'サーバーで別のブースター変更を実行中です。少ししてからもう一度お試しください。';
+
+  @override
+  String get ng_boosterhost_err_enable => 'プラグインはコピーしましたが、Hermes で有効にできませんでした。';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'このサーバーの Hermes Python でプラグインを起動できませんでした。何も変更していません。';
+
+  @override
+  String get ng_boosterhost_err_not_installed => 'このサーバーにはブースターがインストールされていません。';
+
+  @override
+  String get ng_boosterhost_err_settings => 'サーバー上のブースター設定が正しくありません。';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'サーバーで完了できませんでした ($code)。';
+  }
 }

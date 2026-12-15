@@ -22200,4 +22200,285 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_537_send_button_spacing =>
       'لم يعد زر الإرسال يلامس حافة مربع الرسالة.';
+
+  @override
+  String get ng_booster_title => 'معزّز الحصة';
+
+  @override
+  String ng_booster_intro(int hours) {
+    return 'عندما تُعاد حصة اشتراك خلال $hours ساعة ولا يزال فيها رصيد، تجعل البوابة ذلك النموذج هو الافتراضي بجهد مرتفع، ثم تعود إلى السابق عند نفاد الحصة أو إعادة ضبطها.';
+  }
+
+  @override
+  String get ng_booster_state_boosting => 'تعزيز نشط';
+
+  @override
+  String get ng_booster_state_watching => 'مراقبة';
+
+  @override
+  String get ng_booster_state_observe => 'مراقبة فقط';
+
+  @override
+  String get ng_booster_state_paused => 'متوقف مؤقتًا';
+
+  @override
+  String get ng_booster_pause => 'إيقاف مؤقت';
+
+  @override
+  String get ng_booster_resume => 'استئناف';
+
+  @override
+  String get ng_booster_paused_toast => 'تم إيقاف المعزّز مؤقتًا.';
+
+  @override
+  String get ng_booster_resumed_toast => 'تم استئناف المعزّز.';
+
+  @override
+  String get ng_booster_action_failed => 'تعذّر تغيير المعزّز. حاول مرة أخرى.';
+
+  @override
+  String get ng_booster_unavailable => 'تعذّر تحميل معزّز الحصة.';
+
+  @override
+  String ng_booster_active(String model, String effort) {
+    return 'يستخدم $model بجهد $effort';
+  }
+
+  @override
+  String ng_booster_active_reason(String window, String percent, String time) {
+    return '$window: المتبقي $percent%، إعادة الضبط $time';
+  }
+
+  @override
+  String ng_booster_returns_to(String model) {
+    return 'ثم العودة إلى $model';
+  }
+
+  @override
+  String get ng_booster_not_run => 'لم يعمل المعزّز على هذه البوابة بعد.';
+
+  @override
+  String get ng_booster_observe_note =>
+      'مراقبة فقط: يسجّل ما كان سيفعله ولا يغيّر النموذج الافتراضي.';
+
+  @override
+  String get ng_booster_usage_stale =>
+      'بيانات الاستخدام مفقودة أو قديمة، لذا لن يبدأ أي تعزيز جديد.';
+
+  @override
+  String ng_booster_error(String message) {
+    return 'أبلغ التشغيل الأخير عن مشكلة: $message';
+  }
+
+  @override
+  String get ng_booster_watched => 'الحصص المراقبة';
+
+  @override
+  String get ng_booster_eligible => 'جاهز';
+
+  @override
+  String ng_booster_left(String percent) {
+    return 'المتبقي $percent%';
+  }
+
+  @override
+  String ng_booster_resets(String time) {
+    return 'إعادة الضبط $time';
+  }
+
+  @override
+  String get ng_booster_unknown => 'غير معروف';
+
+  @override
+  String get ng_booster_recent => 'التغييرات الأخيرة';
+
+  @override
+  String get ng_booster_event_start => 'تم التعزيز';
+
+  @override
+  String get ng_booster_event_switch => 'تم التبديل';
+
+  @override
+  String get ng_booster_event_revert => 'تمت الاستعادة';
+
+  @override
+  String get ng_booster_event_abandon => 'تم الإبقاء على تغييرك';
+
+  @override
+  String get ng_booster_event_heal => 'أُعيد تطبيق الجهد';
+
+  @override
+  String get ng_booster_event_would => 'كان سيعزّز';
+
+  @override
+  String get ng_booster_event_error => 'مشكلة';
+
+  @override
+  String get ng_boosterhost_title => 'معزّز الحصة';
+
+  @override
+  String get ng_boosterhost_intro =>
+      'يثبّت معزّز الحصة على خادم هذه البوابة عبر SSH، بالطريقة نفسها التي تحدّث بها صيانة الخادم Core الدردشة الجماعية. يعمل كل 5 دقائق ويبدأ في وضع المراقبة فقط، ولا يغيّر النموذج الافتراضي إلا بعد تشغيله. تُحدَّد الحصص التي يراقبها في ملف إعداداته على الخادم.';
+
+  @override
+  String get ng_boosterhost_card_body =>
+      'يستخدم أولًا حصص الاشتراك التي ستُعاد قريبًا. ثبّته أو حدّثه أو شغّله عبر SSH.';
+
+  @override
+  String get ng_boosterhost_open => 'إعداد';
+
+  @override
+  String get ng_boosterhost_not_checked =>
+      'لم يُفحص بعد. «فحص الخادم» يتصل عبر SSH ولا يغيّر شيئًا.';
+
+  @override
+  String get ng_boosterhost_check => 'فحص الخادم';
+
+  @override
+  String get ng_boosterhost_install => 'تثبيت';
+
+  @override
+  String get ng_boosterhost_update => 'تحديث';
+
+  @override
+  String get ng_boosterhost_activate => 'تشغيل';
+
+  @override
+  String get ng_boosterhost_activate_title => 'تشغيل المعزّز؟';
+
+  @override
+  String get ng_boosterhost_activate_body =>
+      'من الآن يغيّر الخادم نموذجه الافتراضي بنفسه عندما تقترب إعادة ضبط حصة، ثم يعيده بعد ذلك. يمكنك إيقافه مؤقتًا من صفحة النماذج.';
+
+  @override
+  String get ng_boosterhost_remove => 'إزالة';
+
+  @override
+  String get ng_boosterhost_remove_title => 'إزالة معزّز الحصة؟';
+
+  @override
+  String get ng_boosterhost_remove_body =>
+      'يُلغى أي تعزيز نشط أولًا، فيعود النموذج الافتراضي إلى ما كان عليه. تبقى إعداداته وسجل تغييراته على الخادم.';
+
+  @override
+  String ng_boosterhost_installed(String version) {
+    return 'مثبّت: $version';
+  }
+
+  @override
+  String get ng_boosterhost_not_installed => 'غير مثبّت';
+
+  @override
+  String ng_boosterhost_update_available(String version) {
+    return 'يتوفر تحديث ($version).';
+  }
+
+  @override
+  String get ng_boosterhost_unmanaged =>
+      'توجد نسخة لم يثبّتها Ares. التثبيت يستبدلها ويحتفظ بالنسخة القديمة على الخادم.';
+
+  @override
+  String ng_boosterhost_schedule(String state) {
+    return 'الجدولة: $state';
+  }
+
+  @override
+  String get ng_boosterhost_sched_loaded => 'يعمل كل 5 دقائق';
+
+  @override
+  String get ng_boosterhost_sched_stopped => 'مثبّت لكنه لا يعمل';
+
+  @override
+  String get ng_boosterhost_sched_missing => 'غير معدّ';
+
+  @override
+  String get ng_boosterhost_sched_unsupported =>
+      'لا يحتوي هذا الخادم على launchd ولا systemd';
+
+  @override
+  String ng_boosterhost_mode(String mode) {
+    return 'الوضع: $mode';
+  }
+
+  @override
+  String get ng_boosterhost_mode_active => 'نشط';
+
+  @override
+  String ng_boosterhost_rules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يراقب $count حصة',
+      many: 'يراقب $count حصة',
+      few: 'يراقب $count حصص',
+      two: 'يراقب حصتين',
+      one: 'يراقب حصة واحدة',
+      zero: 'لا توجد حصص مراقبة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ng_boosterhost_no_rules =>
+      'أضف قواعد في ‎~/.hermes/plugin-data/model-booster/settings.json على الخادم لاختيار الحصص المراقبة.';
+
+  @override
+  String ng_boosterhost_main_model(String model) {
+    return 'النموذج الافتراضي: $model';
+  }
+
+  @override
+  String get ng_boosterhost_working => 'جارٍ العمل على الخادم…';
+
+  @override
+  String get ng_boosterhost_done => 'تم.';
+
+  @override
+  String get ng_boosterhost_err_connect =>
+      'تعذّر الاتصال عبر SSH. تحقّق من المضيف والمنفذ واسم المستخدم وكلمة المرور والبصمة.';
+
+  @override
+  String get ng_boosterhost_err_details =>
+      'بيانات SSH هذه غير صالحة. تحقّق من المضيف واسم المستخدم والبصمة (SHA256:…).';
+
+  @override
+  String get ng_boosterhost_err_unreachable =>
+      'لم يستجب الخادم على هذا العنوان والمنفذ.';
+
+  @override
+  String get ng_boosterhost_err_host_key =>
+      'مفتاح مضيف الخادم غير مطابق. لم يُرسل شيء.';
+
+  @override
+  String get ng_boosterhost_err_receipt =>
+      'ردّ الخادم لا يطابق هذا الطلب، لذا لا يُفترض شيء. افحص الخادم مرة أخرى.';
+
+  @override
+  String get ng_boosterhost_err_hermes =>
+      'لم يُعثر على Hermes في المجلد الرئيسي لهذا الحساب على الخادم.';
+
+  @override
+  String get ng_boosterhost_err_busy =>
+      'يجري تغيير آخر للمعزّز على الخادم. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get ng_boosterhost_err_enable =>
+      'نُسخت الإضافة، لكن Hermes لم يتمكن من تفعيلها.';
+
+  @override
+  String get ng_boosterhost_err_import =>
+      'تعذّر تشغيل الإضافة باستخدام Python الخاص بـ Hermes على هذا الخادم. لم يتغيّر شيء.';
+
+  @override
+  String get ng_boosterhost_err_not_installed =>
+      'المعزّز غير مثبّت على هذا الخادم.';
+
+  @override
+  String get ng_boosterhost_err_settings =>
+      'إعدادات المعزّز على الخادم غير صالحة.';
+
+  @override
+  String ng_boosterhost_err_other(String code) {
+    return 'تعذّر على الخادم إكمال ذلك ($code).';
+  }
 }
