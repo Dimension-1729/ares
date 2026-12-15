@@ -544,11 +544,19 @@ class _NgChatViewState extends State<NgChatView>
   final _scroll = ScrollController();
   final _transcriptViewport = GlobalKey();
   final _transcriptRows = <String, GlobalKey>{};
+  static const _jumpToBottomDuration = Duration(milliseconds: 250);
+  static const _jumpToBottomCurve = Curves.decelerate;
+  static const _maxSmoothJumpViewports = 3.0;
+
   bool _followReply = true;
   // Set by _jumpToLatest: the anchor pass keeps the newest content pinned
   // to the bottom of the window instead of anchoring the latest reply's
-  // start at the top (issue #562). Cleared by user navigation.
+  // start at the top (issue #562/#563). Cleared by user navigation.
   bool _pinLatestTail = false;
+  bool _scrollingToBottom = false;
+  int _bottomScrollToken = 0;
+  bool _returningToLatest = false;
+  int _returnToLatestToken = 0;
   bool _transcriptFramePending = false;
   bool _preservingTranscript = false;
   int _transcriptNavigation = 0;
@@ -572,36 +580,99 @@ class _NgChatViewState extends State<NgChatView>
   void _pauseReplyFollowing() {
     _followReply = false;
     _pinLatestTail = false;
+    _scrollingToBottom = false;
+    _bottomScrollToken++;
     _transcriptNavigation++;
+  }
+
+  void _resumeReplyStartFollowing() {
+    _followReply = true;
+    _pinLatestTail = false;
+    _scrollingToBottom = false;
+    _bottomScrollToken++;
+  }
+
+  /// Scrolls the transcript to the true bottom (`minScrollExtent` on the
+  /// reverse list). Uses a quick smooth deceleration animation (`250ms`) for
+  /// nearby distances and falls back to an instant jump for very long jumps
+  /// (`> 3` viewports, issue #563). Guarded by [_transcriptNavigation] so user
+  /// drags mid-animation or mid-reload are never fought.
+  void _scrollToLatestBottom(int navigation) {
+    if (!mounted ||
+        navigation != _transcriptNavigation ||
+        !_pinLatestTail ||
+        !_scroll.hasClients) {
+      return;
+    }
+    final position = _scroll.position;
+    final target = position.minScrollExtent;
+    final distance = (position.pixels - target).abs();
+    if (distance <= 0.5) return;
+
+    final viewportHeight = position.viewportDimension;
+    final isVeryLongJump =
+        viewportHeight > 0 &&
+        distance > viewportHeight * _maxSmoothJumpViewports;
+    if (isVeryLongJump) {
+      _scrollingToBottom = false;
+      _bottomScrollToken++;
+      _scroll.jumpTo(target);
+      return;
+    }
+
+    if (_scrollingToBottom) return;
+    _scrollingToBottom = true;
+    final token = ++_bottomScrollToken;
+    unawaited(
+      _scroll
+          .animateTo(
+            target,
+            duration: _jumpToBottomDuration,
+            curve: _jumpToBottomCurve,
+          )
+          .whenComplete(() {
+            if (_bottomScrollToken == token) {
+              _scrollingToBottom = false;
+            }
+          }),
+    );
+  }
+
+  Future<void> _returnToLatestAndScroll(int navigation) async {
+    final token = ++_returnToLatestToken;
+    if (!_returningToLatest && mounted) {
+      setState(() => _returningToLatest = true);
+    }
+    try {
+      await chat.returnToLatest();
+    } finally {
+      if (mounted && _returnToLatestToken == token && _returningToLatest) {
+        setState(() => _returningToLatest = false);
+      }
+    }
+    // The reload may land after the reader has already navigated (e.g. swiped
+    // back up mid-fetch); only pin if nothing moved since the jump, or the
+    // stale pin yanks them to the bottom.
+    if (!mounted || navigation != _transcriptNavigation) return;
+    _scrollToLatestBottom(navigation);
   }
 
   /// Returns to the live tail and pins the viewport to the true last row.
   ///
   /// The timeline is prompt-scoped by construction, so "latest" on the
   /// scrubber names the last *prompt* — but the landing must be the newest
-  /// message, not the prompt anchor (issue #562). The history-window reload
-  /// swaps the tail page in without touching the scroll offset, so the pin
-  /// has to happen after it lands; both the scrubber dialog and the
-  /// history-window banner route through here so the two surfaces agree.
+  /// message, not the prompt anchor (issue #562/#563). Both the scrubber's
+  /// bottom arrow and the timeline dialog route through here so they agree.
   void _jumpToLatest() {
     _pauseReplyFollowing();
+    _reader.currentState?.rememberLatest();
     _followReply = true;
     _pinLatestTail = true;
     final navigation = _transcriptNavigation;
     if (chat.viewingHistoryWindow) {
-      unawaited(
-        chat.returnToLatest().then((_) {
-          // The reload may land after the reader has already navigated
-          // (e.g. swiped back up mid-fetch); only pin if nothing moved
-          // since the jump, or the stale pin yanks them to the bottom.
-          if (!mounted || navigation != _transcriptNavigation) return;
-          if (_scroll.hasClients) {
-            _scroll.jumpTo(_scroll.position.minScrollExtent);
-          }
-        }),
-      );
-    } else if (_scroll.hasClients) {
-      _scroll.jumpTo(_scroll.position.minScrollExtent);
+      unawaited(_returnToLatestAndScroll(navigation));
+    } else {
+      _scrollToLatestBottom(navigation);
     }
   }
 
@@ -673,14 +744,12 @@ class _NgChatViewState extends State<NgChatView>
       }
       if (!_scroll.hasClients || chat.transcriptItems.isEmpty) return;
       if (_followReply) {
-        if (chat.viewingHistoryWindow) return;
+        if (chat.viewingHistoryWindow || _returningToLatest) return;
         if (_pinLatestTail) {
           // Jump-to-latest lands on the newest content at the BOTTOM of the
-          // window (issue #562); the start-of-reply anchor is for streaming
-          // follow, not for returning to the live tail.
-          if (_scroll.hasClients) {
-            _scroll.jumpTo(_scroll.position.minScrollExtent);
-          }
+          // window (issue #562/#563); the start-of-reply anchor is for
+          // streaming follow, not for returning to the live tail.
+          _scrollToLatestBottom(navigation);
           return;
         }
         if (_transcriptRows[chat.transcriptItems.last.key]?.currentContext !=
@@ -1185,6 +1254,8 @@ class _NgChatViewState extends State<NgChatView>
       _composerSending = false;
       _composerAttempt = null;
       _pauseReplyFollowing();
+      _returningToLatest = false;
+      _returnToLatestToken++;
       _followReply = true;
       _transcriptRows.clear();
       _lastAnchorTailKey = chat.items.lastOrNull?.key;
@@ -2396,7 +2467,7 @@ class _NgChatViewState extends State<NgChatView>
         ngToast(context, error.message);
         return;
       }
-      _followReply = true;
+      _resumeReplyStartFollowing();
       await _sendComposerPrompt(text, withAttachments: true);
       return;
     }
@@ -2426,17 +2497,17 @@ class _NgChatViewState extends State<NgChatView>
       _input.clear();
       switch (choice) {
         case 'steer':
-          _followReply = true;
+          _resumeReplyStartFollowing();
           await chat.steer(text);
         case 'queue':
           chat.enqueue(text);
         case 'stop':
-          _followReply = true;
+          _resumeReplyStartFollowing();
           await chat.stopAndSend(text);
       }
       return;
     }
-    _followReply = true;
+    _resumeReplyStartFollowing();
     await _sendComposerPrompt(text);
   }
 
@@ -4172,7 +4243,7 @@ class _NgChatViewState extends State<NgChatView>
   /// the prompt comes back to an empty composer so the person can send it
   /// deliberately, and newer typing is never replaced.
   Future<void> _retry() async {
-    _followReply = true;
+    _resumeReplyStartFollowing();
     final owner = chat;
     final last = owner.items
         .whereType<NgUserItem>()
@@ -4558,8 +4629,9 @@ class _NgChatViewState extends State<NgChatView>
     final historyPosition = nextGenHistoryLinePosition.value;
     final historyOnLeft = historyPosition == NgHistoryLinePosition.left;
     final showHistoryLine =
-        historyPosition != NgHistoryLinePosition.off &&
-        chat.timelinePrompts.length >= ngTimelineScrubberMinPrompts;
+        (historyPosition != NgHistoryLinePosition.off &&
+            chat.timelinePrompts.length >= ngTimelineScrubberMinPrompts) ||
+        chat.viewingHistoryWindow;
     final historySpace = showHistoryLine
         ? ngTimelineScrubberInset(context, onLeft: historyOnLeft) +
               ngTimelineScrubberHitWidth +
@@ -4620,11 +4692,7 @@ class _NgChatViewState extends State<NgChatView>
       ],
       child: Column(
         children: [
-          if (chat.viewingHistoryWindow)
-            NgHistoryWindowBanner(
-              loading: chat.loadingHistory,
-              onJumpToLatest: _jumpToLatest,
-            ),
+          if (chat.viewingHistoryWindow) const NgHistoryWindowBanner(),
           Expanded(
             child: NgStickyPromptOverlay(
               scroll: _scroll,
@@ -4636,9 +4704,12 @@ class _NgChatViewState extends State<NgChatView>
                       entries: chat.timelinePrompts,
                       viewportState: viewportState,
                       loadingRowId: chat.jumpingToRowId,
+                      viewingHistoryWindow: chat.viewingHistoryWindow,
+                      loadingLatest: chat.loadingHistory || _returningToLatest,
                       onLeft: historyOnLeft,
                       onJump: (entry) =>
                           unawaited(_jumpToTimelinePrompt(entry)),
+                      onJumpToBottom: _jumpToLatest,
                     )
                   : null,
               child: NotificationListener<ScrollNotification>(
@@ -4708,8 +4779,9 @@ class _NgChatViewState extends State<NgChatView>
 
   Future<void> _jumpToTimelinePrompt(NgTimelinePrompt entry) async {
     _pauseReplyFollowing();
+    final navigation = _transcriptNavigation;
     final key = await chat.jumpToTimelinePrompt(entry);
-    if (!mounted) return;
+    if (!mounted || navigation != _transcriptNavigation) return;
     if (key == null) {
       ngToast(context, context.sharedL10n.ng_h1tt_timeline_jump_failed);
       return;

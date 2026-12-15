@@ -18818,6 +18818,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => 'Ir al más reciente';
 
   @override
+  String get ng_h1tt_jump_to_bottom => 'Ir al final';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '$loaded de $total mensajes';
   }

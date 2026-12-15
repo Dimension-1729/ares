@@ -9260,6 +9260,7 @@
   "ng_h1tt_load_more_prompts": "تحميل المزيد من المطالبات",
   "ng_h1tt_viewing_earlier_history": "عرض السجل السابق",
   "ng_h1tt_jump_to_latest": "الانتقال إلى الأحدث",
+  "ng_h1tt_jump_to_bottom": "الانتقال إلى الأسفل",
   "ng_h1tt_timeline_count": "{loaded} من {total} مطالبة",
   "@ng_h1tt_timeline_count": {
     "placeholders": {

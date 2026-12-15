@@ -18760,6 +18760,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => 'Перейти до останнього';
 
   @override
+  String get ng_h1tt_jump_to_bottom => 'Перейти вниз';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '$loaded із $total запитів';
   }

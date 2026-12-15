@@ -8314,6 +8314,7 @@
   "ng_h1tt_load_more_prompts": "Cargar más mensajes",
   "ng_h1tt_viewing_earlier_history": "Viendo historial anterior",
   "ng_h1tt_jump_to_latest": "Ir al más reciente",
+  "ng_h1tt_jump_to_bottom": "Ir al final",
   "ng_h1tt_timeline_count": "{loaded} de {total} mensajes",
   "@ng_h1tt_timeline_count": {
     "placeholders": {

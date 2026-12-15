@@ -18019,6 +18019,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => '최신으로 이동';
 
   @override
+  String get ng_h1tt_jump_to_bottom => '맨 아래로 이동';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '프롬프트 $loaded/$total개';
   }

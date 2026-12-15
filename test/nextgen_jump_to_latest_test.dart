@@ -1,7 +1,7 @@
-// Regression tests for issue #562: "Jump to latest" must land on the true
-// last message, not the last prompt anchor. The timeline is prompt-scoped by
-// construction, so the landing pin has to be explicit on both surfaces (the
-// scrubber dialog and the history-window banner).
+// Regression tests for issues #562 & #563: "Jump to latest" / "Jump to bottom"
+// must land on the true last message, not the last prompt anchor, use a smooth
+// quick scroll for nearby jumps (instant jump for >3 screens), and never bounce
+// back to the bottom if the reader swipes away mid-reload or mid-animation.
 import 'dart:async';
 import 'dart:convert';
 
@@ -171,11 +171,16 @@ _FakeDashboard _tailServingDashboard({Completer<void>? tailGate}) =>
 /// Stages a session whose last turn is a multi-bubble reply, pumps the full
 /// NextGen chat view, and returns the pieces both jump surfaces need.
 Future<({NgChatController chat, WidgetTester t})> _stageChat(
-  WidgetTester t,
-) async {
+  WidgetTester t, {
+  Completer<void>? tailGate,
+  List<Map<String, dynamic>>? initialHistory,
+}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
-  final gateway = NextGenGateway(_conn(), dashboard: _tailServingDashboard());
+  final gateway = NextGenGateway(
+    _conn(),
+    dashboard: _tailServingDashboard(tailGate: tailGate),
+  );
   final chat = NgChatController(gateway, sessionId: 's1', title: 'Jump');
   addTearDown(gateway.dispose);
   addTearDown(chat.dispose);
@@ -183,12 +188,19 @@ Future<({NgChatController chat, WidgetTester t})> _stageChat(
   // Stage the loaded tail only: the oldest prompt (row 1) stays unloaded so
   // the scrubber rail's top tap fetches /messages/around, exactly like the
   // repro's "scroll up into a history window" step.
-  chat.debugApplyHistory([
-    {'id': 3, 'role': 'user', 'content': 'Second prompt'},
-    {'id': 4, 'role': 'assistant', 'content': 'Second reply'},
-    {'id': 5, 'role': 'user', 'content': 'Third prompt'},
-    {'id': 6, 'role': 'assistant', 'content': 'Newest reply below the fold'},
-  ]);
+  chat.debugApplyHistory(
+    initialHistory ??
+        [
+          {'id': 3, 'role': 'user', 'content': 'Second prompt'},
+          {'id': 4, 'role': 'assistant', 'content': 'Second reply'},
+          {'id': 5, 'role': 'user', 'content': 'Third prompt'},
+          {
+            'id': 6,
+            'role': 'assistant',
+            'content': 'Newest reply below the fold',
+          },
+        ],
+  );
 
   await t.pumpWidget(
     MaterialApp(
@@ -266,7 +278,7 @@ void main() {
   }
 
   testWidgets(
-    'history-window banner jump lands on the newest message, not the last prompt',
+    'scrubber bottom arrow clears history window and lands on the newest message while top shows slim orientation indicator only',
     (t) async {
       final staged = await _stageChat(t);
       final chat = staged.chat;
@@ -274,19 +286,37 @@ void main() {
       await t.pumpAndSettle();
       await _enterHistoryWindow(t);
       expect(chat.viewingHistoryWindow, isTrue);
+      // Issue #563: slim orientation indicator stays, jump-to-latest button is
+      // removed in favor of the scrubber's bottom arrow.
+      expect(
+        find.byKey(const ValueKey('ng-history-window-banner')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('ng-history-jump-latest')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey('ng-timeline-jump-to-bottom')),
+        findsOneWidget,
+      );
 
       // Scroll up inside the window so the pre-jump landing offset is
       // non-trivial — the bug is precisely that the reload keeps it.
       await t.drag(
         find.byKey(const ValueKey('ng-transcript')),
-        const Offset(0, -200),
+        const Offset(0, 200),
       );
       await t.pumpAndSettle();
 
-      await t.tap(find.byKey(const ValueKey('ng-history-jump-latest')));
+      await t.tap(find.byKey(const ValueKey('ng-timeline-jump-to-bottom')));
       await t.pumpAndSettle();
 
       expect(chat.viewingHistoryWindow, isFalse);
+      expect(
+        find.byKey(const ValueKey('ng-history-window-banner')),
+        findsNothing,
+      );
       expectNewestReplyVisible(t);
     },
   );
@@ -305,7 +335,7 @@ void main() {
       // non-trivial — the bug is precisely that the reload keeps it.
       await t.drag(
         find.byKey(const ValueKey('ng-transcript')),
-        const Offset(0, -200),
+        const Offset(0, 200),
       );
       await t.pumpAndSettle();
 
@@ -326,6 +356,154 @@ void main() {
 
       expect(chat.viewingHistoryWindow, isFalse);
       expectNewestReplyVisible(t);
+    },
+  );
+
+  testWidgets(
+    'bottom arrow uses smooth animateTo for nearby jumps and does not bounce when user swipes away mid-animation',
+    (t) async {
+      final staged = await _stageChat(
+        t,
+        initialHistory: [
+          for (var i = 0; i < 6; i++) ...[
+            {'id': i * 2 + 1, 'role': 'user', 'content': 'Prompt $i'},
+            {
+              'id': i * 2 + 2,
+              'role': 'assistant',
+              'content': 'Reply $i with enough text to scroll cleanly. ' * 10,
+            },
+          ],
+        ],
+      );
+      await staged.chat.loadTimeline();
+      await t.pumpAndSettle();
+
+      final list = t.widget<ListView>(
+        find.byKey(const ValueKey('ng-transcript')),
+      );
+      final controller = list.controller!;
+      // Scroll up ~400px (well within 3 viewports) on the live tail.
+      controller.jumpTo(400);
+      await t.pumpAndSettle();
+      expect(controller.offset, closeTo(400, 1));
+
+      // Tap bottom arrow: mid-animation (60ms of 250ms) it should be moving
+      // smoothly rather than snapping instantly to 0.
+      await t.tap(find.byKey(const ValueKey('ng-timeline-jump-to-bottom')));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 60));
+      final midOffset = controller.offset;
+      expect(
+        midOffset,
+        greaterThan(0),
+        reason: 'nearby jump should animate smoothly, not jumpTo instantly',
+      );
+      expect(
+        midOffset,
+        lessThan(400),
+        reason: 'smooth scroll should already be progressing toward bottom',
+      );
+
+      // User swipes away mid-animation: must not bounce back to bottom.
+      await t.drag(
+        find.byKey(const ValueKey('ng-transcript')),
+        const Offset(0, 260),
+      );
+      await t.pumpAndSettle();
+      expect(
+        controller.offset,
+        greaterThan(100),
+        reason: 'swiping away mid-animation must cancel the bottom pin',
+      );
+
+      // Tapping bottom arrow again without interrupting lands smoothly at 0.
+      await t.tap(find.byKey(const ValueKey('ng-timeline-jump-to-bottom')));
+      await t.pumpAndSettle();
+      expect(controller.offset, controller.position.minScrollExtent);
+    },
+  );
+
+  testWidgets(
+    'swiping away mid-reload does not bounce back to bottom when tail fetch resolves',
+    (t) async {
+      final tailGate = Completer<void>();
+      final staged = await _stageChat(t, tailGate: tailGate);
+      final chat = staged.chat;
+      await chat.loadTimeline();
+      await t.pumpAndSettle();
+      await _enterHistoryWindow(t);
+      expect(chat.viewingHistoryWindow, isTrue);
+
+      final list = t.widget<ListView>(
+        find.byKey(const ValueKey('ng-transcript')),
+      );
+      final controller = list.controller!;
+      await t.drag(
+        find.byKey(const ValueKey('ng-transcript')),
+        const Offset(0, 180),
+      );
+      await t.pumpAndSettle();
+
+      // Tap bottom arrow while the tail reload is gated.
+      await t.tap(find.byKey(const ValueKey('ng-timeline-jump-to-bottom')));
+      await t.pump();
+
+      // Swipe further up mid-reload.
+      await t.drag(
+        find.byKey(const ValueKey('ng-transcript')),
+        const Offset(0, 220),
+      );
+      await t.pump();
+      final offsetBeforeResolve = controller.offset;
+      expect(offsetBeforeResolve, greaterThan(0));
+
+      // Release the reload gate: stale pin must NOT yank back to 0.
+      tailGate.complete();
+      await t.pumpAndSettle();
+      expect(
+        controller.offset,
+        greaterThan(0),
+        reason: 'mid-reload swipe must prevent stale bottom bounce',
+      );
+    },
+  );
+
+  testWidgets(
+    'bottom arrow uses instant jump for very long jumps (>3 screens)',
+    (t) async {
+      final staged = await _stageChat(
+        t,
+        initialHistory: [
+          for (var i = 0; i < 24; i++) ...[
+            {'id': i * 2 + 1, 'role': 'user', 'content': 'Long prompt $i'},
+            {
+              'id': i * 2 + 2,
+              'role': 'assistant',
+              'content': 'Long reply $i body text to make many screens. ' * 16,
+            },
+          ],
+        ],
+      );
+      await staged.chat.loadTimeline();
+      await t.pumpAndSettle();
+
+      final list = t.widget<ListView>(
+        find.byKey(const ValueKey('ng-transcript')),
+      );
+      final controller = list.controller!;
+      final farOffset = controller.position.viewportDimension * 4.5;
+      controller.jumpTo(farOffset.clamp(0, controller.position.maxScrollExtent));
+      await t.pumpAndSettle();
+      expect(
+        controller.offset,
+        greaterThan(controller.position.viewportDimension * 3),
+      );
+
+      // Tapping bottom arrow across >3 viewports jumps immediately on the next
+      // frame instead of taking 250ms.
+      await t.tap(find.byKey(const ValueKey('ng-timeline-jump-to-bottom')));
+      await t.pump();
+      expect(controller.offset, controller.position.minScrollExtent);
     },
   );
 }

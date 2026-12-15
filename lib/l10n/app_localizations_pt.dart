@@ -18807,6 +18807,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => 'Ir para o mais recente';
 
   @override
+  String get ng_h1tt_jump_to_bottom => 'Ir para o fim';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '$loaded de $total pedidos';
   }
@@ -41603,6 +41606,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_h1tt_jump_to_latest => 'Ir para o mais recente';
+
+  @override
+  String get ng_h1tt_jump_to_bottom => 'Ir para o final';
 
   @override
   String ng_h1tt_timeline_count(int loaded, int total) {

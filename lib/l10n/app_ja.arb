@@ -8314,6 +8314,7 @@
   "ng_h1tt_load_more_prompts": "さらにプロンプトを読み込む",
   "ng_h1tt_viewing_earlier_history": "過去の履歴を表示中",
   "ng_h1tt_jump_to_latest": "最新へ移動",
+  "ng_h1tt_jump_to_bottom": "最下部へ移動",
   "ng_h1tt_timeline_count": "{total} 件中 {loaded} 件のプロンプト",
   "@ng_h1tt_timeline_count": {
     "placeholders": {
