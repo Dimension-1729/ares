@@ -5748,6 +5748,29 @@ class AppLocalizationsPt extends AppLocalizations {
       'Destaca respostas e atualizações não lidas. Pedidos de dados ou aprovação e indicadores de execução continuam visíveis.';
 
   @override
+  String get ng_render_typeset_maths => 'Compor matemática (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Mostra \$…\$ e \$\$…\$\$ nas respostas como equações formatadas. Desligado mostra o código tal como foi escrito.';
+
+  @override
+  String get ng_render_session_links => 'Abrir ligações de sessão na conversa';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Torna tocáveis as menções @session: e as ligações de sessão nas respostas. Só abrem neste gateway e neste perfil.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Esta sessão está no perfil $profile. Mude para esse perfil para a abrir.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Esta sessão ainda não está disponível. Se ainda estiver em curso, tente novamente quando terminar.';
+
+  @override
   String get ng_bubbles_title => 'Bolhas de agentes';
 
   @override
@@ -28813,6 +28836,29 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_highlight_replies_hint =>
       'Destaca respostas e atualizações não lidas. Pedidos de informação ou aprovação e indicadores de execução continuam visíveis.';
+
+  @override
+  String get ng_render_typeset_maths => 'Formatar matemática (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Mostra \$…\$ e \$\$…\$\$ nas respostas como equações formatadas. Desativado mostra o código como foi escrito.';
+
+  @override
+  String get ng_render_session_links => 'Abrir links de sessão no chat';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Torna tocáveis as menções @session: e os links de sessão nas respostas. Eles só abrem neste gateway e neste perfil.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Esta sessão está no perfil $profile. Mude para esse perfil para abri-la.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Esta sessão ainda não está disponível. Se ainda estiver em andamento, tente novamente quando terminar.';
 
   @override
   String get ng_bubbles_title => 'Bolhas de agentes';

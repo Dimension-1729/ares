@@ -113,6 +113,9 @@ List<Map<String, dynamic>> buildConversationDisplayItems({
           .map((run) => run.text)
           .join();
     }
+    // [SILENT] is a literal control token, not content: suppress it from
+    // quiet chat without touching ingress.
+    if (role == 'assistant' && content.trim() == '[SILENT]') continue;
     if (content.trim().isEmpty) continue;
     // Preserve source-local selected responses in source order. Neither another
     // assistant row nor a subsequent tool can invent or erase their receipts.

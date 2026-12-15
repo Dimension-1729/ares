@@ -5697,6 +5697,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.';
 
   @override
+  String get ng_render_typeset_maths => 'Typeset maths (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Show \$…\$ and \$\$…\$\$ in replies as formatted equations. Off shows the source as written.';
+
+  @override
+  String get ng_render_session_links => 'Open session links in chat';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Make @session: mentions and session links in replies tappable. They open only on this gateway and profile.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'This session is in the $profile profile. Switch to that profile to open it.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'This session isn\'t available yet. If it\'s still running, try again when it finishes.';
+
+  @override
   String get ng_bubbles_title => 'Agent bubbles';
 
   @override

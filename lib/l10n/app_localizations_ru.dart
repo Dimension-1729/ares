@@ -5736,6 +5736,29 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выделяет непрочитанные ответы и обновления. Запросы на ввод или одобрение и индикаторы выполнения остаются видны.';
 
   @override
+  String get ng_render_typeset_maths => 'Вёрстка формул (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Показывает \$…\$ и \$\$…\$\$ в ответах как свёрстанные формулы. Если выключено, виден исходный текст.';
+
+  @override
+  String get ng_render_session_links => 'Открывать ссылки на сеансы в чате';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Делает упоминания @session: и ссылки на сеансы в ответах нажимаемыми. Они открываются только на этом шлюзе и в этом профиле.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Этот сеанс находится в профиле $profile. Переключитесь на этот профиль, чтобы открыть его.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Этот сеанс пока недоступен. Если он ещё выполняется, повторите попытку после его завершения.';
+
+  @override
   String get ng_bubbles_title => 'Пузыри агентов';
 
   @override

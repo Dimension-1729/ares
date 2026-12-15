@@ -39,6 +39,7 @@ import '../data/nextgen_gateway.dart';
 import '../data/chat_controller.dart';
 import '../data/routines_inbox.dart';
 import '../data/sidebar_agents.dart';
+import '../data/silent_reply.dart';
 import '../data/agent_activity_feed.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
@@ -947,11 +948,35 @@ class _NgMainPageState extends State<_NgMainContent>
     }
     unawaited(_sessions?.refresh());
     final label = chat.title.isEmpty ? ngL.ng_hermes_replied : chat.title;
+    final onScreen = _foreground && _plainChatVisible && identical(chat, _chat);
+    if (!onScreen && ngTurnEndedSilently(chat)) {
+      // `[SILENT]` means nothing to report: no alert on the phone or in the
+      // car, no unread mark (#540). Checked before the reply route so a
+      // server-push connection keeps its read state too.
+      TurnNotificationService.recordAttempt(
+        'reply',
+        label,
+        'skipped',
+        detail: 'silent reply',
+      );
+      final sessions = _sessions;
+      final id = chat.storedId;
+      if (sessions != null && id != null && id.isNotEmpty) {
+        final row = sessions.sessions.where((s) => s.id == id).firstOrNull;
+        ngKeepSilentTurnSeen(
+          sessions.seen,
+          id,
+          row: row,
+          wasUnread: row != null && sessions.isUnread(row),
+        );
+      }
+      return;
+    }
     // On screen, stopped, or server push (hermes-mobile-app-connector) owning
     // the phone alert: nothing for the shade, but a projected car still gets
     // its readable conversation (#252).
     final route = AndroidAutoNotifications.replyRoute(
-      onScreen: _foreground && _plainChatVisible && identical(chat, _chat),
+      onScreen: onScreen,
       stopped: chat.lastTurnInterrupted,
       serverPush: ConnectorPush.instance.state.value.deliversRepliesFor(
         chat.gateway.connection.id,
@@ -967,6 +992,8 @@ class _NgMainPageState extends State<_NgMainContent>
       );
       return;
     }
+    // On screen with a car projecting: a silent turn has nothing to read out.
+    if (ngTurnEndedSilently(chat)) return;
     final stored = chat.storedId;
     final reply = chat.items.whereType<NgAssistantItem>().lastOrNull;
     var text = reply?.text.trim() ?? '';

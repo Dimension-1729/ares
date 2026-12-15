@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import '../core/agent_browser/agent_browser_platform.dart';
 import '../core/services/android_auto_notifications.dart';
+import '../core/render/latex_math_preference.dart';
 import '../core/services/notification_approval_authority.dart';
 import '../core/services/prompt_cache_ui_preference.dart';
 import '../core/services/read_aloud_preference.dart';
@@ -14,6 +15,7 @@ import '../core/services/theme_preference.dart';
 import '../core/services/turn_notification_service.dart'
     show WindowsToastTarget;
 import '../core/theme/hermes_theme.dart';
+import 'data/session_links.dart';
 import 'data/sidebar_shortcuts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -329,6 +331,8 @@ abstract final class NextGenPreferences {
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
     AndroidAutoNotifications.loadFromPrefs(prefs);
     ReadAloudPreferenceStore.loadFromPrefs(prefs);
+    LatexMathPreference.loadFromPrefs(prefs);
+    NgSessionLinksPreference.loadFromPrefs(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>

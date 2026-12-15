@@ -5455,6 +5455,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_highlight_replies_hint => '突出显示未读回复和更新。输入或批准请求以及运行指示始终可见。';
 
   @override
+  String get ng_render_typeset_maths => '排版数学公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '将回复中的 \$…\$ 和 \$\$…\$\$ 显示为排版后的公式。关闭后按原样显示源码。';
+
+  @override
+  String get ng_render_session_links => '在聊天中打开会话链接';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '让回复中的 @session: 提及和会话链接可点按。它们只会在当前网关和配置文件中打开。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '此会话属于 $profile 配置文件。请切换到该配置文件后再打开。';
+  }
+
+  @override
+  String get ng_render_session_not_available => '此会话暂不可用。如果它仍在运行，请在结束后重试。';
+
+  @override
   String get ng_bubbles_title => '智能体气泡';
 
   @override
@@ -27070,6 +27092,28 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_highlight_replies_hint => '突出显示未读回复和更新。输入或批准请求以及运行指示始终可见。';
 
   @override
+  String get ng_render_typeset_maths => '排版数学公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '将回复中的 \$…\$ 和 \$\$…\$\$ 显示为排版后的公式。关闭后按原样显示源码。';
+
+  @override
+  String get ng_render_session_links => '在聊天中打开会话链接';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '让回复中的 @session: 提及和会话链接可点按。它们只会在当前网关和配置文件中打开。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '此会话属于 $profile 配置文件。请切换到该配置文件后再打开。';
+  }
+
+  @override
+  String get ng_render_session_not_available => '此会话暂不可用。如果它仍在运行，请在结束后重试。';
+
+  @override
   String get ng_bubbles_title => '智能体气泡';
 
   @override
@@ -48683,6 +48727,29 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_highlight_replies_hint => '醒目顯示未讀回覆與更新。輸入或核准要求以及執行中指示會一直顯示。';
+
+  @override
+  String get ng_render_typeset_maths => '排版數學公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '將回覆中的 \$…\$ 和 \$\$…\$\$ 顯示為排版後的公式。關閉後按原樣顯示原始碼。';
+
+  @override
+  String get ng_render_session_links => '在聊天中開啟工作階段連結';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '讓回覆中的 @session: 提及和工作階段連結可點按。它們只會在目前的閘道和設定檔中開啟。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '此工作階段屬於 $profile 設定檔。請切換到該設定檔後再開啟。';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      '此工作階段暫時無法使用。如果它仍在執行，請在結束後再試一次。';
 
   @override
   String get ng_bubbles_title => '智慧體氣泡';

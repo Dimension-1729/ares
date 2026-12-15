@@ -9,6 +9,27 @@ import 'package:hermes_android/core/utils/chat_display_items.dart';
 
 void main() {
   group('quiet conversation projection', () {
+    test('suppresses the [SILENT] control token from quiet chat', () {
+      final rows = [
+        _user('First question'),
+        _assistant('[SILENT]', extra: {'completed': true}),
+        _assistant('Real final', extra: {'completed': true}),
+      ];
+      expect(_texts(buildConversationDisplayItems(messages: rows)), [
+        'First question',
+        'Real final',
+      ]);
+      // A user who genuinely typed the token is untouched.
+      expect(
+        _texts(
+          buildConversationDisplayItems(
+            messages: [_user('[SILENT]')],
+          ),
+        ),
+        ['[SILENT]'],
+      );
+    });
+
     test('keeps users and only row-locally confirmed saved replies', () {
       final rows = [
         _user('First question'),

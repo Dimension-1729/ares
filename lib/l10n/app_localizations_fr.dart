@@ -5762,6 +5762,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Met en évidence les réponses et mises à jour non lues. Les demandes de saisie ou d’approbation et les indicateurs d’exécution restent visibles.';
 
   @override
+  String get ng_render_typeset_maths => 'Composer les maths (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Affiche \$…\$ et \$\$…\$\$ dans les réponses sous forme d’équations mises en forme. Désactivé, la source s’affiche telle quelle.';
+
+  @override
+  String get ng_render_session_links =>
+      'Ouvrir les liens de session dans la discussion';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Rend touchables les mentions @session: et les liens de session dans les réponses. Ils ne s’ouvrent que sur cette passerelle et ce profil.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Cette session se trouve dans le profil $profile. Passez à ce profil pour l’ouvrir.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Cette session n’est pas encore disponible. Si elle est toujours en cours, réessayez quand elle sera terminée.';
+
+  @override
   String get ng_bubbles_title => 'Bulles d\'agents';
 
   @override

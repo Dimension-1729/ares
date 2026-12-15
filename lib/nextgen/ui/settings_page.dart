@@ -45,6 +45,7 @@ import 'push_previews_settings.dart';
 import 'agent_browser_settings.dart';
 import 'android_auto_settings.dart';
 import 'phone_use_settings.dart';
+import 'render_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
 import 'reply_bubbles_setting.dart';
@@ -489,6 +490,23 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                   },
                 ),
               ),
+            ),
+            SettingsItem(
+              id: 'ng.chat.typesetMaths',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_render_typeset_maths,
+              summary: (l) => l.ng_render_typeset_maths_hint,
+              terms: (l) => '${l.ng_render_typeset_maths_hint} latex tex math',
+              builder: (_) => NgTypesetMathsSetting(prefs: scope.prefs),
+            ),
+            SettingsItem(
+              id: 'ng.chat.sessionLinks',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_render_session_links,
+              summary: (l) => l.ng_render_session_links_hint,
+              terms: (l) =>
+                  '${l.ng_render_session_links_hint} workstream conduit',
+              builder: (_) => NgSessionLinksSetting(prefs: scope.prefs),
             ),
             SettingsItem(
               id: 'ng.chat.reopen',

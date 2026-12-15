@@ -5567,6 +5567,29 @@ class AppLocalizationsKo extends AppLocalizations {
       '읽지 않은 답장과 업데이트를 강조합니다. 입력이나 승인 요청, 실행 중 표시는 계속 보입니다.';
 
   @override
+  String get ng_render_typeset_maths => '수식 조판(LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '답장의 \$…\$ 및 \$\$…\$\$를 서식 있는 수식으로 표시합니다. 끄면 원본을 그대로 표시합니다.';
+
+  @override
+  String get ng_render_session_links => '채팅에서 세션 링크 열기';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '답장의 @session: 멘션과 세션 링크를 탭할 수 있게 합니다. 이 게이트웨이와 프로필에서만 열립니다.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '이 세션은 $profile 프로필에 있습니다. 열려면 해당 프로필로 전환하세요.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      '이 세션은 아직 사용할 수 없습니다. 아직 실행 중이면 끝난 뒤 다시 시도하세요.';
+
+  @override
   String get ng_bubbles_title => '에이전트 버블';
 
   @override

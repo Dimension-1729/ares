@@ -5748,6 +5748,29 @@ class AppLocalizationsEs extends AppLocalizations {
       'Resalta respuestas y novedades sin leer. Las solicitudes de datos o aprobación y los indicadores de ejecución siguen visibles.';
 
   @override
+  String get ng_render_typeset_maths => 'Componer matemáticas (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Muestra \$…\$ y \$\$…\$\$ en las respuestas como ecuaciones con formato. Desactivado muestra el código tal cual.';
+
+  @override
+  String get ng_render_session_links => 'Abrir enlaces de sesión en el chat';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Hace que las menciones @session: y los enlaces de sesión de las respuestas se puedan tocar. Solo se abren en esta pasarela y este perfil.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Esta sesión está en el perfil $profile. Cambia a ese perfil para abrirla.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Esta sesión aún no está disponible. Si sigue en curso, vuelve a intentarlo cuando termine.';
+
+  @override
   String get ng_bubbles_title => 'Burbujas de agentes';
 
   @override

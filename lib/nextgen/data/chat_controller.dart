@@ -57,6 +57,7 @@ import 'nextgen_gateway.dart';
 import 'shared_chat_bridge.dart';
 import 'shared_chat_bridge_strings.dart';
 import 'session_control.dart';
+import 'silent_reply.dart';
 import 'slash_exec.dart';
 import 'phone_tool_requests.dart';
 import 'reply_segments.dart';
@@ -1152,15 +1153,16 @@ class NgChatController extends ChangeNotifier
       List.unmodifiable(_inlineBots.entries);
 
   /// Stable request-time ordering without changing the main transcript or
-  /// feeding another bot's output into the selected model.
+  /// feeding another bot's output into the selected model. `[SILENT]`
+  /// control replies are projected out here (#540); [items] keeps them.
   List<NgItem> get transcriptItems {
     if (inlineBotChild ||
         viewingHistoryWindow ||
         !_inlineBots.current ||
         _inlineBots.entries.isEmpty) {
-      return items;
+      return ngWithoutSilentReplies(items);
     }
-    final result = List<NgItem>.of(items);
+    final result = List<NgItem>.of(ngWithoutSilentReplies(items));
     final firstLoadedPrompt = items.whereType<NgUserItem>().firstOrNull;
     for (final entry in _inlineBots.entries) {
       if (entry.sharedMode) {

@@ -39,6 +39,7 @@ import 'data/local_background_controller.dart';
 import 'data/local_background_work.dart';
 import 'data/model_capabilities.dart';
 import 'data/nextgen_gateway.dart';
+import 'data/silent_reply.dart';
 import 'nextgen_preferences.dart';
 import 'theme/nextgen_theme.dart';
 import 'ui/connect_screen.dart';
@@ -935,6 +936,16 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
         label,
         'skipped',
         detail: reason,
+      );
+      return;
+    }
+    if (ngTurnEndedSilently(chat)) {
+      // `[SILENT]` means nothing to report, on the phone or in the car (#540).
+      TurnNotificationService.recordAttempt(
+        'reply',
+        label,
+        'skipped',
+        detail: 'silent reply',
       );
       return;
     }
