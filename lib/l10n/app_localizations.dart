@@ -10401,6 +10401,18 @@ abstract class AppLocalizations {
   /// **'Accent'**
   String get ng_accent;
 
+  /// Accent picker entry: use the device's wallpaper / system accent colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Match system'**
+  String get ng_misc_accent_match_system;
+
+  /// Shown under the accent picker when the device offers no system/wallpaper colour, so Match system cannot be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Match system isn\'t available here: this device doesn\'t share a system colour, so the default accent is used.'**
+  String get ng_misc_accent_match_system_unavailable;
+
   /// No description provided for @ng_pure_black.
   ///
   /// In en, this message translates to:

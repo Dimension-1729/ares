@@ -2408,6 +2408,8 @@
   "ng_light": "淺色",
   "ng_dark": "深色",
   "ng_accent": "強調色",
+  "ng_misc_accent_match_system": "跟隨系統顏色",
+  "ng_misc_accent_match_system_unavailable": "此處無法使用「跟隨系統顏色」：此裝置不提供系統顏色，因此使用預設強調色。",
   "ng_pure_black": "純黑",
   "ng_dark_theme_uses_true_black_oled": "深色主題使用純黑（OLED）",
   "ng_glow": "光暈",

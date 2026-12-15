@@ -6224,6 +6224,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_accent => 'Cor de destaque';
 
   @override
+  String get ng_misc_accent_match_system => 'Igual ao sistema';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '«Igual ao sistema» não está disponível aqui: este dispositivo não fornece uma cor do sistema, por isso é usada a cor de destaque predefinida.';
+
+  @override
   String get ng_pure_black => 'Preto puro';
 
   @override
@@ -29171,6 +29178,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_accent => 'Cor de destaque';
+
+  @override
+  String get ng_misc_accent_match_system => 'Igual ao sistema';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '\"Igual ao sistema\" não está disponível aqui: este dispositivo não fornece uma cor do sistema, então a cor de destaque padrão é usada.';
 
   @override
   String get ng_pure_black => 'Preto puro';

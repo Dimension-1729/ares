@@ -6240,6 +6240,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ng_accent => 'Couleur d’accentuation';
 
   @override
+  String get ng_misc_accent_match_system => 'Comme le système';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '« Comme le système » n\'est pas disponible ici : cet appareil ne fournit pas de couleur système, la couleur d\'accentuation par défaut est donc utilisée.';
+
+  @override
   String get ng_pure_black => 'Noir pur';
 
   @override

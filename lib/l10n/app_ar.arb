@@ -2396,6 +2396,8 @@
   "ng_light": "فاتحة",
   "ng_dark": "داكنة",
   "ng_accent": "لون التمييز",
+  "ng_misc_accent_match_system": "مطابقة النظام",
+  "ng_misc_accent_match_system_unavailable": "خيار مطابقة النظام غير متاح هنا: هذا الجهاز لا يوفّر لون نظام، لذا يُستخدم لون التمييز الافتراضي.",
   "ng_pure_black": "أسود خالص",
   "ng_dark_theme_uses_true_black_oled": "تستخدم السمة الداكنة الأسود الخالص لشاشات OLED",
   "ng_glow": "التوهّج",

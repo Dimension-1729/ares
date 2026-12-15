@@ -1782,6 +1782,8 @@
   "ng_light": "Светлая",
   "ng_dark": "Тёмная",
   "ng_accent": "Акцент",
+  "ng_misc_accent_match_system": "Как в системе",
+  "ng_misc_accent_match_system_unavailable": "Вариант «Как в системе» здесь недоступен: устройство не сообщает системный цвет, поэтому используется акцент по умолчанию.",
   "ng_pure_black": "Чистый чёрный",
   "ng_dark_theme_uses_true_black_oled": "В тёмной теме используется настоящий чёрный цвет (OLED)",
   "ng_glow": "Свечение",

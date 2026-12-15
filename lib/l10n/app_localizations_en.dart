@@ -6170,6 +6170,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_accent => 'Accent';
 
   @override
+  String get ng_misc_accent_match_system => 'Match system';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'Match system isn\'t available here: this device doesn\'t share a system colour, so the default accent is used.';
+
+  @override
   String get ng_pure_black => 'Pure black';
 
   @override

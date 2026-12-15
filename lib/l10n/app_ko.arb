@@ -1782,6 +1782,8 @@
   "ng_light": "라이트",
   "ng_dark": "다크",
   "ng_accent": "강조색",
+  "ng_misc_accent_match_system": "시스템과 일치",
+  "ng_misc_accent_match_system_unavailable": "여기서는 '시스템과 일치'를 사용할 수 없습니다. 이 기기는 시스템 색상을 제공하지 않으므로 기본 강조색을 사용합니다.",
   "ng_pure_black": "순수 검정",
   "ng_dark_theme_uses_true_black_oled": "다크 테마에서 OLED용 완전한 검은색을 사용합니다.",
   "ng_glow": "글로우",

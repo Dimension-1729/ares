@@ -47,6 +47,7 @@ import 'nextgen_scope.dart';
 import 'sidebar_shortcuts_ui.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
+import 'system_accent_option.dart';
 
 class NgSettingsPage extends StatefulWidget {
   const NgSettingsPage({
@@ -177,6 +178,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
               id: 'ng.theme',
               category: SettingsCategory.appearance,
               title: (l) => l.ng_theme,
+              terms: (l) => '${l.ng_accent} ${l.ng_misc_accent_match_system}',
               summary: (l) =>
                   '${l.ng_theme}: ${switch (look.themeMode) {
                     ThemeMode.light => l.ng_light,
@@ -235,7 +237,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                           children: [
                             for (final a in NgAccent.values)
                               Semantics(
-                                selected: a == look.accent,
+                                selected: !look.matchSystem && a == look.accent,
                                 child: IconButton(
                                   tooltip: switch (a) {
                                     NgAccent.blue => ngL.theme_palette_blue,
@@ -259,7 +261,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                                       a,
                                       brightness,
                                     ),
-                                    child: a == look.accent
+                                    child: !look.matchSystem && a == look.accent
                                         ? Icon(
                                             Icons.check,
                                             size: 18,
@@ -269,8 +271,13 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                                   ),
                                 ),
                               ),
+                            NgSystemAccentOption(
+                              prefs: scope.prefs,
+                              brightness: brightness,
+                            ),
                           ],
                         ),
+                        const NgSystemAccentCaption(),
                         const SizedBox(height: 8),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,

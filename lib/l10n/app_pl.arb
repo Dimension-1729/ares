@@ -2588,6 +2588,8 @@
   "ng_light": "Jasny",
   "ng_dark": "Ciemny",
   "ng_accent": "Akcent",
+  "ng_misc_accent_match_system": "Jak w systemie",
+  "ng_misc_accent_match_system_unavailable": "Opcja „Jak w systemie” nie jest tu dostępna: to urządzenie nie udostępnia koloru systemowego, więc używany jest domyślny akcent.",
   "ng_pure_black": "Czysta czerń",
   "ng_dark_theme_uses_true_black_oled": "Ciemny motyw używa prawdziwej czerni (OLED)",
   "ng_glow": "Poświata",

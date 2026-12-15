@@ -1782,6 +1782,8 @@
   "ng_light": "Hell",
   "ng_dark": "Dunkel",
   "ng_accent": "Akzent",
+  "ng_misc_accent_match_system": "Wie System",
+  "ng_misc_accent_match_system_unavailable": "„Wie System“ ist hier nicht verfügbar: Dieses Gerät stellt keine Systemfarbe bereit, daher wird der Standardakzent verwendet.",
   "ng_pure_black": "Reines Schwarz",
   "ng_dark_theme_uses_true_black_oled": "Das dunkle Design nutzt reines Schwarz (OLED)",
   "ng_glow": "Leuchten",

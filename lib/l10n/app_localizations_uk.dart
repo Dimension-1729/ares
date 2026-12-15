@@ -6206,6 +6206,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_accent => 'Акцент';
 
   @override
+  String get ng_misc_accent_match_system => 'Як у системі';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'Варіант «Як у системі» тут недоступний: пристрій не надає системного кольору, тому використовується типовий акцент.';
+
+  @override
   String get ng_pure_black => 'Чистий чорний';
 
   @override

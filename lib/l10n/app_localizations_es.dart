@@ -6224,6 +6224,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_accent => 'Color de acento';
 
   @override
+  String get ng_misc_accent_match_system => 'Igual que el sistema';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '«Igual que el sistema» no está disponible aquí: este dispositivo no ofrece un color del sistema, así que se usa el color de acento predeterminado.';
+
+  @override
   String get ng_pure_black => 'Negro puro';
 
   @override

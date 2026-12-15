@@ -2591,6 +2591,14 @@
   "ng_light": "Light",
   "ng_dark": "Dark",
   "ng_accent": "Accent",
+  "ng_misc_accent_match_system": "Match system",
+  "@ng_misc_accent_match_system": {
+    "description": "Accent picker entry: use the device's wallpaper / system accent colour."
+  },
+  "ng_misc_accent_match_system_unavailable": "Match system isn't available here: this device doesn't share a system colour, so the default accent is used.",
+  "@ng_misc_accent_match_system_unavailable": {
+    "description": "Shown under the accent picker when the device offers no system/wallpaper colour, so Match system cannot be used."
+  },
   "ng_pure_black": "Pure black",
   "ng_dark_theme_uses_true_black_oled": "Dark theme uses true black (OLED)",
   "ng_glow": "Glow",

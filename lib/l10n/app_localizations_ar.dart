@@ -6167,6 +6167,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_accent => 'لون التمييز';
 
   @override
+  String get ng_misc_accent_match_system => 'مطابقة النظام';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'خيار مطابقة النظام غير متاح هنا: هذا الجهاز لا يوفّر لون نظام، لذا يُستخدم لون التمييز الافتراضي.';
+
+  @override
   String get ng_pure_black => 'أسود خالص';
 
   @override

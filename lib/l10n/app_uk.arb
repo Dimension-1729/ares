@@ -1898,6 +1898,8 @@
   "ng_light": "Світла",
   "ng_dark": "Темна",
   "ng_accent": "Акцент",
+  "ng_misc_accent_match_system": "Як у системі",
+  "ng_misc_accent_match_system_unavailable": "Варіант «Як у системі» тут недоступний: пристрій не надає системного кольору, тому використовується типовий акцент.",
   "ng_pure_black": "Чистий чорний",
   "ng_dark_theme_uses_true_black_oled": "Темна тема використовує справжній чорний (OLED)",
   "ng_glow": "Світіння",

@@ -198,6 +198,16 @@ class NextGenLook extends ChangeNotifier {
   /// Soft coloured light behind the top of each screen.
   bool glow;
 
+  /// "Match system": the accent follows the platform colour (#544).
+  bool matchSystem = false;
+
+  /// The platform accent seed once read; null where the platform has none.
+  Color? systemSeed;
+
+  void updateSystemSeed(Color? seed) {
+    if (seed != systemSeed) _apply(() => systemSeed = seed);
+  }
+
   void _apply(void Function() change) {
     change();
     notifyListeners();
@@ -284,6 +294,7 @@ abstract final class NextGenPreferences {
       _ => ThemeMode.system,
     };
     final rawAccent = prefs.getString(accentKey);
+    look.matchSystem = rawAccent == systemAccentValue;
     if (rawAccent != null) {
       look.accent = NgAccent.values.firstWhere(
         (a) => a.name == rawAccent,
@@ -332,8 +343,23 @@ abstract final class NextGenPreferences {
     SharedPreferences prefs,
     NgAccent accent,
   ) async {
-    NextGenLook.instance._apply(() => NextGenLook.instance.accent = accent);
+    NextGenLook.instance._apply(() {
+      NextGenLook.instance.accent = accent;
+      NextGenLook.instance.matchSystem = false;
+    });
     await prefs.setString(accentKey, accent.name);
+  }
+
+  /// Stored in [accentKey]; builds without "Match system" read it as blue.
+  static const systemAccentValue = 'system';
+
+  /// Follows the platform accent; blue (the default) where there is none.
+  static Future<void> setMatchSystem(SharedPreferences prefs) async {
+    NextGenLook.instance._apply(() {
+      NextGenLook.instance.accent = NgAccent.blue;
+      NextGenLook.instance.matchSystem = true;
+    });
+    await prefs.setString(accentKey, systemAccentValue);
   }
 
   static Future<void> setPureBlack(SharedPreferences prefs, bool value) async {

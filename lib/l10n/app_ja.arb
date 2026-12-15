@@ -1782,6 +1782,8 @@
   "ng_light": "ライト",
   "ng_dark": "ダーク",
   "ng_accent": "アクセント",
+  "ng_misc_accent_match_system": "システムに合わせる",
+  "ng_misc_accent_match_system_unavailable": "ここでは「システムに合わせる」を使えません。このデバイスはシステムカラーを提供しないため、既定のアクセントを使います。",
   "ng_pure_black": "ピュアブラック",
   "ng_dark_theme_uses_true_black_oled": "ダークテーマでは真の黒（OLED）を使用します",
   "ng_glow": "グロー",

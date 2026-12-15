@@ -6027,6 +6027,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_accent => '강조색';
 
   @override
+  String get ng_misc_accent_match_system => '시스템과 일치';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '여기서는 \'시스템과 일치\'를 사용할 수 없습니다. 이 기기는 시스템 색상을 제공하지 않으므로 기본 강조색을 사용합니다.';
+
+  @override
   String get ng_pure_black => '순수 검정';
 
   @override

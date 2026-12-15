@@ -6021,6 +6021,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_accent => 'アクセント';
 
   @override
+  String get ng_misc_accent_match_system => 'システムに合わせる';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'ここでは「システムに合わせる」を使えません。このデバイスはシステムカラーを提供しないため、既定のアクセントを使います。';
+
+  @override
   String get ng_pure_black => 'ピュアブラック';
 
   @override

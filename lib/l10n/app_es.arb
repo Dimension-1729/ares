@@ -1782,6 +1782,8 @@
   "ng_light": "Claro",
   "ng_dark": "Oscuro",
   "ng_accent": "Color de acento",
+  "ng_misc_accent_match_system": "Igual que el sistema",
+  "ng_misc_accent_match_system_unavailable": "«Igual que el sistema» no está disponible aquí: este dispositivo no ofrece un color del sistema, así que se usa el color de acento predeterminado.",
   "ng_pure_black": "Negro puro",
   "ng_dark_theme_uses_true_black_oled": "El tema oscuro usa negro puro (OLED)",
   "ng_glow": "Resplandor",

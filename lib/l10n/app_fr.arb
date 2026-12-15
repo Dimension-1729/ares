@@ -1782,6 +1782,8 @@
   "ng_light": "Clair",
   "ng_dark": "Sombre",
   "ng_accent": "Couleur d’accentuation",
+  "ng_misc_accent_match_system": "Comme le système",
+  "ng_misc_accent_match_system_unavailable": "« Comme le système » n'est pas disponible ici : cet appareil ne fournit pas de couleur système, la couleur d'accentuation par défaut est donc utilisée.",
   "ng_pure_black": "Noir pur",
   "ng_dark_theme_uses_true_black_oled": "Le thème sombre utilise un vrai noir (OLED)",
   "ng_glow": "Halo",

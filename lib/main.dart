@@ -68,6 +68,7 @@ import 'nextgen/nextgen_home.dart';
 import 'nextgen/nextgen_l10n.dart';
 import 'nextgen/nextgen_preferences.dart';
 import 'nextgen/theme/nextgen_theme.dart';
+import 'nextgen/theme/system_accent.dart';
 
 /// Headless mobile background entrypoint for Android JobScheduler and iOS
 /// BGAppRefreshTask.
@@ -155,6 +156,7 @@ class _StartupAppState extends State<StartupApp> {
           prefs,
         ).catchError((Object _) {});
         NextGenPreferences.load(prefs);
+        NgSystemAccent.instance.start();
         VerboseModePreferenceStore.read(prefs);
         loadEnterKeyPreference(prefs);
 

@@ -6220,6 +6220,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ng_accent => 'Akcent';
 
   @override
+  String get ng_misc_accent_match_system => 'Jak w systemie';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'Opcja „Jak w systemie” nie jest tu dostępna: to urządzenie nie udostępnia koloru systemowego, więc używany jest domyślny akcent.';
+
+  @override
   String get ng_pure_black => 'Czysta czerń';
 
   @override

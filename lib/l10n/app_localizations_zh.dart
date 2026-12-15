@@ -5911,6 +5911,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_accent => '强调色';
 
   @override
+  String get ng_misc_accent_match_system => '跟随系统颜色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此处无法使用“跟随系统颜色”：此设备不提供系统颜色，因此使用默认强调色。';
+
+  @override
   String get ng_pure_black => '纯黑';
 
   @override
@@ -27417,6 +27424,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_accent => '强调色';
 
   @override
+  String get ng_misc_accent_match_system => '跟随系统颜色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此处无法使用“跟随系统颜色”：此设备不提供系统颜色，因此使用默认强调色。';
+
+  @override
   String get ng_pure_black => '纯黑';
 
   @override
@@ -48921,6 +48935,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_accent => '強調色';
+
+  @override
+  String get ng_misc_accent_match_system => '跟隨系統顏色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此處無法使用「跟隨系統顏色」：此裝置不提供系統顏色，因此使用預設強調色。';
 
   @override
   String get ng_pure_black => '純黑';

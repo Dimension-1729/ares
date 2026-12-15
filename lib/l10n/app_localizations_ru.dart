@@ -6211,6 +6211,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_accent => 'Акцент';
 
   @override
+  String get ng_misc_accent_match_system => 'Как в системе';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'Вариант «Как в системе» здесь недоступен: устройство не сообщает системный цвет, поэтому используется акцент по умолчанию.';
+
+  @override
   String get ng_pure_black => 'Чистый чёрный';
 
   @override
