@@ -24,7 +24,7 @@ Future<void> showRoomTasksSheet(
   Listenable? changes,
   VoidCallback? onChanged,
   void Function(String board, String taskId)? onOpenBoard,
-  List<Widget> actions = const [],
+  List<Widget> Function(RoomSummary liveRoom)? actions,
 }) {
   Widget panel(BuildContext ctx) => RoomTasksPanel(
     target: target,
@@ -43,7 +43,9 @@ Future<void> showRoomTasksSheet(
     onClose: () => Navigator.of(ctx).pop(),
   );
   final size = MediaQuery.sizeOf(context);
-  if (size.width >= 640) {
+  // A short wide window (a phone on its side) gets the sheet: a centred
+  // dialog would leave no room above the keyboard.
+  if (size.width >= 640 && size.height >= 480) {
     return showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
@@ -64,15 +66,19 @@ Future<void> showRoomTasksSheet(
     useSafeArea: true,
     backgroundColor: NgColors.of(context).sheet,
     clipBehavior: Clip.antiAlias,
-    builder: (ctx) => Padding(
-      // The resolution field must stay above the keyboard.
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
-      child: FractionallySizedBox(
-        key: const Key('room-tasks-sheet'),
-        heightFactor: 0.9,
-        child: panel(ctx),
-      ),
-    ),
+    builder: (ctx) {
+      final keyboard = MediaQuery.viewInsetsOf(ctx).bottom;
+      return Padding(
+        // The resolution field must stay above the keyboard.
+        padding: EdgeInsets.only(bottom: keyboard),
+        child: FractionallySizedBox(
+          key: const Key('room-tasks-sheet'),
+          // With the keyboard up every remaining pixel is needed.
+          heightFactor: keyboard > 0 ? 1.0 : 0.9,
+          child: panel(ctx),
+        ),
+      );
+    },
   );
 }
 
@@ -97,7 +103,7 @@ class RoomTasksPanel extends StatefulWidget {
     this.onChanged,
     this.onOpenBoard,
     this.onClose,
-    this.actions = const [],
+    this.actions,
     this.pollInterval = const Duration(seconds: 15),
   });
 
@@ -115,8 +121,9 @@ class RoomTasksPanel extends StatefulWidget {
   final void Function(String board, String taskId)? onOpenBoard;
   final VoidCallback? onClose;
 
-  /// Extra header controls (the room's create-task menu).
-  final List<Widget> actions;
+  /// Extra header controls (the room's create-task menu), built against the
+  /// room as this panel last read it so they never act on an old revision.
+  final List<Widget> Function(RoomSummary liveRoom)? actions;
   final Duration pollInterval;
 
   @override
@@ -134,6 +141,12 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
   /// A note the server already holds for a task: a retry after a failed
   /// unblock must not post the same note twice.
   final _savedNotes = <String, String>{};
+
+  /// A note whose post was sent but never confirmed. The next attempt looks
+  /// for it on the task before posting, so a lost reply cannot duplicate it.
+  final _pendingNotes = <String, ({String text, int baseline})>{};
+  RoomSummary? _liveRoom;
+  Listenable? _listening;
   bool _loading = true;
   bool _failed = false;
   bool _unsupported = false;
@@ -161,7 +174,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
       _revoked = true;
       if (mounted) setState(() {});
     });
-    widget.changes?.addListener(_onChanges);
+    _listen();
     if (widget.pollInterval > Duration.zero) {
       _poll = Timer.periodic(widget.pollInterval, (_) => _onChanges());
     }
@@ -171,10 +184,18 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
   @override
   void didUpdateWidget(RoomTasksPanel old) {
     super.didUpdateWidget(old);
-    if (!identical(old.changes, widget.changes)) {
-      old.changes?.removeListener(_onChanges);
-      widget.changes?.addListener(_onChanges);
-    }
+    if (!identical(old.changes, widget.changes)) _listen();
+  }
+
+  /// The room disposes its task dock when the account or room changes, and
+  /// by then this panel is no longer current: never attach to it after that.
+  void _listen() {
+    _listening?.removeListener(_onChanges);
+    _listening = null;
+    final changes = widget.changes;
+    if (changes == null || !_current) return;
+    changes.addListener(_onChanges);
+    _listening = changes;
   }
 
   @override
@@ -190,7 +211,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     _epoch++;
     _poll?.cancel();
     _detach?.call();
-    widget.changes?.removeListener(_onChanges);
+    _listening?.removeListener(_onChanges);
     WidgetsBinding.instance.removeObserver(this);
     for (final c in _notes.values) {
       c.dispose();
@@ -221,6 +242,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     _check();
     if (state.room.disbanded ||
         state.room.roomId != widget.room.roomId ||
+        state.room.authorityEpoch != widget.room.authorityEpoch ||
         state.room.authorityGatewayId != widget.room.authorityGatewayId ||
         caps.authorityGatewayId != widget.room.authorityGatewayId) {
       throw const WorkspaceException(WorkspaceFailure.stale);
@@ -260,9 +282,14 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
         .toList();
   }
 
-  Future<List<_TaskEntry>> _readTasks(RoomReadResult state) async {
+  /// Reads every task the room links. A card that cannot be read right now
+  /// keeps the copy in [keep] (what is on screen) instead of vanishing.
+  Future<List<_TaskEntry>> _readTasks(
+    RoomReadResult state, {
+    Map<String, _TaskEntry> keep = const {},
+  }) async {
     final entries = <_TaskEntry>[];
-    Object? firstError;
+    var unreadable = false;
     for (final ref in state.kanbanReferences.cards) {
       _check();
       final KanbanTaskDetail detail;
@@ -271,10 +298,12 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
           taskId: ref.taskId,
           board: ref.board,
         );
-      } catch (e) {
+      } catch (_) {
         _check();
         // One deleted or unreadable card must not hide every other task.
-        firstError ??= e;
+        unreadable = true;
+        final kept = keep['${ref.board}/${ref.taskId}'];
+        if (kept != null) entries.add(kept);
         continue;
       }
       _check();
@@ -285,13 +314,24 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
       entries.add(_TaskEntry(ref.board, detail.task));
     }
     // Nothing readable at all is a failure, not an empty room.
-    if (entries.isEmpty && firstError != null) {
+    if (entries.isEmpty && unreadable) {
       throw const WorkspaceException(WorkspaceFailure.unavailable);
     }
     return entries;
   }
 
+  Set<String> _localProfiles(List<RoomMember> members) => {
+    for (final m in members)
+      if (!m.isPeer) m.profile,
+  };
+
+  static bool _sameSet(Set<String> a, Set<String> b) =>
+      a.length == b.length && a.containsAll(b);
+
   Future<void> _load({bool silent = false}) async {
+    // A write re-reads when it finishes; a read racing it would paint the
+    // state from before the write.
+    if (silent && _busyKey != null) return;
     final generation = ++_generation;
     if (!silent && mounted) {
       setState(() {
@@ -301,25 +341,45 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     }
     try {
       final state = await _readRoom();
-      final profiles = silent && _profiles.isNotEmpty
+      final membersChanged = !_sameSet(
+        _localProfiles(state.room.members),
+        _localProfiles(_members),
+      );
+      final profiles = silent && _profiles.isNotEmpty && !membersChanged
           ? _profiles
           : await _readProfiles(state);
-      final entries = await _readTasks(state);
+      final entries = await _readTasks(
+        state,
+        keep: silent ? {for (final e in _entries) e.key: e} : const {},
+      );
       if (!mounted || generation != _generation) return;
+      // Typed answers and retry state go only when the room drops the link or
+      // the card is confirmed gone, never because one read failed.
       final live = entries.map((e) => e.key).toSet();
+      final dropped = <TextEditingController>[];
       for (final key in _notes.keys.where((k) => !live.contains(k)).toList()) {
-        _notes.remove(key)?.dispose();
+        dropped.add(_notes.remove(key)!);
         _notices.remove(key);
         _savedNotes.remove(key);
+        _pendingNotes.remove(key);
       }
       setState(() {
         _entries = entries;
         _profiles = profiles;
         _members = state.room.members;
+        _liveRoom = state.room;
         _loading = false;
         _failed = false;
         _unsupported = false;
       });
+      if (dropped.isNotEmpty) {
+        // Their fields are still mounted until the next frame.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          for (final c in dropped) {
+            c.dispose();
+          }
+        });
+      }
     } on WorkspaceException catch (e) {
       if (!mounted || generation != _generation) return;
       // A quiet refresh that fails keeps what is on screen.
@@ -357,47 +417,65 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     setState(() => _notices[key] = (text: text, tone: tone));
   }
 
+  /// The last look before a write: still current, still in the foreground
+  /// since the tap, and the room still links this exact task.
+  Future<RoomReadResult> _admit(_TaskEntry entry, int epoch) async {
+    _check(epoch);
+    final state = await _readRoom();
+    _check(epoch);
+    if (!state.kanbanReferences.cards.any(
+      (r) => r.board == entry.board && r.taskId == entry.task.id,
+    )) {
+      throw const WorkspaceException(WorkspaceFailure.denied);
+    }
+    return state;
+  }
+
+  Future<KanbanTaskDetail> _detail(_TaskEntry entry) =>
+      widget.target.kanbanTaskDetail(taskId: entry.task.id, board: entry.board);
+
   /// Runs one write for one task. The live room and the exact task are read
-  /// again first; a task this room no longer links is refused.
+  /// again first; a task this room no longer links is refused. [body] calls
+  /// `wrote()` once anything was sent, so an unexplained failure after that
+  /// point never claims nothing changed.
   Future<void> _act(
     _TaskEntry entry,
     Future<void> Function(
       RoomReadResult state,
       KanbanTaskDetail fresh,
       int epoch,
+      void Function() wrote,
     )
     body,
   ) async {
     if (_busyKey != null || !_current) return;
     final epoch = _epoch;
     final l = context.sharedL10n;
+    var wrote = false;
+    // Retire any read already in flight: it predates this write.
+    _generation++;
     setState(() {
       _busyKey = entry.key;
       _notices.remove(entry.key);
     });
     try {
-      final state = await _readRoom();
-      _check(epoch);
-      if (!state.kanbanReferences.cards.any(
-        (r) => r.board == entry.board && r.taskId == entry.task.id,
-      )) {
-        throw const WorkspaceException(WorkspaceFailure.denied);
-      }
-      final fresh = await widget.target.kanbanTaskDetail(
-        taskId: entry.task.id,
-        board: entry.board,
-      );
+      final state = await _admit(entry, epoch);
+      final fresh = await _detail(entry);
       _check(epoch);
       if (fresh.task.id != entry.task.id || fresh.task.archived) {
         throw const WorkspaceException(WorkspaceFailure.stale);
       }
-      await body(state, fresh, epoch);
-      widget.onChanged?.call();
+      await body(state, fresh, epoch, () => wrote = true);
     } on _Handled {
       // The action already explained itself.
     } catch (_) {
-      _setNotice(entry.key, l.room_tasks_action_failed, _NoticeTone.bad);
+      _setNotice(
+        entry.key,
+        wrote ? l.group_task_unverified : l.room_tasks_action_failed,
+        _NoticeTone.bad,
+      );
     } finally {
+      if (wrote && _current) widget.onChanged?.call();
       if (mounted) {
         setState(() => _busyKey = null);
         unawaited(_load(silent: true));
@@ -405,36 +483,33 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     }
   }
 
+  Future<bool> _confirmReassignRunning() async {
+    final l = context.sharedL10n;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('room-task-reassign-confirm'),
+        title: Text(l.room_tasks_reassign),
+        content: Text(l.room_tasks_reassign_running),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            key: const Key('room-task-reassign-confirm-go'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.room_tasks_reassign),
+          ),
+        ],
+      ),
+    );
+    return go == true;
+  }
+
   Future<void> _assign(_TaskEntry entry, String profile) async {
     final l = context.sharedL10n;
-    if (entry.task.status == 'running') {
-      final go = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          key: const Key('room-task-reassign-confirm'),
-          title: Text(l.room_tasks_reassign),
-          content: Text(l.room_tasks_reassign_running),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l.cancel),
-            ),
-            FilledButton(
-              key: const Key('room-task-reassign-confirm-go'),
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(l.room_tasks_reassign),
-            ),
-          ],
-        ),
-      );
-      if (go != true || !mounted) return;
-    }
-    await _act(entry, (state, fresh, epoch) async {
-      final profiles = await _readProfiles(state);
-      _check(epoch);
-      if (!profiles.any((p) => p.name == profile)) {
-        throw const WorkspaceException(WorkspaceFailure.denied);
-      }
+    await _act(entry, (state, fresh, epoch, wrote) async {
       if (fresh.task.assignee == profile) {
         _setNotice(
           entry.key,
@@ -443,16 +518,32 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
         );
         return;
       }
+      // Asked against the task as it is now, not as it was when listed:
+      // reassigning stops whoever is working on it.
+      if (fresh.task.status == 'running') {
+        if (!mounted || !await _confirmReassignRunning()) {
+          throw const _Handled();
+        }
+      }
+      final latest = await _admit(entry, epoch);
+      final profiles = await _readProfiles(latest);
+      _check(epoch);
+      if (!profiles.any((p) => p.name == profile)) {
+        throw const WorkspaceException(WorkspaceFailure.denied);
+      }
+      // Reading the agents took round trips; look at the room once more.
+      final last = await _admit(entry, epoch);
+      if (!last.room.members.any((m) => !m.isPeer && m.profile == profile)) {
+        throw const WorkspaceException(WorkspaceFailure.denied);
+      }
+      wrote();
       await widget.target.kanbanReassignTask(
         taskId: entry.task.id,
         board: entry.board,
         profile: profile,
         reclaimFirst: true,
       );
-      final confirmed = await widget.target.kanbanTaskDetail(
-        taskId: entry.task.id,
-        board: entry.board,
-      );
+      final confirmed = await _detail(entry);
       if (confirmed.task.id != entry.task.id ||
           confirmed.task.assignee != profile) {
         _setNotice(entry.key, l.group_task_unverified, _NoticeTone.bad);
@@ -473,14 +564,32 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     final key = entry.key;
     final text = _note(key).text.trim();
     if (text.isEmpty && !unblock) return;
-    await _act(entry, (state, fresh, epoch) async {
+    await _act(entry, (state, fresh, epoch, wrote) async {
       if (unblock && fresh.task.status != 'blocked') {
         // Someone else already moved it; nothing to send twice.
         _setNotice(key, l.room_tasks_no_longer_blocked, _NoticeTone.warn);
         throw const _Handled();
       }
+      // Counted, not just looked for: the same words may have been sent as
+      // an answer before.
+      int copies(KanbanTaskDetail d) => d.comments
+          .where((c) => c.author == 'ares' && c.body.trim() == text)
+          .length;
+      // An earlier attempt may have reached the server without an answer.
+      final pending = _pendingNotes[key];
+      if (text.isNotEmpty &&
+          pending != null &&
+          pending.text == text &&
+          copies(fresh) > pending.baseline) {
+        _savedNotes[key] = text;
+        _pendingNotes.remove(key);
+      }
       if (text.isNotEmpty && _savedNotes[key] != text) {
-        final before = fresh.comments.length;
+        final baseline = _pendingNotes[key]?.text == text
+            ? _pendingNotes[key]!.baseline
+            : copies(fresh);
+        _pendingNotes[key] = (text: text, baseline: baseline);
+        wrote();
         try {
           await widget.target.kanbanAddComment(
             taskId: entry.task.id,
@@ -488,16 +597,16 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
             body: text,
           );
         } catch (_) {
-          // A lost reply is not a refusal: look before posting again.
-          final check = await widget.target.kanbanTaskDetail(
-            taskId: entry.task.id,
-            board: entry.board,
-          );
-          if (!check.comments.skip(before).any((c) => c.body.trim() == text)) {
-            rethrow;
+          // A lost reply is not a refusal: look before posting again. If
+          // this read fails too, the note stays pending for the next try.
+          if (copies(await _detail(entry)) <= baseline) {
+            _pendingNotes.remove(key);
+            _setNotice(key, l.room_tasks_action_failed, _NoticeTone.bad);
+            throw const _Handled();
           }
         }
         _savedNotes[key] = text;
+        _pendingNotes.remove(key);
       }
       final who = _nameFor(fresh.task.assignee);
       if (!unblock) {
@@ -512,33 +621,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
         );
         return;
       }
-      try {
-        await widget.target.kanbanPatchTask(
-          taskId: entry.task.id,
-          board: entry.board,
-          status: 'ready',
-        );
-      } catch (_) {
-        final check = await widget.target.kanbanTaskDetail(
-          taskId: entry.task.id,
-          board: entry.board,
-        );
-        if (check.task.status == 'blocked') {
-          _setNotice(
-            key,
-            text.isEmpty
-                ? l.room_tasks_action_failed
-                : l.room_tasks_sent_not_unblocked,
-            _NoticeTone.bad,
-          );
-          throw const _Handled();
-        }
-      }
-      final confirmed = await widget.target.kanbanTaskDetail(
-        taskId: entry.task.id,
-        board: entry.board,
-      );
-      if (confirmed.task.status == 'blocked') {
+      Never notUnblocked() {
         _setNotice(
           key,
           text.isEmpty
@@ -548,6 +631,33 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
         );
         throw const _Handled();
       }
+
+      // The note took a round trip: the app may have left the foreground or
+      // the room may have dropped the task since the first look.
+      try {
+        await _admit(entry, epoch);
+      } catch (_) {
+        notUnblocked();
+      }
+      wrote();
+      try {
+        await widget.target.kanbanPatchTask(
+          taskId: entry.task.id,
+          board: entry.board,
+          status: 'ready',
+        );
+      } catch (_) {
+        final KanbanTaskDetail check;
+        try {
+          check = await _detail(entry);
+        } catch (_) {
+          _setNotice(key, l.group_task_unverified, _NoticeTone.bad);
+          throw const _Handled();
+        }
+        if (check.task.status == 'blocked') notUnblocked();
+      }
+      final confirmed = await _detail(entry);
+      if (confirmed.task.status == 'blocked') notUnblocked();
       if (mounted) _note(key).clear();
       _savedNotes.remove(key);
       _setNotice(
@@ -681,61 +791,68 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
 
     return Material(
       color: c.sheet,
-      child: Column(
-        mainAxisSize: MainAxisSize.max,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 4, 4),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.room_tasks_title,
-                        key: const Key('room-tasks-title'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: NgType.title.copyWith(color: c.text),
-                      ),
-                      if (summary.isNotEmpty && !_loading)
-                        Text(
-                          summary,
-                          key: const Key('room-tasks-summary'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: NgType.caption.copyWith(
-                            color: blocked.isNotEmpty ? c.danger : c.text3,
-                            fontWeight: FontWeight.w600,
+      child: LayoutBuilder(
+        builder: (context, constraints) => constraints.maxHeight < 220
+            // Too short for a header and a field: the list gets it all.
+            ? body
+            : Column(
+                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 4, 4),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l.room_tasks_title,
+                                key: const Key('room-tasks-title'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: NgType.title.copyWith(color: c.text),
+                              ),
+                              if (summary.isNotEmpty && !_loading)
+                                Text(
+                                  summary,
+                                  key: const Key('room-tasks-summary'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: NgType.caption.copyWith(
+                                    color: blocked.isNotEmpty
+                                        ? c.danger
+                                        : c.text3,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
-                    ],
+                        ...?widget.actions?.call(_liveRoom ?? widget.room),
+                        IconButton(
+                          key: const Key('room-tasks-refresh'),
+                          tooltip: l.refresh,
+                          icon: const Icon(Icons.refresh),
+                          onPressed: _loading || _busyKey != null || !usable
+                              ? null
+                              : () => unawaited(_load()),
+                        ),
+                        if (widget.onClose != null)
+                          IconButton(
+                            key: const Key('room-tasks-close'),
+                            tooltip: l.group_task_close,
+                            icon: const Icon(Icons.close),
+                            onPressed: widget.onClose,
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-                ...widget.actions,
-                IconButton(
-                  key: const Key('room-tasks-refresh'),
-                  tooltip: l.refresh,
-                  icon: const Icon(Icons.refresh),
-                  onPressed: _loading || _busyKey != null || !usable
-                      ? null
-                      : () => unawaited(_load()),
-                ),
-                if (widget.onClose != null)
-                  IconButton(
-                    key: const Key('room-tasks-close'),
-                    tooltip: l.group_task_close,
-                    icon: const Icon(Icons.close),
-                    onPressed: widget.onClose,
-                  ),
-              ],
-            ),
-          ),
-          Divider(height: 1, thickness: 1, color: c.stroke),
-          Expanded(child: body),
-        ],
+                  Divider(height: 1, thickness: 1, color: c.stroke),
+                  Expanded(child: body),
+                ],
+              ),
       ),
     );
   }
@@ -811,7 +928,11 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
       'review' || 'scheduled' => c.warning,
       _ => c.text3,
     };
-    final others = _profiles.where((p) => p.name != assignee).toList();
+    final others = done
+        ? const <KanbanProfileEntry>[]
+        : _profiles.where((p) => p.name != assignee).toList();
+    final canOpenBoard = widget.onOpenBoard != null;
+    final hasMenu = others.isNotEmpty || canOpenBoard;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -825,7 +946,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
             width: blocked ? 1.5 : 1,
           ),
         ),
-        padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 6, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -920,12 +1041,14 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
                   )
-                else
+                else if (hasMenu)
                   PopupMenuButton<String>(
                     key: ValueKey('room-task-menu-$key'),
-                    tooltip: assignee.isEmpty
-                        ? l.room_tasks_assign
-                        : l.room_tasks_reassign,
+                    tooltip: others.isEmpty
+                        ? l.group_task_open_board
+                        : (assignee.isEmpty
+                              ? l.room_tasks_assign
+                              : l.room_tasks_reassign),
                     enabled: enabled,
                     icon: Icon(
                       assignee.isEmpty
@@ -974,7 +1097,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
                             ),
                           ),
                       ],
-                      if (widget.onOpenBoard != null) ...[
+                      if (canOpenBoard) ...[
                         if (!done) const PopupMenuDivider(),
                         PopupMenuItem<String>(
                           key: ValueKey('room-task-open-board-$key'),
@@ -989,7 +1112,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
             if (blocked) ..._blockedControls(entry, enabled),
             if (notice != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(0, 8, 4, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 4, 0),
                 child: Text(
                   notice.text,
                   key: ValueKey('room-task-notice-$key'),
@@ -1021,7 +1144,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     return [
       const SizedBox(height: 8),
       Padding(
-        padding: const EdgeInsets.only(right: 4),
+        padding: const EdgeInsetsDirectional.only(end: 4),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(8),
@@ -1054,7 +1177,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
       ),
       const SizedBox(height: 8),
       Padding(
-        padding: const EdgeInsets.only(right: 4),
+        padding: const EdgeInsetsDirectional.only(end: 4),
         child: TextField(
           key: ValueKey('room-task-note-$key'),
           controller: note,
@@ -1082,7 +1205,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
       ),
       const SizedBox(height: 6),
       Padding(
-        padding: const EdgeInsets.only(right: 4),
+        padding: const EdgeInsetsDirectional.only(end: 4),
         child: Wrap(
           alignment: WrapAlignment.end,
           spacing: 8,
@@ -1100,7 +1223,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
               key: ValueKey('room-task-resolve-$key'),
               style: FilledButton.styleFrom(
                 backgroundColor: c.danger,
-                foregroundColor: Colors.white,
+                foregroundColor: c.onAccent,
               ),
               onPressed: enabled
                   ? () => unawaited(_resolve(entry, unblock: true))

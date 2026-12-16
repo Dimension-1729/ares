@@ -87,6 +87,10 @@ class _TasksHttp extends RoomContractHttp {
   int failPatches = 0;
   bool loseCommentReply = false;
 
+  /// Task reads that fail next (a network blip after a write).
+  int failReads = 0;
+  void Function()? onComment;
+
   @override
   http.Client get client => _client;
 
@@ -121,7 +125,13 @@ class _TasksHttp extends RoomContractHttp {
     if (detail == null) return reply({}, 404);
     final task = detail['task'] as Map;
     final verb = match.group(2);
-    if (request.method == 'GET' && verb == null) return reply(detail);
+    if (request.method == 'GET' && verb == null) {
+      if (failReads > 0) {
+        failReads--;
+        return reply({}, 503);
+      }
+      return reply(detail);
+    }
     expect(request.url.queryParameters['board'], _board);
     writes.add(request);
     final body = jsonDecode(request.body) as Map;
@@ -131,6 +141,7 @@ class _TasksHttp extends RoomContractHttp {
         'body': body['body'],
         'created_at': 1797038400,
       });
+      onComment?.call();
       if (loseCommentReply) return reply({}, 503);
       return reply({'ok': true});
     }
@@ -571,6 +582,131 @@ void main() {
     );
     expect(s.http.writes, isEmpty);
   });
+
+  testWidgets(
+    'a lost reply whose check also fails is not called unchanged, and the retry finds the answer instead of posting it again',
+    (tester) async {
+      final s = setup()..http.loseCommentReply = true;
+      s.http.onComment = () => s.http.failReads = 1;
+      await tester.pumpWidget(_app(s.owner, s.gateway));
+      await _open(tester);
+      await tester.enterText(_k('room-task-note', _blocked), 'Ship it');
+      await tester.pump();
+      await _tap(tester, _k('room-task-resolve', _blocked));
+
+      expect(s.http.writesTo('/comments'), hasLength(1));
+      expect(s.http.writesTo('/tasks/$_blocked'), isEmpty);
+      expect(
+        _text(tester, _k('room-task-notice', _blocked)),
+        isNot(contains('Nothing was changed')),
+      );
+      expect(find.text('Ship it'), findsOneWidget);
+
+      s.http
+        ..onComment = null
+        ..loseCommentReply = false;
+      await _tap(tester, _k('room-task-resolve', _blocked));
+      expect(s.http.writesTo('/comments'), hasLength(1));
+      expect(s.http.writesTo('/tasks/$_blocked'), hasLength(1));
+      expect(_text(tester, _k('room-task-status', _blocked)), 'Ready');
+    },
+  );
+
+  testWidgets(
+    'the room dropping the task while the answer is sent stops the unblock',
+    (tester) async {
+      final s = setup();
+      s.http.onComment = () => s.gateway.state['kanban_tasks'] = [
+        {'board': _board, 'task_id': _loose},
+      ];
+      await tester.pumpWidget(_app(s.owner, s.gateway));
+      await _open(tester);
+      await tester.enterText(_k('room-task-note', _blocked), 'Go');
+      await tester.pump();
+      await _tap(tester, _k('room-task-resolve', _blocked));
+      expect(s.http.writesTo('/comments'), hasLength(1));
+      expect(s.http.writesTo('/tasks/$_blocked'), isEmpty);
+      expect((s.http.details[_blocked]!['task'] as Map)['status'], 'blocked');
+    },
+  );
+
+  testWidgets('leaving the app while the answer is sent stops the unblock', (
+    tester,
+  ) async {
+    final s = setup();
+    s.http.onComment = () =>
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    addTearDown(
+      () => tester.binding.handleAppLifecycleStateChanged(
+        AppLifecycleState.resumed,
+      ),
+    );
+    await tester.pumpWidget(_app(s.owner, s.gateway));
+    await _open(tester);
+    await tester.enterText(_k('room-task-note', _blocked), 'Go');
+    await tester.pump();
+    await _tap(tester, _k('room-task-resolve', _blocked));
+    expect(s.http.writesTo('/comments'), hasLength(1));
+    expect(s.http.writesTo('/tasks/$_blocked'), isEmpty);
+  });
+
+  testWidgets(
+    'a task that started running after it was listed still asks before reassigning',
+    (tester) async {
+      final s = setup();
+      (s.http.details[_loose]!['task'] as Map)['assignee'] = 'reviewer';
+      await tester.pumpWidget(_app(s.owner, s.gateway));
+      await _open(tester);
+      expect(_text(tester, _k('room-task-status', _loose)), 'To do');
+      (s.http.details[_loose]!['task'] as Map)['status'] = 'running';
+      await _tap(tester, _k('room-task-menu', _loose));
+      await _tap(
+        tester,
+        find.byKey(const ValueKey('room-task-assign-$_board/$_loose-default')),
+      );
+      expect(
+        find.byKey(const Key('room-task-reassign-confirm')),
+        findsOneWidget,
+      );
+      expect(s.http.writes, isEmpty);
+      await _tap(tester, find.text('Cancel'));
+      expect(s.http.writes, isEmpty);
+    },
+  );
+
+  testWidgets(
+    'a finished task has no assign menu entries, only the board link',
+    (tester) async {
+      final s = setup();
+      await tester.pumpWidget(_app(s.owner, s.gateway));
+      await _open(tester);
+      await _tap(tester, find.byKey(const Key('room-tasks-done-toggle')));
+      await _tap(tester, _k('room-task-menu', _done));
+      expect(find.text('Reassign to'), findsNothing);
+      expect(
+        find.byKey(const ValueKey('room-task-open-board-$_board/$_done')),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'with the keyboard up on a short phone the answer field stays usable',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 290);
+      addTearDown(tester.view.reset);
+      final s = setup();
+      await tester.pumpWidget(_app(s.owner, s.gateway, textScale: 2));
+      await _open(tester);
+      await tester.enterText(_k('room-task-note', _blocked), 'Typed over keys');
+      await tester.pump();
+      await _tap(tester, _k('room-task-resolve', _blocked));
+      expect(s.http.writesTo('/comments'), hasLength(1));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   for (final locale in ['en', 'ar', 'de']) {
     testWidgets(

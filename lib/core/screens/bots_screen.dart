@@ -5446,6 +5446,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     final dock = _roomKanban;
     Widget button(int blocked) => IconButton(
       key: const Key('room-tasks-open'),
+      // As narrow as the menu it replaced: the header has no spare width on
+      // a small phone at large text.
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 40, minHeight: 48),
+      style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
       tooltip: blocked > 0
           ? '${l.room_tasks_open} · ${l.ng_room_tasks_blocked(blocked)}'
           : l.room_tasks_open,
@@ -5453,7 +5458,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         key: const Key('room-tasks-badge'),
         isLabelVisible: blocked > 0,
         backgroundColor: c.danger,
-        textColor: Colors.white,
+        textColor: c.onAccent,
         label: Text('$blocked'),
         child: Icon(Icons.checklist, color: blocked > 0 ? c.danger : null),
       ),
@@ -5510,16 +5515,32 @@ class _BotRoomScreenState extends State<BotRoomScreen>
             return;
           }
         }
+        // The dock pauses under a popup, so a task linked since may not be
+        // in it yet. _openRoomKanban still requires the room's own link.
+        unawaited(
+          _openRoomKanban(
+            ChatKanbanCard(
+              id: taskId,
+              board: board,
+              title: '',
+              status: '',
+              assignee: null,
+              archived: false,
+              linked: true,
+              confirmed: false,
+            ),
+          ),
+        );
       },
-      actions: [
+      // Built against the room as the popup last read it: the dialog checks
+      // the revision itself on every step, against that same copy.
+      actions: (liveRoom) => [
         GroupTaskActions(
           connectionId: widget.connection.id,
-          room: room,
+          room: liveRoom,
           resolveTarget: () async => target,
           isCurrent: (t) =>
-              identical(t, target) &&
-              _roomTasksCurrent(target, room) &&
-              _room.revision == room.revision,
+              identical(t, target) && _roomTasksCurrent(target, room),
         ),
       ],
     );
