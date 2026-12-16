@@ -1,3 +1,8 @@
+## 5.5.0 public release preparation — base 6060 (pending CI, builds and store gates)
+
+- **Group tasks popup:** a tasks button in a group chat opens every linked task with its assignee. Blocked tasks are red and can be answered and unblocked in place (the answer is saved as a task note for the assigned agent). Tasks can be assigned and reassigned among the group's local agents. Every write re-validates the group, the member and the task link first.
+- Prepared identity `5.5.0+6060` for every platform. Windows uses `5.5.0.0` (`ares.iss` `5.5.0`). Reserved codes `60601`–`60604`, `60609` and `1000006060` stay above `5.4.1` (`6059*`).
+
 ## 5.4.1 public release preparation — base 6059 (pending CI, builds and store gates)
 
 - **Server maintenance:** a gateway stop refused because work started after the idle check no longer strands the update at `stopping`. Run when idle goes back to waiting and tries again; with Voice paused it restores Voice and ends cleanly. The refusal reads as "busy", not "not supported", and the CLI's refusal text is kept on the server. Payload unchanged; runner rebuilt.
@@ -113,6 +118,26 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.5.0] - 2026-12-16
+
+Prepared for release (`5.5.0+6060`, pending CI, builds and store gates) for
+every platform. Windows uses `5.5.0.0` (`ares.iss` `5.5.0`). Reserved Android
+codes `60601`/`60602`/`60603`, `60604`, `60609` and `1000006060` strictly
+exceed `5.4.1` (`6059*`).
+
+### Added
+- **Group tasks popup.** A tasks button in a group chat shows every task the
+  group is linked to and who is assigned. The button shows a red count while
+  any task is blocked.
+- **Resolve blocked tasks in place.** Blocked tasks are highlighted in red
+  with the agent's reason; type a resolution or decision and send it to the
+  assigned agent, with or without unblocking.
+- **Assign and reassign** tasks among the group's agents from the same popup.
+
+### Changed
+- The create-task and assign-task menu in a group moved from the header into
+  the tasks popup.
 
 ## [5.4.1] - 2026-12-16
 

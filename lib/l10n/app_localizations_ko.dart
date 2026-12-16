@@ -22377,4 +22377,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get room_tasks_action_failed => '작업에 실패했습니다. 변경된 내용이 없습니다.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      '그룹 작업: 그룹 채팅 상단의 작업 버튼을 탭하면 모든 작업과 담당자를 볼 수 있습니다. 차단된 작업은 빨간색으로 표시되며, 그 자리에서 답변하고 차단을 해제할 수 있습니다. 에이전트를 배정하거나 재배정할 수도 있습니다.';
 }

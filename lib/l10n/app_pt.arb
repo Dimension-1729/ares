@@ -10366,5 +10366,6 @@
   "room_tasks_sent_unblocked_unassigned": "Adicionado à tarefa e desbloqueada.",
   "room_tasks_sent_not_unblocked": "A sua resposta foi guardada, mas não foi possível desbloquear a tarefa. Toque novamente para tentar de novo; não será enviada duas vezes.",
   "room_tasks_no_longer_blocked": "Esta tarefa já não está bloqueada. Nada foi enviado.",
-  "room_tasks_action_failed": "Não funcionou. Nada foi alterado."
+  "room_tasks_action_failed": "Não funcionou. Nada foi alterado.",
+  "whats_new_550_group_tasks": "Tarefas do grupo: toque no botão de tarefas no topo de uma conversa de grupo para ver cada tarefa e quem a tem. As tarefas bloqueadas aparecem a vermelho, e pode responder e desbloqueá-las ali mesmo. Também pode atribuir ou reatribuir agentes."
 }

@@ -23023,4 +23023,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get room_tasks_action_failed =>
       'That didn\'t work. Nothing was changed.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.';
 }

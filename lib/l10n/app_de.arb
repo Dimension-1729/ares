@@ -10366,5 +10366,6 @@
   "room_tasks_sent_unblocked_unassigned": "Zur Aufgabe hinzugefügt und freigegeben.",
   "room_tasks_sent_not_unblocked": "Deine Antwort wurde gespeichert, aber die Aufgabe konnte nicht freigegeben werden. Tippe erneut, um es noch einmal zu versuchen; sie wird nicht doppelt gesendet.",
   "room_tasks_no_longer_blocked": "Diese Aufgabe ist nicht mehr blockiert. Es wurde nichts gesendet.",
-  "room_tasks_action_failed": "Das hat nicht funktioniert. Es wurde nichts geändert."
+  "room_tasks_action_failed": "Das hat nicht funktioniert. Es wurde nichts geändert.",
+  "whats_new_550_group_tasks": "Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen."
 }

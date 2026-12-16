@@ -22366,4 +22366,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get room_tasks_action_failed => 'うまくいきませんでした。何も変更されていません。';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'グループのタスク: グループチャット上部のタスクボタンをタップすると、すべてのタスクと担当者を確認できます。ブロックされたタスクは赤で表示され、その場で回答してブロックを解除できます。エージェントの割り当てや再割り当てもできます。';
 }

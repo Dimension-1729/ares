@@ -10366,5 +10366,6 @@
   "room_tasks_sent_unblocked_unassigned": "Ajouté à la tâche et débloquée.",
   "room_tasks_sent_not_unblocked": "Votre réponse a été enregistrée, mais la tâche n’a pas pu être débloquée. Touchez à nouveau pour réessayer ; elle ne sera pas envoyée deux fois.",
   "room_tasks_no_longer_blocked": "Cette tâche n’est plus bloquée. Rien n’a été envoyé.",
-  "room_tasks_action_failed": "Cela n’a pas fonctionné. Rien n’a été modifié."
+  "room_tasks_action_failed": "Cela n’a pas fonctionné. Rien n’a été modifié.",
+  "whats_new_550_group_tasks": "Tâches du groupe : touchez le bouton des tâches en haut d'une discussion de groupe pour voir chaque tâche et qui s'en occupe. Les tâches bloquées s'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents."
 }

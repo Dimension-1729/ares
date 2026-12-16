@@ -11324,5 +11324,6 @@
   "room_tasks_sent_unblocked_unassigned": "已加入任務並解除封鎖。",
   "room_tasks_sent_not_unblocked": "你的回覆已儲存，但無法解除任務封鎖。再次點按即可重試；回覆不會重複傳送。",
   "room_tasks_no_longer_blocked": "此任務已不再封鎖。未傳送任何內容。",
-  "room_tasks_action_failed": "操作未成功。未作任何變更。"
+  "room_tasks_action_failed": "操作未成功。未作任何變更。",
+  "whats_new_550_group_tasks": "群組任務：點按群組聊天頂部的任務按鈕，即可查看每項任務及其負責人。被封鎖的任務以紅色顯示，你可以當場回覆並解除封鎖。你還可以指派或重新指派代理。"
 }

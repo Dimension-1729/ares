@@ -23352,6 +23352,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get room_tasks_action_failed => 'Não funcionou. Nada foi alterado.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Tarefas do grupo: toque no botão de tarefas no topo de uma conversa de grupo para ver cada tarefa e quem a tem. As tarefas bloqueadas aparecem a vermelho, e pode responder e desbloqueá-las ali mesmo. Também pode atribuir ou reatribuir agentes.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -46673,4 +46677,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get room_tasks_action_failed => 'Não funcionou. Nada foi alterado.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Tarefas do grupo: toque no botão de tarefas no topo de um chat em grupo para ver cada tarefa e quem está com ela. As tarefas bloqueadas aparecem em vermelho, e você pode responder e desbloqueá-las ali mesmo. Também é possível atribuir ou reatribuir agentes.';
 }

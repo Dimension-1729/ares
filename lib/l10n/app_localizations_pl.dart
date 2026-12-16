@@ -23320,4 +23320,8 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get room_tasks_action_failed =>
       'Nie udało się. Niczego nie zmieniono.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie.';
 }

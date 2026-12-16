@@ -32,7 +32,7 @@ def release_flags(tag: str) -> list[str]:
 
 
 # Release lines staged as a draft and finalised with the native full ARM64.
-DRAFT_TAG_PREFIXES = ("v5.3.", "v5.4.")
+DRAFT_TAG_PREFIXES = ("v5.3.", "v5.4.", "v5.5.")
 
 
 def release_command(

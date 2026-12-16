@@ -37585,6 +37585,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That didn\'t work. Nothing was changed.'**
   String get room_tasks_action_failed;
+
+  /// What's new item for 5.5.0: Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.'**
+  String get whats_new_550_group_tasks;
 }
 
 class _AppLocalizationsDelegate

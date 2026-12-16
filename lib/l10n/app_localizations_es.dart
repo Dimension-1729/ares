@@ -23362,4 +23362,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get room_tasks_action_failed => 'No funcionó. No se cambió nada.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Tareas del grupo: toca el botón de tareas en la parte superior de un chat de grupo para ver cada tarea y quién la tiene. Las tareas bloqueadas aparecen en rojo, y puedes responderlas y desbloquearlas ahí mismo. También puedes asignar o reasignar agentes.';
 }

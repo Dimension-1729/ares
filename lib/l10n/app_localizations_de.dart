@@ -23335,4 +23335,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get room_tasks_action_failed =>
       'Das hat nicht funktioniert. Es wurde nichts geändert.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.';
 }

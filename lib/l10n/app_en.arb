@@ -17741,5 +17741,9 @@
   "room_tasks_action_failed": "That didn't work. Nothing was changed.",
   "@room_tasks_action_failed": {
     "description": "Generic failure for a task action in the group tasks popup."
+  },
+  "whats_new_550_group_tasks": "Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.",
+  "@whats_new_550_group_tasks": {
+    "description": "What's new item for 5.5.0: Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents."
   }
 }

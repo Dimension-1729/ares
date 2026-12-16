@@ -23431,4 +23431,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get room_tasks_action_failed =>
       'Cela n’a pas fonctionné. Rien n’a été modifié.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Tâches du groupe : touchez le bouton des tâches en haut d\'une discussion de groupe pour voir chaque tâche et qui s\'en occupe. Les tâches bloquées s\'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.';
 }

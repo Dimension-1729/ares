@@ -17109,5 +17109,6 @@
   "room_tasks_sent_unblocked_unassigned": "Dodano do zadania i odblokowano.",
   "room_tasks_sent_not_unblocked": "Twoja odpowiedź została zapisana, ale zadania nie udało się odblokować. Stuknij ponownie, aby spróbować jeszcze raz; nie zostanie wysłana dwukrotnie.",
   "room_tasks_no_longer_blocked": "To zadanie nie jest już zablokowane. Niczego nie wysłano.",
-  "room_tasks_action_failed": "Nie udało się. Niczego nie zmieniono."
+  "room_tasks_action_failed": "Nie udało się. Niczego nie zmieniono.",
+  "whats_new_550_group_tasks": "Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie."
 }
