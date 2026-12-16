@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "No se pudo completar la comprobación. No se hicieron cambios. Puedes copiar un informe de diagnóstico seguro abajo.",
   "maintenance_ux_err_unknown_body_uncertain": "El paso terminó sin confirmación. Comprueba el estado antes de continuar.",
   "maintenance_ux_reason_busy": "Todavía hay chats o tareas en curso en tu servidor o en el servicio Voice.",
+  "maintenance_ux_reason_restarting": "Hermes se está reiniciando en tu servidor. La actualización espera a que vuelva y no haya nada en curso.",
   "maintenance_ux_reason_other_gateway": "Hay otro proceso de puerta de enlace ejecutándose en este servidor.",
   "maintenance_ux_reason_unsupported_env": "Esta instalación o gestor de servicios no admite actualizaciones automáticas.",
   "maintenance_ux_reason_baseline": "Los archivos actuales del servidor no coinciden con la versión base esperada.",
@@ -10340,5 +10341,47 @@
   "whats_new_540_look": "Nuevo acento Igual que el sistema, áreas táctiles más grandes, opción de escalar los iconos con el tamaño del texto y ahora puedes cambiar el nombre de las pasarelas guardadas.",
   "whats_new_540_tailnet": "Las conexiones que usan Tailscale integrado ahora funcionan para chat y voz, y el aviso de Kanban no disponible se puede cerrar o desactivar.",
   "whats_new_540_car": "Mientras tu coche está conectado, las respuestas le llegan para leerse en voz alta aunque Ares esté abierta en tu teléfono (Configuración › Notificaciones).",
-  "whats_new_541_server_update_retry": "Actualización del servidor: si tu servidor se ocupa justo cuando va a instalarse una actualización, Ares ahora espera y vuelve a intentarlo en lugar de detenerse con un error."
+  "whats_new_541_server_update_retry": "Actualización del servidor: si tu servidor se ocupa justo cuando va a instalarse una actualización, Ares ahora espera y vuelve a intentarlo en lugar de detenerse con un error.",
+  "room_tasks_open": "Tareas del grupo",
+  "room_tasks_title": "Tareas de este grupo",
+  "room_tasks_section_open": "En curso",
+  "room_tasks_assign": "Asignar a",
+  "room_tasks_reassign": "Reasignar a",
+  "room_tasks_reassign_running": "Esta tarea está en ejecución. Al reasignarla se detiene el trabajo del agente actual y la tarea pasa al nuevo agente.",
+  "room_tasks_assigned_to": "Asignada a {name}",
+  "room_tasks_assigned_ok": "Ahora asignada a {name}.",
+  "room_tasks_no_agents": "Ningún otro agente de este grupo puede encargarse de esta tarea",
+  "room_tasks_block_reason": "Por qué está bloqueada",
+  "room_tasks_no_reason": "No se indicó ningún motivo.",
+  "room_tasks_note_hint": "Tu resolución o decisión",
+  "room_tasks_note_hint_for": "Tu resolución o decisión para {name}",
+  "room_tasks_note_explain": "Tu respuesta se añade a la tarea. El agente asignado la lee cuando la tarea se reanuda.",
+  "room_tasks_blocked_unassigned": "No hay nadie asignado. Asigna un agente para que tu respuesta llegue a alguien.",
+  "room_tasks_send_only": "Enviar y mantener bloqueada",
+  "room_tasks_send_unblock": "Enviar y desbloquear",
+  "room_tasks_unblock": "Desbloquear",
+  "room_tasks_unblocked": "Desbloqueada.",
+  "room_tasks_sent_only": "Enviado a {name}. La tarea sigue bloqueada.",
+  "room_tasks_sent_only_unassigned": "Añadido a la tarea. Sigue bloqueada.",
+  "room_tasks_sent_unblocked": "Enviado a {name} y desbloqueada.",
+  "room_tasks_sent_unblocked_unassigned": "Añadido a la tarea y desbloqueada.",
+  "room_tasks_sent_not_unblocked": "Tu respuesta se guardó, pero no se pudo desbloquear la tarea. Toca de nuevo para reintentar; no se enviará dos veces.",
+  "room_tasks_no_longer_blocked": "Esta tarea ya no está bloqueada. No se envió nada.",
+  "room_tasks_action_failed": "No funcionó. No se cambió nada.",
+  "whats_new_550_group_tasks": "Tareas del grupo: toca el botón de tareas en la parte superior de un chat de grupo para ver cada tarea y quién la tiene. Las tareas bloqueadas aparecen en rojo, y puedes responderlas y desbloquearlas ahí mismo. También puedes asignar o reasignar agentes.",
+  "whats_new_550_asks_you": "Menciones: los @nombres de los agentes se resaltan en el chat, y una respuesta que te pregunta algo o espera tu decisión se marca con «Te pregunta». Puedes desactivar la marca en Ajustes.",
+  "whats_new_550_groups_profiles": "Grupos: un grupo que pertenece a otro perfil de tu servidor, como uno creado en la aplicación de escritorio de Hermes, ahora aparece en tu lista de grupos.",
+  "whats_new_550_local_hermes": "Local Hermes (experimental): Hermes ahora puede ejecutarse en este dispositivo, sin configurar ningún servidor. Abre Local Hermes en Ajustes para iniciarlo.",
+  "ng_message_asks_you": "Te pregunta",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Resaltar mensajes que te preguntan",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Marca una respuesta que necesita una decisión o está esperándote.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

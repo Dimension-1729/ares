@@ -22310,6 +22310,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Chats or tasks are still running on your server or Voice service.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes is restarting on your server. The update waits until it is back and nothing is running.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Another gateway process is running on this server.';
 
@@ -22926,4 +22930,127 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.';
+
+  @override
+  String get room_tasks_open => 'Group tasks';
+
+  @override
+  String get room_tasks_title => 'Tasks in this group';
+
+  @override
+  String get room_tasks_section_open => 'In progress';
+
+  @override
+  String get room_tasks_assign => 'Assign to';
+
+  @override
+  String get room_tasks_reassign => 'Reassign to';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'This task is running. Reassigning stops the current agent\'s work on it and hands the task to the new agent.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Assigned to $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Now assigned to $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'No other agents in this group can take this task';
+
+  @override
+  String get room_tasks_block_reason => 'Why it\'s blocked';
+
+  @override
+  String get room_tasks_no_reason => 'No reason was given.';
+
+  @override
+  String get room_tasks_note_hint => 'Your resolution or decision';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Your resolution or decision for $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Your answer is added to the task. The assigned agent reads it when the task resumes.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Nobody is assigned. Assign an agent so your answer reaches someone.';
+
+  @override
+  String get room_tasks_send_only => 'Send, keep blocked';
+
+  @override
+  String get room_tasks_send_unblock => 'Send and unblock';
+
+  @override
+  String get room_tasks_unblock => 'Unblock';
+
+  @override
+  String get room_tasks_unblocked => 'Unblocked.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Sent to $name. The task is still blocked.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Added to the task. It is still blocked.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Sent to $name and unblocked.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Added to the task and unblocked.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Your answer was saved, but the task could not be unblocked. Tap again to retry; it will not be sent twice.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'This task is no longer blocked. Nothing was sent.';
+
+  @override
+  String get room_tasks_action_failed =>
+      'That didn\'t work. Nothing was changed.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.';
+
+  @override
+  String get ng_message_asks_you => 'Asking you';
+
+  @override
+  String get ng_asks_you_highlight => 'Highlight messages that ask you';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marks a reply that needs a decision or is waiting on you.';
 }

@@ -145,7 +145,7 @@ class _TaskAllocationDialogState extends State<_TaskAllocationDialog>
     final room = widget.room;
     if (room == null) return null;
     _check();
-    final caps = await widget.target.roomCapabilities();
+    final caps = await widget.target.roomCapabilities(roomId: room.roomId);
     _check();
     if (!caps.supports('groups.state')) {
       throw const WorkspaceException(WorkspaceFailure.unsupported);

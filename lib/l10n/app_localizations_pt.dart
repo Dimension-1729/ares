@@ -22634,6 +22634,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ainda há chats ou tarefas a decorrer no seu servidor ou no serviço Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'O Hermes está a reiniciar no seu servidor. A atualização aguarda até que volte e nada esteja a decorrer.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Existe outro processo de gateway em execução neste servidor.';
 
@@ -23256,6 +23260,128 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Atualização do servidor: se o seu servidor ficar ocupado no momento em que uma atualização vai ser instalada, o Ares agora aguarda e tenta de novo em vez de parar com um erro.';
+
+  @override
+  String get room_tasks_open => 'Tarefas do grupo';
+
+  @override
+  String get room_tasks_title => 'Tarefas deste grupo';
+
+  @override
+  String get room_tasks_section_open => 'Em curso';
+
+  @override
+  String get room_tasks_assign => 'Atribuir a';
+
+  @override
+  String get room_tasks_reassign => 'Reatribuir a';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Esta tarefa está em execução. Reatribuí-la interrompe o trabalho do agente atual e entrega a tarefa ao novo agente.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Atribuída a $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Agora atribuída a $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'Nenhum outro agente deste grupo pode ficar com esta tarefa';
+
+  @override
+  String get room_tasks_block_reason => 'Porque está bloqueada';
+
+  @override
+  String get room_tasks_no_reason => 'Não foi indicado nenhum motivo.';
+
+  @override
+  String get room_tasks_note_hint => 'A sua resolução ou decisão';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'A sua resolução ou decisão para $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'A sua resposta é adicionada à tarefa. O agente atribuído lê-a quando a tarefa é retomada.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Ninguém está atribuído. Atribua um agente para que a sua resposta chegue a alguém.';
+
+  @override
+  String get room_tasks_send_only => 'Enviar e manter bloqueada';
+
+  @override
+  String get room_tasks_send_unblock => 'Enviar e desbloquear';
+
+  @override
+  String get room_tasks_unblock => 'Desbloquear';
+
+  @override
+  String get room_tasks_unblocked => 'Desbloqueada.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Enviado a $name. A tarefa continua bloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Adicionado à tarefa. Continua bloqueada.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Enviado a $name e desbloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Adicionado à tarefa e desbloqueada.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'A sua resposta foi guardada, mas não foi possível desbloquear a tarefa. Toque novamente para tentar de novo; não será enviada duas vezes.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Esta tarefa já não está bloqueada. Nada foi enviado.';
+
+  @override
+  String get room_tasks_action_failed => 'Não funcionou. Nada foi alterado.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Tarefas do grupo: toque no botão de tarefas no topo de uma conversa de grupo para ver cada tarefa e quem a tem. As tarefas bloqueadas aparecem a vermelho, e pode responder e desbloqueá-las ali mesmo. Também pode atribuir ou reatribuir agentes.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Menções: os @nomes dos agentes ficam realçados na conversa, e uma resposta que lhe pergunta algo ou aguarda a sua decisão é marcada com «A perguntar-lhe». Pode desativar a marca nas Definições.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Grupos: um grupo que pertence a outro perfil no seu servidor, como um criado na aplicação Hermes para computador, aparece agora na sua lista de grupos.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimental): o Hermes pode agora ser executado neste dispositivo, sem configurar um servidor. Abra Local Hermes nas Definições para o iniciar.';
+
+  @override
+  String get ng_message_asks_you => 'Pergunta-lhe';
+
+  @override
+  String get ng_asks_you_highlight => 'Realçar mensagens que lhe perguntam';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marca uma resposta que precisa de uma decisão ou está à sua espera.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -45860,6 +45986,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Ainda há chats ou tarefas em andamento no seu servidor ou no serviço Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'O Hermes está reiniciando no seu servidor. A atualização espera até que ele volte e nada esteja em andamento.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Existe outro processo de gateway em execução neste servidor.';
 
@@ -46481,4 +46611,126 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_541_server_update_retry =>
       'Atualização do servidor: se o seu servidor ficar ocupado bem na hora de instalar uma atualização, o Ares agora espera e tenta novamente em vez de parar com um erro.';
+
+  @override
+  String get room_tasks_open => 'Tarefas do grupo';
+
+  @override
+  String get room_tasks_title => 'Tarefas deste grupo';
+
+  @override
+  String get room_tasks_section_open => 'Em andamento';
+
+  @override
+  String get room_tasks_assign => 'Atribuir a';
+
+  @override
+  String get room_tasks_reassign => 'Reatribuir a';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Esta tarefa está em execução. Reatribuí-la interrompe o trabalho do agente atual e passa a tarefa para o novo agente.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Atribuída a $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Agora atribuída a $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'Nenhum outro agente deste grupo pode assumir esta tarefa';
+
+  @override
+  String get room_tasks_block_reason => 'Por que está bloqueada';
+
+  @override
+  String get room_tasks_no_reason => 'Nenhum motivo foi informado.';
+
+  @override
+  String get room_tasks_note_hint => 'Sua resolução ou decisão';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Sua resolução ou decisão para $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Sua resposta é adicionada à tarefa. O agente atribuído a lê quando a tarefa é retomada.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Ninguém está atribuído. Atribua um agente para que sua resposta chegue a alguém.';
+
+  @override
+  String get room_tasks_send_only => 'Enviar e manter bloqueada';
+
+  @override
+  String get room_tasks_send_unblock => 'Enviar e desbloquear';
+
+  @override
+  String get room_tasks_unblock => 'Desbloquear';
+
+  @override
+  String get room_tasks_unblocked => 'Desbloqueada.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Enviado para $name. A tarefa continua bloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Adicionado à tarefa. Ela continua bloqueada.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Enviado para $name e desbloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Adicionado à tarefa e desbloqueada.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Sua resposta foi salva, mas não foi possível desbloquear a tarefa. Toque de novo para tentar novamente; ela não será enviada duas vezes.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Esta tarefa não está mais bloqueada. Nada foi enviado.';
+
+  @override
+  String get room_tasks_action_failed => 'Não funcionou. Nada foi alterado.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Tarefas do grupo: toque no botão de tarefas no topo de um chat em grupo para ver cada tarefa e quem está com ela. As tarefas bloqueadas aparecem em vermelho, e você pode responder e desbloqueá-las ali mesmo. Também é possível atribuir ou reatribuir agentes.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Menções: os @nomes dos agentes ficam destacados no chat, e uma resposta que pergunta algo a você ou aguarda a sua decisão é marcada com \"Perguntando a você\". Você pode desativar a marca em Configurações.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Grupos: um grupo que pertence a outro perfil no seu servidor, como um criado no aplicativo Hermes para computador, agora aparece na sua lista de grupos.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimental): o Hermes agora pode ser executado neste dispositivo, sem configurar um servidor. Abra Local Hermes em Configurações para iniciá-lo.';
+
+  @override
+  String get ng_message_asks_you => 'Pergunta a você';
+
+  @override
+  String get ng_asks_you_highlight => 'Destacar mensagens que perguntam a você';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marca uma resposta que precisa de uma decisão ou está esperando você.';
 }

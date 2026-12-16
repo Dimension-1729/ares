@@ -157,19 +157,25 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.4.1** (base build **6059**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.4.1**:
+**5.5.0** (base build **6060**) is prepared for release (pending CI, signed
+builds and store gates) for every platform. In **5.5.0**:
 
-- A server update no longer gets stuck when your server turns busy just as the
-  install starts. **Run when idle** waits and tries again.
+- A tasks button in every group chat opens the group's tasks: who is assigned,
+  blocked tasks in red with a box to answer and unblock them, and assigning or
+  reassigning agents.
+- Agent @mentions are highlighted, and a reply that asks you something or
+  waits on your decision is marked "Asking you".
+- Groups that belong to another profile on your server, such as ones made in
+  Hermes Desktop, now show in Ares.
+- iPhone and iPad: Local Hermes (experimental) is built into the standard app.
 
-Windows uses `5.4.1.0` (`ares.iss` `5.4.1`). The Android codes reserved from
-base `6059` (`60591`/`60592`/`60593`, full-runtime ARM64 **60594**, Play phone
-bundle **60599**, Play Automotive bundle `1000006059`) are all strictly above
-`5.4.0` (`6058*`, prepared but never tagged or submitted), `5.3.10` (`6057*`)
-and earlier builds (historical minimum `2127` preserved). Do not distribute an
-unsplit installed code `6059` as an upgrade.
-See [5.4.1 release notes](docs/releases/5.4.1.md).
+Windows uses `5.5.0.0` (`ares.iss` `5.5.0`). The Android codes reserved from
+base `6060` (`60601`/`60602`/`60603`, full-runtime ARM64 **60604**, Play phone
+bundle **60609**, Play Automotive bundle `1000006060`) are all strictly above
+`5.4.1` (`6059*`), `5.4.0` (`6058*`) and earlier builds (historical minimum
+`2127` preserved). Do not distribute an unsplit installed code `6060` as an
+upgrade.
+See [5.5.0 release notes](docs/releases/5.5.0.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -502,6 +508,27 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.5.0
+
+- **Group tasks at a tap:** the tasks button at the top of a group chat lists
+  every task and who has it.
+- **Blocked tasks in red:** read why an agent is stuck, type your resolution
+  or decision and send it straight to the assigned agent, unblocking the task
+  in the same step.
+- **Assign and reassign:** give an unassigned task to an agent in the group,
+  or move a task to a different one.
+- **Mentions and "Asking you":** agent @names are highlighted in a chat, and
+  a reply that asks you a question or waits on your decision gets an "Asking
+  you" frame. Switch the frame off in Settings › Appearance.
+- **Groups from every profile:** a group made under another profile on your
+  server, as Hermes Desktop does, now shows in the sidebar and the groups
+  list.
+- **Local Hermes on iPhone and iPad (experimental):** the standard app can run
+  Hermes on the device itself. iOS 16.4 or later. See
+  [bundled iOS Local Hermes](docs/local-runtime/bundled-ios.md).
+
+See [5.5.0 release notes](docs/releases/5.5.0.md).
+
 ## What's new in v5.4.1
 
 - **Server updates that don't get stuck:** if your server turns busy just as
@@ -533,16 +560,6 @@ See [5.4.1 release notes](docs/releases/5.4.1.md).
   replies reach Android Auto while Ares is open on your phone.
 
 See [5.4.0 release notes](docs/releases/5.4.0.md).
-
-## What's new in v5.3.10
-
-- **Sidebar shortcuts:** the four tiles above More and Settings can open
-  whatever you use most: Scheduled, Insights, Capabilities, Discover, Agents,
-  Kanban, Projects, Archived chats, Memory, Skills or Models. Long-press a
-  tile, or go to **Settings › Chat & sessions › Sidebar shortcuts**.
-- **Run when idle** now appears when your server's dashboard needs sign-in.
-
-See [5.3.10 release notes](docs/releases/5.3.10.md).
 
 ## Features
 
@@ -1054,9 +1071,17 @@ bundle id deliberately differs from the Android application id
 `com.hermesagent.hermes_android`: App Store Connect's bundle-id form rejects
 underscores, so `com.hermesagent.ares` was registered for the iOS/macOS app
 container. This is a native Flutter port, not an APK wrapper or a web shell. Deployment
-floors are **iOS 15.0** and **macOS 13.0**; the Xcode 27 / Flutter 3.44 runner
+floors for current source builds are **iOS 16.4** and **macOS 13.0**; the Xcode 27 / Flutter 3.44 runner
 uses arm64-only `ARCHS` and a Podfile deployment-target clamp because Xcode 27
 rejects the older Flutter ancillary targets.
+
+Current source iOS builds also include **bundled Local Hermes** in the standard
+Runner app, exposed in onboarding and Settings without an experimental flavor.
+It can use a cloud provider without downloading a model; optional pinned local
+inference is foreground-only and still needs physical-device qualification.
+See [bundled iOS runtime and release gates](docs/local-runtime/bundled-ios.md).
+Previously published App Store/IPA versions linked above retain their published
+requirements; these source changes do not imply a new store release.
 
 ### Adaptive layout (size-driven, never a device-name check)
 

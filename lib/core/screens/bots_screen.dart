@@ -53,6 +53,7 @@ import 'room_execution_feedback.dart';
 import 'room_kanban_dock.dart';
 import '../services/chat_kanban_dock.dart';
 import '../widgets/kanban_dock.dart' show openChatKanban;
+import '../widgets/room_tasks_sheet.dart';
 import '../../nextgen/ui/composer_primitives.dart';
 import '../../nextgen/data/agent_activity_feed.dart';
 import 'room_transcript_overlay.dart';
@@ -213,7 +214,8 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       refresh: () async {
         final target = _target;
         if (target == null || !_owns(target)) return;
-        await _loadRooms(target, quiet: true);
+        // The server said the groups changed: read the other profiles again.
+        await _loadRooms(target, quiet: true, force: true);
       },
       isVisible: () =>
           _tab == _BotsTab.rooms &&
@@ -1286,7 +1288,11 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// Reads the rooms. A [quiet] read is the roster's own: it shows no
   /// spinner and no error, since a gateway without rooms is not a fault of
   /// the agent list.
-  Future<void> _loadRooms(WorkspaceTarget target, {bool quiet = false}) async {
+  Future<void> _loadRooms(
+    WorkspaceTarget target, {
+    bool quiet = false,
+    bool force = false,
+  }) async {
     final request = ++_roomsRequest;
     bool current() => request == _roomsRequest && _owns(target);
     if (!quiet) setState(() => _roomsLoading = true);
@@ -1297,9 +1303,22 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       if (!current()) return;
       setState(() {
         _roomsCaps = caps;
-        _rooms = rooms;
+        _rooms = target.roomsWithElsewhere(rooms);
         _roomsLoading = false;
       });
+      // Groups other profiles on this server own (Hermes Desktop makes a
+      // group on the profile selected there). Optional: never an error here.
+      try {
+        final all = await target.roomListElsewhere(
+          _roster.map((bot) => bot.name),
+          home: rooms,
+          force: force,
+        );
+        if (!current()) return;
+        setState(() => _rooms = all);
+      } catch (_) {
+        return;
+      }
     } catch (e) {
       if (!current()) return;
       if (quiet) {
@@ -2734,7 +2753,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
           icon: const Icon(Icons.refresh),
           onPressed: () {
             final target = _target;
-            if (target != null) unawaited(_loadRooms(target));
+            if (target != null) unawaited(_loadRooms(target, force: true));
           },
         ),
       ],
@@ -5430,6 +5449,121 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     return localMatches.length == 1 ? localMatches.single : null;
   }
 
+  bool _roomTasksCurrent(WorkspaceTarget target, RoomSummary room) =>
+      _appActive &&
+      _owns(target) &&
+      _room.roomId == room.roomId &&
+      _room.authorityEpoch == room.authorityEpoch &&
+      _room.authorityGatewayId == room.authorityGatewayId &&
+      !_room.disbanded;
+
+  /// Header button for the group's tasks; the badge counts blocked tasks.
+  Widget _roomTasksButton(RoomSummary room, WorkspaceTarget target) {
+    final l = context.sharedL10n;
+    final c = NgColors.of(context);
+    final dock = _roomKanban;
+    Widget button(int blocked) => IconButton(
+      key: const Key('room-tasks-open'),
+      // As narrow as the menu it replaced: the header has no spare width on
+      // a small phone at large text.
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 40, minHeight: 48),
+      style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+      tooltip: blocked > 0
+          ? '${l.room_tasks_open} · ${l.ng_room_tasks_blocked(blocked)}'
+          : l.room_tasks_open,
+      icon: Badge(
+        key: const Key('room-tasks-badge'),
+        isLabelVisible: blocked > 0,
+        backgroundColor: c.danger,
+        textColor: c.onAccent,
+        label: Text('$blocked'),
+        child: Icon(Icons.checklist, color: blocked > 0 ? c.danger : null),
+      ),
+      onPressed: () => unawaited(_openRoomTasks(room, target)),
+    );
+    if (dock == null) return button(0);
+    return ListenableBuilder(
+      listenable: dock,
+      builder: (context, _) => button(
+        dock.cards
+            .where(
+              (card) =>
+                  card.confirmed &&
+                  !card.archived &&
+                  isRoomBlockedKanbanStatus(card.status),
+            )
+            .length,
+      ),
+    );
+  }
+
+  Future<void> _openRoomTasks(RoomSummary room, WorkspaceTarget target) async {
+    if (!_roomTasksCurrent(target, room)) return;
+    _dismissComposerKeyboard();
+    final dock = _roomKanban;
+    await showRoomTasksSheet(
+      context,
+      target: target,
+      current: () => _roomTasksCurrent(target, room),
+      room: room,
+      changes: dock,
+      face: (context, member, size) => RoomConversationPresentation(
+        room: _room,
+        driver: _driver,
+        events: const [],
+        roster: _roster,
+        avatars: {
+          for (final bot in _roster)
+            if (_avatarOf(bot) != null) bot.name: _avatarOf(bot)!,
+        },
+        looks: _localPantheon,
+        fresh: _roomObservationFresh,
+      ).face(context, member, size: size),
+      onChanged: () {
+        if (mounted && identical(dock, _roomKanban)) {
+          unawaited(dock?.refresh());
+        }
+      },
+      onOpenBoard: (board, taskId) {
+        if (!mounted || dock == null || !identical(dock, _roomKanban)) return;
+        for (final card in dock.cards) {
+          if (card.board == board && card.id == taskId) {
+            unawaited(_openRoomKanban(card));
+            return;
+          }
+        }
+        // The dock pauses under a popup, so a task linked since may not be
+        // in it yet. _openRoomKanban still requires the room's own link.
+        unawaited(
+          _openRoomKanban(
+            ChatKanbanCard(
+              id: taskId,
+              board: board,
+              title: '',
+              status: '',
+              assignee: null,
+              archived: false,
+              linked: true,
+              confirmed: false,
+            ),
+          ),
+        );
+      },
+      // Built against the room as the popup last read it: the dialog checks
+      // the revision itself on every step, against that same copy.
+      actions: (liveRoom) => [
+        GroupTaskActions(
+          connectionId: widget.connection.id,
+          room: liveRoom,
+          resolveTarget: () async => target,
+          isCurrent: (t) =>
+              identical(t, target) && _roomTasksCurrent(target, room),
+        ),
+      ],
+    );
+  }
+
   void _dismissComposerKeyboard() {
     _messageFocus.unfocus();
     FocusManager.instance.primaryFocus?.unfocus();
@@ -5464,7 +5598,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         roomId == widget.room.roomId &&
         _owns(target);
     try {
-      var capabilities = await target.roomCapabilities();
+      var capabilities = await target.roomCapabilities(roomId: roomId);
       if (!current()) return;
       setState(() {
         _caps = capabilities;
@@ -5472,7 +5606,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       });
       Future<bool> confirm({bool refreshCapabilities = false}) async {
         if (refreshCapabilities) {
-          capabilities = await target.roomCapabilities();
+          capabilities = await target.roomCapabilities(roomId: roomId);
           if (!current()) return false;
           setState(() {
             _caps = capabilities;
@@ -5966,7 +6100,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       if (!current() || !_owns(target)) return;
       RoomCapabilities? caps = _caps;
       try {
-        caps = await target.roomCapabilities();
+        caps = await target.roomCapabilities(roomId: widget.room.roomId);
       } catch (_) {
         // Optional here; settings screen reloads capabilities too.
       }
@@ -6714,19 +6848,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         ),
         actions: [
           if (feedbackTarget != null && !room.disbanded)
-            GroupTaskActions(
-              connectionId: widget.connection.id,
-              room: room,
-              resolveTarget: () async => feedbackTarget,
-              isCurrent: (target) =>
-                  _appActive &&
-                  _owns(target) &&
-                  _room.roomId == room.roomId &&
-                  _room.revision == room.revision &&
-                  _room.authorityEpoch == room.authorityEpoch &&
-                  _room.authorityGatewayId == room.authorityGatewayId &&
-                  !_room.disbanded,
-            ),
+            _roomTasksButton(room, feedbackTarget),
           IconButton(
             key: const Key('room-conversation-info'),
             tooltip: l.ng_bots_members,

@@ -36434,6 +36434,12 @@ abstract class AppLocalizations {
   /// **'Chats or tasks are still running on your server or Voice service.'**
   String get maintenance_ux_reason_busy;
 
+  /// Server update: why a queued update is still waiting. Hermes on the server is restarting (or between processes); the update starts once it is back and idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is restarting on your server. The update waits until it is back and nothing is running.'**
+  String get maintenance_ux_reason_restarting;
+
   /// No description provided for @maintenance_ux_reason_other_gateway.
   ///
   /// In en, this message translates to:
@@ -37429,6 +37435,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.'**
   String get whats_new_541_server_update_retry;
+
+  /// Tooltip of the button in a group chat header that opens the popup listing the group's tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tasks'**
+  String get room_tasks_open;
+
+  /// Title of the popup listing a group chat's tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks in this group'**
+  String get room_tasks_title;
+
+  /// Section heading for assigned tasks that are not blocked and not finished.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get room_tasks_section_open;
+
+  /// Menu heading and tooltip: choose an agent for an unassigned task.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to'**
+  String get room_tasks_assign;
+
+  /// Menu heading, tooltip and confirm button: move a task to a different agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reassign to'**
+  String get room_tasks_reassign;
+
+  /// Confirmation text before reassigning a task that an agent is currently working on.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is running. Reassigning stops the current agent\'s work on it and hands the task to the new agent.'**
+  String get room_tasks_reassign_running;
+
+  /// Shows which agent a task is assigned to. {name} is the agent's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to {name}'**
+  String room_tasks_assigned_to(String name);
+
+  /// Confirmation after a task was assigned. {name} is the agent's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Now assigned to {name}.'**
+  String room_tasks_assigned_ok(String name);
+
+  /// Shown in the assign menu when there is nobody to assign the task to.
+  ///
+  /// In en, this message translates to:
+  /// **'No other agents in this group can take this task'**
+  String get room_tasks_no_agents;
+
+  /// Label above the reason an agent gave for blocking a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it\'s blocked'**
+  String get room_tasks_block_reason;
+
+  /// Shown when a blocked task has no block reason.
+  ///
+  /// In en, this message translates to:
+  /// **'No reason was given.'**
+  String get room_tasks_no_reason;
+
+  /// Hint in the text field where the user answers a blocked task.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resolution or decision'**
+  String get room_tasks_note_hint;
+
+  /// Hint in the text field where the user answers a blocked task. {name} is the assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resolution or decision for {name}'**
+  String room_tasks_note_hint_for(String name);
+
+  /// Helper text under the resolution field of a blocked task.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is added to the task. The assigned agent reads it when the task resumes.'**
+  String get room_tasks_note_explain;
+
+  /// Helper text under the resolution field when the blocked task has no assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is assigned. Assign an agent so your answer reaches someone.'**
+  String get room_tasks_blocked_unassigned;
+
+  /// Button: add the answer to the task but leave it blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Send, keep blocked'**
+  String get room_tasks_send_only;
+
+  /// Button: add the answer to the task and unblock it so the agent resumes.
+  ///
+  /// In en, this message translates to:
+  /// **'Send and unblock'**
+  String get room_tasks_send_unblock;
+
+  /// Button: unblock the task without adding an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get room_tasks_unblock;
+
+  /// Confirmation after a task was unblocked without an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblocked.'**
+  String get room_tasks_unblocked;
+
+  /// Confirmation after an answer was added but the task was left blocked. {name} is the assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {name}. The task is still blocked.'**
+  String room_tasks_sent_only(String name);
+
+  /// Confirmation after an answer was added to an unassigned task that was left blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the task. It is still blocked.'**
+  String get room_tasks_sent_only_unassigned;
+
+  /// Confirmation after an answer was added and the task was unblocked. {name} is the assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {name} and unblocked.'**
+  String room_tasks_sent_unblocked(String name);
+
+  /// Confirmation after an answer was added to an unassigned task and it was unblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the task and unblocked.'**
+  String get room_tasks_sent_unblocked_unassigned;
+
+  /// Error when the answer was stored but unblocking failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer was saved, but the task could not be unblocked. Tap again to retry; it will not be sent twice.'**
+  String get room_tasks_sent_not_unblocked;
+
+  /// Shown when someone else already unblocked the task.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is no longer blocked. Nothing was sent.'**
+  String get room_tasks_no_longer_blocked;
+
+  /// Generic failure for a task action in the group tasks popup.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Nothing was changed.'**
+  String get room_tasks_action_failed;
+
+  /// What's new item for 5.5.0: Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.'**
+  String get whats_new_550_group_tasks;
+
+  /// What's new item for 5.5.0: Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked "Asking you". You can turn the mark off in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.'**
+  String get whats_new_550_asks_you;
+
+  /// What's new item for 5.5.0: Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.'**
+  String get whats_new_550_groups_profiles;
+
+  /// What's new item for 5.5.0: Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.'**
+  String get whats_new_550_local_hermes;
+
+  /// Label on a message that asks the reader a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking you'**
+  String get ng_message_asks_you;
+
+  /// Appearance setting that highlights messages which need the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight messages that ask you'**
+  String get ng_asks_you_highlight;
+
+  /// Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks a reply that needs a decision or is waiting on you.'**
+  String get ng_asks_you_highlight_summary;
 }
 
 class _AppLocalizationsDelegate

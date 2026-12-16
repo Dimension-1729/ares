@@ -375,6 +375,73 @@ void main() {
     );
   }
 
+  testWidgets('the sidebar lists a group another profile on the server owns '
+      'and opens it', (tester) async {
+    tester.view.physicalSize = const Size(900, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final prefs = await SharedPreferences.getInstance();
+    final gateway = _SidebarTestGateway(_connection());
+    addTearDown(gateway.dispose);
+    final scope = _makeScope(
+      prefs: prefs,
+      gateway: gateway,
+      child: const SizedBox(),
+    );
+    // Hermes Desktop makes a group on the profile selected there, so the
+    // launch home's own list does not hold it.
+    final bots = _ConfigurableBotsGateway();
+    final home = bots.roomOverride;
+    bots.roomOverride = (method, params) {
+      if (method == 'groups.list' && params['profile'] == 'researchbot') {
+        return {
+          'result': {
+            'rooms': [
+              {
+                'room_id': 'room-desk',
+                'name': 'Made in Desktop',
+                'members': [
+                  {'member_id': 'workbot', 'profile': 'workbot'},
+                  {'member_id': 'researchbot', 'profile': 'researchbot'},
+                ],
+                'revision': 1,
+              },
+            ],
+            'next_offset': null,
+          },
+        };
+      }
+      if (method == 'groups.list' && params['profile'] != null) {
+        return {
+          'result': {'rooms': <Object>[], 'next_offset': null},
+        };
+      }
+      return home?.call(method, params);
+    };
+    final owner = _ownerFor(bots);
+    addTearDown(owner.close);
+    final sessions = NgSessionsModel(scope);
+    addTearDown(sessions.dispose);
+    final agents = NgSidebarAgentsModel(scope, owner: owner);
+    addTearDown(agents.dispose);
+    RoomSummary? opened;
+    await tester.pumpWidget(
+      _sidebarHarness(
+        prefs: prefs,
+        gateway: gateway,
+        sessionsModel: sessions,
+        agentsModel: agents,
+        onOpenRoom: (room) => opened = room,
+      ),
+    );
+    await _settle(tester);
+    expect(find.text('Ops Room'), findsOneWidget);
+    expect(find.text('Made in Desktop'), findsOneWidget);
+    await tester.tap(find.text('Made in Desktop'));
+    await _settle(tester);
+    expect(opened?.roomId, 'room-desk');
+  });
+
   testWidgets('groups-only sidebar has no orphan Agents heading', (
     tester,
   ) async {

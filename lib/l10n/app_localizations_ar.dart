@@ -22291,6 +22291,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا تزال هناك دردشات أو مهام قيد التشغيل على خادمك أو خدمة Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'يُعاد تشغيل Hermes على خادمك. ينتظر التحديث حتى يعود ولا يكون هناك شيء قيد التشغيل.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'تعمل عملية بوابة أخرى على هذا الخادم.';
 
@@ -22908,4 +22912,126 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'تحديث الخادم: إذا انشغل خادمك لحظة بدء تثبيت التحديث، ينتظر Ares الآن ويعيد المحاولة بدلًا من التوقف برسالة خطأ.';
+
+  @override
+  String get room_tasks_open => 'مهام المجموعة';
+
+  @override
+  String get room_tasks_title => 'مهام هذه المجموعة';
+
+  @override
+  String get room_tasks_section_open => 'قيد التنفيذ';
+
+  @override
+  String get room_tasks_assign => 'إسناد إلى';
+
+  @override
+  String get room_tasks_reassign => 'إعادة الإسناد إلى';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'هذه المهمة قيد التشغيل. إعادة إسنادها توقف عمل الوكيل الحالي عليها وتسلّم المهمة إلى الوكيل الجديد.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'مُسندة إلى $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'أُسندت الآن إلى $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'لا يوجد وكيل آخر في هذه المجموعة يمكنه تولّي هذه المهمة';
+
+  @override
+  String get room_tasks_block_reason => 'سبب الحظر';
+
+  @override
+  String get room_tasks_no_reason => 'لم يُذكر أي سبب.';
+
+  @override
+  String get room_tasks_note_hint => 'حلّك أو قرارك';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'حلّك أو قرارك لـ $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'يُضاف ردّك إلى المهمة. يقرؤه الوكيل المُسندة إليه عند استئناف المهمة.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'لا أحد مُسندة إليه المهمة. أسند وكيلاً ليصل ردّك إلى أحد.';
+
+  @override
+  String get room_tasks_send_only => 'إرسال مع إبقاء الحظر';
+
+  @override
+  String get room_tasks_send_unblock => 'إرسال وإلغاء الحظر';
+
+  @override
+  String get room_tasks_unblock => 'إلغاء الحظر';
+
+  @override
+  String get room_tasks_unblocked => 'أُلغي الحظر.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'أُرسل إلى $name. ما زالت المهمة محظورة.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'أُضيف إلى المهمة. ما زالت محظورة.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'أُرسل إلى $name وأُلغي الحظر.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'أُضيف إلى المهمة وأُلغي الحظر.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'حُفظ ردّك، لكن تعذّر إلغاء حظر المهمة. اضغط مرة أخرى لإعادة المحاولة؛ لن يُرسل مرتين.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'هذه المهمة لم تعد محظورة. لم يُرسل شيء.';
+
+  @override
+  String get room_tasks_action_failed => 'لم ينجح ذلك. لم يتغيّر شيء.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'مهام المجموعة: اضغط زر المهام أعلى محادثة المجموعة لرؤية كل مهمة ومن يتولاها. تظهر المهام المحظورة باللون الأحمر، ويمكنك الرد عليها وإلغاء حظرها من المكان نفسه. يمكنك أيضًا إسناد المهام إلى الوكلاء أو إعادة إسنادها.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'الإشارات: تُميَّز أسماء الوكلاء المكتوبة بعد @ في المحادثة، ويُوسَم الرد الذي يسألك شيئًا أو ينتظر قرارك بعبارة «يسألك». يمكنك إيقاف هذا الوسم من الإعدادات.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'المجموعات: المجموعة التابعة لملف تعريف آخر على خادمك، مثل مجموعة أُنشئت في تطبيق Hermes لسطح المكتب، تظهر الآن في قائمة مجموعاتك.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (تجريبي): يمكن الآن تشغيل Hermes على هذا الجهاز دون إعداد خادم. افتح Local Hermes من الإعدادات لبدء تشغيله.';
+
+  @override
+  String get ng_message_asks_you => 'يسألك';
+
+  @override
+  String get ng_asks_you_highlight => 'تمييز الرسائل التي تسألك';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'يميز الرد الذي يحتاج إلى قرار أو ينتظرك.';
 }

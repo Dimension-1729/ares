@@ -22710,6 +22710,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des discussions ou des tâches sont encore en cours sur votre serveur ou le service Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes redémarre sur votre serveur. La mise à jour attend son retour et que plus rien ne soit en cours.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Un autre processus de passerelle s\'exécute sur ce serveur.';
 
@@ -23334,4 +23338,128 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Mise à jour du serveur : si votre serveur devient occupé au moment où une mise à jour va s\'installer, Ares attend et réessaie au lieu de s\'arrêter sur une erreur.';
+
+  @override
+  String get room_tasks_open => 'Tâches du groupe';
+
+  @override
+  String get room_tasks_title => 'Tâches de ce groupe';
+
+  @override
+  String get room_tasks_section_open => 'En cours';
+
+  @override
+  String get room_tasks_assign => 'Attribuer à';
+
+  @override
+  String get room_tasks_reassign => 'Réattribuer à';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Cette tâche est en cours. La réattribuer arrête le travail de l’agent actuel et confie la tâche au nouvel agent.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Attribuée à $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Désormais attribuée à $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'Aucun autre agent de ce groupe ne peut prendre cette tâche';
+
+  @override
+  String get room_tasks_block_reason => 'Pourquoi elle est bloquée';
+
+  @override
+  String get room_tasks_no_reason => 'Aucune raison n’a été donnée.';
+
+  @override
+  String get room_tasks_note_hint => 'Votre solution ou décision';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Votre solution ou décision pour $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Votre réponse est ajoutée à la tâche. L’agent attribué la lit à la reprise de la tâche.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Personne n’est attribué. Attribuez un agent pour que votre réponse parvienne à quelqu’un.';
+
+  @override
+  String get room_tasks_send_only => 'Envoyer, laisser bloquée';
+
+  @override
+  String get room_tasks_send_unblock => 'Envoyer et débloquer';
+
+  @override
+  String get room_tasks_unblock => 'Débloquer';
+
+  @override
+  String get room_tasks_unblocked => 'Débloquée.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Envoyé à $name. La tâche reste bloquée.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Ajouté à la tâche. Elle reste bloquée.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Envoyé à $name et débloquée.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Ajouté à la tâche et débloquée.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Votre réponse a été enregistrée, mais la tâche n’a pas pu être débloquée. Touchez à nouveau pour réessayer ; elle ne sera pas envoyée deux fois.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Cette tâche n’est plus bloquée. Rien n’a été envoyé.';
+
+  @override
+  String get room_tasks_action_failed =>
+      'Cela n’a pas fonctionné. Rien n’a été modifié.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Tâches du groupe : touchez le bouton des tâches en haut d\'une discussion de groupe pour voir chaque tâche et qui s\'en occupe. Les tâches bloquées s\'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Mentions : les @noms des agents sont mis en évidence dans la discussion, et une réponse qui vous pose une question ou attend votre décision porte la mention « Vous demande ». Vous pouvez désactiver cette mention dans les Réglages.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Groupes : un groupe qui appartient à un autre profil de votre serveur, par exemple créé dans l\'application de bureau Hermes, apparaît désormais dans votre liste de groupes.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (expérimental) : Hermes peut désormais fonctionner sur cet appareil, sans serveur à configurer. Ouvrez Local Hermes dans les Réglages pour le démarrer.';
+
+  @override
+  String get ng_message_asks_you => 'Vous demande';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Surligner les messages qui vous demandent';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marque une réponse qui a besoin d\'une décision ou qui vous attend.';
 }

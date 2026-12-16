@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "Die Prüfung konnte nicht abgeschlossen werden. Es wurden keine Änderungen vorgenommen. Unten kannst du einen sicheren Diagnosebericht kopieren.",
   "maintenance_ux_err_unknown_body_uncertain": "Der Schritt endete ohne Bestätigung. Prüfe den Update-Status vor dem Fortfahren.",
   "maintenance_ux_reason_busy": "Auf Ihrem Server oder im Voice-Dienst laufen noch Chats oder Aufgaben.",
+  "maintenance_ux_reason_restarting": "Hermes wird auf Ihrem Server neu gestartet. Das Update wartet, bis es wieder läuft und nichts mehr aktiv ist.",
   "maintenance_ux_reason_other_gateway": "Ein weiterer Gateway-Prozess läuft auf diesem Server.",
   "maintenance_ux_reason_unsupported_env": "Diese Server-Installation oder der Dienstmanager wird für automatische Updates nicht unterstützt.",
   "maintenance_ux_reason_baseline": "Die aktuellen Serverdateien entsprechen nicht der erwarteten Basisversion.",
@@ -10340,5 +10341,47 @@
   "whats_new_540_look": "Neue Akzentfarbe „Wie System“, größere Tippflächen, eine Option, Symbole mit der Textgröße zu skalieren, und gespeicherte Gateways lassen sich umbenennen.",
   "whats_new_540_tailnet": "Verbindungen über das integrierte Tailscale funktionieren jetzt für Chat und Sprache, und der Hinweis „Kanban nicht verfügbar“ lässt sich schließen oder abschalten.",
   "whats_new_540_car": "Solange dein Auto verbunden ist, erreichen Antworten es zum Vorlesen, auch wenn Ares auf deinem Telefon geöffnet ist (Einstellungen › Benachrichtigungen).",
-  "whats_new_541_server_update_retry": "Server-Update: Wenn dein Server genau beim Start der Installation beschäftigt ist, wartet Ares jetzt und versucht es erneut, statt mit einem Fehler abzubrechen."
+  "whats_new_541_server_update_retry": "Server-Update: Wenn dein Server genau beim Start der Installation beschäftigt ist, wartet Ares jetzt und versucht es erneut, statt mit einem Fehler abzubrechen.",
+  "room_tasks_open": "Gruppenaufgaben",
+  "room_tasks_title": "Aufgaben in dieser Gruppe",
+  "room_tasks_section_open": "In Arbeit",
+  "room_tasks_assign": "Zuweisen an",
+  "room_tasks_reassign": "Neu zuweisen an",
+  "room_tasks_reassign_running": "Diese Aufgabe läuft gerade. Beim Neuzuweisen wird die Arbeit des aktuellen Agenten daran beendet und die Aufgabe dem neuen Agenten übergeben.",
+  "room_tasks_assigned_to": "Zugewiesen an {name}",
+  "room_tasks_assigned_ok": "Jetzt {name} zugewiesen.",
+  "room_tasks_no_agents": "Kein anderer Agent in dieser Gruppe kann diese Aufgabe übernehmen",
+  "room_tasks_block_reason": "Warum sie blockiert ist",
+  "room_tasks_no_reason": "Es wurde kein Grund angegeben.",
+  "room_tasks_note_hint": "Deine Lösung oder Entscheidung",
+  "room_tasks_note_hint_for": "Deine Lösung oder Entscheidung für {name}",
+  "room_tasks_note_explain": "Deine Antwort wird der Aufgabe hinzugefügt. Der zugewiesene Agent liest sie, sobald die Aufgabe fortgesetzt wird.",
+  "room_tasks_blocked_unassigned": "Niemand ist zugewiesen. Weise einen Agenten zu, damit deine Antwort jemanden erreicht.",
+  "room_tasks_send_only": "Senden, blockiert lassen",
+  "room_tasks_send_unblock": "Senden und freigeben",
+  "room_tasks_unblock": "Freigeben",
+  "room_tasks_unblocked": "Freigegeben.",
+  "room_tasks_sent_only": "An {name} gesendet. Die Aufgabe ist weiterhin blockiert.",
+  "room_tasks_sent_only_unassigned": "Zur Aufgabe hinzugefügt. Sie ist weiterhin blockiert.",
+  "room_tasks_sent_unblocked": "An {name} gesendet und freigegeben.",
+  "room_tasks_sent_unblocked_unassigned": "Zur Aufgabe hinzugefügt und freigegeben.",
+  "room_tasks_sent_not_unblocked": "Deine Antwort wurde gespeichert, aber die Aufgabe konnte nicht freigegeben werden. Tippe erneut, um es noch einmal zu versuchen; sie wird nicht doppelt gesendet.",
+  "room_tasks_no_longer_blocked": "Diese Aufgabe ist nicht mehr blockiert. Es wurde nichts gesendet.",
+  "room_tasks_action_failed": "Das hat nicht funktioniert. Es wurde nichts geändert.",
+  "whats_new_550_group_tasks": "Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.",
+  "whats_new_550_asks_you": "Erwähnungen: @Namen von Agenten werden im Chat hervorgehoben, und eine Antwort, die dich etwas fragt oder auf deine Entscheidung wartet, wird mit „Fragt dich“ markiert. Die Markierung lässt sich in den Einstellungen abschalten.",
+  "whats_new_550_groups_profiles": "Gruppen: Eine Gruppe, die zu einem anderen Profil auf deinem Server gehört, etwa eine in der Hermes-Desktop-App erstellte, erscheint jetzt in deiner Gruppenliste.",
+  "whats_new_550_local_hermes": "Local Hermes (experimentell): Hermes kann jetzt auf diesem Gerät laufen, ohne dass ein Server eingerichtet werden muss. Öffne Local Hermes in den Einstellungen, um es zu starten.",
+  "ng_message_asks_you": "Fragt dich",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Nachrichten markieren, die dich fragen",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Markiert eine Antwort, die eine Entscheidung braucht oder auf dich wartet.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

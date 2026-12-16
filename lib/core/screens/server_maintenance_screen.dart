@@ -522,10 +522,8 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
             ),
             FilledButton(
               key: const Key('maintenance-confirm'),
-              onPressed: () => Navigator.pop(ctx, (
-                confirmed: true,
-                withVoice: withVoice,
-              )),
+              onPressed: () =>
+                  Navigator.pop(ctx, (confirmed: true, withVoice: withVoice)),
               child: Text(l.maint_queue_cta_run_when_idle),
             ),
           ],
@@ -666,30 +664,30 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
   String _operationButtonLabel(AppLocalizations l, MaintenanceOperation op) =>
       _operationTitle(l, op);
 
-  String _confirmBody(AppLocalizations l, MaintenanceOperation op) =>
-      switch (op) {
-        MaintenanceOperation.inspect => l.maintenance_ux_confirm_inspect,
-        MaintenanceOperation.stage => l.maintenance_ux_confirm_stage,
-        MaintenanceOperation.stageWithVoice =>
-          l.maintenance_ux_confirm_stage_voice,
-        MaintenanceOperation.apply => l.maintenance_ux_confirm_apply,
-        MaintenanceOperation.activate => l.maintenance_ux_confirm_activate,
-        MaintenanceOperation.rollback => l.maintenance_ux_confirm_rollback,
-        MaintenanceOperation.activateRollback =>
-          l.maintenance_ux_confirm_restart_old,
-        MaintenanceOperation.restoreVoice =>
-          _isCancelVoiceRestore
-              ? l.maintenance_ux_confirm_cancel_voice
-              : l.maintenance_ux_confirm_restore_voice,
-        MaintenanceOperation.reconcileVoice =>
-          l.maintenance_ux_confirm_reconcile_voice,
-        MaintenanceOperation.renew => l.maintenance_ux_confirm_renew,
-        MaintenanceOperation.receipt => l.maintenance_ux_confirm_receipt,
-        MaintenanceOperation.queueWhenIdle ||
-        MaintenanceOperation.queueWhenIdleWithVoice =>
-          l.maint_queue_confirm_body,
-        MaintenanceOperation.cancelQueue => l.maint_queue_confirm_cancel_body,
-      };
+  String _confirmBody(
+    AppLocalizations l,
+    MaintenanceOperation op,
+  ) => switch (op) {
+    MaintenanceOperation.inspect => l.maintenance_ux_confirm_inspect,
+    MaintenanceOperation.stage => l.maintenance_ux_confirm_stage,
+    MaintenanceOperation.stageWithVoice => l.maintenance_ux_confirm_stage_voice,
+    MaintenanceOperation.apply => l.maintenance_ux_confirm_apply,
+    MaintenanceOperation.activate => l.maintenance_ux_confirm_activate,
+    MaintenanceOperation.rollback => l.maintenance_ux_confirm_rollback,
+    MaintenanceOperation.activateRollback =>
+      l.maintenance_ux_confirm_restart_old,
+    MaintenanceOperation.restoreVoice =>
+      _isCancelVoiceRestore
+          ? l.maintenance_ux_confirm_cancel_voice
+          : l.maintenance_ux_confirm_restore_voice,
+    MaintenanceOperation.reconcileVoice =>
+      l.maintenance_ux_confirm_reconcile_voice,
+    MaintenanceOperation.renew => l.maintenance_ux_confirm_renew,
+    MaintenanceOperation.receipt => l.maintenance_ux_confirm_receipt,
+    MaintenanceOperation.queueWhenIdle ||
+    MaintenanceOperation.queueWhenIdleWithVoice => l.maint_queue_confirm_body,
+    MaintenanceOperation.cancelQueue => l.maint_queue_confirm_cancel_body,
+  };
 
   /// The host key to pin for [login]: the one typed in, else the key the
   /// server presents when the gateway vouches for it or it was approved here
@@ -799,6 +797,8 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
   String _reasonText(AppLocalizations l, String? code) =>
       switch (classifyBackendReason(code)) {
         MaintenanceBackendReasonGroup.busy => l.maintenance_ux_reason_busy,
+        MaintenanceBackendReasonGroup.restarting =>
+          l.maintenance_ux_reason_restarting,
         MaintenanceBackendReasonGroup.otherGateway =>
           l.maintenance_ux_reason_other_gateway,
         MaintenanceBackendReasonGroup.unsupportedEnvironment =>
@@ -2302,7 +2302,8 @@ class _ServerMaintenanceScreenState extends State<ServerMaintenanceScreen> {
         receipt != null && primaryOp != MaintenanceOperation.receipt;
     final rawCode = _failure?.code ?? receipt?.reason;
     final actionId = receipt?.action ?? _pendingAction?.action;
-    final queueInfo = receipt?.queue ?? inspection?.queue ?? _pendingAction?.queue;
+    final queueInfo =
+        receipt?.queue ?? inspection?.queue ?? _pendingAction?.queue;
 
     return Material(
       color: c.surface,

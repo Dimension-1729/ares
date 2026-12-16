@@ -1,5 +1,10 @@
 # Ares Local Hermes on iOS / iPadOS — Phase 1 Port Report
 
+> **Historical report.** Standard iOS builds now bundle the runtime. Follow
+> [bundled-ios.md](bundled-ios.md) for the current policy, release/update procedure,
+> deployment floor and fresh verification. Default-build isolation claims below
+> describe phase 1 only; they are not the current product configuration.
+
 > [!IMPORTANT]
 > **Scope & Honesty Note:** Phase 1 is an experimental, build-flagged proof of concept verified **only in the arm64 iOS Simulator** (`iPhone 17`, iOS 27.2 SDK). Every timing, throughput, and memory measurement in this document is **simulator-only** and must not be extrapolated to physical iPhone/iPad hardware or treated as App Store–ready.
 

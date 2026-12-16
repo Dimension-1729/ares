@@ -21683,6 +21683,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '서버 또는 Voice 서비스에서 채팅이나 작업이 아직 실행 중입니다.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      '서버에서 Hermes가 다시 시작되는 중입니다. 다시 실행되고 진행 중인 작업이 없을 때까지 업데이트가 기다립니다.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       '이 서버에서 다른 게이트웨이 프로세스가 실행 중입니다.';
 
@@ -22284,4 +22288,122 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       '서버 업데이트: 업데이트를 설치하려는 순간 서버가 바빠지면, Ares가 오류로 멈추지 않고 기다렸다가 다시 시도합니다.';
+
+  @override
+  String get room_tasks_open => '그룹 작업';
+
+  @override
+  String get room_tasks_title => '이 그룹의 작업';
+
+  @override
+  String get room_tasks_section_open => '진행 중';
+
+  @override
+  String get room_tasks_assign => '배정 대상';
+
+  @override
+  String get room_tasks_reassign => '재배정 대상';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '이 작업은 실행 중입니다. 재배정하면 현재 에이전트의 작업이 중단되고 작업이 새 에이전트에게 넘어갑니다.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '담당: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '이제 $name에게 배정되었습니다.';
+  }
+
+  @override
+  String get room_tasks_no_agents => '이 그룹에는 이 작업을 맡을 수 있는 다른 에이전트가 없습니다';
+
+  @override
+  String get room_tasks_block_reason => '차단된 이유';
+
+  @override
+  String get room_tasks_no_reason => '이유가 제공되지 않았습니다.';
+
+  @override
+  String get room_tasks_note_hint => '해결 방법 또는 결정 입력';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '$name에게 보낼 해결 방법 또는 결정 입력';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      '답변이 작업에 추가됩니다. 담당 에이전트는 작업이 재개될 때 이를 읽습니다.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      '담당자가 없습니다. 답변이 전달되도록 에이전트를 배정하세요.';
+
+  @override
+  String get room_tasks_send_only => '보내고 차단 유지';
+
+  @override
+  String get room_tasks_send_unblock => '보내고 차단 해제';
+
+  @override
+  String get room_tasks_unblock => '차단 해제';
+
+  @override
+  String get room_tasks_unblocked => '차단이 해제되었습니다.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '$name에게 보냈습니다. 작업은 아직 차단되어 있습니다.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '작업에 추가했습니다. 아직 차단되어 있습니다.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '$name에게 보내고 차단을 해제했습니다.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '작업에 추가하고 차단을 해제했습니다.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '답변은 저장되었지만 작업 차단을 해제하지 못했습니다. 다시 탭하여 재시도하세요. 답변이 두 번 전송되지는 않습니다.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      '이 작업은 더 이상 차단되어 있지 않습니다. 아무것도 전송되지 않았습니다.';
+
+  @override
+  String get room_tasks_action_failed => '작업에 실패했습니다. 변경된 내용이 없습니다.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      '그룹 작업: 그룹 채팅 상단의 작업 버튼을 탭하면 모든 작업과 담당자를 볼 수 있습니다. 차단된 작업은 빨간색으로 표시되며, 그 자리에서 답변하고 차단을 해제할 수 있습니다. 에이전트를 배정하거나 재배정할 수도 있습니다.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      '멘션: 채팅에서 에이전트의 @이름이 강조 표시되고, 나에게 질문하거나 내 결정을 기다리는 답변에는 \"나에게 질문\" 표시가 붙습니다. 이 표시는 설정에서 끌 수 있습니다.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '그룹: 서버의 다른 프로필에 속한 그룹(예: Hermes 데스크톱 앱에서 만든 그룹)이 이제 그룹 목록에 표시됩니다.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes(실험적): 이제 서버를 설정하지 않고도 이 기기에서 Hermes를 실행할 수 있습니다. 설정에서 Local Hermes를 열어 시작하세요.';
+
+  @override
+  String get ng_message_asks_you => '질문함';
+
+  @override
+  String get ng_asks_you_highlight => '묻는 메시지 강조';
+
+  @override
+  String get ng_asks_you_highlight_summary => '결정이 필요하거나 당신을 기다리는 답변을 표시합니다.';
 }

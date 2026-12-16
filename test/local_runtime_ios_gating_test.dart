@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:hermes_android/core/services/local_runtime_platform.dart';
 import 'package:hermes_android/nextgen/data/local_background_controller.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +9,22 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const methodChannel = MethodChannel('com.hermesagent.ares/local_runtime');
+
+  test('standard iOS build exposes bundled runtime; Android stays opt-in', () {
+    try {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      expect(isLocalRuntimeBuild, isTrue);
+      expect(MethodChannelLocalRuntimePlatform().buildEnabled, isTrue);
+      expect(MethodChannelLocalRuntimeBackground().buildEnabled, isTrue);
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      expect(isLocalRuntimeBuild, isFalse);
+      expect(MethodChannelLocalRuntimePlatform().buildEnabled, isFalse);
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      expect(isLocalRuntimeBuild, isFalse);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

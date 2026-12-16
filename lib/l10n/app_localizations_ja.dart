@@ -21672,6 +21672,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'サーバーまたは Voice サービスで、チャットやタスクがまだ実行中です。';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'サーバーで Hermes が再起動中です。再起動が終わり、実行中の処理がなくなるまで更新は待機します。';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'このサーバーで別のゲートウェイプロセスが稼働中です。';
 
@@ -22273,4 +22277,122 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'サーバーの更新: 更新のインストール直前にサーバーがビジー状態になった場合、Ares はエラーで停止せず、待機して再試行するようになりました。';
+
+  @override
+  String get room_tasks_open => 'グループのタスク';
+
+  @override
+  String get room_tasks_title => 'このグループのタスク';
+
+  @override
+  String get room_tasks_section_open => '進行中';
+
+  @override
+  String get room_tasks_assign => '割り当て先';
+
+  @override
+  String get room_tasks_reassign => '再割り当て先';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'このタスクは実行中です。再割り当てすると、現在のエージェントの作業が停止し、タスクは新しいエージェントに引き継がれます。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '担当: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '$name に割り当てました。';
+  }
+
+  @override
+  String get room_tasks_no_agents => 'このグループには、このタスクを担当できる他のエージェントがいません';
+
+  @override
+  String get room_tasks_block_reason => 'ブロックの理由';
+
+  @override
+  String get room_tasks_no_reason => '理由は示されていません。';
+
+  @override
+  String get room_tasks_note_hint => '解決策または判断を入力';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '$name への解決策または判断を入力';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      '回答はタスクに追加されます。担当エージェントはタスクの再開時にそれを読みます。';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      '担当者がいません。回答が届くよう、エージェントを割り当ててください。';
+
+  @override
+  String get room_tasks_send_only => '送信してブロックのままにする';
+
+  @override
+  String get room_tasks_send_unblock => '送信してブロック解除';
+
+  @override
+  String get room_tasks_unblock => 'ブロック解除';
+
+  @override
+  String get room_tasks_unblocked => 'ブロックを解除しました。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '$name に送信しました。タスクはまだブロックされています。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => 'タスクに追加しました。まだブロックされています。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '$name に送信し、ブロックを解除しました。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => 'タスクに追加し、ブロックを解除しました。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '回答は保存されましたが、タスクのブロックを解除できませんでした。もう一度タップして再試行してください。回答が二重に送信されることはありません。';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'このタスクはすでにブロックされていません。何も送信されませんでした。';
+
+  @override
+  String get room_tasks_action_failed => 'うまくいきませんでした。何も変更されていません。';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'グループのタスク: グループチャット上部のタスクボタンをタップすると、すべてのタスクと担当者を確認できます。ブロックされたタスクは赤で表示され、その場で回答してブロックを解除できます。エージェントの割り当てや再割り当てもできます。';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'メンション: チャット内のエージェントの@名前が強調表示され、あなたへの質問や判断待ちの返信には「あなたへの質問」のマークが付きます。このマークは設定でオフにできます。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'グループ: サーバー上の別のプロファイルに属するグループ（Hermesデスクトップアプリで作成したものなど）が、グループ一覧に表示されるようになりました。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（試験的）: サーバーを用意しなくても、このデバイス上でHermesを実行できるようになりました。設定のLocal Hermesを開いて開始します。';
+
+  @override
+  String get ng_message_asks_you => 'あなたへの質問';
+
+  @override
+  String get ng_asks_you_highlight => 'あなたへの質問を強調';
+
+  @override
+  String get ng_asks_you_highlight_summary => '判断が必要か、あなたを待っている返信を示します。';
 }

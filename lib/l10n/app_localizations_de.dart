@@ -22619,6 +22619,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Auf Ihrem Server oder im Voice-Dienst laufen noch Chats oder Aufgaben.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes wird auf Ihrem Server neu gestartet. Das Update wartet, bis es wieder läuft und nichts mehr aktiv ist.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Ein weiterer Gateway-Prozess läuft auf diesem Server.';
 
@@ -23238,4 +23242,127 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Server-Update: Wenn dein Server genau beim Start der Installation beschäftigt ist, wartet Ares jetzt und versucht es erneut, statt mit einem Fehler abzubrechen.';
+
+  @override
+  String get room_tasks_open => 'Gruppenaufgaben';
+
+  @override
+  String get room_tasks_title => 'Aufgaben in dieser Gruppe';
+
+  @override
+  String get room_tasks_section_open => 'In Arbeit';
+
+  @override
+  String get room_tasks_assign => 'Zuweisen an';
+
+  @override
+  String get room_tasks_reassign => 'Neu zuweisen an';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Diese Aufgabe läuft gerade. Beim Neuzuweisen wird die Arbeit des aktuellen Agenten daran beendet und die Aufgabe dem neuen Agenten übergeben.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Zugewiesen an $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Jetzt $name zugewiesen.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'Kein anderer Agent in dieser Gruppe kann diese Aufgabe übernehmen';
+
+  @override
+  String get room_tasks_block_reason => 'Warum sie blockiert ist';
+
+  @override
+  String get room_tasks_no_reason => 'Es wurde kein Grund angegeben.';
+
+  @override
+  String get room_tasks_note_hint => 'Deine Lösung oder Entscheidung';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Deine Lösung oder Entscheidung für $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Deine Antwort wird der Aufgabe hinzugefügt. Der zugewiesene Agent liest sie, sobald die Aufgabe fortgesetzt wird.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Niemand ist zugewiesen. Weise einen Agenten zu, damit deine Antwort jemanden erreicht.';
+
+  @override
+  String get room_tasks_send_only => 'Senden, blockiert lassen';
+
+  @override
+  String get room_tasks_send_unblock => 'Senden und freigeben';
+
+  @override
+  String get room_tasks_unblock => 'Freigeben';
+
+  @override
+  String get room_tasks_unblocked => 'Freigegeben.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'An $name gesendet. Die Aufgabe ist weiterhin blockiert.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Zur Aufgabe hinzugefügt. Sie ist weiterhin blockiert.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'An $name gesendet und freigegeben.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Zur Aufgabe hinzugefügt und freigegeben.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Deine Antwort wurde gespeichert, aber die Aufgabe konnte nicht freigegeben werden. Tippe erneut, um es noch einmal zu versuchen; sie wird nicht doppelt gesendet.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Diese Aufgabe ist nicht mehr blockiert. Es wurde nichts gesendet.';
+
+  @override
+  String get room_tasks_action_failed =>
+      'Das hat nicht funktioniert. Es wurde nichts geändert.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Erwähnungen: @Namen von Agenten werden im Chat hervorgehoben, und eine Antwort, die dich etwas fragt oder auf deine Entscheidung wartet, wird mit „Fragt dich“ markiert. Die Markierung lässt sich in den Einstellungen abschalten.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Gruppen: Eine Gruppe, die zu einem anderen Profil auf deinem Server gehört, etwa eine in der Hermes-Desktop-App erstellte, erscheint jetzt in deiner Gruppenliste.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimentell): Hermes kann jetzt auf diesem Gerät laufen, ohne dass ein Server eingerichtet werden muss. Öffne Local Hermes in den Einstellungen, um es zu starten.';
+
+  @override
+  String get ng_message_asks_you => 'Fragt dich';
+
+  @override
+  String get ng_asks_you_highlight => 'Nachrichten markieren, die dich fragen';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Markiert eine Antwort, die eine Entscheidung braucht oder auf dich wartet.';
 }

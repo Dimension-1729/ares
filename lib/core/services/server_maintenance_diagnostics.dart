@@ -34,6 +34,9 @@ enum MaintenanceErrorCategory {
 /// text stays understandable while raw codes remain available in Details.
 enum MaintenanceBackendReasonGroup {
   busy,
+
+  /// Hermes on the server is restarting or between processes.
+  restarting,
   otherGateway,
   unsupportedEnvironment,
   baselineMismatch,
@@ -258,6 +261,11 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'active_turns' ||
       'gateway_stop_refused' ||
       'unknown_work' => MaintenanceBackendReasonGroup.busy,
+      'root_not_running' ||
+      'root_gateway_missing' ||
+      'root_pid_unknown' ||
+      'root_birth_unknown' ||
+      'native_cli_process_mismatch' => MaintenanceBackendReasonGroup.restarting,
       'other_gateway_running' ||
       'unknown_other_gateway' ||
       'consumers_changed' => MaintenanceBackendReasonGroup.otherGateway,

@@ -332,6 +332,57 @@ class MaintenanceQueueTest(unittest.TestCase):
         self.assertEqual(self.harness.uninstall_calls, 0)
         self.assertFalse((self.home / ".ares-maintenance" / action).exists())
 
+    def test_gateway_restarting_keeps_the_queue_waiting_then_idle_tick_completes(self):
+        # Seen live: a graceful restart reports "draining" (root_not_running)
+        # for one tick, then nothing at all between processes. Both must wait,
+        # not fail the queued update and remove its job.
+        self.harness.root_active_agents = 2
+        self.harness.root_active_work_count = None
+        action = str(uuid.uuid4())
+        self.assertEqual(self.engine.run("queueWhenIdle", action)["state"], "queued")
+        q_runner = self.home / ".ares-maintenance/queue/runner.py"
+
+        real_snapshot = self.harness.snapshot
+
+        def draining():
+            snap = real_snapshot()
+            if snap["gateway"] is not None:
+                snap["gateway"] = {**snap["gateway"], "state": "draining"}
+            return snap
+
+        self.harness.snapshot = draining
+        # Idle while draining, so "not running" is the only reason: on its
+        # own it used to fail the queue.
+        self.harness.root_active_agents = 0
+        self.harness.root_active_work_count = 0
+        self.now += 60
+        res = self.engine.run_queue_tick(action, scheduled=True, runner_path=q_runner)
+        self.assertEqual(res["state"], "queued")
+        self.assertEqual(res["reason"], "root_not_running")
+        self.assertEqual(self._read_queue_json()["state"], "queued")
+
+        # Between processes: no gateway is reported at all.
+        self.harness.snapshot = real_snapshot
+        self.harness.root_state = "stopped"
+        self.now += 60
+        res = self.engine.run_queue_tick(action, scheduled=True, runner_path=q_runner)
+        self.assertEqual(res["state"], "queued")
+        self.assertEqual(self._read_queue_json()["state"], "queued")
+        self.assertTrue(self.harness.job_installed)
+        self.assertEqual(self.harness.uninstall_calls, 0)
+        self.assertFalse((self.home / ".ares-maintenance" / action).exists())
+
+        # Back, under a new process, and idle: the update runs.
+        self.harness.root_state = "running"
+        self.harness.root_pid += 1
+        self.harness.root_birth += 1
+        self.harness.root_active_agents = 0
+        self.harness.root_active_work_count = 0
+        self.now += 60
+        res = self.engine.run_queue_tick(action, scheduled=True, runner_path=q_runner)
+        self.assertEqual(res["queue"]["state"], "done", res)
+        self.assertFalse(self.harness.job_installed)
+
     def test_hard_refusal_before_mutation_marks_failed_and_uninstalls(self):
         self.harness.root_active_agents = 1
         action = str(uuid.uuid4())

@@ -1,0 +1,93 @@
+{
+  "base_commit": "3a32f209",
+  "simulator": "F41B16C0-0D9D-419C-8923-252DD100D180",
+  "test_timestamp_utc": "2026-12-11T14:05:54Z",
+  "python_tests_passed": 33,
+  "flutter_tests_passed": 56,
+  "xctest": {
+    "e2e-policy": {
+      "failedTests": 0,
+      "passedTests": 8,
+      "result": "Passed",
+      "skippedTests": 1,
+      "testFailures": [],
+      "totalTestCount": 9
+    },
+    "persistence-policy": {
+      "failedTests": 0,
+      "passedTests": 1,
+      "result": "Passed",
+      "skippedTests": 0,
+      "testFailures": [],
+      "totalTestCount": 1
+    }
+  },
+  "archive_audit": {
+    "app": "build/ios-evidence/Ares-signed.xcarchive/Products/Applications/Runner.app",
+    "frameworks": 89,
+    "pep730_markers": 82,
+    "hermes_commit": "dc723f2eb5654229d6c9c0cbd9a4ce9f709bfcc9",
+    "hermes_sha256": "c4f7eb3e75c77bce8a9c1bb98839596127c1b086ac5bceac84d6ba76307c6ccc",
+    "platform": "IOS",
+    "runner_links_python": true,
+    "version": "5.2.4",
+    "build": "6031",
+    "minimum_ios": "16.4",
+    "deep_strict_signature_verified": true,
+    "distribution_signature_required": true,
+    "privacy_categories": [
+      "NSPrivacyAccessedAPICategoryFileTimestamp",
+      "NSPrivacyAccessedAPICategoryDiskSpace",
+      "NSPrivacyAccessedAPICategorySystemBootTime",
+      "NSPrivacyAccessedAPICategoryUserDefaults"
+    ]
+  },
+  "archive_provenance": {
+    "app": "/Volumes/Storage/Hermes/workspace/ares-ios-bundled-hermes/build/ios-evidence/Ares-signed.xcarchive/Products/Applications/Runner.app",
+    "framework_team_ids": [
+      "V4M429Z587"
+    ],
+    "all_frameworks_distribution_signed": true,
+    "bundled_python_source_files_matching_checkout": 10,
+    "profile_name": "Ares iOS App Store",
+    "app_store_profile_verified": true,
+    "runner_sha256": "5c2fa2a469c341defd6e2669d50dcd97bc95e46c79d91738bcbe4813f874d92a",
+    "app_tree_sha256": "227ffcc5e7bfb17155ebbb889b9229e51cf2c1163d8276076b28e4a27cd189b4",
+    "app_files": 11001,
+    "app_bytes": 214864358
+  },
+  "real_agent_turn": {
+    "session_id": "502f3477",
+    "stored_session_id": "20261212_010633_72381c",
+    "reply_text": "PINEAPPLE",
+    "delta_count": 3,
+    "total_turn_ms": 3827
+  },
+  "agent_process_id": 91510,
+  "cold_process_history_readback": {
+    "http_status": 200,
+    "persisted_reply": true,
+    "process_id": 96227,
+    "session_id": "20261212_010633_72381c"
+  },
+  "runtime_module_imports_passed": 17,
+  "policy": {
+    "subprocess_denied": true,
+    "unsafe_tool_denied": true,
+    "visible_tools_allowlisted": true
+  },
+  "unsafe_rpc_denied": true,
+  "lifecycle_notifications": {
+    "background_unloaded": true,
+    "foreground_reloaded": true,
+    "memory_warning_unloaded": true
+  },
+  "simulator_memory_bytes": {
+    "resident_size": 2262433792,
+    "resident_size_max": 2862022656,
+    "ru_maxrss": 2862022656
+  },
+  "physical_device_tested": false,
+  "app_store_uploaded_or_validated": false,
+  "live_credentialed_cloud_inference_tested": false
+}

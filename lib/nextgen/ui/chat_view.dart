@@ -58,7 +58,11 @@ import '../../core/composer/context_status.dart';
 import '../../core/composer/reference_completion.dart';
 import '../../core/composer/session_mentions.dart';
 import '../../core/bots/mention_directory.dart';
+import '../../core/composer/agent_mentions.dart';
 import '../../core/composer/failure_recovery.dart';
+import '../../core/composer/user_question.dart';
+import '../../core/widgets/agent_mention_popup.dart';
+import 'agent_mention_text.dart';
 import '../../core/widgets/composer_context_status.dart';
 import 'status_clock.dart';
 import '../../core/widgets/composer_drop_surface.dart';
@@ -1787,6 +1791,44 @@ class _NgChatViewState extends State<NgChatView>
   BotMentionDirectory? _mentions;
   NextGenGateway? _mentionsGateway;
 
+  /// Roster names last painted into message tags. Activity ticks do not change it.
+  String _mentionSignature = '';
+
+  void _onMentionDirectory() {
+    final directory = _mentions;
+    if (directory == null || !mounted) return;
+    final next = directory.rosterSignature;
+    if (next == _mentionSignature) return;
+    setState(() => _mentionSignature = next);
+  }
+
+  bool _isAgentMention(String handle) =>
+      _mentions?.botForHandle(handle) != null;
+
+  void _openAgentMention(String handle) {
+    final directory = _mentions;
+    final bot = directory?.botForHandle(handle);
+    if (directory == null || bot == null || !mounted) return;
+    showAgentMentionCard(
+      context,
+      title: bot.title,
+      handle: bot.insert,
+      subtitle: bot.subtitle,
+      face: buildBotFace(
+        bot.profile,
+        48,
+        picture: bot.picture,
+        localPantheon: {bot.name: bot.pantheon},
+        activityBoard: directory.board,
+      ),
+      live: directory.board,
+      statusText: (ctx) =>
+          agentMentionStatus(ctx, bot.activity(directory.board)).text,
+      statusColor: (ctx) =>
+          agentMentionStatus(ctx, bot.activity(directory.board)).color,
+    );
+  }
+
   BotMentionDirectory _mentionDirectory(NgChatController owner) {
     final gateway = owner.gateway;
     final existing = _mentions;
@@ -1794,12 +1836,13 @@ class _NgChatViewState extends State<NgChatView>
       return existing;
     }
     if (existing != null) {
+      existing.removeListener(_onMentionDirectory);
       // The composer may still be listening this frame: let it move first.
       WidgetsBinding.instance.addPostFrameCallback((_) => existing.dispose());
     }
     _mentionsGateway = gateway;
     final profile = gateway.connection.gatewayProfile?.trim();
-    return _mentions = BotMentionDirectory(
+    final created = BotMentionDirectory(
       call: (method, params) =>
           gateway.call(method, params, timeout: const Duration(seconds: 10)),
       connectionId: gateway.connection.id,
@@ -1807,10 +1850,16 @@ class _NgChatViewState extends State<NgChatView>
       // An agent's own chat does not offer the agent itself.
       exclude: profile == null || profile.isEmpty ? null : profile,
     );
+    created.addListener(_onMentionDirectory);
+    _mentions = created;
+    _mentionSignature = created.rosterSignature;
+    unawaited(created.refresh());
+    return created;
   }
 
   @override
   void dispose() {
+    _mentions?.removeListener(_onMentionDirectory);
     _mentions?.dispose();
     if (identical(_wake.onWakeDetected, _onWakeDetected)) {
       _wake.onWakeDetected = null;
@@ -3184,6 +3233,9 @@ class _NgChatViewState extends State<NgChatView>
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
     final gateway = NgScope.of(context).gateway;
+    // Load the roster as soon as the chat is on screen, so tags in messages
+    // highlight before anyone types `@` in the composer.
+    _mentionDirectory(chat);
     // Render state (embed consent, revisions, video memory) is scoped per
     // connection and chat; presence reports only this chat's own socket.
     return NgGenerationSpeedBoundary(
@@ -4703,6 +4755,8 @@ class _NgChatViewState extends State<NgChatView>
         item: item,
         files: _filesClient,
         filesIdentity: (NgScope.of(context).gateway, chat.storedId),
+        isAgentMention: _isAgentMention,
+        onAgentMention: _openAgentMention,
         onRetry: i == lastUserIndex && !chat.running && !item.recoverInComposer
             ? () => unawaited(_retry())
             : null,
@@ -4796,40 +4850,54 @@ class _NgChatViewState extends State<NgChatView>
       readBoard: _readGenuiBoard,
       readBoardMarkdown: _readGenuiMarkdown,
       onIntent: _deliverWidgetIntent,
+      isAgentMention: _isAgentMention,
+      onAgentMention: _openAgentMention,
+      mentionEpoch: _mentionSignature,
     );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (item.open)
-          ListenableBuilder(
-            listenable: _activeReplyRevision,
-            builder: (context, _) => block(),
-          )
-        else
-          block(),
-        if (!item.open &&
-            _latestAssistant(items, item) &&
-            chat.storedId != null &&
-            identical(chat.gateway, NgScope.of(context).gateway))
-          TurnChangedFilesCard(
-            files: changedFilesFromToolParts([
-              for (final tool in item.tools)
-                (
-                  name: tool.name,
-                  args: tool.input,
-                  result: tool.output,
-                  failed: tool.failed,
-                  running: tool.running,
-                ),
-            ]),
-            onOpen: (file) => setState(() {
-              _showSessionFiles = true;
-              _openGit = true;
-              _gitFocus = file.path;
-            }),
-          ),
-      ],
+    final c = NgColors.of(context);
+    return ValueListenableBuilder<bool>(
+      valueListenable: asksYouHighlightEnabled,
+      builder: (context, highlightAsks, _) => asksYouFrame(
+        context,
+        asks: highlightAsks && messageAsksTheUser(item.text),
+        keySuffix: item.key,
+        warning: c.warning,
+        wash: c.warningSoft,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (item.open)
+              ListenableBuilder(
+                listenable: _activeReplyRevision,
+                builder: (context, _) => block(),
+              )
+            else
+              block(),
+            if (!item.open &&
+                _latestAssistant(items, item) &&
+                chat.storedId != null &&
+                identical(chat.gateway, NgScope.of(context).gateway))
+              TurnChangedFilesCard(
+                files: changedFilesFromToolParts([
+                  for (final tool in item.tools)
+                    (
+                      name: tool.name,
+                      args: tool.input,
+                      result: tool.output,
+                      failed: tool.failed,
+                      running: tool.running,
+                    ),
+                ]),
+                onOpen: (file) => setState(() {
+                  _showSessionFiles = true;
+                  _openGit = true;
+                  _gitFocus = file.path;
+                }),
+              ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -5628,14 +5696,39 @@ class _UserBubble extends StatelessWidget {
     this.onEdit,
     this.onRestore,
     this.onShowAll,
+    this.isAgentMention,
+    this.onAgentMention,
   });
   final NgUserItem item;
   final RemoteFilesDataSource Function() files;
   final Object filesIdentity;
+  final bool Function(String handle)? isAgentMention;
+  final void Function(String handle)? onAgentMention;
   final VoidCallback? onRetry;
   final VoidCallback? onEdit;
   final VoidCallback? onRestore;
   final VoidCallback? onShowAll;
+
+  Widget _userMessageText(BuildContext context, String text, TextStyle? style) {
+    final known = isAgentMention;
+    final open = onAgentMention;
+    if (known == null || open == null) {
+      return TranscriptSelectableText(text, style: style);
+    }
+    final mentions = [
+      for (final token in agentMentionTokens(text))
+        if (known(token.handle)) token,
+    ];
+    if (mentions.isEmpty) {
+      return TranscriptSelectableText(text, style: style);
+    }
+    return AgentMentionSelectable(
+      text,
+      style: style,
+      mentions: mentions,
+      onTap: open,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -5675,9 +5768,10 @@ class _UserBubble extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       transcriptBody(
-                        TranscriptSelectableText(
+                        _userMessageText(
+                          context,
                           item.fullLoaded ? item.text : ngCapShown(item.text),
-                          style: chatTypeface(
+                          chatTypeface(
                             context,
                             NgType.body.copyWith(
                               color: c.onUserBubble.withValues(
@@ -5851,6 +5945,9 @@ class _AssistantBlock extends StatefulWidget {
     this.onRetry,
     this.onShowAllAssistant,
     this.onShowAllTool,
+    this.isAgentMention,
+    this.onAgentMention,
+    this.mentionEpoch = '',
   });
   final bool verbose;
   final Listenable? expansionListenable;
@@ -5877,6 +5974,9 @@ class _AssistantBlock extends StatefulWidget {
   final VoidCallback? onRetry;
   final VoidCallback? onShowAllAssistant;
   final void Function(NgTool tool)? onShowAllTool;
+  final bool Function(String handle)? isAgentMention;
+  final void Function(String handle)? onAgentMention;
+  final Object mentionEpoch;
 
   /// Shared transcript playback: this reply's row shows Stop while it reads.
   final NgReadAloud readAloud;
@@ -5943,6 +6043,7 @@ class _AssistantBlockState extends State<_AssistantBlock> {
       reading?.embedMode,
       isFinal,
       nextGenSessionLinksInChat.value,
+      widget.mentionEpoch,
     );
     if (look != _proseLook) {
       _prose.clear();
@@ -5955,6 +6056,8 @@ class _AssistantBlockState extends State<_AssistantBlock> {
       key: ValueKey(sessionLinks),
       text: text,
       inlineSyntaxes: [if (sessionLinks) NgSessionChipSyntax()],
+      isAgentMention: widget.isAgentMention,
+      onAgentMention: widget.onAgentMention,
       onTapLink: (href) {
         if (_openDelivered(href)) return;
         if (nextGenSessionLinksInChat.value) {

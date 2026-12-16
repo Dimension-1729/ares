@@ -22598,6 +22598,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Na serwerze lub w usłudze Voice nadal trwają czaty lub zadania.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes uruchamia się ponownie na serwerze. Aktualizacja poczeka, aż wróci i nic nie będzie działać.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Na tym serwerze działa inny proces bramy.';
 
@@ -23223,4 +23227,127 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Aktualizacja serwera: jeśli serwer stanie się zajęty tuż przed instalacją aktualizacji, Ares teraz czeka i próbuje ponownie, zamiast kończyć błędem.';
+
+  @override
+  String get room_tasks_open => 'Zadania grupy';
+
+  @override
+  String get room_tasks_title => 'Zadania w tej grupie';
+
+  @override
+  String get room_tasks_section_open => 'W toku';
+
+  @override
+  String get room_tasks_assign => 'Przypisz do';
+
+  @override
+  String get room_tasks_reassign => 'Przypisz ponownie do';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'To zadanie jest w trakcie wykonywania. Ponowne przypisanie zatrzyma pracę obecnego agenta i przekaże zadanie nowemu agentowi.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Przypisane do: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Teraz przypisane do: $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'Żaden inny agent w tej grupie nie może przejąć tego zadania';
+
+  @override
+  String get room_tasks_block_reason => 'Dlaczego jest zablokowane';
+
+  @override
+  String get room_tasks_no_reason => 'Nie podano powodu.';
+
+  @override
+  String get room_tasks_note_hint => 'Twoje rozwiązanie lub decyzja';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Twoje rozwiązanie lub decyzja dla: $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Twoja odpowiedź zostanie dodana do zadania. Przypisany agent przeczyta ją po wznowieniu zadania.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Nikt nie jest przypisany. Przypisz agenta, aby Twoja odpowiedź do kogoś dotarła.';
+
+  @override
+  String get room_tasks_send_only => 'Wyślij, zostaw zablokowane';
+
+  @override
+  String get room_tasks_send_unblock => 'Wyślij i odblokuj';
+
+  @override
+  String get room_tasks_unblock => 'Odblokuj';
+
+  @override
+  String get room_tasks_unblocked => 'Odblokowano.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Wysłano do: $name. Zadanie nadal jest zablokowane.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Dodano do zadania. Nadal jest zablokowane.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Wysłano do: $name i odblokowano.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Dodano do zadania i odblokowano.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Twoja odpowiedź została zapisana, ale zadania nie udało się odblokować. Stuknij ponownie, aby spróbować jeszcze raz; nie zostanie wysłana dwukrotnie.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'To zadanie nie jest już zablokowane. Niczego nie wysłano.';
+
+  @override
+  String get room_tasks_action_failed =>
+      'Nie udało się. Niczego nie zmieniono.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Wzmianki: @nazwy agentów są wyróżniane w czacie, a odpowiedź, która o coś Cię pyta lub czeka na Twoją decyzję, dostaje oznaczenie „Pyta Cię”. Oznaczenie można wyłączyć w Ustawieniach.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Grupy: grupa należąca do innego profilu na Twoim serwerze, na przykład utworzona w aplikacji Hermes na komputer, pojawia się teraz na liście grup.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (eksperymentalne): Hermes może teraz działać na tym urządzeniu, bez konfigurowania serwera. Otwórz Local Hermes w Ustawieniach, aby go uruchomić.';
+
+  @override
+  String get ng_message_asks_you => 'Pyta ciebie';
+
+  @override
+  String get ng_asks_you_highlight => 'Wyróżniaj wiadomości, które cię pytają';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Oznacza odpowiedź, która wymaga decyzji albo na ciebie czeka.';
 }

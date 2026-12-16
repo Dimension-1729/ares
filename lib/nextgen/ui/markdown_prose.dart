@@ -6,6 +6,7 @@ import 'package:markdown/markdown.dart' as md;
 
 import '../../core/render/latex_math.dart';
 import '../../core/presentation/transcript_reading.dart';
+import '../../core/widgets/agent_mention_syntax.dart';
 import '../../core/widgets/markdown_link_handler.dart';
 import '../theme/nextgen_theme.dart';
 
@@ -17,10 +18,18 @@ class NgMarkdownProse extends StatelessWidget {
     required this.text,
     this.inlineSyntaxes = const [],
     this.onTapLink,
+    this.isAgentMention,
+    this.onAgentMention,
   });
   final String text;
   final List<md.InlineSyntax> inlineSyntaxes;
   final void Function(String? href)? onTapLink;
+
+  /// Known roster handles. Only those `@` tags are accented and tappable.
+  final bool Function(String handle)? isAgentMention;
+
+  /// Opens the agent card for a tag [isAgentMention] accepted.
+  final void Function(String handle)? onAgentMention;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
@@ -32,14 +41,23 @@ class NgMarkdownProse extends StatelessWidget {
   Widget _body(BuildContext context, bool typeset) {
     final c = NgColors.of(context);
     final theme = Theme.of(context);
+    final mentions = isAgentMention;
     return MarkdownBody(
       // MarkdownBody re-parses only when its data changes: a new key makes
       // the switch take effect at once.
       key: ValueKey(typeset),
       data: text,
       blockSyntaxes: latexMarkdownBlockSyntaxes(),
-      inlineSyntaxes: [...inlineSyntaxes, ...latexMarkdownInlineSyntaxes()],
-      builders: latexMarkdownBuilders(),
+      inlineSyntaxes: [
+        ...inlineSyntaxes,
+        if (mentions != null) AgentMentionSyntax(mentions),
+        ...latexMarkdownInlineSyntaxes(),
+      ],
+      builders: {
+        ...latexMarkdownBuilders(),
+        if (mentions != null)
+          'agentmention': AgentMentionBuilder(onAgentMention ?? (_) {}),
+      },
       selectable: false,
       sizedImageBuilder: (image) => externalEmbed(
         context,

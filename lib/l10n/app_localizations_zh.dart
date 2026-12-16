@@ -21203,6 +21203,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get maintenance_ux_reason_busy => '服务器或 Voice 服务上仍有聊天或任务在运行。';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      '服务器上的 Hermes 正在重启。更新会等到它恢复运行且没有任务在进行时再开始。';
+
+  @override
   String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
 
   @override
@@ -21784,6 +21788,121 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       '服务器更新：如果服务器恰好在更新即将安装时变得繁忙，Ares 现在会等待并重试，而不是报错停止。';
+
+  @override
+  String get room_tasks_open => '群组任务';
+
+  @override
+  String get room_tasks_title => '此群组的任务';
+
+  @override
+  String get room_tasks_section_open => '进行中';
+
+  @override
+  String get room_tasks_assign => '分配给';
+
+  @override
+  String get room_tasks_reassign => '重新分配给';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '已分配给 $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '现已分配给 $name。';
+  }
+
+  @override
+  String get room_tasks_no_agents => '此群组中没有其他智能体可以接手此任务';
+
+  @override
+  String get room_tasks_block_reason => '阻塞原因';
+
+  @override
+  String get room_tasks_no_reason => '未提供原因。';
+
+  @override
+  String get room_tasks_note_hint => '你的解决方案或决定';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '你给 $name 的解决方案或决定';
+  }
+
+  @override
+  String get room_tasks_note_explain => '你的答复会添加到任务中。被分配的智能体会在任务恢复时读取它。';
+
+  @override
+  String get room_tasks_blocked_unassigned => '尚未分配任何人。请分配一个智能体，让你的答复有人接收。';
+
+  @override
+  String get room_tasks_send_only => '发送并保持阻塞';
+
+  @override
+  String get room_tasks_send_unblock => '发送并解除阻塞';
+
+  @override
+  String get room_tasks_unblock => '解除阻塞';
+
+  @override
+  String get room_tasks_unblocked => '已解除阻塞。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '已发送给 $name。任务仍处于阻塞状态。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '已添加到任务。任务仍处于阻塞状态。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '已发送给 $name 并解除阻塞。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '已添加到任务并解除阻塞。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '你的答复已保存，但无法解除任务阻塞。再次点按即可重试；答复不会重复发送。';
+
+  @override
+  String get room_tasks_no_longer_blocked => '此任务已不再阻塞。未发送任何内容。';
+
+  @override
+  String get room_tasks_action_failed => '操作未成功。未作任何更改。';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
+
+  @override
+  String get whats_new_550_asks_you =>
+      '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '群组：属于服务器上其他配置文件的群组（例如在 Hermes 桌面应用中创建的群组）现在会显示在你的群组列表中。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（实验性）：现在无需设置服务器，即可在此设备上运行 Hermes。在设置中打开 Local Hermes 即可启动。';
+
+  @override
+  String get ng_message_asks_you => '在问你';
+
+  @override
+  String get ng_asks_you_highlight => '标出在问你的消息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -42985,6 +43104,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get maintenance_ux_reason_busy => '服务器或 Voice 服务上仍有聊天或任务在运行。';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      '服务器上的 Hermes 正在重启。更新会等到它恢复运行且没有任务在进行时再开始。';
+
+  @override
   String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
 
   @override
@@ -43566,6 +43689,121 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_541_server_update_retry =>
       '服务器更新：如果服务器恰好在更新即将安装时变得繁忙，Ares 现在会等待并重试，而不是报错停止。';
+
+  @override
+  String get room_tasks_open => '群组任务';
+
+  @override
+  String get room_tasks_title => '此群组的任务';
+
+  @override
+  String get room_tasks_section_open => '进行中';
+
+  @override
+  String get room_tasks_assign => '分配给';
+
+  @override
+  String get room_tasks_reassign => '重新分配给';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '已分配给 $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '现已分配给 $name。';
+  }
+
+  @override
+  String get room_tasks_no_agents => '此群组中没有其他智能体可以接手此任务';
+
+  @override
+  String get room_tasks_block_reason => '阻塞原因';
+
+  @override
+  String get room_tasks_no_reason => '未提供原因。';
+
+  @override
+  String get room_tasks_note_hint => '你的解决方案或决定';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '你给 $name 的解决方案或决定';
+  }
+
+  @override
+  String get room_tasks_note_explain => '你的答复会添加到任务中。被分配的智能体会在任务恢复时读取它。';
+
+  @override
+  String get room_tasks_blocked_unassigned => '尚未分配任何人。请分配一个智能体，让你的答复有人接收。';
+
+  @override
+  String get room_tasks_send_only => '发送并保持阻塞';
+
+  @override
+  String get room_tasks_send_unblock => '发送并解除阻塞';
+
+  @override
+  String get room_tasks_unblock => '解除阻塞';
+
+  @override
+  String get room_tasks_unblocked => '已解除阻塞。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '已发送给 $name。任务仍处于阻塞状态。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '已添加到任务。任务仍处于阻塞状态。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '已发送给 $name 并解除阻塞。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '已添加到任务并解除阻塞。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '你的答复已保存，但无法解除任务阻塞。再次点按即可重试；答复不会重复发送。';
+
+  @override
+  String get room_tasks_no_longer_blocked => '此任务已不再阻塞。未发送任何内容。';
+
+  @override
+  String get room_tasks_action_failed => '操作未成功。未作任何更改。';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
+
+  @override
+  String get whats_new_550_asks_you =>
+      '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '群组：属于服务器上其他配置文件的群组（例如在 Hermes 桌面应用中创建的群组）现在会显示在你的群组列表中。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（实验性）：现在无需设置服务器，即可在此设备上运行 Hermes。在设置中打开 Local Hermes 即可启动。';
+
+  @override
+  String get ng_message_asks_you => '在问你';
+
+  @override
+  String get ng_asks_you_highlight => '标出在问你的消息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -64779,6 +65017,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get maintenance_ux_reason_busy => '伺服器或 Voice 服務上仍有聊天或任務在執行。';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      '伺服器上的 Hermes 正在重新啟動。更新會等到它恢復執行且沒有工作在進行時再開始。';
+
+  @override
   String get maintenance_ux_reason_other_gateway => '此伺服器上正執行另一個閘道程序。';
 
   @override
@@ -65360,4 +65602,119 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_541_server_update_retry =>
       '伺服器更新：如果伺服器恰好在更新即將安裝時變得忙碌，Ares 現在會等待並重試，而不是報錯停止。';
+
+  @override
+  String get room_tasks_open => '群組任務';
+
+  @override
+  String get room_tasks_title => '此群組的任務';
+
+  @override
+  String get room_tasks_section_open => '進行中';
+
+  @override
+  String get room_tasks_assign => '指派給';
+
+  @override
+  String get room_tasks_reassign => '重新指派給';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '此任務正在執行。重新指派會停止目前代理對它的處理，並將任務交給新的代理。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '已指派給 $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '現已指派給 $name。';
+  }
+
+  @override
+  String get room_tasks_no_agents => '此群組中沒有其他代理可以接手此任務';
+
+  @override
+  String get room_tasks_block_reason => '封鎖原因';
+
+  @override
+  String get room_tasks_no_reason => '未提供原因。';
+
+  @override
+  String get room_tasks_note_hint => '你的解決方案或決定';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '你給 $name 的解決方案或決定';
+  }
+
+  @override
+  String get room_tasks_note_explain => '你的回覆會加入任務中。被指派的代理會在任務恢復時讀取它。';
+
+  @override
+  String get room_tasks_blocked_unassigned => '尚未指派任何人。請指派一個代理，讓你的回覆有人接收。';
+
+  @override
+  String get room_tasks_send_only => '傳送並維持封鎖';
+
+  @override
+  String get room_tasks_send_unblock => '傳送並解除封鎖';
+
+  @override
+  String get room_tasks_unblock => '解除封鎖';
+
+  @override
+  String get room_tasks_unblocked => '已解除封鎖。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '已傳送給 $name。任務仍處於封鎖狀態。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '已加入任務。任務仍處於封鎖狀態。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '已傳送給 $name 並解除封鎖。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '已加入任務並解除封鎖。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '你的回覆已儲存，但無法解除任務封鎖。再次點按即可重試；回覆不會重複傳送。';
+
+  @override
+  String get room_tasks_no_longer_blocked => '此任務已不再封鎖。未傳送任何內容。';
+
+  @override
+  String get room_tasks_action_failed => '操作未成功。未作任何變更。';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      '群組任務：點按群組聊天頂部的任務按鈕，即可查看每項任務及其負責人。被封鎖的任務以紅色顯示，你可以當場回覆並解除封鎖。你還可以指派或重新指派代理。';
+
+  @override
+  String get whats_new_550_asks_you =>
+      '提及：聊天中代理的 @名稱會醒目顯示，向你提問或等待你決定的回覆會標記為「在問你」。你可以在設定中關閉此標記。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '群組：屬於伺服器上其他設定檔的群組（例如在 Hermes 桌面應用程式中建立的群組）現在會顯示在你的群組清單中。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（實驗性）：現在無須設定伺服器，即可在此裝置上執行 Hermes。在設定中開啟 Local Hermes 即可啟動。';
+
+  @override
+  String get ng_message_asks_you => '在問你';
+
+  @override
+  String get ng_asks_you_highlight => '標出在問你的訊息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '標出需要你做決定或正在等你的回覆。';
 }

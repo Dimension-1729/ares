@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "La vérification n'a pas pu aboutir. Aucune modification effectuée. Vous pouvez copier un rapport de diagnostic sûr ci-dessous.",
   "maintenance_ux_err_unknown_body_uncertain": "L'étape s'est terminée sans confirmation. Vérifiez l'état avant de continuer.",
   "maintenance_ux_reason_busy": "Des discussions ou des tâches sont encore en cours sur votre serveur ou le service Voice.",
+  "maintenance_ux_reason_restarting": "Hermes redémarre sur votre serveur. La mise à jour attend son retour et que plus rien ne soit en cours.",
   "maintenance_ux_reason_other_gateway": "Un autre processus de passerelle s'exécute sur ce serveur.",
   "maintenance_ux_reason_unsupported_env": "Cette installation ou gestionnaire de services n'est pas pris en charge.",
   "maintenance_ux_reason_baseline": "Les fichiers actuels ne correspondent pas à la version de base attendue.",
@@ -10340,5 +10341,47 @@
   "whats_new_540_look": "Nouvel accent Comme le système, zones tactiles plus grandes, option pour adapter les icônes à la taille du texte, et vous pouvez renommer les passerelles enregistrées.",
   "whats_new_540_tailnet": "Les connexions qui utilisent Tailscale intégré fonctionnent désormais pour la discussion et la voix, et l’avis Kanban indisponible peut être fermé ou désactivé.",
   "whats_new_540_car": "Tant que votre voiture est connectée, les réponses lui parviennent pour être lues à voix haute, même quand Ares est ouvert sur votre téléphone (Paramètres › Notifications).",
-  "whats_new_541_server_update_retry": "Mise à jour du serveur : si votre serveur devient occupé au moment où une mise à jour va s'installer, Ares attend et réessaie au lieu de s'arrêter sur une erreur."
+  "whats_new_541_server_update_retry": "Mise à jour du serveur : si votre serveur devient occupé au moment où une mise à jour va s'installer, Ares attend et réessaie au lieu de s'arrêter sur une erreur.",
+  "room_tasks_open": "Tâches du groupe",
+  "room_tasks_title": "Tâches de ce groupe",
+  "room_tasks_section_open": "En cours",
+  "room_tasks_assign": "Attribuer à",
+  "room_tasks_reassign": "Réattribuer à",
+  "room_tasks_reassign_running": "Cette tâche est en cours. La réattribuer arrête le travail de l’agent actuel et confie la tâche au nouvel agent.",
+  "room_tasks_assigned_to": "Attribuée à {name}",
+  "room_tasks_assigned_ok": "Désormais attribuée à {name}.",
+  "room_tasks_no_agents": "Aucun autre agent de ce groupe ne peut prendre cette tâche",
+  "room_tasks_block_reason": "Pourquoi elle est bloquée",
+  "room_tasks_no_reason": "Aucune raison n’a été donnée.",
+  "room_tasks_note_hint": "Votre solution ou décision",
+  "room_tasks_note_hint_for": "Votre solution ou décision pour {name}",
+  "room_tasks_note_explain": "Votre réponse est ajoutée à la tâche. L’agent attribué la lit à la reprise de la tâche.",
+  "room_tasks_blocked_unassigned": "Personne n’est attribué. Attribuez un agent pour que votre réponse parvienne à quelqu’un.",
+  "room_tasks_send_only": "Envoyer, laisser bloquée",
+  "room_tasks_send_unblock": "Envoyer et débloquer",
+  "room_tasks_unblock": "Débloquer",
+  "room_tasks_unblocked": "Débloquée.",
+  "room_tasks_sent_only": "Envoyé à {name}. La tâche reste bloquée.",
+  "room_tasks_sent_only_unassigned": "Ajouté à la tâche. Elle reste bloquée.",
+  "room_tasks_sent_unblocked": "Envoyé à {name} et débloquée.",
+  "room_tasks_sent_unblocked_unassigned": "Ajouté à la tâche et débloquée.",
+  "room_tasks_sent_not_unblocked": "Votre réponse a été enregistrée, mais la tâche n’a pas pu être débloquée. Touchez à nouveau pour réessayer ; elle ne sera pas envoyée deux fois.",
+  "room_tasks_no_longer_blocked": "Cette tâche n’est plus bloquée. Rien n’a été envoyé.",
+  "room_tasks_action_failed": "Cela n’a pas fonctionné. Rien n’a été modifié.",
+  "whats_new_550_group_tasks": "Tâches du groupe : touchez le bouton des tâches en haut d'une discussion de groupe pour voir chaque tâche et qui s'en occupe. Les tâches bloquées s'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.",
+  "whats_new_550_asks_you": "Mentions : les @noms des agents sont mis en évidence dans la discussion, et une réponse qui vous pose une question ou attend votre décision porte la mention « Vous demande ». Vous pouvez désactiver cette mention dans les Réglages.",
+  "whats_new_550_groups_profiles": "Groupes : un groupe qui appartient à un autre profil de votre serveur, par exemple créé dans l'application de bureau Hermes, apparaît désormais dans votre liste de groupes.",
+  "whats_new_550_local_hermes": "Local Hermes (expérimental) : Hermes peut désormais fonctionner sur cet appareil, sans serveur à configurer. Ouvrez Local Hermes dans les Réglages pour le démarrer.",
+  "ng_message_asks_you": "Vous demande",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Surligner les messages qui vous demandent",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Marque une réponse qui a besoin d'une décision ou qui vous attend.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

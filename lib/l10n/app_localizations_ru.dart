@@ -22579,6 +22579,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'На сервере или в службе Voice ещё идут чаты или задачи.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes перезапускается на сервере. Обновление подождёт, пока он не вернётся и ничего не будет выполняться.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'На этом сервере запущен другой процесс шлюза.';
 
@@ -23200,4 +23204,127 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Обновление сервера: если сервер оказывается занят как раз перед установкой обновления, Ares теперь ждёт и повторяет попытку, а не останавливается с ошибкой.';
+
+  @override
+  String get room_tasks_open => 'Задачи группы';
+
+  @override
+  String get room_tasks_title => 'Задачи этой группы';
+
+  @override
+  String get room_tasks_section_open => 'В работе';
+
+  @override
+  String get room_tasks_assign => 'Назначить';
+
+  @override
+  String get room_tasks_reassign => 'Переназначить';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Эта задача выполняется. Переназначение остановит работу текущего агента над ней и передаст задачу новому агенту.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Исполнитель: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Теперь исполнитель: $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'В этой группе нет других агентов, которые могут взять эту задачу';
+
+  @override
+  String get room_tasks_block_reason => 'Почему заблокирована';
+
+  @override
+  String get room_tasks_no_reason => 'Причина не указана.';
+
+  @override
+  String get room_tasks_note_hint => 'Ваше решение или ответ';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Ваше решение или ответ для $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Ваш ответ добавляется к задаче. Назначенный агент прочитает его, когда задача возобновится.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Исполнитель не назначен. Назначьте агента, чтобы ваш ответ до кого-то дошёл.';
+
+  @override
+  String get room_tasks_send_only => 'Отправить, оставить заблокированной';
+
+  @override
+  String get room_tasks_send_unblock => 'Отправить и разблокировать';
+
+  @override
+  String get room_tasks_unblock => 'Разблокировать';
+
+  @override
+  String get room_tasks_unblocked => 'Разблокировано.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Отправлено: $name. Задача всё ещё заблокирована.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Добавлено к задаче. Она всё ещё заблокирована.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Отправлено: $name. Задача разблокирована.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Добавлено к задаче, задача разблокирована.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Ваш ответ сохранён, но разблокировать задачу не удалось. Нажмите ещё раз, чтобы повторить; ответ не будет отправлен дважды.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Эта задача уже не заблокирована. Ничего не отправлено.';
+
+  @override
+  String get room_tasks_action_failed => 'Не получилось. Ничего не изменено.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Задачи группы: нажмите кнопку задач вверху группового чата, чтобы увидеть все задачи и их исполнителей. Заблокированные задачи выделены красным, на них можно ответить и разблокировать их прямо там. Также можно назначать и переназначать агентов.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Упоминания: @имена агентов выделяются в чате, а ответ, в котором вас о чём-то спрашивают или ждут вашего решения, помечается «Вопрос к вам». Пометку можно отключить в настройках.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Группы: группа, принадлежащая другому профилю на вашем сервере, например созданная в настольном приложении Hermes, теперь отображается в списке групп.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (экспериментально): теперь Hermes может работать на этом устройстве без настройки сервера. Откройте Local Hermes в настройках, чтобы запустить его.';
+
+  @override
+  String get ng_message_asks_you => 'Спрашивает вас';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Выделять сообщения, которые спрашивают вас';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Отмечает ответ, которому нужно решение или который ждёт вас.';
 }

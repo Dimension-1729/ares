@@ -2,12 +2,15 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../nextgen/nextgen_preferences.dart';
 import '../../nextgen/theme/nextgen_theme.dart';
 import '../bots/agent_activity.dart';
 import '../bots/bot_face_builder.dart';
 import '../bots/pantheon.dart';
+import '../composer/user_question.dart';
 import '../l10n/l10n.dart';
 import '../services/remote_workspace.dart';
+import '../widgets/agent_mention_popup.dart';
 import 'room_message_body.dart';
 
 /// Authentic sender classification derived strictly from event `actor`/source
@@ -344,7 +347,8 @@ class RoomConversationPresentation {
       if (!hasPendingApproval &&
           rows.any((row) => row.status == 'blocked') &&
           !rows.any(
-            (row) => const ['waiting', 'awaiting_approval'].contains(row.status),
+            (row) =>
+                const ['waiting', 'awaiting_approval'].contains(row.status),
           )) {
         return context.sharedL10n.ng_kanban_status_blocked;
       }
@@ -355,6 +359,78 @@ class RoomConversationPresentation {
       AgentActivity.error => context.sharedL10n.ng_agent_status_error,
       AgentActivity.idle => context.sharedL10n.ng_bots_room_idle,
     };
+  }
+
+  RoomMember? memberForHandle(String handle) {
+    final needle = handle.trim().toLowerCase();
+    if (needle.isEmpty) return null;
+    for (final member in room.members) {
+      final forms = <String>{
+        member.profile.toLowerCase(),
+        botHandleFor(member.profile).toLowerCase(),
+        if (member.handle.isNotEmpty) member.handle.toLowerCase(),
+      };
+      if (forms.contains(needle)) return member;
+    }
+    return null;
+  }
+
+  BotRosterProfile? profileForHandle(String handle) {
+    final needle = handle.trim().toLowerCase();
+    if (needle.isEmpty) return null;
+    for (final profile in roster) {
+      if (profile.name.toLowerCase() == needle ||
+          profile.handle.toLowerCase() == needle) {
+        return profile;
+      }
+    }
+    return null;
+  }
+
+  /// Whether `@handle` names someone in this room or on its roster.
+  bool isAgentHandle(String handle) =>
+      memberForHandle(handle) != null || profileForHandle(handle) != null;
+
+  /// The little agent card for a tag in a room message.
+  void showAgentHandle(BuildContext context, String handle) {
+    final member = memberForHandle(handle);
+    if (member != null) {
+      final profile = profileForHandle(handle);
+      final shown = member.handle.isNotEmpty
+          ? member.handle
+          : botHandleFor(member.profile);
+      showAgentMentionCard(
+        context,
+        title: member.title,
+        handle: shown,
+        subtitle: profile?.description ?? '',
+        face: Builder(builder: (ctx) => face(ctx, member, size: 48)),
+        statusText: (ctx) => status(ctx, member),
+        statusColor: (ctx) => colour(ctx, member),
+      );
+      return;
+    }
+    final profile = profileForHandle(handle);
+    if (profile == null) return;
+    final board = AgentActivityBoard.instance;
+    showAgentMentionCard(
+      context,
+      title: profile.title,
+      handle: profile.handle,
+      subtitle: profile.description,
+      face: buildBotFace(
+        profile,
+        48,
+        picture: avatars[profile.name],
+        localPantheon: looks,
+        activityBoard: board,
+      ),
+      live: board,
+      statusText: (ctx) =>
+          agentMentionStatus(ctx, botActivityOf(profile, board: board)).text,
+      statusColor: (ctx) =>
+          agentMentionStatus(ctx, botActivityOf(profile, board: board)).color,
+    );
   }
 
   Color colour(BuildContext context, RoomMember member) {
@@ -492,6 +568,14 @@ class RoomConversationEvent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: asksYouHighlightEnabled,
+      builder: (context, highlightAsks, _) =>
+          _buildEvent(context, highlightAsks),
+    );
+  }
+
+  Widget _buildEvent(BuildContext context, bool highlightAsks) {
     final l = context.sharedL10n;
     final c = NgColors.of(context);
     final sender = presentation.senderFor(event);
@@ -513,6 +597,11 @@ class RoomConversationEvent extends StatelessWidget {
               ).toLocal(),
             ),
           );
+    final asksYou =
+        highlightAsks &&
+        message &&
+        !localUser &&
+        messageAsksTheUser(event.text);
     final tools = event.kind == 'turn.tools' && event.payload['tools'] is List
         ? (event.payload['tools'] as List)
               .whereType<Map>()
@@ -556,7 +645,8 @@ class RoomConversationEvent extends StatelessWidget {
                     RoomSenderRole.automated => Icons.schedule_outlined,
                     RoomSenderRole.externalUser => Icons.person_outline,
                     RoomSenderRole.externalMember => Icons.smart_toy_outlined,
-                    _ => message ? Icons.smart_toy_outlined : Icons.info_outline,
+                    _ =>
+                      message ? Icons.smart_toy_outlined : Icons.info_outline,
                   },
                   color: c.text2,
                   size: 20,
@@ -569,9 +659,16 @@ class RoomConversationEvent extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: localUser ? c.accent.withValues(alpha: .12) : c.surface2,
+                color: asksYou
+                    ? c.warningSoft
+                    : localUser
+                    ? c.accent.withValues(alpha: .12)
+                    : c.surface2,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: c.stroke),
+                border: Border.all(
+                  color: asksYou ? c.warning : c.stroke,
+                  width: asksYou ? 1.5 : 1,
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -601,11 +698,26 @@ class RoomConversationEvent extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 5),
+                  if (asksYou)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        l.ng_message_asks_you,
+                        key: ValueKey('asks-you-${event.seq}'),
+                        style: NgType.caption.copyWith(
+                          color: c.warning,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   if (message && event.text.isNotEmpty)
                     RoomMessageBody(
                       key: ValueKey(('room-public-message', event.eventId)),
                       text: event.text,
                       mediaContext: mediaContext,
+                      isAgentMention: presentation.isAgentHandle,
+                      onAgentMention: (handle) =>
+                          presentation.showAgentHandle(context, handle),
                     )
                   else
                     Text(

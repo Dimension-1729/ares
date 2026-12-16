@@ -16918,6 +16918,7 @@
   "maintenance_ux_err_unknown_body_readonly": "Nie udało się ukończyć sprawdzenia. Nie wprowadzono zmian. Poniżej możesz skopiować bezpieczny raport diagnostyczny.",
   "maintenance_ux_err_unknown_body_uncertain": "Krok zakończył się bez potwierdzenia. Sprawdź stan aktualizacji przed kontynuowaniem.",
   "maintenance_ux_reason_busy": "Na serwerze lub w usłudze Voice nadal trwają czaty lub zadania.",
+  "maintenance_ux_reason_restarting": "Hermes uruchamia się ponownie na serwerze. Aktualizacja poczeka, aż wróci i nic nie będzie działać.",
   "maintenance_ux_reason_other_gateway": "Na tym serwerze działa inny proces bramy.",
   "maintenance_ux_reason_unsupported_env": "Ta instalacja lub menedżer usług nie obsługuje automatycznych aktualizacji.",
   "maintenance_ux_reason_baseline": "Obecne pliki serwera nie odpowiadają oczekiwanej wersji bazowej.",
@@ -17083,5 +17084,47 @@
   "whats_new_540_look": "Nowy akcent Jak w systemie, większe obszary dotyku, opcja skalowania ikon razem z rozmiarem tekstu, a zapisanym bramom można teraz zmieniać nazwy.",
   "whats_new_540_tailnet": "Połączenia korzystające z wbudowanego Tailscale działają teraz dla czatu i głosu, a komunikat o niedostępności Kanban można zamknąć lub wyłączyć.",
   "whats_new_540_car": "Gdy samochód jest połączony, odpowiedzi trafiają do niego i są czytane na głos, nawet gdy Ares jest otwarty na telefonie (Ustawienia › Powiadomienia).",
-  "whats_new_541_server_update_retry": "Aktualizacja serwera: jeśli serwer stanie się zajęty tuż przed instalacją aktualizacji, Ares teraz czeka i próbuje ponownie, zamiast kończyć błędem."
+  "whats_new_541_server_update_retry": "Aktualizacja serwera: jeśli serwer stanie się zajęty tuż przed instalacją aktualizacji, Ares teraz czeka i próbuje ponownie, zamiast kończyć błędem.",
+  "room_tasks_open": "Zadania grupy",
+  "room_tasks_title": "Zadania w tej grupie",
+  "room_tasks_section_open": "W toku",
+  "room_tasks_assign": "Przypisz do",
+  "room_tasks_reassign": "Przypisz ponownie do",
+  "room_tasks_reassign_running": "To zadanie jest w trakcie wykonywania. Ponowne przypisanie zatrzyma pracę obecnego agenta i przekaże zadanie nowemu agentowi.",
+  "room_tasks_assigned_to": "Przypisane do: {name}",
+  "room_tasks_assigned_ok": "Teraz przypisane do: {name}.",
+  "room_tasks_no_agents": "Żaden inny agent w tej grupie nie może przejąć tego zadania",
+  "room_tasks_block_reason": "Dlaczego jest zablokowane",
+  "room_tasks_no_reason": "Nie podano powodu.",
+  "room_tasks_note_hint": "Twoje rozwiązanie lub decyzja",
+  "room_tasks_note_hint_for": "Twoje rozwiązanie lub decyzja dla: {name}",
+  "room_tasks_note_explain": "Twoja odpowiedź zostanie dodana do zadania. Przypisany agent przeczyta ją po wznowieniu zadania.",
+  "room_tasks_blocked_unassigned": "Nikt nie jest przypisany. Przypisz agenta, aby Twoja odpowiedź do kogoś dotarła.",
+  "room_tasks_send_only": "Wyślij, zostaw zablokowane",
+  "room_tasks_send_unblock": "Wyślij i odblokuj",
+  "room_tasks_unblock": "Odblokuj",
+  "room_tasks_unblocked": "Odblokowano.",
+  "room_tasks_sent_only": "Wysłano do: {name}. Zadanie nadal jest zablokowane.",
+  "room_tasks_sent_only_unassigned": "Dodano do zadania. Nadal jest zablokowane.",
+  "room_tasks_sent_unblocked": "Wysłano do: {name} i odblokowano.",
+  "room_tasks_sent_unblocked_unassigned": "Dodano do zadania i odblokowano.",
+  "room_tasks_sent_not_unblocked": "Twoja odpowiedź została zapisana, ale zadania nie udało się odblokować. Stuknij ponownie, aby spróbować jeszcze raz; nie zostanie wysłana dwukrotnie.",
+  "room_tasks_no_longer_blocked": "To zadanie nie jest już zablokowane. Niczego nie wysłano.",
+  "room_tasks_action_failed": "Nie udało się. Niczego nie zmieniono.",
+  "whats_new_550_group_tasks": "Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie.",
+  "whats_new_550_asks_you": "Wzmianki: @nazwy agentów są wyróżniane w czacie, a odpowiedź, która o coś Cię pyta lub czeka na Twoją decyzję, dostaje oznaczenie „Pyta Cię”. Oznaczenie można wyłączyć w Ustawieniach.",
+  "whats_new_550_groups_profiles": "Grupy: grupa należąca do innego profilu na Twoim serwerze, na przykład utworzona w aplikacji Hermes na komputer, pojawia się teraz na liście grup.",
+  "whats_new_550_local_hermes": "Local Hermes (eksperymentalne): Hermes może teraz działać na tym urządzeniu, bez konfigurowania serwera. Otwórz Local Hermes w Ustawieniach, aby go uruchomić.",
+  "ng_message_asks_you": "Pyta ciebie",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Wyróżniaj wiadomości, które cię pytają",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Oznacza odpowiedź, która wymaga decyzji albo na ciebie czeka.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

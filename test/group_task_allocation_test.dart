@@ -53,6 +53,13 @@ Widget allocationApp(
 );
 
 Future<void> openAllocation(WidgetTester tester, {bool assign = false}) async {
+  // In a group the create/assign menu lives in the group tasks popup.
+  if (find.byKey(const Key('group-task-actions')).evaluate().isEmpty &&
+      find.byType(BotRoomScreen).evaluate().isNotEmpty) {
+    await botsShown(tester, find.byKey(const Key('room-tasks-open')));
+    await tester.tap(find.byKey(const Key('room-tasks-open')));
+    await botsStep(tester, 6);
+  }
   await botsShown(tester, find.byKey(const Key('group-task-actions')));
   await tester.tap(find.byKey(const Key('group-task-actions')));
   await botsStep(tester, 3);
