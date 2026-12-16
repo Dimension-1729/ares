@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "Die Prüfung konnte nicht abgeschlossen werden. Es wurden keine Änderungen vorgenommen. Unten kannst du einen sicheren Diagnosebericht kopieren.",
   "maintenance_ux_err_unknown_body_uncertain": "Der Schritt endete ohne Bestätigung. Prüfe den Update-Status vor dem Fortfahren.",
   "maintenance_ux_reason_busy": "Auf Ihrem Server oder im Voice-Dienst laufen noch Chats oder Aufgaben.",
+  "maintenance_ux_reason_restarting": "Hermes wird auf Ihrem Server neu gestartet. Das Update wartet, bis es wieder läuft und nichts mehr aktiv ist.",
   "maintenance_ux_reason_other_gateway": "Ein weiterer Gateway-Prozess läuft auf diesem Server.",
   "maintenance_ux_reason_unsupported_env": "Diese Server-Installation oder der Dienstmanager wird für automatische Updates nicht unterstützt.",
   "maintenance_ux_reason_baseline": "Die aktuellen Serverdateien entsprechen nicht der erwarteten Basisversion.",

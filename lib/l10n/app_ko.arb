@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "확인을 완료할 수 없습니다. 서버는 변경되지 않았습니다. 아래에서 안전한 진단 보고서를 복사할 수 있습니다.",
   "maintenance_ux_err_unknown_body_uncertain": "확인을 받기 전에 단계가 종료되었습니다. 계속하기 전에 상태를 확인하세요.",
   "maintenance_ux_reason_busy": "서버 또는 Voice 서비스에서 채팅이나 작업이 아직 실행 중입니다.",
+  "maintenance_ux_reason_restarting": "서버에서 Hermes가 다시 시작되는 중입니다. 다시 실행되고 진행 중인 작업이 없을 때까지 업데이트가 기다립니다.",
   "maintenance_ux_reason_other_gateway": "이 서버에서 다른 게이트웨이 프로세스가 실행 중입니다.",
   "maintenance_ux_reason_unsupported_env": "이 서버 설치 또는 서비스 관리자는 자동 업데이트를 지원하지 않습니다.",
   "maintenance_ux_reason_baseline": "현재 서버 파일이 예상 기준 버전과 일치하지 않습니다.",

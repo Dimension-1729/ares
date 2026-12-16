@@ -125,6 +125,19 @@ TRANSIENT_QUEUE_REASONS = frozenset(
         "root_status_stale",
     )
 )
+# Hermes restarting: draining for a restart, between processes, or relaunched
+# under a new pid. A queued update waits for it to be back and idle; nothing
+# runs until a tick finds no reason at all.
+TRANSIENT_RESTART_QUEUE_REASONS = frozenset(
+    (
+        "root_not_running",
+        "root_gateway_missing",
+        "root_pid_unknown",
+        "root_birth_unknown",
+        "native_cli_process_mismatch",
+    )
+)
+TRANSIENT_QUEUE_REASONS = TRANSIENT_QUEUE_REASONS | TRANSIENT_RESTART_QUEUE_REASONS
 TRANSIENT_VOICE_QUEUE_REASONS = frozenset(
     (
         "voice_busy",

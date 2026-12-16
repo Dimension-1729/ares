@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "无法完成检查。未对服务器做任何更改。你可以在下方复制安全的诊断报告。",
   "maintenance_ux_err_unknown_body_uncertain": "在收到确认前步骤已结束。继续前请检查更新状态。",
   "maintenance_ux_reason_busy": "服务器或 Voice 服务上仍有聊天或任务在运行。",
+  "maintenance_ux_reason_restarting": "服务器上的 Hermes 正在重启。更新会等到它恢复运行且没有任务在进行时再开始。",
   "maintenance_ux_reason_other_gateway": "此服务器上正在运行另一个网关进程。",
   "maintenance_ux_reason_unsupported_env": "此服务器安装方式或服务管理器不支持自动更新。",
   "maintenance_ux_reason_baseline": "服务器当前文件与预期基线版本不匹配。",

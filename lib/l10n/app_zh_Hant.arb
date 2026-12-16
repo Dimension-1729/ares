@@ -11133,6 +11133,7 @@
   "maintenance_ux_err_unknown_body_readonly": "無法完成檢查。未對伺服器做任何變更。你可在下方複製安全的診斷報告。",
   "maintenance_ux_err_unknown_body_uncertain": "在收到確認前步驟已結束。繼續前請檢查更新狀態。",
   "maintenance_ux_reason_busy": "伺服器或 Voice 服務上仍有聊天或任務在執行。",
+  "maintenance_ux_reason_restarting": "伺服器上的 Hermes 正在重新啟動。更新會等到它恢復執行且沒有工作在進行時再開始。",
   "maintenance_ux_reason_other_gateway": "此伺服器上正執行另一個閘道程序。",
   "maintenance_ux_reason_unsupported_env": "此伺服器安裝或服務管理員不支援自動更新。",
   "maintenance_ux_reason_baseline": "伺服器目前檔案與預期基準版本不符。",

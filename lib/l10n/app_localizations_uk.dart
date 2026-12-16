@@ -22564,6 +22564,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'На сервері або в службі Voice ще тривають чати чи завдання.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes перезапускається на сервері. Оновлення зачекає, доки він не повернеться й нічого не виконуватиметься.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'На цьому сервері запущено інший процес шлюзу.';
 

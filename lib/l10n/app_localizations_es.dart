@@ -22642,6 +22642,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía hay chats o tareas en curso en tu servidor o en el servicio Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes se está reiniciando en tu servidor. La actualización espera a que vuelva y no haya nada en curso.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Hay otro proceso de puerta de enlace ejecutándose en este servidor.';
 

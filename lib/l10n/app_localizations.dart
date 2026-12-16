@@ -36434,6 +36434,12 @@ abstract class AppLocalizations {
   /// **'Chats or tasks are still running on your server or Voice service.'**
   String get maintenance_ux_reason_busy;
 
+  /// Server update: why a queued update is still waiting. Hermes on the server is restarting (or between processes); the update starts once it is back and idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is restarting on your server. The update waits until it is back and nothing is running.'**
+  String get maintenance_ux_reason_restarting;
+
   /// No description provided for @maintenance_ux_reason_other_gateway.
   ///
   /// In en, this message translates to:

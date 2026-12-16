@@ -5,6 +5,7 @@
 - **Groups owned by another profile:** the server keeps one group store per profile, and Ares asked only the launch profile, so a group made under another profile (as Hermes Desktop does) never appeared. The sidebar and the groups list now ask every profile on the server, later calls on such a group name its profile, and the launch profile's list is read to its last page instead of the first 50.
 - **iPhone and iPad: bundled Local Hermes (experimental).** The standard iOS build embeds the on-device Hermes runtime under a fixed application policy (bounded tool set, allow-listed HTTP and WebSocket surface, foreground only). Minimum iOS is 16.4. See `docs/local-runtime/bundled-ios.md`.
 - **Local Hermes on every platform:** an imported model file is verified by size and SHA-256, a model is not loaded when memory is too low, and a saved default pointing at a removed local model is cleared.
+- **Server maintenance:** a queued update (Run when idle) now waits while Hermes restarts on the server (draining, between processes, or back under a new process) instead of failing and removing its scheduled job. Ares says "Hermes is restarting" for it. Payload unchanged; runner rebuilt.
 - Prepared identity `5.5.0+6060` for every platform. Windows uses `5.5.0.0` (`ares.iss` `5.5.0`). Reserved codes `60601`–`60604`, `60609` and `1000006060` stay above `5.4.1` (`6059*`).
 
 ## 5.4.1 public release preparation — base 6059 (pending CI, builds and store gates)

@@ -22291,6 +22291,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا تزال هناك دردشات أو مهام قيد التشغيل على خادمك أو خدمة Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'يُعاد تشغيل Hermes على خادمك. ينتظر التحديث حتى يعود ولا يكون هناك شيء قيد التشغيل.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'تعمل عملية بوابة أخرى على هذا الخادم.';
 

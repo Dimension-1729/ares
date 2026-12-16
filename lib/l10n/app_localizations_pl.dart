@@ -22598,6 +22598,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Na serwerze lub w usłudze Voice nadal trwają czaty lub zadania.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes uruchamia się ponownie na serwerze. Aktualizacja poczeka, aż wróci i nic nie będzie działać.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Na tym serwerze działa inny proces bramy.';
 

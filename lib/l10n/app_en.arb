@@ -17166,6 +17166,10 @@
   "maintenance_ux_err_unknown_body_readonly": "The check could not be completed. No changes were made to your server. You can copy a safe diagnostic report below.",
   "maintenance_ux_err_unknown_body_uncertain": "The step ended before confirmation was received. Check update status before continuing.",
   "maintenance_ux_reason_busy": "Chats or tasks are still running on your server or Voice service.",
+  "maintenance_ux_reason_restarting": "Hermes is restarting on your server. The update waits until it is back and nothing is running.",
+  "@maintenance_ux_reason_restarting": {
+    "description": "Server update: why a queued update is still waiting. Hermes on the server is restarting (or between processes); the update starts once it is back and idle."
+  },
   "maintenance_ux_reason_other_gateway": "Another gateway process is running on this server.",
   "maintenance_ux_reason_unsupported_env": "This server's installation or service manager is not supported for automatic updates.",
   "maintenance_ux_reason_baseline": "The server's current files do not match the expected baseline version.",

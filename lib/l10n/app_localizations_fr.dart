@@ -22710,6 +22710,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des discussions ou des tâches sont encore en cours sur votre serveur ou le service Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes redémarre sur votre serveur. La mise à jour attend son retour et que plus rien ne soit en cours.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Un autre processus de passerelle s\'exécute sur ce serveur.';
 

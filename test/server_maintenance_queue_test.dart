@@ -766,6 +766,22 @@ void main() {
       expect(second.state, MaintenanceState.appliedAwaitingActivation);
     });
 
+    test('Hermes restarting reads as restarting, never as a refusal', () {
+      for (final code in [
+        'root_not_running',
+        'root_gateway_missing',
+        'root_pid_unknown',
+        'root_birth_unknown',
+        'native_cli_process_mismatch',
+      ]) {
+        expect(
+          classifyBackendReason(code),
+          MaintenanceBackendReasonGroup.restarting,
+          reason: code,
+        );
+      }
+    });
+
     test('a refused stop reads as busy, never as an unsupported server', () {
       expect(
         classifyBackendReason('gateway_stop_refused'),

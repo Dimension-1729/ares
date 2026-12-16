@@ -349,7 +349,7 @@ void main() {
       }
 
       // Every shipped ARB file carries both 5.3.3 keys in English order while
-      // preserving all 140 maintenance_ux keys (128 + 12 added in 5.3.6) and prior 5.3.2/5.3.1 keys.
+      // preserving all 141 maintenance_ux keys (128 + 12 added in 5.3.6 + 1 in 5.5.0) and prior 5.3.2/5.3.1 keys.
       final arbs = Directory('lib/l10n')
           .listSync()
           .whereType<File>()
@@ -362,7 +362,7 @@ void main() {
               .keys
               .where((k) => !k.startsWith('@'))
               .toList();
-      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 140);
+      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 141);
       expect(
         enKeys,
         containsAllInOrder([
@@ -448,7 +448,7 @@ void main() {
       }
 
       // Every shipped ARB file carries both 5.3.4 keys in English order while
-      // preserving all 140 maintenance_ux keys (128 + 12 added in 5.3.6) and prior 5.3.3/5.3.2/5.3.1 keys.
+      // preserving all 141 maintenance_ux keys (128 + 12 added in 5.3.6 + 1 in 5.5.0) and prior 5.3.3/5.3.2/5.3.1 keys.
       final arbs = Directory('lib/l10n')
           .listSync()
           .whereType<File>()
@@ -461,7 +461,7 @@ void main() {
               .keys
               .where((k) => !k.startsWith('@'))
               .toList();
-      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 140);
+      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 141);
       expect(
         enKeys,
         containsAllInOrder([
@@ -565,7 +565,7 @@ void main() {
               .keys
               .where((k) => !k.startsWith('@'))
               .toList();
-      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 140);
+      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 141);
       expect(
         enKeys,
         containsAllInOrder([
@@ -660,7 +660,7 @@ void main() {
               .keys
               .where((k) => !k.startsWith('@'))
               .toList();
-      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 140);
+      expect(enKeys.where((k) => k.startsWith('maintenance_ux_')).length, 141);
       expect(
         enKeys,
         containsAllInOrder([

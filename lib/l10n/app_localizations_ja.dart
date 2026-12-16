@@ -21672,6 +21672,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'サーバーまたは Voice サービスで、チャットやタスクがまだ実行中です。';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'サーバーで Hermes が再起動中です。再起動が終わり、実行中の処理がなくなるまで更新は待機します。';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'このサーバーで別のゲートウェイプロセスが稼働中です。';
 

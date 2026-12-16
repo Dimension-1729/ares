@@ -21683,6 +21683,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '서버 또는 Voice 서비스에서 채팅이나 작업이 아직 실행 중입니다.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      '서버에서 Hermes가 다시 시작되는 중입니다. 다시 실행되고 진행 중인 작업이 없을 때까지 업데이트가 기다립니다.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       '이 서버에서 다른 게이트웨이 프로세스가 실행 중입니다.';
 

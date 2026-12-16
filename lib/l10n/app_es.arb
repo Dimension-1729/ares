@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "No se pudo completar la comprobación. No se hicieron cambios. Puedes copiar un informe de diagnóstico seguro abajo.",
   "maintenance_ux_err_unknown_body_uncertain": "El paso terminó sin confirmación. Comprueba el estado antes de continuar.",
   "maintenance_ux_reason_busy": "Todavía hay chats o tareas en curso en tu servidor o en el servicio Voice.",
+  "maintenance_ux_reason_restarting": "Hermes se está reiniciando en tu servidor. La actualización espera a que vuelva y no haya nada en curso.",
   "maintenance_ux_reason_other_gateway": "Hay otro proceso de puerta de enlace ejecutándose en este servidor.",
   "maintenance_ux_reason_unsupported_env": "Esta instalación o gestor de servicios no admite actualizaciones automáticas.",
   "maintenance_ux_reason_baseline": "Los archivos actuales del servidor no coinciden con la versión base esperada.",

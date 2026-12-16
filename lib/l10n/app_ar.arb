@@ -11121,6 +11121,7 @@
   "maintenance_ux_err_unknown_body_readonly": "تعذر إكمال الفحص. لم يتم تغيير شيء على خادمك. يمكنك نسخ تقرير تشخيص آمن أدناه.",
   "maintenance_ux_err_unknown_body_uncertain": "انتهت الخطوة قبل تلقي التأكيد. افحص حالة التحديث قبل المتابعة.",
   "maintenance_ux_reason_busy": "لا تزال هناك دردشات أو مهام قيد التشغيل على خادمك أو خدمة Voice.",
+  "maintenance_ux_reason_restarting": "يُعاد تشغيل Hermes على خادمك. ينتظر التحديث حتى يعود ولا يكون هناك شيء قيد التشغيل.",
   "maintenance_ux_reason_other_gateway": "تعمل عملية بوابة أخرى على هذا الخادم.",
   "maintenance_ux_reason_unsupported_env": "تثبيت هذا الخادم أو مدير الخدمة غير مدعوم للتحديث التلقائي.",
   "maintenance_ux_reason_baseline": "ملفات الخادم الحالية لا تطابق الإصدار الأساسي المتوقع.",

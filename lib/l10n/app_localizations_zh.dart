@@ -21203,6 +21203,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get maintenance_ux_reason_busy => '服务器或 Voice 服务上仍有聊天或任务在运行。';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      '服务器上的 Hermes 正在重启。更新会等到它恢复运行且没有任务在进行时再开始。';
+
+  @override
   String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
 
   @override
@@ -43098,6 +43102,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_reason_busy => '服务器或 Voice 服务上仍有聊天或任务在运行。';
+
+  @override
+  String get maintenance_ux_reason_restarting =>
+      '服务器上的 Hermes 正在重启。更新会等到它恢复运行且没有任务在进行时再开始。';
 
   @override
   String get maintenance_ux_reason_other_gateway => '此服务器上正在运行另一个网关进程。';
@@ -65007,6 +65015,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get maintenance_ux_reason_busy => '伺服器或 Voice 服務上仍有聊天或任務在執行。';
+
+  @override
+  String get maintenance_ux_reason_restarting =>
+      '伺服器上的 Hermes 正在重新啟動。更新會等到它恢復執行且沒有工作在進行時再開始。';
 
   @override
   String get maintenance_ux_reason_other_gateway => '此伺服器上正執行另一個閘道程序。';

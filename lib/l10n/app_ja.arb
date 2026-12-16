@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "確認を完了できませんでした。サーバーへの変更はありません。下の安全な診断レポートをコピーできます。",
   "maintenance_ux_err_unknown_body_uncertain": "確認を受信する前に終了しました。続行前に更新状態を確認してください。",
   "maintenance_ux_reason_busy": "サーバーまたは Voice サービスで、チャットやタスクがまだ実行中です。",
+  "maintenance_ux_reason_restarting": "サーバーで Hermes が再起動中です。再起動が終わり、実行中の処理がなくなるまで更新は待機します。",
   "maintenance_ux_reason_other_gateway": "このサーバーで別のゲートウェイプロセスが稼働中です。",
   "maintenance_ux_reason_unsupported_env": "このサーバーの構成またはサービス管理方式は自動更新に対応していません。",
   "maintenance_ux_reason_baseline": "現在のサーバーファイルが期待されるベースラインと一致しません。",

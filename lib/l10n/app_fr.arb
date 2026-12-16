@@ -10175,6 +10175,7 @@
   "maintenance_ux_err_unknown_body_readonly": "La vérification n'a pas pu aboutir. Aucune modification effectuée. Vous pouvez copier un rapport de diagnostic sûr ci-dessous.",
   "maintenance_ux_err_unknown_body_uncertain": "L'étape s'est terminée sans confirmation. Vérifiez l'état avant de continuer.",
   "maintenance_ux_reason_busy": "Des discussions ou des tâches sont encore en cours sur votre serveur ou le service Voice.",
+  "maintenance_ux_reason_restarting": "Hermes redémarre sur votre serveur. La mise à jour attend son retour et que plus rien ne soit en cours.",
   "maintenance_ux_reason_other_gateway": "Un autre processus de passerelle s'exécute sur ce serveur.",
   "maintenance_ux_reason_unsupported_env": "Cette installation ou gestionnaire de services n'est pas pris en charge.",
   "maintenance_ux_reason_baseline": "Les fichiers actuels ne correspondent pas à la version de base attendue.",

@@ -22634,6 +22634,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ainda há chats ou tarefas a decorrer no seu servidor ou no serviço Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'O Hermes está a reiniciar no seu servidor. A atualização aguarda até que volte e nada esteja a decorrer.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Existe outro processo de gateway em execução neste servidor.';
 
@@ -45980,6 +45984,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get maintenance_ux_reason_busy =>
       'Ainda há chats ou tarefas em andamento no seu servidor ou no serviço Voice.';
+
+  @override
+  String get maintenance_ux_reason_restarting =>
+      'O Hermes está reiniciando no seu servidor. A atualização espera até que ele volte e nada esteja em andamento.';
 
   @override
   String get maintenance_ux_reason_other_gateway =>

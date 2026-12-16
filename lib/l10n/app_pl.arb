@@ -16918,6 +16918,7 @@
   "maintenance_ux_err_unknown_body_readonly": "Nie udało się ukończyć sprawdzenia. Nie wprowadzono zmian. Poniżej możesz skopiować bezpieczny raport diagnostyczny.",
   "maintenance_ux_err_unknown_body_uncertain": "Krok zakończył się bez potwierdzenia. Sprawdź stan aktualizacji przed kontynuowaniem.",
   "maintenance_ux_reason_busy": "Na serwerze lub w usłudze Voice nadal trwają czaty lub zadania.",
+  "maintenance_ux_reason_restarting": "Hermes uruchamia się ponownie na serwerze. Aktualizacja poczeka, aż wróci i nic nie będzie działać.",
   "maintenance_ux_reason_other_gateway": "Na tym serwerze działa inny proces bramy.",
   "maintenance_ux_reason_unsupported_env": "Ta instalacja lub menedżer usług nie obsługuje automatycznych aktualizacji.",
   "maintenance_ux_reason_baseline": "Obecne pliki serwera nie odpowiadają oczekiwanej wersji bazowej.",
