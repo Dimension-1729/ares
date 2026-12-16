@@ -214,7 +214,8 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       refresh: () async {
         final target = _target;
         if (target == null || !_owns(target)) return;
-        await _loadRooms(target, quiet: true);
+        // The server said the groups changed: read the other profiles again.
+        await _loadRooms(target, quiet: true, force: true);
       },
       isVisible: () =>
           _tab == _BotsTab.rooms &&
@@ -1287,7 +1288,11 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
   /// Reads the rooms. A [quiet] read is the roster's own: it shows no
   /// spinner and no error, since a gateway without rooms is not a fault of
   /// the agent list.
-  Future<void> _loadRooms(WorkspaceTarget target, {bool quiet = false}) async {
+  Future<void> _loadRooms(
+    WorkspaceTarget target, {
+    bool quiet = false,
+    bool force = false,
+  }) async {
     final request = ++_roomsRequest;
     bool current() => request == _roomsRequest && _owns(target);
     if (!quiet) setState(() => _roomsLoading = true);
@@ -1307,6 +1312,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
         final all = await target.roomListElsewhere(
           _roster.map((bot) => bot.name),
           home: rooms,
+          force: force,
         );
         if (!current()) return;
         setState(() => _rooms = all);
@@ -2747,7 +2753,7 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
           icon: const Icon(Icons.refresh),
           onPressed: () {
             final target = _target;
-            if (target != null) unawaited(_loadRooms(target));
+            if (target != null) unawaited(_loadRooms(target, force: true));
           },
         ),
       ],
