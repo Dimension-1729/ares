@@ -21780,6 +21780,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whats_new_540_car => '车辆连接期间，即使手机上开着 Ares，回复也会发送到车上朗读（设置 › 通知）。';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      '服务器更新：如果服务器恰好在更新即将安装时变得繁忙，Ares 现在会等待并重试，而不是报错停止。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -43558,6 +43562,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get whats_new_540_car => '车辆连接期间，即使手机上开着 Ares，回复也会发送到车上朗读（设置 › 通知）。';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      '服务器更新：如果服务器恰好在更新即将安装时变得繁忙，Ares 现在会等待并重试，而不是报错停止。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -65348,4 +65356,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get whats_new_540_car => '車輛連線期間，即使手機上開著 Ares，回覆也會傳送到車上朗讀（設定 › 通知）。';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      '伺服器更新：如果伺服器恰好在更新即將安裝時變得忙碌，Ares 現在會等待並重試，而不是報錯停止。';
 }

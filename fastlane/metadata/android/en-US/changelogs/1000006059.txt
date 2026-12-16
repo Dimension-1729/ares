@@ -1,0 +1,5 @@
+New: choose your chat toolbar icons, separate bubbles per message, Match system accent, rename gateways, maths and session-link switches.
+Read aloud starts sooner, pauses and resumes, and says why it failed.
+Fixed: flicker while replies stream, questions that vanished, stuck subagent cards and Live workers, built-in Tailscale connections.
+Server push can show the start of a reply; turn previews off in Settings.
+Server updates now wait and retry when the server gets busy.

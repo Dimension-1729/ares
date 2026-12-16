@@ -10339,5 +10339,6 @@
   "whats_new_540_render": "Respostas que dizem apenas [SILENT] ficam ocultas. Novas chaves para fórmulas matemáticas formatadas e para links de sessão no chat (Configurações › Chat).",
   "whats_new_540_look": "Nova cor de destaque Igual ao sistema, áreas de toque maiores, opção de ajustar os ícones ao tamanho do texto, e agora você pode renomear os gateways salvos.",
   "whats_new_540_tailnet": "Conexões que usam o Tailscale integrado agora funcionam para chat e voz, e o aviso de Kanban indisponível pode ser dispensado ou desativado.",
-  "whats_new_540_car": "Enquanto o carro estiver conectado, as respostas chegam a ele para serem lidas em voz alta, mesmo com o Ares aberto no celular (Configurações › Notificações)."
+  "whats_new_540_car": "Enquanto o carro estiver conectado, as respostas chegam a ele para serem lidas em voz alta, mesmo com o Ares aberto no celular (Configurações › Notificações).",
+  "whats_new_541_server_update_retry": "Atualização do servidor: se o seu servidor ficar ocupado bem na hora de instalar uma atualização, o Ares agora espera e tenta novamente em vez de parar com um erro."
 }

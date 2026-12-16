@@ -381,6 +381,95 @@ class MaintenanceQueueTest(unittest.TestCase):
         self.assertEqual(res2["state"], "queue_failed")
         self.assertEqual(self.harness.stop_calls, stops_before)
 
+    def test_refused_gateway_stop_returns_to_queued_and_next_tick_completes(self):
+        self.harness.root_active_agents = 1
+        action = str(uuid.uuid4())
+        self.engine.run("queueWhenIdle", action)
+        q_dir = self.home / ".ares-maintenance/queue"
+        q_runner = q_dir / "runner.py"
+        action_dir = self.home / ".ares-maintenance" / action
+
+        # Idle at the check, then the CLI's own guard refuses the stop.
+        self.harness.root_active_agents = 0
+        self.harness.gateway_stop_refusals = 1
+        self.now += 300
+        res = self.engine.run_queue_tick(action, scheduled=True, runner_path=q_runner)
+        self.assertEqual(res["state"], "queued")
+        self.assertEqual(res["reason"], "gateway_stop_refused")
+        self.assertEqual(self._read_queue_json()["state"], "queued")
+        self.assertTrue(self.harness.job_installed)
+        self.assertEqual(self.harness.uninstall_calls, 0)
+        self.assertFalse(action_dir.exists())
+        self.assertEqual(self.harness.root_state, "running")
+        self.engine.hashes("old")
+        note = json.loads((q_dir / "last-refusal.json").read_text())
+        self.assertEqual(note["args"], ["gateway", "stop"])
+        self.assertIn("cron job", note["stderr"])
+        self.assertEqual(stat.S_IMODE((q_dir / "last-refusal.json").stat().st_mode), 0o600)
+        # The App's read sees a waiting queue, never a stuck action.
+        rec = self.engine.run("receipt", action)
+        self.assertEqual(rec["state"], "queued")
+        self.assertNotIn("linked_state", rec["queue"])
+
+        self.now += 300
+        res2 = self.engine.run_queue_tick(action, scheduled=True, runner_path=q_runner)
+        self.assertEqual(res2["state"], "activated_awaiting_feature")
+        self.assertEqual(self._read_queue_json()["state"], "done")
+        self.engine.hashes("new")
+
+    def test_refused_gateway_stop_with_voice_restores_voice_and_never_blocks_later_actions(self):
+        self.harness.setup_voice(running=True)
+        self.harness.root_active_agents = 1
+        self.harness.root_active_work_count = 0
+        action = str(uuid.uuid4())
+        self.engine.run("queueWhenIdleWithVoice", action)
+        q_runner = self.home / ".ares-maintenance/queue/runner.py"
+
+        self.harness.root_active_agents = 0
+        self.harness.gateway_stop_refusals = 1
+        self.now += 300
+        res = self.engine.run_queue_tick(action, scheduled=True, runner_path=q_runner)
+        self.assertEqual(res["state"], "queue_failed")
+        self.assertEqual(res["reason"], "gateway_stop_refused")
+        self.assertEqual(res["queue"]["linked_state"], "cancelled_voice_restored")
+        self.assertEqual(res["queue"]["linked_voice"]["state"], "restored")
+        self.assertEqual(self.harness.root_state, "running")
+        self.assertTrue(self.harness.voice_running_flag)
+        self.engine.hashes("old")
+        # The finished no-op action does not block a new one.
+        later = self.engine.run("inspect", str(uuid.uuid4()))
+        self.assertNotIn("unfinished_prior_action", later["readiness_reasons"])
+
+    def test_manual_apply_refused_gateway_stop_returns_to_staged_and_can_retry(self):
+        action = str(uuid.uuid4())
+        self.engine.run("stage", action)
+        self.harness.gateway_stop_refusals = 1
+        with self.assertRaisesRegex(self.runner.Refused, "gateway_stop_refused"):
+            self.engine.run("apply", action)
+        self.assertEqual(self.engine.run("receipt", action)["state"], "staged")
+        self.engine.hashes("old")
+        self.assertEqual(
+            self.engine.run("apply", action)["state"], "applied_awaiting_activation"
+        )
+
+    def test_refused_gateway_stop_with_changed_gateway_stays_stopping(self):
+        action = str(uuid.uuid4())
+        self.engine.run("stage", action)
+        self.harness.gateway_stop_refusals = 1
+        real_stop = self.harness.stop
+
+        def stop_then_new_pid():
+            try:
+                real_stop()
+            finally:
+                self.harness.root_pid += 7
+                self.harness.root_birth += 7
+
+        self.harness.stop = stop_then_new_pid
+        with self.assertRaisesRegex(self.runner.Refused, "gateway_stop_refused"):
+            self.engine.run("apply", action)
+        self.assertEqual(self.engine.run("receipt", action)["state"], "stopping")
+
     def test_activation_failure_runs_consented_rollback_and_restores_564_and_voice(self):
         self.harness.setup_voice(running=True)
         self.harness.root_active_agents = 1
