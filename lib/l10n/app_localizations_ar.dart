@@ -22908,4 +22908,100 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'تحديث الخادم: إذا انشغل خادمك لحظة بدء تثبيت التحديث، ينتظر Ares الآن ويعيد المحاولة بدلًا من التوقف برسالة خطأ.';
+
+  @override
+  String get room_tasks_open => 'مهام المجموعة';
+
+  @override
+  String get room_tasks_title => 'مهام هذه المجموعة';
+
+  @override
+  String get room_tasks_section_open => 'قيد التنفيذ';
+
+  @override
+  String get room_tasks_assign => 'إسناد إلى';
+
+  @override
+  String get room_tasks_reassign => 'إعادة الإسناد إلى';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'هذه المهمة قيد التشغيل. إعادة إسنادها توقف عمل الوكيل الحالي عليها وتسلّم المهمة إلى الوكيل الجديد.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'مُسندة إلى $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'أُسندت الآن إلى $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'لا يوجد وكيل آخر في هذه المجموعة يمكنه تولّي هذه المهمة';
+
+  @override
+  String get room_tasks_block_reason => 'سبب الحظر';
+
+  @override
+  String get room_tasks_no_reason => 'لم يُذكر أي سبب.';
+
+  @override
+  String get room_tasks_note_hint => 'حلّك أو قرارك';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'حلّك أو قرارك لـ $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'يُضاف ردّك إلى المهمة. يقرؤه الوكيل المُسندة إليه عند استئناف المهمة.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'لا أحد مُسندة إليه المهمة. أسند وكيلاً ليصل ردّك إلى أحد.';
+
+  @override
+  String get room_tasks_send_only => 'إرسال مع إبقاء الحظر';
+
+  @override
+  String get room_tasks_send_unblock => 'إرسال وإلغاء الحظر';
+
+  @override
+  String get room_tasks_unblock => 'إلغاء الحظر';
+
+  @override
+  String get room_tasks_unblocked => 'أُلغي الحظر.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'أُرسل إلى $name. ما زالت المهمة محظورة.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'أُضيف إلى المهمة. ما زالت محظورة.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'أُرسل إلى $name وأُلغي الحظر.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'أُضيف إلى المهمة وأُلغي الحظر.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'حُفظ ردّك، لكن تعذّر إلغاء حظر المهمة. اضغط مرة أخرى لإعادة المحاولة؛ لن يُرسل مرتين.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'هذه المهمة لم تعد محظورة. لم يُرسل شيء.';
+
+  @override
+  String get room_tasks_action_failed => 'لم ينجح ذلك. لم يتغيّر شيء.';
 }

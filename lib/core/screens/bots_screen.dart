@@ -53,6 +53,7 @@ import 'room_execution_feedback.dart';
 import 'room_kanban_dock.dart';
 import '../services/chat_kanban_dock.dart';
 import '../widgets/kanban_dock.dart' show openChatKanban;
+import '../widgets/room_tasks_sheet.dart';
 import '../../nextgen/ui/composer_primitives.dart';
 import '../../nextgen/data/agent_activity_feed.dart';
 import 'room_transcript_overlay.dart';
@@ -5430,6 +5431,100 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     return localMatches.length == 1 ? localMatches.single : null;
   }
 
+  bool _roomTasksCurrent(WorkspaceTarget target, RoomSummary room) =>
+      _appActive &&
+      _owns(target) &&
+      _room.roomId == room.roomId &&
+      _room.authorityEpoch == room.authorityEpoch &&
+      _room.authorityGatewayId == room.authorityGatewayId &&
+      !_room.disbanded;
+
+  /// Header button for the group's tasks; the badge counts blocked tasks.
+  Widget _roomTasksButton(RoomSummary room, WorkspaceTarget target) {
+    final l = context.sharedL10n;
+    final c = NgColors.of(context);
+    final dock = _roomKanban;
+    Widget button(int blocked) => IconButton(
+      key: const Key('room-tasks-open'),
+      tooltip: blocked > 0
+          ? '${l.room_tasks_open} · ${l.ng_room_tasks_blocked(blocked)}'
+          : l.room_tasks_open,
+      icon: Badge(
+        key: const Key('room-tasks-badge'),
+        isLabelVisible: blocked > 0,
+        backgroundColor: c.danger,
+        textColor: Colors.white,
+        label: Text('$blocked'),
+        child: Icon(Icons.checklist, color: blocked > 0 ? c.danger : null),
+      ),
+      onPressed: () => unawaited(_openRoomTasks(room, target)),
+    );
+    if (dock == null) return button(0);
+    return ListenableBuilder(
+      listenable: dock,
+      builder: (context, _) => button(
+        dock.cards
+            .where(
+              (card) =>
+                  card.confirmed &&
+                  !card.archived &&
+                  isRoomBlockedKanbanStatus(card.status),
+            )
+            .length,
+      ),
+    );
+  }
+
+  Future<void> _openRoomTasks(RoomSummary room, WorkspaceTarget target) async {
+    if (!_roomTasksCurrent(target, room)) return;
+    _dismissComposerKeyboard();
+    final dock = _roomKanban;
+    await showRoomTasksSheet(
+      context,
+      target: target,
+      current: () => _roomTasksCurrent(target, room),
+      room: room,
+      changes: dock,
+      face: (context, member, size) => RoomConversationPresentation(
+        room: _room,
+        driver: _driver,
+        events: const [],
+        roster: _roster,
+        avatars: {
+          for (final bot in _roster)
+            if (_avatarOf(bot) != null) bot.name: _avatarOf(bot)!,
+        },
+        looks: _localPantheon,
+        fresh: _roomObservationFresh,
+      ).face(context, member, size: size),
+      onChanged: () {
+        if (mounted && identical(dock, _roomKanban)) {
+          unawaited(dock?.refresh());
+        }
+      },
+      onOpenBoard: (board, taskId) {
+        if (!mounted || dock == null || !identical(dock, _roomKanban)) return;
+        for (final card in dock.cards) {
+          if (card.board == board && card.id == taskId) {
+            unawaited(_openRoomKanban(card));
+            return;
+          }
+        }
+      },
+      actions: [
+        GroupTaskActions(
+          connectionId: widget.connection.id,
+          room: room,
+          resolveTarget: () async => target,
+          isCurrent: (t) =>
+              identical(t, target) &&
+              _roomTasksCurrent(target, room) &&
+              _room.revision == room.revision,
+        ),
+      ],
+    );
+  }
+
   void _dismissComposerKeyboard() {
     _messageFocus.unfocus();
     FocusManager.instance.primaryFocus?.unfocus();
@@ -6714,19 +6809,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         ),
         actions: [
           if (feedbackTarget != null && !room.disbanded)
-            GroupTaskActions(
-              connectionId: widget.connection.id,
-              room: room,
-              resolveTarget: () async => feedbackTarget,
-              isCurrent: (target) =>
-                  _appActive &&
-                  _owns(target) &&
-                  _room.roomId == room.roomId &&
-                  _room.revision == room.revision &&
-                  _room.authorityEpoch == room.authorityEpoch &&
-                  _room.authorityGatewayId == room.authorityGatewayId &&
-                  !_room.disbanded,
-            ),
+            _roomTasksButton(room, feedbackTarget),
           IconButton(
             key: const Key('room-conversation-info'),
             tooltip: l.ng_bots_members,

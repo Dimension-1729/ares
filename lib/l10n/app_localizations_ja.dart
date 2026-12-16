@@ -22273,4 +22273,97 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'サーバーの更新: 更新のインストール直前にサーバーがビジー状態になった場合、Ares はエラーで停止せず、待機して再試行するようになりました。';
+
+  @override
+  String get room_tasks_open => 'グループのタスク';
+
+  @override
+  String get room_tasks_title => 'このグループのタスク';
+
+  @override
+  String get room_tasks_section_open => '進行中';
+
+  @override
+  String get room_tasks_assign => '割り当て先';
+
+  @override
+  String get room_tasks_reassign => '再割り当て先';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'このタスクは実行中です。再割り当てすると、現在のエージェントの作業が停止し、タスクは新しいエージェントに引き継がれます。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '担当: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '$name に割り当てました。';
+  }
+
+  @override
+  String get room_tasks_no_agents => 'このグループには、このタスクを担当できる他のエージェントがいません';
+
+  @override
+  String get room_tasks_block_reason => 'ブロックの理由';
+
+  @override
+  String get room_tasks_no_reason => '理由は示されていません。';
+
+  @override
+  String get room_tasks_note_hint => '解決策または判断を入力';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '$name への解決策または判断を入力';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      '回答はタスクに追加されます。担当エージェントはタスクの再開時にそれを読みます。';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      '担当者がいません。回答が届くよう、エージェントを割り当ててください。';
+
+  @override
+  String get room_tasks_send_only => '送信してブロックのままにする';
+
+  @override
+  String get room_tasks_send_unblock => '送信してブロック解除';
+
+  @override
+  String get room_tasks_unblock => 'ブロック解除';
+
+  @override
+  String get room_tasks_unblocked => 'ブロックを解除しました。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '$name に送信しました。タスクはまだブロックされています。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => 'タスクに追加しました。まだブロックされています。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '$name に送信し、ブロックを解除しました。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => 'タスクに追加し、ブロックを解除しました。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '回答は保存されましたが、タスクのブロックを解除できませんでした。もう一度タップして再試行してください。回答が二重に送信されることはありません。';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'このタスクはすでにブロックされていません。何も送信されませんでした。';
+
+  @override
+  String get room_tasks_action_failed => 'うまくいきませんでした。何も変更されていません。';
 }

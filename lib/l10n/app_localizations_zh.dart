@@ -21784,6 +21784,96 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       '服务器更新：如果服务器恰好在更新即将安装时变得繁忙，Ares 现在会等待并重试，而不是报错停止。';
+
+  @override
+  String get room_tasks_open => '群组任务';
+
+  @override
+  String get room_tasks_title => '此群组的任务';
+
+  @override
+  String get room_tasks_section_open => '进行中';
+
+  @override
+  String get room_tasks_assign => '分配给';
+
+  @override
+  String get room_tasks_reassign => '重新分配给';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '已分配给 $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '现已分配给 $name。';
+  }
+
+  @override
+  String get room_tasks_no_agents => '此群组中没有其他智能体可以接手此任务';
+
+  @override
+  String get room_tasks_block_reason => '阻塞原因';
+
+  @override
+  String get room_tasks_no_reason => '未提供原因。';
+
+  @override
+  String get room_tasks_note_hint => '你的解决方案或决定';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '你给 $name 的解决方案或决定';
+  }
+
+  @override
+  String get room_tasks_note_explain => '你的答复会添加到任务中。被分配的智能体会在任务恢复时读取它。';
+
+  @override
+  String get room_tasks_blocked_unassigned => '尚未分配任何人。请分配一个智能体，让你的答复有人接收。';
+
+  @override
+  String get room_tasks_send_only => '发送并保持阻塞';
+
+  @override
+  String get room_tasks_send_unblock => '发送并解除阻塞';
+
+  @override
+  String get room_tasks_unblock => '解除阻塞';
+
+  @override
+  String get room_tasks_unblocked => '已解除阻塞。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '已发送给 $name。任务仍处于阻塞状态。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '已添加到任务。任务仍处于阻塞状态。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '已发送给 $name 并解除阻塞。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '已添加到任务并解除阻塞。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '你的答复已保存，但无法解除任务阻塞。再次点按即可重试；答复不会重复发送。';
+
+  @override
+  String get room_tasks_no_longer_blocked => '此任务已不再阻塞。未发送任何内容。';
+
+  @override
+  String get room_tasks_action_failed => '操作未成功。未作任何更改。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -43566,6 +43656,96 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_541_server_update_retry =>
       '服务器更新：如果服务器恰好在更新即将安装时变得繁忙，Ares 现在会等待并重试，而不是报错停止。';
+
+  @override
+  String get room_tasks_open => '群组任务';
+
+  @override
+  String get room_tasks_title => '此群组的任务';
+
+  @override
+  String get room_tasks_section_open => '进行中';
+
+  @override
+  String get room_tasks_assign => '分配给';
+
+  @override
+  String get room_tasks_reassign => '重新分配给';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '已分配给 $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '现已分配给 $name。';
+  }
+
+  @override
+  String get room_tasks_no_agents => '此群组中没有其他智能体可以接手此任务';
+
+  @override
+  String get room_tasks_block_reason => '阻塞原因';
+
+  @override
+  String get room_tasks_no_reason => '未提供原因。';
+
+  @override
+  String get room_tasks_note_hint => '你的解决方案或决定';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '你给 $name 的解决方案或决定';
+  }
+
+  @override
+  String get room_tasks_note_explain => '你的答复会添加到任务中。被分配的智能体会在任务恢复时读取它。';
+
+  @override
+  String get room_tasks_blocked_unassigned => '尚未分配任何人。请分配一个智能体，让你的答复有人接收。';
+
+  @override
+  String get room_tasks_send_only => '发送并保持阻塞';
+
+  @override
+  String get room_tasks_send_unblock => '发送并解除阻塞';
+
+  @override
+  String get room_tasks_unblock => '解除阻塞';
+
+  @override
+  String get room_tasks_unblocked => '已解除阻塞。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '已发送给 $name。任务仍处于阻塞状态。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '已添加到任务。任务仍处于阻塞状态。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '已发送给 $name 并解除阻塞。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '已添加到任务并解除阻塞。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '你的答复已保存，但无法解除任务阻塞。再次点按即可重试；答复不会重复发送。';
+
+  @override
+  String get room_tasks_no_longer_blocked => '此任务已不再阻塞。未发送任何内容。';
+
+  @override
+  String get room_tasks_action_failed => '操作未成功。未作任何更改。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -65360,4 +65540,94 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_541_server_update_retry =>
       '伺服器更新：如果伺服器恰好在更新即將安裝時變得忙碌，Ares 現在會等待並重試，而不是報錯停止。';
+
+  @override
+  String get room_tasks_open => '群組任務';
+
+  @override
+  String get room_tasks_title => '此群組的任務';
+
+  @override
+  String get room_tasks_section_open => '進行中';
+
+  @override
+  String get room_tasks_assign => '指派給';
+
+  @override
+  String get room_tasks_reassign => '重新指派給';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '此任務正在執行。重新指派會停止目前代理對它的處理，並將任務交給新的代理。';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '已指派給 $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '現已指派給 $name。';
+  }
+
+  @override
+  String get room_tasks_no_agents => '此群組中沒有其他代理可以接手此任務';
+
+  @override
+  String get room_tasks_block_reason => '封鎖原因';
+
+  @override
+  String get room_tasks_no_reason => '未提供原因。';
+
+  @override
+  String get room_tasks_note_hint => '你的解決方案或決定';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '你給 $name 的解決方案或決定';
+  }
+
+  @override
+  String get room_tasks_note_explain => '你的回覆會加入任務中。被指派的代理會在任務恢復時讀取它。';
+
+  @override
+  String get room_tasks_blocked_unassigned => '尚未指派任何人。請指派一個代理，讓你的回覆有人接收。';
+
+  @override
+  String get room_tasks_send_only => '傳送並維持封鎖';
+
+  @override
+  String get room_tasks_send_unblock => '傳送並解除封鎖';
+
+  @override
+  String get room_tasks_unblock => '解除封鎖';
+
+  @override
+  String get room_tasks_unblocked => '已解除封鎖。';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '已傳送給 $name。任務仍處於封鎖狀態。';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '已加入任務。任務仍處於封鎖狀態。';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '已傳送給 $name 並解除封鎖。';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '已加入任務並解除封鎖。';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '你的回覆已儲存，但無法解除任務封鎖。再次點按即可重試；回覆不會重複傳送。';
+
+  @override
+  String get room_tasks_no_longer_blocked => '此任務已不再封鎖。未傳送任何內容。';
+
+  @override
+  String get room_tasks_action_failed => '操作未成功。未作任何變更。';
 }

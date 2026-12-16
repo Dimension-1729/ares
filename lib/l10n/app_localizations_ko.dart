@@ -22284,4 +22284,97 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       '서버 업데이트: 업데이트를 설치하려는 순간 서버가 바빠지면, Ares가 오류로 멈추지 않고 기다렸다가 다시 시도합니다.';
+
+  @override
+  String get room_tasks_open => '그룹 작업';
+
+  @override
+  String get room_tasks_title => '이 그룹의 작업';
+
+  @override
+  String get room_tasks_section_open => '진행 중';
+
+  @override
+  String get room_tasks_assign => '배정 대상';
+
+  @override
+  String get room_tasks_reassign => '재배정 대상';
+
+  @override
+  String get room_tasks_reassign_running =>
+      '이 작업은 실행 중입니다. 재배정하면 현재 에이전트의 작업이 중단되고 작업이 새 에이전트에게 넘어갑니다.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return '담당: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return '이제 $name에게 배정되었습니다.';
+  }
+
+  @override
+  String get room_tasks_no_agents => '이 그룹에는 이 작업을 맡을 수 있는 다른 에이전트가 없습니다';
+
+  @override
+  String get room_tasks_block_reason => '차단된 이유';
+
+  @override
+  String get room_tasks_no_reason => '이유가 제공되지 않았습니다.';
+
+  @override
+  String get room_tasks_note_hint => '해결 방법 또는 결정 입력';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return '$name에게 보낼 해결 방법 또는 결정 입력';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      '답변이 작업에 추가됩니다. 담당 에이전트는 작업이 재개될 때 이를 읽습니다.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      '담당자가 없습니다. 답변이 전달되도록 에이전트를 배정하세요.';
+
+  @override
+  String get room_tasks_send_only => '보내고 차단 유지';
+
+  @override
+  String get room_tasks_send_unblock => '보내고 차단 해제';
+
+  @override
+  String get room_tasks_unblock => '차단 해제';
+
+  @override
+  String get room_tasks_unblocked => '차단이 해제되었습니다.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return '$name에게 보냈습니다. 작업은 아직 차단되어 있습니다.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned => '작업에 추가했습니다. 아직 차단되어 있습니다.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return '$name에게 보내고 차단을 해제했습니다.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned => '작업에 추가하고 차단을 해제했습니다.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      '답변은 저장되었지만 작업 차단을 해제하지 못했습니다. 다시 탭하여 재시도하세요. 답변이 두 번 전송되지는 않습니다.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      '이 작업은 더 이상 차단되어 있지 않습니다. 아무것도 전송되지 않았습니다.';
+
+  @override
+  String get room_tasks_action_failed => '작업에 실패했습니다. 변경된 내용이 없습니다.';
 }

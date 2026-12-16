@@ -23200,4 +23200,100 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Обновление сервера: если сервер оказывается занят как раз перед установкой обновления, Ares теперь ждёт и повторяет попытку, а не останавливается с ошибкой.';
+
+  @override
+  String get room_tasks_open => 'Задачи группы';
+
+  @override
+  String get room_tasks_title => 'Задачи этой группы';
+
+  @override
+  String get room_tasks_section_open => 'В работе';
+
+  @override
+  String get room_tasks_assign => 'Назначить';
+
+  @override
+  String get room_tasks_reassign => 'Переназначить';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Эта задача выполняется. Переназначение остановит работу текущего агента над ней и передаст задачу новому агенту.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Исполнитель: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Теперь исполнитель: $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'В этой группе нет других агентов, которые могут взять эту задачу';
+
+  @override
+  String get room_tasks_block_reason => 'Почему заблокирована';
+
+  @override
+  String get room_tasks_no_reason => 'Причина не указана.';
+
+  @override
+  String get room_tasks_note_hint => 'Ваше решение или ответ';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Ваше решение или ответ для $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Ваш ответ добавляется к задаче. Назначенный агент прочитает его, когда задача возобновится.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Исполнитель не назначен. Назначьте агента, чтобы ваш ответ до кого-то дошёл.';
+
+  @override
+  String get room_tasks_send_only => 'Отправить, оставить заблокированной';
+
+  @override
+  String get room_tasks_send_unblock => 'Отправить и разблокировать';
+
+  @override
+  String get room_tasks_unblock => 'Разблокировать';
+
+  @override
+  String get room_tasks_unblocked => 'Разблокировано.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Отправлено: $name. Задача всё ещё заблокирована.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Добавлено к задаче. Она всё ещё заблокирована.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Отправлено: $name. Задача разблокирована.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Добавлено к задаче, задача разблокирована.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Ваш ответ сохранён, но разблокировать задачу не удалось. Нажмите ещё раз, чтобы повторить; ответ не будет отправлен дважды.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Эта задача уже не заблокирована. Ничего не отправлено.';
+
+  @override
+  String get room_tasks_action_failed => 'Не получилось. Ничего не изменено.';
 }

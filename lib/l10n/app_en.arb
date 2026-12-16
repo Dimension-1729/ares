@@ -17612,5 +17612,134 @@
   "whats_new_541_server_update_retry": "Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.",
   "@whats_new_541_server_update_retry": {
     "description": "What's new item for 5.4.1: Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error."
+  },
+  "room_tasks_open": "Group tasks",
+  "@room_tasks_open": {
+    "description": "Tooltip of the button in a group chat header that opens the popup listing the group's tasks."
+  },
+  "room_tasks_title": "Tasks in this group",
+  "@room_tasks_title": {
+    "description": "Title of the popup listing a group chat's tasks."
+  },
+  "room_tasks_section_open": "In progress",
+  "@room_tasks_section_open": {
+    "description": "Section heading for assigned tasks that are not blocked and not finished."
+  },
+  "room_tasks_assign": "Assign to",
+  "@room_tasks_assign": {
+    "description": "Menu heading and tooltip: choose an agent for an unassigned task."
+  },
+  "room_tasks_reassign": "Reassign to",
+  "@room_tasks_reassign": {
+    "description": "Menu heading, tooltip and confirm button: move a task to a different agent."
+  },
+  "room_tasks_reassign_running": "This task is running. Reassigning stops the current agent's work on it and hands the task to the new agent.",
+  "@room_tasks_reassign_running": {
+    "description": "Confirmation text before reassigning a task that an agent is currently working on."
+  },
+  "room_tasks_assigned_to": "Assigned to {name}",
+  "@room_tasks_assigned_to": {
+    "description": "Shows which agent a task is assigned to. {name} is the agent's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "room_tasks_assigned_ok": "Now assigned to {name}.",
+  "@room_tasks_assigned_ok": {
+    "description": "Confirmation after a task was assigned. {name} is the agent's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "room_tasks_no_agents": "No other agents in this group can take this task",
+  "@room_tasks_no_agents": {
+    "description": "Shown in the assign menu when there is nobody to assign the task to."
+  },
+  "room_tasks_block_reason": "Why it's blocked",
+  "@room_tasks_block_reason": {
+    "description": "Label above the reason an agent gave for blocking a task."
+  },
+  "room_tasks_no_reason": "No reason was given.",
+  "@room_tasks_no_reason": {
+    "description": "Shown when a blocked task has no block reason."
+  },
+  "room_tasks_note_hint": "Your resolution or decision",
+  "@room_tasks_note_hint": {
+    "description": "Hint in the text field where the user answers a blocked task."
+  },
+  "room_tasks_note_hint_for": "Your resolution or decision for {name}",
+  "@room_tasks_note_hint_for": {
+    "description": "Hint in the text field where the user answers a blocked task. {name} is the assigned agent.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "room_tasks_note_explain": "Your answer is added to the task. The assigned agent reads it when the task resumes.",
+  "@room_tasks_note_explain": {
+    "description": "Helper text under the resolution field of a blocked task."
+  },
+  "room_tasks_blocked_unassigned": "Nobody is assigned. Assign an agent so your answer reaches someone.",
+  "@room_tasks_blocked_unassigned": {
+    "description": "Helper text under the resolution field when the blocked task has no assigned agent."
+  },
+  "room_tasks_send_only": "Send, keep blocked",
+  "@room_tasks_send_only": {
+    "description": "Button: add the answer to the task but leave it blocked."
+  },
+  "room_tasks_send_unblock": "Send and unblock",
+  "@room_tasks_send_unblock": {
+    "description": "Button: add the answer to the task and unblock it so the agent resumes."
+  },
+  "room_tasks_unblock": "Unblock",
+  "@room_tasks_unblock": {
+    "description": "Button: unblock the task without adding an answer."
+  },
+  "room_tasks_unblocked": "Unblocked.",
+  "@room_tasks_unblocked": {
+    "description": "Confirmation after a task was unblocked without an answer."
+  },
+  "room_tasks_sent_only": "Sent to {name}. The task is still blocked.",
+  "@room_tasks_sent_only": {
+    "description": "Confirmation after an answer was added but the task was left blocked. {name} is the assigned agent.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "room_tasks_sent_only_unassigned": "Added to the task. It is still blocked.",
+  "@room_tasks_sent_only_unassigned": {
+    "description": "Confirmation after an answer was added to an unassigned task that was left blocked."
+  },
+  "room_tasks_sent_unblocked": "Sent to {name} and unblocked.",
+  "@room_tasks_sent_unblocked": {
+    "description": "Confirmation after an answer was added and the task was unblocked. {name} is the assigned agent.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "room_tasks_sent_unblocked_unassigned": "Added to the task and unblocked.",
+  "@room_tasks_sent_unblocked_unassigned": {
+    "description": "Confirmation after an answer was added to an unassigned task and it was unblocked."
+  },
+  "room_tasks_sent_not_unblocked": "Your answer was saved, but the task could not be unblocked. Tap again to retry; it will not be sent twice.",
+  "@room_tasks_sent_not_unblocked": {
+    "description": "Error when the answer was stored but unblocking failed."
+  },
+  "room_tasks_no_longer_blocked": "This task is no longer blocked. Nothing was sent.",
+  "@room_tasks_no_longer_blocked": {
+    "description": "Shown when someone else already unblocked the task."
+  },
+  "room_tasks_action_failed": "That didn't work. Nothing was changed.",
+  "@room_tasks_action_failed": {
+    "description": "Generic failure for a task action in the group tasks popup."
   }
 }

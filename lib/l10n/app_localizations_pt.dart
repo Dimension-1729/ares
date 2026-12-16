@@ -23256,6 +23256,102 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get whats_new_541_server_update_retry =>
       'Atualização do servidor: se o seu servidor ficar ocupado no momento em que uma atualização vai ser instalada, o Ares agora aguarda e tenta de novo em vez de parar com um erro.';
+
+  @override
+  String get room_tasks_open => 'Tarefas do grupo';
+
+  @override
+  String get room_tasks_title => 'Tarefas deste grupo';
+
+  @override
+  String get room_tasks_section_open => 'Em curso';
+
+  @override
+  String get room_tasks_assign => 'Atribuir a';
+
+  @override
+  String get room_tasks_reassign => 'Reatribuir a';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Esta tarefa está em execução. Reatribuí-la interrompe o trabalho do agente atual e entrega a tarefa ao novo agente.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Atribuída a $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Agora atribuída a $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'Nenhum outro agente deste grupo pode ficar com esta tarefa';
+
+  @override
+  String get room_tasks_block_reason => 'Porque está bloqueada';
+
+  @override
+  String get room_tasks_no_reason => 'Não foi indicado nenhum motivo.';
+
+  @override
+  String get room_tasks_note_hint => 'A sua resolução ou decisão';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'A sua resolução ou decisão para $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'A sua resposta é adicionada à tarefa. O agente atribuído lê-a quando a tarefa é retomada.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Ninguém está atribuído. Atribua um agente para que a sua resposta chegue a alguém.';
+
+  @override
+  String get room_tasks_send_only => 'Enviar e manter bloqueada';
+
+  @override
+  String get room_tasks_send_unblock => 'Enviar e desbloquear';
+
+  @override
+  String get room_tasks_unblock => 'Desbloquear';
+
+  @override
+  String get room_tasks_unblocked => 'Desbloqueada.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Enviado a $name. A tarefa continua bloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Adicionado à tarefa. Continua bloqueada.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Enviado a $name e desbloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Adicionado à tarefa e desbloqueada.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'A sua resposta foi guardada, mas não foi possível desbloquear a tarefa. Toque novamente para tentar de novo; não será enviada duas vezes.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Esta tarefa já não está bloqueada. Nada foi enviado.';
+
+  @override
+  String get room_tasks_action_failed => 'Não funcionou. Nada foi alterado.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -46481,4 +46577,100 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_541_server_update_retry =>
       'Atualização do servidor: se o seu servidor ficar ocupado bem na hora de instalar uma atualização, o Ares agora espera e tenta novamente em vez de parar com um erro.';
+
+  @override
+  String get room_tasks_open => 'Tarefas do grupo';
+
+  @override
+  String get room_tasks_title => 'Tarefas deste grupo';
+
+  @override
+  String get room_tasks_section_open => 'Em andamento';
+
+  @override
+  String get room_tasks_assign => 'Atribuir a';
+
+  @override
+  String get room_tasks_reassign => 'Reatribuir a';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Esta tarefa está em execução. Reatribuí-la interrompe o trabalho do agente atual e passa a tarefa para o novo agente.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Atribuída a $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Agora atribuída a $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'Nenhum outro agente deste grupo pode assumir esta tarefa';
+
+  @override
+  String get room_tasks_block_reason => 'Por que está bloqueada';
+
+  @override
+  String get room_tasks_no_reason => 'Nenhum motivo foi informado.';
+
+  @override
+  String get room_tasks_note_hint => 'Sua resolução ou decisão';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Sua resolução ou decisão para $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Sua resposta é adicionada à tarefa. O agente atribuído a lê quando a tarefa é retomada.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Ninguém está atribuído. Atribua um agente para que sua resposta chegue a alguém.';
+
+  @override
+  String get room_tasks_send_only => 'Enviar e manter bloqueada';
+
+  @override
+  String get room_tasks_send_unblock => 'Enviar e desbloquear';
+
+  @override
+  String get room_tasks_unblock => 'Desbloquear';
+
+  @override
+  String get room_tasks_unblocked => 'Desbloqueada.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Enviado para $name. A tarefa continua bloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Adicionado à tarefa. Ela continua bloqueada.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Enviado para $name e desbloqueada.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Adicionado à tarefa e desbloqueada.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Sua resposta foi salva, mas não foi possível desbloquear a tarefa. Toque de novo para tentar novamente; ela não será enviada duas vezes.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Esta tarefa não está mais bloqueada. Nada foi enviado.';
+
+  @override
+  String get room_tasks_action_failed => 'Não funcionou. Nada foi alterado.';
 }
