@@ -232,7 +232,9 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
 
   Future<RoomReadResult> _readRoom() async {
     _check();
-    final caps = await widget.target.roomCapabilities();
+    final caps = await widget.target.roomCapabilities(
+      roomId: widget.room.roomId,
+    );
     _check();
     if (!caps.supports('groups.state') ||
         !caps.features.contains(RoomObservationFeatures.kanban)) {

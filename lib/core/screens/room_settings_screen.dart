@@ -549,11 +549,13 @@ class _CreateRoomSheetState extends State<CreateRoomSheet> {
     setState(() {
       _selectedPeers.removeWhere(
         (_, b) =>
-            staleIds.contains(b.connection.id) || !b.connection.isSnapshotCurrent,
+            staleIds.contains(b.connection.id) ||
+            !b.connection.isSnapshotCurrent,
       );
       if (_discoveredPeerBots.any(
         (b) =>
-            staleIds.contains(b.connection.id) || !b.connection.isSnapshotCurrent,
+            staleIds.contains(b.connection.id) ||
+            !b.connection.isSnapshotCurrent,
       )) {
         _discoveredPeerBots = const [];
       }
@@ -569,7 +571,9 @@ class _CreateRoomSheetState extends State<CreateRoomSheet> {
   Future<void> _loadPeerConnections() =>
       _refreshPeerConnections(preserveSelection: true);
 
-  Future<void> _refreshPeerConnections({required bool preserveSelection}) async {
+  Future<void> _refreshPeerConnections({
+    required bool preserveSelection,
+  }) async {
     final loader = widget.peerConnectionsLoader;
     if (loader == null || !mounted || _disposed) return;
     final gen = ++_peerRefreshGen;
@@ -1066,8 +1070,7 @@ class _CreateRoomSheetState extends State<CreateRoomSheet> {
                       members: allMembers,
                       roster: widget.roster,
                       enabled: !_busy,
-                      onRoutingChanged: (r) =>
-                          _onRoutingChanged(r, allMembers),
+                      onRoutingChanged: (r) => _onRoutingChanged(r, allMembers),
                       onLeadChanged: (id) => setState(() => _leadMemberId = id),
                     ),
                   ],
@@ -1365,7 +1368,7 @@ class _RoomSettingsScreenState extends State<RoomSettingsScreen>
     try {
       final target = await _bound();
       if (!_owns(target)) return;
-      final caps = await target.roomCapabilities();
+      final caps = await target.roomCapabilities(roomId: _room.roomId);
       if (!_owns(target)) return;
       final state = await target.roomState(_room.roomId);
       if (!_owns(target)) return;

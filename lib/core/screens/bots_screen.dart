@@ -1298,9 +1298,21 @@ class _BotsScreenState extends State<BotsScreen> with WidgetsBindingObserver {
       if (!current()) return;
       setState(() {
         _roomsCaps = caps;
-        _rooms = rooms;
+        _rooms = target.roomsWithElsewhere(rooms);
         _roomsLoading = false;
       });
+      // Groups other profiles on this server own (Hermes Desktop makes a
+      // group on the profile selected there). Optional: never an error here.
+      try {
+        final all = await target.roomListElsewhere(
+          _roster.map((bot) => bot.name),
+          home: rooms,
+        );
+        if (!current()) return;
+        setState(() => _rooms = all);
+      } catch (_) {
+        return;
+      }
     } catch (e) {
       if (!current()) return;
       if (quiet) {
@@ -5580,7 +5592,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         roomId == widget.room.roomId &&
         _owns(target);
     try {
-      var capabilities = await target.roomCapabilities();
+      var capabilities = await target.roomCapabilities(roomId: roomId);
       if (!current()) return;
       setState(() {
         _caps = capabilities;
@@ -5588,7 +5600,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       });
       Future<bool> confirm({bool refreshCapabilities = false}) async {
         if (refreshCapabilities) {
-          capabilities = await target.roomCapabilities();
+          capabilities = await target.roomCapabilities(roomId: roomId);
           if (!current()) return false;
           setState(() {
             _caps = capabilities;
@@ -6082,7 +6094,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
       if (!current() || !_owns(target)) return;
       RoomCapabilities? caps = _caps;
       try {
-        caps = await target.roomCapabilities();
+        caps = await target.roomCapabilities(roomId: widget.room.roomId);
       } catch (_) {
         // Optional here; settings screen reloads capabilities too.
       }

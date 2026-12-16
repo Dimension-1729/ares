@@ -460,8 +460,17 @@ class NgSidebarAgentsModel extends ChangeNotifier {
         if (!isCurrent()) return;
         final rooms = await target.roomList(limit: 50);
         if (!isCurrent()) return;
-        _rooms = List<RoomSummary>.unmodifiable(rooms);
+        // Groups other profiles own: keep the last known ones on screen while
+        // they are read again, so a refresh never drops them for a moment.
+        _rooms = target.roomsWithElsewhere(rooms);
         _roomsSupported = true;
+        notifyListeners();
+        final all = await target.roomListElsewhere(
+          sorted.map((bot) => bot.name),
+          home: rooms,
+        );
+        if (!isCurrent()) return;
+        _rooms = all;
       } on WorkspaceException catch (e) {
         if (!isCurrent()) return;
         if (e.reason == WorkspaceFailure.unsupported) {

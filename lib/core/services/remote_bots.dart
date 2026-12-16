@@ -11,6 +11,31 @@ final class WorkspaceBotsUnsupported extends WorkspaceException {
 
 String botHandleFor(String name) => name == 'default' ? 'hermes' : name;
 
+/// Groups another profile's gateway owns, per connection socket. The server
+/// keeps one group store per profile, and Hermes Desktop makes a group on the
+/// profile selected there, so a group is not always on the launch home. Every
+/// later call on such a group names its profile, as Desktop does
+/// (`canonical-groups.ts` `canonicalGroupRequest`).
+final class _RoomHomes {
+  /// room id -> the profile whose gateway owns it. Launch-home rooms are absent.
+  final byRoom = <String, String>{};
+  List<RoomSummary> elsewhere = const [];
+  String profilesKey = '';
+  DateTime? read;
+}
+
+final _roomHomes = Expando<_RoomHomes>('roomHomes');
+
+/// How long one read of the other profiles' groups is reused. Each read is a
+/// forwarded call per profile, so list refreshes share it.
+const roomsElsewhereMaxAge = Duration(seconds: 30);
+
+/// Most profiles asked for their groups in one read.
+const roomsElsewhereMaxProfiles = 24;
+
+/// Most groups read from one profile.
+const roomListMaxRooms = 500;
+
 /// How a lease names its holder: the first 12 hex of sha256(viewer id)
 /// (`tools/bot_desktop/lease.py` public view). The id itself never leaves the
 /// connection that minted it.
@@ -2525,7 +2550,16 @@ extension WorkspaceBots on WorkspaceTarget {
     bool safeSend = false,
   }) => _guard(checkCurrent, () async {
     checkCurrent();
-    final response = await _socket.send(method, params, includeProfile: false);
+    final homes = _roomHomes[_socket];
+    final roomId = params['room_id'];
+    final home = roomId is String && !params.containsKey('profile')
+        ? homes?.byRoom[roomId]
+        : null;
+    if (_roomListChanging.contains(method)) homes?.read = null;
+    final response = await _socket.send(method, {
+      ...params,
+      'profile': ?home,
+    }, includeProfile: false);
     checkCurrent();
     final error = response['error'];
     if (error != null) {
@@ -2627,26 +2661,155 @@ extension WorkspaceBots on WorkspaceTarget {
       },
   ];
 
-  Future<RoomCapabilities> roomCapabilities({String? profile}) async {
-    final raw = await _rpcRoom('groups.capabilities', {
-      if (profile != null && profile.isNotEmpty) 'profile': profile,
-    });
+  static const _roomListChanging = {
+    'groups.create',
+    'groups.disband',
+    'groups.rename',
+    'groups.members.update',
+  };
+
+  /// The protocol of the launch home, of [profile], or of the gateway that
+  /// owns [roomId] when another profile on this server holds that group.
+  Future<RoomCapabilities> roomCapabilities({
+    String? profile,
+    String? roomId,
+  }) async {
+    final home = profile != null && profile.isNotEmpty
+        ? profile
+        : _roomHomes[_socket]?.byRoom[roomId];
+    final raw = await _rpcRoom('groups.capabilities', {'profile': ?home});
     return RoomCapabilities.fromJson(raw);
   }
 
+  /// The launch home's groups, every page (the gateway pages at [limit]).
   Future<List<RoomSummary>> roomList({
     bool includeDisbanded = false,
     int limit = 50,
     int offset = 0,
   }) async {
-    final raw = await _rpcRoom('groups.list', {
-      'include_disbanded': includeDisbanded,
-      'limit': limit,
-      'offset': offset,
+    final all = <RoomSummary>[];
+    final seen = <String>{};
+    var at = offset;
+    while (true) {
+      final raw = await _rpcRoom('groups.list', {
+        'include_disbanded': includeDisbanded,
+        'limit': limit,
+        'offset': at,
+      });
+      final rooms = raw['rooms'];
+      if (rooms is! List) _fail(WorkspaceFailure.invalid);
+      for (final room in rooms.whereType<Map>().map(RoomSummary.fromJson)) {
+        if (seen.add(room.roomId)) all.add(room);
+      }
+      final next = raw['next_offset'];
+      if (next is! int || next <= at || all.length >= roomListMaxRooms) break;
+      at = next;
+    }
+    return List.unmodifiable(all);
+  }
+
+  /// [home] followed by the groups other profiles own, as last read on this
+  /// connection, newest change first. Synchronous, so a list refresh can keep
+  /// showing them while [roomListElsewhere] reads again.
+  List<RoomSummary> roomsWithElsewhere(List<RoomSummary> home) {
+    final known = {for (final room in home) room.roomId};
+    final more = [
+      for (final room
+          in _roomHomes[_socket]?.elsewhere ?? const <RoomSummary>[])
+        if (!known.contains(room.roomId)) room,
+    ];
+    if (more.isEmpty) return home;
+    final all = [...home, ...more];
+    // Stable: the gateway's own order is kept among equal times.
+    final order = {for (var i = 0; i < all.length; i++) all[i].roomId: i};
+    all.sort((a, b) {
+      final byTime = (b.updatedAt ?? 0).compareTo(a.updatedAt ?? 0);
+      return byTime != 0
+          ? byTime
+          : order[a.roomId]!.compareTo(order[b.roomId]!);
     });
-    final rooms = raw['rooms'];
-    if (rooms is! List) _fail(WorkspaceFailure.invalid);
-    return List.unmodifiable(rooms.whereType<Map>().map(RoomSummary.fromJson));
+    return List.unmodifiable(all);
+  }
+
+  /// Reads the groups that [profiles] own on this server and returns [home]
+  /// with them ([roomsWithElsewhere]). A profile that cannot answer (no
+  /// gateway, an older server, a refusal) adds nothing; it never fails the
+  /// list. A group the launch home already lists stays a launch-home group.
+  Future<List<RoomSummary>> roomListElsewhere(
+    Iterable<String> profiles, {
+    required List<RoomSummary> home,
+    bool force = false,
+  }) async {
+    checkCurrent();
+    final names = {
+      for (final profile in profiles)
+        if (profile.trim().isNotEmpty) profile.trim(),
+    }.toList()..sort();
+    if (names.length > roomsElsewhereMaxProfiles) {
+      names.length = roomsElsewhereMaxProfiles;
+    }
+    final homes = _roomHomes[_socket] ??= _RoomHomes();
+    final key = names.join('\n');
+    final read = homes.read;
+    final fresh =
+        !force &&
+        read != null &&
+        homes.profilesKey == key &&
+        DateTime.now().difference(read) < roomsElsewhereMaxAge;
+    if (!fresh && names.isNotEmpty) {
+      final pages = await Future.wait([
+        for (final name in names) _roomListOf(name),
+      ]);
+      checkCurrent();
+      final found = <String, String>{};
+      final rooms = <RoomSummary>[];
+      for (var i = 0; i < names.length; i++) {
+        for (final room in pages[i]) {
+          if (found.containsKey(room.roomId)) continue;
+          found[room.roomId] = names[i];
+          rooms.add(room);
+        }
+      }
+      homes
+        ..elsewhere = List.unmodifiable(rooms)
+        ..profilesKey = key
+        ..read = DateTime.now()
+        ..byRoom.clear()
+        ..byRoom.addAll(found);
+    }
+    // The launch home's own answer wins: an older server ignores `profile`
+    // and repeats the launch-home list for every name.
+    for (final room in home) {
+      homes.byRoom.remove(room.roomId);
+    }
+    return roomsWithElsewhere(home);
+  }
+
+  Future<List<RoomSummary>> _roomListOf(String profile) async {
+    try {
+      final raw = await _rpcRoom('groups.list', {
+        'include_disbanded': false,
+        'limit': 100,
+        'offset': 0,
+        'profile': profile,
+      }).timeout(const Duration(seconds: 8));
+      final rooms = raw['rooms'];
+      if (rooms is! List) return const [];
+      return [
+        for (final room in rooms)
+          if (room is Map && room['room_id'] is String)
+            RoomSummary.fromJson(room),
+      ];
+    } on WorkspaceException catch (e) {
+      if (e.reason == WorkspaceFailure.stale ||
+          e.reason == WorkspaceFailure.mismatch) {
+        rethrow;
+      }
+      return const [];
+    } catch (_) {
+      // A timeout or a transport error for one profile: it adds nothing.
+      return const [];
+    }
   }
 
   Future<RoomReadResult> roomState(
