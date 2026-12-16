@@ -492,7 +492,7 @@ class GptLiveConversation extends ChangeNotifier
       if (cancelled()) return false;
       if (status == null || !status.isLive || !status.available) return false;
       peer = await (peerConnectionFactory ?? _createPeer)();
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       _peer = peer;
       // A dropped transport ends the session (Desktop: `connection_lost`).
       peer.onConnectionState = (state) {
@@ -505,16 +505,16 @@ class GptLiveConversation extends ChangeNotifier
       };
       // The OS permission prompt lives in this await on first use.
       microphone = await (microphoneFactory ?? _defaultGetUserMedia)();
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       _microphone = microphone;
       for (final track in microphone.getAudioTracks()) {
         await peer.addTrack(track, microphone);
-        if (cancelled()) return abandon();
+        if (cancelled()) return await abandon();
       }
       // Register the data channel before the offer so its m-line is
       // negotiated.
       events = await peer.createDataChannel('oai-events', RTCDataChannelInit());
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       _events = events;
       events.onMessage = (message) {
         if (identical(_events, events)) handleEvent(message.text);
@@ -532,13 +532,13 @@ class GptLiveConversation extends ChangeNotifier
         }
       };
       final offer = await peer.createOffer();
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       await peer.setLocalDescription(offer);
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       await _waitForIce(peer, iceTimeout, cancelled);
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       final sdp = (await peer.getLocalDescription())?.sdp ?? '';
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       if (sdp.trim().isEmpty) {
         throw StateError('Missing local SDP offer');
       }
@@ -549,13 +549,13 @@ class GptLiveConversation extends ChangeNotifier
       );
       // Torn down while the POST was in flight: the answer is not applied
       // and the vendor session ends with the peer released here.
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       if (result == null) throw StateError('GPT-Live session creation failed');
       _sessionId = result.id;
       await peer.setRemoteDescription(
         RTCSessionDescription(result.sdp, 'answer'),
       );
-      if (cancelled()) return abandon();
+      if (cancelled()) return await abandon();
       _active = true;
       _armSpeakingProbe(peer);
       _safeNotify();

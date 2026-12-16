@@ -375,7 +375,7 @@ class ProjectsRepository {
         final newer = _newerOverview(generation);
         if (newer != null) return newer;
         if (placementRevision != _sessionPlacementRevision) {
-          return this.overview(refresh: true);
+          return await this.overview(refresh: true);
         }
         throw StateError('Project membership read was superseded');
       }
@@ -1146,7 +1146,7 @@ class ProjectsRepository {
     try {
       final tree = await client.projectSessions(id);
       if (!_closed && placementRevision != _sessionPlacementRevision) {
-        return projectSessions(id, refresh: true);
+        return await projectSessions(id, refresh: true);
       }
       final view = ProjectSessionsView(
         projectId: id,

@@ -11,4 +11,4 @@ const maintenanceSource = '3495ad50f2a15193cc81de0ad2e77ff4ead62062';
 const maintenancePayloadSha256 =
     'b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6';
 const maintenanceRunnerSha256 =
-    'dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6';
+    '15c94a996af6d6e375acf7132b812b632cda0ab49000c8ae354342b111881707';

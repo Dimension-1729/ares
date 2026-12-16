@@ -23,6 +23,7 @@ import '../../core/services/barge_in_preference.dart';
 import '../../core/services/client_direct_voice_speaker.dart';
 import '../../core/services/hands_free_speech.dart';
 import '../../core/services/streaming_tts_speaker.dart';
+import '../../core/services/voice_error_detail.dart';
 
 class NgReadAloud extends ChangeNotifier {
   NgReadAloud({
@@ -89,6 +90,10 @@ class NgReadAloud extends ChangeNotifier {
   int _generation = 0;
   int _speakingGeneration = -1;
   String? _readingKey;
+  String? _segmentText;
+  int _segmentIndex = 0;
+  int _segmentCount = 0;
+  bool _paused = false;
   Future<void>? _claiming;
 
   /// The side channels cannot name utterances: a stop's cancel can arrive
@@ -100,8 +105,28 @@ class NgReadAloud extends ChangeNotifier {
   /// Set by the view to surface playback failures as a toast.
   void Function()? onUnavailable;
 
+  /// Set by the view to surface a provider-direct synthesis failure (the
+  /// already key-free, localised message) as a toast. When null such a
+  /// failure still clears the reading state; it is simply not named.
+  void Function(String message)? onDirectVoiceError;
+
   /// The key of the reply currently being read, if any.
   String? get readingKey => _readingKey;
+  String? get segmentText => _segmentText;
+  int get segmentIndex => _segmentIndex;
+  int get segmentCount => _segmentCount;
+  bool get paused => _paused;
+
+  /// Pause is offered only while the provider-direct speaker is playing
+  /// this read segment by segment: the relay, the device engine and a live
+  /// stream cannot hold their position, so they keep Stop alone.
+  bool get canPause {
+    final speaker = _speaker;
+    return _readingKey != null &&
+        _segmentCount > 0 &&
+        speaker is ClientDirectVoiceReplySpeaker &&
+        speaker.supportsPause;
+  }
 
   /// The barge-in monitor whose microphone is open for the current read.
   BargeInMonitor? _liveMonitor;
@@ -271,6 +296,7 @@ class NgReadAloud extends ChangeNotifier {
     HandsFreeSpeechOutcome? outcome;
     var interrupted = false;
     var ended = false;
+    String? directMessage;
     try {
       await _configureVoice();
       if (_disposed || intent != _generation) return;
@@ -300,7 +326,20 @@ class NgReadAloud extends ChangeNotifier {
         );
       }
       outcome = await _speak(spoken, intent);
-    } catch (_) {
+    } on SurfacedVoiceException catch (error) {
+      // A provider-direct synthesis failure: name it, key-free.
+      debugPrint(
+        '[nextgen-read-aloud] failed: ${sanitizeVoiceErrorDetail(error)}',
+      );
+      outcome = HandsFreeSpeechOutcome.failed;
+      // A blank (whitespace-only) message names nothing: parity with the
+      // Classic snackbar, which falls back to the generic unavailable toast.
+      final surfaced = error.surfacedMessage;
+      if (surfaced.trim().isNotEmpty) directMessage = surfaced;
+    } catch (error) {
+      debugPrint(
+        '[nextgen-read-aloud] failed: ${sanitizeVoiceErrorDetail(error)}',
+      );
       outcome = HandsFreeSpeechOutcome.failed;
     } finally {
       ended = true;
@@ -314,7 +353,16 @@ class NgReadAloud extends ChangeNotifier {
     // A null outcome means the side-channel handlers own the terminal state.
     if (outcome == null || _disposed || intent != _generation) return;
     _readingKey = null;
+    _clearProgress();
     notifyListeners();
+    if (directMessage != null) {
+      final named = onDirectVoiceError;
+      if (named != null) {
+        named(directMessage);
+        return;
+      }
+      // No view hooked up to name it: the generic notice still fires.
+    }
     if (outcome != HandsFreeSpeechOutcome.completed &&
         outcome != HandsFreeSpeechOutcome.canceled) {
       onUnavailable?.call();
@@ -334,6 +382,7 @@ class NgReadAloud extends ChangeNotifier {
     if (streamMonitor != null && identical(_liveMonitor, streamMonitor)) {
       _liveMonitor = null;
     }
+    _clearProgress();
     if ((had != null || liveStream != null) && !_disposed) notifyListeners();
     try {
       if (streamMonitor != null) {
@@ -352,6 +401,35 @@ class NgReadAloud extends ChangeNotifier {
     } catch (_) {
       // A failed stop must not block the next read.
     }
+  }
+
+  /// Pauses the current playback without losing the position.
+  Future<void> pause() async {
+    if (!canPause || _paused) return;
+    _paused = true;
+    if (!_disposed) notifyListeners();
+    try {
+      final speaker = _speaker;
+      if (speaker is ClientDirectVoiceReplySpeaker) await speaker.pause();
+    } catch (_) {}
+  }
+
+  /// Resumes the paused playback.
+  Future<void> resume() async {
+    if (!_paused) return;
+    _paused = false;
+    if (!_disposed) notifyListeners();
+    try {
+      final speaker = _speaker;
+      if (speaker is ClientDirectVoiceReplySpeaker) await speaker.resume();
+    } catch (_) {}
+  }
+
+  void _clearProgress() {
+    _paused = false;
+    _segmentText = null;
+    _segmentIndex = 0;
+    _segmentCount = 0;
   }
 
   /// Serializes the stop/claim section: two quick taps on different replies
@@ -382,6 +460,19 @@ class NgReadAloud extends ChangeNotifier {
         _prepared = await speaker.prepare();
         if (!_prepared) return HandsFreeSpeechOutcome.unavailable;
       }
+      if (speaker is ClientDirectVoiceReplySpeaker) {
+        return speaker.speak(
+          text,
+          isCurrent: () => !_disposed && intent == _generation,
+          onSegment: (segment, index, total) {
+            if (_disposed || intent != _generation) return;
+            _segmentText = segment;
+            _segmentIndex = index;
+            _segmentCount = total;
+            notifyListeners();
+          },
+        );
+      }
       return speaker.speak(
         text,
         isCurrent: () => !_disposed && intent == _generation,
@@ -407,6 +498,7 @@ class NgReadAloud extends ChangeNotifier {
     _swallowNextCancel = false;
     _generation++;
     _readingKey = null;
+    _clearProgress();
     notifyListeners();
     if (outcome == HandsFreeSpeechOutcome.failed) onUnavailable?.call();
   }
@@ -440,6 +532,7 @@ class NgReadAloud extends ChangeNotifier {
     _readingKey = null;
     final streamMonitor = _streamMonitor;
     _streamMonitor = null;
+    _clearProgress();
     _liveMonitor = null;
     final liveStream = _liveStream;
     _clearLiveStreamState();

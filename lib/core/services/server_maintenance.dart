@@ -22,10 +22,28 @@ enum MaintenanceOperation {
   reconcileVoice,
   renew,
   receipt,
+  queueWhenIdle,
+  queueWhenIdleWithVoice,
+  cancelQueue,
+}
+
+enum MaintenanceQueueState {
+  queued,
+  running,
+  done,
+  failed,
+  expired,
+  cancelled,
 }
 
 enum MaintenanceState {
   inspected,
+  queued,
+  queueRunning,
+  queueDone,
+  queueFailed,
+  queueExpired,
+  queueCancelled,
   staged,
   voiceStoppedStaging,
   appliedAwaitingActivation,
@@ -68,6 +86,128 @@ bool maintenanceReasonsOnlyBusy(List<String> reasons) {
   return reasons.isNotEmpty &&
       reasons.every(becauseBusy.contains) &&
       reasons.any(busy.contains);
+}
+
+const _rootBusyReasons = {
+  'root_busy',
+  'backend_busy',
+  'root_active_work_unknown',
+  'root_active_agents_unknown',
+};
+
+bool _reasonsOnlyRootBusy(List<String> reasons) =>
+    reasons.isNotEmpty && reasons.every(_rootBusyReasons.contains);
+
+@immutable
+class MaintenanceQueueStatus {
+  const MaintenanceQueueStatus({
+    required this.action,
+    required this.linkedAction,
+    required this.state,
+    required this.voice,
+    required this.autoRollback,
+    this.createdAt,
+    this.expiresAt,
+    this.lastCheckAt,
+    this.lastWaitingReason,
+    this.outcome,
+    this.linkedState,
+    this.linkedPid,
+    this.linkedVoiceWasRunning = false,
+    this.linkedVoiceState = MaintenanceVoiceState.none,
+  });
+
+  final String action;
+  final String linkedAction;
+  final MaintenanceQueueState state;
+  final bool voice;
+  final bool autoRollback;
+  final DateTime? createdAt;
+  final DateTime? expiresAt;
+  final DateTime? lastCheckAt;
+  final String? lastWaitingReason;
+  final String? outcome;
+  final String? linkedState;
+  final int? linkedPid;
+  final bool linkedVoiceWasRunning;
+  final MaintenanceVoiceState linkedVoiceState;
+
+  static final _uuidRe = RegExp(
+    r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+  );
+  static final _reasonRe = RegExp(r'^[a-z0-9_]{1,64}$');
+
+  static MaintenanceQueueStatus? tryParse(Object? raw) {
+    if (raw is! Map<String, dynamic>) return null;
+    final action = raw['action'];
+    if (action is! String || !_uuidRe.hasMatch(action)) return null;
+    final rawLinked = raw['linked_action'];
+    final linkedAction =
+        rawLinked is String && _uuidRe.hasMatch(rawLinked) ? rawLinked : action;
+    final state = switch (raw['state']) {
+      'queued' => MaintenanceQueueState.queued,
+      'running' => MaintenanceQueueState.running,
+      'done' => MaintenanceQueueState.done,
+      'failed' => MaintenanceQueueState.failed,
+      'expired' => MaintenanceQueueState.expired,
+      'cancelled' => MaintenanceQueueState.cancelled,
+      _ => null,
+    };
+    if (state == null) return null;
+    DateTime? parseTime(Object? v) =>
+        v is String ? DateTime.tryParse(v) : null;
+    String? parseReason(Object? v) =>
+        v is String && _reasonRe.hasMatch(v) ? v : null;
+    var linkedVoiceWasRunning = false;
+    var linkedVoiceState = MaintenanceVoiceState.none;
+    final rawLv = raw['linked_voice'];
+    if (rawLv is Map<String, dynamic> && rawLv['was_running'] == true) {
+      linkedVoiceWasRunning = true;
+      linkedVoiceState = switch (rawLv['state']) {
+        'stopping' => MaintenanceVoiceState.stopping,
+        'stopped' => MaintenanceVoiceState.stopped,
+        'paused' => MaintenanceVoiceState.paused,
+        'restoring' => MaintenanceVoiceState.restoring,
+        'restored' => MaintenanceVoiceState.restored,
+        _ => MaintenanceVoiceState.uncertain,
+      };
+    }
+    return MaintenanceQueueStatus(
+      action: action,
+      linkedAction: linkedAction,
+      state: state,
+      voice: raw['voice'] == true,
+      autoRollback: raw['auto_rollback'] != false,
+      createdAt: parseTime(raw['created_at']),
+      expiresAt: parseTime(raw['expires_at']),
+      lastCheckAt: parseTime(raw['last_check_at']),
+      lastWaitingReason: parseReason(raw['last_waiting_reason']),
+      outcome: parseReason(raw['outcome']),
+      linkedState: parseReason(raw['linked_state']),
+      linkedPid:
+          raw['linked_pid'] is int && (raw['linked_pid'] as int) > 1
+              ? raw['linked_pid'] as int
+              : null,
+      linkedVoiceWasRunning: linkedVoiceWasRunning,
+      linkedVoiceState: linkedVoiceState,
+    );
+  }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'action': action,
+    'linked_action': linkedAction,
+    'state': state.name,
+    'voice': voice,
+    'auto_rollback': autoRollback,
+    if (createdAt != null) 'created_at': createdAt!.toUtc().toIso8601String(),
+    if (expiresAt != null) 'expires_at': expiresAt!.toUtc().toIso8601String(),
+    if (lastCheckAt != null)
+      'last_check_at': lastCheckAt!.toUtc().toIso8601String(),
+    if (lastWaitingReason != null) 'last_waiting_reason': lastWaitingReason,
+    if (outcome != null) 'outcome': outcome,
+    if (linkedState != null) 'linked_state': linkedState,
+    if (linkedPid != null) 'linked_pid': linkedPid,
+  };
 }
 
 enum MaintenancePhase {
@@ -114,6 +254,7 @@ class MaintenancePendingAction {
     this.voiceState = MaintenanceVoiceState.none,
     this.voicePid,
     this.voiceRestoreOrigin,
+    this.queue,
   });
 
   final String action;
@@ -132,6 +273,7 @@ class MaintenancePendingAction {
   final MaintenanceVoiceState voiceState;
   final int? voicePid;
   final String? voiceRestoreOrigin;
+  final MaintenanceQueueStatus? queue;
 
   bool get isDifferentRelease =>
       source != maintenanceSource || payload != maintenancePayloadSha256;
@@ -149,6 +291,7 @@ class MaintenancePendingAction {
     voiceState: voiceState,
     voicePid: voicePid,
     hostIdentity: hostIdentity,
+    queue: queue,
   );
 }
 
@@ -166,6 +309,9 @@ class MaintenanceReceipt {
     this.readinessReasons = const <String>[],
     this.hostIdentity,
     this.bindingDigest,
+    this.queueEligible = false,
+    this.voiceQueueEligible = false,
+    this.queue,
   });
   final String action;
   final MaintenanceState state;
@@ -179,6 +325,9 @@ class MaintenanceReceipt {
   final List<String> readinessReasons;
   final String? hostIdentity;
   final String? bindingDigest;
+  final bool queueEligible;
+  final bool voiceQueueEligible;
+  final MaintenanceQueueStatus? queue;
 
   MaintenanceReceipt copyWith({
     MaintenanceState? state,
@@ -192,6 +341,9 @@ class MaintenanceReceipt {
     List<String>? readinessReasons,
     String? hostIdentity,
     String? bindingDigest,
+    bool? queueEligible,
+    bool? voiceQueueEligible,
+    MaintenanceQueueStatus? queue,
   }) => MaintenanceReceipt(
     action,
     state ?? this.state,
@@ -205,6 +357,9 @@ class MaintenanceReceipt {
     readinessReasons: readinessReasons ?? this.readinessReasons,
     hostIdentity: hostIdentity ?? this.hostIdentity,
     bindingDigest: bindingDigest ?? this.bindingDigest,
+    queueEligible: queueEligible ?? this.queueEligible,
+    voiceQueueEligible: voiceQueueEligible ?? this.voiceQueueEligible,
+    queue: queue ?? this.queue,
   );
 
   static final _reasonRe = RegExp(r'^[a-z0-9_]{1,64}$');
@@ -232,6 +387,8 @@ class MaintenanceReceipt {
     final parsedPid = data['pid'] is int && (data['pid'] as int) > 1
         ? data['pid'] as int
         : null;
+
+    final parsedQueue = MaintenanceQueueStatus.tryParse(data['queue']);
 
     if (data['state'] == 'inspected') {
       if (!allowInspect) {
@@ -275,11 +432,38 @@ class MaintenanceReceipt {
           cooperation = MaintenanceVoiceCooperation.unsupported;
         }
       } else if (cooperation == MaintenanceVoiceCooperation.unsupported &&
-          maintenanceReasonsOnlyBusy(reasons)) {
+          (maintenanceReasonsOnlyBusy(reasons) ||
+              _reasonsOnlyRootBusy(reasons))) {
         // While Hermes has work running it does not list that work, so the
         // server adds "work unknown" beside "busy" and calls the setup
         // unsupported. That is a wait, not a blocked setup. Still not eligible.
         cooperation = MaintenanceVoiceCooperation.busy;
+      }
+      final voiceRunning = data['voice_running'] == true;
+      final voiceIdle = data['voice_idle'] == true;
+      final queueActive =
+          parsedQueue?.state == MaintenanceQueueState.queued ||
+          parsedQueue?.state == MaintenanceQueueState.running;
+      final onlyRootBusy = _reasonsOnlyRootBusy(reasons);
+      var queueEligible = false;
+      var voiceQueueEligible = false;
+      if (reasonsValid && bindingDigest != null && !queueActive && onlyRootBusy) {
+        if (data['queue_eligible'] is bool) {
+          queueEligible =
+              data['queue_eligible'] == true &&
+              (!voiceRunning ||
+                  (voiceIdle && data['voice_queue_eligible'] == true));
+          voiceQueueEligible =
+              queueEligible &&
+              voiceRunning &&
+              voiceIdle &&
+              data['voice_queue_eligible'] == true;
+        } else {
+          queueEligible =
+              cooperation == MaintenanceVoiceCooperation.busy &&
+              (!voiceRunning || voiceIdle);
+          voiceQueueEligible = queueEligible && voiceRunning && voiceIdle;
+        }
       }
       return MaintenanceReceipt(
         action,
@@ -287,9 +471,12 @@ class MaintenanceReceipt {
         pid: parsedPid,
         reason: parsedReason,
         voiceCooperation: cooperation,
-        voiceWasRunning: data['voice_running'] == true,
+        voiceWasRunning: voiceRunning,
         readinessReasons: List.unmodifiable(reasons),
         bindingDigest: bindingDigest,
+        queueEligible: queueEligible,
+        voiceQueueEligible: voiceQueueEligible,
+        queue: parsedQueue,
       );
     }
 
@@ -335,6 +522,13 @@ class MaintenanceReceipt {
     }
 
     var state = switch (data['state']) {
+      'queued' when parsedQueue?.state == MaintenanceQueueState.queued =>
+        MaintenanceState.queued,
+      'queue_running' => MaintenanceState.queueRunning,
+      'queue_done' => MaintenanceState.queueDone,
+      'queue_failed' => MaintenanceState.queueFailed,
+      'queue_expired' => MaintenanceState.queueExpired,
+      'queue_cancelled' => MaintenanceState.queueCancelled,
       'staged' => MaintenanceState.staged,
       'voice_stopped_staging'
           when voiceWasRunning && voiceState == MaintenanceVoiceState.stopped =>
@@ -372,6 +566,7 @@ class MaintenanceReceipt {
       voiceWasRunning: voiceWasRunning,
       voiceState: voiceState,
       voicePid: voicePid,
+      queue: parsedQueue,
     );
   }
 }
@@ -608,6 +803,7 @@ class ServerMaintenanceController {
         voiceRestoreOrigin: data['voiceRestoreOrigin'] is String
             ? data['voiceRestoreOrigin'] as String
             : null,
+        queue: MaintenanceQueueStatus.tryParse(data['queue']),
       );
     } catch (_) {
       return const MaintenancePendingAction(
@@ -692,8 +888,9 @@ class ServerMaintenanceController {
             allowInspect: true,
           );
           if (receipt.state == MaintenanceState.inspected &&
-              receipt.voiceCooperation ==
-                  MaintenanceVoiceCooperation.available) {
+              (receipt.voiceCooperation ==
+                      MaintenanceVoiceCooperation.available ||
+                  receipt.queueEligible)) {
             final pid = receipt.pid;
             check();
             emit(MaintenancePhase.verifyingRuntime);
@@ -701,7 +898,13 @@ class ServerMaintenanceController {
             check();
             if (!runtimeOk) {
               receipt = receipt.copyWith(
-                voiceCooperation: MaintenanceVoiceCooperation.unsupported,
+                voiceCooperation:
+                    receipt.voiceCooperation ==
+                        MaintenanceVoiceCooperation.available
+                    ? MaintenanceVoiceCooperation.unsupported
+                    : receipt.voiceCooperation,
+                queueEligible: false,
+                voiceQueueEligible: false,
               );
             }
           }
@@ -714,7 +917,9 @@ class ServerMaintenanceController {
         }
       }
       if (operation == MaintenanceOperation.stage ||
-          operation == MaintenanceOperation.stageWithVoice) {
+          operation == MaintenanceOperation.stageWithVoice ||
+          operation == MaintenanceOperation.queueWhenIdle ||
+          operation == MaintenanceOperation.queueWhenIdleWithVoice) {
         if (prior != null) throw StateError('read_receipt_no_retry');
         if (operation == MaintenanceOperation.stageWithVoice) {
           final okInspect =
@@ -726,12 +931,39 @@ class ServerMaintenanceController {
               verifiedInspection.hostIdentity == host.identity &&
               verifiedInspection.bindingDigest != null;
           if (!okInspect) throw StateError('voice_consent_required');
+        } else if (operation == MaintenanceOperation.queueWhenIdle ||
+            operation == MaintenanceOperation.queueWhenIdleWithVoice) {
+          final okQueueInspect =
+              verifiedInspection != null &&
+              verifiedInspection.state == MaintenanceState.inspected &&
+              verifiedInspection.queueEligible &&
+              verifiedInspection.hostIdentity == host.identity &&
+              verifiedInspection.bindingDigest != null;
+          if (!okQueueInspect) throw StateError('queue_not_eligible');
+          if (operation == MaintenanceOperation.queueWhenIdleWithVoice &&
+              (!voiceConsent || !verifiedInspection.voiceQueueEligible)) {
+            throw StateError('voice_consent_required');
+          }
         }
         action = const Uuid().v4();
+      } else if (operation == MaintenanceOperation.cancelQueue &&
+          prior == null) {
+        final inspectedQueue = verifiedInspection?.queue;
+        if (inspectedQueue == null ||
+            inspectedQueue.state != MaintenanceQueueState.queued ||
+            verifiedInspection?.hostIdentity != host.identity) {
+          throw StateError('missing_queue');
+        }
+        action = inspectedQueue.action;
       } else {
         if (prior == null) throw StateError('missing_action');
         action = prior['action'] as String;
-        if (operation == MaintenanceOperation.renew) {
+        if (operation == MaintenanceOperation.cancelQueue) {
+          if (prior['state'] != MaintenanceState.queued.name ||
+              prior['uncertain'] == true) {
+            throw StateError('read_receipt_no_retry');
+          }
+        } else if (operation == MaintenanceOperation.renew) {
           final voiceMustBeRestored = prior['voiceWasRunning'] == true;
           if (voiceMustBeRestored &&
               prior['voiceState'] != MaintenanceVoiceState.restored.name) {
@@ -943,6 +1175,26 @@ class ServerMaintenanceController {
         // It may prove a completed step and allow its DISTINCT next operation.
         final restoreOrigin = ledger['voiceRestoreOrigin'] as String?;
         final completed = switch (ledger['operation']) {
+          'queueWhenIdle' || 'queueWhenIdleWithVoice' =>
+            receipt.state == MaintenanceState.queued ||
+                receipt.state == MaintenanceState.queueRunning ||
+                receipt.state == MaintenanceState.queueDone ||
+                receipt.state == MaintenanceState.queueFailed ||
+                receipt.state == MaintenanceState.queueExpired ||
+                receipt.state == MaintenanceState.queueCancelled ||
+                receipt.state == MaintenanceState.staged ||
+                receipt.state == MaintenanceState.voiceStoppedStaging ||
+                receipt.state == MaintenanceState.appliedAwaitingActivation ||
+                receipt.state == MaintenanceState.activatedAwaitingFeature ||
+                receipt.state == MaintenanceState.rolledBackStopped ||
+                receipt.state == MaintenanceState.rolledBackRunning ||
+                receipt.state == MaintenanceState.cancelledVoiceRestored,
+          'cancelQueue' =>
+            receipt.state == MaintenanceState.queueCancelled ||
+                receipt.state == MaintenanceState.queueExpired ||
+                receipt.state == MaintenanceState.queueFailed ||
+                receipt.state == MaintenanceState.activatedAwaitingFeature ||
+                receipt.state == MaintenanceState.rolledBackRunning,
           'stage' => receipt.state == MaintenanceState.staged,
           'stageWithVoice' =>
             (receipt.state == MaintenanceState.staged &&
@@ -990,6 +1242,7 @@ class ServerMaintenanceController {
             voiceState: receipt.voiceWasRunning
                 ? receipt.voiceState
                 : MaintenanceVoiceState.uncertain,
+            queue: receipt.queue,
           );
         }
         if (receipt.state == MaintenanceState.activatedAwaitingFeature) {
@@ -1016,12 +1269,36 @@ class ServerMaintenanceController {
           }
         }
         check();
+        // Terminal queue states where NO Core mutation occurred can release the
+        // local blocking ledger cleanly after server confirmation.
+        final queueTerminalNoMutation =
+            receipt.state == MaintenanceState.queueCancelled ||
+            receipt.state == MaintenanceState.queueExpired ||
+            (receipt.state == MaintenanceState.queueFailed &&
+                receipt.queue?.linkedState == null);
+        if (queueTerminalNoMutation) {
+          if (!await prefs.remove(_key)) throw StateError('ledger_failed');
+          check();
+          return receipt;
+        }
         ledger['state'] = receipt.state.name;
+        if (receipt.queue != null) {
+          ledger['queue'] = receipt.queue!.toJson();
+        }
         if (receipt.voiceWasRunning) {
           ledger['voiceWasRunning'] = true;
           ledger['voiceState'] = receipt.voiceState.name;
           if (receipt.voicePid != null) {
             ledger['voicePid'] = receipt.voicePid;
+          }
+          if (receipt.state == MaintenanceState.unknown &&
+              (ledger['operation'] == 'queueWhenIdle' ||
+                  ledger['operation'] == 'queueWhenIdleWithVoice')) {
+            if (receipt.voiceState == MaintenanceVoiceState.stopping) {
+              ledger['operation'] = 'stageWithVoice';
+            } else if (receipt.voiceState == MaintenanceVoiceState.restoring) {
+              ledger['operation'] = 'restoreVoice';
+            }
           }
         }
         if (!await prefs.setString(_key, jsonEncode(ledger))) {

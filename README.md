@@ -157,22 +157,24 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.8** (base build **6055**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.3.8**:
+**5.4.0** (base build **6058**) is prepared for release (pending CI, signed
+builds and store gates) for every platform. In **5.4.0**:
 
-- An optional quota booster: your Hermes server can use a subscription
-  allowance that is about to reset first, at high effort, then switch back.
-  The Models page shows what it is doing and can pause it.
-- More › Server plugins › Quota booster installs, updates, switches on or
-  removes it over SSH, the same way Server maintenance updates the group-chat
-  Core.
+- Choose which chat toolbar actions show as icons in **Settings › Chat**.
+  Until you choose, they all sit in the menu.
+- Server push notifications can show the start of a reply; turn message
+  previews off, or allow them on the lock screen, in **Settings ›
+  Notifications**.
+- Replies no longer flicker while they stream, read aloud starts sooner and
+  can be paused, and questions from Hermes stay until you answer them.
 
-Windows uses `5.3.8.0` (`ares.iss` `5.3.8`). The Android codes reserved from
-base `6055` (`60551`/`60552`/`60553`, full-runtime ARM64 **60554**, Play phone
-bundle **60559**, Play Automotive bundle `1000006055`) are all strictly above
-`5.3.7` (`6054*`), `5.3.6` (`6053*`) and earlier builds (historical minimum
-`2127` preserved). Do not distribute an unsplit installed code `6055` as an
-upgrade. See [5.3.8 release notes](docs/releases/5.3.8.md).
+Windows uses `5.4.0.0` (`ares.iss` `5.4.0`). The Android codes reserved from
+base `6058` (`60581`/`60582`/`60583`, full-runtime ARM64 **60584**, Play phone
+bundle **60589**, Play Automotive bundle `1000006058`) are all strictly above
+`5.3.10` (`6057*`, prepared but never tagged or submitted), `5.3.9` (`6056*`,
+tagged but not submitted) and earlier builds (historical minimum `2127`
+preserved). Do not distribute an unsplit installed code `6058` as an upgrade.
+See [5.4.0 release notes](docs/releases/5.4.0.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -201,6 +203,105 @@ Debug builds use the separate `com.hermesagent.hermes_android.dev` package and A
 Ares does not check for updates and cannot install them. Update through the store you installed it from (Google Play, F-Droid, the App Store or the Microsoft Store), or download the new file for your device from the [GitHub releases page](https://github.com/rusty4444/ares/releases) and install it over the existing app. Builds up to 4.0.17 not installed from Google Play checked GitHub Releases on launch; later versions have no update check, no installer and no Android permission to install packages. A GitHub APK installs over an existing copy only when that copy also came from GitHub releases: other channels may sign with a different key.
 
 The separate Play AAB is built with `ARES_PLAY_BUILD=true` and `--dart-define=ARES_PLAY_BUILD=true`. Every distribution links the [privacy policy](PRIVACY.md) and provides an AI-output report action.
+
+## Server installs from Ares
+
+Some Ares features need something on the computer that runs Hermes. Ares can
+put it there for you. Everything below lives under **More › Server plugins**,
+and nothing is installed or changed until you confirm.
+
+### Server plugins (Hermes plugins)
+
+These are ordinary Hermes plugins. Ares asks your Hermes to download one (from
+the Hermes plugin catalogue or this repository) and switch it on; Hermes does
+the install itself.
+
+| Plugin | What it is for | What else the server needs |
+| --- | --- | --- |
+| Host browser (`ares_browser_view`) | Shows the browser Hermes uses on its own computer | Camofox, below |
+| Camofox | The browser Hermes drives | A Camofox browser server, with `CAMOFOX_URL` set on the Hermes server |
+| Mobile push (`mobile-push`) | Background notifications over UnifiedPush | A signing key and settings on the server; see [Background notifications](#background-notifications-server-setup-required) |
+| Mobile app connector | Pairs this device for push notifications | A push relay the connector can reach, such as the Ares push relay |
+| Ares push relay | Delivers the connector's notifications to Ares | The relay service, started on the server with `install.sh` from this repository |
+| Phone use (`ares_phone`) | Phone use when the chat runs on the server instead of on the phone | A Hermes with client tool support |
+
+To install one, open **More › Server plugins**, tap the plugin and confirm. If
+it does not work straight away, restart the gateway from **Host** (a restart
+interrupts running chats).
+
+### Server maintenance (group-chat Core update)
+
+Server maintenance updates the Hermes software itself so group chats can hand
+tasks to agents and get a report back when each one is done, and so you can
+upload files up to 256 MiB. It works over SSH rather than through the gateway,
+because the gateway has to stop while its files are replaced.
+
+1. Open **More › Server plugins › Server maintenance over SSH**.
+2. Enter the SSH host, port and username for the computer that runs Hermes.
+   The host must be the same machine as your gateway. Ares uses your SSH
+   password for that connection only and never saves it.
+3. On first connection Ares checks the server's SSH host key against the keys
+   your gateway reports. If it cannot confirm them, it shows the fingerprint
+   for you to approve (check it on the server with
+   `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`). Ares stops if the key
+   ever changes.
+4. Tap **Check server**. Checking is read-only and confirms that no chats or
+   tasks are running.
+5. Then approve each step in turn: **Prepare update** (downloads and backs up;
+   the server keeps running), **Stop server & install**, and **Restart &
+   verify server**. If you run the standalone Voice service, Ares can pause it
+   while updating and restore it afterwards.
+
+Your settings, models, chats and rooms are kept. Until you finish, **Roll back
+to previous files** restores the previous version. **Technical details &
+recovery** shows the saved server receipt and can copy a diagnostic report
+with no passwords in it.
+
+#### Run when idle
+
+If the check passes except that chats or tasks are running, tap **Run when
+idle** instead of waiting. After one confirmation (tick the box if Ares may
+also pause an idle Voice service), Ares installs a one-time job on the server:
+a launchd agent on macOS or a `systemd --user` timer on Linux. Every 5 minutes
+it checks whether the server is idle. When it is, it runs the same prepare,
+install and restart steps, and restores Voice if it paused it.
+
+- If the updated server fails its check after restarting, the job rolls back
+  to the previous files and restarts them.
+- If anything unexpected happens part-way, it stops without retrying and
+  leaves the recovery controls above in place.
+- It expires after 7 days, and it removes itself when it finishes, fails,
+  expires or is cancelled.
+- While it waits, Server maintenance shows when it last checked and why it is
+  still waiting, and **Cancel queued update** removes it.
+
+### Quota booster
+
+The quota booster is an optional Hermes plugin that uses subscription
+allowances that are about to reset. When an allowance resets within about 24
+hours and still has quota left, it makes that model the default at high
+effort, then switches back when the allowance runs out or resets.
+
+1. Open **More › Server plugins › Quota booster** and tap **Set up**.
+2. Use the same SSH details as Server maintenance, and tap **Check server**
+   (read-only).
+3. Tap **Install** (or **Update**). It installs a job that runs every 5
+   minutes, and starts in observe mode: it logs what it would do and leaves
+   the default model alone.
+4. Tap **Switch on** when you are happy. **Remove** undoes any active boost
+   first, so the default model goes back to what it was.
+
+The allowances it watches are set in
+`~/.hermes/plugin-data/model-booster/settings.json` on the server. The Models
+page shows what it is doing and has **Pause** and **Resume**.
+
+### How the SSH installs stay safe
+
+Server maintenance and the quota booster installer both run a script that is
+built into the app. Ares checks it against a fixed SHA-256 before connecting,
+pins the server's SSH host key, and can only run a short list of named steps.
+Server maintenance never stops the server while chats or tasks are running;
+Run when idle waits for them to finish instead.
 
 ## Background notifications: server setup required
 
@@ -406,37 +507,48 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
-## What's new in v5.3.8
+## What's new in v5.4.0
 
-- **Quota booster:** an optional server plugin that uses subscription
-  allowances about to reset first, at high effort, and then switches back.
-  Watch and pause it on the Models page; install it over SSH from More ›
-  Server plugins.
+- **Chat toolbar:** choose which actions show as icons in **Settings ›
+  Chat**. Until you choose, they all sit in the menu, and you can switch the
+  old layout back on there too.
+- **Push previews:** server push notifications can show the start of a
+  reply. Turn message previews off, or allow them on the lock screen, in
+  **Settings › Notifications**.
+- **Smoother replies:** no flicker while a reply streams, and a new reply
+  stops at its first line with a **Jump to latest** button.
+- **Bubbles and reactions:** an optional separate bubble for each message,
+  and emoji reactions behind one **React** button.
+- **Read aloud** starts sooner on long replies, can be paused and resumed,
+  highlights the sentence being read and says why it failed.
+- **Questions** from Hermes stay on screen until you answer them; subagent
+  cards and Live workers no longer get stuck.
+- **More choices:** `[SILENT]` replies are hidden; new switches for typeset
+  maths and session links, a **Match system** accent, larger touch targets,
+  icons that scale with text, and you can rename saved gateways.
+- **Android:** built-in Tailscale connections work for chat and voice, and
+  replies reach Android Auto while Ares is open on your phone.
 
-See [5.3.8 release notes](docs/releases/5.3.8.md).
+See [5.4.0 release notes](docs/releases/5.4.0.md).
 
-## What's new in v5.3.7
+## What's new in v5.3.10
 
-- **Enter sends, every time (Mac and Windows):** text typed into an empty
-  message box now sends on Enter, group chats send on Enter too, and
-  Shift+Enter adds a new line.
-- **"Enter adds a new line" setting:** under Keyboard shortcuts in Settings;
-  with it on, Ctrl+Enter or Cmd+Enter sends.
-- **Send button spacing:** the send button no longer touches the edge of the
-  message box.
+- **Sidebar shortcuts:** the four tiles above More and Settings can open
+  whatever you use most: Scheduled, Insights, Capabilities, Discover, Agents,
+  Kanban, Projects, Archived chats, Memory, Skills or Models. Long-press a
+  tile, or go to **Settings › Chat & sessions › Sidebar shortcuts**.
+- **Run when idle** now appears when your server's dashboard needs sign-in.
 
-See [5.3.7 release notes](docs/releases/5.3.7.md).
+See [5.3.10 release notes](docs/releases/5.3.10.md).
 
-## What's new in v5.3.6
+## What's new in v5.3.9
 
-- **Context meter on by default again:** 5.3.5 hid the context meter for
-  everyone after updating; it shows by default again, and hiding it from + →
-  Status is still remembered.
-- **Status chips never cut off by the message box:** with the keyboard open,
-  the status bar shows only whole rows; a row that does not fit hides until
-  there is room.
+- **Run when idle:** Server maintenance can wait until your server has
+  nothing running and then install the group-chat update by itself. It rolls
+  back automatically if the update fails its check, can be cancelled while it
+  waits, expires after 7 days and removes itself when finished.
 
-See [5.3.6 release notes](docs/releases/5.3.6.md).
+See [5.3.9 release notes](docs/releases/5.3.9.md).
 
 ## Features
 
@@ -666,14 +778,22 @@ If using Memory/Cron/Skills/Settings remotely, keep the dashboard reachable on t
 
 ### Embedded Tailscale (no Android VPN)
 
-Builds that include embedded Tailscale can join your tailnet from inside Ares,
-without the Tailscale app or an Android VPN (#409). Only the saved Hermes host
-and port for that connection go through the in-app node; other apps, external
-links, browser sign-in, WebRTC and radio are not routed.
+On Android, Ares can join your tailnet from inside the app, without the
+Tailscale app or an Android VPN (#409). Only the saved Hermes host and port for
+that connection go through the in-app node: the chat connection, the dashboard
+and voice streams all use it, while other apps, external links, browser
+sign-in, WebRTC and radio are not routed.
 
-1. Save the connection first (host and port as above).
-2. Open **Settings → Connections**. The **Embedded Tailscale** card appears
-   only in builds that include it, or when a connection already has it on.
+Which builds include it: Android builds include the embedded node by default,
+including the release APKs and the Play build; a self-built APK leaves it out
+only when both build switches described in
+[`native/tailscale/README.md`](native/tailscale/README.md) are turned off. The
+iOS, macOS, Windows and Linux apps do not include it; there the card only says
+native Tailscale support is not present, so use the Tailscale app steps above.
+
+1. Save the connection first (host and port as above). The connection must
+   not use browser sign-in or a separate dashboard address or port.
+2. Open **Settings → Connections → Embedded Tailscale**.
 3. Turn on **Use embedded Tailscale for this connection** and paste a Tailscale
    auth key (`tskey-…`). The key is needed for the first registration and is
    cleared after it succeeds.
@@ -683,9 +803,9 @@ links, browser sign-in, WebRTC and radio are not routed.
 Use a tagged, reusable auth key restricted to this device, and make your
 tailnet ACL allow this node to reach only the Hermes host and port.
 **Forget node** logs the node out, disables the option and erases the saved
-key. Builds without embedded Tailscale leave the connection unchanged; use the
-Tailscale app steps above instead. Build details are in
-[`native/tailscale/README.md`](native/tailscale/README.md).
+key. If the node is not running, Ares does not fall back to your normal
+network for that connection; the connection check says so. Build details are
+in [`native/tailscale/README.md`](native/tailscale/README.md).
 
 ## Connect over HTTPS
 

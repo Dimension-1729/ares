@@ -23,6 +23,13 @@ class WorkerPeer {
   int backgroundB = 3;
   bool _closing = false;
   String runtime = 'runtime-A', receipt = 'queued', rowProfile = 'work';
+
+  /// Real hosts report the runtime cwd on resume and may store none (or
+  /// another spelling) on the row, and bump the row's Git metadata
+  /// generation while an agent works (#451).
+  String? infoCwd, rowCwd;
+  int generation = 1;
+  bool bumpGeneration = false;
   final replies = <String, Map<String, Object?>>{};
   Map<String, Object?>? Function(String, Map)? handle;
   final rows = <Map<String, Object?>>[
@@ -103,7 +110,14 @@ class WorkerPeer {
       r.write(jsonEncode({'ticket': ticket}));
     } else if (path == '/api/sessions/stored-A' &&
         req.uri.queryParameters['profile'] == 'work') {
-      r.write(jsonEncode({'id': 'stored-A', 'profile': rowProfile}));
+      r.write(
+        jsonEncode({
+          'id': 'stored-A',
+          'profile': rowProfile,
+          'cwd': ?rowCwd,
+          'git_metadata_generation': bumpGeneration ? generation++ : generation,
+        }),
+      );
     } else {
       r.write('{}');
     }
@@ -130,7 +144,7 @@ class WorkerPeer {
       'session.resume' => {
         'session_id': runtime,
         'stored_session_id': 'stored-A',
-        'info': {'profile_name': 'work'},
+        'info': {'profile_name': 'work', 'cwd': ?infoCwd},
       },
       'subagent.list' => {
         'subagents': rows,

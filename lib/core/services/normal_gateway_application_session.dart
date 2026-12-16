@@ -15,6 +15,7 @@ import '../utils/chat_conversation_projection.dart';
 import '../utils/android_prompt_context.dart';
 import '../utils/generated_media.dart';
 import '../utils/message_content.dart';
+import 'android_auto_notifications.dart';
 import 'connection_manager.dart';
 import 'composer_draft_store.dart';
 import 'chat_history_window.dart';
@@ -3029,9 +3030,15 @@ class NormalGatewayChatOwner {
           '${_session.connection.id}|$settledSessionId',
         );
       }
+      // In sight, a completed reply still reaches a projected car (#252);
+      // only the car conversation, never a phone-shade fallback.
+      final carOnly =
+          !_session._background &&
+          completed == true &&
+          AndroidAutoNotifications.carActive;
       if (settledWireEmitted &&
           completed != null &&
-          _session._background &&
+          (_session._background || carOnly) &&
           settledTurnId != null) {
         final kind = completed
             ? HermesNotificationKind.turnDone
@@ -3057,7 +3064,10 @@ class NormalGatewayChatOwner {
                 sessionId: settledSessionId,
                 connectionId: _session.connection.id,
                 conversation: conversation,
+                carOnlyElse: carOnly ? AndroidAutoNotifications.onScreen : null,
               )) {
+            // Car-only: no phone-shade fallback while Ares is on screen.
+            if (carOnly) return;
             await _session.notifications.showKind(
               origin: _session.connection,
               kind: kind,

@@ -167,6 +167,77 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 오디오를 재생할 수 없습니다. 형식 또는 코덱이 지원되지 않거나 미리 보기 크기 제한을 초과했을 수 있습니다. 다시 시도하거나 원본 파일을 저장 또는 공유하세요.';
 
   @override
+  String get ng_chat_toolbar_actions => '채팅 도구 모음';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      '표시할 아이콘을 선택하세요. 나머지 사용 가능한 도구는 메뉴에 남습니다.';
+
+  @override
+  String get ng_shell_toolbar_show_title => '도구 모음에 채팅 제목 표시';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '도구 아이콘을 추가하기 전에 제목 공간을 확보합니다. 끄면 아이콘이 그 공간을 사용할 수 있습니다.';
+
+  @override
+  String get ng_shell_toolbar_customisable => '채팅 도구 모음 사용자 지정';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '아래에서 아이콘을 선택하세요. 끄면 이전처럼 공간이 허락하는 한 모든 도구가 아이콘으로 표시됩니다.';
+
+  @override
+  String get ng_shell_scale_icons => '텍스트 크기에 맞춰 아이콘 크기 조정';
+
+  @override
+  String get ng_shell_scale_icons_hint => '텍스트를 키우면 아이콘과 탭 영역도 최대 1.3배까지 커집니다.';
+
+  @override
+  String get ng_shell_show_password => '비밀번호 표시';
+
+  @override
+  String get ng_shell_hide_password => '비밀번호 숨기기';
+
+  @override
+  String get ng_shell_show_token => '토큰 표시';
+
+  @override
+  String get ng_shell_hide_token => '토큰 숨기기';
+
+  @override
+  String get ng_shell_star_model => '모델에 별표 표시';
+
+  @override
+  String get ng_shell_unstar_model => '별표 해제';
+
+  @override
+  String get ng_shell_remove_parent_link => '상위 작업 연결 해제';
+
+  @override
+  String get ng_shell_gateway_label => '이름';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      '게이트웨이 목록과 전환기에 표시됩니다. 이 휴대폰에서만 사용됩니다.';
+
+  @override
+  String get ng_shell_gateway_rename => '게이트웨이 이름 바꾸기';
+
+  @override
+  String get ng_shell_gateway_rename_title => '게이트웨이 이름 바꾸기';
+
+  @override
+  String get ng_shell_gateway_label_required => '이름을 입력하세요';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      '같은 이름의 다른 게이트웨이가 있습니다. 그대로 두어도 되지만 구분하기 어렵습니다.';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '새 이름을 저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
   String get attachment_audio_seek => '오디오 재생 위치';
 
   @override
@@ -217,6 +288,14 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get workers_unattached =>
       '개수만 표시됩니다. 지시를 보내려면 연결된 상위 채팅에서 ‘실행 중인 하위 에이전트’를 선택하세요.';
+
+  @override
+  String get ng_cards_workers_stale =>
+      '이 목록을 읽은 뒤 채팅이나 연결이 바뀌었습니다. 새로 고침을 눌러 다시 불러오세요.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '게이트웨이가 이 채팅에 대해 다른 세션, 프로필 또는 폴더를 보고했습니다. 새로 고침을 누르고, 계속되면 채팅을 다시 여세요.';
 
   @override
   String get slash_local_arguments =>
@@ -4642,6 +4721,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '주소, VPN 또는 Tailscale 연결을 확인하세요.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '이 연결의 내장 Tailscale이 실행 중이 아니어서 Ares가 일반 네트워크를 시도하지 않았습니다. 설정 → 연결에서 다시 시작하세요.';
+
+  @override
   String get ng_not_checked_yet => '아직 확인하지 않았습니다.';
 
   @override
@@ -5563,6 +5646,36 @@ class AppLocalizationsKo extends AppLocalizations {
       '읽지 않은 답장과 업데이트를 강조합니다. 입력이나 승인 요청, 실행 중 표시는 계속 보입니다.';
 
   @override
+  String get ng_render_typeset_maths => '수식 조판(LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '답장의 \$…\$ 및 \$\$…\$\$를 서식 있는 수식으로 표시합니다. 끄면 원본을 그대로 표시합니다.';
+
+  @override
+  String get ng_render_session_links => '채팅에서 세션 링크 열기';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '답장의 @session: 멘션과 세션 링크를 탭할 수 있게 합니다. 이 게이트웨이와 프로필에서만 열립니다.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '이 세션은 $profile 프로필에 있습니다. 열려면 해당 프로필로 전환하세요.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      '이 세션은 아직 사용할 수 없습니다. 아직 실행 중이면 끝난 뒤 다시 시도하세요.';
+
+  @override
+  String get ng_scroll_reply_start_title => '새 답장의 시작 부분을 화면에 유지';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '답장이 들어오는 동안 첫 줄이 위쪽에 닿으면 따라가기를 멈춰 처음부터 읽을 수 있게 합니다. 끄면 답장 끝까지 따라갑니다.';
+
+  @override
   String get ng_bubbles_title => '에이전트 버블';
 
   @override
@@ -6023,6 +6136,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_accent => '강조색';
 
   @override
+  String get ng_misc_accent_match_system => '시스템과 일치';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '여기서는 \'시스템과 일치\'를 사용할 수 없습니다. 이 기기는 시스템 색상을 제공하지 않으므로 기본 강조색을 사용합니다.';
+
+  @override
   String get ng_pure_black => '순수 검정';
 
   @override
@@ -6375,6 +6495,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_subagent_starting => '시작 중…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      '완료 · 상태 미확인, 실시간 상태를 사용할 수 없음';
+
+  @override
   String get ng_subagent_running => '실행 중';
 
   @override
@@ -6448,6 +6572,13 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       '응답이 완료될 때까지 백그라운드에서 연결을 유지하며 조용한 알림을 표시합니다';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares가 닫혀 있을 때 알림';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '위 스위치는 시작한 답장이 계속 진행되도록만 합니다. Ares를 닫은 뒤에도 알림을 받으려면 알림에서 서버 푸시를 설정하세요.';
 
   @override
   String get ng_battery_settings => '배터리 최적화';
@@ -7838,6 +7969,45 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider이(가) $seconds초 안에 응답하지 않아 소리 내어 읽기를 중지했습니다';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '소리 내어 읽기를 위해 $provider에 연결할 수 없습니다. 이 기기의 연결을 확인하세요.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider이(가) 음성 API 키를 거부했습니다(HTTP $status). Hermes 서버의 키를 확인하세요.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider이(가) 음성 요청을 제한하고 있습니다(HTTP 429). 잠시 후 다시 시도하세요.';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '더 빨리 말하기 시작';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      '긴 답변을 구간별로 읽어 나머지를 준비하는 동안 재생을 시작합니다';
+
+  @override
+  String get ng_voice_highlight_title => '읽고 있는 문장 강조 표시';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      '긴 답변을 소리 내어 읽는 동안 읽고 있는 부분을 그 아래에 표시합니다';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '$total개 중 $current번째';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '듣는 중(\"$phrase\")';
   }
@@ -8246,6 +8416,23 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       '연결이 변경되었습니다. 카드의 실시간 상태를 보려면 이 채팅을 다시 여세요.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '이 채팅에서 이 알림 숨기기';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban을 사용할 수 없을 때 경고';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Kanban 카드 상태가 실시간이 아닌 이유를 채팅에 한 줄로 표시합니다.';
+
+  @override
+  String get ng_sidebar_attention_first_title => '내 확인이 필요한 채팅 먼저 표시';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '사이드바에서 승인이나 답변을 기다리는 채팅을 먼저 표시하고 각 채팅에 무엇이 필요한지 알려 줍니다.';
 
   @override
   String get ng_bots_tab_roster => '봇 목록';
@@ -16181,6 +16368,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '알림에 메시지 미리보기 표시';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      '알림에는 새 활동이 있다는 사실만 표시되며 메시지 내용은 포함되지 않습니다.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '알림에 완료된 각 응답의 최대 240자가 표시됩니다. 텍스트는 Hermes 서버와 이 휴대전화만 읽을 수 있습니다.';
+
+  @override
+  String get ng_push_previews_lock_title => '잠금 화면에 미리보기 표시';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '잠금 화면에는 새 활동이 있다는 사실만 표시됩니다.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      '잠금 화면을 볼 수 있는 사람은 누구나 미리보기를 읽을 수 있습니다.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '메시지 미리보기를 사용하려면 이 연결과 페어링된 서버 푸시가 필요하며, 서버가 미리보기를 지원해야 합니다. 위에서 페어링하거나 서버 푸시 플러그인을 업데이트하세요.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -17338,6 +17550,17 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ng_agent_browser_search_terms =>
       '에이전트 브라우저 webview 미리보기 클릭 입력 자동화';
+
+  @override
+  String get ng_auto_notifications_title => 'Android Auto 메시지 알림';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'Android Auto가 연결되어 있으면 이 휴대전화에서 Ares가 열려 있어도 답변이 차량으로 전송되어 읽어 주며, 음성으로 답장할 수 있습니다.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 자동차 운전 메시지 읽어주기 음성 답장 알림';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -21869,4 +22092,192 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       '할당량 부스터: 서버가 곧 초기화될 구독 모델로 전환해 할당량을 다 쓰거나 초기화될 때까지 높은 추론 수준으로 사용한 뒤 원래대로 돌아갈 수 있습니다. 더보기 › 서버 플러그인에서 설정하고, 모델 페이지에서 상태를 보거나 일시 중지하세요.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '유휴 상태일 때 실행';
+
+  @override
+  String get maint_queue_cta_cancel => '예약된 업데이트 취소';
+
+  @override
+  String get maint_queue_confirm_title => '유휴 상태일 때 업데이트를 실행할까요?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares가 5분마다 확인하여 실행 중인 작업이 없을 때 업데이트를 설치합니다(게이트웨이가 잠시 재시작됩니다). 업데이트 확인에 실패하면 자동으로 롤백됩니다. 대기열은 7일 후 만료되며 완료 후 자동으로 제거됩니다.';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '예약된 업데이트를 취소할까요?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      '서버에서 예약된 업데이트 작업을 제거할까요? 아직 중지되거나 변경된 내용은 없습니다.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      '업데이트 중 유휴 상태의 Voice 서비스도 잠시 중지한 뒤 다시 시작';
+
+  @override
+  String get maint_queue_badge_waiting => '유휴 대기 중';
+
+  @override
+  String get maint_queue_badge_running => '업데이트 중';
+
+  @override
+  String get maint_queue_badge_failed => '예약 업데이트 실패';
+
+  @override
+  String get maint_queue_badge_expired => '대기열 만료됨';
+
+  @override
+  String get maint_queue_badge_cancelled => '대기열 취소됨';
+
+  @override
+  String get maint_queue_waiting_title => '서버가 유휴 상태가 되기를 기다리는 중';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '서버가 5분마다 확인하며 실행 중인 작업이 없으면 자동으로 업데이트를 설치한 뒤 이 작업을 제거합니다.';
+
+  @override
+  String get maint_queue_running_body =>
+      '서버가 유휴 상태가 되어 지금 업데이트를 설치하고 있습니다. 잠시 후 상태를 다시 확인하세요.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '마지막 확인: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '대기 이유: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '만료: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '예약된 업데이트가 자동으로 완료되었고 예약 작업이 제거되었습니다.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '예약된 업데이트가 중단되었고 예약 작업이 제거되었습니다. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '예약된 업데이트가 7일 동안 유휴 시간을 찾지 못해 만료되었고 예약 작업이 제거되었습니다. 변경된 내용은 없습니다.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      '예약된 업데이트가 취소되었고 예약 작업이 제거되었습니다. 변경된 내용은 없습니다.';
+
+  @override
+  String get maint_queue_details_state => '대기열 상태';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '이제 서버 유지 관리에서 서버에 실행 중인 작업이 없을 때까지 기다렸다가 그룹 채팅 업데이트를 자동으로 설치할 수 있습니다.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '사이드바 바로 가기';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '더 보기와 설정 위에 있는 바로 가기 4개를 선택하세요. 사이드바에서 바로 가기를 길게 눌러도 됩니다.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '바로 가기 변경';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '더 보기와 설정은 항상 사이드바에 표시됩니다.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '기본값으로 재설정';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '바로 가기 $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title => '메시지마다 별도 말풍선';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '도구 호출 사이에 어시스턴트가 보내는 각 메시지를 자체 복사 버튼이 있는 별도 말풍선으로 표시합니다. 모두 복사는 답장의 ⋯ 메뉴에 있습니다.';
+
+  @override
+  String get ng_bubbles_copy_all => '모두 복사';
+
+  @override
+  String get ng_bubbles_more_actions => '추가 작업';
+
+  @override
+  String get ng_bubbles_react => '반응하기';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '좋아요';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '싫어요';
+
+  @override
+  String get ng_bubbles_reaction_done => '해결됨';
+
+  @override
+  String get ng_bubbles_reaction_looking => '확인 중';
+
+  @override
+  String get ng_bubbles_reaction_question => '질문';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '칸반이나 에이전트처럼 사이드바 바로 가기가 열 화면을 선택하세요. 바로 가기를 길게 누르거나 설정 › 채팅 및 세션으로 이동하세요.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '대시보드 로그인이 필요한 서버에서도 이제 \'유휴 상태일 때 실행\'이 표시됩니다.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      '채팅 도구 모음: 설정 › 채팅에서 아이콘으로 표시할 작업을 선택하세요. 선택하기 전에는 모두 메뉴에 있으며, 이전 레이아웃도 그곳에서 다시 켤 수 있습니다.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '서버 푸시 알림에 답변의 첫 부분을 표시할 수 있습니다. 설정 › 알림에서 메시지 미리 보기를 끄거나 잠금 화면에 표시하도록 허용할 수 있습니다.';
+
+  @override
+  String get whats_new_540_scroll =>
+      '스트리밍 중인 답변이 더 이상 깜박이지 않으며, 새 답변은 첫 줄에서 멈추고 최신으로 이동 버튼이 표시됩니다(설정 › 채팅).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '답변의 각 메시지를 별도 말풍선으로 표시하는 옵션이 생겼고(설정 › 모양), 이모지 반응은 이제 반응하기 버튼 하나에 모였습니다.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '소리 내어 읽기가 긴 답변에서 더 빨리 시작되고, 일시 중지와 재개가 가능하며, 읽고 있는 문장을 강조하고 실패한 이유를 알려 줍니다.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Hermes의 질문은 답할 때까지 화면에 남아 있고, 하위 에이전트 카드와 실행 중인 하위 에이전트가 더 이상 멈추지 않습니다.';
+
+  @override
+  String get whats_new_540_render =>
+      '[SILENT]만 있는 답변은 숨겨집니다. 수식 조판과 채팅 속 세션 링크를 위한 새 스위치가 추가되었습니다(설정 › 채팅).';
+
+  @override
+  String get whats_new_540_look =>
+      '새로운 시스템과 일치 강조 색상, 더 큰 터치 영역, 텍스트 크기에 맞춰 아이콘 크기를 조절하는 옵션이 추가되었고, 저장된 게이트웨이 이름을 바꿀 수 있습니다.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '내장 Tailscale을 사용하는 연결이 이제 채팅과 음성에 연결되며, Kanban 사용 불가 알림은 닫거나 끌 수 있습니다.';
+
+  @override
+  String get whats_new_540_car =>
+      '차량이 연결되어 있는 동안에는 휴대전화에서 Ares가 열려 있어도 답변이 차량으로 전달되어 소리 내어 읽힙니다(설정 › 알림).';
 }

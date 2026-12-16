@@ -5,13 +5,21 @@
 // migration.
 import 'package:flutter/material.dart';
 import '../core/agent_browser/agent_browser_platform.dart';
+import '../core/services/android_auto_notifications.dart';
+import '../core/render/latex_math_preference.dart';
 import '../core/services/notification_approval_authority.dart';
 import '../core/services/prompt_cache_ui_preference.dart';
+import '../core/services/read_aloud_preference.dart';
 import '../core/services/server_profile_switcher.dart';
 import '../core/services/theme_preference.dart';
 import '../core/services/turn_notification_service.dart'
     show WindowsToastTarget;
 import '../core/theme/hermes_theme.dart';
+import 'data/session_links.dart';
+import 'data/kanban_block_notice_setting.dart';
+import 'data/sidebar_attention_first_setting.dart';
+import 'data/sidebar_shortcuts.dart';
+import 'icon_scale.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A chat a notification tap asked NextGen to open, carrying its immutable
@@ -173,6 +181,15 @@ final ValueNotifier<NgHistoryLinePosition> nextGenHistoryLinePosition =
 /// uses the browser on its own computer. Default ON.
 final ValueNotifier<bool> nextGenHostBrowserInChat = ValueNotifier(true);
 
+/// Whether an assistant reply shows one bubble per message it sent between
+/// tool calls (with its own Copy) instead of one bubble per turn. Default
+/// OFF; loaded at startup by [NextGenPreferences.load].
+final ValueNotifier<bool> nextGenSeparateReplyBubbles = ValueNotifier(false);
+
+/// Whether a streaming reply stops at its first line once that line reaches
+/// the top of the chat, instead of following the newest text. Default ON.
+final ValueNotifier<bool> nextGenReplyStartInView = ValueNotifier(true);
+
 /// Whether the user has consented to Discover contacting public extension
 /// directories. Default OFF until the one-time notice is accepted.
 final ValueNotifier<bool> nextGenDiscoverNoticeAccepted = ValueNotifier(false);
@@ -197,6 +214,16 @@ class NextGenLook extends ChangeNotifier {
   /// Soft coloured light behind the top of each screen.
   bool glow;
 
+  /// "Match system": the accent follows the platform colour (#544).
+  bool matchSystem = false;
+
+  /// The platform accent seed once read; null where the platform has none.
+  Color? systemSeed;
+
+  void updateSystemSeed(Color? seed) {
+    if (seed != systemSeed) _apply(() => systemSeed = seed);
+  }
+
   void _apply(void Function() change) {
     change();
     notifyListeners();
@@ -213,12 +240,20 @@ abstract final class NextGenPreferences {
   static const wheelModelPickerKey = 'nextgen_wheel_model_picker';
   static const sidebarAgentsKey = 'nextgen_sidebar_agents';
   static const hostBrowserInChatKey = 'nextgen_host_browser_in_chat';
+  static const replyStartInViewKey = 'nextgen_reply_start_in_view';
   static const sidebarAgentsCollapsedKey = 'nextgen_sidebar_agents_collapsed';
   static const sidebarCollapsedAgentsKeyPrefix =
       'nextgen_sidebar_agents_folded.';
   static const discoverNoticeAcceptedKey = 'nextgen_discover_notice_accepted';
   static const starredModelsKey = 'nextgen_starred_models';
   static const recentModelsKey = 'nextgen_recent_models';
+  static const chatToolbarActionsKey = 'nextgen_chat_toolbar_actions';
+  static const chatToolbarCustomisableKey = 'nextgen_chat_toolbar_customisable';
+  static bool chatToolbarCustomisable(SharedPreferences prefs) =>
+      prefs.getBool(chatToolbarCustomisableKey) ?? true;
+  static const chatToolbarShowTitleKey = 'nextgen_chat_toolbar_show_title';
+  static bool chatToolbarShowTitle(SharedPreferences prefs) =>
+      prefs.getBool(chatToolbarShowTitleKey) ?? true;
   static const lastSessionKeyPrefix = 'nextgen_last_session.';
 
   /// The connection manager's saved-connection list.
@@ -283,6 +318,7 @@ abstract final class NextGenPreferences {
       _ => ThemeMode.system,
     };
     final rawAccent = prefs.getString(accentKey);
+    look.matchSystem = rawAccent == systemAccentValue;
     if (rawAccent != null) {
       look.accent = NgAccent.values.firstWhere(
         (a) => a.name == rawAccent,
@@ -301,11 +337,21 @@ abstract final class NextGenPreferences {
     look.glow = prefs.getBool(glowKey) ?? true;
     nextGenSidebarAgentsEnabled.value = showSidebarAgents(prefs);
     nextGenSidebarGroupsFirst.value = sidebarGroupsFirst(prefs);
+    loadSidebarShortcuts(prefs);
     nextGenHistoryLinePosition.value = historyLinePosition(prefs);
     nextGenHostBrowserInChat.value = hostBrowserInChat(prefs);
+    nextGenSeparateReplyBubbles.value = separateReplyBubbles(prefs);
+    nextGenReplyStartInView.value = replyStartInView(prefs);
+    nextGenKanbanBlockNotice.value = ngKanbanBlockNoticeEnabled(prefs);
+    nextGenSidebarAttentionFirst.value = ngSidebarAttentionFirstEnabled(prefs);
     nextGenDiscoverNoticeAccepted.value = discoverNoticeAccepted(prefs);
     AgentBrowserPlatform.enabledNotifier.value = agentBrowserEnabled(prefs);
     PromptCacheUiPreferenceStore.loadFromPrefs(prefs);
+    AndroidAutoNotifications.loadFromPrefs(prefs);
+    ReadAloudPreferenceStore.loadFromPrefs(prefs);
+    LatexMathPreference.loadFromPrefs(prefs);
+    NgSessionLinksPreference.loadFromPrefs(prefs);
+    NgIconScale.load(prefs);
   }
 
   static String? currentConnectionId(SharedPreferences prefs) =>
@@ -330,8 +376,23 @@ abstract final class NextGenPreferences {
     SharedPreferences prefs,
     NgAccent accent,
   ) async {
-    NextGenLook.instance._apply(() => NextGenLook.instance.accent = accent);
+    NextGenLook.instance._apply(() {
+      NextGenLook.instance.accent = accent;
+      NextGenLook.instance.matchSystem = false;
+    });
     await prefs.setString(accentKey, accent.name);
+  }
+
+  /// Stored in [accentKey]; builds without "Match system" read it as blue.
+  static const systemAccentValue = 'system';
+
+  /// Follows the platform accent; blue (the default) where there is none.
+  static Future<void> setMatchSystem(SharedPreferences prefs) async {
+    NextGenLook.instance._apply(() {
+      NextGenLook.instance.accent = NgAccent.blue;
+      NextGenLook.instance.matchSystem = true;
+    });
+    await prefs.setString(accentKey, systemAccentValue);
   }
 
   static Future<void> setPureBlack(SharedPreferences prefs, bool value) async {
@@ -412,6 +473,40 @@ abstract final class NextGenPreferences {
   ) async {
     nextGenHostBrowserInChat.value = value;
     await prefs.setBool(hostBrowserInChatKey, value);
+  }
+
+  static const separateReplyBubblesKey = 'nextgen_separate_reply_bubbles';
+
+  static bool separateReplyBubbles(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(separateReplyBubblesKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> setSeparateReplyBubbles(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenSeparateReplyBubbles.value = value;
+    await prefs.setBool(separateReplyBubblesKey, value);
+  }
+
+  static bool replyStartInView(SharedPreferences prefs) {
+    try {
+      return prefs.getBool(replyStartInViewKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> setReplyStartInView(
+    SharedPreferences prefs,
+    bool value,
+  ) async {
+    nextGenReplyStartInView.value = value;
+    await prefs.setBool(replyStartInViewKey, value);
   }
 
   static bool sidebarAgentsCollapsed(SharedPreferences prefs) {

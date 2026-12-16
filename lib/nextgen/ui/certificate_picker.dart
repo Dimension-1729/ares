@@ -267,6 +267,7 @@ class NgCertificateCard extends StatelessWidget {
                   obscure: true,
                   onSubmitted: (_) => controller.retryWithPassword(),
                   suffix: IconButton(
+                    tooltip: ngL.ng_continue,
                     icon: const Icon(Icons.arrow_forward),
                     onPressed: controller.retryWithPassword,
                   ),

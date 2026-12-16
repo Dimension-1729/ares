@@ -123,7 +123,18 @@ void main() {
             'Every baseline control has a live category host in its intended experience',
       );
       await openSettingsCategory(tester, 'chat');
-      await tester.tap(find.byKey(const ValueKey('ng-reopen-chat')));
+      final reopen = find.byKey(const ValueKey('ng-reopen-chat'));
+      await tester.scrollUntilVisible(
+        reopen,
+        180,
+        scrollable: find.descendant(
+          of: find.byKey(const ValueKey('settings-list-chat')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(reopen.hitTestable(), findsOneWidget);
+      await tester.tap(reopen);
       await tester.pumpAndSettle();
       expect(prefs.getBool(NextGenPreferences.reopenKey), isFalse);
       expect(prefs.getString('verbose_mode'), isNull);

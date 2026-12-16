@@ -11,6 +11,7 @@ import '../../core/services/chat_kanban_dock.dart';
 import '../../core/widgets/kanban_dock.dart';
 import '../../core/widgets/keyboard_room.dart';
 import '../data/chat_controller.dart';
+import '../data/kanban_block_notice_setting.dart';
 import '../data/session_control.dart';
 import '../nextgen_l10n.dart';
 import '../nextgen_preferences.dart';
@@ -127,7 +128,7 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
     final kanban = widget.kanban;
     if (kanban == null) return _build(context, null);
     return ListenableBuilder(
-      listenable: kanban,
+      listenable: Listenable.merge([kanban, nextGenKanbanBlockNotice]),
       builder: (context, _) => _build(context, kanban),
     );
   }
@@ -144,13 +145,16 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
       if (agents.isNotEmpty) _subagentSection(c, agents),
       if (todos != null && todos.items.isNotEmpty) _taskSection(c, todos),
       if (kanban != null && cards.isNotEmpty) _kanbanSection(c, kanban, cards),
-      if (kanban?.block case final block? when cards.isEmpty)
+      if (kanban?.blockNotice case final block?
+          when cards.isEmpty && nextGenKanbanBlockNotice.value)
         Padding(
           key: const ValueKey('ng-dock-kanban-unavailable'),
-          padding: const EdgeInsets.all(10),
-          child: Text(
-            kanbanBlockReason(ngL, block),
+          padding: const EdgeInsetsDirectional.only(start: 10),
+          child: KanbanBlockNotice(
+            text: kanbanBlockReason(ngL, block),
             style: NgType.caption.copyWith(color: c.text3),
+            iconColor: c.text3,
+            onDismiss: kanban!.dismissBlockNotice,
           ),
         ),
     ];
@@ -560,6 +564,7 @@ class _NgDockState extends State<NgDock> with KanbanDockAttachment<NgDock> {
         style: style,
         onOpen: widget.onOpenKanbanCard ?? (_) {},
         onShowAll: widget.onShowAllKanban ?? () {},
+        showBlockNotice: nextGenKanbanBlockNotice.value,
       ),
     );
   }
@@ -750,7 +755,9 @@ class _TeamDots extends StatelessWidget {
             margin: const EdgeInsets.only(right: 3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: _subagentColor(c, a.status),
+              color: a.completionUnverified
+                  ? c.text3
+                  : _subagentColor(c, a.status),
             ),
           ),
         if (extra > 0)
@@ -809,9 +816,9 @@ class _SubagentRowState extends State<_SubagentRow> {
       ),
       NgSubagentStatus.queued => Icon(Icons.schedule, size: 15, color: c.text3),
       NgSubagentStatus.done => Icon(
-        Icons.check_circle,
+        a.completionUnverified ? Icons.help_outline : Icons.check_circle,
         size: 15,
-        color: c.success,
+        color: a.completionUnverified ? c.text3 : c.success,
       ),
       NgSubagentStatus.failed => Icon(
         Icons.error_outline,
@@ -825,6 +832,7 @@ class _SubagentRowState extends State<_SubagentRow> {
       ),
     };
     final line = switch (a.status) {
+      _ when a.completionUnverified => ngL.ng_cards_subagent_status_unverified,
       NgSubagentStatus.queued => ngL.ng_subagent_queued,
       NgSubagentStatus.running => a.current ?? ngL.ng_subagent_starting,
       _ => a.summary ?? a.current ?? ngSubagentStatusLabel(a.status),
@@ -856,7 +864,7 @@ class _SubagentRowState extends State<_SubagentRow> {
                 const SizedBox(height: 2),
                 Text(
                   line,
-                  maxLines: 1,
+                  maxLines: a.completionUnverified ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: NgType.caption.copyWith(color: c.text2),
                 ),

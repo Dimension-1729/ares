@@ -1721,6 +1721,7 @@ class _DesktopLogsSheetState extends State<_DesktopLogsSheet> {
                   ),
                   if (text.isNotEmpty)
                     IconButton(
+                      tooltip: ngL.ng_copy,
                       icon: const Icon(Icons.copy_rounded, size: 18),
                       onPressed: () {
                         unawaited(Clipboard.setData(ClipboardData(text: text)));

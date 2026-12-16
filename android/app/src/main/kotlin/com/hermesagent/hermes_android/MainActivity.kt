@@ -155,6 +155,7 @@ class MainActivity : FlutterActivity() {
                     }
                     "unpair" -> { ConnectorPush.unpair(this); result.success(ConnectorPush.status(this)) }
                     "takeTap" -> result.success(ConnectorPush.takeTap())
+                    "cancelVisible" -> { ConnectorPush.cancelAll(this); result.success(null) }
                     else -> result.notImplemented()
                 }
             } catch (e: MobilePushTransport.Failure) {

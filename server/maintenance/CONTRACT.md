@@ -60,8 +60,8 @@ completion checks.
   `3495ad50f2a15193cc81de0ad2e77ff4ead62062`
 - Payload SHA-256 (`schema: 2`, canonical manifest 1,079,119 bytes):
   `b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6`
-- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 540,438 bytes):
-  `dbcff1279ed7e620c6b57ffb5549e64017d55e05db7e9f34279e0255f8d783e6`
+- Embedded runner SHA-256 (`server/maintenance/embedded-runner.py`, 616,833 bytes):
+  `15c94a996af6d6e375acf7132b812b632cda0ab49000c8ae354342b111881707`
 - Frozen embedded readiness checker (`server/maintenance/operator_readiness.py`):
   `eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e`
 
@@ -82,12 +82,21 @@ application publication is implied by these receipts.
 - Core maintenance is not a plugin. The opt-in fresh, side-by-side managed-server
   installer remains a different flow; its distribution pins are independent.
 - SSH receives only typed `inspect`/`stage`/`stageWithVoice`/`apply`/`activate`/
-  `rollback`/`activateRollback`/`restoreVoice`/`reconcileVoice`/`receipt`/`renew` operations and
+  `rollback`/`activateRollback`/`restoreVoice`/`reconcileVoice`/`receipt`/`renew`/
+  `queueWhenIdle`/`queueWhenIdleWithVoice`/`cancelQueue` operations and
   a v4 action UUID. No UI-supplied command, profile, URL, ref, PID, or path.
   The normal no-Voice path remains the exact 7 original operations; optional
   Voice cooperation requires read-only `inspect` proving known idle `voice`,
-  explicit checkbox + confirmation (`stageWithVoice`), and separate typed
-  `restoreVoice` after verified activation, rollback, or cancel.
+  explicit checkbox + confirmation (`stageWithVoice` or `queueWhenIdleWithVoice`),
+  and separate typed `restoreVoice` after verified activation, rollback, or cancel.
+  Queued idle execution runs via ONE per-user scheduler job
+  (`ai.hermes.ares-maintenance-queue`, 5-minute interval, 7-day expiry) that
+  invokes the hash-verified copied runner with internal `queueTick <uuid> --scheduled`
+  (rejected over SSH / `OPERATIONS`), executes the unchanged canonical
+  `stage`/`stageWithVoice` -> `apply` -> `activate` (-> `restoreVoice`) path
+  (or consented `rollback` -> `activateRollback` on activation failure), and
+  uninstalls itself on every terminal outcome (`done`, `failed`, `expired`,
+  `cancelled`).
 - Before connecting, the embedded runner is checked against its pinned SHA-256.
   The existing SSH dialog and dartssh2 host-key verification are reused. For
   dartssh2 4.1.0 the callback receives UTF-8 `SHA256:<unpadded base64>`, not raw

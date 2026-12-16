@@ -1,0 +1,2 @@
+Sidebar shortcuts: choose what the four shortcuts above More and Settings open, such as Kanban, Agents, Projects or Memory. Long-press a shortcut, or use Settings, then Chat & sessions.
+Run when idle: Server maintenance can wait until your server has nothing running, then install the group-chat update by itself, roll back if it fails its check, and remove the job. It also works when your server's dashboard needs sign-in.

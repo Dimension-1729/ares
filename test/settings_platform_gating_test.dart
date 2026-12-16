@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/parked_automotive.dart';
 import 'package:hermes_android/core/settings/settings_browser.dart';
+import 'package:hermes_android/core/widgets/background_work_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'support/settings_fixture.dart';
 
@@ -29,6 +30,18 @@ void main() {
       // ng.notifications and omits Classic UnifiedPush notifications.push.
       expect(ids.contains('notifications.push'), isFalse);
       expect(ids.contains('background'), android);
+      if (android) {
+        final background = browser.items.singleWhere(
+          (item) => item.id == 'background',
+        );
+        final widget =
+            background.builder(tester.element(find.byType(SettingsBrowser)))
+                as BackgroundWorkSettings;
+        expect(
+          widget.pushSettings,
+          isParkedAutomotive ? null : BackgroundPushSettings.connector,
+        );
+      }
       expect(ids.contains('voice.reply'), !isParkedAutomotive);
       expect(ids.contains('voice.gateway'), !isParkedAutomotive);
       expect(ids.contains('ng.notifications'), !isParkedAutomotive);

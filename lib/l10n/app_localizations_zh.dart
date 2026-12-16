@@ -153,6 +153,74 @@ class AppLocalizationsZh extends AppLocalizations {
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
+  String get ng_chat_toolbar_actions => '聊天工具栏';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
+
+  @override
+  String get ng_shell_toolbar_show_title => '在工具栏中显示聊天标题';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在添加工具图标前为标题保留空间。关闭后图标可以使用该空间。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自定义的聊天工具栏';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
+
+  @override
+  String get ng_shell_scale_icons => '图标随文字大小缩放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字变大时，图标及其点按区域也会随之变大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '显示密码';
+
+  @override
+  String get ng_shell_hide_password => '隐藏密码';
+
+  @override
+  String get ng_shell_show_token => '显示令牌';
+
+  @override
+  String get ng_shell_hide_token => '隐藏令牌';
+
+  @override
+  String get ng_shell_star_model => '为模型加星标';
+
+  @override
+  String get ng_shell_unstar_model => '取消星标';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任务链接';
+
+  @override
+  String get ng_shell_gateway_label => '名称';
+
+  @override
+  String get ng_shell_gateway_label_hint => '显示在网关列表和切换器中。仅此手机使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_label_required => '请输入名称';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他网关使用此名称。可以保留，但它们看起来会一样。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '无法保存新名称。请重试。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -202,6 +270,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get workers_unattached => '仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。';
+
+  @override
+  String get ng_cards_workers_stale => '读取此列表后，聊天或连接已发生变化。点按刷新重新加载。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '网关为此聊天报告了不同的会话、配置文件或文件夹。点按刷新；如果仍然出现，请重新打开聊天。';
 
   @override
   String get slash_local_arguments => '此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。';
@@ -4541,6 +4616,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '请检查地址、VPN 或 Tailscale 连接。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '此连接的内置 Tailscale 未运行，因此 Ares 没有尝试普通网络。请在“设置 → 连接”中重新启动它。';
+
+  @override
   String get ng_not_checked_yet => '尚未检查。';
 
   @override
@@ -5451,6 +5530,35 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_highlight_replies_hint => '突出显示未读回复和更新。输入或批准请求以及运行指示始终可见。';
 
   @override
+  String get ng_render_typeset_maths => '排版数学公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '将回复中的 \$…\$ 和 \$\$…\$\$ 显示为排版后的公式。关闭后按原样显示源码。';
+
+  @override
+  String get ng_render_session_links => '在聊天中打开会话链接';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '让回复中的 @session: 提及和会话链接可点按。它们只会在当前网关和配置文件中打开。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '此会话属于 $profile 配置文件。请切换到该配置文件后再打开。';
+  }
+
+  @override
+  String get ng_render_session_not_available => '此会话暂不可用。如果它仍在运行，请在结束后重试。';
+
+  @override
+  String get ng_scroll_reply_start_title => '保持新回复的开头可见';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '回复输出期间，当第一行到达顶部时停止跟随，以便从头阅读。关闭后会一直跟随到回复末尾。';
+
+  @override
   String get ng_bubbles_title => '智能体气泡';
 
   @override
@@ -5907,6 +6015,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_accent => '强调色';
 
   @override
+  String get ng_misc_accent_match_system => '跟随系统颜色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此处无法使用“跟随系统颜色”：此设备不提供系统颜色，因此使用默认强调色。';
+
+  @override
   String get ng_pure_black => '纯黑';
 
   @override
@@ -6254,6 +6369,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_subagent_starting => '啟動中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 状态未验证，实时状态不可用';
+
+  @override
   String get ng_subagent_running => '執行中';
 
   @override
@@ -6324,6 +6442,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_keep_running_hint => '在背景保持連線，直到回覆完成，並顯示一則靜音通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 关闭时的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。';
 
   @override
   String get ng_battery_settings => '電池最佳化';
@@ -7681,6 +7806,43 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider 未在 $seconds 秒内响应，朗读已停止';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '无法连接 $provider 进行朗读。请检查此设备的网络连接。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider 拒绝了语音 API 密钥（HTTP $status）。请检查 Hermes 服务器上的密钥。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider 正在限制语音请求（HTTP 429）。请稍后再试。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快开始朗读';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
+
+  @override
+  String get ng_voice_highlight_title => '高亮正在朗读的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗读较长的回复时，在其下方显示正在朗读的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '正在监听（“$phrase”）';
   }
@@ -8073,6 +8235,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_kanban_block_stale => '连接已更改。请重新打开此聊天，以查看卡片的实时状态。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隐藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 不可用时提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
+
+  @override
+  String get ng_sidebar_attention_first_title => '优先显示需要你处理的聊天';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '在侧边栏中，将等待批准或回答的聊天排在最前，并说明各自需要什么。';
 
   @override
   String get ng_bots_tab_roster => '名单';
@@ -15835,6 +16014,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '在通知中顯示訊息預覽';
+
+  @override
+  String get ng_push_previews_off_hint => '通知只會提示有新的活動，不含任何訊息內容。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知會顯示每則完成回覆的前 240 個字元。只有你的 Hermes 伺服器和這支手機能讀取內容。';
+
+  @override
+  String get ng_push_previews_lock_title => '在鎖定畫面上顯示預覽';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '鎖定畫面只會顯示有新的活動。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => '任何能看到你鎖定畫面的人都能讀取預覽。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '訊息預覽需要與此連線配對、且伺服器支援預覽的伺服器推播。請在上方配對，或更新伺服器推播外掛。';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -16963,6 +17165,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
+
+  @override
+  String get ng_auto_notifications_title => 'Android Auto 消息通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      '连接 Android Auto 时，即使在此手机上打开了 Ares，回复也会发送到车上朗读，并可语音回复。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 汽车 驾驶 消息 朗读 语音回复 通知';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -21384,6 +21597,189 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       '配额加速器：服务器可以切换到额度即将重置的订阅模型，以高推理强度使用它，直到额度用完或重置，然后再切换回来。在“更多”›“服务器插件”中设置，并在模型页面查看或暂停。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '空闲时运行';
+
+  @override
+  String get maint_queue_cta_cancel => '取消排队更新';
+
+  @override
+  String get maint_queue_confirm_title => '空闲时运行更新？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares 将每 5 分钟检查一次，在没有任何任务运行时自动安装更新（网关会短暂重启）。若更新检查失败，系统会自动回滚。该队列将在 7 天后过期，并在完成后自动移除自身。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '取消排队更新？';
+
+  @override
+  String get maint_queue_confirm_cancel_body => '从服务器上移除计划更新任务？目前未停止或更改任何内容。';
+
+  @override
+  String get maint_queue_voice_checkbox => '更新时也暂停空闲的 Voice 服务，完成后再重新启动';
+
+  @override
+  String get maint_queue_badge_waiting => '等待空闲';
+
+  @override
+  String get maint_queue_badge_running => '正在更新';
+
+  @override
+  String get maint_queue_badge_failed => '排队更新失败';
+
+  @override
+  String get maint_queue_badge_expired => '队列已过期';
+
+  @override
+  String get maint_queue_badge_cancelled => '队列已取消';
+
+  @override
+  String get maint_queue_waiting_title => '正在等待服务器空闲';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '服务器每 5 分钟检查一次，在没有任何任务运行时会自动安装更新，随后移除此任务。';
+
+  @override
+  String get maint_queue_running_body => '服务器已空闲，正在安装更新。请稍后再次检查状态。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '上次检查：$time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '等待原因：$reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '过期时间：$time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '排队更新已自动完成，并移除了计划任务。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '排队更新已停止，并移除了计划任务。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '排队更新在 7 天内未等到空闲窗口而过期，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_outcome_cancelled => '排队更新已取消，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_details_state => '队列状态';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '侧边栏快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '选择“更多”和“设置”上方的四个快捷方式。也可以在侧边栏中长按快捷方式进行更改。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '更改快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '“更多”和“设置”始终保留在侧边栏中。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '恢复默认';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '快捷方式 $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title => '每条消息使用单独气泡';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '将助手在工具调用之间发送的每条消息显示在单独的气泡中，并各自带有复制按钮。“全部复制”仍在回复的 ⋯ 菜单中。';
+
+  @override
+  String get ng_bubbles_copy_all => '全部复制';
+
+  @override
+  String get ng_bubbles_more_actions => '更多操作';
+
+  @override
+  String get ng_bubbles_react => '回应';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '赞';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '踩';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解决';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑问';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '仪表盘需要登录的服务器现在也会显示“空闲时运行”。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      '聊天工具栏：可在 设置 › 聊天 中选择哪些操作显示为图标。在你选择之前，它们都在菜单中；也可以在那里重新启用旧布局。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '服务器推送通知可以显示回复的开头。可在 设置 › 通知 中关闭消息预览，或允许在锁定屏幕上显示。';
+
+  @override
+  String get whats_new_540_scroll =>
+      '回复在流式输出时不再闪烁，新回复会停在第一行，并显示“跳至最新”按钮（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '可选为回复中的每条消息使用单独的气泡（设置 › 外观），表情回应现在收在一个“回应”按钮后面。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '朗读在长回复上开始得更快，可以暂停和继续，会高亮正在朗读的句子，并说明失败原因。';
+
+  @override
+  String get whats_new_540_questions =>
+      '来自 Hermes 的问题会一直留在屏幕上直到你回答，子代理卡片和运行中的子代理也不会再卡住。';
+
+  @override
+  String get whats_new_540_render =>
+      '只包含 [SILENT] 的回复会被隐藏。新增数学公式排版和聊天中会话链接的开关（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新增“跟随系统颜色”强调色、更大的触控区域、图标随文字大小缩放的选项，并可重命名已保存的网关。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '使用内置 Tailscale 的连接现在可以用于聊天和语音，Kanban 不可用提示也可以关闭或停用。';
+
+  @override
+  String get whats_new_540_car => '车辆连接期间，即使手机上开着 Ares，回复也会发送到车上朗读（设置 › 通知）。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -21535,6 +21931,74 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '无法播放此音频。格式或编解码器可能不受支持，或超出了预览大小限制。请重试，或保存、分享原始文件。';
 
   @override
+  String get ng_chat_toolbar_actions => '聊天工具栏';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '选择要显示的图标。其他可用工具仍在菜单中。';
+
+  @override
+  String get ng_shell_toolbar_show_title => '在工具栏中显示聊天标题';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在添加工具图标前为标题保留空间。关闭后图标可以使用该空间。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自定义的聊天工具栏';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方选择图标。关闭后，只要放得下，每个可用工具都会像以前一样显示为图标。';
+
+  @override
+  String get ng_shell_scale_icons => '图标随文字大小缩放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字变大时，图标及其点按区域也会随之变大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '显示密码';
+
+  @override
+  String get ng_shell_hide_password => '隐藏密码';
+
+  @override
+  String get ng_shell_show_token => '显示令牌';
+
+  @override
+  String get ng_shell_hide_token => '隐藏令牌';
+
+  @override
+  String get ng_shell_star_model => '为模型加星标';
+
+  @override
+  String get ng_shell_unstar_model => '取消星标';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任务链接';
+
+  @override
+  String get ng_shell_gateway_label => '名称';
+
+  @override
+  String get ng_shell_gateway_label_hint => '显示在网关列表和切换器中。仅此手机使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重命名网关';
+
+  @override
+  String get ng_shell_gateway_label_required => '请输入名称';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他网关使用此名称。可以保留，但它们看起来会一样。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '无法保存新名称。请重试。';
+
+  @override
   String get attachment_audio_seek => '音频位置';
 
   @override
@@ -21584,6 +22048,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get workers_unattached => '仅显示数量。要向子代理发送指令，请在已连接的上级对话中选择“运行中的子代理”。';
+
+  @override
+  String get ng_cards_workers_stale => '读取此列表后，聊天或连接已发生变化。点按刷新重新加载。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '网关为此聊天报告了不同的会话、配置文件或文件夹。点按刷新；如果仍然出现，请重新打开聊天。';
 
   @override
   String get slash_local_arguments => '此处的快捷命令不支持参数。请使用应用中的控件；草稿已保留。';
@@ -25923,6 +26394,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '请检查地址、VPN 或 Tailscale 连接。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '此连接的内置 Tailscale 未运行，因此 Ares 没有尝试普通网络。请在“设置 → 连接”中重新启动它。';
+
+  @override
   String get ng_not_checked_yet => '尚未检查。';
 
   @override
@@ -26833,6 +27308,35 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_highlight_replies_hint => '突出显示未读回复和更新。输入或批准请求以及运行指示始终可见。';
 
   @override
+  String get ng_render_typeset_maths => '排版数学公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '将回复中的 \$…\$ 和 \$\$…\$\$ 显示为排版后的公式。关闭后按原样显示源码。';
+
+  @override
+  String get ng_render_session_links => '在聊天中打开会话链接';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '让回复中的 @session: 提及和会话链接可点按。它们只会在当前网关和配置文件中打开。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '此会话属于 $profile 配置文件。请切换到该配置文件后再打开。';
+  }
+
+  @override
+  String get ng_render_session_not_available => '此会话暂不可用。如果它仍在运行，请在结束后重试。';
+
+  @override
+  String get ng_scroll_reply_start_title => '保持新回复的开头可见';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '回复输出期间，当第一行到达顶部时停止跟随，以便从头阅读。关闭后会一直跟随到回复末尾。';
+
+  @override
   String get ng_bubbles_title => '智能体气泡';
 
   @override
@@ -27289,6 +27793,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_accent => '强调色';
 
   @override
+  String get ng_misc_accent_match_system => '跟随系统颜色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此处无法使用“跟随系统颜色”：此设备不提供系统颜色，因此使用默认强调色。';
+
+  @override
   String get ng_pure_black => '纯黑';
 
   @override
@@ -27636,6 +28147,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_subagent_starting => '启动中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 状态未验证，实时状态不可用';
+
+  @override
   String get ng_subagent_running => '运行中';
 
   @override
@@ -27706,6 +28220,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_keep_running_hint => '在后台保持连接，直到回复完成，并显示一条静默通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 关闭时的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方开关只会让你已开始的回复继续进行。若要在 Ares 关闭后收到通知，请在“通知”中设置服务器推送。';
 
   @override
   String get ng_battery_settings => '电池优化';
@@ -29063,6 +29584,43 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider 未在 $seconds 秒内响应，朗读已停止';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '无法连接 $provider 进行朗读。请检查此设备的网络连接。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider 拒绝了语音 API 密钥（HTTP $status）。请检查 Hermes 服务器上的密钥。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider 正在限制语音请求（HTTP 429）。请稍后再试。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快开始朗读';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗读较长的回复，在准备其余内容时就开始播放';
+
+  @override
+  String get ng_voice_highlight_title => '高亮正在朗读的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗读较长的回复时，在其下方显示正在朗读的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '正在监听（“$phrase”）';
   }
@@ -29455,6 +30013,23 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_kanban_block_stale => '连接已更改。请重新打开此聊天，以查看卡片的实时状态。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隐藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 不可用时提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中显示一行说明，解释 Kanban 卡片状态为何不是实时的。';
+
+  @override
+  String get ng_sidebar_attention_first_title => '优先显示需要你处理的聊天';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '在侧边栏中，将等待批准或回答的聊天排在最前，并说明各自需要什么。';
 
   @override
   String get ng_bots_tab_roster => '名单';
@@ -37217,6 +37792,29 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '在通知中显示消息预览';
+
+  @override
+  String get ng_push_previews_off_hint => '通知只会提示有新的活动，不含任何消息内容。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知会显示每条完成回复的前 240 个字符。只有你的 Hermes 服务器和这部手机能读取内容。';
+
+  @override
+  String get ng_push_previews_lock_title => '在锁定屏幕上显示预览';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '锁定屏幕只会显示有新的活动。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => '任何能看到你锁定屏幕的人都能读取预览。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '消息预览需要与此连接配对、且服务器支持预览的服务器推送。请在上方配对，或更新服务器推送插件。';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -38345,6 +38943,17 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_agent_browser_search_terms => '智能体 浏览器 webview 预览 点击 输入 自动化';
+
+  @override
+  String get ng_auto_notifications_title => 'Android Auto 消息通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      '连接 Android Auto 时，即使在此手机上打开了 Ares，回复也会发送到车上朗读，并可语音回复。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 汽车 驾驶 消息 朗读 语音回复 通知';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -42766,6 +43375,189 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_538_quota_booster =>
       '配额加速器：服务器可以切换到额度即将重置的订阅模型，以高推理强度使用它，直到额度用完或重置，然后再切换回来。在“更多”›“服务器插件”中设置，并在模型页面查看或暂停。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '空闲时运行';
+
+  @override
+  String get maint_queue_cta_cancel => '取消排队更新';
+
+  @override
+  String get maint_queue_confirm_title => '空闲时运行更新？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares 将每 5 分钟检查一次，在没有任何任务运行时自动安装更新（网关会短暂重启）。若更新检查失败，系统会自动回滚。该队列将在 7 天后过期，并在完成后自动移除自身。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '取消排队更新？';
+
+  @override
+  String get maint_queue_confirm_cancel_body => '从服务器上移除计划更新任务？目前未停止或更改任何内容。';
+
+  @override
+  String get maint_queue_voice_checkbox => '更新时也暂停空闲的 Voice 服务，完成后再重新启动';
+
+  @override
+  String get maint_queue_badge_waiting => '等待空闲';
+
+  @override
+  String get maint_queue_badge_running => '正在更新';
+
+  @override
+  String get maint_queue_badge_failed => '排队更新失败';
+
+  @override
+  String get maint_queue_badge_expired => '队列已过期';
+
+  @override
+  String get maint_queue_badge_cancelled => '队列已取消';
+
+  @override
+  String get maint_queue_waiting_title => '正在等待服务器空闲';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '服务器每 5 分钟检查一次，在没有任何任务运行时会自动安装更新，随后移除此任务。';
+
+  @override
+  String get maint_queue_running_body => '服务器已空闲，正在安装更新。请稍后再次检查状态。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '上次检查：$time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '等待原因：$reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '过期时间：$time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '排队更新已自动完成，并移除了计划任务。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '排队更新已停止，并移除了计划任务。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '排队更新在 7 天内未等到空闲窗口而过期，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_outcome_cancelled => '排队更新已取消，并移除了计划任务。未做任何更改。';
+
+  @override
+  String get maint_queue_details_state => '队列状态';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '服务器维护现在可以等待并在服务器没有任何运行任务时自动安装群聊更新。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '侧边栏快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '选择“更多”和“设置”上方的四个快捷方式。也可以在侧边栏中长按快捷方式进行更改。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '更改快捷方式';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '“更多”和“设置”始终保留在侧边栏中。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '恢复默认';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '快捷方式 $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title => '每条消息使用单独气泡';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '将助手在工具调用之间发送的每条消息显示在单独的气泡中，并各自带有复制按钮。“全部复制”仍在回复的 ⋯ 菜单中。';
+
+  @override
+  String get ng_bubbles_copy_all => '全部复制';
+
+  @override
+  String get ng_bubbles_more_actions => '更多操作';
+
+  @override
+  String get ng_bubbles_react => '回应';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '赞';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '踩';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解决';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑问';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '选择侧边栏快捷方式要打开的页面，例如看板或智能体：长按快捷方式，或前往 设置 › 聊天与会话。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '仪表盘需要登录的服务器现在也会显示“空闲时运行”。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      '聊天工具栏：可在 设置 › 聊天 中选择哪些操作显示为图标。在你选择之前，它们都在菜单中；也可以在那里重新启用旧布局。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '服务器推送通知可以显示回复的开头。可在 设置 › 通知 中关闭消息预览，或允许在锁定屏幕上显示。';
+
+  @override
+  String get whats_new_540_scroll =>
+      '回复在流式输出时不再闪烁，新回复会停在第一行，并显示“跳至最新”按钮（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '可选为回复中的每条消息使用单独的气泡（设置 › 外观），表情回应现在收在一个“回应”按钮后面。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '朗读在长回复上开始得更快，可以暂停和继续，会高亮正在朗读的句子，并说明失败原因。';
+
+  @override
+  String get whats_new_540_questions =>
+      '来自 Hermes 的问题会一直留在屏幕上直到你回答，子代理卡片和运行中的子代理也不会再卡住。';
+
+  @override
+  String get whats_new_540_render =>
+      '只包含 [SILENT] 的回复会被隐藏。新增数学公式排版和聊天中会话链接的开关（设置 › 聊天）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新增“跟随系统颜色”强调色、更大的触控区域、图标随文字大小缩放的选项，并可重命名已保存的网关。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '使用内置 Tailscale 的连接现在可以用于聊天和语音，Kanban 不可用提示也可以关闭或停用。';
+
+  @override
+  String get whats_new_540_car => '车辆连接期间，即使手机上开着 Ares，回复也会发送到车上朗读（设置 › 通知）。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -42917,6 +43709,74 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '無法播放此音訊。格式或編解碼器可能不受支援，或超出了預覽大小限制。請重試，或儲存、分享原始檔案。';
 
   @override
+  String get ng_chat_toolbar_actions => '聊天工具列';
+
+  @override
+  String get ng_chat_toolbar_actions_hint => '選擇要顯示的圖示。其他可用工具仍在選單中。';
+
+  @override
+  String get ng_shell_toolbar_show_title => '在工具列中顯示聊天標題';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      '在加入工具圖示前為標題保留空間。關閉後圖示可以使用該空間。';
+
+  @override
+  String get ng_shell_toolbar_customisable => '可自訂的聊天工具列';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '在下方選擇圖示。關閉後，只要放得下，每個可用工具都會像以前一樣顯示為圖示。';
+
+  @override
+  String get ng_shell_scale_icons => '圖示隨文字大小縮放';
+
+  @override
+  String get ng_shell_scale_icons_hint => '文字變大時，圖示及其點按區域也會隨之變大，最多 1.3 倍。';
+
+  @override
+  String get ng_shell_show_password => '顯示密碼';
+
+  @override
+  String get ng_shell_hide_password => '隱藏密碼';
+
+  @override
+  String get ng_shell_show_token => '顯示權杖';
+
+  @override
+  String get ng_shell_hide_token => '隱藏權杖';
+
+  @override
+  String get ng_shell_star_model => '為模型加上星號';
+
+  @override
+  String get ng_shell_unstar_model => '取消星號';
+
+  @override
+  String get ng_shell_remove_parent_link => '移除父任務連結';
+
+  @override
+  String get ng_shell_gateway_label => '名稱';
+
+  @override
+  String get ng_shell_gateway_label_hint => '顯示在閘道清單和切換器中。只有這支手機使用。';
+
+  @override
+  String get ng_shell_gateway_rename => '重新命名閘道';
+
+  @override
+  String get ng_shell_gateway_rename_title => '重新命名閘道';
+
+  @override
+  String get ng_shell_gateway_label_required => '請輸入名稱';
+
+  @override
+  String get ng_shell_gateway_label_duplicate => '已有其他閘道使用此名稱。可以保留，但它們看起來會一樣。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '無法儲存新名稱。請再試一次。';
+
+  @override
   String get attachment_audio_seek => '音訊位置';
 
   @override
@@ -42966,6 +43826,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get workers_unattached => '僅顯示數量。若要引導工作者，請在其所屬的上層聊天中選擇「即時工作者」。';
+
+  @override
+  String get ng_cards_workers_stale => '讀取此清單後，聊天或連線已變更。點按重新整理以再次載入。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      '閘道為此聊天回報了不同的工作階段、設定檔或資料夾。點按重新整理；如果持續發生，請重新開啟聊天。';
 
   @override
   String get slash_local_arguments => '此處的快捷指令不支援參數。請使用應用程式中的控制項；草稿已保留。';
@@ -47306,6 +48173,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '請檢查位址、VPN 或 Tailscale 連線。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      '此連線的內建 Tailscale 未執行，因此 Ares 沒有嘗試一般網路。請在「設定 → 連線」中重新啟動它。';
+
+  @override
   String get ng_not_checked_yet => '尚未檢查。';
 
   @override
@@ -48215,6 +49086,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_highlight_replies_hint => '醒目顯示未讀回覆與更新。輸入或核准要求以及執行中指示會一直顯示。';
 
   @override
+  String get ng_render_typeset_maths => '排版數學公式（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '將回覆中的 \$…\$ 和 \$\$…\$\$ 顯示為排版後的公式。關閉後按原樣顯示原始碼。';
+
+  @override
+  String get ng_render_session_links => '在聊天中開啟工作階段連結';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '讓回覆中的 @session: 提及和工作階段連結可點按。它們只會在目前的閘道和設定檔中開啟。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return '此工作階段屬於 $profile 設定檔。請切換到該設定檔後再開啟。';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      '此工作階段暫時無法使用。如果它仍在執行，請在結束後再試一次。';
+
+  @override
+  String get ng_scroll_reply_start_title => '保持新回覆的開頭可見';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '回覆輸出期間，當第一行到達頂端時停止跟隨，以便從頭閱讀。關閉後會一直跟隨到回覆結尾。';
+
+  @override
   String get ng_bubbles_title => '智慧體氣泡';
 
   @override
@@ -48671,6 +49572,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_accent => '強調色';
 
   @override
+  String get ng_misc_accent_match_system => '跟隨系統顏色';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      '此處無法使用「跟隨系統顏色」：此裝置不提供系統顏色，因此使用預設強調色。';
+
+  @override
   String get ng_pure_black => '純黑';
 
   @override
@@ -49018,6 +49926,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_subagent_starting => '啟動中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '已完成 · 狀態未驗證，即時狀態無法使用';
+
+  @override
   String get ng_subagent_running => '執行中';
 
   @override
@@ -49089,6 +50000,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_keep_running_hint => '在背景保持連線，直到回覆完成，並顯示一條靜默通知';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares 關閉時的通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上方開關只會讓你已開始的回覆繼續進行。若要在 Ares 關閉後收到通知，請在「通知」中設定伺服器推播。';
 
   @override
   String get ng_battery_settings => '電池優化';
@@ -50451,6 +51369,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider 未在 $seconds 秒內回應，朗讀已停止';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '無法連線至 $provider 進行朗讀。請檢查此裝置的網路連線。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider 拒絕了語音 API 金鑰（HTTP $status）。請檢查 Hermes 伺服器上的金鑰。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider 正在限制語音請求（HTTP 429）。請稍後再試。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '更快開始朗讀';
+
+  @override
+  String get ng_voice_stream_segments_subtitle => '分段朗讀較長的回覆，在準備其餘內容時就開始播放';
+
+  @override
+  String get ng_voice_highlight_title => '醒目標示正在朗讀的句子';
+
+  @override
+  String get ng_voice_highlight_subtitle => '朗讀較長的回覆時，在其下方顯示正在朗讀的部分';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '第 $current 部分，共 $total 部分';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '正在聆聽（「$phrase」）';
   }
@@ -50842,6 +51797,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_kanban_block_stale => '連線已變更。請重新開啟此聊天，以查看卡片的即時狀態。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => '在此聊天中隱藏此提示';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban 無法使用時提醒';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      '在聊天中顯示一行說明，解釋 Kanban 卡片狀態為何不是即時的。';
+
+  @override
+  String get ng_sidebar_attention_first_title => '優先顯示需要你處理的聊天';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      '在側邊欄中，將等待核准或回答的聊天排在最前，並說明各自需要什麼。';
 
   @override
   String get ng_bots_tab_roster => '名單';
@@ -58608,6 +59580,29 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '在通知中顯示訊息預覽';
+
+  @override
+  String get ng_push_previews_off_hint => '通知只會提示有新的活動，不含任何訊息內容。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知會顯示每則完成回覆的前 240 個字元。只有你的 Hermes 伺服器和這支手機能讀取內容。';
+
+  @override
+  String get ng_push_previews_lock_title => '在鎖定畫面上顯示預覽';
+
+  @override
+  String get ng_push_previews_lock_off_hint => '鎖定畫面只會顯示有新的活動。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => '任何能看到你鎖定畫面的人都能讀取預覽。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      '訊息預覽需要與此連線配對、且伺服器支援預覽的伺服器推播。請在上方配對，或更新伺服器推播外掛。';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -59737,6 +60732,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_agent_browser_search_terms => '代理 瀏覽器 webview 預覽 點擊 輸入 自動化';
+
+  @override
+  String get ng_auto_notifications_title => 'Android Auto 訊息通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      '連接 Android Auto 時，即使在這支手機上開啟了 Ares，回覆也會傳送到車上朗讀，並可語音回覆。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 汽車 駕駛 訊息 朗讀 語音回覆 通知';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -64159,4 +65165,187 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_538_quota_booster =>
       '配額加速器：伺服器可以切換到額度即將重設的訂閱模型，以高推理強度使用它，直到額度用完或重設，然後再切換回來。在「更多」›「伺服器外掛」中設定，並在模型頁面查看或暫停。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => '閒置時執行';
+
+  @override
+  String get maint_queue_cta_cancel => '取消排程更新';
+
+  @override
+  String get maint_queue_confirm_title => '閒置時執行更新？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares 會每 5 分鐘檢查一次，在沒有任何工作執行時自動安裝更新（閘道器會短暫重啟）。若更新檢查失敗，系統會自動回復。此佇列將於 7 天後到期，並在完成後自動移除自身。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '取消排程更新？';
+
+  @override
+  String get maint_queue_confirm_cancel_body => '從伺服器移除排程更新工作？目前未停止或變更任何內容。';
+
+  @override
+  String get maint_queue_voice_checkbox => '更新時也暫停閒置的 Voice 服務，完成後再重新啟動';
+
+  @override
+  String get maint_queue_badge_waiting => '等待閒置';
+
+  @override
+  String get maint_queue_badge_running => '正在更新';
+
+  @override
+  String get maint_queue_badge_failed => '排程更新失敗';
+
+  @override
+  String get maint_queue_badge_expired => '佇列已到期';
+
+  @override
+  String get maint_queue_badge_cancelled => '佇列已取消';
+
+  @override
+  String get maint_queue_waiting_title => '正在等待伺服器閒置';
+
+  @override
+  String get maint_queue_waiting_body =>
+      '伺服器每 5 分鐘檢查一次，在沒有任何工作執行時會自動安裝更新，隨後移除此工作。';
+
+  @override
+  String get maint_queue_running_body => '伺服器已閒置，正在安裝更新。請稍後再檢查狀態。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '上次檢查：$time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '等待原因：$reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '到期時間：$time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '排程更新已自動完成，並移除了排程工作。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '排程更新已停止，並移除了排程工作。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '排程更新在 7 天內未等到閒置時段而到期，並移除了排程工作。未做任何變更。';
+
+  @override
+  String get maint_queue_outcome_cancelled => '排程更新已取消，並移除了排程工作。未做任何變更。';
+
+  @override
+  String get maint_queue_details_state => '佇列狀態';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      '伺服器維護現在可以等待並在伺服器沒有任何執行中的工作時自動安裝群組聊天更新。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => '側邊欄捷徑';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '選擇「更多」和「設定」上方的四個捷徑。也可以在側邊欄中長按捷徑進行變更。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => '變更捷徑';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '「更多」和「設定」一律保留在側邊欄中。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '還原預設值';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return '捷徑 $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title => '每則訊息使用獨立氣泡';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      '將助理在工具呼叫之間傳送的每則訊息顯示在獨立的氣泡中，並各自附有複製按鈕。「全部複製」仍在回覆的 ⋯ 選單中。';
+
+  @override
+  String get ng_bubbles_copy_all => '全部複製';
+
+  @override
+  String get ng_bubbles_more_actions => '更多動作';
+
+  @override
+  String get ng_bubbles_react => '回應';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => '讚';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => '倒讚';
+
+  @override
+  String get ng_bubbles_reaction_done => '已解決';
+
+  @override
+  String get ng_bubbles_reaction_looking => '正在看';
+
+  @override
+  String get ng_bubbles_reaction_question => '疑問';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      '選擇側邊欄捷徑要開啟的頁面，例如看板或智慧代理：長按捷徑，或前往 設定 › 聊天與工作階段。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '儀表板需要登入的伺服器現在也會顯示「閒置時執行」。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      '聊天工具列：可在 設定 › 聊天 中選擇哪些操作顯示為圖示。在你選擇之前，它們都在選單中；也可以在那裡重新啟用舊版面。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      '伺服器推播通知可以顯示回覆的開頭。可在 設定 › 通知 中關閉訊息預覽，或允許在鎖定畫面上顯示。';
+
+  @override
+  String get whats_new_540_scroll =>
+      '回覆在串流輸出時不再閃爍，新回覆會停在第一行，並顯示「跳至最新」按鈕（設定 › 聊天）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '可選擇讓回覆中的每則訊息使用獨立的泡泡（設定 › 外觀），表情回應現在收在一個「回應」按鈕後面。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '朗讀在長回覆上開始得更快，可以暫停和繼續，會醒目標示正在朗讀的句子，並說明失敗原因。';
+
+  @override
+  String get whats_new_540_questions =>
+      '來自 Hermes 的問題會一直留在畫面上直到你回答，子代理卡片和即時工作者也不會再卡住。';
+
+  @override
+  String get whats_new_540_render =>
+      '只包含 [SILENT] 的回覆會被隱藏。新增數學公式排版和聊天中工作階段連結的開關（設定 › 聊天）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新增「跟隨系統顏色」強調色、更大的觸控區域、圖示隨文字大小縮放的選項，並可重新命名已儲存的閘道。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '使用內建 Tailscale 的連線現在可以用於聊天和語音，Kanban 無法使用的提示也可以關閉或停用。';
+
+  @override
+  String get whats_new_540_car => '車輛連線期間，即使手機上開著 Ares，回覆也會傳送到車上朗讀（設定 › 通知）。';
 }

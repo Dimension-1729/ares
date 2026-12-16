@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/client_direct_voice.dart';
@@ -49,6 +50,12 @@ final _elevenLabsJson = {
     'model': 'eleven_multilingual_v2',
     'voice': 'Jenny',
   },
+};
+
+/// A TTS config with a tiny timeout, for the timeout test.
+Map<String, dynamic> _configJsonWithTts(Map<String, dynamic> tts) => {
+  ..._configJson,
+  'tts': tts,
 };
 
 void main() {
@@ -347,5 +354,231 @@ void main() {
     final config = parseVoiceClientConfig(_configJson)!;
     expect(config.stt!.toString(), isNot(contains('fixture')));
     expect(config.tts!.toString(), isNot(contains('fixture')));
+  });
+
+  group('TTS failure surfaces and logs', () {
+    final logs = <String>[];
+
+    setUp(() {
+      logs.clear();
+      debugPrint = (message, {int? wrapWidth}) =>
+          logs.add(message is String ? message : message.toString());
+    });
+
+    tearDown(() {
+      debugPrint = debugPrintThrottled;
+    });
+
+    test('timeout_s defaults to 30 and parses when given', () {
+      final config = parseVoiceClientConfig(_configJson)!;
+      expect(config.tts!.timeoutSeconds, 30);
+      final parsed = parseVoiceClientConfig(
+        _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'timeout_s': 8,
+        }),
+      )!;
+      expect(parsed.tts!.timeoutSeconds, 8);
+      final nonPositive = parseVoiceClientConfig(
+        _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'timeout_s': 0,
+        }),
+      )!;
+      expect(nonPositive.tts!.timeoutSeconds, 30);
+    });
+
+    test('a slow TTS provider times out and reports the provider', () async {
+      final store = VoiceClientConfigStore(
+        fetchConfig: () async => _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'timeout_s': 0.05,
+        }),
+        httpClient: MockClient((_) async {
+          await Future<void>.delayed(const Duration(seconds: 5));
+          return http.Response('late', 200);
+        }),
+      );
+      addTearDown(store.dispose);
+      final config = await store.configFor('conn::profile');
+      await expectLater(
+        store.synthesize('Too slow.', config: config),
+        throwsA(
+          isA<ClientDirectVoiceException>().having(
+            (error) => error.message,
+            'message',
+            contains('openai'),
+          ),
+        ),
+      );
+      expect(logs, isNotEmpty);
+      expect(logs.join('\n'), isNot(contains('fixture-tts-key')));
+      expect(logs.join('\n'), isNot(contains('tts.invalid')));
+    });
+
+    test('a non-2xx TTS answer throws the provider status', () async {
+      final store = VoiceClientConfigStore(
+        fetchConfig: () async => _configJson,
+        httpClient: MockClient((_) async => http.Response('quota', 429)),
+      );
+      addTearDown(store.dispose);
+      final config = await store.configFor('conn::profile');
+      await expectLater(
+        store.synthesize('A reply.', config: config),
+        throwsA(
+          isA<ClientDirectVoiceException>().having(
+            (error) => error.message,
+            'message',
+            contains('HTTP 429'),
+          ),
+        ),
+      );
+    });
+
+    test('a thrown TTS transport still reports, and relays nothing', () async {
+      // The OSError message carries real secret shapes: the call's API key,
+      // a bare sk_ key, the base URL and a credentialed URI. Assembled from
+      // adjacent literals so no single line of source carries a complete
+      // key-shaped token. None of them may reach the sanitized log line.
+      final store = VoiceClientConfigStore(
+        fetchConfig: () async => _configJson,
+        httpClient: MockClient(
+          (_) async => throw SocketException(
+            'failed',
+            osError: OSError(
+              'refused fixture-tts-key sk_'
+              'Zx9yKa1b2c3d4E5f '
+              'https://tts.invalid/v1 '
+              'https://user:'
+              'secretpass'
+              '@tts.invalid/v1?api_key=leak',
+              111,
+            ),
+          ),
+        ),
+      );
+      addTearDown(store.dispose);
+      final config = await store.configFor('conn::profile');
+      await expectLater(
+        store.synthesize('A reply.', config: config),
+        throwsA(
+          isA<ClientDirectVoiceException>().having(
+            (error) => error.message,
+            'message',
+            contains('openai'),
+          ),
+        ),
+      );
+      // The sanitized log line carries neither the key, an sk_ secret, the
+      // host, the URI password, nor the leaked query value.
+      final log = logs.join('\n');
+      expect(log, isNot(contains('fixture-tts-key')));
+      expect(log, isNot(contains('sk_')));
+      expect(log, isNot(contains('tts.invalid')));
+      expect(log, isNot(contains('secretpass')));
+      expect(log, isNot(contains('leak')));
+    });
+
+    Future<ClientDirectVoiceException> failure(
+      http.Client client, {
+      Map<String, dynamic>? json,
+    }) async {
+      final store = VoiceClientConfigStore(
+        fetchConfig: () async => json ?? _configJson,
+        httpClient: client,
+      );
+      addTearDown(store.dispose);
+      final config = await store.configFor('conn::profile');
+      try {
+        await store.synthesize('A reply.', config: config);
+      } on ClientDirectVoiceException catch (error) {
+        return error;
+      }
+      fail('synthesize did not throw');
+    }
+
+    test('401 and 403 name a rejected key, never the response body', () async {
+      for (final status in [401, 403]) {
+        final error = await failure(
+          MockClient(
+            (_) async => http.Response(
+              '{"error":"bad key fixture-tts-key at https://tts.invalid"}',
+              status,
+            ),
+          ),
+        );
+        expect(error.category, DirectVoiceFailure.keyRejected);
+        expect(error.message, contains('HTTP $status'));
+        expect(error.message, contains('openai'));
+        expect(error.message, isNot(contains('fixture-tts-key')));
+        expect(error.message, isNot(contains('tts.invalid')));
+      }
+    });
+
+    test('429 is reported as rate limiting', () async {
+      final error = await failure(
+        MockClient((_) async => http.Response('slow down', 429)),
+      );
+      expect(error.category, DirectVoiceFailure.rateLimited);
+      expect(error.message, contains('limiting'));
+      expect(error.message, isNot(contains('slow down')));
+    });
+
+    test('another status keeps the generic HTTP status message', () async {
+      final error = await failure(
+        MockClient((_) async => http.Response('boom', 502)),
+      );
+      expect(error.category, DirectVoiceFailure.httpStatus);
+      expect(error.message, 'openai TTS error (HTTP 502)');
+    });
+
+    test('a timeout names the provider and its whole seconds', () async {
+      final error = await failure(
+        MockClient((_) async {
+          await Future<void>.delayed(const Duration(seconds: 5));
+          return http.Response('late', 200);
+        }),
+        json: _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'timeout_s': 0.05,
+        }),
+      );
+      expect(error.category, DirectVoiceFailure.timeout);
+      expect(error.message, contains('openai'));
+      expect(error.message, contains('0.1s'));
+    });
+
+    test('a refused connection is unreachable, without its address', () async {
+      final error = await failure(
+        MockClient(
+          (_) async => throw http.ClientException(
+            'Connection refused',
+            Uri.parse('https://tts.invalid/v1/audio/speech'),
+          ),
+        ),
+      );
+      expect(error.category, DirectVoiceFailure.unreachable);
+      expect(error.message, contains('Could not reach openai'));
+      expect(error.message, isNot(contains('tts.invalid')));
+    });
+
+    test('a non-transport throw stays the generic request failure', () async {
+      final error = await failure(
+        MockClient((_) async => throw StateError('fixture-tts-key')),
+      );
+      expect(error.category, DirectVoiceFailure.failed);
+      expect(error.message, 'openai TTS request failed');
+    });
+
+    test('a URL- or key-shaped provider name is never shown', () async {
+      final error = await failure(
+        MockClient((_) async => http.Response('', 500)),
+        json: _configJsonWithTts({
+          ..._configJson['tts'] as Map<String, dynamic>,
+          'provider': 'https://user:pw@tts.invalid',
+        }),
+      );
+      expect(error.message, 'TTS TTS error (HTTP 500)');
+    });
   });
 }

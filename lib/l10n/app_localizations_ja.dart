@@ -163,6 +163,78 @@ class AppLocalizationsJa extends AppLocalizations {
       'この音声を再生できませんでした。形式やコーデックが非対応か、プレビューのサイズ制限を超えています。再試行するか、元のファイルを保存または共有してください。';
 
   @override
+  String get ng_chat_toolbar_actions => 'チャットのツールバー';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      '表示するアイコンを選択します。その他の利用可能なツールはメニューに残ります。';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'ツールバーにチャットのタイトルを表示';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'ツールアイコンを追加する前にタイトルの領域を確保します。オフにするとアイコンがその領域を使えます。';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'チャットのツールバーをカスタマイズ';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      '下でアイコンを選びます。オフにすると、以前と同じく収まる限りすべてのツールをアイコンで表示します。';
+
+  @override
+  String get ng_shell_scale_icons => '文字サイズに合わせてアイコンを拡大';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      '文字を大きくすると、アイコンとタップ領域も最大 1.3 倍まで大きくなります。';
+
+  @override
+  String get ng_shell_show_password => 'パスワードを表示';
+
+  @override
+  String get ng_shell_hide_password => 'パスワードを隠す';
+
+  @override
+  String get ng_shell_show_token => 'トークンを表示';
+
+  @override
+  String get ng_shell_hide_token => 'トークンを隠す';
+
+  @override
+  String get ng_shell_star_model => 'モデルにスターを付ける';
+
+  @override
+  String get ng_shell_unstar_model => 'スターを外す';
+
+  @override
+  String get ng_shell_remove_parent_link => '親タスクへのリンクを解除';
+
+  @override
+  String get ng_shell_gateway_label => '名前';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'ゲートウェイの一覧と切り替えに表示されます。この端末でのみ使われます。';
+
+  @override
+  String get ng_shell_gateway_rename => 'ゲートウェイ名を変更';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'ゲートウェイ名を変更';
+
+  @override
+  String get ng_shell_gateway_label_required => '名前を入力してください';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      '同じ名前のゲートウェイが既にあります。このままでも構いませんが、見分けがつかなくなります。';
+
+  @override
+  String get ng_shell_gateway_rename_failed => '新しい名前を保存できませんでした。もう一度お試しください。';
+
+  @override
   String get attachment_audio_seek => '音声の再生位置';
 
   @override
@@ -213,6 +285,14 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get workers_unattached =>
       '件数のみ表示しています。指示を送るには、接続中の親チャットで「実行中のサブエージェント」を選んでください。';
+
+  @override
+  String get ng_cards_workers_stale =>
+      'このリストを読み込んだ後にチャットまたは接続が変わりました。更新をタップして読み込み直してください。';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'ゲートウェイがこのチャットについて別のセッション、プロファイル、またはフォルダーを報告しました。更新をタップし、繰り返す場合はチャットを開き直してください。';
 
   @override
   String get slash_local_arguments =>
@@ -4635,6 +4715,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'アドレス、VPN、または Tailscale の接続を確認してください。';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'この接続の組み込み Tailscale が動作していないため、Ares は通常のネットワークを使いませんでした。設定 → 接続 から再起動してください。';
+
+  @override
   String get ng_not_checked_yet => '未確認です。';
 
   @override
@@ -5556,6 +5640,36 @@ class AppLocalizationsJa extends AppLocalizations {
       '未読の返信と更新を強調表示します。入力や承認の依頼、実行中の表示は常に見えます。';
 
   @override
+  String get ng_render_typeset_maths => '数式を組版（LaTeX）';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      '返信内の \$…\$ と \$\$…\$\$ を整形された数式で表示します。オフにするとソースをそのまま表示します。';
+
+  @override
+  String get ng_render_session_links => 'チャット内のセッションリンクを開く';
+
+  @override
+  String get ng_render_session_links_hint =>
+      '返信内の @session: メンションとセッションリンクをタップできるようにします。このゲートウェイとプロファイルでのみ開きます。';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'このセッションは $profile プロファイルにあります。開くにはそのプロファイルに切り替えてください。';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'このセッションはまだ利用できません。実行中の場合は、終了してからもう一度お試しください。';
+
+  @override
+  String get ng_scroll_reply_start_title => '新しい返信の冒頭を表示したままにする';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      '返信の受信中、最初の行が上端に届いたら追従を止め、冒頭から読めるようにします。オフにすると返信の末尾まで追従します。';
+
+  @override
   String get ng_bubbles_title => 'エージェントバブル';
 
   @override
@@ -6017,6 +6131,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_accent => 'アクセント';
 
   @override
+  String get ng_misc_accent_match_system => 'システムに合わせる';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'ここでは「システムに合わせる」を使えません。このデバイスはシステムカラーを提供しないため、既定のアクセントを使います。';
+
+  @override
   String get ng_pure_black => 'ピュアブラック';
 
   @override
@@ -6367,6 +6488,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_subagent_starting => '開始中…';
 
   @override
+  String get ng_cards_subagent_status_unverified => '完了 · 状態は未確認、ライブ状態を取得できません';
+
+  @override
   String get ng_subagent_running => '実行中';
 
   @override
@@ -6437,6 +6561,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_keep_running_hint => '返信が完了するまでバックグラウンドで接続を維持し、目立たない通知を表示します';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Ares を閉じているときの通知';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      '上のスイッチは、開始した返信を続けるだけです。Ares を閉じた後も通知を受け取るには、「通知」でサーバープッシュを設定してください。';
 
   @override
   String get ng_battery_settings => 'バッテリー最適化';
@@ -7824,6 +7955,44 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider が $seconds 秒以内に応答しなかったため、読み上げを停止しました';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return '読み上げのために $provider に接続できませんでした。このデバイスの接続を確認してください。';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider が音声 API キーを拒否しました（HTTP $status）。Hermes サーバーのキーを確認してください。';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider が音声リクエストを制限しています（HTTP 429）。しばらくしてからもう一度お試しください。';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => '早く話し始める';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      '長い返信を区切って読み上げ、残りを準備している間に再生を始めます';
+
+  @override
+  String get ng_voice_highlight_title => '読み上げ中の文を強調表示';
+
+  @override
+  String get ng_voice_highlight_subtitle => '長い返信の読み上げ中、読んでいる部分をその下に表示します';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return '$total 中 $current 番目';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return '待機中（「$phrase」）';
   }
@@ -8234,6 +8403,23 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       '接続が変更されました。カードのリアルタイムの状態を確認するには、このチャットを開き直してください。';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => 'このチャットではこのお知らせを非表示にする';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title => 'Kanban が利用できないときに警告する';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Kanban カードの状態がライブでない理由をチャット内に表示します。';
+
+  @override
+  String get ng_sidebar_attention_first_title => '対応が必要なチャットを先に表示';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'サイドバーで、承認または回答を待っているチャットを先頭に表示し、それぞれ何が必要かを示します。';
 
   @override
   String get ng_bots_tab_roster => 'ボット一覧';
@@ -16168,6 +16354,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => '通知にメッセージのプレビューを表示';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      '通知には新しいアクティビティがあることだけが表示され、メッセージ本文は含まれません。';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      '通知に完了した各返信の最大240文字が表示されます。テキストを読めるのはHermesサーバーとこのスマートフォンだけです。';
+
+  @override
+  String get ng_push_previews_lock_title => 'ロック画面にプレビューを表示';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'ロック画面には新しいアクティビティがあることだけが表示されます。';
+
+  @override
+  String get ng_push_previews_lock_on_hint => 'ロック画面を見られる人は誰でもプレビューを読めます。';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'メッセージのプレビューには、この接続とペアリングされ、プレビューに対応したサーバーからのサーバープッシュが必要です。上でペアリングするか、サーバープッシュプラグインを更新してください。';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -17332,6 +17543,17 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get ng_agent_browser_search_terms =>
       'エージェント ブラウザー webview プレビュー クリック 入力 自動操作';
+
+  @override
+  String get ng_auto_notifications_title => 'Android Auto のメッセージ通知';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'Android Auto に接続中は、このスマートフォンで Ares を開いていても、返信が車に送られて読み上げられ、音声で返信できます。';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto 車 運転 メッセージ 読み上げ 音声返信 通知';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -21859,4 +22081,192 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'クォータブースター: 利用枠のリセットが近いサブスクリプションのモデルにサーバーが切り替え、利用枠を使い切るかリセットされるまで高い推論レベルで使い、その後元に戻します。「その他」›「サーバープラグイン」から設定し、モデルページで状況の確認や一時停止ができます。';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'アイドル時に実行';
+
+  @override
+  String get maint_queue_cta_cancel => '予約済みの更新をキャンセル';
+
+  @override
+  String get maint_queue_confirm_title => 'アイドル時に更新を実行しますか？';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Aresは5分ごとに確認し、実行中の処理がなくなると更新をインストールします（ゲートウェイが一時的に再起動します）。更新チェックに失敗した場合は自動でロールバックされます。キューは7日後に期限切れとなり、終了後に自動で削除されます。';
+
+  @override
+  String get maint_queue_confirm_cancel_title => '予約済みの更新をキャンセルしますか？';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'サーバーから予約済みの更新ジョブを削除しますか？まだ何も停止・変更されていません。';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      '更新中にアイドル状態のVoiceサービスも一時停止し、完了後に再起動する';
+
+  @override
+  String get maint_queue_badge_waiting => 'アイドル待機中';
+
+  @override
+  String get maint_queue_badge_running => '更新中';
+
+  @override
+  String get maint_queue_badge_failed => '予約更新に失敗';
+
+  @override
+  String get maint_queue_badge_expired => '期限切れ';
+
+  @override
+  String get maint_queue_badge_cancelled => 'キャンセル済み';
+
+  @override
+  String get maint_queue_waiting_title => 'サーバーがアイドルになるのを待っています';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'サーバーは5分ごとに確認し、実行中の処理がなくなると自動で更新をインストールして、このジョブを削除します。';
+
+  @override
+  String get maint_queue_running_body =>
+      'サーバーがアイドルになり、現在更新をインストールしています。しばらくしてから状態を再確認してください。';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return '最終確認: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return '待機理由: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return '有効期限: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done => '予約されていた更新は自動で完了し、スケジュールジョブを削除しました。';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return '予約されていた更新は停止し、スケジュールジョブを削除しました。$reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      '予約されていた更新は7日間アイドル状態にならず期限切れとなり、スケジュールジョブを削除しました。何も変更されていません。';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      '予約されていた更新はキャンセルされ、スケジュールジョブを削除しました。何も変更されていません。';
+
+  @override
+  String get maint_queue_details_state => 'キューの状態';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'サーバーメンテナンスで、サーバーに実行中の処理がなくなるまで待機し、グループチャットの更新を自動でインストールできるようになりました。';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'サイドバーのショートカット';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      '「もっと見る」と「設定」の上にある4つのショートカットを選びます。サイドバーのショートカットを長押ししても変更できます。';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'ショートカットを変更';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed => '「もっと見る」と「設定」は常にサイドバーに表示されます。';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => '既定に戻す';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'ショートカット $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title => 'メッセージごとに別の吹き出し';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'アシスタントがツール呼び出しの合間に送る各メッセージを、それぞれのコピー付きの吹き出しで表示します。「すべてコピー」は返信の ⋯ メニューにあります。';
+
+  @override
+  String get ng_bubbles_copy_all => 'すべてコピー';
+
+  @override
+  String get ng_bubbles_more_actions => 'その他の操作';
+
+  @override
+  String get ng_bubbles_react => 'リアクション';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'いいね';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'よくない';
+
+  @override
+  String get ng_bubbles_reaction_done => '解決';
+
+  @override
+  String get ng_bubbles_reaction_looking => '確認中';
+
+  @override
+  String get ng_bubbles_reaction_question => '質問';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'サイドバーのショートカットで開く画面（カンバンやエージェントなど）を選べます。ショートカットを長押しするか、設定 › チャットとセッションを開いてください。';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      'ダッシュボードにサインインが必要なサーバーでも「アイドル時に実行」が表示されるようになりました。';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'チャットツールバー：設定 › チャットで、アイコンとして表示する操作を選べます。選ぶまではすべてメニューに入っています。以前のレイアウトもそこで戻せます。';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'サーバーのプッシュ通知に返信の冒頭を表示できます。設定 › 通知でメッセージのプレビューをオフにしたり、ロック画面での表示を許可したりできます。';
+
+  @override
+  String get whats_new_540_scroll =>
+      'ストリーミング中の返信がちらつかなくなりました。新しい返信は最初の行で止まり、「最新へ移動」ボタンが表示されます（設定 › チャット）。';
+
+  @override
+  String get whats_new_540_bubbles =>
+      '返信内のメッセージごとに吹き出しを分けられるようになりました（設定 › 外観）。絵文字リアクションは「リアクション」ボタンひとつにまとめました。';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      '長い返信でも読み上げがすぐに始まり、一時停止と再開ができ、読んでいる文を強調表示し、失敗した理由も伝えます。';
+
+  @override
+  String get whats_new_540_questions =>
+      'Hermes からの質問は回答するまで画面に残り、サブエージェントのカードと実行中のサブエージェントが止まったままにならなくなりました。';
+
+  @override
+  String get whats_new_540_render =>
+      '[SILENT] だけの返信は非表示になります。数式の組版とチャット内のセッションリンク用のスイッチを追加しました（設定 › チャット）。';
+
+  @override
+  String get whats_new_540_look =>
+      '新しいアクセント「システムに合わせる」、大きくなったタップ領域、文字サイズに合わせてアイコンを拡大するオプションを追加し、保存したゲートウェイの名前も変更できます。';
+
+  @override
+  String get whats_new_540_tailnet =>
+      '内蔵の Tailscale を使う接続で、チャットと音声がつながるようになりました。Kanban が使えないという通知は閉じたりオフにしたりできます。';
+
+  @override
+  String get whats_new_540_car =>
+      '車が接続されている間は、スマートフォンで Ares を開いていても返信が車に届き、読み上げられます（設定 › 通知）。';
 }

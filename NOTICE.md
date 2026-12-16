@@ -85,6 +85,12 @@ and runs against the PC's installed WebView2 runtime). The `OrderedSet`
 CocoaPod and `flutter_inappwebview` plugin are not used in this build. Sandbox
 rules and limits are documented in [docs/live-widgets.md](docs/live-widgets.md).
 
+The "Match system" accent reads the device's wallpaper palette (Android 12 and
+later) or accent colour (macOS, Windows, GTK Linux) with `dynamic_color` 2.1.0
+from [material-foundation/flutter-packages](https://github.com/material-foundation/flutter-packages)
+(Apache License 2.0; no NOTICE file). Its licence
+text is bundled with the app's package licences.
+
 Synthetic fixture credentials are test data only. No private gateway
 credentials, release signing keys, device profiles, or operator logs are part
 of the public source tree.

@@ -11,6 +11,7 @@ import '../../core/free_models/free_models_entry.dart';
 import '../../core/free_models/free_models_page.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/parked_automotive.dart';
+import '../../core/services/android_auto_notifications.dart';
 import '../../core/services/android_share_intent_service.dart';
 import '../../core/services/android_launch_intent_service.dart';
 import '../../core/models/hermes_project.dart';
@@ -38,6 +39,7 @@ import '../data/nextgen_gateway.dart';
 import '../data/chat_controller.dart';
 import '../data/routines_inbox.dart';
 import '../data/sidebar_agents.dart';
+import '../data/silent_reply.dart';
 import '../data/agent_activity_feed.dart';
 import '../nextgen_preferences.dart';
 import '../theme/nextgen_theme.dart';
@@ -49,6 +51,10 @@ import 'inbox_page.dart';
 import 'insights_page.dart';
 import '../../core/screens/bots_screen.dart';
 import 'more_page.dart';
+import '../../core/screens/kanban_board_screen.dart';
+import '../../core/screens/memory_screen.dart';
+import '../../core/screens/skills_screen.dart';
+import 'models_page.dart';
 import 'projects_page.dart';
 import 'nextgen_scope.dart';
 import 'scheduled_page.dart';
@@ -61,6 +67,7 @@ import 'slash_suggestions.dart';
 import '../nextgen_l10n.dart';
 import '../../core/desktop/desktop_integration.dart';
 import '../../core/desktop/quick_entry.dart';
+import '../theme/system_accent.dart';
 
 /// A room is not a stored chat session. Capture its exact workspace authority.
 final class _MainRoomTarget {
@@ -941,34 +948,57 @@ class _NgMainPageState extends State<_NgMainContent>
     }
     unawaited(_sessions?.refresh());
     final label = chat.title.isEmpty ? ngL.ng_hermes_replied : chat.title;
-    if (_foreground && _plainChatVisible && identical(chat, _chat)) {
+    final onScreen = _foreground && _plainChatVisible && identical(chat, _chat);
+    if (!onScreen && ngTurnEndedSilently(chat)) {
+      // `[SILENT]` means nothing to report: no alert on the phone or in the
+      // car, no unread mark (#540). Checked before the reply route so a
+      // server-push connection keeps its read state too.
       TurnNotificationService.recordAttempt(
         'reply',
         label,
         'skipped',
-        detail: 'Ares was on screen',
+        detail: 'silent reply',
+      );
+      final sessions = _sessions;
+      final id = chat.storedId;
+      if (sessions != null && id != null && id.isNotEmpty) {
+        final row = sessions.sessions.where((s) => s.id == id).firstOrNull;
+        ngKeepSilentTurnSeen(
+          sessions.seen,
+          id,
+          row: row,
+          wasUnread: row != null && sessions.isUnread(row),
+        );
+      }
+      return;
+    }
+    // On screen, stopped, or server push (hermes-mobile-app-connector) owning
+    // the phone alert: nothing for the shade, but a projected car still gets
+    // its readable conversation (#252).
+    final route = AndroidAutoNotifications.replyRoute(
+      onScreen: onScreen,
+      stopped: chat.lastTurnInterrupted,
+      serverPush: ConnectorPush.instance.state.value.deliversRepliesFor(
+        chat.gateway.connection.id,
+      ),
+      failed: chat.lastTurnFailed,
+    );
+    if (route.skip case final reason?) {
+      TurnNotificationService.recordAttempt(
+        'reply',
+        label,
+        'skipped',
+        detail: reason,
       );
       return;
     }
-    if (chat.lastTurnInterrupted) {
+    // On screen with a car projecting: a silent turn has nothing to read out.
+    if (ngTurnEndedSilently(chat)) {
       TurnNotificationService.recordAttempt(
         'reply',
         label,
         'skipped',
-        detail: 'the turn was stopped',
-      );
-      return;
-    }
-    if (ConnectorPush.instance.state.value.deliversRepliesFor(
-      chat.gateway.connection.id,
-    )) {
-      // hermes-mobile-app-connector pushes this reply from the server, even
-      // when this socket is asleep; one notification, not two.
-      TurnNotificationService.recordAttempt(
-        'reply',
-        label,
-        'skipped',
-        detail: 'server push delivers replies',
+        detail: 'silent reply',
       );
       return;
     }
@@ -1017,6 +1047,7 @@ class _NgMainPageState extends State<_NgMainContent>
               sessionId: stored,
               connectionId: connectionId,
               conversation: conversation,
+              carOnlyElse: route.carOnlyElse,
             ),
     );
     if (stored != null) chat.gateway.postedReplySessionIds.add(stored);
@@ -1255,6 +1286,10 @@ class _NgMainPageState extends State<_NgMainContent>
         );
         return;
       }
+      if (action.id == 'accent:${NextGenPreferences.systemAccentValue}') {
+        unawaited(NextGenPreferences.setMatchSystem(scope.prefs));
+        return;
+      }
       if (action.id.startsWith('accent:')) {
         unawaited(
           NextGenPreferences.setAccent(
@@ -1378,6 +1413,14 @@ class _NgMainPageState extends State<_NgMainContent>
                   hint: ngL.ng_accent,
                   keywords: [ngL.ng_theme],
                   icon: Icons.palette_outlined,
+                ),
+              if (NgSystemAccent.instance.available.value == true)
+                PaletteAction(
+                  id: 'accent:${NextGenPreferences.systemAccentValue}',
+                  label: ngL.ng_misc_accent_match_system,
+                  hint: ngL.ng_accent,
+                  keywords: [ngL.ng_theme],
+                  icon: Icons.wallpaper_outlined,
                 ),
               for (final project
                   in (snapshot.data ?? projects.current).projects)
@@ -1677,6 +1720,35 @@ class _NgMainPageState extends State<_NgMainContent>
             Navigator.of(context).pop();
             _openRoom(room, initialBanner: initialBanner);
           },
+        );
+      }(),
+      NgDestination.kanban => () {
+        final scope = NgScope.of(context);
+        return KanbanBoardScreen(
+          owner: scope.gateway.workspace,
+          route: scope.gateway.workspace.route(),
+          connection: scope.connection,
+        );
+      }(),
+      NgDestination.projects => NgProjectsPage(
+        onOpenSession: _open,
+        onNewProjectChat: _newProjectChat,
+      ),
+      NgDestination.memory => MemoryScreen(
+        connection: NgScope.of(context).connection,
+      ),
+      NgDestination.skills => () {
+        final scope = NgScope.of(context);
+        return SkillsScreen(
+          connection: scope.connection,
+          events: scope.gateway.events,
+        );
+      }(),
+      NgDestination.models => () {
+        final scope = NgScope.of(context);
+        return NgModelsPage(
+          connection: scope.connection,
+          client: scope.gateway.dashboard,
         );
       }(),
       NgDestination.more => NgMorePage(

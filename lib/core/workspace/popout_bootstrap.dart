@@ -30,6 +30,7 @@ import '../widgets/chat_presence.dart';
 import '../widgets/resumable_chat_route.dart';
 import 'popout_owner.dart';
 import 'popout_protocol.dart';
+import '../../nextgen/theme/system_accent.dart';
 
 /// Other modes never open a pipe or install these process-local adapters.
 void runWorkspacePopoutChild(List<String> args) {
@@ -259,6 +260,7 @@ Future<Widget> preparePopout(
     PathProviderPlatform.instance,
   );
   NextGenPreferences.load(prefs);
+  NgSystemAccent.instance.start();
   // The child reports chat activity through its own socket, under the same
   // opt-in as the main window.
   await NotificationPrefsStore.load();

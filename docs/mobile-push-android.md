@@ -108,7 +108,9 @@ server-side. Local authority remains off regardless.
 * Hints contain only schema/event ID/kind/generation/nonce/expiry and an optional
   challenge. Unknown kinds, wrong installation/nonce/generation, expired hints,
   disabled consent, and unconfirmed notifications are rejected natively.
-* Native notifications are generic (no session ID/title/text/approval token).
+* Native notifications are generic (no session ID/title/text/approval token)
+  unless the user switches on message previews, which are off by default; see
+  [push-previews.md](push-previews.md). A preview is shown, never stored.
   Notification taps carry a locally issued event/installation/nonce/revision,
   are revalidated against durable authority and expiry, and resolve session IDs
   **only** from the authenticated plugin event feed. No arbitrary URL, automatic

@@ -181,4 +181,45 @@ void main() {
     await settle();
     expect(identical(o.chat.request, shown), isTrue);
   });
+
+  test(
+    'an earlier turn completion cannot hide a live question during replay',
+    () async {
+      final o = await openChat(
+        () => since([
+          frame(3, 'message.complete', {'text': 'Earlier reply'}),
+          frame(4, 'clarify.request', clarify('q-live')),
+        ]),
+      );
+      expect(
+        o.gateway.socket!.replayPromptEvent(
+          fixtureEvent({
+            'jsonrpc': '2.0',
+            'method': 'event',
+            'params': frame(4, 'clarify.request', clarify('q-live')),
+          }),
+        ),
+        isTrue,
+      );
+      await settle();
+      final shown = o.chat.request;
+      expect(shown?.request.id, 'q-live');
+
+      o.chat.resync();
+      await settle();
+
+      expect(identical(o.chat.request, shown), isTrue);
+      expect(o.gateway.awaitsAnswer('q-live'), isTrue);
+
+      o.gateway.debugEmit(
+        fixtureEvent({
+          'jsonrpc': '2.0',
+          'method': 'event',
+          'params': frame(5, 'request.cancel', {'prompt_id': 'q-live'}),
+        }),
+      );
+      await settle();
+      expect(o.chat.request, isNull);
+    },
+  );
 }

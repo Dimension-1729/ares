@@ -31,6 +31,7 @@ import 'connection_manager.dart';
 import 'connection_mutation_barrier.dart';
 import 'desktop_local_runtime/desktop_local_runtime_config.dart';
 import 'hermes_sign_in.dart';
+import 'tailnet_runtime.dart';
 import 'tls_client_factory.dart';
 import 'ws_client.dart';
 
@@ -528,6 +529,16 @@ class GatewayAudioTransport {
     final useSubprotocolTicket =
         deploymentToken == null ||
         (gateway.connection.isLocalDevice && !localTokenWs);
+    // Audio sockets share the chat socket's transport: an embedded-Tailscale
+    // connection dials through its node (#409). A stopped node fails closed
+    // (every dial reports unavailable) instead of using the system network.
+    TlsClientFactory tls = const TlsClientFactory();
+    var effectiveDialer = dialer;
+    try {
+      tls = TailnetRuntime.factoryForConnection(gateway.connection);
+    } on StateError {
+      effectiveDialer = _tailnetUnavailableDialer;
+    }
     return GatewayAudioTransport(
       connectionId: gateway.connection.id,
       dashboard: gateway.dashboard,
@@ -536,9 +547,21 @@ class GatewayAudioTransport {
       clientCertificate: gateway.connection.clientCertificate,
       customHeaders: gateway.connection.customHeaders,
       reconnected: gateway.reconnected,
-      dialer: dialer,
+      tlsClientFactory: tls,
+      dialer: effectiveDialer,
     );
   }
+
+  static Future<WebSocket> _tailnetUnavailableDialer(
+    Uri uri, {
+    Map<String, dynamic>? headers,
+    Iterable<String>? protocols,
+  }) => Future<WebSocket>.error(
+    StateError('Embedded Tailscale native support is unavailable'),
+  );
+
+  @visibleForTesting
+  TlsClientFactory get debugTlsClientFactory => _tlsClientFactory;
 
   final String connectionId;
   final DashboardClient dashboard;

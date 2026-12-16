@@ -1,7 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart'
-    show debugDefaultTargetPlatformOverride;
+    show debugDefaultTargetPlatformOverride, ValueNotifier;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -452,5 +453,105 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     },
     variant: TargetPlatformVariant.only(TargetPlatform.linux),
+  );
+
+  testWidgets(
+    'PROBE-7 NextGen: a capture in flight when the host swaps the chat is '
+    'dropped, never staged in the other chat',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final paths = PathProviderPlatform.instance;
+      PathProviderPlatform.instance = _Paths(root);
+      addTearDown(() => PathProviderPlatform.instance = paths);
+      final gate = Completer<void>();
+      final runner = _FakeCaptureRunner(
+        capture: (directory) async {
+          await gate.future;
+          final file = File('$directory/screenshot-1.png');
+          await file.writeAsBytes(_png);
+          return file.path;
+        },
+      );
+      final g = _Ng(
+        SavedConnection(
+          id: 'capture-ng-swap',
+          label: 'Capture',
+          host: '127.0.0.1',
+          port: 9,
+          apiKey: 'k',
+          dashboardProxied: true,
+          dashboardPortOverride: 9,
+        ),
+      );
+      final first = NgChatController(g, sessionId: 'stored')..runtimeId = 'rt';
+      final other =
+          NgChatController(g, sessionId: 'stored-2')..runtimeId = 'rt2';
+      final holder = ValueNotifier<NgChatController>(first);
+      addTearDown(() {
+        first.dispose();
+        other.dispose();
+        g.dispose();
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
+          home: NgScope(
+            connManager: ConnectionManager(
+              await SharedPreferences.getInstance(),
+            ),
+            gateway: g,
+            connections: [g.connection],
+            switchTo: (_) async {},
+            addGateway: () async {},
+            signOut: (_) async {},
+            reload: () async {},
+            signInAgain: () async {},
+            child: Scaffold(
+              body: ValueListenableBuilder(
+                valueListenable: holder,
+                builder: (context, chat, _) => NgChatView(
+                  chat: chat,
+                  onOpenSidebar: () {},
+                  onNewChat: () {},
+                  screenCapture: _controller(root),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.tap(find.byTooltip('Attach'));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.tap(find.byKey(const Key('ng-attach-capture-screen')));
+      // The host swaps the chat out from under the composer while the
+      // capture is in flight.
+      while (!runner.calls.contains('capture')) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      holder.value = other;
+      await tester.pump();
+      gate.complete();
+      for (var i = 0; i < 150; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      // The screenshot belongs to the chat that asked for it: it must not
+      // render as a chip in the other chat, and nothing may be sent there.
+      expect(find.textContaining('Screenshot '), findsNothing);
+      expect(g.prompts, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.macOS),
   );
 }

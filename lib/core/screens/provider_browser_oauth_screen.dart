@@ -178,6 +178,12 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
     final generation = ++_generation;
     _pollTimer?.cancel();
     _expiryTimer?.cancel();
+    // Every superseded in-flight poll/submit skips its own flag reset
+    // behind the bumped fence; clear both here so this new session's
+    // scheduler can run. _rotateEmbeddedClient mirrors this reset for the
+    // resume path that skips _start.
+    _polling = false;
+    _submitting = false;
     setState(() {
       _session = null;
       _busy = true;

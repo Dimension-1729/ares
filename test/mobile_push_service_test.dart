@@ -65,6 +65,7 @@ class Fixture {
   Future<http.Response> Function(http.Request)? onConfirm;
   Future<http.Response> Function(http.Request)? onEvents;
   Future<http.Response> Function(http.Request)? onGroupAccess;
+  Future<http.Response> Function(http.Request)? onOther;
   List<Map<String, dynamic>> feed = [];
   int eventPageSize = 100;
   final int expiry = DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600;
@@ -308,6 +309,7 @@ class Fixture {
             200,
           );
         }
+        if (onOther != null) return onOther!(request);
         throw StateError('Unexpected fixture request');
       }),
     );

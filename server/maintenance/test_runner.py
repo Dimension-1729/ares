@@ -24,13 +24,13 @@ TARGET_CORE = Path(
         str(Path.home() / ".hermes/cache/scratch/hermes-group-links-core"),
     )
 )
+_DEFAULT_BASELINE = Path.home() / ".hermes/cache/scratch/hermes-group-links-seed"
+if not _DEFAULT_BASELINE.exists() and (Path.home() / ".hermes/hermes-agent").exists():
+    _DEFAULT_BASELINE = Path.home() / ".hermes/hermes-agent"
 BASELINE_CORE = Path(
-    os.environ.get(
-        "ARES_MAINTENANCE_BASELINE_CORE",
-        str(Path.home() / ".hermes/cache/scratch/hermes-group-links-seed"),
-    )
+    os.environ.get("ARES_MAINTENANCE_BASELINE_CORE", str(_DEFAULT_BASELINE))
 )
-SCRATCH = Path(os.environ["TMPDIR"]).resolve()
+SCRATCH = Path(os.environ.get("TMPDIR", tempfile.gettempdir())).resolve()
 ACTUAL_PRIOR_ACTION = "46b6d44f-fc74-49ae-b6c2-a9381aa009be"
 
 
@@ -128,18 +128,32 @@ class MaintenanceFilesTest(unittest.TestCase):
         cls.candidate = cls.root / "candidate"
         cls.candidate_second = cls.root / "candidate-second"
         with contextlib.redirect_stdout(io.StringIO()):
-            builder_module.build(
-                TARGET_CORE,
-                cls.candidate,
-                baseline_core=BASELINE_CORE,
-                target_sha=builder_module.TARGET,
-            )
-            builder_module.build(
-                TARGET_CORE,
-                cls.candidate_second,
-                baseline_core=BASELINE_CORE,
-                target_sha=builder_module.TARGET,
-            )
+            if TARGET_CORE.exists():
+                builder_module.build(
+                    TARGET_CORE,
+                    cls.candidate,
+                    baseline_core=BASELINE_CORE,
+                    target_sha=builder_module.TARGET,
+                )
+                builder_module.build(
+                    TARGET_CORE,
+                    cls.candidate_second,
+                    baseline_core=BASELINE_CORE,
+                    target_sha=builder_module.TARGET,
+                )
+            else:
+                builder_module.build(
+                    None,
+                    cls.candidate,
+                    target_sha=builder_module.TARGET,
+                    reuse_payload_from=HERE / "embedded-runner.py",
+                )
+                builder_module.build(
+                    None,
+                    cls.candidate_second,
+                    target_sha=builder_module.TARGET,
+                    reuse_payload_from=HERE / "embedded-runner.py",
+                )
         runner = load(cls.candidate / "maintenance.py", "built_maintenance")
         cls.release = runner.payload()
         cls.provider_baseline = subprocess.check_output(
@@ -473,12 +487,22 @@ class MaintenanceFilesTest(unittest.TestCase):
             "tui_gateway/hosted_room_service.py",
         )
         ancestor = builder_module.PRIOR_TARGET_ANCESTOR
-        for path in prior_14_worker_files:
-            expected_7ea = subprocess.check_output(
-                ["git", "-C", str(TARGET_CORE), "show", f"{ancestor}:{path}"]
-            )
-            actual = base64.b64decode(self.release["files"][path]["bytes"])
-            self.assertEqual(actual, expected_7ea, f"prior 7ea worker file drifted: {path}")
+        if TARGET_CORE.exists():
+            for path in prior_14_worker_files:
+                expected_7ea = subprocess.check_output(
+                    ["git", "-C", str(TARGET_CORE), "show", f"{ancestor}:{path}"]
+                )
+                actual = base64.b64decode(self.release["files"][path]["bytes"])
+                self.assertEqual(actual, expected_7ea, f"prior 7ea worker file drifted: {path}")
+        else:
+            committed_sm = json.loads((HERE / "source-manifest.json").read_text())
+            for path in prior_14_worker_files:
+                actual = base64.b64decode(self.release["files"][path]["bytes"])
+                self.assertEqual(
+                    runner.digest(actual),
+                    committed_sm["files"][path]["new"],
+                    f"prior 7ea worker file digest drifted: {path}",
+                )
 
         db_bytes = base64.b64decode(self.release["files"]["hermes_cli/kanban_db.py"]["bytes"])
         self.assertIn(b"KANBAN_ATTACHMENT_MAX_BYTES = 25 * 1024 * 1024", db_bytes)

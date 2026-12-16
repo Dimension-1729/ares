@@ -299,7 +299,11 @@ void main() {
     await _send(tester, 'First prompt');
     final reply = chat.reply(_paragraphs('First', 40));
     await _pump(tester);
-    await tester.tap(find.byTooltip('Find in transcript'));
+    // Default toolbar: Find is an overflow-menu command, not an icon.
+    expect(find.byTooltip('Find in transcript'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find in transcript'));
     await _pump(tester);
     await tester.enterText(
       find.byKey(const Key('transcript-query')),

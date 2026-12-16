@@ -385,6 +385,9 @@ class _KeyDialogState extends State<_KeyDialog> {
               errorText: _error,
               errorMaxLines: 4,
               suffixIcon: IconButton(
+                tooltip: _obscure
+                    ? ngL.ng_shell_show_token
+                    : ngL.ng_shell_hide_token,
                 icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
                 onPressed: () => setState(() => _obscure = !_obscure),
               ),

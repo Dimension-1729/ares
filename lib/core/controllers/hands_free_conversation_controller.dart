@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../services/hands_free_voice_platform.dart';
+import '../services/voice_error_detail.dart';
 
 enum HandsFreeState {
   idle,
@@ -577,17 +578,30 @@ class HandsFreeConversationController extends ChangeNotifier {
     );
     final joined = speech.then<void>((_) {}, onError: (Object _) {});
     _speechFlight = joined;
-    final spoken = await speech;
-    if (identical(_speechFlight, joined)) _speechFlight = null;
-    if (!isCurrent(authority)) return;
-    if (spoken != HandsFreeSpeechOutcome.completed) {
-      _fail(switch (spoken) {
-        HandsFreeSpeechOutcome.canceled => 'ttsCanceled',
-        HandsFreeSpeechOutcome.unavailable => 'ttsUnavailable',
-        HandsFreeSpeechOutcome.deadline => 'ttsDeadline',
-        _ => 'ttsError',
-      });
+    try {
+      final spoken = await speech;
+      if (!isCurrent(authority)) return;
+      if (spoken != HandsFreeSpeechOutcome.completed) {
+        _fail(switch (spoken) {
+          HandsFreeSpeechOutcome.canceled => 'ttsCanceled',
+          HandsFreeSpeechOutcome.unavailable => 'ttsUnavailable',
+          HandsFreeSpeechOutcome.deadline => 'ttsDeadline',
+          _ => 'ttsError',
+        });
+        return;
+      }
+    } catch (error) {
+      // A thrown reply speaker (provider-direct synthesis rejection) is a
+      // TTS failure, not an engine-load failure: this flight speaks, it does
+      // not load native audio.
+      debugPrint(
+        '[hands-free] reply speech failed: '
+        '${sanitizeVoiceErrorDetail(error)}',
+      );
+      if (isCurrent(authority)) _fail('ttsError');
       return;
+    } finally {
+      if (identical(_speechFlight, joined)) _speechFlight = null;
     }
     if (!await _echoGuard() || !isCurrent(authority)) return;
     if (_followupTimeout == Duration.zero) {

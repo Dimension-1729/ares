@@ -64,12 +64,23 @@ class _Servers {
             return;
           }
           calls.add(f['method']);
+          // A disposed viewer can close its sink before readyState changes.
+          // Late read replies during teardown are not new requests or failures.
+          void reply(String body) {
+            if (ws.readyState != WebSocket.open) return;
+            try {
+              ws.add(body);
+            } on StateError catch (error) {
+              if (error.message != 'StreamSink is closed') rethrow;
+            }
+          }
+
           final refused = strictAuthorityFrame(f);
           if (refused != null) {
-            ws.add(refused);
+            reply(refused);
             return;
           }
-          ws.add(
+          reply(
             jsonEncode({
               'jsonrpc': '2.0',
               'id': f['id'],

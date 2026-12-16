@@ -9,6 +9,7 @@ weakens baseline/consumer/busy/lock/ownership guards, and restores the exact
 
 import base64
 import contextlib
+import datetime
 import fcntl
 import hashlib
 import json
@@ -18,6 +19,7 @@ import re
 import stat
 import subprocess
 import sys
+import time
 import types
 import uuid
 import zlib
@@ -173,6 +175,15 @@ print(json.dumps({'home':str(gw.get_hermes_home()), 'core':str(gw.PROJECT_ROOT),
                   'kind':kind,'path':path,'label':label,'scope':scope,'pid':pid,
                   'birth':get_process_start_time(pid) if pid else None}))
 """
+
+
+QUEUE_JOB_LABEL = "ai.hermes.ares-maintenance-queue"
+QUEUE_INTERVAL_SECONDS = 300
+
+
+def _systemd_quote(value):
+    escaped = str(value).replace("\\", "\\\\").replace('"', '\\"')
+    return '"' + escaped + '"'
 
 
 class Lifecycle:
@@ -1164,6 +1175,195 @@ class Lifecycle:
             self.snapshot(), allowed_voice=(voice_pid, voice_birth)
         )
 
+    def _ensure_owned_dir(self, target_dir):
+        target_dir = Path(target_dir)
+        user_home = Path.home()
+        self.owned(user_home, directory=True)
+        rel = target_dir.relative_to(user_home)
+        current = user_home
+        for part in rel.parts:
+            current = current / part
+            if not current.exists() and not current.is_symlink():
+                current.mkdir(mode=0o755)
+            self.owned(current, directory=True)
+
+    def _write_owned_file(self, path, data, mode=0o600):
+        path = Path(path)
+        self.owned(path.parent, directory=True)
+        if path.exists() or path.is_symlink():
+            self.owned(path)
+        tmp = path.with_name(path.name + ".ares-tmp-" + os.urandom(8).hex())
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode)
+        try:
+            with os.fdopen(fd, "wb", closefd=False) as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.replace(tmp, path)
+        dir_fd = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
+
+    def install_queue_job(self, runner_path, action):
+        self._check_interpreter()
+        runner_path = Path(runner_path)
+        self.owned(runner_path)
+        self.require(
+            isinstance(action, str)
+            and bool(re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", action)),
+            "invalid_action",
+        )
+        if sys.platform == "darwin":
+            agents_dir = Path.home() / "Library/LaunchAgents"
+            self._ensure_owned_dir(agents_dir)
+            plist_path = agents_dir / f"{QUEUE_JOB_LABEL}.plist"
+            scope = f"gui/{os.getuid()}"
+            target = f"{scope}/{QUEUE_JOB_LABEL}"
+            subprocess.run(
+                ["/bin/launchctl", "bootout", target],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            plist_data = {
+                "Label": QUEUE_JOB_LABEL,
+                "ProgramArguments": [
+                    str(self.python),
+                    "-B",
+                    str(runner_path),
+                    "queueTick",
+                    action,
+                    "--scheduled",
+                ],
+                "StartInterval": QUEUE_INTERVAL_SECONDS,
+                "RunAtLoad": False,
+                "EnvironmentVariables": {
+                    "HOME": str(Path.home()),
+                    "HERMES_HOME": str(self.home),
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                },
+                "StandardOutPath": str(runner_path.parent / "queue-tick.log"),
+                "StandardErrorPath": str(runner_path.parent / "queue-tick.log"),
+            }
+            self._write_owned_file(
+                plist_path, plistlib.dumps(plist_data, sort_keys=True), 0o600
+            )
+            self.command(["/bin/launchctl", "bootstrap", scope, str(plist_path)])
+            return {
+                "platform": "darwin",
+                "label": QUEUE_JOB_LABEL,
+                "scope": scope,
+                "path": str(plist_path),
+                "interval": QUEUE_INTERVAL_SECONDS,
+            }
+        if sys.platform == "linux":
+            unit_dir = Path.home() / ".config/systemd/user"
+            self._ensure_owned_dir(unit_dir)
+            service_path = unit_dir / f"{QUEUE_JOB_LABEL}.service"
+            timer_path = unit_dir / f"{QUEUE_JOB_LABEL}.timer"
+            exec_start = " ".join(
+                [
+                    _systemd_quote(self.python),
+                    "-B",
+                    _systemd_quote(runner_path),
+                    "queueTick",
+                    action,
+                    "--scheduled",
+                ]
+            )
+            service_text = (
+                "[Unit]\n"
+                "Description=Ares Server Maintenance Idle Queue Tick\n\n"
+                "[Service]\n"
+                "Type=oneshot\n"
+                f"Environment={_systemd_quote('HOME=' + str(Path.home()))}\n"
+                f"Environment={_systemd_quote('HERMES_HOME=' + str(self.home))}\n"
+                'Environment="PYTHONDONTWRITEBYTECODE=1"\n'
+                f"ExecStart={exec_start}\n"
+            )
+            timer_text = (
+                "[Unit]\n"
+                "Description=Ares Server Maintenance Idle Queue Timer\n\n"
+                "[Timer]\n"
+                f"OnBootSec={QUEUE_INTERVAL_SECONDS}\n"
+                f"OnUnitActiveSec={QUEUE_INTERVAL_SECONDS}\n"
+                "AccuracySec=30\n"
+                f"Unit={QUEUE_JOB_LABEL}.service\n\n"
+                "[Install]\n"
+                "WantedBy=timers.target\n"
+            )
+            self._write_owned_file(service_path, service_text.encode(), 0o600)
+            self._write_owned_file(timer_path, timer_text.encode(), 0o600)
+            self.command(["/usr/bin/systemctl", "--user", "daemon-reload"])
+            self.command(
+                [
+                    "/usr/bin/systemctl",
+                    "--user",
+                    "enable",
+                    "--now",
+                    f"{QUEUE_JOB_LABEL}.timer",
+                ]
+            )
+            return {
+                "platform": "linux",
+                "label": QUEUE_JOB_LABEL,
+                "scope": "user",
+                "service_path": str(service_path),
+                "timer_path": str(timer_path),
+                "interval": QUEUE_INTERVAL_SECONDS,
+            }
+        self.require(False, "unsupported_supervisor")
+
+    def uninstall_queue_job(self):
+        if sys.platform == "darwin":
+            plist_path = Path.home() / "Library/LaunchAgents" / f"{QUEUE_JOB_LABEL}.plist"
+            target = f"gui/{os.getuid()}/{QUEUE_JOB_LABEL}"
+            # Remove the plist BEFORE bootout: when the tick itself is the queue
+            # job, bootout SIGTERMs this process, and a surviving plist would be
+            # reloaded at every login.
+            if plist_path.exists() or plist_path.is_symlink():
+                self.owned(plist_path)
+                plist_path.unlink()
+            subprocess.run(
+                ["/bin/launchctl", "bootout", target],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            return {"platform": "darwin", "label": QUEUE_JOB_LABEL, "uninstalled": True}
+        if sys.platform == "linux":
+            unit_dir = Path.home() / ".config/systemd/user"
+            service_path = unit_dir / f"{QUEUE_JOB_LABEL}.service"
+            timer_path = unit_dir / f"{QUEUE_JOB_LABEL}.timer"
+            subprocess.run(
+                [
+                    "/usr/bin/systemctl",
+                    "--user",
+                    "disable",
+                    "--now",
+                    f"{QUEUE_JOB_LABEL}.timer",
+                ],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            for unit_path in (timer_path, service_path):
+                if unit_path.exists() or unit_path.is_symlink():
+                    self.owned(unit_path)
+                    unit_path.unlink()
+            subprocess.run(
+                ["/usr/bin/systemctl", "--user", "daemon-reload"],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            return {"platform": "linux", "label": QUEUE_JOB_LABEL, "uninstalled": True}
+        self.require(False, "unsupported_supervisor")
+
 
 PROCESS_ID = r"""
 import json, sys
@@ -1179,6 +1379,7 @@ PAYLOAD_B64 = 'eNrsvVlz6kq2Lvpf1uupOFuisa2KqAeDTW+m6YTgxo0KhOiMaNYEjGHH+e9nNNkKg
 PAYLOAD_SHA256 = 'b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6'
 OPERATOR_READINESS_B64 = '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'
 OPERATOR_READINESS_SHA256 = 'eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e'
+_SELF_SKELETON_B64 = 'eNrtvWt728a1KPydvwJBTrdIh6LkaxK27HllW2m060iuJCfNUXVwIBKSUJMEC5CSVW//93fWmvvMGgCkZSdt2udpTGHuM2vWbdblyy92VlW5c5HPd7L5TbS4W14X88edOI5f5/N5NulHxe08K7fTFSso8yqbRCcn30ezNJ8vs3k6H2e/j+bZTVZG6TzK59sX6XwSvSjKLFpMV1f5fNDpHMzHZTbL5st0GlWr8TirqqKMCmwTsf/mlznr9eunu9H4Ohu/LVbLaJyW5V0+v4qW11kEQ7PW+ThdZpPO02dPsO00vYu63z58/Dgdp5PBYNAbRIc4jxkrraI/5cvo+/29l30xu/E0S8sqmuTl8i66yJeVKOjcZunbbF5FF2mVTfN5tjMu5tVqlrE9WVV3O9Ni/HYHt6C6zhfR1SotJ6wtrLLMqiVbaIWTzN6l46U1uWIelcV0epGO3w5gPzudfLYoyiWO9OyJ/IsNt8zeLaf5hfwyYetc5rNM/n05ni+n8o/rtLo26v69Kubyd1F1LstiFi3SJVSJxOfX7E9ZpVSdVst0qX6vLhZlAeeivtypn+ZMlneLTBWsVvlE/v4nTAkWeYTAUo2LBTvSebrMb7LoxauD6Cs2yCIrb3I4+ml+mY3v2IkMov3ZRTaZsLoMnArcyAWCXVSu2D8lg57DgtVnvaRXDAa2q3ySMeiYTiv+9TorsyGHksUiqrL5BI4jr9hKb/LslnU0LlgLBDZ26B0BzAu23hsByuPrlA01HUSn7Dyjabqaj68n0UVRLKtlmS4i1tmEQcZFVrJzmd6xk15m5Tydbhfz6Z19suZpWKfW4mgW07wyocA4qutp9m6zc+t8GR1n6QSnKo8jn9+wnSzKO3Zh+JcxA9NszD5V7F7DAtMZuwgRA312Y8UIUVpe3bDu4NrD6qd3v4+ODl/9zHc7e8emP2ZXbpYtUwa/KTT7O+szZ7eA3bwbcUuusymDAjZwgf31WYcM6+RlMQf80GfDl2/hssKdmMMdZb8u86s+dDdbLKuIQQ9uFDufyV2E57xclQxgBp3Xx0fP96NRVMKJGAfCMBjrCHYmeASscADfB/m8yspldxfrD2CKZw/Pe+qIqtUyn/Jurhgw3KZ3AziPVSV7u8qWidiwhJWUywSOoQ/QDD8SXjvJsXTKCqABgDrDdcmC3SfsmwH1LKuS8TQfiGGSWX4F4JcANkEgV9gDj059b91Bcl2wXRS9nNxVy2z2PfvSuS5gvmNA4CPcnG5RDcQZnW19v3/8w/5J8v3RD/tb570+r2BtFXY7MnrsQo+9ziS7lKDUZQvtDTsR+9+CVeW7OnhtFGIZP9no/Rb7sjVkeIHRoq0V/z1g/1bd3qDM0in7esGw+jX7Tm8/dtnHPuX/thZpCQDG2pylA1YeXRZAjfI561uUdXvnH3DaVbEqx1kXliimjcieTf09wxBd3KudaIvdqhuko3z3t9j2mMUD/tmuYU3Kqq6PcAdo7WBx53YoTnaHgQ+WfjB3LZ3fdXE5fKpscd2YgPKYIeYyW5Rd2XGv14NWqd4PXDbug4RTAUKJf5z5JZII/AKXc14sAWHgrWV7/IdR9HColixmeljMGcB9l06rDIuW5Z2ugwfLNrrmYFVdNjivzgaGTofW5gZGawJC0fFC3PNuLxqpyiene6dvTpL/c/TD84P91qMB5MKAAoTN7+wzfESoVt+rlOENVQjDswvJ9oP9wWYDfAi2yS4vAd0ybG7X0KvkUM26qYN4VR2OndWFFZgbIWdjL9c6M7UH6S2uczybAF9lTMXoL68YMC6Bjeyy+v0IcDtfFTSHfxmp6Rq1UrwEPT17Vq/nD24sgVWwirN342yxjPbxH0af/MbU2tNLRveS0OGxlXQB2BcDhtrFPWGnA3DfCDne8LAyNRoCQ/QFP3y7RB/5FyMHCKg+a+4QdIB3p9cajGuw8wp/S5yM//ZNjCt+fehHXWs0Bel47HAGAoXA+PjRxMSqaa9Tf6rEIhjTvpoiApdYlE2LV9iSBBJIwzn7u2B8S8n/+tAB9MmaAUkzUDCS9WwAzMYW65vhUbit8OdgWqQMUBDrsoOcJMDqdwHHXiIjMsjeMYAH4MjYvKL3bAS86bwTuMRd3GDGgjioFdAqbImAKPY5EX1hDaPIxGkaGL+oQ2OIEV1UCFM+E8d6DsBsTlID1JYBQ+yeLECaQR4gmaVLJuBVI7OdIHNQvoU3BAgRcgx9wa8mwLJPRg6j1HWOADZgq49S3ny14NzVCA+b3zsGkj6OADAApiy9zKxJAXxtIR3snjXTZAVC7Ceb4RYDmrM6On3eI6bCIVttkQB0YlLsIp/RPQAMWsuwoBNmCqJQUl2nVi35ESpcsh25HsGVCzCsYkbU+PykJ0m6tLrXn2GAFLFTgrKcDQhWyRY1gKhxW5Rvk3HB5jfqTrO5mNHZllHMWFOXtvgjYcVeHwkOST7c/+EN3YWOrS6QBvE7z5UCxHQkS9JqHGPFqj9yjwCwd/m0oPNer2MC9nR5piDzHO5zB0hmzrhymLErN3TFrQUczCpDtYFxN62biRUnebWYAnCVY1ZfwCs2Q8zNwVTiDfwubq+BHRgpx9YhxhKbKfwDCyUau8SJDQcA3MWVsGlALfaPMd/eEAXMfL7iLdhulndIDLSOguF7HF1/AfI2z5eyAH6zT6jpUJXhDwdysVECuN5siR84voCVyyLxp9uFiT1ZVVgZDG2hDPhejj9QO86JgUlM9TYCaayQolVLWT/Bj2r3+wbatzieAEOhTg0Rr2pqcxbsO46CoIm/bB4NjkQSj4Ue1YYBVfPM3QzoVYOEvA6KtJ8P0sWC/epi6x7ejEleog7kDq7HGReDH8A/g6tpccHIcFlc5lMmwD1gKFyQSc4N6JYOPTLh0aL2DgCyKqoPYCCruxnjmN8KBhIlNuPjkHG0ObvzP6bTVbZflkXJsOwciBgQxoQjjC0hQxe3DZwIXwhnOopbk+NoEOhUbZP0K9mLnOPbOaPl/iSBsQhzMXVs6wgnfWZOwYAzsfM+MhTi6Bcjv+wMF3/ussG8lmAFFfSYLFKvsyjZznRxryer2aLq8masBFWEr4+PXuyfnCRhNRWoqD6xJqpTrJajs3OLFBjQoYZ6dC4VNPlkBBXFvnzceY1EVx5GWIxay99fjEi2NWILU8cCjb3TYBXkUXRevDpIXr/aO6zVFjYdhaNpUxvPjyNKq+jqtumEDI62Hzqyt/mcsb+3gwS5GUa2J0kFNImhOyhiUijMcjRNL7LpCEnQCHkNtm3YdLQldNpbGmuNgJhf4QVORGmCelUkTAwt/D7i/Tl18GOXlfJxtq5W+c7WV9CZoXLodbKpHrxCTaAcnP+Fy6ky5EBEeYI9djnLTs5TVlT0sys64/94c5abNGfkstv7amsgPmyp2fOGW6jXwJ+cmdpasZpbIIl5UgclX/ig9h4p9tbQmLzBS7ENYtQbpANVg+GE/95/cZocHx2dUqxvtAWbuTWE//a3ODOBHMQWrnhriP/0JTfC+RAumdOSjxLP67Ar3DuGJhWD+UHdn7+82X+zn/z30fPk1d7z/VfsGsVpLvhFdkGyatt4H9z+xypbZbFodHB4un/8496r5GT/xdHhyxPW9vHuLusTNIzqjP+xKhjhvwHqIVWu1TiFNyXOh/ISRsgYT8f4zvhvf4v7Efsv+1d/3YpBJGOftiyFMvscfaX6+wr+ZsOPp2lVRa/kyxQfFB605hkTi4p/ZvNoWSyKaXF1N5QvKTMGC+k0mqTZDBAHgM22WAHQmAtGL9R70t+Li2qAu4fcMyyWXWgGyUmXXYTLfqQV74zv6EdAo+G//1jlJX6fsdHEayz7Z5JfZUxw0SgUOhnwPvCnqcEX8jT+RiWv3YoPJX6K8UQfOCjqI6jZ2N2ImeFvPj3W0JquXZ8/NcOBqvnuRLHSovPi2JBpcPCu0VbxU+zshbIAn6cW7KSzMpnlFZMAr2K93C+jA10eCY4KnrayaJpd5Qz0GaaWpwszYcd3xwiHfES+LRkBM3pjF4ZdoGoQfVdm2T8zfOJi0F9M4W0xe5eNV8v0YppF+QTer5d3/ejNwUvOjrO7AtMr5tXA3hajmdiapMqv2JxW9uKdQwTUAPeQw2RsFwrMh8rfc0udCzRumi4ZPzADbiqepOVtPo9t/kczuBygBhyNwXG9yi/KtLzbeYVgvoeSaWw1BlYD0RPqUww8IagiXFz9cZJW1xdFWk5iQqlL8Ntd3vVXUTxA+hWTWmZb1UYy1aRobm2eZC/4mUiKyG4yXGN2kF0u0+GEevY0YKfNrghluYBuWpE9v+tWZzH2HKPqjdhG3GjQC9pDkeSEYTbJjSslEa8f+9X9HbUATmxEbMhoFGCxbV69aw9XA/7wuyPQ6Q7g1lq44ruxrVgtuZxIlijIUmXtIAzH+ExAJcnfLwRUgT38pSBL7EZcI/3LFSIn1oexq9UCuGtgkpXqJnZwZTqZ5cslMhMMHWqCbOPZPh6ocYgWZkZiihUGAuPDG2o+Xo5Oy5VBYfP5ZcGq67YoBXQ9EkycFDRltfFJBGB8tx9ZXLarKoSOByfJwcnx/p+6svGsmGR+VS7H6xrRf0W7xe6jR/YZse1E+m1SVeMYA2uQ/VY5o4h/GEXPnkQPooe7j+Q/fQ0iZr8972nJngvsdTxE7k9vpgOD8SRDUBuqxbEPTpV8ztZr1GB/OzVg4kYF+NOpMQMm2aiCfyfzyu3oOn309BlMWvNExuS5HubibplVIBOoth8MkESLOHOfEDRdvo8EnzreAfW5NrfRh63RzBNYRV1lxuXrGbMiiJ++MRJbGS9w+BKseE1+bVQpmguNlP2TUEXAsy69SKiPmqf4FeIuXAwXgKKYoaqMrVghHUN1OIc3Xd14X9sd/ZiWOWxBFSMef/+hzeXUjwusZ+Bwx0v/nrEiPpphOBNzMw7FsPfUu5f+VNOR7sEgmboP86MDjnJvoJS8xoybraw9el0WV2U62yuvVjPk7MT703r7A92aL/tNL/pQv+dhIo4xOOQF0NCCT5daAp85TuVs9xxoJy5WP56YXDEC0wDF4eo2Z3ieYLcc4v6ltKUTT0FfwXMVCIewxAreF2YrJhClkwleF7Cfi9AGEWWG8XU+nTj9FZdYVFRpNS7zxdIwoJQWt2zfQV4xLCtfM/ECZowWuAMbiqbT4pbTPJ/sSuDzpDC+6pig9V4b38CJahYrc2O1MoczOK+h97+CRQSAX8IewC+fZJ+A2hDJ1LdB9MPvRH0XGtxhGeIvW20qanwxIvd96NMLxM+ctxH9kexNj2oZYDZjLdPJ202x03WXzpAKO+SzbDdWYpAYAjFNXK7mcQClNKEVG7XQPAlnnoeC+gT5FaR3LqeC3IDDGwDRc7sR+GsoD9MpL4spcCLG+lviL75xxuH03bWJLRl6nIQFH+6EUfnIGl3GoBx+b3CsH2KaxyGkns25CcucmG8Bsvl9k2yh7Agmztx+bDDJwAqi2xtUjAtZQknlSm+wrey7tasGCzGipEljLtFXI27HzYfo8r7wZzxi9PxhD98UbMAmx2QM2wn8TY7IayqhsnHANmLI2Q3u1w1akxorYrO7saZm8DhscudWJ4w7Obu0arxX3M6H+HxdTiU8WzAJ4ZNClughJSWxQsYEhEvcQhC+7ov+fRSVEty7g6Q2YZXCG2ijUrUnNj5Vnz2VhI97bK1C7AK5jYSszjdZGGhFjHME0uduXy3ZMxs30b5fAVEwp7sRZXBP52PJgrV/IdoQozqPpAZSVe7KufReg6pIzgQfx5zxhKpKVpF/eyoBrYYYenIxSbPYpXVn+GX0sogOj07ZVMEFDZyGMtjWyY5w8dqpWJ8lW5twc6kGWmi4XFVMWLjNzecAsWSQLO0rqj0y7IWY6NWWJ+16r38+/f7o8OXR4elPxwen+89/Pt1/cfSSIe2HMVXx9d7p9yMLb/X6pFqAP5wI4g0UtR894MIfm24CPlglO158nXY1GISiwxXdeT3YeOu2m127pkE30oTIrOSayUHXypEKbKAc8udh3yjePgDF8vZz/O84lot19ogv3rmW49vJSNXpu/MdgS7BRk/LST4fGRN8uf/j4ZtXr5xe0wVcwaRYLRcrjqfsCqCgAtuPx0/XowZ8iwYcFNGVDo0OgRhw40ssZpME8wp08DAUffYtEy90bB0XWSJwOYnCPW8CcREMQxV73I5j2t/VZkf96M08h3njXzTqt1XI5DQNKK/m6aK6Lpbu9ccnaQWm4iqgsU9vPXUJdhRSKLn1uJJDGrYx5iHyDVrD7bhBk2q16YGJ88GO9UaNp3mymKaSmX8A96NYLPL5lTCcMOx/WDV366SNTpvdg/ZnMXKL574yjT+4YhW4dE4VB5+ZK4cVIMmqXT3I2dg5EqNz2s6yWUyG9xj6veiMk3L+RiMJdSdkMMyqI5eB1fnE+N91LYxXIN5EfKhrw4m50UZ8INvQT0j+ixAho7c4DIIF5JC2zgG8jxc5MBNiz9hvJjTGaCejvvK/zj+olcinpPp5SwsbqVRv0DLAWNY9klcI1RjrUE4O4eoiyvvHFb0jg9dnK4XSuGcaS5xeZ4wXxMpFmV/lc9A2otMvW/5l/i6bgL/vdTGpIgYtxS369QL3s8x23hxIK5HBmvR2TfEH9xpIMfF1Rn01nGPBSomowpkWW+u3FhU3WJVPSs0f7u42knOagvct+ET+M5uYZE6+oAjQE39t9PDE5QLewZmSXc7Fm4X8rgSL84DEQdyeXtvZCFHKlfXUnBBB9pwZCWnsnBYqaqcj3+b5U7bxlm0jpMs8m6JDYfyKsTUn4KfT30MnD/77ZHXBf/zAAPX1wcv+CyZJMGIAP78r0yvQw8BK+i/LYnEwh5+O9Q3IHdrECu+jj/nO6Id8pTHmkx8vp3HgyX972xHonGfQ4jZQZpw+0ptg/wxqFlm5vBuBxzLfNr/ueSdsXSDZM5SmfGWYpRKETbNUgeuouw32Sh0qf6OMgXc1n1RNgmo0M082tkEyQMmdDkxo4CPHNbpvw06iX7OBpADOLyhf1jDyERVXRHADWlbBmKMB5mKO3LuJminSLRyhtgNGn3gXTfsjr5VoN2EIobGNuIGiyW5jfX1TVRNiZZzjAPNhcigGk7sOBdFv09z4MDKgQ3JkX7G7C/fEvV3my9G4iQzHePU58sWrD2onNlP2g4/MuCOKUBnEKcAssyENcuS+o+5FcB47cJgwsxzMbf7EuIlJAdQauOs3h38+PPrpsI9sdnYDGqNxBu+lJ6dHr51Hz4sKVNUjQn/rTAOVvI8ZKnj4mAsMF+wIV1NuKnMJaFyZQ4HLPDRmxDwry5orYyEKPpU+ee/sZmKl9efTdEYuUBCotZHNsFmNftuV8vkTHEfjyiWO0ShFSuUah8gvGilwsBN3ade4IJz2ybMCDxH50NPR1ieM10F60gU/AUdBgO5kaP7MRJa0HF93y/j//q16wMNmDLgNOW8IX2IAtMFXvf8Fd4QNDhbTgx/IJWLPg6uyWC26D8Etu8wXXfnvVryF1vd8eGWj0GnB7fClcDpBkQ4EbVlJmUZY9SR/FniT8c35jBdp9CMDdCaHYGci0FiT1jxMRIzDF91WBvaWhVzKZxP4Y/TQ5dgUqHDg6RA42PKTMDS9qCKRtoyV4Iazd4tsDDaG6Lej/kLpcMQdUh/0pR1AclOw/XK1ntKdUDJnwp89lt9j141NFmiTU2nIp0rCtqd8zwl7/a5s3NdGr44FI05feAHracPLFRToeXJlkm1iDlyVaCLQppgpE1PZeMQjK/ruinqwIKwV6W6sRRIvoJZjZXi94eVybVxiHR5JQOwahtaHZA3kLjCQ1RtaV3MwT7nftbvPVF0eUgNVMWKLa5A1hLTTRwknKS1+oST2XvTYR8vOGT/U2zkbGw61fauNS0AURTVgtGmOVdC29Sg5fvnTcfQ//Pfh0XdHr14d/eS3JuPN1BbgmBCRbXAJo3Uv2b3lf786evHnZP+vbFDj78PndEwAoWB+Dn0wpHNwhGrl8JCoQ4kwhAvEN5wxSTxfTLN3WRldFyD6ZSnD8IBSM3WYW1VNd3h28HIHURJTdYaG1/Eg2lsyKnKxkrqatKY74eqCvQrLNWF3lk5BTr7bVvEZy4KBN2NLa3pDtglDMHUZmPCoiDwu3PROB3oUYRMn0Y8A1zXdscF2eHeTVQl+7IuiWm6L5uiSBHpvXGRvEOynFiQ4bvQDtmhFAYJvOECEAAj94FA/FvniINkii9TE4THhJBLJmnRrxzMJFRDGTlO4CZuW1WI1yqbciFYRL1YlO7As7jW2RBdzqymwDTLMzfrNtSPjGr144wM2NfdvrR7MKVgd4b6u1RU+K/QIB414rW4MD9RYWQsL/BE+onAJp2LtwNClp79JWLJ2wDUxWhee7M4env9qIEozN5sAla251ngO7M80vK2BM5nkDrbWNFZmXMZ4ysCKcQN2S+EGRnBIcJqde3AEqyc6aBsU8I6qderaAPqNoEX80StIJ1rfjwbHMPvM2riFsU22p/iFjZrp45XSROej0ZK/R+vcZ7O1sV3nre9xL8xUcKFLGnzWXl/5vmktxHjhpKb4ocUdzoWQXK3z2OpaSejQKP3IDNqBHfN3mTNChRVbsCRDNXh6bP2qdZNOc7QI4oK8sLVgwno+kQEdGgR3cB0JSX41O4AedxPhZoWzSFIMj2w6vgGLPeKTOlNPs+ed9exHoJeQ+QiU8Xu7kmSJihXqV+dA0gsyhHZtM2AVbwQydk0DM9RfqwaUBqimOga2a9exFUhKNwnYogr9bPhN0tEfdVxGXt1D/ocwMHBhkEZTvVqgbABIAWXCBOhc3LDQjaoLwXXD1WA3iYzWG0aqSkfkjL4G5gCzM4EWfANvwtyJ1wXzWOJOyPqqksOz3ZCMP9FC3g9sQ/P4RCvqEm6M5IJvzyIkRA0saPA3QmIasF/rhqR9st4bDuV9w0SoFzD/MfwsMTISakPf6z6UibE0RWjRURB2wOsQscaZQhjnvDv4KOzOcRIDBE70ySXfLIj7h/3wyXiTG/pe+0LVbph1aXvr4QZsX9B2DP53IU7Wu8kUgIrKEGMpdu0zwhZhTmt+7HbzOuMwuYMXsHcCMyiTxgBL1MBjyiQeteylvFE8jMQomkNIPNsZwrCNo0EPD5S00GPQY5FJ/4bSEIIpKtCpj4PjmTXNdVAl9mSAO4mSuqKW4msNqgTCjFUM/lK8mMdwjqlQtOqpyCeO/q0R50ye/DoMpWjVmv9QIGu2a0f8rTUGAG0di5GuNQd+9frOxPiN6pnupZ11gd/z1bGGUPhhEwRkr6CJtQzuP8FlBu55PYjRUqR3scTYZ3zPz883WHjjFVPXLCzCOfdPzQq/hJv5V1O3lLdzLdy5yZ5CqNnJNKuJdCO3DzUH1mlj2FdDa6ABGKImBwiV1adaMO/qXBoaQOam2MK3/iT504zw0reST7H1T1ZjeKLJmCR8kaXLKgJ/+7vo8S73K0ZPVeeN7csIgwLOIVcOOws75uMg2r/J5tHtdQapOeyMVtHTZ09c33+RQoptDDdp6qt8VmBfmzLmFqY8/ubR5JvBYBBVhYrtDW1Y0e+dHnnAgDKbpu90VXxVzZaAflX34Lo0GbRhFR2Zqv746m/SGnKdL7HJ5YhWcl/Gz7L00beX2e7kyeOH48nXDydPLtLs8ptnz759lF08e0J3y/Vbqm8r4naNIi3cVIcrr9OP2Vu3OSnhxNme9bl22bGKjZnZF6feON1gD0yvvWlW6xCjvGZcYxHO4Su1jFDIoDbGfpf3IjdZ03z/dhgtzt5yLu0tDwkGc1T6rd4HL3rYAiM90wachvqFsA8/u6jhV5GyOjT1PBRD4twwtxdBBI1wHrclKPaYwLwsCrYp8/F0NYGHUBXCoQ9Xv1qx6jfsu9GXbLmDoUUYNYjG6Rxo6kUWzXJ2y9hkecQVyNrHIUKk7RMWZxvINiK+7cgV24TtuCcHYXVD66yiWOmvPFAVcUoLWUOdpAUg9nYTZiKwLYS3FuohD14KXz5zKk36eOyxRqz36WugQ7kEqdSVelscwFfbis/SM8V3Jskn+p7K1DS0c61zF52La/rALYuF28cCMu4VePzgTNa11uJcY0QXAeN9btEk+uIUSvQ7clxuolgyutqzxnRfec0IFFhWSCuHeTHfPj39OcK8jlWG0TdFQsdBdLj/4/5xtL19l1U729voTVOuFsuB50pD+MzcnxpA+WrjTbC0ODLOog/LnJMxki3Oi3KGEYZWc3xZivLlIPoOwytNsvE0BeMLgSCIzqplPp1G3B6P++xFy+t0Ge3/de/FKQ/oCtFsVdpPtoVsL9nH1wcvBxSDSGODM2nyd17DPAZdFupdF7QLg2MfW18bcj4yBrChWmtz63A3Ab78YxVFyJHVUNyA3I3NwnJ3e2FoUzn8HuTxtnJ5/RP0GjLxp5RxNpVzghrgMO74z00LvWqsuTukt5T2jBKkou9NvWmCHLmrqKbq3gKeZzAFN0yk2wUG8aZ4C7hd2gfO7+Cug3NEaXQIFnQpJKXFRGnR3nenjPLlTMj9c5Yt9jCtrsGDskGE/fQOJyemeAjvTjyOLImiQpFjCcUeUlYj6ghsnUNdwS8EXbRG6JUwmBWMVyjm+bgL1vffaneT22uw2gBE0SJNIZ8ZXyGBKx3LacPmT6Wag1QPGW37h1xu2cXSnmRmuzH7kUij9GDIARocMa9KPSfqbc4f1NYJOEyk8aQR4IBy/BhUUwYS3d3BI4f5g72iApE6r527m7BG1lpCvIPcPeCEzd3UAyIcj9oaGtjcaoA1nYr0mmfhUZuE3jARdcVOMmeYcjJzH27JCL9wNV1JtEZw9aIgmFBKBXxBNELCgX+f2r1KmoEglNv6OgoQNxKDSh1pePXL7/2a2AJ1GhjtlfUazddb+tM2u7HjrpOu7LxkFippdmnHamGTK+lmQxRRjmNh73fEj3Ue8Hwn2njBi5rgfNayKkOzLauChdM8u02EFEj4vtUZPHwZYQQ+tHAXuUHQ/A9UMzqIYSVcTKY60fr/EyfgK47L5f/D3OtldpXNMdM8WPeDIL0DjxO/j4yEKjyULDeRtTNS8O4wbCw8DWxVkXyvjzDhU2UG8BuI+A6L1cU0Hxsk3+mOCXkXlQhgzsPVnuz9sG/Km8JXILooVsDB30UqSOHAU7q1owH/Olwsu9XpYk0+tmVt7rH38bztL7Q7b/PxW4Ts3xaXjwtem82v522fubxtDYvXJjO3oe5TyarXzJH9ZXR0AYtMkQMu5tO736tHpkWWcuEDd2NHXRM/IkyI2SSJvfSXQW01jkvxsYatpzJFr9N3eo6Xhmuj2xfkfpPaiASInzAjxYTUlomoDUPI+FsB0W+oQF0MPSLbxorJ781x08202GQMNTuJd/aO7SXYXHVIRqVliNINIqF6TfzUyo1N7LzKsZVAQW18lk0wXUdMZPPjXtwL0PObscDgwsW92AUWYKZxm/mmwZnwzmHn3UNQgMPhpikUmu1RLDyICbdi83XN9MoVinsN7z3K1VeXh71f6yKxOWEc31tJDYau98eHFrHO2WDCKrMv7hzBircNAKdVjs3eKFIikC/IpdEmGBUuNEHK9lfksNFjcJ8beilYGRQDQiqRjE5fxw1qt0HoMYMUx7GkbLSbxJZwP2RDES6gqZ3I81jDnzXLa3yDpjqZhx+ufLvOB1p1YdgdUtHHmyyFdUc8fALHr8Ex9eYKvY6x+zWNxMaabXDfCaOAZoDz2RydxVMlKTKG9Z4YdHXbg0l/bu3ordv07FxgDUGwNgEQ222NQ4fKV9UeSmI/rdi/K1yorKmtwELVtqBCf20NFKpJnTy9LgS4eh3zcJRy5+O3bcM4kvgIZNLzWquhRg9tZVpk8wO1nRqb0sqT2W5j+DLYY9buadsYlw3H705d6+oEC851DYRjSm2EcCI4uIzT7sFXIGi5h0Ho2O4etrBrIX8ytCLWOjWQGxlaAWvpiDX2Tjl1zLil1rGSUW743pqafeRSfy1cKQRhkMjLGCIYuURELfExmP4axmBO7BIHe6Eeyw1ekvBMJSKCCUbdcGKY6L8Pn0OEkV6zlB4MXPGRcUzWiWFCyt/8BOj3D5xfyOea9LceM+SD9kZ+dtogJiUxZxOmHDoxVuWwrp2VHdxJXSS70w+WHWM9bFo+4zypNsFxyY9hwAzocmodyUWvPVK90zZOehASpCcrXzcMxqezlvGv6bqKresc9dZ0cG/n3P4Rju3hLahl0tMcHBE+3iMbow/kpeQaNVATFo8ewENLi9sJNV/vKVX3Uhc31XpLrcMo8Ija9kEVygmXVqp7h/RJNajVrz7CB32HxPG3ekz7YGjTJIZIzSBz0oBRE1G/yIgc13GUd78Skmof3hrE1dp/n2urp7b3Smk9/Eki1I+krtcZ2hXbetZ1yK7owDKUIykqSU2tY4KuGrbf2wLcZAYydfGwXJJyH2k3+CSx91leoY493pTG2gJFa2q77lYJZL8G7b2PjWpBc1uFiZAH3SLTiBgkVBOIj+ytLlwTJo2x6rUMROQ3XCv0kAgMutGwVru1R0WmwuoizK4Yo4V4FbrLxghV/vYprYA9YEMrNwaVamzyJ35WPYNk+e9n1kqgOO7RaneZF0xjB0rtjvEaouC6dIiK+rljlGpNtU1/VBF206Tbm2Z86dqBM3oQ1ahrjtt3BuoFFTCAsdCMu9HnGh3sanFpglUGgNMCKFX3YSFV4zOJVnk5O7+KYAEQZeoerCMFXsvlP23bOZcnc2+m+IAypPzNt3StXBJmFiU+XAgnimIB18Ds1kSfsSpX6SxLVvmkbf1WgXysFrjwFuF5/EbhACde/ZYRfeylB8z961tJsB3P0P5h3ebi3X/T5gJkwdUIXDzXaYR0fM1xGNraaIIbnTlv2jKYk9+yKTyT1aIpQpNV2Xb5teQummDa17GFU68xpO9P+8dRtNt+HMoDuHEsyzkXxiOJooiFm6zmMrpuXX6295QWmdMgWnd8Q6n9EeEM9YRXqLQgldwuEnb13OIQjc7Ut/MGNXWLQOyOBnuaztfPPGmaQzimHI5xijDn4J7wlt68Nlh8IC6sneHSXEOY2RChDEZEipa34jnB9o9GNrgvH0L68qWjL54y+uIc++JJohfIQ+KRTDmRkT1zy4IBPtBOm9wadZzOwbKNdQMGpjBplPWdmNLpgsENhM7ewp63VDx0wgu0AvspkSLVNIPdAXLOIFVlZf0921/lNgN3p8yz6l8viVm8TZmlCss2oiBsHC5cl/4V8qF98xH50DRyMfKhfQbfI/vtLRB2/iPxSdgk9pP4N/kK18/t5WQd5ua+TkpwKZefQjXsU6d7Uxu3zA1pA58FZ7Yk6sCZI5i2IZhO9tf/ULhfksIJS22kbdxM+zdO4Xw/hX9jEgcqr3Vp3Cf0QQg8wdVpeEZhXEsSTsC7owAWtnT6Jta1MGB9dQorNsVPuwcnC8AW3Jn7flwrbLGyzrtCnFYCvuaJlD65mtehlJF6qZA/tXjmK+58Yd4gaqBHUxmZmkCnGWTqwGMtvaCelxHHTy2bq9KNKiJWj65EidlqtmhVV6v1psP3+ORLP5+78aW79Bn1KK9fhuQqRFWg2sP8XPyYeVZI+GCcmP4o7U6NaqoWmOHKJ26oNAi/bauq4aftEoO56nEGEPYOec9lodsbFkirkmfP0vOwE5jB/QKb3GwKibaWjnWEbi5/7WATKrOZqOHncJMF9Ya1stbsLWz7DIB6t/j66dNeyIBNNPD3Sp8mepCKwwTOQpwmf2dngJT2IzHQs91dM96TaUtsaexNm3A4TB6NMnxeG6TQcIYwHmlnYCyCrREzQRI1PgtMp/ZVFA/YbKptVm8b/H+KarAq2SEUs+43vcF19s5M9mtZH7AWwu7gp2PT7uDF8f7eqfxj/68vXrkGCXz/at6RYaLQ5HKCA4HRQXx7wbhSfN6/nAiGGcQwxmNl6WxI8V7s+wDPsguH1gtVuZyuqmsizgWMX93Nx5Y1QXu7A/aRkaRpyrA/bpR9KuzkE2szLbgwjDlqdklNkHfWdpKytg5VCC8402nyj1W2ypK/FxcC4IGGsNvP4Z6nZlhLnDLay2thfCJvR7i86fWJz49wRMAQSkUxZTzg4HI1nSLR6Jbx2e72t+n25fn7bz5sq99PWvx++OhDrPbDVeE6mSxCmdDB9Y5hYIZLZyJATHnLOHpHuEPtukEpBBGAl8lX+UWZlnc7r9DDaI/r4Ymc8x5l0p3WeMkYI+9El/H7v7zZf7Of/PfR8+TV3vP9Vx8GWNsZDwTJqIWfkcrSzDrGRh92vAHiUHyJ1ll/VTwllZv5I4IurJcX+GmzNxIgJFJqj18JG3xnRwgJ7TVPS7tXXq1mePzDTxRmA9qbFzPQHtHHaT5+G+hG3NBQPvuKoZLJaur5SRCCJ7bAaAoHgHhuUr1hB4en+8c/7r1KTvZfHB2+PCEaHq/me0tIRE9nv8U6+1pX8GNa5ukFuEEPifPC2oa7p3FNQ/vk+4gqr+tQk9c/n37PVnN0ePrT8cHp/vOfT9nqXkLz+CGxXR/o7ZozLDM5Wi1fc7cM51hlxtQdcZLbS3aUg2lxFfdqukMjrY/skFAr+TwY4QQlEVaf/57mF8LeVt8xiAbLJPu32V3FWax+hFxbUzhhGfcghFlEjAuO9Lj5hOHsd07n8CaS3QsaAAcpSACx19PWKEE65vBpEePpgzKmS9pwr3WvPtQSN8aurt45tA294EjKxvZ+fplfiXASkx3fITFA2WSX7nGiC6SkbGpcmq6RDpOA2MuWHWDd2FFqZGOuYQKve7bAvxd56xBJidgGxpwVMgDthmjc6eoXxui1N5AfmchW729VfPaGncL53+a+o2r8MuNxoCGG0R6Ta6ITUASX0Q9GtKADCFLwF1hcBKv725zs6eyEz4Me5/RukY2KeQbaA6rCpUlDRu+dzd8C7D/agpAuDtHofdikN01SVKeaqNBdbpk9hijM6GH8t/kWNR0Zz2j0XsO3N06PuEef51TZSKFjxcJzepeP5s8Zdj/JxqP3NN77EGoHc99DS5V1W8d74zGTuMd30PDxLj0AdD8K4qvQUg+4ZEfv6U8p27rJ87sRnks14Hxy/REGiLOJZPvW/R1kqG7vSsLbqjuNcPsG0LToyiDbDVGJJmk2K+bbZQY26q67d33oIxpRkyOGMCOfBV3KoJlxm+G28+I2UBimR+vh33b8Cqfq98KuxIH9iE24Uryy/kRxLhp2RAP94V4ZnUDechWW1kyPZuhaGPtAalvsWEnt9ANeYIsm/UB7Yd6Q0T1pvkla/zI6ziBnCj7FYN/R8/3vjo73IyGTD3nWFygGkQCi8LEdgEdu+IT74nTIdqkvW0cnB39iR/QD1GZNhOzeRz1PqjM/iJFvi9V0El24HfJ7n7EWS5HIhskl+XzwmYOB+Cc5WM15X/+2ChCJXUjhJ4w94HKJq5OB5A5T+Nxixy8tSTSCwaelTJO8+iyk6VcCqJdmfBe0njH5EosOkWZgHxcxxn3k86PGeHD9UfhjPX7p14xLBGOyKSpZk7B3dIocdqfLOI47+QxqogtkH9BSh4i0B5/AuevsIeM9RYNFtVrm085lWcycZGmRqAHPt/L9W7tpdRYj3nTwmpd1GVfTVSM8gkQ9ixK+GT7p77cW+WRruAA/0f7Wiv9m/zAwBc+jaX8L37u3hvSYXWzY+8C6hiWzbdj7+dXR3svk+bMnbB8wTLf8dPL93qOnz+TXo9f7x3unR8fJ8f7ey4ND2DqjDVFqN2d82avvkpM/77/aPz06NJu++H7/xZ+P3pwmz/dO9qO18p6JFlYPne8OXu3jr1dsHsnJ0ZvjF9jt02dPLibps28unjz9+tHXk6ffXn6bXl4+TtOL3adff/P1Bfvw5PG337JuXx8fsJWollSHoo63VfG3Dx8/Tsfp5NHk0aN095vJs+ziyWO2lIsn2ZNx9s3Xl5Px4+zp5PHTJ99Mvh0/HF9eXny9u/v0ydffPrzYTR+O446e8eMn3z5NJ093Lx+lD58+/PbxePzNw0m2yzrPvv768vJJlk6ePdp99ijuiOnswSvtPgA0D+ZcZcLYU6MOFWzyuqjgVpRFMWPUrBqvMH40xJ/s11auAlXepvOLdJ7contNWYHNLFjSlIHqOC74huwkCYSZTpLGihDUvm6SuibjCVDybKrH5zhGo6SqsfaimObju0A1EX87uSqL1QJytizLYlo1VBbbKmhSQ2XGHJeAoO1aRrhRcQKTixZV2DzTxXWbirhH7qrlnMrVNKvqoGNZsF2QveEfboVVnlAg6e1Jr9PrvNx/dbq3MZTXQ4VZU8JygUamLRoU2rht8xskN7Ul8GwCaeVi3FCRL/0+gEz4QKLVL2r6nBaL6YqJbhI4dlTGlJ10uUzH16DfTISpR8uGvCBJF/lnAVfc+nS8rHbwKKrkAqItZNP0riWMT8r8xkOQa10IfRVsAvA/kXVVZL3kcP+n5OXB8Yl1d3qCeh8cHZ7UXiq26WBXaO3sMr3KvA8/5cvrHx3j5ThdLKbWSkX0a6sSA+UpGGpS9Y6JMmHg6Q0GkSTm43xKlcyzW6dqli+sVaEu46frbA666WABucoxQPoU1dnGOXFW9vRUqafYPn8dPYi+efZkd1eUnpzune5TB8BHRfN/6YEKnD3jneDfyzSf8sLs3YLxvviTz2KKRtG9zvHREeON3pz8DNzZSdMpY8BOzMdlLEvkVvG+Y2XT09MPRWnVERYqdi2Y4+nx3uHJwf7hacJ3495n6v4dyFMbG+kp/NWu5sBE8+Aun2QrdC0uQSSYipncpx+PDl7sr7FbwhrWmbUIZ1E/batSeN46OAIx8e/3//rsCZsoSFsZaOkX8GRQxv9XGWg9e/LhfzF45Wsha6bb/2SVk/P3D/uickIIHi/2mEAgpYtOB21DmdiXrJbjbrYoxlLuF1IomBijabn6AZIc/GBLmC30DoIkxtv3o+U/R6o6/OefbKwBG4Avl4l/5SWKW/Hvft7+3Wz7d5PT330//N0Pw9+d/B+UPnFSVXqJpulMupPpgtn3dDVdjuJiAblTgGg5DmaQAtwI3sCbYfh80KSqzTNs5rCOnzMAP1sbwcdWs2MCtSTiF3fLrOqSM/AFOz4dw+LwbTbNlgV4U/0TjT0yOFPgZbtgn/7syYAJc/BxQvXW6w1EmWFSSb1FymGU+SZheiXENbCXjbUIChjTloNVQH3jMzv1hzU6jbbDWmIx9Xjiy5TuZHgJ8SzysL/ZBIlL5G1Rq1bO7tE1PsPEGze5Tl9RN/1733oH4FtsO6lJUXMmLtAak/U8MawHXHn74wTfexM223weXU2Li3QqXQBkkf2H8qf9A+ob/4hKytjHSRg7By2OZVPQalXF9CaT5uzoUBsdc5+vLiPjF6t8yqOcZaXGrfyZjmeESqrVbJaWd10M/fUAEpbM32YYNgk4PzOYAob7QMIztuJ/YGHBEDx37VDp7ETy74yvrokX0+vVXamRxCdBEGIdiAgbYfx5MbuR4P6o7ngJXwtftWWvGgsD56EeV3wxwCQW++PXtQt6PKxAuB++eUM+b5dRYN/RvrureoBMtzz2DOv3/Yce/8orm2aZcbpaFokSFVr2Yzfqo/rY6nXMdh7ErXRpLtn4albmB1w5lY2v1n6m1VKY3Nv17QKvyW2aQyo2CRJuQ6fYbC4AgjURv3jZB4KA25dBhIGynrWDla0r4pJ9AwTPJODwqueYWd3s6Ex04gdNpga0Qs/VDyh82Lzh7GhqzWsUvC9nh9qt1W5CTcKpYXvfe/Wt2xCYOpZ6R0jNjvdzThuzC9dsiGeD+SjM8FKkWfFtWqk4k1Yjs6BHuysvnXEkOPmVhbDPT9VqY5XUNlURgYjGXlx5v/kqOPKqaWRxzHRrBViE2Yp0iuQnyAjcmN3+SpFA5XUrTnzBCgUVVBEm2DD9iKMJzcQDUYYSgwpbtFXUF31N8itWl7tkWfLTdVpdA1tfXaeMNeIVwP9MNJDtVZQASx4RfRgPXFKisey/4d12kTKBqCirUTfuA10dMhygWRMl5yVs6GdPqEFqxCYkIFJC9UQns3e1jGQFZjXmMGJL6WE8VkfH1bUcxORhL8suDDB48+bgpZwGutkqqU04XesIrIEh+Ny1iyFyQNqDkbvkSdChPCFV/Fnx+p1eMIZstUSLPsZ/cQNAniKiIx/g82U2A57o7EEJdjqV7UFZ9bhf3bkhJIJAB60GU0AApjuaGB72FooGJ8nByavDP3erJZOzE3RJxPxS+CYf+w15vVXOM1Pt9s34goEl4GxwwuZs/A7tYIXKB1bPLPqvaLfYffSIHsZzjlPre3lwbK4PYEsdGSYe0VWP9/9kbYVmAm7LgnEHyEcDLVXKGANYVafDwLahWQKs82Ff8YWcDFi4aakwTiocWXmHF9klJLkbRa6Lq+dEuUEobOviaOdl9K+EUzN9K0k/ROlVDAudZDf9yPg7nxd44bp8CaqK/hNqEJlTiLwxehqUh2zZ3kNWYwd4FsHN/iZ6ED3cffRE/CN21/UktVxd+VFx8915dtut9ZBu6f4cOs+PcDG2jvcjXYsb3IprXIo9d+I2eyvl/dqdZchuUZRcQmv2846FfwBSBfjPE/A6wI70SaouzUGF8Gr4NetaNRcy7NVsHcxG+yONtHn+UEaPICYNT8vD1pgvOGBJ6t0QxAc76ZjRbdj/+532Fk4Q9QZY5i6bqYg21I/+dHCaHL2GR7G9VwngnJNRvGsyaLX2UMoOanfXxLoeFqID3PA4G+wcRDFPHg5xaYybjrGecBtVBBxjJKEitTqwFammhgc3vdsTUdDyBScxUCQObJHegQWZVAFztgsgxlCQBpggUddjgxr0OGh5zd1tG7XGYoievckmxwrbaqtPMXQWLirhFcWYyGDZkfA1vvDOz2f27CjKGBEVCmS+retsJoK9PgpVguXxKrZhU6A6qg/Y6SZrtkO+ANpgsGApgEBz0uAptCKjHa9pvtSLDRaVzJuwKPMCzHmNrvATZmWdpndx84ZjfWrDsWCDzTHamcsyzcFC9dVKUQgy29lQZ7V316LPBdIMEwuDZz2seSZqnRsDiTd+YvvtjTVPAVj1WbbEfL92xwM8mKrbG9azUMYaoKNQFHEtmEEtpSzDKEVxz69vVFNHWEyNNHqg2qM6tWsTPQc7/mIUUXPzOLzwntbgeRdPUEetjhhr2EdsmXNQRwwJNmOK1FAw8z+hYeQAbscaWoApgfTJEIQvF4+IGmhAgFsLZrCjZqDBaiIce3ZLAoxRpQZQ3FpET15HDDDc8QNAIQhJIHoI8nPeRXMZ/ECKBZzBGc4Iw23ZnZxB3+dnGmzPSS/yetB1H4CImQiSShBgnB0+E0PiLxm6i/NxPLY5rwLbd77e9lnv1ZwdmeaX2fhuPM26PIAWJrm2lD2vVA3V27VSgyP7ZgU/BFFqBP/puxswEv+aLZHrGol/dQGKSiP8b79jb9mI/yMvqNAn4ar5Sz87ERiekeJKXaA4jiHeBbpXcbuOyK8MLP5qihVm0SJn3BMD4dlFNgH+DA9kAJbe0B9/qYuCNhOSgQsbVZABTcWON3ZrXHv6YdhnEW/bcH+BV2YflAX0sm4RIoPPuwz9+ftsc4koWHDbCLzWoyj+g9z1od/4j7F4xDMzxpraNv3cqYVAYhJg/ddz9kerXAIzw7ARqpyBC8SUu1swwPgBQQdc4rtxAlJmItdAQGWs2g/Uu+7IHKojoyZ0lc1Oeqtkjr5ZFV9IszGQPt4fEAC2+o6hyRGigJrsST5bTLND1rpaWG/pwMeN4D/60qnbP1K/dKGV8G9kp/9TlYRgMhL/trj9xEXnERXlVKb+VEiM0RYXWZEM5bmJ8BDoJll2EyNahJszQFxbe7f7kZMOUYM1PNo7zKwGCMRkYjCBkEahWWGrOsMt1oGJyuFP+ehhBA4Y6tULDwIR/4yThDKbZhAcVR9AcplyrZU+CFQ9gDXfSFlyuaHSjGCOXTvaooqhK0N4yvRDIhUXGsrF9lnr8A7hKIJGRSRSwYrC5UmsE/8SS0S0EFq/GwoO1g8xH+Ffuwwfp9zVcXWUYSbp5FbilhfcWdPoRYYTImsLVOi0l02oDE68lh2qzm/OywFrUq3NzJGhoXnuSA1qcC+FcQnPVue6gZN8k927nWvKLnLyTYkcU4mzdSSwqE7qAorWT87PhOWUrTs9L/ihl2aQp8uyh9k80aCjVZJh/cwDYxw98krKhqeNnFKTNFCbChnKnYekMOM8HnqmM3WdizxETH4wzcXrkh369jAtMiRiKjnZ4NyyOUBX/unarW27m2AvWkZT8xa3W+pUWrVxFTGBVIaeeQ8a9takNbJbSTufpla4H3ZlSIbIt8ka+TwQkNKC3JqQyaxGHZbCLxB2m4hagS+WClH7EX2NsrDvs5iGdakM3ITNawPnqpEINGnNhMaVa82mBab0Z2TjRmJKDd7h1JyseNc+aem5R8oRhbQIsg+ViPUqFkGgHq9qaIZiRIKc8xJ3LF3f3yujbJOj083rCBzfGRkQVc9+R3n6OOyEmLjZ0p+6Vbre5FuSQHOEj6B/YSCDYW0pXBM1/t7DHSYUxPFnRY/XAdZ67MS92ZCDcCIduxfUj5sgXzCdSn3Duggm50WasgVv+820bV86lQ7kCLgTajRxbG6mAPDc49KFEK84JIo3Tp1rBfswytw8AWGGzUHWcqd9PG2wadaUG7jJBowNkkmCZjKtxRW5FToQA2sNGzWQKXHNfHU4VVRvSsQjJJoz56HoXGlBVWOe4xH0HGfnVgB8pbeuMCZE19yyZVZCOEq2X28zJiOms4tJGi2G0QIf4h1YhVQ/qBPmOpaR5TfGhQY/NgjfKWznhwMBb9J87oRQ8ofhnHZt3+ETqB2rdQ8SJgmyoifbMxJ822DXq1+hfWGG7ebuoH1+zEGMX6top+kAN3SnSQAZnoxaeZ2LSCC1zBqUYgNqUSMxOWdGiEy1u9gsOq0hPnlVlf+BfFdA6LmXc6h1ADFJnnLFANEGU61AhnFpA00kwPk+B0SDebJAPzrNGAKKpFwULYvo66e7v48mRcZ17Og3H3ET8ejpsyeD1hijSwT5kZNVziiJlSBnEpMbTgmTShisPdIzUe+cyKJbO6R1xjdr2CU4hJPed7l6tsPbxUKwh9y2TGb+idClOxKzHLTFP0Y+cVyldFpnPLt007hk8t6qRG/D1fwyn+fVtcMCxC6iHScX+XwCYfEMiBSf4l5rhNbSpoE8ByFQtzBpaHuMjWPbYCe3oAHiZLWWucSDLTGPHja1o/G2a82z71mt8W2yXetJhrHnsL1gsITdabv2+Zwheq85+9queZONTG3jdaHLbr0xlDmTMGJ8mcyE/n4vRGKWzvPLrPL5DVmwDsNhdWZxHHbJvbMcqnt8JZYvidagLVGMeFi1Owwe5afjl3hzOQ2bdXIm96tnm+y11CE/u2ZbZopqtQ4CIEfdEMtTfQXM4EhzONW0lV3cR0CdtoCyrOa4nOpbP9lwybHEKApMmdvwEOQ7ACskvATtqfyj8+ycRtwA7sw2jDtv3w2aRulu6oyRWu8/hbZQuB+ki0U2t0ROT2sCJtSiei/6IyYOpVUhDU2F+0s6u8ivVphGM9DaygBsMHbhTMByPDHW2e65nYzX6ASs8sxxiZy88sVcdaa1VtLSt/txCirTh91W/ODb8FUOkYvXen4MB2zX0U15t/H2WGY4HlxWs2KeszFGl+D4gcGRspvtRVryP77f33tJAV5N8lsbzFwk6LzPmJFF5daS7zMWGMhcn7UaRG6rZtqQmNozcRb2n04WX/L0aJgiZsxObwl4ijwYP1axc0pEcuMx9ZU+RdpDeFWR/W6z/WfyXCin8j/pRiuM2vY2m2wj4h2l0yldkfj6QOgNBU3pbZpnmTu5OFmsDDUshhNEBeZ7K1g2Hg2NQLBowDBiBeJsN/4bOKtEsUgeClGyp4woxD4946p9oGXYxdlw++H5oFpM8yXvZBgkSdxDBVoz7DqKnkienH04e4R4LI7ixjlIBQVDq+/u0G5HstWiq+Gj8778/Xi4JoVU3bH1yeh4fJriuwhNIrc8QKrcJTQRKfMUz+RY52iMJ1ba8W6riBnseuQDaRtG3fh//+8YQIAi0crWGZ9x4uiHuIltaadQlxxNx3ZINzddg+rIXUntyXPBOq2us0rwHy4RM9GU8SrFo2UY+V2FRboY28/rahIoZabIeZgxKnmk+x33d3Nyg+O7pahIvGjKkvCrljGKqu2MJJ43RWntm7RcpjxxGheg/pB8x6SMeMKH5D+buaa0yva0ZwIA2ak6QnHq8i2RieX2U/SX0d70Nr2rxEMbXNvo4aMIciQgv8MhY1uAK2QuZ6NMcgziGy2m7AoxlG70NsmmDOj5hKqo++jxNkLGag7DSg9ljFspvXt30stlBtF3ioX6ZHTISzGepdNCav14WgurSGp6B537upXeixQ+oQh8ZndF+hoYJoD6TukJmQx8j5i0fkujhqInGRiO+wZIUDg3YGVRFkuNUzLXeuXL6HsGTFY++XGxuIvGZYZPiozAgmHkEvSv7Nc1qoLvMBUIj2aCZjuF0R8mP+HKqB04rtWiGkR7bMmoh3/x6iCa5VelSGPPDhz0wdL1HO5xGWUMFI0OZ6tqiYdywYCMjThfTu8YnIDCAfKYQCaUTAcPtpwVgBacKQ3kucFSFtbDqLTMlN8t2wb50U6EIj82vcbLivUvgpe6Sy4TF0og5m+qZKIFUQ3mgJWMibVIsmDNr/nJU+2plBtFS12TO7zZLBcsDHeXrQpbD0m6yqN/8Uwkg7t0hkkYwJU47qtTUd9Pjt68GswmFGMlKJY4T4tYGfwMB0Vt129lhTfSx3lt+QrPZPVzMp2boc8zsXur1OaGGUmYPTLdeSrzpmeckxCEwY9aKf3ZIJWigxZ0aBRAm6IMHJFip6YhM2vJmGuQDcG458QlaW3iQKbginnQIOMlwpEl8dFg6LwYOHWueTSvurSz8vlgGKlnA8+oEN4HZDn7yyk31OdD1zKD9tli9eqUu7EKeuT6BmMp6huHtXK27cBbX5f0aB6Sz4buapDUqham7pKsaay+VsH9gUPZ/ydCz4Mnk/jJJGvGcJQKCIHXWDAoBdMRGhLxPEQ101DG4HIlIZBZSLjxuolyG68wSQSsl4Bw5Jafjsk4Hzq2h2OVRfXu6fVJRf/lmJHRwSVuFoQC4X9DlIZk/69sXOPvw+ekrv85tGW3/uDIiZ0UUPD7oZ9Dyn0d8oaKQ1MrsNbHmvGqQ3QaPEAeo0g1c775cWrqYtX4smwA8OB/d3k2nWjIcCN/+NE/lBgnYskbTo8k0BeLhDushX0l9U2YpqBh400GnMkkGvgMqe0YKq3bQrobtsTiFqjJfJJO2eEngsCPhMmDXZvwPuKWZQl3AkpggCGl78P5j6d5AutywouYFAeCtFUYLZCRbKgrQ8thAQ+CeWZw8Bhd/Ao8B43K7BvjTVSsTIFA+Ce75QLCXslOjHiMKmKjXyTN4wn2ACvnE3QXsxrCN+7EDSv3QiPqqQt7FB7q066XTDmjZATcgy+hbuU8dGQ2XSRgy5q7zmyRFG8D7QBTJCCeJPW12ebpKdsXiH8HaIF0GJFjl2Dx/fCHGyCSmqmPeYwt0gYQ9sjkE5zRrrXJBUKJGVjShJHwKCJoZ/THwIOm262I5tjcsXi84iw00iQCQgKthE8rf3Cp2rcTFywZzybIrKzdgTjzlh145mtGT9LwiTcFSRWa43hmzgCpWBB4hdIKY4GUr0Tb1Vz3XzMJAXRfuEDXdhisP8sr3IbakTiYfmGBaevF5JN2g3BZA0UajENsbGzbsXgX4rnSGczXywWmwFcah80Sw+PPi6WO3Now1iVb6HXTMuuXqjJGNI0FRhng3cWXZokDa40pLi59mogSRaYLm4BYSTDIVpBEg2yD2TXGxWq+pBfJEZjoWm0m0E1G29Rs/hDtrrNOOmmHPz7GF1eD/HG9QTg/XLMmWLq/ItypzdZjZSoJrgYHuJ+1WBwCrTXxz48iOwqXK/AaRbvBWu7+1ffIQa+uP/rSkgSHonamGa/ADW3aGXe20bbIQ6sW8+KfJCkfeowbyjD8i2Sp6UPkOh8m67C1BXKc+s/s+WRksigtmiBzIhtxTiXQjABuLsEK0RRUyFlZtgJx4BxZ3V6wTxVLep0bAxuKKeEDF5KmVpv1JVldJj9eFpYcoJhgVxQIWsVb3I3mbALWbgYQhnkzDm6GsU+oM70IwZXM0zGSBgi9ssQEmoJS1FnwEd3wpFZgksbkyvxqbnbzqNlYnoovlJZvqyiNYJ+EcTwDOc3X9eGldHwdpZNJRfS4hcuRKe0kS7GFuvPldbqMgL9hWJX3LGJ04ovOIICEwzKVhccm2WS1QBsKYbRhdfe+5MYPxsG73pENaZXK3gc6zlftLO1N13M8M+Yjv7K+SuTfyC00LPPUWPB6YaZFc9OhWTDvSst8njSN08JphwZ8aNVpf2ta3BhDTwi7qFbF5obh2sUu6bB56sMfRpGX8s519xWVhyQTT0jhXCuksnJBwKf0Js2nmFmd4j+u8gvcR4+20ujQ6Ru473mWTSg3GaNzW4kA/+OOrLVV+BIbKvJ8M86uKjgbdmrmjsDVaT1jcSB1G+/N1YaIAJ5osRX0WQSaO2BogLC+OM1Tpzq3d90e55feapI3/DQbfP+76Q7ubJ9hxLnGLt7XFaMfCwUfpCcaD81p96nacghWVf4k69kTkqlInM9OS69NbW3vCNUgxjeyjZM+BsGTrGj1SnSnVMqQL0n+purwLDLyJzWWHIach5Qj9ArZH+44Qgk/lPTGKedvFfA4jD+8h0OMJb+ai7cRDQR+qA/yTUkDO+MqjCS/gXhEotNAJBrhohgIbmrcq5HOqeuYwtnRS8yXSzuoSL3rtopIIRvXhbshfAdUwCpSklfdUOoMPXQTj09Ll6q978fshFOxjrF0G7p52MLtKd0IZaPhid3EYVkvx1R5vdUO7c1O9NMjVUnO2QU9Kuzh3gdl8QcPwDM9WCwjLQRSCQbb+WDm5RukgEudAz2jD8RuqrhPH7FR/0ikw7vdKuz7Ls214clhEdxgmbN6qH4FDKs12o91SD9McU3X54kPZeUJnSOTW4PwZIyqrkzOSNeWCRtVdZXBka6vszqqFvqT3yZ4foHtE/57QzdVp6qgcjNSDiCW84RKwAgHhucqDr2vkmDHvVB7aRFDQoeI6i9se0J9aFsZqhMnXpsbYjTUqWsWRHQdvtl2436DQrLmVoYsjtaaDdlHvznYQdPcrMACgc23Yg+EbqhMPkn14CYtDdEvqm1DDss1kLHde6/p+plJ51pTIo/HERYsDo/zZXSyLPMxGPlCp9soLTMEHGGUVYz5hwwc+8J5HgxEVckPi2rg2d5INkcYkJghZAMBBnTQCKwgDRzRtua+WKkaB2zb2U05HnKXQ8ePTfCcnQ0U3CF+DPkvh2Eywmd26wlRHd2ppzSETxDNmVjcG9umBubOY//CuES0afmQYMzFA4FQpEFrcnSXhplQeKp6XDcZK3HMZHLWOi9n6/lMN2ljb1LPJtdvZi1Nb0XX29N2i75LZBTkV5qNcTew7t3UUPd+jHbriJ1zo9rQOW6QzDGljPU/lJbwOiSgqNGr66VOsdCo67GUUo1tDb2M400aaOCpc5qard3AVee0qy8UNk2VTeVOY12VukGrYc6SKr2U7Ip+Dz3/NHKgAkNPBNR/3oMkCJbKthDIH0c5OvctbX0+gN1bOhN0Hb5qxlPt8FMzXloDH62Lhz4O/7h4h3atvx/0ItAKnO2ZVmBSiX4otMKb+SXh9saVNxurz+GWHsow2zuFVC+B9i1aurjHHFg9mwbbCbxiNsJPVAsTERlHEq5PICPRTvx9TuX+buJ1fQbzkzCXQcay1/nEDCW7yeLkMVn9Gkh4I+TbowRFNodPEC894AMSoGpNMXwpMdUvDEo/6P4c92sKf8qX1z8SDg72rf3pOpsfwB1oU6muy4DeWm2D9xrhmAy0DmRsuTMFwizz0G5OfN++6+bSxgXKaoPuUP12WTNEtAXDpYjOQW4kGsdZ9n6NzlTGXtb7Utnx8Vfzrv8EtpH3Ubs3NZ1xvT70vfOgpZvVxZy33ua68gJ6l61HvCapAawHGf3VxDqdgC4ioAMLKL/WV0O1UkH52+AgkSDCaItNrRz3Pqqm9yzIkqRT2KS7BCwWfV2RezXYWOZT45r6NQz2YXVRS/Zrg+DYHdkaMeHW0VXvNFoVFo4gR3WoWIovRvWPEm320t/P+1EtKndw2YXnSf5xghTDb4n0UbPVxQFAds9cdTAkYHkuDeDOaPWTNiF0WEtuSiiOOmwbJ/93TrEVvDXBT9fZCrO5ymlDaDvsRqyC03Pf2YTuzSIgvO9em1mapij3NVMlgnzsVOeEhRfdjTG1lq5A6xyVTZ1pa9Perw8e72H7bDTi9VSDV0JBEq2wVXWiRVM4C/WxNoqF1SfPlyXD+SbQt3R0wo9dsj5/ekXGhYf9MLrpUfaD95amSZ2Arjx7C7FgZsUkG+0WX5vRAhy2vkUOp6DlP51BUC2kQzxgBpqQrFbg6cebvNFRjyDoXqobo37fOmwvskIYM5B5b9bruCkMtJvRz1wmQrYFd0FmS9SCaGHaTa+O42JiDwNiJll0jcSWXS9DBiZjQ2x/G30lkumdnr5KTvZfHB2+PAm+j96/dtTWxbRRowZtaVTSvWHIokQaNCoGI2RYYqXrG0a0D9QHagoioV0Ks0jyqkhWyzFDvbcUQy2T4tmVxddeTe88XR48qd/WdCtrib8phZyVXHDYCJSOoUoLTXSzWvtfQFfNKsr8CwQAgwUHD1TR6tApiw9PDSq4L5djUO+xRL+OFcqQqGerU69ToNrZTQ7BnKWAFha3iBh2RHI09UcLnQsPrgSP2tOp6OXvxUUQJ9dYSdS47AVdI3H01dwff1PHwEVaVRSP5u8z3T64p/aZBBx9Q+nnasYyaq/mBPmm39WC7/v39k4WRvC/mUey1s9c9Q+z+jaGEIFn0cUNOP9CZFhrYSfVbckkrW8CTpkzGYkWalIsuGYQTm5czJHQnGXF6UWlH4LmYdog3zrbRJgyX7fCnuaNamXbgJg+j5pxtAKMVwJRX9j0opcfERWrGYe2YkrVpM7EhOCpyzAxDlV26F7LVjbVxlc1k25/FLH7TBiy1tb63whVrmnHdP8okT9LDD+FJhYNBEWQyamreNWK+XqFgBZnrVcXOw+TmdLVDFbca9XXq4MX+4cn+3HfCXTMdjZjMld8PsjmEOCi2667w6NT1qHXG0M2PF8e3Rko0hhCzd71IzNmMhq0ZvPVDM6MIDZmmtNQhOZGvYVM0XkWq2Dz9Z43k3SZynRSbvT1kOGkFVYcOtDJHcW4rRIJhDf+MubhnLff4z5+gDQlMIzttwkhZD+tJRTeKBJttZG4fjtcYNuIrEbttlFZ9YJERsahG8NcfD8Pt6mcRiKmjizsi8DdfpfnYdMu0lgUNTtwwWFENki6XJYCy8bpZJYv0agOIjyS+yJjIQ8Dz111UrK+SOazsIlNeZBmkgXAogbCop/BXCeK71bTKYSE3gafCJGbc8xbP9//7uh4n3Gmd8ZLu3SsQFUtazL4F3w7XO+NTb1araE+afPa1vx8RarU3ZlrMz1Kmx60RsRwJzWBNdy20gdbpUBpImYfuW3hp7/mffuSlSLKhRCy0aNvAL7zGbsGVfSVAVzcIbPMr66XMpYw57nBnALtZpaDf983rBt1NCKBsF0q43n5BPrtMAAZZ299EAR26i03e3jLaC3IfAzgMozPj+GnMHA/Q3bwL8amFHnHnNl+8A8YcilNViWAbyRsG8SpScwlw4vxkEeD//C9NXyvzFKN20ryZSIKFrBWNwFbQjJ4fihwLtH8Nq0Mm2L6QcRk8PjxUhMp2LUGMzURe+ImGDBO1+TB4bBuME6crr2S/a4C/apQfM3snhnggghuIcyaeTJvsaCAfl7Vkotpqrdq1ZviDpvU/Z+BrV+kK7RLDcLgf7j73zh330KjbbL6Z+cN/LymrZ3gY6+JPu+f0wdfZ8adHx2++hnzJsmIgJEOjh9t4RS2VHqgmzyNuFoKkin5zs4DGRK4WHQVejSRn8GyQFx8jpl6NB3mMQXH7JAgNp5IYSCo851krtQaeQ6wgY85FC9iqWdFdzFV36im17PgrM+Vx3ZLU4/19v54NY/eHL74fu/wT/sv3VXw9AFV1DUUbKwkZ4xniSxqBQKU06OgcREagEXCAOyL3oDh1wjMAmaMSR9D/+USeGWxFtnhr4QpFcyoTCbE924NzeN/NG2fT9Pm3CdUjFG1eOD/EZwcVazRJlSq1ZG0vdxAzt3JbHJNSWWIZEdaGt8T0bUg0/bQw3ki3AQk7l1MM6zO0G5xCXOEmbAzYrc+YmfMrvfeYrFVRcusnAHj6PQlVCVdzh1FDzk9j54+e4IKFv71UVStxhCttSgZjjhY8gR8Tk8MKhlgVCLUKxJ8ccXw3czJesf9ON6hioWH6pdylyGHiTRXfZnPqm8lrmr5DCvOXjAs5w3Pr2ymXdFC8nEgVxovoPCXkipxCb2PfBRtmrqA1jWcvGR2ykmSSiMcybiEYr8U8MaWwH1uCsykXuQSyXRwLp0y7Cd2BpQrkn9IJFTW7o+yK5H2rniHasTh9awY7e6tBHOCET2X3joTyZuqc20xbfv+O6O1m6kRFkO2DwXF4NF4eR3x8s0FHx4S5WE/etSqkWF3IMGQfzonWxMzFKw0D9VdN10IPisbKVKKYWhFHmeyFYYG9psRELeaQ63s1oC3RAJMw8XkeUrJ+CZIQckUFjbBQ90Teb1qrlLIKRLIQb15hd4Rce6Iux5REXyyG853Ab21zszOR9tbzwXJgQQ+RF0IFwJ8eKNWAOQCEW9KglEAn60BHv6OS0bSTu9LTIROk2u+CBg5fT2wHoZTGKyb19eescrt6w0ZnnDb3L6eei8SuMTK5+UCsAEK3HqZH7ybacJU1anUFmt6y4USXshb2JCsQ7e2lGO95vwdPBuE1YpOd9U4oJP7ql9jEs5fg2qItf8Gs0ZOPkLmEseT3ObLa03ycS415+HuS79V1drMGspB7AIeoSbZSGQO/PHo4MV+8vr46Hkg4pDO4sGkvFGDXq2NU4a/O92WZlUPHuDVqdNMKuylEnGROlV+P8EQXvxs/0z9oT4Kscs4G1wzh/sQK973GWYyAyIxpumKUscSEjaQbgZbmsOj3PadZ2YDqdmGW/VTJwIzm817gi0zhgo43MZWqIjamVMBnIv5mGFx+nl+/91imo/zZVRcqNzlERM05cMXf/DqR4f7P+4fRynmTWcwXN4Nojc85KjTodFPFU2z9CZjnNzyGtWK8nFDPqMhZwAiJeoo4Ctb/WAN2clhgIMJVszK7QxuzSMXUkIjhBma/3Z+Ti2JZhuxwSSlLTMOCmp443svE21IctzUSCegXD/TZYgyWg9krZJNWi3ON8lraT32rTfmepkunbfC1ikv10nL5bDjZi/ymVAy48H4ShKZt4Jy8XaOmnM6ZalxOw02zX6Ia8zfabRUD7ctZiU4jHUmxptsNjXVNm6hMLJ2DnJ823Pu82BUii7MiwRRsxsqhmNXH83IfhJew2fVnfHW5L4VVo8a4pyGNFnraK3W1VwFtFcGjNubk4jkCY18NaP5TIgHkdsBMLzv4ihGtQvvOJmlLmUKadZNl35s4KMOax8KjOMXuRd9Wtj3CVgv7HsFHr1Z1UWtRU01ZFfv7HhXYZC4zwelsOhDs+9iN41joiAwLKzX3gcCqxDnsF641BYsR/0+tHjh+7wHQ7/6UQnV8TaEUBagzICzpvWO262XC42EkDZJb5InzayQDlU/byOa12S7VEktMcAcob3TUZtrBFH6AmyiEZBY1p6uHPUXFNitt4U1T1Kr8T/hSdK30cpZaoOi3Ora9KQOEOo2a0w6AEPtVT3uTKMW0/ilVDlBrP3+7RCPz3oSXN/Q1A/0OxpJQUFbt4bDv4oqrd4aqznmcsFDg9/VdbF0VVDsbMGcfS6SiMgU9mS+1eDeQC+bCR8o9OjmTh7uWpEHWp05LZh0ReVJDo9kZu9uP5rRqmZEeF4Op5S+4PMADaCxUv7adSY+BzqXWv0LAEF9dCIpaMVtIoAAijHCwZ7oFzSebRYWWQteQdLr2HdI/LEeed7I5srQFjfZdAVyGLqjcvavztBA82xQnzNpmg3nb3mt0r5wKXG1mJCmSJwcsKKRfrPQmLQ9RbC16ARFiEx7XaN81aJPvhEjeneaUe89WeIQek+cH6X1/FdXuwUpBTwApQtQ6KLPzWY2Kb7eAomesKPq66vVCwTH9vURHzuR+9AjBlWIbRSCn1VfJiUsmc/N10K120Crn1+LcVHQadbYLRfdt7M7Wh/0OLZGasa22dn2BhUNqX/BrsJasntTwLRQvqypeLlv2b5laEt/z9vrWxp1LfepZ2mpYwmcQ71u5dPufbMVdY2SoI2+xNeVUI8m/U4bXQn9ClJ3h9dVWAhtrsSta2NNF2aRNq6vxA7ZfwU12HWviB7XXPtAYdpKuy8Amvsl1l9jZB141diMu6O0SeiqEOAR1tUWrKUpcHxUmoV2X+HU7jpQCqf1r8NH6W0aZYkWOpxPeyK9tejuvweZ/BegIAEJOoxDatUEreVszrm1E7YbkVfAYUU1cIz5Ru5taddY3BurufjWroOVN/qq/ejGXvqA9DG7++mEenZ9SR8g5xkUkZ0stGUm7VNk+w2l02lxm/m+6DFI0HfBAD+K2EMNFLZNsi8K/YQ2sRGId51mcrRjo7nJUEhhXDfzbfjc6zmSaz9TKpPzFrYEfo4PtRV9YqLOCTVjkWI68XIteL2G7PfRWh+nyHoJ2NKb9EA29SgKa/8rxME1pOHXQr34k4OQEpo4VAnwYB8hj9Y+PV3j43lKgyHijGRvTbhoSQKDilypxCUkAXLV7XQvwGGSkaYs0jmisLc1akj4teIOtGfLPqFOVyHBzhp83hq35Jd0ZjbdlRPaV7mVa/J9eCM36lZCVtmex3DP90muSdqLbQPvnC1snQXl/ldxXw85rgd3v9YhWnnykWxPXYyKVg/LlJs3ZWW5ye1XpKO7zhaCTKuyuaHCGCPyYjg2LwpdNh9n4EM9WY2zcmfFekQv06hkc62ii2x5m2Vz4RyNhn4ilRx03Yc3AKfDF8Aco9d8Fd1eQzyMawbd4AiB1u5ujkF8RRDv7Phh4PEdjZD8a2dE/oUk7Q1EWn4kimITpyVIOBApoNsUu7r+1RCcOqTHAUfj92ZsCEYCeF6mDDwqpBdkcrj/U/Ly4Pjkw68mGkYNa4h8DM+26Ia9qM2IWntLRGWgcZgYYJECFDVkE7AMr3Ur2B/zEDAtpwJARfsC9q9yeXIKdiy4p0/pVjy/kNGuPjPSxmTeXLJJ0XWCn0AwETLgX7NpbWsTWXVyXkYqL1dTg22sM+N1TWNFWBbAuM+eDC6ePZlkGNxO7Av6+GNYI04ysprTgUMHKGcYZXCSHPxw9HKfHzGmgcUksFAFjXjstSNe2S2ePXkSYNY4WuHoBGbcx8ECOTZcEAmDhwbDXicI2MGkG2EwMGPd1DOPHxP4xmEmexstkdrbxhPs1UsnDfQD5t+r5w4CctB/NBWfjPoT4SHqlHhtSVfgFZBS8N2jwG0J2zqVcpVeZgmVB4PnV4YzGQGyMOinl5dI+RphnmHQ3+K/mhDxFa6Rflj32pCjoz6/EeY1UmstV3PRxzJnIgNfoISvB32MizRZsTPgNvYqlR7srLsHcRwfMF6/BL9W1Y7ne4ig90F0CNGUWPcwMVYEgfNOTr6Pjl7vH++dHhwdngxYH/WuxLpjYQOGBJFwMBauxY4WWTgv+bnWGzyYda5sK0G18dkixTqpO09fQQzTPp17eEJEwko7r6Obq3LNibVISPmPhmTzvAsQ9Pht/CUzzP/jU6WY/8enyjEfipHALXFq4ryqJ5PaWK/SEI2/4cyLYoHLD5ulNUZzxVrtI7raktksDEv2HeRRD2zFAjHlTcCLADGfzpAA4YHbbENwC47ggt1sTbBbB/Qawa8VCLYHw3VBsT04rgmSPlgaWyESpVlEU8yzK6mmSSGD6XAvwY5lSpwxg5LxtKgyhJ5ObXVVFfCawb7Q0/NIew0lXy83HEmf1ssJt34+uI1ywQWYAXNdJEvQmPFMWtHRqdhMPb1hLDdhmw4PxpdpPuUG5Ty168QKmEY+H4dZ1F8md1kcfcVX9qkjgN9DNjDDxJY0q6Uz14lDWidtHdCnslwBq5ugZpzOUPKZ0tj9KuFGgv4nhhqVRLfmTD4BsKlkIgridD5GEvcY7t1fRj+ikiAaFwuIP86xNdcQ/xcYA13LYN+QNQgewKpKJAvK3mXjlR2ENsgbf6Y88veXET2/NAlXvWa3VsP6mjXvmvR5UGZVMb0RaV4Ci1J1Aqyv16LOUN554BgvV0x41Um72fVvk36+3bkSvY9M1GPnDj+/nwMTzKbIIBSlVcQunwuIInkRR038zy54N7GqvX7tsL1Pgrf5z18/iqaSM0WXZTHjSaM61vvPLTjTGsuwk8qft6GAkjlZhwQ2tfnNETzF4X02ilcz4qb0rWNqp9mZWUnKPFIjKq2p6ZTRFGVqO/4nkWIukAWZTOnsB1/srW0iE/STsZXzNf4TprJ+jWy494hWf2OIkwKaf0/+lv/4FFedQVoi3cUxILlxtGA/lUE4CGVqb2pl03mVw/0QGQi9N6TT473Dk4P9w9PkL2/23+wnx/t7J0eHJ9H/GCXcacYqd7lCNUHvES40AhU0dJ0El3pBU8Ycd508i5bUL74O3UlDlAywRiG2Ce1ZoEh8IIw1NrxdVFP5dOdd5+ps9zwQF7v9/fz8umwpaH0eNTZ1CWHj6oSEtS+jr5i8TstJojD9PHvHJAUPbhD8ZLh1D8w+DSUwJvYfcvALkgPjHD4FTTCx7pDK+0tEDKEyAdORJtpl3nWr2ql3R/Wpd73GVu5dqVhonX+32xiTPpSh2NizdjukTSTaJPKtxf8NN30jvu8jqdMm9GXtS/8LEaUwEvhspOkTkiU0rGuR7vvelOyY2C8RBuW/ZgX7b4fqBM7kU1CgL6MTMF0rMYDcZMqNgSQeHAp2B03NloXKBYl1UEeeQTB+o7PsHdvTCHXdUJGnndz+Y4Q2avhDeKVFXfaHGVirx46fzXduJr+mYdwD0Q3AswX3bhGuNqDcMTTFbMPA6kdKQtLmwnm4Na3sopHZbgezLUAhz0lhvpNeZQlGP+dOxT/ly2semcziJgRtwypGFGh83gZwVvmLhOITIyy4D6XsJroKELP2J8FHMNgGyMd/Wv7MuAieadAF3HjuFwcqjxm+QS5GaVn3m8BlsIWbI66+2Fe5hyP+Zy0+W2aL6OFQ4J6dyL4lYS2rskzpyjsmjT3ChqH1mkOpLHRSVbFPfal67ElLbclyJyJ+ZkxJAxpB+N4MRpn5bugz219C5t7ZaskNiC+yq3Q+1GJtdLGq7gQwVipLMsP9XB8woCPGB9aGkU/5blCiM20zRSMSoY5oalGvimnVejP88jGM9y9rKVar6PmkRmLtOeuP5K59xY/YbpIU9jxs8mjIGZg2yEOY4/96cMd6S308NFg0NhMe6GnMkQV0sSq5DXskdNZgWSF8SCLbSs/bJLTBk5hcU0rcNB3+Y6N9S8fLhH6xIQIo3NfOtjBplU9b3BKwZW5nA7Ua7f0EMEZcCxqVfhkdAfaG84nwgCAhxXUWcR4g0l4m0TS7XEbgxMJIZBXoa1EWN+kF60/4kfye53bmtCSLCvRMYPT6JtsR2wVNIBf0gEZ5F8lmL5vG/siYPqKvmrA+xMhmlB9vo0Oxfqh+wv6oDgx4XsCtvX68jnTlRFxLk97p+1DrixZy8zFG2gQuaxY2rKGaiAmUQ5qPCUII1w3sU98yrHMNzcgM/0z3Xe8wxK/PK0xgB9dPZOhjV/AqK7nIzG5VWmGhkp1BxOL3Ml8OCEfnqmqB5jUc+Kj+ydASwGFj+I9bNhUeo7mFopp27Qhj+g12k8T4n4harkExaUYVbZI77WRdS8Xw8XzoOrznWvItyZw+eGCdsmMZvql8Z/XZM0ORdTqgvACnFSnVpOUVvB1Xd9WA/bw5ezjkav5sfpXPM3N/VfpNaHL28BzgZJrNu/BnDwy7Hgno4CdnwbRVlaG3xzw7A3S0e65tUk9ziDulih7xou1t5W7nBpMZl+JuyOk7z8RBQ0Q0HuDNuYgluhIvlN14G8xj/1AtJ/n8j2Ro9aAPn8/VqL38QXsLdcHyE0k0kz93onhwze5IBoRS8P9dPxDragpr5b0NHJ9JMugURkxRvpM8gY3pcIHWp2IXQlY+U/fsnNzmChf0bQj5LDvQ9UY3Z+56PtvGiu4J8pYBvGk6J6l5OIEKQ8JlvUCphUiJS93yOsmxpbRoqJI4li8oPF+0wfRUZEOPfmFcAzzyWtNoGWSXYOvFGdtKX0+l2yPTX4nTefBA9t+3RGQolyYy8fkHx1KndleGgeGcAKZYOW7pCn3PAy5KIG+4nZPVbAHbCQ36GDomeZvdVdx3lhHhDhs6SSC2S5Igpk0SIA1JItAspxOd/x9dvj9f'
 CHECKOUT_BASE = "750c82d8c6ea29fe0d431cd71d4baef86692eb64"
 BASE = CHECKOUT_BASE
 FILE_BASELINE_SOURCE = "564bda68b45727d59f9aff3aab05787b59f43994"
@@ -1243,11 +1444,133 @@ OPERATIONS = frozenset(
         "reconcileVoice",
         "renew",
         "receipt",
+        "queueWhenIdle",
+        "queueWhenIdleWithVoice",
+        "cancelQueue",
+    )
+)
+QUEUE_TTL_SECONDS = 7 * 86400
+QUEUE_STATES = frozenset(
+    ("queued", "running", "done", "failed", "expired", "cancelled")
+)
+ROOT_BUSY_REASONS = frozenset(
+    (
+        "root_busy",
+        "backend_busy",
+        "root_active_work_unknown",
+        "root_active_agents_unknown",
+    )
+)
+TRANSIENT_QUEUE_REASONS = frozenset(
+    (
+        "root_busy",
+        "backend_busy",
+        "busy",
+        "unknown_work",
+        "maintenance_busy",
+        "runtime_lock_busy",
+        "root_active_work_unknown",
+        "root_active_agents_unknown",
+        "root_status_stale",
+    )
+)
+TRANSIENT_VOICE_QUEUE_REASONS = frozenset(
+    (
+        "voice_busy",
+        "voice_active_work_unknown",
+        "voice_active_agents_unknown",
+        "voice_status_stale",
     )
 )
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 REASON_RE = re.compile(r"^[a-z0-9_]{1,64}$")
 _OPERATOR_READINESS_CACHE = None
+
+
+def _iso_utc(epoch):
+    return datetime.datetime.fromtimestamp(
+        int(epoch), tz=datetime.timezone.utc
+    ).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _safe_reason(value, default="operation_unknown"):
+    if isinstance(value, str) and REASON_RE.fullmatch(value):
+        return value
+    return default
+
+
+def _self_source_bytes():
+    if isinstance(_SELF_SKELETON_B64, str):
+        skeleton = zlib.decompress(base64.b64decode(_SELF_SKELETON_B64)).decode()
+        text = (
+            skeleton.replace(
+                "PAYLOAD_" + "B64 = None", "PAYLOAD_B64 = " + repr(PAYLOAD_B64), 1
+            )
+            .replace(
+                "PAYLOAD_" + "SHA256 = None",
+                "PAYLOAD_SHA256 = " + repr(PAYLOAD_SHA256),
+                1,
+            )
+            .replace(
+                "OPERATOR_READINESS_" + "B64 = None",
+                "OPERATOR_READINESS_B64 = " + repr(OPERATOR_READINESS_B64),
+                1,
+            )
+            .replace(
+                "OPERATOR_READINESS_" + "SHA256 = None",
+                "OPERATOR_READINESS_SHA256 = " + repr(OPERATOR_READINESS_SHA256),
+                1,
+            )
+            .replace(
+                "_SELF_SKELETON_" + "B64 = None",
+                "_SELF_SKELETON_B64 = " + repr(_SELF_SKELETON_B64),
+                1,
+            )
+        )
+        return text.encode()
+    if "__file__" in globals() and __file__ and __file__ not in ("<stdin>", "-"):
+        return read(Path(__file__).resolve())
+    raise Refused("unbuilt_runner")
+
+
+def _queue_public_summary(rec, *, linked_receipt=None):
+    state = rec.get("state")
+    outcome = None
+    if state in ("failed", "expired", "cancelled"):
+        outcome = rec.get("outcome_reason") or state
+    elif state == "done":
+        outcome = "done"
+    summary = {
+        "action": rec.get("action"),
+        "linked_action": rec.get("linked_action") or rec.get("action"),
+        "state": state,
+        "voice": bool((rec.get("consent") or {}).get("voice")),
+        "auto_rollback": bool((rec.get("consent") or {}).get("auto_rollback", True)),
+        "created_at": rec.get("created_at"),
+        "expires_at": rec.get("expires_at"),
+        "last_check_at": rec.get("last_check_at"),
+        "last_waiting_reason": rec.get("last_waiting_reason"),
+        "outcome": outcome,
+    }
+    if isinstance(linked_receipt, dict):
+        if isinstance(linked_receipt.get("state"), str):
+            summary["linked_state"] = linked_receipt["state"]
+        if type(linked_receipt.get("pid")) is int:
+            summary["linked_pid"] = linked_receipt["pid"]
+        if isinstance(linked_receipt.get("active_source"), str):
+            summary["linked_active_source"] = linked_receipt["active_source"]
+        voice = linked_receipt.get("voice")
+        if isinstance(voice, dict):
+            summary["linked_voice"] = {
+                "profile": voice.get("profile"),
+                "was_running": voice.get("was_running"),
+                "state": voice.get("state"),
+                "restored_pid": voice.get("restored_pid"),
+                "restored_birth": voice.get("restored_birth"),
+                "restored_uid": voice.get("restored_uid"),
+                "restored_source": voice.get("restored_source"),
+            }
+    return summary
 
 
 class Refused(Exception):
@@ -1461,13 +1784,81 @@ def _load_operator_readiness():
 
 
 class Maintenance:
-    def __init__(self, home, release, lifecycle_factory=lifecycle):
+    def __init__(self, home, release, lifecycle_factory=lifecycle, *, clock=time.time):
         self.home = Path(home)
         self.core = self.home / "hermes-agent"
         owned(self.home, directory=True)
         owned(self.core, directory=True)
         self.release, self.factory = release, lifecycle_factory
+        self._clock = clock
         self.store = self.home / ".ares-maintenance"
+        self.queue_dir = self.store / "queue"
+        self.queue_path = self.queue_dir / "queue.json"
+        self.queue_runner_path = self.queue_dir / "runner.py"
+        self.queue_lock_path = self.queue_dir / "queue.lock"
+
+    def _read_queue_record(self):
+        require(
+            self.queue_dir.exists() or self.queue_dir.is_symlink(), "missing_queue"
+        )
+        owned(self.queue_dir, directory=True)
+        require(
+            self.queue_path.exists() or self.queue_path.is_symlink(), "missing_queue"
+        )
+        try:
+            rec = json.loads(read(self.queue_path))
+        except (ValueError, UnicodeError):
+            raise Refused("invalid_queue_record") from None
+        require(
+            isinstance(rec, dict)
+            and rec.get("schema") == 1
+            and _is_canonical_uuid(rec.get("action"))
+            and rec.get("state") in QUEUE_STATES
+            and isinstance(rec.get("consent"), dict)
+            and isinstance(rec["consent"].get("voice"), bool)
+            and isinstance(rec["consent"].get("auto_rollback"), bool)
+            and _is_hex64(rec.get("runner_sha256"))
+            and _is_hex64(rec.get("payload_sha256"))
+            and type(rec.get("created_epoch")) is int
+            and type(rec.get("expires_epoch")) is int
+            and rec["expires_epoch"] > rec["created_epoch"],
+            "invalid_queue_record",
+        )
+        return rec
+
+    def _read_queue_record_readonly(self):
+        if not self.store.exists() and not self.store.is_symlink():
+            return None
+        owned(self.store, directory=True)
+        if not self.queue_dir.exists() and not self.queue_dir.is_symlink():
+            return None
+        owned(self.queue_dir, directory=True)
+        if not self.queue_path.exists() and not self.queue_path.is_symlink():
+            return None
+        return self._read_queue_record()
+
+    def _read_action_receipt_readonly(self, action):
+        if not _is_canonical_uuid(action):
+            return None
+        action_dir = self.store / action
+        if not action_dir.exists() and not action_dir.is_symlink():
+            return None
+        owned(action_dir, directory=True)
+        receipt_path = action_dir / "receipt.json"
+        if not receipt_path.exists() and not receipt_path.is_symlink():
+            return None
+        try:
+            rec = json.loads(read(receipt_path))
+        except (ValueError, UnicodeError):
+            return None
+        return rec if isinstance(rec, dict) else None
+
+    def _write_queue_record(self, rec):
+        if self.queue_path.exists() or self.queue_path.is_symlink():
+            owned(self.queue_path)
+            replace(self.queue_path, canonical(rec), 0o600)
+        else:
+            write_new(self.queue_path, canonical(rec), 0o600)
 
     def verify_prior_receipt(
         self, host, *, current_action=None, expected_prior_action=None
@@ -1483,6 +1874,9 @@ class Maintenance:
         for entry in sorted(self.store.iterdir(), key=lambda p: p.name):
             if entry.name == "maintenance.lock":
                 owned(entry)
+                continue
+            if entry.name == "queue":
+                owned(entry, directory=True)
                 continue
             owned(entry, directory=True)
             require(_is_canonical_uuid(entry.name), "invalid_prior_receipt")
@@ -1725,6 +2119,7 @@ class Maintenance:
         voice_live = voice.get("live") is True
         voice_idle = False
         voice_plan = None
+        provenance_ok = False
         voice_busy_only_provenance_ok = False
         if voice_live:
             voice_home_str = str(self.home / "profiles" / "voice")
@@ -1803,6 +2198,13 @@ class Maintenance:
         if voice_busy_only_provenance_ok:
             deduped = [r for r in deduped if r != "other_gateway_running"]
         busy_only = {"root_busy", "backend_busy", "voice_busy"}
+        voice_proven_idle = (
+            voice_live
+            and voice_idle
+            and provenance_ok
+            and voice_plan is not None
+        )
+        only_root_busy = bool(deduped) and set(deduped) <= ROOT_BUSY_REASONS
         if not deduped:
             if voice_live:
                 cooperation = "available"
@@ -1810,15 +2212,37 @@ class Maintenance:
             else:
                 cooperation = "not_needed"
                 eligible = False
+            queue_eligible = False
+            voice_queue_eligible = False
         elif set(deduped) <= busy_only:
             cooperation = "busy"
             eligible = False
+            if not voice_live:
+                queue_eligible = only_root_busy
+                voice_queue_eligible = False
+            else:
+                voice_queue_eligible = only_root_busy and voice_proven_idle
+                queue_eligible = voice_queue_eligible
+        elif only_root_busy:
+            cooperation = "busy"
+            eligible = False
+            if not voice_live:
+                queue_eligible = True
+                voice_queue_eligible = False
+            else:
+                voice_queue_eligible = voice_proven_idle
+                queue_eligible = voice_queue_eligible
         else:
             cooperation = "unsupported"
             eligible = False
+            queue_eligible = False
+            voice_queue_eligible = False
         return {
             "voice_cooperation": cooperation,
             "voice_eligible": eligible,
+            "voice_queue_eligible": voice_queue_eligible,
+            "queue_eligible": queue_eligible,
+            "voice_proven_idle": voice_proven_idle,
             "voice_running": voice_live,
             "voice_idle": voice_idle,
             "root_idle": root_idle,
@@ -1835,14 +2259,104 @@ class Maintenance:
             "invalid_action",
         )
         if operation == "receipt":
-            return json.loads(read(self.store / action / "receipt.json"))
+            action_receipt_path = self.store / action / "receipt.json"
+            queue_rec = self._read_queue_record_readonly()
+            matching_queue = (
+                queue_rec
+                if queue_rec is not None
+                and (
+                    queue_rec.get("action") == action
+                    or queue_rec.get("linked_action") == action
+                )
+                else None
+            )
+            if action_receipt_path.exists() or action_receipt_path.is_symlink():
+                rec = json.loads(read(action_receipt_path))
+                if matching_queue is not None:
+                    rec = {
+                        **rec,
+                        "queue": _queue_public_summary(
+                            matching_queue, linked_receipt=rec
+                        ),
+                    }
+                return rec
+            if matching_queue is not None:
+                q_state = matching_queue.get("state")
+                state_map = {
+                    "queued": "queued",
+                    "running": "queue_running",
+                    "done": "queue_done",
+                    "failed": "queue_failed",
+                    "expired": "queue_expired",
+                    "cancelled": "queue_cancelled",
+                }
+                return {
+                    "schema": 1,
+                    "action": action,
+                    "state": state_map.get(q_state, "unknown"),
+                    "source": matching_queue.get("source", SOURCE),
+                    "payload": matching_queue.get("payload_sha256", PAYLOAD_SHA256),
+                    "checkout_base": matching_queue.get(
+                        "checkout_base", CHECKOUT_BASE
+                    ),
+                    "file_baseline_source": matching_queue.get(
+                        "file_baseline_source", FILE_BASELINE_SOURCE
+                    ),
+                    "prior_action": matching_queue.get("prior_action"),
+                    "reason": matching_queue.get("outcome_reason")
+                    or matching_queue.get("last_waiting_reason"),
+                    "queue": _queue_public_summary(matching_queue),
+                }
+            return json.loads(read(action_receipt_path))
         if operation == "inspect":
             # Strictly read-only: no lock creation, no store writes, no stops.
             host = self.factory(self.home, self.core)
             binding = self.binding(host)
-            prior_action = self.baseline(host, current_action=action)
+            queue_rec = self._read_queue_record_readonly()
+            try:
+                prior_action = self.baseline(host, current_action=action)
+            except Refused as err:
+                if queue_rec is not None and queue_rec.get("state") in (
+                    "running",
+                    "done",
+                    "failed",
+                ):
+                    linked_action = queue_rec.get("linked_action") or queue_rec.get(
+                        "action"
+                    )
+                    linked_rec = self._read_action_receipt_readonly(linked_action)
+                    root_pid = (
+                        linked_rec["pid"]
+                        if isinstance(linked_rec, dict)
+                        and type(linked_rec.get("pid")) is int
+                        else None
+                    )
+                    return {
+                        "schema": 1,
+                        "action": action,
+                        "state": "inspected",
+                        "source": SOURCE,
+                        "payload": PAYLOAD_SHA256,
+                        "checkout_base": CHECKOUT_BASE,
+                        "file_baseline_source": FILE_BASELINE_SOURCE,
+                        "prior_action": queue_rec.get("prior_action"),
+                        "binding_digest": digest(canonical(binding)),
+                        "pid": root_pid,
+                        "voice_cooperation": "unsupported",
+                        "voice_eligible": False,
+                        "voice_queue_eligible": False,
+                        "queue_eligible": False,
+                        "voice_running": False,
+                        "voice_idle": False,
+                        "root_idle": False,
+                        "readiness_reasons": [_safe_reason(str(err))],
+                        "queue": _queue_public_summary(
+                            queue_rec, linked_receipt=linked_rec
+                        ),
+                    }
+                raise
             info = self._inspect_readiness(host)
-            return {
+            out = {
                 "schema": 1,
                 "action": action,
                 "state": "inspected",
@@ -1855,16 +2369,33 @@ class Maintenance:
                 "pid": info["root_pid"],
                 "voice_cooperation": info["voice_cooperation"],
                 "voice_eligible": info["voice_eligible"],
+                "voice_queue_eligible": info["voice_queue_eligible"],
+                "queue_eligible": info["queue_eligible"],
                 "voice_running": info["voice_running"],
                 "voice_idle": info["voice_idle"],
                 "root_idle": info["root_idle"],
                 "readiness_reasons": info["reasons"],
             }
+            if queue_rec is not None:
+                linked_action = queue_rec.get("linked_action") or queue_rec.get(
+                    "action"
+                )
+                linked_rec = self._read_action_receipt_readonly(linked_action)
+                out["queue"] = _queue_public_summary(
+                    queue_rec, linked_receipt=linked_rec
+                )
+            return out
         if not self.store.exists() and not self.store.is_symlink():
             require(
                 False,
                 "missing_prior_receipt"
-                if operation in ("stage", "stageWithVoice")
+                if operation
+                in (
+                    "stage",
+                    "stageWithVoice",
+                    "queueWhenIdle",
+                    "queueWhenIdleWithVoice",
+                )
                 else "missing_action",
             )
         owned(self.store, directory=True)
@@ -1892,6 +2423,144 @@ class Maintenance:
             return json.loads(read(receipt_path))
         host = self.factory(self.home, self.core)
         binding = self.binding(host)
+        if operation in ("queueWhenIdle", "queueWhenIdleWithVoice"):
+            require(
+                not directory.exists() and not directory.is_symlink(),
+                "queue_already_pending",
+            )
+            existing_queue = self._read_queue_record_readonly()
+            if existing_queue is not None:
+                require(
+                    existing_queue.get("state") not in ("queued", "running")
+                    and existing_queue.get("action") != action,
+                    "queue_already_pending",
+                )
+            prior_action = self.baseline(host, current_action=action)
+            protected = self.protected_state()
+            info = self._inspect_readiness(host)
+            use_voice = operation == "queueWhenIdleWithVoice"
+            if use_voice:
+                non_busy = [
+                    r for r in info["reasons"] if r not in ROOT_BUSY_REASONS
+                ]
+                if not info["voice_running"]:
+                    reason = non_busy[0] if non_busy else "voice_not_running"
+                    raise Refused(reason)
+                if not info["voice_proven_idle"]:
+                    reason = non_busy[0] if non_busy else "voice_not_eligible"
+                    raise Refused(reason)
+                if non_busy:
+                    raise Refused(non_busy[0])
+            else:
+                if info["voice_running"]:
+                    raise Refused("other_gateway_running")
+                non_busy = [
+                    r for r in info["reasons"] if r not in ROOT_BUSY_REASONS
+                ]
+                if non_busy:
+                    raise Refused(non_busy[0])
+            self.baseline(
+                host, current_action=action, expected_prior_action=prior_action
+            )
+            require(self.protected_state() == protected, "protected_state_changed")
+            runner_bytes = _self_source_bytes()
+            runner_sha256 = digest(runner_bytes)
+            if not self.queue_dir.exists() and not self.queue_dir.is_symlink():
+                self.queue_dir.mkdir(mode=0o700)
+            owned(self.queue_dir, directory=True)
+            if (
+                self.queue_runner_path.exists()
+                or self.queue_runner_path.is_symlink()
+            ):
+                owned(self.queue_runner_path)
+                replace(self.queue_runner_path, runner_bytes, 0o600)
+            else:
+                write_new(self.queue_runner_path, runner_bytes, 0o600)
+            require(
+                digest(read(self.queue_runner_path)) == runner_sha256,
+                "queue_runner_hash_mismatch",
+            )
+            now = int(self._clock())
+            expires = now + QUEUE_TTL_SECONDS
+            queue_rec = {
+                "schema": 1,
+                "action": action,
+                "linked_action": action,
+                "state": "queued",
+                "consent": {
+                    "voice": use_voice,
+                    "auto_rollback": True,
+                },
+                "created_at": _iso_utc(now),
+                "expires_at": _iso_utc(expires),
+                "created_epoch": now,
+                "expires_epoch": expires,
+                "runner_sha256": runner_sha256,
+                "payload_sha256": PAYLOAD_SHA256,
+                "source": SOURCE,
+                "checkout_base": CHECKOUT_BASE,
+                "file_baseline_source": FILE_BASELINE_SOURCE,
+                "prior_action": prior_action,
+                "binding": binding,
+                "last_check_at": _iso_utc(now),
+                "last_waiting_reason": info["reasons"][0] if info["reasons"] else None,
+                "outcome_reason": None,
+            }
+            had_previous_queue = existing_queue is not None
+            self._write_queue_record(queue_rec)
+            try:
+                host.install_queue_job(self.queue_runner_path, action)
+            except Exception:
+                try:
+                    host.uninstall_queue_job()
+                except Exception:
+                    pass
+                if had_previous_queue:
+                    self._write_queue_record(existing_queue)
+                elif self.queue_path.exists():
+                    self.queue_path.unlink()
+                raise
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queued",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "checkout_base": CHECKOUT_BASE,
+                "file_baseline_source": FILE_BASELINE_SOURCE,
+                "prior_action": prior_action,
+                "pid": info["root_pid"],
+                "queue": _queue_public_summary(queue_rec),
+            }
+        if operation == "cancelQueue":
+            queue_rec = self._read_queue_record()
+            require(
+                queue_rec.get("action") == action
+                and queue_rec.get("source") == SOURCE
+                and queue_rec.get("payload_sha256") == PAYLOAD_SHA256
+                and queue_rec.get("binding") == binding,
+                "binding_changed",
+            )
+            if queue_rec.get("state") == "running":
+                raise Refused("queue_running")
+            require(queue_rec.get("state") == "queued", "queue_not_cancellable")
+            host.uninstall_queue_job()
+            now = int(self._clock())
+            queue_rec["state"] = "cancelled"
+            queue_rec["outcome_reason"] = "cancelled"
+            queue_rec["last_check_at"] = _iso_utc(now)
+            self._write_queue_record(queue_rec)
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_cancelled",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "checkout_base": CHECKOUT_BASE,
+                "file_baseline_source": FILE_BASELINE_SOURCE,
+                "prior_action": queue_rec.get("prior_action"),
+                "queue": _queue_public_summary(queue_rec),
+            }
         if operation == "stage":
             prior_action = self.baseline(host, current_action=action)
             pid = host.idle()
@@ -2446,13 +3115,381 @@ class Maintenance:
             replace(receipt_path, canonical(value))
         return value
 
+    def _safe_uninstall_queue_job(self, host=None):
+        try:
+            target = host if host is not None else self.factory(self.home, self.core)
+            target.uninstall_queue_job()
+        except Exception:
+            pass
+
+    def run_queue_tick(self, action, *, scheduled=False, runner_path=None):
+        """Internal scheduled queue tick. Never accepted via SSH OPERATIONS."""
+        require(
+            scheduled is True and _is_canonical_uuid(action),
+            "invalid_action",
+        )
+        require(
+            self.store.exists() or self.store.is_symlink(), "missing_queue"
+        )
+        owned(self.store, directory=True)
+        require(
+            self.queue_dir.exists() or self.queue_dir.is_symlink(), "missing_queue"
+        )
+        owned(self.queue_dir, directory=True)
+        qfd = os.open(
+            self.queue_lock_path,
+            os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW,
+            0o600,
+        )
+        try:
+            require(os.fstat(qfd).st_uid == os.getuid(), "unowned_lock")
+            try:
+                fcntl.flock(qfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return {
+                    "schema": 1,
+                    "action": action,
+                    "state": "noop_locked",
+                    "source": SOURCE,
+                    "payload": PAYLOAD_SHA256,
+                }
+            mfd = os.open(
+                self.store / "maintenance.lock",
+                os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW,
+                0o600,
+            )
+            try:
+                require(os.fstat(mfd).st_uid == os.getuid(), "unowned_lock")
+                try:
+                    fcntl.flock(mfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    return {
+                        "schema": 1,
+                        "action": action,
+                        "state": "noop_locked",
+                        "source": SOURCE,
+                        "payload": PAYLOAD_SHA256,
+                    }
+                return self._run_queue_tick_locked(action, runner_path=runner_path)
+            finally:
+                os.close(mfd)
+        finally:
+            os.close(qfd)
+
+    def _run_queue_tick_locked(self, action, *, runner_path=None):
+        queue_rec = self._read_queue_record()
+        require(
+            queue_rec.get("action") == action
+            and queue_rec.get("source") == SOURCE
+            and queue_rec.get("payload_sha256") == PAYLOAD_SHA256,
+            "invalid_queue_record",
+        )
+        now = int(self._clock())
+        state = queue_rec.get("state")
+        if state in ("done", "failed", "expired", "cancelled"):
+            self._safe_uninstall_queue_job()
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_" + state,
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "queue": _queue_public_summary(queue_rec),
+            }
+        if state == "running":
+            queue_rec["state"] = "failed"
+            queue_rec["outcome_reason"] = "interrupted_while_running"
+            queue_rec["last_check_at"] = _iso_utc(now)
+            self._write_queue_record(queue_rec)
+            self._safe_uninstall_queue_job()
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_failed",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "reason": "interrupted_while_running",
+                "queue": _queue_public_summary(queue_rec),
+            }
+        require(state == "queued", "invalid_queue_record")
+
+        # Verify copied runner path & hash before any admission or execution.
+        try:
+            require(
+                self.queue_runner_path.exists()
+                or self.queue_runner_path.is_symlink(),
+                "queue_runner_hash_mismatch",
+            )
+            if runner_path is not None:
+                require(
+                    Path(runner_path).resolve() == self.queue_runner_path.resolve(),
+                    "queue_runner_path_mismatch",
+                )
+            actual_runner_sha = digest(read(self.queue_runner_path))
+            require(
+                actual_runner_sha == queue_rec["runner_sha256"],
+                "queue_runner_hash_mismatch",
+            )
+        except Refused as err:
+            reason = _safe_reason(str(err), "queue_runner_hash_mismatch")
+            queue_rec["state"] = "failed"
+            queue_rec["outcome_reason"] = reason
+            queue_rec["last_check_at"] = _iso_utc(now)
+            self._write_queue_record(queue_rec)
+            self._safe_uninstall_queue_job()
+            raise Refused(reason) from None
+
+        if now >= queue_rec["expires_epoch"]:
+            queue_rec["state"] = "expired"
+            queue_rec["outcome_reason"] = "expired"
+            queue_rec["last_check_at"] = _iso_utc(now)
+            self._write_queue_record(queue_rec)
+            self._safe_uninstall_queue_job()
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_expired",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "reason": "expired",
+                "queue": _queue_public_summary(queue_rec),
+            }
+
+        host = None
+        try:
+            host = self.factory(self.home, self.core)
+            binding = self.binding(host)
+            require(queue_rec.get("binding") == binding, "binding_changed")
+            self.baseline(
+                host,
+                current_action=action,
+                expected_prior_action=queue_rec.get("prior_action"),
+            )
+        except Refused as err:
+            reason = _safe_reason(str(err))
+            queue_rec["state"] = "failed"
+            queue_rec["outcome_reason"] = reason
+            queue_rec["last_check_at"] = _iso_utc(now)
+            self._write_queue_record(queue_rec)
+            self._safe_uninstall_queue_job(host)
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_failed",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "reason": reason,
+                "queue": _queue_public_summary(queue_rec),
+            }
+
+        use_voice = bool(queue_rec["consent"]["voice"])
+        transient_reasons = (
+            TRANSIENT_QUEUE_REASONS | TRANSIENT_VOICE_QUEUE_REASONS
+            if use_voice
+            else TRANSIENT_QUEUE_REASONS
+        )
+        info = self._inspect_readiness(host)
+        reasons = list(info["reasons"])
+        if reasons:
+            if all(r in transient_reasons for r in reasons):
+                queue_rec["last_check_at"] = _iso_utc(now)
+                queue_rec["last_waiting_reason"] = reasons[0]
+                self._write_queue_record(queue_rec)
+                return {
+                    "schema": 1,
+                    "action": action,
+                    "state": "queued",
+                    "source": SOURCE,
+                    "payload": PAYLOAD_SHA256,
+                    "reason": reasons[0],
+                    "queue": _queue_public_summary(queue_rec),
+                }
+            hard_reason = next(r for r in reasons if r not in transient_reasons)
+            queue_rec["state"] = "failed"
+            queue_rec["outcome_reason"] = hard_reason
+            queue_rec["last_check_at"] = _iso_utc(now)
+            self._write_queue_record(queue_rec)
+            self._safe_uninstall_queue_job(host)
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_failed",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "reason": hard_reason,
+                "queue": _queue_public_summary(queue_rec),
+            }
+
+        if use_voice:
+            if not (
+                info["voice_running"]
+                and info["voice_eligible"]
+                and info["voice_cooperation"] == "available"
+                and info["voice_cli_plan"] is not None
+            ):
+                reason = (
+                    "voice_not_running"
+                    if not info["voice_running"]
+                    else "voice_not_eligible"
+                )
+                queue_rec["state"] = "failed"
+                queue_rec["outcome_reason"] = reason
+                queue_rec["last_check_at"] = _iso_utc(now)
+                self._write_queue_record(queue_rec)
+                self._safe_uninstall_queue_job(host)
+                return {
+                    "schema": 1,
+                    "action": action,
+                    "state": "queue_failed",
+                    "source": SOURCE,
+                    "payload": PAYLOAD_SHA256,
+                    "reason": reason,
+                    "queue": _queue_public_summary(queue_rec),
+                }
+        elif info["voice_running"]:
+            queue_rec["state"] = "failed"
+            queue_rec["outcome_reason"] = "other_gateway_running"
+            queue_rec["last_check_at"] = _iso_utc(now)
+            self._write_queue_record(queue_rec)
+            self._safe_uninstall_queue_job(host)
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_failed",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "reason": "other_gateway_running",
+                "queue": _queue_public_summary(queue_rec),
+            }
+
+        # Server is idle and eligible: transition to running and execute the
+        # exact existing stage -> apply -> activate (-> restoreVoice) sequence.
+        queue_rec["state"] = "running"
+        queue_rec["last_check_at"] = _iso_utc(now)
+        queue_rec["last_waiting_reason"] = None
+        self._write_queue_record(queue_rec)
+
+        action_dir = self.store / action
+        receipt_path = action_dir / "receipt.json"
+        stage_op = "stageWithVoice" if use_voice else "stage"
+
+        def _fail_terminal(reason_code):
+            safe = _safe_reason(reason_code)
+            queue_rec["state"] = "failed"
+            queue_rec["outcome_reason"] = safe
+            queue_rec["last_check_at"] = _iso_utc(int(self._clock()))
+            self._write_queue_record(queue_rec)
+            self._safe_uninstall_queue_job(host)
+            linked = self._read_action_receipt_readonly(action)
+            return {
+                "schema": 1,
+                "action": action,
+                "state": "queue_failed",
+                "source": SOURCE,
+                "payload": PAYLOAD_SHA256,
+                "reason": safe,
+                "queue": _queue_public_summary(queue_rec, linked_receipt=linked),
+            }
+
+        # Step 1: stage / stageWithVoice
+        try:
+            self._run(stage_op, action)
+        except Exception as err:
+            reason = str(err) if isinstance(err, Refused) else "operation_unknown"
+            if not action_dir.exists() and not action_dir.is_symlink():
+                # No mutation began: transient busy returns cleanly to queued.
+                if isinstance(err, Refused) and reason in transient_reasons:
+                    queue_rec["state"] = "queued"
+                    queue_rec["last_waiting_reason"] = reason
+                    queue_rec["last_check_at"] = _iso_utc(int(self._clock()))
+                    self._write_queue_record(queue_rec)
+                    return {
+                        "schema": 1,
+                        "action": action,
+                        "state": "queued",
+                        "source": SOURCE,
+                        "payload": PAYLOAD_SHA256,
+                        "reason": reason,
+                        "queue": _queue_public_summary(queue_rec),
+                    }
+            return _fail_terminal(reason)
+
+        # Step 2: apply
+        try:
+            self._run("apply", action)
+        except Exception as err:
+            reason = str(err) if isinstance(err, Refused) else "operation_unknown"
+            return _fail_terminal(reason)
+
+        # Step 3: activate (on verification failure, run consented rollback path)
+        try:
+            final_receipt = self._run("activate", action)
+        except Exception as err:
+            act_reason = _safe_reason(
+                str(err) if isinstance(err, Refused) else "operation_unknown"
+            )
+            try:
+                current_rec = json.loads(read(receipt_path))
+                if current_rec.get("state") == "activating":
+                    # Only roll back if the failed activation left services
+                    # provably stopped; never mutate over a live/unknown process.
+                    rb_host = self.factory(self.home, self.core)
+                    if hasattr(rb_host, "admitted"):
+                        rb_host.admitted = current_rec.get("consumers", [])
+                    rb_host.stopped()
+                    current_rec["state"] = "applied_awaiting_activation"
+                    current_rec["activation_failure_reason"] = act_reason
+                    replace(receipt_path, canonical(current_rec))
+                if current_rec.get("state") == "applied_awaiting_activation":
+                    self._run("rollback", action)
+                    self._run("activateRollback", action)
+                    if use_voice:
+                        self._run("restoreVoice", action)
+            except Exception:
+                # Leave the action ledger exactly as the existing code left it.
+                pass
+            return _fail_terminal(act_reason)
+
+        # Step 4: restoreVoice if Voice was paused
+        if use_voice:
+            try:
+                final_receipt = self._run("restoreVoice", action)
+            except Exception as err:
+                reason = str(err) if isinstance(err, Refused) else "operation_unknown"
+                return _fail_terminal(reason)
+
+        queue_rec["state"] = "done"
+        queue_rec["outcome_reason"] = None
+        queue_rec["last_check_at"] = _iso_utc(int(self._clock()))
+        self._write_queue_record(queue_rec)
+        self._safe_uninstall_queue_job(host)
+        return {
+            **final_receipt,
+            "queue": _queue_public_summary(queue_rec, linked_receipt=final_receipt),
+        }
+
 
 def main():
-    operation, action = sys.argv[1:]
+    args = sys.argv[1:]
     engine = None
+    action = args[1] if len(args) >= 2 else ""
     try:
-        engine = Maintenance(Path.home() / ".hermes", payload())
-        result = engine.run(operation, action)
+        if len(args) == 3 and args[0] == "queueTick" and args[2] == "--scheduled":
+            script = sys.argv[0]
+            require(
+                bool(script) and script not in ("-", "<stdin>"),
+                "invalid_action",
+            )
+            engine = Maintenance(Path.home() / ".hermes", payload())
+            result = engine.run_queue_tick(
+                action, scheduled=True, runner_path=Path(script)
+            )
+        elif len(args) == 2:
+            operation, action = args
+            engine = Maintenance(Path.home() / ".hermes", payload())
+            result = engine.run(operation, action)
+        else:
+            raise Refused("invalid_action")
     except Exception as error:
         result = {
             "schema": 1,

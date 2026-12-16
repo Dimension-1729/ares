@@ -1399,6 +1399,7 @@ class _KanbanBoardScreenState extends State<KanbanBoardScreen> {
                 suffixIcon: _searchQuery.isEmpty
                     ? null
                     : IconButton(
+                        tooltip: context.sharedL10n.clear_search,
                         icon: const Icon(Icons.clear, size: 16),
                         onPressed: _searchController.clear,
                       ),
@@ -3605,6 +3606,9 @@ class _KanbanTaskDetailSheetState extends State<_KanbanTaskDetailSheet> {
                           onPressed: _loadAll,
                         ),
                         IconButton(
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).closeButtonTooltip,
                           icon: const Icon(Icons.close),
                           onPressed: () => Navigator.pop(context),
                         ),
@@ -3959,6 +3963,7 @@ class _KanbanTaskDetailSheetState extends State<_KanbanTaskDetailSheet> {
             ),
             trailing: IconButton(
               key: Key('kanban-unlink-parent-$pid'),
+              tooltip: context.sharedL10n.ng_shell_remove_parent_link,
               icon: const Icon(Icons.link_off, size: 18),
               onPressed: () => _removeParentLink(pid),
             ),

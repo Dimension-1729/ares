@@ -66,6 +66,7 @@ Categories: General (language/interface), Appearance (theme/reading/companion/ra
 | classic.voice.handsfree | Classic Voice | voice | classic | hermes_hands_free_enabled | mode | not parked | migrated; nested controls retained | classic.voice.handsfree |
 | voice.auto-read | Both Voice | voice | shared | AutoSpeakRepliesStore / BargeInPreferenceStore | global | not parked | migrated; nested controls retained | voice.auto-read |
 | voice.barge-in | Both Voice | voice | shared | AutoSpeakRepliesStore / BargeInPreferenceStore | global | not parked | migrated; nested controls retained | voice.barge-in |
+| voice.read-aloud | Both Voice | voice | shared | ReadAloudPreferenceStore | global | not parked | new in 5.4.0 | voice.read-aloud |
 | voice.engine | Both Voice / gateway panels | voice | shared | VoiceLiveModeController / GatewayWakeWordController | gateway/profile | capability + not parked | migrated; nested controls retained | voice.gateway |
 | voice.wake.enabled | Both Voice / gateway panels | voice | shared | VoiceLiveModeController / GatewayWakeWordController | gateway/profile | capability + not parked | migrated; nested controls retained | voice.gateway |
 | voice.wake.capture | Both Voice / gateway panels | voice | shared | VoiceLiveModeController / GatewayWakeWordController | gateway/profile | capability + not parked | migrated; nested controls retained | voice.gateway |

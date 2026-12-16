@@ -131,14 +131,22 @@ class _WorkspaceWorkersScreenState extends State<WorkspaceWorkersScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (snapshot.hasError || !snapshot.requireData.target.isCurrent) {
-              final reason = snapshot.error;
+              Object? reason = snapshot.error;
+              if (reason == null) {
+                // Ask the target which fence it now fails, rather than guess.
+                try {
+                  snapshot.requireData.target.checkCurrent();
+                } catch (e) {
+                  reason = e;
+                }
+              }
               return Center(
-                child: Text(
-                  _failure(
-                    l,
-                    reason is WorkspaceException
-                        ? reason.reason
-                        : WorkspaceFailure.stale,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    workspaceWorkersFailure(l, reason),
+                    key: const ValueKey('workspace-workers-failure'),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               );
@@ -200,16 +208,25 @@ class _WorkspaceWorkersScreenState extends State<WorkspaceWorkersScreen> {
   }
 }
 
-String _failure(AppLocalizations l, WorkspaceFailure why) => switch (why) {
-  WorkspaceFailure.unsupported => l.ng_unsupported,
-  WorkspaceFailure.denied => l.ng_notify_permission_denied,
-  WorkspaceFailure.unbound => l.workers_unattached,
-  WorkspaceFailure.stale ||
-  WorkspaceFailure.mismatch => l.ng_the_gateway_connection_dropped_try_again,
-  WorkspaceFailure.insecure =>
-    'HTTPS · ${l.check_the_connection_and_try_again}',
-  _ => l.check_the_connection_and_try_again,
-};
+/// Why the Live workers screen shows no workers. A closed socket, a changed
+/// chat/connection and an identity mismatch each say what happened (#451).
+@visibleForTesting
+String workspaceWorkersFailure(AppLocalizations l, Object? error) {
+  if (error is! WorkspaceException) {
+    return l.check_the_connection_and_try_again;
+  }
+  if (error.socketGone) return l.ng_the_gateway_connection_dropped_try_again;
+  return switch (error.reason) {
+    WorkspaceFailure.unsupported => l.ng_unsupported,
+    WorkspaceFailure.denied => l.ng_notify_permission_denied,
+    WorkspaceFailure.unbound => l.workers_unattached,
+    WorkspaceFailure.stale => l.ng_cards_workers_stale,
+    WorkspaceFailure.mismatch => l.ng_cards_workers_mismatch,
+    WorkspaceFailure.insecure =>
+      'HTTPS · ${l.check_the_connection_and_try_again}',
+    _ => l.check_the_connection_and_try_again,
+  };
+}
 
 class _WorkerSelection extends StatefulWidget {
   const _WorkerSelection({
@@ -261,7 +278,7 @@ class _WorkerSelectionState extends State<_WorkerSelection> {
       if (!mounted) return;
       _notice = switch (e.reason) {
         WorkspaceFailure.unsupported ||
-        WorkspaceFailure.denied => _failure(l, e.reason),
+        WorkspaceFailure.denied => workspaceWorkersFailure(l, e),
         _ => l.running_message_delivery_unknown,
       };
     } finally {

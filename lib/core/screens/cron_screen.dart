@@ -672,6 +672,7 @@ class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
         title: Text(context.l10n.cron_jobs),
         actions: [
           IconButton(
+            tooltip: context.l10n.refresh,
             icon: const Icon(Icons.refresh),
             onPressed: _loading ? null : _loadJobs,
           ),

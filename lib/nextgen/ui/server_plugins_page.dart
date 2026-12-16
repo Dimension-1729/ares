@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/screens/host_operations_screen.dart';
 import '../../core/screens/server_maintenance_screen.dart';
+import '../../core/services/gateway_runtime_check.dart';
 import '../../core/services/ssh_host_key_trust.dart';
 import '../../core/services/ws_client.dart' show JsonRpcError;
 import '../../core/services/connection_mutation_barrier.dart';
@@ -315,9 +316,7 @@ class _NgServerPluginsPageState extends State<NgServerPluginsPage> {
               'status',
               queryParameters: {'profile': ?gateway.connection.gatewayProfile},
             );
-            if (!current() ||
-                status['gateway_pid'] != pid ||
-                status['gateway_running'] != true) {
+            if (!current() || !gatewayStatusConfirmsRuntime(status, pid)) {
               return false;
             }
             if (!requireFeature) return true;
