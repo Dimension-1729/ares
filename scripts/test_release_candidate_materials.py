@@ -48,6 +48,14 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         for platform in ("play", "ios", "macos", "windows"):
             surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
             self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
+            if platform == "ios":
+                # Shared text plus one line for on-device Hermes, new on that platform only.
+                extra = surface.read_bytes()[len(notes_bytes):].decode()
+                self.assertTrue(surface.read_bytes().startswith(notes_bytes))
+                self.assertTrue(extra.startswith("Local Hermes (experimental):"))
+                self.assertEqual(extra.count("\n"), 1)
+                self.assertIsNone(forbidden.search(extra))
+                continue
             self.assertEqual(surface.read_bytes(), notes_bytes)
         # Historical 6045, 6046, 6047, 6048, 6049, 6050, 6051 and 6052 store notes stay intact.
         for historical in (

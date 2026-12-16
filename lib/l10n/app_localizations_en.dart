@@ -23029,6 +23029,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.';
 
   @override
+  String get whats_new_550_asks_you =>
+      'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.';
+
+  @override
   String get ng_message_asks_you => 'Asking you';
 
   @override

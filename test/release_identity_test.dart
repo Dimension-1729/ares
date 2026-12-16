@@ -148,7 +148,7 @@ void main() {
           notesBytes,
         );
       }
-      for (final platform in ['play', 'ios', 'macos', 'windows']) {
+      for (final platform in ['play', 'macos', 'windows']) {
         expect(
           File(
             'docs/releases/5.5.0-store-notes/$platform.txt',
@@ -156,11 +156,21 @@ void main() {
           notesBytes,
         );
       }
+      // The phone and tablet text is the shared text plus one line for
+      // on-device Hermes, which no other platform gains in this release.
+      final phoneNotes = File(
+        'docs/releases/5.5.0-store-notes/ios.txt',
+      ).readAsStringSync();
+      expect(phoneNotes, startsWith(notes));
+      final phoneOnly = phoneNotes.substring(notes.length);
+      expect(phoneOnly, startsWith('Local Hermes (experimental):'));
+      expect('\n'.allMatches(phoneOnly).length, 1);
       final forbidden = RegExp(
         r'\b(android|ios|iphone|ipad|macos|mac|windows|linux|google play|play store|app store|microsoft store|f-droid|fdroid|github|apple|google|microsoft)\b',
         caseSensitive: false,
       );
       expect(forbidden.hasMatch(notes), isFalse);
+      expect(forbidden.hasMatch(phoneNotes), isFalse);
       // Historical 6045, 6046, 6047, 6048, 6049, 6050 and 6051 notes remain preserved.
       for (final oldCode in [
         6045,

@@ -10368,6 +10368,9 @@
   "room_tasks_no_longer_blocked": "Esta tarea ya no está bloqueada. No se envió nada.",
   "room_tasks_action_failed": "No funcionó. No se cambió nada.",
   "whats_new_550_group_tasks": "Tareas del grupo: toca el botón de tareas en la parte superior de un chat de grupo para ver cada tarea y quién la tiene. Las tareas bloqueadas aparecen en rojo, y puedes responderlas y desbloquearlas ahí mismo. También puedes asignar o reasignar agentes.",
+  "whats_new_550_asks_you": "Menciones: los @nombres de los agentes se resaltan en el chat, y una respuesta que te pregunta algo o espera tu decisión se marca con «Te pregunta». Puedes desactivar la marca en Ajustes.",
+  "whats_new_550_groups_profiles": "Grupos: un grupo que pertenece a otro perfil de tu servidor, como uno creado en la aplicación de escritorio de Hermes, ahora aparece en tu lista de grupos.",
+  "whats_new_550_local_hermes": "Local Hermes (experimental): Hermes ahora puede ejecutarse en este dispositivo, sin configurar ningún servidor. Abre Local Hermes en Ajustes para iniciarlo.",
   "ng_message_asks_you": "Te pregunta",
   "@ng_message_asks_you": {
     "description": "Label on a message that asks the reader a question."

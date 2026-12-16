@@ -22383,6 +22383,18 @@ class AppLocalizationsKo extends AppLocalizations {
       '그룹 작업: 그룹 채팅 상단의 작업 버튼을 탭하면 모든 작업과 담당자를 볼 수 있습니다. 차단된 작업은 빨간색으로 표시되며, 그 자리에서 답변하고 차단을 해제할 수 있습니다. 에이전트를 배정하거나 재배정할 수도 있습니다.';
 
   @override
+  String get whats_new_550_asks_you =>
+      '멘션: 채팅에서 에이전트의 @이름이 강조 표시되고, 나에게 질문하거나 내 결정을 기다리는 답변에는 \"나에게 질문\" 표시가 붙습니다. 이 표시는 설정에서 끌 수 있습니다.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '그룹: 서버의 다른 프로필에 속한 그룹(예: Hermes 데스크톱 앱에서 만든 그룹)이 이제 그룹 목록에 표시됩니다.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes(실험적): 이제 서버를 설정하지 않고도 이 기기에서 Hermes를 실행할 수 있습니다. 설정에서 Local Hermes를 열어 시작하세요.';
+
+  @override
   String get ng_message_asks_you => '질문함';
 
   @override

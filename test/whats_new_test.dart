@@ -1080,7 +1080,12 @@ void main() {
           final texts = pending.single.items
               .map((item) => item.text(l))
               .toList();
-          expect(texts, [l.whats_new_550_group_tasks]);
+          expect(texts, [
+            l.whats_new_550_group_tasks,
+            l.whats_new_550_asks_you,
+            l.whats_new_550_groups_profiles,
+            if (platform == TargetPlatform.iOS) l.whats_new_550_local_hermes,
+          ]);
           for (final text in texts) {
             expect(text.trim(), isNotEmpty, reason: '$locale');
             expect(forbidden.hasMatch(text), isFalse, reason: '$locale: $text');
@@ -1091,6 +1096,15 @@ void main() {
             l.whats_new_550_group_tasks,
             isNot(en.whats_new_550_group_tasks),
             reason: '$locale must translate whats_new_550_group_tasks',
+          );
+          expect(l.whats_new_550_asks_you, isNot(en.whats_new_550_asks_you));
+          expect(
+            l.whats_new_550_groups_profiles,
+            isNot(en.whats_new_550_groups_profiles),
+          );
+          expect(
+            l.whats_new_550_local_hermes,
+            isNot(en.whats_new_550_local_hermes),
           );
         }
       }

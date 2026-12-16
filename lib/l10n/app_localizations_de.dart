@@ -23341,6 +23341,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.';
 
   @override
+  String get whats_new_550_asks_you =>
+      'Erwähnungen: @Namen von Agenten werden im Chat hervorgehoben, und eine Antwort, die dich etwas fragt oder auf deine Entscheidung wartet, wird mit „Fragt dich“ markiert. Die Markierung lässt sich in den Einstellungen abschalten.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Gruppen: Eine Gruppe, die zu einem anderen Profil auf deinem Server gehört, etwa eine in der Hermes-Desktop-App erstellte, erscheint jetzt in deiner Gruppenliste.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimentell): Hermes kann jetzt auf diesem Gerät laufen, ohne dass ein Server eingerichtet werden muss. Öffne Local Hermes in den Einstellungen, um es zu starten.';
+
+  @override
   String get ng_message_asks_you => 'Fragt dich';
 
   @override

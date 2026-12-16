@@ -23437,6 +23437,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tâches du groupe : touchez le bouton des tâches en haut d\'une discussion de groupe pour voir chaque tâche et qui s\'en occupe. Les tâches bloquées s\'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.';
 
   @override
+  String get whats_new_550_asks_you =>
+      'Mentions : les @noms des agents sont mis en évidence dans la discussion, et une réponse qui vous pose une question ou attend votre décision porte la mention « Vous demande ». Vous pouvez désactiver cette mention dans les Réglages.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Groupes : un groupe qui appartient à un autre profil de votre serveur, par exemple créé dans l\'application de bureau Hermes, apparaît désormais dans votre liste de groupes.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (expérimental) : Hermes peut désormais fonctionner sur cet appareil, sans serveur à configurer. Ouvrez Local Hermes dans les Réglages pour le démarrer.';
+
+  @override
   String get ng_message_asks_you => 'Vous demande';
 
   @override

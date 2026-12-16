@@ -21880,6 +21880,18 @@ class AppLocalizationsZh extends AppLocalizations {
       '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
 
   @override
+  String get whats_new_550_asks_you =>
+      '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '群组：属于服务器上其他配置文件的群组（例如在 Hermes 桌面应用中创建的群组）现在会显示在你的群组列表中。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（实验性）：现在无需设置服务器，即可在此设备上运行 Hermes。在设置中打开 Local Hermes 即可启动。';
+
+  @override
   String get ng_message_asks_you => '在问你';
 
   @override
@@ -43763,6 +43775,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_550_group_tasks =>
       '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
+
+  @override
+  String get whats_new_550_asks_you =>
+      '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '群组：属于服务器上其他配置文件的群组（例如在 Hermes 桌面应用中创建的群组）现在会显示在你的群组列表中。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（实验性）：现在无需设置服务器，即可在此设备上运行 Hermes。在设置中打开 Local Hermes 即可启动。';
 
   @override
   String get ng_message_asks_you => '在问你';
@@ -65660,6 +65684,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_550_group_tasks =>
       '群組任務：點按群組聊天頂部的任務按鈕，即可查看每項任務及其負責人。被封鎖的任務以紅色顯示，你可以當場回覆並解除封鎖。你還可以指派或重新指派代理。';
+
+  @override
+  String get whats_new_550_asks_you =>
+      '提及：聊天中代理的 @名稱會醒目顯示，向你提問或等待你決定的回覆會標記為「在問你」。你可以在設定中關閉此標記。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      '群組：屬於伺服器上其他設定檔的群組（例如在 Hermes 桌面應用程式中建立的群組）現在會顯示在你的群組清單中。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（實驗性）：現在無須設定伺服器，即可在此裝置上執行 Hermes。在設定中開啟 Local Hermes 即可啟動。';
 
   @override
   String get ng_message_asks_you => '在問你';

@@ -23358,6 +23358,18 @@ class AppLocalizationsPt extends AppLocalizations {
       'Tarefas do grupo: toque no botão de tarefas no topo de uma conversa de grupo para ver cada tarefa e quem a tem. As tarefas bloqueadas aparecem a vermelho, e pode responder e desbloqueá-las ali mesmo. Também pode atribuir ou reatribuir agentes.';
 
   @override
+  String get whats_new_550_asks_you =>
+      'Menções: os @nomes dos agentes ficam realçados na conversa, e uma resposta que lhe pergunta algo ou aguarda a sua decisão é marcada com «A perguntar-lhe». Pode desativar a marca nas Definições.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Grupos: um grupo que pertence a outro perfil no seu servidor, como um criado na aplicação Hermes para computador, aparece agora na sua lista de grupos.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimental): o Hermes pode agora ser executado neste dispositivo, sem configurar um servidor. Abra Local Hermes nas Definições para o iniciar.';
+
+  @override
   String get ng_message_asks_you => 'Pergunta-lhe';
 
   @override
@@ -46691,6 +46703,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_550_group_tasks =>
       'Tarefas do grupo: toque no botão de tarefas no topo de um chat em grupo para ver cada tarefa e quem está com ela. As tarefas bloqueadas aparecem em vermelho, e você pode responder e desbloqueá-las ali mesmo. Também é possível atribuir ou reatribuir agentes.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Menções: os @nomes dos agentes ficam destacados no chat, e uma resposta que pergunta algo a você ou aguarda a sua decisão é marcada com \"Perguntando a você\". Você pode desativar a marca em Configurações.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Grupos: um grupo que pertence a outro perfil no seu servidor, como um criado no aplicativo Hermes para computador, agora aparece na sua lista de grupos.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimental): o Hermes agora pode ser executado neste dispositivo, sem configurar um servidor. Abra Local Hermes em Configurações para iniciá-lo.';
 
   @override
   String get ng_message_asks_you => 'Pergunta a você';

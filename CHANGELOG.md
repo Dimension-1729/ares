@@ -1,6 +1,10 @@
 ## 5.5.0 public release preparation — base 6060 (pending CI, builds and store gates)
 
 - **Group tasks popup:** a tasks button in a group chat opens every linked task with its assignee. Blocked tasks are red and can be answered and unblocked in place (the answer is saved as a task note for the assigned agent). Tasks can be assigned and reassigned among the group's local agents. Every write re-validates the group, the member and the task link first.
+- **Mentions and "Asking you":** agent @names in a chat are highlighted, and a reply that asks the reader a question, waits on their decision or hands off to them gets an "Asking you" frame. A switch in Settings › Appearance turns the frame off.
+- **Groups owned by another profile:** the server keeps one group store per profile, and Ares asked only the launch profile, so a group made under another profile (as Hermes Desktop does) never appeared. The sidebar and the groups list now ask every profile on the server, later calls on such a group name its profile, and the launch profile's list is read to its last page instead of the first 50.
+- **iPhone and iPad: bundled Local Hermes (experimental).** The standard iOS build embeds the on-device Hermes runtime under a fixed application policy (bounded tool set, allow-listed HTTP and WebSocket surface, foreground only). Minimum iOS is 16.4. See `docs/local-runtime/bundled-ios.md`.
+- **Local Hermes on every platform:** an imported model file is verified by size and SHA-256, a model is not loaded when memory is too low, and a saved default pointing at a removed local model is cleared.
 - Prepared identity `5.5.0+6060` for every platform. Windows uses `5.5.0.0` (`ares.iss` `5.5.0`). Reserved codes `60601`–`60604`, `60609` and `1000006060` stay above `5.4.1` (`6059*`).
 
 ## 5.4.1 public release preparation — base 6059 (pending CI, builds and store gates)

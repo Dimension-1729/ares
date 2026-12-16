@@ -163,6 +163,11 @@ builds and store gates) for every platform. In **5.5.0**:
 - A tasks button in every group chat opens the group's tasks: who is assigned,
   blocked tasks in red with a box to answer and unblock them, and assigning or
   reassigning agents.
+- Agent @mentions are highlighted, and a reply that asks you something or
+  waits on your decision is marked "Asking you".
+- Groups that belong to another profile on your server, such as ones made in
+  Hermes Desktop, now show in Ares.
+- iPhone and iPad: Local Hermes (experimental) is built into the standard app.
 
 Windows uses `5.5.0.0` (`ares.iss` `5.5.0`). The Android codes reserved from
 base `6060` (`60601`/`60602`/`60603`, full-runtime ARM64 **60604**, Play phone
@@ -512,6 +517,15 @@ See [4.0.0 release notes](docs/releases/4.0.0.md).
   in the same step.
 - **Assign and reassign:** give an unassigned task to an agent in the group,
   or move a task to a different one.
+- **Mentions and "Asking you":** agent @names are highlighted in a chat, and
+  a reply that asks you a question or waits on your decision gets an "Asking
+  you" frame. Switch the frame off in Settings › Appearance.
+- **Groups from every profile:** a group made under another profile on your
+  server, as Hermes Desktop does, now shows in the sidebar and the groups
+  list.
+- **Local Hermes on iPhone and iPad (experimental):** the standard app can run
+  Hermes on the device itself. iOS 16.4 or later. See
+  [bundled iOS Local Hermes](docs/local-runtime/bundled-ios.md).
 
 See [5.5.0 release notes](docs/releases/5.5.0.md).
 

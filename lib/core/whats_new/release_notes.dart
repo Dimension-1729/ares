@@ -41,6 +41,10 @@ String _look540(AppLocalizations l) => l.whats_new_540_look;
 String _tailnet540(AppLocalizations l) => l.whats_new_540_tailnet;
 String _car540(AppLocalizations l) => l.whats_new_540_car;
 String _groupTasks550(AppLocalizations l) => l.whats_new_550_group_tasks;
+String _asksYou550(AppLocalizations l) => l.whats_new_550_asks_you;
+String _groupsProfiles550(AppLocalizations l) =>
+    l.whats_new_550_groups_profiles;
+String _localHermes550(AppLocalizations l) => l.whats_new_550_local_hermes;
 String _serverUpdateRetry541(AppLocalizations l) =>
     l.whats_new_541_server_update_retry;
 const _desktop537 = {
@@ -141,7 +145,13 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
-  ReleaseNote('5.5.0', [ReleaseNoteItem(_groupTasks550)]),
+  ReleaseNote('5.5.0', [
+    ReleaseNoteItem(_groupTasks550),
+    ReleaseNoteItem(_asksYou550),
+    ReleaseNoteItem(_groupsProfiles550),
+    // On-device Hermes is new here only on the phone and tablet builds.
+    ReleaseNoteItem(_localHermes550, platforms: {TargetPlatform.iOS}),
+  ]),
   ReleaseNote('5.4.1', [ReleaseNoteItem(_serverUpdateRetry541)]),
   ReleaseNote('5.4.0', [
     ReleaseNoteItem(_toolbar540),

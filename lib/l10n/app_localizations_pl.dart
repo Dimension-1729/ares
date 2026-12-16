@@ -23326,6 +23326,18 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie.';
 
   @override
+  String get whats_new_550_asks_you =>
+      'Wzmianki: @nazwy agentów są wyróżniane w czacie, a odpowiedź, która o coś Cię pyta lub czeka na Twoją decyzję, dostaje oznaczenie „Pyta Cię”. Oznaczenie można wyłączyć w Ustawieniach.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Grupy: grupa należąca do innego profilu na Twoim serwerze, na przykład utworzona w aplikacji Hermes na komputer, pojawia się teraz na liście grup.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (eksperymentalne): Hermes może teraz działać na tym urządzeniu, bez konfigurowania serwera. Otwórz Local Hermes w Ustawieniach, aby go uruchomić.';
+
+  @override
   String get ng_message_asks_you => 'Pyta ciebie';
 
   @override

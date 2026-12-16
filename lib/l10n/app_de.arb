@@ -10368,6 +10368,9 @@
   "room_tasks_no_longer_blocked": "Diese Aufgabe ist nicht mehr blockiert. Es wurde nichts gesendet.",
   "room_tasks_action_failed": "Das hat nicht funktioniert. Es wurde nichts geändert.",
   "whats_new_550_group_tasks": "Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.",
+  "whats_new_550_asks_you": "Erwähnungen: @Namen von Agenten werden im Chat hervorgehoben, und eine Antwort, die dich etwas fragt oder auf deine Entscheidung wartet, wird mit „Fragt dich“ markiert. Die Markierung lässt sich in den Einstellungen abschalten.",
+  "whats_new_550_groups_profiles": "Gruppen: Eine Gruppe, die zu einem anderen Profil auf deinem Server gehört, etwa eine in der Hermes-Desktop-App erstellte, erscheint jetzt in deiner Gruppenliste.",
+  "whats_new_550_local_hermes": "Local Hermes (experimentell): Hermes kann jetzt auf diesem Gerät laufen, ohne dass ein Server eingerichtet werden muss. Öffne Local Hermes in den Einstellungen, um es zu starten.",
   "ng_message_asks_you": "Fragt dich",
   "@ng_message_asks_you": {
     "description": "Label on a message that asks the reader a question."

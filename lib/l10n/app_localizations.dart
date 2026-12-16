@@ -37592,6 +37592,24 @@ abstract class AppLocalizations {
   /// **'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.'**
   String get whats_new_550_group_tasks;
 
+  /// What's new item for 5.5.0: Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked "Asking you". You can turn the mark off in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.'**
+  String get whats_new_550_asks_you;
+
+  /// What's new item for 5.5.0: Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.'**
+  String get whats_new_550_groups_profiles;
+
+  /// What's new item for 5.5.0: Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.'**
+  String get whats_new_550_local_hermes;
+
   /// Label on a message that asks the reader a question.
   ///
   /// In en, this message translates to:

@@ -22372,6 +22372,18 @@ class AppLocalizationsJa extends AppLocalizations {
       'グループのタスク: グループチャット上部のタスクボタンをタップすると、すべてのタスクと担当者を確認できます。ブロックされたタスクは赤で表示され、その場で回答してブロックを解除できます。エージェントの割り当てや再割り当てもできます。';
 
   @override
+  String get whats_new_550_asks_you =>
+      'メンション: チャット内のエージェントの@名前が強調表示され、あなたへの質問や判断待ちの返信には「あなたへの質問」のマークが付きます。このマークは設定でオフにできます。';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'グループ: サーバー上の別のプロファイルに属するグループ（Hermesデスクトップアプリで作成したものなど）が、グループ一覧に表示されるようになりました。';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes（試験的）: サーバーを用意しなくても、このデバイス上でHermesを実行できるようになりました。設定のLocal Hermesを開いて開始します。';
+
+  @override
   String get ng_message_asks_you => 'あなたへの質問';
 
   @override

@@ -218,12 +218,14 @@ class ApplePrivacyManifestTest(unittest.TestCase):
         self.assertIn("UserDefaults", ios_phone_use)
         self.assertIn("UserDefaults.standard", macos_desktop)
 
-        # Standard iOS Release/Debug/Profile configs still exclude LocalRuntime.
+        # Since 5.5.0 the standard iOS Release/Debug/Profile configs compile
+        # LocalRuntime (bundled Local Hermes), so no config excludes its sources.
         ios_pbx = (
             ROOT / "ios/Runner.xcodeproj/project.pbxproj"
         ).read_text(encoding="utf-8")
-        self.assertEqual(ios_pbx.count("EXCLUDED_SOURCE_FILE_NAMES = ("), 3)
-        self.assertEqual(ios_pbx.count("AresLocalModelDownloader.swift,"), 3)
+        self.assertEqual(ios_pbx.count("EXCLUDED_SOURCE_FILE_NAMES = ("), 0)
+        self.assertEqual(ios_pbx.count("AresLocalModelDownloader.swift,"), 0)
+        self.assertIn("AresLocalModelDownloader.swift in Sources", ios_pbx)
 
     def test_info_plists_omit_unreviewed_export_compliance_flag(self):
         for platform in ("ios", "macos"):
