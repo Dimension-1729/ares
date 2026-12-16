@@ -23300,4 +23300,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Задачи группы: нажмите кнопку задач вверху группового чата, чтобы увидеть все задачи и их исполнителей. Заблокированные задачи выделены красным, на них можно ответить и разблокировать их прямо там. Также можно назначать и переназначать агентов.';
+
+  @override
+  String get ng_message_asks_you => 'Спрашивает вас';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Выделять сообщения, которые спрашивают вас';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Отмечает ответ, которому нужно решение или который ждёт вас.';
 }

@@ -10367,5 +10367,17 @@
   "room_tasks_sent_not_unblocked": "你的答复已保存，但无法解除任务阻塞。再次点按即可重试；答复不会重复发送。",
   "room_tasks_no_longer_blocked": "此任务已不再阻塞。未发送任何内容。",
   "room_tasks_action_failed": "操作未成功。未作任何更改。",
-  "whats_new_550_group_tasks": "群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。"
+  "whats_new_550_group_tasks": "群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。",
+  "ng_message_asks_you": "在问你",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "标出在问你的消息",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "标出需要你做决定或正在等你的回复。",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

@@ -23366,4 +23366,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Tareas del grupo: toca el botón de tareas en la parte superior de un chat de grupo para ver cada tarea y quién la tiene. Las tareas bloqueadas aparecen en rojo, y puedes responderlas y desbloquearlas ahí mismo. También puedes asignar o reasignar agentes.';
+
+  @override
+  String get ng_message_asks_you => 'Te pregunta';
+
+  @override
+  String get ng_asks_you_highlight => 'Resaltar mensajes que te preguntan';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marca una respuesta que necesita una decisión o está esperándote.';
 }

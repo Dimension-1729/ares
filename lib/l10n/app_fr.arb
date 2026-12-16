@@ -10367,5 +10367,17 @@
   "room_tasks_sent_not_unblocked": "Votre réponse a été enregistrée, mais la tâche n’a pas pu être débloquée. Touchez à nouveau pour réessayer ; elle ne sera pas envoyée deux fois.",
   "room_tasks_no_longer_blocked": "Cette tâche n’est plus bloquée. Rien n’a été envoyé.",
   "room_tasks_action_failed": "Cela n’a pas fonctionné. Rien n’a été modifié.",
-  "whats_new_550_group_tasks": "Tâches du groupe : touchez le bouton des tâches en haut d'une discussion de groupe pour voir chaque tâche et qui s'en occupe. Les tâches bloquées s'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents."
+  "whats_new_550_group_tasks": "Tâches du groupe : touchez le bouton des tâches en haut d'une discussion de groupe pour voir chaque tâche et qui s'en occupe. Les tâches bloquées s'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.",
+  "ng_message_asks_you": "Vous demande",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Surligner les messages qui vous demandent",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Marque une réponse qui a besoin d'une décision ou qui vous attend.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

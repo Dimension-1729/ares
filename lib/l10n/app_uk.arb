@@ -10483,5 +10483,17 @@
   "room_tasks_sent_not_unblocked": "Вашу відповідь збережено, але розблокувати завдання не вдалося. Натисніть ще раз, щоб повторити; відповідь не буде надіслано двічі.",
   "room_tasks_no_longer_blocked": "Це завдання вже не заблоковане. Нічого не надіслано.",
   "room_tasks_action_failed": "Не вдалося. Нічого не змінено.",
-  "whats_new_550_group_tasks": "Завдання групи: натисніть кнопку завдань угорі групового чату, щоб побачити всі завдання та їхніх виконавців. Заблоковані завдання виділено червоним, на них можна відповісти й розблокувати їх просто там. Також можна призначати й перепризначати агентів."
+  "whats_new_550_group_tasks": "Завдання групи: натисніть кнопку завдань угорі групового чату, щоб побачити всі завдання та їхніх виконавців. Заблоковані завдання виділено червоним, на них можна відповісти й розблокувати їх просто там. Також можна призначати й перепризначати агентів.",
+  "ng_message_asks_you": "Запитує вас",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Виділяти повідомлення, які запитують вас",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Позначає відповідь, якій потрібне рішення або яка чекає на вас.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

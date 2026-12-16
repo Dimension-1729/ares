@@ -22381,4 +22381,13 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       '그룹 작업: 그룹 채팅 상단의 작업 버튼을 탭하면 모든 작업과 담당자를 볼 수 있습니다. 차단된 작업은 빨간색으로 표시되며, 그 자리에서 답변하고 차단을 해제할 수 있습니다. 에이전트를 배정하거나 재배정할 수도 있습니다.';
+
+  @override
+  String get ng_message_asks_you => '질문함';
+
+  @override
+  String get ng_asks_you_highlight => '묻는 메시지 강조';
+
+  @override
+  String get ng_asks_you_highlight_summary => '결정이 필요하거나 당신을 기다리는 답변을 표시합니다.';
 }

@@ -23324,4 +23324,14 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie.';
+
+  @override
+  String get ng_message_asks_you => 'Pyta ciebie';
+
+  @override
+  String get ng_asks_you_highlight => 'Wyróżniaj wiadomości, które cię pytają';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Oznacza odpowiedź, która wymaga decyzji albo na ciebie czeka.';
 }

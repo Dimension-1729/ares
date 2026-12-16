@@ -23008,4 +23008,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'مهام المجموعة: اضغط زر المهام أعلى محادثة المجموعة لرؤية كل مهمة ومن يتولاها. تظهر المهام المحظورة باللون الأحمر، ويمكنك الرد عليها وإلغاء حظرها من المكان نفسه. يمكنك أيضًا إسناد المهام إلى الوكلاء أو إعادة إسنادها.';
+
+  @override
+  String get ng_message_asks_you => 'يسألك';
+
+  @override
+  String get ng_asks_you_highlight => 'تمييز الرسائل التي تسألك';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'يميز الرد الذي يحتاج إلى قرار أو ينتظرك.';
 }

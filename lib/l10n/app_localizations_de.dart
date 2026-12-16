@@ -23339,4 +23339,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.';
+
+  @override
+  String get ng_message_asks_you => 'Fragt dich';
+
+  @override
+  String get ng_asks_you_highlight => 'Nachrichten markieren, die dich fragen';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Markiert eine Antwort, die eine Entscheidung braucht oder auf dich wartet.';
 }

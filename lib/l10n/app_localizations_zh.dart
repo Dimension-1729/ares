@@ -21878,6 +21878,15 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
+
+  @override
+  String get ng_message_asks_you => '在问你';
+
+  @override
+  String get ng_asks_you_highlight => '标出在问你的消息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -43754,6 +43763,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_550_group_tasks =>
       '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
+
+  @override
+  String get ng_message_asks_you => '在问你';
+
+  @override
+  String get ng_asks_you_highlight => '标出在问你的消息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -65642,4 +65660,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_550_group_tasks =>
       '群組任務：點按群組聊天頂部的任務按鈕，即可查看每項任務及其負責人。被封鎖的任務以紅色顯示，你可以當場回覆並解除封鎖。你還可以指派或重新指派代理。';
+
+  @override
+  String get ng_message_asks_you => '在問你';
+
+  @override
+  String get ng_asks_you_highlight => '標出在問你的訊息';
+
+  @override
+  String get ng_asks_you_highlight_summary => '標出需要你做決定或正在等你的回覆。';
 }

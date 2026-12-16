@@ -22370,4 +22370,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'グループのタスク: グループチャット上部のタスクボタンをタップすると、すべてのタスクと担当者を確認できます。ブロックされたタスクは赤で表示され、その場で回答してブロックを解除できます。エージェントの割り当てや再割り当てもできます。';
+
+  @override
+  String get ng_message_asks_you => 'あなたへの質問';
+
+  @override
+  String get ng_asks_you_highlight => 'あなたへの質問を強調';
+
+  @override
+  String get ng_asks_you_highlight_summary => '判断が必要か、あなたを待っている返信を示します。';
 }

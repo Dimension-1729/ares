@@ -23027,4 +23027,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.';
+
+  @override
+  String get ng_message_asks_you => 'Asking you';
+
+  @override
+  String get ng_asks_you_highlight => 'Highlight messages that ask you';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marks a reply that needs a decision or is waiting on you.';
 }

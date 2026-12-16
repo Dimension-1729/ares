@@ -17110,5 +17110,17 @@
   "room_tasks_sent_not_unblocked": "Twoja odpowiedź została zapisana, ale zadania nie udało się odblokować. Stuknij ponownie, aby spróbować jeszcze raz; nie zostanie wysłana dwukrotnie.",
   "room_tasks_no_longer_blocked": "To zadanie nie jest już zablokowane. Niczego nie wysłano.",
   "room_tasks_action_failed": "Nie udało się. Niczego nie zmieniono.",
-  "whats_new_550_group_tasks": "Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie."
+  "whats_new_550_group_tasks": "Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie.",
+  "ng_message_asks_you": "Pyta ciebie",
+  "@ng_message_asks_you": {
+    "description": "Label on a message that asks the reader a question."
+  },
+  "ng_asks_you_highlight": "Wyróżniaj wiadomości, które cię pytają",
+  "@ng_asks_you_highlight": {
+    "description": "Appearance setting that highlights messages which need the reader."
+  },
+  "ng_asks_you_highlight_summary": "Oznacza odpowiedź, która wymaga decyzji albo na ciebie czeka.",
+  "@ng_asks_you_highlight_summary": {
+    "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  }
 }

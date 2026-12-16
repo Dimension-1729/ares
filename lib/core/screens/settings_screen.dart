@@ -150,6 +150,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
         SettingsItem(
+          id: 'asks-you-highlight',
+          category: SettingsCategory.appearance,
+          title: (l) => l.ng_asks_you_highlight,
+          summary: (l) => l.ng_asks_you_highlight_summary,
+          builder: (_) => ValueListenableBuilder<bool>(
+            valueListenable: asksYouHighlightEnabled,
+            builder: (context, enabled, _) => Card(
+              child: SwitchListTile(
+                key: const ValueKey('asks-you-highlight-setting'),
+                title: Text(context.sharedL10n.ng_asks_you_highlight),
+                subtitle: Text(
+                  context.sharedL10n.ng_asks_you_highlight_summary,
+                ),
+                value: enabled,
+                onChanged: (value) =>
+                    NextGenPreferences.setAsksYouHighlight(prefs, value),
+              ),
+            ),
+          ),
+        ),
+        SettingsItem(
           id: 'presentation',
           category: SettingsCategory.appearance,
           title: (l) => l.appearance_imported_themes,

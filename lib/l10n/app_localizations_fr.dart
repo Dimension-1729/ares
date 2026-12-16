@@ -23435,4 +23435,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Tâches du groupe : touchez le bouton des tâches en haut d\'une discussion de groupe pour voir chaque tâche et qui s\'en occupe. Les tâches bloquées s\'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.';
+
+  @override
+  String get ng_message_asks_you => 'Vous demande';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Surligner les messages qui vous demandent';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marque une réponse qui a besoin d\'une décision ou qui vous attend.';
 }

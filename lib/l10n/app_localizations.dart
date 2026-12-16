@@ -37591,6 +37591,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.'**
   String get whats_new_550_group_tasks;
+
+  /// Label on a message that asks the reader a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking you'**
+  String get ng_message_asks_you;
+
+  /// Appearance setting that highlights messages which need the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight messages that ask you'**
+  String get ng_asks_you_highlight;
+
+  /// Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks a reply that needs a decision or is waiting on you.'**
+  String get ng_asks_you_highlight_summary;
 }
 
 class _AppLocalizationsDelegate

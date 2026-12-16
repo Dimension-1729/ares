@@ -23287,4 +23287,15 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Завдання групи: натисніть кнопку завдань угорі групового чату, щоб побачити всі завдання та їхніх виконавців. Заблоковані завдання виділено червоним, на них можна відповісти й розблокувати їх просто там. Також можна призначати й перепризначати агентів.';
+
+  @override
+  String get ng_message_asks_you => 'Запитує вас';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Виділяти повідомлення, які запитують вас';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Позначає відповідь, якій потрібне рішення або яка чекає на вас.';
 }
