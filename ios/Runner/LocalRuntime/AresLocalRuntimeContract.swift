@@ -67,10 +67,10 @@ struct AresPinnedModel: Equatable {
   let fp16KvBytesAt4096: Int64
   let estimatedMinRuntimeRamBytes: Int64
   var capabilityLabel = "Basic chat only"
-  var description = "Small default model with a 2–4K context, non-thinking replies and no tools."
-  var minimumTotalRamBytes: Int64 = 2_000_000_000
-  var ramRequirementLabel = "2 GB+"
-  var recommendedRamLabel = "4 GB recommended"
+  var description = "Small default model with a 2K context, non-thinking replies and no tools."
+  var minimumTotalRamBytes: Int64 = 6_000_000_000
+  var ramRequirementLabel = "6 GB+"
+  var recommendedRamLabel = "8 GB recommended"
   var accelerationDescription =
     "llama.cpp with Metal on device (CPU in the Simulator); physical-device performance is unverified."
   var experimental = true
@@ -108,11 +108,9 @@ enum AresLocalRuntimeCatalog {
     return models.first { $0.id == id }
   }
 
-  /// Same thresholds as Android: 4096 only with > 4.5 GiB total and > 2.2 GiB available.
+  /// Bound iOS KV allocation independently of the larger Android budgets.
   static func recommendedContextLength(totalRamBytes: Int64, availableRamBytes: Int64) -> Int {
-    let fourPointFiveGiB: Int64 = 4_831_838_208
-    let twoPointTwoGiB: Int64 = 2_362_232_012
-    return (totalRamBytes > fourPointFiveGiB && availableRamBytes > twoPointTwoGiB) ? 4096 : 2048
+    return 2048 // Fixed conservative iOS KV budget until physical-device validation.
   }
 
   static func recommendedContextLength(
@@ -169,7 +167,7 @@ struct AresDevicePreflight: Equatable {
       recommendedThreads: AresLocalRuntimeCatalog.recommendedThreads(
         activeProcessorCount: activeProcessorCount),
       storageSufficient: freeStorageBytes >= AresLocalRuntimeCatalog.requiredFreeStorageBytes(model),
-      memorySufficient: totalRamBytes >= model.minimumTotalRamBytes
+      memorySufficient: totalRamBytes >= model.minimumTotalRamBytes && availableRamBytes >= model.estimatedMinRuntimeRamBytes
     )
   }
 }
@@ -314,6 +312,8 @@ extension AresLocalRuntimeContract {
       "shell": "",
       "embeddedPythonReady": pythonReady,
       "backgroundWorkSupported": false,
+      "iosPolicy": "bundled-fixed-tools-v1",
+      "runtimeCodeInstallSupported": false,
       "foregroundServiceType": "",
       "backgroundEnabled": false,
       "notificationPermissionGranted": false,

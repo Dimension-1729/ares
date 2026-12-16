@@ -22,6 +22,7 @@ import asyncio
 import hmac
 import json
 import secrets
+import sys
 import threading
 import time
 import urllib.parse
@@ -185,6 +186,12 @@ class MobileHermesAsgiApp:
                 await _send_json_response(send, 401, {"detail": "Unauthorized"})
                 return
 
+            if sys.platform == "ios":
+                from ares_local_runtime.ios_policy import blocked_http_path
+                if blocked_http_path(normalized_path):
+                    await _send_json_response(send, 403, {"detail": "Disabled by bundled iOS policy"})
+                    return
+
             # Readiness is authenticated to this exact live native incarnation;
             # public liveness alone cannot authorize binding a saved account.
             if normalized_path == "/api/local-runtime/ready" and method == "GET":
@@ -231,7 +238,7 @@ class MobileHermesAsgiApp:
             return
 
         if scope_type == "websocket":
-            if normalized_path in BLOCKED_WS_PATHS:
+            if normalized_path in BLOCKED_WS_PATHS or (sys.platform == "ios" and normalized_path != "/api/ws"):
                 await send({"type": "websocket.close", "code": 4403, "reason": "disabled on mobile"})
                 return
 
@@ -281,7 +288,29 @@ class MobileHermesAsgiApp:
                         return
                 await send(message)
 
-            await self._inner(forwarded_scope, receive, _wrapped_send)
+            async def _wrapped_receive() -> dict[str, Any]:
+                while True:
+                    message = await receive()
+                    if sys.platform != "ios" or message.get("type") != "websocket.receive":
+                        return message
+                    raw = message.get("text") or message.get("bytes") or ""
+                    try:
+                        request = json.loads(raw)
+                    except (ValueError, UnicodeError):
+                        return message  # upstream owns malformed JSON errors
+                    from ares_local_runtime.ios_policy import ALLOWED_RPC_METHODS
+                    # Batch RPCs are not part of the app contract. Responses to
+                    # clarify/approval server requests have no method and pass.
+                    if isinstance(request, dict) and (
+                        "method" not in request or (isinstance(request["method"], str) and request["method"] in ALLOWED_RPC_METHODS)
+                    ):
+                        return message
+                    await send({"type": "websocket.send", "text": json.dumps({
+                        "jsonrpc": "2.0", "id": request.get("id") if isinstance(request, dict) else None,
+                        "error": {"code": -32601, "message": "Disabled by bundled iOS policy"},
+                    })})
+
+            await self._inner(forwarded_scope, _wrapped_receive, _wrapped_send)
             return
 
         await self._inner(scope, receive, send)
