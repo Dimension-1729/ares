@@ -29,13 +29,17 @@ class TlsClientFactory {
     this.trustedCertificateBytes = const <Uint8List>[],
     this.includeAndroidUserCas = true,
     this.tailnetDialer,
-  });
+    this.tailnetDialerProvider,
+  }) : assert(tailnetDialer == null || tailnetDialerProvider == null);
 
   final HttpClientBuilder httpClientBuilder;
 
   /// Null for normal direct networking. When present, both REST and WebSocket
   /// clients created by this factory use the same origin-restricted dialer.
   final TailnetDialer? tailnetDialer;
+
+  /// Resolves the active origin-restricted dialer for each new connection.
+  final TailnetDialer Function()? tailnetDialerProvider;
 
   /// Extra PEM trust anchors (private CA certificates) to trust in addition to
   /// the platform roots. Empty by default: production server trust stays at
@@ -153,16 +157,17 @@ class TlsClientFactory {
     // connection behaviour for both plain and mutually-authenticated TLS.
     final effectiveContext = context ?? SecurityContext.defaultContext;
     final client = httpClientBuilder(effectiveContext);
-    final dialer = tailnetDialer;
-    if (dialer != null) {
+    if (tailnetDialer != null || tailnetDialerProvider != null) {
       client.findProxy = (_) => 'DIRECT';
-      client.connectionFactory = (uri, proxyHost, proxyPort) =>
-          dialer.connectionFactoryWithContext(
-            effectiveContext,
-            uri,
-            proxyHost,
-            proxyPort,
-          );
+      client.connectionFactory = (uri, proxyHost, proxyPort) {
+        final dialer = tailnetDialerProvider?.call() ?? tailnetDialer!;
+        return dialer.connectionFactoryWithContext(
+          effectiveContext,
+          uri,
+          proxyHost,
+          proxyPort,
+        );
+      };
     }
     return client..idleTimeout = Duration.zero;
   }

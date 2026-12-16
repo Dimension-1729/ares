@@ -278,13 +278,15 @@ final class TailnetNodeService {
   /// A factory for the active SavedConnection only. An opted-in connection can
   /// never silently fall back to direct networking when its node is unavailable.
   TlsClientFactory tlsClientFactoryFor(SavedConnection connection) {
-    if (_connectionId != connection.id ||
-        _activeConnection?.host != connection.host ||
-        _activeConnection?.port != connection.port ||
-        _dialer == null) {
-      throw StateError('The embedded Tailscale node is not running');
+    TailnetDialer currentDialer() {
+      if (_transitioning || !isRunningFor(connection)) {
+        throw StateError('The embedded Tailscale node is not running');
+      }
+      return _dialer!;
     }
-    return TlsClientFactory(tailnetDialer: _dialer);
+
+    currentDialer();
+    return TlsClientFactory(tailnetDialerProvider: currentDialer);
   }
 
   Future<TailnetNodeStatus> refreshStatus() async {

@@ -138,7 +138,10 @@ void main() {
       expect(stored.settings.enabled, isTrue);
       expect(await store.authKeyForStart('connection-1'), authKey);
       expect(jsonEncode(node.status.toJson()), isNot(contains(authKey)));
-      expect(node.tlsClientFactoryFor(_connection()).tailnetDialer, isNotNull);
+      expect(
+        node.tlsClientFactoryFor(_connection()).tailnetDialerProvider,
+        isNotNull,
+      );
       await node.close();
       expect(backend.closes, 1);
     },

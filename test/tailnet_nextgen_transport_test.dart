@@ -42,7 +42,9 @@ final class _MemoryCredentials implements CredentialStore {
 
 final class _Backend implements TailnetNodeBackend {
   _Backend(this.proxyPort);
-  final int proxyPort;
+  int proxyPort;
+  String proxyPassword = 'proxy-secret';
+  Completer<void>? closeBarrier;
 
   @override
   Future<bool> isAvailable() async => true;
@@ -60,14 +62,17 @@ final class _Backend implements TailnetNodeBackend {
     proxyHost: '127.0.0.1',
     proxyPort: proxyPort,
     proxyUsername: 'ares',
-    proxyPassword: 'proxy-secret',
+    proxyPassword: proxyPassword,
   );
 
   @override
   Future<TailnetNodeStatus> status() async =>
       const TailnetNodeStatus(state: 'running');
   @override
-  Future<void> close() async {}
+  Future<void> close() async {
+    final barrier = closeBarrier;
+    if (barrier != null) await barrier.future;
+  }
   @override
   Future<void> logout() async {}
 }
@@ -79,6 +84,7 @@ final class _ForwardingSocks {
   final int targetPort;
   late final ServerSocket server;
   final destinations = <String>[];
+  final passwords = <String>[];
   final _sockets = <Socket>[];
 
   Future<void> start() async {
@@ -132,7 +138,7 @@ final class _ForwardingSocks {
       client.add(<int>[5, 2]);
       await read(1);
       await read((await read(1)).single);
-      await read((await read(1)).single);
+      passwords.add(utf8.decode(await read((await read(1)).single)));
       client.add(<int>[1, 0]);
       final request = await read(4);
       if (request[3] != 3) throw StateError('domain CONNECT expected');
@@ -276,7 +282,7 @@ void main() {
   late SavedConnection direct;
   HttpOverrides? previousOverrides;
 
-  Future<void> startNode() async {
+  Future<void> startNode({_Backend? backend}) async {
     final credentials = _MemoryCredentials();
     final settings = TailnetSettingsStore(credentials);
     await settings.write(
@@ -286,7 +292,7 @@ void main() {
     );
     await TailnetRuntime.instance.configureForTesting(
       TailnetNodeService(
-        backend: _Backend(socks.server.port),
+        backend: backend ?? _Backend(socks.server.port),
         settingsStore: settings,
         stateDirectory: '/no-backup/tailscale',
       ),
@@ -381,7 +387,52 @@ void main() {
         desktopLocalTokenWs: false,
       );
       addTearDown(audio.dispose);
-      expect(audio.debugTlsClientFactory.tailnetDialer, isNotNull);
+      expect(audio.debugTlsClientFactory.tailnetDialerProvider, isNotNull);
+    });
+
+    test('existing dashboard uses the restarted node and fails closed', () async {
+      final backend = _Backend(socks.server.port);
+      await startNode(backend: backend);
+      final node = TailnetRuntime.instance.service!;
+      final dashboard = DashboardClient.fromConnection(tailnet);
+      addTearDown(dashboard.close);
+      final replacement = _ForwardingSocks(gateway.server.port);
+      await replacement.start();
+      addTearDown(replacement.close);
+
+      expect((await dashboard.apiGet('sessions'))['total'], 0);
+      expect(socks.destinations, hasLength(1));
+      expect(socks.passwords, <String>['proxy-secret']);
+      // idleTimeout is zero, but dart:io reaps an idle socket on the next timer
+      // turn. Yield once so the fail-closed request must open a fresh
+      // connection and call the dialer provider instead of reusing the socket.
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+
+      backend.closeBarrier = Completer<void>();
+      final suspending = node.suspendForBackground();
+      await expectLater(dashboard.apiGet('sessions'), throwsA(anything));
+      expect(socks.destinations, hasLength(1));
+      backend.closeBarrier!.complete();
+      await suspending;
+      await expectLater(dashboard.apiGet('sessions'), throwsA(anything));
+      expect(socks.destinations, hasLength(1));
+      expect(replacement.destinations, isEmpty);
+
+      backend.proxyPort = replacement.server.port;
+      backend.proxyPassword = 'replacement-secret';
+      await node.resumeFromBackground();
+      expect((await dashboard.apiGet('sessions'))['total'], 0);
+      expect(replacement.destinations, <String>[
+        '$_tailnetHost:${gateway.server.port}',
+      ]);
+      expect(socks.destinations, hasLength(1));
+      expect(replacement.passwords, <String>['replacement-secret']);
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+
+      await node.close();
+      await node.start(tailnet.copyWith(host: 'another.invalid'));
+      await expectLater(dashboard.apiGet('sessions'), throwsA(anything));
+      expect(replacement.destinations, hasLength(1));
     });
 
     test('dashboard health probe uses the node', () async {
