@@ -1017,6 +1017,7 @@
   "tailnet_validation": "请检查主机名、控制 URL 和 tskey- 认证密钥。控制 URL 不能包含凭据、查询参数或片段。",
   "tailnet_save_first": "配置内置 Tailscale 前请先保存此连接。",
   "tailnet_operation_failed": "无法更改 Tailscale 设置，未启用直连网络回退。",
+  "tailnet_registration_failed": "Tailscale 未接受此手机。身份验证密钥可能已被使用、已过期或已被撤销。请在 Tailscale 管理控制台中创建新密钥后重试。",
   "client_certificate_mtls_description": "在 HTTPS 代理要求双向 TLS 时提供证书。",
   "client_certificate_https_only": "客户端证书仅用于 HTTPS 连接。",
   "choose_certificate": "选择证书",

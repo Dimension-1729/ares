@@ -3712,6 +3712,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Tailscale-Einstellungen konnten nicht geändert werden. Es wurde kein direkter Netzwerk-Fallback aktiviert.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale hat dieses Telefon nicht angenommen. Der Auth-Schlüssel wurde möglicherweise bereits verwendet, ist abgelaufen oder wurde widerrufen. Erstellen Sie in der Tailscale-Verwaltungskonsole einen neuen Schlüssel und versuchen Sie es erneut.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Ein Zertifikat vorlegen, wenn ein HTTPS-Proxy gegenseitiges TLS erfordert.';
 

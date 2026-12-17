@@ -3708,6 +3708,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível alterar as definições do Tailscale. Não foi ativado nenhum recurso de rede direta.';
 
   @override
+  String get tailnet_registration_failed =>
+      'O Tailscale não aceitou este telemóvel. A chave de autenticação pode já ter sido utilizada, ter expirado ou ter sido revogada. Crie uma nova chave na consola de administração do Tailscale e tente novamente.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Apresentar um certificado quando um proxy HTTPS exige TLS mútuo.';
 
@@ -27084,6 +27088,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get tailnet_operation_failed =>
       'Não foi possível alterar as configurações do Tailscale. Nenhum fallback de rede direta foi ativado.';
+
+  @override
+  String get tailnet_registration_failed =>
+      'O Tailscale não aceitou este celular. A chave de autenticação pode já ter sido usada, ter expirado ou ter sido revogada. Crie uma nova chave no console de administração do Tailscale e tente novamente.';
 
   @override
   String get client_certificate_mtls_description =>

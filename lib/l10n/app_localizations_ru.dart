@@ -3713,6 +3713,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось изменить настройки Tailscale. Прямое сетевое соединение не включалось.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale не принял этот телефон. Возможно, ключ авторизации уже использован, истёк или отозван. Создайте новый ключ в консоли администратора Tailscale и повторите попытку.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Предъявлять сертификат, если HTTPS-прокси требует взаимной аутентификации TLS.';
 

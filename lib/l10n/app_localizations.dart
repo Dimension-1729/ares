@@ -6249,6 +6249,12 @@ abstract class AppLocalizations {
   /// **'The Tailscale settings could not be changed. No direct-network fallback was enabled.'**
   String get tailnet_operation_failed;
 
+  /// Embedded Tailscale: the control server refused to register this phone, most often because a single-use auth key was already used, or the key expired or was revoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.'**
+  String get tailnet_registration_failed;
+
   /// No description provided for @client_certificate_mtls_description.
   ///
   /// In en, this message translates to:

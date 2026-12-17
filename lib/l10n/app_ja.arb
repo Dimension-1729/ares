@@ -1017,6 +1017,7 @@
   "tailnet_validation": "ホスト名、コントロール URL、tskey- 認証キーを確認してください。コントロール URL に資格情報・クエリ・フラグメントを含めることはできません。",
   "tailnet_save_first": "組み込み Tailscale を設定する前にこの接続を保存してください。",
   "tailnet_operation_failed": "Tailscale 設定を変更できませんでした。直接ネットワークへのフォールバックは有効化されていません。",
+  "tailnet_registration_failed": "Tailscale がこのスマートフォンを受け付けませんでした。認証キーが使用済み、期限切れ、または取り消されている可能性があります。Tailscale 管理コンソールで新しいキーを作成して、もう一度お試しください。",
   "client_certificate_mtls_description": "HTTPSプロキシが相互TLSを要求する場合に証明書を提示します。",
   "client_certificate_https_only": "クライアント証明書はHTTPS接続でのみ使用します。",
   "choose_certificate": "証明書を選択",

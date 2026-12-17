@@ -1017,6 +1017,7 @@
   "tailnet_validation": "Verifique o nome de anfitrião, o URL de controlo e a chave de autenticação tskey-. O URL de controlo não pode conter credenciais, consulta nem fragmento.",
   "tailnet_save_first": "Guarde esta ligação antes de configurar o Tailscale incorporado.",
   "tailnet_operation_failed": "Não foi possível alterar as definições do Tailscale. Não foi ativado nenhum recurso de rede direta.",
+  "tailnet_registration_failed": "O Tailscale não aceitou este telemóvel. A chave de autenticação pode já ter sido utilizada, ter expirado ou ter sido revogada. Crie uma nova chave na consola de administração do Tailscale e tente novamente.",
   "client_certificate_mtls_description": "Apresentar um certificado quando um proxy HTTPS exige TLS mútuo.",
   "client_certificate_https_only": "Os certificados de cliente só são usados em ligações HTTPS.",
   "choose_certificate": "Escolher certificado",

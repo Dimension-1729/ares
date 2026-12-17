@@ -3607,6 +3607,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'Tailscale 설정을 변경하지 못했습니다. 직접 네트워크 폴백은 활성화되지 않았습니다.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale이 이 휴대전화를 받아들이지 않았습니다. 인증 키가 이미 사용되었거나 만료 또는 취소되었을 수 있습니다. Tailscale 관리 콘솔에서 새 키를 만든 후 다시 시도하세요.';
+
+  @override
   String get client_certificate_mtls_description =>
       'HTTPS 프록시에서 상호 TLS를 요구할 때 인증서를 제시합니다.';
 

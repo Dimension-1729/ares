@@ -1121,6 +1121,7 @@
   "tailnet_validation": "تحقّق من اسم المضيف ورابط التحكم ومفتاح المصادقة tskey-. لا يجوز أن يحتوي رابط التحكم على بيانات اعتماد أو استعلام أو جزء مقتطع.",
   "tailnet_save_first": "احفظ هذا الاتصال قبل إعداد Tailscale المدمج.",
   "tailnet_operation_failed": "تعذّر تغيير إعدادات Tailscale. لم يتم تفعيل أي رجوع إلى الشبكة المباشرة.",
+  "tailnet_registration_failed": "لم يقبل Tailscale هذا الهاتف. ربما استُخدم مفتاح المصادقة من قبل، أو انتهت صلاحيته أو أُلغي. أنشئ مفتاحًا جديدًا في لوحة إدارة Tailscale وحاول مرة أخرى.",
   "client_certificate_mtls_description": "قدّم شهادة عندما يتطلب وكيل HTTPS مصادقة متبادلة باستخدام TLS.",
   "client_certificate_https_only": "لا تُستخدم شهادات العميل إلا مع اتصالات HTTPS.",
   "choose_certificate": "اختيار شهادة",

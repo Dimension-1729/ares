@@ -3714,6 +3714,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się zmienić ustawień Tailscale. Nie włączono awaryjnego połączenia bezpośredniego.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale nie zaakceptował tego telefonu. Klucz uwierzytelniający mógł zostać już użyty, wygasnąć lub zostać unieważniony. Utwórz nowy klucz w konsoli administracyjnej Tailscale i spróbuj ponownie.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Przedstaw certyfikat, gdy proxy HTTPS wymaga wzajemnego TLS.';
 

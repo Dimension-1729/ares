@@ -1238,6 +1238,10 @@
   "tailnet_validation": "Check the hostname, control URL, and tskey- auth key. The control URL cannot contain credentials, a query, or a fragment.",
   "tailnet_save_first": "Save this connection before configuring embedded Tailscale.",
   "tailnet_operation_failed": "The Tailscale settings could not be changed. No direct-network fallback was enabled.",
+  "tailnet_registration_failed": "Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.",
+  "@tailnet_registration_failed": {
+    "description": "Embedded Tailscale: the control server refused to register this phone, most often because a single-use auth key was already used, or the key expired or was revoked."
+  },
   "client_certificate_mtls_description": "Present a certificate when an HTTPS proxy requires mutual TLS.",
   "client_certificate_https_only": "Client certificates are only used for HTTPS connections.",
   "choose_certificate": "Choose certificate",

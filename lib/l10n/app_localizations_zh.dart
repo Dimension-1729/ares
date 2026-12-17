@@ -3538,6 +3538,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tailnet_operation_failed => '无法更改 Tailscale 设置，未启用直连网络回退。';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale 未接受此手机。身份验证密钥可能已被使用、已过期或已被撤销。请在 Tailscale 管理控制台中创建新密钥后重试。';
+
+  @override
   String get client_certificate_mtls_description => '在 HTTPS 代理要求双向 TLS 时提供证书。';
 
   @override
@@ -25437,6 +25441,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get tailnet_operation_failed => '无法更改 Tailscale 设置，未启用直连网络回退。';
+
+  @override
+  String get tailnet_registration_failed =>
+      'Tailscale 未接受此手机。身份验证密钥可能已被使用、已过期或已被撤销。请在 Tailscale 管理控制台中创建新密钥后重试。';
 
   @override
   String get client_certificate_mtls_description => '在 HTTPS 代理要求双向 TLS 时提供证书。';
@@ -47345,6 +47353,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tailnet_operation_failed => '無法變更 Tailscale 設定，未啟用直連網路退回。';
+
+  @override
+  String get tailnet_registration_failed =>
+      'Tailscale 未接受這支手機。驗證金鑰可能已被使用、已過期或已被撤銷。請在 Tailscale 管理主控台建立新金鑰後再試一次。';
 
   @override
   String get client_certificate_mtls_description =>

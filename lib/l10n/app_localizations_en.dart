@@ -3679,6 +3679,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Tailscale settings could not be changed. No direct-network fallback was enabled.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Present a certificate when an HTTPS proxy requires mutual TLS.';
 

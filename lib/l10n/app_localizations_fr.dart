@@ -3716,6 +3716,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de modifier les paramètres Tailscale. Aucun basculement sur le réseau direct n’a été activé.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale n’a pas accepté ce téléphone. La clé d’authentification a peut-être déjà été utilisée, ou elle a expiré ou été révoquée. Créez une nouvelle clé dans la console d’administration Tailscale et réessayez.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Présenter un certificat lorsqu’un proxy HTTPS exige une authentification TLS mutuelle.';
 

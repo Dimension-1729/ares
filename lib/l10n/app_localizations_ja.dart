@@ -3603,6 +3603,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Tailscale 設定を変更できませんでした。直接ネットワークへのフォールバックは有効化されていません。';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale がこのスマートフォンを受け付けませんでした。認証キーが使用済み、期限切れ、または取り消されている可能性があります。Tailscale 管理コンソールで新しいキーを作成して、もう一度お試しください。';
+
+  @override
   String get client_certificate_mtls_description =>
       'HTTPSプロキシが相互TLSを要求する場合に証明書を提示します。';
 

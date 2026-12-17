@@ -1017,6 +1017,7 @@
   "tailnet_validation": "호스트 이름, 제어 URL 및 tskey- 인증 키를 확인하세요. 제어 URL에는 자격 증명, 쿼리 또는 프래그먼트를 포함할 수 없습니다.",
   "tailnet_save_first": "내장 Tailscale을 구성하기 전에 이 연결을 저장하세요.",
   "tailnet_operation_failed": "Tailscale 설정을 변경하지 못했습니다. 직접 네트워크 폴백은 활성화되지 않았습니다.",
+  "tailnet_registration_failed": "Tailscale이 이 휴대전화를 받아들이지 않았습니다. 인증 키가 이미 사용되었거나 만료 또는 취소되었을 수 있습니다. Tailscale 관리 콘솔에서 새 키를 만든 후 다시 시도하세요.",
   "client_certificate_mtls_description": "HTTPS 프록시에서 상호 TLS를 요구할 때 인증서를 제시합니다.",
   "client_certificate_https_only": "클라이언트 인증서는 HTTPS 연결에서만 사용됩니다.",
   "choose_certificate": "인증서 선택",

@@ -8,7 +8,9 @@ final class TailnetConnectionSettings {
     this.enabled = false,
     this.controlUrl = '',
     this.hostname = 'ares-android',
-    this.ephemeral = true,
+    // A saved node must survive the app being closed; an ephemeral node is
+    // removed by Tailscale once offline and then needs a fresh auth key.
+    this.ephemeral = false,
   });
 
   final bool enabled;

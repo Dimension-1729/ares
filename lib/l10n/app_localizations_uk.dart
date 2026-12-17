@@ -3704,6 +3704,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося змінити налаштування Tailscale. Резервне пряме підключення не вмикалося.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale не прийняв цей телефон. Можливо, ключ автентифікації вже використано, термін його дії минув або його відкликано. Створіть новий ключ у консолі адміністратора Tailscale і спробуйте ще раз.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Надавати сертифікат, коли HTTPS-проксі вимагає взаємного TLS.';
 

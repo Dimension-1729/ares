@@ -3710,6 +3710,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron cambiar los ajustes de Tailscale. No se activó ningún respaldo por red directa.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale no aceptó este teléfono. Puede que la clave de autenticación ya se haya usado, haya caducado o se haya revocado. Crea una clave nueva en la consola de administración de Tailscale y vuelve a intentarlo.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Presentar un certificado cuando un proxy HTTPS requiera TLS mutuo.';
 

@@ -1124,6 +1124,7 @@
   "tailnet_validation": "請檢查主機名稱、控制 URL 與 tskey- 驗證金鑰。控制 URL 不能包含憑證、查詢參數或片段。",
   "tailnet_save_first": "設定內建 Tailscale 前請先儲存此連線。",
   "tailnet_operation_failed": "無法變更 Tailscale 設定，未啟用直連網路退回。",
+  "tailnet_registration_failed": "Tailscale 未接受這支手機。驗證金鑰可能已被使用、已過期或已被撤銷。請在 Tailscale 管理主控台建立新金鑰後再試一次。",
   "client_certificate_mtls_description": "HTTPS 代理伺服器要求雙向 TLS 驗證時，出示用戶端憑證。",
   "client_certificate_https_only": "只有 HTTPS 連線會使用用戶端憑證。",
   "choose_certificate": "選擇憑證",

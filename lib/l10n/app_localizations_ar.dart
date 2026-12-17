@@ -3681,6 +3681,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تغيير إعدادات Tailscale. لم يتم تفعيل أي رجوع إلى الشبكة المباشرة.';
 
   @override
+  String get tailnet_registration_failed =>
+      'لم يقبل Tailscale هذا الهاتف. ربما استُخدم مفتاح المصادقة من قبل، أو انتهت صلاحيته أو أُلغي. أنشئ مفتاحًا جديدًا في لوحة إدارة Tailscale وحاول مرة أخرى.';
+
+  @override
   String get client_certificate_mtls_description =>
       'قدّم شهادة عندما يتطلب وكيل HTTPS مصادقة متبادلة باستخدام TLS.';
 
