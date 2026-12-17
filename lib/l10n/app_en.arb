@@ -17781,5 +17781,355 @@
   "ng_asks_you_highlight_summary": "Marks a reply that needs a decision or is waiting on you.",
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
+  },
+  "ng_fr_tagline": "Your Hermes agent, on this phone and everywhere you work.",
+  "@ng_fr_tagline": {
+    "description": "First-run welcome subtitle under the Ares logo."
+  },
+  "ng_fr_get_started": "Get started",
+  "@ng_fr_get_started": {
+    "description": "First-run welcome: primary button."
+  },
+  "ng_fr_existing": "I already run Hermes",
+  "@ng_fr_existing": {
+    "description": "First-run welcome: link to connect an existing Hermes server."
+  },
+  "ng_fr_welcome_footnote": "Ares is an independent app for Hermes Agent by Nous Research.",
+  "@ng_fr_welcome_footnote": {
+    "description": "First-run welcome: small footnote."
+  },
+  "ng_fr_where_title": "Where should Hermes run?",
+  "@ng_fr_where_title": {
+    "description": "First-run: title of the choose-a-place step."
+  },
+  "ng_fr_where_body": "Hermes is the agent and Ares is how you talk to it. You can add more places later.",
+  "@ng_fr_where_body": {
+    "description": "First-run: body of the choose-a-place step."
+  },
+  "ng_fr_where_phone": "On this phone",
+  "@ng_fr_where_phone": {
+    "description": "First-run place option: run Hermes on the phone."
+  },
+  "ng_fr_where_phone_body": "Private and works offline. Add Nous Portal for tools and larger models.",
+  "@ng_fr_where_phone_body": {
+    "description": "First-run place option subtitle for this phone."
+  },
+  "ng_fr_where_computer": "On my computer",
+  "@ng_fr_where_computer": {
+    "description": "First-run place option: install Hermes on a computer."
+  },
+  "ng_fr_where_computer_body": "Install Hermes on your Mac, Linux or Windows computer. Ares can do it for you over SSH.",
+  "@ng_fr_where_computer_body": {
+    "description": "First-run place option subtitle for a computer."
+  },
+  "ng_fr_where_server": "It's already running",
+  "@ng_fr_where_server": {
+    "description": "First-run place option: Hermes already runs somewhere."
+  },
+  "ng_fr_where_server_body": "Connect to Hermes on a server, over Tailscale or at an HTTPS address.",
+  "@ng_fr_where_server_body": {
+    "description": "First-run place option subtitle for an existing server."
+  },
+  "ng_fr_install_title": "Install Hermes on your computer",
+  "@ng_fr_install_title": {
+    "description": "Title of the install-on-a-computer step."
+  },
+  "ng_fr_tab_ssh": "Install for me",
+  "@ng_fr_tab_ssh": {
+    "description": "Install step tab: Ares installs over SSH."
+  },
+  "ng_fr_tab_command": "Command",
+  "@ng_fr_tab_command": {
+    "description": "Install step tab: copy the install command."
+  },
+  "ng_fr_tab_qr": "QR code",
+  "@ng_fr_tab_qr": {
+    "description": "Install step tab: QR code of the install guide."
+  },
+  "ng_fr_ssh_body": "Ares signs in to your Mac or Linux computer over SSH, runs the official Hermes installer and sets up sign-in for this phone. It takes about five minutes.",
+  "@ng_fr_ssh_body": {
+    "description": "Install over SSH: explanation."
+  },
+  "ng_fr_ssh_mac": "Mac: turn on Remote Login in System Settings, General, Sharing.",
+  "@ng_fr_ssh_mac": {
+    "description": "Install over SSH: how to enable SSH on a Mac."
+  },
+  "ng_fr_ssh_linux": "Linux: the SSH server must be running. Windows: use the command instead.",
+  "@ng_fr_ssh_linux": {
+    "description": "Install over SSH: Linux and Windows notes."
+  },
+  "ng_fr_ssh_button": "Install over SSH",
+  "@ng_fr_ssh_button": {
+    "description": "Install over SSH: start button."
+  },
+  "ng_fr_ssh_dialog_body": "Sign in with the username and password you use on that computer. Ares uses the password once and never saves it.",
+  "@ng_fr_ssh_dialog_body": {
+    "description": "SSH sign-in dialog body for installing Hermes."
+  },
+  "ng_fr_ssh_host_helper": "The computer's name or local address, such as 192.168.1.20 or my-mac.local.",
+  "@ng_fr_ssh_host_helper": {
+    "description": "SSH dialog: helper under the host field."
+  },
+  "ng_fr_step_connecting": "Connecting over SSH",
+  "@ng_fr_step_connecting": {
+    "description": "Install progress step."
+  },
+  "ng_fr_step_checking": "Checking for Hermes",
+  "@ng_fr_step_checking": {
+    "description": "Install progress step."
+  },
+  "ng_fr_step_installing": "Installing Hermes (a few minutes)",
+  "@ng_fr_step_installing": {
+    "description": "Install progress step."
+  },
+  "ng_fr_step_sign_in": "Setting up sign-in for this phone",
+  "@ng_fr_step_sign_in": {
+    "description": "Install progress step."
+  },
+  "ng_fr_step_opening": "Starting Hermes for your network",
+  "@ng_fr_step_opening": {
+    "description": "Install progress step."
+  },
+  "ng_fr_ssh_done": "Hermes is installed and running on {host}.",
+  "@ng_fr_ssh_done": {
+    "description": "Install over SSH finished.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_fr_ssh_done_existing": "Hermes was already on {host}. It's now ready for this phone.",
+  "@ng_fr_ssh_done_existing": {
+    "description": "Install over SSH found an existing Hermes.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_fr_ssh_connect": "Connect to it",
+  "@ng_fr_ssh_connect": {
+    "description": "Button after a successful install."
+  },
+  "ng_fr_ssh_log": "Details are in ~/.hermes/logs/ares-install.log on that computer.",
+  "@ng_fr_ssh_log": {
+    "description": "Shown after an install failure."
+  },
+  "ng_fr_err_unsupported_os": "Ares can install over SSH on a Mac or Linux. On Windows, use the command instead.",
+  "@ng_fr_err_unsupported_os": {
+    "description": "Install error."
+  },
+  "ng_fr_err_no_git": "That computer needs Git first. On a Mac, run xcode-select --install. On Linux, install the git package.",
+  "@ng_fr_err_no_git": {
+    "description": "Install error."
+  },
+  "ng_fr_err_no_curl": "That computer needs curl first.",
+  "@ng_fr_err_no_curl": {
+    "description": "Install error."
+  },
+  "ng_fr_err_download": "Couldn't download the Hermes installer. Check that computer's internet connection.",
+  "@ng_fr_err_download": {
+    "description": "Install error."
+  },
+  "ng_fr_err_install": "The Hermes installer stopped with an error.",
+  "@ng_fr_err_install": {
+    "description": "Install error."
+  },
+  "ng_fr_err_listen": "Hermes is installed but isn't answering yet. Wait a minute, then search your network.",
+  "@ng_fr_err_listen": {
+    "description": "Install error."
+  },
+  "ng_fr_err_generic": "Something went wrong on that computer. Nothing more was changed.",
+  "@ng_fr_err_generic": {
+    "description": "Install error."
+  },
+  "ng_fr_cmd_posix": "Mac or Linux",
+  "@ng_fr_cmd_posix": {
+    "description": "Install command OS choice."
+  },
+  "ng_fr_cmd_windows": "Windows",
+  "@ng_fr_cmd_windows": {
+    "description": "Install command OS choice."
+  },
+  "ng_fr_cmd_step1_terminal": "1. Open Terminal and run:",
+  "@ng_fr_cmd_step1_terminal": {
+    "description": "Install command step 1 (Mac/Linux)."
+  },
+  "ng_fr_cmd_step1_powershell": "1. Open PowerShell and run:",
+  "@ng_fr_cmd_step1_powershell": {
+    "description": "Install command step 1 (Windows)."
+  },
+  "ng_fr_cmd_step2": "2. Let this phone reach it:",
+  "@ng_fr_cmd_step2": {
+    "description": "Install command step 2."
+  },
+  "ng_fr_cmd_step3": "3. Keep this screen open. Ares looks for Hermes on your Wi-Fi.",
+  "@ng_fr_cmd_step3": {
+    "description": "Install command step 3."
+  },
+  "ng_fr_cmd_share": "Send to my computer",
+  "@ng_fr_cmd_share": {
+    "description": "Share the install commands."
+  },
+  "ng_fr_share_text": "Install Hermes Agent:\n{command}\n\nThen let your phone reach it:\n{expose}\n\nGuide: {url}",
+  "@ng_fr_share_text": {
+    "description": "Text shared to the user's computer. Keep the placeholders on their own lines.",
+    "placeholders": {
+      "command": {
+        "type": "String"
+      },
+      "expose": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_fr_qr_body": "Scan this with the computer or tablet you want to set up. It opens the Hermes install guide.",
+  "@ng_fr_qr_body": {
+    "description": "QR tab explanation."
+  },
+  "ng_fr_searching": "Looking for Hermes on your network…",
+  "@ng_fr_searching": {
+    "description": "Network search in progress."
+  },
+  "ng_fr_found": "Found Hermes",
+  "@ng_fr_found": {
+    "description": "Network search found a Hermes."
+  },
+  "ng_fr_search_again": "Search again",
+  "@ng_fr_search_again": {
+    "description": "Retry the network search."
+  },
+  "ng_fr_not_found_hint": "Not found yet? Check the phone and computer are on the same Wi-Fi.",
+  "@ng_fr_not_found_hint": {
+    "description": "Network search hint."
+  },
+  "ng_fr_nous_title": "Sign in to Nous Portal",
+  "@ng_fr_nous_title": {
+    "description": "Nous step title."
+  },
+  "ng_fr_nous_body": "One sign-in gives this Hermes the Nous Portal models and tools. New to Nous? Create an account, then choose a plan or add credits on the Portal.",
+  "@ng_fr_nous_body": {
+    "description": "Nous step body."
+  },
+  "ng_fr_nous_sign_in": "Sign in with Nous",
+  "@ng_fr_nous_sign_in": {
+    "description": "Nous step primary button."
+  },
+  "ng_fr_nous_plans": "Plans and credits",
+  "@ng_fr_nous_plans": {
+    "description": "Opens Nous Portal billing in the browser."
+  },
+  "ng_fr_nous_other": "Use another provider",
+  "@ng_fr_nous_other": {
+    "description": "Opens the other providers page."
+  },
+  "ng_fr_nous_done": "Signed in to Nous Portal",
+  "@ng_fr_nous_done": {
+    "description": "Nous step: signed in."
+  },
+  "ng_fr_nous_checking": "Checking your Nous sign-in…",
+  "@ng_fr_nous_checking": {
+    "description": "Nous step: checking."
+  },
+  "ng_fr_agent_title": "Set up your first agent",
+  "@ng_fr_agent_title": {
+    "description": "First-agent step title."
+  },
+  "ng_fr_agent_name": "Name",
+  "@ng_fr_agent_name": {
+    "description": "First-agent name field label."
+  },
+  "ng_fr_agent_purpose": "What should your agent help you with?",
+  "@ng_fr_agent_purpose": {
+    "description": "First-agent description field label."
+  },
+  "ng_fr_agent_hint": "For example research, coding or planning your week.",
+  "@ng_fr_agent_hint": {
+    "description": "First-agent description hint."
+  },
+  "ng_fr_agent_chip_research": "Research",
+  "@ng_fr_agent_chip_research": {
+    "description": "Suggestion chip."
+  },
+  "ng_fr_agent_chip_coding": "Coding",
+  "@ng_fr_agent_chip_coding": {
+    "description": "Suggestion chip."
+  },
+  "ng_fr_agent_chip_planning": "Planning my week",
+  "@ng_fr_agent_chip_planning": {
+    "description": "Suggestion chip."
+  },
+  "ng_fr_agent_chip_writing": "Writing",
+  "@ng_fr_agent_chip_writing": {
+    "description": "Suggestion chip."
+  },
+  "ng_fr_agent_chip_home": "Home and family",
+  "@ng_fr_agent_chip_home": {
+    "description": "Suggestion chip."
+  },
+  "ng_fr_agent_save": "Save and continue",
+  "@ng_fr_agent_save": {
+    "description": "First-agent step primary button."
+  },
+  "ng_fr_agent_failed": "Hermes didn't save this. You can change it later in Agents.",
+  "@ng_fr_agent_failed": {
+    "description": "First-agent save failed."
+  },
+  "ng_fr_done_title": "You're all set",
+  "@ng_fr_done_title": {
+    "description": "Last first-run step title."
+  },
+  "ng_fr_done_body": "Say hello to {name}. Add computers, providers and agents any time from More.",
+  "@ng_fr_done_body": {
+    "description": "Last first-run step body.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ng_fr_done_notifications": "Allow notifications",
+  "@ng_fr_done_notifications": {
+    "description": "Button to allow notifications."
+  },
+  "ng_fr_done_notifications_body": "Hear when a task finishes or your agent needs an answer.",
+  "@ng_fr_done_notifications_body": {
+    "description": "Why notifications help."
+  },
+  "ng_fr_done_notifications_on": "Notifications are on",
+  "@ng_fr_done_notifications_on": {
+    "description": "Notifications allowed."
+  },
+  "ng_fr_done_start": "Start chatting",
+  "@ng_fr_done_start": {
+    "description": "Finish first-run setup."
+  },
+  "ng_fr_err_library": "That computer is missing a system library Hermes needs. The log on that computer names the package to install. Then try again.",
+  "@ng_fr_err_library": {
+    "description": "Install error: a system library is missing on the computer."
+  },
+  "ng_fr_nous_on_computer": "This computer is reached over your network without HTTPS, so Ares can't run the Nous sign-in from here. Run this on that computer, then check again:",
+  "@ng_fr_nous_on_computer": {
+    "description": "Nous step: provider sign-in needs HTTPS; run the sign-in on the computer instead."
+  },
+  "ng_fr_nous_check_again": "Check again",
+  "@ng_fr_nous_check_again": {
+    "description": "Nous step: re-check the Nous sign-in."
+  },
+  "ng_fr_highlight_chat": "Chat, talk and set up routines from your phone",
+  "@ng_fr_highlight_chat": {
+    "description": "Welcome highlight 1."
+  },
+  "ng_fr_highlight_places": "Hermes on this phone, your computer or a server",
+  "@ng_fr_highlight_places": {
+    "description": "Welcome highlight 2."
+  },
+  "ng_fr_highlight_models": "Nous Portal models, or bring your own provider",
+  "@ng_fr_highlight_models": {
+    "description": "Welcome highlight 3."
   }
 }

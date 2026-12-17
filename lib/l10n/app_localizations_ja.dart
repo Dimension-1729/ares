@@ -22403,4 +22403,276 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_asks_you_highlight_summary => '判断が必要か、あなたを待っている返信を示します。';
+
+  @override
+  String get ng_fr_tagline => 'あなたの Hermes エージェントを、このスマホでも、いつもの作業環境でも。';
+
+  @override
+  String get ng_fr_get_started => 'はじめる';
+
+  @override
+  String get ng_fr_existing => 'すでに Hermes を使っている';
+
+  @override
+  String get ng_fr_welcome_footnote =>
+      'Ares は Nous Research の Hermes Agent 向けの独立アプリです。';
+
+  @override
+  String get ng_fr_where_title => 'Hermes をどこで動かしますか？';
+
+  @override
+  String get ng_fr_where_body =>
+      'Hermes がエージェント本体、Ares がやり取りする窓口です。場所はあとから追加できます。';
+
+  @override
+  String get ng_fr_where_phone => 'このスマホで';
+
+  @override
+  String get ng_fr_where_phone_body =>
+      'プライバシー重視でオフライン対応。Nous Portal を追加するとツールや大規模モデルも使えます。';
+
+  @override
+  String get ng_fr_where_computer => '自分のパソコンで';
+
+  @override
+  String get ng_fr_where_computer_body =>
+      'Mac、Linux、Windows に Hermes をインストールします。Ares が SSH で自動設定できます。';
+
+  @override
+  String get ng_fr_where_server => 'すでに稼働中';
+
+  @override
+  String get ng_fr_where_server_body =>
+      'サーバー上や Tailscale 経由、または HTTPS アドレスの Hermes に接続します。';
+
+  @override
+  String get ng_fr_install_title => 'パソコンに Hermes をインストール';
+
+  @override
+  String get ng_fr_tab_ssh => 'おまかせ';
+
+  @override
+  String get ng_fr_tab_command => 'コマンド';
+
+  @override
+  String get ng_fr_tab_qr => 'QR コード';
+
+  @override
+  String get ng_fr_ssh_body =>
+      'Ares が Mac または Linux に SSH でサインインし、公式の Hermes インストーラーを実行して、このスマホ用のサインインを設定します。所要時間は約 5 分です。';
+
+  @override
+  String get ng_fr_ssh_mac => 'Mac：「システム設定」＞「一般」＞「共有」で「リモートログイン」をオンにしてください。';
+
+  @override
+  String get ng_fr_ssh_linux =>
+      'Linux：SSH サーバーが起動している必要があります。Windows：代わりにコマンドを使ってください。';
+
+  @override
+  String get ng_fr_ssh_button => 'SSH でインストール';
+
+  @override
+  String get ng_fr_ssh_dialog_body =>
+      'そのパソコンで使っているユーザー名とパスワードでサインインします。Ares はパスワードを一度だけ使い、保存しません。';
+
+  @override
+  String get ng_fr_ssh_host_helper =>
+      'パソコン名またはローカルアドレス（例：192.168.1.20 や my-mac.local）。';
+
+  @override
+  String get ng_fr_step_connecting => 'SSH で接続中';
+
+  @override
+  String get ng_fr_step_checking => 'Hermes を確認中';
+
+  @override
+  String get ng_fr_step_installing => 'Hermes をインストール中（数分かかります）';
+
+  @override
+  String get ng_fr_step_sign_in => 'このスマホ用のサインインを設定中';
+
+  @override
+  String get ng_fr_step_opening => 'ネットワーク向けに Hermes を起動中';
+
+  @override
+  String ng_fr_ssh_done(String host) {
+    return 'Hermes をインストールし、$host で起動しました。';
+  }
+
+  @override
+  String ng_fr_ssh_done_existing(String host) {
+    return '$host にはすでに Hermes がありました。このスマホから使えるようになりました。';
+  }
+
+  @override
+  String get ng_fr_ssh_connect => '接続する';
+
+  @override
+  String get ng_fr_ssh_log =>
+      '詳細はそのパソコンの ~/.hermes/logs/ares-install.log をご覧ください。';
+
+  @override
+  String get ng_fr_err_unsupported_os =>
+      'Ares の SSH インストールは Mac または Linux に対応しています。Windows ではコマンドを使ってください。';
+
+  @override
+  String get ng_fr_err_no_git =>
+      '先に Git が必要です。Mac では xcode-select --install を実行し、Linux では git パッケージをインストールしてください。';
+
+  @override
+  String get ng_fr_err_no_curl => 'そのパソコンに先に curl が必要です。';
+
+  @override
+  String get ng_fr_err_download =>
+      'Hermes インストーラーをダウンロードできませんでした。パソコンのインターネット接続を確認してください。';
+
+  @override
+  String get ng_fr_err_install => 'Hermes インストーラーがエラーで停止しました。';
+
+  @override
+  String get ng_fr_err_listen =>
+      'Hermes はインストールされましたが、まだ応答がありません。1 分ほど待ってからネットワークを再検索してください。';
+
+  @override
+  String get ng_fr_err_generic => 'そのパソコンで問題が発生しました。これ以上の変更は行われていません。';
+
+  @override
+  String get ng_fr_cmd_posix => 'Mac / Linux';
+
+  @override
+  String get ng_fr_cmd_windows => 'Windows';
+
+  @override
+  String get ng_fr_cmd_step1_terminal => '1. ターミナルを開いて実行：';
+
+  @override
+  String get ng_fr_cmd_step1_powershell => '1. PowerShell を開いて実行：';
+
+  @override
+  String get ng_fr_cmd_step2 => '2. このスマホから接続できるようにする：';
+
+  @override
+  String get ng_fr_cmd_step3 =>
+      '3. この画面を開いたままにしてください。Ares が Wi-Fi 上の Hermes を探します。';
+
+  @override
+  String get ng_fr_cmd_share => 'パソコンに送る';
+
+  @override
+  String ng_fr_share_text(String command, String expose, String url) {
+    return 'Hermes Agent をインストール:\n$command\n\nスマホから接続できるようにする:\n$expose\n\nガイド: $url';
+  }
+
+  @override
+  String get ng_fr_qr_body =>
+      '設定したいパソコンやタブレットで読み取ってください。Hermes のインストールガイドが開きます。';
+
+  @override
+  String get ng_fr_searching => 'ネットワーク上の Hermes を探しています…';
+
+  @override
+  String get ng_fr_found => 'Hermes が見つかりました';
+
+  @override
+  String get ng_fr_search_again => 'もう一度探す';
+
+  @override
+  String get ng_fr_not_found_hint =>
+      '見つかりませんか？スマホとパソコンが同じ Wi-Fi に接続されているか確認してください。';
+
+  @override
+  String get ng_fr_nous_title => 'Nous Portal にサインイン';
+
+  @override
+  String get ng_fr_nous_body =>
+      '一度サインインするだけで、この Hermes で Nous Portal のモデルとツールが使えます。Nous が初めての方はアカウントを作成し、ポータルでプランを選ぶかクレジットを追加してください。';
+
+  @override
+  String get ng_fr_nous_sign_in => 'Nous でサインイン';
+
+  @override
+  String get ng_fr_nous_plans => 'プランとクレジット';
+
+  @override
+  String get ng_fr_nous_other => '別のプロバイダーを使う';
+
+  @override
+  String get ng_fr_nous_done => 'Nous Portal にサインインしました';
+
+  @override
+  String get ng_fr_nous_checking => 'Nous のサインインを確認中…';
+
+  @override
+  String get ng_fr_agent_title => '最初のエージェントを設定';
+
+  @override
+  String get ng_fr_agent_name => '名前';
+
+  @override
+  String get ng_fr_agent_purpose => 'どんなことを手伝ってほしいですか？';
+
+  @override
+  String get ng_fr_agent_hint => '例：リサーチ、コーディング、1週間の予定づくり。';
+
+  @override
+  String get ng_fr_agent_chip_research => 'リサーチ';
+
+  @override
+  String get ng_fr_agent_chip_coding => 'コーディング';
+
+  @override
+  String get ng_fr_agent_chip_planning => '週の予定づくり';
+
+  @override
+  String get ng_fr_agent_chip_writing => '文章作成';
+
+  @override
+  String get ng_fr_agent_chip_home => '暮らし・家族';
+
+  @override
+  String get ng_fr_agent_save => '保存して続ける';
+
+  @override
+  String get ng_fr_agent_failed => 'Hermes に保存できませんでした。あとから「エージェント」で変更できます。';
+
+  @override
+  String get ng_fr_done_title => '準備完了です';
+
+  @override
+  String ng_fr_done_body(String name) {
+    return '$name に話しかけてみましょう。パソコン、プロバイダー、エージェントはいつでも「その他」から追加できます。';
+  }
+
+  @override
+  String get ng_fr_done_notifications => '通知を許可';
+
+  @override
+  String get ng_fr_done_notifications_body =>
+      'タスクの完了時や、エージェントから確認があるときにお知らせします。';
+
+  @override
+  String get ng_fr_done_notifications_on => '通知はオンです';
+
+  @override
+  String get ng_fr_done_start => 'チャットをはじめる';
+
+  @override
+  String get ng_fr_err_library =>
+      'そのパソコンには Hermes に必要なシステムライブラリがありません。インストールするパッケージはそのパソコンのログに記載されています。インストール後にもう一度お試しください。';
+
+  @override
+  String get ng_fr_nous_on_computer =>
+      'このパソコンには HTTPS なしでネットワーク経由で接続しているため、Ares からは Nous へのサインインを実行できません。そのパソコンで次を実行してから、もう一度確認してください：';
+
+  @override
+  String get ng_fr_nous_check_again => 'もう一度確認';
+
+  @override
+  String get ng_fr_highlight_chat => 'スマホからチャット、音声会話、ルーティン設定';
+
+  @override
+  String get ng_fr_highlight_places => 'Hermes をこのスマホ、パソコン、サーバーで';
+
+  @override
+  String get ng_fr_highlight_models => 'Nous Portal のモデル、または手持ちのプロバイダー';
 }

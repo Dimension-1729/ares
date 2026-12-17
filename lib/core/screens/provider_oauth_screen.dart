@@ -43,6 +43,10 @@ class ProviderOAuthScreen extends StatefulWidget {
   final VoidCallback? onProviderChanged;
   final ProviderOAuthFlowStore? flowStore;
   final DashboardClient Function(SavedConnection)? browserClientFactory;
+
+  /// First-run setup: start this provider's sign-in as soon as the catalog
+  /// loads, unless it is already signed in or a flow is being restored.
+  final String? autoStartProviderId;
   const ProviderOAuthScreen({
     required this.connection,
     this.dashboardClient,
@@ -50,6 +54,7 @@ class ProviderOAuthScreen extends StatefulWidget {
     this.onProviderChanged,
     this.flowStore,
     this.browserClientFactory,
+    this.autoStartProviderId,
     super.key,
   });
   static final _mountedFlowKeys = <String>{};
@@ -315,6 +320,7 @@ class _ProviderOAuthScreenState extends State<ProviderOAuthScreen>
         _loading = false;
       });
       _restorePendingFlow(generation);
+      _autoStart(generation);
     } catch (_) {
       if (!_current(generation)) return;
       setState(() {
@@ -366,6 +372,26 @@ class _ProviderOAuthScreenState extends State<ProviderOAuthScreen>
     if (!mounted) return;
     setState(() => _busy = false);
     if (connected == true) unawaited(_loadCatalog());
+  }
+
+  bool _autoStarted = false;
+
+  void _autoStart(int generation) {
+    final id = widget.autoStartProviderId;
+    if (id == null ||
+        _autoStarted ||
+        !_current(generation) ||
+        _busy ||
+        _session != null ||
+        _provider != null) {
+      return;
+    }
+    _autoStarted = true;
+    final matches = _providers.where((p) => p.id == id).toList();
+    if (matches.length != 1) return;
+    final provider = matches.single;
+    if (provider.loggedIn || provider.disabledReason != null) return;
+    _start(provider);
   }
 
   void _restorePendingFlow(int generation) {
