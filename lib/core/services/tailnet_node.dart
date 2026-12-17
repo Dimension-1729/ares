@@ -104,9 +104,15 @@ final class TailnetNodeService {
     await parked.rename(target);
   }
 
+  /// Synchronous on purpose: a few small files, and Forget node must not wait
+  /// on a file-system future (it runs inside the UI's confirmation flow).
   Future<void> _discardParked() async {
-    final parked = Directory(parkedDirectory);
-    if (await parked.exists()) await parked.delete(recursive: true);
+    try {
+      final parked = Directory(parkedDirectory);
+      if (parked.existsSync()) parked.deleteSync(recursive: true);
+    } on FileSystemException {
+      // Best effort: Forget's logout and settings erasure still stand.
+    }
   }
 
   /// Only the uncommitted lease calls this. Invalidate a held start now, then
