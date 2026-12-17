@@ -23489,11 +23489,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return 'O Hermes já estava em $host. Agora está pronto para este telemóvel.';
-  }
-
-  @override
   String get ng_fr_ssh_connect => 'Ligar';
 
   @override
@@ -23670,6 +23665,15 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ng_fr_highlight_models =>
       'Modelos do Nous Portal ou o seu próprio fornecedor';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return 'O Hermes já está em $host. O Ares deixou-o como estava: inicie sessão com os dados que esse computador já usa.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      'O Hermes já está nesse computador, mas este telemóvel não o consegue alcançar. O Ares não altera um Hermes existente: execute hermes webapp --host 0.0.0.0 nele ou use o separador Comando.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -47128,11 +47132,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return 'O Hermes já estava em $host. Agora está pronto para este celular.';
-  }
-
-  @override
   String get ng_fr_ssh_connect => 'Conectar';
 
   @override
@@ -47309,4 +47308,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_fr_highlight_models =>
       'Modelos do Nous Portal ou o seu próprio provedor';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return 'O Hermes já está em $host. O Ares não mudou nada: faça login com os dados que esse computador já usa.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      'O Hermes já está nesse computador, mas este celular não consegue acessá-lo. O Ares não altera um Hermes existente: execute hermes webapp --host 0.0.0.0 nele ou use a aba Comando.';
 }

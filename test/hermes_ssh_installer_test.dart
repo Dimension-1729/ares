@@ -167,32 +167,49 @@ void main() {
       expect(channel.closed, isTrue);
     });
 
-    test(
-      'Hermes already there: no install, still signs in and opens',
-      () async {
-        final channel = _FakeChannel({
-          HermesInstallOperation.inspect: ('done', 'present', 0, 'v1.0.2'),
-          HermesInstallOperation.expose: ('done', 'listening', 9119, 'v1.0.2'),
-        });
-        final result = await _installer(channel).run(_host, 'ssh-secret');
-        expect(channel.ran, isNot(contains(HermesInstallOperation.install)));
-        expect(result.alreadyInstalled, isTrue);
-        expect(result.port, 9119);
-      },
-    );
+    test('an existing Hermes is left untouched: no install, sign-in or '
+        'restart', () async {
+      final channel = _FakeChannel({
+        HermesInstallOperation.inspect: ('done', 'present', 9119, 'v1.0.2'),
+      });
+      final result = await _installer(channel).run(_host, 'ssh-secret');
+      expect(channel.ran, [HermesInstallOperation.inspect]);
+      expect(channel.passwords, isEmpty);
+      expect(result.alreadyInstalled, isTrue);
+      expect(result.port, 9119);
+      expect(result.username, isNull);
+      expect(result.password, isNull);
+    });
 
-    test(
-      'an older Hermes that refuses the password keeps its sign-in',
-      () async {
-        final channel = _FakeChannel({
-          HermesInstallOperation.inspect: ('done', 'present', 0, 'v1.0.2'),
-          HermesInstallOperation.expose: ('done', 'listening', 9119, 'v1.0.2'),
-        }, passwordExit: 2);
-        final result = await _installer(channel).run(_host, 'ssh-secret');
-        expect(result.username, isNull);
-        expect(result.password, isNull);
-      },
-    );
+    test('an existing Hermes the network cannot reach is reported, not '
+        'changed', () async {
+      final channel = _FakeChannel({
+        HermesInstallOperation.inspect: ('done', 'present', 0, 'v1.0.2'),
+      });
+      await expectLater(
+        _installer(channel).run(_host, 'ssh-secret'),
+        throwsA(
+          isA<HermesInstallException>().having(
+            (e) => e.reason,
+            'reason',
+            'existing_not_reachable',
+          ),
+        ),
+      );
+      expect(channel.ran, [HermesInstallOperation.inspect]);
+      expect(channel.passwords, isEmpty);
+    });
+
+    test('a Hermes that refuses the new password keeps its sign-in', () async {
+      final channel = _FakeChannel({
+        HermesInstallOperation.inspect: ('done', 'absent', 0, ''),
+        HermesInstallOperation.install: ('done', 'installed', 0, 'v1.0.2'),
+        HermesInstallOperation.expose: ('done', 'listening', 9119, 'v1.0.2'),
+      }, passwordExit: 2);
+      final result = await _installer(channel).run(_host, 'ssh-secret');
+      expect(result.username, isNull);
+      expect(result.password, isNull);
+    });
 
     test('a refused step stops with its reason and closes SSH', () async {
       final channel = _FakeChannel({

@@ -210,6 +210,18 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
       }
       if (widget.initialPassword != null) {
         _password.text = widget.initialPassword!;
+        // The generated password belongs to that one address: drop it as
+        // soon as the address is changed.
+        final initial = widget.initialAddress.toString();
+        void forget() {
+          if (_address.text != initial &&
+              _password.text == widget.initialPassword) {
+            _password.clear();
+            _address.removeListener(forget);
+          }
+        }
+
+        _address.addListener(forget);
       }
       if (widget.autoTestInitialAddress && widget.existing == null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {

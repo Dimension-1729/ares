@@ -10414,7 +10414,6 @@
   "ng_fr_step_sign_in": "このスマホ用のサインインを設定中",
   "ng_fr_step_opening": "ネットワーク向けに Hermes を起動中",
   "ng_fr_ssh_done": "Hermes をインストールし、{host} で起動しました。",
-  "ng_fr_ssh_done_existing": "{host} にはすでに Hermes がありました。このスマホから使えるようになりました。",
   "ng_fr_ssh_connect": "接続する",
   "ng_fr_ssh_log": "詳細はそのパソコンの ~/.hermes/logs/ares-install.log をご覧ください。",
   "ng_fr_err_unsupported_os": "Ares の SSH インストールは Mac または Linux に対応しています。Windows ではコマンドを使ってください。",
@@ -10466,5 +10465,7 @@
   "ng_fr_nous_check_again": "もう一度確認",
   "ng_fr_highlight_chat": "スマホからチャット、音声会話、ルーティン設定",
   "ng_fr_highlight_places": "Hermes をこのスマホ、パソコン、サーバーで",
-  "ng_fr_highlight_models": "Nous Portal のモデル、または手持ちのプロバイダー"
+  "ng_fr_highlight_models": "Nous Portal のモデル、または手持ちのプロバイダー",
+  "ng_fr_ssh_existing": "{host} にはすでに Hermes があります。Ares は何も変更していません。そのパソコンで使っているサインイン情報でサインインしてください。",
+  "ng_fr_err_existing_unreachable": "そのパソコンにはすでに Hermes がありますが、このスマホから接続できません。Ares は既存の Hermes を変更しません。そのパソコンで hermes webapp --host 0.0.0.0 を自分で実行するか、「コマンド」タブを使ってください。"
 }

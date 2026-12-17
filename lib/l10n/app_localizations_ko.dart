@@ -22511,11 +22511,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return '$host에 Hermes가 이미 설치되어 있었습니다. 이제 이 휴대폰에서 사용할 수 있어요.';
-  }
-
-  @override
   String get ng_fr_ssh_connect => '연결하기';
 
   @override
@@ -22684,4 +22679,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_fr_highlight_models => 'Nous Portal 모델 또는 원하는 제공업체';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host에 이미 Hermes가 있습니다. Ares는 아무것도 바꾸지 않았습니다. 그 컴퓨터에서 이미 쓰는 로그인 정보로 로그인하세요.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '그 컴퓨터에 이미 Hermes가 있지만 이 휴대폰에서 연결할 수 없습니다. Ares는 기존 Hermes를 변경하지 않습니다. 그 컴퓨터에서 직접 hermes webapp --host 0.0.0.0을 실행하거나 명령어 탭을 사용하세요.';
 }

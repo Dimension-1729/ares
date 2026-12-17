@@ -22004,11 +22004,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return '$host 上已有 Hermes，现在已可供这部手机使用。';
-  }
-
-  @override
   String get ng_fr_ssh_connect => '立即连接';
 
   @override
@@ -22172,6 +22167,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的提供商';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host 上已经有 Hermes。Ares 没有做任何更改：请用那台电脑现有的登录信息登录。';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -44174,11 +44178,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return '$host 上已有 Hermes，现在已可供这部手机使用。';
-  }
-
-  @override
   String get ng_fr_ssh_connect => '立即连接';
 
   @override
@@ -44342,6 +44341,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的提供商';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host 上已经有 Hermes。Ares 没有做任何更改：请用那台电脑现有的登录信息登录。';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -66357,11 +66365,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return '$host 上已有 Hermes，現在已可供這支手機使用。';
-  }
-
-  @override
   String get ng_fr_ssh_connect => '立即連線';
 
   @override
@@ -66525,4 +66528,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的供應商';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host 上已經有 Hermes。Ares 沒有做任何變更：請用那台電腦現有的登入資訊登入。';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '那台電腦上已經有 Hermes，但這支手機連不上它。Ares 不會變更現有的 Hermes：請自行在那台電腦上執行 hermes webapp --host 0.0.0.0，或使用「指令」分頁。';
 }

@@ -1,5 +1,6 @@
 // Guided first run: welcome, where Hermes runs, installing on a computer
 // (SSH / command / QR + network search), Nous Portal, first agent, done.
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -71,11 +72,50 @@ class _Channel implements HermesInstallChannel {
   void close() {}
 }
 
+/// Hangs on install until released, so a run can be cancelled mid-way.
+class _HangingChannel implements HermesInstallChannel {
+  final _gate = Completer<void>();
+  bool closed = false;
+  void release() => _gate.complete();
+
+  @override
+  Future<String> run(
+    HermesInstallOperation operation,
+    String action,
+    List<int> runner,
+    void Function() check,
+  ) async {
+    if (operation != HermesInstallOperation.inspect) await _gate.future;
+    return jsonEncode({
+      'schema': 1,
+      'action': action,
+      'operation': operation.name,
+      'state': 'done',
+      'reason': operation == HermesInstallOperation.inspect
+          ? 'absent'
+          : 'listening',
+      'port': 9120,
+      'version': '',
+    });
+  }
+
+  @override
+  Future<int?> setPassword(String password, void Function() check) async => 0;
+
+  @override
+  void close() => closed = true;
+}
+
 /// Stock-Core stand-in for the Nous and first-agent steps.
 class _Core {
-  _Core({this.nousSignedIn = false, this.writeStatus = 200});
+  _Core({
+    this.nousSignedIn = false,
+    this.writeStatus = 200,
+    this.soulReadStatus = 200,
+  });
   bool nousSignedIn;
   final int writeStatus;
+  final int soulReadStatus;
   final requests = <http.Request>[];
   String soul = 'You are helpful.';
 
@@ -104,6 +144,7 @@ class _Core {
       return http.Response('{"error":"test"}', 500);
     }
     if (path.endsWith('/soul') && r.method == 'GET') {
+      if (soulReadStatus != 200) return http.Response('{}', soulReadStatus);
       return http.Response(jsonEncode({'content': soul, 'exists': true}), 200);
     }
     if (path.endsWith('/soul') && r.method == 'PUT') {
@@ -239,16 +280,16 @@ void main() {
   });
 
   group('install on a computer', () {
-    late List<(Uri, String?, String?)> found;
+    late List<(Uri, String?, String?, bool)> found;
     setUp(() => found = []);
 
     Widget page({
-      _Channel? channel,
+      HermesInstallChannel? channel,
       Future<List<DiscoveredHermesServer>> Function()? discover,
     }) => _app(
       NgInstallHermesPage(
-        onFound: (address, {username, password}) =>
-            found.add((address, username, password)),
+        onFound: (address, {username, password, fresh = true}) =>
+            found.add((address, username, password, fresh)),
         installer: HermesSshInstaller(
           isCurrent: () => true,
           connect: (host, password, check) async => channel!,
@@ -291,6 +332,102 @@ void main() {
       expect(found.single.$1, Uri.parse('http://192.168.1.20:9120'));
       expect(found.single.$2, hermesSshInstallUsername);
       expect(found.single.$3, 'generated-password-123');
+    });
+
+    testWidgets('an existing Hermes is left as it is and connects with its '
+        'own sign-in', (tester) async {
+      _size(tester, const Size(400, 1400));
+      await tester.pumpWidget(
+        page(
+          channel: _Channel({
+            HermesInstallOperation.inspect: ('done', 'present', 9119),
+          }),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-ssh-install')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Ares left it as it is'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-ssh-connect')));
+      expect(found.single.$1, Uri.parse('http://192.168.1.20:9119'));
+      expect(found.single.$2, isNull);
+      expect(found.single.$3, isNull);
+      expect(found.single.$4, isFalse, reason: 'no setup steps');
+    });
+
+    testWidgets('an unreachable existing Hermes is explained, not changed', (
+      tester,
+    ) async {
+      _size(tester, const Size(400, 1400));
+      await tester.pumpWidget(
+        page(
+          channel: _Channel({
+            HermesInstallOperation.inspect: ('done', 'present', 0),
+          }),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-ssh-install')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining("won't change an existing"), findsOneWidget);
+      expect(found, isEmpty);
+    });
+
+    testWidgets('Cancel stops a running install and allows a new one', (
+      tester,
+    ) async {
+      _size(tester, const Size(400, 1400));
+      final hang = _HangingChannel();
+      await tester.pumpWidget(page(channel: hang));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-ssh-install')));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const ValueKey('ng-first-run-ssh-progress')), findsOne);
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-ssh-cancel')));
+      await tester.pump();
+      expect(hang.closed, isTrue);
+      expect(
+        find.byKey(const ValueKey('ng-first-run-ssh-progress')),
+        findsNothing,
+      );
+      expect(find.byKey(const ValueKey('ng-first-run-ssh-install')), findsOne);
+      hang.release();
+      await tester.pumpAndSettle();
+      // The cancelled run's late answer changes nothing.
+      expect(find.byKey(const ValueKey('ng-first-run-ssh-done')), findsNothing);
+    });
+
+    testWidgets('invalid SSH details never reach the network', (tester) async {
+      _size(tester, const Size(400, 1400));
+      var connected = false;
+      await tester.pumpWidget(
+        _app(
+          NgInstallHermesPage(
+            onFound: (_, {username, password, fresh = true}) {},
+            installer: HermesSshInstaller(
+              isCurrent: () => true,
+              connect: (_, _, _) async {
+                connected = true;
+                throw StateError('unexpected');
+              },
+            ),
+            promptLogin: (_) async => (
+              host: 'bad host!',
+              port: 22,
+              user: 'sam',
+              pin: '',
+              password: 'x',
+            ),
+            discover: () async => const [],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-ssh-install')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ng-first-run-ssh-error')), findsOne);
+      expect(connected, isFalse);
     });
 
     testWidgets('a failed install explains the fix and where the log is', (
@@ -525,6 +662,46 @@ void main() {
       expect(find.text("You're all set"), findsOneWidget);
     });
 
+    testWidgets('a SOUL that cannot be read is never overwritten', (
+      tester,
+    ) async {
+      _size(tester, const Size(400, 1000));
+      final core = _Core(soulReadStatus: 502);
+      await tester.pumpWidget(steps(core));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-nous-skip')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const ValueKey('ng-first-run-agent-purpose')),
+          matching: find.byType(TextField),
+        ),
+        'Coding',
+      );
+      await tester.tap(find.byKey(const ValueKey('ng-first-run-agent-save')));
+      await tester.pumpAndSettle();
+      expect(
+        core.requests.where(
+          (r) => r.method == 'PUT' && r.url.path.endsWith('/soul'),
+        ),
+        isEmpty,
+      );
+      expect(core.soul, 'You are helpful.');
+      expect(find.byKey(const ValueKey('ng-first-run-agent-error')), findsOne);
+    });
+
+    testWidgets('Back on the first setup page stays put (already saved)', (
+      tester,
+    ) async {
+      _size(tester, const Size(400, 1000));
+      await tester.pumpWidget(steps(_Core()));
+      await tester.pumpAndSettle();
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      await navigator.maybePop();
+      await tester.pumpAndSettle();
+      expect(find.text('Sign in to Nous Portal'), findsOneWidget);
+    });
+
     testWidgets('Back steps through the setup pages', (tester) async {
       _size(tester, const Size(400, 1000));
       await tester.pumpWidget(steps(_Core()));
@@ -535,6 +712,34 @@ void main() {
       await navigator.maybePop();
       await tester.pumpAndSettle();
       expect(find.text('Sign in to Nous Portal'), findsOneWidget);
+    });
+  });
+
+  group('mergeFirstRunSoul', () {
+    test('adds a section after the existing SOUL', () {
+      expect(
+        mergeFirstRunSoul('Be kind.\n', 'Athena', 'Coding'),
+        'Be kind.\n\n## Who you are\n\nYour name is Athena. '
+        'You mainly help with: Coding\n',
+      );
+    });
+
+    test('an empty SOUL gets just the section', () {
+      expect(
+        mergeFirstRunSoul('', 'Hermes', ''),
+        '## Who you are\n\nYour name is Hermes.\n',
+      );
+    });
+
+    test('saving again replaces the section and keeps what follows', () {
+      final first = mergeFirstRunSoul('Intro.\n', 'Athena', 'Coding');
+      final withMore = '$first\n## Rules\n\nNo spoilers.\n';
+      final second = mergeFirstRunSoul(withMore, 'Iris', 'Writing');
+      expect(second, contains('Your name is Iris.'));
+      expect(second, isNot(contains('Athena')));
+      expect(second, startsWith('Intro.\n\n## Who you are'));
+      expect(second, contains('## Rules\n\nNo spoilers.'));
+      expect('## Who you are'.allMatches(second), hasLength(1));
     });
   });
 }

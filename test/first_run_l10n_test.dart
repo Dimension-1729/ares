@@ -37,7 +37,7 @@ void main() {
       RegExp(r'\{(\w+)\}').allMatches(text).map((m) => m[1]!).toSet();
 
   test('every first-run string has a translator description', () {
-    expect(keys.length, 81);
+    expect(keys.length, 82);
     for (final key in keys) {
       final meta = english['@$key'];
       expect(meta, isA<Map>(), reason: key);

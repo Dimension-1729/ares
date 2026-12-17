@@ -291,8 +291,9 @@ class HermesSshInstaller {
     return receipt;
   }
 
-  /// Installs (when needed), sets a fresh sign-in and opens Hermes to the
-  /// network. [onStep] reports progress.
+  /// Installs Hermes where it is missing, sets a fresh sign-in and opens it
+  /// to the network. An existing Hermes is left exactly as it is: the result
+  /// only names the port it already serves on. [onStep] reports progress.
   Future<HermesInstallResult> run(
     ManagedServerHost host,
     String sshPassword, {
@@ -317,18 +318,31 @@ class HermesSshInstaller {
           HermesInstallOperation.inspect,
           bytes,
         );
-        final present = inspected.reason == 'present';
-        var version = inspected.version;
-        if (!present) {
-          onStep?.call(HermesInstallStep.installing);
-          version =
-              (await _step(
-                channel,
-                HermesInstallOperation.install,
-                bytes,
-              )).version ??
-              version;
+        // An existing Hermes is never changed: no new sign-in, no restart.
+        // Ares connects to whichever port it already answers on; if it is
+        // not reachable from the network, the user decides what to change.
+        if (inspected.reason == 'present') {
+          final port = inspected.port;
+          if (port == null) {
+            throw const HermesInstallException('existing_not_reachable');
+          }
+          return HermesInstallResult(
+            port: port,
+            username: null,
+            password: null,
+            version: inspected.version,
+            alreadyInstalled: true,
+          );
         }
+        var version = inspected.version;
+        onStep?.call(HermesInstallStep.installing);
+        version =
+            (await _step(
+              channel,
+              HermesInstallOperation.install,
+              bytes,
+            )).version ??
+            version;
         onStep?.call(HermesInstallStep.signIn);
         final password = _newPassword();
         final code = await channel.setPassword(password, _check);
@@ -347,7 +361,7 @@ class HermesSshInstaller {
           username: passwordSet ? hermesSshInstallUsername : null,
           password: passwordSet ? password : null,
           version: exposed.version ?? version,
-          alreadyInstalled: present,
+          alreadyInstalled: false,
         );
       } finally {
         channel.close();
@@ -368,16 +382,21 @@ class HermesSshInstaller {
 /// SHA-256 of [hermesInstallRunner]'s UTF-8 bytes. Pinned by
 /// test/hermes_ssh_installer_test.dart; update both together.
 const hermesInstallRunnerSha256 =
-    'ea46538bcca5a01c7237e833a25532c35ce6b546e7ec559f4ce283fea57a49e0';
+    '9021d96dc577a40cc88165dea683a64f9b4b36bb475506479e1148ab29bc43fd';
 
 /// POSIX sh, run as `/bin/sh -s <operation> <action>`. Prints one JSON line.
 const hermesInstallRunner = r'''
 op="$1"; action="$2"
-PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 export PATH
+umask 077
 log_dir="$HOME/.hermes/logs"
-mkdir -p "$log_dir" 2>/dev/null || log_dir="${TMPDIR:-/tmp}"
-log="$log_dir/ares-install.log"
+if mkdir -p "$log_dir" 2>/dev/null; then
+  log="$log_dir/ares-install.log"
+  touch "$log" 2>/dev/null || log=$(mktemp "${TMPDIR:-/tmp}/ares-install.XXXXXX")
+else
+  log=$(mktemp "${TMPDIR:-/tmp}/ares-install.XXXXXX")
+fi
 version=""
 receipt() {
   printf '{"schema":1,"action":"%s","operation":"%s","state":"%s","reason":"%s","port":%s,"version":"%s"}\n' \
@@ -401,34 +420,59 @@ find_hermes() {
   fi
 }
 read_version() {
-  version=$("$1" --version 2>/dev/null | head -n 1 | tr -cd 'A-Za-z0-9 ._-' | cut -c 1-40)
+  version=$("$1" --version 2>/dev/null | head -n 1 | LC_ALL=C tr -cd 'A-Za-z0-9 ._-' | cut -c 1-40)
+}
+# Hermes answers on this port on the computer itself.
+up() {
+  command -v curl >/dev/null 2>&1 || return 1
+  curl -fsS -m 3 "http://127.0.0.1:$1/api/status" >/dev/null 2>&1
+}
+# Something listens on this port beyond loopback (when the OS can tell).
+wide() {
+  if command -v ss >/dev/null 2>&1; then
+    ss -ltn 2>/dev/null | awk 'NR > 1 {print $4}' | grep -E ":$1\$" \
+      | grep -vE '^(127\.|\[::1\]|::1)' | grep -q .
+  elif command -v lsof >/dev/null 2>&1; then
+    lsof -nP -iTCP:"$1" -sTCP:LISTEN 2>/dev/null | awk 'NR > 1 {print $9}' \
+      | grep -vE '^(127\.|\[::1\]|localhost)' | grep -q .
+  else
+    return 0
+  fi
 }
 h=$(find_hermes)
 case "$op" in
   inspect)
-    if [ -n "$h" ]; then read_version "$h"; receipt done present; fi
+    if [ -n "$h" ]; then
+      read_version "$h"
+      for port in 9120 9119; do
+        if up "$port" && wide "$port"; then receipt done present "$port"; fi
+      done
+      receipt done present 0
+    fi
     receipt done absent
     ;;
   install)
-    if [ -n "$h" ]; then read_version "$h"; receipt done present; fi
+    if [ -n "$h" ]; then read_version "$h"; receipt refused present; fi
     command -v curl >/dev/null 2>&1 || receipt failed no_curl
     command -v bash >/dev/null 2>&1 || receipt failed no_bash
-    command -v git >/dev/null 2>&1 || receipt failed no_git
+    # macOS ships a /usr/bin/git stub until the Command Line Tools are
+    # installed; running it (not just finding it) tells the two apart.
+    git --version >/dev/null 2>&1 || receipt failed no_git
     script=$(mktemp "${TMPDIR:-/tmp}/hermes-install.XXXXXX") || receipt failed no_temp
-    if ! curl -fsSL https://hermesagent.com/install.sh -o "$script" >>"$log" 2>&1; then
-      rm -f "$script"; receipt failed download_failed
-    fi
+    trap 'rm -f "$script"' EXIT HUP INT TERM
+    start=$(wc -l < "$log" | tr -d ' ')
+    echo "== $(date) Ares: downloading install.sh" >>"$log"
+    curl -fsSL --connect-timeout 15 -m 300 https://hermesagent.com/install.sh -o "$script" >>"$log" 2>&1 \
+      || receipt failed download_failed
     echo "== $(date) Ares: running install.sh" >>"$log"
     if ! bash "$script" --non-interactive --install-gateway-service --skip-browser </dev/null >>"$log" 2>&1; then
-      rm -f "$script"
-      # The installer names a missing system package (e.g. libatomic1) when a
-      # bundled tool cannot load; report that instead of a bare failure.
-      if tail -n 120 "$log" | grep "✗" | grep -q "error while loading shared libraries"; then
+      # The installer names a missing system package (e.g. libatomic1) when
+      # a bundled tool cannot load; report that, from this run's fatal lines.
+      if tail -n "+$((start + 1))" "$log" | grep "✗" | grep -q "error while loading shared libraries"; then
         receipt failed missing_system_library
       fi
       receipt failed install_failed
     fi
-    rm -f "$script"
     h=$(find_hermes)
     [ -n "$h" ] || receipt failed not_found_after_install
     read_version "$h"
@@ -436,22 +480,22 @@ case "$op" in
     ;;
   expose)
     [ -n "$h" ] || receipt failed not_installed
+    command -v curl >/dev/null 2>&1 || receipt failed no_curl
     read_version "$h"
     if "$h" webapp --help >/dev/null 2>&1; then
       port=9120
       echo "== $(date) Ares: hermes webapp --host 0.0.0.0" >>"$log"
       "$h" webapp --host 0.0.0.0 --no-open </dev/null >>"$log" 2>&1 || receipt failed webapp_failed
-      "$h" gateway restart --detach </dev/null >>"$log" 2>&1 || true
+      "$h" gateway restart --detach </dev/null >>"$log" 2>&1 \
+        || echo "== Ares: gateway restart did not confirm" >>"$log"
     else
       port=9119
       echo "== $(date) Ares: hermes dashboard --host 0.0.0.0" >>"$log"
       nohup "$h" dashboard --host 0.0.0.0 --port 9119 --no-open </dev/null >>"$log" 2>&1 &
     fi
     tries=0
-    while [ "$tries" -lt 45 ]; do
-      if curl -fsS -m 3 "http://127.0.0.1:$port/api/status" >/dev/null 2>&1; then
-        receipt done listening "$port"
-      fi
+    while [ "$tries" -lt 60 ]; do
+      if up "$port" && wide "$port"; then receipt done listening "$port"; fi
       tries=$((tries + 1)); sleep 2
     done
     receipt failed not_listening "$port"

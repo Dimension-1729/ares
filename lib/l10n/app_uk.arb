@@ -10530,7 +10530,6 @@
   "ng_fr_step_sign_in": "Налаштування входу для цього телефону",
   "ng_fr_step_opening": "Запуск Hermes у вашій мережі",
   "ng_fr_ssh_done": "Hermes установлено й запущено на {host}.",
-  "ng_fr_ssh_done_existing": "Hermes уже був на {host}. Тепер він готовий для цього телефону.",
   "ng_fr_ssh_connect": "Підключитися",
   "ng_fr_ssh_log": "Деталі — у файлі ~/.hermes/logs/ares-install.log на цьому комп’ютері.",
   "ng_fr_err_unsupported_os": "Ares може встановлювати через SSH на Mac або Linux. На Windows скористайтеся командою.",
@@ -10582,5 +10581,7 @@
   "ng_fr_nous_check_again": "Перевірити ще раз",
   "ng_fr_highlight_chat": "Чат, голос і рутини просто з телефона",
   "ng_fr_highlight_places": "Hermes на цьому телефоні, комп’ютері або сервері",
-  "ng_fr_highlight_models": "Моделі Nous Portal або ваш власний провайдер"
+  "ng_fr_highlight_models": "Моделі Nous Portal або ваш власний провайдер",
+  "ng_fr_ssh_existing": "Hermes уже є на {host}. Ares нічого не змінював: увійдіть з даними, які цей комп’ютер уже використовує.",
+  "ng_fr_err_existing_unreachable": "Hermes уже є на цьому комп’ютері, але телефон не може до нього підключитися. Ares не змінює наявний Hermes: виконайте на ньому hermes webapp --host 0.0.0.0 самі або відкрийте вкладку «Команда»."
 }

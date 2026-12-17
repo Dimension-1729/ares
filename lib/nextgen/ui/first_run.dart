@@ -34,6 +34,7 @@ import 'brand.dart';
 import 'cloud_providers_page.dart';
 import 'connect_screen.dart';
 import 'local_runtime_screen.dart';
+import 'provider_logos.dart';
 import 'widgets.dart';
 
 /// Set once first-run setup has finished or been bypassed. While it is unset
@@ -59,6 +60,26 @@ EdgeInsets _pagePadding(BuildContext context, {double top = 8}) {
   final width = MediaQuery.sizeOf(context).width;
   final side = math.max(24.0, (width - 600) / 2);
   return EdgeInsets.fromLTRB(side, top, side, 32);
+}
+
+const _soulHeading = '## Who you are';
+
+/// Adds (or, on a second save, replaces) the first-run section of a SOUL,
+/// keeping everything else the agent's SOUL says.
+@visibleForTesting
+String mergeFirstRunSoul(String soul, String name, String purpose) {
+  final section =
+      '$_soulHeading\n\nYour name is $name.'
+      '${purpose.isEmpty ? '' : ' You mainly help with: $purpose'}\n';
+  final start = soul.indexOf(_soulHeading);
+  if (start < 0) {
+    final kept = soul.trimRight();
+    return kept.isEmpty ? section : '$kept\n\n$section';
+  }
+  final next = soul.indexOf('\n## ', start + _soulHeading.length);
+  final before = soul.substring(0, start);
+  final after = next < 0 ? '' : soul.substring(next + 1);
+  return '$before$section${after.isEmpty ? '' : '\n$after'}';
 }
 
 /// The first screen of a fresh install.
@@ -92,20 +113,31 @@ class _NgFirstRunFlowState extends State<NgFirstRunFlow> {
     }
   }
 
-  Future<void> _finish(SavedConnection saved) async {
-    await widget.connManager.prefs.setBool(ngFirstRunDoneKey, true);
-    if (!mounted) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
-    widget.onConnected(saved);
+  bool _finished = false;
+
+  /// Hands the saved connection to the app. Never gated on this state still
+  /// being mounted: a home rebuild must not strand the user on a setup page.
+  void _finish(BuildContext from, SavedConnection saved) {
+    if (_finished) return;
+    _finished = true;
+    final navigator = Navigator.of(from);
+    final onConnected = widget.onConnected;
+    unawaited(
+      widget.connManager.prefs
+          .setBool(ngFirstRunDoneKey, true)
+          .catchError((Object _) => false),
+    );
+    navigator.popUntil((route) => route.isFirst);
+    onConnected(saved);
   }
 
   /// A connection was saved: continue with Nous, first agent and done.
   void _afterConnect(BuildContext from, SavedConnection saved) {
     Navigator.of(from).push(
       MaterialPageRoute<void>(
-        builder: (_) => NgFirstRunAfterConnect(
+        builder: (after) => NgFirstRunAfterConnect(
           connection: saved,
-          onFinished: () => unawaited(_finish(saved)),
+          onFinished: () => _finish(after, saved),
         ),
       ),
     );
@@ -119,7 +151,9 @@ class _NgFirstRunFlowState extends State<NgFirstRunFlow> {
           firstRun: false,
           localRuntime: widget.localRuntime,
           onCancel: () => Navigator.of(route).pop(),
-          onConnected: (saved) => _afterConnect(route, saved),
+          // An existing Hermes is set up already: no Nous or first-agent
+          // steps that could change it.
+          onConnected: (saved) => _finish(route, saved),
         ),
       ),
     );
@@ -142,7 +176,7 @@ class _NgFirstRunFlowState extends State<NgFirstRunFlow> {
           onComputer: () => Navigator.of(route).push(
             MaterialPageRoute<void>(
               builder: (install) => NgInstallHermesPage(
-                onFound: (address, {username, password}) =>
+                onFound: (address, {username, password, fresh = true}) =>
                     Navigator.of(install).push(
                       MaterialPageRoute<void>(
                         builder: (connect) => NgConnectScreen(
@@ -153,7 +187,9 @@ class _NgFirstRunFlowState extends State<NgFirstRunFlow> {
                           initialPassword: password,
                           autoTestInitialAddress: true,
                           onCancel: () => Navigator.of(connect).pop(),
-                          onConnected: (saved) => _afterConnect(connect, saved),
+                          onConnected: (saved) => fresh
+                              ? _afterConnect(connect, saved)
+                              : _finish(connect, saved),
                         ),
                       ),
                     ),
@@ -382,8 +418,15 @@ class _NgWherePage extends StatelessWidget {
   }
 }
 
+/// [fresh] is false for a Hermes that was already installed: Ares then
+/// skips the setup steps that would change it.
 typedef NgInstallFound =
-    void Function(Uri address, {String? username, String? password});
+    void Function(
+      Uri address, {
+      String? username,
+      String? password,
+      bool fresh,
+    });
 
 enum _InstallTab { ssh, command, qr }
 
@@ -415,9 +458,14 @@ class NgInstallHermesPage extends StatefulWidget {
 }
 
 class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
-  late final HermesSshInstaller _installer =
-      widget.installer ?? HermesSshInstaller(isCurrent: () => mounted);
+  late HermesSshInstaller _installer = _newInstaller();
   _InstallTab _tab = _InstallTab.ssh;
+  bool _prompting = false;
+  int _installRun = 0;
+  LanDiscoveryService? _discovery;
+
+  HermesSshInstaller _newInstaller() =>
+      widget.installer ?? HermesSshInstaller(isCurrent: () => mounted);
   bool _windows = false;
 
   // SSH install state.
@@ -444,42 +492,75 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
 
   @override
   void dispose() {
-    _searchTimer?.cancel();
-    _searchGeneration++;
+    _stopSearch();
     _installer.close();
     super.dispose();
   }
 
+  void _stopSearch() {
+    _searchTimer?.cancel();
+    _searchTimer = null;
+    _searchGeneration++;
+    _discovery?.cancel();
+    _discovery = null;
+    _searching = false;
+  }
+
   void _setTab(_InstallTab tab) {
+    if (tab == _InstallTab.ssh) _stopSearch();
     setState(() => _tab = tab);
     if (tab != _InstallTab.ssh && !_searching && _found.isEmpty) {
       unawaited(_search());
     }
   }
 
+  /// Stops a running SSH install (closes the connection) and resets.
+  void _cancelInstall() {
+    _installRun++;
+    _installer.close();
+    _installer = _newInstaller();
+    setState(() {
+      _installing = false;
+      _step = null;
+      _error = null;
+    });
+  }
+
   Future<void> _search() async {
     final generation = ++_searchGeneration;
     _searchTimer?.cancel();
+    _discovery?.cancel();
     setState(() => _searching = true);
     List<DiscoveredHermesServer> found;
     try {
-      found =
-          await (widget.discover ??
-              () => LanDiscoveryService.dashboards(
-                extraPorts: _discoveryExtraPorts,
-              ).discover())();
+      final discover = widget.discover;
+      if (discover != null) {
+        found = await discover();
+      } else {
+        final service = LanDiscoveryService.dashboards(
+          extraPorts: _discoveryExtraPorts,
+        );
+        _discovery = service;
+        found = await service.discover();
+      }
     } catch (_) {
       found = const [];
     }
     if (!mounted || generation != _searchGeneration) return;
+    _discovery = null;
     setState(() {
       _searching = false;
       _found = found;
     });
-    // Keep looking quietly while the user runs the command.
+    // Keep looking quietly while the user runs the command, only while this
+    // page is the one on screen.
     if (found.isEmpty && _tab != _InstallTab.ssh) {
       _searchTimer = Timer(const Duration(seconds: 8), () {
-        if (mounted && _tab != _InstallTab.ssh) unawaited(_search());
+        if (mounted &&
+            _tab != _InstallTab.ssh &&
+            (ModalRoute.of(context)?.isCurrent ?? true)) {
+          unawaited(_search());
+        }
       });
     }
   }
@@ -563,31 +644,54 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
     'missing_system_library' => ngL.ng_fr_err_library,
     'install_failed' || 'not_found_after_install' => ngL.ng_fr_err_install,
     'not_listening' || 'webapp_failed' => ngL.ng_fr_err_listen,
+    'existing_not_reachable' => ngL.ng_fr_err_existing_unreachable,
     _ => ngL.ng_fr_err_generic,
   };
 
   Future<void> _installOverSsh() async {
-    if (_installing) return;
-    final login = widget.promptLogin != null
-        ? await widget.promptLogin!(context)
-        : await showDialog<SshLogin>(
-            context: context,
-            builder: (_) => SshTerminalDialog(
-              title: ngL.ng_fr_ssh_button,
-              body: ngL.ng_fr_ssh_dialog_body,
-              initialHost: _lastHost,
-              initialPort: _lastPort ?? 22,
-              initialUser: _lastUser,
-              initialPin: _lastPin,
-              fingerprintOptional: true,
-              hostHelperText: ngL.ng_fr_ssh_host_helper,
-            ),
-          );
-    if (login == null || !mounted) return;
-    _lastHost = login.host.trim();
-    _lastPort = login.port > 0 ? login.port : 22;
-    _lastUser = login.user.trim();
+    if (_installing || _prompting) return;
+    _prompting = true;
+    final SshLogin? login;
+    try {
+      login = widget.promptLogin != null
+          ? await widget.promptLogin!(context)
+          : await showDialog<SshLogin>(
+              context: context,
+              builder: (_) => SshTerminalDialog(
+                title: ngL.ng_fr_ssh_button,
+                body: ngL.ng_fr_ssh_dialog_body,
+                initialHost: _lastHost,
+                initialPort: _lastPort ?? 22,
+                initialUser: _lastUser,
+                initialPin: _lastPin,
+                fingerprintOptional: true,
+                hostHelperText: ngL.ng_fr_ssh_host_helper,
+              ),
+            );
+    } finally {
+      _prompting = false;
+    }
+    if (login == null || !mounted || _installing) return;
+    final hostName = login.host.trim();
+    final port = login.port > 0 ? login.port : 22;
+    final user = login.user.trim();
+    _lastHost = hostName;
+    _lastPort = port;
+    _lastUser = user;
     if (login.pin.trim().isNotEmpty) _lastPin = login.pin.trim();
+    // Check the details before touching the network or remembering a key.
+    try {
+      ManagedServerHost(hostName, port, user, 'SHA256:${'A' * 43}').validate();
+    } on FormatException {
+      _fail(ngL.ng_boosterhost_err_details);
+      return;
+    }
+    if (login.password.isEmpty || port > 65535) {
+      _fail(ngL.ng_boosterhost_err_details);
+      return;
+    }
+    final run = ++_installRun;
+    bool current() => mounted && run == _installRun;
     setState(() {
       _installing = true;
       _error = null;
@@ -596,9 +700,16 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
       _step = HermesInstallStep.connecting;
     });
     try {
-      final pin = await _hostKey(login);
-      if (pin == null || !mounted) {
-        if (mounted && _error == null) {
+      final pin = await _hostKey((
+        host: hostName,
+        port: port,
+        user: user,
+        pin: login.pin,
+        password: '',
+      ));
+      if (!current()) return;
+      if (pin == null) {
+        if (_error == null) {
           setState(() {
             _installing = false;
             _step = null;
@@ -606,12 +717,7 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
         }
         return;
       }
-      final host = ManagedServerHost(
-        login.host.trim(),
-        login.port,
-        login.user.trim(),
-        pin,
-      );
+      final host = ManagedServerHost(hostName, port, user, pin);
       try {
         host.validate();
       } on FormatException {
@@ -622,10 +728,10 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
         host,
         login.password,
         onStep: (step) {
-          if (mounted) setState(() => _step = step);
+          if (current()) setState(() => _step = step);
         },
       );
-      if (!mounted) return;
+      if (!current()) return;
       setState(() {
         _installing = false;
         _step = null;
@@ -633,18 +739,25 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
         _doneHost = host.host;
       });
     } on HermesInstallException catch (e) {
-      _fail(_reasonText(e.reason));
-    } on FormatException {
-      _fail(ngL.ng_boosterhost_err_receipt);
+      if (current()) _fail(_reasonText(e.reason));
+    } on FormatException catch (e) {
+      if (!current()) return;
+      _fail(
+        e.message == 'invalid_ssh_identity' ||
+                e.message == 'missing_ssh_credential'
+            ? ngL.ng_boosterhost_err_details
+            : ngL.ng_boosterhost_err_receipt,
+      );
     } on StateError {
-      if (mounted) {
+      // Cancelled or the page closed: _cancelInstall already reset state.
+      if (current()) {
         setState(() {
           _installing = false;
           _step = null;
         });
       }
     } catch (_) {
-      _fail(ngL.ng_boosterhost_err_connect);
+      if (current()) _fail(ngL.ng_boosterhost_err_connect);
     }
   }
 
@@ -656,6 +769,7 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
       Uri(scheme: 'http', host: host, port: result.port),
       username: result.username,
       password: result.password,
+      fresh: !result.alreadyInstalled,
     );
   }
 
@@ -752,6 +866,14 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
             ],
           ),
         ),
+        const SizedBox(height: 8),
+        Center(
+          child: TextButton(
+            key: const ValueKey('ng-first-run-ssh-cancel'),
+            onPressed: _cancelInstall,
+            child: Text(ngL.ng_cancel),
+          ),
+        ),
       ] else if (result != null) ...[
         NgCard(
           key: const ValueKey('ng-first-run-ssh-done'),
@@ -764,7 +886,7 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
               Expanded(
                 child: Text(
                   result.alreadyInstalled
-                      ? ngL.ng_fr_ssh_done_existing(_doneHost ?? '')
+                      ? ngL.ng_fr_ssh_existing(_doneHost ?? '')
                       : ngL.ng_fr_ssh_done(_doneHost ?? ''),
                   style: NgType.body.copyWith(color: c.text),
                 ),
@@ -1088,16 +1210,17 @@ class _NgFirstRunAfterConnectState extends State<NgFirstRunAfterConnect> {
   }
 
   /// Ares only runs provider sign-in over HTTPS or on this device.
-  bool get _signInOnComputer =>
-      _client.providerOAuthUnavailableReason ==
-      OAuthTransportUnavailableReason.httpsRequired;
+  bool get _signInOnComputer => _client.providerOAuthUnavailableReason != null;
 
   String get _profile {
     final p = widget.connection.gatewayProfile?.trim();
     return p == null || p.isEmpty ? 'default' : p;
   }
 
+  int _nousGeneration = 0;
+
   Future<void> _checkNous() async {
+    final generation = ++_nousGeneration;
     setState(() => _checkingNous = true);
     bool? signedIn;
     try {
@@ -1125,7 +1248,7 @@ class _NgFirstRunAfterConnectState extends State<NgFirstRunAfterConnect> {
         if (loggedIn is bool) signedIn = loggedIn;
       } catch (_) {}
     }
-    if (!mounted) return;
+    if (!mounted || generation != _nousGeneration) return;
     setState(() {
       _checkingNous = false;
       _nousSignedIn = signedIn;
@@ -1154,10 +1277,6 @@ class _NgFirstRunAfterConnectState extends State<NgFirstRunAfterConnect> {
       await open(uri);
     } catch (_) {}
   }
-
-  static String _soulSection(String name, String purpose) =>
-      '## Who you are\n\nYour name is $name.'
-      '${purpose.isEmpty ? '' : ' You mainly help with: $purpose'}\n';
 
   Future<void> _saveAgent() async {
     if (_saving) return;
@@ -1194,22 +1313,25 @@ class _NgFirstRunAfterConnectState extends State<NgFirstRunAfterConnect> {
           'GET',
           'profiles/$profile/soul',
         );
-        var soul = '';
-        if (current.statusCode < 300) {
+        // Only a missing SOUL counts as empty: any other failed read must
+        // never lead to overwriting the agent's existing SOUL.
+        String? soul;
+        if (current.statusCode == 404) {
+          soul = '';
+        } else if (current.statusCode < 300) {
           final decoded = jsonDecode(current.body);
           if (decoded is String) soul = decoded;
           if (decoded is Map && decoded['content'] is String) {
             soul = decoded['content'] as String;
           }
         }
-        if (!soul.contains('## Who you are')) {
-          final next =
-              '${soul.trimRight()}${soul.trim().isEmpty ? '' : '\n\n'}'
-              '${_soulSection(name, purpose)}';
+        if (soul == null) {
+          failed = true;
+        } else {
           final r = await _client.apiRequest(
             'PUT',
             'profiles/$profile/soul',
-            body: {'content': next},
+            body: {'content': mergeFirstRunSoul(soul, name, purpose)},
           );
           if (r.statusCode >= 300) failed = true;
         }
@@ -1251,7 +1373,7 @@ class _NgFirstRunAfterConnectState extends State<NgFirstRunAfterConnect> {
   void _back() {
     switch (_step) {
       case _AfterStep.nous:
-        Navigator.of(context).maybePop();
+        break;
       case _AfterStep.agent:
         setState(() => _step = _AfterStep.nous);
       case _AfterStep.done:
@@ -1281,18 +1403,15 @@ class _NgFirstRunAfterConnectState extends State<NgFirstRunAfterConnect> {
       child: Container(
         width: 72,
         height: 72,
-        padding: const EdgeInsets.all(12),
-        // The Nous mark is white art: it needs a dark tile in both themes.
+        alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.black,
+          color: c.well,
           borderRadius: BorderRadius.circular(NgRadii.lg),
           border: Border.all(color: c.strokeStrong),
         ),
-        child: Image.asset(
-          'assets/providers/nous.png',
-          fit: BoxFit.contain,
-          semanticLabel: 'Nous Research',
-        ),
+        // The shared provider logo tints the white Nous art with the theme's
+        // text colour, so it reads in light and dark.
+        child: const NgProviderLogo(provider: 'nous', size: 44),
       ),
     ),
     const SizedBox(height: 20),
@@ -1569,8 +1688,10 @@ class _NgFirstRunAfterConnectState extends State<NgFirstRunAfterConnect> {
   @override
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
+    // The connection is already saved: Back steps through these pages but
+    // never returns to the sign-in screens behind them.
     return PopScope(
-      canPop: _step == _AfterStep.nous && !_saving,
+      canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && !_saving) _back();
       },

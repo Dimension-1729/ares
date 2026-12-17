@@ -1065,6 +1065,16 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
     try {
       final list = await _manager.loadConnectionsWithSecrets();
       if (!mounted || generation != _reloadGeneration) return;
+      // Anyone with a saved gateway is past first run, including upgraders:
+      // signing out of the last one returns to the connect form.
+      if (list.isNotEmpty &&
+          _manager.prefs.getBool(ngFirstRunDoneKey) != true) {
+        unawaited(
+          _manager.prefs
+              .setBool(ngFirstRunDoneKey, true)
+              .catchError((Object _) => false),
+        );
+      }
       _pruneInvalidRetained(list);
       // A notification's connection (and immutable origin profile) is an
       // explicit choice. Always evaluate it: _pendingTarget also clears stale

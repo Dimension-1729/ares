@@ -23141,11 +23141,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return 'كان Hermes مثبتًا بالفعل على $host. أصبح الآن جاهزًا لهذا الهاتف.';
-  }
-
-  @override
   String get ng_fr_ssh_connect => 'الاتصال به';
 
   @override
@@ -23321,4 +23316,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ng_fr_highlight_models =>
       'نماذج Nous Portal، أو استخدم مزوّدك الخاص';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return 'Hermes موجود بالفعل على $host. تركه Ares كما هو: سجّل الدخول ببيانات الدخول التي يستخدمها ذلك الكمبيوتر.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      'Hermes موجود بالفعل على ذلك الكمبيوتر، لكن هذا الهاتف لا يستطيع الوصول إليه. لن يغيّر Ares نسخة Hermes موجودة: شغّل hermes webapp --host 0.0.0.0 عليه بنفسك، أو استخدم تبويب الأمر.';
 }

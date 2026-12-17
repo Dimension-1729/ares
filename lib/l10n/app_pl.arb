@@ -17157,7 +17157,6 @@
   "ng_fr_step_sign_in": "Konfigurowanie logowania na tym telefonie",
   "ng_fr_step_opening": "Uruchamianie Hermes w Twojej sieci",
   "ng_fr_ssh_done": "Hermes jest zainstalowany i działa na {host}.",
-  "ng_fr_ssh_done_existing": "Hermes był już na {host}. Teraz jest gotowy dla tego telefonu.",
   "ng_fr_ssh_connect": "Połącz",
   "ng_fr_ssh_log": "Szczegóły znajdziesz w ~/.hermes/logs/ares-install.log na tym komputerze.",
   "ng_fr_err_unsupported_os": "Ares może instalować przez SSH na Mac lub Linux. Na Windows użyj polecenia.",
@@ -17209,5 +17208,7 @@
   "ng_fr_nous_check_again": "Sprawdź ponownie",
   "ng_fr_highlight_chat": "Czatuj, rozmawiaj i ustawiaj rutyny z telefonu",
   "ng_fr_highlight_places": "Hermes na tym telefonie, komputerze lub serwerze",
-  "ng_fr_highlight_models": "Modele Nous Portal albo własny dostawca"
+  "ng_fr_highlight_models": "Modele Nous Portal albo własny dostawca",
+  "ng_fr_ssh_existing": "Hermes jest już na {host}. Ares niczego nie zmienił: zaloguj się danymi, których ten komputer już używa.",
+  "ng_fr_err_existing_unreachable": "Hermes jest już na tym komputerze, ale ten telefon nie może się z nim połączyć. Ares nie zmienia istniejącego Hermesa: uruchom na nim samodzielnie hermes webapp --host 0.0.0.0 albo użyj karty Polecenie."
 }

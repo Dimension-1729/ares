@@ -23421,11 +23421,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return 'Hermes уже був на $host. Тепер він готовий для цього телефону.';
-  }
-
-  @override
   String get ng_fr_ssh_connect => 'Підключитися';
 
   @override
@@ -23602,4 +23597,13 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ng_fr_highlight_models =>
       'Моделі Nous Portal або ваш власний провайдер';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return 'Hermes уже є на $host. Ares нічого не змінював: увійдіть з даними, які цей комп’ютер уже використовує.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      'Hermes уже є на цьому комп’ютері, але телефон не може до нього підключитися. Ares не змінює наявний Hermes: виконайте на ньому hermes webapp --host 0.0.0.0 самі або відкрийте вкладку «Команда».';
 }

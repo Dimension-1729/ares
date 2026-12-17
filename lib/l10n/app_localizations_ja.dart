@@ -22500,11 +22500,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return '$host にはすでに Hermes がありました。このスマホから使えるようになりました。';
-  }
-
-  @override
   String get ng_fr_ssh_connect => '接続する';
 
   @override
@@ -22675,4 +22670,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ng_fr_highlight_models => 'Nous Portal のモデル、または手持ちのプロバイダー';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host にはすでに Hermes があります。Ares は何も変更していません。そのパソコンで使っているサインイン情報でサインインしてください。';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      'そのパソコンにはすでに Hermes がありますが、このスマホから接続できません。Ares は既存の Hermes を変更しません。そのパソコンで hermes webapp --host 0.0.0.0 を自分で実行するか、「コマンド」タブを使ってください。';
 }

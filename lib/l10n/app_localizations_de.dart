@@ -23472,11 +23472,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String ng_fr_ssh_done_existing(String host) {
-    return 'Hermes war bereits auf $host installiert und ist jetzt für dieses Handy bereit.';
-  }
-
-  @override
   String get ng_fr_ssh_connect => 'Verbinden';
 
   @override
@@ -23654,4 +23649,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ng_fr_highlight_models =>
       'Modelle von Nous Portal oder dein eigener Anbieter';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return 'Hermes ist bereits auf $host. Ares hat nichts geändert: Melde dich mit den Zugangsdaten an, die dieser Computer schon verwendet.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      'Hermes ist auf diesem Computer schon installiert, aber dieses Handy erreicht es nicht. Ares ändert kein bestehendes Hermes: Führe dort selbst hermes webapp --host 0.0.0.0 aus oder nutze den Tab „Befehl“.';
 }

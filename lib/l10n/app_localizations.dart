@@ -37814,12 +37814,6 @@ abstract class AppLocalizations {
   /// **'Hermes is installed and running on {host}.'**
   String ng_fr_ssh_done(String host);
 
-  /// Install over SSH found an existing Hermes.
-  ///
-  /// In en, this message translates to:
-  /// **'Hermes was already on {host}. It\'s now ready for this phone.'**
-  String ng_fr_ssh_done_existing(String host);
-
   /// Button after a successful install.
   ///
   /// In en, this message translates to:
@@ -38131,6 +38125,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nous Portal models, or bring your own provider'**
   String get ng_fr_highlight_models;
+
+  /// SSH install found an existing Hermes and changed nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is already on {host}. Ares left it as it is: sign in with the details that computer already uses.'**
+  String ng_fr_ssh_existing(String host);
+
+  /// Install error: an existing Hermes is not reachable from the network; nothing was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is already on that computer, but this phone can\'t reach it. Ares won\'t change an existing Hermes: run hermes webapp --host 0.0.0.0 on it yourself, or use the Command tab.'**
+  String get ng_fr_err_existing_unreachable;
 }
 
 class _AppLocalizationsDelegate

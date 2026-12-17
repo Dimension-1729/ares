@@ -390,7 +390,7 @@ class _ProviderOAuthScreenState extends State<ProviderOAuthScreen>
     final matches = _providers.where((p) => p.id == id).toList();
     if (matches.length != 1) return;
     final provider = matches.single;
-    if (provider.loggedIn || provider.disabledReason != null) return;
+    if (provider.loggedIn || _disabled(provider)) return;
     _start(provider);
   }
 

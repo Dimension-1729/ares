@@ -11360,7 +11360,6 @@
   "ng_fr_step_sign_in": "جارٍ إعداد تسجيل الدخول لهذا الهاتف",
   "ng_fr_step_opening": "جارٍ تشغيل Hermes لشبكتك",
   "ng_fr_ssh_done": "تم تثبيت Hermes ويعمل الآن على {host}.",
-  "ng_fr_ssh_done_existing": "كان Hermes مثبتًا بالفعل على {host}. أصبح الآن جاهزًا لهذا الهاتف.",
   "ng_fr_ssh_connect": "الاتصال به",
   "ng_fr_ssh_log": "التفاصيل في ~/.hermes/logs/ares-install.log على ذلك الحاسوب.",
   "ng_fr_err_unsupported_os": "يمكن لـ Ares التثبيت عبر SSH على Mac أو Linux. على Windows، استخدم الأمر بدلًا من ذلك.",
@@ -11412,5 +11411,7 @@
   "ng_fr_nous_check_again": "تحقّق مرة أخرى",
   "ng_fr_highlight_chat": "دردش وتحدّث وأعدّ المهام الروتينية من هاتفك",
   "ng_fr_highlight_places": "Hermes على هذا الهاتف أو على كمبيوترك أو على خادم",
-  "ng_fr_highlight_models": "نماذج Nous Portal، أو استخدم مزوّدك الخاص"
+  "ng_fr_highlight_models": "نماذج Nous Portal، أو استخدم مزوّدك الخاص",
+  "ng_fr_ssh_existing": "Hermes موجود بالفعل على {host}. تركه Ares كما هو: سجّل الدخول ببيانات الدخول التي يستخدمها ذلك الكمبيوتر.",
+  "ng_fr_err_existing_unreachable": "Hermes موجود بالفعل على ذلك الكمبيوتر، لكن هذا الهاتف لا يستطيع الوصول إليه. لن يغيّر Ares نسخة Hermes موجودة: شغّل hermes webapp --host 0.0.0.0 عليه بنفسك، أو استخدم تبويب الأمر."
 }
