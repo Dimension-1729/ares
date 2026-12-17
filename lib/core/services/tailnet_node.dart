@@ -352,7 +352,10 @@ final class TailnetNodeService {
     final connection = _activeConnection;
     if (connection == null || _transitioning) return _status;
     final current = await refreshStatus();
-    if (current.isRunning || _activeConnection?.id != connection.id) {
+    // Starting: tsnet is reconnecting by itself after the process thawed.
+    if (current.isRunning ||
+        current.state == 'Starting' ||
+        _activeConnection?.id != connection.id) {
       return _status;
     }
     await close();

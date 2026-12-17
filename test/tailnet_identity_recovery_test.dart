@@ -174,6 +174,17 @@ void main() {
       expect(service.isRunningFor(saved), isTrue);
     });
 
+    test('returning leaves a node that is reconnecting by itself', () async {
+      final runtime = TailnetRuntime.instance;
+      runtime.didChangeAppLifecycleState(AppLifecycleState.paused);
+      await settle();
+      backend.nodeState = 'Starting';
+      runtime.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await settle();
+      expect(backend.closes, 0);
+      expect(backend.starts, 1);
+    });
+
     test('returning restarts a node Android stopped meanwhile', () async {
       final runtime = TailnetRuntime.instance;
       runtime.didChangeAppLifecycleState(AppLifecycleState.paused);
