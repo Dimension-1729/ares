@@ -75,7 +75,12 @@ class StorePolicySourcesTest(unittest.TestCase):
             self.assertIn(gate, source)
         runtime = (ROOT / 'lib/core/services/tailnet_runtime.dart').read_text()
         self.assertIn('Platform.isAndroid', runtime)
-        self.assertIn('suspendForBackground()', runtime)
+        # 5.5.1: the node stays up in the background and is checked on resume;
+        # PRIVACY.md says so.
+        self.assertIn('recoverAfterResume()', runtime)
+        self.assertNotIn('suspendForBackground()', runtime)
+        privacy = (ROOT / 'PRIVACY.md').read_text()
+        self.assertIn('keeps running while Ares is in\nthe background', privacy)
 
 
 if __name__ == '__main__':

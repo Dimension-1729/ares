@@ -3679,6 +3679,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Tailscale settings could not be changed. No direct-network fallback was enabled.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Present a certificate when an HTTPS proxy requires mutual TLS.';
 
@@ -23031,6 +23035,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.';
 
   @override
   String get whats_new_550_asks_you =>

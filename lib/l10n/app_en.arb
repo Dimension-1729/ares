@@ -1238,6 +1238,10 @@
   "tailnet_validation": "Check the hostname, control URL, and tskey- auth key. The control URL cannot contain credentials, a query, or a fragment.",
   "tailnet_save_first": "Save this connection before configuring embedded Tailscale.",
   "tailnet_operation_failed": "The Tailscale settings could not be changed. No direct-network fallback was enabled.",
+  "tailnet_registration_failed": "Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.",
+  "@tailnet_registration_failed": {
+    "description": "Embedded Tailscale: the control server refused to register this phone, most often because a single-use auth key was already used, or the key expired or was revoked."
+  },
   "client_certificate_mtls_description": "Present a certificate when an HTTPS proxy requires mutual TLS.",
   "client_certificate_https_only": "Client certificates are only used for HTTPS connections.",
   "choose_certificate": "Choose certificate",
@@ -17749,6 +17753,10 @@
   "whats_new_550_group_tasks": "Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.",
   "@whats_new_550_group_tasks": {
     "description": "What's new item for 5.5.0: Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents."
+  },
+  "whats_new_551_tailscale": "Built-in Tailscale: if the first check of your server fails, Ares keeps this device's place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.",
+  "@whats_new_551_tailscale": {
+    "description": "What's New 5.5.1 (phones and tablets with built-in Tailscale only): a failed first server check keeps the device's tailnet identity so a retry needs no new auth key; the connection stays up in the background; a refused key is reported. Keep 'Tailscale', 'tailnet' and 'Ares' untranslated. Do not name any operating system or store."
   },
   "whats_new_550_asks_you": "Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.",
   "@whats_new_550_asks_you": {

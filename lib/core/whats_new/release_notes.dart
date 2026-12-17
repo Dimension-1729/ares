@@ -41,6 +41,7 @@ String _look540(AppLocalizations l) => l.whats_new_540_look;
 String _tailnet540(AppLocalizations l) => l.whats_new_540_tailnet;
 String _car540(AppLocalizations l) => l.whats_new_540_car;
 String _groupTasks550(AppLocalizations l) => l.whats_new_550_group_tasks;
+String _tailscale551(AppLocalizations l) => l.whats_new_551_tailscale;
 String _asksYou550(AppLocalizations l) => l.whats_new_550_asks_you;
 String _groupsProfiles550(AppLocalizations l) =>
     l.whats_new_550_groups_profiles;
@@ -145,6 +146,9 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.5.1', [
+    ReleaseNoteItem(_tailscale551, platforms: {TargetPlatform.android}),
+  ]),
   ReleaseNote('5.5.0', [
     ReleaseNoteItem(_groupTasks550),
     ReleaseNoteItem(_asksYou550),

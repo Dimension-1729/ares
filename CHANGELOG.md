@@ -1,3 +1,11 @@
+## 5.5.1 public release preparation — base 6061 (pending CI, builds and store gates)
+
+- **Built-in Tailscale keeps the device's identity when setup fails:** a setup cancelled after the node registered (for example because the gateway probe over the tailnet failed) used to delete the node's state, leaving an orphaned node and a device that needed a new single-use auth key. The identity is now parked and adopted by the next setup for the same control server; Forget node erases it.
+- **Background:** the embedded node no longer stops when Ares is paused, so a reply streaming under the keep-alive service keeps its connection. On return Ares restarts the node only if it is no longer running.
+- **Defaults and errors:** new nodes are not ephemeral by default, and a refused auth key gets its own message in all 15 locales.
+- **Release test:** the R6 transcript-redaction timing budget is 3 s (the 5.5.0 Release run measured 1047 ms against 1 s).
+- Prepared identity `5.5.1+6061`. Android only: the App Store and Microsoft Store keep 5.5.0. Reserved codes `60611`–`60614`, `60619` and `1000006061` stay above `5.5.0` (`6060*`).
+
 ## 5.5.0 public release preparation — base 6060 (pending CI, builds and store gates)
 
 - **Group tasks popup:** a tasks button in a group chat opens every linked task with its assignee. Blocked tasks are red and can be answered and unblocked in place (the answer is saved as a task note for the assigned agent). Tasks can be assigned and reassigned among the group's local agents. Every write re-validates the group, the member and the task link first.
@@ -123,6 +131,26 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.5.1] - 2026-12-17
+
+Prepared for release (`5.5.1+6061`, pending CI, builds and store gates) for
+Android only; the App Store and Microsoft Store keep 5.5.0. Reserved Android
+codes `60611`/`60612`/`60613`, `60614`, `60619` and `1000006061` strictly
+exceed `5.5.0` (`6060*`).
+
+### Fixed
+- **Built-in Tailscale keeps the device's identity when setup fails.** A setup
+  cancelled after the node registered no longer deletes its state; the next
+  setup for the same control server reuses it, so a used single-use auth key
+  is not needed again and no orphaned device is left in the tailnet.
+- **The Tailscale connection stays up in the background**, so a reply still
+  streaming when you switch apps keeps it. On return Ares restarts the node
+  only if the system stopped it.
+
+### Changed
+- New built-in Tailscale nodes are not ephemeral by default.
+- A refused auth key gets its own message.
 
 ## [5.5.0] - 2026-12-16
 

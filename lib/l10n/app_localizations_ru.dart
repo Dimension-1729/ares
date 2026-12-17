@@ -3713,6 +3713,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось изменить настройки Tailscale. Прямое сетевое соединение не включалось.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale не принял этот телефон. Возможно, ключ авторизации уже использован, истёк или отозван. Создайте новый ключ в консоли администратора Tailscale и повторите попытку.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Предъявлять сертификат, если HTTPS-прокси требует взаимной аутентификации TLS.';
 
@@ -23304,6 +23308,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Задачи группы: нажмите кнопку задач вверху группового чата, чтобы увидеть все задачи и их исполнителей. Заблокированные задачи выделены красным, на них можно ответить и разблокировать их прямо там. Также можно назначать и переназначать агентов.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Встроенный Tailscale: если первая проверка сервера не удалась, Ares сохраняет место этого устройства в вашей tailnet, поэтому для повторной попытки больше не нужен новый ключ авторизации. Соединение также сохраняется, пока Ares работает в фоне, а об отклонённом ключе теперь сообщается.';
 
   @override
   String get whats_new_550_asks_you =>

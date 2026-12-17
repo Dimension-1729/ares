@@ -40,6 +40,12 @@ class SetupBackend implements TailnetNodeBackend {
   Completer<void>? heldClose;
   bool fail = false;
   bool available = true;
+  // Like tsnet: a successful registration leaves Dir/tailscaled.state. The
+  // file holds [identity] so a test can tell which registration it came from.
+  bool writesState = false;
+  String identity = 'node-identity-1';
+  String? lastAuthKey;
+  String nodeState = 'running';
   final events = <String>[];
   @override
   Future<bool> isAvailable() async => available;
@@ -51,9 +57,18 @@ class SetupBackend implements TailnetNodeBackend {
   }) async {
     starts++;
     directory = stateDirectory;
+    lastAuthKey = authKey;
     events.add('enroll');
     await held?.future;
     if (fail) throw const TailnetNativeException('registration_failed');
+    if (writesState) {
+      final state = File('$stateDirectory/tailscaled.state');
+      if (!state.existsSync()) {
+        state.parent.createSync(recursive: true);
+        state.writeAsStringSync(identity);
+      }
+    }
+    nodeState = 'running';
     events.add('native-ready');
     return TailnetNativeStartResult(
       status: const TailnetNodeStatus(state: 'running'),
@@ -66,7 +81,7 @@ class SetupBackend implements TailnetNodeBackend {
 
   @override
   Future<TailnetNodeStatus> status() async =>
-      const TailnetNodeStatus(state: 'running');
+      TailnetNodeStatus(state: nodeState);
   @override
   Future<void> close() async {
     closes++;

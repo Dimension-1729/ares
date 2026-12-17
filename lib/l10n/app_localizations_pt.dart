@@ -3708,6 +3708,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível alterar as definições do Tailscale. Não foi ativado nenhum recurso de rede direta.';
 
   @override
+  String get tailnet_registration_failed =>
+      'O Tailscale não aceitou este telemóvel. A chave de autenticação pode já ter sido utilizada, ter expirado ou ter sido revogada. Crie uma nova chave na consola de administração do Tailscale e tente novamente.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Apresentar um certificado quando um proxy HTTPS exige TLS mútuo.';
 
@@ -23362,6 +23366,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Tarefas do grupo: toque no botão de tarefas no topo de uma conversa de grupo para ver cada tarefa e quem a tem. As tarefas bloqueadas aparecem a vermelho, e pode responder e desbloqueá-las ali mesmo. Também pode atribuir ou reatribuir agentes.';
 
   @override
+  String get whats_new_551_tailscale =>
+      'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, por isso tentar de novo já não precisa de uma nova chave de autenticação. A ligação também se mantém com o Ares em segundo plano, e uma chave recusada passa a ser indicada.';
+
+  @override
   String get whats_new_550_asks_you =>
       'Menções: os @nomes dos agentes ficam realçados na conversa, e uma resposta que lhe pergunta algo ou aguarda a sua decisão é marcada com «A perguntar-lhe». Pode desativar a marca nas Definições.';
 
@@ -27084,6 +27092,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get tailnet_operation_failed =>
       'Não foi possível alterar as configurações do Tailscale. Nenhum fallback de rede direta foi ativado.';
+
+  @override
+  String get tailnet_registration_failed =>
+      'O Tailscale não aceitou este celular. A chave de autenticação pode já ter sido usada, ter expirado ou ter sido revogada. Crie uma nova chave no console de administração do Tailscale e tente novamente.';
 
   @override
   String get client_certificate_mtls_description =>
@@ -46711,6 +46723,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_550_group_tasks =>
       'Tarefas do grupo: toque no botão de tarefas no topo de um chat em grupo para ver cada tarefa e quem está com ela. As tarefas bloqueadas aparecem em vermelho, e você pode responder e desbloqueá-las ali mesmo. Também é possível atribuir ou reatribuir agentes.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, então tentar de novo não precisa mais de uma nova chave de autenticação. A conexão também continua com o Ares em segundo plano, e uma chave recusada agora é informada.';
 
   @override
   String get whats_new_550_asks_you =>

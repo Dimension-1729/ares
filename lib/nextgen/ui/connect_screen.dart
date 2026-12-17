@@ -92,7 +92,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   final _label = TextEditingController();
   bool _labelTouched = false;
   bool _showTailnet = false;
-  bool _tailnetEphemeral = true;
+  bool _tailnetEphemeral = false;
   String? _tailnetError;
   TailnetOnboarding? _tailnet;
   int _operation = 0;
@@ -380,6 +380,8 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
       if (!mounted || !_current(operation)) return;
       final message = error is TailnetOnboardingBusy
           ? context.l10n.ng_h1cp_cloud_err_busy
+          : error is TailnetRegistrationFailed
+          ? context.l10n.tailnet_registration_failed
           : error is FormatException
           ? context.l10n.tailnet_validation
           : context.l10n.tailnet_operation_failed;

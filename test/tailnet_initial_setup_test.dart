@@ -403,7 +403,12 @@ void main() {
     backend.fail = true;
     await press(tester, find.byKey(const Key('tailnet-setup-connect')));
     await drain(tester);
-    expect(find.text(strings(tester).tailnet_operation_failed), findsOneWidget);
+    // 5.5.1: a refused registration says the auth key was not accepted.
+    expect(
+      find.text(strings(tester).tailnet_registration_failed),
+      findsOneWidget,
+    );
+    expect(find.text(strings(tester).tailnet_operation_failed), findsNothing);
     expect(connected, isEmpty);
     expect(manager.getConnections(), isEmpty);
     expect(credentials.values, isEmpty);

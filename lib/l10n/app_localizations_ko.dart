@@ -3607,6 +3607,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'Tailscale 설정을 변경하지 못했습니다. 직접 네트워크 폴백은 활성화되지 않았습니다.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale이 이 휴대전화를 받아들이지 않았습니다. 인증 키가 이미 사용되었거나 만료 또는 취소되었을 수 있습니다. Tailscale 관리 콘솔에서 새 키를 만든 후 다시 시도하세요.';
+
+  @override
   String get client_certificate_mtls_description =>
       'HTTPS 프록시에서 상호 TLS를 요구할 때 인증서를 제시합니다.';
 
@@ -22385,6 +22389,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       '그룹 작업: 그룹 채팅 상단의 작업 버튼을 탭하면 모든 작업과 담당자를 볼 수 있습니다. 차단된 작업은 빨간색으로 표시되며, 그 자리에서 답변하고 차단을 해제할 수 있습니다. 에이전트를 배정하거나 재배정할 수도 있습니다.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      '내장 Tailscale: 서버의 첫 확인이 실패해도 Ares가 tailnet에서 이 기기의 자리를 유지하므로 다시 시도할 때 새 인증 키가 필요하지 않습니다. Ares가 백그라운드에 있을 때도 연결이 유지되며, 인증 키가 거부되면 그렇게 알려 줍니다.';
 
   @override
   String get whats_new_550_asks_you =>

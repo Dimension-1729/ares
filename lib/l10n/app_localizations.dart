@@ -6249,6 +6249,12 @@ abstract class AppLocalizations {
   /// **'The Tailscale settings could not be changed. No direct-network fallback was enabled.'**
   String get tailnet_operation_failed;
 
+  /// Embedded Tailscale: the control server refused to register this phone, most often because a single-use auth key was already used, or the key expired or was revoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.'**
+  String get tailnet_registration_failed;
+
   /// No description provided for @client_certificate_mtls_description.
   ///
   /// In en, this message translates to:
@@ -37597,6 +37603,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.'**
   String get whats_new_550_group_tasks;
+
+  /// What's New 5.5.1 (phones and tablets with built-in Tailscale only): a failed first server check keeps the device's tailnet identity so a retry needs no new auth key; the connection stays up in the background; a refused key is reported. Keep 'Tailscale', 'tailnet' and 'Ares' untranslated. Do not name any operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
+  String get whats_new_551_tailscale;
 
   /// What's new item for 5.5.0: Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked "Asking you". You can turn the mark off in Settings.
   ///

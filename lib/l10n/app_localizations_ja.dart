@@ -3603,6 +3603,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Tailscale 設定を変更できませんでした。直接ネットワークへのフォールバックは有効化されていません。';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale がこのスマートフォンを受け付けませんでした。認証キーが使用済み、期限切れ、または取り消されている可能性があります。Tailscale 管理コンソールで新しいキーを作成して、もう一度お試しください。';
+
+  @override
   String get client_certificate_mtls_description =>
       'HTTPSプロキシが相互TLSを要求する場合に証明書を提示します。';
 
@@ -22374,6 +22378,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'グループのタスク: グループチャット上部のタスクボタンをタップすると、すべてのタスクと担当者を確認できます。ブロックされたタスクは赤で表示され、その場で回答してブロックを解除できます。エージェントの割り当てや再割り当てもできます。';
+
+  @override
+  String get whats_new_551_tailscale =>
+      '組み込み Tailscale: サーバーの最初の確認に失敗しても、Ares はこのデバイスの tailnet 上の登録を保持するため、再試行に新しい認証キーは不要になりました。Ares がバックグラウンドにあるときも接続は維持され、認証キーが拒否された場合はその旨が表示されます。';
 
   @override
   String get whats_new_550_asks_you =>

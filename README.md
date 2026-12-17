@@ -157,8 +157,15 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.5.0** (base build **6060**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.5.0**:
+**5.5.1** (base build **6061**) is prepared for release (pending CI, signed
+builds and store gates) for Android. In **5.5.1**:
+
+- Built-in Tailscale keeps this device's place in your tailnet when the first
+  check of your server fails, so trying again needs no new auth key. It stays
+  connected while Ares is in the background, and a refused auth key says so.
+
+The App Store and Microsoft Store versions stay on **5.5.0** (built-in
+Tailscale is Android only). In **5.5.0**:
 
 - A tasks button in every group chat opens the group's tasks: who is assigned,
   blocked tasks in red with a box to answer and unblock them, and assigning or
@@ -169,13 +176,13 @@ builds and store gates) for every platform. In **5.5.0**:
   Hermes Desktop, now show in Ares.
 - iPhone and iPad: Local Hermes (experimental) is built into the standard app.
 
-Windows uses `5.5.0.0` (`ares.iss` `5.5.0`). The Android codes reserved from
-base `6060` (`60601`/`60602`/`60603`, full-runtime ARM64 **60604**, Play phone
-bundle **60609**, Play Automotive bundle `1000006060`) are all strictly above
-`5.4.1` (`6059*`), `5.4.0` (`6058*`) and earlier builds (historical minimum
-`2127` preserved). Do not distribute an unsplit installed code `6060` as an
-upgrade.
-See [5.5.0 release notes](docs/releases/5.5.0.md).
+The Android codes reserved from base `6061` (`60611`/`60612`/`60613`,
+full-runtime ARM64 **60614**, Play phone bundle **60619**, Play Automotive
+bundle `1000006061`) are all strictly above `5.5.0` (`6060*`), `5.4.1`
+(`6059*`) and earlier builds (historical minimum `2127` preserved). Do not
+distribute an unsplit installed code `6061` as an upgrade.
+See [5.5.1 release notes](docs/releases/5.5.1.md) and
+[5.5.0 release notes](docs/releases/5.5.0.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -508,6 +515,19 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.5.1
+
+- **Built-in Tailscale keeps its place:** if the first check of your server
+  fails, Ares keeps this device's identity in your tailnet, so trying again
+  needs no new auth key and leaves no orphaned device behind.
+- **Stays connected in the background:** a reply still streaming when you
+  switch apps keeps its Tailscale connection. Ares restarts the connection
+  only if the system stopped it.
+- **New devices are not ephemeral by default,** and a refused auth key now
+  says the key may be used, expired or revoked.
+
+Android only. See [5.5.1 release notes](docs/releases/5.5.1.md).
+
 ## What's new in v5.5.0
 
 - **Group tasks at a tap:** the tasks button at the top of a group chat lists
@@ -536,30 +556,6 @@ See [5.5.0 release notes](docs/releases/5.5.0.md).
   stopping with an error.
 
 See [5.4.1 release notes](docs/releases/5.4.1.md).
-
-## What's new in v5.4.0
-
-- **Chat toolbar:** choose which actions show as icons in **Settings ›
-  Chat**. Until you choose, they all sit in the menu, and you can switch the
-  old layout back on there too.
-- **Push previews:** server push notifications can show the start of a
-  reply. Turn message previews off, or allow them on the lock screen, in
-  **Settings › Notifications**.
-- **Smoother replies:** no flicker while a reply streams, and a new reply
-  stops at its first line with a **Jump to latest** button.
-- **Bubbles and reactions:** an optional separate bubble for each message,
-  and emoji reactions behind one **React** button.
-- **Read aloud** starts sooner on long replies, can be paused and resumed,
-  highlights the sentence being read and says why it failed.
-- **Questions** from Hermes stay on screen until you answer them; subagent
-  cards and Live workers no longer get stuck.
-- **More choices:** `[SILENT]` replies are hidden; new switches for typeset
-  maths and session links, a **Match system** accent, larger touch targets,
-  icons that scale with text, and you can rename saved gateways.
-- **Android:** built-in Tailscale connections work for chat and voice, and
-  replies reach Android Auto while Ares is open on your phone.
-
-See [5.4.0 release notes](docs/releases/5.4.0.md).
 
 ## Features
 

@@ -3712,6 +3712,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Tailscale-Einstellungen konnten nicht geändert werden. Es wurde kein direkter Netzwerk-Fallback aktiviert.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale hat dieses Telefon nicht angenommen. Der Auth-Schlüssel wurde möglicherweise bereits verwendet, ist abgelaufen oder wurde widerrufen. Erstellen Sie in der Tailscale-Verwaltungskonsole einen neuen Schlüssel und versuchen Sie es erneut.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Ein Zertifikat vorlegen, wenn ein HTTPS-Proxy gegenseitiges TLS erfordert.';
 
@@ -23343,6 +23347,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Integriertes Tailscale: Schlägt die erste Prüfung Ihres Servers fehl, behält Ares den Platz dieses Geräts in Ihrem Tailnet, sodass ein neuer Versuch keinen neuen Auth-Schlüssel mehr braucht. Die Verbindung bleibt auch bestehen, während Ares im Hintergrund läuft, und ein abgelehnter Auth-Schlüssel wird jetzt klar gemeldet.';
 
   @override
   String get whats_new_550_asks_you =>

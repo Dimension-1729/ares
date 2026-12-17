@@ -3681,6 +3681,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تغيير إعدادات Tailscale. لم يتم تفعيل أي رجوع إلى الشبكة المباشرة.';
 
   @override
+  String get tailnet_registration_failed =>
+      'لم يقبل Tailscale هذا الهاتف. ربما استُخدم مفتاح المصادقة من قبل، أو انتهت صلاحيته أو أُلغي. أنشئ مفتاحًا جديدًا في لوحة إدارة Tailscale وحاول مرة أخرى.';
+
+  @override
   String get client_certificate_mtls_description =>
       'قدّم شهادة عندما يتطلب وكيل HTTPS مصادقة متبادلة باستخدام TLS.';
 
@@ -23012,6 +23016,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_550_group_tasks =>
       'مهام المجموعة: اضغط زر المهام أعلى محادثة المجموعة لرؤية كل مهمة ومن يتولاها. تظهر المهام المحظورة باللون الأحمر، ويمكنك الرد عليها وإلغاء حظرها من المكان نفسه. يمكنك أيضًا إسناد المهام إلى الوكلاء أو إعادة إسنادها.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Tailscale المدمج: إذا فشل الفحص الأول لخادمك، يحتفظ Ares بمكان هذا الجهاز في شبكتك، فلا تحتاج إعادة المحاولة إلى مفتاح مصادقة جديد. ويبقى الاتصال قائمًا أيضًا أثناء عمل Ares في الخلفية، وتظهر رسالة واضحة عند رفض مفتاح المصادقة.';
 
   @override
   String get whats_new_550_asks_you =>
