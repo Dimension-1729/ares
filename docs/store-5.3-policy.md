@@ -63,14 +63,16 @@ manual/no-publishing workflow. Do not upload phone AAB to Automotive.
   all. The native SOCKS dialer is general; `tailnet_transport.dart` enforces the
   **Dart-side** exact saved host/port allow-list. It is not a native firewall.
 - `tailnet_runtime.dart` and `tailnet_node.dart`: supported Android only;
-  consent/setup and selection start it, not inclusion of the library. Closes
-  on paused/hidden/detached; resumes chosen connection. No Tailnet-specific
-  foreground service or battery-optimisation exemption. Other app services
-  still need their existing permission/FGS review.
+  consent/setup and selection start it, not inclusion of the library. Since
+  5.5.1 it stays running while Ares is paused/hidden (a streaming reply keeps
+  its connection); on resume it restarts the chosen connection only if it is
+  no longer running. No Tailnet-specific foreground service or
+  battery-optimisation exemption. Other app services still need their
+  existing permission/FGS review.
 - Selected gateway REST/WebSocket transport uses Tailnet; browser sign-in,
   separate dashboard origins/ports, WebRTC, public Discover, radio and external
   links do not. No system-wide VPN, third-party proxy service or exit-node UI.
-- `tailnet_settings.dart`: hostname `ares-android`, ephemeral true by default,
+- `tailnet_settings.dart`: hostname `ares-android`, ephemeral false by default (5.5.1),
   control URL empty selects upstream default, custom HTTP **or** HTTPS allowed.
   Auth key goes to chosen control service and native start; Keystore-backed
   settings exclude it from SavedConnection maps/config exports. Successful UI

@@ -23445,6 +23445,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tâches du groupe : touchez le bouton des tâches en haut d\'une discussion de groupe pour voir chaque tâche et qui s\'en occupe. Les tâches bloquées s\'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.';
 
   @override
+  String get whats_new_551_tailscale =>
+      'Tailscale intégré : si la première vérification de votre serveur échoue, Ares conserve la place de cet appareil dans votre tailnet ; réessayer ne demande donc plus de nouvelle clé d’authentification. La connexion reste aussi active quand Ares est en arrière-plan, et une clé refusée est maintenant signalée.';
+
+  @override
   String get whats_new_550_asks_you =>
       'Mentions : les @noms des agents sont mis en évidence dans la discussion, et une réponse qui vous pose une question ou attend votre décision porte la mention « Vous demande ». Vous pouvez désactiver cette mention dans les Réglages.';
 

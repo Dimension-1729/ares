@@ -1,0 +1,4 @@
+Tailscale: if the first server check fails, Ares keeps its place in your tailnet, so a retry needs no new auth key. It also stays connected in the background.
+New: a tasks button in group chats shows every task and who has it. Blocked tasks show in red: answer and unblock them there, and assign or reassign agents.
+Agent @mentions are highlighted, and replies that ask you something are marked "Asking you".
+Groups from another profile on your server now show up.

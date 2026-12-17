@@ -11328,6 +11328,7 @@
   "room_tasks_no_longer_blocked": "此任務已不再封鎖。未傳送任何內容。",
   "room_tasks_action_failed": "操作未成功。未作任何變更。",
   "whats_new_550_group_tasks": "群組任務：點按群組聊天頂部的任務按鈕，即可查看每項任務及其負責人。被封鎖的任務以紅色顯示，你可以當場回覆並解除封鎖。你還可以指派或重新指派代理。",
+  "whats_new_551_tailscale": "內建 Tailscale：如果首次檢查伺服器失敗，Ares 會保留此裝置在 tailnet 中的位置，因此重試不再需要新的驗證金鑰。Ares 在背景執行時連線也會保持，驗證金鑰遭拒時會明確提示。",
   "whats_new_550_asks_you": "提及：聊天中代理的 @名稱會醒目顯示，向你提問或等待你決定的回覆會標記為「在問你」。你可以在設定中關閉此標記。",
   "whats_new_550_groups_profiles": "群組：屬於伺服器上其他設定檔的群組（例如在 Hermes 桌面應用程式中建立的群組）現在會顯示在你的群組清單中。",
   "whats_new_550_local_hermes": "Local Hermes（實驗性）：現在無須設定伺服器，即可在此裝置上執行 Hermes。在設定中開啟 Local Hermes 即可啟動。",

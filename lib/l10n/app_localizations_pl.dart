@@ -23334,6 +23334,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zadania grupy: stuknij przycisk zadań u góry czatu grupowego, aby zobaczyć każde zadanie i to, kto się nim zajmuje. Zablokowane zadania są oznaczone na czerwono i możesz od razu na nie odpowiedzieć oraz je odblokować. Możesz też przypisywać agentów lub zmieniać przypisanie.';
 
   @override
+  String get whats_new_551_tailscale =>
+      'Wbudowany Tailscale: jeśli pierwsze sprawdzenie serwera się nie powiedzie, Ares zachowuje miejsce tego urządzenia w Twoim tailnecie, więc ponowna próba nie wymaga już nowego klucza uwierzytelniającego. Połączenie działa też, gdy Ares jest w tle, a odrzucony klucz jest teraz wyraźnie zgłaszany.';
+
+  @override
   String get whats_new_550_asks_you =>
       'Wzmianki: @nazwy agentów są wyróżniane w czacie, a odpowiedź, która o coś Cię pyta lub czeka na Twoją decyzję, dostaje oznaczenie „Pyta Cię”. Oznaczenie można wyłączyć w Ustawieniach.';
 

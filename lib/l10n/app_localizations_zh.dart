@@ -21888,6 +21888,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
 
   @override
+  String get whats_new_551_tailscale =>
+      '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
+
+  @override
   String get whats_new_550_asks_you =>
       '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
 
@@ -43791,6 +43795,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_550_group_tasks =>
       '群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。';
+
+  @override
+  String get whats_new_551_tailscale =>
+      '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
 
   @override
   String get whats_new_550_asks_you =>
@@ -65708,6 +65716,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_550_group_tasks =>
       '群組任務：點按群組聊天頂部的任務按鈕，即可查看每項任務及其負責人。被封鎖的任務以紅色顯示，你可以當場回覆並解除封鎖。你還可以指派或重新指派代理。';
+
+  @override
+  String get whats_new_551_tailscale =>
+      '內建 Tailscale：如果首次檢查伺服器失敗，Ares 會保留此裝置在 tailnet 中的位置，因此重試不再需要新的驗證金鑰。Ares 在背景執行時連線也會保持，驗證金鑰遭拒時會明確提示。';
 
   @override
   String get whats_new_550_asks_you =>

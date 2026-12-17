@@ -23037,6 +23037,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.';
 
   @override
+  String get whats_new_551_tailscale =>
+      'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.';
+
+  @override
   String get whats_new_550_asks_you =>
       'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.';
 
