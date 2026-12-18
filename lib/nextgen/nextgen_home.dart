@@ -13,6 +13,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../core/services/android_auto_notifications.dart';
 import '../core/services/android_share_intent_service.dart';
 import '../core/services/android_launch_intent_service.dart';
 import '../core/services/client_direct_voice.dart';
@@ -38,6 +39,7 @@ import 'data/local_background_controller.dart';
 import 'data/local_background_work.dart';
 import 'data/model_capabilities.dart';
 import 'data/nextgen_gateway.dart';
+import 'data/silent_reply.dart';
 import 'nextgen_preferences.dart';
 import 'theme/nextgen_theme.dart';
 import 'ui/connect_screen.dart';
@@ -304,7 +306,8 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
     try {
       updated = await _localRuntime.ensureRunningAndBind(
         _manager,
-        label: gateway.connection.label,
+        // A rename since the gateway opened lives in the saved list.
+        label: _savedLabel(gateway.connection),
         isCurrent: owns,
       );
     } catch (e) {
@@ -919,34 +922,31 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       _evictOverflowSettledRetained();
     }
     final label = chat.title.isEmpty ? ngL.ng_hermes_replied : chat.title;
-    if (_foreground) {
+    // As the main page: a projected car still gets its conversation (#252).
+    final route = AndroidAutoNotifications.replyRoute(
+      onScreen: _foreground,
+      stopped: chat.lastTurnInterrupted,
+      serverPush: ConnectorPush.instance.state.value.deliversRepliesFor(
+        gw.connection.id,
+      ),
+      failed: chat.lastTurnFailed,
+    );
+    if (route.skip case final reason?) {
       TurnNotificationService.recordAttempt(
         'reply',
         label,
         'skipped',
-        detail: 'Ares was on screen',
+        detail: reason,
       );
       return;
     }
-    if (chat.lastTurnInterrupted) {
+    if (ngTurnEndedSilently(chat)) {
+      // `[SILENT]` means nothing to report, on the phone or in the car (#540).
       TurnNotificationService.recordAttempt(
         'reply',
         label,
         'skipped',
-        detail: 'the turn was stopped',
-      );
-      return;
-    }
-    if (ConnectorPush.instance.state.value.deliversRepliesFor(
-      gw.connection.id,
-    )) {
-      // hermes-mobile-app-connector pushes this reply from the server, even
-      // when this socket is asleep; one notification, not two.
-      TurnNotificationService.recordAttempt(
-        'reply',
-        label,
-        'skipped',
-        detail: 'server push delivers replies',
+        detail: 'silent reply',
       );
       return;
     }
@@ -989,6 +989,7 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
               sessionId: stored,
               connectionId: gw.connection.id,
               conversation: conversation,
+              carOnlyElse: route.carOnlyElse,
             ),
     );
     if (stored != null) gw.postedReplySessionIds.add(stored);
@@ -1345,6 +1346,35 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
     _use(updated);
   }
 
+  String _savedLabel(SavedConnection connection) =>
+      _connections?.where((c) => c.id == connection.id).firstOrNull?.label ??
+      connection.label;
+
+  /// Renames a saved gateway (#547): label only, persisted, then shown by
+  /// every surface through the refreshed list and [NgScope.connection].
+  Future<bool> _renameConnection(
+    SavedConnection connection,
+    String label,
+  ) async {
+    final SavedConnection? renamed;
+    try {
+      renamed = await _manager.renameConnection(connection.id, label);
+    } catch (_) {
+      return false;
+    }
+    if (renamed == null || !mounted) return false;
+    final list = _connections;
+    if (list != null) {
+      setState(() {
+        _connections = [
+          for (final item in list)
+            item.id == renamed!.id ? item.copyWith(label: renamed.label) : item,
+        ];
+      });
+    }
+    return true;
+  }
+
   Future<void> _connectFlow({SavedConnection? existing}) async {
     final nav = _navigator.currentState;
     if (nav == null) return;
@@ -1495,7 +1525,12 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       addGateway: () => _connectFlow(),
       signOut: _signOut,
       reload: _reload,
-      signInAgain: () => _connectFlow(existing: gateway.connection),
+      signInAgain: () => _connectFlow(
+        existing: gateway.connection.copyWith(
+          label: _savedLabel(gateway.connection),
+        ),
+      ),
+      renameConnection: _renameConnection,
       localRuntime: _localRuntime,
       useLocalConnection: _useLocalConnection,
       freeModelsMonitor: _freeModelsMonitor,

@@ -99,12 +99,15 @@ class _Gateway extends NextGenGateway {
     Map<String, dynamic> params, {
     Duration timeout = const Duration(seconds: 30),
   }) async {
-    // Composer diagnostics and shared-turn discovery are read-only, not
-    // catalog/user action commands. This legacy fixture advertises neither.
+    // Composer diagnostics, shared-turn discovery and the @mention roster
+    // (read when a chat opens, to highlight agent tags) are read-only, not
+    // catalog/user action commands. This legacy fixture advertises none.
     if (const {
       'session.context_breakdown',
       'chat.bridge.describe',
       'chat.bridge.list',
+      'profiles.list',
+      'session.active_list',
     }.contains(method)) {
       return {};
     }

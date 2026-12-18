@@ -157,22 +157,32 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.3.8** (base build **6055**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.3.8**:
+**5.5.1** (base build **6061**) is prepared for release (pending CI, signed
+builds and store gates) for Android. In **5.5.1**:
 
-- An optional quota booster: your Hermes server can use a subscription
-  allowance that is about to reset first, at high effort, then switch back.
-  The Models page shows what it is doing and can pause it.
-- More › Server plugins › Quota booster installs, updates, switches on or
-  removes it over SSH, the same way Server maintenance updates the group-chat
-  Core.
+- Built-in Tailscale keeps this device's place in your tailnet when the first
+  check of your server fails, so trying again needs no new auth key. It stays
+  connected while Ares is in the background, and a refused auth key says so.
 
-Windows uses `5.3.8.0` (`ares.iss` `5.3.8`). The Android codes reserved from
-base `6055` (`60551`/`60552`/`60553`, full-runtime ARM64 **60554**, Play phone
-bundle **60559**, Play Automotive bundle `1000006055`) are all strictly above
-`5.3.7` (`6054*`), `5.3.6` (`6053*`) and earlier builds (historical minimum
-`2127` preserved). Do not distribute an unsplit installed code `6055` as an
-upgrade. See [5.3.8 release notes](docs/releases/5.3.8.md).
+The App Store and Microsoft Store versions stay on **5.5.0** (built-in
+Tailscale is Android only). In **5.5.0**:
+
+- A tasks button in every group chat opens the group's tasks: who is assigned,
+  blocked tasks in red with a box to answer and unblock them, and assigning or
+  reassigning agents.
+- Agent @mentions are highlighted, and a reply that asks you something or
+  waits on your decision is marked "Asking you".
+- Groups that belong to another profile on your server, such as ones made in
+  Hermes Desktop, now show in Ares.
+- iPhone and iPad: Local Hermes (experimental) is built into the standard app.
+
+The Android codes reserved from base `6061` (`60611`/`60612`/`60613`,
+full-runtime ARM64 **60614**, Play phone bundle **60619**, Play Automotive
+bundle `1000006061`) are all strictly above `5.5.0` (`6060*`), `5.4.1`
+(`6059*`) and earlier builds (historical minimum `2127` preserved). Do not
+distribute an unsplit installed code `6061` as an upgrade.
+See [5.5.1 release notes](docs/releases/5.5.1.md) and
+[5.5.0 release notes](docs/releases/5.5.0.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -201,6 +211,105 @@ Debug builds use the separate `com.hermesagent.hermes_android.dev` package and A
 Ares does not check for updates and cannot install them. Update through the store you installed it from (Google Play, F-Droid, the App Store or the Microsoft Store), or download the new file for your device from the [GitHub releases page](https://github.com/rusty4444/ares/releases) and install it over the existing app. Builds up to 4.0.17 not installed from Google Play checked GitHub Releases on launch; later versions have no update check, no installer and no Android permission to install packages. A GitHub APK installs over an existing copy only when that copy also came from GitHub releases: other channels may sign with a different key.
 
 The separate Play AAB is built with `ARES_PLAY_BUILD=true` and `--dart-define=ARES_PLAY_BUILD=true`. Every distribution links the [privacy policy](PRIVACY.md) and provides an AI-output report action.
+
+## Server installs from Ares
+
+Some Ares features need something on the computer that runs Hermes. Ares can
+put it there for you. Everything below lives under **More › Server plugins**,
+and nothing is installed or changed until you confirm.
+
+### Server plugins (Hermes plugins)
+
+These are ordinary Hermes plugins. Ares asks your Hermes to download one (from
+the Hermes plugin catalogue or this repository) and switch it on; Hermes does
+the install itself.
+
+| Plugin | What it is for | What else the server needs |
+| --- | --- | --- |
+| Host browser (`ares_browser_view`) | Shows the browser Hermes uses on its own computer | Camofox, below |
+| Camofox | The browser Hermes drives | A Camofox browser server, with `CAMOFOX_URL` set on the Hermes server |
+| Mobile push (`mobile-push`) | Background notifications over UnifiedPush | A signing key and settings on the server; see [Background notifications](#background-notifications-server-setup-required) |
+| Mobile app connector | Pairs this device for push notifications | A push relay the connector can reach, such as the Ares push relay |
+| Ares push relay | Delivers the connector's notifications to Ares | The relay service, started on the server with `install.sh` from this repository |
+| Phone use (`ares_phone`) | Phone use when the chat runs on the server instead of on the phone | A Hermes with client tool support |
+
+To install one, open **More › Server plugins**, tap the plugin and confirm. If
+it does not work straight away, restart the gateway from **Host** (a restart
+interrupts running chats).
+
+### Server maintenance (group-chat Core update)
+
+Server maintenance updates the Hermes software itself so group chats can hand
+tasks to agents and get a report back when each one is done, and so you can
+upload files up to 256 MiB. It works over SSH rather than through the gateway,
+because the gateway has to stop while its files are replaced.
+
+1. Open **More › Server plugins › Server maintenance over SSH**.
+2. Enter the SSH host, port and username for the computer that runs Hermes.
+   The host must be the same machine as your gateway. Ares uses your SSH
+   password for that connection only and never saves it.
+3. On first connection Ares checks the server's SSH host key against the keys
+   your gateway reports. If it cannot confirm them, it shows the fingerprint
+   for you to approve (check it on the server with
+   `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`). Ares stops if the key
+   ever changes.
+4. Tap **Check server**. Checking is read-only and confirms that no chats or
+   tasks are running.
+5. Then approve each step in turn: **Prepare update** (downloads and backs up;
+   the server keeps running), **Stop server & install**, and **Restart &
+   verify server**. If you run the standalone Voice service, Ares can pause it
+   while updating and restore it afterwards.
+
+Your settings, models, chats and rooms are kept. Until you finish, **Roll back
+to previous files** restores the previous version. **Technical details &
+recovery** shows the saved server receipt and can copy a diagnostic report
+with no passwords in it.
+
+#### Run when idle
+
+If the check passes except that chats or tasks are running, tap **Run when
+idle** instead of waiting. After one confirmation (tick the box if Ares may
+also pause an idle Voice service), Ares installs a one-time job on the server:
+a launchd agent on macOS or a `systemd --user` timer on Linux. Every 5 minutes
+it checks whether the server is idle. When it is, it runs the same prepare,
+install and restart steps, and restores Voice if it paused it.
+
+- If the updated server fails its check after restarting, the job rolls back
+  to the previous files and restarts them.
+- If anything unexpected happens part-way, it stops without retrying and
+  leaves the recovery controls above in place.
+- It expires after 7 days, and it removes itself when it finishes, fails,
+  expires or is cancelled.
+- While it waits, Server maintenance shows when it last checked and why it is
+  still waiting, and **Cancel queued update** removes it.
+
+### Quota booster
+
+The quota booster is an optional Hermes plugin that uses subscription
+allowances that are about to reset. When an allowance resets within about 24
+hours and still has quota left, it makes that model the default at high
+effort, then switches back when the allowance runs out or resets.
+
+1. Open **More › Server plugins › Quota booster** and tap **Set up**.
+2. Use the same SSH details as Server maintenance, and tap **Check server**
+   (read-only).
+3. Tap **Install** (or **Update**). It installs a job that runs every 5
+   minutes, and starts in observe mode: it logs what it would do and leaves
+   the default model alone.
+4. Tap **Switch on** when you are happy. **Remove** undoes any active boost
+   first, so the default model goes back to what it was.
+
+The allowances it watches are set in
+`~/.hermes/plugin-data/model-booster/settings.json` on the server. The Models
+page shows what it is doing and has **Pause** and **Resume**.
+
+### How the SSH installs stay safe
+
+Server maintenance and the quota booster installer both run a script that is
+built into the app. Ares checks it against a fixed SHA-256 before connecting,
+pins the server's SSH host key, and can only run a short list of named steps.
+Server maintenance never stops the server while chats or tasks are running;
+Run when idle waits for them to finish instead.
 
 ## Background notifications: server setup required
 
@@ -406,37 +515,47 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
-## What's new in v5.3.8
+## What's new in v5.5.1
 
-- **Quota booster:** an optional server plugin that uses subscription
-  allowances about to reset first, at high effort, and then switches back.
-  Watch and pause it on the Models page; install it over SSH from More ›
-  Server plugins.
+- **Built-in Tailscale keeps its place:** if the first check of your server
+  fails, Ares keeps this device's identity in your tailnet, so trying again
+  needs no new auth key and leaves no orphaned device behind.
+- **Stays connected in the background:** a reply still streaming when you
+  switch apps keeps its Tailscale connection. Ares restarts the connection
+  only if the system stopped it.
+- **New devices are not ephemeral by default,** and a refused auth key now
+  says the key may be used, expired or revoked.
 
-See [5.3.8 release notes](docs/releases/5.3.8.md).
+Android only. See [5.5.1 release notes](docs/releases/5.5.1.md).
 
-## What's new in v5.3.7
+## What's new in v5.5.0
 
-- **Enter sends, every time (Mac and Windows):** text typed into an empty
-  message box now sends on Enter, group chats send on Enter too, and
-  Shift+Enter adds a new line.
-- **"Enter adds a new line" setting:** under Keyboard shortcuts in Settings;
-  with it on, Ctrl+Enter or Cmd+Enter sends.
-- **Send button spacing:** the send button no longer touches the edge of the
-  message box.
+- **Group tasks at a tap:** the tasks button at the top of a group chat lists
+  every task and who has it.
+- **Blocked tasks in red:** read why an agent is stuck, type your resolution
+  or decision and send it straight to the assigned agent, unblocking the task
+  in the same step.
+- **Assign and reassign:** give an unassigned task to an agent in the group,
+  or move a task to a different one.
+- **Mentions and "Asking you":** agent @names are highlighted in a chat, and
+  a reply that asks you a question or waits on your decision gets an "Asking
+  you" frame. Switch the frame off in Settings › Appearance.
+- **Groups from every profile:** a group made under another profile on your
+  server, as Hermes Desktop does, now shows in the sidebar and the groups
+  list.
+- **Local Hermes on iPhone and iPad (experimental):** the standard app can run
+  Hermes on the device itself. iOS 16.4 or later. See
+  [bundled iOS Local Hermes](docs/local-runtime/bundled-ios.md).
 
-See [5.3.7 release notes](docs/releases/5.3.7.md).
+See [5.5.0 release notes](docs/releases/5.5.0.md).
 
-## What's new in v5.3.6
+## What's new in v5.4.1
 
-- **Context meter on by default again:** 5.3.5 hid the context meter for
-  everyone after updating; it shows by default again, and hiding it from + →
-  Status is still remembered.
-- **Status chips never cut off by the message box:** with the keyboard open,
-  the status bar shows only whole rows; a row that does not fit hides until
-  there is room.
+- **Server updates that don't get stuck:** if your server turns busy just as
+  an update is about to install, Ares waits and tries again instead of
+  stopping with an error.
 
-See [5.3.6 release notes](docs/releases/5.3.6.md).
+See [5.4.1 release notes](docs/releases/5.4.1.md).
 
 ## Features
 
@@ -666,14 +785,22 @@ If using Memory/Cron/Skills/Settings remotely, keep the dashboard reachable on t
 
 ### Embedded Tailscale (no Android VPN)
 
-Builds that include embedded Tailscale can join your tailnet from inside Ares,
-without the Tailscale app or an Android VPN (#409). Only the saved Hermes host
-and port for that connection go through the in-app node; other apps, external
-links, browser sign-in, WebRTC and radio are not routed.
+On Android, Ares can join your tailnet from inside the app, without the
+Tailscale app or an Android VPN (#409). Only the saved Hermes host and port for
+that connection go through the in-app node: the chat connection, the dashboard
+and voice streams all use it, while other apps, external links, browser
+sign-in, WebRTC and radio are not routed.
 
-1. Save the connection first (host and port as above).
-2. Open **Settings → Connections**. The **Embedded Tailscale** card appears
-   only in builds that include it, or when a connection already has it on.
+Which builds include it: Android builds include the embedded node by default,
+including the release APKs and the Play build; a self-built APK leaves it out
+only when both build switches described in
+[`native/tailscale/README.md`](native/tailscale/README.md) are turned off. The
+iOS, macOS, Windows and Linux apps do not include it; there the card only says
+native Tailscale support is not present, so use the Tailscale app steps above.
+
+1. Save the connection first (host and port as above). The connection must
+   not use browser sign-in or a separate dashboard address or port.
+2. Open **Settings → Connections → Embedded Tailscale**.
 3. Turn on **Use embedded Tailscale for this connection** and paste a Tailscale
    auth key (`tskey-…`). The key is needed for the first registration and is
    cleared after it succeeds.
@@ -683,9 +810,9 @@ links, browser sign-in, WebRTC and radio are not routed.
 Use a tagged, reusable auth key restricted to this device, and make your
 tailnet ACL allow this node to reach only the Hermes host and port.
 **Forget node** logs the node out, disables the option and erases the saved
-key. Builds without embedded Tailscale leave the connection unchanged; use the
-Tailscale app steps above instead. Build details are in
-[`native/tailscale/README.md`](native/tailscale/README.md).
+key. If the node is not running, Ares does not fall back to your normal
+network for that connection; the connection check says so. Build details are
+in [`native/tailscale/README.md`](native/tailscale/README.md).
 
 ## Connect over HTTPS
 
@@ -940,9 +1067,17 @@ bundle id deliberately differs from the Android application id
 `com.hermesagent.hermes_android`: App Store Connect's bundle-id form rejects
 underscores, so `com.hermesagent.ares` was registered for the iOS/macOS app
 container. This is a native Flutter port, not an APK wrapper or a web shell. Deployment
-floors are **iOS 15.0** and **macOS 13.0**; the Xcode 27 / Flutter 3.44 runner
+floors for current source builds are **iOS 16.4** and **macOS 13.0**; the Xcode 27 / Flutter 3.44 runner
 uses arm64-only `ARCHS` and a Podfile deployment-target clamp because Xcode 27
 rejects the older Flutter ancillary targets.
+
+Current source iOS builds also include **bundled Local Hermes** in the standard
+Runner app, exposed in onboarding and Settings without an experimental flavor.
+It can use a cloud provider without downloading a model; optional pinned local
+inference is foreground-only and still needs physical-device qualification.
+See [bundled iOS runtime and release gates](docs/local-runtime/bundled-ios.md).
+Previously published App Store/IPA versions linked above retain their published
+requirements; these source changes do not imply a new store release.
 
 ### Adaptive layout (size-driven, never a device-name check)
 

@@ -104,6 +104,7 @@ class _SkillsScreenState extends State<SkillsScreen>
         title: Text(context.l10n.skills_2(_skills.length)),
         actions: [
           IconButton(
+            tooltip: context.l10n.refresh,
             icon: const Icon(Icons.refresh),
             onPressed: _loading ? null : _load,
           ),

@@ -1,8 +1,64 @@
 import XCTest
+import UIKit
 @testable import Runner
 
-#if ARES_LOCAL_RUNTIME
 final class AresLocalRuntimeContractTests: XCTestCase {
+  func testPersistedConversationAfterProcessRestart() throws {
+    guard ProcessInfo.processInfo.environment["ARES_RUN_IOS_PERSISTENCE"] == "1" else {
+      throw XCTSkip("Run after E2E in a separate test-host process")
+    }
+    let reportPath = ProcessInfo.processInfo.environment["ARES_E2E_REPORT_PATH"]!
+    let previous = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: reportPath))) as! [String: Any]
+    let turn = previous["hermes_ws_turn"] as! [String: Any]
+    let sessionID = turn["stored_session_id"] as! String
+    let bridge = AresLocalRuntimeBridge.shared
+    let started = expectation(description: "Cold process runtime start")
+    var endpoint: [String: Any] = [:]
+    bridge.startRuntime(modelId: nil) { endpoint = $0; started.fulfill() }
+    wait(for: [started], timeout: 120)
+    XCTAssertEqual(endpoint["ok"] as? Bool, true)
+    let port = endpoint["port"] as! Int
+    let token = endpoint["token"] as! String
+    var request = URLRequest(url: URL(string: "http://127.0.0.1:\(port)/api/sessions/\(sessionID)/messages")!)
+    request.setValue(token, forHTTPHeaderField: "X-Hermes-Session-Token")
+    let readBack = expectation(description: "Read durable history")
+    var body = ""
+    var status = 0
+    URLSession.shared.dataTask(with: request) { data, response, _ in
+      body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+      status = (response as? HTTPURLResponse)?.statusCode ?? 0
+      readBack.fulfill()
+    }.resume()
+    wait(for: [readBack], timeout: 30)
+    XCTAssertEqual(status, 200)
+    XCTAssertTrue(body.contains("PINEAPPLE"), "Persisted conversation missing")
+    let stopped = expectation(description: "Stop")
+    bridge.stopRuntime { _ in stopped.fulfill() }
+    wait(for: [stopped], timeout: 30)
+    let receipt: [String: Any] = ["session_id": sessionID, "http_status": status, "persisted_reply": body.contains("PINEAPPLE"), "process_id": ProcessInfo.processInfo.processIdentifier]
+    try JSONSerialization.data(withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys]).write(to: URL(fileURLWithPath: reportPath + ".persistence.json"))
+  }
+
+  func testCloudOnlyRuntimeWithoutDownloadedModel() throws {
+    guard ProcessInfo.processInfo.environment["ARES_RUN_IOS_E2E"] == "1" else {
+      throw XCTSkip("Opt-in embedded no-model proof")
+    }
+    let downloader = AresLocalModelDownloader()
+    XCTAssertTrue(downloader.deleteModel(AresLocalRuntimeCatalog.qwen3_0_6bQ8))
+    let bridge = AresLocalRuntimeBridge.shared
+    let start = expectation(description: "Cloud-only start without weights")
+    var result: [String: Any] = [:]
+    bridge.startRuntime(modelId: nil) { result = $0; start.fulfill() }
+    wait(for: [start], timeout: 120)
+    XCTAssertEqual(result["ok"] as? Bool, true)
+    XCTAssertEqual(result["localModelLoaded"] as? Bool, false)
+    XCTAssertEqual(bridge.pythonRuntimeStatus()["model_loaded"] as? Bool, false)
+    XCTAssertEqual(bridge.runSelftest()["ok"] as? Bool, true)
+    let stop = expectation(description: "Stop cloud-only runtime")
+    bridge.stopRuntime { _ in stop.fulfill() }
+    wait(for: [stop], timeout: 30)
+  }
+
   func testDefaultCatalogPinMatchesAndroid() {
     let model = AresLocalRuntimeCatalog.qwen3_0_6bQ8
     XCTAssertEqual(model.id, "qwen3-0.6b-q8_0")
@@ -33,7 +89,7 @@ final class AresLocalRuntimeContractTests: XCTestCase {
       AresLocalRuntimeCatalog.recommendedContextLength(
         model: model, totalRamBytes: 6_000_000_000, availableRamBytes: 3_000_000_000
       ),
-      4096
+      2048
     )
   }
 
@@ -62,7 +118,7 @@ final class AresLocalRuntimeContractTests: XCTestCase {
     )
     XCTAssertTrue(ok.supported)
     XCTAssertNil(ok.unsupportedReason)
-    XCTAssertEqual(ok.recommendedContextLength, 4096)
+    XCTAssertEqual(ok.recommendedContextLength, 2048)
     XCTAssertEqual(ok.recommendedThreads, 4)
     XCTAssertTrue(ok.storageSufficient)
     XCTAssertTrue(ok.memorySufficient)
@@ -276,6 +332,11 @@ final class AresLocalRuntimeContractTests: XCTestCase {
     XCTAssertEqual(readyCode, 200)
     XCTAssertEqual(readyBody["status"] as? String, "ok")
 
+    for path in ["/api/plugins/install", "/api/skills/install", "/api/mcp", "/api/files", "/api/host-terminal"] {
+      XCTAssertEqual(httpReq("POST", path, token: token).0, 403, path)
+      XCTAssertEqual(httpReq("POST", path, token: nil).0, 401, path)
+    }
+
     let (ticketCode, ticketBody) = httpReq("POST", "/api/auth/ws-ticket", token: token)
     XCTAssertEqual(ticketCode, 200)
     let wsTicket = (ticketBody["ticket"] as? String) ?? ""
@@ -329,17 +390,27 @@ final class AresLocalRuntimeContractTests: XCTestCase {
       : (readyEvt["method"] as? String ?? "")
     XCTAssertEqual(readyType, "gateway.ready", "Expected gateway.ready, got: \(readyEvt)")
 
+    // Even an authenticated client cannot reach installer/slash-command RPCs.
+    sendRpc(["jsonrpc": "2.0", "id": 99, "method": "command.dispatch", "params": ["command": "update"]])
+    let refused = recvRpc(timeout: 20)
+    XCTAssertEqual(refused["id"] as? Int, 99)
+    XCTAssertEqual((refused["error"] as? [String: Any])?["code"] as? Int, -32601)
+    report["unsafe_rpc_denied"] = true
+
     // session.create
     sendRpc(["jsonrpc": "2.0", "id": 1, "method": "session.create", "params": [:]])
     var sessionId = ""
+    var storedSessionId = ""
     for _ in 0..<10 {
       let msg = recvRpc(timeout: 20.0)
       if (msg["id"] as? Int) == 1, let res = msg["result"] as? [String: Any] {
         sessionId = (res["session_id"] as? String) ?? ""
+        storedSessionId = (res["stored_session_id"] as? String) ?? ""
         break
       }
     }
     XCTAssertFalse(sessionId.isEmpty, "Expected session_id from session.create")
+    XCTAssertFalse(storedSessionId.isEmpty, "Expected durable session key from session.create")
 
     // prompt.submit
     let tPrompt = CFAbsoluteTimeGetCurrent()
@@ -389,7 +460,7 @@ final class AresLocalRuntimeContractTests: XCTestCase {
     ws.cancel(with: .normalClosure, reason: nil)
 
     XCTAssertTrue(completed, "Expected message.complete from Hermes agent; events=\(eventsSeen)")
-    XCTAssertFalse(finalContent.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+    XCTAssertEqual(finalContent.trimmingCharacters(in: .whitespacesAndNewlines), "PINEAPPLE")
 
     // Capture simulator peak memory (mach_task_basic_info + rusage)
     var taskInfo = mach_task_basic_info()
@@ -405,6 +476,7 @@ final class AresLocalRuntimeContractTests: XCTestCase {
     report["llama_after_turn"] = bridge.llamaModelInfo()
     report["hermes_ws_turn"] = [
       "session_id": sessionId,
+      "stored_session_id": storedSessionId,
       "delta_count": streamedDeltas.count,
       "first_delta_ms": firstDeltaMs ?? -1,
       "total_turn_ms": totalTurnMs,
@@ -417,6 +489,27 @@ final class AresLocalRuntimeContractTests: XCTestCase {
       "resident_size_max": kr == KERN_SUCCESS ? taskInfo.resident_size_max : 0,
       "ru_maxrss": ru.ru_maxrss,
     ]
+
+    // Exercise the real notification observers (not physical OS suspension).
+    func waitForModel(_ loaded: Bool) {
+      let settled = expectation(description: "Local model loaded=\(loaded)")
+      let timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { timer in
+        if (bridge.getStatus()["localModelLoaded"] as? Bool) == loaded {
+          timer.invalidate()
+          settled.fulfill()
+        }
+      }
+      wait(for: [settled], timeout: 30)
+      timer.invalidate()
+    }
+    NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
+    waitForModel(false)
+    XCTAssertEqual(bridge.pythonRuntimeStatus()["model_loaded"] as? Bool, false)
+    NotificationCenter.default.post(name: UIApplication.willEnterForegroundNotification, object: nil)
+    waitForModel(true)
+    NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+    waitForModel(false)
+    report["lifecycle_notifications"] = ["background_unloaded": true, "foreground_reloaded": true, "memory_warning_unloaded": true]
 
     // Stop runtime cleanly
     let stopExp = expectation(description: "stopRuntime completes")
@@ -436,4 +529,3 @@ final class AresLocalRuntimeContractTests: XCTestCase {
     try jsonData.write(to: outURL)
   }
 }
-#endif

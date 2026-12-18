@@ -446,7 +446,12 @@ final class AresLocalRuntimeBridge {
 
       // Check if model is installed (including newly pre-staged files).
       let hasModel = self.downloader.isModelVerified(model) || self.downloader.verifyInstalledModel(model)
-      let modelPath = hasModel ? self.downloader.modelFile(for: model).path : ""
+      // A cloud-only runtime remains usable when local inference exceeds the
+      // device budget. Never load weights implicitly just because they exist.
+      self.stateLock.lock()
+      let foreground = self.snapshot.appForeground
+      self.stateLock.unlock()
+      let modelPath = hasModel && preflight.memorySufficient && foreground ? self.downloader.modelFile(for: model).path : ""
 
       let pyReply = self.callPythonJSON(
         module: "ares_local_runtime.ios_entrypoint",
@@ -477,17 +482,25 @@ final class AresLocalRuntimeBridge {
         return
       }
 
-      let mapped = AresLocalRuntimeContract.startReply(
+      var mapped = AresLocalRuntimeContract.startReply(
         python: pyReply, model: model, defaultCtx: preflight.recommendedContextLength, generation: myGen
       )
 
+      // Visibility may change while CPython/model startup is in flight.
+      self.stateLock.lock()
+      let nowForeground = self.snapshot.appForeground
+      self.stateLock.unlock()
+      if !nowForeground && mapped["localModelLoaded"] as? Bool == true {
+        _ = self.callPythonJSON(module: "ares_local_runtime.ios_entrypoint", function: "unload_local_model_json", payload: ["reason": "background"])
+        mapped["localModelLoaded"] = false
+      }
       self.stateLock.lock()
       if mapped["ok"] as? Bool == true {
         self.snapshot.runtimeState = "running"
         self.snapshot.port = (mapped["port"] as? Int) ?? 0
         self.snapshot.nCtx = (mapped["nCtx"] as? Int) ?? preflight.recommendedContextLength
         self.snapshot.localModelLoaded = (mapped["localModelLoaded"] as? Bool) ?? false
-        self.snapshot.localModelUnloadedForBackground = false
+        self.snapshot.localModelUnloadedForBackground = !nowForeground && hasModel
         self.snapshot.errorCode = nil
         self.snapshot.errorMessage = nil
         os_log("Local Hermes started on 127.0.0.1:%d (modelLoaded=%{public}d, nCtx=%d)",
@@ -556,7 +569,12 @@ final class AresLocalRuntimeBridge {
     let model = currentModel()
     stateLock.lock()
     let isRunning = snapshot.runtimeState == "running"
+    let foreground = snapshot.appForeground
     stateLock.unlock()
+    guard foreground else {
+      completion(["ok": false, "errorCode": "foreground_required", "error": "Keep Ares open to load the local model."])
+      return
+    }
     if !isRunning {
       // NgLocalRuntimeScreen._useThisDevice() calls loadLocalModel() before
       // ensureRunningAndBind() when a model is installed on disk but not yet
@@ -567,6 +585,13 @@ final class AresLocalRuntimeBridge {
     }
     ctrlQueue.async { [weak self] in
       guard let self else { return }
+      let budget = Self.devicePreflight(for: model, storageURL: self.runtimeRoot)
+      guard budget.memorySufficient else {
+        DispatchQueue.main.async {
+          completion(["ok": false, "errorCode": "insufficient_memory", "error": "Local inference needs 6 GB RAM and 1.6 GB available; cloud models remain usable."])
+        }
+        return
+      }
       guard ares_py_is_initialized() != 0 else {
         DispatchQueue.main.async {
           completion(["ok": false, "errorCode": "not_running", "error": "Local Hermes is not running."])

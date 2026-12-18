@@ -14,6 +14,7 @@ import 'package:hermes_android/core/settings/settings_browser.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
 import 'package:hermes_android/nextgen/data/sidebar_agents.dart';
+import 'package:hermes_android/nextgen/data/sidebar_shortcuts.dart';
 import 'package:hermes_android/nextgen/data/agent_activity_feed.dart';
 import 'package:hermes_android/nextgen/nextgen_l10n.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
@@ -241,12 +242,14 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     nextGenSidebarAgentsEnabled.value = true;
+    nextGenSidebarShortcuts.value = ngDefaultSidebarShortcuts;
     nextGenSidebarGroupsFirst.value = true;
     AgentActivityBoard.instance.reset();
   });
 
   tearDown(() {
     nextGenSidebarAgentsEnabled.value = true;
+    nextGenSidebarShortcuts.value = ngDefaultSidebarShortcuts;
     nextGenSidebarGroupsFirst.value = true;
     AgentActivityBoard.instance.reset();
   });
@@ -371,6 +374,73 @@ void main() {
       },
     );
   }
+
+  testWidgets('the sidebar lists a group another profile on the server owns '
+      'and opens it', (tester) async {
+    tester.view.physicalSize = const Size(900, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final prefs = await SharedPreferences.getInstance();
+    final gateway = _SidebarTestGateway(_connection());
+    addTearDown(gateway.dispose);
+    final scope = _makeScope(
+      prefs: prefs,
+      gateway: gateway,
+      child: const SizedBox(),
+    );
+    // Hermes Desktop makes a group on the profile selected there, so the
+    // launch home's own list does not hold it.
+    final bots = _ConfigurableBotsGateway();
+    final home = bots.roomOverride;
+    bots.roomOverride = (method, params) {
+      if (method == 'groups.list' && params['profile'] == 'researchbot') {
+        return {
+          'result': {
+            'rooms': [
+              {
+                'room_id': 'room-desk',
+                'name': 'Made in Desktop',
+                'members': [
+                  {'member_id': 'workbot', 'profile': 'workbot'},
+                  {'member_id': 'researchbot', 'profile': 'researchbot'},
+                ],
+                'revision': 1,
+              },
+            ],
+            'next_offset': null,
+          },
+        };
+      }
+      if (method == 'groups.list' && params['profile'] != null) {
+        return {
+          'result': {'rooms': <Object>[], 'next_offset': null},
+        };
+      }
+      return home?.call(method, params);
+    };
+    final owner = _ownerFor(bots);
+    addTearDown(owner.close);
+    final sessions = NgSessionsModel(scope);
+    addTearDown(sessions.dispose);
+    final agents = NgSidebarAgentsModel(scope, owner: owner);
+    addTearDown(agents.dispose);
+    RoomSummary? opened;
+    await tester.pumpWidget(
+      _sidebarHarness(
+        prefs: prefs,
+        gateway: gateway,
+        sessionsModel: sessions,
+        agentsModel: agents,
+        onOpenRoom: (room) => opened = room,
+      ),
+    );
+    await _settle(tester);
+    expect(find.text('Ops Room'), findsOneWidget);
+    expect(find.text('Made in Desktop'), findsOneWidget);
+    await tester.tap(find.text('Made in Desktop'));
+    await _settle(tester);
+    expect(opened?.roomId, 'room-desk');
+  });
 
   testWidgets('groups-only sidebar has no orphan Agents heading', (
     tester,
@@ -1121,6 +1191,142 @@ void main() {
         await tester.tap(find.byIcon(Icons.explore_outlined));
         await _settle(tester);
         expect(destinations, [NgDestination.agents, NgDestination.discover]);
+      },
+    );
+
+    testWidgets(
+      'sidebar shortcuts: long-press picks, swaps, persists and resets; More and Settings stay',
+      (tester) async {
+        tester.view.physicalSize = const Size(900, 1400);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
+        final prefs = await SharedPreferences.getInstance();
+        final gateway = _SidebarTestGateway(_connection());
+        addTearDown(gateway.dispose);
+        final scope = _makeScope(
+          prefs: prefs,
+          gateway: gateway,
+          child: const SizedBox.shrink(),
+        );
+        final sessions = NgSessionsModel(scope);
+        addTearDown(sessions.dispose);
+        final destinations = <NgDestination>[];
+
+        await tester.pumpWidget(
+          _sidebarHarness(
+            prefs: prefs,
+            gateway: gateway,
+            sessionsModel: sessions,
+            onDestination: destinations.add,
+          ),
+        );
+        await _settle(tester);
+
+        String tileLabel(int slot) => tester
+            .widget<Text>(
+              find.descendant(
+                of: find.byKey(ValueKey('ng-sidebar-shortcut-$slot')),
+                matching: find.byType(Text),
+              ),
+            )
+            .data!;
+        expect(
+          [for (var i = 0; i < 4; i++) tileLabel(i)],
+          ['Scheduled', 'Insights', 'Capabilities', 'Discover'],
+        );
+
+        // Replace Discover with Kanban.
+        await tester.longPress(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-3')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-picker')),
+          findsOneWidget,
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-choice-kanban')),
+        );
+        await tester.pumpAndSettle();
+        expect(tileLabel(3), 'Kanban');
+        expect(prefs.getStringList(ngSidebarShortcutsKey), [
+          'scheduled',
+          'insights',
+          'capabilities',
+          'kanban',
+        ]);
+        await tester.tap(find.byKey(const ValueKey('ng-sidebar-shortcut-3')));
+        await _settle(tester);
+        expect(destinations, [NgDestination.kanban]);
+
+        // Choosing Kanban for the first tile swaps it with the last.
+        await tester.longPress(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-0')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-choice-kanban')),
+        );
+        await tester.pumpAndSettle();
+        expect(tileLabel(0), 'Kanban');
+        expect(tileLabel(3), 'Scheduled');
+
+        // Agents can be chosen too, and opens Agents.
+        await tester.longPress(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-1')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-choice-agents')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('ng-sidebar-shortcut-1')));
+        await _settle(tester);
+        expect(destinations, [NgDestination.kanban, NgDestination.agents]);
+
+        // More and Settings are fixed: not shortcut tiles, no picker.
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-4')),
+          findsNothing,
+        );
+        await tester.longPress(find.text('More'));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-picker')),
+          findsNothing,
+        );
+        await tester.longPress(find.text('Settings'));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-picker')),
+          findsNothing,
+        );
+
+        // The choice survives a restart.
+        nextGenSidebarShortcuts.value = ngDefaultSidebarShortcuts;
+        NextGenPreferences.load(prefs);
+        expect(nextGenSidebarShortcuts.value, [
+          NgSidebarShortcut.kanban,
+          NgSidebarShortcut.agents,
+          NgSidebarShortcut.capabilities,
+          NgSidebarShortcut.scheduled,
+        ]);
+
+        // Reset restores the defaults and clears the stored list.
+        await tester.longPress(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-2')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('ng-sidebar-shortcut-reset')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          [for (var i = 0; i < 4; i++) tileLabel(i)],
+          ['Scheduled', 'Insights', 'Capabilities', 'Discover'],
+        );
+        expect(prefs.containsKey(ngSidebarShortcutsKey), isFalse);
       },
     );
 

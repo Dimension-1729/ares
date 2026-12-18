@@ -170,6 +170,80 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося відтворити аудіо. Можливо, формат або кодек не підтримується чи перевищено розмір попереднього перегляду. Спробуйте ще раз, збережіть оригінальний файл або поділіться ним.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Кнопки панелі чату';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Виберіть кнопки панелі чату. Інші доступні інструменти залишаються в меню.';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'Показувати назву чату на панелі';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Залишає місце для назви перед додаванням значків інструментів. Якщо вимкнено, значки можуть зайняти це місце.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Налаштовувана панель чату';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Виберіть значки нижче. Якщо вимкнено, кожен доступний інструмент показано значком, поки вистачає місця, як раніше.';
+
+  @override
+  String get ng_shell_scale_icons => 'Масштабувати значки разом із текстом';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Більший текст також збільшує значки та області дотику, до 1,3 раза.';
+
+  @override
+  String get ng_shell_show_password => 'Показати пароль';
+
+  @override
+  String get ng_shell_hide_password => 'Приховати пароль';
+
+  @override
+  String get ng_shell_show_token => 'Показати токен';
+
+  @override
+  String get ng_shell_hide_token => 'Приховати токен';
+
+  @override
+  String get ng_shell_star_model => 'Позначити модель зірочкою';
+
+  @override
+  String get ng_shell_unstar_model => 'Прибрати зірочку';
+
+  @override
+  String get ng_shell_remove_parent_link =>
+      'Вилучити зв\'язок із батьківським завданням';
+
+  @override
+  String get ng_shell_gateway_label => 'Назва';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Показується у списку шлюзів і перемикачі. Використовується лише на цьому телефоні.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Перейменувати шлюз';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Перейменувати шлюз';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Введіть назву';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Інший шлюз уже має таку назву. Можна залишити, але їх буде важко розрізнити.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Не вдалося зберегти нову назву. Спробуйте ще раз.';
+
+  @override
   String get attachment_audio_seek => 'Позиція аудіо';
 
   @override
@@ -220,6 +294,14 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get workers_unattached =>
       'Показано лише кількість. Щоб дати вказівку, виберіть «Активні субагенти» в підключеному батьківському чаті.';
+
+  @override
+  String get ng_cards_workers_stale =>
+      'Чат або з’єднання змінилися після завантаження цього списку. Натисніть «Оновити», щоб завантажити його знову.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'Шлюз повідомив про інший сеанс, профіль або теку для цього чату. Натисніть «Оновити»; якщо це повторюється, відкрийте чат знову.';
 
   @override
   String get slash_local_arguments =>
@@ -3622,6 +3704,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося змінити налаштування Tailscale. Резервне пряме підключення не вмикалося.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale не прийняв цей телефон. Можливо, ключ автентифікації вже використано, термін його дії минув або його відкликано. Створіть новий ключ у консолі адміністратора Tailscale і спробуйте ще раз.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Надавати сертифікат, коли HTTPS-проксі вимагає взаємного TLS.';
 
@@ -4774,6 +4860,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Перевірте адресу, VPN або з’єднання Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'Вбудований Tailscale не працює для цього з’єднання, тож Ares не пробував звичайну мережу. Запустіть його знову в «Налаштування → З’єднання».';
+
+  @override
   String get ng_not_checked_yet => 'Ще не перевірено.';
 
   @override
@@ -5726,6 +5816,37 @@ class AppLocalizationsUk extends AppLocalizations {
       'Виділяє непрочитані відповіді й оновлення. Запити на введення чи схвалення та індикатори виконання залишаються видимими.';
 
   @override
+  String get ng_render_typeset_maths => 'Верстання формул (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Показує \$…\$ і \$\$…\$\$ у відповідях як зверстані формули. Якщо вимкнено, видно вихідний текст.';
+
+  @override
+  String get ng_render_session_links => 'Відкривати посилання на сеанси в чаті';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Робить згадки @session: і посилання на сеанси у відповідях натискними. Вони відкриваються лише на цьому шлюзі та в цьому профілі.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'Цей сеанс у профілі $profile. Перейдіть до цього профілю, щоб відкрити його.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'Цей сеанс поки недоступний. Якщо він ще триває, спробуйте знову, коли він завершиться.';
+
+  @override
+  String get ng_scroll_reply_start_title =>
+      'Показувати початок нових відповідей';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'Поки відповідь надходить, екран перестає стежити за нею, щойно її перший рядок досягає верху, щоб читати з початку. Якщо вимкнено, екран стежить за відповіддю до кінця.';
+
+  @override
   String get ng_bubbles_title => 'Бульбашки агентів';
 
   @override
@@ -6202,6 +6323,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_accent => 'Акцент';
 
   @override
+  String get ng_misc_accent_match_system => 'Як у системі';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'Варіант «Як у системі» тут недоступний: пристрій не надає системного кольору, тому використовується типовий акцент.';
+
+  @override
   String get ng_pure_black => 'Чистий чорний';
 
   @override
@@ -6558,6 +6686,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_subagent_starting => 'Запускається…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Завершено · статус не підтверджено, поточний статус недоступний';
+
+  @override
   String get ng_subagent_running => 'Виконується';
 
   @override
@@ -6638,6 +6770,13 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       'Підтримує з’єднання у фоновому режимі, доки відповідь не буде готова, і показує тихе сповіщення';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Сповіщення, коли Ares закрито';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'Перемикач вище лише не дає перерватися розпочатій вами відповіді. Щоб отримувати сповіщення, коли Ares закрито, налаштуйте push-сповіщення сервера в розділі «Сповіщення».';
 
   @override
   String get ng_battery_settings => 'Оптимізація акумулятора';
@@ -8088,6 +8227,45 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider не відповів за $seconds с, тому читання вголос зупинено';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Не вдалося зв’язатися з $provider для читання вголос. Перевірте підключення цього пристрою.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider відхилив ключ API для голосу (HTTP $status). Перевірте ключ на сервері Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider обмежує голосові запити (HTTP 429). Спробуйте ще раз трохи згодом.';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => 'Починати говорити раніше';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Читати довгі відповіді частинами, щоб відтворення починалося, поки готується решта';
+
+  @override
+  String get ng_voice_highlight_title => 'Виділяти речення, що читається';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'Під час читання довгої відповіді показувати під нею частину, що читається';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Частина $current з $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Слухає («$phrase»)';
   }
@@ -8511,6 +8689,26 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'Підключення змінилося. Відкрийте цей чат знову, щоб бачити стан карток наживо.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss =>
+      'Приховати це сповіщення в цьому чаті';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Попереджати, коли Kanban недоступний';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Показувати в чатах рядок із поясненням, чому статус карток Kanban не оновлюється в реальному часі.';
+
+  @override
+  String get ng_sidebar_attention_first_title =>
+      'Спочатку чати, які чекають на вас';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'На бічній панелі спочатку показує чати, що чекають на підтвердження або відповідь, і зазначає, що потрібно кожному.';
 
   @override
   String get ng_bots_tab_roster => 'Склад';
@@ -16817,6 +17015,34 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title =>
+      'Показувати текст повідомлень у сповіщеннях';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'Сповіщення лише повідомляють про нову активність, без тексту повідомлень.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'Сповіщення показують до 240 символів кожної завершеної відповіді. Прочитати текст можуть лише ваш сервер Hermes і цей телефон.';
+
+  @override
+  String get ng_push_previews_lock_title =>
+      'Показувати текст на екрані блокування';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'Екран блокування показує лише, що є нова активність.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Будь-хто, хто бачить ваш екран блокування, зможе прочитати текст.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'Для попереднього перегляду потрібен серверний push, пов’язаний із цим підключенням, від сервера з його підтримкою. Виконайте сполучення вище або оновіть плагін серверного push.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -18044,6 +18270,18 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ng_agent_browser_search_terms =>
       'браузер агента webview перегляд клік введення автоматизація';
+
+  @override
+  String get ng_auto_notifications_title =>
+      'Сповіщення про повідомлення в Android Auto';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'Поки Android Auto під’єднано, відповіді надсилаються в автомобіль, зачитуються вголос, і на них можна відповісти голосом — навіть якщо Ares відкрито на цьому телефоні.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto автомобіль водіння повідомлення читання вголос голосова відповідь сповіщення';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -22333,6 +22571,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'На сервері або в службі Voice ще тривають чати чи завдання.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes перезапускається на сервері. Оновлення зачекає, доки він не повернеться й нічого не виконуватиметься.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'На цьому сервері запущено інший процес шлюзу.';
 
@@ -22759,4 +23001,328 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Прискорювач квот: сервер може перемкнутися на модель підписки, квота якої скоро скинеться, використовувати її з високим зусиллям, доки квота не закінчиться або не скинеться, а потім повернутися назад. Налаштуйте його в розділі «Більше» › «Плагіни сервера», а стежте за ним або призупиняйте на сторінці «Моделі».';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Запустити під час простою';
+
+  @override
+  String get maint_queue_cta_cancel => 'Скасувати заплановане оновлення';
+
+  @override
+  String get maint_queue_confirm_title =>
+      'Запустити оновлення під час простою?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares перевірятиме сервер кожні 5 хвилин і встановить оновлення, щойно нічого не виконуватиметься (шлюз ненадовго перезапуститься). Якщо перевірка не пройде, оновлення автоматично відкотиться. Черга діє 7 днів і після завершення видаляє себе сама.';
+
+  @override
+  String get maint_queue_confirm_cancel_title =>
+      'Скасувати заплановане оновлення?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Видалити заплановане завдання оновлення із сервера? Нічого не було зупинено чи змінено.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Також призупинити службу Voice у простої під час оновлення й перезапустити її потім';
+
+  @override
+  String get maint_queue_badge_waiting => 'Очікування простою';
+
+  @override
+  String get maint_queue_badge_running => 'Оновлюється зараз';
+
+  @override
+  String get maint_queue_badge_failed => 'Помилка запланованого оновлення';
+
+  @override
+  String get maint_queue_badge_expired => 'Термін черги минув';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Чергу скасовано';
+
+  @override
+  String get maint_queue_waiting_title => 'Очікування простою сервера';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Сервер перевіряє стан кожні 5 хвилин і автоматично встановить оновлення, щойно нічого не працюватиме, а потім видалить це завдання.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Сервер вільний і зараз встановлює оновлення. Перевірте статус ще раз за мить.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Остання перевірка: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Причина очікування: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Діє до: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'Заплановане оновлення завершилося автоматично та видалило своє завдання.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'Заплановане оновлення зупинилося та видалило своє завдання. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'Термін запланованого оновлення минув через 7 днів без вікна простою, завдання видалено. Нічого не змінено.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'Заплановане оновлення скасовано, а його завдання видалено. Нічого не змінено.';
+
+  @override
+  String get maint_queue_details_state => 'Стан черги';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'Обслуговування сервера тепер може зачекати й автоматично встановити оновлення групових чатів, щойно на сервері нічого не виконуватиметься.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Ярлики бічної панелі';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Виберіть чотири ярлики над пунктами «Ще» та «Налаштування». Також можна натиснути й утримувати ярлик на бічній панелі.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Змінити ярлик';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      '«Ще» та «Налаштування» завжди залишаються на бічній панелі.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Скинути до типових';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Ярлик $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title =>
+      'Окрема бульбашка для кожного повідомлення';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Показувати кожне повідомлення, яке асистент надсилає між викликами інструментів, в окремій бульбашці з власною кнопкою «Копіювати». «Копіювати все» лишається в меню ⋯ відповіді.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Копіювати все';
+
+  @override
+  String get ng_bubbles_more_actions => 'Інші дії';
+
+  @override
+  String get ng_bubbles_react => 'Реакція';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Подобається';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Не подобається';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Готово';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Переглядаю';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Питання';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Виберіть, що відкривають ярлики бічної панелі, наприклад Kanban чи Агенти: утримуйте ярлик або відкрийте Налаштування › Чати й сеанси.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      '«Запустити під час простою» тепер з’являється й для серверів, панель яких вимагає входу.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Панель чату: виберіть у Налаштування › Чат, які дії показувати значками. Доки ви не вибрали, усі вони в меню; там же можна знову ввімкнути попередній вигляд.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'Push-сповіщення сервера можуть показувати початок відповіді. Вимкнути попередній перегляд або дозволити його на екрані блокування можна в Налаштування › Сповіщення.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'Відповіді більше не мерехтять під час потокової передачі, а нова відповідь зупиняється на першому рядку з кнопкою «Перейти до останнього» (Налаштування › Чат).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Кожне повідомлення відповіді можна показувати в окремій бульбашці (Налаштування › Вигляд), а реакції емодзі тепер зібрано за однією кнопкою «Реакція».';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Читання вголос починається швидше на довгих відповідях, його можна призупинити й відновити, воно виділяє речення, що читається, і повідомляє причину збою.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Запитання від Hermes лишаються на екрані, доки ви не відповісте, а картки субагентів і активні субагенти більше не зависають.';
+
+  @override
+  String get whats_new_540_render =>
+      'Відповіді, що містять лише [SILENT], приховано. Нові перемикачі для набору формул і для посилань на сеанси в чаті (Налаштування › Чат).';
+
+  @override
+  String get whats_new_540_look =>
+      'Новий акцент «Як у системі», більші області дотику, можливість масштабувати значки разом із текстом і перейменування збережених шлюзів.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Підключення через вбудований Tailscale тепер працюють для чату й голосу, а сповіщення про недоступність Kanban можна закрити або вимкнути.';
+
+  @override
+  String get whats_new_540_car =>
+      'Поки автомобіль підключено, відповіді надходять до нього й читаються вголос, навіть коли Ares відкрито на телефоні (Налаштування › Сповіщення).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'Оновлення сервера: якщо сервер стає зайнятим саме перед встановленням оновлення, Ares тепер чекає й повторює спробу, а не зупиняється з помилкою.';
+
+  @override
+  String get room_tasks_open => 'Завдання групи';
+
+  @override
+  String get room_tasks_title => 'Завдання цієї групи';
+
+  @override
+  String get room_tasks_section_open => 'У роботі';
+
+  @override
+  String get room_tasks_assign => 'Призначити';
+
+  @override
+  String get room_tasks_reassign => 'Перепризначити';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'Це завдання виконується. Перепризначення зупинить роботу поточного агента над ним і передасть завдання новому агентові.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Виконавець: $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Тепер виконавець: $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'У цій групі немає інших агентів, які можуть узяти це завдання';
+
+  @override
+  String get room_tasks_block_reason => 'Чому заблоковано';
+
+  @override
+  String get room_tasks_no_reason => 'Причину не вказано.';
+
+  @override
+  String get room_tasks_note_hint => 'Ваше рішення або відповідь';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Ваше рішення або відповідь для $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Вашу відповідь буде додано до завдання. Призначений агент прочитає її, коли завдання відновиться.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Виконавця не призначено. Призначте агента, щоб ваша відповідь до когось дійшла.';
+
+  @override
+  String get room_tasks_send_only => 'Надіслати, залишити заблокованим';
+
+  @override
+  String get room_tasks_send_unblock => 'Надіслати й розблокувати';
+
+  @override
+  String get room_tasks_unblock => 'Розблокувати';
+
+  @override
+  String get room_tasks_unblocked => 'Розблоковано.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Надіслано: $name. Завдання досі заблоковане.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Додано до завдання. Воно досі заблоковане.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Надіслано: $name. Завдання розблоковано.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Додано до завдання, завдання розблоковано.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Вашу відповідь збережено, але розблокувати завдання не вдалося. Натисніть ще раз, щоб повторити; відповідь не буде надіслано двічі.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'Це завдання вже не заблоковане. Нічого не надіслано.';
+
+  @override
+  String get room_tasks_action_failed => 'Не вдалося. Нічого не змінено.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Завдання групи: натисніть кнопку завдань угорі групового чату, щоб побачити всі завдання та їхніх виконавців. Заблоковані завдання виділено червоним, на них можна відповісти й розблокувати їх просто там. Також можна призначати й перепризначати агентів.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Вбудований Tailscale: якщо перша перевірка сервера не вдалася, Ares зберігає місце цього пристрою у вашій tailnet, тож для повторної спроби більше не потрібен новий ключ автентифікації. З’єднання також зберігається, поки Ares працює у фоні, а про відхилений ключ тепер повідомляється.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Згадки: @імена агентів виділяються в чаті, а відповідь, у якій вас про щось запитують або чекають на ваше рішення, позначається «Запитання до вас». Позначку можна вимкнути в налаштуваннях.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Групи: група, що належить іншому профілю на вашому сервері, наприклад створена в настільному застосунку Hermes, тепер відображається у списку груп.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (експериментально): тепер Hermes може працювати на цьому пристрої без налаштування сервера. Відкрийте Local Hermes у налаштуваннях, щоб запустити його.';
+
+  @override
+  String get ng_message_asks_you => 'Запитує вас';
+
+  @override
+  String get ng_asks_you_highlight =>
+      'Виділяти повідомлення, які запитують вас';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Позначає відповідь, якій потрібне рішення або яка чекає на вас.';
 }

@@ -128,8 +128,10 @@ class NgSidebarAgentsModel extends ChangeNotifier {
           !ownsTarget(target)) {
         return;
       }
-      final caps = await target.roomCapabilities();
-      final primary = caps.features.contains(
+      // Each gateway states its own protocol: a group another profile owns is
+      // read by that profile's, asked once per owner in this pass.
+      final primaryByHome = <String, bool>{};
+      primaryByHome[''] = (await target.roomCapabilities()).features.contains(
         RoomObservationFeatures.discussion,
       );
       for (final room in rooms) {
@@ -144,6 +146,11 @@ class NgSidebarAgentsModel extends ChangeNotifier {
         }
         var phase = SidebarRoomPhase.unknown;
         try {
+          final home = target.roomHome(room.roomId) ?? '';
+          final primary = primaryByHome[home] ??=
+              (await target.roomCapabilities(
+                roomId: room.roomId,
+              )).features.contains(RoomObservationFeatures.discussion);
           final state = await target.roomState(room.roomId);
           phase = sidebarRoomPhase(state.driverStatus, primary: primary);
         } catch (_) {
@@ -460,8 +467,21 @@ class NgSidebarAgentsModel extends ChangeNotifier {
         if (!isCurrent()) return;
         final rooms = await target.roomList(limit: 50);
         if (!isCurrent()) return;
-        _rooms = List<RoomSummary>.unmodifiable(rooms);
+        // Groups other profiles own: keep the last known ones on screen while
+        // they are read again, so a refresh never drops them for a moment.
+        _rooms = target.roomsWithElsewhere(rooms);
         _roomsSupported = true;
+        // The agents and this home's groups are in: the list is no longer
+        // loading. The other profiles are read behind it, so one that is
+        // slow to answer does not keep the section busy.
+        _loading = false;
+        notifyListeners();
+        final all = await target.roomListElsewhere(
+          sorted.map((bot) => bot.name),
+          home: rooms,
+        );
+        if (!isCurrent()) return;
+        _rooms = all;
       } on WorkspaceException catch (e) {
         if (!isCurrent()) return;
         if (e.reason == WorkspaceFailure.unsupported) {

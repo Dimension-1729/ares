@@ -330,4 +330,16 @@ class ConnectorPush {
     }
     return refresh();
   }
+
+  /// Takes down visible server-push notifications, e.g. after message
+  /// previews or lock-screen previews are switched off, so no text lingers.
+  Future<void> cancelVisible() async {
+    try {
+      await _channel.invokeMethod('cancelVisible');
+    } on MissingPluginException {
+      // Not Android.
+    } on PlatformException {
+      // Best effort: new notifications already follow the switch.
+    }
+  }
 }

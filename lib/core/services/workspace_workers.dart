@@ -79,7 +79,7 @@ final class WorkspaceWorker {
     )) {
       _fail(WorkspaceFailure.stale);
     }
-    await _parent.verifySession();
+    await _parent.verifySession(gitGeneration: false);
     final result = await _parent._rpc('subagent.steer', {
       'session_id': _parent.runtimeSessionId!,
       'subagent_id': id,

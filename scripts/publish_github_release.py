@@ -31,13 +31,17 @@ def release_flags(tag: str) -> list[str]:
     return ["--prerelease=false", "--latest=true"]
 
 
+# Release lines staged as a draft and finalised with the native full ARM64.
+DRAFT_TAG_PREFIXES = ("v5.3.", "v5.4.", "v5.5.")
+
+
 def release_command(
     tag: str, target: str, assets: list[Path], repository: str = ""
 ) -> list[str]:
     flags = release_flags(tag)
     # 5.3 is assembled from CI remote splits plus a separately verified native
     # ARM64 build. Never expose a remote-only release as the official default.
-    draft = tag.startswith("v5.3.")
+    draft = tag.startswith(DRAFT_TAG_PREFIXES)
     if draft:
         flags = [flag for flag in flags if not flag.startswith("--latest=")]
         flags.append("--latest=false")
@@ -169,7 +173,7 @@ def main() -> None:
     print(json.dumps(report, indent=2))
     assets = release_assets(args.assets_dir)
     bundle = build_source_bundle(args.assets_dir, args.target, assets[:-1])
-    if args.tag.startswith("v5.3."):
+    if args.tag.startswith(DRAFT_TAG_PREFIXES):
         # Verify the original three-split contract above, then stage distinct
         # public names. The standard ARM64 name is reserved for code 60414.
         import shutil
@@ -200,7 +204,7 @@ def main() -> None:
     )
     # Create-only: a rerun must not silently overwrite an already published APK.
     subprocess.run(command, check=True)
-    if args.tag.startswith("v5.3."):
+    if args.tag.startswith(DRAFT_TAG_PREFIXES):
         state = json.loads(subprocess.check_output(
             ["gh", "release", "view", args.tag, "--repo", repository,
              "--json", "isDraft,tagName,assets"], text=True,

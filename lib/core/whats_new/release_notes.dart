@@ -25,6 +25,29 @@ class ReleaseNote {
 }
 
 String _quotaBooster538(AppLocalizations l) => l.whats_new_538_quota_booster;
+String _runWhenIdle539(AppLocalizations l) => l.whats_new_539_run_when_idle;
+String _sidebarShortcuts5310(AppLocalizations l) =>
+    l.whats_new_5310_sidebar_shortcuts;
+String _runWhenIdleSignIn5310(AppLocalizations l) =>
+    l.whats_new_5310_run_when_idle_sign_in;
+String _toolbar540(AppLocalizations l) => l.whats_new_540_toolbar;
+String _pushPreviews540(AppLocalizations l) => l.whats_new_540_push_previews;
+String _scroll540(AppLocalizations l) => l.whats_new_540_scroll;
+String _bubbles540(AppLocalizations l) => l.whats_new_540_bubbles;
+String _readAloud540(AppLocalizations l) => l.whats_new_540_read_aloud;
+String _questions540(AppLocalizations l) => l.whats_new_540_questions;
+String _render540(AppLocalizations l) => l.whats_new_540_render;
+String _look540(AppLocalizations l) => l.whats_new_540_look;
+String _tailnet540(AppLocalizations l) => l.whats_new_540_tailnet;
+String _car540(AppLocalizations l) => l.whats_new_540_car;
+String _groupTasks550(AppLocalizations l) => l.whats_new_550_group_tasks;
+String _tailscale551(AppLocalizations l) => l.whats_new_551_tailscale;
+String _asksYou550(AppLocalizations l) => l.whats_new_550_asks_you;
+String _groupsProfiles550(AppLocalizations l) =>
+    l.whats_new_550_groups_profiles;
+String _localHermes550(AppLocalizations l) => l.whats_new_550_local_hermes;
+String _serverUpdateRetry541(AppLocalizations l) =>
+    l.whats_new_541_server_update_retry;
 const _desktop537 = {
   TargetPlatform.macOS,
   TargetPlatform.windows,
@@ -123,6 +146,35 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.5.1', [
+    ReleaseNoteItem(_tailscale551, platforms: {TargetPlatform.android}),
+  ]),
+  ReleaseNote('5.5.0', [
+    ReleaseNoteItem(_groupTasks550),
+    ReleaseNoteItem(_asksYou550),
+    ReleaseNoteItem(_groupsProfiles550),
+    // On-device Hermes is new here only on the phone and tablet builds.
+    ReleaseNoteItem(_localHermes550, platforms: {TargetPlatform.iOS}),
+  ]),
+  ReleaseNote('5.4.1', [ReleaseNoteItem(_serverUpdateRetry541)]),
+  ReleaseNote('5.4.0', [
+    ReleaseNoteItem(_toolbar540),
+    ReleaseNoteItem(_pushPreviews540),
+    ReleaseNoteItem(_scroll540),
+    ReleaseNoteItem(_bubbles540),
+    ReleaseNoteItem(_readAloud540),
+    ReleaseNoteItem(_questions540),
+    ReleaseNoteItem(_render540),
+    ReleaseNoteItem(_look540),
+    // Built-in Tailscale is only in the Android builds, like 5.3.0's note.
+    ReleaseNoteItem(_tailnet540, platforms: {TargetPlatform.android}),
+    ReleaseNoteItem(_car540, platforms: {TargetPlatform.android}),
+  ]),
+  ReleaseNote('5.3.10', [
+    ReleaseNoteItem(_sidebarShortcuts5310),
+    ReleaseNoteItem(_runWhenIdleSignIn5310),
+  ]),
+  ReleaseNote('5.3.9', [ReleaseNoteItem(_runWhenIdle539)]),
   ReleaseNote('5.3.8', [ReleaseNoteItem(_quotaBooster538)]),
   ReleaseNote('5.3.7', [
     ReleaseNoteItem(_enterSends537, platforms: _desktop537),

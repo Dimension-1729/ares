@@ -131,9 +131,29 @@ def selftest_json(payload_json: str = "{}") -> str:
         except Exception as exc:
             llama_info = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
+    policy_ok = True
+    policy: dict[str, Any] = {}
+    if sys.platform == "ios":
+        from tools.registry import registry
+        from ares_local_runtime.ios_policy import ALLOWED_TOOLS
+        import subprocess
+        denied = json.loads(registry.dispatch("execute_code", {"code": "raise RuntimeError('must not run')"}))
+        policy["unsafe_tool_denied"] = denied.get("error_type") == "ios_policy"
+        policy["visible_tools_allowlisted"] = all(
+            item["function"]["name"] in ALLOWED_TOOLS
+            for item in registry.get_definitions({"execute_code", "terminal", "write_file", "web_search"}, quiet=True)
+        )
+        try:
+            subprocess.run(["/usr/bin/true"], check=True)
+            policy["subprocess_denied"] = False
+        except (PermissionError, OSError, NotImplementedError):
+            policy["subprocess_denied"] = True
+        policy_ok = all(policy.values())
+
     return json.dumps(
         {
-            "ok": all(modules_ok.values()) and fts5_ok,
+            "ok": all(modules_ok.values()) and fts5_ok and policy_ok,
+            "ios_policy": policy,
             "python_version": sys.version,
             "platform": sys.platform,
             "ssl": ssl.OPENSSL_VERSION,

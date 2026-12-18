@@ -9,10 +9,11 @@ import 'connection_manager.dart';
 import 'desktop_local_runtime/desktop_local_runtime_config.dart';
 import 'desktop_local_runtime/desktop_local_runtime_platform.dart';
 
-/// Build-time opt-in gate. Must match the `ARES_LOCAL_RUNTIME` Gradle
-/// environment variable so remote-only, Play, Automotive, and release builds
-/// never expose or ship the experimental local runtime.
-const bool isLocalRuntimeBuild = bool.fromEnvironment('ARES_LOCAL_RUNTIME');
+/// iOS bundles Local Hermes in the standard app. Android remains opt-in via
+/// ARES_LOCAL_RUNTIME (matching Gradle); desktop and remote paths are unchanged.
+bool get isLocalRuntimeBuild =>
+    const bool.fromEnvironment('ARES_LOCAL_RUNTIME') ||
+    (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS);
 
 /// True when either the Android embedded runtime or the desktop managed
 /// Hermes runtime is enabled in this build.
@@ -390,10 +391,11 @@ abstract interface class LocalRuntimeModelControlPlatform {
 class MethodChannelLocalRuntimePlatform
     implements LocalRuntimePlatform, LocalRuntimeModelControlPlatform {
   MethodChannelLocalRuntimePlatform({
-    this.buildEnabled = isLocalRuntimeBuild,
+    bool? buildEnabled,
     MethodChannel? methodChannel,
     EventChannel? eventChannel,
-  }) : _methodChannel =
+  }) : buildEnabled = buildEnabled ?? isLocalRuntimeBuild,
+       _methodChannel =
            methodChannel ??
            const MethodChannel('com.hermesagent.ares/local_runtime'),
        _eventChannel =
@@ -626,9 +628,10 @@ abstract interface class LocalRuntimeBackgroundPlatform {
 class MethodChannelLocalRuntimeBackground
     implements LocalRuntimeBackgroundPlatform {
   MethodChannelLocalRuntimeBackground({
-    this.buildEnabled = isLocalRuntimeBuild,
+    bool? buildEnabled,
     MethodChannel? methodChannel,
-  }) : _methodChannel =
+  }) : buildEnabled = buildEnabled ?? isLocalRuntimeBuild,
+       _methodChannel =
            methodChannel ??
            const MethodChannel('com.hermesagent.ares/local_runtime');
 
@@ -683,12 +686,12 @@ Future<bool> methodChannelSetBackgroundWork(
   String workId, {
   required bool active,
   String? label,
-  bool buildEnabled = isLocalRuntimeBuild,
+  bool? buildEnabled,
   MethodChannel channel = const MethodChannel(
     'com.hermesagent.ares/local_runtime',
   ),
 }) async {
-  if (!buildEnabled) return false;
+  if (!(buildEnabled ?? isLocalRuntimeBuild)) return false;
   try {
     final raw = await channel.invokeMethod<Map<Object?, Object?>>(
       'setBackgroundWork',

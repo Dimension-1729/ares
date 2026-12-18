@@ -17,6 +17,7 @@ import '../../core/models/connection.dart';
 import '../../core/screens/model_picker_settings_screen.dart';
 import '../../core/screens/settings_screen.dart';
 import '../../core/settings/settings_browser.dart';
+import '../../core/services/android_auto_notifications.dart';
 import '../../core/services/notification_prefs.dart';
 import '../../core/services/session_source_filter_preference.dart';
 import '../../core/services/verbose_mode_preference.dart';
@@ -38,14 +39,25 @@ import '../../core/services/phone_use_platform.dart';
 import '../data/local_background_controller.dart';
 import 'cloud_providers_page.dart';
 import 'host_browser_page.dart';
+import 'kanban_block_notice_settings.dart';
 import 'local_runtime_screen.dart';
 import 'mobile_connector_card.dart';
+import 'push_previews_settings.dart';
 import 'agent_browser_settings.dart';
+import 'android_auto_settings.dart';
+import 'chat_toolbar_settings.dart';
+import 'gateway_label.dart';
+import 'icon_scale_setting.dart';
 import 'phone_use_settings.dart';
+import 'render_settings.dart';
 import 'models_page.dart';
 import 'nextgen_scope.dart';
+import 'reply_bubbles_setting.dart';
+import 'sidebar_attention_first_settings.dart';
+import 'sidebar_shortcuts_ui.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
+import 'system_accent_option.dart';
 
 class NgSettingsPage extends StatefulWidget {
   const NgSettingsPage({
@@ -176,6 +188,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
               id: 'ng.theme',
               category: SettingsCategory.appearance,
               title: (l) => l.ng_theme,
+              terms: (l) => '${l.ng_accent} ${l.ng_misc_accent_match_system}',
               summary: (l) =>
                   '${l.ng_theme}: ${switch (look.themeMode) {
                     ThemeMode.light => l.ng_light,
@@ -234,7 +247,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                           children: [
                             for (final a in NgAccent.values)
                               Semantics(
-                                selected: a == look.accent,
+                                selected: !look.matchSystem && a == look.accent,
                                 child: IconButton(
                                   tooltip: switch (a) {
                                     NgAccent.blue => ngL.theme_palette_blue,
@@ -258,7 +271,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                                       a,
                                       brightness,
                                     ),
-                                    child: a == look.accent
+                                    child: !look.matchSystem && a == look.accent
                                         ? Icon(
                                             Icons.check,
                                             size: 18,
@@ -268,8 +281,13 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                                   ),
                                 ),
                               ),
+                            NgSystemAccentOption(
+                              prefs: scope.prefs,
+                              brightness: brightness,
+                            ),
                           ],
                         ),
+                        const NgSystemAccentCaption(),
                         const SizedBox(height: 8),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
@@ -296,6 +314,13 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                   ),
                 ],
               ),
+            ),
+            SettingsItem(
+              id: 'ng.scaleIcons',
+              category: SettingsCategory.appearance,
+              title: (l) => l.ng_shell_scale_icons,
+              summary: (l) => l.ng_shell_scale_icons_hint,
+              builder: (_) => NgIconScaleSetting(prefs: scope.prefs),
             ),
             SettingsItem(
               id: 'ng.wheelModelPicker',
@@ -329,6 +354,16 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                   },
                 ),
               ),
+            ),
+            ngSeparateReplyBubblesSettingsItem(scope.prefs),
+            SettingsItem(
+              id: 'ng.chat.toolbar',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_chat_toolbar_actions,
+              summary: (l) => l.ng_chat_toolbar_actions_hint,
+              terms: (l) =>
+                  '${l.ng_shell_toolbar_customisable} ${l.ng_shell_toolbar_show_title}',
+              builder: (_) => NgChatToolbarSettingsCard(prefs: scope.prefs),
             ),
             SettingsItem(
               id: 'ng.chat.hostBrowser',
@@ -374,6 +409,7 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 ),
               ),
             ),
+            ngKanbanBlockNoticeSettingsItem(scope.prefs),
             SettingsItem(
               id: 'ng.chat.sidebarAgents',
               category: SettingsCategory.chat,
@@ -466,6 +502,46 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
               ),
             ),
             SettingsItem(
+              id: 'ng.chat.typesetMaths',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_render_typeset_maths,
+              summary: (l) => l.ng_render_typeset_maths_hint,
+              terms: (l) => '${l.ng_render_typeset_maths_hint} latex tex math',
+              builder: (_) => NgTypesetMathsSetting(prefs: scope.prefs),
+            ),
+            SettingsItem(
+              id: 'ng.chat.sessionLinks',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_render_session_links,
+              summary: (l) => l.ng_render_session_links_hint,
+              terms: (l) =>
+                  '${l.ng_render_session_links_hint} workstream conduit',
+              builder: (_) => NgSessionLinksSetting(prefs: scope.prefs),
+            ),
+            SettingsItem(
+              id: 'ng.chat.replyStartInView',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_scroll_reply_start_title,
+              summary: (l) => l.ng_scroll_reply_start_hint,
+              terms: (l) => l.ng_scroll_reply_start_hint,
+              builder: (_) => ValueListenableBuilder<bool>(
+                valueListenable: nextGenReplyStartInView,
+                builder: (context, enabled, _) => Card(
+                  child: SwitchListTile(
+                    key: const ValueKey('ng-reply-start-in-view'),
+                    title: Text(ngL.ng_scroll_reply_start_title),
+                    subtitle: Text(ngL.ng_scroll_reply_start_hint),
+                    value: enabled,
+                    onChanged: (value) =>
+                        NextGenPreferences.setReplyStartInView(
+                          scope.prefs,
+                          value,
+                        ),
+                  ),
+                ),
+              ),
+            ),
+            SettingsItem(
               id: 'ng.chat.reopen',
               category: SettingsCategory.chat,
               title: (l) => l.settings_reopen_chat,
@@ -531,9 +607,30 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 id: 'ng.notifications',
                 category: SettingsCategory.notifications,
                 title: (l) => l.ng_notifications,
+                terms: ngPushPreviewTerms,
+                // Background work links here: push enrolment (#543).
+                targets: [
+                  if (!conn.isLocalDevice)
+                    SettingsTarget(
+                      'ng.notifications.server_push',
+                      (l) => l.ng_notify_section_server,
+                      const ValueKey('ng-notify-server-push'),
+                    ),
+                ],
                 // The NextGen notification panel lost its mount when settings
                 // moved into scoped categories (only Classic registered one).
                 builder: (_) => const NgNotificationSettings(),
+              ),
+            if (AndroidAutoNotifications.available)
+              SettingsItem(
+                id: 'ng.notifications.androidAuto',
+                category: SettingsCategory.notifications,
+                title: (l) => l.ng_auto_notifications_title,
+                summary: (l) => l.ng_auto_notifications_hint,
+                terms: (l) => l.ng_auto_notifications_search_terms,
+                builder: (_) => AndroidAutoNotificationsSettingsCard(
+                  preferences: scope.prefs,
+                ),
               ),
             if (!isParkedAutomotive)
               SettingsItem(
@@ -724,17 +821,10 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                               subtitle: other.singleLogin
                                   ? (other.singleLoginUrl ?? other.baseUrl)
                                   : ngL.ng_classic_connection(other.baseUrl),
-                              trailing: other.id == conn.id
-                                  ? ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        maxWidth: 96,
-                                      ),
-                                      child: NgPill(
-                                        ngL.ng_in_use,
-                                        tone: NgTone.accent,
-                                      ),
-                                    )
-                                  : null,
+                              trailing: NgGatewayRowTrailing(
+                                connection: other,
+                                inUse: other.id == conn.id,
+                              ),
                               onTap: other.id == conn.id
                                   ? null
                                   : () => scope.switchTo(other.id),
@@ -795,6 +885,21 @@ class _NgSettingsPageState extends State<NgSettingsPage> {
                 },
               ),
             ),
+            // Last in Chat & sessions so the settings above keep their places.
+            SettingsItem(
+              id: 'ng.chat.sidebarShortcuts',
+              category: SettingsCategory.chat,
+              title: (l) => l.ng_sidebar_shortcuts_title,
+              summary: (l) => l.ng_sidebar_shortcuts_subtitle,
+              terms: (l) =>
+                  '${l.ng_sidebar_shortcuts_title} ${l.ng_more_kanban} ${l.ng_agents} ${l.ng_scheduled} ${l.ng_insights}',
+              builder: (_) => NgSidebarShortcutsSetting(
+                prefs: scope.prefs,
+                parkedAutomotive: isParkedAutomotive,
+              ),
+            ),
+            // After Sidebar shortcuts: also last, for the same reason.
+            ngSidebarAttentionFirstSettingsItem(scope.prefs),
             if (!conn.isLocalDevice)
               SettingsItem(
                 id: 'ng.tailscale',
@@ -1533,7 +1638,10 @@ class NgNotificationSettings extends StatelessWidget {
             // Server push via Nous's connector plugin and the Ares relay. Not
             // for the on-device loopback: there is no second device to push to.
             if (!scope.connection.isLocalDevice) ...[
-              NgSectionLabel(ngL.ng_notify_section_server),
+              NgSectionLabel(
+                ngL.ng_notify_section_server,
+                key: const ValueKey('ng-notify-server-push'),
+              ),
               // The connector's push relay is Android-only (ConnectorPush
               // returns early elsewhere), so other platforms show only the
               // activity share, which any gateway notification plugin reads.
@@ -1543,6 +1651,8 @@ class NgNotificationSettings extends StatelessWidget {
                   connectionId: scope.connection.id,
                   profile: scope.connection.gatewayProfile,
                 ),
+                const SizedBox(height: 10),
+                NgPushPreviewSettings(connectionId: scope.connection.id),
                 const SizedBox(height: 10),
               ],
               NgCard(

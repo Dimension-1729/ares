@@ -221,6 +221,7 @@ class NgTimelineScrubber extends StatefulWidget {
 
 class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
   int? _scrubIndex;
+  int? _scrubStartIndex;
   double? _hoverFloatIndex;
   int? _hoverIndex;
   double _lastRailHeight = 0;
@@ -262,12 +263,20 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
       _hoverFloatIndex = null;
       _hoverIndex = null;
     });
-    if (index != null && index >= 0 && index < widget.entries.length) {
+    final start = _scrubStartIndex;
+    _scrubStartIndex = null;
+    // A drag only previews. Ending it back on the marker it started from
+    // cancels it, so the transcript does not move.
+    if (index != null &&
+        index >= 0 &&
+        index < widget.entries.length &&
+        index != start) {
       widget.onJump(widget.entries[index]);
     }
   }
 
   void _cancelScrub() {
+    _scrubStartIndex = null;
     if (_scrubIndex == null && _hoverIndex == null) return;
     setState(() {
       _scrubIndex = null;
@@ -421,6 +430,11 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
                                   details.localPosition.dy,
                                   railHeight,
                                 ),
+                                // Where the finger went down, before touch slop.
+                                onVerticalDragDown: (details) =>
+                                    _scrubStartIndex = geom.entryIndexForDy(
+                                      details.localPosition.dy,
+                                    ),
                                 onVerticalDragStart: (details) => _updateScrub(
                                   details.localPosition.dy,
                                   railHeight,

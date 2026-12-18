@@ -113,6 +113,33 @@ class MobilePushApi {
     return result;
   }
 
+  /// Opt-in reply previews (docs/push-previews.md). Older companions omit the
+  /// flag; their hints stay activity-only and the app shows an update note.
+  static bool supportsPreviews(Map<String, dynamic> capabilities) {
+    final support = capabilities['previews'];
+    return support is Map &&
+        support['schema'] == 1 &&
+        support['kinds'] is List &&
+        (support['kinds'] as List).contains('turn_done');
+  }
+
+  /// Per-generation server opt-in; a new generation always starts off.
+  Future<void> setPreviews(
+    String installation,
+    int generation,
+    bool previews,
+  ) async {
+    final response = await client.apiPost(
+      '$prefix/registrations/${Uri.encodeComponent(installation)}/previews',
+      queryParameters: _query(),
+      body: {'generation': generation, 'previews': previews},
+    );
+    if (response['generation'] != generation ||
+        response['previews'] != previews) {
+      throw const FormatException('Preview choice not confirmed.');
+    }
+  }
+
   Future<void> groupAccess(String room) async {
     if (!validIdentifier(room, maxLength: 128)) {
       throw const FormatException('Invalid room');

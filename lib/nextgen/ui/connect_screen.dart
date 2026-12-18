@@ -33,6 +33,7 @@ import 'certificate_picker.dart';
 import 'cloud_providers_page.dart';
 import 'local_runtime_screen.dart';
 import 'sign_in_web_page.dart';
+import 'gateway_label.dart';
 import 'widgets.dart';
 import '../nextgen_l10n.dart';
 
@@ -87,8 +88,11 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
   final _tailnetKey = TextEditingController();
   final _tailnetControl = TextEditingController();
   final _tailnetHostname = TextEditingController(text: 'ares-android');
+  // Gateway name (#547). Untouched, it follows the tested address.
+  final _label = TextEditingController();
+  bool _labelTouched = false;
   bool _showTailnet = false;
-  bool _tailnetEphemeral = true;
+  bool _tailnetEphemeral = false;
   String? _tailnetError;
   TailnetOnboarding? _tailnet;
   int _operation = 0;
@@ -204,6 +208,8 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           existing.deploymentToken?.isNotEmpty == true;
       _showCertificate = existing.clientCertificate != null;
       _profile = existing.gatewayProfile;
+      _label.text = existing.label;
+      _labelTouched = true;
       WidgetsBinding.instance.addPostFrameCallback((_) => _signInAgain());
     }
   }
@@ -237,6 +243,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
       _deploymentToken,
       _username,
       _password,
+      _label,
     ]) {
       c.dispose();
     }
@@ -373,6 +380,8 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
       if (!mounted || !_current(operation)) return;
       final message = error is TailnetOnboardingBusy
           ? context.l10n.ng_h1cp_cloud_err_busy
+          : error is TailnetRegistrationFailed
+          ? context.l10n.tailnet_registration_failed
           : error is FormatException
           ? context.l10n.tailnet_validation
           : context.l10n.tailnet_operation_failed;
@@ -393,6 +402,15 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     setState(() {
       _testing = false;
       _probe = result;
+      if (!_labelTouched) {
+        _label.text = ngSuggestGatewayLabel(
+          result.url,
+          widget.connManager.getConnections(),
+          fallback: result.url.uri == widget.initialAddress
+              ? widget.initialLabel
+              : null,
+        );
+      }
       if (result is ProbeAccessBlocked) _showAccess = true;
       if (result is ProbeClientCertRequired) _showCertificate = true;
       final profiles = _status?.profiles ?? const [];
@@ -474,9 +492,12 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           fleetKind: widget.fleetEnrollment
               ? (widget.initialAddress == null ? 'direct' : 'cloud')
               : null,
-          label:
-              widget.existing?.label ??
-              (url.uri == widget.initialAddress ? widget.initialLabel : null),
+          label: _label.text.trim().isNotEmpty
+              ? ngCleanGatewayLabel(_label.text)
+              : widget.existing?.label ??
+                    (url.uri == widget.initialAddress
+                        ? widget.initialLabel
+                        : null),
           username: method == 'password' ? signedInUsername : null,
           password: method == 'password' ? signedInPassword : null,
           profile: profile,
@@ -815,7 +836,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                     children: [
                       for (final a in NgAccent.values)
                         Semantics(
-                          selected: a == look.accent,
+                          selected: !look.matchSystem && a == look.accent,
                           child: IconButton(
                             tooltip: a.name,
                             onPressed: () =>
@@ -823,7 +844,7 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                             icon: CircleAvatar(
                               radius: 18,
                               backgroundColor: ngAccentSwatch(a, brightness),
-                              child: a == look.accent
+                              child: !look.matchSystem && a == look.accent
                                   ? Icon(
                                       Icons.check,
                                       size: 18,
@@ -876,12 +897,14 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
           surfaceTintColor: Colors.transparent,
           leading: _signInStep
               ? IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   icon: const Icon(Icons.arrow_back),
                   onPressed: _leaveSignIn,
                 )
               : widget.onCancel == null
               ? null
               : IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   icon: const Icon(Icons.close),
                   onPressed: () {
                     _cancelTailnet();
@@ -1580,6 +1603,9 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
                     textInputAction: TextInputAction.go,
                     onSubmitted: (_) => _passwordSignIn(),
                     suffix: IconButton(
+                      tooltip: _obscure
+                          ? ngL.ng_shell_show_password
+                          : ngL.ng_shell_hide_password,
                       icon: Icon(
                         _obscure ? Icons.visibility : Icons.visibility_off,
                         size: 20,
@@ -1662,6 +1688,9 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
               textInputAction: TextInputAction.go,
               onSubmitted: (_) => _tokenSignIn(),
               suffix: IconButton(
+                tooltip: _obscureToken
+                    ? ngL.ng_shell_show_token
+                    : ngL.ng_shell_hide_token,
                 icon: Icon(
                   _obscureToken ? Icons.visibility : Icons.visibility_off,
                   size: 20,
@@ -1678,6 +1707,24 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
             ),
           ],
         ],
+        // The gateway's name (#547), after the sign-in controls so their
+        // order is unchanged; prefilled, so it rarely needs a look.
+        const SizedBox(height: 22),
+        NgField(
+          key: const Key('ng-connect-label-field'),
+          controller: _label,
+          label: ngL.ng_shell_gateway_label,
+          hint: url.host,
+          textInputAction: TextInputAction.done,
+          onChanged: (_) => _labelTouched = true,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+          child: Text(
+            ngL.ng_shell_gateway_label_hint,
+            style: NgType.caption.copyWith(color: c.text3),
+          ),
+        ),
         if (_signInError != null) ...[
           const SizedBox(height: 16),
           Text(

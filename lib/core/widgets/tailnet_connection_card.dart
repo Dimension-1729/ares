@@ -143,6 +143,9 @@ class _TailnetConnectionCardState extends State<TailnetConnectionCard> {
         _status = status;
         _busy = false;
         if (status.isRunning) _authKey.clear();
+        if (status.lastError == 'registration_failed') {
+          _error = context.sharedL10n.tailnet_registration_failed;
+        }
       });
       widget.onConnectionChanged?.call(updated);
     } on StateError catch (error) {
@@ -209,6 +212,9 @@ class _TailnetConnectionCardState extends State<TailnetConnectionCard> {
         _stored = stored;
         _busy = false;
         if (status.isRunning) _authKey.clear();
+        if (status.lastError == 'registration_failed') {
+          _error = context.sharedL10n.tailnet_registration_failed;
+        }
       });
       if (status.isRunning) widget.onConnectionChanged?.call(updated);
     } catch (_) {

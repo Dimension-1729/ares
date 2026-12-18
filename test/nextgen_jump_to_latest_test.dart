@@ -339,9 +339,12 @@ void main() {
       );
       await t.pumpAndSettle();
 
-      // Open the find-in-transcript overlay from the top bar, then its
-      // prompt-timeline button, which carries the "Jump to latest" choice.
-      await t.tap(find.byIcon(Icons.find_in_page_outlined));
+      // Open the find-in-transcript overlay from the toolbar overflow menu,
+      // then its prompt-timeline button, which carries the "Jump to latest"
+      // choice.
+      await t.tap(find.byKey(const ValueKey('chat-tools-menu')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Find in transcript'));
       await t.pumpAndSettle();
       await t.tap(find.byIcon(Icons.format_list_numbered));
       await t.pumpAndSettle();

@@ -97,6 +97,21 @@ class SettingsBrowser extends StatefulWidget {
   final SettingsCategory? initialCategory;
   final String? initialTarget;
 
+  /// Opens the category holding item or target [id] in the enclosing
+  /// browser and scrolls to it. False when [context] has no browser or no
+  /// such item is registered (nothing changes then).
+  static bool openTarget(BuildContext context, String id) {
+    final state = context.findAncestorStateOfType<_SettingsBrowserState>();
+    if (state == null ||
+        !state._items.any(
+          (e) => e.id == id || e.targets.any((t) => t.id == id),
+        )) {
+      return false;
+    }
+    state._openTarget(id);
+    return true;
+  }
+
   @override
   State<SettingsBrowser> createState() => _SettingsBrowserState();
 }

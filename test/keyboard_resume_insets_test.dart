@@ -31,6 +31,7 @@ import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 import 'package:hermes_android/nextgen/ui/chat_view.dart';
 import 'package:hermes_android/nextgen/ui/main_page.dart';
 import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
+import 'package:hermes_android/nextgen/ui/transcript_follow.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -716,7 +717,7 @@ void main() {
       await pumpRealMainChat(tester, items: items);
 
       final scrollFinder = find.descendant(
-        of: find.byType(ListView),
+        of: find.byType(NgTranscriptListView),
         matching: find.byType(Scrollable),
       );
       final scroll = tester.state<ScrollableState>(scrollFinder.first).position;

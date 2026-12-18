@@ -258,6 +258,7 @@ internal object MobilePushBridge {
                     .put("group_rooms", groups.getJSONArray("group_rooms")).put("group_idle", groups.getBoolean("group_idle"))
                     .put("distributor", distributor).put("vapid", args["vapid"])
                     .put("revocations", revoke).put("master", args["master"])
+                    .put("previews", args["previews"] == true).put("lock_previews", args["lock_previews"] == true)
                     .put("kinds", JSONArray(args["kinds"] as List<*>))
                     .put("auto_epoch", state.optLong("auto_epoch"))
                 state.optJSONObject("auto_notifications")?.let { fresh.put("auto_notifications", it) }
@@ -289,6 +290,7 @@ internal object MobilePushBridge {
             }
             "preferences" -> {
                 state.put("master", args["master"]).put("kinds", JSONArray(args["kinds"] as List<*>))
+                    .put("previews", args["previews"] == true).put("lock_previews", args["lock_previews"] == true)
                 MobilePushStore.write(context, state)
                 // Cancel already visible hints when any kind changes as well.
                 cancelNotifications(context)
@@ -400,7 +402,8 @@ internal object MobilePushBridge {
         val hint = runCatching { JSONObject(String(message.content, Charsets.UTF_8)) }.getOrNull() ?: return
         val state = MobilePushStore.read(context)
         if (!MobilePushPolicy.valid(state, hint, instance, message.decrypted, now())) return
-        // Only these fields ever cross the process boundary. No title/session/text.
+        // Only these fields ever cross the process boundary. No title/session/text;
+        // an opt-in preview goes straight into the notification, never into state.
         val clean = JSONObject()
         listOf("schema", "event_id", "kind", "generation", "registration_nonce", "expires_at", "challenge")
             .forEach { if (hint.has(it)) clean.put(it, hint.get(it)) }
@@ -443,10 +446,25 @@ internal object MobilePushBridge {
         val intent = Intent(context, MainActivity::class.java).setAction(TAP_ACTION)
             .putExtra("mobile_push_tap", tap.toString()).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val pending = PendingIntent.getActivity(context, event.hashCode(), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val builder = if (Build.VERSION.SDK_INT >= 26) android.app.Notification.Builder(context, "hermes_mobile_push") else android.app.Notification.Builder(context)
-        manager.notify("mobile_push", event.hashCode(), builder.setSmallIcon(R.drawable.ic_stat_mobile_push)
-            .setContentTitle("Hermes").setContentText("Server activity is available. Open Hermes to check.")
-            .setVisibility(android.app.Notification.VISIBILITY_SECRET).setAutoCancel(true).setContentIntent(pending).build())
+        fun builder() = if (Build.VERSION.SDK_INT >= 26) android.app.Notification.Builder(context, "hermes_mobile_push") else android.app.Notification.Builder(context)
+        val generic = "Server activity is available. Open Hermes to check."
+        // Opt-in reply text is shown, never stored: previews off keeps the generic SECRET notice.
+        val preview = MobilePushPolicy.preview(state, hint)
+        val lockScreen = preview != null && state.optBoolean("lock_previews")
+        val notification = builder().setSmallIcon(R.drawable.ic_stat_mobile_push)
+            .setContentTitle("Hermes").setContentText(preview ?: generic)
+            .setVisibility(when {
+                preview == null -> android.app.Notification.VISIBILITY_SECRET
+                lockScreen -> android.app.Notification.VISIBILITY_PUBLIC
+                else -> android.app.Notification.VISIBILITY_PRIVATE
+            })
+            .apply {
+                if (preview != null) setStyle(android.app.Notification.BigTextStyle().bigText(preview))
+                if (preview != null && !lockScreen) setPublicVersion(builder().setSmallIcon(R.drawable.ic_stat_mobile_push)
+                    .setContentTitle("Hermes").setContentText(generic).build())
+            }
+            .setAutoCancel(true).setContentIntent(pending).build()
+        manager.notify("mobile_push", event.hashCode(), notification)
         changed()
     }
 

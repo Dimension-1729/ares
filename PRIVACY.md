@@ -75,9 +75,12 @@ network stack and an authenticated device-local loopback proxy. It does not
 use Android `VpnService`, create a system VPN, or route other apps' traffic.
 Ares restricts its proxy requests to the selected Hermes connection's host and
 port. External links, browser sign-in, WebRTC/live voice, radio and unrelated
-services do not use this transport. The node is closed when Ares is paused,
-hidden or detached and may resume with the selected connection; this is not an
-always-on background VPN.
+services do not use this transport. The node keeps running while Ares is in
+the background, so a reply still in progress keeps its connection; Android may
+still stop it, and Ares restarts it for the selected connection when you
+return. It stops when you turn Tailscale off for the connection or close Ares.
+It carries only Ares' own requests to that connection and is not an always-on
+VPN.
 
 Registration sends your auth key to the selected control service: Tailscale by
 default, or a custom control URL such as a Headscale server you configure.

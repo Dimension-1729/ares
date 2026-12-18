@@ -379,6 +379,138 @@ abstract class AppLocalizations {
   /// **'This audio could not be played. Its format or codec may not be supported, or the preview size limit was exceeded. Retry, or save or share the original file.'**
   String get attachment_audio_failed;
 
+  /// No description provided for @ng_chat_toolbar_actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat toolbar actions'**
+  String get ng_chat_toolbar_actions;
+
+  /// No description provided for @ng_chat_toolbar_actions_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which chat tools appear as icons. Other available tools remain in More chat tools.'**
+  String get ng_chat_toolbar_actions_hint;
+
+  /// Settings > Chat switch: keep room for the chat title in the chat toolbar before tool icons are placed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show chat title in the toolbar'**
+  String get ng_shell_toolbar_show_title;
+
+  /// Subtitle for the 'Show chat title in the toolbar' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps room for the title before tool icons are added. Off lets icons use that space.'**
+  String get ng_shell_toolbar_show_title_hint;
+
+  /// Settings > Chat switch: let the user choose which chat tools appear as toolbar icons. Off shows every available tool as an icon, as earlier versions did.
+  ///
+  /// In en, this message translates to:
+  /// **'Customisable chat toolbar'**
+  String get ng_shell_toolbar_customisable;
+
+  /// Subtitle for the 'Customisable chat toolbar' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the icons below. Off shows every available tool as an icon while it fits, as before.'**
+  String get ng_shell_toolbar_customisable_hint;
+
+  /// Settings > Appearance switch: icons (and their touch targets) grow with the text size setting, up to 1.3x.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale icons with text size'**
+  String get ng_shell_scale_icons;
+
+  /// Subtitle for the 'Scale icons with text size' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text also makes icons and their tap areas bigger, up to 1.3 times.'**
+  String get ng_shell_scale_icons_hint;
+
+  /// Tooltip/semantic label for the eye button that reveals a password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get ng_shell_show_password;
+
+  /// Tooltip/semantic label for the eye button that hides a revealed password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get ng_shell_hide_password;
+
+  /// Tooltip/semantic label for the eye button that reveals a token or API key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show token'**
+  String get ng_shell_show_token;
+
+  /// Tooltip/semantic label for the eye button that hides a revealed token or API key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide token'**
+  String get ng_shell_hide_token;
+
+  /// Tooltip for the star button that adds a model to the starred list.
+  ///
+  /// In en, this message translates to:
+  /// **'Star model'**
+  String get ng_shell_star_model;
+
+  /// Tooltip for the star button that removes a model from the starred list.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove star'**
+  String get ng_shell_unstar_model;
+
+  /// Tooltip for the button that unlinks a parent task from a Kanban task.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove parent link'**
+  String get ng_shell_remove_parent_link;
+
+  /// Label of the text field holding a saved gateway's display name (Add a gateway, sign-in, rename prompt).
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get ng_shell_gateway_label;
+
+  /// Helper under the gateway Name field in the connect screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in the gateway list and switcher. Only this phone uses it.'**
+  String get ng_shell_gateway_label_hint;
+
+  /// Tooltip / menu action that renames a saved gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename gateway'**
+  String get ng_shell_gateway_rename;
+
+  /// Title of the rename-gateway prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename gateway'**
+  String get ng_shell_gateway_rename_title;
+
+  /// Error under the gateway name field when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get ng_shell_gateway_label_required;
+
+  /// Warning (not an error) when another saved gateway already has the same name.
+  ///
+  /// In en, this message translates to:
+  /// **'Another gateway already has this name. You can keep it, but they will look the same.'**
+  String get ng_shell_gateway_label_duplicate;
+
+  /// Toast when renaming a saved gateway could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the new name. Try again.'**
+  String get ng_shell_gateway_rename_failed;
+
   /// No description provided for @attachment_audio_seek.
   ///
   /// In en, this message translates to:
@@ -462,6 +594,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Counts only. To steer a worker, choose Live workers in its attached parent chat.'**
   String get workers_unattached;
+
+  /// Live workers screen: the chat, its live session or the saved connection changed after the list was read.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat or connection changed since this list was read. Tap refresh to load it again.'**
+  String get ng_cards_workers_stale;
+
+  /// Live workers screen: the gateway reported a different session, profile or folder than the chat expected (identity check failed).
+  ///
+  /// In en, this message translates to:
+  /// **'The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.'**
+  String get ng_cards_workers_mismatch;
 
   /// No description provided for @slash_local_arguments.
   ///
@@ -6105,6 +6249,12 @@ abstract class AppLocalizations {
   /// **'The Tailscale settings could not be changed. No direct-network fallback was enabled.'**
   String get tailnet_operation_failed;
 
+  /// Embedded Tailscale: the control server refused to register this phone, most often because a single-use auth key was already used, or the key expired or was revoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.'**
+  String get tailnet_registration_failed;
+
   /// No description provided for @client_certificate_mtls_description.
   ///
   /// In en, this message translates to:
@@ -7959,6 +8109,12 @@ abstract class AppLocalizations {
   /// **'Check the address, VPN or Tailscale connection.'**
   String get ng_check_the_address_vpn_or_tailscale;
 
+  /// Connection check: the connection uses embedded Tailscale but the in-app node is not running, so nothing was sent over the normal network.
+  ///
+  /// In en, this message translates to:
+  /// **'Embedded Tailscale isn\'t running for this connection, so Ares didn\'t try the normal network. Start it again from Settings → Connections.'**
+  String get ng_misc_tailnet_not_running;
+
   /// No description provided for @ng_not_checked_yet.
   ///
   /// In en, this message translates to:
@@ -9561,6 +9717,54 @@ abstract class AppLocalizations {
   /// **'Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.'**
   String get ng_highlight_replies_hint;
 
+  /// No description provided for @ng_render_typeset_maths.
+  ///
+  /// In en, this message translates to:
+  /// **'Typeset maths (LaTeX)'**
+  String get ng_render_typeset_maths;
+
+  /// No description provided for @ng_render_typeset_maths_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show \$…\$ and \$\$…\$\$ in replies as formatted equations. Off shows the source as written.'**
+  String get ng_render_typeset_maths_hint;
+
+  /// No description provided for @ng_render_session_links.
+  ///
+  /// In en, this message translates to:
+  /// **'Open session links in chat'**
+  String get ng_render_session_links;
+
+  /// No description provided for @ng_render_session_links_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make @session: mentions and session links in replies tappable. They open only on this gateway and profile.'**
+  String get ng_render_session_links_hint;
+
+  /// Toast when a tapped session link names another server profile. The app never switches profile on its own. profile is the raw profile name.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is in the {profile} profile. Switch to that profile to open it.'**
+  String ng_render_session_other_profile(String profile);
+
+  /// No description provided for @ng_render_session_not_available.
+  ///
+  /// In en, this message translates to:
+  /// **'This session isn\'t available yet. If it\'s still running, try again when it finishes.'**
+  String get ng_render_session_not_available;
+
+  /// No description provided for @ng_scroll_reply_start_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the start of new replies in view'**
+  String get ng_scroll_reply_start_title;
+
+  /// No description provided for @ng_scroll_reply_start_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'While a reply streams, stop following it once its first line reaches the top, so it reads from the start. Off follows replies to the end.'**
+  String get ng_scroll_reply_start_hint;
+
   /// No description provided for @ng_bubbles_title.
   ///
   /// In en, this message translates to:
@@ -10395,6 +10599,18 @@ abstract class AppLocalizations {
   /// **'Accent'**
   String get ng_accent;
 
+  /// Accent picker entry: use the device's wallpaper / system accent colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Match system'**
+  String get ng_misc_accent_match_system;
+
+  /// Shown under the accent picker when the device offers no system/wallpaper colour, so Match system cannot be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Match system isn\'t available here: this device doesn\'t share a system colour, so the default accent is used.'**
+  String get ng_misc_accent_match_system_unavailable;
+
   /// No description provided for @ng_pure_black.
   ///
   /// In en, this message translates to:
@@ -10965,6 +11181,12 @@ abstract class AppLocalizations {
   /// **'Starting…'**
   String get ng_subagent_starting;
 
+  /// Subagent dock row: the parent transcript reported this delegation finished, but no live status source confirmed it.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished · status unverified, live status unavailable'**
+  String get ng_cards_subagent_status_unverified;
+
   /// No description provided for @ng_subagent_running.
   ///
   /// In en, this message translates to:
@@ -11078,6 +11300,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keeps the connection open in the background until the reply finishes, with a quiet notification'**
   String get ng_keep_running_hint;
+
+  /// Settings > Background work: row that opens the server push setup under Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications when Ares is closed'**
+  String get ng_misc_push_shortcut_title;
+
+  /// Settings > Background work: explains that the keep-alive switch only covers a reply in progress and that push setup lives under Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'The switch above only keeps a reply you started running. To be notified after Ares is closed, set up server push under Notifications.'**
+  String get ng_misc_push_shortcut_hint;
 
   /// No description provided for @ng_battery_settings.
   ///
@@ -13479,6 +13713,60 @@ abstract class AppLocalizations {
   /// **'{provider} TTS error (HTTP {status})'**
   String voice_direct_tts_error(String provider, String status);
 
+  /// No description provided for @ng_voice_tts_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} did not answer within {seconds}s, so read aloud stopped'**
+  String ng_voice_tts_timeout(String provider, String seconds);
+
+  /// No description provided for @ng_voice_tts_unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach {provider} for read aloud. Check this device\'s connection.'**
+  String ng_voice_tts_unreachable(String provider);
+
+  /// No description provided for @ng_voice_tts_key_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} rejected the voice API key (HTTP {status}). Check the key on your Hermes server.'**
+  String ng_voice_tts_key_rejected(String provider, String status);
+
+  /// No description provided for @ng_voice_tts_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} is limiting voice requests (HTTP 429). Try again in a moment.'**
+  String ng_voice_tts_rate_limited(String provider);
+
+  /// No description provided for @ng_voice_stream_segments_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start speaking sooner'**
+  String get ng_voice_stream_segments_title;
+
+  /// No description provided for @ng_voice_stream_segments_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read long replies in segments, so playback starts while the rest is still being prepared'**
+  String get ng_voice_stream_segments_subtitle;
+
+  /// No description provided for @ng_voice_highlight_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight the sentence being read'**
+  String get ng_voice_highlight_title;
+
+  /// No description provided for @ng_voice_highlight_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'While a long reply is read aloud, show the part being read under it'**
+  String get ng_voice_highlight_subtitle;
+
+  /// No description provided for @ng_voice_segment_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {current} of {total}'**
+  String ng_voice_segment_progress(String current, String total);
+
   /// No description provided for @ng_wake_status_listening.
   ///
   /// In en, this message translates to:
@@ -14150,6 +14438,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The connection changed. Reopen this chat to see live card status.'**
   String get ng_kanban_block_stale;
+
+  /// Tooltip for the x on the Kanban-unavailable notice in a chat: hides it for this chat until the reason changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this notice for this chat'**
+  String get ng_cards_kanban_notice_dismiss;
+
+  /// Settings switch title: show a line in chats when Kanban card status cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn when Kanban is unavailable'**
+  String get ng_cards_kanban_notice_setting_title;
+
+  /// Settings switch subtitle for ng_cards_kanban_notice_setting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a line in chats explaining why Kanban card status is not live.'**
+  String get ng_cards_kanban_notice_setting_subtitle;
+
+  /// Settings switch title: list chats waiting for the user first in the sessions sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show chats that need you first'**
+  String get ng_sidebar_attention_first_title;
+
+  /// Settings switch subtitle for ng_sidebar_attention_first_title.
+  ///
+  /// In en, this message translates to:
+  /// **'In the sidebar, list chats waiting for an approval or an answer first and say what each one needs.'**
+  String get ng_sidebar_attention_first_subtitle;
 
   /// No description provided for @ng_bots_tab_roster.
   ///
@@ -27186,6 +27504,48 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get ng_connector_refresh;
 
+  /// No description provided for @ng_push_previews_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show message previews in notifications'**
+  String get ng_push_previews_title;
+
+  /// No description provided for @ng_push_previews_off_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications only say there is new activity, without any message text.'**
+  String get ng_push_previews_off_hint;
+
+  /// No description provided for @ng_push_previews_on_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications show up to 240 characters of each finished reply. Only your Hermes server and this phone can read the text.'**
+  String get ng_push_previews_on_hint;
+
+  /// No description provided for @ng_push_previews_lock_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show previews on the lock screen'**
+  String get ng_push_previews_lock_title;
+
+  /// No description provided for @ng_push_previews_lock_off_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock screen only shows that there is new activity.'**
+  String get ng_push_previews_lock_off_hint;
+
+  /// No description provided for @ng_push_previews_lock_on_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who can see your lock screen can read the previews.'**
+  String get ng_push_previews_lock_on_hint;
+
+  /// No description provided for @ng_push_previews_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Message previews need server push paired with this connection, from a server that supports them. Pair above, or update the server push plugin.'**
+  String get ng_push_previews_unavailable;
+
   /// No description provided for @ng_connector_relay.
   ///
   /// In en, this message translates to:
@@ -29159,6 +29519,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'agent browser webview preview click type automate'**
   String get ng_agent_browser_search_terms;
+
+  /// No description provided for @ng_auto_notifications_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Android Auto message notifications'**
+  String get ng_auto_notifications_title;
+
+  /// No description provided for @ng_auto_notifications_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'While Android Auto is connected, replies are sent to the car to be read aloud, with voice reply, even when Ares is open on this phone.'**
+  String get ng_auto_notifications_hint;
+
+  /// No description provided for @ng_auto_notifications_search_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'android auto car driving messages read aloud voice reply notifications'**
+  String get ng_auto_notifications_search_terms;
 
   /// No description provided for @ng_agent_browser_settings_desc.
   ///
@@ -36068,6 +36446,12 @@ abstract class AppLocalizations {
   /// **'Chats or tasks are still running on your server or Voice service.'**
   String get maintenance_ux_reason_busy;
 
+  /// Server update: why a queued update is still waiting. Hermes on the server is restarting (or between processes); the update starts once it is back and idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is restarting on your server. The update waits until it is back and nothing is running.'**
+  String get maintenance_ux_reason_restarting;
+
   /// No description provided for @maintenance_ux_reason_other_gateway.
   ///
   /// In en, this message translates to:
@@ -36745,6 +37129,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.'**
   String get whats_new_538_quota_booster;
+
+  /// No description provided for @maint_queue_cta_run_when_idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run when idle'**
+  String get maint_queue_cta_run_when_idle;
+
+  /// No description provided for @maint_queue_cta_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel queued update'**
+  String get maint_queue_cta_cancel;
+
+  /// No description provided for @maint_queue_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Run update when idle?'**
+  String get maint_queue_confirm_title;
+
+  /// No description provided for @maint_queue_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Ares will check every 5 minutes and install the update once nothing is running (your gateway will restart briefly). If the update fails its check, it rolls back automatically. The queue expires after 7 days and removes itself afterwards.'**
+  String get maint_queue_confirm_body;
+
+  /// No description provided for @maint_queue_confirm_cancel_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel queued update?'**
+  String get maint_queue_confirm_cancel_title;
+
+  /// No description provided for @maint_queue_confirm_cancel_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the scheduled update job from your server? Nothing has been stopped or changed.'**
+  String get maint_queue_confirm_cancel_body;
+
+  /// No description provided for @maint_queue_voice_checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Also pause my idle Voice service when updating, then restart it afterwards'**
+  String get maint_queue_voice_checkbox;
+
+  /// No description provided for @maint_queue_badge_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for idle'**
+  String get maint_queue_badge_waiting;
+
+  /// No description provided for @maint_queue_badge_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating now'**
+  String get maint_queue_badge_running;
+
+  /// No description provided for @maint_queue_badge_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued update failed'**
+  String get maint_queue_badge_failed;
+
+  /// No description provided for @maint_queue_badge_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue expired'**
+  String get maint_queue_badge_expired;
+
+  /// No description provided for @maint_queue_badge_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue cancelled'**
+  String get maint_queue_badge_cancelled;
+
+  /// No description provided for @maint_queue_waiting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the server to be idle'**
+  String get maint_queue_waiting_title;
+
+  /// No description provided for @maint_queue_waiting_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is checking every 5 minutes and will install the update automatically once nothing is running, then remove this job.'**
+  String get maint_queue_waiting_body;
+
+  /// No description provided for @maint_queue_running_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is idle and installing the update now. Check status again in a moment.'**
+  String get maint_queue_running_body;
+
+  /// No description provided for @maint_queue_last_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked: {time}'**
+  String maint_queue_last_checked(String time);
+
+  /// No description provided for @maint_queue_waiting_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting because: {reason}'**
+  String maint_queue_waiting_reason(String reason);
+
+  /// No description provided for @maint_queue_expires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {time}'**
+  String maint_queue_expires(String time);
+
+  /// No description provided for @maint_queue_outcome_done.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update finished automatically and removed its scheduled job.'**
+  String get maint_queue_outcome_done;
+
+  /// No description provided for @maint_queue_outcome_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update stopped and removed its scheduled job. {reason}'**
+  String maint_queue_outcome_failed(String reason);
+
+  /// No description provided for @maint_queue_outcome_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update expired after 7 days without finding an idle window and removed its scheduled job. Nothing was changed.'**
+  String get maint_queue_outcome_expired;
+
+  /// No description provided for @maint_queue_outcome_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The queued update was cancelled and its scheduled job was removed. Nothing was changed.'**
+  String get maint_queue_outcome_cancelled;
+
+  /// No description provided for @maint_queue_details_state.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue state'**
+  String get maint_queue_details_state;
+
+  /// What's new item for 5.3.9: Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.
+  ///
+  /// In en, this message translates to:
+  /// **'Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.'**
+  String get whats_new_539_run_when_idle;
+
+  /// Sidebar shortcut setting: Sidebar shortcuts
+  ///
+  /// In en, this message translates to:
+  /// **'Sidebar shortcuts'**
+  String get ng_sidebar_shortcuts_title;
+
+  /// Sidebar shortcut setting: Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar.'**
+  String get ng_sidebar_shortcuts_subtitle;
+
+  /// Sidebar shortcut setting: Change shortcut
+  ///
+  /// In en, this message translates to:
+  /// **'Change shortcut'**
+  String get ng_sidebar_shortcuts_change;
+
+  /// Sidebar shortcut setting: More and Settings always stay in the sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'More and Settings always stay in the sidebar.'**
+  String get ng_sidebar_shortcuts_fixed;
+
+  /// Sidebar shortcut setting: Reset to default
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get ng_sidebar_shortcuts_reset;
+
+  /// Sidebar shortcut setting: Shortcut {number}
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut {number}'**
+  String ng_sidebar_shortcuts_slot(int number);
+
+  /// Settings > Appearance switch: show each message the assistant sends between tool calls in its own bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate bubble for each message'**
+  String get ng_bubbles_setting_title;
+
+  /// Settings > Appearance: explanation under the separate-bubble switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show each message the assistant sends between tool calls in its own bubble, with its own Copy. Copy all stays in the reply\'s ⋯ menu.'**
+  String get ng_bubbles_setting_subtitle;
+
+  /// Reply overflow menu item: copy the whole assistant turn (every message) to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get ng_bubbles_copy_all;
+
+  /// Tooltip for the assistant reply overflow (⋯) button.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get ng_bubbles_more_actions;
+
+  /// Tooltip for the assistant reply action that opens the emoji reaction strip.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get ng_bubbles_react;
+
+  /// Name of the 👍 reaction (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs up'**
+  String get ng_bubbles_reaction_thumbs_up;
+
+  /// Name of the 👎 reaction (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbs down'**
+  String get ng_bubbles_reaction_thumbs_down;
+
+  /// Name of the ✅ reaction: the reply resolved the request (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ng_bubbles_reaction_done;
+
+  /// Name of the 👀 reaction: parked, will look at it (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at it'**
+  String get ng_bubbles_reaction_looking;
+
+  /// Name of the ❓ reaction: please explain again (tooltip and screen-reader label).
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get ng_bubbles_reaction_question;
+
+  /// What's new item for 5.3.10: Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.'**
+  String get whats_new_5310_sidebar_shortcuts;
+
+  /// What's new item for 5.3.10: Run when idle now appears for servers whose dashboard needs sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Run when idle now appears for servers whose dashboard needs sign-in.'**
+  String get whats_new_5310_run_when_idle_sign_in;
+
+  /// What's new item for 5.4.0: Chat toolbar: choose which actions show as icons in Settings › Chat. Until you choose, they all sit in the menu; you can switch the old layout back on there too.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat toolbar: choose which actions show as icons in Settings › Chat. Until you choose, they all sit in the menu; you can switch the old layout back on there too.'**
+  String get whats_new_540_toolbar;
+
+  /// What's new item for 5.4.0: Server push notifications no longer show message text unless you turn on message previews in Settings › Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Server push notifications can show the start of a reply. Turn message previews off, or allow them on the lock screen, in Settings › Notifications.'**
+  String get whats_new_540_push_previews;
+
+  /// What's new item for 5.4.0: Replies no longer flicker while they stream, and a new reply stops at its first line with a Jump to latest button (Settings › Chat).
+  ///
+  /// In en, this message translates to:
+  /// **'Replies no longer flicker while they stream, and a new reply stops at its first line with a Jump to latest button (Settings › Chat).'**
+  String get whats_new_540_scroll;
+
+  /// What's new item for 5.4.0: Optional separate bubble for each message in a reply (Settings › Appearance), and emoji reactions now sit behind one React button.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional separate bubble for each message in a reply (Settings › Appearance), and emoji reactions now sit behind one React button.'**
+  String get whats_new_540_bubbles;
+
+  /// What's new item for 5.4.0: Read aloud starts sooner on long replies, can be paused and resumed, highlights the sentence being read, and says why it failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud starts sooner on long replies, can be paused and resumed, highlights the sentence being read, and says why it failed.'**
+  String get whats_new_540_read_aloud;
+
+  /// What's new item for 5.4.0: Questions from Hermes stay on screen until you answer them, and subagent cards and Live workers no longer get stuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions from Hermes stay on screen until you answer them, and subagent cards and Live workers no longer get stuck.'**
+  String get whats_new_540_questions;
+
+  /// What's new item for 5.4.0: Replies that only say [SILENT] are hidden. New switches for typeset maths and for session links in chat (Settings › Chat).
+  ///
+  /// In en, this message translates to:
+  /// **'Replies that only say [SILENT] are hidden. New switches for typeset maths and for session links in chat (Settings › Chat).'**
+  String get whats_new_540_render;
+
+  /// What's new item for 5.4.0: New Match system accent, larger touch targets, an option to scale icons with text size, and you can rename saved gateways.
+  ///
+  /// In en, this message translates to:
+  /// **'New Match system accent, larger touch targets, an option to scale icons with text size, and you can rename saved gateways.'**
+  String get whats_new_540_look;
+
+  /// What's new item for 5.4.0: Connections that use built-in Tailscale now connect for chat and voice, and the Kanban unavailable notice can be dismissed or turned off. Shown on Android only (built-in Tailscale is Android-only).
+  ///
+  /// In en, this message translates to:
+  /// **'Connections that use built-in Tailscale now connect for chat and voice, and the Kanban unavailable notice can be dismissed or turned off.'**
+  String get whats_new_540_tailnet;
+
+  /// What's new item for 5.4.0: While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications). Shown on Android only.
+  ///
+  /// In en, this message translates to:
+  /// **'While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications).'**
+  String get whats_new_540_car;
+
+  /// What's new item for 5.4.1: Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.'**
+  String get whats_new_541_server_update_retry;
+
+  /// Tooltip of the button in a group chat header that opens the popup listing the group's tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tasks'**
+  String get room_tasks_open;
+
+  /// Title of the popup listing a group chat's tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks in this group'**
+  String get room_tasks_title;
+
+  /// Section heading for assigned tasks that are not blocked and not finished.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get room_tasks_section_open;
+
+  /// Menu heading and tooltip: choose an agent for an unassigned task.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to'**
+  String get room_tasks_assign;
+
+  /// Menu heading, tooltip and confirm button: move a task to a different agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reassign to'**
+  String get room_tasks_reassign;
+
+  /// Confirmation text before reassigning a task that an agent is currently working on.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is running. Reassigning stops the current agent\'s work on it and hands the task to the new agent.'**
+  String get room_tasks_reassign_running;
+
+  /// Shows which agent a task is assigned to. {name} is the agent's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to {name}'**
+  String room_tasks_assigned_to(String name);
+
+  /// Confirmation after a task was assigned. {name} is the agent's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Now assigned to {name}.'**
+  String room_tasks_assigned_ok(String name);
+
+  /// Shown in the assign menu when there is nobody to assign the task to.
+  ///
+  /// In en, this message translates to:
+  /// **'No other agents in this group can take this task'**
+  String get room_tasks_no_agents;
+
+  /// Label above the reason an agent gave for blocking a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it\'s blocked'**
+  String get room_tasks_block_reason;
+
+  /// Shown when a blocked task has no block reason.
+  ///
+  /// In en, this message translates to:
+  /// **'No reason was given.'**
+  String get room_tasks_no_reason;
+
+  /// Hint in the text field where the user answers a blocked task.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resolution or decision'**
+  String get room_tasks_note_hint;
+
+  /// Hint in the text field where the user answers a blocked task. {name} is the assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resolution or decision for {name}'**
+  String room_tasks_note_hint_for(String name);
+
+  /// Helper text under the resolution field of a blocked task.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is added to the task. The assigned agent reads it when the task resumes.'**
+  String get room_tasks_note_explain;
+
+  /// Helper text under the resolution field when the blocked task has no assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is assigned. Assign an agent so your answer reaches someone.'**
+  String get room_tasks_blocked_unassigned;
+
+  /// Button: add the answer to the task but leave it blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Send, keep blocked'**
+  String get room_tasks_send_only;
+
+  /// Button: add the answer to the task and unblock it so the agent resumes.
+  ///
+  /// In en, this message translates to:
+  /// **'Send and unblock'**
+  String get room_tasks_send_unblock;
+
+  /// Button: unblock the task without adding an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get room_tasks_unblock;
+
+  /// Confirmation after a task was unblocked without an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblocked.'**
+  String get room_tasks_unblocked;
+
+  /// Confirmation after an answer was added but the task was left blocked. {name} is the assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {name}. The task is still blocked.'**
+  String room_tasks_sent_only(String name);
+
+  /// Confirmation after an answer was added to an unassigned task that was left blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the task. It is still blocked.'**
+  String get room_tasks_sent_only_unassigned;
+
+  /// Confirmation after an answer was added and the task was unblocked. {name} is the assigned agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {name} and unblocked.'**
+  String room_tasks_sent_unblocked(String name);
+
+  /// Confirmation after an answer was added to an unassigned task and it was unblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the task and unblocked.'**
+  String get room_tasks_sent_unblocked_unassigned;
+
+  /// Error when the answer was stored but unblocking failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer was saved, but the task could not be unblocked. Tap again to retry; it will not be sent twice.'**
+  String get room_tasks_sent_not_unblocked;
+
+  /// Shown when someone else already unblocked the task.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is no longer blocked. Nothing was sent.'**
+  String get room_tasks_no_longer_blocked;
+
+  /// Generic failure for a task action in the group tasks popup.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Nothing was changed.'**
+  String get room_tasks_action_failed;
+
+  /// What's new item for 5.5.0: Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.'**
+  String get whats_new_550_group_tasks;
+
+  /// What's New 5.5.1 (phones and tablets with built-in Tailscale only): a failed first server check keeps the device's tailnet identity so a retry needs no new auth key; the connection stays up in the background; a refused key is reported. Keep 'Tailscale', 'tailnet' and 'Ares' untranslated. Do not name any operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
+  String get whats_new_551_tailscale;
+
+  /// What's new item for 5.5.0: Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked "Asking you". You can turn the mark off in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.'**
+  String get whats_new_550_asks_you;
+
+  /// What's new item for 5.5.0: Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.'**
+  String get whats_new_550_groups_profiles;
+
+  /// What's new item for 5.5.0: Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.'**
+  String get whats_new_550_local_hermes;
+
+  /// Label on a message that asks the reader a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking you'**
+  String get ng_message_asks_you;
+
+  /// Appearance setting that highlights messages which need the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight messages that ask you'**
+  String get ng_asks_you_highlight;
+
+  /// Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks a reply that needs a decision or is waiting on you.'**
+  String get ng_asks_you_highlight_summary;
 }
 
 class _AppLocalizationsDelegate

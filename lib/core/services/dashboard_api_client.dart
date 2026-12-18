@@ -736,10 +736,14 @@ class DashboardApiClient extends ApiClient {
   Future<ApiHealthCheckResult> checkHealth() async {
     final status = Uri.parse('${dashboard.baseUrl}/api/status');
     try {
-      final probe = await GatewayProbe().probe(
-        GatewayUrl.parse(dashboard.baseUrl),
-        customHeaders: dashboard.customHeaders,
-      );
+      // Same transport as every other dashboard call (embedded Tailscale).
+      final probe =
+          await GatewayProbe(
+            clientFactory: (_) => dashboard.createTransportClient(),
+          ).probe(
+            GatewayUrl.parse(dashboard.baseUrl),
+            customHeaders: dashboard.customHeaders,
+          );
       if (probe is! ProbeReachable) {
         return ApiHealthCheckResult.httpFailure(status, 503);
       }

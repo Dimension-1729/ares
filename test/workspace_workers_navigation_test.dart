@@ -235,9 +235,19 @@ void main() {
             expect(peer.calls('session.steer'), isEmpty);
             expect(peer.calls('prompt.submit'), isEmpty);
             ConnectionMutationBarrier.begin([c.id]).release();
+            // An edited account is a changed connection, not a dropped
+            // socket: it says so (#451).
             await visible(
               tester,
+              find.text(
+                lookupAppLocalizations(
+                  const Locale('en'),
+                ).ng_cards_workers_stale,
+              ),
+            );
+            expect(
               find.text('The gateway connection dropped. Try again.'),
+              findsNothing,
             );
             expect(find.text('Task second'), findsNothing);
           } finally {

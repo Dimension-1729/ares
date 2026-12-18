@@ -1,5 +1,5 @@
-// Experimental iOS Local Hermes build configuration.
-// Never included by default Debug/Profile/Release App Store configurations.
+// Bundled iOS Local Hermes configuration shared by standard and legacy flavors.
+// The default Runner configurations intentionally include this file.
 ARCHS = arm64
 ARES_LOCAL_RUNTIME_ENABLED = 1
 ARES_IOS_LOCAL_CACHE = /Volumes/Storage/Hermes/workspace/ares-ios-local-cache

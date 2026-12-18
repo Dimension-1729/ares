@@ -168,6 +168,80 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تشغيل هذا الصوت. قد يكون التنسيق أو الترميز غير مدعوم، أو تم تجاوز حد حجم المعاينة. أعد المحاولة أو احفظ الملف الأصلي أو شاركه.';
 
   @override
+  String get ng_chat_toolbar_actions => 'أدوات شريط المحادثة';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'اختر الأدوات التي تظهر كأيقونات. تبقى الأدوات الأخرى المتاحة في القائمة.';
+
+  @override
+  String get ng_shell_toolbar_show_title =>
+      'إظهار عنوان المحادثة في شريط الأدوات';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'يحتفظ بمساحة للعنوان قبل إضافة أيقونات الأدوات. عند الإيقاف تستخدم الأيقونات هذه المساحة.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'شريط أدوات محادثة قابل للتخصيص';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'اختر الأيقونات أدناه. عند الإيقاف تظهر كل أداة متاحة كأيقونة ما دامت المساحة تسمح، كما في السابق.';
+
+  @override
+  String get ng_shell_scale_icons => 'تكبير الأيقونات مع حجم النص';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'النص الأكبر يكبّر أيضًا الأيقونات ومناطق النقر عليها، حتى 1.3 مرة.';
+
+  @override
+  String get ng_shell_show_password => 'إظهار كلمة المرور';
+
+  @override
+  String get ng_shell_hide_password => 'إخفاء كلمة المرور';
+
+  @override
+  String get ng_shell_show_token => 'إظهار الرمز المميز';
+
+  @override
+  String get ng_shell_hide_token => 'إخفاء الرمز المميز';
+
+  @override
+  String get ng_shell_star_model => 'تمييز النموذج بنجمة';
+
+  @override
+  String get ng_shell_unstar_model => 'إزالة النجمة';
+
+  @override
+  String get ng_shell_remove_parent_link => 'إزالة ربط المهمة الأصل';
+
+  @override
+  String get ng_shell_gateway_label => 'الاسم';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'يظهر في قائمة البوابات ومبدّلها. يستخدمه هذا الهاتف فقط.';
+
+  @override
+  String get ng_shell_gateway_rename => 'إعادة تسمية البوابة';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'إعادة تسمية البوابة';
+
+  @override
+  String get ng_shell_gateway_label_required => 'أدخل اسمًا';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'توجد بوابة أخرى بهذا الاسم. يمكنك الإبقاء عليه، لكنهما ستبدوان متشابهتين.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'تعذّر حفظ الاسم الجديد. حاول مرة أخرى.';
+
+  @override
   String get attachment_audio_seek => 'موضع الصوت';
 
   @override
@@ -218,6 +292,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get workers_unattached =>
       'أعداد فقط. لتوجيه عامل، اختر «العمّال النشطون» في المحادثة الأم المرتبط بها.';
+
+  @override
+  String get ng_cards_workers_stale =>
+      'تغيّرت الدردشة أو الاتصال منذ قراءة هذه القائمة. اضغط على التحديث لتحميلها مجددًا.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'أبلغت البوابة عن جلسة أو ملف تعريف أو مجلد مختلف لهذه الدردشة. اضغط على التحديث؛ وإذا تكرر ذلك، فأعد فتح الدردشة.';
 
   @override
   String get slash_local_arguments =>
@@ -3599,6 +3681,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تغيير إعدادات Tailscale. لم يتم تفعيل أي رجوع إلى الشبكة المباشرة.';
 
   @override
+  String get tailnet_registration_failed =>
+      'لم يقبل Tailscale هذا الهاتف. ربما استُخدم مفتاح المصادقة من قبل، أو انتهت صلاحيته أو أُلغي. أنشئ مفتاحًا جديدًا في لوحة إدارة Tailscale وحاول مرة أخرى.';
+
+  @override
   String get client_certificate_mtls_description =>
       'قدّم شهادة عندما يتطلب وكيل HTTPS مصادقة متبادلة باستخدام TLS.';
 
@@ -4742,6 +4828,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تحقّق من العنوان أو من اتصال VPN أو Tailscale.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'خدمة Tailscale المدمجة لا تعمل لهذا الاتصال، لذا لم يحاول Ares استخدام الشبكة العادية. شغّلها مجددًا من الإعدادات ← الاتصالات.';
+
+  @override
   String get ng_not_checked_yet => 'لم يجرِ التحقق بعد.';
 
   @override
@@ -5691,6 +5781,36 @@ class AppLocalizationsAr extends AppLocalizations {
       'تمييز الردود والتحديثات غير المقروءة. تبقى طلبات الإدخال أو الموافقة ومؤشرات التشغيل ظاهرة.';
 
   @override
+  String get ng_render_typeset_maths => 'تنسيق المعادلات الرياضية (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'اعرض ‎\$…\$‎ و‎\$\$…\$\$‎ في الردود كمعادلات منسّقة. عند الإيقاف يظهر النص المصدر كما هو.';
+
+  @override
+  String get ng_render_session_links => 'فتح روابط الجلسات في المحادثة';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'اجعل إشارات ‎@session:‎ وروابط الجلسات في الردود قابلة للنقر. تُفتح على هذه البوابة وهذا الملف الشخصي فقط.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'هذه الجلسة في الملف الشخصي $profile. انتقل إلى ذلك الملف لفتحها.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'هذه الجلسة غير متاحة بعد. إذا كانت لا تزال قيد التشغيل، فحاول مرة أخرى عند انتهائها.';
+
+  @override
+  String get ng_scroll_reply_start_title => 'إبقاء بداية الردود الجديدة ظاهرة';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'أثناء بث الرد، يتوقف التمرير عن متابعته عندما يصل سطره الأول إلى الأعلى، لتقرأه من بدايته. عند الإيقاف تتابع الشاشة الردود حتى نهايتها.';
+
+  @override
   String get ng_bubbles_title => 'فقاعات الوكلاء';
 
   @override
@@ -6163,6 +6283,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_accent => 'لون التمييز';
 
   @override
+  String get ng_misc_accent_match_system => 'مطابقة النظام';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'خيار مطابقة النظام غير متاح هنا: هذا الجهاز لا يوفّر لون نظام، لذا يُستخدم لون التمييز الافتراضي.';
+
+  @override
   String get ng_pure_black => 'أسود خالص';
 
   @override
@@ -6520,6 +6647,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_subagent_starting => 'جارٍ البدء…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'انتهى · الحالة غير مؤكدة، الحالة المباشرة غير متاحة';
+
+  @override
   String get ng_subagent_running => 'قيد التشغيل';
 
   @override
@@ -6595,6 +6726,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       'يبقى الاتصال مفتوحًا في الخلفية حتى يكتمل الردّ، ويظهر إشعار صامت خلال ذلك';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'الإشعارات عندما يكون Ares مغلقًا';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'المفتاح أعلاه يُبقي فقط ردًا بدأته قيد التشغيل. لتلقي الإشعارات بعد إغلاق Ares، فعّل الإشعارات من الخادم ضمن الإشعارات.';
 
   @override
   String get ng_battery_settings => 'تحسين استهلاك البطارية';
@@ -8012,6 +8150,45 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return 'لم يستجب $provider خلال $seconds ث، لذا توقفت القراءة بصوت عالٍ';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'تعذّر الوصول إلى $provider للقراءة بصوت عالٍ. تحقّق من اتصال هذا الجهاز.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return 'رفض $provider مفتاح واجهة برمجة الصوت (HTTP $status). تحقّق من المفتاح على خادم Hermes.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return 'يحدّ $provider من طلبات الصوت حاليًا (HTTP 429). حاول مرة أخرى بعد قليل.';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => 'البدء بالتحدث أسرع';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'قراءة الردود الطويلة على أجزاء، ليبدأ التشغيل بينما يُجهَّز الباقي';
+
+  @override
+  String get ng_voice_highlight_title => 'تمييز الجملة التي تُقرأ';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'أثناء قراءة رد طويل بصوت عالٍ، اعرض الجزء الذي يُقرأ أسفله';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'الجزء $current من $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'جارٍ الاستماع (\"$phrase\")';
   }
@@ -8433,6 +8610,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'تغيّر الاتصال. أعد فتح هذه المحادثة لعرض الحالة المباشرة للبطاقات.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => 'إخفاء هذا التنبيه لهذه الدردشة';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'التنبيه عند عدم توفر Kanban';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'عرض سطر في الدردشات يشرح سبب عدم تحديث حالة بطاقات Kanban مباشرة.';
+
+  @override
+  String get ng_sidebar_attention_first_title =>
+      'عرض المحادثات التي تحتاج إليك أولاً';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'في الشريط الجانبي، اعرض أولاً المحادثات التي تنتظر موافقة أو إجابة مع بيان ما تحتاجه كل منها.';
 
   @override
   String get ng_bots_tab_roster => 'قائمة البوتات';
@@ -16613,6 +16809,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => 'إظهار معاينات الرسائل في الإشعارات';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'تشير الإشعارات فقط إلى وجود نشاط جديد، دون أي نص للرسالة.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'تعرض الإشعارات حتى 240 حرفًا من كل رد مكتمل. لا يمكن قراءة النص إلا لخادم Hermes الخاص بك وهذا الهاتف.';
+
+  @override
+  String get ng_push_previews_lock_title => 'إظهار المعاينات على شاشة القفل';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'تعرض شاشة القفل فقط وجود نشاط جديد.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'يمكن لأي شخص يرى شاشة القفل قراءة المعاينات.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'تحتاج معاينات الرسائل إلى إشعارات خادم مقترنة بهذا الاتصال، من خادم يدعمها. أكمل الاقتران أعلاه، أو حدّث إضافة إشعارات الخادم.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -17830,6 +18052,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ng_agent_browser_search_terms =>
       'متصفح الوكيل webview معاينة نقر كتابة أتمتة';
+
+  @override
+  String get ng_auto_notifications_title => 'إشعارات الرسائل في Android Auto';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'أثناء اتصال Android Auto، تُرسَل الردود إلى السيارة لتُقرأ بصوت عالٍ مع إمكانية الرد صوتيًا، حتى عندما يكون Ares مفتوحًا على هذا الهاتف.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto سيارة قيادة رسائل قراءة بصوت عال رد صوتي إشعارات';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -22065,6 +22298,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا تزال هناك دردشات أو مهام قيد التشغيل على خادمك أو خدمة Voice.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'يُعاد تشغيل Hermes على خادمك. ينتظر التحديث حتى يعود ولا يكون هناك شيء قيد التشغيل.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'تعمل عملية بوابة أخرى على هذا الخادم.';
 
@@ -22488,4 +22725,324 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'معزّز الحصة: يستطيع خادمك التبديل إلى نموذج اشتراك ستُعاد حصته قريبًا، وتشغيله بجهد مرتفع حتى تنفد الحصة أو تُعاد، ثم العودة إلى النموذج السابق. اضبطه من «المزيد» ثم «إضافات الخادم»، وراقبه أو أوقفه مؤقتًا من صفحة «النماذج».';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'تشغيل عند الخمول';
+
+  @override
+  String get maint_queue_cta_cancel => 'إلغاء التحديث المجدول';
+
+  @override
+  String get maint_queue_confirm_title => 'تشغيل التحديث عند الخمول؟';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'سيتحقق Ares كل 5 دقائق ويثبت التحديث بمجرد عدم وجود أي عمل قيد التشغيل (سيُعاد تشغيل البوابة لفترة وجيزة). إذا فشل فحص التحديث، فسيتم التراجع تلقائياً. تنتهي صلاحية قائمة الانتظار بعد 7 أيام وتزيل نفسها بعد ذلك.';
+
+  @override
+  String get maint_queue_confirm_cancel_title => 'إلغاء التحديث المجدول؟';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'هل تريد إزالة مهمة التحديث المجدولة من الخادم؟ لم يتم إيقاف أو تغيير أي شيء.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'إيقاف خدمة Voice الخاملة مؤقتاً أثناء التحديث، ثم إعادة تشغيلها بعد ذلك';
+
+  @override
+  String get maint_queue_badge_waiting => 'بانتظار الخمول';
+
+  @override
+  String get maint_queue_badge_running => 'جارٍ التحديث الآن';
+
+  @override
+  String get maint_queue_badge_failed => 'فشل التحديث المجدول';
+
+  @override
+  String get maint_queue_badge_expired => 'انتهت صلاحية القائمة';
+
+  @override
+  String get maint_queue_badge_cancelled => 'تم إلغاء القائمة';
+
+  @override
+  String get maint_queue_waiting_title => 'بانتظار أن يصبح الخادم خاملاً';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'يتحقق الخادم كل 5 دقائق وسيثبت التحديث تلقائياً بمجرد عدم وجود أي مهام قيد التشغيل، ثم يزيل هذه المهمة.';
+
+  @override
+  String get maint_queue_running_body =>
+      'الخادم خامل ويثبت التحديث الآن. تحقق من الحالة مجدداً بعد لحظة.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'آخر فحص: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'سبب الانتظار: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'تنتهي الصلاحية: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'اكتمل التحديث المجدول تلقائياً وأزال مهمته المجدولة.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'توقف التحديث المجدول وأزال مهمته المجدولة. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'انتهت صلاحية التحديث المجدول بعد 7 أيام دون العثور على وقت خمول وأزال مهمته المجدولة. لم يتغير شيء.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'تم إلغاء التحديث المجدول وإزالة مهمته المجدولة. لم يتغير شيء.';
+
+  @override
+  String get maint_queue_details_state => 'حالة القائمة';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'يمكن لصيانة الخادم الآن الانتظار وتثبيت تحديث الدردشة الجماعية تلقائياً بمجرد عدم وجود أي مهام قيد التشغيل على الخادم.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'اختصارات الشريط الجانبي';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'اختر الاختصارات الأربعة الموجودة فوق «المزيد» و«الإعدادات». يمكنك أيضًا الضغط مطولًا على اختصار في الشريط الجانبي.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'تغيير الاختصار';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'يبقى «المزيد» و«الإعدادات» دائمًا في الشريط الجانبي.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'إعادة التعيين إلى الافتراضي';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'الاختصار $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title => 'فقاعة منفصلة لكل رسالة';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'اعرض كل رسالة يرسلها المساعد بين استدعاءات الأدوات في فقاعة خاصة بها مع زر نسخ خاص بها. يبقى «نسخ الكل» في قائمة ⋯ للرد.';
+
+  @override
+  String get ng_bubbles_copy_all => 'نسخ الكل';
+
+  @override
+  String get ng_bubbles_more_actions => 'إجراءات أخرى';
+
+  @override
+  String get ng_bubbles_react => 'تفاعل';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'إعجاب';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'عدم إعجاب';
+
+  @override
+  String get ng_bubbles_reaction_done => 'تم';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'قيد الاطلاع';
+
+  @override
+  String get ng_bubbles_reaction_question => 'سؤال';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'اختر ما تفتحه اختصارات الشريط الجانبي، مثل Kanban أو الوكلاء: اضغط مطولًا على اختصار أو انتقل إلى الإعدادات › الدردشة والجلسات.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      'يظهر الآن خيار «تشغيل عند الخمول» للخوادم التي تتطلب لوحة التحكم فيها تسجيل الدخول.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'شريط أدوات الدردشة: اختر الإجراءات التي تظهر كأيقونات من الإعدادات › الدردشة. إلى أن تختار، تبقى كلها في القائمة، ويمكنك من هناك أيضًا إعادة تشغيل التخطيط القديم.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'يمكن لإشعارات الدفع من الخادم عرض بداية الرد. أوقف معاينات الرسائل أو اسمح بها على شاشة القفل من الإعدادات › الإشعارات.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'لم تعد الردود تومض أثناء بثها، ويتوقف الرد الجديد عند سطره الأول مع زر الانتقال إلى الأحدث (الإعدادات › الدردشة).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'فقاعة منفصلة اختيارية لكل رسالة في الرد (الإعدادات › المظهر)، وأصبحت تفاعلات الرموز التعبيرية خلف زر تفاعل واحد.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'تبدأ القراءة بصوت عالٍ أسرع في الردود الطويلة، ويمكن إيقافها مؤقتًا واستئنافها، وتبرز الجملة التي تُقرأ، وتوضح سبب الفشل.';
+
+  @override
+  String get whats_new_540_questions =>
+      'تبقى أسئلة Hermes على الشاشة حتى تجيب عنها، ولم تعد بطاقات الوكلاء الفرعيين والعمّال النشطون تتعطل.';
+
+  @override
+  String get whats_new_540_render =>
+      'تُخفى الردود التي لا تقول سوى [SILENT]. مفاتيح جديدة لتنضيد الصيغ الرياضية ولروابط الجلسات في الدردشة (الإعدادات › الدردشة).';
+
+  @override
+  String get whats_new_540_look =>
+      'لون تمييز جديد «مطابقة النظام»، ومناطق لمس أكبر، وخيار لتغيير حجم الأيقونات مع حجم النص، ويمكنك الآن إعادة تسمية البوابات المحفوظة.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'أصبحت الاتصالات التي تستخدم Tailscale المدمج تعمل للدردشة والصوت، ويمكن إغلاق إشعار عدم توفر Kanban أو إيقافه.';
+
+  @override
+  String get whats_new_540_car =>
+      'عندما تكون سيارتك متصلة، تصلها الردود لتُقرأ بصوت عالٍ حتى عندما يكون Ares مفتوحًا على هاتفك (الإعدادات › الإشعارات).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'تحديث الخادم: إذا انشغل خادمك لحظة بدء تثبيت التحديث، ينتظر Ares الآن ويعيد المحاولة بدلًا من التوقف برسالة خطأ.';
+
+  @override
+  String get room_tasks_open => 'مهام المجموعة';
+
+  @override
+  String get room_tasks_title => 'مهام هذه المجموعة';
+
+  @override
+  String get room_tasks_section_open => 'قيد التنفيذ';
+
+  @override
+  String get room_tasks_assign => 'إسناد إلى';
+
+  @override
+  String get room_tasks_reassign => 'إعادة الإسناد إلى';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'هذه المهمة قيد التشغيل. إعادة إسنادها توقف عمل الوكيل الحالي عليها وتسلّم المهمة إلى الوكيل الجديد.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'مُسندة إلى $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'أُسندت الآن إلى $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'لا يوجد وكيل آخر في هذه المجموعة يمكنه تولّي هذه المهمة';
+
+  @override
+  String get room_tasks_block_reason => 'سبب الحظر';
+
+  @override
+  String get room_tasks_no_reason => 'لم يُذكر أي سبب.';
+
+  @override
+  String get room_tasks_note_hint => 'حلّك أو قرارك';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'حلّك أو قرارك لـ $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'يُضاف ردّك إلى المهمة. يقرؤه الوكيل المُسندة إليه عند استئناف المهمة.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'لا أحد مُسندة إليه المهمة. أسند وكيلاً ليصل ردّك إلى أحد.';
+
+  @override
+  String get room_tasks_send_only => 'إرسال مع إبقاء الحظر';
+
+  @override
+  String get room_tasks_send_unblock => 'إرسال وإلغاء الحظر';
+
+  @override
+  String get room_tasks_unblock => 'إلغاء الحظر';
+
+  @override
+  String get room_tasks_unblocked => 'أُلغي الحظر.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'أُرسل إلى $name. ما زالت المهمة محظورة.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'أُضيف إلى المهمة. ما زالت محظورة.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'أُرسل إلى $name وأُلغي الحظر.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'أُضيف إلى المهمة وأُلغي الحظر.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'حُفظ ردّك، لكن تعذّر إلغاء حظر المهمة. اضغط مرة أخرى لإعادة المحاولة؛ لن يُرسل مرتين.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'هذه المهمة لم تعد محظورة. لم يُرسل شيء.';
+
+  @override
+  String get room_tasks_action_failed => 'لم ينجح ذلك. لم يتغيّر شيء.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'مهام المجموعة: اضغط زر المهام أعلى محادثة المجموعة لرؤية كل مهمة ومن يتولاها. تظهر المهام المحظورة باللون الأحمر، ويمكنك الرد عليها وإلغاء حظرها من المكان نفسه. يمكنك أيضًا إسناد المهام إلى الوكلاء أو إعادة إسنادها.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Tailscale المدمج: إذا فشل الفحص الأول لخادمك، يحتفظ Ares بمكان هذا الجهاز في شبكتك، فلا تحتاج إعادة المحاولة إلى مفتاح مصادقة جديد. ويبقى الاتصال قائمًا أيضًا أثناء عمل Ares في الخلفية، وتظهر رسالة واضحة عند رفض مفتاح المصادقة.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'الإشارات: تُميَّز أسماء الوكلاء المكتوبة بعد @ في المحادثة، ويُوسَم الرد الذي يسألك شيئًا أو ينتظر قرارك بعبارة «يسألك». يمكنك إيقاف هذا الوسم من الإعدادات.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'المجموعات: المجموعة التابعة لملف تعريف آخر على خادمك، مثل مجموعة أُنشئت في تطبيق Hermes لسطح المكتب، تظهر الآن في قائمة مجموعاتك.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (تجريبي): يمكن الآن تشغيل Hermes على هذا الجهاز دون إعداد خادم. افتح Local Hermes من الإعدادات لبدء تشغيله.';
+
+  @override
+  String get ng_message_asks_you => 'يسألك';
+
+  @override
+  String get ng_asks_you_highlight => 'تمييز الرسائل التي تسألك';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'يميز الرد الذي يحتاج إلى قرار أو ينتظرك.';
 }

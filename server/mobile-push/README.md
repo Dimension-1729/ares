@@ -18,6 +18,15 @@ The ordinary suite uses synthetic profile databases, trusted fixture identities 
 an explicitly allowed TLS receiver on loopback. Optional real Hermes manager/loader
 tests run when `HERMES_AGENT_SOURCE` is set (see the full guide).
 
+## Opt-in message previews
+
+Capabilities also advertise `"previews": {"schema": 1, "max_chars": 240, "kinds":
+["turn_done"]}`. An active installation opts in per generation with
+`POST .../registrations/{id}/previews {"generation", "previews"}`. Only then do its
+`turn_done` hints carry a bounded `preview` inside the RFC 8291 payload. Off by
+default; new generations and revocation reset it. See
+[push-previews.md](../../docs/push-previews.md).
+
 ## Session selection and generation-bound reconciliation
 
 Capabilities remain schema 1 and advertise

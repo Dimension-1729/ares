@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .config import Profile, Rejected, identifier, validate_keys
 from .groups import PublicGroups, validate_subscription
+from .preview import CAPABILITY as PREVIEW_CAPABILITY
 from .scope import SessionScope
 from .store import Store
 from .transport import validate_endpoint
@@ -55,6 +56,11 @@ class Registration(StrictModel):
     group_idle: bool = False
     session_scope: Literal["explicit", "authorized"] = "explicit"
     session_ids: list[str] | None = Field(default=None, min_length=1, max_length=128)
+
+
+class PreviewChoice(StrictModel):
+    generation: int = Field(ge=1, le=9223372036854775807)
+    previews: bool
 
 
 class Confirmation(StrictModel):
@@ -109,6 +115,8 @@ def create_router(profile_source):
                 "schema": 1,
                 "registration_fence": 1,
                 "session_scope_modes": ["explicit", "authorized"],
+                # Opt-in reply text inside the RFC8291 payload (docs/push-previews.md).
+                "previews": dict(PREVIEW_CAPABILITY),
                 **(
                     {
                         "group_push": {
@@ -185,6 +193,25 @@ def create_router(profile_source):
             )
 
         return guarded(activate)
+
+    @router.post("/registrations/{installation_id}/previews")
+    def previews(
+        installation_id: str,
+        body: PreviewChoice,
+        identity: Identity,
+        profile: Profile = Depends(profile_for_request),
+    ):
+        def choose():
+            # Turning previews OFF stays possible after an operator disables push.
+            if body.previews:
+                policy_for(profile, identity)
+            if not identifier(installation_id):
+                raise Rejected(422, "Invalid installation ID")
+            return Store(profile.database).set_previews(
+                identity, installation_id, body.generation, body.previews
+            )
+
+        return guarded(choose)
 
     @router.delete("/registrations/{installation_id}")
     def revoke(

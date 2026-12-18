@@ -257,6 +257,19 @@ class MathBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: latexMathTypesetting,
+      builder: (context, typeset, _) => typeset
+          ? _typeset(context)
+          // Maths typesetting off: the expression as written.
+          : Text(
+              piece.display ? '\$\$${piece.source}\$\$' : '\$${piece.source}\$',
+              key: const Key('math-expression'),
+            ),
+    );
+  }
+
+  Widget _typeset(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
@@ -264,10 +277,14 @@ class MathBlock extends StatelessWidget {
             ? CrossAxisAlignment.center
             : CrossAxisAlignment.start,
         children: [
-          LatexMathView(
-            key: const Key('math-expression'),
-            source: piece.source,
-            display: piece.display,
+          // Wide expressions scroll sideways instead of overflowing.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: LatexMathView(
+              key: const Key('math-expression'),
+              source: piece.source,
+              display: piece.display,
+            ),
           ),
           Text(
             piece.display
@@ -428,12 +445,16 @@ class _ResizableMarkdownTableState extends State<ResizableMarkdownTable> {
   }) {
     final body =
         widget.markdown?.call(header ? '**$text**' : text) ??
-        MarkdownBody(
-          data: header ? '**$text**' : text,
-          selectable: false,
-          blockSyntaxes: latexMarkdownBlockSyntaxes(),
-          inlineSyntaxes: latexMarkdownInlineSyntaxes(),
-          builders: latexMarkdownBuilders(),
+        ValueListenableBuilder<bool>(
+          valueListenable: latexMathTypesetting,
+          builder: (context, typeset, _) => MarkdownBody(
+            key: ValueKey(typeset),
+            data: header ? '**$text**' : text,
+            selectable: false,
+            blockSyntaxes: latexMarkdownBlockSyntaxes(),
+            inlineSyntaxes: latexMarkdownInlineSyntaxes(),
+            builders: latexMarkdownBuilders(),
+          ),
         );
     return Stack(
       key: header ? Key('table-col-$index') : null,
@@ -1141,6 +1162,9 @@ class _SandboxPreviewCardState extends State<SandboxPreviewCard> {
         builder: (routeContext) => Scaffold(
           appBar: AppBar(
             leading: IconButton(
+              tooltip: MaterialLocalizations.of(
+                routeContext,
+              ).closeButtonTooltip,
               icon: const Icon(Icons.close),
               onPressed: () => Navigator.of(routeContext).pop(),
             ),

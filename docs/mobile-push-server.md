@@ -450,8 +450,11 @@ The JSON plaintext encrypted using RFC8291 `aes128gcm`, with RFC8292 VAPID auth:
 ```
 
 Only these fields are allowed; `kind:"challenge"` additionally carries `challenge`.
-There are **no** session IDs, titles, chat/prompt/answer contents, commands, approval
-codes, credentials or navigation URLs in the hint. `expires_at` is Unix seconds.
+There are **no** session IDs, titles, prompt contents, commands, approval
+codes, credentials or navigation URLs in the hint. The one exception is the opt-in
+`preview` (at most 240 characters of a finished reply, `turn_done` only), sent only to
+an installation that enabled previews at its current generation; see
+[push-previews.md](push-previews.md). `expires_at` is Unix seconds.
 An accepted distributor response means only push-service acceptance, not device
 receipt or that a user has read/reconciled anything.
 

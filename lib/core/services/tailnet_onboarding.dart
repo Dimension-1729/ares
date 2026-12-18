@@ -14,6 +14,12 @@ final class TailnetOnboardingBusy extends StateError {
     : super('The embedded node has another owner or a pending transition');
 }
 
+/// The control server did not accept this phone: usually an auth key that was
+/// already used, expired or revoked.
+final class TailnetRegistrationFailed extends StateError {
+  TailnetRegistrationFailed() : super('Tailscale registration failed');
+}
+
 /// An explicitly requested, unsaved first-connection transport. It never enters
 /// the saved account list until the ordinary gateway sign-in has succeeded.
 /// Native registration remains in the existing backend's helper isolate.
@@ -66,6 +72,9 @@ final class TailnetOnboarding {
       final status = await runtime.startProvisional(connection);
       lease._requireCurrent();
       if (!status.isRunning || !service.isRunningFor(connection)) {
+        if (status.lastError == 'registration_failed') {
+          throw TailnetRegistrationFailed();
+        }
         throw StateError('Native Tailscale not connected');
       }
       await manager.clearTailnetBootstrapKey(connection.id);

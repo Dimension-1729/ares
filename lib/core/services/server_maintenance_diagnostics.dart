@@ -34,6 +34,9 @@ enum MaintenanceErrorCategory {
 /// text stays understandable while raw codes remain available in Details.
 enum MaintenanceBackendReasonGroup {
   busy,
+
+  /// Hermes on the server is restarting or between processes.
+  restarting,
   otherGateway,
   unsupportedEnvironment,
   baselineMismatch,
@@ -82,6 +85,11 @@ const _stateErrorAllowlist = <String, MaintenanceErrorCategory>{
   'gateway_process_mismatch': MaintenanceErrorCategory.unverifiedRuntime,
   'stale_admission': MaintenanceErrorCategory.staleSession,
   'not_admitted': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_not_eligible': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_already_pending': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_running': MaintenanceErrorCategory.pendingActionBlocked,
+  'queue_not_cancellable': MaintenanceErrorCategory.pendingActionBlocked,
+  'missing_queue': MaintenanceErrorCategory.pendingActionBlocked,
 };
 
 const _formatErrorAllowlist = <String, MaintenanceErrorCategory>{
@@ -246,8 +254,18 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'root_active_work_unknown' ||
       'root_active_agents_unknown' ||
       'voice_active_work_unknown' ||
+      'root_status_stale' ||
+      'voice_status_stale' ||
+      'queue_already_pending' ||
+      'queue_running' ||
       'active_turns' ||
+      'gateway_stop_refused' ||
       'unknown_work' => MaintenanceBackendReasonGroup.busy,
+      'root_not_running' ||
+      'root_gateway_missing' ||
+      'root_pid_unknown' ||
+      'root_birth_unknown' ||
+      'native_cli_process_mismatch' => MaintenanceBackendReasonGroup.restarting,
       'other_gateway_running' ||
       'unknown_other_gateway' ||
       'consumers_changed' => MaintenanceBackendReasonGroup.otherGateway,
@@ -259,13 +277,16 @@ MaintenanceBackendReasonGroup classifyBackendReason(String? code) =>
       'foreign_process' ||
       'unsupported_platform' ||
       'native_probe_unknown' ||
-      'native_cli_refused' ||
+      'queue_runner_hash_mismatch' ||
+      'queue_runner_path_mismatch' ||
+      'invalid_queue_record' ||
       'command_refused' => MaintenanceBackendReasonGroup.unsupportedEnvironment,
       'baseline_mismatch' ||
       'dirty_checkout' ||
       'unknown_source' ||
       'hash_mismatch' => MaintenanceBackendReasonGroup.baselineMismatch,
       'not_stopped' ||
+      'native_cli_refused' ||
       'stop_readback_unknown' ||
       'activation_readback_unknown' =>
         MaintenanceBackendReasonGroup.lifecycleUnconfirmed,

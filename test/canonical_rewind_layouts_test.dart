@@ -425,17 +425,42 @@ void main() {
     });
   });
 
-  testWidgets('NextGen wide app bar: Session history has its own icon, not '
-      'the tree Session files uses', (tester) async {
-    await _pumpNextGen(tester, authority: true);
-    final history = tester.widget<IconButton>(
-      find.byKey(const ValueKey('session-history')),
-    );
-    final icon = (history.icon as Icon).icon;
-    expect(icon, Icons.manage_history);
-    expect(icon, isNot(Icons.account_tree_outlined));
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+  testWidgets(
+    'NextGen wide app bar: Session history is not the tree Session files uses',
+    (tester) async {
+      // Default: no optional icons, so history is a menu row with its icon.
+      await _pumpNextGen(tester, authority: true);
+      expect(find.byKey(const ValueKey('session-history')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+      await tester.pump();
+      final menuIcon = tester
+          .widget<Icon>(
+            find
+                .descendant(
+                  of: find.widgetWithText(ListTile, 'Session history'),
+                  matching: find.byType(Icon),
+                )
+                .first,
+          )
+          .icon;
+      expect(menuIcon, Icons.manage_history);
+      expect(menuIcon, isNot(Icons.account_tree_outlined));
+      await tester.pumpWidget(const SizedBox.shrink());
+
+      // Chosen as a toolbar icon, it is its own IconButton (pre-#517 check).
+      SharedPreferences.setMockInitialValues({
+        NextGenPreferences.chatToolbarActionsKey: ['history'],
+      });
+      await _pumpNextGen(tester, authority: true);
+      final history = tester.widget<IconButton>(
+        find.byKey(const ValueKey('session-history')),
+      );
+      final icon = (history.icon as Icon).icon;
+      expect(icon, Icons.manage_history);
+      expect(icon, isNot(Icons.account_tree_outlined));
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 
   const unsaved =
       'This message is not saved yet. Wait for it to settle, then edit it '

@@ -151,6 +151,15 @@ print(json.dumps({'home':str(gw.get_hermes_home()), 'core':str(gw.PROJECT_ROOT),
 """
 
 
+QUEUE_JOB_LABEL = "ai.hermes.ares-maintenance-queue"
+QUEUE_INTERVAL_SECONDS = 300
+
+
+def _systemd_quote(value):
+    escaped = str(value).replace("\\", "\\\\").replace('"', '\\"')
+    return '"' + escaped + '"'
+
+
 class Lifecycle:
     """One frozen topology: native manual daemon, user-systemd or both launchd jobs."""
 
@@ -400,6 +409,15 @@ class Lifecycle:
             capture_output=True,
             timeout=100,
         )
+        if result.returncode != 0:
+            # Kept for the caller's local refusal note. Never sent to the App.
+            self.last_cli_refusal = {
+                "args": list(args),
+                "returncode": result.returncode,
+                "stderr": bytes(result.stderr or b"")[-2000:].decode(
+                    "utf-8", "replace"
+                ),
+            }
         self.require(result.returncode == 0, "native_cli_refused")
 
     def _service(self, service):
@@ -691,7 +709,14 @@ class Lifecycle:
         self.idle()
         self.require(not previous or previous == self.admitted, "consumers_changed")
         # Preserve native non-TTY busy/session guards. NEVER --yes/--interrupt.
-        self.cli("gateway", "stop")
+        try:
+            self.cli("gateway", "stop")
+        except Exception as error:
+            if str(error) != "native_cli_refused":
+                raise
+            # The FIRST stop command said no (work started after the idle
+            # check). Nothing has been stopped yet; the caller verifies that.
+            self.require(False, "gateway_stop_refused")
         for service in self.services:
             if service["role"] == "gateway" and self.kind == "launchd":
                 # The native CLI normally unloads it. For a declared wrapper
@@ -1139,6 +1164,195 @@ class Lifecycle:
         return self._validate(
             self.snapshot(), allowed_voice=(voice_pid, voice_birth)
         )
+
+    def _ensure_owned_dir(self, target_dir):
+        target_dir = Path(target_dir)
+        user_home = Path.home()
+        self.owned(user_home, directory=True)
+        rel = target_dir.relative_to(user_home)
+        current = user_home
+        for part in rel.parts:
+            current = current / part
+            if not current.exists() and not current.is_symlink():
+                current.mkdir(mode=0o755)
+            self.owned(current, directory=True)
+
+    def _write_owned_file(self, path, data, mode=0o600):
+        path = Path(path)
+        self.owned(path.parent, directory=True)
+        if path.exists() or path.is_symlink():
+            self.owned(path)
+        tmp = path.with_name(path.name + ".ares-tmp-" + os.urandom(8).hex())
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode)
+        try:
+            with os.fdopen(fd, "wb", closefd=False) as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.replace(tmp, path)
+        dir_fd = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
+
+    def install_queue_job(self, runner_path, action):
+        self._check_interpreter()
+        runner_path = Path(runner_path)
+        self.owned(runner_path)
+        self.require(
+            isinstance(action, str)
+            and bool(re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", action)),
+            "invalid_action",
+        )
+        if sys.platform == "darwin":
+            agents_dir = Path.home() / "Library/LaunchAgents"
+            self._ensure_owned_dir(agents_dir)
+            plist_path = agents_dir / f"{QUEUE_JOB_LABEL}.plist"
+            scope = f"gui/{os.getuid()}"
+            target = f"{scope}/{QUEUE_JOB_LABEL}"
+            subprocess.run(
+                ["/bin/launchctl", "bootout", target],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            plist_data = {
+                "Label": QUEUE_JOB_LABEL,
+                "ProgramArguments": [
+                    str(self.python),
+                    "-B",
+                    str(runner_path),
+                    "queueTick",
+                    action,
+                    "--scheduled",
+                ],
+                "StartInterval": QUEUE_INTERVAL_SECONDS,
+                "RunAtLoad": False,
+                "EnvironmentVariables": {
+                    "HOME": str(Path.home()),
+                    "HERMES_HOME": str(self.home),
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                },
+                "StandardOutPath": str(runner_path.parent / "queue-tick.log"),
+                "StandardErrorPath": str(runner_path.parent / "queue-tick.log"),
+            }
+            self._write_owned_file(
+                plist_path, plistlib.dumps(plist_data, sort_keys=True), 0o600
+            )
+            self.command(["/bin/launchctl", "bootstrap", scope, str(plist_path)])
+            return {
+                "platform": "darwin",
+                "label": QUEUE_JOB_LABEL,
+                "scope": scope,
+                "path": str(plist_path),
+                "interval": QUEUE_INTERVAL_SECONDS,
+            }
+        if sys.platform == "linux":
+            unit_dir = Path.home() / ".config/systemd/user"
+            self._ensure_owned_dir(unit_dir)
+            service_path = unit_dir / f"{QUEUE_JOB_LABEL}.service"
+            timer_path = unit_dir / f"{QUEUE_JOB_LABEL}.timer"
+            exec_start = " ".join(
+                [
+                    _systemd_quote(self.python),
+                    "-B",
+                    _systemd_quote(runner_path),
+                    "queueTick",
+                    action,
+                    "--scheduled",
+                ]
+            )
+            service_text = (
+                "[Unit]\n"
+                "Description=Ares Server Maintenance Idle Queue Tick\n\n"
+                "[Service]\n"
+                "Type=oneshot\n"
+                f"Environment={_systemd_quote('HOME=' + str(Path.home()))}\n"
+                f"Environment={_systemd_quote('HERMES_HOME=' + str(self.home))}\n"
+                'Environment="PYTHONDONTWRITEBYTECODE=1"\n'
+                f"ExecStart={exec_start}\n"
+            )
+            timer_text = (
+                "[Unit]\n"
+                "Description=Ares Server Maintenance Idle Queue Timer\n\n"
+                "[Timer]\n"
+                f"OnBootSec={QUEUE_INTERVAL_SECONDS}\n"
+                f"OnUnitActiveSec={QUEUE_INTERVAL_SECONDS}\n"
+                "AccuracySec=30\n"
+                f"Unit={QUEUE_JOB_LABEL}.service\n\n"
+                "[Install]\n"
+                "WantedBy=timers.target\n"
+            )
+            self._write_owned_file(service_path, service_text.encode(), 0o600)
+            self._write_owned_file(timer_path, timer_text.encode(), 0o600)
+            self.command(["/usr/bin/systemctl", "--user", "daemon-reload"])
+            self.command(
+                [
+                    "/usr/bin/systemctl",
+                    "--user",
+                    "enable",
+                    "--now",
+                    f"{QUEUE_JOB_LABEL}.timer",
+                ]
+            )
+            return {
+                "platform": "linux",
+                "label": QUEUE_JOB_LABEL,
+                "scope": "user",
+                "service_path": str(service_path),
+                "timer_path": str(timer_path),
+                "interval": QUEUE_INTERVAL_SECONDS,
+            }
+        self.require(False, "unsupported_supervisor")
+
+    def uninstall_queue_job(self):
+        if sys.platform == "darwin":
+            plist_path = Path.home() / "Library/LaunchAgents" / f"{QUEUE_JOB_LABEL}.plist"
+            target = f"gui/{os.getuid()}/{QUEUE_JOB_LABEL}"
+            # Remove the plist BEFORE bootout: when the tick itself is the queue
+            # job, bootout SIGTERMs this process, and a surviving plist would be
+            # reloaded at every login.
+            if plist_path.exists() or plist_path.is_symlink():
+                self.owned(plist_path)
+                plist_path.unlink()
+            subprocess.run(
+                ["/bin/launchctl", "bootout", target],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            return {"platform": "darwin", "label": QUEUE_JOB_LABEL, "uninstalled": True}
+        if sys.platform == "linux":
+            unit_dir = Path.home() / ".config/systemd/user"
+            service_path = unit_dir / f"{QUEUE_JOB_LABEL}.service"
+            timer_path = unit_dir / f"{QUEUE_JOB_LABEL}.timer"
+            subprocess.run(
+                [
+                    "/usr/bin/systemctl",
+                    "--user",
+                    "disable",
+                    "--now",
+                    f"{QUEUE_JOB_LABEL}.timer",
+                ],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            for unit_path in (timer_path, service_path):
+                if unit_path.exists() or unit_path.is_symlink():
+                    self.owned(unit_path)
+                    unit_path.unlink()
+            subprocess.run(
+                ["/usr/bin/systemctl", "--user", "daemon-reload"],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=15,
+            )
+            return {"platform": "linux", "label": QUEUE_JOB_LABEL, "uninstalled": True}
+        self.require(False, "unsupported_supervisor")
 
 
 PROCESS_ID = r"""

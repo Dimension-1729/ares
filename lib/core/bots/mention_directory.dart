@@ -169,6 +169,39 @@ class BotMentionDirectory extends ChangeNotifier {
     ]);
   }
 
+  /// The roster agent [handle] names, including the agent this chat already
+  /// talks to. Matching is the same as [isRosterMention].
+  MentionBot? botForHandle(String handle) {
+    final needle = handle.trim().toLowerCase();
+    if (needle.isEmpty) return null;
+    final hermesTaken = _roster.any((profile) => profile.name == 'hermes');
+    for (final profile in _roster) {
+      final routed = profile.name == 'default' && hermesTaken
+          ? 'default'
+          : profile.handle;
+      if (needle != routed.toLowerCase() &&
+          needle != profile.name.toLowerCase()) {
+        continue;
+      }
+      return MentionBot(
+        profile: profile,
+        canonicalHandle: routed,
+        pantheon: _pantheonOf(profile),
+        picture: mentionShowsPicture(profile, _pictures[profile.name])
+            ? _pictures[profile.name]
+            : null,
+      );
+    }
+    return null;
+  }
+
+  /// Profile names, for rebuilding mention highlights when the roster arrives
+  /// and not on every activity tick.
+  String get rosterSignature {
+    final names = [for (final profile in _roster) profile.name]..sort();
+    return names.join('\n');
+  }
+
   /// Whether [insert] (a gateway `@` row) names an agent on the roster,
   /// including the one this chat already talks to.
   bool isRosterMention(String insert) {

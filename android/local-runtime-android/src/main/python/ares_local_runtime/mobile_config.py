@@ -177,6 +177,10 @@ def merge_managed_config(cfg: MutableMapping[str, Any] | None, *, local_base_url
         # No listener or credentials exist without a GGUF. Keeping this entry would
         # advertise a dead local route and could silently error as the default.
         providers.pop(MANAGED_PROVIDER_KEY, None)
+        selected = cfg.get("model")
+        if isinstance(selected, MutableMapping) and selected.get("provider") == MANAGED_PROVIDER_KEY:
+            for key in ("provider", "default", "context_length", "base_url"):
+                selected.pop(key, None)
 
     _ensure_map(cfg, "terminal", map_factory)["cwd"] = str(workspace)
     _ensure_map(cfg, "dashboard", map_factory)["turn_isolation"] = False

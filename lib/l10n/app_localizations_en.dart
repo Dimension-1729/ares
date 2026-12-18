@@ -168,6 +168,79 @@ class AppLocalizationsEn extends AppLocalizations {
       'This audio could not be played. Its format or codec may not be supported, or the preview size limit was exceeded. Retry, or save or share the original file.';
 
   @override
+  String get ng_chat_toolbar_actions => 'Chat toolbar actions';
+
+  @override
+  String get ng_chat_toolbar_actions_hint =>
+      'Choose which chat tools appear as icons. Other available tools remain in More chat tools.';
+
+  @override
+  String get ng_shell_toolbar_show_title => 'Show chat title in the toolbar';
+
+  @override
+  String get ng_shell_toolbar_show_title_hint =>
+      'Keeps room for the title before tool icons are added. Off lets icons use that space.';
+
+  @override
+  String get ng_shell_toolbar_customisable => 'Customisable chat toolbar';
+
+  @override
+  String get ng_shell_toolbar_customisable_hint =>
+      'Choose the icons below. Off shows every available tool as an icon while it fits, as before.';
+
+  @override
+  String get ng_shell_scale_icons => 'Scale icons with text size';
+
+  @override
+  String get ng_shell_scale_icons_hint =>
+      'Larger text also makes icons and their tap areas bigger, up to 1.3 times.';
+
+  @override
+  String get ng_shell_show_password => 'Show password';
+
+  @override
+  String get ng_shell_hide_password => 'Hide password';
+
+  @override
+  String get ng_shell_show_token => 'Show token';
+
+  @override
+  String get ng_shell_hide_token => 'Hide token';
+
+  @override
+  String get ng_shell_star_model => 'Star model';
+
+  @override
+  String get ng_shell_unstar_model => 'Remove star';
+
+  @override
+  String get ng_shell_remove_parent_link => 'Remove parent link';
+
+  @override
+  String get ng_shell_gateway_label => 'Name';
+
+  @override
+  String get ng_shell_gateway_label_hint =>
+      'Shown in the gateway list and switcher. Only this phone uses it.';
+
+  @override
+  String get ng_shell_gateway_rename => 'Rename gateway';
+
+  @override
+  String get ng_shell_gateway_rename_title => 'Rename gateway';
+
+  @override
+  String get ng_shell_gateway_label_required => 'Enter a name';
+
+  @override
+  String get ng_shell_gateway_label_duplicate =>
+      'Another gateway already has this name. You can keep it, but they will look the same.';
+
+  @override
+  String get ng_shell_gateway_rename_failed =>
+      'Couldn\'t save the new name. Try again.';
+
+  @override
   String get attachment_audio_seek => 'Audio position';
 
   @override
@@ -218,6 +291,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get workers_unattached =>
       'Counts only. To steer a worker, choose Live workers in its attached parent chat.';
+
+  @override
+  String get ng_cards_workers_stale =>
+      'The chat or connection changed since this list was read. Tap refresh to load it again.';
+
+  @override
+  String get ng_cards_workers_mismatch =>
+      'The gateway reported a different session, profile or folder for this chat. Tap refresh; if it keeps happening, reopen the chat.';
 
   @override
   String get slash_local_arguments =>
@@ -3598,6 +3679,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Tailscale settings could not be changed. No direct-network fallback was enabled.';
 
   @override
+  String get tailnet_registration_failed =>
+      'Tailscale did not accept this phone. The auth key may already have been used, or it has expired or been revoked. Create a new key in the Tailscale admin console and try again.';
+
+  @override
   String get client_certificate_mtls_description =>
       'Present a certificate when an HTTPS proxy requires mutual TLS.';
 
@@ -4748,6 +4833,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check the address, VPN or Tailscale connection.';
 
   @override
+  String get ng_misc_tailnet_not_running =>
+      'Embedded Tailscale isn\'t running for this connection, so Ares didn\'t try the normal network. Start it again from Settings → Connections.';
+
+  @override
   String get ng_not_checked_yet => 'Not checked yet.';
 
   @override
@@ -5693,6 +5782,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highlight unread replies and updates. Requests for input or approval and running indicators stay visible.';
 
   @override
+  String get ng_render_typeset_maths => 'Typeset maths (LaTeX)';
+
+  @override
+  String get ng_render_typeset_maths_hint =>
+      'Show \$…\$ and \$\$…\$\$ in replies as formatted equations. Off shows the source as written.';
+
+  @override
+  String get ng_render_session_links => 'Open session links in chat';
+
+  @override
+  String get ng_render_session_links_hint =>
+      'Make @session: mentions and session links in replies tappable. They open only on this gateway and profile.';
+
+  @override
+  String ng_render_session_other_profile(String profile) {
+    return 'This session is in the $profile profile. Switch to that profile to open it.';
+  }
+
+  @override
+  String get ng_render_session_not_available =>
+      'This session isn\'t available yet. If it\'s still running, try again when it finishes.';
+
+  @override
+  String get ng_scroll_reply_start_title =>
+      'Keep the start of new replies in view';
+
+  @override
+  String get ng_scroll_reply_start_hint =>
+      'While a reply streams, stop following it once its first line reaches the top, so it reads from the start. Off follows replies to the end.';
+
+  @override
   String get ng_bubbles_title => 'Agent bubbles';
 
   @override
@@ -6166,6 +6286,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_accent => 'Accent';
 
   @override
+  String get ng_misc_accent_match_system => 'Match system';
+
+  @override
+  String get ng_misc_accent_match_system_unavailable =>
+      'Match system isn\'t available here: this device doesn\'t share a system colour, so the default accent is used.';
+
+  @override
   String get ng_pure_black => 'Pure black';
 
   @override
@@ -6520,6 +6647,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_subagent_starting => 'Starting…';
 
   @override
+  String get ng_cards_subagent_status_unverified =>
+      'Finished · status unverified, live status unavailable';
+
+  @override
   String get ng_subagent_running => 'Running';
 
   @override
@@ -6595,6 +6726,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ng_keep_running_hint =>
       'Keeps the connection open in the background until the reply finishes, with a quiet notification';
+
+  @override
+  String get ng_misc_push_shortcut_title => 'Notifications when Ares is closed';
+
+  @override
+  String get ng_misc_push_shortcut_hint =>
+      'The switch above only keeps a reply you started running. To be notified after Ares is closed, set up server push under Notifications.';
 
   @override
   String get ng_battery_settings => 'Battery optimisation';
@@ -8026,6 +8164,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String ng_voice_tts_timeout(String provider, String seconds) {
+    return '$provider did not answer within ${seconds}s, so read aloud stopped';
+  }
+
+  @override
+  String ng_voice_tts_unreachable(String provider) {
+    return 'Could not reach $provider for read aloud. Check this device\'s connection.';
+  }
+
+  @override
+  String ng_voice_tts_key_rejected(String provider, String status) {
+    return '$provider rejected the voice API key (HTTP $status). Check the key on your Hermes server.';
+  }
+
+  @override
+  String ng_voice_tts_rate_limited(String provider) {
+    return '$provider is limiting voice requests (HTTP 429). Try again in a moment.';
+  }
+
+  @override
+  String get ng_voice_stream_segments_title => 'Start speaking sooner';
+
+  @override
+  String get ng_voice_stream_segments_subtitle =>
+      'Read long replies in segments, so playback starts while the rest is still being prepared';
+
+  @override
+  String get ng_voice_highlight_title => 'Highlight the sentence being read';
+
+  @override
+  String get ng_voice_highlight_subtitle =>
+      'While a long reply is read aloud, show the part being read under it';
+
+  @override
+  String ng_voice_segment_progress(String current, String total) {
+    return 'Part $current of $total';
+  }
+
+  @override
   String ng_wake_status_listening(String phrase) {
     return 'Listening (\"$phrase\")';
   }
@@ -8447,6 +8624,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ng_kanban_block_stale =>
       'The connection changed. Reopen this chat to see live card status.';
+
+  @override
+  String get ng_cards_kanban_notice_dismiss => 'Hide this notice for this chat';
+
+  @override
+  String get ng_cards_kanban_notice_setting_title =>
+      'Warn when Kanban is unavailable';
+
+  @override
+  String get ng_cards_kanban_notice_setting_subtitle =>
+      'Show a line in chats explaining why Kanban card status is not live.';
+
+  @override
+  String get ng_sidebar_attention_first_title =>
+      'Show chats that need you first';
+
+  @override
+  String get ng_sidebar_attention_first_subtitle =>
+      'In the sidebar, list chats waiting for an approval or an answer first and say what each one needs.';
 
   @override
   String get ng_bots_tab_roster => 'Roster';
@@ -16630,6 +16826,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_connector_refresh => 'Refresh';
 
   @override
+  String get ng_push_previews_title => 'Show message previews in notifications';
+
+  @override
+  String get ng_push_previews_off_hint =>
+      'Notifications only say there is new activity, without any message text.';
+
+  @override
+  String get ng_push_previews_on_hint =>
+      'Notifications show up to 240 characters of each finished reply. Only your Hermes server and this phone can read the text.';
+
+  @override
+  String get ng_push_previews_lock_title => 'Show previews on the lock screen';
+
+  @override
+  String get ng_push_previews_lock_off_hint =>
+      'The lock screen only shows that there is new activity.';
+
+  @override
+  String get ng_push_previews_lock_on_hint =>
+      'Anyone who can see your lock screen can read the previews.';
+
+  @override
+  String get ng_push_previews_unavailable =>
+      'Message previews need server push paired with this connection, from a server that supports them. Pair above, or update the server push plugin.';
+
+  @override
   String ng_connector_relay(String relay, String source) {
     return 'Relay $relay ($source)';
   }
@@ -17836,6 +18058,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ng_agent_browser_search_terms =>
       'agent browser webview preview click type automate';
+
+  @override
+  String get ng_auto_notifications_title =>
+      'Android Auto message notifications';
+
+  @override
+  String get ng_auto_notifications_hint =>
+      'While Android Auto is connected, replies are sent to the car to be read aloud, with voice reply, even when Ares is open on this phone.';
+
+  @override
+  String get ng_auto_notifications_search_terms =>
+      'android auto car driving messages read aloud voice reply notifications';
 
   @override
   String get ng_agent_browser_settings_desc =>
@@ -22083,6 +22317,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Chats or tasks are still running on your server or Voice service.';
 
   @override
+  String get maintenance_ux_reason_restarting =>
+      'Hermes is restarting on your server. The update waits until it is back and nothing is running.';
+
+  @override
   String get maintenance_ux_reason_other_gateway =>
       'Another gateway process is running on this server.';
 
@@ -22505,4 +22743,325 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_538_quota_booster =>
       'Quota booster: your server can switch to a subscription model whose allowance is about to reset, run it at high effort until the allowance runs out or resets, then switch back. Set it up from More, then Server plugins, and watch or pause it on the Models page.';
+
+  @override
+  String get maint_queue_cta_run_when_idle => 'Run when idle';
+
+  @override
+  String get maint_queue_cta_cancel => 'Cancel queued update';
+
+  @override
+  String get maint_queue_confirm_title => 'Run update when idle?';
+
+  @override
+  String get maint_queue_confirm_body =>
+      'Ares will check every 5 minutes and install the update once nothing is running (your gateway will restart briefly). If the update fails its check, it rolls back automatically. The queue expires after 7 days and removes itself afterwards.';
+
+  @override
+  String get maint_queue_confirm_cancel_title => 'Cancel queued update?';
+
+  @override
+  String get maint_queue_confirm_cancel_body =>
+      'Remove the scheduled update job from your server? Nothing has been stopped or changed.';
+
+  @override
+  String get maint_queue_voice_checkbox =>
+      'Also pause my idle Voice service when updating, then restart it afterwards';
+
+  @override
+  String get maint_queue_badge_waiting => 'Waiting for idle';
+
+  @override
+  String get maint_queue_badge_running => 'Updating now';
+
+  @override
+  String get maint_queue_badge_failed => 'Queued update failed';
+
+  @override
+  String get maint_queue_badge_expired => 'Queue expired';
+
+  @override
+  String get maint_queue_badge_cancelled => 'Queue cancelled';
+
+  @override
+  String get maint_queue_waiting_title => 'Waiting for the server to be idle';
+
+  @override
+  String get maint_queue_waiting_body =>
+      'Your server is checking every 5 minutes and will install the update automatically once nothing is running, then remove this job.';
+
+  @override
+  String get maint_queue_running_body =>
+      'Your server is idle and installing the update now. Check status again in a moment.';
+
+  @override
+  String maint_queue_last_checked(String time) {
+    return 'Last checked: $time';
+  }
+
+  @override
+  String maint_queue_waiting_reason(String reason) {
+    return 'Waiting because: $reason';
+  }
+
+  @override
+  String maint_queue_expires(String time) {
+    return 'Expires: $time';
+  }
+
+  @override
+  String get maint_queue_outcome_done =>
+      'The queued update finished automatically and removed its scheduled job.';
+
+  @override
+  String maint_queue_outcome_failed(String reason) {
+    return 'The queued update stopped and removed its scheduled job. $reason';
+  }
+
+  @override
+  String get maint_queue_outcome_expired =>
+      'The queued update expired after 7 days without finding an idle window and removed its scheduled job. Nothing was changed.';
+
+  @override
+  String get maint_queue_outcome_cancelled =>
+      'The queued update was cancelled and its scheduled job was removed. Nothing was changed.';
+
+  @override
+  String get maint_queue_details_state => 'Queue state';
+
+  @override
+  String get whats_new_539_run_when_idle =>
+      'Server maintenance can now wait and install the group-chat update automatically once your server has nothing running.';
+
+  @override
+  String get ng_sidebar_shortcuts_title => 'Sidebar shortcuts';
+
+  @override
+  String get ng_sidebar_shortcuts_subtitle =>
+      'Choose the four shortcuts above More and Settings. You can also long-press a shortcut in the sidebar.';
+
+  @override
+  String get ng_sidebar_shortcuts_change => 'Change shortcut';
+
+  @override
+  String get ng_sidebar_shortcuts_fixed =>
+      'More and Settings always stay in the sidebar.';
+
+  @override
+  String get ng_sidebar_shortcuts_reset => 'Reset to default';
+
+  @override
+  String ng_sidebar_shortcuts_slot(int number) {
+    return 'Shortcut $number';
+  }
+
+  @override
+  String get ng_bubbles_setting_title => 'Separate bubble for each message';
+
+  @override
+  String get ng_bubbles_setting_subtitle =>
+      'Show each message the assistant sends between tool calls in its own bubble, with its own Copy. Copy all stays in the reply\'s ⋯ menu.';
+
+  @override
+  String get ng_bubbles_copy_all => 'Copy all';
+
+  @override
+  String get ng_bubbles_more_actions => 'More actions';
+
+  @override
+  String get ng_bubbles_react => 'React';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_up => 'Thumbs up';
+
+  @override
+  String get ng_bubbles_reaction_thumbs_down => 'Thumbs down';
+
+  @override
+  String get ng_bubbles_reaction_done => 'Done';
+
+  @override
+  String get ng_bubbles_reaction_looking => 'Looking at it';
+
+  @override
+  String get ng_bubbles_reaction_question => 'Question';
+
+  @override
+  String get whats_new_5310_sidebar_shortcuts =>
+      'Choose what the sidebar shortcuts open, such as Kanban or Agents: long-press a shortcut, or go to Settings › Chat & sessions.';
+
+  @override
+  String get whats_new_5310_run_when_idle_sign_in =>
+      'Run when idle now appears for servers whose dashboard needs sign-in.';
+
+  @override
+  String get whats_new_540_toolbar =>
+      'Chat toolbar: choose which actions show as icons in Settings › Chat. Until you choose, they all sit in the menu; you can switch the old layout back on there too.';
+
+  @override
+  String get whats_new_540_push_previews =>
+      'Server push notifications can show the start of a reply. Turn message previews off, or allow them on the lock screen, in Settings › Notifications.';
+
+  @override
+  String get whats_new_540_scroll =>
+      'Replies no longer flicker while they stream, and a new reply stops at its first line with a Jump to latest button (Settings › Chat).';
+
+  @override
+  String get whats_new_540_bubbles =>
+      'Optional separate bubble for each message in a reply (Settings › Appearance), and emoji reactions now sit behind one React button.';
+
+  @override
+  String get whats_new_540_read_aloud =>
+      'Read aloud starts sooner on long replies, can be paused and resumed, highlights the sentence being read, and says why it failed.';
+
+  @override
+  String get whats_new_540_questions =>
+      'Questions from Hermes stay on screen until you answer them, and subagent cards and Live workers no longer get stuck.';
+
+  @override
+  String get whats_new_540_render =>
+      'Replies that only say [SILENT] are hidden. New switches for typeset maths and for session links in chat (Settings › Chat).';
+
+  @override
+  String get whats_new_540_look =>
+      'New Match system accent, larger touch targets, an option to scale icons with text size, and you can rename saved gateways.';
+
+  @override
+  String get whats_new_540_tailnet =>
+      'Connections that use built-in Tailscale now connect for chat and voice, and the Kanban unavailable notice can be dismissed or turned off.';
+
+  @override
+  String get whats_new_540_car =>
+      'While your car is connected, replies reach it to be read aloud even when Ares is open on your phone (Settings › Notifications).';
+
+  @override
+  String get whats_new_541_server_update_retry =>
+      'Server update: if your server gets busy just as an update is about to install, Ares now waits and tries again instead of stopping with an error.';
+
+  @override
+  String get room_tasks_open => 'Group tasks';
+
+  @override
+  String get room_tasks_title => 'Tasks in this group';
+
+  @override
+  String get room_tasks_section_open => 'In progress';
+
+  @override
+  String get room_tasks_assign => 'Assign to';
+
+  @override
+  String get room_tasks_reassign => 'Reassign to';
+
+  @override
+  String get room_tasks_reassign_running =>
+      'This task is running. Reassigning stops the current agent\'s work on it and hands the task to the new agent.';
+
+  @override
+  String room_tasks_assigned_to(String name) {
+    return 'Assigned to $name';
+  }
+
+  @override
+  String room_tasks_assigned_ok(String name) {
+    return 'Now assigned to $name.';
+  }
+
+  @override
+  String get room_tasks_no_agents =>
+      'No other agents in this group can take this task';
+
+  @override
+  String get room_tasks_block_reason => 'Why it\'s blocked';
+
+  @override
+  String get room_tasks_no_reason => 'No reason was given.';
+
+  @override
+  String get room_tasks_note_hint => 'Your resolution or decision';
+
+  @override
+  String room_tasks_note_hint_for(String name) {
+    return 'Your resolution or decision for $name';
+  }
+
+  @override
+  String get room_tasks_note_explain =>
+      'Your answer is added to the task. The assigned agent reads it when the task resumes.';
+
+  @override
+  String get room_tasks_blocked_unassigned =>
+      'Nobody is assigned. Assign an agent so your answer reaches someone.';
+
+  @override
+  String get room_tasks_send_only => 'Send, keep blocked';
+
+  @override
+  String get room_tasks_send_unblock => 'Send and unblock';
+
+  @override
+  String get room_tasks_unblock => 'Unblock';
+
+  @override
+  String get room_tasks_unblocked => 'Unblocked.';
+
+  @override
+  String room_tasks_sent_only(String name) {
+    return 'Sent to $name. The task is still blocked.';
+  }
+
+  @override
+  String get room_tasks_sent_only_unassigned =>
+      'Added to the task. It is still blocked.';
+
+  @override
+  String room_tasks_sent_unblocked(String name) {
+    return 'Sent to $name and unblocked.';
+  }
+
+  @override
+  String get room_tasks_sent_unblocked_unassigned =>
+      'Added to the task and unblocked.';
+
+  @override
+  String get room_tasks_sent_not_unblocked =>
+      'Your answer was saved, but the task could not be unblocked. Tap again to retry; it will not be sent twice.';
+
+  @override
+  String get room_tasks_no_longer_blocked =>
+      'This task is no longer blocked. Nothing was sent.';
+
+  @override
+  String get room_tasks_action_failed =>
+      'That didn\'t work. Nothing was changed.';
+
+  @override
+  String get whats_new_550_group_tasks =>
+      'Group tasks: tap the tasks button at the top of a group chat to see every task and who has it. Blocked tasks show in red, and you can answer and unblock them right there. You can also assign or reassign agents.';
+
+  @override
+  String get whats_new_551_tailscale =>
+      'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.';
+
+  @override
+  String get whats_new_550_asks_you =>
+      'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.';
+
+  @override
+  String get whats_new_550_groups_profiles =>
+      'Groups: a group that belongs to another profile on your server, such as one made in the Hermes desktop app, now shows in your groups list.';
+
+  @override
+  String get whats_new_550_local_hermes =>
+      'Local Hermes (experimental): Hermes can now run on this device, with no server to set up. Open Local Hermes in Settings to start it.';
+
+  @override
+  String get ng_message_asks_you => 'Asking you';
+
+  @override
+  String get ng_asks_you_highlight => 'Highlight messages that ask you';
+
+  @override
+  String get ng_asks_you_highlight_summary =>
+      'Marks a reply that needs a decision or is waiting on you.';
 }

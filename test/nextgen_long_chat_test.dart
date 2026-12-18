@@ -20,6 +20,15 @@ import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+Future<void> _openTranscriptFind(WidgetTester tester) async {
+  // Default toolbar: Find is an overflow-menu command, not an icon.
+  expect(find.byTooltip('Find in transcript'), findsNothing);
+  await tester.tap(find.byKey(const ValueKey('chat-tools-menu')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Find in transcript'));
+  await tester.pumpAndSettle();
+}
+
 SavedConnection _conn() => SavedConnection(
   id: 'c1',
   label: 'Home',
@@ -217,8 +226,7 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      await t.tap(find.byTooltip('Find in transcript'));
-      await t.pumpAndSettle();
+      await _openTranscriptFind(t);
       await t.enterText(find.byKey(const Key('transcript-query')), 'terminal');
       await t.pumpAndSettle();
       expect(find.text('1/1'), findsOneWidget);
@@ -496,7 +504,7 @@ void main() {
           await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
           await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
         } else {
-          await tester.tap(find.byTooltip('Find in transcript'));
+          await _openTranscriptFind(tester);
         }
         await tester.pumpAndSettle();
         await tester.enterText(

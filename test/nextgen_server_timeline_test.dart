@@ -609,7 +609,11 @@ void main() {
         await t.pumpAndSettle();
 
         // Open Find bar, then open Prompt Timeline dialog.
-        await t.tap(find.byTooltip('Find in transcript'));
+        // Default toolbar: Find is an overflow-menu command, not an icon.
+        expect(find.byTooltip('Find in transcript'), findsNothing);
+        await t.tap(find.byKey(const ValueKey('chat-tools-menu')));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Find in transcript'));
         await t.pumpAndSettle();
         await t.tap(find.byTooltip('Prompt timeline'));
         await t.pumpAndSettle();

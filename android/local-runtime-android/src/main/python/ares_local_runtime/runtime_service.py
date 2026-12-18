@@ -527,7 +527,7 @@ def start_local_hermes(
         if _RUNTIME_STATE.get("server") is not None:
             if model_path and not _RUNTIME_STATE.get("model_path"):
                 _RUNTIME_STATE["model_path"] = model_path
-            if _RUNTIME_STATE.get("model_path"):
+            if _RUNTIME_STATE.get("model_path") and (sys.platform != "ios" or model_path):
                 loaded = _ensure_local_model_loaded_locked()
                 if not loaded.get("ok"):
                     reply = _running_reply_locked()
@@ -608,9 +608,13 @@ def start_local_hermes(
                 context_length=int(model_info.get("n_ctx", safe_ctx)),
                 supports_tools=supports_tools,
                 workspace=workspace,
-                bundled_plugins_root=Path(source_dir) / "ares_plugins",
+                bundled_plugins_root=None if sys.platform == "ios" else Path(source_dir) / "ares_plugins",
                 local_model_available=llama_srv is not None,
             )
+
+            if sys.platform == "ios":
+                from ares_local_runtime.ios_policy import install
+                install(home, Path(source_dir))
 
             import uvicorn
             import hermes_cli.web_server as web_server
