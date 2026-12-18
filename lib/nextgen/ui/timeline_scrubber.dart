@@ -560,11 +560,18 @@ class _TimelineJumpToBottomButton extends StatelessWidget {
         ? c.strokeStrong
         : c.stroke;
 
+    void activate() {
+      if (loading) return;
+      HapticFeedback.selectionClick();
+      onTap();
+    }
+
     return Semantics(
       button: true,
       enabled: !loading,
       excludeSemantics: true,
       label: label,
+      onTap: loading ? null : activate,
       child: Tooltip(
         message: label,
         excludeFromSemantics: true,
@@ -572,12 +579,7 @@ class _TimelineJumpToBottomButton extends StatelessWidget {
           type: MaterialType.transparency,
           child: InkWell(
             key: const ValueKey('ng-timeline-jump-to-bottom'),
-            onTap: loading
-                ? null
-                : () {
-                    HapticFeedback.selectionClick();
-                    onTap();
-                  },
+            onTap: loading ? null : activate,
             borderRadius: BorderRadius.circular(NgRadii.full),
             child: SizedBox(
               width: ngTimelineBottomArrowSize,

@@ -687,6 +687,17 @@ void main() {
         await t.tap(arrow);
         await t.pump();
         expect(bottomTaps, 1);
+
+        // Screen readers (TalkBack/Switch Access) activate the outer Semantics
+        // node, not the InkWell hit area; it must expose a tap action.
+        final tapHandle = t.ensureSemantics();
+        try {
+          t.semantics.tap(find.semantics.byLabel('Jump to bottom'));
+          await t.pump();
+          expect(bottomTaps, 2);
+        } finally {
+          tapHandle.dispose();
+        }
       },
     );
 
