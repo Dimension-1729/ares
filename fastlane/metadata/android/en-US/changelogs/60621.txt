@@ -1,0 +1,3 @@
+New guided setup: choose where Hermes runs, install it on a computer over SSH, or use a command or QR code. Existing Hermes installs are left unchanged.
+Sign in to Nous Portal and set up your first agent. Returning from sign-in now refreshes correctly, including on desktop.
+Delete tasks from a group's task menu, with confirmation and a running-task warning.

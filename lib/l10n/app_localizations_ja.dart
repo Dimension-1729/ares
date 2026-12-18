@@ -22388,6 +22388,22 @@ class AppLocalizationsJa extends AppLocalizations {
       '組み込み Tailscale: サーバーの最初の確認に失敗しても、Ares はこのデバイスの tailnet 上の登録を保持するため、再試行に新しい認証キーは不要になりました。Ares がバックグラウンドにあるときも接続は維持され、認証キーが拒否された場合はその旨が表示されます。';
 
   @override
+  String get whats_new_552_first_run =>
+      'ガイド付き初期設定: Hermes を実行する場所を選び、SSH、コマンド、または QR コードでコンピューターにインストールしてから、Nous Portal に接続して最初のエージェントを設定します。';
+
+  @override
+  String get whats_new_552_existing =>
+      '安全な初期設定: Hermes がすでにインストールされている場合、Ares は再インストール、パスワード変更、再起動を行いません。エージェントの既存の SOUL も保持されます。';
+
+  @override
+  String get whats_new_552_nous =>
+      'ブラウザーから戻ると、Ares を再起動しなくても Nous のサインイン状態が更新されます。デスクトップでは、スマホの共有シートではなく、システムブラウザーと「コピー」を使います。';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      'グループのタスク: メニューからタスクを削除できます。確認画面が表示され、実行中の場合は警告も表示されます。';
+
+  @override
   String get whats_new_550_asks_you =>
       'メンション: チャット内のエージェントの@名前が強調表示され、あなたへの質問や判断待ちの返信には「あなたへの質問」のマークが付きます。このマークは設定でオフにできます。';
 

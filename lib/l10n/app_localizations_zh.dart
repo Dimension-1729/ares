@@ -21895,6 +21895,22 @@ class AppLocalizationsZh extends AppLocalizations {
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
 
   @override
+  String get whats_new_552_first_run =>
+      '引导式首次运行：选择 Hermes 的运行位置，通过 SSH、命令或二维码将其安装到电脑，然后连接 Nous Portal 并设置你的第一个智能体。';
+
+  @override
+  String get whats_new_552_existing =>
+      '安全设置：如果已安装 Hermes，Ares 会保持原样，不会重新安装、更改密码或重启。智能体现有的 SOUL 也会保留。';
+
+  @override
+  String get whats_new_552_nous =>
+      '从浏览器返回后，Nous 登录状态会刷新，无需重启 Ares。桌面端设置使用系统浏览器和“复制”，而不是手机分享面板。';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '群组任务：从任务菜单中删除任务，删除前需要确认；如果任务仍在运行，还会显示警告。';
+
+  @override
   String get whats_new_550_asks_you =>
       '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
 
@@ -44070,6 +44086,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_551_tailscale =>
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
+
+  @override
+  String get whats_new_552_first_run =>
+      '引导式首次运行：选择 Hermes 的运行位置，通过 SSH、命令或二维码将其安装到电脑，然后连接 Nous Portal 并设置你的第一个智能体。';
+
+  @override
+  String get whats_new_552_existing =>
+      '安全设置：如果已安装 Hermes，Ares 会保持原样，不会重新安装、更改密码或重启。智能体现有的 SOUL 也会保留。';
+
+  @override
+  String get whats_new_552_nous =>
+      '从浏览器返回后，Nous 登录状态会刷新，无需重启 Ares。桌面端设置使用系统浏览器和“复制”，而不是手机分享面板。';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '群组任务：从任务菜单中删除任务，删除前需要确认；如果任务仍在运行，还会显示警告。';
 
   @override
   String get whats_new_550_asks_you =>
@@ -66259,6 +66291,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_551_tailscale =>
       '內建 Tailscale：如果首次檢查伺服器失敗，Ares 會保留此裝置在 tailnet 中的位置，因此重試不再需要新的驗證金鑰。Ares 在背景執行時連線也會保持，驗證金鑰遭拒時會明確提示。';
+
+  @override
+  String get whats_new_552_first_run =>
+      '引導式首次執行：選擇 Hermes 的執行位置，透過 SSH、指令或 QR 碼將其安裝到電腦，然後連接 Nous Portal 並設定你的第一個代理。';
+
+  @override
+  String get whats_new_552_existing =>
+      '安全設定：如果已安裝 Hermes，Ares 會保持原樣，不會重新安裝、更改密碼或重新啟動。代理現有的 SOUL 也會保留。';
+
+  @override
+  String get whats_new_552_nous =>
+      '從瀏覽器返回後，Nous 登入狀態會重新整理，無需重新啟動 Ares。桌面設定使用系統瀏覽器和「複製」，而不是手機分享面板。';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '群組任務：從任務選單中刪除任務，刪除前需要確認；如果任務仍在執行，還會顯示警告。';
 
   @override
   String get whats_new_550_asks_you =>

@@ -23453,6 +23453,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tailscale intégré : si la première vérification de votre serveur échoue, Ares conserve la place de cet appareil dans votre tailnet ; réessayer ne demande donc plus de nouvelle clé d’authentification. La connexion reste aussi active quand Ares est en arrière-plan, et une clé refusée est maintenant signalée.';
 
   @override
+  String get whats_new_552_first_run =>
+      'Premier démarrage guidé : choisissez où Hermes s’exécute, installez-le sur un ordinateur via SSH ou avec une commande ou un QR code, puis connectez Nous Portal et configurez votre premier agent.';
+
+  @override
+  String get whats_new_552_existing =>
+      'Configuration sans risque : si Hermes est déjà installé, Ares le laisse intact — ni réinstallation, ni nouveau mot de passe, ni redémarrage. Le SOUL existant de votre agent est également préservé.';
+
+  @override
+  String get whats_new_552_nous =>
+      'La connexion à Nous s’actualise à votre retour du navigateur, sans redémarrer Ares. Sur ordinateur, la configuration utilise le navigateur système et Copier au lieu de la feuille de partage du téléphone.';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      'Tâches du groupe : supprimez une tâche depuis son menu, avec confirmation et un avertissement si elle est encore en cours.';
+
+  @override
   String get whats_new_550_asks_you =>
       'Mentions : les @noms des agents sont mis en évidence dans la discussion, et une réponse qui vous pose une question ou attend votre décision porte la mention « Vous demande ». Vous pouvez désactiver cette mention dans les Réglages.';
 
