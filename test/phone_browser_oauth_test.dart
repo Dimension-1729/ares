@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/l10n/l10n.dart';
@@ -12,6 +13,7 @@ import 'package:hermes_android/core/services/connection_manager.dart';
 import 'package:hermes_android/core/services/hermes_deeplink.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 final localConnection = SavedConnection(
   id: ConnectionManager.localDeviceConnectionId,
@@ -239,6 +241,29 @@ void main() {
         'hermes://oauth/callback?session=session-1&code=x&unexpected=y',
       ]) {
         expect(parseProviderOAuthReturn(raw), isNull, reason: raw);
+      }
+    });
+    test('desktop uses the system browser, mobile keeps a Custom Tab', () {
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      for (final platform in [
+        TargetPlatform.macOS,
+        TargetPlatform.windows,
+        TargetPlatform.linux,
+      ]) {
+        debugDefaultTargetPlatformOverride = platform;
+        expect(
+          providerOAuthBrowserLaunchMode(),
+          LaunchMode.externalApplication,
+          reason: platform.name,
+        );
+      }
+      for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+        debugDefaultTargetPlatformOverride = platform;
+        expect(
+          providerOAuthBrowserLaunchMode(),
+          LaunchMode.inAppBrowserView,
+          reason: platform.name,
+        );
       }
     });
   });

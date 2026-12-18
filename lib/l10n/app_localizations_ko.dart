@@ -22416,7 +22416,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_asks_you_highlight_summary => '결정이 필요하거나 당신을 기다리는 답변을 표시합니다.';
 
   @override
-  String get ng_fr_tagline => '내 Hermes 에이전트, 이 휴대폰에서도 일하는 어디서나.';
+  String get ng_fr_tagline => '내 Hermes 에이전트, 이 기기에서도 일하는 어디서나.';
 
   @override
   String get ng_fr_get_started => '시작하기';
@@ -22672,10 +22672,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_fr_nous_check_again => '다시 확인';
 
   @override
-  String get ng_fr_highlight_chat => '휴대폰에서 채팅하고 대화하고 루틴을 설정하세요';
+  String get ng_fr_highlight_chat => '이 기기에서 채팅하고 대화하고 루틴을 설정하세요';
 
   @override
-  String get ng_fr_highlight_places => '이 휴대폰, 컴퓨터 또는 서버에서 실행되는 Hermes';
+  String get ng_fr_highlight_places => '이 기기, 컴퓨터 또는 서버에서 실행되는 Hermes';
 
   @override
   String get ng_fr_highlight_models => 'Nous Portal 모델 또는 원하는 제공업체';

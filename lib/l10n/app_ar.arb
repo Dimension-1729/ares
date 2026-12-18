@@ -11332,7 +11332,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "وكيل Hermes الخاص بك، على هذا الهاتف وأينما تعمل.",
+  "ng_fr_tagline": "وكيل Hermes الخاص بك، على هذا الجهاز وأينما تعمل.",
   "ng_fr_get_started": "ابدأ الآن",
   "ng_fr_existing": "لديّ Hermes يعمل بالفعل",
   "ng_fr_welcome_footnote": "Ares تطبيق مستقل لـ Hermes Agent من Nous Research.",
@@ -11409,8 +11409,8 @@
   "ng_fr_err_library": "ينقص ذلك الكمبيوتر مكتبة نظام يحتاجها Hermes. يذكر السجل على ذلك الكمبيوتر الحزمة التي يجب تثبيتها. ثم حاول مرة أخرى.",
   "ng_fr_nous_on_computer": "يتم الوصول إلى هذا الكمبيوتر عبر شبكتك بدون HTTPS، لذا لا يستطيع Ares تشغيل تسجيل الدخول إلى Nous من هنا. شغّل هذا على ذلك الكمبيوتر، ثم تحقّق مرة أخرى:",
   "ng_fr_nous_check_again": "تحقّق مرة أخرى",
-  "ng_fr_highlight_chat": "دردش وتحدّث وأعدّ المهام الروتينية من هاتفك",
-  "ng_fr_highlight_places": "Hermes على هذا الهاتف أو على كمبيوترك أو على خادم",
+  "ng_fr_highlight_chat": "دردش وتحدّث وأعدّ المهام الروتينية من هذا الجهاز",
+  "ng_fr_highlight_places": "Hermes على هذا الجهاز أو على كمبيوترك أو على خادم",
   "ng_fr_highlight_models": "نماذج Nous Portal، أو استخدم مزوّدك الخاص",
   "ng_fr_ssh_existing": "Hermes موجود بالفعل على {host}. تركه Ares كما هو: سجّل الدخول ببيانات الدخول التي يستخدمها ذلك الكمبيوتر.",
   "ng_fr_err_existing_unreachable": "Hermes موجود بالفعل على ذلك الكمبيوتر، لكن هذا الهاتف لا يستطيع الوصول إليه. لن يغيّر Ares نسخة Hermes موجودة: شغّل hermes webapp --host 0.0.0.0 عليه بنفسك، أو استخدم تبويب الأمر."

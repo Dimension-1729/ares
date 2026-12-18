@@ -10386,7 +10386,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "你的 Hermes 智能体，在这部手机上，也在你的每一处工作环境中。",
+  "ng_fr_tagline": "你的 Hermes 智能体，在这台设备上，也在你的每一处工作环境中。",
   "ng_fr_get_started": "开始使用",
   "ng_fr_existing": "我已在运行 Hermes",
   "ng_fr_welcome_footnote": "Ares 是面向 Nous Research 旗下 Hermes Agent 的独立应用。",
@@ -10463,8 +10463,8 @@
   "ng_fr_err_library": "那台电脑缺少 Hermes 需要的系统库。那台电脑上的日志写明了要安装的软件包，安装后请重试。",
   "ng_fr_nous_on_computer": "你通过网络连接这台电脑时没有使用 HTTPS，因此 Ares 无法在这里登录 Nous。请在那台电脑上运行以下命令，然后再检查一次：",
   "ng_fr_nous_check_again": "再检查一次",
-  "ng_fr_highlight_chat": "在手机上聊天、语音对话和设置例行任务",
-  "ng_fr_highlight_places": "Hermes 可在这部手机、你的电脑或服务器上运行",
+  "ng_fr_highlight_chat": "在这台设备上聊天、语音对话和设置例行任务",
+  "ng_fr_highlight_places": "Hermes 可在这台设备、你的电脑或服务器上运行",
   "ng_fr_highlight_models": "使用 Nous Portal 的模型，或接入你自己的提供商",
   "ng_fr_ssh_existing": "{host} 上已经有 Hermes。Ares 没有做任何更改：请用那台电脑现有的登录信息登录。",
   "ng_fr_err_existing_unreachable": "那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。"

@@ -17782,7 +17782,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "Your Hermes agent, on this phone and everywhere you work.",
+  "ng_fr_tagline": "Your Hermes agent, on this device and everywhere you work.",
   "@ng_fr_tagline": {
     "description": "First-run welcome subtitle under the Ares logo."
   },
@@ -18111,11 +18111,11 @@
   "@ng_fr_nous_check_again": {
     "description": "Nous step: re-check the Nous sign-in."
   },
-  "ng_fr_highlight_chat": "Chat, talk and set up routines from your phone",
+  "ng_fr_highlight_chat": "Chat, talk and set up routines from this device",
   "@ng_fr_highlight_chat": {
     "description": "Welcome highlight 1."
   },
-  "ng_fr_highlight_places": "Hermes on this phone, your computer or a server",
+  "ng_fr_highlight_places": "Hermes on this device, your computer or a server",
   "@ng_fr_highlight_places": {
     "description": "Welcome highlight 2."
   },

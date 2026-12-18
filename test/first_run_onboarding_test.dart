@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -215,7 +216,7 @@ void main() {
       expect(find.byType(NgBrandLogo), findsOneWidget);
       expect(find.text('ARES'), findsOneWidget);
       expect(
-        find.text('Your Hermes agent, on this phone and everywhere you work.'),
+        find.text('Your Hermes agent, on this device and everywhere you work.'),
         findsOneWidget,
       );
       expect(find.byKey(const Key('ng-connect-address-field')), findsNothing);
@@ -481,6 +482,41 @@ void main() {
       await tester.tap(find.text('192.168.1.30:9120'));
       expect(found.single.$1, Uri.parse('http://192.168.1.30:9120'));
       expect(found.single.$2, isNull);
+    });
+
+    testWidgets('desktop Command tab copies instead of opening a share sheet', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      String? copied;
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+      _size(tester, const Size(400, 1000));
+      await tester.pumpWidget(page());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Command'));
+      await tester.pumpAndSettle();
+      final button = find.byKey(const ValueKey('ng-first-run-share'));
+      expect(
+        find.descendant(of: button, matching: find.text('Copy')),
+        findsOne,
+      );
+      await tester.tap(button);
+      await tester.pump();
+      expect(copied, contains(hermesInstallCommandPosix));
+      expect(copied, contains(hermesExposeCommand));
+      expect(tester.takeException(), isNull);
+      debugDefaultTargetPlatformOverride = null;
     });
 
     testWidgets('QR tab shows the install guide code', (tester) async {

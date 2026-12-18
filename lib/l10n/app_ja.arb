@@ -10386,7 +10386,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "あなたの Hermes エージェントを、このスマホでも、いつもの作業環境でも。",
+  "ng_fr_tagline": "あなたの Hermes エージェントを、このデバイスでも、いつもの作業環境でも。",
   "ng_fr_get_started": "はじめる",
   "ng_fr_existing": "すでに Hermes を使っている",
   "ng_fr_welcome_footnote": "Ares は Nous Research の Hermes Agent 向けの独立アプリです。",
@@ -10463,8 +10463,8 @@
   "ng_fr_err_library": "そのパソコンには Hermes に必要なシステムライブラリがありません。インストールするパッケージはそのパソコンのログに記載されています。インストール後にもう一度お試しください。",
   "ng_fr_nous_on_computer": "このパソコンには HTTPS なしでネットワーク経由で接続しているため、Ares からは Nous へのサインインを実行できません。そのパソコンで次を実行してから、もう一度確認してください：",
   "ng_fr_nous_check_again": "もう一度確認",
-  "ng_fr_highlight_chat": "スマホからチャット、音声会話、ルーティン設定",
-  "ng_fr_highlight_places": "Hermes をこのスマホ、パソコン、サーバーで",
+  "ng_fr_highlight_chat": "このデバイスからチャット、音声会話、ルーティン設定",
+  "ng_fr_highlight_places": "Hermes をこのデバイス、パソコン、サーバーで",
   "ng_fr_highlight_models": "Nous Portal のモデル、または手持ちのプロバイダー",
   "ng_fr_ssh_existing": "{host} にはすでに Hermes があります。Ares は何も変更していません。そのパソコンで使っているサインイン情報でサインインしてください。",
   "ng_fr_err_existing_unreachable": "そのパソコンにはすでに Hermes がありますが、このスマホから接続できません。Ares は既存の Hermes を変更しません。そのパソコンで hermes webapp --host 0.0.0.0 を自分で実行するか、「コマンド」タブを使ってください。"

@@ -37649,7 +37649,7 @@ abstract class AppLocalizations {
   /// First-run welcome subtitle under the Ares logo.
   ///
   /// In en, this message translates to:
-  /// **'Your Hermes agent, on this phone and everywhere you work.'**
+  /// **'Your Hermes agent, on this device and everywhere you work.'**
   String get ng_fr_tagline;
 
   /// First-run welcome: primary button.
@@ -38111,13 +38111,13 @@ abstract class AppLocalizations {
   /// Welcome highlight 1.
   ///
   /// In en, this message translates to:
-  /// **'Chat, talk and set up routines from your phone'**
+  /// **'Chat, talk and set up routines from this device'**
   String get ng_fr_highlight_chat;
 
   /// Welcome highlight 2.
   ///
   /// In en, this message translates to:
-  /// **'Hermes on this phone, your computer or a server'**
+  /// **'Hermes on this device, your computer or a server'**
   String get ng_fr_highlight_places;
 
   /// Welcome highlight 3.

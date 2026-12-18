@@ -23338,7 +23338,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ng_fr_tagline =>
-      'Ваш агент Hermes — на этом телефоне и везде, где вы работаете.';
+      'Ваш агент Hermes — на этом устройстве и везде, где вы работаете.';
 
   @override
   String get ng_fr_get_started => 'Начать';
@@ -23601,11 +23601,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_fr_nous_check_again => 'Проверить снова';
 
   @override
-  String get ng_fr_highlight_chat => 'Чат, голос и рутины прямо с телефона';
+  String get ng_fr_highlight_chat =>
+      'Чат, голос и рутины прямо с этого устройства';
 
   @override
   String get ng_fr_highlight_places =>
-      'Hermes на этом телефоне, компьютере или сервере';
+      'Hermes на этом устройстве, компьютере или сервере';
 
   @override
   String get ng_fr_highlight_models =>

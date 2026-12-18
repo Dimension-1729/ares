@@ -10386,7 +10386,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "Ваш агент Hermes — на этом телефоне и везде, где вы работаете.",
+  "ng_fr_tagline": "Ваш агент Hermes — на этом устройстве и везде, где вы работаете.",
   "ng_fr_get_started": "Начать",
   "ng_fr_existing": "У меня уже запущен Hermes",
   "ng_fr_welcome_footnote": "Ares — независимое приложение для Hermes Agent от Nous Research.",
@@ -10463,8 +10463,8 @@
   "ng_fr_err_library": "На этом компьютере нет системной библиотеки, нужной Hermes. В журнале на компьютере указан пакет, который нужно установить. Затем попробуйте снова.",
   "ng_fr_nous_on_computer": "К этому компьютеру вы подключаетесь по сети без HTTPS, поэтому Ares не может выполнить вход в Nous отсюда. Выполните это на компьютере, затем проверьте снова:",
   "ng_fr_nous_check_again": "Проверить снова",
-  "ng_fr_highlight_chat": "Чат, голос и рутины прямо с телефона",
-  "ng_fr_highlight_places": "Hermes на этом телефоне, компьютере или сервере",
+  "ng_fr_highlight_chat": "Чат, голос и рутины прямо с этого устройства",
+  "ng_fr_highlight_places": "Hermes на этом устройстве, компьютере или сервере",
   "ng_fr_highlight_models": "Модели Nous Portal или ваш собственный провайдер",
   "ng_fr_ssh_existing": "Hermes уже есть на {host}. Ares ничего не менял: войдите с данными, которые этот компьютер уже использует.",
   "ng_fr_err_existing_unreachable": "Hermes уже есть на этом компьютере, но телефон не может к нему подключиться. Ares не меняет существующий Hermes: выполните на нём hermes webapp --host 0.0.0.0 сами или откройте вкладку «Команда»."

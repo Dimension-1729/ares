@@ -10386,7 +10386,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "Tu agente Hermes, en este teléfono y dondequiera que trabajes.",
+  "ng_fr_tagline": "Tu agente Hermes, en este dispositivo y dondequiera que trabajes.",
   "ng_fr_get_started": "Empezar",
   "ng_fr_existing": "Ya tengo Hermes funcionando",
   "ng_fr_welcome_footnote": "Ares es una app independiente para Hermes Agent de Nous Research.",
@@ -10463,8 +10463,8 @@
   "ng_fr_err_library": "A ese ordenador le falta una biblioteca del sistema que Hermes necesita. El registro de ese ordenador indica qué paquete instalar. Después, vuelve a intentarlo.",
   "ng_fr_nous_on_computer": "A este ordenador se llega por tu red sin HTTPS, así que Ares no puede iniciar sesión en Nous desde aquí. Ejecuta esto en ese ordenador y vuelve a comprobarlo:",
   "ng_fr_nous_check_again": "Comprobar de nuevo",
-  "ng_fr_highlight_chat": "Chatea, habla y crea rutinas desde tu móvil",
-  "ng_fr_highlight_places": "Hermes en este móvil, tu ordenador o un servidor",
+  "ng_fr_highlight_chat": "Chatea, habla y crea rutinas desde este dispositivo",
+  "ng_fr_highlight_places": "Hermes en este dispositivo, tu ordenador o un servidor",
   "ng_fr_highlight_models": "Modelos de Nous Portal o tu propio proveedor",
   "ng_fr_ssh_existing": "Hermes ya está en {host}. Ares lo ha dejado tal cual: inicia sesión con los datos que ya usa ese ordenador.",
   "ng_fr_err_existing_unreachable": "Hermes ya está en ese ordenador, pero este móvil no puede llegar a él. Ares no cambia un Hermes existente: ejecuta tú mismo hermes webapp --host 0.0.0.0 en él o usa la pestaña Comando."

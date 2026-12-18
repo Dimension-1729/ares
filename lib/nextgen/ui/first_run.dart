@@ -17,6 +17,7 @@ import 'package:qr/qr.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/desktop/desktop_os.dart';
 import '../../core/models/provider_oauth.dart';
 import '../../core/screens/provider_oauth_screen.dart';
 import '../../core/screens/whatsapp_qr_section.dart' show NgQrCodeView;
@@ -1001,19 +1002,22 @@ class _NgInstallHermesPageState extends State<NgInstallHermesPage> {
       const SizedBox(height: 16),
       NgSecondaryButton(
         key: const ValueKey('ng-first-run-share'),
-        label: ngL.ng_fr_cmd_share,
-        icon: Icons.ios_share_rounded,
-        onPressed: () => unawaited(
-          SharePlus.instance.share(
-            ShareParams(
-              text: ngL.ng_fr_share_text(
-                install,
-                hermesExposeCommand,
-                hermesInstallGuideUrl,
-              ),
-            ),
-          ),
-        ),
+        label: isDesktopOs ? ngL.ng_copy : ngL.ng_fr_cmd_share,
+        icon: isDesktopOs ? Icons.copy_rounded : Icons.ios_share_rounded,
+        onPressed: () {
+          final text = ngL.ng_fr_share_text(
+            install,
+            hermesExposeCommand,
+            hermesInstallGuideUrl,
+          );
+          if (isDesktopOs) {
+            // Desktop runners have no phone share sheet. Copy the same text.
+            unawaited(Clipboard.setData(ClipboardData(text: text)));
+            ngToast(context, ngL.ng_copied);
+          } else {
+            unawaited(SharePlus.instance.share(ShareParams(text: text)));
+          }
+        },
       ),
     ];
   }

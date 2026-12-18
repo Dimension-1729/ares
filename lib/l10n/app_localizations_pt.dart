@@ -23393,7 +23393,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_fr_tagline =>
-      'O teu agente Hermes, neste telemóvel e onde quer que trabalhes.';
+      'O teu agente Hermes, neste dispositivo e onde quer que trabalhes.';
 
   @override
   String get ng_fr_get_started => 'Começar';
@@ -23656,11 +23656,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ng_fr_highlight_chat =>
-      'Converse, fale e crie rotinas a partir do telemóvel';
+      'Converse, fale e crie rotinas a partir deste dispositivo';
 
   @override
   String get ng_fr_highlight_places =>
-      'Hermes neste telemóvel, no seu computador ou num servidor';
+      'Hermes neste dispositivo, no seu computador ou num servidor';
 
   @override
   String get ng_fr_highlight_models =>
@@ -47036,7 +47036,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_fr_tagline =>
-      'Seu agente Hermes, neste celular e em qualquer lugar onde você trabalha.';
+      'Seu agente Hermes, neste dispositivo e em qualquer lugar onde você trabalha.';
 
   @override
   String get ng_fr_get_started => 'Começar';
@@ -47299,11 +47299,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_fr_highlight_chat =>
-      'Converse, fale e crie rotinas pelo celular';
+      'Converse, fale e crie rotinas neste dispositivo';
 
   @override
   String get ng_fr_highlight_places =>
-      'Hermes neste celular, no seu computador ou em um servidor';
+      'Hermes neste dispositivo, no seu computador ou em um servidor';
 
   @override
   String get ng_fr_highlight_models =>

@@ -10386,7 +10386,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "Votre agent Hermes, sur ce téléphone et partout où vous travaillez.",
+  "ng_fr_tagline": "Votre agent Hermes, sur cet appareil et partout où vous travaillez.",
   "ng_fr_get_started": "Commencer",
   "ng_fr_existing": "J'utilise déjà Hermes",
   "ng_fr_welcome_footnote": "Ares est une app indépendante pour Hermes Agent par Nous Research.",
@@ -10463,8 +10463,8 @@
   "ng_fr_err_library": "Il manque à cet ordinateur une bibliothèque système dont Hermes a besoin. Le journal sur cet ordinateur indique le paquet à installer. Réessayez ensuite.",
   "ng_fr_nous_on_computer": "Cet ordinateur est joint sur votre réseau sans HTTPS, donc Ares ne peut pas lancer la connexion à Nous d'ici. Exécutez ceci sur cet ordinateur, puis vérifiez à nouveau :",
   "ng_fr_nous_check_again": "Vérifier à nouveau",
-  "ng_fr_highlight_chat": "Discutez, parlez et créez des routines depuis votre téléphone",
-  "ng_fr_highlight_places": "Hermes sur ce téléphone, votre ordinateur ou un serveur",
+  "ng_fr_highlight_chat": "Discutez, parlez et créez des routines depuis cet appareil",
+  "ng_fr_highlight_places": "Hermes sur cet appareil, votre ordinateur ou un serveur",
   "ng_fr_highlight_models": "Les modèles Nous Portal, ou votre propre fournisseur",
   "ng_fr_ssh_existing": "Hermes est déjà sur {host}. Ares n'y a rien changé : connectez-vous avec les identifiants que cet ordinateur utilise déjà.",
   "ng_fr_err_existing_unreachable": "Hermes est déjà sur cet ordinateur, mais ce téléphone ne peut pas l'atteindre. Ares ne modifie pas un Hermes existant : exécutez vous-même hermes webapp --host 0.0.0.0 dessus, ou utilisez l'onglet Commande."

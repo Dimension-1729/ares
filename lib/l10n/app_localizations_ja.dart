@@ -22405,7 +22405,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_asks_you_highlight_summary => '判断が必要か、あなたを待っている返信を示します。';
 
   @override
-  String get ng_fr_tagline => 'あなたの Hermes エージェントを、このスマホでも、いつもの作業環境でも。';
+  String get ng_fr_tagline => 'あなたの Hermes エージェントを、このデバイスでも、いつもの作業環境でも。';
 
   @override
   String get ng_fr_get_started => 'はじめる';
@@ -22663,10 +22663,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_fr_nous_check_again => 'もう一度確認';
 
   @override
-  String get ng_fr_highlight_chat => 'スマホからチャット、音声会話、ルーティン設定';
+  String get ng_fr_highlight_chat => 'このデバイスからチャット、音声会話、ルーティン設定';
 
   @override
-  String get ng_fr_highlight_places => 'Hermes をこのスマホ、パソコン、サーバーで';
+  String get ng_fr_highlight_places => 'Hermes をこのデバイス、パソコン、サーバーで';
 
   @override
   String get ng_fr_highlight_models => 'Nous Portal のモデル、または手持ちのプロバイダー';

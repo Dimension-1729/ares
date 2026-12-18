@@ -21913,7 +21913,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 
   @override
-  String get ng_fr_tagline => '你的 Hermes 智能体，在这部手机上，也在你的每一处工作环境中。';
+  String get ng_fr_tagline => '你的 Hermes 智能体，在这台设备上，也在你的每一处工作环境中。';
 
   @override
   String get ng_fr_get_started => '开始使用';
@@ -22160,10 +22160,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_fr_nous_check_again => '再检查一次';
 
   @override
-  String get ng_fr_highlight_chat => '在手机上聊天、语音对话和设置例行任务';
+  String get ng_fr_highlight_chat => '在这台设备上聊天、语音对话和设置例行任务';
 
   @override
-  String get ng_fr_highlight_places => 'Hermes 可在这部手机、你的电脑或服务器上运行';
+  String get ng_fr_highlight_places => 'Hermes 可在这台设备、你的电脑或服务器上运行';
 
   @override
   String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的提供商';
@@ -44087,7 +44087,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
 
   @override
-  String get ng_fr_tagline => '你的 Hermes 智能体，在这部手机上，也在你的每一处工作环境中。';
+  String get ng_fr_tagline => '你的 Hermes 智能体，在这台设备上，也在你的每一处工作环境中。';
 
   @override
   String get ng_fr_get_started => '开始使用';
@@ -44334,10 +44334,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get ng_fr_nous_check_again => '再检查一次';
 
   @override
-  String get ng_fr_highlight_chat => '在手机上聊天、语音对话和设置例行任务';
+  String get ng_fr_highlight_chat => '在这台设备上聊天、语音对话和设置例行任务';
 
   @override
-  String get ng_fr_highlight_places => 'Hermes 可在这部手机、你的电脑或服务器上运行';
+  String get ng_fr_highlight_places => 'Hermes 可在这台设备、你的电脑或服务器上运行';
 
   @override
   String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的提供商';
@@ -66273,7 +66273,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_asks_you_highlight_summary => '標出需要你做決定或正在等你的回覆。';
 
   @override
-  String get ng_fr_tagline => '你的 Hermes 代理，就在這支手機上，也在你工作的每個地方。';
+  String get ng_fr_tagline => '你的 Hermes 代理，就在這台裝置上，也在你工作的每個地方。';
 
   @override
   String get ng_fr_get_started => '開始使用';
@@ -66521,10 +66521,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get ng_fr_nous_check_again => '再檢查一次';
 
   @override
-  String get ng_fr_highlight_chat => '在手機上聊天、語音對話和設定例行任務';
+  String get ng_fr_highlight_chat => '在這台裝置上聊天、語音對話和設定例行任務';
 
   @override
-  String get ng_fr_highlight_places => 'Hermes 可在這支手機、你的電腦或伺服器上執行';
+  String get ng_fr_highlight_places => 'Hermes 可在這台裝置、你的電腦或伺服器上執行';
 
   @override
   String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的供應商';

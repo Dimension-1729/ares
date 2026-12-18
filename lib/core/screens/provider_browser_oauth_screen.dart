@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../desktop/desktop_os.dart';
 import '../l10n/l10n.dart';
 import '../models/provider_browser_oauth.dart';
 import '../models/provider_oauth.dart';
@@ -27,6 +28,11 @@ enum _BrowserNotice {
   connected,
   codeRequired,
 }
+
+/// Custom Tabs keep the Android/iOS return in Ares's task. Desktop runners
+/// use their default browser; url_launcher has no in-app browser view there.
+LaunchMode providerOAuthBrowserLaunchMode() =>
+    isDesktopOs ? LaunchMode.externalApplication : LaunchMode.inAppBrowserView;
 
 class ProviderBrowserOAuthScreen extends StatefulWidget {
   final SavedConnection connection;
@@ -448,8 +454,7 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
           await (widget.openBrowser?.call(session.authorizationUrl) ??
               launchUrl(
                 session.authorizationUrl,
-                // Keep the return in Ares's task via an Android Custom Tab.
-                mode: LaunchMode.inAppBrowserView,
+                mode: providerOAuthBrowserLaunchMode(),
               ));
       if (!opened) throw StateError('Browser unavailable');
     } catch (_) {

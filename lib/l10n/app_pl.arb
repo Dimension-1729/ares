@@ -17129,7 +17129,7 @@
   "@ng_asks_you_highlight_summary": {
     "description": "Explains the Asking you highlight: a reply that needs a decision or is waiting on the reader."
   },
-  "ng_fr_tagline": "Twój agent Hermes — na tym telefonie i wszędzie, gdzie pracujesz.",
+  "ng_fr_tagline": "Twój agent Hermes — na tym urządzeniu i wszędzie, gdzie pracujesz.",
   "ng_fr_get_started": "Rozpocznij",
   "ng_fr_existing": "Już korzystam z Hermes",
   "ng_fr_welcome_footnote": "Ares to niezależna aplikacja dla Hermes Agent od Nous Research.",
@@ -17206,8 +17206,8 @@
   "ng_fr_err_library": "Na tym komputerze brakuje biblioteki systemowej, której potrzebuje Hermes. Dziennik na tym komputerze podaje pakiet do zainstalowania. Potem spróbuj ponownie.",
   "ng_fr_nous_on_computer": "Ten komputer jest dostępny w Twojej sieci bez HTTPS, więc Ares nie może stąd uruchomić logowania do Nous. Uruchom to na tym komputerze, a potem sprawdź ponownie:",
   "ng_fr_nous_check_again": "Sprawdź ponownie",
-  "ng_fr_highlight_chat": "Czatuj, rozmawiaj i ustawiaj rutyny z telefonu",
-  "ng_fr_highlight_places": "Hermes na tym telefonie, komputerze lub serwerze",
+  "ng_fr_highlight_chat": "Czatuj, rozmawiaj i ustawiaj rutyny z tego urządzenia",
+  "ng_fr_highlight_places": "Hermes na tym urządzeniu, komputerze lub serwerze",
   "ng_fr_highlight_models": "Modele Nous Portal albo własny dostawca",
   "ng_fr_ssh_existing": "Hermes jest już na {host}. Ares niczego nie zmienił: zaloguj się danymi, których ten komputer już używa.",
   "ng_fr_err_existing_unreachable": "Hermes jest już na tym komputerze, ale ten telefon nie może się z nim połączyć. Ares nie zmienia istniejącego Hermesa: uruchom na nim samodzielnie hermes webapp --host 0.0.0.0 albo użyj karty Polecenie."

@@ -23361,7 +23361,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ng_fr_tagline =>
-      'Twój agent Hermes — na tym telefonie i wszędzie, gdzie pracujesz.';
+      'Twój agent Hermes — na tym urządzeniu i wszędzie, gdzie pracujesz.';
 
   @override
   String get ng_fr_get_started => 'Rozpocznij';
@@ -23624,11 +23624,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ng_fr_highlight_chat =>
-      'Czatuj, rozmawiaj i ustawiaj rutyny z telefonu';
+      'Czatuj, rozmawiaj i ustawiaj rutyny z tego urządzenia';
 
   @override
   String get ng_fr_highlight_places =>
-      'Hermes na tym telefonie, komputerze lub serwerze';
+      'Hermes na tym urządzeniu, komputerze lub serwerze';
 
   @override
   String get ng_fr_highlight_models =>
