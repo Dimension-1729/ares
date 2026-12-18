@@ -4,6 +4,15 @@ Hands-free is **off by default**. It is not remembered as a running session.
 It does not change the gateway, model, credentials or normal chat permissions.
 Manual **Start voice input** still produces an editable draft and never sends it.
 
+## Android digital assistant
+
+You can select Ares under Android's **Settings → Apps → Default apps → Digital
+assistant app** (the wording varies by device). The system assistant gesture
+then opens Ares, including when it is already running. Choose a chat and start
+voice input explicitly if desired. This integration does not automatically
+listen, send a prompt, or use the current screen's content. It does not provide
+an always-on hotword or a voice-interaction overlay.
+
 ## Setup and use
 
 1. Open the chat you want to use. Finish any running/uncertain turn, clear or save
