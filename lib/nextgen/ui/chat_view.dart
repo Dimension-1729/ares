@@ -4840,9 +4840,7 @@ class _NgChatViewState extends State<NgChatView>
             chat.timelinePrompts.length >= ngTimelineScrubberMinPrompts) ||
         chat.viewingHistoryWindow;
     final historySpace = showHistoryLine
-        ? ngTimelineScrubberInset(context, onLeft: historyOnLeft) +
-              ngTimelineScrubberHitWidth +
-              8
+        ? ngTimelineScrubberGutterWidth(context, onLeft: historyOnLeft)
         : 14.0;
     return TranscriptReader(
       key: _reader,
