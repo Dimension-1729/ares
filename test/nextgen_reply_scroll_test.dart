@@ -64,8 +64,8 @@ class _Chat extends NgChatController {
   }
 
   Future<void> _reloadReturningToLatest() async {
-    await Future<void>.delayed(const Duration(milliseconds: 10));
     historyWindow = false;
+    await Future<void>.delayed(const Duration(milliseconds: 10));
     items
       ..clear()
       ..add(NgUserItem('tail-u', 'Tail prompt'))
@@ -371,6 +371,10 @@ void main() {
       await _pump(tester);
       expect(scroll.offset, greaterThan(0));
       await tester.tap(find.byKey(const ValueKey('ng-history-jump-latest')));
+      await _pump(tester, 60);
+      expect(scroll.offset, 0);
+      // A streamed reply after the reload keeps following at the bottom.
+      chat.reply(_paragraphs('After', 20));
       await _pump(tester, 60);
       expect(scroll.offset, 0);
       await tester.pumpWidget(const SizedBox());

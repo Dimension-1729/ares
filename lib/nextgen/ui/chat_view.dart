@@ -581,6 +581,7 @@ class _NgChatViewState extends State<NgChatView>
   final _scroll = ScrollController();
   final _follow = NgTranscriptFollow();
   bool _activeReplySilent = false;
+  int _latestGeneration = 0;
 
   /// Files picked for the next message.
   final List<AttachmentDraft> _drafts = [];
@@ -1039,6 +1040,7 @@ class _NgChatViewState extends State<NgChatView>
     if (old.chat != chat) {
       _composerSending = false;
       _composerAttempt = null;
+      _latestGeneration++;
       _follow.reset();
       _transcriptSelection.clear();
       _reasoningExpansions.clear();
@@ -4573,7 +4575,7 @@ class _NgChatViewState extends State<NgChatView>
       owner: chat,
       scroll: _scroll,
       reverse: true,
-      onNavigate: _follow.read,
+      onNavigate: _onTranscriptNavigate,
       onLatest: () {
         _follow.resume();
         if (chat.viewingHistoryWindow) {
@@ -4633,7 +4635,7 @@ class _NgChatViewState extends State<NgChatView>
           if (chat.viewingHistoryWindow)
             NgHistoryWindowBanner(
               loading: chat.loadingHistory,
-              onJumpToLatest: () => unawaited(_returnToLatestAndPin()),
+              onJumpToLatest: () => _reader.currentState?.jumpToLatest(),
             ),
           Expanded(
             child: NgStickyPromptOverlay(
@@ -4652,7 +4654,7 @@ class _NgChatViewState extends State<NgChatView>
                     )
                   : null,
               child: NotificationListener<ScrollNotification>(
-                onNotification: _follow.handleScrollNotification,
+                onNotification: _onTranscriptScroll,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -4727,12 +4729,40 @@ class _NgChatViewState extends State<NgChatView>
     );
   }
 
+  void _onTranscriptNavigate() {
+    _latestGeneration++;
+    _follow.read();
+  }
+
+  bool _onTranscriptScroll(ScrollNotification notification) {
+    if (notification.depth == 0 &&
+        ((notification is ScrollStartNotification &&
+                notification.dragDetails != null) ||
+            (notification is ScrollUpdateNotification &&
+                notification.dragDetails != null) ||
+            (notification is UserScrollNotification &&
+                notification.direction != ScrollDirection.idle))) {
+      _latestGeneration++;
+    }
+    return _follow.handleScrollNotification(notification);
+  }
+
   /// Reloads the live tail and pins the viewport to the true last row.
   /// The tail page is anchored on the last prompt, so post-prompt bubbles
-  /// can sit below the fold; the jump must happen after metrics settle.
+  /// can sit below the fold; the jump happens after the rebuilt metrics settle
+  /// and does not override navigation or a chat swap inside the reload.
   Future<void> _returnToLatestAndPin() async {
+    final owner = chat;
+    final generation = ++_latestGeneration;
     await chat.returnToLatest();
-    if (!mounted) return;
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted ||
+        owner != chat ||
+        generation != _latestGeneration ||
+        !_follow.following ||
+        _reader.currentState?.isNavigating == true) {
+      return;
+    }
     if (_scroll.hasClients) {
       final position = _scroll.position;
       if (position.hasContentDimensions) {
@@ -4742,6 +4772,7 @@ class _NgChatViewState extends State<NgChatView>
   }
 
   Future<void> _jumpToTimelinePrompt(NgTimelinePrompt entry) async {
+    _latestGeneration++;
     _follow.read();
     final key = await chat.jumpToTimelinePrompt(entry);
     if (!mounted) return;
