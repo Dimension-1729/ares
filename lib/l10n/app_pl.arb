@@ -17092,6 +17092,7 @@
   "room_tasks_assign": "Przypisz do",
   "room_tasks_reassign": "Przypisz ponownie do",
   "room_tasks_reassign_running": "To zadanie jest w trakcie wykonywania. Ponowne przypisanie zatrzyma pracę obecnego agenta i przekaże zadanie nowemu agentowi.",
+  "room_tasks_delete_running": "To zadanie jest uruchomione. Usunięcie go zatrzymuje bieżącą pracę agenta i trwale usuwa zadanie.",
   "room_tasks_assigned_to": "Przypisane do: {name}",
   "room_tasks_assigned_ok": "Teraz przypisane do: {name}.",
   "room_tasks_no_agents": "Żaden inny agent w tej grupie nie może przejąć tego zadania",

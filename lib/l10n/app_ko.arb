@@ -10349,6 +10349,7 @@
   "room_tasks_assign": "배정 대상",
   "room_tasks_reassign": "재배정 대상",
   "room_tasks_reassign_running": "이 작업은 실행 중입니다. 재배정하면 현재 에이전트의 작업이 중단되고 작업이 새 에이전트에게 넘어갑니다.",
+  "room_tasks_delete_running": "이 작업은 실행 중입니다. 삭제하면 현재 에이전트의 작업이 중지되고 작업이 영구적으로 삭제됩니다.",
   "room_tasks_assigned_to": "담당: {name}",
   "room_tasks_assigned_ok": "이제 {name}에게 배정되었습니다.",
   "room_tasks_no_agents": "이 그룹에는 이 작업을 맡을 수 있는 다른 에이전트가 없습니다",

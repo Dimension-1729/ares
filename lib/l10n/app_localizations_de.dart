@@ -23267,6 +23267,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Aufgabe läuft gerade. Beim Neuzuweisen wird die Arbeit des aktuellen Agenten daran beendet und die Aufgabe dem neuen Agenten übergeben.';
 
   @override
+  String get room_tasks_delete_running =>
+      'Diese Aufgabe läuft. Durch das Löschen wird die aktuelle Arbeit des Agenten gestoppt und die Aufgabe dauerhaft entfernt.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'Zugewiesen an $name';
   }

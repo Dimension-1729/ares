@@ -10349,6 +10349,7 @@
   "room_tasks_assign": "Attribuer à",
   "room_tasks_reassign": "Réattribuer à",
   "room_tasks_reassign_running": "Cette tâche est en cours. La réattribuer arrête le travail de l’agent actuel et confie la tâche au nouvel agent.",
+  "room_tasks_delete_running": "Cette tâche est en cours. La supprimer arrête le travail actuel de l’agent et la supprime définitivement.",
   "room_tasks_assigned_to": "Attribuée à {name}",
   "room_tasks_assigned_ok": "Désormais attribuée à {name}.",
   "room_tasks_no_agents": "Aucun autre agent de ce groupe ne peut prendre cette tâche",

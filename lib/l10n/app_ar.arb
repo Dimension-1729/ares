@@ -11295,6 +11295,7 @@
   "room_tasks_assign": "إسناد إلى",
   "room_tasks_reassign": "إعادة الإسناد إلى",
   "room_tasks_reassign_running": "هذه المهمة قيد التشغيل. إعادة إسنادها توقف عمل الوكيل الحالي عليها وتسلّم المهمة إلى الوكيل الجديد.",
+  "room_tasks_delete_running": "هذه المهمة قيد التشغيل. حذفها يوقف عمل الوكيل الحالي ويزيل المهمة نهائياً.",
   "room_tasks_assigned_to": "مُسندة إلى {name}",
   "room_tasks_assigned_ok": "أُسندت الآن إلى {name}.",
   "room_tasks_no_agents": "لا يوجد وكيل آخر في هذه المجموعة يمكنه تولّي هذه المهمة",

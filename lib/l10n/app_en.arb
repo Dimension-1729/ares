@@ -17642,6 +17642,10 @@
     "description": "Menu heading, tooltip and confirm button: move a task to a different agent."
   },
   "room_tasks_reassign_running": "This task is running. Reassigning stops the current agent's work on it and hands the task to the new agent.",
+  "room_tasks_delete_running": "This task is running. Deleting it stops the current agent's work and permanently removes the task.",
+  "@room_tasks_delete_running": {
+    "description": "Confirmation when deleting a running task from the group tasks popup: deleting stops the current agent and permanently removes the task."
+  },
   "@room_tasks_reassign_running": {
     "description": "Confirmation text before reassigning a task that an agent is currently working on."
   },

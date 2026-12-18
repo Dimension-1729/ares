@@ -10349,6 +10349,7 @@
   "room_tasks_assign": "Atribuir a",
   "room_tasks_reassign": "Reatribuir a",
   "room_tasks_reassign_running": "Esta tarefa está em execução. Reatribuí-la interrompe o trabalho do agente atual e entrega a tarefa ao novo agente.",
+  "room_tasks_delete_running": "Esta tarefa está em execução. Eliminá-la interrompe o trabalho atual do agente e remove a tarefa permanentemente.",
   "room_tasks_assigned_to": "Atribuída a {name}",
   "room_tasks_assigned_ok": "Agora atribuída a {name}.",
   "room_tasks_no_agents": "Nenhum outro agente deste grupo pode ficar com esta tarefa",

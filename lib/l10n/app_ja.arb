@@ -10349,6 +10349,7 @@
   "room_tasks_assign": "割り当て先",
   "room_tasks_reassign": "再割り当て先",
   "room_tasks_reassign_running": "このタスクは実行中です。再割り当てすると、現在のエージェントの作業が停止し、タスクは新しいエージェントに引き継がれます。",
+  "room_tasks_delete_running": "このタスクは実行中です。削除すると現在のエージェントの作業が停止し、タスクが完全に削除されます。",
   "room_tasks_assigned_to": "担当: {name}",
   "room_tasks_assigned_ok": "{name} に割り当てました。",
   "room_tasks_no_agents": "このグループには、このタスクを担当できる他のエージェントがいません",

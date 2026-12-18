@@ -22313,6 +22313,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 작업은 실행 중입니다. 재배정하면 현재 에이전트의 작업이 중단되고 작업이 새 에이전트에게 넘어갑니다.';
 
   @override
+  String get room_tasks_delete_running =>
+      '이 작업은 실행 중입니다. 삭제하면 현재 에이전트의 작업이 중지되고 작업이 영구적으로 삭제됩니다.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return '담당: $name';
   }

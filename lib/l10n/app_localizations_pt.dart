@@ -23285,6 +23285,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Esta tarefa está em execução. Reatribuí-la interrompe o trabalho do agente atual e entrega a tarefa ao novo agente.';
 
   @override
+  String get room_tasks_delete_running =>
+      'Esta tarefa está em execução. Eliminá-la interrompe o trabalho atual do agente e remove a tarefa permanentemente.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'Atribuída a $name';
   }
@@ -46926,6 +46930,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get room_tasks_reassign_running =>
       'Esta tarefa está em execução. Reatribuí-la interrompe o trabalho do agente atual e passa a tarefa para o novo agente.';
+
+  @override
+  String get room_tasks_delete_running =>
+      'Esta tarefa está em execução. Excluí-la interrompe o trabalho atual do agente e remove a tarefa permanentemente.';
 
   @override
   String room_tasks_assigned_to(String name) {

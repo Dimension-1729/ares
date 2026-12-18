@@ -23229,6 +23229,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Эта задача выполняется. Переназначение остановит работу текущего агента над ней и передаст задачу новому агенту.';
 
   @override
+  String get room_tasks_delete_running =>
+      'Эта задача выполняется. Её удаление остановит текущую работу агента и навсегда удалит задачу.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'Исполнитель: $name';
   }
