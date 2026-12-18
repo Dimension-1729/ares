@@ -1963,6 +1963,23 @@
   "ng_slash_command_refused": "لا يستطيع Hermes تنفيذ هذا الأمر هنا.",
   "ng_slash_command_delivery_unknown": "أُرسل الأمر لكن لم يصل ردّ. قد يظلّ قيد التنفيذ على البوابة، لذا لم يُرسَل مجددًا واحتفظنا بمسودتك.",
   "ng_slash_command_nothing_running": "لا شيء قيد التنفيذ.",
+  "ng_slash_discard": "تجاهل الردود المفقودة عند إعادة تشغيل Hermes حتى تستمر الرسائل في الانتظار",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "لا توجد ردود مفقودة تحتاج إلى التجاهل.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{تم تجاهل رد واحد مفقود دون إعادة تشغيله؛ يمكن أن تستمر الرسائل في الانتظار.} other{تم تجاهل {count} من الردود المفقودة دون إعادة تشغيلها؛ يمكن أن تستمر الرسائل في الانتظار.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "أُرسل التوجيه",
   "ng_copied": "نُسخ",
   "ng_not_sent": "لم يُرسَل: {reason}",

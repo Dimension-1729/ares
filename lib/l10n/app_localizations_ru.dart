@@ -5354,6 +5354,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Ничего не выполняется.';
 
   @override
+  String get ng_slash_discard =>
+      'Отбросить ходы, потерянные при перезапуске Hermes, чтобы сообщения в очереди могли продолжиться';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Нет потерянных ходов, которые нужно отбросить.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Потерянные ходы отброшены без повторного запуска: $count; сообщения в очереди могут продолжиться.',
+      one:
+          '1 потерянный ход отброшен без повторного запуска; сообщения в очереди могут продолжиться.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Направлено';
 
   @override

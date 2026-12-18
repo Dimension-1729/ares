@@ -2168,6 +2168,23 @@
   "ng_slash_command_refused": "Hermes can't run this command here.",
   "ng_slash_command_delivery_unknown": "The command was sent but no reply came back. It may still be running on the gateway, so it wasn't sent again and your draft was kept.",
   "ng_slash_command_nothing_running": "Nothing is running.",
+  "ng_slash_discard": "Drop turns lost when Hermes restarted so queued messages can continue",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "No lost turns need discarding.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{Discarded 1 lost turn without running it again; queued messages can continue.} other{Discarded {count} lost turns without running them again; queued messages can continue.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Steered",
   "ng_copied": "Copied",
   "ng_not_sent": "Not sent: {reason}",

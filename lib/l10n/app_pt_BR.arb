@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "O Hermes não consegue executar este comando aqui.",
   "ng_slash_command_delivery_unknown": "O comando foi enviado, mas nenhuma resposta chegou. Ele ainda pode estar em execução no gateway, então não foi enviado de novo e seu rascunho foi mantido.",
   "ng_slash_command_nothing_running": "Nada está em execução.",
+  "ng_slash_discard": "Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens na fila possam continuar",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "Não há turnos perdidos para descartar.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{1 turno perdido descartado sem executá-lo novamente; as mensagens na fila podem continuar.} other{{count} turnos perdidos descartados sem executá-los novamente; as mensagens na fila podem continuar.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Orientada",
   "ng_copied": "Copiado",
   "ng_not_sent": "Não enviada: {reason}",

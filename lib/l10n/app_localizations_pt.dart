@@ -5362,6 +5362,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Nada está em execução.';
 
   @override
+  String get ng_slash_discard =>
+      'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens em fila possam continuar';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Não há turnos perdidos para descartar.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count turnos perdidos descartados sem os executar novamente; as mensagens em fila podem continuar.',
+      one:
+          '1 turno perdido descartado sem o executar novamente; as mensagens em fila podem continuar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Orientado';
 
   @override
@@ -29052,6 +29073,27 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_slash_command_nothing_running => 'Nada está em execução.';
+
+  @override
+  String get ng_slash_discard =>
+      'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens na fila possam continuar';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Não há turnos perdidos para descartar.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count turnos perdidos descartados sem executá-los novamente; as mensagens na fila podem continuar.',
+      one:
+          '1 turno perdido descartado sem executá-lo novamente; as mensagens na fila podem continuar.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get ng_steered => 'Orientada';

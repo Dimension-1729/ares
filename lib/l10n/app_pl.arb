@@ -2096,6 +2096,23 @@
   "ng_slash_command_refused": "Hermes nie może uruchomić tej komendy tutaj.",
   "ng_slash_command_delivery_unknown": "Komenda została wysłana, ale nie przyszła odpowiedź. Może nadal działać na gatewayu, więc nie wysłano jej ponownie, a twój szkic został zachowany.",
   "ng_slash_command_nothing_running": "Nic nie jest uruchomione.",
+  "ng_slash_discard": "Odrzuć tury utracone podczas ponownego uruchomienia Hermes, aby wiadomości w kolejce mogły kontynuować",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "Nie ma utraconych tur do odrzucenia.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{Odrzucono 1 utraconą turę bez ponownego uruchamiania; wiadomości w kolejce mogą kontynuować.} other{Odrzucono {count} utraconych tur bez ponownego uruchamiania; wiadomości w kolejce mogą kontynuować.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Nakierowano",
   "ng_copied": "Skopiowano",
   "ng_not_sent": "Nie wysłano: {reason}",

@@ -5081,6 +5081,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_slash_command_nothing_running => '当前没有正在运行的任务。';
 
   @override
+  String get ng_slash_discard => '丢弃 Hermes 重启后丢失的轮次，让排队消息继续';
+
+  @override
+  String get ng_slash_discard_nothing => '没有需要丢弃的丢失轮次。';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已丢弃 $count 个丢失轮次，未重新运行；排队消息可以继续。',
+      one: '已丢弃 1 个丢失轮次，未重新运行；排队消息可以继续。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => '已调整指示';
 
   @override
@@ -27275,6 +27292,23 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_slash_command_nothing_running => '当前没有正在运行的任务。';
+
+  @override
+  String get ng_slash_discard => '丢弃 Hermes 重启后丢失的轮次，让排队消息继续';
+
+  @override
+  String get ng_slash_discard_nothing => '没有需要丢弃的丢失轮次。';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已丢弃 $count 个丢失轮次，未重新运行；排队消息可以继续。',
+      one: '已丢弃 1 个丢失轮次，未重新运行；排队消息可以继续。',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get ng_steered => '已调整指示';
@@ -49473,6 +49507,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_slash_command_nothing_running => '目前沒有正在執行的任務。';
+
+  @override
+  String get ng_slash_discard => '捨棄 Hermes 重新啟動後遺失的回合，讓佇列訊息繼續';
+
+  @override
+  String get ng_slash_discard_nothing => '沒有需要捨棄的遺失回合。';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已捨棄 $count 個遺失回合，未重新執行；佇列訊息可以繼續。',
+      one: '已捨棄 1 個遺失回合，未重新執行；佇列訊息可以繼續。',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get ng_steered => '已調整指示';

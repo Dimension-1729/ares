@@ -1650,6 +1650,23 @@
   "ng_slash_command_refused": "Hermes не може виконати цю команду тут.",
   "ng_slash_command_delivery_unknown": "Команду надіслано, але відповідь не надійшла. Можливо, вона ще виконується на шлюзі, тому її не надіслано повторно, а чернетку збережено.",
   "ng_slash_command_nothing_running": "Нічого не виконується.",
+  "ng_slash_discard": "Відхилити кроки, втрачені після перезапуску Hermes, щоб повідомлення в черзі могли продовжитися",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "Немає втрачених кроків, які потрібно відхилити.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{1 втрачений крок відхилено без повторного запуску; повідомлення в черзі можуть продовжитися.} other{Втрачені кроки відхилено без повторного запуску: {count}; повідомлення в черзі можуть продовжитися.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Спрямовано",
   "ng_copied": "Скопійовано",
   "ng_not_sent": "Не надіслано: {reason}",

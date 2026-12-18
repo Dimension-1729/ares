@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes ne peut pas exécuter cette commande ici.",
   "ng_slash_command_delivery_unknown": "La commande a été envoyée mais aucune réponse n’est arrivée. Elle est peut-être encore en cours sur la passerelle : elle n’a donc pas été renvoyée et votre brouillon a été conservé.",
   "ng_slash_command_nothing_running": "Rien n’est en cours.",
+  "ng_slash_discard": "Abandonner les tours perdus au redémarrage de Hermes pour permettre aux messages en attente de continuer",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "Aucun tour perdu ne doit être abandonné.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{1 tour perdu abandonné sans être relancé ; les messages en attente peuvent continuer.} other{{count} tours perdus abandonnés sans être relancés ; les messages en attente peuvent continuer.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Orienté",
   "ng_copied": "Copié",
   "ng_not_sent": "Non envoyé : {reason}",

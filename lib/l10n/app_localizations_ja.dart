@@ -5187,6 +5187,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_slash_command_nothing_running => '実行中のものはありません。';
 
   @override
+  String get ng_slash_discard =>
+      'Hermes の再起動で失われたターンを破棄し、キュー内のメッセージを続行できるようにします';
+
+  @override
+  String get ng_slash_discard_nothing => '破棄が必要な失われたターンはありません。';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '失われた $count 個のターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。',
+      one: '失われた 1 つのターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => '指示を反映しました';
 
   @override

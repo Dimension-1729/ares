@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes はここでこのコマンドを実行できません。",
   "ng_slash_command_delivery_unknown": "コマンドは送信されましたが、応答がありませんでした。ゲートウェイでまだ実行中の可能性があるため、再送信せず下書きを残しました。",
   "ng_slash_command_nothing_running": "実行中のものはありません。",
+  "ng_slash_discard": "Hermes の再起動で失われたターンを破棄し、キュー内のメッセージを続行できるようにします",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "破棄が必要な失われたターンはありません。",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{失われた 1 つのターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。} other{失われた {count} 個のターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "指示を反映しました",
   "ng_copied": "コピーしました",
   "ng_not_sent": "送信できませんでした: {reason}",

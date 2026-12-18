@@ -5366,6 +5366,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'No hay nada en ejecución.';
 
   @override
+  String get ng_slash_discard =>
+      'Descartar turnos perdidos cuando Hermes se reinició para que los mensajes en cola puedan continuar';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'No hay turnos perdidos que descartar.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Se descartaron $count turnos perdidos sin volver a ejecutarlos; los mensajes en cola pueden continuar.',
+      one:
+          'Se descartó 1 turno perdido sin volver a ejecutarlo; los mensajes en cola pueden continuar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Indicación enviada';
 
   @override

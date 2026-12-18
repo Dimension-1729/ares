@@ -10,7 +10,8 @@ import '../../core/workspace/terminal_chat_link.dart';
 import '../../core/services/hermes_deeplink.dart' show appendComposerPrefill;
 import '../../core/services/connection_manager.dart';
 import '../../core/services/voice_locale.dart';
-import '../../core/services/remote_workspace.dart' show RemoteWorkspaceOwner;
+import '../../core/services/remote_workspace.dart'
+    show RemoteWorkspaceOwner, WorkspaceBusyQueue;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -2904,7 +2905,7 @@ class _NgChatViewState extends State<NgChatView>
     if (await _runDedicated(command, text)) return true;
     if (!mounted || _input.text.trim() != text) return true;
     switch (command.name) {
-      case 'new' || 'reset':
+      case 'new' || 'reset' || 'clear':
         if (widget.onNewChat == null) {
           ngToast(context, ngL.ng_release_chat_start_new_main_screen);
           return true;
@@ -2919,6 +2920,24 @@ class _NgChatViewState extends State<NgChatView>
         } else {
           ngToast(context, ngL.ng_slash_command_nothing_running);
         }
+        return true;
+      case 'retry':
+        _input.clear();
+        await _retry();
+        return true;
+      case 'queue' || 'q':
+        return _runQueueCommand(command);
+      case 'compress' || 'compact' when command.arg.isEmpty:
+        _input.clear();
+        await _compressChat();
+        return true;
+      case 'history' when command.arg.isEmpty:
+      case 'save' when command.arg.isEmpty:
+      case 'branch' || 'fork' when command.arg.isEmpty:
+      case 'rollback' when command.arg.isEmpty:
+      case 'rewind' when command.arg.isEmpty:
+        _input.clear();
+        _openHistory(chat.storedId);
         return true;
       case 'undo' when chat.gateway.sessionAuthority:
         final arg = command.arg.trim();
@@ -3048,6 +3067,64 @@ class _NgChatViewState extends State<NgChatView>
         if (composerFree) _setComposer(text);
       case _:
         break;
+    }
+    return true;
+  }
+
+  /// Queues through the canonical owner, not the device-only follow-up list:
+  /// every attached Hermes surface sees the same FIFO and its exact receipt.
+  /// Management forms open the existing queue editor; `add` (or an ordinary
+  /// argument) admits a prompt with a fresh idempotency identity.
+  Future<bool> _runQueueCommand(NgSlashLine command) async {
+    final owner = chat;
+    final arg = command.arg.trim();
+    final management =
+        arg.isEmpty ||
+        RegExp(
+          r'^(?:list|edit|rm|move|clear)(?:\s|$)',
+          caseSensitive: false,
+        ).hasMatch(arg);
+    try {
+      await owner.liveSessionId(create: true);
+      final stored = owner.storedId;
+      if (!mounted || !identical(owner, widget.chat)) return true;
+      if (stored == null) {
+        throw StateError(ngL.composer_command_needs_session);
+      }
+      if (management) {
+        _input.clear();
+        _openGatewayQueue(owner, stored);
+        return true;
+      }
+      final prompt = arg.replaceFirst(
+        RegExp(r'^add\s+', caseSensitive: false),
+        '',
+      );
+      if (prompt.trim().isEmpty) {
+        throw StateError('/queue <prompt>');
+      }
+      final workspace = owner.gateway.workspace;
+      final pane = workspace.pane();
+      try {
+        final target = await pane.bind(
+          workspace.route(storedSessionId: stored),
+        );
+        final queue = await target.busyQueue();
+        await queue.enqueue(prompt, const Uuid().v4());
+      } finally {
+        pane.close();
+      }
+      if (!mounted || !identical(owner, widget.chat)) return true;
+      _input.clear();
+      ngToast(context, ngL.ng_sends_it_when_the_turn_finishes);
+    } catch (error) {
+      if (!mounted || !identical(owner, widget.chat)) return true;
+      ngToast(
+        context,
+        ngL.ng_slash_command_failed(
+          error is JsonRpcError ? error.message : error.toString(),
+        ),
+      );
     }
     return true;
   }

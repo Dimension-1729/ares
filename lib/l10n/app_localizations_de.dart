@@ -5367,6 +5367,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Es läuft gerade nichts.';
 
   @override
+  String get ng_slash_discard =>
+      'Beim Neustart von Hermes verlorene Runden verwerfen, damit wartende Nachrichten fortgesetzt werden können';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Keine verlorenen Runden zu verwerfen.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count verlorene Runden verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.',
+      one:
+          '1 verlorene Runde verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Angepasst';
 
   @override

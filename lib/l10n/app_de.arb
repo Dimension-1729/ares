@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes kann diesen Befehl hier nicht ausführen.",
   "ng_slash_command_delivery_unknown": "Der Befehl wurde gesendet, aber es kam keine Antwort. Er läuft möglicherweise noch auf dem Gateway, daher wurde er nicht erneut gesendet und dein Entwurf wurde behalten.",
   "ng_slash_command_nothing_running": "Es läuft gerade nichts.",
+  "ng_slash_discard": "Beim Neustart von Hermes verlorene Runden verwerfen, damit wartende Nachrichten fortgesetzt werden können",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "Keine verlorenen Runden zu verwerfen.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{1 verlorene Runde verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.} other{{count} verlorene Runden verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Angepasst",
   "ng_copied": "Kopiert",
   "ng_not_sent": "Nicht gesendet: {reason}",

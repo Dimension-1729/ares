@@ -5313,6 +5313,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'لا شيء قيد التنفيذ.';
 
   @override
+  String get ng_slash_discard =>
+      'تجاهل الردود المفقودة عند إعادة تشغيل Hermes حتى تستمر الرسائل في الانتظار';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'لا توجد ردود مفقودة تحتاج إلى التجاهل.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'تم تجاهل $count من الردود المفقودة دون إعادة تشغيلها؛ يمكن أن تستمر الرسائل في الانتظار.',
+      one:
+          'تم تجاهل رد واحد مفقود دون إعادة تشغيله؛ يمكن أن تستمر الرسائل في الانتظار.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'أُرسل التوجيه';
 
   @override

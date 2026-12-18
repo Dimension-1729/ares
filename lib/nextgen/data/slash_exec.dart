@@ -7,9 +7,28 @@ import '../../core/services/ws_client.dart';
 import '../../core/widgets/slash_command_highlight.dart';
 
 /// Commands NextGen answers itself. They always run, whatever the catalogue
-/// says: `/new` and `/reset` start a new chat, `/stop` stops the running turn
-/// and a bare `/model` opens the model sheet.
-const Set<String> kNgLocalSlashCommands = {'new', 'reset', 'stop', 'model'};
+/// says: chat lifecycle and recovery (`/new`, `/reset`, `/clear`, `/stop`,
+/// `/discard`), the model sheet, Retry, the canonical Queue, bare Compress,
+/// and the existing History/Export/Branch/Rewind/Checkpoint surfaces.
+const Set<String> kNgLocalSlashCommands = {
+  'new',
+  'reset',
+  'clear',
+  'stop',
+  'model',
+  'discard',
+  'retry',
+  'queue',
+  'q',
+  'compress',
+  'compact',
+  'history',
+  'save',
+  'branch',
+  'fork',
+  'rollback',
+  'rewind',
+};
 
 /// Commands that open an Ares screen when typed bare: `/kanban` the board,
 /// `/bots` the bots screen. Always highlighted, listed by the gateway or not;

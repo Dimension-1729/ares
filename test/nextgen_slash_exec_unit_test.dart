@@ -90,7 +90,7 @@ void main() {
     });
 
     test('local routes', () {
-      for (final name in ['new', 'reset', 'stop', 'model']) {
+      for (final name in kNgLocalSlashCommands) {
         expect(NgSlashLine(name, '').isLocal, isTrue);
       }
       expect(const NgSlashLine('help', '').isLocal, isFalse);
@@ -225,7 +225,7 @@ void main() {
     test('local routes always run; the catalogue decides the rest', () async {
       final gateway = _Gateway();
       final reader = NgSlashCatalog()..scopeTo(gateway);
-      for (final name in ['new', 'reset', 'stop', 'model']) {
+      for (final name in kNgLocalSlashCommands) {
         expect(reader.resolve(name), isNotNull, reason: name);
       }
       await reader.ensureLoaded();

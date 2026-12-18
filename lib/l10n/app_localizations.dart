@@ -8913,6 +8913,24 @@ abstract class AppLocalizations {
   /// **'Nothing is running.'**
   String get ng_slash_command_nothing_running;
 
+  /// Description of the /discard slash command in the composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop turns lost when Hermes restarted so queued messages can continue'**
+  String get ng_slash_discard;
+
+  /// Shown after /discard when this chat has no recovered unknown turns.
+  ///
+  /// In en, this message translates to:
+  /// **'No lost turns need discarding.'**
+  String get ng_slash_discard_nothing;
+
+  /// Success message after resolving lost turns with /discard.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Discarded 1 lost turn without running it again; queued messages can continue.} other{Discarded {count} lost turns without running them again; queued messages can continue.}}'**
+  String ng_slash_discard_done(int count);
+
   /// No description provided for @ng_steered.
   ///
   /// In en, this message translates to:

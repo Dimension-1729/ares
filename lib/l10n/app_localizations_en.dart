@@ -5315,6 +5315,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Nothing is running.';
 
   @override
+  String get ng_slash_discard =>
+      'Drop turns lost when Hermes restarted so queued messages can continue';
+
+  @override
+  String get ng_slash_discard_nothing => 'No lost turns need discarding.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Discarded $count lost turns without running them again; queued messages can continue.',
+      one:
+          'Discarded 1 lost turn without running it again; queued messages can continue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Steered';
 
   @override

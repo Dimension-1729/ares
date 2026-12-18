@@ -5192,6 +5192,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_slash_command_nothing_running => '실행 중인 작업이 없습니다.';
 
   @override
+  String get ng_slash_discard => 'Hermes가 재시작될 때 손실된 턴을 버려 대기 중인 메시지를 계속 처리합니다';
+
+  @override
+  String get ng_slash_discard_nothing => '버릴 손실된 턴이 없습니다.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '손실된 턴 $count개를 다시 실행하지 않고 버렸습니다. 대기 중인 메시지를 계속할 수 있습니다.',
+      one: '손실된 턴 1개를 다시 실행하지 않고 버렸습니다. 대기 중인 메시지를 계속할 수 있습니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => '지시 반영됨';
 
   @override

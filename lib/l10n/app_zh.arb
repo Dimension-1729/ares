@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes 无法在此运行此命令。",
   "ng_slash_command_delivery_unknown": "命令已发送，但未收到回复。它可能仍在网关上运行，因此没有重新发送，并保留了你的草稿。",
   "ng_slash_command_nothing_running": "当前没有正在运行的任务。",
+  "ng_slash_discard": "丢弃 Hermes 重启后丢失的轮次，让排队消息继续",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "没有需要丢弃的丢失轮次。",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{已丢弃 1 个丢失轮次，未重新运行；排队消息可以继续。} other{已丢弃 {count} 个丢失轮次，未重新运行；排队消息可以继续。}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "已调整指示",
   "ng_copied": "已复制",
   "ng_not_sent": "未发送：{reason}",

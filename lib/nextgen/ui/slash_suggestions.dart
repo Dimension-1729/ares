@@ -262,9 +262,17 @@ class _NgSlashSuggestionsState extends State<NgSlashSuggestions> {
   }
 
   String _localDescription(String name) => switch (name) {
-    'new' || 'reset' => ngL.ng_new_chat,
+    'new' || 'reset' || 'clear' => ngL.ng_new_chat,
     'stop' => ngL.ng_stop,
     'model' => ngL.ng_model,
+    'discard' => ngL.ng_slash_discard,
+    'retry' => ngL.ng_retry,
+    'queue' || 'q' => ngL.ng_queue,
+    'compress' || 'compact' => ngL.composer_compress_done,
+    'history' || 'save' => ngL.history_export,
+    'branch' || 'fork' => ngL.history_branch_here,
+    'rollback' => ngL.history_checkpoints,
+    'rewind' => ngL.history_rewind_here,
     _ => '',
   };
 

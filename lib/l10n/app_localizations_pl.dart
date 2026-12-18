@@ -5362,6 +5362,26 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Nic nie jest uruchomione.';
 
   @override
+  String get ng_slash_discard =>
+      'Odrzuć tury utracone podczas ponownego uruchomienia Hermes, aby wiadomości w kolejce mogły kontynuować';
+
+  @override
+  String get ng_slash_discard_nothing => 'Nie ma utraconych tur do odrzucenia.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Odrzucono $count utraconych tur bez ponownego uruchamiania; wiadomości w kolejce mogą kontynuować.',
+      one:
+          'Odrzucono 1 utraconą turę bez ponownego uruchamiania; wiadomości w kolejce mogą kontynuować.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Nakierowano';
 
   @override
