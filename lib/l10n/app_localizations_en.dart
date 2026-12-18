@@ -23068,6 +23068,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.';
 
   @override
+  String get whats_new_554_commands =>
+      'Slash commands: /discard resolves turns lost during a Hermes restart without sending them again, /queue uses the shared server queue, and more composer shortcuts open Clear, Retry, Compress, History, Export, Branch, Rewind and Checkpoints.';
+
+  @override
   String get whats_new_552_first_run =>
       'Guided first run: choose where Hermes runs, install it on a computer over SSH or with a command or QR code, then connect Nous Portal and set up your first agent.';
 

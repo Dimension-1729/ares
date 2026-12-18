@@ -23050,6 +23050,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'Tailscale المدمج: إذا فشل الفحص الأول لخادمك، يحتفظ Ares بمكان هذا الجهاز في شبكتك، فلا تحتاج إعادة المحاولة إلى مفتاح مصادقة جديد. ويبقى الاتصال قائمًا أيضًا أثناء عمل Ares في الخلفية، وتظهر رسالة واضحة عند رفض مفتاح المصادقة.';
 
   @override
+  String get whats_new_554_commands =>
+      'أوامر الشرطة المائلة: يحل /discard الردود المفقودة أثناء إعادة تشغيل Hermes دون إعادة إرسالها، ويستخدم /queue قائمة انتظار الخادم المشتركة، وتفتح اختصارات إضافية في المحرر Clear وRetry وCompress وHistory وExport وBranch وRewind وCheckpoints.';
+
+  @override
   String get whats_new_552_first_run =>
       'إعداد أولي موجّه: اختر مكان تشغيل Hermes، وثبّته على كمبيوتر عبر SSH أو باستخدام أمر أو رمز QR، ثم صل Nous Portal وجهّز وكيلك الأول.';
 

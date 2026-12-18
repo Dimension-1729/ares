@@ -23381,6 +23381,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Integriertes Tailscale: Schlägt die erste Prüfung Ihres Servers fehl, behält Ares den Platz dieses Geräts in Ihrem Tailnet, sodass ein neuer Versuch keinen neuen Auth-Schlüssel mehr braucht. Die Verbindung bleibt auch bestehen, während Ares im Hintergrund läuft, und ein abgelehnter Auth-Schlüssel wird jetzt klar gemeldet.';
 
   @override
+  String get whats_new_554_commands =>
+      'Schrägstrich-Befehle: /discard löst beim Neustart von Hermes verlorene Runden auf, ohne sie erneut zu senden, /queue nutzt die gemeinsame Server-Warteschlange, und weitere Editor-Kurzbefehle öffnen Clear, Retry, Compress, History, Export, Branch, Rewind und Checkpoints.';
+
+  @override
   String get whats_new_552_first_run =>
       'Geführte Ersteinrichtung: Wähle, wo Hermes läuft, installiere es per SSH, Befehl oder QR-Code auf einem Computer und verbinde dann Nous Portal, um deinen ersten Agenten einzurichten.';
 

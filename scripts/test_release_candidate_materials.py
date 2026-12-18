@@ -45,7 +45,7 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         )
         self.assertIsNone(forbidden.search(notes))
         self.assertNotIn("256", notes)
-        # 5.5.3 ships on every platform with identical store text.
+        # 5.5.4 ships on every platform with identical store text.
         for platform in ("ios", "macos", "play", "windows"):
             surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
             self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
@@ -70,12 +70,13 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             6060, 60601, 60602, 60603, 60604, 60609, 1000006060,
             6061, 60611, 60612, 60613, 60614, 60619, 1000006061,
             6062, 60621, 60622, 60623, 60624, 60629, 1000006062,
+            6063, 60631, 60632, 60633, 60634, 60639, 1000006063,
         ):
             self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
-        self.assertEqual(self.version, "5.5.3")
-        self.assertEqual(self.base, 6063)
+        self.assertEqual(self.version, "5.5.4")
+        self.assertEqual(self.base, 6064)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
@@ -84,9 +85,9 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn("f-droid.org", readme.lower())
         self.assertIn(f"docs/releases/{self.version}.md", readme)
         self.assertIn(f"## What's new in v{self.version}", readme)
+        self.assertIn("## What's new in v5.5.3", readme)
         self.assertIn("## What's new in v5.5.2", readme)
-        self.assertIn("## What's new in v5.5.1", readme)
-        self.assertNotIn("## What's new in v5.5.0", readme)
+        self.assertNotIn("## What's new in v5.5.1", readme)
         patch_notes_path = ROOT / f"docs/releases/{self.version}.md"
         self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
         patch_notes = patch_notes_path.read_text()

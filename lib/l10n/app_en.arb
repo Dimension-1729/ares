@@ -17780,6 +17780,10 @@
   "@whats_new_551_tailscale": {
     "description": "What's New 5.5.1 (phones and tablets with built-in Tailscale only): a failed first server check keeps the device's tailnet identity so a retry needs no new auth key; the connection stays up in the background; a refused key is reported. Keep 'Tailscale', 'tailnet' and 'Ares' untranslated. Do not name any operating system or store."
   },
+  "whats_new_554_commands": "Slash commands: /discard resolves turns lost during a Hermes restart without sending them again, /queue uses the shared server queue, and more composer shortcuts open Clear, Retry, Compress, History, Export, Branch, Rewind and Checkpoints.",
+  "@whats_new_554_commands": {
+    "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
+  },
   "whats_new_552_first_run": "Guided first run: choose where Hermes runs, install it on a computer over SSH or with a command or QR code, then connect Nous Portal and set up your first agent.",
   "@whats_new_552_first_run": {
     "description": "What's New 5.5.2: guided first run and Hermes installation choices. Keep Hermes, SSH, QR and Nous Portal untranslated; do not name an operating system or store."

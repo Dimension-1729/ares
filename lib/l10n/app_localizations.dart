@@ -37640,6 +37640,12 @@ abstract class AppLocalizations {
   /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
   String get whats_new_551_tailscale;
 
+  /// What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Slash commands: /discard resolves turns lost during a Hermes restart without sending them again, /queue uses the shared server queue, and more composer shortcuts open Clear, Retry, Compress, History, Export, Branch, Rewind and Checkpoints.'**
+  String get whats_new_554_commands;
+
   /// What's New 5.5.2: guided first run and Hermes installation choices. Keep Hermes, SSH, QR and Nous Portal untranslated; do not name an operating system or store.
   ///
   /// In en, this message translates to:

@@ -1,0 +1,3 @@
+Slash commands: /discard safely resolves turns lost during a Hermes restart without sending them again.
+/queue uses the shared server queue. Clear, Retry, Compress, History, Export, Branch, Rewind and Checkpoints are available from the composer.
+Other commands still run through the gateway; unsupported commands stay in the draft instead of being sent as prompts.

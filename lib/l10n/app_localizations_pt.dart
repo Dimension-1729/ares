@@ -23398,6 +23398,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, por isso tentar de novo já não precisa de uma nova chave de autenticação. A ligação também se mantém com o Ares em segundo plano, e uma chave recusada passa a ser indicada.';
 
   @override
+  String get whats_new_554_commands =>
+      'Comandos com barra: /discard resolve turnos perdidos durante o reinício do Hermes sem os reenviar, /queue usa a fila partilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.';
+
+  @override
   String get whats_new_552_first_run =>
       'Primeira execução guiada: escolhe onde o Hermes corre, instala-o num computador por SSH ou com um comando ou código QR, depois liga o Nous Portal e configura o teu primeiro agente.';
 
@@ -47083,6 +47087,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, então tentar de novo não precisa mais de uma nova chave de autenticação. A conexão também continua com o Ares em segundo plano, e uma chave recusada agora é informada.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Comandos com barra: /discard resolve turnos perdidos durante a reinicialização do Hermes sem reenviá-los, /queue usa a fila compartilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

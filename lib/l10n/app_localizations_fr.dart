@@ -23477,6 +23477,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tailscale intégré : si la première vérification de votre serveur échoue, Ares conserve la place de cet appareil dans votre tailnet ; réessayer ne demande donc plus de nouvelle clé d’authentification. La connexion reste aussi active quand Ares est en arrière-plan, et une clé refusée est maintenant signalée.';
 
   @override
+  String get whats_new_554_commands =>
+      'Commandes barre oblique : /discard résout les tours perdus lors du redémarrage de Hermes sans les renvoyer, /queue utilise la file partagée du serveur, et d’autres raccourcis de l’éditeur ouvrent Clear, Retry, Compress, History, Export, Branch, Rewind et Checkpoints.';
+
+  @override
   String get whats_new_552_first_run =>
       'Premier démarrage guidé : choisissez où Hermes s’exécute, installez-le sur un ordinateur via SSH ou avec une commande ou un QR code, puis connectez Nous Portal et configurez votre premier agent.';
 

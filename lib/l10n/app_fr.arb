@@ -10390,6 +10390,10 @@
   "room_tasks_action_failed": "Cela n’a pas fonctionné. Rien n’a été modifié.",
   "whats_new_550_group_tasks": "Tâches du groupe : touchez le bouton des tâches en haut d'une discussion de groupe pour voir chaque tâche et qui s'en occupe. Les tâches bloquées s'affichent en rouge, et vous pouvez y répondre et les débloquer sur place. Vous pouvez aussi attribuer ou réattribuer des agents.",
   "whats_new_551_tailscale": "Tailscale intégré : si la première vérification de votre serveur échoue, Ares conserve la place de cet appareil dans votre tailnet ; réessayer ne demande donc plus de nouvelle clé d’authentification. La connexion reste aussi active quand Ares est en arrière-plan, et une clé refusée est maintenant signalée.",
+  "whats_new_554_commands": "Commandes barre oblique : /discard résout les tours perdus lors du redémarrage de Hermes sans les renvoyer, /queue utilise la file partagée du serveur, et d’autres raccourcis de l’éditeur ouvrent Clear, Retry, Compress, History, Export, Branch, Rewind et Checkpoints.",
+  "@whats_new_554_commands": {
+    "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
+  },
   "whats_new_552_first_run": "Premier démarrage guidé : choisissez où Hermes s’exécute, installez-le sur un ordinateur via SSH ou avec une commande ou un QR code, puis connectez Nous Portal et configurez votre premier agent.",
   "whats_new_552_existing": "Configuration sans risque : si Hermes est déjà installé, Ares le laisse intact — ni réinstallation, ni nouveau mot de passe, ni redémarrage. Le SOUL existant de votre agent est également préservé.",
   "whats_new_552_nous": "La connexion à Nous s’actualise à votre retour du navigateur, sans redémarrer Ares. Sur ordinateur, la configuration utilise le navigateur système et Copier au lieu de la feuille de partage du téléphone.",

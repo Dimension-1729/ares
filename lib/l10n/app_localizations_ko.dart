@@ -22419,6 +22419,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '내장 Tailscale: 서버의 첫 확인이 실패해도 Ares가 tailnet에서 이 기기의 자리를 유지하므로 다시 시도할 때 새 인증 키가 필요하지 않습니다. Ares가 백그라운드에 있을 때도 연결이 유지되며, 인증 키가 거부되면 그렇게 알려 줍니다.';
 
   @override
+  String get whats_new_554_commands =>
+      '슬래시 명령: /discard는 Hermes 재시작 중 손실된 턴을 다시 보내지 않고 해결하고, /queue는 공유 서버 큐를 사용하며, 추가 편집기 바로 가기로 Clear, Retry, Compress, History, Export, Branch, Rewind, Checkpoints를 열 수 있습니다.';
+
+  @override
   String get whats_new_552_first_run =>
       '안내식 첫 실행: Hermes를 실행할 곳을 선택하고 SSH, 명령 또는 QR 코드로 컴퓨터에 설치한 다음 Nous Portal을 연결해 첫 에이전트를 설정하세요.';
 

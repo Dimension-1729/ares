@@ -1,3 +1,9 @@
+## 5.5.4 public release preparation — base 6064 (pending CI, builds and store gates)
+
+- **Slash commands work through Ares where an app route exists:** `/discard` resolves recovered unknown admissions through `prompt.resolve_unknown` with each admission's own execution generation, never replays the lost prompt, and works bare or with an admission ID. `/queue` uses the shared canonical queue; Clear, Retry, bare Compress, History, Export, Branch, Rewind and Checkpoints use existing app controls. Other commands retain their exact gateway dispatch and definite refusals never become prompts.
+- **Recovery is fenced against stale snapshots:** a delayed older empty session snapshot cannot erase a newer actionable lost admission. Command copy and the new What's New entry are translated in all 15 locales.
+- Prepared identity `5.5.4+6064` for every platform. Windows uses `5.5.4.0`. Android splits `60641`–`60643`, full ARM64 `60644`, Play `60649` and Automotive `1000006064` stay above published 5.5.3 and every earlier build.
+
 ## 5.5.3 public release preparation — base 6063 (pending CI, builds and store gates)
 
 - **Complete guided setup and local use:** the unpublished 5.5.2 onboarding, Nous sign-in and task-deletion work is included, with local Hermes and on-device models on supported devices.
@@ -145,6 +151,13 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.5.4] - 2026-12-19
+
+Prepared for release (`5.5.4+6064`, pending CI, builds and store gates) for every platform. This successor retains the complete 5.5.3, 5.5.2 and published 5.5.1 ancestry.
+
+### Fixed
+- **Slash command recovery and parity:** `/discard` resolves lost turns with the canonical admission/generation fence instead of returning the generic local-session refusal. It never replays the lost prompt. `/queue` uses the shared server queue, and Clear, Retry, bare Compress, History, Export, Branch, Rewind and Checkpoints use their Ares controls. Unsupported commands still keep the draft rather than becoming prompts.
 
 ## [5.5.3] - 2026-12-18
 

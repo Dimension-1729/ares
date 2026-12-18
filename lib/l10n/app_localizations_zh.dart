@@ -21915,6 +21915,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
 
   @override
+  String get whats_new_554_commands =>
+      '斜杠命令：/discard 可处理 Hermes 重启期间丢失的轮次且不会重新发送，/queue 使用共享服务器队列；更多编辑器快捷键可打开“清除”、“重试”、“压缩”、“历史记录”、“导出”、“分支”、“回退”和“检查点”。';
+
+  @override
   String get whats_new_552_first_run =>
       '引导式首次运行：选择 Hermes 的运行位置，通过 SSH、命令或二维码将其安装到电脑，然后连接 Nous Portal 并设置你的第一个智能体。';
 
@@ -44126,6 +44130,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_551_tailscale =>
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
+
+  @override
+  String get whats_new_554_commands =>
+      '斜杠命令：/discard 可处理 Hermes 重启期间丢失的轮次且不会重新发送，/queue 使用共享服务器队列；更多编辑器快捷键可打开“清除”、“重试”、“压缩”、“历史记录”、“导出”、“分支”、“回退”和“检查点”。';
 
   @override
   String get whats_new_552_first_run =>
@@ -66351,6 +66359,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_551_tailscale =>
       '內建 Tailscale：如果首次檢查伺服器失敗，Ares 會保留此裝置在 tailnet 中的位置，因此重試不再需要新的驗證金鑰。Ares 在背景執行時連線也會保持，驗證金鑰遭拒時會明確提示。';
+
+  @override
+  String get whats_new_554_commands =>
+      '斜線命令：/discard 可處理 Hermes 重新啟動期間遺失的回合且不會重新傳送，/queue 使用共用伺服器佇列；更多編輯器快捷鍵可開啟「清除」、「重試」、「壓縮」、「歷史記錄」、「匯出」、「分支」、「回退」和「檢查點」。';
 
   @override
   String get whats_new_552_first_run =>
