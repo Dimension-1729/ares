@@ -55,6 +55,7 @@ class _TasksHttp extends RoomContractHttp {
       String status,
       String? assignee, {
       String? reason,
+      bool reasonOnlyInEvent = false,
     }) {
       final detail = fixture.detail;
       (detail['task'] as Map).addAll(<String, dynamic>{
@@ -62,8 +63,21 @@ class _TasksHttp extends RoomContractHttp {
         'title': title,
         'status': status,
         'assignee': assignee,
-        'block_reason': reason,
+        // The production serializer currently omits this even though the
+        // detail response carries the reason in its blocked event.
+        'block_reason': reasonOnlyInEvent ? null : reason,
       });
+      if (reasonOnlyInEvent) {
+        detail['events'] = <dynamic>[
+          {
+            'id': 41,
+            'task_id': id,
+            'kind': 'blocked',
+            'payload': {'reason': reason},
+            'created_at': 1797038400,
+          },
+        ];
+      }
       detail['comments'] = <dynamic>[];
       return detail;
     }
@@ -75,6 +89,7 @@ class _TasksHttp extends RoomContractHttp {
         'blocked',
         'default',
         reason: 'Need a decision: one bucket or two?',
+        reasonOnlyInEvent: true,
       ),
       _loose: make(_loose, 'Write the migration notes', 'todo', null),
       _done: make(_done, 'Audit the old exports', 'done', 'reviewer'),

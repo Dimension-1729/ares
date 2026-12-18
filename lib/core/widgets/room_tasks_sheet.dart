@@ -83,9 +83,29 @@ Future<void> showRoomTasksSheet(
 }
 
 class _TaskEntry {
-  _TaskEntry(this.board, this.task);
+  _TaskEntry(this.board, this.task, {required this.blockReason});
+
+  factory _TaskEntry.fromDetail(String board, KanbanTaskDetail detail) {
+    var reason = (detail.task.blockReason ?? '').trim();
+    if (reason.isEmpty) {
+      // Older/current Kanban responses can omit task.block_reason while still
+      // returning the complete event history. The newest blocked event is the
+      // authoritative reason; do not invent one from failures or diagnostics.
+      for (final event in detail.events.reversed) {
+        if (event.kind != 'blocked') continue;
+        final payload = event.payload;
+        if (payload is Map && payload['reason'] is String) {
+          reason = (payload['reason'] as String).trim();
+        }
+        if (reason.isNotEmpty) break;
+      }
+    }
+    return _TaskEntry(board, detail.task, blockReason: reason);
+  }
+
   final String board;
   final KanbanTaskCard task;
+  final String blockReason;
   String get key => '$board/${task.id}';
 }
 
@@ -313,7 +333,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
         throw const WorkspaceException(WorkspaceFailure.invalid);
       }
       if (detail.task.archived) continue;
-      entries.add(_TaskEntry(ref.board, detail.task));
+      entries.add(_TaskEntry.fromDetail(ref.board, detail));
     }
     // Nothing readable at all is a failure, not an empty room.
     if (entries.isEmpty && unreadable) {
@@ -1196,7 +1216,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     final l = context.sharedL10n;
     final c = NgColors.of(context);
     final key = entry.key;
-    final reason = (entry.task.blockReason ?? '').trim();
+    final reason = entry.blockReason;
     final assignee = entry.task.assignee ?? '';
     final note = _note(key);
     return [

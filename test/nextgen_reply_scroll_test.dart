@@ -62,6 +62,19 @@ class _Chat extends NgChatController {
   Future<void> stopAndSend(String text) async {
     await send(text);
   }
+
+  Future<void> _reloadReturningToLatest() async {
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    historyWindow = false;
+    items
+      ..clear()
+      ..add(NgUserItem('tail-u', 'Tail prompt'))
+      ..add(NgAssistantItem('tail-a')..text = _paragraphs('Tail', 40));
+    publish();
+  }
+
+  @override
+  Future<void> returnToLatest() => _reloadReturningToLatest();
 }
 
 String _paragraphs(String label, int count) => List.generate(
@@ -339,6 +352,27 @@ void main() {
       chat.reply(_paragraphs('Hidden', 20));
       await _pump(tester);
       expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'jump to latest pins the viewport to the true bottom after a history-window reload',
+    (tester) async {
+      await mount(tester);
+      final scroll = tester.widget<ListView>(_transcript).controller!;
+      chat.historyWindow = true;
+      chat.publish();
+      await _pump(tester);
+      expect(find.byKey(const ValueKey('ng-history-window-banner')), findsOneWidget);
+      final extent = scroll.position.maxScrollExtent;
+      expect(extent, greaterThan(0));
+      scroll.jumpTo(extent);
+      await _pump(tester);
+      expect(scroll.offset, greaterThan(0));
+      await tester.tap(find.byKey(const ValueKey('ng-history-jump-latest')));
+      await _pump(tester, 60);
+      expect(scroll.offset, 0);
       await tester.pumpWidget(const SizedBox());
     },
   );
