@@ -30720,6 +30720,12 @@ abstract class AppLocalizations {
   /// **'Jump to latest'**
   String get ng_h1tt_jump_to_latest;
 
+  /// No description provided for @ng_h1tt_jump_to_bottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to bottom'**
+  String get ng_h1tt_jump_to_bottom;
+
   /// No description provided for @ng_h1tt_timeline_count.
   ///
   /// In en, this message translates to:

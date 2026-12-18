@@ -17847,6 +17847,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => '跳至最新';
 
   @override
+  String get ng_h1tt_jump_to_bottom => '跳至底部';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '已加载 $loaded/$total 条提问';
   }
@@ -40038,6 +40041,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_h1tt_jump_to_latest => '跳至最新';
+
+  @override
+  String get ng_h1tt_jump_to_bottom => '跳至底部';
 
   @override
   String ng_h1tt_timeline_count(int loaded, int total) {
@@ -62242,6 +62248,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_h1tt_jump_to_latest => '跳至最新';
+
+  @override
+  String get ng_h1tt_jump_to_bottom => '跳至底部';
 
   @override
   String ng_h1tt_timeline_count(int loaded, int total) {

@@ -8493,6 +8493,7 @@
   "ng_h1tt_load_more_prompts": "Завантажити ще запити",
   "ng_h1tt_viewing_earlier_history": "Перегляд давнішої історії",
   "ng_h1tt_jump_to_latest": "Перейти до останнього",
+  "ng_h1tt_jump_to_bottom": "Перейти вниз",
   "ng_h1tt_timeline_count": "{loaded} із {total} запитів",
   "@ng_h1tt_timeline_count": {
     "placeholders": {

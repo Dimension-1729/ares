@@ -370,7 +370,7 @@ void main() {
       scroll.jumpTo(extent);
       await _pump(tester);
       expect(scroll.offset, greaterThan(0));
-      await tester.tap(find.byKey(const ValueKey('ng-history-jump-latest')));
+      await tester.tap(find.byKey(const ValueKey('ng-timeline-jump-to-bottom')));
       await _pump(tester, 60);
       expect(scroll.offset, 0);
       // A streamed reply after the reload keeps following at the bottom.

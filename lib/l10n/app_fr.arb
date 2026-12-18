@@ -8377,6 +8377,7 @@
   "ng_h1tt_load_more_prompts": "Charger plus de requêtes",
   "ng_h1tt_viewing_earlier_history": "Affichage de l'historique antérieur",
   "ng_h1tt_jump_to_latest": "Aller au plus récent",
+  "ng_h1tt_jump_to_bottom": "Aller en bas",
   "ng_h1tt_timeline_count": "{loaded} sur {total} requêtes",
   "@ng_h1tt_timeline_count": {
     "placeholders": {

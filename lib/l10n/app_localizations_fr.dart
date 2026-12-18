@@ -19110,6 +19110,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => 'Aller au plus récent';
 
   @override
+  String get ng_h1tt_jump_to_bottom => 'Aller en bas';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '$loaded sur $total requêtes';
   }

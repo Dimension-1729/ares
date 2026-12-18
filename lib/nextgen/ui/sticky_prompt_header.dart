@@ -44,6 +44,7 @@ class NgTranscriptViewportState {
     this.stickyPrompt,
     this.activePromptKey,
     this.activePromptRowId,
+    this.scrolledAway = false,
   });
 
   /// Non-null when the prompt owning the topmost visible turn has scrolled
@@ -57,16 +58,25 @@ class NgTranscriptViewportState {
   /// Durable row id of the active prompt when known.
   final int? activePromptRowId;
 
+  /// True when the transcript is scrolled meaningfully away from the newest
+  /// content at the bottom of the viewport.
+  final bool scrolledAway;
+
   @override
   bool operator ==(Object other) =>
       other is NgTranscriptViewportState &&
       other.stickyPrompt == stickyPrompt &&
       other.activePromptKey == activePromptKey &&
-      other.activePromptRowId == activePromptRowId;
+      other.activePromptRowId == activePromptRowId &&
+      other.scrolledAway == scrolledAway;
 
   @override
-  int get hashCode =>
-      Object.hash(stickyPrompt, activePromptKey, activePromptRowId);
+  int get hashCode => Object.hash(
+    stickyPrompt,
+    activePromptKey,
+    activePromptRowId,
+    scrolledAway,
+  );
 }
 
 String _singleLinePrompt(NgUserItem item) {
@@ -95,13 +105,14 @@ NgTranscriptViewportState inspectNextGenTranscriptViewport({
   required RenderObject? viewportRoot,
   required List<NgItem> items,
   required bool running,
+  bool scrolledAway = false,
 }) {
   if (viewportRoot is! RenderBox || !viewportRoot.hasSize || items.isEmpty) {
-    return const NgTranscriptViewportState();
+    return NgTranscriptViewportState(scrolledAway: scrolledAway);
   }
   final sliver = _findTranscriptSliver(viewportRoot);
   if (sliver == null || sliver.firstChild == null) {
-    return const NgTranscriptViewportState();
+    return NgTranscriptViewportState(scrolledAway: scrolledAway);
   }
 
   final lead = running ? 1 : 0;
@@ -132,7 +143,7 @@ NgTranscriptViewportState inspectNextGenTranscriptViewport({
   }
 
   if (topVisibleChronoIndex == null) {
-    return const NgTranscriptViewportState();
+    return NgTranscriptViewportState(scrolledAway: scrolledAway);
   }
 
   // Walk back to the human prompt that started the visible turn.
@@ -143,7 +154,9 @@ NgTranscriptViewportState inspectNextGenTranscriptViewport({
       break;
     }
   }
-  if (promptIndex < 0) return const NgTranscriptViewportState();
+  if (promptIndex < 0) {
+    return NgTranscriptViewportState(scrolledAway: scrolledAway);
+  }
 
   final prompt = items[promptIndex] as NgUserItem;
   final preview = _singleLinePrompt(prompt);
@@ -151,6 +164,7 @@ NgTranscriptViewportState inspectNextGenTranscriptViewport({
     return NgTranscriptViewportState(
       activePromptKey: prompt.key,
       activePromptRowId: prompt.rowId,
+      scrolledAway: scrolledAway,
     );
   }
 
@@ -195,6 +209,7 @@ NgTranscriptViewportState inspectNextGenTranscriptViewport({
     stickyPrompt: sticky,
     activePromptKey: prompt.key,
     activePromptRowId: prompt.rowId,
+    scrolledAway: scrolledAway,
   );
 }
 
@@ -285,10 +300,15 @@ class _NgStickyPromptOverlayState extends State<NgStickyPromptOverlay> {
   }
 
   void _sampleNow() {
+    final scrolledAway =
+        widget.scroll.hasClients &&
+        widget.scroll.position.pixels >
+            widget.scroll.position.minScrollExtent + 24.0;
     final next = inspectNextGenTranscriptViewport(
       viewportRoot: _viewportKey.currentContext?.findRenderObject(),
       items: widget.items,
       running: widget.running,
+      scrolledAway: scrolledAway,
     );
     if (_pinned.value != next.stickyPrompt) {
       _pinned.value = next.stickyPrompt;

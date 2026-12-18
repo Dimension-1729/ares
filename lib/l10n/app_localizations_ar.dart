@@ -18766,6 +18766,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => 'الانتقال إلى الأحدث';
 
   @override
+  String get ng_h1tt_jump_to_bottom => 'الانتقال إلى الأسفل';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '$loaded من $total مطالبة';
   }

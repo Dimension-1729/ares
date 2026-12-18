@@ -582,6 +582,11 @@ class _NgChatViewState extends State<NgChatView>
   final _follow = NgTranscriptFollow();
   bool _activeReplySilent = false;
   int _latestGeneration = 0;
+  static const _jumpToBottomDuration = Duration(milliseconds: 250);
+  static const _jumpToBottomCurve = Curves.decelerate;
+  static const _maxSmoothJumpViewports = 3.0;
+  bool _scrollingToBottom = false;
+  int _bottomScrollToken = 0;
 
   /// Files picked for the next message.
   final List<AttachmentDraft> _drafts = [];
@@ -1041,6 +1046,8 @@ class _NgChatViewState extends State<NgChatView>
       _composerSending = false;
       _composerAttempt = null;
       _latestGeneration++;
+      _scrollingToBottom = false;
+      _bottomScrollToken++;
       _follow.reset();
       _transcriptSelection.clear();
       _reasoningExpansions.clear();
@@ -4563,8 +4570,9 @@ class _NgChatViewState extends State<NgChatView>
     final historyPosition = nextGenHistoryLinePosition.value;
     final historyOnLeft = historyPosition == NgHistoryLinePosition.left;
     final showHistoryLine =
-        historyPosition != NgHistoryLinePosition.off &&
-        chat.timelinePrompts.length >= ngTimelineScrubberMinPrompts;
+        (historyPosition != NgHistoryLinePosition.off &&
+            chat.timelinePrompts.length >= ngTimelineScrubberMinPrompts) ||
+        chat.viewingHistoryWindow;
     final historySpace = showHistoryLine
         ? ngTimelineScrubberInset(context, onLeft: historyOnLeft) +
               ngTimelineScrubberHitWidth +
@@ -4576,14 +4584,7 @@ class _NgChatViewState extends State<NgChatView>
       scroll: _scroll,
       reverse: true,
       onNavigate: _onTranscriptNavigate,
-      onLatest: () {
-        _follow.resume();
-        if (chat.viewingHistoryWindow) {
-          unawaited(_returnToLatestAndPin());
-        } else if (_scroll.hasClients) {
-          _scroll.jumpTo(_scroll.position.minScrollExtent);
-        }
-      },
+      onLatest: _jumpToLatest,
       timelineEntries: () => [
         for (final entry in chat.timelinePrompts)
           (loadedId: entry.itemKey, rowId: entry.rowId, preview: entry.preview),
@@ -4632,11 +4633,7 @@ class _NgChatViewState extends State<NgChatView>
       ],
       child: Column(
         children: [
-          if (chat.viewingHistoryWindow)
-            NgHistoryWindowBanner(
-              loading: chat.loadingHistory,
-              onJumpToLatest: () => _reader.currentState?.jumpToLatest(),
-            ),
+          if (chat.viewingHistoryWindow) const NgHistoryWindowBanner(),
           Expanded(
             child: NgStickyPromptOverlay(
               scroll: _scroll,
@@ -4648,9 +4645,12 @@ class _NgChatViewState extends State<NgChatView>
                       entries: chat.timelinePrompts,
                       viewportState: viewportState,
                       loadingRowId: chat.jumpingToRowId,
+                      viewingHistoryWindow: chat.viewingHistoryWindow,
+                      loadingLatest: chat.loadingHistory,
                       onLeft: historyOnLeft,
                       onJump: (entry) =>
                           unawaited(_jumpToTimelinePrompt(entry)),
+                      onJumpToBottom: _jumpToLatest,
                     )
                   : null,
               child: NotificationListener<ScrollNotification>(
@@ -4731,6 +4731,8 @@ class _NgChatViewState extends State<NgChatView>
 
   void _onTranscriptNavigate() {
     _latestGeneration++;
+    _scrollingToBottom = false;
+    _bottomScrollToken++;
     _follow.read();
   }
 
@@ -4743,6 +4745,8 @@ class _NgChatViewState extends State<NgChatView>
             (notification is UserScrollNotification &&
                 notification.direction != ScrollDirection.idle))) {
       _latestGeneration++;
+      _scrollingToBottom = false;
+      _bottomScrollToken++;
     }
     return _follow.handleScrollNotification(notification);
   }
@@ -4763,19 +4767,100 @@ class _NgChatViewState extends State<NgChatView>
         _reader.currentState?.isNavigating == true) {
       return;
     }
+    _follow.pinEnd();
     if (_scroll.hasClients) {
       final position = _scroll.position;
       if (position.hasContentDimensions) {
         _scroll.jumpTo(position.minScrollExtent);
+        WidgetsBinding.instance.scheduleFrame();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted ||
+              owner != chat ||
+              generation != _latestGeneration ||
+              !_follow.following ||
+              !_scroll.hasClients ||
+              !_scroll.position.hasContentDimensions) {
+            return;
+          }
+          final settled = _scroll.position;
+          if ((settled.pixels - settled.minScrollExtent).abs() > 0.5) {
+            _scroll.jumpTo(settled.minScrollExtent);
+            WidgetsBinding.instance.scheduleFrame();
+          }
+        });
       }
+    }
+  }
+
+  /// Scrolls the transcript to the true bottom (`minScrollExtent` on the
+  /// reverse list). Uses a quick smooth deceleration animation (`250ms`) for
+  /// nearby distances and falls back to an instant jump for very long jumps
+  /// (`> 3` viewports, issue #563). Guarded by [_latestGeneration] so user
+  /// drags mid-animation or mid-reload are never fought.
+  void _scrollToLatestBottom(int generation) {
+    if (!mounted ||
+        generation != _latestGeneration ||
+        !_follow.following ||
+        !_scroll.hasClients) {
+      return;
+    }
+    final position = _scroll.position;
+    final target = position.minScrollExtent;
+    final distance = (position.pixels - target).abs();
+    if (distance <= 0.5) return;
+
+    final viewportHeight = position.viewportDimension;
+    final isVeryLongJump =
+        viewportHeight > 0 &&
+        distance > viewportHeight * _maxSmoothJumpViewports;
+    if (isVeryLongJump) {
+      _scrollingToBottom = false;
+      _bottomScrollToken++;
+      _scroll.jumpTo(target);
+      return;
+    }
+
+    if (_scrollingToBottom) return;
+    _scrollingToBottom = true;
+    final token = ++_bottomScrollToken;
+    unawaited(
+      _scroll
+          .animateTo(
+            target,
+            duration: _jumpToBottomDuration,
+            curve: _jumpToBottomCurve,
+          )
+          .whenComplete(() {
+            if (_bottomScrollToken == token) {
+              _scrollingToBottom = false;
+            }
+          }),
+    );
+  }
+
+  /// Returns to the live tail and pins the viewport to the true last row.
+  ///
+  /// The timeline is prompt-scoped by construction, so "latest" on the
+  /// scrubber names the last *prompt* — but the landing must be the newest
+  /// message, not the prompt anchor (issue #562/#563). Both the scrubber's
+  /// bottom arrow and the timeline dialog route through here so they agree.
+  void _jumpToLatest() {
+    _reader.currentState?.rememberLatest();
+    final generation = ++_latestGeneration;
+    _follow.resumeLatest();
+    if (chat.viewingHistoryWindow) {
+      unawaited(_returnToLatestAndPin());
+    } else {
+      _scrollToLatestBottom(generation);
     }
   }
 
   Future<void> _jumpToTimelinePrompt(NgTimelinePrompt entry) async {
     _latestGeneration++;
     _follow.read();
+    final generation = _latestGeneration;
     final key = await chat.jumpToTimelinePrompt(entry);
-    if (!mounted) return;
+    if (!mounted || generation != _latestGeneration) return;
     if (key == null) {
       ngToast(context, context.sharedL10n.ng_h1tt_timeline_jump_failed);
       return;

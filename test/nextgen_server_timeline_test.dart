@@ -635,6 +635,14 @@ void main() {
           find.byKey(const ValueKey('ng-history-window-banner')),
           findsOneWidget,
         );
+        expect(
+          find.byKey(const ValueKey('ng-history-jump-latest')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey('ng-timeline-jump-to-bottom')),
+          findsOneWidget,
+        );
         expect(find.text('Old compacted answer'), findsOneWidget);
 
         // Expand the tool group, then expand the tool row to see Show all.
@@ -650,8 +658,8 @@ void main() {
         expect(find.byKey(const ValueKey('ng-show-all-button')), findsNothing);
         expect(find.textContaining('FULL_MARKER_END'), findsOneWidget);
 
-        // Jump back to latest restores the live tail.
-        await t.tap(find.byKey(const ValueKey('ng-history-jump-latest')));
+        // Jump back to latest via scrubber bottom arrow restores the live tail.
+        await t.tap(find.byKey(const ValueKey('ng-timeline-jump-to-bottom')));
         await t.pumpAndSettle();
         expect(chat.viewingHistoryWindow, isFalse);
         expect(
@@ -682,7 +690,7 @@ void main() {
                 body: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    NgHistoryWindowBanner(onJumpToLatest: () {}),
+                    const NgHistoryWindowBanner(),
                     NgShowAllButton(
                       onShowAll: () {},
                       contentBytes: 128000,

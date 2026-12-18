@@ -195,6 +195,64 @@ void main() {
       expect(ngTimelineBarWidth(8, 3, 8.0), closeTo(18.0, 0.01));
     });
 
+    test(
+      'latest tick stays enlarged by width while muted at rest and uses accent when selected',
+      () {
+        const resting = Color(0x80999999);
+        const accent = Color(0xFF2F6BF5);
+        const focus = Color(0xFFFFFFFF);
+
+        // Resting latest tick (index 9, active 1): wider than normal resting
+        // (and even active), while color stays muted restingColor.
+        final restingNormalWidth = ngTimelineBarWidth(5, 1, null);
+        final restingLatestWidth = ngTimelineBarWidth(
+          9,
+          1,
+          null,
+          isLatest: true,
+        );
+        expect(restingLatestWidth, closeTo(ngTimelineLatestBarWidth, 0.01));
+        expect(restingLatestWidth, greaterThan(restingNormalWidth));
+        expect(
+          ngTimelineBarColor(
+            isActive: false,
+            isFocused: false,
+            isLoading: false,
+            restingColor: resting,
+            activeColor: accent,
+            focusColor: focus,
+          ),
+          resting,
+        );
+
+        // Both latest and selected: accent wins on color, keeps enlarged width.
+        final selectedLatestWidth = ngTimelineBarWidth(
+          9,
+          9,
+          null,
+          isLatest: true,
+        );
+        expect(selectedLatestWidth, closeTo(ngTimelineLatestBarWidth, 0.01));
+        expect(
+          ngTimelineBarColor(
+            isActive: true,
+            isFocused: false,
+            isLoading: false,
+            restingColor: resting,
+            activeColor: accent,
+            focusColor: focus,
+          ),
+          accent,
+        );
+
+        // Non-latest selected keeps normal active width and accent color,
+        // visually distinct from both resting latest and selected latest.
+        final selectedNormalWidth = ngTimelineBarWidth(1, 1, null);
+        expect(selectedNormalWidth, closeTo(18.0, 0.01));
+        expect(selectedLatestWidth, greaterThan(selectedNormalWidth));
+      },
+    );
+
     test('ngResolveActiveTimelineIndex matches itemKey then rowId', () {
       final entries = _prompts(4);
       expect(
@@ -566,6 +624,119 @@ void main() {
 
         expect(chat.viewingHistoryWindow, isTrue);
         expect(find.text('Old reply from around page'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'bottom arrow sits below ticks with >=48dp touch target, semantics label, and fires onJumpToBottom',
+      (t) async {
+        final viewport = ValueNotifier(
+          const NgTranscriptViewportState(
+            activePromptKey: 'u0',
+            scrolledAway: true,
+          ),
+        );
+        addTearDown(viewport.dispose);
+        var bottomTaps = 0;
+
+        await t.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: nextGenTheme(Brightness.dark, NextGenLook.instance),
+            home: Scaffold(
+              body: Stack(
+                children: [
+                  Positioned.fill(
+                    child: NgTimelineScrubber(
+                      entries: _prompts(4),
+                      viewportState: viewport,
+                      onJump: (_) {},
+                      onJumpToBottom: () => bottomTaps++,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+
+        final rail = find.byKey(const ValueKey('ng-timeline-scrubber'));
+        final arrow = find.byKey(const ValueKey('ng-timeline-jump-to-bottom'));
+        expect(rail, findsOneWidget);
+        expect(arrow, findsOneWidget);
+
+        final railRect = t.getRect(rail);
+        final arrowRect = t.getRect(arrow);
+        expect(arrowRect.width, greaterThanOrEqualTo(48.0));
+        expect(arrowRect.height, greaterThanOrEqualTo(48.0));
+        expect(
+          arrowRect.top,
+          greaterThanOrEqualTo(railRect.bottom),
+          reason: 'bottom arrow must sit below the tick rail',
+        );
+
+        final semHandle = t.ensureSemantics();
+        try {
+          expect(find.semantics.byLabel('Jump to bottom'), findsOne);
+        } finally {
+          semHandle.dispose();
+        }
+
+        await t.tap(arrow);
+        await t.pump();
+        expect(bottomTaps, 1);
+
+        // Screen readers (TalkBack/Switch Access) activate the outer Semantics
+        // node, not the InkWell hit area; it must expose a tap action.
+        final tapHandle = t.ensureSemantics();
+        try {
+          t.semantics.tap(find.semantics.byLabel('Jump to bottom'));
+          await t.pump();
+          expect(bottomTaps, 2);
+        } finally {
+          tapHandle.dispose();
+        }
+      },
+    );
+
+    testWidgets(
+      'scrubber stays visible with <3 prompts when viewingHistoryWindow is true',
+      (t) async {
+        final viewport = ValueNotifier(const NgTranscriptViewportState());
+        addTearDown(viewport.dispose);
+        var jumpedBottom = false;
+
+        await t.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: nextGenTheme(Brightness.light, NextGenLook.instance),
+            home: Scaffold(
+              body: Stack(
+                children: [
+                  Positioned.fill(
+                    child: NgTimelineScrubber(
+                      entries: _prompts(2),
+                      viewportState: viewport,
+                      viewingHistoryWindow: true,
+                      onJump: (_) {},
+                      onJumpToBottom: () => jumpedBottom = true,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+
+        final arrow = find.byKey(const ValueKey('ng-timeline-jump-to-bottom'));
+        expect(arrow, findsOneWidget);
+        await t.tap(arrow);
+        await t.pump();
+        expect(jumpedBottom, isTrue);
       },
     );
   });

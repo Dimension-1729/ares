@@ -47,6 +47,10 @@ class NgTranscriptFollow {
   /// the view now is (set when the person returns to the newest message).
   bool _recheck = false;
 
+  /// The next layout follows the newest reply to its end instead of holding
+  /// its first line (Jump to latest; issues #562, #563).
+  bool _pinEnd = false;
+
   /// True while the view is scrolled away from the latest message. Updated
   /// after layout, so listeners never rebuild the transcript mid-frame.
   final ValueNotifier<bool> awayFromLatest = ValueNotifier(false);
@@ -67,12 +71,30 @@ class NgTranscriptFollow {
   /// The person scrolled or navigated: keep what they are reading in place.
   void read() => following = false;
 
-  /// Back at the newest message (scrolled there, or Jump to latest): follow
-  /// it to the end. A reply whose start is still on screen is held again
-  /// once its start reaches the top.
+  /// Back at the newest message (scrolled there): follow it to the end. A reply
+  /// whose start is still on screen is held again once its start reaches the
+  /// top.
   void resume() {
     following = true;
     _recheck = true;
+  }
+
+  /// Jump-to-latest landing: follow the newest reply to its end rather than
+  /// holding its first line at the top, so the viewport pins to the true
+  /// bottom last row (issues #562, #563).
+  void resumeLatest() {
+    following = true;
+    _recheck = false;
+    _armed = false;
+    _pinEnd = true;
+  }
+
+  /// Re-arm [resumeLatest] on the layout after a reload, without holding the
+  /// reply start.
+  void pinEnd() {
+    following = true;
+    _recheck = false;
+    _pinEnd = true;
   }
 
   /// A different chat is shown.
@@ -80,6 +102,7 @@ class NgTranscriptFollow {
     following = true;
     _armed = false;
     _recheck = false;
+    _pinEnd = false;
   }
 
   /// Tracks user scrolling: a drag or fling reads; coming to rest at the
@@ -261,6 +284,11 @@ class _RenderAnchoredSliverList extends RenderSliverList {
     if (follow._recheck) {
       follow._recheck = false;
       _holdReply = startInView;
+    }
+    if (follow._pinEnd) {
+      follow._pinEnd = false;
+      _holdReply = false;
+      _anchorKey = null;
     }
 
     var correction = 0.0;

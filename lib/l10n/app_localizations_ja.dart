@@ -18242,6 +18242,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => '最新へ移動';
 
   @override
+  String get ng_h1tt_jump_to_bottom => '最下部へ移動';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '$total 件中 $loaded 件のプロンプト';
   }

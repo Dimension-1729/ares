@@ -29,6 +29,14 @@ const ngTimelineScrubberMinPrompts = 3;
 /// keeping painted markers slim along the trailing side).
 const ngTimelineScrubberHitWidth = 44.0;
 
+/// Touch-target dimension for the bottom "Jump to bottom" arrow control (>=48dp).
+const ngTimelineBottomArrowSize = 48.0;
+
+/// Enlarged resting width for the latest (last) prompt's tick. Wider than
+/// ordinary resting ticks (`8.0`) and active ticks (`18.0`) so width alone
+/// carries the "latest" anchor signal without relying on accent color.
+const ngTimelineLatestBarWidth = 20.0;
+
 /// Trailing inset on touch platforms to stay clear of Android/iOS system
 /// edge-back gestures (~16–20 px).
 const ngTimelineScrubberTouchTrailingInset = 18.0;
@@ -52,14 +60,42 @@ double ngTimelineScrubberInset(BuildContext context, {required bool onLeft}) {
 
 /// Localised bar-width focus curve matching Desktop's `timelineBarWidth`
 /// (`apps/desktop/src/components/assistant-ui/thread/timeline-data.ts`).
-/// Returns logical pixels between `8.0` (resting) and `18.0` (active/focused).
-double ngTimelineBarWidth(int index, int activeIndex, double? focusIndex) {
+/// Returns logical pixels between `8.0` (resting) and `18.0` (active/focused),
+/// or [ngTimelineLatestBarWidth] (`20.0`) when [isLatest] is true so the last
+/// prompt tick is visually distinct by width regardless of selection color.
+double ngTimelineBarWidth(
+  int index,
+  int activeIndex,
+  double? focusIndex, {
+  bool isLatest = false,
+}) {
   double curve(double distance) =>
       distance.abs() > 3 ? 0 : math.exp(-(distance * distance) / 1.35);
 
   final activeCurve = curve((index - activeIndex).toDouble());
   final hoverCurve = focusIndex == null ? 0.0 : curve(index - focusIndex);
-  return 8.0 + 10.0 * math.max(activeCurve, hoverCurve);
+  final base = 8.0 + 10.0 * math.max(activeCurve, hoverCurve);
+  return isLatest ? math.max(base, ngTimelineLatestBarWidth) : base;
+}
+
+/// Resolves the paint color for a timeline tick.
+///
+/// Selected ([isActive]) always takes accent precedence — even when the tick
+/// is also the latest prompt — while a resting latest tick stays in
+/// [restingColor] (muted gray) so its enlarged width carries the "latest"
+/// signal without conflating it with selection.
+Color ngTimelineBarColor({
+  required bool isActive,
+  required bool isFocused,
+  required bool isLoading,
+  required Color restingColor,
+  required Color activeColor,
+  required Color focusColor,
+}) {
+  if (isLoading) return activeColor.withValues(alpha: 0.55);
+  if (isActive) return activeColor;
+  if (isFocused) return focusColor;
+  return restingColor;
 }
 
 /// Resolves which entry in [entries] corresponds to the current viewport turn.
@@ -151,6 +187,9 @@ class NgTimelineScrubber extends StatefulWidget {
     required this.entries,
     required this.viewportState,
     required this.onJump,
+    this.onJumpToBottom,
+    this.viewingHistoryWindow = false,
+    this.loadingLatest = false,
     this.loadingRowId,
     this.onLeft,
   });
@@ -158,6 +197,19 @@ class NgTimelineScrubber extends StatefulWidget {
   final List<NgTimelinePrompt> entries;
   final ValueListenable<NgTranscriptViewportState> viewportState;
   final void Function(NgTimelinePrompt entry) onJump;
+
+  /// Called when the user taps the bottom down-arrow control to return to the
+  /// newest content at the true bottom of the transcript.
+  final VoidCallback? onJumpToBottom;
+
+  /// True while the transcript is showing a bounded history window loaded via
+  /// `/messages/around`. Keeps the rail visible even for short timelines and
+  /// highlights the bottom arrow as the return-to-latest anchor control.
+  final bool viewingHistoryWindow;
+
+  /// True while a history-window reload back to the live tail is in flight.
+  final bool loadingLatest;
+
   final int? loadingRowId;
 
   /// Explicit physical edge. Null preserves the existing directional default.
@@ -253,7 +305,8 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
   @override
   Widget build(BuildContext context) {
     final entries = widget.entries;
-    if (entries.length < ngTimelineScrubberMinPrompts) {
+    if (!widget.viewingHistoryWindow &&
+        entries.length < ngTimelineScrubberMinPrompts) {
       return const SizedBox.shrink();
     }
     final c = NgColors.of(context);
@@ -268,26 +321,43 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
         final activeIndex = ngResolveActiveTimelineIndex(entries, viewport);
         final previewIndex = _scrubIndex ?? _hoverIndex;
         final focusFloat = _scrubIndex?.toDouble() ?? _hoverFloatIndex;
+        final isScrolledAway =
+            widget.viewingHistoryWindow ||
+            viewport.scrolledAway ||
+            (entries.isNotEmpty && activeIndex < entries.length - 1);
 
         return Stack(
           children: [
             Positioned(
               // Leave room at the top for the sticky prompt header and at the
-              // bottom for padding / any bottom affordance.
+              // bottom for padding above the composer.
               top: 44,
               bottom: 12,
               left: onLeft ? edgeInset : 12,
               right: onLeft ? 12 : edgeInset,
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final railHeight = constraints.maxHeight;
-                  _lastRailHeight = railHeight;
-                  if (railHeight < 32) return const SizedBox.shrink();
-                  final geom = _RailGeometry.compute(
-                    railHeight: railHeight,
-                    count: entries.length,
-                    isDesktop: _isDesktop,
+                  final hasBottomArrow = widget.onJumpToBottom != null;
+                  final arrowReserve = hasBottomArrow
+                      ? ngTimelineBottomArrowSize
+                      : 0.0;
+                  final railHeight = math.max(
+                    0.0,
+                    constraints.maxHeight - arrowReserve,
                   );
+                  _lastRailHeight = railHeight;
+                  final showTicks = entries.isNotEmpty && railHeight >= 32;
+                  final showArrow =
+                      hasBottomArrow &&
+                      constraints.maxHeight >= ngTimelineBottomArrowSize;
+                  if (!showTicks && !showArrow) return const SizedBox.shrink();
+                  final geom = showTicks
+                      ? _RailGeometry.compute(
+                          railHeight: railHeight,
+                          count: entries.length,
+                          isDesktop: _isDesktop,
+                        )
+                      : null;
                   final previewMaxWidth = math.max(
                     80.0,
                     math.min(
@@ -299,100 +369,130 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
                   return Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      Positioned(
-                        key: const ValueKey('ng-timeline-scrubber-slot'),
-                        top: 0,
-                        bottom: 0,
-                        left: onLeft ? 0 : null,
-                        right: onLeft ? null : 0,
-                        width: ngTimelineScrubberHitWidth,
-                        child: Semantics(
-                          container: true,
-                          explicitChildNodes: true,
-                          label: l10n.ng_h1tt_timeline_rail_label,
-                          value: l10n.ng_h1tt_timeline_position(
-                            activeIndex + 1,
-                            entries.length,
-                          ),
-                          increasedValue: activeIndex < entries.length - 1
-                              ? l10n.ng_h1tt_timeline_position(
-                                  activeIndex + 2,
-                                  entries.length,
-                                )
-                              : null,
-                          decreasedValue: activeIndex > 0
-                              ? l10n.ng_h1tt_timeline_position(
-                                  activeIndex,
-                                  entries.length,
-                                )
-                              : null,
-                          onIncrease: activeIndex < entries.length - 1
-                              ? () => widget.onJump(entries[activeIndex + 1])
-                              : null,
-                          onDecrease: activeIndex > 0
-                              ? () => widget.onJump(entries[activeIndex - 1])
-                              : null,
-                          child: MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            onHover: (event) {
-                              if (event.kind != PointerDeviceKind.mouse) return;
-                              _updateHover(event.localPosition.dy, railHeight);
-                            },
-                            onExit: (_) {
-                              if (_scrubIndex == null && _hoverIndex != null) {
-                                setState(() {
-                                  _hoverFloatIndex = null;
-                                  _hoverIndex = null;
-                                });
-                              }
-                            },
-                            child: GestureDetector(
-                              key: const ValueKey('ng-timeline-scrubber'),
-                              behavior: HitTestBehavior.opaque,
-                              onTapUp: (details) => _commitTap(
-                                details.localPosition.dy,
-                                railHeight,
-                              ),
-                              // Where the finger went down, before touch slop.
-                              onVerticalDragDown: (details) =>
-                                  _scrubStartIndex = geom.entryIndexForDy(
-                                    details.localPosition.dy,
+                      if (showTicks && geom != null)
+                        Positioned(
+                          key: const ValueKey('ng-timeline-scrubber-slot'),
+                          top: 0,
+                          bottom: arrowReserve,
+                          left: onLeft ? 0 : null,
+                          right: onLeft ? null : 0,
+                          width: ngTimelineScrubberHitWidth,
+                          child: Semantics(
+                            container: true,
+                            explicitChildNodes: true,
+                            label: l10n.ng_h1tt_timeline_rail_label,
+                            value: l10n.ng_h1tt_timeline_position(
+                              activeIndex + 1,
+                              entries.length,
+                            ),
+                            increasedValue: activeIndex < entries.length - 1
+                                ? l10n.ng_h1tt_timeline_position(
+                                    activeIndex + 2,
+                                    entries.length,
+                                  )
+                                : null,
+                            decreasedValue: activeIndex > 0
+                                ? l10n.ng_h1tt_timeline_position(
+                                    activeIndex,
+                                    entries.length,
+                                  )
+                                : null,
+                            onIncrease: activeIndex < entries.length - 1
+                                ? () => widget.onJump(entries[activeIndex + 1])
+                                : null,
+                            onDecrease: activeIndex > 0
+                                ? () => widget.onJump(entries[activeIndex - 1])
+                                : null,
+                            child: MouseRegion(
+                              cursor: SystemMouseCursors.click,
+                              onHover: (event) {
+                                if (event.kind != PointerDeviceKind.mouse) {
+                                  return;
+                                }
+                                _updateHover(
+                                  event.localPosition.dy,
+                                  railHeight,
+                                );
+                              },
+                              onExit: (_) {
+                                if (_scrubIndex == null &&
+                                    _hoverIndex != null) {
+                                  setState(() {
+                                    _hoverFloatIndex = null;
+                                    _hoverIndex = null;
+                                  });
+                                }
+                              },
+                              child: GestureDetector(
+                                key: const ValueKey('ng-timeline-scrubber'),
+                                behavior: HitTestBehavior.opaque,
+                                onTapUp: (details) => _commitTap(
+                                  details.localPosition.dy,
+                                  railHeight,
+                                ),
+                                // Where the finger went down, before touch slop.
+                                onVerticalDragDown: (details) =>
+                                    _scrubStartIndex = geom.entryIndexForDy(
+                                      details.localPosition.dy,
+                                    ),
+                                onVerticalDragStart: (details) => _updateScrub(
+                                  details.localPosition.dy,
+                                  railHeight,
+                                ),
+                                onVerticalDragUpdate: (details) => _updateScrub(
+                                  details.localPosition.dy,
+                                  _lastRailHeight,
+                                ),
+                                onVerticalDragEnd: (_) => _commitScrub(),
+                                onVerticalDragCancel: _cancelScrub,
+                                child: CustomPaint(
+                                  painter: _TimelineScrubberPainter(
+                                    entries: entries,
+                                    activeIndex: activeIndex,
+                                    focusFloat: focusFloat,
+                                    loadingRowId: widget.loadingRowId,
+                                    geometry: geom,
+                                    rtl: onLeft,
+                                    restingColor: c.text3.withValues(
+                                      alpha: 0.5,
+                                    ),
+                                    activeColor: c.accent,
+                                    focusColor: c.text,
+                                    markerLabel: (index, total, preview) =>
+                                        l10n.ng_h1tt_timeline_marker_label(
+                                          index,
+                                          total,
+                                          preview,
+                                        ),
+                                    onJump: widget.onJump,
                                   ),
-                              onVerticalDragStart: (details) => _updateScrub(
-                                details.localPosition.dy,
-                                railHeight,
-                              ),
-                              onVerticalDragUpdate: (details) => _updateScrub(
-                                details.localPosition.dy,
-                                _lastRailHeight,
-                              ),
-                              onVerticalDragEnd: (_) => _commitScrub(),
-                              onVerticalDragCancel: _cancelScrub,
-                              child: CustomPaint(
-                                painter: _TimelineScrubberPainter(
-                                  entries: entries,
-                                  activeIndex: activeIndex,
-                                  focusFloat: focusFloat,
-                                  loadingRowId: widget.loadingRowId,
-                                  geometry: geom,
-                                  rtl: onLeft,
-                                  restingColor: c.text3.withValues(alpha: 0.5),
-                                  activeColor: c.accent,
-                                  focusColor: c.text,
-                                  markerLabel: (index, total, preview) =>
-                                      l10n.ng_h1tt_timeline_marker_label(
-                                        index,
-                                        total,
-                                        preview,
-                                      ),
-                                  onJump: widget.onJump,
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      if (previewIndex != null &&
+                      if (showArrow)
+                        Positioned(
+                          key: const ValueKey(
+                            'ng-timeline-jump-to-bottom-slot',
+                          ),
+                          bottom: 0,
+                          left: onLeft ? 0 : null,
+                          right: onLeft ? null : 0,
+                          width: ngTimelineBottomArrowSize,
+                          height: ngTimelineBottomArrowSize,
+                          child: _TimelineJumpToBottomButton(
+                            onTap: widget.onJumpToBottom!,
+                            loading: widget.loadingLatest,
+                            emphasized: isScrolledAway,
+                            inHistoryWindow: widget.viewingHistoryWindow,
+                            label: l10n.ng_h1tt_jump_to_bottom,
+                            rtl: onLeft,
+                          ),
+                        ),
+                      if (showTicks &&
+                          geom != null &&
+                          previewIndex != null &&
                           previewIndex >= 0 &&
                           previewIndex < entries.length)
                         Positioned(
@@ -420,6 +520,114 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
           ],
         );
       },
+    );
+  }
+}
+
+class _TimelineJumpToBottomButton extends StatelessWidget {
+  const _TimelineJumpToBottomButton({
+    required this.onTap,
+    required this.loading,
+    required this.emphasized,
+    required this.inHistoryWindow,
+    required this.label,
+    required this.rtl,
+  });
+
+  final VoidCallback onTap;
+  final bool loading;
+  final bool emphasized;
+  final bool inHistoryWindow;
+  final String label;
+  final bool rtl;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = NgColors.of(context);
+    final iconColor = inHistoryWindow
+        ? c.accentText
+        : emphasized
+        ? c.text2
+        : c.text3;
+    final bgColor = inHistoryWindow
+        ? c.accentSoft
+        : emphasized
+        ? c.surface2
+        : c.surface2.withValues(alpha: 0.7);
+    final borderColor = inHistoryWindow
+        ? c.accent.withValues(alpha: 0.5)
+        : emphasized
+        ? c.strokeStrong
+        : c.stroke;
+
+    void activate() {
+      if (loading) return;
+      HapticFeedback.selectionClick();
+      onTap();
+    }
+
+    return Semantics(
+      button: true,
+      enabled: !loading,
+      excludeSemantics: true,
+      label: label,
+      onTap: loading ? null : activate,
+      child: Tooltip(
+        message: label,
+        excludeFromSemantics: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: const ValueKey('ng-timeline-jump-to-bottom'),
+            onTap: loading ? null : activate,
+            borderRadius: BorderRadius.circular(NgRadii.full),
+            child: SizedBox(
+              width: ngTimelineBottomArrowSize,
+              height: ngTimelineBottomArrowSize,
+              child: Align(
+                alignment: rtl ? Alignment.centerLeft : Alignment.centerRight,
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    left: rtl ? 2 : 0,
+                    right: rtl ? 0 : 2,
+                  ),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOut,
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: bgColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: borderColor),
+                    ),
+                    alignment: Alignment.center,
+                    child: loading
+                        ? SizedBox(
+                            width: 12,
+                            height: 12,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 1.75,
+                              color: iconColor,
+                            ),
+                          )
+                        : TweenAnimationBuilder<Color?>(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOut,
+                            tween: ColorTween(end: iconColor),
+                            builder: (context, color, _) => Icon(
+                              Icons.keyboard_arrow_down_rounded,
+                              size: 18,
+                              color: color,
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -520,19 +728,26 @@ class _TimelineScrubberPainter extends CustomPainter {
       final entryIndex = _entryIndexForDrawn(d);
       final entry = entries[entryIndex];
       final y = geometry.centerYForEntry(entryIndex);
-      final width = ngTimelineBarWidth(entryIndex, activeIndex, focusFloat);
+      final isLatest = entryIndex == entries.length - 1;
+      final width = ngTimelineBarWidth(
+        entryIndex,
+        activeIndex,
+        focusFloat,
+        isLatest: isLatest,
+      );
       final isActive = entryIndex == activeIndex;
       final isFocused =
           focusFloat != null && (entryIndex - focusFloat!).abs() < 0.5;
       final isLoading = loadingRowId != null && entry.rowId == loadingRowId;
 
-      paint.color = isLoading
-          ? activeColor.withValues(alpha: 0.55)
-          : isActive
-          ? activeColor
-          : isFocused
-          ? focusColor
-          : restingColor;
+      paint.color = ngTimelineBarColor(
+        isActive: isActive,
+        isFocused: isFocused,
+        isLoading: isLoading,
+        restingColor: restingColor,
+        activeColor: activeColor,
+        focusColor: focusColor,
+      );
 
       final left = rtl ? edgePad : size.width - edgePad - width;
       final rrect = RRect.fromRectAndRadius(

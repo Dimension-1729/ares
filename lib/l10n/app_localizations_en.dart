@@ -18777,6 +18777,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_h1tt_jump_to_latest => 'Jump to latest';
 
   @override
+  String get ng_h1tt_jump_to_bottom => 'Jump to bottom';
+
+  @override
   String ng_h1tt_timeline_count(int loaded, int total) {
     return '$loaded of $total prompts';
   }
