@@ -23370,6 +23370,22 @@ class AppLocalizationsPt extends AppLocalizations {
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, por isso tentar de novo já não precisa de uma nova chave de autenticação. A ligação também se mantém com o Ares em segundo plano, e uma chave recusada passa a ser indicada.';
 
   @override
+  String get whats_new_552_first_run =>
+      'Primeira execução guiada: escolhe onde o Hermes corre, instala-o num computador por SSH ou com um comando ou código QR, depois liga o Nous Portal e configura o teu primeiro agente.';
+
+  @override
+  String get whats_new_552_existing =>
+      'Configuração segura: se o Hermes já estiver instalado, o Ares deixa-o intacto — sem reinstalar, mudar a palavra-passe ou reiniciar. O SOUL existente do teu agente também é preservado.';
+
+  @override
+  String get whats_new_552_nous =>
+      'O início de sessão no Nous é atualizado quando voltas do navegador, sem reiniciar o Ares. No computador, a configuração usa o navegador do sistema e Copiar em vez da folha de partilha do telemóvel.';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      'Tarefas do grupo: elimina uma tarefa no seu menu, com confirmação e um aviso se ainda estiver em execução.';
+
+  @override
   String get whats_new_550_asks_you =>
       'Menções: os @nomes dos agentes ficam realçados na conversa, e uma resposta que lhe pergunta algo ou aguarda a sua decisão é marcada com «A perguntar-lhe». Pode desativar a marca nas Definições.';
 
@@ -47011,6 +47027,22 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, então tentar de novo não precisa mais de uma nova chave de autenticação. A conexão também continua com o Ares em segundo plano, e uma chave recusada agora é informada.';
+
+  @override
+  String get whats_new_552_first_run =>
+      'Primeira execução guiada: escolha onde o Hermes será executado, instale-o em um computador por SSH ou com um comando ou código QR, depois conecte o Nous Portal e configure seu primeiro agente.';
+
+  @override
+  String get whats_new_552_existing =>
+      'Configuração segura: se o Hermes já estiver instalado, o Ares o deixa intacto — sem reinstalar, alterar a senha ou reiniciar. O SOUL existente do seu agente também é preservado.';
+
+  @override
+  String get whats_new_552_nous =>
+      'O login no Nous é atualizado ao voltar do navegador, sem reiniciar o Ares. No desktop, a configuração usa o navegador do sistema e Copiar em vez da folha de compartilhamento do celular.';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      'Tarefas do grupo: exclua uma tarefa no menu dela, com confirmação e um aviso se ainda estiver em execução.';
 
   @override
   String get whats_new_550_asks_you =>

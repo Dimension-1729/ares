@@ -17758,6 +17758,22 @@
   "@whats_new_551_tailscale": {
     "description": "What's New 5.5.1 (phones and tablets with built-in Tailscale only): a failed first server check keeps the device's tailnet identity so a retry needs no new auth key; the connection stays up in the background; a refused key is reported. Keep 'Tailscale', 'tailnet' and 'Ares' untranslated. Do not name any operating system or store."
   },
+  "whats_new_552_first_run": "Guided first run: choose where Hermes runs, install it on a computer over SSH or with a command or QR code, then connect Nous Portal and set up your first agent.",
+  "@whats_new_552_first_run": {
+    "description": "What's New 5.5.2: guided first run and Hermes installation choices. Keep Hermes, SSH, QR and Nous Portal untranslated; do not name an operating system or store."
+  },
+  "whats_new_552_existing": "Safe setup: if Hermes is already installed, Ares leaves it alone — no reinstall, password change or restart. Your agent's existing SOUL is preserved too.",
+  "@whats_new_552_existing": {
+    "description": "What's New 5.5.2: existing Hermes and agent SOUL stay unchanged. Keep Ares, Hermes and SOUL untranslated; do not name an operating system or store."
+  },
+  "whats_new_552_nous": "Nous sign-in now refreshes when you return from the browser, without restarting Ares. Desktop setup uses the system browser and Copy instead of a phone share sheet.",
+  "whats_new_552_delete_tasks": "Group tasks: delete a task from its menu, with confirmation and a warning if it is still running.",
+  "@whats_new_552_delete_tasks": {
+    "description": "What's New 5.5.2: delete a group task from its menu, with confirmation and a running-task warning."
+  },
+  "@whats_new_552_nous": {
+    "description": "What's New 5.5.2: Nous sign-in state refreshes after browser return; desktop browser and Copy behaviour. Keep Nous, Ares and Copy untranslated where natural; do not name an operating system or store."
+  },
   "whats_new_550_asks_you": "Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.",
   "@whats_new_550_asks_you": {
     "description": "What's new item for 5.5.0: Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings."

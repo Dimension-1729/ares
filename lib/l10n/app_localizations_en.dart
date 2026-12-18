@@ -23041,6 +23041,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.';
 
   @override
+  String get whats_new_552_first_run =>
+      'Guided first run: choose where Hermes runs, install it on a computer over SSH or with a command or QR code, then connect Nous Portal and set up your first agent.';
+
+  @override
+  String get whats_new_552_existing =>
+      'Safe setup: if Hermes is already installed, Ares leaves it alone — no reinstall, password change or restart. Your agent\'s existing SOUL is preserved too.';
+
+  @override
+  String get whats_new_552_nous =>
+      'Nous sign-in now refreshes when you return from the browser, without restarting Ares. Desktop setup uses the system browser and Copy instead of a phone share sheet.';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      'Group tasks: delete a task from its menu, with confirmation and a warning if it is still running.';
+
+  @override
   String get whats_new_550_asks_you =>
       'Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked \"Asking you\". You can turn the mark off in Settings.';
 

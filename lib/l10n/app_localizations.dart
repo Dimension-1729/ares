@@ -37610,6 +37610,30 @@ abstract class AppLocalizations {
   /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
   String get whats_new_551_tailscale;
 
+  /// What's New 5.5.2: guided first run and Hermes installation choices. Keep Hermes, SSH, QR and Nous Portal untranslated; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided first run: choose where Hermes runs, install it on a computer over SSH or with a command or QR code, then connect Nous Portal and set up your first agent.'**
+  String get whats_new_552_first_run;
+
+  /// What's New 5.5.2: existing Hermes and agent SOUL stay unchanged. Keep Ares, Hermes and SOUL untranslated; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe setup: if Hermes is already installed, Ares leaves it alone — no reinstall, password change or restart. Your agent\'s existing SOUL is preserved too.'**
+  String get whats_new_552_existing;
+
+  /// What's New 5.5.2: Nous sign-in state refreshes after browser return; desktop browser and Copy behaviour. Keep Nous, Ares and Copy untranslated where natural; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Nous sign-in now refreshes when you return from the browser, without restarting Ares. Desktop setup uses the system browser and Copy instead of a phone share sheet.'**
+  String get whats_new_552_nous;
+
+  /// What's New 5.5.2: delete a group task from its menu, with confirmation and a running-task warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tasks: delete a task from its menu, with confirmation and a warning if it is still running.'**
+  String get whats_new_552_delete_tasks;
+
   /// What's new item for 5.5.0: Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked "Asking you". You can turn the mark off in Settings.
   ///
   /// In en, this message translates to:

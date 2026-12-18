@@ -45,21 +45,12 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         )
         self.assertIsNone(forbidden.search(notes))
         self.assertNotIn("256", notes)
-        # 5.5.1 is an Android-only patch (embedded Tailscale exists only there):
-        # the other stores keep 5.5.0, so only the Play text exists.
-        for platform in ("play",):
+        # 5.5.2 ships on every platform with identical store text.
+        for platform in ("ios", "macos", "play", "windows"):
             surface = ROOT / f"docs/releases/{self.version}-store-notes/{platform}.txt"
             self.assertTrue(surface.is_file(), f"Missing {platform} release notes")
-            if platform == "ios":
-                # Shared text plus one line for on-device Hermes, new on that platform only.
-                extra = surface.read_bytes()[len(notes_bytes):].decode()
-                self.assertTrue(surface.read_bytes().startswith(notes_bytes))
-                self.assertTrue(extra.startswith("Local Hermes (experimental):"))
-                self.assertEqual(extra.count("\n"), 1)
-                self.assertIsNone(forbidden.search(extra))
-                continue
             self.assertEqual(surface.read_bytes(), notes_bytes)
-        # Historical 6045, 6046, 6047, 6048, 6049, 6050, 6051 and 6052 store notes stay intact.
+        # Historical notes through 5.5.1 stay intact.
         for historical in (
             6045, 60451, 60452, 60453, 60459,
             6046, 60461, 60462, 60463, 60464, 60469, 1000006046,
@@ -77,12 +68,13 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             6058, 60581, 60582, 60583, 60584, 60589, 1000006058,
             6059, 60591, 60592, 60593, 60594, 60599, 1000006059,
             6060, 60601, 60602, 60603, 60604, 60609, 1000006060,
+            6061, 60611, 60612, 60613, 60614, 60619, 1000006061,
         ):
             self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
-        self.assertEqual(self.version, "5.5.1")
-        self.assertEqual(self.base, 6061)
+        self.assertEqual(self.version, "5.5.2")
+        self.assertEqual(self.base, 6062)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
@@ -91,12 +83,14 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn("f-droid.org", readme.lower())
         self.assertIn(f"docs/releases/{self.version}.md", readme)
         self.assertIn(f"## What's new in v{self.version}", readme)
+        self.assertIn("## What's new in v5.5.1", readme)
         self.assertIn("## What's new in v5.5.0", readme)
-        self.assertIn("## What's new in v5.4.1", readme)
+        self.assertNotIn("## What's new in v5.4.1", readme)
         patch_notes_path = ROOT / f"docs/releases/{self.version}.md"
         self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
         patch_notes = patch_notes_path.read_text()
         self.assertTrue(patch_notes.strip())
+        self.assertIn("6061", patch_notes)
         self.assertIn("6060", patch_notes)
         self.assertIn("6059", patch_notes)
         self.assertIn("6058", patch_notes)

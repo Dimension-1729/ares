@@ -22395,6 +22395,22 @@ class AppLocalizationsKo extends AppLocalizations {
       '내장 Tailscale: 서버의 첫 확인이 실패해도 Ares가 tailnet에서 이 기기의 자리를 유지하므로 다시 시도할 때 새 인증 키가 필요하지 않습니다. Ares가 백그라운드에 있을 때도 연결이 유지되며, 인증 키가 거부되면 그렇게 알려 줍니다.';
 
   @override
+  String get whats_new_552_first_run =>
+      '안내식 첫 실행: Hermes를 실행할 곳을 선택하고 SSH, 명령 또는 QR 코드로 컴퓨터에 설치한 다음 Nous Portal을 연결해 첫 에이전트를 설정하세요.';
+
+  @override
+  String get whats_new_552_existing =>
+      '안전한 설정: Hermes가 이미 설치되어 있으면 Ares는 재설치, 비밀번호 변경 또는 재시작을 하지 않고 그대로 둡니다. 에이전트의 기존 SOUL도 보존합니다.';
+
+  @override
+  String get whats_new_552_nous =>
+      '브라우저에서 돌아오면 Ares를 재시작하지 않아도 Nous 로그인 상태가 새로고침됩니다. 데스크톱 설정은 공유 시트 대신 시스템 브라우저와 복사를 사용합니다.';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '그룹 작업: 메뉴에서 작업을 삭제할 수 있으며, 확인 절차와 실행 중인 작업에 대한 경고가 표시됩니다.';
+
+  @override
   String get whats_new_550_asks_you =>
       '멘션: 채팅에서 에이전트의 @이름이 강조 표시되고, 나에게 질문하거나 내 결정을 기다리는 답변에는 \"나에게 질문\" 표시가 붙습니다. 이 표시는 설정에서 끌 수 있습니다.';
 
