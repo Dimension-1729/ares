@@ -45,6 +45,9 @@ class NgConnectScreen extends StatefulWidget {
     this.existing,
     this.initialAddress,
     this.initialLabel,
+    this.initialUsername,
+    this.initialPassword,
+    this.autoTestInitialAddress = false,
     this.fleetEnrollment = false,
     this.firstRun = true,
     this.onCancel,
@@ -69,6 +72,15 @@ class NgConnectScreen extends StatefulWidget {
   /// Credential-free suggestion. Unlike a saved account, never auto-probe it.
   final Uri? initialAddress;
   final String? initialLabel;
+
+  /// Sign-in details first-run setup just created on the computer (SSH
+  /// install). Pre-filled, never auto-submitted.
+  final String? initialUsername;
+  final String? initialPassword;
+
+  /// Test [initialAddress] as soon as the screen opens. Only first-run setup
+  /// sets this, for an address it found or installed itself.
+  final bool autoTestInitialAddress;
   final bool fleetEnrollment;
   final bool firstRun;
   final VoidCallback? onCancel;
@@ -193,6 +205,29 @@ class _NgConnectScreenState extends State<NgConnectScreen> {
     final existing = widget.existing;
     if (widget.initialAddress != null) {
       _address.text = widget.initialAddress.toString();
+      if (widget.initialUsername != null) {
+        _username.text = widget.initialUsername!;
+      }
+      if (widget.initialPassword != null) {
+        _password.text = widget.initialPassword!;
+        // The generated password belongs to that one address: drop it as
+        // soon as the address is changed.
+        final initial = widget.initialAddress.toString();
+        void forget() {
+          if (_address.text != initial &&
+              _password.text == widget.initialPassword) {
+            _password.clear();
+            _address.removeListener(forget);
+          }
+        }
+
+        _address.addListener(forget);
+      }
+      if (widget.autoTestInitialAddress && widget.existing == null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(_test());
+        });
+      }
     }
     if (existing != null) {
       _address.text =

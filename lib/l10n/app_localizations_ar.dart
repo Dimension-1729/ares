@@ -22937,6 +22937,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذه المهمة قيد التشغيل. إعادة إسنادها توقف عمل الوكيل الحالي عليها وتسلّم المهمة إلى الوكيل الجديد.';
 
   @override
+  String get room_tasks_delete_running =>
+      'هذه المهمة قيد التشغيل. حذفها يوقف عمل الوكيل الحالي ويزيل المهمة نهائياً.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'مُسندة إلى $name';
   }
@@ -23022,6 +23026,22 @@ class AppLocalizationsAr extends AppLocalizations {
       'Tailscale المدمج: إذا فشل الفحص الأول لخادمك، يحتفظ Ares بمكان هذا الجهاز في شبكتك، فلا تحتاج إعادة المحاولة إلى مفتاح مصادقة جديد. ويبقى الاتصال قائمًا أيضًا أثناء عمل Ares في الخلفية، وتظهر رسالة واضحة عند رفض مفتاح المصادقة.';
 
   @override
+  String get whats_new_552_first_run =>
+      'إعداد أولي موجّه: اختر مكان تشغيل Hermes، وثبّته على كمبيوتر عبر SSH أو باستخدام أمر أو رمز QR، ثم صل Nous Portal وجهّز وكيلك الأول.';
+
+  @override
+  String get whats_new_552_existing =>
+      'إعداد آمن: إذا كان Hermes مثبتاً بالفعل، يتركه Ares كما هو — بلا إعادة تثبيت أو تغيير كلمة المرور أو إعادة تشغيل. ويُحفظ أيضاً SOUL الحالي لوكيلك.';
+
+  @override
+  String get whats_new_552_nous =>
+      'أصبح تسجيل الدخول إلى Nous يتحدّث عند عودتك من المتصفح دون إعادة تشغيل Ares. يستخدم الإعداد المكتبي متصفح النظام وزر «نسخ» بدلاً من ورقة مشاركة الهاتف.';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      'مهام المجموعة: احذف أي مهمة من قائمتها، مع التأكيد وتحذير إذا كانت لا تزال قيد التشغيل.';
+
+  @override
   String get whats_new_550_asks_you =>
       'الإشارات: تُميَّز أسماء الوكلاء المكتوبة بعد @ في المحادثة، ويُوسَم الرد الذي يسألك شيئًا أو ينتظر قرارك بعبارة «يسألك». يمكنك إيقاف هذا الوسم من الإعدادات.';
 
@@ -23042,4 +23062,287 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ng_asks_you_highlight_summary =>
       'يميز الرد الذي يحتاج إلى قرار أو ينتظرك.';
+
+  @override
+  String get ng_fr_tagline =>
+      'وكيل Hermes الخاص بك، على هذا الجهاز وأينما تعمل.';
+
+  @override
+  String get ng_fr_get_started => 'ابدأ الآن';
+
+  @override
+  String get ng_fr_existing => 'لديّ Hermes يعمل بالفعل';
+
+  @override
+  String get ng_fr_welcome_footnote =>
+      'Ares تطبيق مستقل لـ Hermes Agent من Nous Research.';
+
+  @override
+  String get ng_fr_where_title => 'أين تريد تشغيل Hermes؟';
+
+  @override
+  String get ng_fr_where_body =>
+      'Hermes هو الوكيل وAres هو وسيلتك للتحدث معه. يمكنك إضافة أماكن أخرى لاحقًا.';
+
+  @override
+  String get ng_fr_where_phone => 'على هذا الهاتف';
+
+  @override
+  String get ng_fr_where_phone_body =>
+      'خاص ويعمل دون إنترنت. أضف Nous Portal للأدوات والنماذج الأكبر.';
+
+  @override
+  String get ng_fr_where_computer => 'على حاسوبي';
+
+  @override
+  String get ng_fr_where_computer_body =>
+      'ثبّت Hermes على حاسوب Mac أو Linux أو Windows. يمكن لـ Ares فعل ذلك عبر SSH.';
+
+  @override
+  String get ng_fr_where_server => 'يعمل بالفعل';
+
+  @override
+  String get ng_fr_where_server_body =>
+      'اتصل بـ Hermes على خادم، عبر Tailscale أو عبر عنوان HTTPS.';
+
+  @override
+  String get ng_fr_install_title => 'تثبيت Hermes على حاسوبك';
+
+  @override
+  String get ng_fr_tab_ssh => 'ثبّته لي';
+
+  @override
+  String get ng_fr_tab_command => 'الأمر';
+
+  @override
+  String get ng_fr_tab_qr => 'رمز QR';
+
+  @override
+  String get ng_fr_ssh_body =>
+      'يسجّل Ares الدخول إلى حاسوب Mac أو Linux عبر SSH، ويشغّل مثبّت Hermes الرسمي ويعدّ تسجيل الدخول لهذا الهاتف. يستغرق ذلك نحو خمس دقائق.';
+
+  @override
+  String get ng_fr_ssh_mac =>
+      'Mac: فعّل «الدخول البعيد» في «إعدادات النظام»، «عام»، «المشاركة».';
+
+  @override
+  String get ng_fr_ssh_linux =>
+      'Linux: يجب أن يكون خادم SSH قيد التشغيل. Windows: استخدم الأمر بدلًا من ذلك.';
+
+  @override
+  String get ng_fr_ssh_button => 'التثبيت عبر SSH';
+
+  @override
+  String get ng_fr_ssh_dialog_body =>
+      'سجّل الدخول باسم المستخدم وكلمة المرور الخاصين بذلك الحاسوب. يستخدم Ares كلمة المرور مرة واحدة ولا يحفظها أبدًا.';
+
+  @override
+  String get ng_fr_ssh_host_helper =>
+      'اسم الحاسوب أو عنوانه المحلي، مثل 192.168.1.20 أو my-mac.local.';
+
+  @override
+  String get ng_fr_step_connecting => 'جارٍ الاتصال عبر SSH';
+
+  @override
+  String get ng_fr_step_checking => 'جارٍ التحقق من وجود Hermes';
+
+  @override
+  String get ng_fr_step_installing => 'جارٍ تثبيت Hermes (بضع دقائق)';
+
+  @override
+  String get ng_fr_step_sign_in => 'جارٍ إعداد تسجيل الدخول لهذا الهاتف';
+
+  @override
+  String get ng_fr_step_opening => 'جارٍ تشغيل Hermes لشبكتك';
+
+  @override
+  String ng_fr_ssh_done(String host) {
+    return 'تم تثبيت Hermes ويعمل الآن على $host.';
+  }
+
+  @override
+  String get ng_fr_ssh_connect => 'الاتصال به';
+
+  @override
+  String get ng_fr_ssh_log =>
+      'التفاصيل في ~/.hermes/logs/ares-install.log على ذلك الحاسوب.';
+
+  @override
+  String get ng_fr_err_unsupported_os =>
+      'يمكن لـ Ares التثبيت عبر SSH على Mac أو Linux. على Windows، استخدم الأمر بدلًا من ذلك.';
+
+  @override
+  String get ng_fr_err_no_git =>
+      'يحتاج ذلك الحاسوب إلى Git أولًا. على Mac، شغّل xcode-select --install. على Linux، ثبّت حزمة git.';
+
+  @override
+  String get ng_fr_err_no_curl => 'يحتاج ذلك الحاسوب إلى curl أولًا.';
+
+  @override
+  String get ng_fr_err_download =>
+      'تعذّر تنزيل مثبّت Hermes. تحقق من اتصال ذلك الحاسوب بالإنترنت.';
+
+  @override
+  String get ng_fr_err_install => 'توقف مثبّت Hermes بسبب خطأ.';
+
+  @override
+  String get ng_fr_err_listen =>
+      'تم تثبيت Hermes لكنه لا يستجيب بعد. انتظر دقيقة ثم ابحث في شبكتك.';
+
+  @override
+  String get ng_fr_err_generic =>
+      'حدث خطأ ما على ذلك الحاسوب. لم يتم تغيير أي شيء آخر.';
+
+  @override
+  String get ng_fr_cmd_posix => 'Mac أو Linux';
+
+  @override
+  String get ng_fr_cmd_windows => 'Windows';
+
+  @override
+  String get ng_fr_cmd_step1_terminal => '1. افتح Terminal وشغّل:';
+
+  @override
+  String get ng_fr_cmd_step1_powershell => '1. افتح PowerShell وشغّل:';
+
+  @override
+  String get ng_fr_cmd_step2 => '2. اسمح لهذا الهاتف بالوصول إليه:';
+
+  @override
+  String get ng_fr_cmd_step3 =>
+      '3. أبقِ هذه الشاشة مفتوحة. يبحث Ares عن Hermes على شبكة Wi-Fi.';
+
+  @override
+  String get ng_fr_cmd_share => 'إرسال إلى حاسوبي';
+
+  @override
+  String ng_fr_share_text(String command, String expose, String url) {
+    return 'تثبيت Hermes Agent:\n$command\n\nثم اسمح لهاتفك بالوصول إليه:\n$expose\n\nالدليل: $url';
+  }
+
+  @override
+  String get ng_fr_qr_body =>
+      'امسح هذا الرمز بالحاسوب أو الجهاز اللوحي الذي تريد إعداده. سيفتح دليل تثبيت Hermes.';
+
+  @override
+  String get ng_fr_searching => 'جارٍ البحث عن Hermes في شبكتك…';
+
+  @override
+  String get ng_fr_found => 'تم العثور على Hermes';
+
+  @override
+  String get ng_fr_search_again => 'البحث مجددًا';
+
+  @override
+  String get ng_fr_not_found_hint =>
+      'لم يُعثر عليه بعد؟ تأكد أن الهاتف والحاسوب على شبكة Wi-Fi نفسها.';
+
+  @override
+  String get ng_fr_nous_title => 'تسجيل الدخول إلى Nous Portal';
+
+  @override
+  String get ng_fr_nous_body =>
+      'تسجيل دخول واحد يمنح هذا Hermes نماذج وأدوات Nous Portal. جديد على Nous؟ أنشئ حسابًا، ثم اختر خطة أو أضف رصيدًا في البوابة.';
+
+  @override
+  String get ng_fr_nous_sign_in => 'تسجيل الدخول عبر Nous';
+
+  @override
+  String get ng_fr_nous_plans => 'الخطط والرصيد';
+
+  @override
+  String get ng_fr_nous_other => 'استخدام مزوّد آخر';
+
+  @override
+  String get ng_fr_nous_done => 'تم تسجيل الدخول إلى Nous Portal';
+
+  @override
+  String get ng_fr_nous_checking => 'جارٍ التحقق من تسجيل دخول Nous…';
+
+  @override
+  String get ng_fr_agent_title => 'إعداد أول وكيل لك';
+
+  @override
+  String get ng_fr_agent_name => 'الاسم';
+
+  @override
+  String get ng_fr_agent_purpose => 'بماذا يجب أن يساعدك وكيلك؟';
+
+  @override
+  String get ng_fr_agent_hint => 'مثلًا البحث أو البرمجة أو تخطيط أسبوعك.';
+
+  @override
+  String get ng_fr_agent_chip_research => 'البحث';
+
+  @override
+  String get ng_fr_agent_chip_coding => 'البرمجة';
+
+  @override
+  String get ng_fr_agent_chip_planning => 'تخطيط أسبوعي';
+
+  @override
+  String get ng_fr_agent_chip_writing => 'الكتابة';
+
+  @override
+  String get ng_fr_agent_chip_home => 'المنزل والعائلة';
+
+  @override
+  String get ng_fr_agent_save => 'حفظ ومتابعة';
+
+  @override
+  String get ng_fr_agent_failed =>
+      'لم يحفظ Hermes هذا. يمكنك تغييره لاحقًا من «الوكلاء».';
+
+  @override
+  String get ng_fr_done_title => 'أنت جاهز تمامًا';
+
+  @override
+  String ng_fr_done_body(String name) {
+    return 'رحّب بـ $name. أضف الحواسيب والمزوّدين والوكلاء في أي وقت من «المزيد».';
+  }
+
+  @override
+  String get ng_fr_done_notifications => 'السماح بالإشعارات';
+
+  @override
+  String get ng_fr_done_notifications_body =>
+      'تلقَّ تنبيهًا عند انتهاء مهمة أو عندما يحتاج وكيلك إلى إجابة.';
+
+  @override
+  String get ng_fr_done_notifications_on => 'الإشعارات مفعّلة';
+
+  @override
+  String get ng_fr_done_start => 'ابدأ الدردشة';
+
+  @override
+  String get ng_fr_err_library =>
+      'ينقص ذلك الكمبيوتر مكتبة نظام يحتاجها Hermes. يذكر السجل على ذلك الكمبيوتر الحزمة التي يجب تثبيتها. ثم حاول مرة أخرى.';
+
+  @override
+  String get ng_fr_nous_on_computer =>
+      'يتم الوصول إلى هذا الكمبيوتر عبر شبكتك بدون HTTPS، لذا لا يستطيع Ares تشغيل تسجيل الدخول إلى Nous من هنا. شغّل هذا على ذلك الكمبيوتر، ثم تحقّق مرة أخرى:';
+
+  @override
+  String get ng_fr_nous_check_again => 'تحقّق مرة أخرى';
+
+  @override
+  String get ng_fr_highlight_chat =>
+      'دردش وتحدّث وأعدّ المهام الروتينية من هذا الجهاز';
+
+  @override
+  String get ng_fr_highlight_places =>
+      'Hermes على هذا الجهاز أو على كمبيوترك أو على خادم';
+
+  @override
+  String get ng_fr_highlight_models =>
+      'نماذج Nous Portal، أو استخدم مزوّدك الخاص';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return 'Hermes موجود بالفعل على $host. تركه Ares كما هو: سجّل الدخول ببيانات الدخول التي يستخدمها ذلك الكمبيوتر.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      'Hermes موجود بالفعل على ذلك الكمبيوتر، لكن هذا الهاتف لا يستطيع الوصول إليه. لن يغيّر Ares نسخة Hermes موجودة: شغّل hermes webapp --host 0.0.0.0 عليه بنفسك، أو استخدم تبويب الأمر.';
 }

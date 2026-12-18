@@ -24,7 +24,9 @@ class _ImageFiles extends Fake implements RemoteFilesDataSource {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(
+    () => SharedPreferences.setMockInitialValues({'ng_first_run_done': true}),
+  );
 
   testWidgets(
     'all NextGen accents keep app status bars and OS-compatible navigation bars readable',

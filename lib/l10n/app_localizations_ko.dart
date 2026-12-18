@@ -22313,6 +22313,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 작업은 실행 중입니다. 재배정하면 현재 에이전트의 작업이 중단되고 작업이 새 에이전트에게 넘어갑니다.';
 
   @override
+  String get room_tasks_delete_running =>
+      '이 작업은 실행 중입니다. 삭제하면 현재 에이전트의 작업이 중지되고 작업이 영구적으로 삭제됩니다.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return '담당: $name';
   }
@@ -22395,6 +22399,22 @@ class AppLocalizationsKo extends AppLocalizations {
       '내장 Tailscale: 서버의 첫 확인이 실패해도 Ares가 tailnet에서 이 기기의 자리를 유지하므로 다시 시도할 때 새 인증 키가 필요하지 않습니다. Ares가 백그라운드에 있을 때도 연결이 유지되며, 인증 키가 거부되면 그렇게 알려 줍니다.';
 
   @override
+  String get whats_new_552_first_run =>
+      '안내식 첫 실행: Hermes를 실행할 곳을 선택하고 SSH, 명령 또는 QR 코드로 컴퓨터에 설치한 다음 Nous Portal을 연결해 첫 에이전트를 설정하세요.';
+
+  @override
+  String get whats_new_552_existing =>
+      '안전한 설정: Hermes가 이미 설치되어 있으면 Ares는 재설치, 비밀번호 변경 또는 재시작을 하지 않고 그대로 둡니다. 에이전트의 기존 SOUL도 보존합니다.';
+
+  @override
+  String get whats_new_552_nous =>
+      '브라우저에서 돌아오면 Ares를 재시작하지 않아도 Nous 로그인 상태가 새로고침됩니다. 데스크톱 설정은 공유 시트 대신 시스템 브라우저와 복사를 사용합니다.';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '그룹 작업: 메뉴에서 작업을 삭제할 수 있으며, 확인 절차와 실행 중인 작업에 대한 경고가 표시됩니다.';
+
+  @override
   String get whats_new_550_asks_you =>
       '멘션: 채팅에서 에이전트의 @이름이 강조 표시되고, 나에게 질문하거나 내 결정을 기다리는 답변에는 \"나에게 질문\" 표시가 붙습니다. 이 표시는 설정에서 끌 수 있습니다.';
 
@@ -22414,4 +22434,278 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ng_asks_you_highlight_summary => '결정이 필요하거나 당신을 기다리는 답변을 표시합니다.';
+
+  @override
+  String get ng_fr_tagline => '내 Hermes 에이전트, 이 기기에서도 일하는 어디서나.';
+
+  @override
+  String get ng_fr_get_started => '시작하기';
+
+  @override
+  String get ng_fr_existing => '이미 Hermes를 실행 중이에요';
+
+  @override
+  String get ng_fr_welcome_footnote =>
+      'Ares는 Nous Research의 Hermes Agent를 위한 독립 앱입니다.';
+
+  @override
+  String get ng_fr_where_title => 'Hermes를 어디에서 실행할까요?';
+
+  @override
+  String get ng_fr_where_body =>
+      'Hermes는 에이전트이고, Ares는 에이전트와 대화하는 공간입니다. 나중에 다른 위치도 추가할 수 있어요.';
+
+  @override
+  String get ng_fr_where_phone => '이 휴대폰에서';
+
+  @override
+  String get ng_fr_where_phone_body =>
+      '개인적으로 오프라인에서도 작동합니다. 도구와 더 큰 모델을 쓰려면 Nous Portal을 추가하세요.';
+
+  @override
+  String get ng_fr_where_computer => '내 컴퓨터에서';
+
+  @override
+  String get ng_fr_where_computer_body =>
+      'Mac, Linux 또는 Windows 컴퓨터에 Hermes를 설치합니다. Ares가 SSH로 대신 설치해 드릴 수 있어요.';
+
+  @override
+  String get ng_fr_where_server => '이미 실행 중';
+
+  @override
+  String get ng_fr_where_server_body =>
+      '서버, Tailscale 또는 HTTPS 주소에서 실행 중인 Hermes에 연결합니다.';
+
+  @override
+  String get ng_fr_install_title => '컴퓨터에 Hermes 설치';
+
+  @override
+  String get ng_fr_tab_ssh => '자동 설치';
+
+  @override
+  String get ng_fr_tab_command => '명령어';
+
+  @override
+  String get ng_fr_tab_qr => 'QR 코드';
+
+  @override
+  String get ng_fr_ssh_body =>
+      'Ares가 SSH로 Mac 또는 Linux 컴퓨터에 로그인해 공식 Hermes 설치 프로그램을 실행하고 이 휴대폰의 로그인을 설정합니다. 약 5분 걸립니다.';
+
+  @override
+  String get ng_fr_ssh_mac => 'Mac: 시스템 설정 > 일반 > 공유에서 \'원격 로그인\'을 켜세요.';
+
+  @override
+  String get ng_fr_ssh_linux =>
+      'Linux: SSH 서버가 실행 중이어야 합니다. Windows: 대신 명령어를 사용하세요.';
+
+  @override
+  String get ng_fr_ssh_button => 'SSH로 설치';
+
+  @override
+  String get ng_fr_ssh_dialog_body =>
+      '해당 컴퓨터에서 사용하는 사용자 이름과 비밀번호로 로그인하세요. Ares는 비밀번호를 한 번만 사용하며 절대 저장하지 않습니다.';
+
+  @override
+  String get ng_fr_ssh_host_helper =>
+      '컴퓨터 이름 또는 로컬 주소(예: 192.168.1.20 또는 my-mac.local).';
+
+  @override
+  String get ng_fr_step_connecting => 'SSH로 연결 중';
+
+  @override
+  String get ng_fr_step_checking => 'Hermes 확인 중';
+
+  @override
+  String get ng_fr_step_installing => 'Hermes 설치 중(몇 분 소요)';
+
+  @override
+  String get ng_fr_step_sign_in => '이 휴대폰 로그인 설정 중';
+
+  @override
+  String get ng_fr_step_opening => '네트워크용 Hermes 시작 중';
+
+  @override
+  String ng_fr_ssh_done(String host) {
+    return 'Hermes가 $host에 설치되어 실행 중입니다.';
+  }
+
+  @override
+  String get ng_fr_ssh_connect => '연결하기';
+
+  @override
+  String get ng_fr_ssh_log =>
+      '자세한 내용은 해당 컴퓨터의 ~/.hermes/logs/ares-install.log에서 확인하세요.';
+
+  @override
+  String get ng_fr_err_unsupported_os =>
+      'Ares는 Mac 또는 Linux에서만 SSH 설치를 지원합니다. Windows에서는 명령어를 사용하세요.';
+
+  @override
+  String get ng_fr_err_no_git =>
+      '해당 컴퓨터에 먼저 Git이 필요합니다. Mac에서는 xcode-select --install을 실행하고, Linux에서는 git 패키지를 설치하세요.';
+
+  @override
+  String get ng_fr_err_no_curl => '해당 컴퓨터에 먼저 curl이 필요합니다.';
+
+  @override
+  String get ng_fr_err_download =>
+      'Hermes 설치 프로그램을 다운로드하지 못했습니다. 해당 컴퓨터의 인터넷 연결을 확인하세요.';
+
+  @override
+  String get ng_fr_err_install => '오류로 인해 Hermes 설치 프로그램이 중단되었습니다.';
+
+  @override
+  String get ng_fr_err_listen =>
+      'Hermes가 설치되었지만 아직 응답하지 않습니다. 잠시 후 네트워크를 다시 검색해 보세요.';
+
+  @override
+  String get ng_fr_err_generic => '해당 컴퓨터에서 문제가 발생했습니다. 추가 변경 사항은 없습니다.';
+
+  @override
+  String get ng_fr_cmd_posix => 'Mac 또는 Linux';
+
+  @override
+  String get ng_fr_cmd_windows => 'Windows';
+
+  @override
+  String get ng_fr_cmd_step1_terminal => '1. 터미널을 열고 실행하세요:';
+
+  @override
+  String get ng_fr_cmd_step1_powershell => '1. PowerShell을 열고 실행하세요:';
+
+  @override
+  String get ng_fr_cmd_step2 => '2. 이 휴대폰에서 접근할 수 있게 하세요:';
+
+  @override
+  String get ng_fr_cmd_step3 => '3. 이 화면을 열어 두세요. Ares가 Wi-Fi에서 Hermes를 찾습니다.';
+
+  @override
+  String get ng_fr_cmd_share => '내 컴퓨터로 보내기';
+
+  @override
+  String ng_fr_share_text(String command, String expose, String url) {
+    return 'Hermes Agent 설치:\n$command\n\n휴대폰에서 접근할 수 있게 하기:\n$expose\n\n가이드: $url';
+  }
+
+  @override
+  String get ng_fr_qr_body => '설정할 컴퓨터나 태블릿으로 스캔하세요. Hermes 설치 가이드가 열립니다.';
+
+  @override
+  String get ng_fr_searching => '네트워크에서 Hermes 찾는 중…';
+
+  @override
+  String get ng_fr_found => 'Hermes를 찾았습니다';
+
+  @override
+  String get ng_fr_search_again => '다시 검색';
+
+  @override
+  String get ng_fr_not_found_hint =>
+      '아직 찾지 못했나요? 휴대폰과 컴퓨터가 같은 Wi-Fi에 연결되어 있는지 확인하세요.';
+
+  @override
+  String get ng_fr_nous_title => 'Nous Portal 로그인';
+
+  @override
+  String get ng_fr_nous_body =>
+      '한 번만 로그인하면 이 Hermes에서 Nous Portal의 모델과 도구를 사용할 수 있습니다. Nous가 처음이라면 계정을 만든 뒤 포털에서 요금제를 선택하거나 크레딧을 충전하세요.';
+
+  @override
+  String get ng_fr_nous_sign_in => 'Nous로 로그인';
+
+  @override
+  String get ng_fr_nous_plans => '요금제 및 크레딧';
+
+  @override
+  String get ng_fr_nous_other => '다른 제공업체 사용';
+
+  @override
+  String get ng_fr_nous_done => 'Nous Portal에 로그인됨';
+
+  @override
+  String get ng_fr_nous_checking => 'Nous 로그인 확인 중…';
+
+  @override
+  String get ng_fr_agent_title => '첫 번째 에이전트 설정';
+
+  @override
+  String get ng_fr_agent_name => '이름';
+
+  @override
+  String get ng_fr_agent_purpose => '에이전트가 어떤 일을 도와주면 좋을까요?';
+
+  @override
+  String get ng_fr_agent_hint => '예: 리서치, 코딩 또는 주간 계획 세우기.';
+
+  @override
+  String get ng_fr_agent_chip_research => '리서치';
+
+  @override
+  String get ng_fr_agent_chip_coding => '코딩';
+
+  @override
+  String get ng_fr_agent_chip_planning => '주간 계획';
+
+  @override
+  String get ng_fr_agent_chip_writing => '글쓰기';
+
+  @override
+  String get ng_fr_agent_chip_home => '가정 및 가족';
+
+  @override
+  String get ng_fr_agent_save => '저장하고 계속';
+
+  @override
+  String get ng_fr_agent_failed => 'Hermes가 저장하지 못했습니다. 나중에 에이전트에서 변경할 수 있어요.';
+
+  @override
+  String get ng_fr_done_title => '모두 준비되었어요';
+
+  @override
+  String ng_fr_done_body(String name) {
+    return '$name에게 인사해 보세요. 더보기에서 언제든 컴퓨터, 제공업체, 에이전트를 추가할 수 있습니다.';
+  }
+
+  @override
+  String get ng_fr_done_notifications => '알림 허용';
+
+  @override
+  String get ng_fr_done_notifications_body =>
+      '작업이 끝나거나 에이전트가 답변을 필요로 할 때 알림을 받으세요.';
+
+  @override
+  String get ng_fr_done_notifications_on => '알림이 켜져 있어요';
+
+  @override
+  String get ng_fr_done_start => '대화 시작하기';
+
+  @override
+  String get ng_fr_err_library =>
+      '그 컴퓨터에 Hermes에 필요한 시스템 라이브러리가 없습니다. 설치할 패키지는 그 컴퓨터의 로그에 나와 있습니다. 설치한 뒤 다시 시도하세요.';
+
+  @override
+  String get ng_fr_nous_on_computer =>
+      '이 컴퓨터는 HTTPS 없이 네트워크로 연결되어 있어 Ares에서 Nous 로그인을 실행할 수 없습니다. 그 컴퓨터에서 다음을 실행한 뒤 다시 확인하세요:';
+
+  @override
+  String get ng_fr_nous_check_again => '다시 확인';
+
+  @override
+  String get ng_fr_highlight_chat => '이 기기에서 채팅하고 대화하고 루틴을 설정하세요';
+
+  @override
+  String get ng_fr_highlight_places => '이 기기, 컴퓨터 또는 서버에서 실행되는 Hermes';
+
+  @override
+  String get ng_fr_highlight_models => 'Nous Portal 모델 또는 원하는 제공업체';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host에 이미 Hermes가 있습니다. Ares는 아무것도 바꾸지 않았습니다. 그 컴퓨터에서 이미 쓰는 로그인 정보로 로그인하세요.';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '그 컴퓨터에 이미 Hermes가 있지만 이 휴대폰에서 연결할 수 없습니다. Ares는 기존 Hermes를 변경하지 않습니다. 그 컴퓨터에서 직접 hermes webapp --host 0.0.0.0을 실행하거나 명령어 탭을 사용하세요.';
 }

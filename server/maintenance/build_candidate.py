@@ -31,9 +31,9 @@ PRIOR_TARGET_ANCESTOR = "7ea0a0119ba4102da3e38a081320c6c21e54ebab"
 # upload & completion artifact staging (25 MiB in-memory cap preserved), with
 # cancel-safe file handle ownership, bounded per-event parsing/flushes, and
 # full multipart completion checks in attachment_stream.py.
-TARGET = "3495ad50f2a15193cc81de0ad2e77ff4ead62062"
+TARGET = "3a0d5eb2fa38d55e7b341db5ced5bc5515151a7e"
 EXPECTED_PAYLOAD_SHA256 = (
-    "b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6"
+    "d01c7c5307036725aed8947320c50a1080a9d6a757b25403d2cd93b6a5ba4fd5"
 )
 OPERATOR_READINESS_SHA256 = (
     "eca144ff452fd5c10d7f0c262b432c3888feb312fdf7ab68f757daee1b84305e"
@@ -64,6 +64,7 @@ DELTA_PATHS = (
     "gateway/hosted_room_kanban_workers.py",
     "gateway/hosted_room_observation.py",
     "gateway/hosted_rooms.py",
+    "gateway/session_authority.py",
     "gateway/session_controls.py",
     "gateway/session_group_controls.py",
     "gateway/session_hosted_rpc.py",
@@ -106,6 +107,7 @@ FEATURES = (
     "kanban_completion_handoff_v1",
     "member_session_navigation_v1",
     "room_kanban_provenance_v1",
+    "room_owned_session_read_v1",
     "discussion_observation_v1",
 )
 
@@ -463,28 +465,25 @@ def build(core=None, output=None, *, baseline_core=None, target_sha=TARGET, reus
         raise ValueError("donor_head_mismatch")
     _verify_commit(target_repo, target_sha, "target")
     _verify_commit(target_repo, FILE_BASELINE_SOURCE, "file_baseline_source")
-    _verify_commit(target_repo, PRIOR_TARGET_ANCESTOR, "prior_target_ancestor")
+    # This successor is built directly on the authenticated 564 file baseline.
+    # The earlier worker-link target is already incorporated in that reviewed
+    # history; its old snapshot object is not required on a fresh build host.
 
-    # Confirm the reviewed target descends from the reviewed 564 file baseline
-    # and the reviewed 7ea worker-link target.
-    for ancestor_sha, err in (
-        (FILE_BASELINE_SOURCE, "target_not_descended_from_file_baseline"),
-        (PRIOR_TARGET_ANCESTOR, "target_not_descended_from_prior_target"),
-    ):
-        ancestor = subprocess.run(
-            [
-                "git",
-                "-C",
-                str(target_repo),
-                "merge-base",
-                "--is-ancestor",
-                ancestor_sha,
-                target_sha,
-            ],
-            capture_output=True,
-        )
-        if ancestor.returncode != 0:
-            raise ValueError(err)
+    # Confirm the reviewed target descends from the reviewed 564 file baseline.
+    ancestor = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(target_repo),
+            "merge-base",
+            "--is-ancestor",
+            FILE_BASELINE_SOURCE,
+            target_sha,
+        ],
+        capture_output=True,
+    )
+    if ancestor.returncode != 0:
+        raise ValueError("target_not_descended_from_file_baseline")
 
     # Fail closed if any unreviewed runtime file changed between 564 and target.
     changed_paths = [

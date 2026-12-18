@@ -1,3 +1,17 @@
+## 5.5.3 public release preparation — base 6063 (pending CI, builds and store gates)
+
+- **Complete guided setup and local use:** the unpublished 5.5.2 onboarding, Nous sign-in and task-deletion work is included, with local Hermes and on-device models on supported devices.
+- **Group fixes:** blocked reasons come from task events, exact room-owned member chats can be opened, and the compatible Core updater carries the server navigation fix.
+- Prepared identity `5.5.3+6063` for every platform. Windows uses `5.5.3.0`. Android splits `60631`–`60633`, full ARM64 `60634`, Play `60639` and Automotive `1000006063` stay above the 5.5.2 draft and published 5.5.1.
+
+## 5.5.2 public release preparation — base 6062 (pending CI, builds and store gates)
+
+- **Guided first run on every platform:** choose where Hermes runs, install it on a Mac or Linux computer over SSH, or use a command or QR code. Existing Hermes installations are never reinstalled, given a new password or restarted.
+- **Nous Portal and first agent:** sign in after connecting, then name the first agent and describe its purpose without replacing its existing SOUL.
+- **Sign-in return:** the provider catalogue refreshes after the browser closes, with one readback retry and a refresh even when the sign-in page is closed with Back. Desktop uses the system browser and Copy rather than a phone share sheet.
+- **Group task deletion:** delete a task from its menu, with confirmation and a warning when it is still running.
+- Prepared identity `5.5.2+6062` for every platform, descending from and retaining all published `5.5.1` work. Windows uses `5.5.2.0` (`ares.iss` `5.5.2`). Reserved codes `60621`–`60624`, `60629` and `1000006062` stay above `5.5.1` (`6061*`).
+
 ## 5.5.1 public release preparation — base 6061 (pending CI, builds and store gates)
 
 - **Built-in Tailscale keeps the device's identity when setup fails:** a setup cancelled after the node registered (for example because the gateway probe over the tailnet failed) used to delete the node's state, leaving an orphaned node and a device that needed a new single-use auth key. The identity is now parked and adopted by the next setup for the same control server; Forget node erases it.
@@ -131,6 +145,41 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.5.3] - 2026-12-18
+
+Prepared for release (`5.5.3+6063`, pending CI, builds and store gates) for every platform. This fresh immutable successor retains the complete 5.5.2 work and published 5.5.1 ancestry.
+
+### Added
+- **Guided first run and local Hermes:** onboarding, Nous sign-in return and group-task deletion from 5.5.2, plus local Hermes and on-device models on supported devices.
+
+### Fixed
+- **Group task reasons and member chats:** blocked reasons use recorded task events; exact room-owned sessions open read-only. The compatible managed Core update is bundled for Server plugins.
+
+## [5.5.2] - 2026-12-18
+
+Prepared for release (`5.5.2+6062`, pending CI, builds and store gates) for
+every platform. Windows uses `5.5.2.0` (`ares.iss` `5.5.2`). Reserved Android
+codes `60621`/`60622`/`60623`, `60624`, `60629` and `1000006062` strictly
+exceed `5.5.1` (`6061*`).
+
+### Added
+- **Guided first run on every platform.** Choose where Hermes runs, install
+  it on a Mac or Linux computer over SSH, or use a command or QR code. Nous
+  Portal sign-in and first-agent setup follow the connection.
+- **Existing Hermes is preserved.** Setup never reinstalls it, changes its
+  password or restarts it; Ares connects to what is already there.
+- **Fifteen locales** cover the new flow with device-neutral wording.
+- **Delete group tasks** from the task menu, with confirmation and a warning
+  when the task is still running.
+
+### Fixed
+- **Group member chats open from the room.** Server maintenance installs an exact room-owned session read (source `3a0d5eb2fa38d55e7b341db5ced5bc5515151a7e`) over the existing maintenance baseline. It is started from Server plugins, and it does not replace a newer checkout that is not on that baseline.
+- **Nous sign-in now refreshes after the browser closes.** A transient account
+  readback is retried, and closing the sign-in page with Back still refreshes
+  provider status instead of requiring an app restart.
+- **Desktop setup uses the system browser** and copies install instructions
+  rather than trying to open a phone share sheet.
 
 ## [5.5.1] - 2026-12-17
 

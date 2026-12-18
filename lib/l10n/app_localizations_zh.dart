@@ -21813,6 +21813,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
 
   @override
+  String get room_tasks_delete_running => '此任务正在运行。删除它会停止当前智能体的工作，并永久删除该任务。';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return '已分配给 $name';
   }
@@ -21892,6 +21895,22 @@ class AppLocalizationsZh extends AppLocalizations {
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
 
   @override
+  String get whats_new_552_first_run =>
+      '引导式首次运行：选择 Hermes 的运行位置，通过 SSH、命令或二维码将其安装到电脑，然后连接 Nous Portal 并设置你的第一个智能体。';
+
+  @override
+  String get whats_new_552_existing =>
+      '安全设置：如果已安装 Hermes，Ares 会保持原样，不会重新安装、更改密码或重启。智能体现有的 SOUL 也会保留。';
+
+  @override
+  String get whats_new_552_nous =>
+      '从浏览器返回后，Nous 登录状态会刷新，无需重启 Ares。桌面端设置使用系统浏览器和“复制”，而不是手机分享面板。';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '群组任务：从任务菜单中删除任务，删除前需要确认；如果任务仍在运行，还会显示警告。';
+
+  @override
   String get whats_new_550_asks_you =>
       '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
 
@@ -21911,6 +21930,271 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
+
+  @override
+  String get ng_fr_tagline => '你的 Hermes 智能体，在这台设备上，也在你的每一处工作环境中。';
+
+  @override
+  String get ng_fr_get_started => '开始使用';
+
+  @override
+  String get ng_fr_existing => '我已在运行 Hermes';
+
+  @override
+  String get ng_fr_welcome_footnote =>
+      'Ares 是面向 Nous Research 旗下 Hermes Agent 的独立应用。';
+
+  @override
+  String get ng_fr_where_title => 'Hermes 应该运行在哪里？';
+
+  @override
+  String get ng_fr_where_body => 'Hermes 是智能体，Ares 是你与它对话的方式。你可以稍后添加更多位置。';
+
+  @override
+  String get ng_fr_where_phone => '在这部手机上';
+
+  @override
+  String get ng_fr_where_phone_body => '注重隐私且支持离线。添加 Nous Portal 可使用工具和更大的模型。';
+
+  @override
+  String get ng_fr_where_computer => '在我的电脑上';
+
+  @override
+  String get ng_fr_where_computer_body =>
+      '在你的 Mac、Linux 或 Windows 电脑上安装 Hermes。Ares 可通过 SSH 代你完成。';
+
+  @override
+  String get ng_fr_where_server => '已经在运行了';
+
+  @override
+  String get ng_fr_where_server_body =>
+      '连接到服务器上的 Hermes，或通过 Tailscale、HTTPS 地址连接。';
+
+  @override
+  String get ng_fr_install_title => '在电脑上安装 Hermes';
+
+  @override
+  String get ng_fr_tab_ssh => '自动安装';
+
+  @override
+  String get ng_fr_tab_command => '命令';
+
+  @override
+  String get ng_fr_tab_qr => '二维码';
+
+  @override
+  String get ng_fr_ssh_body =>
+      'Ares 会通过 SSH 登录你的 Mac 或 Linux 电脑，运行官方 Hermes 安装程序，并为这部手机配置登录。大约需要五分钟。';
+
+  @override
+  String get ng_fr_ssh_mac => 'Mac：在“系统设置”>“通用”>“共享”中打开“远程登录”。';
+
+  @override
+  String get ng_fr_ssh_linux => 'Linux：必须先运行 SSH 服务。Windows：请改用命令安装。';
+
+  @override
+  String get ng_fr_ssh_button => '通过 SSH 安装';
+
+  @override
+  String get ng_fr_ssh_dialog_body => '使用该电脑的用户名和密码登录。Ares 只会使用一次密码，绝不保存。';
+
+  @override
+  String get ng_fr_ssh_host_helper =>
+      '电脑名称或本地地址，例如 192.168.1.20 或 my-mac.local。';
+
+  @override
+  String get ng_fr_step_connecting => '正在通过 SSH 连接';
+
+  @override
+  String get ng_fr_step_checking => '正在检查 Hermes';
+
+  @override
+  String get ng_fr_step_installing => '正在安装 Hermes（需要几分钟）';
+
+  @override
+  String get ng_fr_step_sign_in => '正在为这部手机配置登录';
+
+  @override
+  String get ng_fr_step_opening => '正在为你的网络启动 Hermes';
+
+  @override
+  String ng_fr_ssh_done(String host) {
+    return 'Hermes 已安装并在 $host 上运行。';
+  }
+
+  @override
+  String get ng_fr_ssh_connect => '立即连接';
+
+  @override
+  String get ng_fr_ssh_log => '详情位于该电脑的 ~/.hermes/logs/ares-install.log。';
+
+  @override
+  String get ng_fr_err_unsupported_os =>
+      'Ares 仅支持在 Mac 或 Linux 上通过 SSH 安装。Windows 请改用命令。';
+
+  @override
+  String get ng_fr_err_no_git =>
+      '该电脑需要先安装 Git。在 Mac 上请运行 xcode-select --install；在 Linux 上请安装 git 软件包。';
+
+  @override
+  String get ng_fr_err_no_curl => '该电脑需要先安装 curl。';
+
+  @override
+  String get ng_fr_err_download => '无法下载 Hermes 安装程序。请检查该电脑的网络连接。';
+
+  @override
+  String get ng_fr_err_install => 'Hermes 安装程序因错误而停止。';
+
+  @override
+  String get ng_fr_err_listen => 'Hermes 已安装，但尚未响应。请稍等一分钟后再搜索网络。';
+
+  @override
+  String get ng_fr_err_generic => '该电脑上出了点问题，未作其他更改。';
+
+  @override
+  String get ng_fr_cmd_posix => 'Mac 或 Linux';
+
+  @override
+  String get ng_fr_cmd_windows => 'Windows';
+
+  @override
+  String get ng_fr_cmd_step1_terminal => '1. 打开终端并运行：';
+
+  @override
+  String get ng_fr_cmd_step1_powershell => '1. 打开 PowerShell 并运行：';
+
+  @override
+  String get ng_fr_cmd_step2 => '2. 允许这部手机访问它：';
+
+  @override
+  String get ng_fr_cmd_step3 => '3. 保持此页面打开。Ares 正在你的 Wi-Fi 中查找 Hermes。';
+
+  @override
+  String get ng_fr_cmd_share => '发送到我的电脑';
+
+  @override
+  String ng_fr_share_text(String command, String expose, String url) {
+    return '安装 Hermes Agent：\n$command\n\n然后允许手机访问它：\n$expose\n\n指南：$url';
+  }
+
+  @override
+  String get ng_fr_qr_body => '用要配置的电脑或平板扫描此二维码，即可打开 Hermes 安装指南。';
+
+  @override
+  String get ng_fr_searching => '正在你的网络中查找 Hermes…';
+
+  @override
+  String get ng_fr_found => '已找到 Hermes';
+
+  @override
+  String get ng_fr_search_again => '重新搜索';
+
+  @override
+  String get ng_fr_not_found_hint => '还没找到？请检查手机和电脑是否连在同一个 Wi-Fi 上。';
+
+  @override
+  String get ng_fr_nous_title => '登录 Nous Portal';
+
+  @override
+  String get ng_fr_nous_body =>
+      '登录一次，即可让此 Hermes 使用 Nous Portal 的模型和工具。初次使用 Nous？先创建账号，再在 Portal 中选择套餐或充值额度。';
+
+  @override
+  String get ng_fr_nous_sign_in => '使用 Nous 登录';
+
+  @override
+  String get ng_fr_nous_plans => '套餐与额度';
+
+  @override
+  String get ng_fr_nous_other => '使用其他服务商';
+
+  @override
+  String get ng_fr_nous_done => '已登录 Nous Portal';
+
+  @override
+  String get ng_fr_nous_checking => '正在检查你的 Nous 登录状态…';
+
+  @override
+  String get ng_fr_agent_title => '设置你的第一个智能体';
+
+  @override
+  String get ng_fr_agent_name => '名称';
+
+  @override
+  String get ng_fr_agent_purpose => '你希望智能体帮你做什么？';
+
+  @override
+  String get ng_fr_agent_hint => '例如调研、写代码或规划一周安排。';
+
+  @override
+  String get ng_fr_agent_chip_research => '调研';
+
+  @override
+  String get ng_fr_agent_chip_coding => '编程';
+
+  @override
+  String get ng_fr_agent_chip_planning => '规划一周';
+
+  @override
+  String get ng_fr_agent_chip_writing => '写作';
+
+  @override
+  String get ng_fr_agent_chip_home => '家庭与生活';
+
+  @override
+  String get ng_fr_agent_save => '保存并继续';
+
+  @override
+  String get ng_fr_agent_failed => 'Hermes 未能保存此设置。你可以稍后在“智能体”中修改。';
+
+  @override
+  String get ng_fr_done_title => '一切就绪';
+
+  @override
+  String ng_fr_done_body(String name) {
+    return '和 $name 打个招呼吧。你随时可以在“更多”中添加电脑、服务商和智能体。';
+  }
+
+  @override
+  String get ng_fr_done_notifications => '允许通知';
+
+  @override
+  String get ng_fr_done_notifications_body => '任务完成或智能体需要你回复时及时提醒。';
+
+  @override
+  String get ng_fr_done_notifications_on => '通知已开启';
+
+  @override
+  String get ng_fr_done_start => '开始聊天';
+
+  @override
+  String get ng_fr_err_library =>
+      '那台电脑缺少 Hermes 需要的系统库。那台电脑上的日志写明了要安装的软件包，安装后请重试。';
+
+  @override
+  String get ng_fr_nous_on_computer =>
+      '你通过网络连接这台电脑时没有使用 HTTPS，因此 Ares 无法在这里登录 Nous。请在那台电脑上运行以下命令，然后再检查一次：';
+
+  @override
+  String get ng_fr_nous_check_again => '再检查一次';
+
+  @override
+  String get ng_fr_highlight_chat => '在这台设备上聊天、语音对话和设置例行任务';
+
+  @override
+  String get ng_fr_highlight_places => 'Hermes 可在这台设备、你的电脑或服务器上运行';
+
+  @override
+  String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的提供商';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host 上已经有 Hermes。Ares 没有做任何更改：请用那台电脑现有的登录信息登录。';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -43722,6 +44006,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
 
   @override
+  String get room_tasks_delete_running => '此任务正在运行。删除它会停止当前智能体的工作，并永久删除该任务。';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return '已分配给 $name';
   }
@@ -43801,6 +44088,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
 
   @override
+  String get whats_new_552_first_run =>
+      '引导式首次运行：选择 Hermes 的运行位置，通过 SSH、命令或二维码将其安装到电脑，然后连接 Nous Portal 并设置你的第一个智能体。';
+
+  @override
+  String get whats_new_552_existing =>
+      '安全设置：如果已安装 Hermes，Ares 会保持原样，不会重新安装、更改密码或重启。智能体现有的 SOUL 也会保留。';
+
+  @override
+  String get whats_new_552_nous =>
+      '从浏览器返回后，Nous 登录状态会刷新，无需重启 Ares。桌面端设置使用系统浏览器和“复制”，而不是手机分享面板。';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '群组任务：从任务菜单中删除任务，删除前需要确认；如果任务仍在运行，还会显示警告。';
+
+  @override
   String get whats_new_550_asks_you =>
       '提及：聊天中智能体的 @名称会高亮显示，向你提问或等待你决定的回复会标记为\"在问你\"。你可以在设置中关闭此标记。';
 
@@ -43820,6 +44123,271 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_asks_you_highlight_summary => '标出需要你做决定或正在等你的回复。';
+
+  @override
+  String get ng_fr_tagline => '你的 Hermes 智能体，在这台设备上，也在你的每一处工作环境中。';
+
+  @override
+  String get ng_fr_get_started => '开始使用';
+
+  @override
+  String get ng_fr_existing => '我已在运行 Hermes';
+
+  @override
+  String get ng_fr_welcome_footnote =>
+      'Ares 是面向 Nous Research 旗下 Hermes Agent 的独立应用。';
+
+  @override
+  String get ng_fr_where_title => 'Hermes 应该运行在哪里？';
+
+  @override
+  String get ng_fr_where_body => 'Hermes 是智能体，Ares 是你与它对话的方式。你可以稍后添加更多位置。';
+
+  @override
+  String get ng_fr_where_phone => '在这部手机上';
+
+  @override
+  String get ng_fr_where_phone_body => '注重隐私且支持离线。添加 Nous Portal 可使用工具和更大的模型。';
+
+  @override
+  String get ng_fr_where_computer => '在我的电脑上';
+
+  @override
+  String get ng_fr_where_computer_body =>
+      '在你的 Mac、Linux 或 Windows 电脑上安装 Hermes。Ares 可通过 SSH 代你完成。';
+
+  @override
+  String get ng_fr_where_server => '已经在运行了';
+
+  @override
+  String get ng_fr_where_server_body =>
+      '连接到服务器上的 Hermes，或通过 Tailscale、HTTPS 地址连接。';
+
+  @override
+  String get ng_fr_install_title => '在电脑上安装 Hermes';
+
+  @override
+  String get ng_fr_tab_ssh => '自动安装';
+
+  @override
+  String get ng_fr_tab_command => '命令';
+
+  @override
+  String get ng_fr_tab_qr => '二维码';
+
+  @override
+  String get ng_fr_ssh_body =>
+      'Ares 会通过 SSH 登录你的 Mac 或 Linux 电脑，运行官方 Hermes 安装程序，并为这部手机配置登录。大约需要五分钟。';
+
+  @override
+  String get ng_fr_ssh_mac => 'Mac：在“系统设置”>“通用”>“共享”中打开“远程登录”。';
+
+  @override
+  String get ng_fr_ssh_linux => 'Linux：必须先运行 SSH 服务。Windows：请改用命令安装。';
+
+  @override
+  String get ng_fr_ssh_button => '通过 SSH 安装';
+
+  @override
+  String get ng_fr_ssh_dialog_body => '使用该电脑的用户名和密码登录。Ares 只会使用一次密码，绝不保存。';
+
+  @override
+  String get ng_fr_ssh_host_helper =>
+      '电脑名称或本地地址，例如 192.168.1.20 或 my-mac.local。';
+
+  @override
+  String get ng_fr_step_connecting => '正在通过 SSH 连接';
+
+  @override
+  String get ng_fr_step_checking => '正在检查 Hermes';
+
+  @override
+  String get ng_fr_step_installing => '正在安装 Hermes（需要几分钟）';
+
+  @override
+  String get ng_fr_step_sign_in => '正在为这部手机配置登录';
+
+  @override
+  String get ng_fr_step_opening => '正在为你的网络启动 Hermes';
+
+  @override
+  String ng_fr_ssh_done(String host) {
+    return 'Hermes 已安装并在 $host 上运行。';
+  }
+
+  @override
+  String get ng_fr_ssh_connect => '立即连接';
+
+  @override
+  String get ng_fr_ssh_log => '详情位于该电脑的 ~/.hermes/logs/ares-install.log。';
+
+  @override
+  String get ng_fr_err_unsupported_os =>
+      'Ares 仅支持在 Mac 或 Linux 上通过 SSH 安装。Windows 请改用命令。';
+
+  @override
+  String get ng_fr_err_no_git =>
+      '该电脑需要先安装 Git。在 Mac 上请运行 xcode-select --install；在 Linux 上请安装 git 软件包。';
+
+  @override
+  String get ng_fr_err_no_curl => '该电脑需要先安装 curl。';
+
+  @override
+  String get ng_fr_err_download => '无法下载 Hermes 安装程序。请检查该电脑的网络连接。';
+
+  @override
+  String get ng_fr_err_install => 'Hermes 安装程序因错误而停止。';
+
+  @override
+  String get ng_fr_err_listen => 'Hermes 已安装，但尚未响应。请稍等一分钟后再搜索网络。';
+
+  @override
+  String get ng_fr_err_generic => '该电脑上出了点问题，未作其他更改。';
+
+  @override
+  String get ng_fr_cmd_posix => 'Mac 或 Linux';
+
+  @override
+  String get ng_fr_cmd_windows => 'Windows';
+
+  @override
+  String get ng_fr_cmd_step1_terminal => '1. 打开终端并运行：';
+
+  @override
+  String get ng_fr_cmd_step1_powershell => '1. 打开 PowerShell 并运行：';
+
+  @override
+  String get ng_fr_cmd_step2 => '2. 允许这部手机访问它：';
+
+  @override
+  String get ng_fr_cmd_step3 => '3. 保持此页面打开。Ares 正在你的 Wi-Fi 中查找 Hermes。';
+
+  @override
+  String get ng_fr_cmd_share => '发送到我的电脑';
+
+  @override
+  String ng_fr_share_text(String command, String expose, String url) {
+    return '安装 Hermes Agent：\n$command\n\n然后允许手机访问它：\n$expose\n\n指南：$url';
+  }
+
+  @override
+  String get ng_fr_qr_body => '用要配置的电脑或平板扫描此二维码，即可打开 Hermes 安装指南。';
+
+  @override
+  String get ng_fr_searching => '正在你的网络中查找 Hermes…';
+
+  @override
+  String get ng_fr_found => '已找到 Hermes';
+
+  @override
+  String get ng_fr_search_again => '重新搜索';
+
+  @override
+  String get ng_fr_not_found_hint => '还没找到？请检查手机和电脑是否连在同一个 Wi-Fi 上。';
+
+  @override
+  String get ng_fr_nous_title => '登录 Nous Portal';
+
+  @override
+  String get ng_fr_nous_body =>
+      '登录一次，即可让此 Hermes 使用 Nous Portal 的模型和工具。初次使用 Nous？先创建账号，再在 Portal 中选择套餐或充值额度。';
+
+  @override
+  String get ng_fr_nous_sign_in => '使用 Nous 登录';
+
+  @override
+  String get ng_fr_nous_plans => '套餐与额度';
+
+  @override
+  String get ng_fr_nous_other => '使用其他服务商';
+
+  @override
+  String get ng_fr_nous_done => '已登录 Nous Portal';
+
+  @override
+  String get ng_fr_nous_checking => '正在检查你的 Nous 登录状态…';
+
+  @override
+  String get ng_fr_agent_title => '设置你的第一个智能体';
+
+  @override
+  String get ng_fr_agent_name => '名称';
+
+  @override
+  String get ng_fr_agent_purpose => '你希望智能体帮你做什么？';
+
+  @override
+  String get ng_fr_agent_hint => '例如调研、写代码或规划一周安排。';
+
+  @override
+  String get ng_fr_agent_chip_research => '调研';
+
+  @override
+  String get ng_fr_agent_chip_coding => '编程';
+
+  @override
+  String get ng_fr_agent_chip_planning => '规划一周';
+
+  @override
+  String get ng_fr_agent_chip_writing => '写作';
+
+  @override
+  String get ng_fr_agent_chip_home => '家庭与生活';
+
+  @override
+  String get ng_fr_agent_save => '保存并继续';
+
+  @override
+  String get ng_fr_agent_failed => 'Hermes 未能保存此设置。你可以稍后在“智能体”中修改。';
+
+  @override
+  String get ng_fr_done_title => '一切就绪';
+
+  @override
+  String ng_fr_done_body(String name) {
+    return '和 $name 打个招呼吧。你随时可以在“更多”中添加电脑、服务商和智能体。';
+  }
+
+  @override
+  String get ng_fr_done_notifications => '允许通知';
+
+  @override
+  String get ng_fr_done_notifications_body => '任务完成或智能体需要你回复时及时提醒。';
+
+  @override
+  String get ng_fr_done_notifications_on => '通知已开启';
+
+  @override
+  String get ng_fr_done_start => '开始聊天';
+
+  @override
+  String get ng_fr_err_library =>
+      '那台电脑缺少 Hermes 需要的系统库。那台电脑上的日志写明了要安装的软件包，安装后请重试。';
+
+  @override
+  String get ng_fr_nous_on_computer =>
+      '你通过网络连接这台电脑时没有使用 HTTPS，因此 Ares 无法在这里登录 Nous。请在那台电脑上运行以下命令，然后再检查一次：';
+
+  @override
+  String get ng_fr_nous_check_again => '再检查一次';
+
+  @override
+  String get ng_fr_highlight_chat => '在这台设备上聊天、语音对话和设置例行任务';
+
+  @override
+  String get ng_fr_highlight_places => 'Hermes 可在这台设备、你的电脑或服务器上运行';
+
+  @override
+  String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的提供商';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host 上已经有 Hermes。Ares 没有做任何更改：请用那台电脑现有的登录信息登录。';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -65643,6 +66211,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '此任務正在執行。重新指派會停止目前代理對它的處理，並將任務交給新的代理。';
 
   @override
+  String get room_tasks_delete_running => '此任務正在執行。刪除它會停止目前代理的工作，並永久刪除該任務。';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return '已指派給 $name';
   }
@@ -65722,6 +66293,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '內建 Tailscale：如果首次檢查伺服器失敗，Ares 會保留此裝置在 tailnet 中的位置，因此重試不再需要新的驗證金鑰。Ares 在背景執行時連線也會保持，驗證金鑰遭拒時會明確提示。';
 
   @override
+  String get whats_new_552_first_run =>
+      '引導式首次執行：選擇 Hermes 的執行位置，透過 SSH、指令或 QR 碼將其安裝到電腦，然後連接 Nous Portal 並設定你的第一個代理。';
+
+  @override
+  String get whats_new_552_existing =>
+      '安全設定：如果已安裝 Hermes，Ares 會保持原樣，不會重新安裝、更改密碼或重新啟動。代理現有的 SOUL 也會保留。';
+
+  @override
+  String get whats_new_552_nous =>
+      '從瀏覽器返回後，Nous 登入狀態會重新整理，無需重新啟動 Ares。桌面設定使用系統瀏覽器和「複製」，而不是手機分享面板。';
+
+  @override
+  String get whats_new_552_delete_tasks =>
+      '群組任務：從任務選單中刪除任務，刪除前需要確認；如果任務仍在執行，還會顯示警告。';
+
+  @override
   String get whats_new_550_asks_you =>
       '提及：聊天中代理的 @名稱會醒目顯示，向你提問或等待你決定的回覆會標記為「在問你」。你可以在設定中關閉此標記。';
 
@@ -65741,4 +66328,270 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_asks_you_highlight_summary => '標出需要你做決定或正在等你的回覆。';
+
+  @override
+  String get ng_fr_tagline => '你的 Hermes 代理，就在這台裝置上，也在你工作的每個地方。';
+
+  @override
+  String get ng_fr_get_started => '開始使用';
+
+  @override
+  String get ng_fr_existing => '我已經在執行 Hermes';
+
+  @override
+  String get ng_fr_welcome_footnote =>
+      'Ares 是為 Nous Research 的 Hermes Agent 打造的獨立 App。';
+
+  @override
+  String get ng_fr_where_title => '要在哪裡執行 Hermes？';
+
+  @override
+  String get ng_fr_where_body => 'Hermes 是代理，Ares 是你與它對話的方式。之後隨時都能新增其他位置。';
+
+  @override
+  String get ng_fr_where_phone => '在這支手機上';
+
+  @override
+  String get ng_fr_where_phone_body =>
+      '注重隱私且支援離線使用。加入 Nous Portal 即可使用工具與更大的模型。';
+
+  @override
+  String get ng_fr_where_computer => '在我的電腦上';
+
+  @override
+  String get ng_fr_where_computer_body =>
+      '在你的 Mac、Linux 或 Windows 電腦上安裝 Hermes。Ares 可以透過 SSH 幫你完成。';
+
+  @override
+  String get ng_fr_where_server => '已經在執行了';
+
+  @override
+  String get ng_fr_where_server_body =>
+      '連線到伺服器上的 Hermes，或透過 Tailscale、HTTPS 位址連線。';
+
+  @override
+  String get ng_fr_install_title => '在電腦上安裝 Hermes';
+
+  @override
+  String get ng_fr_tab_ssh => '自動安裝';
+
+  @override
+  String get ng_fr_tab_command => '指令';
+
+  @override
+  String get ng_fr_tab_qr => 'QR 碼';
+
+  @override
+  String get ng_fr_ssh_body =>
+      'Ares 會透過 SSH 登入你的 Mac 或 Linux 電腦，執行官方 Hermes 安裝程式，並為這支手機設定登入。大約需要五分鐘。';
+
+  @override
+  String get ng_fr_ssh_mac => 'Mac：在「系統設定」>「一般」>「共享」中開啟「遠端登入」。';
+
+  @override
+  String get ng_fr_ssh_linux => 'Linux：必須先啟動 SSH 伺服器。Windows：請改用指令安裝。';
+
+  @override
+  String get ng_fr_ssh_button => '透過 SSH 安裝';
+
+  @override
+  String get ng_fr_ssh_dialog_body => '請使用該電腦的使用者名稱與密碼登入。Ares 只會使用密碼一次，絕不儲存。';
+
+  @override
+  String get ng_fr_ssh_host_helper =>
+      '電腦名稱或區域網路位址，例如 192.168.1.20 或 my-mac.local。';
+
+  @override
+  String get ng_fr_step_connecting => '正在透過 SSH 連線';
+
+  @override
+  String get ng_fr_step_checking => '正在檢查 Hermes';
+
+  @override
+  String get ng_fr_step_installing => '正在安裝 Hermes（約需幾分鐘）';
+
+  @override
+  String get ng_fr_step_sign_in => '正在設定這支手機的登入';
+
+  @override
+  String get ng_fr_step_opening => '正在為你的網路啟動 Hermes';
+
+  @override
+  String ng_fr_ssh_done(String host) {
+    return 'Hermes 已安裝並在 $host 上執行。';
+  }
+
+  @override
+  String get ng_fr_ssh_connect => '立即連線';
+
+  @override
+  String get ng_fr_ssh_log => '詳細資訊位於該電腦的 ~/.hermes/logs/ares-install.log。';
+
+  @override
+  String get ng_fr_err_unsupported_os =>
+      'Ares 僅支援在 Mac 或 Linux 上透過 SSH 安裝。Windows 請改用指令。';
+
+  @override
+  String get ng_fr_err_no_git =>
+      '該電腦需要先安裝 Git。在 Mac 上請執行 xcode-select --install；在 Linux 上請安裝 git 套件。';
+
+  @override
+  String get ng_fr_err_no_curl => '該電腦需要先安裝 curl。';
+
+  @override
+  String get ng_fr_err_download => '無法下載 Hermes 安裝程式。請檢查該電腦的網路連線。';
+
+  @override
+  String get ng_fr_err_install => 'Hermes 安裝程式因發生錯誤而停止。';
+
+  @override
+  String get ng_fr_err_listen => 'Hermes 已安裝，但尚未回應。請稍候一分鐘再搜尋網路。';
+
+  @override
+  String get ng_fr_err_generic => '該電腦發生問題，未進行其他變更。';
+
+  @override
+  String get ng_fr_cmd_posix => 'Mac 或 Linux';
+
+  @override
+  String get ng_fr_cmd_windows => 'Windows';
+
+  @override
+  String get ng_fr_cmd_step1_terminal => '1. 開啟終端機並執行：';
+
+  @override
+  String get ng_fr_cmd_step1_powershell => '1. 開啟 PowerShell 並執行：';
+
+  @override
+  String get ng_fr_cmd_step2 => '2. 讓這支手機可以連線：';
+
+  @override
+  String get ng_fr_cmd_step3 => '3. 保持此畫面開啟。Ares 會在你的 Wi-Fi 中尋找 Hermes。';
+
+  @override
+  String get ng_fr_cmd_share => '傳送到我的電腦';
+
+  @override
+  String ng_fr_share_text(String command, String expose, String url) {
+    return '安裝 Hermes Agent：\n$command\n\n接著讓手機可以連線：\n$expose\n\n指南：$url';
+  }
+
+  @override
+  String get ng_fr_qr_body => '用要設定的電腦或平板掃描這個 QR 碼，即可開啟 Hermes 安裝指南。';
+
+  @override
+  String get ng_fr_searching => '正在你的網路中尋找 Hermes…';
+
+  @override
+  String get ng_fr_found => '已找到 Hermes';
+
+  @override
+  String get ng_fr_search_again => '重新搜尋';
+
+  @override
+  String get ng_fr_not_found_hint => '還沒找到嗎？請確認手機和電腦連到同一個 Wi-Fi。';
+
+  @override
+  String get ng_fr_nous_title => '登入 Nous Portal';
+
+  @override
+  String get ng_fr_nous_body =>
+      '登入一次，就能讓這個 Hermes 使用 Nous Portal 的模型與工具。初次使用 Nous？先建立帳號，再到 Portal 選擇方案或儲值額度。';
+
+  @override
+  String get ng_fr_nous_sign_in => '使用 Nous 登入';
+
+  @override
+  String get ng_fr_nous_plans => '方案與額度';
+
+  @override
+  String get ng_fr_nous_other => '使用其他供應商';
+
+  @override
+  String get ng_fr_nous_done => '已登入 Nous Portal';
+
+  @override
+  String get ng_fr_nous_checking => '正在檢查你的 Nous 登入狀態…';
+
+  @override
+  String get ng_fr_agent_title => '設定你的第一個代理';
+
+  @override
+  String get ng_fr_agent_name => '名稱';
+
+  @override
+  String get ng_fr_agent_purpose => '你希望代理幫你處理什麼？';
+
+  @override
+  String get ng_fr_agent_hint => '例如研究、寫程式或規劃一週行程。';
+
+  @override
+  String get ng_fr_agent_chip_research => '研究';
+
+  @override
+  String get ng_fr_agent_chip_coding => '寫程式';
+
+  @override
+  String get ng_fr_agent_chip_planning => '規劃一週行程';
+
+  @override
+  String get ng_fr_agent_chip_writing => '寫作';
+
+  @override
+  String get ng_fr_agent_chip_home => '家庭與生活';
+
+  @override
+  String get ng_fr_agent_save => '儲存並繼續';
+
+  @override
+  String get ng_fr_agent_failed => 'Hermes 未能儲存這項設定。之後隨時可在「代理」中修改。';
+
+  @override
+  String get ng_fr_done_title => '一切就緒';
+
+  @override
+  String ng_fr_done_body(String name) {
+    return '跟 $name 打聲招呼吧。隨時都能在「更多」中新增電腦、供應商和代理。';
+  }
+
+  @override
+  String get ng_fr_done_notifications => '允許通知';
+
+  @override
+  String get ng_fr_done_notifications_body => '在任務完成或代理需要你回覆時收到提醒。';
+
+  @override
+  String get ng_fr_done_notifications_on => '通知已開啟';
+
+  @override
+  String get ng_fr_done_start => '開始聊天';
+
+  @override
+  String get ng_fr_err_library =>
+      '那台電腦缺少 Hermes 需要的系統函式庫。那台電腦上的記錄檔寫明了要安裝的套件，安裝後請再試一次。';
+
+  @override
+  String get ng_fr_nous_on_computer =>
+      '你透過網路連線這台電腦時沒有使用 HTTPS，因此 Ares 無法在這裡登入 Nous。請在那台電腦上執行以下指令，然後再檢查一次：';
+
+  @override
+  String get ng_fr_nous_check_again => '再檢查一次';
+
+  @override
+  String get ng_fr_highlight_chat => '在這台裝置上聊天、語音對話和設定例行任務';
+
+  @override
+  String get ng_fr_highlight_places => 'Hermes 可在這台裝置、你的電腦或伺服器上執行';
+
+  @override
+  String get ng_fr_highlight_models => '使用 Nous Portal 的模型，或接入你自己的供應商';
+
+  @override
+  String ng_fr_ssh_existing(String host) {
+    return '$host 上已經有 Hermes。Ares 沒有做任何變更：請用那台電腦現有的登入資訊登入。';
+  }
+
+  @override
+  String get ng_fr_err_existing_unreachable =>
+      '那台電腦上已經有 Hermes，但這支手機連不上它。Ares 不會變更現有的 Hermes：請自行在那台電腦上執行 hermes webapp --host 0.0.0.0，或使用「指令」分頁。';
 }

@@ -29,6 +29,10 @@ jobs:
         with:
           go-version: '1.27.4'
           cache-dependency-path: native/tailscale/go.sum
+      - name: Preserve the pinned Go compiler for Gradle
+        run: |
+          test "$(go env GOVERSION)" = 'go1.27.4'
+          echo "PINNED_GO_BIN=$(dirname "$(command -v go)")" >> "$GITHUB_ENV"
       - name: Set up pinned Android command-line tools
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
         with:
@@ -90,7 +94,10 @@ jobs:
             robolectric-${{ runner.os }}-
       - name: Run native lifecycle, voice ownership and push tests
         working-directory: android
-        run: gradle :app:testDebugUnitTest :flutter_tts:testDebugUnitTest --no-daemon --stacktrace
+        run: |
+          export PATH="$PINNED_GO_BIN:$PATH"
+          test "$(go env GOVERSION)" = 'go1.27.4'
+          gradle :app:testDebugUnitTest :flutter_tts:testDebugUnitTest --no-daemon --stacktrace
       - name: Preserve default native result XML
         run: |
           mkdir -p build/native-default

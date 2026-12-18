@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../desktop/desktop_os.dart';
 import '../l10n/l10n.dart';
 import '../models/provider_browser_oauth.dart';
 import '../models/provider_oauth.dart';
@@ -27,6 +28,11 @@ enum _BrowserNotice {
   connected,
   codeRequired,
 }
+
+/// Custom Tabs keep the Android/iOS return in Ares's task. Desktop runners
+/// use their default browser; url_launcher has no in-app browser view there.
+LaunchMode providerOAuthBrowserLaunchMode() =>
+    isDesktopOs ? LaunchMode.externalApplication : LaunchMode.inAppBrowserView;
 
 class ProviderBrowserOAuthScreen extends StatefulWidget {
   final SavedConnection connection;
@@ -66,6 +72,7 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
   bool _foreground = true;
   bool _polling = false;
   bool _submitting = false;
+  bool _readingBack = false;
   bool _busy = true;
   bool _approved = false;
   bool _connected = false;
@@ -133,6 +140,7 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
     if (closeOld) oldClient.close();
     _polling = false;
     _submitting = false;
+    _readingBack = false;
     if (_approved) {
       unawaited(_readback(_generation));
     } else if (_session case final session?) {
@@ -184,6 +192,7 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
     // resume path that skips _start.
     _polling = false;
     _submitting = false;
+    _readingBack = false;
     setState(() {
       _session = null;
       _busy = true;
@@ -286,14 +295,12 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
     await _readback(generation);
   }
 
-  Future<void> _readback(int generation) async {
-    if (!_current(generation)) return;
-    setState(() => _busy = true);
+  Future<bool> _confirmAccount(int generation) async {
     try {
       final catalog = await _client.getProviderOAuthCatalog();
-      if (!_current(generation)) return;
+      if (!_current(generation)) return false;
       final rows = catalog['providers'];
-      if (rows is! List) throw const FormatException('Missing catalog');
+      if (rows is! List) return false;
       final matches = rows
           .whereType<Map>()
           .map((row) => OAuthProvider.fromJson(Map<String, dynamic>.from(row)))
@@ -302,10 +309,42 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
       if (matches.length != 1 ||
           !matches.single.statusKnown ||
           !matches.single.loggedIn) {
-        throw const FormatException('Account status unconfirmed');
+        return false;
+      }
+      if (!_current(generation)) return false;
+      setState(() => _connected = true);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _readback(int generation) async {
+    if (!_current(generation) || _readingBack) return;
+    _readingBack = true;
+    try {
+      var confirmed = false;
+      for (var attempt = 0; attempt < 2 && !confirmed; attempt++) {
+        if (attempt != 0) {
+          // Returning from a Custom Tab can race the local runtime's resume.
+          // Retry the durable account read once before showing an error.
+          await Future<void>.delayed(const Duration(milliseconds: 750));
+        }
+        if (!_current(generation)) return;
+        setState(() {
+          _busy = true;
+          _message = null;
+        });
+        confirmed = await _confirmAccount(generation);
       }
       if (!_current(generation)) return;
-      setState(() => _connected = true);
+      if (!confirmed) {
+        setState(() {
+          _message = _BrowserNotice.verificationUnavailable;
+          _busy = false;
+        });
+        return;
+      }
       try {
         // Refresh through the same scoped dashboard after the credential is durable.
         await _client.getModelOptions();
@@ -321,12 +360,8 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
           _busy = false;
         });
       }
-    } catch (_) {
-      if (!_current(generation)) return;
-      setState(() {
-        _message = _BrowserNotice.verificationUnavailable;
-        _busy = false;
-      });
+    } finally {
+      if (generation == _generation) _readingBack = false;
     }
   }
 
@@ -419,8 +454,7 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
           await (widget.openBrowser?.call(session.authorizationUrl) ??
               launchUrl(
                 session.authorizationUrl,
-                // Keep the return in Ares's task via an Android Custom Tab.
-                mode: LaunchMode.inAppBrowserView,
+                mode: providerOAuthBrowserLaunchMode(),
               ));
       if (!opened) throw StateError('Browser unavailable');
     } catch (_) {
@@ -463,6 +497,11 @@ class _ProviderBrowserOAuthScreenState extends State<ProviderBrowserOAuthScreen>
     }
     _consumeReturn();
     final generation = _generation;
+    if (_approved) {
+      // A readback that raced the browser return must recover on resume too.
+      unawaited(_readback(generation));
+      return;
+    }
     final session = _session;
     if (session != null && !_polling && !_submitting) {
       unawaited(_poll(generation, session));

@@ -3,14 +3,15 @@
   "base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "checkout_base": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
   "file_baseline_source": "564bda68b45727d59f9aff3aab05787b59f43994",
-  "source": "3495ad50f2a15193cc81de0ad2e77ff4ead62062",
-  "payload_sha256": "b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6",
-  "runner_sha256": "54f60fd2c7f3e58c92f63966746321f916b581d5f7840b443be91c4b3f3061e0",
+  "source": "3a0d5eb2fa38d55e7b341db5ced5bc5515151a7e",
+  "payload_sha256": "d01c7c5307036725aed8947320c50a1080a9d6a757b25403d2cd93b6a5ba4fd5",
+  "runner_sha256": "fa50865f8d10fbcadb7657e76d50179c7b7ad9112cd67c93eb6674b8d97dd912",
   "published": false,
   "features": [
     "kanban_completion_handoff_v1",
     "member_session_navigation_v1",
     "room_kanban_provenance_v1",
+    "room_owned_session_read_v1",
     "discussion_observation_v1"
   ],
   "prior_overlay": {
@@ -99,11 +100,15 @@
     },
     "gateway/hosted_room_observation.py": {
       "old": null,
-      "new": "232918e291fa7904b8c576ea1c1e5fe73478aa8ebf4b7d9d69edfe58fbc4ad7f"
+      "new": "f0d5148a0eca07c4109480623671ccfcd5910925c78d6b5e4acba12d5b642403"
     },
     "gateway/hosted_rooms.py": {
       "old": "6737704b1d218e03b580ee3581ccaded9eb9d1ed2a66ff9db0eadb2193a39a67",
       "new": "69356bcd43cb903f711a5c98ad60bf0d3b9140ba685bb7a5da17aef9e3b6d333"
+    },
+    "gateway/session_authority.py": {
+      "old": "4c61c4bdd433fe7f500399552cb10c8ab896188a407e869d4e1be6d2332e57db",
+      "new": "cb97481e9a9c6b5cb3140eea3e3d28e6da37b3d972c31074e51c67a775e6d058"
     },
     "gateway/session_controls.py": {
       "old": "d69c7543baaf08d9c1977e0d01db1dd1778b542cdbda7be5193ab43570e69d18",

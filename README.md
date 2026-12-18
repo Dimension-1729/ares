@@ -157,32 +157,32 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.5.1** (base build **6061**) is prepared for release (pending CI, signed
-builds and store gates) for Android. In **5.5.1**:
+**5.5.3** (base build **6063**) is prepared for release (pending CI, signed
+builds and store gates) for every platform. In **5.5.3**:
 
-- Built-in Tailscale keeps this device's place in your tailnet when the first
-  check of your server fails, so trying again needs no new auth key. It stays
-  connected while Ares is in the background, and a refused auth key says so.
+- A guided first run chooses where Hermes runs, installs it on a computer over
+  SSH or with a command or QR code, then continues through Nous Portal and the
+  first agent. Existing Hermes installations are never changed.
+- Returning from Nous sign-in refreshes provider status without an app restart.
+  Desktop uses the system browser and Copy rather than a phone share sheet.
+- Local Hermes and on-device models remain available on supported phones and
+  tablets; remote gateways work across the app.
+- Group tasks can be deleted, blocked reasons are read from task history, and
+  a room owner can open the exact hosted member chat.
 
-The App Store and Microsoft Store versions stay on **5.5.0** (built-in
-Tailscale is Android only). In **5.5.0**:
+It descends from the complete **5.5.2** draft and published **5.5.1**, retaining
+its built-in Tailscale identity,
+background-connection and refused-key fixes, and from **5.5.0**, retaining its
+group tasks, mention highlighting and cross-profile groups.
 
-- A tasks button in every group chat opens the group's tasks: who is assigned,
-  blocked tasks in red with a box to answer and unblock them, and assigning or
-  reassigning agents.
-- Agent @mentions are highlighted, and a reply that asks you something or
-  waits on your decision is marked "Asking you".
-- Groups that belong to another profile on your server, such as ones made in
-  Hermes Desktop, now show in Ares.
-- iPhone and iPad: Local Hermes (experimental) is built into the standard app.
-
-The Android codes reserved from base `6061` (`60611`/`60612`/`60613`,
-full-runtime ARM64 **60614**, Play phone bundle **60619**, Play Automotive
-bundle `1000006061`) are all strictly above `5.5.0` (`6060*`), `5.4.1`
-(`6059*`) and earlier builds (historical minimum `2127` preserved). Do not
-distribute an unsplit installed code `6061` as an upgrade.
-See [5.5.1 release notes](docs/releases/5.5.1.md) and
-[5.5.0 release notes](docs/releases/5.5.0.md).
+The Android codes reserved from base `6063` (`60631`/`60632`/`60633`,
+full-runtime ARM64 **60634**, Play phone bundle **60639**, Play Automotive
+bundle `1000006063`) are all strictly above `5.5.1` (`6061*`), `5.5.0`
+(`6060*`) and earlier builds (historical minimum `2127` preserved). Do not
+distribute an unsplit installed code `6063` as an upgrade.
+See [5.5.3 release notes](docs/releases/5.5.3.md),
+[5.5.2 release notes](docs/releases/5.5.2.md) and
+[5.5.1 release notes](docs/releases/5.5.1.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -515,6 +515,34 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.5.3
+
+- **Guided first run:** choose where Hermes runs, install it on a computer over
+  SSH, or use a command or QR code. Existing Hermes installations are left
+  unchanged.
+- **Nous Portal and your first agent:** sign in, name the agent and describe
+  its purpose without replacing its existing SOUL.
+- **Reliable sign-in return:** provider status refreshes after the browser
+  closes. Desktop uses the system browser and Copy instead of a share sheet.
+- **Delete group tasks:** use Delete in a task's menu, with confirmation and a
+  warning when the task is still running.
+- **Group fixes:** read the recorded blocked reason and open the exact hosted
+  member chat. The compatible Core update is bundled for Server plugins.
+
+Every platform, in all 15 locales. See [5.5.3 release notes](docs/releases/5.5.3.md).
+
+## What's new in v5.5.2
+
+- **Guided first run:** choose where Hermes runs, install it on a computer over
+  SSH, or use a command or QR code. Existing Hermes installations are left
+  unchanged.
+- **Nous Portal and your first agent:** sign in, name the agent and describe
+  its purpose without replacing its existing SOUL.
+- **Delete group tasks:** use Delete in a task's menu, with confirmation and a
+  warning when the task is still running.
+
+This draft work is folded into 5.5.3. See [5.5.2 release notes](docs/releases/5.5.2.md).
+
 ## What's new in v5.5.1
 
 - **Built-in Tailscale keeps its place:** if the first check of your server
@@ -527,35 +555,6 @@ See [4.0.0 release notes](docs/releases/4.0.0.md).
   says the key may be used, expired or revoked.
 
 Android only. See [5.5.1 release notes](docs/releases/5.5.1.md).
-
-## What's new in v5.5.0
-
-- **Group tasks at a tap:** the tasks button at the top of a group chat lists
-  every task and who has it.
-- **Blocked tasks in red:** read why an agent is stuck, type your resolution
-  or decision and send it straight to the assigned agent, unblocking the task
-  in the same step.
-- **Assign and reassign:** give an unassigned task to an agent in the group,
-  or move a task to a different one.
-- **Mentions and "Asking you":** agent @names are highlighted in a chat, and
-  a reply that asks you a question or waits on your decision gets an "Asking
-  you" frame. Switch the frame off in Settings › Appearance.
-- **Groups from every profile:** a group made under another profile on your
-  server, as Hermes Desktop does, now shows in the sidebar and the groups
-  list.
-- **Local Hermes on iPhone and iPad (experimental):** the standard app can run
-  Hermes on the device itself. iOS 16.4 or later. See
-  [bundled iOS Local Hermes](docs/local-runtime/bundled-ios.md).
-
-See [5.5.0 release notes](docs/releases/5.5.0.md).
-
-## What's new in v5.4.1
-
-- **Server updates that don't get stuck:** if your server turns busy just as
-  an update is about to install, Ares waits and tries again instead of
-  stopping with an error.
-
-See [5.4.1 release notes](docs/releases/5.4.1.md).
 
 ## Features
 

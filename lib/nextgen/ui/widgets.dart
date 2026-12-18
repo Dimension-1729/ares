@@ -717,10 +717,16 @@ class NgField extends StatelessWidget {
     this.textInputAction,
     this.onChanged,
     this.errorText,
+    this.minLines,
+    this.maxLines = 1,
   });
 
   final TextEditingController controller;
   final String? label;
+
+  /// Multi-line entry (e.g. a description); defaults to one line.
+  final int? minLines;
+  final int? maxLines;
   final String? hint;
   final bool obscure;
   final TextInputType? keyboardType;
@@ -758,6 +764,8 @@ class NgField extends StatelessWidget {
           textInputAction: textInputAction,
           onSubmitted: onSubmitted,
           onChanged: onChanged,
+          minLines: obscure ? null : minLines,
+          maxLines: obscure ? 1 : maxLines,
           style: NgType.body.copyWith(color: c.text),
           decoration: InputDecoration(
             hintText: hint,
@@ -1034,11 +1042,8 @@ Future<String?> ngPromptText(
   return showDialog<String>(
     context: context,
     useRootNavigator: false,
-    builder: (context) => _PromptTextDialog(
-      title: title,
-      initial: initial,
-      confirm: confirm,
-    ),
+    builder: (context) =>
+        _PromptTextDialog(title: title, initial: initial, confirm: confirm),
   );
 }
 

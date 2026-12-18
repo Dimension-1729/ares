@@ -1,0 +1,3 @@
+Guided setup: choose where Hermes runs, install it on a computer over SSH, or use a command or QR code. Existing installs stay unchanged.
+Use local Hermes and on-device models on supported devices, or connect your own server.
+Group tasks: delete tasks, read blocked reasons and open a member's chat. Nous sign-in return is more reliable.

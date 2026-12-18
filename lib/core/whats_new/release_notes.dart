@@ -42,6 +42,10 @@ String _tailnet540(AppLocalizations l) => l.whats_new_540_tailnet;
 String _car540(AppLocalizations l) => l.whats_new_540_car;
 String _groupTasks550(AppLocalizations l) => l.whats_new_550_group_tasks;
 String _tailscale551(AppLocalizations l) => l.whats_new_551_tailscale;
+String _firstRun552(AppLocalizations l) => l.whats_new_552_first_run;
+String _existing552(AppLocalizations l) => l.whats_new_552_existing;
+String _nous552(AppLocalizations l) => l.whats_new_552_nous;
+String _deleteTasks552(AppLocalizations l) => l.whats_new_552_delete_tasks;
 String _asksYou550(AppLocalizations l) => l.whats_new_550_asks_you;
 String _groupsProfiles550(AppLocalizations l) =>
     l.whats_new_550_groups_profiles;
@@ -146,6 +150,12 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.5.3', [
+    ReleaseNoteItem(_firstRun552),
+    ReleaseNoteItem(_existing552),
+    ReleaseNoteItem(_nous552),
+    ReleaseNoteItem(_deleteTasks552),
+  ]),
   ReleaseNote('5.5.1', [
     ReleaseNoteItem(_tailscale551, platforms: {TargetPlatform.android}),
   ]),

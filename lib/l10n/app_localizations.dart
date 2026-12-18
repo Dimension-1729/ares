@@ -37478,6 +37478,12 @@ abstract class AppLocalizations {
   /// **'This task is running. Reassigning stops the current agent\'s work on it and hands the task to the new agent.'**
   String get room_tasks_reassign_running;
 
+  /// Confirmation when deleting a running task from the group tasks popup: deleting stops the current agent and permanently removes the task.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is running. Deleting it stops the current agent\'s work and permanently removes the task.'**
+  String get room_tasks_delete_running;
+
   /// Shows which agent a task is assigned to. {name} is the agent's name.
   ///
   /// In en, this message translates to:
@@ -37610,6 +37616,30 @@ abstract class AppLocalizations {
   /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
   String get whats_new_551_tailscale;
 
+  /// What's New 5.5.2: guided first run and Hermes installation choices. Keep Hermes, SSH, QR and Nous Portal untranslated; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided first run: choose where Hermes runs, install it on a computer over SSH or with a command or QR code, then connect Nous Portal and set up your first agent.'**
+  String get whats_new_552_first_run;
+
+  /// What's New 5.5.2: existing Hermes and agent SOUL stay unchanged. Keep Ares, Hermes and SOUL untranslated; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe setup: if Hermes is already installed, Ares leaves it alone — no reinstall, password change or restart. Your agent\'s existing SOUL is preserved too.'**
+  String get whats_new_552_existing;
+
+  /// What's New 5.5.2: Nous sign-in state refreshes after browser return; desktop browser and Copy behaviour. Keep Nous, Ares and Copy untranslated where natural; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Nous sign-in now refreshes when you return from the browser, without restarting Ares. Desktop setup uses the system browser and Copy instead of a phone share sheet.'**
+  String get whats_new_552_nous;
+
+  /// What's New 5.5.2: delete a group task from its menu, with confirmation and a running-task warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Group tasks: delete a task from its menu, with confirmation and a warning if it is still running.'**
+  String get whats_new_552_delete_tasks;
+
   /// What's new item for 5.5.0: Mentions: agent @names in a chat are highlighted, and a reply that asks you something or is waiting on your decision is marked "Asking you". You can turn the mark off in Settings.
   ///
   /// In en, this message translates to:
@@ -37645,6 +37675,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marks a reply that needs a decision or is waiting on you.'**
   String get ng_asks_you_highlight_summary;
+
+  /// First-run welcome subtitle under the Ares logo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Hermes agent, on this device and everywhere you work.'**
+  String get ng_fr_tagline;
+
+  /// First-run welcome: primary button.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get ng_fr_get_started;
+
+  /// First-run welcome: link to connect an existing Hermes server.
+  ///
+  /// In en, this message translates to:
+  /// **'I already run Hermes'**
+  String get ng_fr_existing;
+
+  /// First-run welcome: small footnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ares is an independent app for Hermes Agent by Nous Research.'**
+  String get ng_fr_welcome_footnote;
+
+  /// First-run: title of the choose-a-place step.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should Hermes run?'**
+  String get ng_fr_where_title;
+
+  /// First-run: body of the choose-a-place step.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is the agent and Ares is how you talk to it. You can add more places later.'**
+  String get ng_fr_where_body;
+
+  /// First-run place option: run Hermes on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone'**
+  String get ng_fr_where_phone;
+
+  /// First-run place option subtitle for this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Private and works offline. Add Nous Portal for tools and larger models.'**
+  String get ng_fr_where_phone_body;
+
+  /// First-run place option: install Hermes on a computer.
+  ///
+  /// In en, this message translates to:
+  /// **'On my computer'**
+  String get ng_fr_where_computer;
+
+  /// First-run place option subtitle for a computer.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Hermes on your Mac, Linux or Windows computer. Ares can do it for you over SSH.'**
+  String get ng_fr_where_computer_body;
+
+  /// First-run place option: Hermes already runs somewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s already running'**
+  String get ng_fr_where_server;
+
+  /// First-run place option subtitle for an existing server.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to Hermes on a server, over Tailscale or at an HTTPS address.'**
+  String get ng_fr_where_server_body;
+
+  /// Title of the install-on-a-computer step.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Hermes on your computer'**
+  String get ng_fr_install_title;
+
+  /// Install step tab: Ares installs over SSH.
+  ///
+  /// In en, this message translates to:
+  /// **'Install for me'**
+  String get ng_fr_tab_ssh;
+
+  /// Install step tab: copy the install command.
+  ///
+  /// In en, this message translates to:
+  /// **'Command'**
+  String get ng_fr_tab_command;
+
+  /// Install step tab: QR code of the install guide.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code'**
+  String get ng_fr_tab_qr;
+
+  /// Install over SSH: explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ares signs in to your Mac or Linux computer over SSH, runs the official Hermes installer and sets up sign-in for this phone. It takes about five minutes.'**
+  String get ng_fr_ssh_body;
+
+  /// Install over SSH: how to enable SSH on a Mac.
+  ///
+  /// In en, this message translates to:
+  /// **'Mac: turn on Remote Login in System Settings, General, Sharing.'**
+  String get ng_fr_ssh_mac;
+
+  /// Install over SSH: Linux and Windows notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Linux: the SSH server must be running. Windows: use the command instead.'**
+  String get ng_fr_ssh_linux;
+
+  /// Install over SSH: start button.
+  ///
+  /// In en, this message translates to:
+  /// **'Install over SSH'**
+  String get ng_fr_ssh_button;
+
+  /// SSH sign-in dialog body for installing Hermes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the username and password you use on that computer. Ares uses the password once and never saves it.'**
+  String get ng_fr_ssh_dialog_body;
+
+  /// SSH dialog: helper under the host field.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer\'s name or local address, such as 192.168.1.20 or my-mac.local.'**
+  String get ng_fr_ssh_host_helper;
+
+  /// Install progress step.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting over SSH'**
+  String get ng_fr_step_connecting;
+
+  /// Install progress step.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for Hermes'**
+  String get ng_fr_step_checking;
+
+  /// Install progress step.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing Hermes (a few minutes)'**
+  String get ng_fr_step_installing;
+
+  /// Install progress step.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up sign-in for this phone'**
+  String get ng_fr_step_sign_in;
+
+  /// Install progress step.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting Hermes for your network'**
+  String get ng_fr_step_opening;
+
+  /// Install over SSH finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is installed and running on {host}.'**
+  String ng_fr_ssh_done(String host);
+
+  /// Button after a successful install.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to it'**
+  String get ng_fr_ssh_connect;
+
+  /// Shown after an install failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Details are in ~/.hermes/logs/ares-install.log on that computer.'**
+  String get ng_fr_ssh_log;
+
+  /// Install error.
+  ///
+  /// In en, this message translates to:
+  /// **'Ares can install over SSH on a Mac or Linux. On Windows, use the command instead.'**
+  String get ng_fr_err_unsupported_os;
+
+  /// Install error.
+  ///
+  /// In en, this message translates to:
+  /// **'That computer needs Git first. On a Mac, run xcode-select --install. On Linux, install the git package.'**
+  String get ng_fr_err_no_git;
+
+  /// Install error.
+  ///
+  /// In en, this message translates to:
+  /// **'That computer needs curl first.'**
+  String get ng_fr_err_no_curl;
+
+  /// Install error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t download the Hermes installer. Check that computer\'s internet connection.'**
+  String get ng_fr_err_download;
+
+  /// Install error.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hermes installer stopped with an error.'**
+  String get ng_fr_err_install;
+
+  /// Install error.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is installed but isn\'t answering yet. Wait a minute, then search your network.'**
+  String get ng_fr_err_listen;
+
+  /// Install error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on that computer. Nothing more was changed.'**
+  String get ng_fr_err_generic;
+
+  /// Install command OS choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Mac or Linux'**
+  String get ng_fr_cmd_posix;
+
+  /// Install command OS choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows'**
+  String get ng_fr_cmd_windows;
+
+  /// Install command step 1 (Mac/Linux).
+  ///
+  /// In en, this message translates to:
+  /// **'1. Open Terminal and run:'**
+  String get ng_fr_cmd_step1_terminal;
+
+  /// Install command step 1 (Windows).
+  ///
+  /// In en, this message translates to:
+  /// **'1. Open PowerShell and run:'**
+  String get ng_fr_cmd_step1_powershell;
+
+  /// Install command step 2.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Let this phone reach it:'**
+  String get ng_fr_cmd_step2;
+
+  /// Install command step 3.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Keep this screen open. Ares looks for Hermes on your Wi-Fi.'**
+  String get ng_fr_cmd_step3;
+
+  /// Share the install commands.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to my computer'**
+  String get ng_fr_cmd_share;
+
+  /// Text shared to the user's computer. Keep the placeholders on their own lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Hermes Agent:\n{command}\n\nThen let your phone reach it:\n{expose}\n\nGuide: {url}'**
+  String ng_fr_share_text(String command, String expose, String url);
+
+  /// QR tab explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this with the computer or tablet you want to set up. It opens the Hermes install guide.'**
+  String get ng_fr_qr_body;
+
+  /// Network search in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for Hermes on your network…'**
+  String get ng_fr_searching;
+
+  /// Network search found a Hermes.
+  ///
+  /// In en, this message translates to:
+  /// **'Found Hermes'**
+  String get ng_fr_found;
+
+  /// Retry the network search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search again'**
+  String get ng_fr_search_again;
+
+  /// Network search hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found yet? Check the phone and computer are on the same Wi-Fi.'**
+  String get ng_fr_not_found_hint;
+
+  /// Nous step title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Nous Portal'**
+  String get ng_fr_nous_title;
+
+  /// Nous step body.
+  ///
+  /// In en, this message translates to:
+  /// **'One sign-in gives this Hermes the Nous Portal models and tools. New to Nous? Create an account, then choose a plan or add credits on the Portal.'**
+  String get ng_fr_nous_body;
+
+  /// Nous step primary button.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Nous'**
+  String get ng_fr_nous_sign_in;
+
+  /// Opens Nous Portal billing in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans and credits'**
+  String get ng_fr_nous_plans;
+
+  /// Opens the other providers page.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another provider'**
+  String get ng_fr_nous_other;
+
+  /// Nous step: signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in to Nous Portal'**
+  String get ng_fr_nous_done;
+
+  /// Nous step: checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your Nous sign-in…'**
+  String get ng_fr_nous_checking;
+
+  /// First-agent step title.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your first agent'**
+  String get ng_fr_agent_title;
+
+  /// First-agent name field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get ng_fr_agent_name;
+
+  /// First-agent description field label.
+  ///
+  /// In en, this message translates to:
+  /// **'What should your agent help you with?'**
+  String get ng_fr_agent_purpose;
+
+  /// First-agent description hint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example research, coding or planning your week.'**
+  String get ng_fr_agent_hint;
+
+  /// Suggestion chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Research'**
+  String get ng_fr_agent_chip_research;
+
+  /// Suggestion chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Coding'**
+  String get ng_fr_agent_chip_coding;
+
+  /// Suggestion chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning my week'**
+  String get ng_fr_agent_chip_planning;
+
+  /// Suggestion chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get ng_fr_agent_chip_writing;
+
+  /// Suggestion chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and family'**
+  String get ng_fr_agent_chip_home;
+
+  /// First-agent step primary button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get ng_fr_agent_save;
+
+  /// First-agent save failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes didn\'t save this. You can change it later in Agents.'**
+  String get ng_fr_agent_failed;
+
+  /// Last first-run step title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set'**
+  String get ng_fr_done_title;
+
+  /// Last first-run step body.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hello to {name}. Add computers, providers and agents any time from More.'**
+  String ng_fr_done_body(String name);
+
+  /// Button to allow notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get ng_fr_done_notifications;
+
+  /// Why notifications help.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear when a task finishes or your agent needs an answer.'**
+  String get ng_fr_done_notifications_body;
+
+  /// Notifications allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are on'**
+  String get ng_fr_done_notifications_on;
+
+  /// Finish first-run setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Start chatting'**
+  String get ng_fr_done_start;
+
+  /// Install error: a system library is missing on the computer.
+  ///
+  /// In en, this message translates to:
+  /// **'That computer is missing a system library Hermes needs. The log on that computer names the package to install. Then try again.'**
+  String get ng_fr_err_library;
+
+  /// Nous step: provider sign-in needs HTTPS; run the sign-in on the computer instead.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer is reached over your network without HTTPS, so Ares can\'t run the Nous sign-in from here. Run this on that computer, then check again:'**
+  String get ng_fr_nous_on_computer;
+
+  /// Nous step: re-check the Nous sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get ng_fr_nous_check_again;
+
+  /// Welcome highlight 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat, talk and set up routines from this device'**
+  String get ng_fr_highlight_chat;
+
+  /// Welcome highlight 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes on this device, your computer or a server'**
+  String get ng_fr_highlight_places;
+
+  /// Welcome highlight 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Nous Portal models, or bring your own provider'**
+  String get ng_fr_highlight_models;
+
+  /// SSH install found an existing Hermes and changed nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is already on {host}. Ares left it as it is: sign in with the details that computer already uses.'**
+  String ng_fr_ssh_existing(String host);
+
+  /// Install error: an existing Hermes is not reachable from the network; nothing was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermes is already on that computer, but this phone can\'t reach it. Ares won\'t change an existing Hermes: run hermes webapp --host 0.0.0.0 on it yourself, or use the Command tab.'**
+  String get ng_fr_err_existing_unreachable;
 }
 
 class _AppLocalizationsDelegate

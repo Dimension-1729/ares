@@ -36,7 +36,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'ng_first_run_done': true,
+    });
     PackageInfo.setMockInitialValues(
       appName: 'Hermes',
       packageName: 'com.nous.hermes',

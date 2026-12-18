@@ -57,8 +57,11 @@ class NativeCiConfigurationTest(unittest.TestCase):
         assert version is not None
         self.assertIn("gradle/actions/setup-gradle@v6", workflow)
         self.assertIn(f"gradle-version: '{version.group(1)}'", workflow)
-        self.assertIn("run: gradle :app:testDebugUnitTest", workflow)
+        self.assertIn("gradle :app:testDebugUnitTest", workflow)
         self.assertNotIn("run: ./gradlew", workflow)
+        self.assertIn('echo "PINNED_GO_BIN=$(dirname "$(command -v go)")" >> "$GITHUB_ENV"', workflow)
+        self.assertIn('export PATH="$PINNED_GO_BIN:$PATH"', workflow)
+        self.assertEqual(workflow.count('test "$(go env GOVERSION)" = \'go1.27.4\''), 2)
 
     def test_setup_gradle_never_engages_proprietary_caching(self):
         workflow = (ROOT / ".github/workflows/native-server.yml").read_text()
@@ -82,7 +85,7 @@ class NativeCiConfigurationTest(unittest.TestCase):
     def test_ci_runs_tts_correlation_and_retains_both_native_reports(self):
         workflow = (ROOT / ".github/workflows/native-server.yml").read_text()
         self.assertIn(
-            "run: gradle :app:testDebugUnitTest :flutter_tts:testDebugUnitTest",
+            "gradle :app:testDebugUnitTest :flutter_tts:testDebugUnitTest",
             workflow,
         )
         self.assertIn(

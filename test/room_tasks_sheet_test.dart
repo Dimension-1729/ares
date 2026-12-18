@@ -55,6 +55,7 @@ class _TasksHttp extends RoomContractHttp {
       String status,
       String? assignee, {
       String? reason,
+      bool reasonOnlyInEvent = false,
     }) {
       final detail = fixture.detail;
       (detail['task'] as Map).addAll(<String, dynamic>{
@@ -62,8 +63,21 @@ class _TasksHttp extends RoomContractHttp {
         'title': title,
         'status': status,
         'assignee': assignee,
-        'block_reason': reason,
+        // The production serializer currently omits this even though the
+        // detail response carries the reason in its blocked event.
+        'block_reason': reasonOnlyInEvent ? null : reason,
       });
+      if (reasonOnlyInEvent) {
+        detail['events'] = <dynamic>[
+          {
+            'id': 41,
+            'task_id': id,
+            'kind': 'blocked',
+            'payload': {'reason': reason},
+            'created_at': 1797038400,
+          },
+        ];
+      }
       detail['comments'] = <dynamic>[];
       return detail;
     }
@@ -75,6 +89,7 @@ class _TasksHttp extends RoomContractHttp {
         'blocked',
         'default',
         reason: 'Need a decision: one bucket or two?',
+        reasonOnlyInEvent: true,
       ),
       _loose: make(_loose, 'Write the migration notes', 'todo', null),
       _done: make(_done, 'Audit the old exports', 'done', 'reviewer'),
@@ -134,6 +149,10 @@ class _TasksHttp extends RoomContractHttp {
     }
     expect(request.url.queryParameters['board'], _board);
     writes.add(request);
+    if (request.method == 'DELETE' && verb == null) {
+      details.remove(match.group(1));
+      return reply({'ok': true});
+    }
     final body = jsonDecode(request.body) as Map;
     if (request.method == 'POST' && verb == '/comments') {
       (detail['comments'] as List).add({
@@ -528,6 +547,43 @@ void main() {
     },
   );
 
+  testWidgets(
+    'deleting a running task warns first, then deletes the exact card',
+    (tester) async {
+      final s = setup();
+      (s.http.details[_loose]!['task'] as Map).addAll(<String, dynamic>{
+        'status': 'running',
+        'assignee': 'reviewer',
+      });
+      await tester.pumpWidget(_app(s.owner, s.gateway));
+      await _open(tester);
+
+      Future<void> openDelete() async {
+        await _tap(tester, _k('room-task-menu', _loose));
+        await _tap(tester, _k('room-task-delete', _loose));
+      }
+
+      await openDelete();
+      expect(find.byKey(const Key('room-task-delete-confirm')), findsOneWidget);
+      expect(find.textContaining('stops the current agent'), findsOneWidget);
+      expect(s.http.writesTo('/tasks/$_loose'), isEmpty);
+      await _tap(tester, find.text('Cancel'));
+      expect(s.http.writesTo('/tasks/$_loose'), isEmpty);
+
+      await openDelete();
+      await _tap(tester, find.byKey(const Key('room-task-delete-confirm-go')));
+      final deletes = s.http
+          .writesTo('/tasks/$_loose')
+          .where((request) => request.method == 'DELETE')
+          .toList();
+      expect(deletes, hasLength(1));
+      expect(deletes.single.url.queryParameters['board'], _board);
+      expect(_k('room-task-card', _loose), findsNothing);
+      expect(_k('room-task-card', _blocked), findsOneWidget);
+      _noRoomSends(s.gateway);
+    },
+  );
+
   testWidgets('a task the room no longer links is not written to', (
     tester,
   ) async {
@@ -675,7 +731,7 @@ void main() {
   );
 
   testWidgets(
-    'a finished task has no assign menu entries, only the board link',
+    'a finished task has no assign entries, only the board link and Delete',
     (tester) async {
       final s = setup();
       await tester.pumpWidget(_app(s.owner, s.gateway));
@@ -685,6 +741,10 @@ void main() {
       expect(find.text('Reassign to'), findsNothing);
       expect(
         find.byKey(const ValueKey('room-task-open-board-$_board/$_done')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('room-task-delete-$_board/$_done')),
         findsOneWidget,
       );
     },
