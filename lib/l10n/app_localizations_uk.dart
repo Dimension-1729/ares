@@ -23216,6 +23216,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Це завдання виконується. Перепризначення зупинить роботу поточного агента над ним і передасть завдання новому агентові.';
 
   @override
+  String get room_tasks_delete_running =>
+      'Це завдання виконується. Його видалення зупинить поточну роботу агента й остаточно видалить завдання.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'Виконавець: $name';
   }

@@ -23252,6 +23252,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'To zadanie jest w trakcie wykonywania. Ponowne przypisanie zatrzyma pracę obecnego agenta i przekaże zadanie nowemu agentowi.';
 
   @override
+  String get room_tasks_delete_running =>
+      'To zadanie jest uruchomione. Usunięcie go zatrzymuje bieżącą pracę agenta i trwale usuwa zadanie.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'Przypisane do: $name';
   }

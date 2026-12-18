@@ -485,6 +485,51 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
     }
   }
 
+  Future<void> _delete(_TaskEntry entry) async {
+    await _act(entry, (state, fresh, epoch, wrote) async {
+      final l = context.sharedL10n;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          key: const Key('room-task-delete-confirm'),
+          title: Text(l.ng_delete),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (fresh.task.title.isNotEmpty) Text(fresh.task.title),
+              Text(l.ng_board_delete_body(entry.board)),
+              if (fresh.task.status == 'running')
+                Text(l.room_tasks_delete_running),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              key: const Key('room-task-delete-confirm-go'),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l.ng_delete),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return;
+      _check(epoch);
+      wrote();
+      await widget.target.kanbanDeleteTask(
+        taskId: entry.task.id,
+        board: entry.board,
+      );
+      if (!mounted) return;
+      setState(() {
+        _entries = _entries.where((e) => e.key != entry.key).toList();
+      });
+    });
+  }
+
   Future<bool> _confirmReassignRunning() async {
     final l = context.sharedL10n;
     final go = await showDialog<bool>(
@@ -934,7 +979,6 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
         ? const <KanbanProfileEntry>[]
         : _profiles.where((p) => p.name != assignee).toList();
     final canOpenBoard = widget.onOpenBoard != null;
-    final hasMenu = others.isNotEmpty || canOpenBoard;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -1043,7 +1087,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
                   )
-                else if (hasMenu)
+                else
                   PopupMenuButton<String>(
                     key: ValueKey('room-task-menu-$key'),
                     tooltip: others.isEmpty
@@ -1061,6 +1105,8 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
                     onSelected: (value) {
                       if (value == _openBoardValue) {
                         widget.onOpenBoard?.call(entry.board, task.id);
+                      } else if (value == _deleteValue) {
+                        unawaited(_delete(entry));
                       } else {
                         unawaited(_assign(entry, value));
                       }
@@ -1107,6 +1153,15 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
                           child: Text(l.group_task_open_board),
                         ),
                       ],
+                      if (!done || canOpenBoard) const PopupMenuDivider(),
+                      PopupMenuItem<String>(
+                        key: ValueKey('room-task-delete-$key'),
+                        value: _deleteValue,
+                        child: Text(
+                          l.ng_delete,
+                          style: TextStyle(color: c.danger),
+                        ),
+                      ),
                     ],
                   ),
               ],
@@ -1135,6 +1190,7 @@ class _RoomTasksPanelState extends State<RoomTasksPanel>
   }
 
   static const _openBoardValue = '\u0000open-board';
+  static const _deleteValue = '\u0000delete';
 
   List<Widget> _blockedControls(_TaskEntry entry, bool enabled) {
     final l = context.sharedL10n;

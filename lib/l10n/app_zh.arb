@@ -10349,6 +10349,7 @@
   "room_tasks_assign": "分配给",
   "room_tasks_reassign": "重新分配给",
   "room_tasks_reassign_running": "此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。",
+  "room_tasks_delete_running": "此任务正在运行。删除它会停止当前智能体的工作，并永久删除该任务。",
   "room_tasks_assigned_to": "已分配给 {name}",
   "room_tasks_assigned_ok": "现已分配给 {name}。",
   "room_tasks_no_agents": "此群组中没有其他智能体可以接手此任务",

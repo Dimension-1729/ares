@@ -11307,6 +11307,7 @@
   "room_tasks_assign": "指派給",
   "room_tasks_reassign": "重新指派給",
   "room_tasks_reassign_running": "此任務正在執行。重新指派會停止目前代理對它的處理，並將任務交給新的代理。",
+  "room_tasks_delete_running": "此任務正在執行。刪除它會停止目前代理的工作，並永久刪除該任務。",
   "room_tasks_assigned_to": "已指派給 {name}",
   "room_tasks_assigned_ok": "現已指派給 {name}。",
   "room_tasks_no_agents": "此群組中沒有其他代理可以接手此任務",

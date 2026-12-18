@@ -10349,6 +10349,7 @@
   "room_tasks_assign": "Zuweisen an",
   "room_tasks_reassign": "Neu zuweisen an",
   "room_tasks_reassign_running": "Diese Aufgabe läuft gerade. Beim Neuzuweisen wird die Arbeit des aktuellen Agenten daran beendet und die Aufgabe dem neuen Agenten übergeben.",
+  "room_tasks_delete_running": "Diese Aufgabe läuft. Durch das Löschen wird die aktuelle Arbeit des Agenten gestoppt und die Aufgabe dauerhaft entfernt.",
   "room_tasks_assigned_to": "Zugewiesen an {name}",
   "room_tasks_assigned_ok": "Jetzt {name} zugewiesen.",
   "room_tasks_no_agents": "Kein anderer Agent in dieser Gruppe kann diese Aufgabe übernehmen",

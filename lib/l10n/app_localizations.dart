@@ -37478,6 +37478,12 @@ abstract class AppLocalizations {
   /// **'This task is running. Reassigning stops the current agent\'s work on it and hands the task to the new agent.'**
   String get room_tasks_reassign_running;
 
+  /// Confirmation when deleting a running task from the group tasks popup: deleting stops the current agent and permanently removes the task.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is running. Deleting it stops the current agent\'s work and permanently removes the task.'**
+  String get room_tasks_delete_running;
+
   /// Shows which agent a task is assigned to. {name} is the agent's name.
   ///
   /// In en, this message translates to:

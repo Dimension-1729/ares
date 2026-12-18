@@ -23363,6 +23363,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette tâche est en cours. La réattribuer arrête le travail de l’agent actuel et confie la tâche au nouvel agent.';
 
   @override
+  String get room_tasks_delete_running =>
+      'Cette tâche est en cours. La supprimer arrête le travail actuel de l’agent et la supprime définitivement.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'Attribuée à $name';
   }

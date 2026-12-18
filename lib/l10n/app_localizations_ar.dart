@@ -22937,6 +22937,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذه المهمة قيد التشغيل. إعادة إسنادها توقف عمل الوكيل الحالي عليها وتسلّم المهمة إلى الوكيل الجديد.';
 
   @override
+  String get room_tasks_delete_running =>
+      'هذه المهمة قيد التشغيل. حذفها يوقف عمل الوكيل الحالي ويزيل المهمة نهائياً.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'مُسندة إلى $name';
   }

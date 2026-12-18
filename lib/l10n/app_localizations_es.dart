@@ -23295,6 +23295,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta tarea está en ejecución. Al reasignarla se detiene el trabajo del agente actual y la tarea pasa al nuevo agente.';
 
   @override
+  String get room_tasks_delete_running =>
+      'Esta tarea está en ejecución. Eliminarla detiene el trabajo actual del agente y la elimina permanentemente.';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return 'Asignada a $name';
   }

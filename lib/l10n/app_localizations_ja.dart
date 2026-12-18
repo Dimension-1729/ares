@@ -22302,6 +22302,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'このタスクは実行中です。再割り当てすると、現在のエージェントの作業が停止し、タスクは新しいエージェントに引き継がれます。';
 
   @override
+  String get room_tasks_delete_running =>
+      'このタスクは実行中です。削除すると現在のエージェントの作業が停止し、タスクが完全に削除されます。';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return '担当: $name';
   }

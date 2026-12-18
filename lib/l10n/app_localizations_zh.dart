@@ -21813,6 +21813,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
 
   @override
+  String get room_tasks_delete_running => '此任务正在运行。删除它会停止当前智能体的工作，并永久删除该任务。';
+
+  @override
   String room_tasks_assigned_to(String name) {
     return '已分配给 $name';
   }
@@ -43985,6 +43988,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get room_tasks_reassign_running =>
       '此任务正在运行。重新分配会停止当前智能体对它的处理，并将任务交给新的智能体。';
+
+  @override
+  String get room_tasks_delete_running => '此任务正在运行。删除它会停止当前智能体的工作，并永久删除该任务。';
 
   @override
   String room_tasks_assigned_to(String name) {
@@ -66171,6 +66177,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get room_tasks_reassign_running =>
       '此任務正在執行。重新指派會停止目前代理對它的處理，並將任務交給新的代理。';
+
+  @override
+  String get room_tasks_delete_running => '此任務正在執行。刪除它會停止目前代理的工作，並永久刪除該任務。';
 
   @override
   String room_tasks_assigned_to(String name) {

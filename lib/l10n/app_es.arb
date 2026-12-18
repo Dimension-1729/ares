@@ -10349,6 +10349,7 @@
   "room_tasks_assign": "Asignar a",
   "room_tasks_reassign": "Reasignar a",
   "room_tasks_reassign_running": "Esta tarea está en ejecución. Al reasignarla se detiene el trabajo del agente actual y la tarea pasa al nuevo agente.",
+  "room_tasks_delete_running": "Esta tarea está en ejecución. Eliminarla detiene el trabajo actual del agente y la elimina permanentemente.",
   "room_tasks_assigned_to": "Asignada a {name}",
   "room_tasks_assigned_ok": "Ahora asignada a {name}.",
   "room_tasks_no_agents": "Ningún otro agente de este grupo puede encargarse de esta tarea",
