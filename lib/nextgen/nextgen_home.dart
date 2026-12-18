@@ -43,6 +43,7 @@ import 'data/silent_reply.dart';
 import 'nextgen_preferences.dart';
 import 'theme/nextgen_theme.dart';
 import 'ui/connect_screen.dart';
+import 'ui/first_run.dart';
 import 'ui/local_runtime_screen.dart';
 import 'ui/main_page.dart';
 import 'ui/nextgen_scope.dart';
@@ -1064,6 +1065,16 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
     try {
       final list = await _manager.loadConnectionsWithSecrets();
       if (!mounted || generation != _reloadGeneration) return;
+      // Anyone with a saved gateway is past first run, including upgraders:
+      // signing out of the last one returns to the connect form.
+      if (list.isNotEmpty &&
+          _manager.prefs.getBool(ngFirstRunDoneKey) != true) {
+        unawaited(
+          _manager.prefs
+              .setBool(ngFirstRunDoneKey, true)
+              .catchError((Object _) => false),
+        );
+      }
       _pruneInvalidRetained(list);
       // A notification's connection (and immutable origin profile) is an
       // explicit choice. Always evaluate it: _pendingTarget also clears stale
@@ -1507,6 +1518,16 @@ class _NextGenHomeState extends State<NextGenHome> with WidgetsBindingObserver {
       return _localResumeView(c, connections);
     }
     if (gateway == null) {
+      // A fresh install gets the guided first run; once it has finished (or
+      // anything was ever saved) the plain connect form is the way back in.
+      if (connections.isEmpty &&
+          _manager.prefs.getBool(ngFirstRunDoneKey) != true) {
+        return NgFirstRunFlow(
+          connManager: _manager,
+          localRuntime: _localRuntime,
+          onConnected: (saved) => _reload(select: saved.id, force: true),
+        );
+      }
       return NgConnectScreen(
         connManager: _manager,
         firstRun: true,

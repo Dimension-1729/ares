@@ -87,6 +87,7 @@ void main() {
           'nextgen_enabled': false,
           'theme_mode': 'dark',
           'theme_palette': 'purple',
+          'ng_first_run_done': true,
         });
 
         await tester.pumpWidget(const StartupApp());

@@ -24,7 +24,12 @@ Future<void> _launch(
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  SharedPreferences.setMockInitialValues(initial);
+  // The guided first run (first_run_onboarding_test.dart) is done: this
+  // covers the connect form it hands over to.
+  SharedPreferences.setMockInitialValues({
+    'ng_first_run_done': true,
+    ...initial,
+  });
   await tester.pumpWidget(const StartupApp());
   await tester.pumpAndSettle();
 }

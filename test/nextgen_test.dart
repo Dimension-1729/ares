@@ -47,7 +47,8 @@ class _FakeCallGateway extends NextGenGateway {
 
 void main() {
   setUp(() {
-    SharedPreferences.setMockInitialValues({});
+    // Past the guided first run (first_run_onboarding_test.dart covers it).
+    SharedPreferences.setMockInitialValues({'ng_first_run_done': true});
     HermesSignInVault.resetForTesting(MemorySignInSecretStore());
   });
 

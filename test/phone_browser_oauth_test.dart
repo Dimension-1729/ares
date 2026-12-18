@@ -41,6 +41,7 @@ class PhoneOAuthDashboard extends DashboardClient {
   int closes = 0;
   num expires = 30;
   bool failModels = false;
+  int catalogFailures = 0;
   int submitFailures = 0;
   int pollFailures = 0;
   bool loggedIn = false;
@@ -59,6 +60,10 @@ class PhoneOAuthDashboard extends DashboardClient {
   Future<Map<String, dynamic>> getProviderOAuthCatalog() async {
     _checkOpen();
     catalogs++;
+    if (catalogFailures > 0) {
+      catalogFailures--;
+      throw StateError('fixture catalog failure');
+    }
     return {
       'providers': [
         for (final row in rows)
@@ -491,28 +496,27 @@ void main() {
     },
   );
 
-  testWidgets(
-    'poll-observed denial leaves no stuck flag; Retry polls again',
-    (tester) async {
-      final client = pkceClient()..pollStatus = 'denied';
-      await startPkce(tester, client);
-      await tester.pump(const Duration(seconds: 1));
-      expect(client.polls, 1);
-      expect(find.text('Sign-in was denied. Start again.'), findsOneWidget);
+  testWidgets('poll-observed denial leaves no stuck flag; Retry polls again', (
+    tester,
+  ) async {
+    final client = pkceClient()..pollStatus = 'denied';
+    await startPkce(tester, client);
+    await tester.pump(const Duration(seconds: 1));
+    expect(client.polls, 1);
+    expect(find.text('Sign-in was denied. Start again.'), findsOneWidget);
 
-      await tester.tap(find.text('Retry'));
-      await tester.pump();
-      expect(client.starts, 2);
-      client.pollStatus = 'pending';
-      await tester.pump(const Duration(seconds: 1));
-      // The retried session must poll on its own; a stranded _polling flag
-      // makes this stay 1 forever.
-      expect(client.polls, 2);
-      expect(find.text('Open provider in browser'), findsOneWidget);
-      await tester.pumpWidget(const SizedBox());
-      client.close();
-    },
-  );
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+    expect(client.starts, 2);
+    client.pollStatus = 'pending';
+    await tester.pump(const Duration(seconds: 1));
+    // The retried session must poll on its own; a stranded _polling flag
+    // makes this stay 1 forever.
+    expect(client.polls, 2);
+    expect(find.text('Open provider in browser'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    client.close();
+  });
 
   testWidgets(
     'submit-observed denial leaves no stuck flag; Retry polls again',
@@ -693,6 +697,51 @@ void main() {
       await tester.tap(find.text('Done'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(client.catalogs, greaterThan(1));
+      await tester.pumpWidget(const SizedBox());
+      client.close();
+    },
+  );
+
+  testWidgets('transient approval readback failure retries and shows Connected', (
+    tester,
+  ) async {
+    final client = pkceClient();
+    await startPkce(tester, client);
+    client.catalogFailures = 1;
+    HermesDeepLinkService.shared.handleRawLink(
+      'hermes://oauth/callback?session=pkce-session&code=redirect-code&state=fixture',
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+
+    expect(client.loggedIn, isTrue);
+    expect(find.text('Connected. Model list refreshed.'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    client.close();
+  });
+
+  testWidgets(
+    'leaving an unverified browser result still refreshes provider status',
+    (tester) async {
+      final client = pkceClient();
+      await startPkce(tester, client);
+      client.catalogFailures = 1;
+      HermesDeepLinkService.shared.handleRawLink(
+        'hermes://oauth/callback?session=pkce-session&code=redirect-code&state=fixture',
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(client.loggedIn, isTrue);
+
+      await tester.pageBack();
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Connected'), findsOneWidget);
+      expect(find.text('Sign in again'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
       await tester.pumpWidget(const SizedBox());
       client.close();
     },
