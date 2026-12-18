@@ -158,6 +158,7 @@ exceed `5.5.1` (`6061*`).
   when the task is still running.
 
 ### Fixed
+- **Group member chats open from the room.** Server maintenance installs an exact room-owned session read (source `3a0d5eb2fa38d55e7b341db5ced5bc5515151a7e`) over the existing maintenance baseline. It is started from Server plugins, and it does not replace a newer checkout that is not on that baseline.
 - **Nous sign-in now refreshes after the browser closes.** A transient account
   readback is retried, and closing the sign-in page with Back still refreshes
   provider status instead of requiring an app restart.

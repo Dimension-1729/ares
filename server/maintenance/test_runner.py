@@ -448,11 +448,12 @@ class MaintenanceFilesTest(unittest.TestCase):
             set(self.release["files"]) | set(self.release["prior_overlay"]["files"]),
             runner.ALLOWED,
         )
-        self.assertEqual(len(self.release["files"]), 17)
+        self.assertEqual(len(self.release["files"]), 18)
         self.assertEqual(len(self.release["prior_overlay"]["files"]), 17)
-        self.assertEqual(len(runner.ALLOWED), 28)
+        self.assertEqual(len(runner.ALLOWED), 29)
         self.assertTrue({
             "gateway/hosted_room_kanban_workers.py",
+            "gateway/session_authority.py",
             "gateway/session_controls.py",
             "gateway/session_kanban.py",
             "hermes_cli/kanban_db.py",

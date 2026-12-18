@@ -297,14 +297,14 @@ void main() {
                 ).readAsStringSync(),
               )
               as Map<String, dynamic>;
-      expect(manifest['source'], '3495ad50f2a15193cc81de0ad2e77ff4ead62062');
+      expect(manifest['source'], '3a0d5eb2fa38d55e7b341db5ced5bc5515151a7e');
       expect(
         manifest['payload_sha256'],
-        'b6ecd3bf7daaa6e6be92c014b9f49b7be60a7b89e0d027e97ab76587ce8555f6',
+        'd01c7c5307036725aed8947320c50a1080a9d6a757b25403d2cd93b6a5ba4fd5',
       );
       expect(
         manifest['runner_sha256'],
-        '54f60fd2c7f3e58c92f63966746321f916b581d5f7840b443be91c4b3f3061e0',
+        'fa50865f8d10fbcadb7657e76d50179c7b7ad9112cd67c93eb6674b8d97dd912',
       );
     },
   );

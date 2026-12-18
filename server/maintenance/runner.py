@@ -36,7 +36,7 @@ BASE = CHECKOUT_BASE
 FILE_BASELINE_SOURCE = "564bda68b45727d59f9aff3aab05787b59f43994"
 PRIOR_SOURCE = FILE_BASELINE_SOURCE
 PRIOR_PAYLOAD_SHA256 = "9133acad2d22a08d6eb438c6b4e4ce87fdc3e5d3548d9c1cffb70054791b0a1c"
-SOURCE = "3495ad50f2a15193cc81de0ad2e77ff4ead62062"
+SOURCE = "3a0d5eb2fa38d55e7b341db5ced5bc5515151a7e"
 
 PRIOR_ALLOWED = frozenset(
     (
@@ -65,6 +65,7 @@ DELTA_ALLOWED = frozenset(
         "gateway/hosted_room_kanban_workers.py",
         "gateway/hosted_room_observation.py",
         "gateway/hosted_rooms.py",
+        "gateway/session_authority.py",
         "gateway/session_controls.py",
         "gateway/session_group_controls.py",
         "gateway/session_hosted_rpc.py",
