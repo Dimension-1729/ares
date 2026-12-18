@@ -67,7 +67,7 @@ void main() {
       for (final platform in TargetPlatform.values) {
         final pending = pendingReleaseNotes(prefs, platform: platform);
         expect(_versions(pending), [
-          '5.5.2',
+          '5.5.3',
           if (platform == TargetPlatform.android) '5.5.1',
           '5.5.0',
           '5.4.1',
@@ -120,7 +120,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
-            '5.5.2',
+            '5.5.3',
             if (platform == TargetPlatform.android) '5.5.1',
             '5.5.0',
             '5.4.1',
@@ -217,7 +217,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
-            '5.5.2',
+            '5.5.3',
             if (platform == TargetPlatform.android) '5.5.1',
             '5.5.0',
             '5.4.1',
@@ -316,7 +316,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
-            '5.5.2',
+            '5.5.3',
             if (platform == TargetPlatform.android) '5.5.1',
             '5.5.0',
             '5.4.1',
@@ -418,7 +418,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
-            '5.5.2',
+            '5.5.3',
             if (platform == TargetPlatform.android) '5.5.1',
             '5.5.0',
             '5.4.1',
@@ -521,7 +521,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
-            '5.5.2',
+            '5.5.3',
             if (platform == TargetPlatform.android) '5.5.1',
             '5.5.0',
             '5.4.1',
@@ -622,7 +622,7 @@ void main() {
         for (final platform in TargetPlatform.values) {
           final pending = pendingReleaseNotes(prefs, platform: platform);
           expect(_versions(pending), [
-            '5.5.2',
+            '5.5.3',
             if (platform == TargetPlatform.android) '5.5.1',
             '5.5.0',
             '5.4.1',
@@ -1145,11 +1145,11 @@ void main() {
       for (final platform in TargetPlatform.values) {
         final pending = pendingReleaseNotes(prefs, platform: platform);
         if (platform != TargetPlatform.android) {
-          expect(_versions(pending), ['5.5.2'], reason: '$locale / $platform');
+          expect(_versions(pending), ['5.5.3'], reason: '$locale / $platform');
           continue;
         }
         expect(_versions(pending), [
-          '5.5.2',
+          '5.5.3',
           '5.5.1',
         ], reason: '$locale / $platform');
         final texts = pending
@@ -1173,7 +1173,7 @@ void main() {
     }
   });
 
-  test('5.5.2 notes show on every platform in every locale', () async {
+  test('5.5.3 notes show on every platform in every locale', () async {
     final prefs = await _prefs({..._upgraded, whatsNewSeenVersionKey: '5.5.1'});
     final en = lookupAppLocalizations(const Locale('en'));
     final forbidden = RegExp(
@@ -1184,7 +1184,7 @@ void main() {
       final l = lookupAppLocalizations(locale);
       for (final platform in TargetPlatform.values) {
         final pending = pendingReleaseNotes(prefs, platform: platform);
-        expect(_versions(pending), ['5.5.2'], reason: '$locale / $platform');
+        expect(_versions(pending), ['5.5.3'], reason: '$locale / $platform');
         final texts = pending.single.items.map((item) => item.text(l)).toList();
         expect(texts, [
           l.whats_new_552_first_run,
@@ -1245,7 +1245,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen500, platform: TargetPlatform.android)),
       [
-        '5.5.2',
+        '5.5.3',
         '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1283,7 +1283,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen501, platform: TargetPlatform.android)),
       [
-        '5.5.2',
+        '5.5.3',
         '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1320,7 +1320,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen502, platform: TargetPlatform.android)),
       [
-        '5.5.2',
+        '5.5.3',
         '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1356,7 +1356,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen503, platform: TargetPlatform.android)),
       [
-        '5.5.2',
+        '5.5.3',
         '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1391,7 +1391,7 @@ void main() {
     expect(
       _versions(pendingReleaseNotes(seen504, platform: TargetPlatform.android)),
       [
-        '5.5.2',
+        '5.5.3',
         '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1444,7 +1444,7 @@ void main() {
           _versions(pending),
           platform == TargetPlatform.android
               ? [
-                  '5.5.2',
+                  '5.5.3',
                   '5.5.1',
                   '5.5.0',
                   '5.4.1',
@@ -1470,7 +1470,7 @@ void main() {
                   '5.0.6',
                 ]
               : [
-                  '5.5.2',
+                  '5.5.3',
                   '5.5.0',
                   '5.4.1',
                   '5.4.0',
@@ -1621,7 +1621,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
-        '5.5.2',
+        '5.5.3',
         if (platform == TargetPlatform.android) '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1655,7 +1655,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
-        '5.5.2',
+        '5.5.3',
         if (platform == TargetPlatform.android) '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1690,7 +1690,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
-        '5.5.2',
+        '5.5.3',
         if (platform == TargetPlatform.android) '5.5.1',
         '5.5.0',
         '5.4.1',
@@ -1726,7 +1726,7 @@ void main() {
     for (final platform in TargetPlatform.values) {
       final pending = pendingReleaseNotes(prefs, platform: platform);
       expect(_versions(pending), [
-        '5.5.2',
+        '5.5.3',
         if (platform == TargetPlatform.android) '5.5.1',
         '5.5.0',
         '5.4.1',

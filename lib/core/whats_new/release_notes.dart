@@ -150,7 +150,7 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
-  ReleaseNote('5.5.2', [
+  ReleaseNote('5.5.3', [
     ReleaseNoteItem(_firstRun552),
     ReleaseNoteItem(_existing552),
     ReleaseNoteItem(_nous552),

@@ -1,3 +1,9 @@
+## 5.5.3 public release preparation — base 6063 (pending CI, builds and store gates)
+
+- **Complete guided setup and local use:** the unpublished 5.5.2 onboarding, Nous sign-in and task-deletion work is included, with local Hermes and on-device models on supported devices.
+- **Group fixes:** blocked reasons come from task events, exact room-owned member chats can be opened, and the compatible Core updater carries the server navigation fix.
+- Prepared identity `5.5.3+6063` for every platform. Windows uses `5.5.3.0`. Android splits `60631`–`60633`, full ARM64 `60634`, Play `60639` and Automotive `1000006063` stay above the 5.5.2 draft and published 5.5.1.
+
 ## 5.5.2 public release preparation — base 6062 (pending CI, builds and store gates)
 
 - **Guided first run on every platform:** choose where Hermes runs, install it on a Mac or Linux computer over SSH, or use a command or QR code. Existing Hermes installations are never reinstalled, given a new password or restarted.
@@ -139,6 +145,16 @@ the credit to @simplaerai-sv is repeated.
 Publication correction: tag v4.0.6 has no published APK assets; its release
 workflow failed the identity gate because the tag preceded the version bump.
 The paging change it names (#284) first ships in the published 4.0.7 APKs.
+
+## [5.5.3] - 2026-12-18
+
+Prepared for release (`5.5.3+6063`, pending CI, builds and store gates) for every platform. This fresh immutable successor retains the complete 5.5.2 work and published 5.5.1 ancestry.
+
+### Added
+- **Guided first run and local Hermes:** onboarding, Nous sign-in return and group-task deletion from 5.5.2, plus local Hermes and on-device models on supported devices.
+
+### Fixed
+- **Group task reasons and member chats:** blocked reasons use recorded task events; exact room-owned sessions open read-only. The compatible managed Core update is bundled for Server plugins.
 
 ## [5.5.2] - 2026-12-18
 
