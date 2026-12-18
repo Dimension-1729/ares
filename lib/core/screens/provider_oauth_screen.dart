@@ -358,20 +358,22 @@ class _ProviderOAuthScreenState extends State<ProviderOAuthScreen>
       _busy = true;
       _message = null;
     });
-    final connected = await Navigator.of(context, rootNavigator: true)
-        .push<bool>(
-          MaterialPageRoute(
-            builder: (_) => ProviderBrowserOAuthScreen(
-              connection: widget.connection,
-              clientFactory: widget.browserClientFactory,
-              provider: provider,
-              openBrowser: widget.openBrowser,
-            ),
-          ),
-        );
+    await Navigator.of(context, rootNavigator: true).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => ProviderBrowserOAuthScreen(
+          connection: widget.connection,
+          clientFactory: widget.browserClientFactory,
+          provider: provider,
+          openBrowser: widget.openBrowser,
+        ),
+      ),
+    );
     if (!mounted) return;
     setState(() => _busy = false);
-    if (connected == true) unawaited(_loadCatalog());
+    // Approval is host-owned and can be durable even when the browser route's
+    // readback failed or the user left with Back. Always re-read the catalogue
+    // on return; never leave the pre-sign-in "Signed out" row on screen.
+    unawaited(_loadCatalog());
   }
 
   bool _autoStarted = false;
