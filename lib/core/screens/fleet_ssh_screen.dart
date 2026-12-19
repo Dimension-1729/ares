@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../l10n/l10n.dart';
 import '../services/fleet_ssh.dart';
+import '../services/fleet_ssh_output.dart';
 
 /// Render structured service refusals without giving the transport a context.
 String fleetSshFailureMessage(
@@ -54,8 +55,24 @@ class _FleetSshScreenState extends State<FleetSshScreen> {
   bool busy = false;
   String message = '', output = '';
   Process? shell;
+
+  /// Shell output, cleaned one chunk at a time; the screen redraws at most
+  /// every [_outputFrame] however fast the remote writes.
+  final FleetShellOutput _shellOutput = FleetShellOutput();
+  Timer? _outputRedraw;
+  static const _outputFrame = Duration(milliseconds: 50);
+
+  void _scheduleOutputRedraw() {
+    if (_outputRedraw != null) return;
+    _outputRedraw = Timer(_outputFrame, () {
+      _outputRedraw = null;
+      if (mounted) setState(() => output = _shellOutput.text);
+    });
+  }
+
   @override
   void dispose() {
+    _outputRedraw?.cancel();
     shell?.kill();
     for (final c in [
       host,
@@ -169,25 +186,21 @@ class _FleetSshScreenState extends State<FleetSshScreen> {
         p.kill();
         return;
       }
+      _shellOutput.clear();
       setState(() => shell = p);
       final drain = p.stderr.drain<void>();
       await for (final s in p.stdout.transform(
         const Utf8Decoder(allowMalformed: true),
       )) {
         if (!mounted || !identical(shell, p)) continue;
-        final text = (output + s).replaceAll(
-          RegExp(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]'),
-          '',
-        );
-        setState(
-          () => output = text.length > 32768
-              ? text.substring(text.length - 32768)
-              : text,
-        );
+        if (_shellOutput.append(s)) _scheduleOutputRedraw();
       }
       final rc = await p.exitCode;
       await drain;
+      _outputRedraw?.cancel();
+      _outputRedraw = null;
       if (mounted) {
+        setState(() => output = _shellOutput.text);
         setState(
           () => message = rc == 0
               ? context.sharedL10n.rel_ops_ssh_session_closed

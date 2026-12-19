@@ -139,6 +139,11 @@ class BotMentionDirectory extends ChangeNotifier {
   bool _unsupported = false;
   bool _disposed = false;
 
+  /// [bots] sorted once per change: the composer reads it on every keystroke
+  /// and rebuild, while it only changes when the roster, a picture or the
+  /// local looks change (each of which goes through [_notify]).
+  List<MentionBot>? _botsCache;
+
   /// Whether the roster has been read at least once.
   bool get loaded => _rosterAt != null;
 
@@ -146,7 +151,9 @@ class BotMentionDirectory extends ChangeNotifier {
   bool get unsupported => _unsupported;
 
   /// Every agent this chat can tag, most recently active first.
-  List<MentionBot> get bots {
+  List<MentionBot> get bots => _botsCache ??= _buildBots();
+
+  List<MentionBot> _buildBots() {
     final skip = exclude?.trim().toLowerCase();
     final rows = [
       for (final profile in _roster)
@@ -335,6 +342,7 @@ class BotMentionDirectory extends ChangeNotifier {
   }
 
   void _notify() {
+    _botsCache = null;
     if (!_disposed) notifyListeners();
   }
 
