@@ -8,6 +8,9 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
 import java.net.URL
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
@@ -23,7 +26,9 @@ import java.util.concurrent.atomic.AtomicReference
  *   and strong ETag before appending resumed bytes; restarts cleanly from byte 0 on
  *   malformed Range, ETag mismatch, or 200/416 responses (never mixes bytes or claims false ready).
  * - Pause preserves durable partial bytes; cancel removes partial bytes.
- * - Computes full SHA-256 and checks exact byte length before atomic rename into final path.
+ * - Hashes bytes as they are written (a resumed prefix is read once), checks exact byte
+ *   length, then publishes with an atomic replace: an installed model is never deleted
+ *   before its verified replacement is in place.
  */
 class LocalModelDownloader(
     private val paths: LocalRuntimePaths,
@@ -309,6 +314,9 @@ class LocalModelDownloader(
             validateUrlPolicy(targetUrl)
 
             var restartCount = 0
+            // SHA-256 of the .part bytes, kept in step with every write. Null
+            // when the part was already complete before this run.
+            var streamDigest: MessageDigest? = null
             while (true) {
                 if (cancelRequested.get()) {
                     clearPartialFiles(model)
@@ -429,6 +437,9 @@ class LocalModelDownloader(
                     )
 
                     var written = if (appendMode) resumeOffset else 0L
+                    val digest = MessageDigest.getInstance("SHA-256")
+                    if (appendMode) hashPrefix(partFile, resumeOffset, digest)
+                    streamDigest = digest
                     var lastEmitMs = 0L
                     val buf = ByteArray(256 * 1024)
                     conn.inputStream.use { input ->
@@ -469,6 +480,7 @@ class LocalModelDownloader(
                                     )
                                 }
                                 output.write(buf, 0, read)
+                                digest.update(buf, 0, read)
                                 val now = System.currentTimeMillis()
                                 if (now - lastEmitMs >= 200L || written == model.expectedBytes) {
                                     lastEmitMs = now
@@ -533,7 +545,7 @@ class LocalModelDownloader(
                 )
             }
 
-            val actualSha = sha256File(partFile)
+            val actualSha = streamDigest?.let { hex(it.digest()) } ?: sha256File(partFile)
             if (!actualSha.equals(model.expectedSha256, ignoreCase = true)) {
                 clearPartialFiles(model)
                 return emit(
@@ -549,10 +561,10 @@ class LocalModelDownloader(
             }
 
             val finalFile = paths.modelFile(model)
-            if (finalFile.exists()) {
-                finalFile.delete()
-            }
-            if (!partFile.renameTo(finalFile)) {
+            // The old marker would describe the old file; drop it first so a
+            // crash mid-publish re-verifies instead of trusting it.
+            paths.modelVerifiedMarker(model).delete()
+            if (!publishReplacing(partFile, finalFile)) {
                 clearPartialFiles(model)
                 return emit(
                     Snapshot(
@@ -743,6 +755,42 @@ class LocalModelDownloader(
                 if (cl != expectedLen) return false
             }
             return true
+        }
+
+        private fun hex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
+
+        /** Feeds exactly the first [length] bytes of [file] into [digest]. */
+        internal fun hashPrefix(file: File, length: Long, digest: MessageDigest) {
+            val buf = ByteArray(1024 * 1024)
+            var remaining = length
+            FileInputStream(file).use { input ->
+                while (remaining > 0L) {
+                    val read = input.read(buf, 0, minOf(buf.size.toLong(), remaining).toInt())
+                    if (read < 0) throw IOException("Partial file shorter than its resume offset.")
+                    digest.update(buf, 0, read)
+                    remaining -= read
+                }
+            }
+        }
+
+        /**
+         * Moves [source] over [target] in one step. An existing [target] stays
+         * in place until the replacement succeeds; it is never deleted first.
+         */
+        internal fun publishReplacing(source: File, target: File): Boolean = try {
+            try {
+                Files.move(
+                    source.toPath(),
+                    target.toPath(),
+                    StandardCopyOption.ATOMIC_MOVE,
+                    StandardCopyOption.REPLACE_EXISTING,
+                )
+            } catch (_: AtomicMoveNotSupportedException) {
+                Files.move(source.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+            true
+        } catch (_: IOException) {
+            false
         }
 
         fun sha256File(file: File): String {

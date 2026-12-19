@@ -76,23 +76,43 @@ internal class VoiceWakeWorker(
 
     private fun decode(capture: WakeCapture, detector: WakeDetector): Boolean {
         val pcm = ShortArray(FRAME_SAMPLES)
+        // A full frame (the usual case) reuses one buffer; the detector copies
+        // what it accepts, so nothing holds on to it between reads.
+        val frame = FloatArray(FRAME_SAMPLES)
+        var lastUsableCheckNs = 0L
+        var checkedOnce = false
         while (!canceled.get()) {
-            capture.checkUsable()
+            // checkUsable asks the platform about silencing and routing; once
+            // every USABLE_CHECK_INTERVAL_NS is enough to notice it while
+            // costing far less than a check on every 10 ms poll.
+            val now = System.nanoTime()
+            if (!checkedOnce || now - lastUsableCheckNs >= USABLE_CHECK_INTERVAL_NS) {
+                capture.checkUsable()
+                lastUsableCheckNs = now
+                checkedOnce = true
+            }
             val count = capture.read(pcm)
             if (count < 0) throw VoiceFailure("recognizerAudio", "Microphone capture stopped unexpectedly.")
             if (count == 0) {
-                // Nonblocking AudioRecord reads keep cancellation independent of a vendor's blocking read.
-                LockSupport.parkNanos(10_000_000L)
+                // Nonblocking AudioRecord reads keep cancellation independent of a
+                // vendor's blocking read; cancel() unparks at once. A frame is
+                // 100 ms of audio, so a 25 ms park loses nothing.
+                LockSupport.parkNanos(EMPTY_READ_PARK_NS)
                 continue
             }
             if (canceled.get()) break
-            val normalized = FloatArray(count) { pcm[it] / 32768.0f }
-            if (detector.accept(normalized)) return true
+            val samples = if (count == FRAME_SAMPLES) frame else FloatArray(count)
+            for (i in 0 until count) samples[i] = pcm[i] / 32768.0f
+            if (detector.accept(samples)) return true
         }
         return false
     }
 
-    companion object { const val FRAME_SAMPLES = 1600 }
+    companion object {
+        const val FRAME_SAMPLES = 1600
+        const val EMPTY_READ_PARK_NS = 25_000_000L
+        const val USABLE_CHECK_INTERVAL_NS = 250_000_000L
+    }
 }
 
 /** Joining happens on a control executor, never the main looper or capture thread. */
