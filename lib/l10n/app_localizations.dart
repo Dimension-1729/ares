@@ -38209,6 +38209,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hermes is already on that computer, but this phone can\'t reach it. Ares won\'t change an existing Hermes: run hermes webapp --host 0.0.0.0 on it yourself, or use the Command tab.'**
   String get ng_fr_err_existing_unreachable;
+
+  /// Section heading for chats that do not belong to any project when grouping chats by project.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get ng_no_project;
 }
 
 class _AppLocalizationsDelegate

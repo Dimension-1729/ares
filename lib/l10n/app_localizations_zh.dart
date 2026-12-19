@@ -22226,6 +22226,9 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get ng_fr_err_existing_unreachable =>
       '那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。';
+
+  @override
+  String get ng_no_project => '无项目';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -44450,6 +44453,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get ng_fr_err_existing_unreachable =>
       '那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。';
+
+  @override
+  String get ng_no_project => '无项目';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -66687,4 +66693,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get ng_fr_err_existing_unreachable =>
       '那台電腦上已經有 Hermes，但這支手機連不上它。Ares 不會變更現有的 Hermes：請自行在那台電腦上執行 hermes webapp --host 0.0.0.0，或使用「指令」分頁。';
+
+  @override
+  String get ng_no_project => '無專案';
 }

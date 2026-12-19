@@ -18185,5 +18185,9 @@
   "ng_fr_err_existing_unreachable": "Hermes is already on that computer, but this phone can't reach it. Ares won't change an existing Hermes: run hermes webapp --host 0.0.0.0 on it yourself, or use the Command tab.",
   "@ng_fr_err_existing_unreachable": {
     "description": "Install error: an existing Hermes is not reachable from the network; nothing was changed."
+  },
+  "ng_no_project": "No project",
+  "@ng_no_project": {
+    "description": "Section heading for chats that do not belong to any project when grouping chats by project."
   }
 }

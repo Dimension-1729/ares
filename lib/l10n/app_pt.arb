@@ -10496,5 +10496,6 @@
   "ng_fr_highlight_places": "Hermes neste dispositivo, no seu computador ou num servidor",
   "ng_fr_highlight_models": "Modelos do Nous Portal ou o seu próprio fornecedor",
   "ng_fr_ssh_existing": "O Hermes já está em {host}. O Ares deixou-o como estava: inicie sessão com os dados que esse computador já usa.",
-  "ng_fr_err_existing_unreachable": "O Hermes já está nesse computador, mas este telemóvel não o consegue alcançar. O Ares não altera um Hermes existente: execute hermes webapp --host 0.0.0.0 nele ou use o separador Comando."
+  "ng_fr_err_existing_unreachable": "O Hermes já está nesse computador, mas este telemóvel não o consegue alcançar. O Ares não altera um Hermes existente: execute hermes webapp --host 0.0.0.0 nele ou use o separador Comando.",
+  "ng_no_project": "Sem projeto"
 }

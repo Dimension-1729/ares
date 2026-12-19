@@ -23697,4 +23697,7 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get ng_fr_err_existing_unreachable =>
       'Hermes jest już na tym komputerze, ale ten telefon nie może się z nim połączyć. Ares nie zmienia istniejącego Hermesa: uruchom na nim samodzielnie hermes webapp --host 0.0.0.0 albo użyj karty Polecenie.';
+
+  @override
+  String get ng_no_project => 'Brak projektu';
 }

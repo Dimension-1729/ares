@@ -22739,4 +22739,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ng_fr_err_existing_unreachable =>
       '그 컴퓨터에 이미 Hermes가 있지만 이 휴대폰에서 연결할 수 없습니다. Ares는 기존 Hermes를 변경하지 않습니다. 그 컴퓨터에서 직접 hermes webapp --host 0.0.0.0을 실행하거나 명령어 탭을 사용하세요.';
+
+  @override
+  String get ng_no_project => '프로젝트 없음';
 }

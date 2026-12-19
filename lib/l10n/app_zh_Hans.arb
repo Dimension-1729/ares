@@ -10496,5 +10496,6 @@
   "ng_fr_highlight_places": "Hermes 可在这台设备、你的电脑或服务器上运行",
   "ng_fr_highlight_models": "使用 Nous Portal 的模型，或接入你自己的提供商",
   "ng_fr_ssh_existing": "{host} 上已经有 Hermes。Ares 没有做任何更改：请用那台电脑现有的登录信息登录。",
-  "ng_fr_err_existing_unreachable": "那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。"
+  "ng_fr_err_existing_unreachable": "那台电脑上已经有 Hermes，但这部手机连不上它。Ares 不会更改已有的 Hermes：请自己在那台电脑上运行 hermes webapp --host 0.0.0.0，或使用“命令”标签页。",
+  "ng_no_project": "无项目"
 }

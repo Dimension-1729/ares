@@ -12,8 +12,14 @@ import '../../core/bots/room_medallion.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/parked_automotive.dart';
 import '../../core/models/hermes_project.dart';
+import '../../core/models/projects_tree_overview.dart';
 import '../../core/models/session.dart';
 import '../../core/models/session_search_hit.dart';
+import '../../core/services/live_change_refresher.dart'
+    show BroadcastIdDeduper, matchesProjectsChanged;
+import '../../core/services/projects_gateway_client.dart'
+    show ProjectsUnsupportedException;
+import '../../core/services/projects_repository.dart' show ProjectsSupport;
 import '../../core/services/remote_workspace.dart'
     show BotRosterProfile, BotRosterSession, RoomSummary;
 import '../../core/services/session_search_projection.dart';
@@ -146,6 +152,13 @@ class NgSessionsModel extends ChangeNotifier {
     _showSubagents = null;
     _debounce?.cancel();
     _changedDebounce?.cancel();
+    _projectsChangedDebounce?.cancel();
+    _projectsBroadcasts.clear();
+    _projectsOverviewGeneration++;
+    _projectsOverview = null;
+    _projectsOverviewLoading = false;
+    _projectsOverviewStale = false;
+    _projectTreeUnsupported = false;
     query = '';
     error = null;
     _browseRows = [];
@@ -154,6 +167,11 @@ class NgSessionsModel extends ChangeNotifier {
     _serverOffset = 0;
     hasMore = false;
     _listen();
+    if (!projectsGroupingSupported && _group == SessionGroup.project) {
+      _group = SessionGroup.standard;
+    } else if (_group == SessionGroup.project) {
+      unawaited(loadProjectsOverview());
+    }
   }
 
   List<Session> sessions = [];
@@ -259,6 +277,69 @@ class NgSessionsModel extends ChangeNotifier {
 
   StreamSubscription<dynamic>? _changes;
   Timer? _changedDebounce;
+  StreamSubscription<dynamic>? _projectsChanges;
+  Timer? _projectsChangedDebounce;
+  final BroadcastIdDeduper _projectsBroadcasts = BroadcastIdDeduper();
+  ProjectsTreeOverview? _projectsOverview;
+  ProjectsTreeOverview? get projectsOverview => _projectsOverview;
+  bool _projectsOverviewLoading = false;
+  bool get projectsOverviewLoading => _projectsOverviewLoading;
+  bool _projectsOverviewStale = false;
+  bool _projectTreeUnsupported = false;
+  int _projectsOverviewGeneration = 0;
+
+  /// Whether "Group by project" can be offered on this gateway.
+  /// Unknown support still shows the option and degrades gracefully if the
+  /// gateway proves unsupported when the project tree is requested.
+  bool get projectsGroupingSupported =>
+      !_projectTreeUnsupported &&
+      scope.gateway.projects(scope.prefs).repository.current.support !=
+          ProjectsSupport.unsupported;
+
+  /// Loads (or refreshes) the gateway's project tree overview for grouping
+  /// chats by project without blocking the sidebar UI.
+  Future<void> loadProjectsOverview({bool refresh = false}) async {
+    if (_disposed || !projectsGroupingSupported) return;
+    final targetGateway = scope.gateway;
+    final generation = ++_projectsOverviewGeneration;
+    _projectsOverviewLoading = true;
+    notifyListeners();
+    try {
+      final overview = await targetGateway
+          .projects(scope.prefs)
+          .repository
+          .overview(refresh: refresh);
+      if (_disposed ||
+          generation != _projectsOverviewGeneration ||
+          !identical(scope.gateway, targetGateway)) {
+        return;
+      }
+      _projectsOverview = overview;
+      _projectsOverviewStale = false;
+    } on ProjectsUnsupportedException {
+      if (_disposed ||
+          generation != _projectsOverviewGeneration ||
+          !identical(scope.gateway, targetGateway)) {
+        return;
+      }
+      _projectTreeUnsupported = true;
+      _projectsOverview = null;
+      _projectsOverviewStale = false;
+      if (_group == SessionGroup.project) {
+        _group = SessionGroup.standard;
+      }
+    } catch (_) {
+      // Transient transport or superseded failure: keep any previously loaded
+      // overview (or fall back to the flat list) without blocking the sidebar.
+    } finally {
+      if (!_disposed &&
+          generation == _projectsOverviewGeneration &&
+          identical(scope.gateway, targetGateway)) {
+        _projectsOverviewLoading = false;
+        notifyListeners();
+      }
+    }
+  }
 
   /// When true (app backgrounded), socket-driven refreshes are suppressed.
   bool paused = false;
@@ -272,6 +353,25 @@ class NgSessionsModel extends ChangeNotifier {
   void _listen() {
     _changes?.cancel();
     _changes = scope.gateway.events.listen((event) {
+      if (event.type == 'projects.changed') {
+        if (!_projectsBroadcasts.accept(event.data['broadcast_id'])) return;
+        if (!matchesProjectsChanged(
+          event.data,
+          profile: scope.gateway.profile,
+        )) {
+          return;
+        }
+        if (_group == SessionGroup.project && !paused) {
+          _projectsChangedDebounce?.cancel();
+          _projectsChangedDebounce = Timer(
+            const Duration(milliseconds: 300),
+            () => unawaited(loadProjectsOverview(refresh: true)),
+          );
+        } else {
+          _projectsOverviewStale = true;
+        }
+        return;
+      }
       if (event.type != 'sessions.changed' &&
           event.type != 'session.title' &&
           event.type != 'session.reclaimed') {
@@ -284,6 +384,23 @@ class NgSessionsModel extends ChangeNotifier {
           : const Duration(seconds: 5);
       _changedDebounce = Timer(delay, refresh);
     });
+    _projectsChanges?.cancel();
+    _projectsChanges = scope.gateway
+        .projects(scope.prefs)
+        .repository
+        .changes
+        .listen((view) {
+          if (_disposed) return;
+          if (view.support == ProjectsSupport.unsupported) {
+            _projectsOverview = null;
+            _projectsOverviewLoading = false;
+            _projectsOverviewStale = false;
+            if (_group == SessionGroup.project) {
+              _group = SessionGroup.standard;
+            }
+          }
+          notifyListeners();
+        });
   }
 
   /// Whether [s] has progress the user hasn't seen (Kyllene's unread mark).
@@ -373,7 +490,17 @@ class NgSessionsModel extends ChangeNotifier {
   String? error;
   String query = '';
   SessionSort sort = SessionSort.recent;
-  SessionGroup group = SessionGroup.standard;
+  SessionGroup _group = SessionGroup.standard;
+  SessionGroup get group => _group;
+  set group(SessionGroup value) {
+    if (_group == value) return;
+    _group = value;
+    notifyListeners();
+    if (value == SessionGroup.project) {
+      unawaited(loadProjectsOverview(refresh: _projectsOverviewStale));
+    }
+  }
+
   bool details = false;
   Timer? _debounce;
   int _generation = 0;
@@ -437,6 +564,9 @@ class NgSessionsModel extends ChangeNotifier {
         _serverOffset = 0;
         hasMore = false;
       } else {
+        if (_group == SessionGroup.project && projectsGroupingSupported) {
+          unawaited(loadProjectsOverview(refresh: true));
+        }
         // A profile-local read preserves the gateway's Show subagents choice
         // even on servers that ignore exclude_sources. Never write config.
         if (!browsingCrons) {
@@ -611,10 +741,13 @@ class NgSessionsModel extends ChangeNotifier {
     _unreadWrites.clear();
     searchAccess.dispose();
     _generation++;
+    _projectsOverviewGeneration++;
     _refreshPending = false;
     _debounce?.cancel();
     _changedDebounce?.cancel();
     _changes?.cancel();
+    _projectsChangedDebounce?.cancel();
+    _projectsChanges?.cancel();
     super.dispose();
   }
 }
@@ -1051,6 +1184,9 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
             storedSessionKey: scope.gateway.storedIdFor(s.id),
           );
           if (!mounted || !currentOwner()) return;
+          if (reason == null && widget.model.group == SessionGroup.project) {
+            unawaited(widget.model.loadProjectsOverview(refresh: true));
+          }
           ngToast(context, reason ?? picked.name);
         case 'rename':
           final title = await ngPromptText(
@@ -1238,6 +1374,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                             group: widget.model.group,
                             rows: filtered,
                             details: widget.model.details,
+                            projects: widget.model.projectsGroupingSupported,
                             onSort: (s) =>
                                 setState(() => widget.model.sort = s),
                             onGroup: (g) =>
@@ -1254,7 +1391,10 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                         NgSectionLabel(ngL.ng_pinned),
                         for (final s in pinned) _tile(c, s, needsYou),
                       ],
-                      if (pinned.isNotEmpty && rest.isNotEmpty)
+                      if (pinned.isNotEmpty &&
+                          rest.isNotEmpty &&
+                          !(widget.model.group == SessionGroup.project &&
+                              widget.model.projectsOverview != null))
                         NgSectionLabel(ngL.ng_recent),
                       if (widget.model.error != null &&
                           (widget.model.query.isNotEmpty || all.isEmpty))
@@ -1292,6 +1432,19 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
                               : s.isActive
                               ? ngL.ng_running
                               : ngL.status_idle,
+                        ).entries) ...[
+                          NgSectionLabel(g.key),
+                          for (final s in g.value) _tile(c, s, needsYou),
+                        ]
+                      else if (widget.model.group == SessionGroup.project &&
+                          widget.model.projectsOverview != null)
+                        for (final g in labelledGroups(
+                          rest,
+                          (s) =>
+                              widget.model.projectsOverview!.ownerLabelOf(
+                                s.id,
+                              ) ??
+                              ngL.ng_no_project,
                         ).entries) ...[
                           NgSectionLabel(g.key),
                           for (final s in g.value) _tile(c, s, needsYou),

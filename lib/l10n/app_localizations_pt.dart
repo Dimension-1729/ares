@@ -23730,6 +23730,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ng_fr_err_existing_unreachable =>
       'O Hermes já está nesse computador, mas este telemóvel não o consegue alcançar. O Ares não altera um Hermes existente: execute hermes webapp --host 0.0.0.0 nele ou use o separador Comando.';
+
+  @override
+  String get ng_no_project => 'Sem projeto';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -47429,4 +47432,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_fr_err_existing_unreachable =>
       'O Hermes já está nesse computador, mas este celular não consegue acessá-lo. O Ares não altera um Hermes existente: execute hermes webapp --host 0.0.0.0 nele ou use a aba Comando.';
+
+  @override
+  String get ng_no_project => 'Sem projeto';
 }
