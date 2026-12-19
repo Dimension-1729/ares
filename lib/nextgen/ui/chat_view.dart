@@ -5799,7 +5799,8 @@ class _SystemCardState extends State<_SystemCard> {
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
     final item = widget.item;
-    final expanded = _expandedOverride ?? (item.expanded || widget.verbose);
+    // Verbose reveals background cards, not their full diagnostic bodies.
+    final expanded = _expandedOverride ?? item.expanded;
     final (icon, title) = switch (item.kind) {
       NgSystemKind.task => (Icons.task_alt, ngL.ng_background_task_finished),
       NgSystemKind.process => (
