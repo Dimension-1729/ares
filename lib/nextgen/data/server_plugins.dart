@@ -8,7 +8,7 @@ import 'nextgen_gateway.dart';
 const aresServerPluginsRef = '67ba711d74cc08d93ac94e5f6ab7d8feb1beb1f3';
 const aresHostBrowserPluginRef = '66cada527e522d7026da97b2216cea6a4fee878e';
 // Reviewed source revision; publication is a separate operator-approved step.
-const aresMobilePushPluginRef = '67ba711d74cc08d93ac94e5f6ab7d8feb1beb1f3';
+const aresMobilePushPluginRef = '139e6e2d9269dbb63875e65211a998e0e556ffeb';
 
 enum ServerPluginId {
   hostBrowser,
