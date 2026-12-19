@@ -73,7 +73,15 @@ class AvatarIconDecoderTest {
         assertEquals(1, AvatarIconDecoder.sampleSize(512, 512))
         assertEquals(1, AvatarIconDecoder.sampleSize(1023, 10))
         assertEquals(2, AvatarIconDecoder.sampleSize(1024, 10))
-        assertEquals(4, AvatarIconDecoder.sampleSize(10, 4096))
+        assertEquals(8, AvatarIconDecoder.sampleSize(10, 4096))
+        for (longest in 1..AvatarIconDecoder.MAX_SOURCE_SIDE) {
+            val sample = AvatarIconDecoder.sampleSize(1, longest)
+            assertTrue(sample > 0 && (sample and (sample - 1)) == 0)
+            if (longest >= AvatarIconDecoder.MAX_ICON_SIDE) {
+                assertTrue(longest / sample >= AvatarIconDecoder.MAX_ICON_SIDE)
+            }
+            assertTrue(longest / (sample * 2) < AvatarIconDecoder.MAX_ICON_SIDE)
+        }
         assertEquals(16, AvatarIconDecoder.sampleSize(8192, 8192))
     }
 }
