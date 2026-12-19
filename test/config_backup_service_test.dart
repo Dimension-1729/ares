@@ -7,6 +7,8 @@ import 'package:hermes_android/core/services/client_certificate_service.dart';
 import 'package:hermes_android/core/services/config_backup.dart';
 import 'package:hermes_android/core/services/config_backup_service.dart';
 import 'package:hermes_android/core/services/connection_manager.dart';
+import 'package:hermes_android/nextgen/chat_toolbar_selection.dart';
+import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _MemoryCredentialStore implements CredentialStore {
@@ -126,6 +128,253 @@ void main() {
         isFalse,
       );
       expect(prefs.getStringList('saved_connections'), isNotNull);
+    });
+  });
+
+  group('NextGen settings in backups', () {
+    // Every NextGen user setting must survive a device change; device-local
+    // state (which chat is open, first-run flags, dismissed notices, usage
+    // history) must not.
+    const nextGenUserSettings = <String, Object>{
+      'nextgen_theme_mode': 'dark',
+      'nextgen_accent': 'violet',
+      'nextgen_pure_black': true,
+      'nextgen_glow': false,
+      'nextgen_scale_icons_with_text': true,
+      'nextgen_asks_you_highlight': false,
+      'nextgen_highlight_replies': true,
+      'nextgen_separate_reply_bubbles': false,
+      'nextgen_reply_start_in_view': true,
+      'nextgen_typeset_maths': false,
+      'nextgen_history_line_position': 'left',
+      'nextgen_chat_toolbar_actions': <String>['model', 'microphone'],
+      'nextgen_chat_toolbar_customisable': false,
+      'nextgen_chat_toolbar_show_title': false,
+      'nextgen_wheel_model_picker': true,
+      'nextgen_session_links_in_chat': true,
+      'nextgen_agent_browser_enabled': true,
+      'nextgen_host_browser_in_chat': true,
+      'nextgen_reopen_last_chat': true,
+      'nextgen_sidebar_agents': false,
+      'nextgen_sidebar_agents_collapsed': true,
+      'nextgen_sidebar_groups_first': true,
+      'nextgen_sidebar_attention_first': true,
+      'nextgen_sidebar_shortcuts': <String>['model', 'reasoning'],
+      'nextgen_starred_models': <String>['claude-opus'],
+      'nextgen_sidebar_agents_folded.conn-1': <String>['alpha', 'beta'],
+      'nextgen.sidebar.groups_collapsed.conn-1': true,
+    };
+
+    test('export carries every NextGen user setting', () async {
+      final (service, _, _) = await buildService(nextGenUserSettings);
+
+      final backup = await service.export(appVersion: 'test');
+
+      for (final entry in nextGenUserSettings.entries) {
+        expect(
+          backup.preferences.containsKey(entry.key),
+          isTrue,
+          reason: '${entry.key} must be backed up',
+        );
+        // Carrying the key is not enough: a mangling export (e.g. List
+        // .toString) would still pass a containsKey check.
+        expect(
+          backup.preferences[entry.key],
+          entry.value,
+          reason: '${entry.key} must survive with its value',
+        );
+      }
+    });
+
+    test('export drops device-local NextGen state', () async {
+      final (service, _, _) = await buildService(<String, Object>{
+        'nextgen_current_connection': 'conn-1',
+        'nextgen_last_session.conn-1': 'session-9',
+        'ng_first_run_done': true,
+        'nextgen_discover_notice_accepted': true,
+        'nextgen_kanban_block_notice': true,
+        'nextgen_recent_models': <String>['gpt-4o'],
+      });
+
+      final backup = await service.export(appVersion: 'test');
+
+      for (final key in <String>[
+        'nextgen_current_connection',
+        'nextgen_last_session.conn-1',
+        'ng_first_run_done',
+        'nextgen_discover_notice_accepted',
+        'nextgen_kanban_block_notice',
+        'nextgen_recent_models',
+      ]) {
+        expect(
+          backup.preferences.containsKey(key),
+          isFalse,
+          reason: '$key is device-local and must not be backed up',
+        );
+      }
+    });
+
+    test(
+      'import restores NextGen settings and applies the look live',
+      () async {
+        // The live look singleton is global; hand it back afterwards.
+        final look = NextGenLook.instance;
+        final savedLook = (
+          look.themeMode,
+          look.accent,
+          look.pureBlack,
+          look.glow,
+        );
+        addTearDown(() {
+          look.themeMode = savedLook.$1;
+          look.accent = savedLook.$2;
+          look.pureBlack = savedLook.$3;
+          look.glow = savedLook.$4;
+        });
+        look.accent = NgAccent.blue;
+        var restyled = 0;
+        void countRestyle() => restyled++;
+        look.addListener(countRestyle);
+        addTearDown(() => look.removeListener(countRestyle));
+
+        final (source, _, _) = await buildService(nextGenUserSettings);
+        final backup = await source.export(appVersion: 'test');
+
+        final (target, _, targetPrefs) = await buildService(<String, Object>{});
+        await target.import(backup, mode: ConfigImportMode.replace);
+
+        expect(targetPrefs.getString('nextgen_accent'), 'violet');
+        expect(targetPrefs.getBool('nextgen_pure_black'), true);
+        expect(targetPrefs.getString('nextgen_history_line_position'), 'left');
+        expect(
+          targetPrefs.getStringList('nextgen_chat_toolbar_actions'),
+          <String>['model', 'microphone'],
+        );
+        expect(
+          targetPrefs.getStringList('nextgen_sidebar_agents_folded.conn-1'),
+          <String>['alpha', 'beta'],
+        );
+        expect(
+          targetPrefs.getBool('nextgen.sidebar.groups_collapsed.conn-1'),
+          true,
+        );
+        // The restored look is live, not just on disk: the theme listens to the
+        // singleton, so the import must push it through.
+        expect(look.accent, NgAccent.violet);
+        expect(restyled, greaterThan(0), reason: 'import must broadcast');
+      },
+    );
+
+    test(
+      'a future backup restores what it knows and defaults the rest',
+      () async {
+        // Forward compatibility: a backup written by a newer Ares may carry
+        // keys this build never heard of and enum values it cannot parse. The
+        // restore must apply everything it understands and fall back to the
+        // defaults for the rest — never reject the whole file.
+        final look = NextGenLook.instance;
+        final savedLook = (
+          look.themeMode,
+          look.accent,
+          look.pureBlack,
+          look.glow,
+        );
+        addTearDown(() {
+          look.themeMode = savedLook.$1;
+          look.accent = savedLook.$2;
+          look.pureBlack = savedLook.$3;
+          look.glow = savedLook.$4;
+        });
+        // Not the default, so the blue assertion below proves the import's
+        // re-read actually ran and fell back on the unknown accent value.
+        look.accent = NgAccent.green;
+
+        final backup = ConfigBackup(
+          createdAt: DateTime.utc(2027),
+          appVersion: '9.9.9',
+          connections: const <SavedConnection>[],
+          preferences: const <String, Object>{
+            'nextgen_pure_black': true,
+            // An accent this build's enum does not contain.
+            'nextgen_accent': 'chartreuse',
+            // A setting that does not exist yet.
+            'nextgen_quantum_mode': true,
+          },
+        );
+
+        final (service, _, targetPrefs) = await buildService(
+          <String, Object>{},
+        );
+        final result = await service.import(
+          backup,
+          mode: ConfigImportMode.merge,
+        );
+
+        expect(targetPrefs.getBool('nextgen_pure_black'), true);
+        expect(targetPrefs.containsKey('nextgen_quantum_mode'), isFalse);
+        expect(result.preferencesApplied, 2);
+        expect(result.preferencesSkipped, 1);
+        // The unparseable accent falls back to the default instead of throwing.
+        expect(look.accent, NgAccent.blue);
+      },
+    );
+
+    test('import reloads the chat toolbar store live', () async {
+      // The toolbar store is memoized per SharedPreferences instance, so an
+      // import that writes the keys without reloading the store leaves the
+      // chat and the settings card showing pre-import values.
+      final (source, _, _) = await buildService(<String, Object>{
+        'nextgen_chat_toolbar_actions': <String>['find', 'usage'],
+        'nextgen_chat_toolbar_customisable': false,
+        'nextgen_chat_toolbar_show_title': false,
+      });
+      final backup = await source.export(appVersion: 'test');
+
+      final (target, _, targetPrefs) = await buildService(<String, Object>{
+        'nextgen_chat_toolbar_actions': <String>['find'],
+      });
+      final store = NgChatToolbarSelection.forPrefs(targetPrefs);
+      expect(store.selected, <String>{'find'});
+      var rebroadcast = 0;
+      void count() => rebroadcast++;
+      store.addListener(count);
+      addTearDown(() => store.removeListener(count));
+
+      await target.import(backup, mode: ConfigImportMode.replace);
+
+      expect(store.selected, <String>{'find', 'usage'});
+      expect(store.customisable, false);
+      expect(store.showTitle, false);
+      expect(rebroadcast, greaterThan(0), reason: 'toolbar must rebroadcast');
+    });
+
+    test('a newer-version file with unreadable entries still parses', () {
+      // The file layer must not reject a whole backup because one preference
+      // uses a type tag this build never saw or carries a mismatched value:
+      // the owner asked for graceful fallback, not a dead file. A newer
+      // version number alone must not refuse the restore either.
+      final backup = ConfigBackup.fromJson(<String, dynamic>{
+        'format': ConfigBackup.format,
+        'version': ConfigBackup.currentVersion + 1,
+        'created_at': '2027-01-01T00:00:00Z',
+        'app_version': '9.9.9',
+        'connections': <Map<String, dynamic>>[],
+        'preferences': <String, dynamic>{
+          'nextgen_pure_black': <String, dynamic>{
+            'type': 'bool',
+            'value': true,
+          },
+          'nextgen_quantum': <String, dynamic>{'type': 'quantum', 'value': 42},
+          'nextgen_mismatch': <String, dynamic>{
+            'type': 'bool',
+            'value': 'not-a-bool',
+          },
+        },
+      });
+
+      expect(backup.preferences['nextgen_pure_black'], true);
+      expect(backup.preferences.containsKey('nextgen_quantum'), isFalse);
+      expect(backup.preferences.containsKey('nextgen_mismatch'), isFalse);
     });
   });
 

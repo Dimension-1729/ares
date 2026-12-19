@@ -168,7 +168,8 @@ final ValueNotifier<bool> nextGenTurnActive = ValueNotifier(false);
 /// sidebar. Default ON; loaded at startup by [NextGenPreferences.load].
 final ValueNotifier<bool> nextGenSidebarAgentsEnabled = ValueNotifier(true);
 
-/// Device-local presentation order; does not change group membership.
+/// Presentation order: groups before individual agents. Backed up with the
+/// other sidebar layout settings; does not change group membership.
 final ValueNotifier<bool> nextGenSidebarGroupsFirst = ValueNotifier(true);
 
 enum NgHistoryLinePosition { right, left, off }
@@ -232,6 +233,10 @@ class NextGenLook extends ChangeNotifier {
     change();
     notifyListeners();
   }
+
+  /// Lets a bulk re-read (a configuration import, for one) broadcast the
+  /// refreshed look after assigning the fields directly.
+  void notifyRestyled() => notifyListeners();
 }
 
 abstract final class NextGenPreferences {
@@ -249,6 +254,8 @@ abstract final class NextGenPreferences {
   static const sidebarAgentsCollapsedKey = 'nextgen_sidebar_agents_collapsed';
   static const sidebarCollapsedAgentsKeyPrefix =
       'nextgen_sidebar_agents_folded.';
+  static const sidebarGroupsCollapsedKeyPrefix =
+      'nextgen.sidebar.groups_collapsed.';
   static const discoverNoticeAcceptedKey = 'nextgen_discover_notice_accepted';
   static const starredModelsKey = 'nextgen_starred_models';
   static const recentModelsKey = 'nextgen_recent_models';

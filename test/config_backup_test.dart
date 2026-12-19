@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hermes_android/core/l10n/service_strings.dart';
 import 'package:hermes_android/core/models/connection.dart';
 import 'package:hermes_android/core/services/config_backup.dart';
 
@@ -147,14 +148,37 @@ void main() {
       );
     });
 
-    test('rejects a payload from a newer, unknown backup version', () {
+    test('accepts a payload from a newer backup version', () {
+      // A newer version number alone must not refuse the restore: unknown
+      // entries are skipped, so an older build still restores what it knows.
       final json = sampleBackup().toJson();
       json['version'] = ConfigBackup.currentVersion + 1;
 
-      expect(
-        () => ConfigBackup.fromJson(json),
-        throwsA(isA<ConfigBackupException>()),
-      );
+      final backup = ConfigBackup.fromJson(json);
+
+      expect(backup.connections.length, sampleBackup().connections.length);
+    });
+
+    test('rejects a payload with an unusable version marker', () {
+      // A missing or non-positive marker is damage, not a newer build:
+      // the wording must not blame a newer version for an unreadable file.
+      final zero = sampleBackup().toJson();
+      zero['version'] = 0;
+      final missing = sampleBackup().toJson();
+      missing.remove('version');
+
+      for (final json in [zero, missing]) {
+        expect(
+          () => ConfigBackup.fromJson(json),
+          throwsA(
+            isA<ConfigBackupException>().having(
+              (e) => e.message,
+              'message',
+              serviceStrings.rel_svc_backup_damaged_unreadable,
+            ),
+          ),
+        );
+      }
     });
 
     test(

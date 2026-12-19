@@ -833,7 +833,8 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
   String? _foldConnection;
 
   String get _groupsFoldKey =>
-      'nextgen.sidebar.groups_collapsed.${widget.model.scope.connection.id}';
+      '${NextGenPreferences.sidebarGroupsCollapsedKeyPrefix}'
+      '${widget.model.scope.connection.id}';
 
   void _loadGroupsFold() {
     final id = widget.model.scope.connection.id;

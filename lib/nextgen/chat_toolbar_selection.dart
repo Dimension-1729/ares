@@ -50,6 +50,18 @@ class NgChatToolbarSelection extends ChangeNotifier {
   static NgChatToolbarSelection forPrefs(SharedPreferences prefs) =>
       _stores[prefs] ??= NgChatToolbarSelection(prefs);
 
+  /// Re-reads the three keys after a bulk write (a configuration import) so
+  /// the memoized store does not keep serving pre-import values.
+  static void reload(SharedPreferences prefs) => _stores[prefs]?._reload();
+
+  void _reload() {
+    _confirmed = parse(prefs.get(NextGenPreferences.chatToolbarActionsKey));
+    _selected = _confirmed;
+    _customisable = NextGenPreferences.chatToolbarCustomisable(prefs);
+    _showTitle = NextGenPreferences.chatToolbarShowTitle(prefs);
+    notifyListeners();
+  }
+
   /// Minimum width the chat title keeps before optional icons are placed.
   static const titleReserve = 120.0;
 

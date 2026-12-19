@@ -111,9 +111,13 @@ class ConfigBackup {
       );
     }
     final version = json['version'];
-    if (version is! int || version < 1 || version > currentVersion) {
+    // A newer version number alone must not refuse the restore: unknown
+    // entries are skipped during parsing, so an older build restores
+    // everything it understands from a newer file. A missing or non-positive
+    // marker is damage, not a newer build, so it reads as an unreadable file.
+    if (version is! int || version < 1) {
       throw ConfigBackupException(
-        serviceStrings.rel_svc_backup_newer_version_cannot_import,
+        serviceStrings.rel_svc_backup_damaged_unreadable,
       );
     }
 
@@ -153,10 +157,7 @@ class ConfigBackup {
         appVersion: (json['app_version'] as String?) ?? 'unknown',
         connections: connections,
         clientCertificates: certificates,
-        preferences: rawPreferences.map(
-          (key, value) =>
-              MapEntry(key, _preferenceFromJson(value as Map<String, dynamic>)),
-        ),
+        preferences: _preferencesFromJson(rawPreferences),
       );
     } on ConfigBackupException {
       rethrow;
@@ -256,7 +257,20 @@ class ConfigBackup {
     );
   }
 
-  static Object _preferenceFromJson(Map<String, dynamic> entry) {
+  /// Parses preferences one by one: an entry with an unknown type tag or a
+  /// mismatched value is dropped rather than fatal, so a backup written by a
+  /// newer build still restores everything this one understands.
+  static Map<String, Object> _preferencesFromJson(Map<String, dynamic> raw) {
+    final parsed = <String, Object>{};
+    raw.forEach((key, value) {
+      if (value is! Map) return;
+      final entry = _preferenceFromJson(Map<String, dynamic>.from(value));
+      if (entry != null) parsed[key] = entry;
+    });
+    return parsed;
+  }
+
+  static Object? _preferenceFromJson(Map<String, dynamic> entry) {
     final type = entry['type'];
     final value = entry['value'];
     switch (type) {
@@ -273,14 +287,12 @@ class ConfigBackup {
         if (value is String) return value;
         break;
       case 'string_list':
-        if (value is List) {
-          return value.map((item) => item as String).toList();
+        if (value is List && value.every((item) => item is String)) {
+          return value.cast<String>();
         }
         break;
     }
-    throw ConfigBackupException(
-      serviceStrings.rel_svc_backup_damaged_unreadable,
-    );
+    return null;
   }
 }
 
