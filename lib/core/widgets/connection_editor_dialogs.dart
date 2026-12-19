@@ -210,6 +210,8 @@ Future<bool> showApiKeyUpdateDialog(
                       error = null;
                     });
                     try {
+                      // Same route as the connection's real calls: a
+                      // tailnet connection is probed through its tailnet.
                       final client = ApiClient(
                         baseUrl: connection.baseUrl,
                         apiKey: key,
@@ -217,9 +219,14 @@ Future<bool> showApiKeyUpdateDialog(
                         gatewayProfile: connection.gatewayProfile,
                         clientCertificate: connection.clientCertificate,
                         customHeaders: connection.customHeaders,
+                        httpClient: ApiClient.transportFor(connection),
                       );
-                      final result = await client.checkHealth();
-                      client.close();
+                      final ApiHealthCheckResult result;
+                      try {
+                        result = await client.checkHealth();
+                      } finally {
+                        client.close();
+                      }
                       if (!ctx.mounted) return;
                       if (result.isHealthy) {
                         await connManager.updateApiKey(connection.id, key);
@@ -448,11 +455,17 @@ Future<bool> showDashboardAuthDialog(
                         baseUrl: connection.baseUrl,
                         apiKey: connection.apiKey,
                         pathPrefix: gatewayPrefix,
+                        gatewayProfile: connection.gatewayProfile,
                         clientCertificate: connection.clientCertificate,
                         customHeaders: connection.customHeaders,
+                        httpClient: ApiClient.transportFor(connection),
                       );
-                      final result = await apiClient.checkHealth();
-                      apiClient.close();
+                      final ApiHealthCheckResult result;
+                      try {
+                        result = await apiClient.checkHealth();
+                      } finally {
+                        apiClient.close();
+                      }
                       if (!ctx.mounted) return;
                       if (!result.isHealthy) {
                         setDialogState(() {
@@ -1053,8 +1066,12 @@ class _LegacyConnectionEditorDialogState
         clientCertificate: clientCertificate,
         customHeaders: parsedHeaders.headers,
       );
-      final result = await client.checkHealth();
-      client.close();
+      final ApiHealthCheckResult result;
+      try {
+        result = await client.checkHealth();
+      } finally {
+        client.close();
+      }
       if (!mounted) return;
       if (!result.isHealthy) {
         setState(() {

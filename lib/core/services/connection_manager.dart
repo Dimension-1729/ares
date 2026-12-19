@@ -1909,15 +1909,20 @@ class ApiClient {
       gatewayProfile: connection.gatewayProfile,
       clientCertificate: connection.clientCertificate,
       customHeaders: connection.customHeaders,
-      httpClient:
-          httpClient ??
-          (connection.tailnetEnabled
-              ? TailnetRuntime.factoryForConnection(
-                  connection,
-                ).createRestClient(connection.clientCertificate)
-              : null),
+      httpClient: httpClient ?? transportFor(connection),
     );
   }
+
+  /// The HTTP transport [forConnection] uses for [connection]: the tailnet's
+  /// REST client when the connection routes through its tailnet, otherwise
+  /// null (the default non-pooling client). Editors that probe a changed
+  /// key or prefix use it so the probe takes the same route as real calls.
+  static http.Client? transportFor(SavedConnection connection) =>
+      connection.tailnetEnabled
+      ? TailnetRuntime.factoryForConnection(
+          connection,
+        ).createRestClient(connection.clientCertificate)
+      : null;
 
   /// Builds a client that does not pool keep-alive sockets.
   ///
@@ -3993,8 +3998,9 @@ class DashboardClient {
       final streamed = await _http
           .send(request)
           .timeout(ApiClient.requestTimeout);
-      res = await http.Response.fromStream(streamed)
-          .timeout(ApiClient.requestTimeout);
+      res = await http.Response.fromStream(
+        streamed,
+      ).timeout(ApiClient.requestTimeout);
     } else {
       final request = http.Request('GET', uri)
         ..followRedirects = false
