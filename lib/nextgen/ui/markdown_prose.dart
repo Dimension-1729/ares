@@ -59,6 +59,21 @@ class NgMarkdownProse extends StatelessWidget {
           'agentmention': AgentMentionBuilder(onAgentMention ?? (_) {}),
       },
       selectable: false,
+      // Issue #595: the default list marker is its own one-character Text, so
+      // under the transcript SelectionArea the bullet/number glyph joins the
+      // selection region and leaks into copies ("•bullet one•bullet two").
+      // Rendering markers with selection disabled keeps copied text clean.
+      bulletBuilder: (params) => SelectionContainer.disabled(
+        child: Text(
+          params.style == BulletStyle.unorderedList
+              ? '•'
+              : '${params.index + 1}.',
+          textAlign: params.style == BulletStyle.unorderedList
+              ? TextAlign.center
+              : TextAlign.right,
+          style: NgType.body.copyWith(color: c.text),
+        ),
+      ),
       sizedImageBuilder: (image) => externalEmbed(
         context,
         uri: '${image.uri}',
