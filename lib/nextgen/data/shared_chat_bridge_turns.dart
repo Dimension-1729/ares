@@ -501,8 +501,9 @@ final class _SharedBotTurns {
     final users = owner.items.whereType<NgUserItem>().toList(growable: false);
     for (var i = 0; i < users.length; i++) {
       final submission = users[i].submissionId;
-      if (submission != null)
+      if (submission != null) {
         userIndexBySubmission.putIfAbsent(submission, () => i);
+      }
       final row = users[i].rowId;
       if (row != null) userIndexByRow.putIfAbsent(row, () => i);
     }
