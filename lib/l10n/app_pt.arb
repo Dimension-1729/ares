@@ -10391,6 +10391,7 @@
   "room_tasks_action_failed": "Não funcionou. Nada foi alterado.",
   "whats_new_550_group_tasks": "Tarefas do grupo: toque no botão de tarefas no topo de uma conversa de grupo para ver cada tarefa e quem a tem. As tarefas bloqueadas aparecem a vermelho, e pode responder e desbloqueá-las ali mesmo. Também pode atribuir ou reatribuir agentes.",
   "whats_new_551_tailscale": "Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, por isso tentar de novo já não precisa de uma nova chave de autenticação. A ligação também se mantém com o Ares em segundo plano, e uma chave recusada passa a ser indicada.",
+  "whats_new_556_groups_models": "Os grupos abrem sem esperar por detalhes opcionais e as mensagens aceites aparecem logo. Introduza um ID de modelo personalizado em ambos os seletores. Inclui conversas por projeto, anexos em fila e cópia das definições.",
   "whats_new_555_reliability": "Envie mensagens e prepare logo o próximo rascunho, com recuperação mais segura após recusas. Relatórios de processos discretos, apresentação incremental e menos notificações repetidas; as funcionalidades anteriores mantêm-se.",
   "whats_new_554_commands": "Comandos com barra: /discard resolve turnos perdidos durante o reinício do Hermes sem os reenviar, /queue usa a fila partilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.",
   "@whats_new_554_commands": {

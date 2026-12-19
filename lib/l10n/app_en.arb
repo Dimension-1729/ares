@@ -17784,6 +17784,8 @@
   "@whats_new_551_tailscale": {
     "description": "What's New 5.5.1 (phones and tablets with built-in Tailscale only): a failed first server check keeps the device's tailnet identity so a retry needs no new auth key; the connection stays up in the background; a refused key is reported. Keep 'Tailscale', 'tailnet' and 'Ares' untranslated. Do not name any operating system or store."
   },
+  "whats_new_556_groups_models": "Group chats open without waiting for optional details, and accepted messages appear immediately. Enter a custom model ID in either picker style. Also includes project-grouped chats, queued attachments and settings backup.",
+  "@whats_new_556_groups_models": {"description": "What is new in 5.5.6: responsive groups, receipt-confirmed messages, custom model entry and changes since 5.5.5."},
   "whats_new_555_reliability": "Send prompts without waiting to prepare your next draft, with safer recovery after refusals. Quieter process reports, incremental chat rendering and fewer repeated notifications; all earlier features remain.",
   "@whats_new_555_reliability": {
     "description": "What’s New 5.5.5: immediate composer handoff, safe refusal restore, quiet process reports, incremental rendering and notification deduplication. Do not name another platform or store."

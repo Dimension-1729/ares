@@ -23072,6 +23072,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.';
 
   @override
+  String get whats_new_556_groups_models =>
+      'Group chats open without waiting for optional details, and accepted messages appear immediately. Enter a custom model ID in either picker style. Also includes project-grouped chats, queued attachments and settings backup.';
+
+  @override
   String get whats_new_555_reliability =>
       'Send prompts without waiting to prepare your next draft, with safer recovery after refusals. Quieter process reports, incremental chat rendering and fewer repeated notifications; all earlier features remain.';
 
@@ -23403,4 +23407,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ng_no_project => 'No project';
+
+  @override
+  String get ng_custom_model => 'Custom model';
+
+  @override
+  String get ng_custom_model_hint => 'Use a model ID the list doesn\'t show.';
+
+  @override
+  String get ng_custom_model_provider => 'Provider';
+
+  @override
+  String get ng_custom_model_id => 'Model ID';
+
+  @override
+  String get ng_custom_model_use => 'Use model';
 }

@@ -76,8 +76,8 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
             self.assertTrue((directory / f"{historical}.txt").is_file())
 
     def test_stable_readme_targets_and_full_scope_notes(self):
-        self.assertEqual(self.version, "5.5.5")
-        self.assertEqual(self.base, 6066)
+        self.assertEqual(self.version, "5.5.6")
+        self.assertEqual(self.base, 6067)
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Hermes Android", readme)
         self.assertIn("base build", readme)
@@ -86,9 +86,9 @@ class ReleaseCandidateMaterialsTest(unittest.TestCase):
         self.assertIn("f-droid.org", readme.lower())
         self.assertIn(f"docs/releases/{self.version}.md", readme)
         self.assertIn(f"## What's new in v{self.version}", readme)
+        self.assertIn("## What's new in v5.5.5", readme)
         self.assertIn("## What's new in v5.5.4", readme)
-        self.assertIn("## What's new in v5.5.3", readme)
-        self.assertNotIn("## What's new in v5.5.2", readme)
+        self.assertNotIn("## What's new in v5.5.3", readme)
         patch_notes_path = ROOT / f"docs/releases/{self.version}.md"
         self.assertTrue(patch_notes_path.is_file(), f"Missing {patch_notes_path}")
         patch_notes = patch_notes_path.read_text()

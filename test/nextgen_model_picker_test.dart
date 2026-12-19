@@ -491,7 +491,7 @@ void main() {
     client.close();
   });
 
-  testWidgets('NextGen pinned model missing from inventory adds no row', (
+  testWidgets('NextGen unlisted current model stays selectable as custom', (
     tester,
   ) async {
     final client = pickerClient(
@@ -530,7 +530,11 @@ void main() {
 
     expect(inSheet(find.text('chat-a')), findsOneWidget);
     await scrollSheetToEnd(tester);
-    expect(inSheetAll(find.text('gone-model')), findsNothing);
+    expect(inSheetAll(find.text('gone-model')), findsOneWidget);
+    expect(
+      inSheetAll(find.byKey(const ValueKey('ng-model-custom-current'))),
+      findsOneWidget,
+    );
     expect(inSheetAll(find.text('hidden-model')), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
@@ -696,55 +700,67 @@ void main() {
     client.close();
   });
 
-  testWidgets('NextGen pinned pair moved out of its provider shows no row', (
-    tester,
-  ) async {
-    final client = pickerClient(
-      () => {
-        'providers': [
-          {
-            'slug': 'custom:halogen',
-            'name': 'Halogen',
-            'models': ['chat-a'],
-            'is_user_defined': true,
-            'is_current': true,
-          },
-          {
-            'slug': 'nous',
-            'name': 'Nous',
-            'models': ['moved-model'],
-            'is_user_defined': false,
-            'is_current': false,
-          },
-        ],
-      },
-    );
-    final dashboard = DashboardClient(
-      host: '10.0.0.5',
-      proxied: true,
-      httpClient: client,
-    );
-    final gateway = NextGenGateway(_connection(), dashboard: dashboard);
-    final prefs = await SharedPreferences.getInstance();
-    final chat = NgChatController(gateway, sessionId: 'stored');
-    // Pinned to (custom:halogen, moved-model), but halogen no longer offers
-    // it — the exact pair is absent, so no row is synthesized and the other
-    // provider's copy is NOT shown under the pinned provider's name.
-    chat.model = 'moved-model';
-    chat.provider = 'custom:halogen';
-    await tester.pumpWidget(_app(chat, gateway, ConnectionManager(prefs)));
-    await tester.pump(const Duration(milliseconds: 300));
-    await openNgPicker(tester);
+  testWidgets(
+    'NextGen unlisted current pair keeps its provider, not a namesake',
+    (tester) async {
+      final client = pickerClient(
+        () => {
+          'providers': [
+            {
+              'slug': 'custom:halogen',
+              'name': 'Halogen',
+              'models': ['chat-a'],
+              'is_user_defined': true,
+              'is_current': true,
+            },
+            {
+              'slug': 'nous',
+              'name': 'Nous',
+              'models': ['moved-model'],
+              'is_user_defined': false,
+              'is_current': false,
+            },
+          ],
+        },
+      );
+      final dashboard = DashboardClient(
+        host: '10.0.0.5',
+        proxied: true,
+        httpClient: client,
+      );
+      final gateway = NextGenGateway(_connection(), dashboard: dashboard);
+      final prefs = await SharedPreferences.getInstance();
+      final chat = NgChatController(gateway, sessionId: 'stored');
+      // Pinned to (custom:halogen, moved-model), but halogen no longer offers
+      // it. Retain the current custom pair, without borrowing the other
+      // provider's copy or revealing that hidden provider's models.
+      chat.model = 'moved-model';
+      chat.provider = 'custom:halogen';
+      await tester.pumpWidget(_app(chat, gateway, ConnectionManager(prefs)));
+      await tester.pump(const Duration(milliseconds: 300));
+      await openNgPicker(tester);
 
-    expect(inSheet(find.text('chat-a')), findsOneWidget);
-    await scrollSheetToEnd(tester);
-    expect(inSheetAll(find.text('moved-model')), findsNothing);
+      expect(inSheet(find.text('chat-a')), findsOneWidget);
+      await scrollSheetToEnd(tester);
+      expect(inSheetAll(find.text('moved-model')), findsOneWidget);
+      final custom = inSheetAll(
+        find.byKey(const ValueKey('ng-model-custom-current')),
+      );
+      expect(
+        find.descendant(of: custom, matching: find.text('Halogen')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: custom, matching: find.text('Nous')),
+        findsNothing,
+      );
 
-    await tester.pumpWidget(const SizedBox());
-    chat.dispose();
-    gateway.dispose();
-    client.close();
-  });
+      await tester.pumpWidget(const SizedBox());
+      chat.dispose();
+      gateway.dispose();
+      client.close();
+    },
+  );
 
   testWidgets('NextGen assistant reply exposes the AI output report action', (
     tester,

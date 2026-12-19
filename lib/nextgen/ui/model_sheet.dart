@@ -859,6 +859,18 @@ class _ModelSheetState extends State<_ModelSheet> {
                   fillColor: c.input,
                   prefixIcon: const Icon(Icons.search, size: 20),
                   hintText: ngL.ng_search_models,
+                  suffixIcon: customProviders.isEmpty
+                      ? null
+                      : IconButton(
+                          key: const ValueKey('ng-model-custom'),
+                          tooltip: ngL.ng_custom_model,
+                          onPressed: _switching
+                              ? null
+                              : () => _enterCustomModel(
+                                  shownProviders ?? const [],
+                                ),
+                          icon: const Icon(Icons.edit_outlined),
+                        ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(NgRadii.full),
                     borderSide: BorderSide.none,
@@ -905,19 +917,6 @@ class _ModelSheetState extends State<_ModelSheet> {
                         ),
                       ),
                   ],
-                ),
-              ),
-            if (customProviders.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
-                child: NgRow(
-                  key: const ValueKey('ng-model-custom'),
-                  icon: Icons.edit_outlined,
-                  title: ngL.ng_custom_model,
-                  subtitle: ngL.ng_custom_model_hint,
-                  onTap: _switching
-                      ? null
-                      : () => _enterCustomModel(shownProviders ?? const []),
                 ),
               ),
             if (customCurrent != null && matches(customCurrent)) ...[

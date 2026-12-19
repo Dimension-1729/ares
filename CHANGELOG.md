@@ -1,3 +1,12 @@
+## [5.5.6] - 2026-12-20
+
+Prepared as `5.5.6+6067`; unpublished and awaiting physical-device testing and distribution gates.
+
+- **Responsive groups:** conversation history is displayed without waiting for optional roster, capability or migration details. Initial loads and periodic refreshes share one request flight, with one trailing refresh rather than superseding each other.
+- **Immediate sent-message feedback:** a matching positive group-send receipt displays the message immediately, even while history is slow or persistence is lagging. Canonical history replaces it by exact event ID; unknown or refused sends do not manufacture a delivered bubble or resend automatically.
+- **Custom models in both picker styles:** use the pencil control in the list search field or wheel header, select a configured provider and type the model ID. Blank entry and Cancel change nothing; selection uses the existing model-switch path.
+- **Also since 5.5.5:** group the chat list by project folder, use local `/steer` on busy sessions and queue attachments, and back up NextGen settings with live restoration.
+
 ## [5.5.5] - 2026-12-19
 
 Prepared for every platform as `5.5.5+6066`; pending CI, builds and store gates. Covers all changes since published 5.5.4 and retains its complete release ancestry and every prior feature.

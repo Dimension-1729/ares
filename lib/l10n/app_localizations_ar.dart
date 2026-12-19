@@ -23054,6 +23054,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'Tailscale المدمج: إذا فشل الفحص الأول لخادمك، يحتفظ Ares بمكان هذا الجهاز في شبكتك، فلا تحتاج إعادة المحاولة إلى مفتاح مصادقة جديد. ويبقى الاتصال قائمًا أيضًا أثناء عمل Ares في الخلفية، وتظهر رسالة واضحة عند رفض مفتاح المصادقة.';
 
   @override
+  String get whats_new_556_groups_models =>
+      'تفتح المحادثات الجماعية دون انتظار التفاصيل الاختيارية وتظهر الرسائل المقبولة فورًا. أدخل معرّف نموذج مخصصًا في كلا نمطي الاختيار. يتضمن أيضًا تجميع المحادثات حسب المشروع والمرفقات في قائمة الانتظار ونسخ الإعدادات احتياطيًا.';
+
+  @override
   String get whats_new_555_reliability =>
       'أرسل الرسائل وجهّز المسودة التالية فورًا، مع استعادة أكثر أمانًا بعد الرفض. تقارير عمليات أقل إزعاجًا وعرض تدريجي للمحادثة وإشعارات مكررة أقل؛ جميع الميزات السابقة محفوظة.';
 
@@ -23384,4 +23388,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ng_no_project => 'بلا مشروع';
+
+  @override
+  String get ng_custom_model => 'نموذج مخصص';
+
+  @override
+  String get ng_custom_model_hint => 'استخدم معرّف نموذج غير ظاهر في القائمة.';
+
+  @override
+  String get ng_custom_model_provider => 'المزوّد';
+
+  @override
+  String get ng_custom_model_id => 'معرّف النموذج';
+
+  @override
+  String get ng_custom_model_use => 'استخدام النموذج';
 }

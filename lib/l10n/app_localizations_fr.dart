@@ -23481,6 +23481,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tailscale intégré : si la première vérification de votre serveur échoue, Ares conserve la place de cet appareil dans votre tailnet ; réessayer ne demande donc plus de nouvelle clé d’authentification. La connexion reste aussi active quand Ares est en arrière-plan, et une clé refusée est maintenant signalée.';
 
   @override
+  String get whats_new_556_groups_models =>
+      'Les groupes s’ouvrent sans attendre les détails facultatifs et les messages acceptés apparaissent aussitôt. Saisissez un identifiant de modèle dans les deux sélecteurs. Chats par projet, pièces jointes en attente et sauvegarde des réglages inclus.';
+
+  @override
   String get whats_new_555_reliability =>
       'Envoyez un message et préparez aussitôt le brouillon suivant, avec une restauration plus sûre après un refus. Rapports de processus discrets, affichage progressif et moins de notifications répétées ; les fonctions précédentes sont conservées.';
 
@@ -23815,4 +23819,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ng_no_project => 'Aucun projet';
+
+  @override
+  String get ng_custom_model => 'Modèle personnalisé';
+
+  @override
+  String get ng_custom_model_hint =>
+      'Utilisez un identifiant de modèle absent de la liste.';
+
+  @override
+  String get ng_custom_model_provider => 'Fournisseur';
+
+  @override
+  String get ng_custom_model_id => 'Identifiant du modèle';
+
+  @override
+  String get ng_custom_model_use => 'Utiliser le modèle';
 }

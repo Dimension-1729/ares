@@ -46,6 +46,7 @@ String _firstRun552(AppLocalizations l) => l.whats_new_552_first_run;
 String _existing552(AppLocalizations l) => l.whats_new_552_existing;
 String _nous552(AppLocalizations l) => l.whats_new_552_nous;
 String _deleteTasks552(AppLocalizations l) => l.whats_new_552_delete_tasks;
+String _groupsModels556(AppLocalizations l) => l.whats_new_556_groups_models;
 String _reliability555(AppLocalizations l) => l.whats_new_555_reliability;
 String _commands554(AppLocalizations l) => l.whats_new_554_commands;
 String _asksYou550(AppLocalizations l) => l.whats_new_550_asks_you;
@@ -152,6 +153,7 @@ String _fixes500(AppLocalizations l) => l.whats_new_500_fixes;
 String _languages500(AppLocalizations l) => l.whats_new_500_languages;
 
 const List<ReleaseNote> releaseNotes = [
+  ReleaseNote('5.5.6', [ReleaseNoteItem(_groupsModels556)]),
   ReleaseNote('5.5.5', [ReleaseNoteItem(_reliability555)]),
   ReleaseNote('5.5.4', [ReleaseNoteItem(_commands554)]),
   ReleaseNote('5.5.3', [

@@ -193,7 +193,7 @@ void main() {
       final h = await _pump(tester, wheel: false);
       await _open(tester, 'open-chat-sheet');
       expect(_listSheet, findsOneWidget);
-      expect(find.text(ngL.ng_custom_model), findsOneWidget);
+      expect(find.byTooltip(ngL.ng_custom_model), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('ng-model-custom')));
       await _frames(tester, 6);

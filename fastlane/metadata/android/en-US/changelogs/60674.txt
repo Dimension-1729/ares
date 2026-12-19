@@ -1,0 +1,1 @@
+Group chats show conversation history without waiting for optional details, and accepted messages appear immediately while history catches up. Custom model IDs can be entered in both list and wheel pickers. Also includes project-grouped chats, local /steer for busy sessions, queued attachments and NextGen settings backup with live restoration. Earlier features retained.

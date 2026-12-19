@@ -37646,6 +37646,12 @@ abstract class AppLocalizations {
   /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
   String get whats_new_551_tailscale;
 
+  /// What is new in 5.5.6: responsive groups, receipt-confirmed messages, custom model entry and changes since 5.5.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats open without waiting for optional details, and accepted messages appear immediately. Enter a custom model ID in either picker style. Also includes project-grouped chats, queued attachments and settings backup.'**
+  String get whats_new_556_groups_models;
+
   /// What’s New 5.5.5: immediate composer handoff, safe refusal restore, quiet process reports, incremental rendering and notification deduplication. Do not name another platform or store.
   ///
   /// In en, this message translates to:
@@ -38215,6 +38221,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No project'**
   String get ng_no_project;
+
+  /// Model picker (list and wheel): row, button tooltip, dialog title and section heading for entering a model ID by hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom model'**
+  String get ng_custom_model;
+
+  /// Model picker: explains the custom model entry; shown under the row and in the dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a model ID the list doesn\'t show.'**
+  String get ng_custom_model_hint;
+
+  /// Model picker custom entry dialog: label of the provider the typed model runs on.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get ng_custom_model_provider;
+
+  /// Model picker custom entry dialog: label of the model ID text field. Keep 'ID' short.
+  ///
+  /// In en, this message translates to:
+  /// **'Model ID'**
+  String get ng_custom_model_id;
+
+  /// Model picker custom entry dialog: confirm button that picks the typed model.
+  ///
+  /// In en, this message translates to:
+  /// **'Use model'**
+  String get ng_custom_model_use;
 }
 
 class _AppLocalizationsDelegate

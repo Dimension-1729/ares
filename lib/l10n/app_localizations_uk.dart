@@ -23333,6 +23333,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Вбудований Tailscale: якщо перша перевірка сервера не вдалася, Ares зберігає місце цього пристрою у вашій tailnet, тож для повторної спроби більше не потрібен новий ключ автентифікації. З’єднання також зберігається, поки Ares працює у фоні, а про відхилений ключ тепер повідомляється.';
 
   @override
+  String get whats_new_556_groups_models =>
+      'Групові чати відкриваються без очікування необов’язкових даних, а прийняті повідомлення видно одразу. В обох варіантах вибору можна ввести власний ID моделі. Також є групування за проєктами, вкладення в черзі й резервна копія налаштувань.';
+
+  @override
   String get whats_new_555_reliability =>
       'Надсилайте повідомлення й одразу готуйте наступну чернетку; відновлення після відмови стало безпечнішим. Ненав’язливі звіти процесів, поступове відображення чату та менше повторних сповіщень; попередні функції збережено.';
 
@@ -23666,4 +23670,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ng_no_project => 'Без проєкту';
+
+  @override
+  String get ng_custom_model => 'Власна модель';
+
+  @override
+  String get ng_custom_model_hint => 'Укажіть ID моделі, якої немає у списку.';
+
+  @override
+  String get ng_custom_model_provider => 'Провайдер';
+
+  @override
+  String get ng_custom_model_id => 'ID моделі';
+
+  @override
+  String get ng_custom_model_use => 'Використати модель';
 }
