@@ -5,12 +5,10 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.Base64
 import androidx.core.app.NotificationCompat
 import androidx.core.app.Person
 import androidx.core.content.pm.ShortcutInfoCompat
@@ -203,15 +201,10 @@ object AgentBubblesPlugin {
     }
 
     private fun decodeAvatarIcon(context: Context, base64Png: String?): IconCompat {
-        if (!base64Png.isNullOrBlank()) {
-            val bytes = runCatching { Base64.decode(base64Png, Base64.DEFAULT) }.getOrNull()
-            if (bytes != null) {
-                val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                if (bitmap != null) {
-                    return IconCompat.createWithAdaptiveBitmap(bitmap)
-                }
-            }
-        }
+        // Bounded decode (size, dimensions, sampling); anything else falls
+        // back to the launcher icon.
+        val bitmap = AvatarIconDecoder.decode(base64Png)
+        if (bitmap != null) return IconCompat.createWithAdaptiveBitmap(bitmap)
         return IconCompat.createWithResource(context, R.mipmap.ic_launcher)
     }
 

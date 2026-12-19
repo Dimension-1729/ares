@@ -2,6 +2,7 @@
 // thinking and tool rows), status line, inline approval/question panel and the
 // pill composer (model chip, dictation, send/stop, steer or queue while busy).
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import '../../core/bots/agent_activity.dart';
 import '../../core/bots/bot_face_builder.dart';
@@ -15,7 +16,8 @@ import '../../core/services/remote_workspace.dart'
 
 import 'package:file_picker/file_picker.dart';
 import 'package:uuid/uuid.dart';
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb, listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
@@ -861,6 +863,9 @@ class _NgChatViewState extends State<NgChatView>
     nextGenReplyStartInView.addListener(_onChatDisplayPrefChanged);
     CompanionDraft.pending.addListener(_applyCompanionDraft);
     _openDraft();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_recoverLostPicks());
+    });
     _voiceComposer = VoiceComposerController(
       textController: _input,
       adapter:
@@ -1096,6 +1101,9 @@ class _NgChatViewState extends State<NgChatView>
       }
       _promptRecall.editorChanged();
       _openDraft();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_recoverLostPicks());
+      });
       chat.addListener(_onChat);
       chat.agentBrowser.addListener(_onAgentBrowserChanged);
       chat.gatewayHtmlPreview.addListener(_onGatewayHtmlPreviewChanged);
@@ -2093,20 +2101,25 @@ class _NgChatViewState extends State<NgChatView>
     try {
       switch (choice) {
         case 'photos' || 'camera':
-          final images = choice == 'camera'
-              ? [
-                  ?await _imagePicker.pickImage(
-                    source: ImageSource.camera,
+          // Marked for this chat, so a pick that Android loses to an
+          // activity recreation comes back here (and only here).
+          final images = await ImagePickerRecoveryGuard.pickForComposer(
+            owner: _pickerOwner(owner),
+            pick: () async => choice == 'camera'
+                ? [
+                    ?await _imagePicker.pickImage(
+                      source: ImageSource.camera,
+                      imageQuality: 75,
+                      maxWidth: 1600,
+                      maxHeight: 1600,
+                    ),
+                  ]
+                : await _imagePicker.pickMultiImage(
                     imageQuality: 75,
                     maxWidth: 1600,
                     maxHeight: 1600,
                   ),
-                ]
-              : await _imagePicker.pickMultiImage(
-                  imageQuality: 75,
-                  maxWidth: 1600,
-                  maxHeight: 1600,
-                );
+          );
           for (final image in images) {
             final error = await _queueDraft(
               owner: owner,
@@ -2154,6 +2167,59 @@ class _NgChatViewState extends State<NgChatView>
       }
     } catch (e) {
       errors.add(ngL.ng_couldn_t_prepare_that_file(e));
+    } finally {
+      if (mounted) setState(() => _preparing = false);
+    }
+    if (errors.isNotEmpty && mounted) ngToast(context, errors.first);
+  }
+
+  /// The chat a composer photo pick belongs to: connection, profile and
+  /// stored session. A new chat has no stored session yet.
+  static String _pickerOwner(NgChatController owner) => jsonEncode([
+    owner.gateway.connection.id,
+    owner.gateway.profile,
+    owner.storedId,
+  ]);
+
+  /// Android can destroy the activity while the photo picker or camera is
+  /// open; the picked photos then wait in image_picker's lost-data cache.
+  /// They come back through the normal draft preparation, only into the
+  /// chat that opened the picker, and never as a clarification answer.
+  /// Recovered photos are added to the drafts; text is never touched.
+  Future<void> _recoverLostPicks() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    final owner = chat;
+    final List<XFile>? images;
+    try {
+      images = await ImagePickerRecoveryGuard.recoverComposerFor(
+        _pickerOwner(owner),
+        _imagePicker.retrieveLostData,
+      );
+    } catch (_) {
+      return;
+    }
+    if (images == null || images.isEmpty) return;
+    if (!mounted || !identical(owner, chat) || !owner.draftOwnerCurrent) {
+      return;
+    }
+    setState(() => _preparing = true);
+    final errors = <String>[];
+    try {
+      for (final image in images) {
+        if (_slotsLeft <= 0) break;
+        final error = await _queueDraft(
+          owner: owner,
+          () => owner.attachmentService.prepareImage(
+            sourcePath: image.path,
+            displayName: image.name,
+            existingDrafts: List.of(_drafts),
+            mode: AttachmentDraftMode.remoteGateway,
+            maxTotalBytes: maxNextGenAttachmentDraftBytes,
+          ),
+        );
+        if (error != null) errors.add(error);
+        if (!mounted || !identical(owner, chat)) break;
+      }
     } finally {
       if (mounted) setState(() => _preparing = false);
     }

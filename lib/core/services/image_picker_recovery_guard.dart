@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 /// opened for a clarification must never recover into a normal chat draft.
 abstract final class ImagePickerRecoveryGuard {
   static const pendingClarifyKey = 'clarify_image_picker_owner.v1';
+  static const pendingComposerKey = 'composer_image_picker_owner.v1';
   static Future<void>? _tail;
   static String? _activePicker;
 
@@ -87,4 +88,84 @@ abstract final class ImagePickerRecoveryGuard {
     // safer. No attachment preparation or upload occurs for these files.
     return null;
   });
+
+  /// Opens a composer photo or camera picker for [owner] (a chat's identity).
+  /// The marker survives only if Android recreates the activity while the
+  /// picker is open; then [recoverComposerFor] hands the lost result back to
+  /// that same owner alone.
+  static Future<T> pickForComposer<T>({
+    required String owner,
+    required Future<T> Function() pick,
+  }) async {
+    if (_activePicker != null) {
+      throw StateError('An image picker is already open');
+    }
+    final token = const Uuid().v4();
+    final marker = jsonEncode({
+      'purpose': 'composer',
+      'owner': owner,
+      'token': token,
+    });
+    _activePicker = token;
+    try {
+      await _serialized(() async {
+        final prefs = await SharedPreferences.getInstance();
+        if (!await prefs.setString(pendingComposerKey, marker)) {
+          throw StateError('Unable to record the image picker owner');
+        }
+      });
+      return await pick();
+    } finally {
+      try {
+        await _serialized(() async {
+          final prefs = await SharedPreferences.getInstance();
+          if (prefs.getString(pendingComposerKey) == marker) {
+            await prefs.remove(pendingComposerKey);
+          }
+        });
+      } finally {
+        if (_activePicker == token) _activePicker = null;
+      }
+    }
+  }
+
+  /// The photos a composer picker for [owner] lost to an activity
+  /// recreation, or null. Never a clarification's result (that is
+  /// discarded, as [recoverForComposer] does), never another chat's (its
+  /// lost result is left for that chat), and never while a picker is open.
+  /// An empty result keeps the marker: Android may still be copying it.
+  static Future<List<XFile>?> recoverComposerFor(
+    String owner,
+    Future<LostDataResponse> Function() retrieve,
+  ) => _serialized(() async {
+    if (_activePicker != null) return null;
+    final prefs = await SharedPreferences.getInstance();
+    final clarify = prefs.getString(pendingClarifyKey);
+    if (clarify != null) {
+      final response = await retrieve();
+      if (!response.isEmpty && prefs.getString(pendingClarifyKey) == clarify) {
+        await prefs.remove(pendingClarifyKey);
+      }
+      return null;
+    }
+    final marker = prefs.getString(pendingComposerKey);
+    if (marker == null || _ownerOf(marker) != owner) return null;
+    final response = await retrieve();
+    if (response.isEmpty) return null;
+    if (prefs.getString(pendingComposerKey) == marker) {
+      await prefs.remove(pendingComposerKey);
+    }
+    final files = response.files ?? [?response.file];
+    return response.exception != null || files.isEmpty ? null : files;
+  });
+
+  static String? _ownerOf(String marker) {
+    try {
+      final decoded = jsonDecode(marker);
+      if (decoded is Map && decoded['purpose'] == 'composer') {
+        return decoded['owner'] as String?;
+      }
+    } catch (_) {}
+    return null;
+  }
 }
