@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "La commande a été envoyée mais aucune réponse n’est arrivée. Elle est peut-être encore en cours sur la passerelle : elle n’a donc pas été renvoyée et votre brouillon a été conservé.",
   "ng_slash_command_nothing_running": "Rien n’est en cours.",
   "ng_slash_discard": "Abandonner les tours perdus au redémarrage de Hermes pour permettre aux messages en attente de continuer",
+  "ng_slash_queue_usage": "Tapez /queue suivi du message à mettre en file d'attente.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

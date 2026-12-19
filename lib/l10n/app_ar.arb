@@ -1964,6 +1964,7 @@
   "ng_slash_command_delivery_unknown": "أُرسل الأمر لكن لم يصل ردّ. قد يظلّ قيد التنفيذ على البوابة، لذا لم يُرسَل مجددًا واحتفظنا بمسودتك.",
   "ng_slash_command_nothing_running": "لا شيء قيد التنفيذ.",
   "ng_slash_discard": "تجاهل الردود المفقودة عند إعادة تشغيل Hermes حتى تستمر الرسائل في الانتظار",
+  "ng_slash_queue_usage": "اكتب /queue متبوعًا بالرسالة لإضافتها إلى قائمة الانتظار.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

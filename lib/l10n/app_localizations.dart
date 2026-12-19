@@ -8919,6 +8919,12 @@ abstract class AppLocalizations {
   /// **'Drop turns lost when Hermes restarted so queued messages can continue'**
   String get ng_slash_discard;
 
+  /// Usage hint shown when /queue has no message to queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Type /queue followed by the message to queue.'**
+  String get ng_slash_queue_usage;
+
   /// Shown after /discard when this chat has no recovered unknown turns.
   ///
   /// In en, this message translates to:

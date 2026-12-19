@@ -5366,6 +5366,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odrzuć tury utracone podczas ponownego uruchomienia Hermes, aby wiadomości w kolejce mogły kontynuować';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Wpisz /queue, a po nim wiadomość do dodania do kolejki.';
+
+  @override
   String get ng_slash_discard_nothing => 'Nie ma utraconych tur do odrzucenia.';
 
   @override

@@ -5371,6 +5371,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beim Neustart von Hermes verlorene Runden verwerfen, damit wartende Nachrichten fortgesetzt werden können';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Gib /queue gefolgt von der Nachricht ein, die in die Warteschlange soll.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Keine verlorenen Runden zu verwerfen.';
 

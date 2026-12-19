@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "Команда отправлена, но ответ не пришёл. Возможно, она ещё выполняется на шлюзе, поэтому повторно не отправлялась, а черновик сохранён.",
   "ng_slash_command_nothing_running": "Ничего не выполняется.",
   "ng_slash_discard": "Отбросить ходы, потерянные при перезапуске Hermes, чтобы сообщения в очереди могли продолжиться",
+  "ng_slash_queue_usage": "Введите /queue, а затем сообщение, которое нужно поставить в очередь.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

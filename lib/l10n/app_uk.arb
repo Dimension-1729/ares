@@ -1651,6 +1651,7 @@
   "ng_slash_command_delivery_unknown": "Команду надіслано, але відповідь не надійшла. Можливо, вона ще виконується на шлюзі, тому її не надіслано повторно, а чернетку збережено.",
   "ng_slash_command_nothing_running": "Нічого не виконується.",
   "ng_slash_discard": "Відхилити кроки, втрачені після перезапуску Hermes, щоб повідомлення в черзі могли продовжитися",
+  "ng_slash_queue_usage": "Введіть /queue, а потім повідомлення, яке потрібно додати до черги.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

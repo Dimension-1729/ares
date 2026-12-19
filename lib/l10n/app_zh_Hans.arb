@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "命令已发送，但未收到回复。它可能仍在网关上运行，因此没有重新发送，并保留了你的草稿。",
   "ng_slash_command_nothing_running": "当前没有正在运行的任务。",
   "ng_slash_discard": "丢弃 Hermes 重启后丢失的轮次，让排队消息继续",
+  "ng_slash_queue_usage": "输入 /queue 后接要加入队列的消息。",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

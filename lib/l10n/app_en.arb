@@ -2172,6 +2172,10 @@
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },
+  "ng_slash_queue_usage": "Type /queue followed by the message to queue.",
+  "@ng_slash_queue_usage": {
+    "description": "Usage hint shown when /queue has no message to queue."
+  },
   "ng_slash_discard_nothing": "No lost turns need discarding.",
   "@ng_slash_discard_nothing": {
     "description": "Shown after /discard when this chat has no recovered unknown turns."

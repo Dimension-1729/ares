@@ -5358,6 +5358,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Отбросить ходы, потерянные при перезапуске Hermes, чтобы сообщения в очереди могли продолжиться';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Введите /queue, а затем сообщение, которое нужно поставить в очередь.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Нет потерянных ходов, которые нужно отбросить.';
 

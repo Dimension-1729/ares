@@ -5195,6 +5195,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ng_slash_discard => 'Hermes가 재시작될 때 손실된 턴을 버려 대기 중인 메시지를 계속 처리합니다';
 
   @override
+  String get ng_slash_queue_usage => '/queue 뒤에 대기열에 추가할 메시지를 입력하세요.';
+
+  @override
   String get ng_slash_discard_nothing => '버릴 손실된 턴이 없습니다.';
 
   @override

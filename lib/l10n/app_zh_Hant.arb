@@ -1976,6 +1976,7 @@
   "ng_slash_command_delivery_unknown": "指令已傳送，但未收到回覆。它可能仍在閘道上執行，因此沒有重新傳送，並保留了你的草稿。",
   "ng_slash_command_nothing_running": "目前沒有正在執行的任務。",
   "ng_slash_discard": "捨棄 Hermes 重新啟動後遺失的回合，讓佇列訊息繼續",
+  "ng_slash_queue_usage": "輸入 /queue 後接要加入佇列的訊息。",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

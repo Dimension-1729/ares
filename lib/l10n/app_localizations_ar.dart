@@ -5317,6 +5317,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تجاهل الردود المفقودة عند إعادة تشغيل Hermes حتى تستمر الرسائل في الانتظار';
 
   @override
+  String get ng_slash_queue_usage =>
+      'اكتب /queue متبوعًا بالرسالة لإضافتها إلى قائمة الانتظار.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'لا توجد ردود مفقودة تحتاج إلى التجاهل.';
 

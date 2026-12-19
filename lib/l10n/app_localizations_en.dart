@@ -5319,6 +5319,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Drop turns lost when Hermes restarted so queued messages can continue';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Type /queue followed by the message to queue.';
+
+  @override
   String get ng_slash_discard_nothing => 'No lost turns need discarding.';
 
   @override

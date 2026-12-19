@@ -5370,6 +5370,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Descartar turnos perdidos cuando Hermes se reinició para que los mensajes en cola puedan continuar';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Escribe /queue seguido del mensaje que quieres poner en cola.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'No hay turnos perdidos que descartar.';
 

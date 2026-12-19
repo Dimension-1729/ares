@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "명령을 보냈지만 응답이 오지 않았습니다. 게이트웨이에서 아직 실행 중일 수 있으므로 다시 보내지 않았고 초안은 그대로 두었습니다.",
   "ng_slash_command_nothing_running": "실행 중인 작업이 없습니다.",
   "ng_slash_discard": "Hermes가 재시작될 때 손실된 턴을 버려 대기 중인 메시지를 계속 처리합니다",
+  "ng_slash_queue_usage": "/queue 뒤에 대기열에 추가할 메시지를 입력하세요.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

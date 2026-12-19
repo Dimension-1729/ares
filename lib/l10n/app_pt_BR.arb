@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "O comando foi enviado, mas nenhuma resposta chegou. Ele ainda pode estar em execução no gateway, então não foi enviado de novo e seu rascunho foi mantido.",
   "ng_slash_command_nothing_running": "Nada está em execução.",
   "ng_slash_discard": "Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens na fila possam continuar",
+  "ng_slash_queue_usage": "Digite /queue seguido da mensagem para colocar na fila.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

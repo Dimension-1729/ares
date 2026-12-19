@@ -5366,6 +5366,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens em fila possam continuar';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Escreva /queue seguido da mensagem a colocar na fila.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Não há turnos perdidos para descartar.';
 
@@ -29081,6 +29085,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_slash_discard =>
       'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens na fila possam continuar';
+
+  @override
+  String get ng_slash_queue_usage =>
+      'Digite /queue seguido da mensagem para colocar na fila.';
 
   @override
   String get ng_slash_discard_nothing =>

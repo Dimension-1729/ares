@@ -5381,6 +5381,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Abandonner les tours perdus au redémarrage de Hermes pour permettre aux messages en attente de continuer';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Tapez /queue suivi du message à mettre en file d\'attente.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Aucun tour perdu ne doit être abandonné.';
 

@@ -5191,6 +5191,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'Hermes の再起動で失われたターンを破棄し、キュー内のメッセージを続行できるようにします';
 
   @override
+  String get ng_slash_queue_usage => '/queue の後にキューに追加するメッセージを入力してください。';
+
+  @override
   String get ng_slash_discard_nothing => '破棄が必要な失われたターンはありません。';
 
   @override

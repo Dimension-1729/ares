@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "Der Befehl wurde gesendet, aber es kam keine Antwort. Er läuft möglicherweise noch auf dem Gateway, daher wurde er nicht erneut gesendet und dein Entwurf wurde behalten.",
   "ng_slash_command_nothing_running": "Es läuft gerade nichts.",
   "ng_slash_discard": "Beim Neustart von Hermes verlorene Runden verwerfen, damit wartende Nachrichten fortgesetzt werden können",
+  "ng_slash_queue_usage": "Gib /queue gefolgt von der Nachricht ein, die in die Warteschlange soll.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

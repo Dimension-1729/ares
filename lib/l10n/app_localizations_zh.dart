@@ -5084,6 +5084,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ng_slash_discard => '丢弃 Hermes 重启后丢失的轮次，让排队消息继续';
 
   @override
+  String get ng_slash_queue_usage => '输入 /queue 后接要加入队列的消息。';
+
+  @override
   String get ng_slash_discard_nothing => '没有需要丢弃的丢失轮次。';
 
   @override
@@ -27299,6 +27302,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get ng_slash_discard => '丢弃 Hermes 重启后丢失的轮次，让排队消息继续';
+
+  @override
+  String get ng_slash_queue_usage => '输入 /queue 后接要加入队列的消息。';
 
   @override
   String get ng_slash_discard_nothing => '没有需要丢弃的丢失轮次。';
@@ -49518,6 +49524,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ng_slash_discard => '捨棄 Hermes 重新啟動後遺失的回合，讓佇列訊息繼續';
+
+  @override
+  String get ng_slash_queue_usage => '輸入 /queue 後接要加入佇列的訊息。';
 
   @override
   String get ng_slash_discard_nothing => '沒有需要捨棄的遺失回合。';

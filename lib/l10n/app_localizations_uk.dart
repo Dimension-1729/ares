@@ -5351,6 +5351,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Відхилити кроки, втрачені після перезапуску Hermes, щоб повідомлення в черзі могли продовжитися';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Введіть /queue, а потім повідомлення, яке потрібно додати до черги.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Немає втрачених кроків, які потрібно відхилити.';
 

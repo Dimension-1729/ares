@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "El comando se envió, pero no llegó ninguna respuesta. Puede que siga ejecutándose en el gateway, así que no se ha vuelto a enviar y se ha conservado tu borrador.",
   "ng_slash_command_nothing_running": "No hay nada en ejecución.",
   "ng_slash_discard": "Descartar turnos perdidos cuando Hermes se reinició para que los mensajes en cola puedan continuar",
+  "ng_slash_queue_usage": "Escribe /queue seguido del mensaje que quieres poner en cola.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

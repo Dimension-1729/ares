@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "コマンドは送信されましたが、応答がありませんでした。ゲートウェイでまだ実行中の可能性があるため、再送信せず下書きを残しました。",
   "ng_slash_command_nothing_running": "実行中のものはありません。",
   "ng_slash_discard": "Hermes の再起動で失われたターンを破棄し、キュー内のメッセージを続行できるようにします",
+  "ng_slash_queue_usage": "/queue の後にキューに追加するメッセージを入力してください。",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

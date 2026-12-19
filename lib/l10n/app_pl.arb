@@ -2097,6 +2097,7 @@
   "ng_slash_command_delivery_unknown": "Komenda została wysłana, ale nie przyszła odpowiedź. Może nadal działać na gatewayu, więc nie wysłano jej ponownie, a twój szkic został zachowany.",
   "ng_slash_command_nothing_running": "Nic nie jest uruchomione.",
   "ng_slash_discard": "Odrzuć tury utracone podczas ponownego uruchomienia Hermes, aby wiadomości w kolejce mogły kontynuować",
+  "ng_slash_queue_usage": "Wpisz /queue, a po nim wiadomość do dodania do kolejki.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },

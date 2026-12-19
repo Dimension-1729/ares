@@ -55,6 +55,7 @@ import '../../core/composer/composer_drag.dart';
 import '../../core/composer/composer_intake.dart';
 import '../../core/composer/os_intake.dart';
 import '../../core/services/ws_client.dart' show JsonRpcError;
+import '../data/queue_command.dart';
 import '../../core/composer/context_status.dart';
 import '../../core/composer/reference_completion.dart';
 import '../../core/composer/session_mentions.dart';
@@ -315,6 +316,7 @@ class NgChatView extends StatefulWidget {
 
 class _NgChatViewState extends State<NgChatView>
     with WidgetsBindingObserver, TerminalComposerAttachment<NgChatView> {
+  final _queueSubmissionIds = NgQueueSubmissionIds();
   bool _companionLeftDuringTurn = false;
   bool _companionUnread = false;
   bool _toolbarPetFolded = false;
@@ -3084,25 +3086,32 @@ class _NgChatViewState extends State<NgChatView>
           r'^(?:list|edit|rm|move|clear)(?:\s|$)',
           caseSensitive: false,
         ).hasMatch(arg);
+    String? scope;
+    String? prompt;
     try {
       await owner.liveSessionId(create: true);
       final stored = owner.storedId;
       if (!mounted || !identical(owner, widget.chat)) return true;
       if (stored == null) {
-        throw StateError(ngL.composer_command_needs_session);
+        throw NgQueueCommandError(ngL.composer_command_needs_session);
       }
       if (management) {
         _input.clear();
         _openGatewayQueue(owner, stored);
         return true;
       }
-      final prompt = arg.replaceFirst(
+      final text = arg.replaceFirst(
         RegExp(r'^add\s+', caseSensitive: false),
         '',
       );
-      if (prompt.trim().isEmpty) {
-        throw StateError('/queue <prompt>');
+      if (text.trim().isEmpty) {
+        throw NgQueueCommandError(ngL.ng_slash_queue_usage);
       }
+      scope = stored;
+      prompt = text;
+      // One id per unchanged draft: a retry after a lost reply must reuse the
+      // id of the attempt the gateway may already have admitted.
+      final submissionId = _queueSubmissionIds.idFor(stored, text);
       final workspace = owner.gateway.workspace;
       final pane = workspace.pane();
       try {
@@ -3110,20 +3119,29 @@ class _NgChatViewState extends State<NgChatView>
           workspace.route(storedSessionId: stored),
         );
         final queue = await target.busyQueue();
-        await queue.enqueue(prompt, const Uuid().v4());
+        await queue.enqueue(text, submissionId);
       } finally {
         pane.close();
       }
+      _queueSubmissionIds.settle(stored, text);
       if (!mounted || !identical(owner, widget.chat)) return true;
       _input.clear();
       ngToast(context, ngL.ng_sends_it_when_the_turn_finishes);
     } catch (error) {
+      final unknown = isQueueDeliveryUnknown(error);
+      if (!unknown && scope != null && prompt != null) {
+        _queueSubmissionIds.settle(scope, prompt);
+      }
       if (!mounted || !identical(owner, widget.chat)) return true;
       ngToast(
         context,
-        ngL.ng_slash_command_failed(
-          error is JsonRpcError ? error.message : error.toString(),
-        ),
+        unknown
+            ? ngL.ng_slash_command_delivery_unknown
+            : error is NgQueueCommandError
+            ? error.message
+            : ngL.ng_slash_command_failed(
+                error is JsonRpcError ? error.message : error.toString(),
+              ),
       );
     }
     return true;
