@@ -434,41 +434,51 @@ def test_resolution_of_an_unknown_question_names_nothing(env):
     assert "resolves" not in sender.hints[-1]
 
 
-def test_idle_worker_backs_off_and_wakes_at_once_for_new_work(env, monkeypatch):
+def test_idle_worker_preserves_one_second_room_poll_cadence_and_observer_wake(env, monkeypatch):
     activate(env)
     runtime = env.runtime
     passes, waits = [], []
-    ready_after = {"pass": None}
 
     def deliver_one():
         passes.append(len(waits))
         if len(passes) == 4:
-            # An observer in this process records new work while the worker is idle.
             end(env, turn="woken")
-        if len(passes) == 5:
-            # Another process (the dashboard API) writes ready outbox work.
-            ready_after["pass"] = len(passes)
         if len(passes) == 6:
-            runtime.stopping.set()
+            runtime.stop()
         return False
 
     real_wait = runtime.wake.wait
 
     def wait(timeout):
-        waits.append(timeout)
-        return real_wait(0)
+        waits.append((timeout, real_wait(0)))
+        return waits[-1][1]
 
     monkeypatch.setattr(runtime, "deliver_one", deliver_one)
     monkeypatch.setattr(runtime.wake, "wait", wait)
-    monkeypatch.setattr(
-        runtime, "_ready", lambda: ready_after["pass"] is not None and len(passes) == 5
-    )
     runtime.run()
-    # Full passes back off 1 s -> 2 s -> 4 s (waited in 1 s read-only slices);
-    # the observer's wake ends the next wait at its first slice; ready work from
-    # another process is found by the next 1 s read-only check.
-    assert passes == [0, 1, 3, 7, 8, 9]
-    assert all(timeout == 1.0 for timeout in waits)
+    assert passes == [0, 1, 2, 3, 4, 5]
+    assert all(timeout == 1.0 for timeout, _ in waits)
+    assert waits[3][1] is True  # observer wakes immediately
+    assert waits[-1][1] is True  # stop also wakes the idle wait
+
+
+@pytest.mark.parametrize("status", [201, 503, 410])
+def test_policy_revocation_during_send_drops_job_without_revoking_registration(env, status):
+    activate(env)
+    end(env)
+    sender = _HeldSender(status=status)
+    worker = _in_flight(env, sender)
+    try:
+        before = _registration(env)
+        env.config["enabled"] = False
+        env.save()
+    finally:
+        _finish(sender, worker)
+    assert _registration(env) == before
+    [job] = _outbox(env)
+    assert job["done"] == 1
+    assert job["payload"] == ""
+    assert job["lease_token"] is None and job["lease_until"] == 0
 
 
 def test_policy_parse_is_reused_only_for_identical_content(env, monkeypatch):

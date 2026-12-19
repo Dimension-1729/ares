@@ -51,50 +51,10 @@ class Runtime:
         if self.thread and self.thread is not threading.current_thread():
             self.thread.join(timeout=12)
 
-    # The full idle pass (claim under a write lock, prune, group polling) backs off from
-    # 1 s to IDLE_MAX. Between passes a read-only check every IDLE_MIN still finds ready
-    # inbox/outbox work written by another process (the dashboard API's registration
-    # challenges), and this process's observers wake the worker at once, so urgent work
-    # is never delayed by the backoff. Any delivery resets the wait to the floor.
-    IDLE_MIN = 1.0
-    IDLE_MAX = 8.0
-
     def notify(self):
         self.wake.set()
 
-    def _ready(self):
-        """Read-only: is there inbox or deliverable outbox work right now?"""
-        assert self.store is not None and self.inbox is not None
-        try:
-            if self.inbox.peek():
-                return True
-            now = self.store.now()
-            with self.store.connection() as db:
-                return (
-                    db.execute(
-                        "SELECT 1 FROM outbox WHERE done=0 AND next_at<=? AND lease_until<=? "
-                        "LIMIT 1",
-                        (now, now),
-                    ).fetchone()
-                    is not None
-                )
-        except Exception:
-            return True  # unknown: take the full pass rather than risk a delay
-
-    def _idle(self, idle):
-        """Wait up to [idle] seconds; True if woken or work became ready."""
-        waited = 0.0
-        while waited < idle and not self.stopping.is_set():
-            step = min(self.IDLE_MIN, idle - waited)
-            if self.wake.wait(step):
-                return True
-            waited += step
-            if self._ready():
-                return True
-        return False
-
     def run(self):
-        idle = self.IDLE_MIN
         while not self.stopping.is_set():
             try:
                 worked = self.deliver_one()
@@ -116,12 +76,11 @@ class Runtime:
                 # Exception text can contain subscription endpoints/keys: do not log it.
                 logger.warning("mobile-push worker attempt failed")
                 worked = False
-            if worked:
-                idle = self.IDLE_MIN
-                continue
-            woken = self._idle(idle)
-            self.wake.clear()
-            idle = self.IDLE_MIN if woken else min(self.IDLE_MAX, idle * 2)
+            if not worked:
+                # Room polling has no cheap readiness signal. Preserve its
+                # one-second cadence instead of backing it off with the outbox.
+                self.wake.wait(1)
+                self.wake.clear()
 
     def deliver_one(self):
         assert self.store is not None and self.inbox is not None
@@ -204,6 +163,17 @@ class Runtime:
         ).fetchone()
         if not row:
             # Revoked, renewed, cancelled or reclaimed mid-send: their state stands.
+            return
+        registration = db.execute(
+            "SELECT * FROM registrations WHERE installation=?", (row["installation"],)
+        ).fetchone()
+        event = db.execute("SELECT * FROM events WHERE event_id=?", (row["event_id"],)).fetchone()
+        policy = self.profile.policy()
+        if not self._permitted(registration, event, row, policy):
+            db.execute(
+                "UPDATE outbox SET done=1,payload='',lease_token=NULL,lease_until=0 WHERE id=?",
+                (row["id"],),
+            )
             return
         if status in {404, 410}:
             # The push service says this subscription is gone, but only for the endpoint we
