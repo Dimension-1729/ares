@@ -3,6 +3,7 @@ import json
 import sqlite3
 import threading
 
+import pytest
 from conftest import PREFIX, activate, end, pending
 
 from mobile_push.service import Runtime
@@ -271,30 +272,137 @@ def test_deleted_durable_session_is_rechecked_at_send(env):
     )
 
 
-def test_revoke_serialises_with_inflight_send(env):
-    activate(env)
-    end(env)
-    entered = threading.Event()
-    release = threading.Event()
+class _HeldSender(RecordingSender):
+    """Holds the network send until released, then answers [status]."""
 
-    class BlockingSender(RecordingSender):
-        def send(self, *args):
-            entered.set()
-            assert release.wait(2)
-            return super().send(*args)
+    def __init__(self, status=201):
+        super().__init__(status)
+        self.entered = threading.Event()
+        self.release = threading.Event()
 
-    sender = BlockingSender()
+    def send(self, *args):
+        self.entered.set()
+        assert self.release.wait(3)
+        return super().send(*args)
+
+
+def _in_flight(env, sender):
     env.runtime.sender = sender
     worker = threading.Thread(target=env.runtime.deliver_one)
     worker.start()
-    assert entered.wait(2)
-    # Busy is explicit, not a success claiming revocation while send is in flight.
-    assert env.client.delete(PREFIX + "/registrations/phone").status_code == 503
-    release.set()
-    worker.join(2)
+    assert sender.entered.wait(2)
+    return worker
+
+
+def _finish(sender, worker):
+    sender.release.set()
+    worker.join(3)
     assert not worker.is_alive()
+
+
+def _registration(env, installation="phone"):
+    with env.runtime.store.connection() as db:
+        return dict(
+            db.execute(
+                "SELECT * FROM registrations WHERE installation=?", (installation,)
+            ).fetchone()
+        )
+
+
+def _outbox(env):
+    with env.runtime.store.connection() as db:
+        return [dict(row) for row in db.execute("SELECT * FROM outbox ORDER BY id")]
+
+
+def test_revoke_wins_over_an_inflight_send(env):
+    activate(env)
+    end(env)
+    sender = _HeldSender()
+    worker = _in_flight(env, sender)
+    # The send holds no write lock: revoke completes at once.
     assert env.client.delete(PREFIX + "/registrations/phone").status_code == 200
+    revoked = _registration(env)
+    _finish(sender, worker)
+    # The late success resurrects nothing.
+    assert _registration(env) == revoked
+    assert revoked["status"] == "revoked"
+    assert _outbox(env) == []
     assert len(sender.hints) == 1
+
+
+def test_gone_after_a_midsend_renewal_keeps_the_new_subscription(env):
+    activate(env)
+    end(env)
+    sender = _HeldSender(status=410)
+    worker = _in_flight(env, sender)
+    activate(env, registration_nonce="renewed_registration_0123456789")
+    renewed = _registration(env)
+    _finish(sender, worker)
+    after = _registration(env)
+    assert after["status"] == "active"
+    assert after["generation"] == renewed["generation"]
+    assert after["endpoint"] == renewed["endpoint"]
+
+
+def test_gone_for_the_sent_registration_revokes_it(env):
+    activate(env)
+    end(env)
+    sender = _HeldSender(status=410)
+    worker = _in_flight(env, sender)
+    _finish(sender, worker)
+    assert _registration(env)["status"] == "revoked"
+    assert _outbox(env) == []
+
+
+@pytest.mark.parametrize("status", [201, 503, 410])
+def test_a_stale_lease_records_no_outcome(env, status):
+    activate(env)
+    end(env)
+    sender = _HeldSender(status=status)
+    worker = _in_flight(env, sender)
+    # The lease expired mid-send and another worker reclaimed the job.
+    with env.runtime.store.transaction() as db:
+        db.execute("UPDATE outbox SET lease_token='other-worker' WHERE done=0")
+    before = (_registration(env), _outbox(env))
+    _finish(sender, worker)
+    assert (_registration(env), _outbox(env)) == before
+
+
+def test_retry_after_a_transient_failure_keeps_the_job(env):
+    activate(env)
+    end(env)
+    sender = _HeldSender(status=503)
+    worker = _in_flight(env, sender)
+    _finish(sender, worker)
+    [job] = [row for row in _outbox(env) if not row["done"]]
+    assert job["lease_token"] is None and job["lease_until"] == 0
+    assert job["next_at"] > env.runtime.store.now()
+    assert _registration(env)["status"] == "active"
+
+
+def test_one_send_in_flight_per_installation_keeps_order(env):
+    activate(env)
+    end(env, turn="one")
+    end(env, turn="two")
+    store = env.runtime.store
+    policy = env.profile.policy()
+    first = store.claim(policy)
+    assert first is not None
+    # Never the same phone's next hint while its earlier one is in flight.
+    assert store.claim(policy) is None
+    # Another installation is not held up by it.
+    activate(env, installation="tablet", registration_nonce="tablet_registration_0123456789")
+    end(env, turn="three")
+    other = store.claim(policy)
+    assert other is not None and other["installation"] == "tablet"
+    with store.transaction() as db:
+        db.execute(
+            "UPDATE outbox SET done=1,lease_token=NULL,lease_until=0 WHERE id=?",
+            (first["id"],),
+        )
+    following = store.claim(policy)
+    assert following is not None
+    assert following["installation"] == "phone" and following["id"] > first["id"]
 
 
 def test_resolution_hint_names_the_question_it_answers(env):
@@ -324,3 +432,62 @@ def test_resolution_of_an_unknown_question_names_nothing(env):
     assert env.runtime.deliver_one()
     assert sender.hints[-1]["kind"] == "input_resolved"
     assert "resolves" not in sender.hints[-1]
+
+
+def test_idle_worker_backs_off_and_wakes_at_once_for_new_work(env, monkeypatch):
+    activate(env)
+    runtime = env.runtime
+    passes, waits = [], []
+    ready_after = {"pass": None}
+
+    def deliver_one():
+        passes.append(len(waits))
+        if len(passes) == 4:
+            # An observer in this process records new work while the worker is idle.
+            end(env, turn="woken")
+        if len(passes) == 5:
+            # Another process (the dashboard API) writes ready outbox work.
+            ready_after["pass"] = len(passes)
+        if len(passes) == 6:
+            runtime.stopping.set()
+        return False
+
+    real_wait = runtime.wake.wait
+
+    def wait(timeout):
+        waits.append(timeout)
+        return real_wait(0)
+
+    monkeypatch.setattr(runtime, "deliver_one", deliver_one)
+    monkeypatch.setattr(runtime.wake, "wait", wait)
+    monkeypatch.setattr(
+        runtime, "_ready", lambda: ready_after["pass"] is not None and len(passes) == 5
+    )
+    runtime.run()
+    # Full passes back off 1 s -> 2 s -> 4 s (waited in 1 s read-only slices);
+    # the observer's wake ends the next wait at its first slice; ready work from
+    # another process is found by the next 1 s read-only check.
+    assert passes == [0, 1, 3, 7, 8, 9]
+    assert all(timeout == 1.0 for timeout in waits)
+
+
+def test_policy_parse_is_reused_only_for_identical_content(env, monkeypatch):
+    from mobile_push import config as config_module
+
+    parses = []
+    real = config_module.Profile._parse_policy
+
+    def counting(raw, room_revision):
+        parses.append(room_revision)
+        return real(raw, room_revision)
+
+    monkeypatch.setattr(config_module.Profile, "_parse_policy", staticmethod(counting))
+    config_module._POLICY_CACHE.clear()
+    first = env.profile.policy()
+    second = env.profile.policy()
+    assert len(parses) == 1 and second == first
+    # An in-place edit is seen at once, whatever the timestamps say.
+    env.config["enabled"] = False
+    env.save()
+    assert env.profile.policy().enabled is False
+    assert len(parses) == 2
