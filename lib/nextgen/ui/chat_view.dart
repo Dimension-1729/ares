@@ -2173,12 +2173,14 @@ class _NgChatViewState extends State<NgChatView>
     if (errors.isNotEmpty && mounted) ngToast(context, errors.first);
   }
 
-  /// The chat a composer photo pick belongs to: connection, profile and
-  /// stored session. A new chat has no stored session yet.
+  /// The chat a composer photo pick belongs to: connection, profile and the
+  /// controller's stable draft key. A new chat's generated local key prevents
+  /// its lost photos from being consumed by a different new chat, and the key
+  /// stays stable when the first send binds a stored session.
   static String _pickerOwner(NgChatController owner) => jsonEncode([
     owner.gateway.connection.id,
     owner.gateway.profile,
-    owner.storedId,
+    owner.draftKey,
   ]);
 
   /// Android can destroy the activity while the photo picker or camera is

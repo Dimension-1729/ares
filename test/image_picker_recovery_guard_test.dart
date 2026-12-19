@@ -33,7 +33,10 @@ void main() {
       expect(decoded['purpose'], 'clarify');
       expect(decoded['owner'], 'req-1:q-1');
       expect((decoded['token'] as String).isNotEmpty, isTrue);
-      expect(prefs.getString(ImagePickerRecoveryGuard.pendingClarifyKey), isNull);
+      expect(
+        prefs.getString(ImagePickerRecoveryGuard.pendingClarifyKey),
+        isNull,
+      );
     });
 
     test('clears marker even when pick throws', () async {
@@ -47,7 +50,10 @@ void main() {
         throwsStateError,
       );
 
-      expect(prefs.getString(ImagePickerRecoveryGuard.pendingClarifyKey), isNull);
+      expect(
+        prefs.getString(ImagePickerRecoveryGuard.pendingClarifyKey),
+        isNull,
+      );
     });
 
     test('rejects concurrent clarify picker calls with StateError', () async {
@@ -76,33 +82,36 @@ void main() {
       expect(await first, 'first');
     });
 
-    test('recoverForComposer skips retrieval while clarify picker is active', () async {
-      final gate = Completer<void>();
-      final started = Completer<void>();
-      var retrieved = false;
+    test(
+      'recoverForComposer skips retrieval while clarify picker is active',
+      () async {
+        final gate = Completer<void>();
+        final started = Completer<void>();
+        var retrieved = false;
 
-      final pending = ImagePickerRecoveryGuard.pickForClarification<void>(
-        owner: 'req-active:q-1',
-        pick: () async {
-          started.complete();
-          await gate.future;
-        },
-      );
-      await started.future;
+        final pending = ImagePickerRecoveryGuard.pickForClarification<void>(
+          owner: 'req-active:q-1',
+          pick: () async {
+            started.complete();
+            await gate.future;
+          },
+        );
+        await started.future;
 
-      final recovered = await ImagePickerRecoveryGuard.recoverForComposer(
-        () async {
-          retrieved = true;
-          return LostDataResponse(file: XFile('/tmp/photo.png'));
-        },
-      );
+        final recovered = await ImagePickerRecoveryGuard.recoverForComposer(
+          () async {
+            retrieved = true;
+            return LostDataResponse(file: XFile('/tmp/photo.png'));
+          },
+        );
 
-      expect(recovered, isNull);
-      expect(retrieved, isFalse);
+        expect(recovered, isNull);
+        expect(retrieved, isFalse);
 
-      gate.complete();
-      await pending;
-    });
+        gate.complete();
+        await pending;
+      },
+    );
 
     test(
       'recoverForComposer keeps clarify marker when LostDataResponse is empty',
@@ -135,9 +144,7 @@ void main() {
         final prefs = await SharedPreferences.getInstance();
 
         final recovered = await ImagePickerRecoveryGuard.recoverForComposer(
-          () async => LostDataResponse(
-            files: [XFile('/tmp/clarify-lost.png')],
-          ),
+          () async => LostDataResponse(files: [XFile('/tmp/clarify-lost.png')]),
         );
 
         expect(recovered, isNull);
@@ -170,53 +177,59 @@ void main() {
       'token': 't-$owner',
     });
 
-    test('pickForComposer records the owner while picking and clears after',
-        () async {
-      final prefs = await SharedPreferences.getInstance();
-      String? inside;
-      final picked = await ImagePickerRecoveryGuard.pickForComposer<int>(
-        owner: 'chat-a',
-        pick: () async {
-          inside = prefs.getString(ImagePickerRecoveryGuard.pendingComposerKey);
-          return 7;
-        },
-      );
-      expect(picked, 7);
-      final decoded = jsonDecode(inside!) as Map<String, dynamic>;
-      expect(decoded['purpose'], 'composer');
-      expect(decoded['owner'], 'chat-a');
-      expect(
-        prefs.getString(ImagePickerRecoveryGuard.pendingComposerKey),
-        isNull,
-      );
-    });
+    test(
+      'pickForComposer records the owner while picking and clears after',
+      () async {
+        final prefs = await SharedPreferences.getInstance();
+        String? inside;
+        final picked = await ImagePickerRecoveryGuard.pickForComposer<int>(
+          owner: 'chat-a',
+          pick: () async {
+            inside = prefs.getString(
+              ImagePickerRecoveryGuard.pendingComposerKey,
+            );
+            return 7;
+          },
+        );
+        expect(picked, 7);
+        final decoded = jsonDecode(inside!) as Map<String, dynamic>;
+        expect(decoded['purpose'], 'composer');
+        expect(decoded['owner'], 'chat-a');
+        expect(
+          prefs.getString(ImagePickerRecoveryGuard.pendingComposerKey),
+          isNull,
+        );
+      },
+    );
 
-    test('a lost pick comes back to its own chat and clears the marker',
-        () async {
-      SharedPreferences.setMockInitialValues({
-        ImagePickerRecoveryGuard.pendingComposerKey: marker('chat-a'),
-      });
-      final prefs = await SharedPreferences.getInstance();
-      final files = await ImagePickerRecoveryGuard.recoverComposerFor(
-        'chat-a',
-        () async => LostDataResponse(
-          files: [XFile('/tmp/a1.jpg'), XFile('/tmp/a2.jpg')],
-        ),
-      );
-      expect(files?.map((f) => f.path), ['/tmp/a1.jpg', '/tmp/a2.jpg']);
-      expect(
-        prefs.getString(ImagePickerRecoveryGuard.pendingComposerKey),
-        isNull,
-      );
-      // Only once.
-      expect(
-        await ImagePickerRecoveryGuard.recoverComposerFor(
+    test(
+      'a lost pick comes back to its own chat and clears the marker',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          ImagePickerRecoveryGuard.pendingComposerKey: marker('chat-a'),
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final files = await ImagePickerRecoveryGuard.recoverComposerFor(
           'chat-a',
-          () async => fail('retrieved twice'),
-        ),
-        isNull,
-      );
-    });
+          () async => LostDataResponse(
+            files: [XFile('/tmp/a1.jpg'), XFile('/tmp/a2.jpg')],
+          ),
+        );
+        expect(files?.map((f) => f.path), ['/tmp/a1.jpg', '/tmp/a2.jpg']);
+        expect(
+          prefs.getString(ImagePickerRecoveryGuard.pendingComposerKey),
+          isNull,
+        );
+        // Only once.
+        expect(
+          await ImagePickerRecoveryGuard.recoverComposerFor(
+            'chat-a',
+            () async => fail('retrieved twice'),
+          ),
+          isNull,
+        );
+      },
+    );
 
     test('another chat never retrieves (or consumes) the lost pick', () async {
       SharedPreferences.setMockInitialValues({
@@ -263,23 +276,25 @@ void main() {
       );
     });
 
-    test('a clarification result is discarded, never given to a chat',
-        () async {
-      SharedPreferences.setMockInitialValues({
-        ImagePickerRecoveryGuard.pendingClarifyKey:
-            '{"purpose":"clarify","owner":"q","token":"t"}',
-      });
-      final prefs = await SharedPreferences.getInstance();
-      final files = await ImagePickerRecoveryGuard.recoverComposerFor(
-        'chat-a',
-        () async => LostDataResponse(files: [XFile('/tmp/clarify.png')]),
-      );
-      expect(files, isNull);
-      expect(
-        prefs.getString(ImagePickerRecoveryGuard.pendingClarifyKey),
-        isNull,
-      );
-    });
+    test(
+      'a clarification result is discarded, never given to a chat',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          ImagePickerRecoveryGuard.pendingClarifyKey:
+              '{"purpose":"clarify","owner":"q","token":"t"}',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final files = await ImagePickerRecoveryGuard.recoverComposerFor(
+          'chat-a',
+          () async => LostDataResponse(files: [XFile('/tmp/clarify.png')]),
+        );
+        expect(files, isNull);
+        expect(
+          prefs.getString(ImagePickerRecoveryGuard.pendingClarifyKey),
+          isNull,
+        );
+      },
+    );
 
     test('nothing is recovered while a picker is open', () async {
       final gate = Completer<void>();
