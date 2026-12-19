@@ -178,17 +178,17 @@ void main() {
       final q = await a.target.busyQueue();
       peer.holdMethod = 'prompt.submit';
       peer.dropHeldReply = true;
-      final lost = q.enqueue(text, ids.idFor(QueueLedger.sid, text));
+      // Observe failure immediately: socket.close may deliver it before we await.
+      final lost = q
+          .enqueue(text, ids.idFor(QueueLedger.sid, text))
+          .then<Object?>((_) => null, onError: (Object error) => error);
       await peer.held.future;
       expect(ledger.rows.single['input_id'], 'queue-logical-1');
       await peer.sockets.single.close();
       peer.release.complete();
-      Object? failure;
-      try {
-        await lost;
-      } catch (error) {
-        failure = error;
-      }
+      // Let disconnect errors arrive before the later result inspection.
+      await Future<void>.delayed(Duration.zero);
+      final failure = await lost;
       expect(failure, isA<WorkspaceException>());
       expect(isQueueDeliveryUnknown(failure!), isTrue);
 
