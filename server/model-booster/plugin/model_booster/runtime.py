@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import copy
 import fcntl
+import ipaddress
 import json
 import os
 import subprocess
@@ -129,9 +130,6 @@ def read_events(limit: int = 50, home: Optional[Path] = None) -> list[dict]:
     return list(reversed(out))
 
 
-_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
-
-
 def _origin(url: str) -> tuple[str, str, Optional[int]]:
     parts = urllib.parse.urlsplit(url)
     default = {"http": 80, "https": 443}.get(parts.scheme.lower())
@@ -140,10 +138,25 @@ def _origin(url: str) -> tuple[str, str, Optional[int]]:
 
 def token_url_allowed(url: str) -> bool:
     """HTTPS anywhere, or plain HTTP only to this machine's loopback."""
-    scheme, host, _ = _origin(url)
+    try:
+        scheme, host, _ = _origin(url)
+    except ValueError:
+        return False
     if scheme == "https" and host:
         return True
-    return scheme == "http" and (host in _LOOPBACK_HOSTS or host.startswith("127."))
+    # urlsplit normalises away some controls. Do not let that turn malformed
+    # plain-HTTP authorities into a trusted loopback endpoint. Scoped IPv6
+    # and escaped/numeric-shorthand hosts are not intended loopback literals.
+    if scheme != "http" or any(ord(c) <= 32 or ord(c) == 127 or c == "\\" for c in url):
+        return False
+    if host == "localhost":
+        return True
+    if "%" in host:
+        return False
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 class _SameOriginAuthRedirects(urllib.request.HTTPRedirectHandler):

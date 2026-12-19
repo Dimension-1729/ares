@@ -46,6 +46,23 @@ class TokenUrlTests(unittest.TestCase):
         for url in refused:
             self.assertFalse(runtime.token_url_allowed(url), url)
 
+    def test_strict_loopback_literals_and_hostnames(self):
+        allowed = ["127.0.0.1", "127.2.3.4", "[::1]", "localhost", "LOCALHOST"]
+        refused = ["127.quota.example", "127.0.0.1.example", "127.evil.invalid",
+                   "127.0.0.999", "127.1", "127.000.000.001", "2130706433",
+                   "0x7f000001", "localhost.example", "localhost.",
+                   "127.0.0.1%2eexample", "127.0.0.1%00.example", "[::1%25eth0]",
+                   "127.0.0.1:bad", "[::1", "",
+                   "127.\n0.0.1", "127.\t0.0.1", " localhost", "127.0.0.1\\evil"]
+        for host in allowed:
+            with self.subTest(host=host):
+                self.assertTrue(runtime.token_url_allowed(f"http://{host}/quota"))
+        for host in refused:
+            with self.subTest(host=host):
+                self.assertFalse(runtime.token_url_allowed(f"http://{host}/quota"))
+        self.assertFalse(runtime.token_url_allowed("http://localhost@quota.example/quota"))
+        self.assertTrue(runtime.token_url_allowed("https://127.quota.example/quota"))
+
     def test_insecure_remote_url_never_sends_the_token(self):
         home = Path(tempfile.mkdtemp(prefix="mb-tok-"))
         self.addCleanup(shutil.rmtree, home, True)
