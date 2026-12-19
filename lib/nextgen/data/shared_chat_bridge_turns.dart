@@ -434,10 +434,12 @@ final class _SharedBotTurns {
       if (!owns() || !actual.supportsShared) return;
       var cursor = null as String?;
       final seen = <String>{};
+      // One profiles.list per refresh, shared by every page it reads.
+      Map<String, dynamic>? roster;
       do {
         final page = await _client().list(cursor: cursor);
         if (!owns() || generation != _generation) return;
-        await _merge(page.jobs);
+        roster = await _merge(page.jobs, roster: roster);
         if (!owns()) return;
         cursor = page.cursor;
         if (cursor != null && !seen.add(cursor)) {
@@ -470,32 +472,61 @@ final class _SharedBotTurns {
     }
   }
 
-  Future<void> _merge(List<NgBridgeJob> jobs) async {
+  /// Merges [jobs] into the view. [roster] is a `profiles.list` result read
+  /// earlier in the same refresh; when null it is read here. Returns the
+  /// roster used, so a paged refresh asks for it once, or null when this
+  /// merge lost its lease.
+  Future<Map<String, dynamic>?> _merge(
+    List<NgBridgeJob> jobs, {
+    Map<String, dynamic>? roster,
+  }) async {
     final owns = _lease();
-    final roster = await owner.gateway.callGuarded('profiles.list', const {
-      'include_sessions': false,
-    }, maySend: owns);
-    if (!owns()) return;
+    final profiles =
+        roster ??
+        await owner.gateway.callGuarded('profiles.list', const {
+          'include_sessions': false,
+        }, maySend: owns);
+    if (!owns()) return null;
+    // Indexes for the lookups below, built once per merge instead of a scan
+    // of every job, entry and chat item for each intent target and job.
+    String pairKey(String source, String target) => '$source\u0000$target';
+    final knownPairs = <String>{
+      for (final j in _jobs.values) pairKey(j.sourceSubmission, j.target),
+      for (final e in parent.entries)
+        if (e.sharedMode && e.sourceSubmission != null)
+          pairKey(e.sourceSubmission!, e.bot.name),
+    };
+    final userIndexBySubmission = <String, int>{};
+    final userIndexByRow = <int, int>{};
+    final users = owner.items.whereType<NgUserItem>().toList(growable: false);
+    for (var i = 0; i < users.length; i++) {
+      final submission = users[i].submissionId;
+      if (submission != null)
+        userIndexBySubmission.putIfAbsent(submission, () => i);
+      final row = users[i].rowId;
+      if (row != null) userIndexByRow.putIfAbsent(row, () => i);
+    }
+    NgUserItem? sourceItemFor(NgBridgeJob job) {
+      final bySubmission = userIndexBySubmission[job.sourceSubmission];
+      final anchor = job.snapshot?.anchorRowId;
+      final byRow = anchor == null ? null : userIndexByRow[anchor];
+      // The first item in chat order that matches either way, as before.
+      final first = bySubmission == null
+          ? byRow
+          : (byRow == null || bySubmission < byRow ? bySubmission : byRow);
+      return first == null ? null : users[first];
+    }
+
     for (final intent in _intents.values) {
       if (intent['mode'] != NgBotTurnMode.serverShared.name) continue;
       final source = intent['source'] ?? intent['logical'];
       final targets = intent['targets'];
       if (source is! String || targets is! List) continue;
       for (final target in targets.whereType<String>()) {
-        if (_jobs.values.any(
-              (j) => j.sourceSubmission == source && j.target == target,
-            ) ||
-            parent.entries.any(
-              (e) =>
-                  e.sharedMode &&
-                  e.sourceSubmission == source &&
-                  e.bot.name == target,
-            )) {
-          continue;
-        }
+        if (knownPairs.contains(pairKey(source, target))) continue;
         final allowed = resolveAgentMentionProfiles(
           '@$target',
-          roster,
+          profiles,
           activeProfile: owner.gateway.profile ?? 'default',
         );
         if (allowed.length != 1) continue;
@@ -511,6 +542,7 @@ final class _SharedBotTurns {
             phase: 'held_unknown',
           )..failure = ngL.ng_shared_unknown,
         );
+        knownPairs.add(pairKey(source, target));
       }
     }
     for (final job in jobs) {
@@ -544,17 +576,10 @@ final class _SharedBotTurns {
       _jobs[job.id] = job;
       final allowed = resolveAgentMentionProfiles(
         '@${job.target}',
-        roster,
+        profiles,
         activeProfile: owner.gateway.profile ?? 'default',
       );
-      final source = owner.items
-          .whereType<NgUserItem>()
-          .where(
-            (u) =>
-                u.submissionId == job.sourceSubmission ||
-                (job.snapshot != null && u.rowId == job.snapshot!.anchorRowId),
-          )
-          .firstOrNull;
+      final source = sourceItemFor(job);
       var entry = parent.entries
           .where(
             (e) =>
@@ -610,10 +635,11 @@ final class _SharedBotTurns {
         } finally {
           _attaching.remove(job.id);
         }
-        if (!owns()) return;
+        if (!owns()) return null;
       }
     }
     if (current) owner._changedNow();
+    return profiles;
   }
 
   Future<Uint8List> attachment(
