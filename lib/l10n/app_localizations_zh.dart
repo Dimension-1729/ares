@@ -21918,6 +21918,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
 
   @override
+  String get whats_new_555_reliability =>
+      '发送消息后即可准备下一份草稿，拒绝后的恢复也更安全。进程报告更简洁，聊天采用增量渲染，重复通知更少；所有原有功能均予保留。';
+
+  @override
   String get whats_new_554_commands =>
       '斜杠命令：/discard 可处理 Hermes 重启期间丢失的轮次且不会重新发送，/queue 使用共享服务器队列；更多编辑器快捷键可打开“清除”、“重试”、“压缩”、“历史记录”、“导出”、“分支”、“回退”和“检查点”。';
 
@@ -44136,6 +44140,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   @override
   String get whats_new_551_tailscale =>
       '内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。';
+
+  @override
+  String get whats_new_555_reliability =>
+      '发送消息后即可准备下一份草稿，拒绝后的恢复也更安全。进程报告更简洁，聊天采用增量渲染，重复通知更少；所有原有功能均予保留。';
 
   @override
   String get whats_new_554_commands =>
@@ -66368,6 +66376,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get whats_new_551_tailscale =>
       '內建 Tailscale：如果首次檢查伺服器失敗，Ares 會保留此裝置在 tailnet 中的位置，因此重試不再需要新的驗證金鑰。Ares 在背景執行時連線也會保持，驗證金鑰遭拒時會明確提示。';
+
+  @override
+  String get whats_new_555_reliability =>
+      '傳送訊息後即可準備下一份草稿，遭拒後的復原也更安全。程序報告更簡潔，聊天採用增量繪製，重複通知更少；所有原有功能均予保留。';
 
   @override
   String get whats_new_554_commands =>

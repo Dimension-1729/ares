@@ -17784,6 +17784,10 @@
   "@whats_new_551_tailscale": {
     "description": "What's New 5.5.1 (phones and tablets with built-in Tailscale only): a failed first server check keeps the device's tailnet identity so a retry needs no new auth key; the connection stays up in the background; a refused key is reported. Keep 'Tailscale', 'tailnet' and 'Ares' untranslated. Do not name any operating system or store."
   },
+  "whats_new_555_reliability": "Send prompts without waiting to prepare your next draft, with safer recovery after refusals. Quieter process reports, incremental chat rendering and fewer repeated notifications; all earlier features remain.",
+  "@whats_new_555_reliability": {
+    "description": "What’s New 5.5.5: immediate composer handoff, safe refusal restore, quiet process reports, incremental rendering and notification deduplication. Do not name another platform or store."
+  },
   "whats_new_554_commands": "Slash commands: /discard resolves turns lost during a Hermes restart without sending them again, /queue uses the shared server queue, and more composer shortcuts open Clear, Retry, Compress, History, Export, Branch, Rewind and Checkpoints.",
   "@whats_new_554_commands": {
     "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."

@@ -22412,6 +22412,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '組み込み Tailscale: サーバーの最初の確認に失敗しても、Ares はこのデバイスの tailnet 上の登録を保持するため、再試行に新しい認証キーは不要になりました。Ares がバックグラウンドにあるときも接続は維持され、認証キーが拒否された場合はその旨が表示されます。';
 
   @override
+  String get whats_new_555_reliability =>
+      '送信後すぐに次の下書きを準備でき、拒否時の復元も安全になりました。プロセス報告を控えめにし、チャットを差分描画し、通知の重複を減らしました。従来の機能はすべて維持されます。';
+
+  @override
   String get whats_new_554_commands =>
       'スラッシュコマンド：/discard は Hermes の再起動中に失われたターンを再送信せずに解決し、/queue は共有サーバーキューを使用します。追加のエディターショートカットで Clear、Retry、Compress、History、Export、Branch、Rewind、Checkpoints を開けます。';
 

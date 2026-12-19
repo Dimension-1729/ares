@@ -23481,6 +23481,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tailscale intégré : si la première vérification de votre serveur échoue, Ares conserve la place de cet appareil dans votre tailnet ; réessayer ne demande donc plus de nouvelle clé d’authentification. La connexion reste aussi active quand Ares est en arrière-plan, et une clé refusée est maintenant signalée.';
 
   @override
+  String get whats_new_555_reliability =>
+      'Envoyez un message et préparez aussitôt le brouillon suivant, avec une restauration plus sûre après un refus. Rapports de processus discrets, affichage progressif et moins de notifications répétées ; les fonctions précédentes sont conservées.';
+
+  @override
   String get whats_new_554_commands =>
       'Commandes barre oblique : /discard résout les tours perdus lors du redémarrage de Hermes sans les renvoyer, /queue utilise la file partagée du serveur, et d’autres raccourcis de l’éditeur ouvrent Clear, Retry, Compress, History, Export, Branch, Rewind et Checkpoints.';
 

@@ -10391,6 +10391,7 @@
   "room_tasks_action_failed": "Não funcionou. Nada foi alterado.",
   "whats_new_550_group_tasks": "Tarefas do grupo: toque no botão de tarefas no topo de um chat em grupo para ver cada tarefa e quem está com ela. As tarefas bloqueadas aparecem em vermelho, e você pode responder e desbloqueá-las ali mesmo. Também é possível atribuir ou reatribuir agentes.",
   "whats_new_551_tailscale": "Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, então tentar de novo não precisa mais de uma nova chave de autenticação. A conexão também continua com o Ares em segundo plano, e uma chave recusada agora é informada.",
+  "whats_new_555_reliability": "Envie mensagens e prepare o próximo rascunho sem esperar, com recuperação mais segura após recusas. Relatórios de processos discretos, renderização incremental e menos notificações repetidas; os recursos anteriores foram mantidos.",
   "whats_new_554_commands": "Comandos com barra: /discard resolve turnos perdidos durante a reinicialização do Hermes sem reenviá-los, /queue usa a fila compartilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.",
   "@whats_new_554_commands": {
     "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."

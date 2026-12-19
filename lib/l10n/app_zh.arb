@@ -10391,6 +10391,7 @@
   "room_tasks_action_failed": "操作未成功。未作任何更改。",
   "whats_new_550_group_tasks": "群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。",
   "whats_new_551_tailscale": "内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。",
+  "whats_new_555_reliability": "发送消息后即可准备下一份草稿，拒绝后的恢复也更安全。进程报告更简洁，聊天采用增量渲染，重复通知更少；所有原有功能均予保留。",
   "whats_new_554_commands": "斜杠命令：/discard 可处理 Hermes 重启期间丢失的轮次且不会重新发送，/queue 使用共享服务器队列；更多编辑器快捷键可打开“清除”、“重试”、“压缩”、“历史记录”、“导出”、“分支”、“回退”和“检查点”。",
   "@whats_new_554_commands": {
     "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."

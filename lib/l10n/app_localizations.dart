@@ -37646,6 +37646,12 @@ abstract class AppLocalizations {
   /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
   String get whats_new_551_tailscale;
 
+  /// What’s New 5.5.5: immediate composer handoff, safe refusal restore, quiet process reports, incremental rendering and notification deduplication. Do not name another platform or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Send prompts without waiting to prepare your next draft, with safer recovery after refusals. Quieter process reports, incremental chat rendering and fewer repeated notifications; all earlier features remain.'**
+  String get whats_new_555_reliability;
+
   /// What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store.
   ///
   /// In en, this message translates to:
