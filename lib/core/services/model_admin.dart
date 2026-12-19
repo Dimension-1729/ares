@@ -333,13 +333,30 @@ class EndpointDraft {
   });
 }
 
+/// Query names that carry a credential, compared after lower-casing and
+/// dropping `-` and `_`, so `api_key`, `api-key`, `apiKey` and `x-api-key`
+/// are all caught while benign names such as `keyword` or `tokenizer` are not.
 const endpointCredentialQueryKeys = <String>{
-  'api_key',
+  'apikey',
+  'xapikey',
   'token',
+  'accesstoken',
+  'authtoken',
+  'idtoken',
+  'refreshtoken',
+  'bearer',
   'key',
   'secret',
+  'clientsecret',
   'password',
+  'passwd',
+  'pwd',
+  'auth',
+  'authorization',
 };
+
+String _normalisedQueryName(String name) =>
+    name.toLowerCase().replaceAll(RegExp(r'[-_]'), '');
 
 /// Query credentials are rejected the same way `user:pass@` is: the draft is
 /// not saved. A query that cannot be decoded is rejected too, because a
@@ -347,7 +364,7 @@ const endpointCredentialQueryKeys = <String>{
 bool endpointQueryHasCredential(Uri uri) {
   try {
     for (final name in uri.queryParameters.keys) {
-      if (endpointCredentialQueryKeys.contains(name.toLowerCase())) {
+      if (endpointCredentialQueryKeys.contains(_normalisedQueryName(name))) {
         return true;
       }
     }
