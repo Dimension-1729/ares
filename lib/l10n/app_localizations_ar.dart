@@ -5317,6 +5317,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تجاهل الردود المفقودة عند إعادة تشغيل Hermes حتى تستمر الرسائل في الانتظار';
 
   @override
+  String get ng_slash_queue_usage =>
+      'اكتب /queue متبوعًا بالرسالة لإضافتها إلى قائمة الانتظار.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'لا توجد ردود مفقودة تحتاج إلى التجاهل.';
 
@@ -23048,6 +23052,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale المدمج: إذا فشل الفحص الأول لخادمك، يحتفظ Ares بمكان هذا الجهاز في شبكتك، فلا تحتاج إعادة المحاولة إلى مفتاح مصادقة جديد. ويبقى الاتصال قائمًا أيضًا أثناء عمل Ares في الخلفية، وتظهر رسالة واضحة عند رفض مفتاح المصادقة.';
+
+  @override
+  String get whats_new_555_reliability =>
+      'أرسل الرسائل وجهّز المسودة التالية فورًا، مع استعادة أكثر أمانًا بعد الرفض. تقارير عمليات أقل إزعاجًا وعرض تدريجي للمحادثة وإشعارات مكررة أقل؛ جميع الميزات السابقة محفوظة.';
 
   @override
   String get whats_new_554_commands =>

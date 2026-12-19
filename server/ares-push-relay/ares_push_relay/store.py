@@ -143,6 +143,21 @@ class DeviceStore:
                 _write_private(self.path, json.dumps(devices, indent=1).encode())
         return removed
 
+    def delete_if_endpoint(self, device_id: str, endpoint: str) -> bool:
+        """Deletes ``device_id`` only while it still points at ``endpoint``.
+
+        A push that failed with 404/410 names the endpoint it was sent to. If the
+        phone re-registered in the meantime, its new record must survive.
+        """
+        with _locked(self.path):
+            devices = self.load()
+            current = devices.get(device_id)
+            if current is None or current.get("endpoint") != endpoint:
+                return False
+            del devices[device_id]
+            _write_private(self.path, json.dumps(devices, indent=1).encode())
+        return True
+
     def for_install(self, install_id: str) -> list[tuple[str, dict]]:
         return [(k, v) for k, v in self.load().items() if v.get("install_id") == install_id]
 

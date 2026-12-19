@@ -8,14 +8,56 @@
 /// equivalent used on Windows.
 library;
 
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 class WindowsVoiceTools {
-  WindowsVoiceTools({this.ffprobePath, this.ffmpegPath});
+  WindowsVoiceTools({
+    this.ffprobePath,
+    this.ffmpegPath,
+    this.probeTimeout = const Duration(seconds: 15),
+    this.encodeTimeout = const Duration(minutes: 2),
+  });
 
   /// Explicit executables (tests). When null, the bundled ones are used.
   final String? ffprobePath;
   final String? ffmpegPath;
+
+  /// A hung tool is killed after these, instead of holding the draft forever.
+  final Duration probeTimeout;
+  final Duration encodeTimeout;
+
+  /// Runs [executable] with no stdin, collecting its output; kills it and
+  /// throws [TimeoutException] when it outlives [timeout].
+  static Future<ProcessResult> _runBounded(
+    String executable,
+    List<String> arguments,
+    Duration timeout,
+  ) async {
+    final process = await Process.start(executable, arguments);
+    // ffmpeg reads keyboard commands from stdin; give it none.
+    unawaited(process.stdin.close().catchError((_) {}));
+    final stdout = process.stdout
+        .transform(const Utf8Decoder(allowMalformed: true))
+        .join();
+    final stderr = process.stderr
+        .transform(const Utf8Decoder(allowMalformed: true))
+        .join();
+    final int code;
+    try {
+      code = await process.exitCode.timeout(timeout);
+    } on TimeoutException {
+      process.kill(ProcessSignal.sigkill);
+      // Let the pipes close so nothing keeps the process handle alive.
+      await process.exitCode.timeout(
+        const Duration(seconds: 5),
+        onTimeout: () => -1,
+      );
+      rethrow;
+    }
+    return ProcessResult(process.pid, code, await stdout, await stderr);
+  }
 
   /// Same bounds as the Swift implementation.
   static const int maxFileBytes = 6 * 1024 * 1024;
@@ -69,7 +111,7 @@ class WindowsVoiceTools {
     }
     late ProcessResult result;
     try {
-      result = await Process.run(probe, [
+      result = await _runBounded(probe, [
         '-v',
         'error',
         '-show_entries',
@@ -77,7 +119,9 @@ class WindowsVoiceTools {
         '-of',
         'csv=p=0',
         path,
-      ]);
+      ], probeTimeout);
+    } on TimeoutException {
+      throw StateError('ffprobe timed out.');
     } catch (_) {
       throw StateError('ffprobe is not available.');
     }
@@ -110,7 +154,7 @@ class WindowsVoiceTools {
     for (final path in paths) {
       late ProcessResult result;
       try {
-        result = await Process.run(probe, [
+        result = await _runBounded(probe, [
           '-v',
           'error',
           '-show_entries',
@@ -118,7 +162,7 @@ class WindowsVoiceTools {
           '-of',
           'csv=p=0',
           path,
-        ]);
+        ], probeTimeout);
       } catch (_) {
         return false;
       }
@@ -138,7 +182,8 @@ class WindowsVoiceTools {
     final inputLabels = List.generate(paths.length, (i) => '[$i:a]').join();
     late ProcessResult result;
     try {
-      result = await Process.run(ffmpeg, [
+      result = await _runBounded(ffmpeg, [
+        '-nostdin',
         '-y',
         '-v',
         'error',
@@ -154,8 +199,12 @@ class WindowsVoiceTools {
         '-ar',
         '16000',
         output,
-      ]);
+      ], encodeTimeout);
     } catch (_) {
+      // Includes a timeout: the killed encode may have left a partial file.
+      try {
+        await File(output).delete();
+      } catch (_) {}
       return false;
     }
     if (result.exitCode != 0) return false;

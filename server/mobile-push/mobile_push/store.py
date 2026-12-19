@@ -638,10 +638,14 @@ class Store:
                 "UPDATE outbox SET done=1,payload='' WHERE attempts>=? AND lease_until<=?",
                 (policy.max_attempts, now),
             )
+            # One send in flight per installation: with sends outside the write lock, two
+            # workers (gateway and dashboard) must not reorder one phone's hints.
             row = db.execute(
                 "SELECT * FROM outbox WHERE done=0 AND next_at<=? AND lease_until<=? AND attempts<? "
+                "AND installation NOT IN (SELECT installation FROM outbox "
+                "WHERE done=0 AND lease_until>?) "
                 "ORDER BY id LIMIT 1",
-                (now, now, policy.max_attempts),
+                (now, now, policy.max_attempts, now),
             ).fetchone()
             if not row:
                 return None

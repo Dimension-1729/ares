@@ -418,4 +418,62 @@ class LocalModelDownloaderTest {
         assertEquals("insecure_url", snap.errorCode)
         assertFalse(paths.modelFile(model).exists())
     }
+
+    @Test
+    fun replacesACorruptInstalledModelOnlyAfterTheNewOneVerifies() {
+        val payload = ByteArray(64 * 1024) { (it % 239).toByte() }
+        LoopbackHttpTestServer { _, _ ->
+            LoopbackHttpTestServer.HttpResponseSpec(status = 200, body = payload)
+        }.use { server ->
+            val paths = LocalRuntimePaths(tempFolder.newFolder("files-replace"))
+            val model = makeModel(payload, "http://127.0.0.1:${server.port}/replace.gguf")
+            paths.modelsDir.mkdirs()
+            paths.modelFile(model).writeBytes(ByteArray(payload.size) { 1 })
+
+            val snap = LocalModelDownloader(paths, allowLoopbackHttpForTests = true).downloadBlocking(model)
+            assertEquals(LocalModelDownloader.State.READY, snap.state)
+            assertTrue(paths.modelFile(model).readBytes().contentEquals(payload))
+            assertFalse(paths.modelPartialFile(model).exists())
+        }
+    }
+
+    @Test
+    fun aFailedReplacementKeepsTheInstalledModel() {
+        val payload = "good bytes".toByteArray()
+        LoopbackHttpTestServer { _, _ ->
+            LoopbackHttpTestServer.HttpResponseSpec(status = 200, body = "evil bytes".toByteArray())
+        }.use { server ->
+            val paths = LocalRuntimePaths(tempFolder.newFolder("files-keep"))
+            val model = makeModel(payload, "http://127.0.0.1:${server.port}/keep.gguf")
+            paths.modelsDir.mkdirs()
+            val old = "old bytes!".toByteArray()
+            paths.modelFile(model).writeBytes(old)
+
+            val snap = LocalModelDownloader(paths, allowLoopbackHttpForTests = true).downloadBlocking(model)
+            assertEquals("sha256_mismatch", snap.errorCode)
+            assertTrue(paths.modelFile(model).readBytes().contentEquals(old))
+        }
+    }
+
+    @Test
+    fun publishReplacingNeverDeletesTheTargetWhenTheMoveFails() {
+        val dir = tempFolder.newFolder("publish")
+        val target = java.io.File(dir, "model.gguf").apply { writeText("installed") }
+        val missing = java.io.File(dir, "missing.part")
+        assertFalse(LocalModelDownloader.publishReplacing(missing, target))
+        assertEquals("installed", target.readText())
+    }
+
+    @Test
+    fun prefixHashPlusStreamedBytesEqualsTheWholeFileHash() {
+        val bytes = ByteArray(300_000) { (it * 31 % 256).toByte() }
+        val file = java.io.File(tempFolder.newFolder("prefix"), "part").apply { writeBytes(bytes) }
+        val digest = MessageDigest.getInstance("SHA-256")
+        LocalModelDownloader.hashPrefix(file, 123_457L, digest)
+        digest.update(bytes, 123_457, bytes.size - 123_457)
+        assertEquals(
+            sha256Hex(bytes),
+            digest.digest().joinToString("") { "%02x".format(it) },
+        )
+    }
 }

@@ -24,7 +24,9 @@ import logging
 import re
 import socketserver
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable
 
@@ -99,11 +101,27 @@ def compact_notify(install_id: str, envelope: dict) -> bytes:
     return json.dumps({"v": 1, "t": "notify", "i": install_id, "e": fallback}, separators=(",", ":")).encode()
 
 
+# Pushes to one install go out a few at a time: one slow distributor must not
+# hold every other phone behind its 8-second timeout.
+FAN_OUT_CONCURRENCY = 4
+
+
 class Relay:
-    def __init__(self, store: DeviceStore, sender: Sender):
+    def __init__(self, store: DeviceStore, sender: Sender, concurrency: int = FAN_OUT_CONCURRENCY):
         self.store = store
         self.sender = sender
+        self.concurrency = max(1, concurrency)
         self.stats = {"notify": 0, "wake": 0, "activity": 0, "sent": 0, "failed": 0, "pruned": 0}
+        self._stats_lock = threading.Lock()
+
+    def bump(self, key: str, by: int = 1) -> None:
+        """Handler threads share ``stats``; every change goes through this lock."""
+        with self._stats_lock:
+            self.stats[key] += by
+
+    def stats_snapshot(self) -> dict:
+        with self._stats_lock:
+            return dict(self.stats)
 
     def authorize(self, header: str | None) -> str | None:
         if not header or not header.startswith("Bearer "):
@@ -117,41 +135,61 @@ class Relay:
                 return candidate
         return None
 
-    def _fan_out(self, install_id: str, payload: bytes, urgency: str, ttl: int) -> dict:
-        targets = self.store.for_install(install_id)
-        sent = failed = 0
-        for device_id, device in targets:
-            status = self.sender(device["endpoint"], device["p256dh"], device["auth"], payload, ttl, urgency)
-            if 200 <= status < 300:
-                sent += 1
-            else:
-                failed += 1
-                if status in (404, 410):
-                    # The distributor dropped this endpoint; the phone re-registers on next pairing check.
-                    self.store.delete(device_id)
-                    self.stats["pruned"] += 1
-                logger.warning("push to %s failed: HTTP %s", device_id[:8], status)
-        self.stats["sent"] += sent
-        self.stats["failed"] += failed
+    def _send_one(self, device_id: str, device: dict, payload: bytes, urgency: str, ttl: int) -> bool:
+        endpoint = device["endpoint"]
+        try:
+            status = self.sender(endpoint, device["p256dh"], device["auth"], payload, ttl, urgency)
+        except Exception:  # noqa: BLE001 - one bad distributor must not fail the others
+            logger.warning("push to %s failed: sender error", device_id[:8])
+            return False
+        if 200 <= status < 300:
+            return True
+        if status in (404, 410):
+            # The distributor dropped this endpoint; the phone re-registers on next
+            # pairing check. Only prune if the record still names the dead endpoint.
+            if self.store.delete_if_endpoint(device_id, endpoint):
+                self.bump("pruned")
+        logger.warning("push to %s failed: HTTP %s", device_id[:8], status)
+        return False
+
+    def _fan_out(self, install_id: str, payload: bytes, urgency: str, ttl: int,
+                 targets: "list[tuple[str, dict]] | None" = None) -> dict:
+        if targets is None:
+            targets = self.store.for_install(install_id)
         if not targets:
             return {"status": "no_devices"}
+        if len(targets) == 1:
+            results = [self._send_one(*targets[0], payload, urgency, ttl)]
+        else:
+            with ThreadPoolExecutor(max_workers=min(self.concurrency, len(targets))) as pool:
+                results = list(pool.map(lambda t: self._send_one(t[0], t[1], payload, urgency, ttl), targets))
+        sent = sum(1 for ok in results if ok)
+        failed = len(results) - sent
+        with self._stats_lock:
+            self.stats["sent"] += sent
+            self.stats["failed"] += failed
         # Only an all-failed send is a connector-visible failure.
         if sent == 0:
             return {"status": "failed", "failed": failed}
         return {"status": "sent", "sent": sent, "failed": failed}
 
     def notify(self, install_id: str, envelope: dict) -> dict:
-        self.stats["notify"] += 1
+        self.bump("notify")
         kind = str(envelope.get("kind") or "delivery")
         urgency = "high" if kind in URGENT_KINDS else "normal"
         ttl = 600 if kind in URGENT_KINDS else 6 * 3600
         return self._fan_out(install_id, compact_notify(install_id, envelope), urgency, ttl)
 
     def wake(self, install_id: str, device_id: str) -> dict:
-        self.stats["wake"] += 1
+        self.bump("wake")
         payload = json.dumps({"v": 1, "t": "wake", "i": install_id, "d": device_id[:256]},
                              separators=(",", ":")).encode()
-        return self._fan_out(install_id, payload, "high", 300)
+        everyone = self.store.for_install(install_id)
+        # A wake names one device. When the relay knows that device, only it is
+        # woken; an id the relay never registered (the connector's own naming)
+        # still reaches the install's phones, as before.
+        named = [(k, v) for k, v in everyone if k == device_id]
+        return self._fan_out(install_id, payload, "high", 300, targets=named or everyone)
 
 
 def make_handler(relay: Relay):
@@ -184,7 +222,7 @@ def make_handler(relay: Relay):
 
         def do_GET(self):
             if self.path == "/health":
-                self._reply(200, {"ok": True, "devices": len(relay.store.load()), "stats": relay.stats})
+                self._reply(200, {"ok": True, "devices": len(relay.store.load()), "stats": relay.stats_snapshot()})
             else:
                 self._reply(404, {"error": "not_found"})
 
@@ -195,7 +233,7 @@ def make_handler(relay: Relay):
                 self._reply(401, {"error": "unauthorized"})
                 return
             if path == "/activity":
-                relay.stats["activity"] += 1
+                relay.bump("activity")
                 self._reply(200, {"status": "ignored", "reason": "live_activities_unsupported"})
                 return
             wake = _WAKE_RE.match(path)

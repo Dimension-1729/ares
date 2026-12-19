@@ -99,10 +99,20 @@ class QueueLedger {
       case 'prompt.receipt':
         break;
       case 'prompt.submit':
-        row = add(
-          params['text'] as String,
-          input: params['submission_id'] as String,
-        );
+        final submissionId = params['submission_id'] as String;
+        final previous = rows
+            .where((r) => r['input_id'] == submissionId)
+            .firstOrNull;
+        if (previous != null) {
+          if (previous['text'] != params['text']) {
+            return {
+              'error': {'code': 4001},
+            };
+          }
+          row = previous;
+        } else {
+          row = add(params['text'] as String, input: submissionId);
+        }
       case 'prompt.cancel':
         row!['status'] = 'terminal';
         row['outcome'] = 'cancelled';

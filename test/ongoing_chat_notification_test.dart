@@ -9,8 +9,24 @@ import 'package:hermes_android/core/services/config_backup_service.dart';
 import 'package:hermes_android/core/services/notification_prefs.dart';
 import 'package:hermes_android/core/services/turn_notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 import 'support/recording_turn_notification_sink.dart';
+
+class _CountingOngoingPreferences extends InMemorySharedPreferencesStore {
+  _CountingOngoingPreferences() : super.withData({});
+  int writes = 0;
+  bool reject = false;
+
+  @override
+  Future<bool> setValue(String type, String key, Object value) async {
+    if (key == 'flutter.${TurnNotificationService.ongoingIdsStorageKey}') {
+      writes++;
+      if (reject) return false;
+    }
+    return super.setValue(type, key, value);
+  }
+}
 
 class HeldNotificationSink extends RecordingTurnNotificationSink {
   Completer<void>? initializationGate;
@@ -18,6 +34,7 @@ class HeldNotificationSink extends RecordingTurnNotificationSink {
   Completer<void>? permissionCheckGate;
   Completer<void>? showGate;
   bool failCancel = false;
+  bool failShow = false;
 
   @override
   Future<void> initialize() async {
@@ -42,6 +59,7 @@ class HeldNotificationSink extends RecordingTurnNotificationSink {
   @override
   Future<void> show(TurnNotification notification) async {
     await showGate?.future;
+    if (failShow) throw StateError('platform temporarily unavailable');
     await super.show(notification);
   }
 
@@ -738,6 +756,88 @@ void main() {
       final pluginSink = PluginTurnNotificationSink();
       expect(await pluginSink.checkPermission(), isTrue);
       expect(calls, ['areNotificationsEnabled']);
+    },
+  );
+
+  test('identical ongoing updates post and persist only once', () async {
+    final original = SharedPreferencesStorePlatform.instance;
+    final physical = _CountingOngoingPreferences();
+    SharedPreferencesStorePlatform.instance = physical;
+    addTearDown(() => SharedPreferencesStorePlatform.instance = original);
+    await show();
+    await show();
+    await show();
+    expect(sink.shown, hasLength(1));
+    expect(physical.writes, 1);
+    await show(status: 'Running tool');
+    await show(title: 'Renamed');
+    await show(stored: 'stored-1');
+    await show(turn: 't2');
+    expect(sink.shown, hasLength(5));
+    expect(sink.shown.map((n) => n.id).toSet(), hasLength(1));
+    expect(physical.writes, 1);
+    await service.cancelOngoingChat(connectionId: 'c', localSessionId: 'draft');
+    expect(physical.writes, 2);
+    await show(turn: 't2');
+    expect(sink.shown, hasLength(6));
+    expect(physical.writes, 3);
+  });
+
+  test('failed ongoing platform post retries identical content', () async {
+    sink.failShow = true;
+    await expectLater(show(), throwsStateError);
+    expect(sink.shown, isEmpty);
+    sink.failShow = false;
+    await show();
+    await show();
+    expect(sink.shown, hasLength(1));
+    // A failed replacement must not leave the previous content cached either.
+    sink.failShow = true;
+    await expectLater(show(status: 'Changed'), throwsStateError);
+    sink.failShow = false;
+    await show();
+    expect(sink.shown, hasLength(2));
+  });
+
+  test('failed ID persistence retries before any platform post', () async {
+    final original = SharedPreferencesStorePlatform.instance;
+    final physical = _CountingOngoingPreferences()..reject = true;
+    SharedPreferencesStorePlatform.instance = physical;
+    addTearDown(() => SharedPreferencesStorePlatform.instance = original);
+    await expectLater(show(), throwsStateError);
+    expect(sink.shown, isEmpty);
+    expect(physical.writes, 1);
+    physical.reject = false;
+    await show();
+    await show();
+    expect(sink.shown, hasLength(1));
+    expect(physical.writes, 2);
+  });
+
+  test(
+    'failed cancellation persistence is retried with unchanged empty set',
+    () async {
+      final original = SharedPreferencesStorePlatform.instance;
+      final physical = _CountingOngoingPreferences();
+      SharedPreferencesStorePlatform.instance = physical;
+      addTearDown(() => SharedPreferencesStorePlatform.instance = original);
+      await show();
+      physical.reject = true;
+      await expectLater(
+        service.cancelOngoingChat(connectionId: 'c', localSessionId: 'draft'),
+        throwsStateError,
+      );
+      physical.reject = false;
+      await service.cancelOngoingChat(
+        connectionId: 'c',
+        localSessionId: 'draft',
+      );
+      expect(physical.writes, 3);
+      final stored = await physical.getAll();
+      expect(
+        stored['flutter.${TurnNotificationService.ongoingIdsStorageKey}'],
+        isEmpty,
+      );
     },
   );
 

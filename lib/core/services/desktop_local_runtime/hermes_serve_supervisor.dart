@@ -16,6 +16,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import 'hermes_install_paths.dart';
+import 'posix_process_tree.dart';
 
 typedef HermesProcessStarter =
     Future<Process> Function(
@@ -443,12 +444,8 @@ class HermesServeSupervisor extends ChangeNotifier {
       }
       return;
     }
-    process.kill(ProcessSignal.sigterm);
-    final graceful = await _waitExit(process, stopTimeout);
-    if (!graceful) {
-      process.kill(ProcessSignal.sigkill);
-      await _waitExit(process, const Duration(seconds: 5));
-    }
+    // macOS/Linux: the launcher fronts Python children; end the whole tree.
+    await terminatePosixTree(process, _run, grace: stopTimeout);
   }
 
   Future<void> _taskkill(int pid, {required bool force}) async {
@@ -478,7 +475,7 @@ class HermesServeSupervisor extends ChangeNotifier {
         Process.runSync('taskkill', ['/PID', '${process.pid}', '/T', '/F']);
       } catch (_) {}
     } else {
-      process.kill(ProcessSignal.sigterm);
+      killPosixTreeNow(process);
     }
   }
 }

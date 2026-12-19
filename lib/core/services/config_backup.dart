@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -317,17 +318,16 @@ class ConfigBackupCodec {
 
     final salt = _randomBytes(_saltLength);
     final nonce = _randomBytes(_nonceLength);
-    final secretKey = await _deriveKey(passphrase, salt, iterations);
     final plaintext = utf8.encode(jsonEncode(backup.toJson()));
 
-    final SecretBox box;
-    try {
-      box = await AesGcm.with256bits().encrypt(
-        plaintext,
-        secretKey: secretKey,
-        nonce: nonce,
-      );
-    } catch (_) {
+    final SecretBox? box = await _sealInWorker(
+      passphrase,
+      salt,
+      nonce,
+      plaintext,
+      iterations,
+    );
+    if (box == null) {
       throw ConfigBackupException(
         serviceStrings.rel_svc_backup_could_not_protect_safely,
       );
@@ -410,15 +410,15 @@ class ConfigBackupCodec {
       );
     }
 
-    final secretKey = await _deriveKey(passphrase, salt, iterations);
-
-    final List<int> plaintext;
-    try {
-      plaintext = await AesGcm.with256bits().decrypt(
-        SecretBox(ciphertext, nonce: nonce, mac: Mac(mac)),
-        secretKey: secretKey,
-      );
-    } catch (_) {
+    final plaintext = await _openInWorker(
+      passphrase,
+      salt,
+      nonce,
+      ciphertext,
+      mac,
+      iterations,
+    );
+    if (plaintext == null) {
       // Wrong passphrase and tampered ciphertext are indistinguishable here by
       // design — both fail the GCM authentication tag.
       throw ConfigBackupException(
@@ -438,6 +438,49 @@ class ConfigBackupCodec {
       );
     }
   }
+
+  /// Derives the key and encrypts in a worker isolate: 210,000 PBKDF2
+  /// rounds froze the UI for a noticeable time, and an imported file may ask
+  /// for up to [_maxIterations]. Null when encryption failed.
+  static Future<SecretBox?> _sealInWorker(
+    String passphrase,
+    List<int> salt,
+    List<int> nonce,
+    List<int> plaintext,
+    int iterations,
+  ) => Isolate.run(() async {
+    try {
+      final key = await _deriveKey(passphrase, salt, iterations);
+      return await AesGcm.with256bits().encrypt(
+        plaintext,
+        secretKey: key,
+        nonce: nonce,
+      );
+    } catch (_) {
+      return null;
+    }
+  });
+
+  /// Derives the key and decrypts in a worker isolate. Null when the GCM
+  /// tag does not verify (wrong passphrase or altered file).
+  static Future<List<int>?> _openInWorker(
+    String passphrase,
+    List<int> salt,
+    List<int> nonce,
+    List<int> ciphertext,
+    List<int> mac,
+    int iterations,
+  ) => Isolate.run(() async {
+    final key = await _deriveKey(passphrase, salt, iterations);
+    try {
+      return await AesGcm.with256bits().decrypt(
+        SecretBox(ciphertext, nonce: nonce, mac: Mac(mac)),
+        secretKey: key,
+      );
+    } catch (_) {
+      return null;
+    }
+  });
 
   static Future<SecretKey> _deriveKey(
     String passphrase,

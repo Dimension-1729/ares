@@ -5351,6 +5351,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Відхилити кроки, втрачені після перезапуску Hermes, щоб повідомлення в черзі могли продовжитися';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Введіть /queue, а потім повідомлення, яке потрібно додати до черги.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Немає втрачених кроків, які потрібно відхилити.';
 
@@ -6868,7 +6872,7 @@ class AppLocalizationsUk extends AppLocalizations {
       other: '$count дочірнього агента',
       many: '$count дочірніх агентів',
       few: '$count дочірні агенти',
-      one: '1 дочірній агент',
+      one: '$count дочірній агент',
     );
     return '$_temp0';
   }
@@ -8626,7 +8630,7 @@ class AppLocalizationsUk extends AppLocalizations {
       other: '$count картки Kanban',
       many: '$count карток Kanban',
       few: '$count картки Kanban',
-      one: '1 картка Kanban',
+      one: '$count картка Kanban',
     );
     return '$_temp0';
   }
@@ -23327,6 +23331,10 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Вбудований Tailscale: якщо перша перевірка сервера не вдалася, Ares зберігає місце цього пристрою у вашій tailnet, тож для повторної спроби більше не потрібен новий ключ автентифікації. З’єднання також зберігається, поки Ares працює у фоні, а про відхилений ключ тепер повідомляється.';
+
+  @override
+  String get whats_new_555_reliability =>
+      'Надсилайте повідомлення й одразу готуйте наступну чернетку; відновлення після відмови стало безпечнішим. Ненав’язливі звіти процесів, поступове відображення чату та менше повторних сповіщень; попередні функції збережено.';
 
   @override
   String get whats_new_554_commands =>

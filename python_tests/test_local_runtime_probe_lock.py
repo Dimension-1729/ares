@@ -5,12 +5,18 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import sys
 import tarfile
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools.local_runtime import probe_lock
+# Import from the repository root whatever directory pytest or unittest runs in.
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from tools.local_runtime import probe_lock  # noqa: E402
 
 
 class ProbeLockValidatorTests(unittest.TestCase):

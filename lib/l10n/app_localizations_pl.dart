@@ -5366,6 +5366,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odrzuć tury utracone podczas ponownego uruchomienia Hermes, aby wiadomości w kolejce mogły kontynuować';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Wpisz /queue, a po nim wiadomość do dodania do kolejki.';
+
+  @override
   String get ng_slash_discard_nothing => 'Nie ma utraconych tur do odrzucenia.';
 
   @override
@@ -23363,6 +23367,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Wbudowany Tailscale: jeśli pierwsze sprawdzenie serwera się nie powiedzie, Ares zachowuje miejsce tego urządzenia w Twoim tailnecie, więc ponowna próba nie wymaga już nowego klucza uwierzytelniającego. Połączenie działa też, gdy Ares jest w tle, a odrzucony klucz jest teraz wyraźnie zgłaszany.';
+
+  @override
+  String get whats_new_555_reliability =>
+      'Wysyłaj wiadomości i od razu przygotowuj kolejny szkic, z bezpieczniejszym przywracaniem po odmowie. Dyskretniejsze raporty procesów, przyrostowe wyświetlanie czatu i mniej powtarzanych powiadomień; wcześniejsze funkcje pozostają.';
 
   @override
   String get whats_new_554_commands =>

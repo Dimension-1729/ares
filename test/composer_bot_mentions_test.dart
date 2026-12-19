@@ -159,6 +159,21 @@ void main() {
       expect(gateway.calls.length, before);
     });
 
+    test('bots is built once per change, not on every read', () async {
+      final directory = BotMentionDirectory(
+        call: _FakeGateway().call,
+        connectionId: 'c1',
+      );
+      addTearDown(directory.dispose);
+      final empty = directory.bots;
+      expect(identical(directory.bots, empty), isTrue);
+      await directory.refresh();
+      final loaded = directory.bots;
+      expect(identical(loaded, empty), isFalse);
+      expect(loaded, isNotEmpty);
+      expect(identical(directory.bots, loaded), isTrue);
+    });
+
     test('a gateway without profiles.list leaves only its own rows', () async {
       final directory = BotMentionDirectory(
         call: _FakeGateway(missingRoster: true).call,

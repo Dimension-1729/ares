@@ -10,8 +10,9 @@ import os
 import re
 import sqlite3
 import stat
+import threading
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from types import MappingProxyType
 
@@ -125,6 +126,11 @@ class Policy:
         return base64.urlsafe_b64encode(public).rstrip(b"=").decode()
 
 
+# Parsed operator policy by config path, reused only for byte-identical content.
+_POLICY_CACHE: dict[str, tuple[bytes, Policy]] = {}
+_POLICY_LOCK = threading.Lock()
+
+
 @dataclass(frozen=True)
 class Profile:
     home: Path
@@ -141,7 +147,7 @@ class Profile:
         try:
             config_path = self.directory / "config.json"
             before = config_path.stat()
-            raw = json.loads(private_file(config_path))
+            source = private_file(config_path)
             after = config_path.stat()
             if (before.st_ino, before.st_mtime_ns, before.st_ctime_ns) != (
                 after.st_ino,
@@ -152,6 +158,21 @@ class Profile:
             room_revision = f"{after.st_dev}:{after.st_ino}:{after.st_mtime_ns}:{after.st_ctime_ns}"
         except FileNotFoundError:
             return Policy(False, {}, frozenset())
+        # The file is still read (and its owner/mode/symlink checks rerun) on every call;
+        # only the parse and validation of byte-identical content is reused. A cache keyed
+        # by stat alone could miss an in-place rewrite within the timestamp granularity.
+        cache_key = str(config_path)
+        with _POLICY_LOCK:
+            cached = _POLICY_CACHE.get(cache_key)
+        if cached is not None and cached[0] == source:
+            return replace(cached[1], room_revision=room_revision)
+        policy = self._parse_policy(json.loads(source), room_revision)
+        with _POLICY_LOCK:
+            _POLICY_CACHE[cache_key] = (source, policy)
+        return policy
+
+    @staticmethod
+    def _parse_policy(raw, room_revision: str) -> Policy:
         if not isinstance(raw, dict) or not isinstance(raw.get("principals", []), list):
             raise ValueError("Invalid operator config")
         grants = {}

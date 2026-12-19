@@ -354,11 +354,13 @@ final _histories = ContentMemo<List<VersionedArtifact>>(16);
 void resetArtifactCaches() {
   _detections.clear();
   _histories.clear();
+  _lastHistory = null;
 }
 
 /// Scans actually run (cache misses), for tests.
 @visibleForTesting
-int get debugArtifactScans => _detections.misses + _histories.misses;
+int get debugArtifactScans =>
+    _detections.misses + _histories.misses + _incrementalHistories;
 
 /// Promotes a substantial HTML, SVG or code fence. Small snippets stay inline.
 /// Results are memoised by content, so a rebuild or streamed token that
@@ -534,8 +536,99 @@ final _fence = RegExp(r'```([^\n`]*)\n([\s\S]*?)```');
 /// Rebuilds versioned artifacts from assistant text. The same title in one
 /// corpus is one artifact; a changed body is the next revision. No file is
 /// required. Memoised by corpus, so every card in one reply shares one scan.
-List<VersionedArtifact> artifactHistoryFromText(String corpus) =>
-    _histories.lookup(corpus, () => _historyFromText(corpus));
+///
+/// A streamed reply only grows, and every delta is a new string. Hashing and
+/// regex-scanning the whole reply on each delta made a long reply quadratic,
+/// so a corpus that extends the last one scanned resumes after that one's
+/// last closed fence: fences before it cannot change when text is appended.
+List<VersionedArtifact> artifactHistoryFromText(String corpus) {
+  final last = _lastHistory;
+  if (last != null) {
+    if (identical(last.corpus, corpus)) return last.history;
+    final scan = last.scan;
+    if (scan != null &&
+        corpus.length > last.corpus.length &&
+        corpus.startsWith(last.corpus)) {
+      _incrementalHistories++;
+      final next = _scanClosedFences(
+        corpus,
+        scan,
+        appendedFrom: last.corpus.length,
+      );
+      final history = _historyFromScan(corpus, next);
+      _lastHistory = (corpus: corpus, history: history, scan: next);
+      return history;
+    }
+  }
+  _ClosedFenceScan? scan;
+  final history = _histories.lookup(corpus, () {
+    scan = _scanClosedFences(corpus, null);
+    return _historyFromScan(corpus, scan!);
+  });
+  _lastHistory = (corpus: corpus, history: history, scan: scan);
+  return history;
+}
+
+/// The closed fences of a corpus, already reduced to artefact revisions, and
+/// where the last of them ended. Appending text cannot change any of them.
+typedef _ClosedFenceScan = ({
+  int end,
+  List<
+    ({String slug, String hash, String content, GeneratedArtifact detection})
+  >
+  entries,
+});
+
+/// The last corpus [artifactHistoryFromText] answered, for the streaming
+/// fast path. [scan] is null when the answer came from the memo.
+({String corpus, List<VersionedArtifact> history, _ClosedFenceScan? scan})?
+_lastHistory;
+
+int _incrementalHistories = 0;
+int _scannedFenceChars = 0;
+
+/// Characters the fence pattern was run over, for tests: a streamed reply
+/// must not rescan what was already scanned.
+@visibleForTesting
+int get debugArtifactFenceScanChars => _scannedFenceChars;
+
+_ClosedFenceScan _scanClosedFences(
+  String corpus,
+  _ClosedFenceScan? from, {
+  int? appendedFrom,
+}) {
+  // A fence that closes only now must end in a backtick that was just
+  // appended: any match lying wholly in the text already scanned would have
+  // been found then. No new backtick means no new closed fence.
+  if (from != null &&
+      appendedFrom != null &&
+      corpus.indexOf('`', appendedFrom) < 0) {
+    return from;
+  }
+  final start = from?.end ?? 0;
+  final entries = [...?from?.entries];
+  var end = start;
+  _scannedFenceChars += corpus.length - start;
+  for (final match in _fence.allMatches(corpus, start)) {
+    end = match.end;
+    final entry = _revisionEntry(match.group(1), match.group(2) ?? '');
+    if (entry != null) entries.add(entry);
+  }
+  return (end: end, entries: List.unmodifiable(entries));
+}
+
+({String slug, String hash, String content, GeneratedArtifact detection})?
+_revisionEntry(String? language, String body) {
+  final detection = detectArtifact(language, body);
+  if (detection == null) return null;
+  final content = body.trim();
+  return (
+    slug: artifactSlug(detection),
+    hash: artifactContentHash(content),
+    content: content,
+    detection: detection,
+  );
+}
 
 /// A fence opened at the start of a line after [from] that never closes:
 /// a reply still streaming, or one cut off at its token limit. Its body is
@@ -556,35 +649,25 @@ List<VersionedArtifact> artifactHistoryFromText(String corpus) =>
   return (language: info, body: corpus.substring(infoEnd + 1));
 }
 
-List<VersionedArtifact> _historyFromText(String corpus) {
+List<VersionedArtifact> _historyFromScan(String corpus, _ClosedFenceScan scan) {
   final grouped = <String, List<ArtifactRevision>>{};
   final order = <String>[];
-  var closedEnd = 0;
-  final fences = <(String?, String)>[];
-  for (final match in _fence.allMatches(corpus)) {
-    fences.add((match.group(1), match.group(2) ?? ''));
-    closedEnd = match.end;
-  }
   // The open fence at the end of the reply is its latest revision, so every
   // card in the reply counts it while it streams or after a cut-off.
-  final tail = openFenceTail(corpus, closedEnd);
-  if (tail != null) fences.add((tail.language, tail.body));
-  for (final (language, body) in fences) {
-    final detection = detectArtifact(language, body);
-    if (detection == null) continue;
-    final slug = artifactSlug(detection);
-    final hash = artifactContentHash(body.trim());
-    final revisions = grouped.putIfAbsent(slug, () {
-      order.add(slug);
+  final tail = openFenceTail(corpus, scan.end);
+  final open = tail == null ? null : _revisionEntry(tail.language, tail.body);
+  for (final entry in [...scan.entries, ?open]) {
+    final revisions = grouped.putIfAbsent(entry.slug, () {
+      order.add(entry.slug);
       return <ArtifactRevision>[];
     });
-    if (revisions.isNotEmpty && revisions.last.hash == hash) continue;
+    if (revisions.isNotEmpty && revisions.last.hash == entry.hash) continue;
     revisions.add(
       ArtifactRevision(
         index: revisions.length + 1,
-        hash: hash,
-        content: body.trim(),
-        detection: detection,
+        hash: entry.hash,
+        content: entry.content,
+        detection: entry.detection,
       ),
     );
   }

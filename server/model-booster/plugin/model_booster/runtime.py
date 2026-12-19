@@ -7,10 +7,12 @@ from __future__ import annotations
 
 import copy
 import fcntl
+import ipaddress
 import json
 import os
 import subprocess
 import tempfile
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -88,10 +90,33 @@ def set_paused(paused: bool, home: Optional[Path] = None) -> None:
 
 
 def append_event(event: dict, home: Optional[Path] = None) -> None:
+    """Appends one event, keeping the newest MAX_EVENTS.
+
+    Writers (the scheduled run and dashboard actions) take one lock and
+    replace the file atomically, so two appends never lose each other's line
+    and a reader never sees a half-written file.
+    """
     path = data_dir(home) / "events.jsonl"
-    lines = path.read_text().splitlines() if path.exists() else []
-    lines.append(json.dumps(event, default=str))
-    path.write_text("\n".join(lines[-MAX_EVENTS:]) + "\n")
+    with open(str(path) + ".lock", "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            lines = path.read_text().splitlines() if path.exists() else []
+            lines.append(json.dumps(event, default=str))
+            fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".events-", suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w") as out:
+                    out.write("\n".join(lines[-MAX_EVENTS:]) + "\n")
+                    out.flush()
+                    os.fsync(out.fileno())
+                os.replace(tmp, path)
+            except BaseException:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def read_events(limit: int = 50, home: Optional[Path] = None) -> list[dict]:
@@ -105,6 +130,51 @@ def read_events(limit: int = 50, home: Optional[Path] = None) -> list[dict]:
     return list(reversed(out))
 
 
+def _origin(url: str) -> tuple[str, str, Optional[int]]:
+    parts = urllib.parse.urlsplit(url)
+    default = {"http": 80, "https": 443}.get(parts.scheme.lower())
+    return parts.scheme.lower(), (parts.hostname or "").lower(), parts.port or default
+
+
+def token_url_allowed(url: str) -> bool:
+    """HTTPS anywhere, or plain HTTP only to this machine's loopback."""
+    try:
+        scheme, host, _ = _origin(url)
+    except ValueError:
+        return False
+    if scheme == "https" and host:
+        return True
+    # urlsplit normalises away some controls. Do not let that turn malformed
+    # plain-HTTP authorities into a trusted loopback endpoint. Scoped IPv6
+    # and escaped/numeric-shorthand hosts are not intended loopback literals.
+    if scheme != "http" or any(ord(c) <= 32 or ord(c) == 127 or c == "\\" for c in url):
+        return False
+    if host == "localhost":
+        return True
+    if "%" in host:
+        return False
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+class _SameOriginAuthRedirects(urllib.request.HTTPRedirectHandler):
+    """Follows redirects, but drops Authorization when one leaves the original
+    origin (scheme, host and port), and never sends it on a downgrade."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is None:
+            return None
+        if _origin(newurl) != _origin(req.full_url) or not token_url_allowed(newurl):
+            for name in list(new.headers):
+                if name.lower() == "authorization":
+                    del new.headers[name]
+            new.unredirected_hdrs.pop("Authorization", None)
+        return new
+
+
 # ── usage source ─────────────────────────────────────────────────────────────────────────────
 
 def fetch_usage(source: dict, home: Path) -> core.Snapshot:
@@ -116,9 +186,13 @@ def fetch_usage(source: dict, home: Path) -> core.Snapshot:
             headers = {}
             token_file = Path(source.get("token_file") or home / "quota-page" / "api-token").expanduser()
             if token_file.exists():
+                # The token only ever travels over HTTPS or to this machine.
+                if not token_url_allowed(url):
+                    raise ValueError("refusing to send the quota token over plain HTTP to another host")
                 headers["Authorization"] = "Bearer " + token_file.read_text().strip()
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=int(source.get("timeout", 90))) as r:
+            opener = urllib.request.build_opener(_SameOriginAuthRedirects())
+            with opener.open(req, timeout=int(source.get("timeout", 90))) as r:
                 payload = json.loads(r.read(4_000_000))
     except Exception as e:  # noqa: BLE001 - any read failure is "no data", never zero quota
         return core.Snapshot({}, None, ok=False, error=f"{type(e).__name__}: {e}"[:300])

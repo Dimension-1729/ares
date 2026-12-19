@@ -157,30 +157,28 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.5.4** (base build **6064**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.5.4**:
+**5.5.5** (base build **6066**) is prepared for every platform, pending CI,
+signed builds and store gates. It retains the full published **5.5.4** ancestry
+and every prior feature, including slash-command recovery, guided setup,
+group work and built-in Tailscale where supported.
 
-- `/discard` resolves turns lost during a Hermes restart through the owner's
-  fenced recovery RPC, without sending the lost prompt again. Both a bare
-  command and a specific admission ID work, regardless of typed capitalisation.
-- `/queue` admits prompts to the shared canonical queue and opens the queue
-  editor for management. Clear, Retry, bare Compress, History, Export, Branch,
-  Rewind and Checkpoints use their existing Ares controls.
-- Other advertised gateway commands keep their exact `slash.exec` /
-  `command.dispatch` path. A command that cannot run stays in the composer
-  with the refusal instead of being resent as an ordinary prompt.
+- **Composer handoff and recovery:** accepted sends hand off immediately while you can prepare the next draft; definite refusals restore only the draft they still own. Queue retries reuse the same submission ID.
+- **Quiet and Verbose chat:** runtime process batches are hidden with Verbose off and start collapsed with Verbose on. Reasoning, plain table cells and incremental artifact-history scans avoid repeated work without changing saved content.
+- **Photos, backups and models:** photo sanitising and backup encryption run in workers. Lost photo picks are recovered only into their stable draft; bubble avatars are bounded. Local model downloads are verified before atomic publication, and wake-word work is reduced.
+- **Connections and background work:** edited connections are checked over the tailnet without losing LAN results on timeout. Ongoing notifications are deduplicated, background context polling pauses, and notification bindings use a per-install HMAC. Open legacy dashboards are refused and credential checks cover more paths.
+- **Desktop and shared chats:** native tools end process trees, voice tools are bounded, cron edits are fenced and bad Windows resizes keep the shell open. Shared rosters are read once per refresh, mention bots are cached and Fleet SSH output is cleaned incrementally. Slavic plurals and booster token handling are corrected.
+- **Server update required for mobile push:** transaction and outcome-consent checks, sending outside the write lock, targeted wakes, safe pruning, parallel relay fan-out and failover require the compatible mobile-push plugin/server update. Upgrading Ares alone does not update an existing server or broaden notification consent.
 
-It descends from the complete **5.5.3** release and its **5.5.2** guided setup,
-published **5.5.1** Tailscale fixes and **5.5.0** group work.
+Reserved Android codes are splits `60661`/`60662`/`60663`, full-runtime ARM64
+**60664**, Play phone **60669** and Automotive `1000006066`. These exceed the
+previous matching channel codes, including the private full build `60645`
+and reserved Play code `60649`. Never ship unsplit installed code `6066`.
+Apple uses build `6066`; Windows uses `5.5.5.0`.
+See [5.5.5 release notes](docs/releases/5.5.5.md),
+[5.5.4 release notes](docs/releases/5.5.4.md) and
+[5.5.3 release notes](docs/releases/5.5.3.md).
 
-The Android codes reserved from base `6064` (`60641`/`60642`/`60643`,
-full-runtime ARM64 **60644**, Play phone bundle **60649**, Play Automotive
-bundle `1000006064`) are all strictly above `5.5.3` (`6063*`), `5.5.1`
-(`6061*`) and earlier builds (historical minimum `2127` preserved). Do not
-distribute an unsplit installed code `6064` as an upgrade.
-See [5.5.4 release notes](docs/releases/5.5.4.md),
-[5.5.3 release notes](docs/releases/5.5.3.md) and
-[5.5.2 release notes](docs/releases/5.5.2.md).
+Pack-of-Pups is **not added**. The audit is **not all complete**. No benchmark speed-up is claimed. Full integrated tests, native/device checks, signed builds and store submission remain release-owner gates; these notes are not evidence that those gates passed.
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -513,6 +511,19 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.5.5
+
+- **Composer handoff and recovery:** accepted sends hand off immediately while you can prepare the next draft; definite refusals restore only the draft they still own. Queue retries reuse the same submission ID.
+- **Quiet and Verbose chat:** runtime process batches are hidden with Verbose off and start collapsed with Verbose on. Reasoning, plain table cells and incremental artifact-history scans avoid repeated work without changing saved content.
+- **Photos, backups and models:** photo sanitising and backup encryption run in workers. Lost photo picks are recovered only into their stable draft; bubble avatars are bounded. Local model downloads are verified before atomic publication, and wake-word work is reduced.
+- **Connections and background work:** edited connections are checked over the tailnet without losing LAN results on timeout. Ongoing notifications are deduplicated, background context polling pauses, and notification bindings use a per-install HMAC. Open legacy dashboards are refused and credential checks cover more paths.
+- **Desktop and shared chats:** native tools end process trees, voice tools are bounded, cron edits are fenced and bad Windows resizes keep the shell open. Shared rosters are read once per refresh, mention bots are cached and Fleet SSH output is cleaned incrementally. Slavic plurals and booster token handling are corrected.
+- **Server update required for mobile push:** transaction and outcome-consent checks, sending outside the write lock, targeted wakes, safe pruning, parallel relay fan-out and failover require the compatible mobile-push plugin/server update. Upgrading Ares alone does not update an existing server or broaden notification consent.
+
+Pack-of-Pups is **not added**. The audit is **not all complete**. No benchmark speed-up is claimed. Full integrated tests, native/device checks, signed builds and store submission remain release-owner gates; these notes are not evidence that those gates passed.
+
+Every platform, in all 15 locales. See [5.5.5 release notes](docs/releases/5.5.5.md).
+
 ## What's new in v5.5.4
 
 - **Lost-turn recovery:** `/discard` and `/discard <admission_id>` use the
@@ -541,18 +552,6 @@ Every platform, in all 15 locales. See [5.5.4 release notes](docs/releases/5.5.4
   member chat. The compatible Core update is bundled for Server plugins.
 
 Every platform, in all 15 locales. See [5.5.3 release notes](docs/releases/5.5.3.md).
-
-## What's new in v5.5.2
-
-- **Guided first run:** choose where Hermes runs, install it on a computer over
-  SSH, or use a command or QR code. Existing Hermes installations are left
-  unchanged.
-- **Nous Portal and your first agent:** sign in, name the agent and describe
-  its purpose without replacing its existing SOUL.
-- **Delete group tasks:** use Delete in a task's menu, with confirmation and a
-  warning when the task is still running.
-
-This draft work is folded into 5.5.3. See [5.5.2 release notes](docs/releases/5.5.2.md).
 
 ## Features
 

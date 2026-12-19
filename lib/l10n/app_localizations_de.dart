@@ -5371,6 +5371,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beim Neustart von Hermes verlorene Runden verwerfen, damit wartende Nachrichten fortgesetzt werden können';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Gib /queue gefolgt von der Nachricht ein, die in die Warteschlange soll.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Keine verlorenen Runden zu verwerfen.';
 
@@ -23379,6 +23383,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Integriertes Tailscale: Schlägt die erste Prüfung Ihres Servers fehl, behält Ares den Platz dieses Geräts in Ihrem Tailnet, sodass ein neuer Versuch keinen neuen Auth-Schlüssel mehr braucht. Die Verbindung bleibt auch bestehen, während Ares im Hintergrund läuft, und ein abgelehnter Auth-Schlüssel wird jetzt klar gemeldet.';
+
+  @override
+  String get whats_new_555_reliability =>
+      'Sende Nachrichten und bereite sofort den nächsten Entwurf vor; nach Ablehnungen wird er sicher wiederhergestellt. Ruhigere Prozessberichte, schrittweise Chat-Darstellung und weniger doppelte Benachrichtigungen; bisherige Funktionen bleiben erhalten.';
 
   @override
   String get whats_new_554_commands =>

@@ -2,6 +2,7 @@
 // thinking and tool rows), status line, inline approval/question panel and the
 // pill composer (model chip, dictation, send/stop, steer or queue while busy).
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import '../../core/bots/agent_activity.dart';
 import '../../core/bots/bot_face_builder.dart';
@@ -15,7 +16,8 @@ import '../../core/services/remote_workspace.dart'
 
 import 'package:file_picker/file_picker.dart';
 import 'package:uuid/uuid.dart';
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb, listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
@@ -55,6 +57,7 @@ import '../../core/composer/composer_drag.dart';
 import '../../core/composer/composer_intake.dart';
 import '../../core/composer/os_intake.dart';
 import '../../core/services/ws_client.dart' show JsonRpcError;
+import '../data/queue_command.dart';
 import '../../core/composer/context_status.dart';
 import '../../core/composer/reference_completion.dart';
 import '../../core/composer/session_mentions.dart';
@@ -315,6 +318,7 @@ class NgChatView extends StatefulWidget {
 
 class _NgChatViewState extends State<NgChatView>
     with WidgetsBindingObserver, TerminalComposerAttachment<NgChatView> {
+  final _queueSubmissionIds = NgQueueSubmissionIds();
   bool _companionLeftDuringTurn = false;
   bool _companionUnread = false;
   bool _toolbarPetFolded = false;
@@ -859,6 +863,9 @@ class _NgChatViewState extends State<NgChatView>
     nextGenReplyStartInView.addListener(_onChatDisplayPrefChanged);
     CompanionDraft.pending.addListener(_applyCompanionDraft);
     _openDraft();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_recoverLostPicks());
+    });
     _voiceComposer = VoiceComposerController(
       textController: _input,
       adapter:
@@ -1094,6 +1101,9 @@ class _NgChatViewState extends State<NgChatView>
       }
       _promptRecall.editorChanged();
       _openDraft();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_recoverLostPicks());
+      });
       chat.addListener(_onChat);
       chat.agentBrowser.addListener(_onAgentBrowserChanged);
       chat.gatewayHtmlPreview.addListener(_onGatewayHtmlPreviewChanged);
@@ -1753,6 +1763,7 @@ class _NgChatViewState extends State<NgChatView>
   void _syncBreakdownPolling() {
     final owner = chat;
     if (!mounted ||
+        _appBackgrounded ||
         !owner.running ||
         owner.runtimeId == null ||
         isContextBreakdownUnsupported(_breakdownScope(owner)) ||
@@ -1764,6 +1775,7 @@ class _NgChatViewState extends State<NgChatView>
     _breakdownPollTimer ??= Timer.periodic(_breakdownPollInterval, (_) {
       final current = chat;
       if (!mounted ||
+          _appBackgrounded ||
           !current.running ||
           current.runtimeId == null ||
           isContextBreakdownUnsupported(_breakdownScope(current)) ||
@@ -1942,7 +1954,16 @@ class _NgChatViewState extends State<NgChatView>
     } else if (state == AppLifecycleState.resumed) {
       _appBackgrounded = false;
     }
-    chat.agentBrowser.setAppForeground(!backgrounded);
+    chat.agentBrowser.setAppForeground(!_appBackgrounded);
+    if (_appBackgrounded) {
+      _syncBreakdownPolling();
+    } else if (state == AppLifecycleState.resumed && wasBackgrounded) {
+      // Refresh even if the turn finished while away. Queue behind an older
+      // in-flight read rather than accepting it as the resumed snapshot.
+      _breakdownConsecutiveErrors = 0;
+      unawaited(_loadBreakdown(refreshAfterInFlight: true));
+      _syncBreakdownPolling();
+    }
     if (state != AppLifecycleState.resumed) {
       _checkpoint?.cancel();
       unawaited(_draftWriter.flush());
@@ -2091,20 +2112,25 @@ class _NgChatViewState extends State<NgChatView>
     try {
       switch (choice) {
         case 'photos' || 'camera':
-          final images = choice == 'camera'
-              ? [
-                  ?await _imagePicker.pickImage(
-                    source: ImageSource.camera,
+          // Marked for this chat, so a pick that Android loses to an
+          // activity recreation comes back here (and only here).
+          final images = await ImagePickerRecoveryGuard.pickForComposer(
+            owner: _pickerOwner(owner),
+            pick: () async => choice == 'camera'
+                ? [
+                    ?await _imagePicker.pickImage(
+                      source: ImageSource.camera,
+                      imageQuality: 75,
+                      maxWidth: 1600,
+                      maxHeight: 1600,
+                    ),
+                  ]
+                : await _imagePicker.pickMultiImage(
                     imageQuality: 75,
                     maxWidth: 1600,
                     maxHeight: 1600,
                   ),
-                ]
-              : await _imagePicker.pickMultiImage(
-                  imageQuality: 75,
-                  maxWidth: 1600,
-                  maxHeight: 1600,
-                );
+          );
           for (final image in images) {
             final error = await _queueDraft(
               owner: owner,
@@ -2152,6 +2178,61 @@ class _NgChatViewState extends State<NgChatView>
       }
     } catch (e) {
       errors.add(ngL.ng_couldn_t_prepare_that_file(e));
+    } finally {
+      if (mounted) setState(() => _preparing = false);
+    }
+    if (errors.isNotEmpty && mounted) ngToast(context, errors.first);
+  }
+
+  /// The chat a composer photo pick belongs to: connection, profile and the
+  /// controller's stable draft key. A new chat's generated local key prevents
+  /// its lost photos from being consumed by a different new chat, and the key
+  /// stays stable when the first send binds a stored session.
+  static String _pickerOwner(NgChatController owner) => jsonEncode([
+    owner.gateway.connection.id,
+    owner.gateway.profile,
+    owner.draftKey,
+  ]);
+
+  /// Android can destroy the activity while the photo picker or camera is
+  /// open; the picked photos then wait in image_picker's lost-data cache.
+  /// They come back through the normal draft preparation, only into the
+  /// chat that opened the picker, and never as a clarification answer.
+  /// Recovered photos are added to the drafts; text is never touched.
+  Future<void> _recoverLostPicks() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    final owner = chat;
+    final List<XFile>? images;
+    try {
+      images = await ImagePickerRecoveryGuard.recoverComposerFor(
+        _pickerOwner(owner),
+        _imagePicker.retrieveLostData,
+      );
+    } catch (_) {
+      return;
+    }
+    if (images == null || images.isEmpty) return;
+    if (!mounted || !identical(owner, chat) || !owner.draftOwnerCurrent) {
+      return;
+    }
+    setState(() => _preparing = true);
+    final errors = <String>[];
+    try {
+      for (final image in images) {
+        if (_slotsLeft <= 0) break;
+        final error = await _queueDraft(
+          owner: owner,
+          () => owner.attachmentService.prepareImage(
+            sourcePath: image.path,
+            displayName: image.name,
+            existingDrafts: List.of(_drafts),
+            mode: AttachmentDraftMode.remoteGateway,
+            maxTotalBytes: maxNextGenAttachmentDraftBytes,
+          ),
+        );
+        if (error != null) errors.add(error);
+        if (!mounted || !identical(owner, chat)) break;
+      }
     } finally {
       if (mounted) setState(() => _preparing = false);
     }
@@ -2226,7 +2307,9 @@ class _NgChatViewState extends State<NgChatView>
     final source = chat;
     final writer = _draftWriter;
     final value = _input.value;
+    final stored = source.storedId;
     final drafts = List.of(_drafts);
+    final sent = withAttachments ? drafts : const <AttachmentDraft>[];
     final lease = ComposerSendFocusLease(_focus);
     final previous = _composerAttempt;
     final submission =
@@ -2236,36 +2319,70 @@ class _NgChatViewState extends State<NgChatView>
             listEquals(previous.drafts, drafts)
         ? previous.id
         : const Uuid().v4();
-    _composerAttempt = (
-      chat: source,
-      text: text,
-      drafts: drafts,
-      id: submission,
-    );
-    bool current() =>
+    final attempt = (chat: source, text: text, drafts: drafts, id: submission);
+    _composerAttempt = attempt;
+    _composerSending = true;
+    // Hand the message off at once: the composer empties (the cleared
+    // draft persists through the writer's own edit path) and the
+    // controller adds the pending row before its first wait, so neither
+    // waits on session binding, uploads or the gateway's receipt.
+    _input.clear();
+    if (withAttachments && _drafts.isNotEmpty) setState(_drafts.clear);
+    _checkpoint?.cancel();
+    unawaited(writer.flush());
+    final cleared = writer.revision;
+    bool untouched() =>
         mounted &&
         identical(source, chat) &&
         identical(writer, _draftWriter) &&
         source.draftOwnerCurrent &&
         writer.isCurrent &&
-        _input.value == value &&
-        listEquals(_drafts, drafts);
-    _composerSending = true;
+        writer.revision == cleared &&
+        _input.text.isEmpty &&
+        _drafts.isEmpty;
     try {
       final accepted = await source.send(
         text,
         submissionId: submission,
-        attachments: withAttachments ? drafts : const [],
+        attachments: sent,
         composerImageText: withAttachments ? value.text : null,
       );
-      if (!accepted || !current()) return;
-      lease.accepted(isCurrent: current);
-      _composerAttempt = null;
-      _input.clear();
-      if (withAttachments) setState(_drafts.clear);
+      if (accepted) {
+        if (identical(_composerAttempt, attempt)) _composerAttempt = null;
+        lease.accepted(isCurrent: untouched);
+        return;
+      }
+      // A refusal gives the words (and files) back, but only to the very
+      // composer they left, and only while nobody has typed, cleared or
+      // picked anything since. A new chat may bind its session meanwhile.
+      if (!untouched() || (stored != null && stored != source.storedId)) {
+        return;
+      }
+      // Prepared images whose journal took them are recovered from that
+      // journal (Recover image draft); restoring them here as well would
+      // offer the same files twice, and their cached copies are gone.
+      final journaled = withAttachments && _journaled(source, drafts);
+      if (!journaled && sent.isNotEmpty) setState(() => _drafts.addAll(sent));
+      if (!journaled) _input.value = value;
     } finally {
       if (mounted && identical(source, chat)) _composerSending = false;
     }
+  }
+
+  /// Whether the failed row for [drafts] handed them to the prepared-image
+  /// journal, which then owns their recovery.
+  bool _journaled(NgChatController source, List<AttachmentDraft> drafts) {
+    for (final item in source.items.reversed) {
+      if (item is! NgUserItem || item.attachments.length != drafts.length) {
+        continue;
+      }
+      var same = true;
+      for (var i = 0; i < drafts.length; i++) {
+        if (item.attachments[i].id != drafts[i].id) same = false;
+      }
+      if (same) return item.recoverInComposer;
+    }
+    return false;
   }
 
   Future<void> _send() async {
@@ -2558,6 +2675,11 @@ class _NgChatViewState extends State<NgChatView>
     bool refreshAfterInFlight = false,
     bool fromPoll = false,
   }) async {
+    if (!mounted) return;
+    if (_appBackgrounded) {
+      _breakdownRefreshPending = true;
+      return;
+    }
     final owner = chat;
     final initialScope = _breakdownScope(owner);
     if (isContextBreakdownUnsupported(initialScope)) {
@@ -2579,6 +2701,7 @@ class _NgChatViewState extends State<NgChatView>
       if (refreshAfterInFlight) _breakdownRefreshPending = true;
       return;
     }
+    _breakdownRefreshPending = false;
     final generation = _breakdownGeneration;
     final requestId = ++_breakdownActiveRequest;
     Object? requestScope;
@@ -2664,6 +2787,7 @@ class _NgChatViewState extends State<NgChatView>
       if (requestId == _breakdownActiveRequest) {
         _breakdownInFlight = false;
         if (_breakdownRefreshPending &&
+            !_appBackgrounded &&
             stillCurrent() &&
             !isContextBreakdownUnsupported(_breakdownScope(owner))) {
           _breakdownRefreshPending = false;
@@ -3084,25 +3208,32 @@ class _NgChatViewState extends State<NgChatView>
           r'^(?:list|edit|rm|move|clear)(?:\s|$)',
           caseSensitive: false,
         ).hasMatch(arg);
+    String? scope;
+    String? prompt;
     try {
       await owner.liveSessionId(create: true);
       final stored = owner.storedId;
       if (!mounted || !identical(owner, widget.chat)) return true;
       if (stored == null) {
-        throw StateError(ngL.composer_command_needs_session);
+        throw NgQueueCommandError(ngL.composer_command_needs_session);
       }
       if (management) {
         _input.clear();
         _openGatewayQueue(owner, stored);
         return true;
       }
-      final prompt = arg.replaceFirst(
+      final text = arg.replaceFirst(
         RegExp(r'^add\s+', caseSensitive: false),
         '',
       );
-      if (prompt.trim().isEmpty) {
-        throw StateError('/queue <prompt>');
+      if (text.trim().isEmpty) {
+        throw NgQueueCommandError(ngL.ng_slash_queue_usage);
       }
+      scope = stored;
+      prompt = text;
+      // One id per unchanged draft: a retry after a lost reply must reuse the
+      // id of the attempt the gateway may already have admitted.
+      final submissionId = _queueSubmissionIds.idFor(stored, text);
       final workspace = owner.gateway.workspace;
       final pane = workspace.pane();
       try {
@@ -3110,20 +3241,29 @@ class _NgChatViewState extends State<NgChatView>
           workspace.route(storedSessionId: stored),
         );
         final queue = await target.busyQueue();
-        await queue.enqueue(prompt, const Uuid().v4());
+        await queue.enqueue(text, submissionId);
       } finally {
         pane.close();
       }
+      _queueSubmissionIds.settle(stored, text);
       if (!mounted || !identical(owner, widget.chat)) return true;
       _input.clear();
       ngToast(context, ngL.ng_sends_it_when_the_turn_finishes);
     } catch (error) {
+      final unknown = isQueueDeliveryUnknown(error);
+      if (!unknown && scope != null && prompt != null) {
+        _queueSubmissionIds.settle(scope, prompt);
+      }
       if (!mounted || !identical(owner, widget.chat)) return true;
       ngToast(
         context,
-        ngL.ng_slash_command_failed(
-          error is JsonRpcError ? error.message : error.toString(),
-        ),
+        unknown
+            ? ngL.ng_slash_command_delivery_unknown
+            : error is NgQueueCommandError
+            ? error.message
+            : ngL.ng_slash_command_failed(
+                error is JsonRpcError ? error.message : error.toString(),
+              ),
       );
     }
     return true;
@@ -5677,7 +5817,8 @@ class _SystemCardState extends State<_SystemCard> {
   Widget build(BuildContext context) {
     final c = NgColors.of(context);
     final item = widget.item;
-    final expanded = _expandedOverride ?? (item.expanded || widget.verbose);
+    // Verbose reveals background cards, not their full diagnostic bodies.
+    final expanded = _expandedOverride ?? item.expanded;
     final (icon, title) = switch (item.kind) {
       NgSystemKind.task => (Icons.task_alt, ngL.ng_background_task_finished),
       NgSystemKind.process => (

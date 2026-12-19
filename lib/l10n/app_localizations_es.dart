@@ -5370,6 +5370,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Descartar turnos perdidos cuando Hermes se reinició para que los mensajes en cola puedan continuar';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Escribe /queue seguido del mensaje que quieres poner en cola.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'No hay turnos perdidos que descartar.';
 
@@ -23406,6 +23410,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale integrado: si falla la primera comprobación de tu servidor, Ares conserva el lugar de este dispositivo en tu tailnet, así que volver a intentarlo ya no necesita una clave de autenticación nueva. La conexión también se mantiene mientras Ares está en segundo plano, y una clave rechazada ahora lo indica.';
+
+  @override
+  String get whats_new_555_reliability =>
+      'Envía mensajes y prepara el siguiente borrador sin esperar, con recuperación segura tras rechazos. Informes de procesos más discretos, renderizado incremental y menos avisos repetidos; se conservan las funciones anteriores.';
 
   @override
   String get whats_new_554_commands =>

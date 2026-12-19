@@ -5,10 +5,10 @@ import 'nextgen_gateway.dart';
 /// Commit of this repository the Ares-owned plugins are installed from. A
 /// moving branch is never installed; `test/server_plugins_test.dart` ties each
 /// pin to the plugin files this build ships.
-const aresServerPluginsRef = '418ea2e80e3d3fea1cf25780164b2b51ef912eda';
+const aresServerPluginsRef = '67ba711d74cc08d93ac94e5f6ab7d8feb1beb1f3';
 const aresHostBrowserPluginRef = '66cada527e522d7026da97b2216cea6a4fee878e';
 // Reviewed source revision; publication is a separate operator-approved step.
-const aresMobilePushPluginRef = '9aaca7a2da9d06f003ce47f0cf1ee50e3dd0093d';
+const aresMobilePushPluginRef = '139e6e2d9269dbb63875e65211a998e0e556ffeb';
 
 enum ServerPluginId {
   hostBrowser,

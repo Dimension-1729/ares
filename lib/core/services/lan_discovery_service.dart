@@ -165,12 +165,17 @@ class LanDiscoveryService {
       }
 
       await Future.wait(List.generate(concurrency, (_) => worker()));
-      if (timedOut) throw TimeoutException('LAN discovery timed out');
+      // The deadline ends the scan, not its results: servers already found
+      // are returned (the scan only throws when it found nothing). A cancel
+      // by the user still returns nothing.
+      if (timedOut && found.isEmpty) {
+        throw TimeoutException('LAN discovery timed out');
+      }
       found.sort((a, b) {
         final byHost = a.host.compareTo(b.host);
         return byHost != 0 ? byHost : a.port.compareTo(b.port);
       });
-      return run.isCancelled ? [] : found;
+      return run.isCancelled && !timedOut ? [] : found;
     } finally {
       timer.cancel();
       run.cancel();

@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "O comando foi enviado, mas não chegou resposta. Pode ainda estar a ser executado no gateway, por isso não foi enviado de novo e o rascunho foi mantido.",
   "ng_slash_command_nothing_running": "Nada está em execução.",
   "ng_slash_discard": "Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens em fila possam continuar",
+  "ng_slash_queue_usage": "Escreva /queue seguido da mensagem a colocar na fila.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },
@@ -10390,6 +10391,7 @@
   "room_tasks_action_failed": "Não funcionou. Nada foi alterado.",
   "whats_new_550_group_tasks": "Tarefas do grupo: toque no botão de tarefas no topo de uma conversa de grupo para ver cada tarefa e quem a tem. As tarefas bloqueadas aparecem a vermelho, e pode responder e desbloqueá-las ali mesmo. Também pode atribuir ou reatribuir agentes.",
   "whats_new_551_tailscale": "Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, por isso tentar de novo já não precisa de uma nova chave de autenticação. A ligação também se mantém com o Ares em segundo plano, e uma chave recusada passa a ser indicada.",
+  "whats_new_555_reliability": "Envie mensagens e prepare logo o próximo rascunho, com recuperação mais segura após recusas. Relatórios de processos discretos, apresentação incremental e menos notificações repetidas; as funcionalidades anteriores mantêm-se.",
   "whats_new_554_commands": "Comandos com barra: /discard resolve turnos perdidos durante o reinício do Hermes sem os reenviar, /queue usa a fila partilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.",
   "@whats_new_554_commands": {
     "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."

@@ -1907,8 +1907,9 @@ class NgChatController extends ChangeNotifier
   String? _notifyingStreamDeltaKey;
 
   /// Non-null only during a [notifyListeners] callback when every change
-  /// coalesced into this frame was a pure text append onto an already-open,
-  /// already-non-empty [NgAssistantItem] with this key.
+  /// coalesced into this frame was a pure append onto an already-open
+  /// [NgAssistantItem] with this key: to its already-non-empty text, or to
+  /// its already-non-empty reasoning.
   String? get streamingDeltaOnlyItemKey => _notifyingStreamDeltaKey;
 
   void _scheduleFrameNotify() {
@@ -3363,7 +3364,26 @@ class NgChatController extends ChangeNotifier
       case 'reasoning.delta' || 'reasoning.available':
         final chunk = s('text');
         if (chunk != null && !viewingHistoryWindow) {
-          _openReply().reasoning += chunk;
+          // Like message.delta: more reasoning onto the already-open reply
+          // whose reasoning is already showing changes no row, so the view
+          // may rebuild only that reply.
+          final existing =
+              event.type == 'reasoning.delta' &&
+                  chunk.isNotEmpty &&
+                  running &&
+                  thinkingFrame == null &&
+                  items.isNotEmpty &&
+                  items.last is NgAssistantItem
+              ? items.last as NgAssistantItem
+              : null;
+          if (existing != null &&
+              existing.open &&
+              existing.reasoning.isNotEmpty) {
+            existing.reasoning += chunk;
+            pureStreamDeltaKey = existing.key;
+          } else {
+            _openReply().reasoning += chunk;
+          }
         }
       case 'thinking.delta':
         final frame = s('text')?.trim();

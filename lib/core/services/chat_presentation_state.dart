@@ -27,7 +27,7 @@ class ChatPresentationRegistry {
         connection.id,
         connection.gatewayProfile,
       ),
-      recoveryScope = MobilePushService.binding(connection);
+      recoveryScope = MobilePushService.recoveryBinding(connection);
 
   final String connectionId;
   final String? recoveryScope;

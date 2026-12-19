@@ -5366,6 +5366,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens em fila possam continuar';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Escreva /queue seguido da mensagem a colocar na fila.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Não há turnos perdidos para descartar.';
 
@@ -23398,6 +23402,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, por isso tentar de novo já não precisa de uma nova chave de autenticação. A ligação também se mantém com o Ares em segundo plano, e uma chave recusada passa a ser indicada.';
 
   @override
+  String get whats_new_555_reliability =>
+      'Envie mensagens e prepare logo o próximo rascunho, com recuperação mais segura após recusas. Relatórios de processos discretos, apresentação incremental e menos notificações repetidas; as funcionalidades anteriores mantêm-se.';
+
+  @override
   String get whats_new_554_commands =>
       'Comandos com barra: /discard resolve turnos perdidos durante o reinício do Hermes sem os reenviar, /queue usa a fila partilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.';
 
@@ -29081,6 +29089,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ng_slash_discard =>
       'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens na fila possam continuar';
+
+  @override
+  String get ng_slash_queue_usage =>
+      'Digite /queue seguido da mensagem para colocar na fila.';
 
   @override
   String get ng_slash_discard_nothing =>
@@ -47087,6 +47099,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, então tentar de novo não precisa mais de uma nova chave de autenticação. A conexão também continua com o Ares em segundo plano, e uma chave recusada agora é informada.';
+
+  @override
+  String get whats_new_555_reliability =>
+      'Envie mensagens e prepare o próximo rascunho sem esperar, com recuperação mais segura após recusas. Relatórios de processos discretos, renderização incremental e menos notificações repetidas; os recursos anteriores foram mantidos.';
 
   @override
   String get whats_new_554_commands =>

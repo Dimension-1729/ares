@@ -27,6 +27,9 @@ class Runtime:
         self.inbox = None
         self.sender = sender or Sender()
         self.stopping = threading.Event()
+        # Set by this process's observers when they queue work, so an idle worker
+        # wakes at once instead of waiting out its backoff.
+        self.wake = threading.Event()
         self.thread = None
         self.previews = PreviewCache()
 
@@ -43,9 +46,13 @@ class Runtime:
 
     def stop(self):
         self.stopping.set()
+        self.wake.set()
         self.previews.clear()
         if self.thread and self.thread is not threading.current_thread():
             self.thread.join(timeout=12)
+
+    def notify(self):
+        self.wake.set()
 
     def run(self):
         while not self.stopping.is_set():
@@ -70,7 +77,10 @@ class Runtime:
                 logger.warning("mobile-push worker attempt failed")
                 worked = False
             if not worked:
-                self.stopping.wait(1)
+                # Room polling has no cheap readiness signal. Preserve its
+                # one-second cadence instead of backing it off with the outbox.
+                self.wake.wait(1)
+                self.wake.clear()
 
     def deliver_one(self):
         assert self.store is not None and self.inbox is not None
@@ -95,45 +105,96 @@ class Runtime:
         job = self.store.claim(policy)
         if not job:
             return False
-        # A send holds the DB write lock. Revoke/update cannot return until an in-flight
-        # send finishes; another worker cannot reclaim even an expired lease mid-send.
+        # Claim -> send -> conditional commit. The network send happens outside any SQLite
+        # write transaction, so a slow push service never blocks revoke/update or the API.
+        # Every outcome write below rechecks that this worker still owns the lease and that
+        # the registration (generation, endpoint, status) and policy are what was sent to;
+        # a revoke or update that landed mid-send therefore always wins.
         with self.store.transaction() as db:
-            row = db.execute(
-                "SELECT * FROM outbox WHERE id=? AND lease_token=? AND done=0",
-                (job["id"], job["lease_token"]),
-            ).fetchone()
-            if not row:
-                return True
-            registration = db.execute(
-                "SELECT * FROM registrations WHERE installation=?", (row["installation"],)
-            ).fetchone()
-            event = db.execute(
-                "SELECT * FROM events WHERE event_id=?", (row["event_id"],)
-            ).fetchone()
-            policy = self.profile.policy()  # current authz/consent, not the claim's snapshot
-            if not self._permitted(registration, event, row, policy):
-                db.execute("UPDATE outbox SET done=1,payload='' WHERE id=?", (row["id"],))
-                return True
-            try:
-                status = self.sender.send(registration, row["payload"], policy)
-            except Rejected:
-                status = 400  # Changed/unsafe DNS is permanent until an explicit update.
-            except Exception:
-                status = 503
-            if status in {404, 410}:
-                self.store.revoke_in(db, registration)
-            elif 200 <= status <= 202 or (400 <= status < 500 and status not in {408, 429}):
-                db.execute(
-                    "UPDATE outbox SET done=1,payload='',lease_token=NULL,lease_until=0 WHERE id=?",
-                    (row["id"],),
-                )
-            else:
-                delay = min(300, 2 ** row["attempts"])
-                db.execute(
-                    "UPDATE outbox SET lease_token=NULL,lease_until=0,next_at=? WHERE id=?",
-                    (self.store.now() + delay, row["id"]),
-                )
+            prepared = self._prepare(db, job)
+        if prepared is None:
+            return True
+        registration, payload = prepared
+        try:
+            status = self.sender.send(registration, payload, self.profile.policy())
+        except Rejected:
+            status = 400  # Changed/unsafe DNS is permanent until an explicit update.
+        except Exception:
+            status = 503
+        with self.store.transaction() as db:
+            self._commit(db, job, registration, status)
         return True
+
+    def _prepare(self, db, job):
+        """Recheck the claim under the write lock; drop it if no longer deliverable."""
+        row = db.execute(
+            "SELECT * FROM outbox WHERE id=? AND lease_token=? AND done=0",
+            (job["id"], job["lease_token"]),
+        ).fetchone()
+        if not row:
+            return None
+        registration = db.execute(
+            "SELECT * FROM registrations WHERE installation=?", (row["installation"],)
+        ).fetchone()
+        event = db.execute("SELECT * FROM events WHERE event_id=?", (row["event_id"],)).fetchone()
+        policy = self.profile.policy()  # current authz/consent, not the claim's snapshot
+        if not self._permitted(registration, event, row, policy):
+            db.execute("UPDATE outbox SET done=1,payload='' WHERE id=?", (row["id"],))
+            return None
+        return dict(registration), row["payload"]
+
+    @staticmethod
+    def _same_registration(db, sent):
+        current = db.execute(
+            "SELECT * FROM registrations WHERE installation=?", (sent["installation"],)
+        ).fetchone()
+        return (
+            current is not None
+            and current["generation"] == sent["generation"]
+            and current["status"] == sent["status"]
+            and current["endpoint"] == sent["endpoint"]
+        )
+
+    def _commit(self, db, job, sent, status):
+        """Record a send's outcome only if this worker still holds the lease."""
+        row = db.execute(
+            "SELECT * FROM outbox WHERE id=? AND lease_token=? AND done=0",
+            (job["id"], job["lease_token"]),
+        ).fetchone()
+        if not row:
+            # Revoked, renewed, cancelled or reclaimed mid-send: their state stands.
+            return
+        registration = db.execute(
+            "SELECT * FROM registrations WHERE installation=?", (row["installation"],)
+        ).fetchone()
+        event = db.execute("SELECT * FROM events WHERE event_id=?", (row["event_id"],)).fetchone()
+        policy = self.profile.policy()
+        if not self._permitted(registration, event, row, policy):
+            db.execute(
+                "UPDATE outbox SET done=1,payload='',lease_token=NULL,lease_until=0 WHERE id=?",
+                (row["id"],),
+            )
+            return
+        if status in {404, 410}:
+            # The push service says this subscription is gone, but only for the endpoint we
+            # sent to: a renewal that landed mid-send keeps its new subscription.
+            if self._same_registration(db, sent):
+                self.store.revoke_in(db, sent)
+            else:
+                db.execute(
+                    "UPDATE outbox SET lease_token=NULL,lease_until=0 WHERE id=?", (row["id"],)
+                )
+        elif 200 <= status <= 202 or (400 <= status < 500 and status not in {408, 429}):
+            db.execute(
+                "UPDATE outbox SET done=1,payload='',lease_token=NULL,lease_until=0 WHERE id=?",
+                (row["id"],),
+            )
+        else:
+            delay = min(300, 2 ** row["attempts"])
+            db.execute(
+                "UPDATE outbox SET lease_token=NULL,lease_until=0,next_at=? WHERE id=?",
+                (self.store.now() + delay, row["id"]),
+            )
 
     def _permitted(self, registration, event, job, policy):
         assert self.store is not None
@@ -197,6 +258,7 @@ class Runtime:
                     }:
                         raise
                     self._queue_inbox(event, policy)
+                self.notify()
         except (OSError, ValueError, sqlite3.Error):
             logger.warning("mobile-push observer enqueue unavailable")
 

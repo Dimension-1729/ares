@@ -1535,6 +1535,7 @@
   "ng_slash_command_delivery_unknown": "Команда отправлена, но ответ не пришёл. Возможно, она ещё выполняется на шлюзе, поэтому повторно не отправлялась, а черновик сохранён.",
   "ng_slash_command_nothing_running": "Ничего не выполняется.",
   "ng_slash_discard": "Отбросить ходы, потерянные при перезапуске Hermes, чтобы сообщения в очереди могли продолжиться",
+  "ng_slash_queue_usage": "Введите /queue, а затем сообщение, которое нужно поставить в очередь.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },
@@ -1876,7 +1877,7 @@
   "ng_loop_finished": "Завершён",
   "ng_loop_running": "Выполняется",
   "ng_loop_runs_of": "{fired} из {times} запусков",
-  "ng_loop_runs": "{count, plural, =1{1 запуск} one{{count} запуск} few{{count} запуска} many{{count} запусков} other{{count} запуска}}",
+  "ng_loop_runs": "{count, plural, one{{count} запуск} few{{count} запуска} many{{count} запусков} other{{count} запуска}}",
   "ng_loop_next": "следующий {time}",
   "ng_loop_due_now": "пора запускать",
   "ng_every_seconds": "каждые {seconds} с",
@@ -1968,7 +1969,7 @@
   "ng_dock_goal_done": "Цель завершена",
   "ng_dock_turn_of": "Ход {used}/{max}",
   "ng_dock_turn": "Ход {used}",
-  "ng_dock_subagents": "{count, plural, =1{{count} субагент} one{{count} субагент} few{{count} субагента} many{{count} субагентов} other{{count} субагента}}",
+  "ng_dock_subagents": "{count, plural, one{{count} субагент} few{{count} субагента} many{{count} субагентов} other{{count} субагента}}",
   "ng_dock_subagents_done": "{count} завершено",
   "ng_dock_tasks": "Задачи {done}/{total}",
   "ng_dock_previous_tasks": "Предыдущие задачи {done}/{total}",
@@ -2057,7 +2058,7 @@
   "appearance_embeds_ask": "Спрашивать",
   "appearance_embeds_always": "Всегда",
   "appearance_embeds_off": "Выкл.",
-  "appearance_embeds_reset": "{count, plural, =1{Сбросить 1 разрешённый сервис} one{Сбросить {count} разрешённый сервис} few{Сбросить {count} разрешённых сервиса} many{Сбросить {count} разрешённых сервисов} other{Сбросить {count} разрешённого сервиса}}",
+  "appearance_embeds_reset": "{count, plural, one{Сбросить {count} разрешённый сервис} few{Сбросить {count} разрешённых сервиса} many{Сбросить {count} разрешённых сервисов} other{Сбросить {count} разрешённого сервиса}}",
   "@appearance_embeds_reset": {
     "placeholders": {
       "count": {
@@ -10390,6 +10391,7 @@
   "room_tasks_action_failed": "Не получилось. Ничего не изменено.",
   "whats_new_550_group_tasks": "Задачи группы: нажмите кнопку задач вверху группового чата, чтобы увидеть все задачи и их исполнителей. Заблокированные задачи выделены красным, на них можно ответить и разблокировать их прямо там. Также можно назначать и переназначать агентов.",
   "whats_new_551_tailscale": "Встроенный Tailscale: если первая проверка сервера не удалась, Ares сохраняет место этого устройства в вашей tailnet, поэтому для повторной попытки больше не нужен новый ключ авторизации. Соединение также сохраняется, пока Ares работает в фоне, а об отклонённом ключе теперь сообщается.",
+  "whats_new_555_reliability": "Отправляйте сообщения и сразу готовьте следующий черновик; восстановление после отказа стало безопаснее. Ненавязчивые отчёты процессов, поэтапная отрисовка чата и меньше повторных уведомлений; прежние функции сохранены.",
   "whats_new_554_commands": "Команды со косой чертой: /discard разрешает ходы, потерянные при перезапуске Hermes, без повторной отправки, /queue использует общую очередь сервера, а дополнительные сочетания в редакторе открывают Clear, Retry, Compress, History, Export, Branch, Rewind и Checkpoints.",
   "@whats_new_554_commands": {
     "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."

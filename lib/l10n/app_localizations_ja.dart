@@ -5191,6 +5191,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'Hermes の再起動で失われたターンを破棄し、キュー内のメッセージを続行できるようにします';
 
   @override
+  String get ng_slash_queue_usage => '/queue の後にキューに追加するメッセージを入力してください。';
+
+  @override
   String get ng_slash_discard_nothing => '破棄が必要な失われたターンはありません。';
 
   @override
@@ -22407,6 +22410,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       '組み込み Tailscale: サーバーの最初の確認に失敗しても、Ares はこのデバイスの tailnet 上の登録を保持するため、再試行に新しい認証キーは不要になりました。Ares がバックグラウンドにあるときも接続は維持され、認証キーが拒否された場合はその旨が表示されます。';
+
+  @override
+  String get whats_new_555_reliability =>
+      '送信後すぐに次の下書きを準備でき、拒否時の復元も安全になりました。プロセス報告を控えめにし、チャットを差分描画し、通知の重複を減らしました。従来の機能はすべて維持されます。';
 
   @override
   String get whats_new_554_commands =>

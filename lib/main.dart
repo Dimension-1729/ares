@@ -49,6 +49,7 @@ import 'core/services/notification_approval_authority.dart';
 import 'core/services/notification_prefs.dart';
 import 'core/services/notification_tap_routing.dart';
 import 'core/services/prompt_cache_ui_preference.dart';
+import 'core/services/push_binding_key.dart';
 import 'core/services/retired_preferences.dart';
 import 'core/services/server_profile_switcher.dart';
 import 'core/services/shortcuts_store.dart';
@@ -80,20 +81,24 @@ Future<void> freeModelsBackgroundMain() =>
 void main([List<String> args = const []]) {
   WidgetsFlutterBinding.ensureInitialized();
   CompletionCuePlayer.instance.useDeviceAudio();
+  // Child windows read saved connections too: load the push binding key
+  // first so their bindings match the main window's.
+  void child(void Function() run) =>
+      unawaited(PushBindingKey.ensure().whenComplete(run));
   if (args.contains(workspacePopoutMarker)) {
-    runWorkspacePopoutChild(args);
+    child(() => runWorkspacePopoutChild(args));
     return;
   }
   if (args.contains(petWindowMarker)) {
-    unawaited(runPetCompanionChild());
+    child(() => unawaited(runPetCompanionChild()));
     return;
   }
   if (args.contains(quickEntryMarker)) {
-    runQuickEntryChild(args);
+    child(() => runQuickEntryChild(args));
     return;
   }
   if (args.contains(agentBubblesMarker)) {
-    runAgentBubblesChild(args);
+    child(() => runAgentBubblesChild(args));
     return;
   }
   // Remove any private key left behind by a cancelled connection import.
@@ -166,6 +171,9 @@ class _StartupAppState extends State<StartupApp> {
         }
         unawaited(clearRetiredPreferences(prefs));
         try {
+          // Before any saved connection is used: push, approval and recovery
+          // bindings are keyed by it.
+          await PushBindingKey.ensure();
           await HermesSignInVault.instance.load().catchError((Object _) {});
           final manager = await _createConnectionManager(prefs);
           connManager = manager;

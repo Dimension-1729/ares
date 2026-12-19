@@ -268,7 +268,7 @@ class _NgSlashSuggestionsState extends State<NgSlashSuggestions> {
     'discard' => ngL.ng_slash_discard,
     'retry' => ngL.ng_retry,
     'queue' || 'q' => ngL.ng_queue,
-    'compress' || 'compact' => ngL.composer_compress_done,
+    'compress' || 'compact' => ngL.composer_failure_compress,
     'history' || 'save' => ngL.history_export,
     'branch' || 'fork' => ngL.history_branch_here,
     'rollback' => ngL.history_checkpoints,

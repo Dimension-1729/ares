@@ -25,7 +25,7 @@ final class PreparedImageTarget {
           .convert(
             utf8.encode(
               jsonEncode([
-                MobilePushService.binding(connection),
+                MobilePushService.recoveryBinding(connection),
                 _principal(connection),
                 session,
                 transport.name,

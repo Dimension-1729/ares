@@ -12,7 +12,9 @@
 //   password -> `hermes webapp password --username ares --password-stdin`;
 //               the password Ares generated travels on stdin, never argv
 //   expose   -> `hermes webapp --host 0.0.0.0` so this phone can reach it,
-//               then waits for /api/status on the computer itself
+//               then waits for /api/status on the computer itself. A Hermes
+//               with no webapp (legacy, unauthenticated dashboard only) is
+//               refused with `webapp_unavailable` rather than exposed.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
@@ -382,7 +384,7 @@ class HermesSshInstaller {
 /// SHA-256 of [hermesInstallRunner]'s UTF-8 bytes. Pinned by
 /// test/hermes_ssh_installer_test.dart; update both together.
 const hermesInstallRunnerSha256 =
-    '9021d96dc577a40cc88165dea683a64f9b4b36bb475506479e1148ab29bc43fd';
+    'ba9012e66c17568aff60b949d83aaa63b5a32b9a2b0945a557aa3a92b71d181b';
 
 /// POSIX sh, run as `/bin/sh -s <operation> <action>`. Prints one JSON line.
 const hermesInstallRunner = r'''
@@ -489,9 +491,11 @@ case "$op" in
       "$h" gateway restart --detach </dev/null >>"$log" 2>&1 \
         || echo "== Ares: gateway restart did not confirm" >>"$log"
     else
-      port=9119
-      echo "== $(date) Ares: hermes dashboard --host 0.0.0.0" >>"$log"
-      nohup "$h" dashboard --host 0.0.0.0 --port 9119 --no-open </dev/null >>"$log" 2>&1 &
+      # A Hermes without the webapp only has the legacy dashboard, which has
+      # no sign-in; opening it on 0.0.0.0 would hand the computer to anyone
+      # on the network. Refuse and let the owner update Hermes instead.
+      echo "== $(date) Ares: no hermes webapp; refusing to expose the legacy dashboard" >>"$log"
+      receipt refused webapp_unavailable
     fi
     tries=0
     while [ "$tries" -lt 60 ]; do

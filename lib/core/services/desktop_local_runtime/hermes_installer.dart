@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 
 import 'hermes_install_paths.dart';
 import 'hermes_serve_supervisor.dart';
+import 'posix_process_tree.dart';
 
 /// Non-secret record of the Ares-managed install.
 class HermesInstallRecord {
@@ -313,6 +314,9 @@ class HermesInstaller {
       workingDirectory: paths.root,
     );
     _process = process;
+    // A cancel that arrived while the process was starting found no process
+    // to stop; stop this one now instead of letting it run to completion.
+    if (_cancelled) unawaited(cancel());
     final done = <Future<void>>[];
     for (final stream in [process.stdout, process.stderr]) {
       done.add(
@@ -488,11 +492,6 @@ class HermesInstaller {
       } catch (_) {}
       return;
     }
-    process.kill(ProcessSignal.sigterm);
-    try {
-      await process.exitCode.timeout(const Duration(seconds: 10));
-    } on TimeoutException {
-      process.kill(ProcessSignal.sigkill);
-    }
+    await terminatePosixTree(process, _run);
   }
 }

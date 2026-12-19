@@ -1,5 +1,4 @@
 import dataclasses
-import json
 import sqlite3
 import subprocess
 import sys
@@ -14,7 +13,7 @@ from mobile_push.config import Profile
 from mobile_push.service import Runtime
 
 
-def test_busy_outbox_queues_durably_and_restart_drains_without_loss(env):
+def test_in_flight_send_never_blocks_recording_and_restart_drains_without_loss(env):
     activate(env)
     end(env, turn="first")
     entered, release = threading.Event(), threading.Event()
@@ -30,9 +29,12 @@ def test_busy_outbox_queues_durably_and_restart_drains_without_loss(env):
     thread.start()
     try:
         assert entered.wait(2)
+        # The send holds no SQLite write lock: the observer records straight into the
+        # outbox instead of falling back to the inbox.
         end(env, turn="while-network-in-flight")
-        incoming = env.runtime.inbox.peek()
-        assert json.loads(incoming["payload"])["turn_id"] == "while-network-in-flight"
+        assert env.runtime.inbox.peek() is None
+        with env.runtime.store.connection() as db:
+            assert db.execute("SELECT COUNT(*) FROM outbox WHERE done=0").fetchone()[0] == 2
     finally:
         release.set()
         thread.join(3)

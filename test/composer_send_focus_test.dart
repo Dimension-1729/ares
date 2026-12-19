@@ -54,7 +54,8 @@ void main() {
       await tester.pump();
       expect(chat.sends, 1);
       expect(editor.focusNode!.hasFocus, isTrue);
-      expect(editor.controller!.text, 'A deliberate message');
+      // The composer hands the message off at once, before the receipt.
+      expect(editor.controller!.text, isEmpty);
       chat.receipt.complete(accepted);
       await dockSettle(tester);
       expect(editor.focusNode!.hasFocus, !accepted);

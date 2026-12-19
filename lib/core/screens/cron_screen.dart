@@ -176,9 +176,13 @@ class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
     final jobId = job['id'] as String? ?? '';
     if (jobId.isEmpty) return;
     final paused = _isPaused(job);
+    // The job belongs to this client's server; a connection switched while
+    // the request was in flight must not see this job's result.
+    final client = _client;
 
     try {
-      await _client.setJobPaused(jobId, paused: !paused);
+      await client.setJobPaused(jobId, paused: !paused);
+      if (!mounted || !identical(client, _client)) return;
       if (paused) {
         job.remove('paused_at');
         job['state'] = 'active';
@@ -198,7 +202,7 @@ class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
         );
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && identical(client, _client)) {
         ScaffoldMessenger.of(context).showSnackBar(
           hermesStatusSnackBar(
             context,
@@ -214,6 +218,10 @@ class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
     final jobId = job['id'] as String? ?? '';
     if (jobId.isEmpty) return;
     final name = _jobName(job);
+    // Captured before the dialog: if the connection changes while it is open
+    // (or while the delete is in flight), this job id names a job on the old
+    // server and must not be sent to, or removed from, the new one.
+    final client = _client;
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -237,18 +245,18 @@ class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
       ),
     );
 
-    if (confirmed != true) return;
+    if (confirmed != true || !mounted || !identical(client, _client)) return;
 
     try {
-      await _client.deleteJob(jobId);
-      if (mounted) {
+      await client.deleteJob(jobId);
+      if (mounted && identical(client, _client)) {
         setState(() => _jobs.removeWhere((j) => j['id'] == jobId));
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(context.l10n.deleted(name))));
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && identical(client, _client)) {
         ScaffoldMessenger.of(context).showSnackBar(
           hermesStatusSnackBar(
             context,
@@ -263,9 +271,10 @@ class _CronScreenState extends State<CronScreen> with WidgetsBindingObserver {
   Future<void> _triggerJob(Map<String, dynamic> job) async {
     final jobId = job['id'] as String? ?? '';
     if (jobId.isEmpty) return;
+    final client = _client;
     try {
-      await _client.triggerJob(jobId);
-      if (mounted) {
+      await client.triggerJob(jobId);
+      if (mounted && identical(client, _client)) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(context.l10n.job_triggered)));

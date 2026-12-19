@@ -851,6 +851,11 @@ class TurnNotificationService {
   SharedPreferences? _ongoingPrefs;
   Future<void>? _ongoingTail;
 
+  // Only successful posts are cached. This is ephemeral display state, never
+  // notification authority or persisted chat/routing content.
+  final Map<int, String> _ongoingShown = {};
+  bool _ongoingIdsDirty = false;
+
   Future<void> _queueOngoing(Future<void> Function() operation) {
     final previous = _ongoingTail;
     final result = previous == null
@@ -869,7 +874,10 @@ class TurnNotificationService {
     return result;
   }
 
-  Future<void> _persistOngoingIds() async {
+  Future<void> _persistOngoingIds({bool changed = true}) async {
+    if (!changed && !_ongoingIdsDirty) return;
+    // A rejected platform write can still update the preferences cache.
+    _ongoingIdsDirty = true;
     final prefs = _ongoingPrefs;
     if (prefs == null ||
         !await prefs.setStringList(
@@ -878,6 +886,7 @@ class TurnNotificationService {
         )) {
       throw StateError('Ongoing notification bookkeeping unavailable');
     }
+    _ongoingIdsDirty = false;
   }
 
   Future<void> _cleanOrphanedOngoingChats() async {
@@ -931,12 +940,25 @@ class TurnNotificationService {
     }
     // If bookkeeping cannot be saved, do not create an uncleanable orphan.
     if (_ongoingPrefs == null) return;
-    _ongoingIds.add(id);
-    await _persistOngoingIds();
+    await _persistOngoingIds(changed: _ongoingIds.add(id));
     if (!notificationPrefs.value.enabled || !_permissionGranted) {
       await _cancelOngoingId(id);
       return;
     }
+    final channel = ongoingChannel;
+    final shown = jsonEncode([
+      connectionId,
+      localSessionId,
+      storedSessionId,
+      title,
+      turnId,
+      status,
+      origin == null ? null : MobilePushService.binding(origin),
+      channel.name,
+      channel.description,
+    ]);
+    if (_ongoingShown[id] == shown) return;
+    _ongoingShown.remove(id);
     try {
       await _sink.show(
         TurnNotification(
@@ -957,7 +979,7 @@ class TurnNotificationService {
             'localSessionId': localSessionId,
             'turnId': turnId,
           }),
-          channel: ongoingChannel,
+          channel: channel,
           importance: TurnNotificationImportance.low,
           ongoing: true,
           silent: true,
@@ -975,6 +997,7 @@ class TurnNotificationService {
       );
       rethrow;
     }
+    _ongoingShown[id] = shown;
     recordAttempt('ongoing', title, 'posted', id: id);
   });
 
@@ -993,9 +1016,10 @@ class TurnNotificationService {
   });
 
   Future<void> _cancelOngoingId(int id) async {
+    _ongoingShown.remove(id);
     await _cancel(id);
-    _ongoingIds.remove(id);
-    if (_ongoingPrefs != null) await _persistOngoingIds();
+    final changed = _ongoingIds.remove(id);
+    if (_ongoingPrefs != null) await _persistOngoingIds(changed: changed);
   }
 
   /// Targeted cleanup only. Never calls the plugin's broad cancelAll, which

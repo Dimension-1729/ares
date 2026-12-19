@@ -1,3 +1,16 @@
+## [5.5.5] - 2026-12-19
+
+Prepared for every platform as `5.5.5+6066`; pending CI, builds and store gates. Covers all changes since published 5.5.4 and retains its complete release ancestry and every prior feature.
+
+- **Composer handoff and recovery:** accepted sends hand off immediately while you can prepare the next draft; definite refusals restore only the draft they still own. Queue retries reuse the same submission ID.
+- **Quiet and Verbose chat:** runtime process batches are hidden with Verbose off and start collapsed with Verbose on. Reasoning, plain table cells and incremental artifact-history scans avoid repeated work without changing saved content.
+- **Photos, backups and models:** photo sanitising and backup encryption run in workers. Lost photo picks are recovered only into their stable draft; bubble avatars are bounded. Local model downloads are verified before atomic publication, and wake-word work is reduced.
+- **Connections and background work:** edited connections are checked over the tailnet without losing LAN results on timeout. Ongoing notifications are deduplicated, background context polling pauses, and notification bindings use a per-install HMAC. Open legacy dashboards are refused and credential checks cover more paths.
+- **Desktop and shared chats:** native tools end process trees, voice tools are bounded, cron edits are fenced and bad Windows resizes keep the shell open. Shared rosters are read once per refresh, mention bots are cached and Fleet SSH output is cleaned incrementally. Slavic plurals and booster token handling are corrected.
+- **Server update required for mobile push:** transaction and outcome-consent checks, sending outside the write lock, targeted wakes, safe pruning, parallel relay fan-out and failover require the compatible mobile-push plugin/server update. Upgrading Ares alone does not update an existing server or broaden notification consent.
+
+Pack-of-Pups is **not added**. The audit is **not all complete**. No benchmark speed-up is claimed. Full integrated tests, native/device checks, signed builds and store submission remain release-owner gates; these notes are not evidence that those gates passed.
+
 ## 5.5.4 public release preparation — base 6064 (pending CI, builds and store gates)
 
 - **Slash commands work through Ares where an app route exists:** `/discard` resolves recovered unknown admissions through `prompt.resolve_unknown` with each admission's own execution generation, never replays the lost prompt, and works bare or with an admission ID. `/queue` uses the shared canonical queue; Clear, Retry, bare Compress, History, Export, Branch, Rewind and Checkpoints use existing app controls. Other commands retain their exact gateway dispatch and definite refusals never become prompts.

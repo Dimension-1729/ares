@@ -294,9 +294,9 @@ void main() {
       'hermes_plugins/ares_browser_view':
           '0bc14ac070a61c7a2638ec6928b596325fbdf007678afd7f06cd7717d46b35fe',
       'server/mobile-push':
-          'a54261bebbf77b8eaa11b84f0613b1ba967b132e2559a386130777a26f3cccb7',
+          '19875bdbe9cdf6c4d6fbf8a3a0bc3450ade198bc255aa90e12002261bfd1961b',
       'server/ares-push-relay':
-          '1ed2f29d767b0e1b86d6e6ad45f1899e67888103bb6af05ba2e48d648b1a9820',
+          'cf3f3068bb8bd28e68a1ca42e0ab0cddc98895b89485f1dd6a25bac33bbb41a7',
       'hermes_plugins/ares_phone':
           '05fd69f753fa0b6ed255877aeec3537e37f89d7b1b92eff363c7c7c3fa5f814c',
     };

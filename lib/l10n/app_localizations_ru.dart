@@ -5358,6 +5358,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Отбросить ходы, потерянные при перезапуске Hermes, чтобы сообщения в очереди могли продолжиться';
 
   @override
+  String get ng_slash_queue_usage =>
+      'Введите /queue, а затем сообщение, которое нужно поставить в очередь.';
+
+  @override
   String get ng_slash_discard_nothing =>
       'Нет потерянных ходов, которые нужно отбросить.';
 
@@ -23340,6 +23344,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Встроенный Tailscale: если первая проверка сервера не удалась, Ares сохраняет место этого устройства в вашей tailnet, поэтому для повторной попытки больше не нужен новый ключ авторизации. Соединение также сохраняется, пока Ares работает в фоне, а об отклонённом ключе теперь сообщается.';
+
+  @override
+  String get whats_new_555_reliability =>
+      'Отправляйте сообщения и сразу готовьте следующий черновик; восстановление после отказа стало безопаснее. Ненавязчивые отчёты процессов, поэтапная отрисовка чата и меньше повторных уведомлений; прежние функции сохранены.';
 
   @override
   String get whats_new_554_commands =>

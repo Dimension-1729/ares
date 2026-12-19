@@ -66,6 +66,27 @@ void main() {
   );
 
   test(
+    'a paged refresh reads the profile roster once, not once per page',
+    () async {
+      final f = SharedBridgeFixture()
+        ..published = true
+        ..paginate = true;
+      await f.start();
+      addTearDown(f.close);
+      // setSharedBotsVisible starts an unawaited initial refresh. Drain it
+      // before measuring this deliberate reload so their calls do not overlap.
+      await f.chat.reloadSharedBots();
+      final listsBefore = f.server.calls('chat.bridge.list').length;
+      final rostersBefore = f.server.calls('profiles.list').length;
+      await f.chat.reloadSharedBots();
+      // Two pages (first page, then the opaque cursor) in this one refresh.
+      expect(f.server.calls('chat.bridge.list').length - listsBefore, 2);
+      expect(f.server.calls('profiles.list').length - rostersBefore, 1);
+      expect(f.chat.inlineBotTurns, hasLength(2));
+    },
+  );
+
+  test(
     'pre-admission Cancel uses exact job revision then reads it back; it never cancels the parent or submits a child',
     () async {
       final f = SharedBridgeFixture()..waiting = true;

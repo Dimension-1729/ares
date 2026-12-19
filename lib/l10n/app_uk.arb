@@ -1651,6 +1651,7 @@
   "ng_slash_command_delivery_unknown": "Команду надіслано, але відповідь не надійшла. Можливо, вона ще виконується на шлюзі, тому її не надіслано повторно, а чернетку збережено.",
   "ng_slash_command_nothing_running": "Нічого не виконується.",
   "ng_slash_discard": "Відхилити кроки, втрачені після перезапуску Hermes, щоб повідомлення в черзі могли продовжитися",
+  "ng_slash_queue_usage": "Введіть /queue, а потім повідомлення, яке потрібно додати до черги.",
   "@ng_slash_discard": {
     "description": "Description of the /discard slash command in the composer."
   },
@@ -1992,7 +1993,7 @@
   "ng_loop_finished": "Завершено",
   "ng_loop_running": "Виконується",
   "ng_loop_runs_of": "{fired} із {times} запусків",
-  "ng_loop_runs": "{count, plural, =1{1 запуск} one{{count} запуск} few{{count} запуски} many{{count} запусків} other{{count} запуску}}",
+  "ng_loop_runs": "{count, plural, one{{count} запуск} few{{count} запуски} many{{count} запусків} other{{count} запуску}}",
   "ng_loop_next": "наступний запуск {time}",
   "ng_loop_due_now": "час запуску настав",
   "ng_every_seconds": "кожні {seconds} с",
@@ -2051,10 +2052,10 @@
   "ng_subagent_failed": "Не вдалося",
   "ng_subagent_stopped": "Зупинено",
   "ng_subagent_stop": "Зупинити субагента",
-  "ng_subagent_tools": "{count, plural, =1{1 інструмент} one{{count} інструмент} few{{count} інструменти} many{{count} інструментів} other{{count} інструмента}}",
+  "ng_subagent_tools": "{count, plural, one{{count} інструмент} few{{count} інструменти} many{{count} інструментів} other{{count} інструмента}}",
   "ng_mark_as_read": "Позначити як прочитану",
   "ng_mark_as_unread": "Позначити як непрочитану",
-  "ng_chats_unread": "{count, plural, =1{Чати: 1 непрочитаний чат} one{Чати: {count} непрочитаний чат} few{Чати: {count} непрочитані чати} many{Чати: {count} непрочитаних чатів} other{Чати: {count} непрочитаного чату}}",
+  "ng_chats_unread": "{count, plural, one{Чати: {count} непрочитаний чат} few{Чати: {count} непрочитані чати} many{Чати: {count} непрочитаних чатів} other{Чати: {count} непрочитаного чату}}",
   "ng_unread_finished": "Завершено, є непрочитана відповідь",
   "ng_unread_updates": "Виконується, є непрочитані оновлення",
   "ng_notifications": "Сповіщення",
@@ -2084,7 +2085,7 @@
   "ng_dock_goal_done": "Ціль виконана",
   "ng_dock_turn_of": "Хід {used}/{max}",
   "ng_dock_turn": "Хід {used}",
-  "ng_dock_subagents": "{count, plural, =1{1 дочірній агент} few{{count} дочірні агенти} many{{count} дочірніх агентів} other{{count} дочірнього агента}}",
+  "ng_dock_subagents": "{count, plural, one{{count} дочірній агент} few{{count} дочірні агенти} many{{count} дочірніх агентів} other{{count} дочірнього агента}}",
   "ng_dock_subagents_done": "{count} завершено",
   "ng_dock_tasks": "Завдання {done}/{total}",
   "ng_dock_previous_tasks": "Попередні завдання {done}/{total}",
@@ -2173,7 +2174,7 @@
   "appearance_embeds_ask": "Запитувати",
   "appearance_embeds_always": "Завжди",
   "appearance_embeds_off": "Вимк.",
-  "appearance_embeds_reset": "{count, plural, =1{Скинути 1 дозволений сервіс} one{Скинути {count} дозволений сервіс} few{Скинути {count} дозволені сервіси} many{Скинути {count} дозволених сервісів} other{Скинути {count} дозволеного сервісу}}",
+  "appearance_embeds_reset": "{count, plural, one{Скинути {count} дозволений сервіс} few{Скинути {count} дозволені сервіси} many{Скинути {count} дозволених сервісів} other{Скинути {count} дозволеного сервісу}}",
   "@appearance_embeds_reset": {
     "placeholders": {
       "count": {
@@ -2597,7 +2598,7 @@
   "history_error_changed": "Цей чат змінився, поки сторінка була відкрита. Оновіть і спробуйте ще раз.",
   "history_error_unbound": "Цей чат не відкрито на шлюзі. Відкрийте його і спробуйте ще раз.",
   "history_error_invalid": "Шлюз надіслав відповідь, яку застосунок не зміг прочитати.",
-  "ng_dock_kanban": "{count, plural, =1{1 картка Kanban} few{{count} картки Kanban} many{{count} карток Kanban} other{{count} картки Kanban}}",
+  "ng_dock_kanban": "{count, plural, one{{count} картка Kanban} few{{count} картки Kanban} many{{count} карток Kanban} other{{count} картки Kanban}}",
   "ng_dock_kanban_done": "{count} завершено",
   "ng_show_kanban": "Показати картки Kanban",
   "ng_hide_kanban": "Приховати картки Kanban",
@@ -10506,6 +10507,7 @@
   "room_tasks_action_failed": "Не вдалося. Нічого не змінено.",
   "whats_new_550_group_tasks": "Завдання групи: натисніть кнопку завдань угорі групового чату, щоб побачити всі завдання та їхніх виконавців. Заблоковані завдання виділено червоним, на них можна відповісти й розблокувати їх просто там. Також можна призначати й перепризначати агентів.",
   "whats_new_551_tailscale": "Вбудований Tailscale: якщо перша перевірка сервера не вдалася, Ares зберігає місце цього пристрою у вашій tailnet, тож для повторної спроби більше не потрібен новий ключ автентифікації. З’єднання також зберігається, поки Ares працює у фоні, а про відхилений ключ тепер повідомляється.",
+  "whats_new_555_reliability": "Надсилайте повідомлення й одразу готуйте наступну чернетку; відновлення після відмови стало безпечнішим. Ненав’язливі звіти процесів, поступове відображення чату та менше повторних сповіщень; попередні функції збережено.",
   "whats_new_554_commands": "Команди зі скісною рискою: /discard розв’язує кроки, втрачені під час перезапуску Hermes, без повторного надсилання, /queue використовує спільну чергу сервера, а додаткові скорочення редактора відкривають Clear, Retry, Compress, History, Export, Branch, Rewind і Checkpoints.",
   "@whats_new_554_commands": {
     "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
