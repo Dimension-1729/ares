@@ -94,7 +94,7 @@ void main() {
         find.byKey(const ValueKey('composer-context-breakdown-toggle')),
       );
       await tester.pump();
-      expect(find.text('System prompt 2000'), findsOneWidget);
+      expect(find.text('System prompt 2,000'), findsOneWidget);
       expect(find.text('Session avg · 20.0 tok/s'), findsOneWidget);
       expect(find.text('openai / a · 10.0 tok/s'), findsOneWidget);
       // Keep the SAME state while usage/model snapshots change.
