@@ -53,6 +53,9 @@ class _Gateway extends NextGenGateway {
   /// `file.attach` waits on this, when set.
   Completer<void>? attachGate;
 
+  /// `session.create` waits on this, when set.
+  Completer<void>? sessionGate;
+
   WsClient current = WsClient('http://10.0.0.5:9119');
 
   @override
@@ -87,6 +90,14 @@ class _Gateway extends NextGenGateway {
         final gate = attachGate;
         if (gate != null) await gate.future;
         return {'attached': true, 'ref_text': '@file:${params['name']}'};
+      case 'session.create':
+        final gate = sessionGate;
+        if (gate != null) await gate.future;
+        return {
+          'session_id': 'rt-new',
+          'stored_session_id': 'stored-new',
+          'info': const <String, dynamic>{},
+        };
       case 'prompt.submit':
         if (submits.isNotEmpty) return submits.removeAt(0).future;
         return {'status': 'started'};
@@ -181,8 +192,9 @@ void main() {
   });
 
   Future<(_Gateway, NgChatController, ConnectionManager)> pump(
-    WidgetTester tester,
-  ) async {
+    WidgetTester tester, {
+    bool bound = true,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     final httpClient = MockClient(
       (request) async => http.Response(
@@ -194,8 +206,8 @@ void main() {
     final gateway = _Gateway(
       DashboardClient(host: '10.0.0.5', proxied: true, httpClient: httpClient),
     );
-    final chat = NgChatController(gateway, sessionId: 'stored-1')
-      ..runtimeId = 'rt-1';
+    final chat = NgChatController(gateway, sessionId: bound ? 'stored-1' : null)
+      ..runtimeId = bound ? 'rt-1' : null;
     addTearDown(() {
       chat.dispose();
       gateway.dispose();
@@ -230,6 +242,27 @@ void main() {
     expect(find.text('hello there'), findsWidgets);
     receipt.complete({'status': 'started'});
     await _settle(tester);
+    expect(_lastUser(chat)?.pending, isFalse);
+    expect(_composer(tester), isEmpty);
+  });
+
+  testWidgets('a new chat clears and shows pending before session.create '
+      'answers', (tester) async {
+    final (gateway, chat, _) = await pump(tester, bound: false);
+    final binding = Completer<void>();
+    gateway.sessionGate = binding;
+    await type(tester, 'first new-chat message');
+    await tapSend(tester);
+    await _settle(tester);
+    expect(_composer(tester), isEmpty);
+    expect(gateway.of('session.create'), hasLength(1));
+    expect(gateway.of('prompt.submit'), isEmpty);
+    expect(_lastUser(chat)?.text, 'first new-chat message');
+    expect(_lastUser(chat)?.pending, isTrue);
+    expect(find.text('first new-chat message'), findsWidgets);
+    binding.complete();
+    await _settle(tester);
+    expect(gateway.of('prompt.submit'), hasLength(1));
     expect(_lastUser(chat)?.pending, isFalse);
     expect(_composer(tester), isEmpty);
   });
