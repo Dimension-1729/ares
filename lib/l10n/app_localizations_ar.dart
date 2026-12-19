@@ -5313,6 +5313,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'لا شيء قيد التنفيذ.';
 
   @override
+  String get ng_slash_discard =>
+      'تجاهل الردود المفقودة عند إعادة تشغيل Hermes حتى تستمر الرسائل في الانتظار';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'لا توجد ردود مفقودة تحتاج إلى التجاهل.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'تم تجاهل $count من الردود المفقودة دون إعادة تشغيلها؛ يمكن أن تستمر الرسائل في الانتظار.',
+      one:
+          'تم تجاهل رد واحد مفقود دون إعادة تشغيله؛ يمكن أن تستمر الرسائل في الانتظار.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'أُرسل التوجيه';
 
   @override
@@ -23027,6 +23048,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale المدمج: إذا فشل الفحص الأول لخادمك، يحتفظ Ares بمكان هذا الجهاز في شبكتك، فلا تحتاج إعادة المحاولة إلى مفتاح مصادقة جديد. ويبقى الاتصال قائمًا أيضًا أثناء عمل Ares في الخلفية، وتظهر رسالة واضحة عند رفض مفتاح المصادقة.';
+
+  @override
+  String get whats_new_554_commands =>
+      'أوامر الشرطة المائلة: يحل /discard الردود المفقودة أثناء إعادة تشغيل Hermes دون إعادة إرسالها، ويستخدم /queue قائمة انتظار الخادم المشتركة، وتفتح اختصارات إضافية في المحرر Clear وRetry وCompress وHistory وExport وBranch وRewind وCheckpoints.';
 
   @override
   String get whats_new_552_first_run =>

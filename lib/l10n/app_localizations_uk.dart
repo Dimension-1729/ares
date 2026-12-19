@@ -5347,6 +5347,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Нічого не виконується.';
 
   @override
+  String get ng_slash_discard =>
+      'Відхилити кроки, втрачені після перезапуску Hermes, щоб повідомлення в черзі могли продовжитися';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Немає втрачених кроків, які потрібно відхилити.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Втрачені кроки відхилено без повторного запуску: $count; повідомлення в черзі можуть продовжитися.',
+      one:
+          '1 втрачений крок відхилено без повторного запуску; повідомлення в черзі можуть продовжитися.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Спрямовано';
 
   @override
@@ -23306,6 +23327,10 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Вбудований Tailscale: якщо перша перевірка сервера не вдалася, Ares зберігає місце цього пристрою у вашій tailnet, тож для повторної спроби більше не потрібен новий ключ автентифікації. З’єднання також зберігається, поки Ares працює у фоні, а про відхилений ключ тепер повідомляється.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Команди зі скісною рискою: /discard розв’язує кроки, втрачені під час перезапуску Hermes, без повторного надсилання, /queue використовує спільну чергу сервера, а додаткові скорочення редактора відкривають Clear, Retry, Compress, History, Export, Branch, Rewind і Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

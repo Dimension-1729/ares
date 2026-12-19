@@ -444,13 +444,17 @@ void main() {
     expect(find.text('Session rt-1 is idle.'), findsOneWidget);
   });
 
-  testWidgets('/new, /reset, /stop and /model stay in the app', (tester) async {
+  testWidgets('/new, /reset, /clear, /stop and /model stay in the app', (
+    tester,
+  ) async {
     final h = await pump(tester, storedId: 'stored-1', runtimeId: 'rt-1');
 
     await _send(tester, '/new');
     expect(h.newChats, 1);
     await _send(tester, '/reset');
     expect(h.newChats, 2);
+    await _send(tester, '/clear');
+    expect(h.newChats, 3);
     expect(_composer(tester), isEmpty);
 
     h.chat.running = true;

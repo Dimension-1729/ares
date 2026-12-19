@@ -1859,6 +1859,10 @@ class NgChatController extends ChangeNotifier
   /// Count of server-queued rows reported by the latest snapshot/fanout.
   int serverQueuedCount = 0;
 
+  /// The unknown admissions recovered after an owner restart, each fenced by
+  /// the generation stamped on THAT row (not the chat's newer live generation).
+  final Map<String, int> _unknownAdmissions = {};
+
   bool resumingHeldQueue = false;
 
   /// True once a gateway answered `session.undo` (or canonical rewind) with
@@ -2079,15 +2083,25 @@ class NgChatController extends ChangeNotifier
   }
 
   void _withAuthority(Map<String, dynamic> raw) {
+    final previousGeneration = _executionGeneration;
+    final incomingGeneration = _authorityInt(raw['execution_generation']);
     _adoptRevision(raw['revision']);
     _adoptExecutionGeneration(raw['execution_generation']);
-    _adoptQueueState(raw);
+    _adoptQueueState(
+      raw,
+      unknownAuthoritative:
+          incomingGeneration == null ||
+          previousGeneration == null ||
+          incomingGeneration >= previousGeneration,
+    );
   }
 
-  /// Mirrors `queue_held` and server-queued row count from canonical
-  /// `session.resume`/`session.create` snapshots and `session.info` fanouts
-  /// (`gateway/session_authority.py:577`, `gateway/session_controls.py:830`).
-  void _adoptQueueState(Object? raw) {
+  /// Mirrors `queue_held`, server-queued row count and lost admissions from
+  /// canonical `session.resume`/`session.create` snapshots and `session.info`
+  /// fanouts (`gateway/session_authority.py:577`,
+  /// `gateway/session_controls.py:830`). A delayed older fanout must not erase
+  /// a newer snapshot's still-actionable Discard rows.
+  void _adoptQueueState(Object? raw, {bool unknownAuthoritative = true}) {
     if (raw is! Map) return;
     final info = raw['info'];
     final heldRaw = raw.containsKey('queue_held')
@@ -2105,10 +2119,23 @@ class NgChatController extends ChangeNotifier
         (info is Map ? info['pending_submissions'] : null);
     if (pending is List) {
       var queuedRows = 0;
+      final unknown = <String, int>{};
       for (final row in pending) {
-        if (row is Map && row['status'] == 'queued') queuedRows++;
+        if (row is! Map) continue;
+        if (row['status'] == 'queued') queuedRows++;
+        if (row['status'] != 'unknown') continue;
+        final id = row['admission_id']?.toString().trim() ?? '';
+        final generation = _authorityInt(row['execution_generation']);
+        if (id.isNotEmpty && generation != null && generation > 0) {
+          unknown[id] = generation;
+        }
       }
       serverQueuedCount = queuedRows;
+      if (unknownAuthoritative) {
+        _unknownAdmissions
+          ..clear()
+          ..addAll(unknown);
+      }
       if (queuedRows == 0 && heldRaw == null) {
         serverQueueHeld = false;
       }
@@ -5245,6 +5272,9 @@ class NgChatController extends ChangeNotifier
   /// already have run. A send/skill directive becomes a prompt through
   /// [send] (queued while a turn runs), showing the gateway's `display`.
   Future<NgCommandOutcome> runCommand(NgSlashLine command) async {
+    if (command.name == 'discard' && gateway.sessionAuthority) {
+      return _discardLostTurns(command);
+    }
     if (slashExecUnsupported) {
       return const NgCommandOutcome(NgCommandResult.unsupported);
     }
@@ -5263,6 +5293,87 @@ class NgChatController extends ChangeNotifier
       );
     }
     return _execute(card, command, runtime, followAlias: true);
+  }
+
+  /// Acknowledges turns recovered as `unknown` after the owner restarted.
+  /// Desktop's Discard action uses this same fenced RPC: the lost prompt is
+  /// never replayed, and resolving the head lets its saved followers run.
+  /// A bare command resolves every currently lost turn in this chat; an
+  /// optional argument names exactly one admission. The row's own generation
+  /// is mandatory—using the chat's current generation could discard new work.
+  Future<NgCommandOutcome> _discardLostTurns(NgSlashLine command) async {
+    final card = NgCommandItem(_key('c'), command.label, time: DateTime.now());
+    items.add(card);
+    error = null;
+    _changedNow();
+
+    final id = storedId ?? runtimeId;
+    if (id != null) {
+      try {
+        // Re-read immediately before acting: another surface may already have
+        // resolved the row, or recovery may have published a new unknown one.
+        final snapshot = await gateway.call('session.resume', {
+          'session_id': id,
+        });
+        if (_disposed) {
+          return NgCommandOutcome(NgCommandResult.done, item: card);
+        }
+        _withAuthority(snapshot);
+        runtimeId = snapshot['session_id']?.toString() ?? runtimeId;
+      } catch (e) {
+        return _commandFailed(
+          card,
+          NgCommandResult.failed,
+          ngL.ng_slash_command_failed(_clean(e)),
+        );
+      }
+    }
+
+    final requested = command.arg.trim();
+    final lost = [
+      for (final entry in _unknownAdmissions.entries)
+        if (requested.isEmpty || entry.key == requested) entry,
+    ];
+    if (lost.isEmpty) {
+      card
+        ..output = ngL.ng_slash_discard_nothing
+        ..running = false;
+      _changedNow();
+      return NgCommandOutcome(NgCommandResult.done, item: card);
+    }
+
+    var resolved = 0;
+    for (final admission in lost) {
+      try {
+        final receipt = await gateway.call('prompt.resolve_unknown', {
+          'session_id': runtimeId ?? id,
+          'admission_id': admission.key,
+          'execution_generation': admission.value,
+        }, timeout: kNgSlashCommandTimeout);
+        if (_disposed) {
+          return NgCommandOutcome(NgCommandResult.done, item: card);
+        }
+        _unknownAdmissions.remove(admission.key);
+        _withAuthority(receipt);
+        resolved++;
+      } catch (e) {
+        final deliveryUnknown = e is JsonRpcError && isSlashDeliveryUnknown(e);
+        return _commandFailed(
+          card,
+          deliveryUnknown
+              ? NgCommandResult.deliveryUnknown
+              : NgCommandResult.failed,
+          deliveryUnknown
+              ? ngL.ng_slash_command_delivery_unknown
+              : ngL.ng_slash_command_failed(_clean(e)),
+        );
+      }
+    }
+    card
+      ..output = ngL.ng_slash_discard_done(resolved)
+      ..running = false;
+    _changedNow();
+    return NgCommandOutcome(NgCommandResult.done, item: card);
   }
 
   /// The live runtime id for a session-scoped call (completions, Compress,

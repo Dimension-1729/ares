@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes kann diesen Befehl hier nicht ausführen.",
   "ng_slash_command_delivery_unknown": "Der Befehl wurde gesendet, aber es kam keine Antwort. Er läuft möglicherweise noch auf dem Gateway, daher wurde er nicht erneut gesendet und dein Entwurf wurde behalten.",
   "ng_slash_command_nothing_running": "Es läuft gerade nichts.",
+  "ng_slash_discard": "Beim Neustart von Hermes verlorene Runden verwerfen, damit wartende Nachrichten fortgesetzt werden können",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "Keine verlorenen Runden zu verwerfen.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{1 verlorene Runde verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.} other{{count} verlorene Runden verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Angepasst",
   "ng_copied": "Kopiert",
   "ng_not_sent": "Nicht gesendet: {reason}",
@@ -10373,6 +10390,10 @@
   "room_tasks_action_failed": "Das hat nicht funktioniert. Es wurde nichts geändert.",
   "whats_new_550_group_tasks": "Gruppenaufgaben: Tippe oben im Gruppenchat auf die Aufgaben-Schaltfläche, um jede Aufgabe und ihren Bearbeiter zu sehen. Blockierte Aufgaben erscheinen rot, und du kannst sie direkt dort beantworten und freigeben. Außerdem kannst du Agenten zuweisen oder neu zuweisen.",
   "whats_new_551_tailscale": "Integriertes Tailscale: Schlägt die erste Prüfung Ihres Servers fehl, behält Ares den Platz dieses Geräts in Ihrem Tailnet, sodass ein neuer Versuch keinen neuen Auth-Schlüssel mehr braucht. Die Verbindung bleibt auch bestehen, während Ares im Hintergrund läuft, und ein abgelehnter Auth-Schlüssel wird jetzt klar gemeldet.",
+  "whats_new_554_commands": "Schrägstrich-Befehle: /discard löst beim Neustart von Hermes verlorene Runden auf, ohne sie erneut zu senden, /queue nutzt die gemeinsame Server-Warteschlange, und weitere Editor-Kurzbefehle öffnen Clear, Retry, Compress, History, Export, Branch, Rewind und Checkpoints.",
+  "@whats_new_554_commands": {
+    "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
+  },
   "whats_new_552_first_run": "Geführte Ersteinrichtung: Wähle, wo Hermes läuft, installiere es per SSH, Befehl oder QR-Code auf einem Computer und verbinde dann Nous Portal, um deinen ersten Agenten einzurichten.",
   "whats_new_552_existing": "Sichere Einrichtung: Ist Hermes bereits installiert, lässt Ares es unverändert — keine Neuinstallation, kein neues Passwort und kein Neustart. Auch die vorhandene SOUL deines Agenten bleibt erhalten.",
   "whats_new_552_nous": "Die Nous-Anmeldung wird nach der Rückkehr aus dem Browser aktualisiert, ohne Ares neu zu starten. Auf dem Desktop verwendet die Einrichtung den Systembrowser und „Kopieren“ statt des mobilen Freigabedialogs.",

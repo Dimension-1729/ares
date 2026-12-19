@@ -20,6 +20,7 @@ import 'package:hermes_android/core/services/ws_client.dart';
 import 'package:hermes_android/l10n/app_localizations.dart';
 import 'package:hermes_android/nextgen/data/chat_controller.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
+import 'package:hermes_android/nextgen/data/slash_exec.dart';
 import 'package:hermes_android/nextgen/nextgen_l10n.dart';
 import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
@@ -291,6 +292,173 @@ void main() {
       );
     },
   );
+
+  group('Canonical /discard lost-turn recovery', () {
+    test(
+      'bare /Discard resolves every unknown admission with its own generation',
+      () async {
+        final gateway = _FakeGateway((method, params) {
+          if (method == 'session.resume') {
+            return _canonicalSnapshot(
+              generation: 9,
+              pending: [
+                {
+                  'status': 'unknown',
+                  'admission_id': 'lost-a',
+                  'execution_generation': 2,
+                },
+                {
+                  'status': 'unknown',
+                  'admission_id': 'lost-b',
+                  'execution_generation': 3,
+                },
+                {
+                  'status': 'queued',
+                  'admission_id': 'next',
+                  'execution_generation': 9,
+                },
+              ],
+            );
+          }
+          if (method == 'prompt.resolve_unknown') {
+            return {
+              'ref': {'profile_id': 'prof-1', 'session_id': 'rt-1'},
+              'admission_id': params['admission_id'],
+              'status': 'interrupted',
+              'revision': 10,
+              'execution_generation': 9,
+            };
+          }
+          return const {};
+        }, authority: true);
+        addTearDown(gateway.dispose);
+        final chat = NgChatController(gateway, sessionId: 's-1');
+        addTearDown(chat.dispose);
+        await chat.open();
+
+        final outcome = await chat.runCommand(NgSlashLine.parse('/Discard')!);
+
+        expect(outcome.result, NgCommandResult.done);
+        final calls = gateway.calls
+            .where((c) => c.method == 'prompt.resolve_unknown')
+            .toList();
+        expect(calls, hasLength(2));
+        expect(calls[0].params, {
+          'session_id': 'rt-1',
+          'admission_id': 'lost-a',
+          'execution_generation': 2,
+        });
+        expect(calls[1].params, {
+          'session_id': 'rt-1',
+          'admission_id': 'lost-b',
+          'execution_generation': 3,
+        });
+        expect(gateway.calls.where((c) => c.method == 'slash.exec'), isEmpty);
+        expect(
+          gateway.calls.where((c) => c.method == 'prompt.submit'),
+          isEmpty,
+        );
+        expect(outcome.item!.output, contains('2 lost turns'));
+      },
+    );
+
+    test('an admission argument resolves only that lost turn', () async {
+      final gateway = _FakeGateway((method, params) {
+        if (method == 'session.resume') {
+          return _canonicalSnapshot(
+            generation: 8,
+            pending: [
+              {
+                'status': 'unknown',
+                'admission_id': 'lost-a',
+                'execution_generation': 2,
+              },
+              {
+                'status': 'unknown',
+                'admission_id': 'lost-b',
+                'execution_generation': 3,
+              },
+            ],
+          );
+        }
+        return const {'status': 'interrupted'};
+      }, authority: true);
+      addTearDown(gateway.dispose);
+      final chat = NgChatController(gateway, sessionId: 's-1');
+      addTearDown(chat.dispose);
+      await chat.open();
+
+      await chat.runCommand(NgSlashLine.parse('/discard lost-b')!);
+
+      final calls = gateway.calls
+          .where((c) => c.method == 'prompt.resolve_unknown')
+          .toList();
+      expect(calls.single.params['admission_id'], 'lost-b');
+      expect(calls.single.params['execution_generation'], 3);
+    });
+
+    test(
+      'a delayed older empty snapshot cannot erase a live Discard row',
+      () async {
+        var reads = 0;
+        final gateway = _FakeGateway((method, params) {
+          if (method == 'session.resume') {
+            reads++;
+            if (reads == 1) {
+              return _canonicalSnapshot(
+                generation: 9,
+                pending: [
+                  {
+                    'status': 'unknown',
+                    'admission_id': 'lost-a',
+                    'execution_generation': 2,
+                  },
+                ],
+              );
+            }
+            return _canonicalSnapshot(generation: 8, pending: const []);
+          }
+          return const {'status': 'interrupted'};
+        }, authority: true);
+        addTearDown(gateway.dispose);
+        final chat = NgChatController(gateway, sessionId: 's-1');
+        addTearDown(chat.dispose);
+        await chat.open();
+
+        await chat.runCommand(NgSlashLine.parse('/discard')!);
+
+        final resolve = gateway.calls
+            .where((c) => c.method == 'prompt.resolve_unknown')
+            .single;
+        expect(resolve.params['admission_id'], 'lost-a');
+        expect(resolve.params['execution_generation'], 2);
+      },
+    );
+
+    test(
+      'with no unknown rows it answers without calling slash.exec',
+      () async {
+        final gateway = _FakeGateway((method, params) {
+          if (method == 'session.resume') return _canonicalSnapshot();
+          return const {};
+        }, authority: true);
+        addTearDown(gateway.dispose);
+        final chat = NgChatController(gateway, sessionId: 's-1');
+        addTearDown(chat.dispose);
+        await chat.open();
+
+        final outcome = await chat.runCommand(NgSlashLine.parse('/discard')!);
+
+        expect(outcome.result, NgCommandResult.done);
+        expect(outcome.item!.output, contains('No lost turns'));
+        expect(gateway.calls.where((c) => c.method == 'slash.exec'), isEmpty);
+        expect(
+          gateway.calls.where((c) => c.method == 'prompt.resolve_unknown'),
+          isEmpty,
+        );
+      },
+    );
+  });
 
   group('Legacy session.undo wire contract and older-gateway gating', () {
     test('pins session.undo params and SessionUndoResult parsing', () async {

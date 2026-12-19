@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes는 여기에서 이 명령을 실행할 수 없습니다.",
   "ng_slash_command_delivery_unknown": "명령을 보냈지만 응답이 오지 않았습니다. 게이트웨이에서 아직 실행 중일 수 있으므로 다시 보내지 않았고 초안은 그대로 두었습니다.",
   "ng_slash_command_nothing_running": "실행 중인 작업이 없습니다.",
+  "ng_slash_discard": "Hermes가 재시작될 때 손실된 턴을 버려 대기 중인 메시지를 계속 처리합니다",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "버릴 손실된 턴이 없습니다.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{손실된 턴 1개를 다시 실행하지 않고 버렸습니다. 대기 중인 메시지를 계속할 수 있습니다.} other{손실된 턴 {count}개를 다시 실행하지 않고 버렸습니다. 대기 중인 메시지를 계속할 수 있습니다.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "지시 반영됨",
   "ng_copied": "복사됨",
   "ng_not_sent": "전송되지 않음: {reason}",
@@ -10373,6 +10390,10 @@
   "room_tasks_action_failed": "작업에 실패했습니다. 변경된 내용이 없습니다.",
   "whats_new_550_group_tasks": "그룹 작업: 그룹 채팅 상단의 작업 버튼을 탭하면 모든 작업과 담당자를 볼 수 있습니다. 차단된 작업은 빨간색으로 표시되며, 그 자리에서 답변하고 차단을 해제할 수 있습니다. 에이전트를 배정하거나 재배정할 수도 있습니다.",
   "whats_new_551_tailscale": "내장 Tailscale: 서버의 첫 확인이 실패해도 Ares가 tailnet에서 이 기기의 자리를 유지하므로 다시 시도할 때 새 인증 키가 필요하지 않습니다. Ares가 백그라운드에 있을 때도 연결이 유지되며, 인증 키가 거부되면 그렇게 알려 줍니다.",
+  "whats_new_554_commands": "슬래시 명령: /discard는 Hermes 재시작 중 손실된 턴을 다시 보내지 않고 해결하고, /queue는 공유 서버 큐를 사용하며, 추가 편집기 바로 가기로 Clear, Retry, Compress, History, Export, Branch, Rewind, Checkpoints를 열 수 있습니다.",
+  "@whats_new_554_commands": {
+    "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
+  },
   "whats_new_552_first_run": "안내식 첫 실행: Hermes를 실행할 곳을 선택하고 SSH, 명령 또는 QR 코드로 컴퓨터에 설치한 다음 Nous Portal을 연결해 첫 에이전트를 설정하세요.",
   "whats_new_552_existing": "안전한 설정: Hermes가 이미 설치되어 있으면 Ares는 재설치, 비밀번호 변경 또는 재시작을 하지 않고 그대로 둡니다. 에이전트의 기존 SOUL도 보존합니다.",
   "whats_new_552_nous": "브라우저에서 돌아오면 Ares를 재시작하지 않아도 Nous 로그인 상태가 새로고침됩니다. 데스크톱 설정은 공유 시트 대신 시스템 브라우저와 복사를 사용합니다.",

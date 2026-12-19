@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes 无法在此运行此命令。",
   "ng_slash_command_delivery_unknown": "命令已发送，但未收到回复。它可能仍在网关上运行，因此没有重新发送，并保留了你的草稿。",
   "ng_slash_command_nothing_running": "当前没有正在运行的任务。",
+  "ng_slash_discard": "丢弃 Hermes 重启后丢失的轮次，让排队消息继续",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "没有需要丢弃的丢失轮次。",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{已丢弃 1 个丢失轮次，未重新运行；排队消息可以继续。} other{已丢弃 {count} 个丢失轮次，未重新运行；排队消息可以继续。}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "已调整指示",
   "ng_copied": "已复制",
   "ng_not_sent": "未发送：{reason}",
@@ -10373,6 +10390,10 @@
   "room_tasks_action_failed": "操作未成功。未作任何更改。",
   "whats_new_550_group_tasks": "群组任务：点按群聊顶部的任务按钮，即可查看每项任务及其负责人。被阻塞的任务以红色显示，你可以当场答复并解除阻塞。你还可以分配或重新分配智能体。",
   "whats_new_551_tailscale": "内置 Tailscale：如果首次检查服务器失败，Ares 会保留此设备在 tailnet 中的位置，因此重试不再需要新的身份验证密钥。Ares 在后台时连接也会保持，身份验证密钥被拒绝时会明确提示。",
+  "whats_new_554_commands": "斜杠命令：/discard 可处理 Hermes 重启期间丢失的轮次且不会重新发送，/queue 使用共享服务器队列；更多编辑器快捷键可打开“清除”、“重试”、“压缩”、“历史记录”、“导出”、“分支”、“回退”和“检查点”。",
+  "@whats_new_554_commands": {
+    "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
+  },
   "whats_new_552_first_run": "引导式首次运行：选择 Hermes 的运行位置，通过 SSH、命令或二维码将其安装到电脑，然后连接 Nous Portal 并设置你的第一个智能体。",
   "whats_new_552_existing": "安全设置：如果已安装 Hermes，Ares 会保持原样，不会重新安装、更改密码或重启。智能体现有的 SOUL 也会保留。",
   "whats_new_552_nous": "从浏览器返回后，Nous 登录状态会刷新，无需重启 Ares。桌面端设置使用系统浏览器和“复制”，而不是手机分享面板。",

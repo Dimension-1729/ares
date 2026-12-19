@@ -5187,6 +5187,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ng_slash_command_nothing_running => '実行中のものはありません。';
 
   @override
+  String get ng_slash_discard =>
+      'Hermes の再起動で失われたターンを破棄し、キュー内のメッセージを続行できるようにします';
+
+  @override
+  String get ng_slash_discard_nothing => '破棄が必要な失われたターンはありません。';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '失われた $count 個のターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。',
+      one: '失われた 1 つのターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => '指示を反映しました';
 
   @override
@@ -22389,6 +22407,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       '組み込み Tailscale: サーバーの最初の確認に失敗しても、Ares はこのデバイスの tailnet 上の登録を保持するため、再試行に新しい認証キーは不要になりました。Ares がバックグラウンドにあるときも接続は維持され、認証キーが拒否された場合はその旨が表示されます。';
+
+  @override
+  String get whats_new_554_commands =>
+      'スラッシュコマンド：/discard は Hermes の再起動中に失われたターンを再送信せずに解決し、/queue は共有サーバーキューを使用します。追加のエディターショートカットで Clear、Retry、Compress、History、Export、Branch、Rewind、Checkpoints を開けます。';
 
   @override
   String get whats_new_552_first_run =>

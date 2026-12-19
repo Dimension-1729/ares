@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "Hermes はここでこのコマンドを実行できません。",
   "ng_slash_command_delivery_unknown": "コマンドは送信されましたが、応答がありませんでした。ゲートウェイでまだ実行中の可能性があるため、再送信せず下書きを残しました。",
   "ng_slash_command_nothing_running": "実行中のものはありません。",
+  "ng_slash_discard": "Hermes の再起動で失われたターンを破棄し、キュー内のメッセージを続行できるようにします",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "破棄が必要な失われたターンはありません。",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{失われた 1 つのターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。} other{失われた {count} 個のターンを再実行せずに破棄しました。キュー内のメッセージを続行できます。}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "指示を反映しました",
   "ng_copied": "コピーしました",
   "ng_not_sent": "送信できませんでした: {reason}",
@@ -10373,6 +10390,10 @@
   "room_tasks_action_failed": "うまくいきませんでした。何も変更されていません。",
   "whats_new_550_group_tasks": "グループのタスク: グループチャット上部のタスクボタンをタップすると、すべてのタスクと担当者を確認できます。ブロックされたタスクは赤で表示され、その場で回答してブロックを解除できます。エージェントの割り当てや再割り当てもできます。",
   "whats_new_551_tailscale": "組み込み Tailscale: サーバーの最初の確認に失敗しても、Ares はこのデバイスの tailnet 上の登録を保持するため、再試行に新しい認証キーは不要になりました。Ares がバックグラウンドにあるときも接続は維持され、認証キーが拒否された場合はその旨が表示されます。",
+  "whats_new_554_commands": "スラッシュコマンド：/discard は Hermes の再起動中に失われたターンを再送信せずに解決し、/queue は共有サーバーキューを使用します。追加のエディターショートカットで Clear、Retry、Compress、History、Export、Branch、Rewind、Checkpoints を開けます。",
+  "@whats_new_554_commands": {
+    "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
+  },
   "whats_new_552_first_run": "ガイド付き初期設定: Hermes を実行する場所を選び、SSH、コマンド、または QR コードでコンピューターにインストールしてから、Nous Portal に接続して最初のエージェントを設定します。",
   "whats_new_552_existing": "安全な初期設定: Hermes がすでにインストールされている場合、Ares は再インストール、パスワード変更、再起動を行いません。エージェントの既存の SOUL も保持されます。",
   "whats_new_552_nous": "ブラウザーから戻ると、Ares を再起動しなくても Nous のサインイン状態が更新されます。デスクトップでは、スマホの共有シートではなく、システムブラウザーと「コピー」を使います。",

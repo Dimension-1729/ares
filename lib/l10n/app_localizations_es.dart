@@ -5366,6 +5366,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'No hay nada en ejecución.';
 
   @override
+  String get ng_slash_discard =>
+      'Descartar turnos perdidos cuando Hermes se reinició para que los mensajes en cola puedan continuar';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'No hay turnos perdidos que descartar.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Se descartaron $count turnos perdidos sin volver a ejecutarlos; los mensajes en cola pueden continuar.',
+      one:
+          'Se descartó 1 turno perdido sin volver a ejecutarlo; los mensajes en cola pueden continuar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Indicación enviada';
 
   @override
@@ -23385,6 +23406,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale integrado: si falla la primera comprobación de tu servidor, Ares conserva el lugar de este dispositivo en tu tailnet, así que volver a intentarlo ya no necesita una clave de autenticación nueva. La conexión también se mantiene mientras Ares está en segundo plano, y una clave rechazada ahora lo indica.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Comandos con barra: /discard resuelve los turnos perdidos durante el reinicio de Hermes sin volver a enviarlos, /queue usa la cola compartida del servidor y más atajos del editor abren Clear, Retry, Compress, History, Export, Branch, Rewind y Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

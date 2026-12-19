@@ -5354,6 +5354,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Ничего не выполняется.';
 
   @override
+  String get ng_slash_discard =>
+      'Отбросить ходы, потерянные при перезапуске Hermes, чтобы сообщения в очереди могли продолжиться';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Нет потерянных ходов, которые нужно отбросить.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Потерянные ходы отброшены без повторного запуска: $count; сообщения в очереди могут продолжиться.',
+      one:
+          '1 потерянный ход отброшен без повторного запуска; сообщения в очереди могут продолжиться.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Направлено';
 
   @override
@@ -23319,6 +23340,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Встроенный Tailscale: если первая проверка сервера не удалась, Ares сохраняет место этого устройства в вашей tailnet, поэтому для повторной попытки больше не нужен новый ключ авторизации. Соединение также сохраняется, пока Ares работает в фоне, а об отклонённом ключе теперь сообщается.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Команды со косой чертой: /discard разрешает ходы, потерянные при перезапуске Hermes, без повторной отправки, /queue использует общую очередь сервера, а дополнительные сочетания в редакторе открывают Clear, Retry, Compress, History, Export, Branch, Rewind и Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

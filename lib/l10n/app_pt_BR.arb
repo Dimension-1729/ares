@@ -1534,6 +1534,23 @@
   "ng_slash_command_refused": "O Hermes não consegue executar este comando aqui.",
   "ng_slash_command_delivery_unknown": "O comando foi enviado, mas nenhuma resposta chegou. Ele ainda pode estar em execução no gateway, então não foi enviado de novo e seu rascunho foi mantido.",
   "ng_slash_command_nothing_running": "Nada está em execução.",
+  "ng_slash_discard": "Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens na fila possam continuar",
+  "@ng_slash_discard": {
+    "description": "Description of the /discard slash command in the composer."
+  },
+  "ng_slash_discard_nothing": "Não há turnos perdidos para descartar.",
+  "@ng_slash_discard_nothing": {
+    "description": "Shown after /discard when this chat has no recovered unknown turns."
+  },
+  "ng_slash_discard_done": "{count, plural, =1{1 turno perdido descartado sem executá-lo novamente; as mensagens na fila podem continuar.} other{{count} turnos perdidos descartados sem executá-los novamente; as mensagens na fila podem continuar.}}",
+  "@ng_slash_discard_done": {
+    "description": "Success message after resolving lost turns with /discard.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ng_steered": "Orientada",
   "ng_copied": "Copiado",
   "ng_not_sent": "Não enviada: {reason}",
@@ -10373,6 +10390,10 @@
   "room_tasks_action_failed": "Não funcionou. Nada foi alterado.",
   "whats_new_550_group_tasks": "Tarefas do grupo: toque no botão de tarefas no topo de um chat em grupo para ver cada tarefa e quem está com ela. As tarefas bloqueadas aparecem em vermelho, e você pode responder e desbloqueá-las ali mesmo. Também é possível atribuir ou reatribuir agentes.",
   "whats_new_551_tailscale": "Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, então tentar de novo não precisa mais de uma nova chave de autenticação. A conexão também continua com o Ares em segundo plano, e uma chave recusada agora é informada.",
+  "whats_new_554_commands": "Comandos com barra: /discard resolve turnos perdidos durante a reinicialização do Hermes sem reenviá-los, /queue usa a fila compartilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.",
+  "@whats_new_554_commands": {
+    "description": "What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store."
+  },
   "whats_new_552_first_run": "Primeira execução guiada: escolha onde o Hermes será executado, instale-o em um computador por SSH ou com um comando ou código QR, depois conecte o Nous Portal e configure seu primeiro agente.",
   "whats_new_552_existing": "Configuração segura: se o Hermes já estiver instalado, o Ares o deixa intacto — sem reinstalar, alterar a senha ou reiniciar. O SOUL existente do seu agente também é preservado.",
   "whats_new_552_nous": "O login no Nous é atualizado ao voltar do navegador, sem reiniciar o Ares. No desktop, a configuração usa o navegador do sistema e Copiar em vez da folha de compartilhamento do celular.",

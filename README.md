@@ -157,32 +157,30 @@ Emulator captures of production-signed **4.0.0-rc.7** (version code 30432). Each
 
 ## Current release
 
-**5.5.3** (base build **6063**) is prepared for release (pending CI, signed
-builds and store gates) for every platform. In **5.5.3**:
+**5.5.4** (base build **6064**) is prepared for release (pending CI, signed
+builds and store gates) for every platform. In **5.5.4**:
 
-- A guided first run chooses where Hermes runs, installs it on a computer over
-  SSH or with a command or QR code, then continues through Nous Portal and the
-  first agent. Existing Hermes installations are never changed.
-- Returning from Nous sign-in refreshes provider status without an app restart.
-  Desktop uses the system browser and Copy rather than a phone share sheet.
-- Local Hermes and on-device models remain available on supported phones and
-  tablets; remote gateways work across the app.
-- Group tasks can be deleted, blocked reasons are read from task history, and
-  a room owner can open the exact hosted member chat.
+- `/discard` resolves turns lost during a Hermes restart through the owner's
+  fenced recovery RPC, without sending the lost prompt again. Both a bare
+  command and a specific admission ID work, regardless of typed capitalisation.
+- `/queue` admits prompts to the shared canonical queue and opens the queue
+  editor for management. Clear, Retry, bare Compress, History, Export, Branch,
+  Rewind and Checkpoints use their existing Ares controls.
+- Other advertised gateway commands keep their exact `slash.exec` /
+  `command.dispatch` path. A command that cannot run stays in the composer
+  with the refusal instead of being resent as an ordinary prompt.
 
-It descends from the complete **5.5.2** draft and published **5.5.1**, retaining
-its built-in Tailscale identity,
-background-connection and refused-key fixes, and from **5.5.0**, retaining its
-group tasks, mention highlighting and cross-profile groups.
+It descends from the complete **5.5.3** release and its **5.5.2** guided setup,
+published **5.5.1** Tailscale fixes and **5.5.0** group work.
 
-The Android codes reserved from base `6063` (`60631`/`60632`/`60633`,
-full-runtime ARM64 **60634**, Play phone bundle **60639**, Play Automotive
-bundle `1000006063`) are all strictly above `5.5.1` (`6061*`), `5.5.0`
-(`6060*`) and earlier builds (historical minimum `2127` preserved). Do not
-distribute an unsplit installed code `6063` as an upgrade.
-See [5.5.3 release notes](docs/releases/5.5.3.md),
-[5.5.2 release notes](docs/releases/5.5.2.md) and
-[5.5.1 release notes](docs/releases/5.5.1.md).
+The Android codes reserved from base `6064` (`60641`/`60642`/`60643`,
+full-runtime ARM64 **60644**, Play phone bundle **60649**, Play Automotive
+bundle `1000006064`) are all strictly above `5.5.3` (`6063*`), `5.5.1`
+(`6061*`) and earlier builds (historical minimum `2127` preserved). Do not
+distribute an unsplit installed code `6064` as an upgrade.
+See [5.5.4 release notes](docs/releases/5.5.4.md),
+[5.5.3 release notes](docs/releases/5.5.3.md) and
+[5.5.2 release notes](docs/releases/5.5.2.md).
 
 Preparation is not publication. Use the stores above or the
 [published releases page](https://github.com/rusty4444/ares/releases) for files
@@ -515,6 +513,19 @@ sanitized implementation and validation record.
 NextGen adapts [Kyllene](https://github.com/Giton22/kyllene) by Giton22 (MIT).
 See [4.0.0 release notes](docs/releases/4.0.0.md).
 
+## What's new in v5.5.4
+
+- **Lost-turn recovery:** `/discard` and `/discard <admission_id>` use the
+  canonical fenced recovery call, never replay the lost prompt and let the
+  saved queue continue. `/Discard` works too.
+- **More commands that work here:** `/queue` uses the shared server queue;
+  Clear, Retry, bare Compress, History, Export, Branch, Rewind and Checkpoints
+  open or run their existing Ares controls.
+- **No accidental prompts:** gateway commands retain their normal dispatch;
+  an unsupported command keeps your draft and shows the refusal instead.
+
+Every platform, in all 15 locales. See [5.5.4 release notes](docs/releases/5.5.4.md).
+
 ## What's new in v5.5.3
 
 - **Guided first run:** choose where Hermes runs, install it on a computer over
@@ -542,19 +553,6 @@ Every platform, in all 15 locales. See [5.5.3 release notes](docs/releases/5.5.3
   warning when the task is still running.
 
 This draft work is folded into 5.5.3. See [5.5.2 release notes](docs/releases/5.5.2.md).
-
-## What's new in v5.5.1
-
-- **Built-in Tailscale keeps its place:** if the first check of your server
-  fails, Ares keeps this device's identity in your tailnet, so trying again
-  needs no new auth key and leaves no orphaned device behind.
-- **Stays connected in the background:** a reply still streaming when you
-  switch apps keeps its Tailscale connection. Ares restarts the connection
-  only if the system stopped it.
-- **New devices are not ephemeral by default,** and a refused auth key now
-  says the key may be used, expired or revoked.
-
-Android only. See [5.5.1 release notes](docs/releases/5.5.1.md).
 
 ## Features
 

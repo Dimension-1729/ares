@@ -8913,6 +8913,24 @@ abstract class AppLocalizations {
   /// **'Nothing is running.'**
   String get ng_slash_command_nothing_running;
 
+  /// Description of the /discard slash command in the composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop turns lost when Hermes restarted so queued messages can continue'**
+  String get ng_slash_discard;
+
+  /// Shown after /discard when this chat has no recovered unknown turns.
+  ///
+  /// In en, this message translates to:
+  /// **'No lost turns need discarding.'**
+  String get ng_slash_discard_nothing;
+
+  /// Success message after resolving lost turns with /discard.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Discarded 1 lost turn without running it again; queued messages can continue.} other{Discarded {count} lost turns without running them again; queued messages can continue.}}'**
+  String ng_slash_discard_done(int count);
+
   /// No description provided for @ng_steered.
   ///
   /// In en, this message translates to:
@@ -37621,6 +37639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.'**
   String get whats_new_551_tailscale;
+
+  /// What's New 5.5.4: slash-command recovery and app-backed composer shortcuts. Keep command names and Hermes untranslated; do not name an operating system or store.
+  ///
+  /// In en, this message translates to:
+  /// **'Slash commands: /discard resolves turns lost during a Hermes restart without sending them again, /queue uses the shared server queue, and more composer shortcuts open Clear, Retry, Compress, History, Export, Branch, Rewind and Checkpoints.'**
+  String get whats_new_554_commands;
 
   /// What's New 5.5.2: guided first run and Hermes installation choices. Keep Hermes, SSH, QR and Nous Portal untranslated; do not name an operating system or store.
   ///

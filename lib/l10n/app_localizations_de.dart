@@ -5367,6 +5367,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Es läuft gerade nichts.';
 
   @override
+  String get ng_slash_discard =>
+      'Beim Neustart von Hermes verlorene Runden verwerfen, damit wartende Nachrichten fortgesetzt werden können';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Keine verlorenen Runden zu verwerfen.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count verlorene Runden verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.',
+      one:
+          '1 verlorene Runde verworfen, ohne sie erneut auszuführen; wartende Nachrichten können fortgesetzt werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Angepasst';
 
   @override
@@ -23358,6 +23379,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Integriertes Tailscale: Schlägt die erste Prüfung Ihres Servers fehl, behält Ares den Platz dieses Geräts in Ihrem Tailnet, sodass ein neuer Versuch keinen neuen Auth-Schlüssel mehr braucht. Die Verbindung bleibt auch bestehen, während Ares im Hintergrund läuft, und ein abgelehnter Auth-Schlüssel wird jetzt klar gemeldet.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Schrägstrich-Befehle: /discard löst beim Neustart von Hermes verlorene Runden auf, ohne sie erneut zu senden, /queue nutzt die gemeinsame Server-Warteschlange, und weitere Editor-Kurzbefehle öffnen Clear, Retry, Compress, History, Export, Branch, Rewind und Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

@@ -5362,6 +5362,26 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Nic nie jest uruchomione.';
 
   @override
+  String get ng_slash_discard =>
+      'Odrzuć tury utracone podczas ponownego uruchomienia Hermes, aby wiadomości w kolejce mogły kontynuować';
+
+  @override
+  String get ng_slash_discard_nothing => 'Nie ma utraconych tur do odrzucenia.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Odrzucono $count utraconych tur bez ponownego uruchamiania; wiadomości w kolejce mogą kontynuować.',
+      one:
+          'Odrzucono 1 utraconą turę bez ponownego uruchamiania; wiadomości w kolejce mogą kontynuować.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Nakierowano';
 
   @override
@@ -23343,6 +23363,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Wbudowany Tailscale: jeśli pierwsze sprawdzenie serwera się nie powiedzie, Ares zachowuje miejsce tego urządzenia w Twoim tailnecie, więc ponowna próba nie wymaga już nowego klucza uwierzytelniającego. Połączenie działa też, gdy Ares jest w tle, a odrzucony klucz jest teraz wyraźnie zgłaszany.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Polecenia ze ukośnikiem: /discard rozwiązuje tury utracone podczas ponownego uruchomienia Hermes bez ponownego wysyłania, /queue używa współdzielonej kolejki serwera, a kolejne skróty edytora otwierają Clear, Retry, Compress, History, Export, Branch, Rewind i Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

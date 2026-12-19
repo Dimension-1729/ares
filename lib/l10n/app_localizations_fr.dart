@@ -5377,6 +5377,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Rien n’est en cours.';
 
   @override
+  String get ng_slash_discard =>
+      'Abandonner les tours perdus au redémarrage de Hermes pour permettre aux messages en attente de continuer';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Aucun tour perdu ne doit être abandonné.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tours perdus abandonnés sans être relancés ; les messages en attente peuvent continuer.',
+      one:
+          '1 tour perdu abandonné sans être relancé ; les messages en attente peuvent continuer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Orienté';
 
   @override
@@ -23454,6 +23475,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale intégré : si la première vérification de votre serveur échoue, Ares conserve la place de cet appareil dans votre tailnet ; réessayer ne demande donc plus de nouvelle clé d’authentification. La connexion reste aussi active quand Ares est en arrière-plan, et une clé refusée est maintenant signalée.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Commandes barre oblique : /discard résout les tours perdus lors du redémarrage de Hermes sans les renvoyer, /queue utilise la file partagée du serveur, et d’autres raccourcis de l’éditeur ouvrent Clear, Retry, Compress, History, Export, Branch, Rewind et Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

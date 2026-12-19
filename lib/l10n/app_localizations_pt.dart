@@ -5362,6 +5362,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Nada está em execução.';
 
   @override
+  String get ng_slash_discard =>
+      'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens em fila possam continuar';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Não há turnos perdidos para descartar.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count turnos perdidos descartados sem os executar novamente; as mensagens em fila podem continuar.',
+      one:
+          '1 turno perdido descartado sem o executar novamente; as mensagens em fila podem continuar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Orientado';
 
   @override
@@ -23377,6 +23398,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, por isso tentar de novo já não precisa de uma nova chave de autenticação. A ligação também se mantém com o Ares em segundo plano, e uma chave recusada passa a ser indicada.';
 
   @override
+  String get whats_new_554_commands =>
+      'Comandos com barra: /discard resolve turnos perdidos durante o reinício do Hermes sem os reenviar, /queue usa a fila partilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.';
+
+  @override
   String get whats_new_552_first_run =>
       'Primeira execução guiada: escolhe onde o Hermes corre, instala-o num computador por SSH ou com um comando ou código QR, depois liga o Nous Portal e configura o teu primeiro agente.';
 
@@ -29052,6 +29077,27 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ng_slash_command_nothing_running => 'Nada está em execução.';
+
+  @override
+  String get ng_slash_discard =>
+      'Descartar turnos perdidos quando o Hermes reiniciou para que as mensagens na fila possam continuar';
+
+  @override
+  String get ng_slash_discard_nothing =>
+      'Não há turnos perdidos para descartar.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count turnos perdidos descartados sem executá-los novamente; as mensagens na fila podem continuar.',
+      one:
+          '1 turno perdido descartado sem executá-lo novamente; as mensagens na fila podem continuar.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get ng_steered => 'Orientada';
@@ -47041,6 +47087,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get whats_new_551_tailscale =>
       'Tailscale integrado: se a primeira verificação do seu servidor falhar, o Ares mantém o lugar deste dispositivo na sua tailnet, então tentar de novo não precisa mais de uma nova chave de autenticação. A conexão também continua com o Ares em segundo plano, e uma chave recusada agora é informada.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Comandos com barra: /discard resolve turnos perdidos durante a reinicialização do Hermes sem reenviá-los, /queue usa a fila compartilhada do servidor e mais atalhos do editor abrem Clear, Retry, Compress, History, Export, Branch, Rewind e Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>

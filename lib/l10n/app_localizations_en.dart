@@ -5315,6 +5315,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ng_slash_command_nothing_running => 'Nothing is running.';
 
   @override
+  String get ng_slash_discard =>
+      'Drop turns lost when Hermes restarted so queued messages can continue';
+
+  @override
+  String get ng_slash_discard_nothing => 'No lost turns need discarding.';
+
+  @override
+  String ng_slash_discard_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Discarded $count lost turns without running them again; queued messages can continue.',
+      one:
+          'Discarded 1 lost turn without running it again; queued messages can continue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ng_steered => 'Steered';
 
   @override
@@ -23046,6 +23066,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whats_new_551_tailscale =>
       'Built-in Tailscale: if the first check of your server fails, Ares keeps this device\'s place in your tailnet, so trying again no longer needs a new auth key. The connection also stays up while Ares is in the background, and a refused auth key now says so.';
+
+  @override
+  String get whats_new_554_commands =>
+      'Slash commands: /discard resolves turns lost during a Hermes restart without sending them again, /queue uses the shared server queue, and more composer shortcuts open Clear, Retry, Compress, History, Export, Branch, Rewind and Checkpoints.';
 
   @override
   String get whats_new_552_first_run =>
