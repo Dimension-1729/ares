@@ -338,6 +338,32 @@ void main() {
     });
   });
 
+  testWidgets('custom entry cancels a pending animated wedge selection', (
+    tester,
+  ) async {
+    final h = await _pump(tester, wheel: true);
+    await _open(tester, 'open-selector');
+    await tester.tap(
+      find.byKey(const ValueKey('ng-wheel-provider-openai')),
+      warnIfMissed: false,
+    );
+    await _frames(tester, 30);
+    await tester.tap(
+      find.byKey(const ValueKey('ng-wheel-model-openai-gpt-5.2-codex')),
+      warnIfMissed: false,
+    );
+    // Open before the off-centre wedge's deferred pick completes.
+    await tester.tap(find.byKey(const ValueKey('ng-wheel-custom-model')));
+    await _frames(tester, 30);
+    expect(_useButton, findsOneWidget);
+    expect(h.picked, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('ng-custom-model-cancel')));
+    await _frames(tester, 6);
+    expect(_wheelSheet, findsOneWidget);
+    expect(h.picked, isEmpty);
+    await _dispose(tester, h);
+  });
+
   group('wheel picker', () {
     testWidgets('a typed model ID switches the chat on the chosen provider', (
       tester,

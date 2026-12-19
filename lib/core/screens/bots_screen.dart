@@ -5372,7 +5372,18 @@ class _BotRoomScreenState extends State<BotRoomScreen>
     ]);
   }
 
+  Object _authorityOf(RoomSummary room) => (
+    room.authorityGatewayId,
+    room.authorityEpoch,
+    room.revision,
+    room.disbanded,
+  );
+
   void _takeRoomObservation(RoomReadResult state) {
+    if (_authorityOf(_room) != _authorityOf(state.room)) {
+      _invalidateRoomDetails();
+      _caps = null;
+    }
     _room = state.room;
     _driver = state.driverStatus;
     _roomTaskReferences = state.kanbanReferences;
@@ -6039,6 +6050,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   Future<WorkspaceTarget> _bound() async {
     final existing = _target;
     if (existing != null && existing.isCurrent) return existing;
+    _invalidateRoomDetails();
     _caps = null;
     _driver = null;
     _roomNavigation = null;
@@ -6068,12 +6080,18 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   Object? _roomDetailsLoad;
   int _roomReadEpoch = 0;
   final Map<String, RoomLogEvent> _acceptedMessages = {};
+  bool _roomCapabilitiesPending = true;
+
+  void _invalidateRoomDetails() {
+    _roomReadEpoch++;
+    _roomDetailsLoad = null;
+    _roomCapabilitiesPending = true;
+  }
 
   void _invalidateRoomReads() {
-    _roomReadEpoch++;
+    _invalidateRoomDetails();
     _roomLoad = null;
     _roomLoadQueued = false;
-    _roomDetailsLoad = null;
   }
 
   void _takeConversationLog(RoomLog log) {
@@ -6186,6 +6204,7 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         if (!current() || !_owns(target)) return;
         setState(() {
           _caps = caps;
+          _roomCapabilitiesPending = false;
           _syncRoomKanban();
         });
         var roster = _roster;
@@ -6641,12 +6660,18 @@ class _BotRoomScreenState extends State<BotRoomScreen>
   );
 
   bool get _sendCapabilityBlocked =>
-      _caps != null && (!_caps!.driver || !_caps!.supports('groups.send'));
+      _roomCapabilitiesPending ||
+      (_caps != null && (!_caps!.driver || !_caps!.supports('groups.send')));
 
   Future<void> _recheckSend() async {
     final target = _target;
     if (target == null || !_owns(target) || _sending) return;
+    final joined = _roomLoad != null;
     await _load(); // Read only. Absence from a log page never proves non-admission.
+    if (!_owns(target)) return;
+    // A recheck must observe a physical read started after the gesture, not
+    // merely join a response that was already in flight before it.
+    if (joined) await _load();
     if (!_owns(target)) return;
     setState(() => _sendNeedsRecheck = false);
   }
@@ -6722,8 +6747,11 @@ class _BotRoomScreenState extends State<BotRoomScreen>
         _sending = false;
       });
       _followConversation = true;
+      final refresh = _load();
+      // Schedule after _load has allocated its request generation, so the
+      // receipt-confirmed bubble is visible even while that read is held.
       _followLatest();
-      await _load();
+      await refresh;
     } catch (e) {
       if (!current()) return;
       final refusal = e is RoomRefusal ? e : null;
@@ -6879,26 +6907,30 @@ class _BotRoomScreenState extends State<BotRoomScreen>
           live.reference.identity == shown.reference.identity;
     }
 
-    final visibleEvents =
-        <RoomLogEvent>[
-              ..._log,
-              ..._acceptedMessages.values.where(
-                (accepted) =>
-                    !_log.any((event) => event.eventId == accepted.eventId),
-              ),
-            ]
-            .where((event) => !_hideIdle || !isGroupIdleEvent(event))
-            .where(
-              (ev) =>
-                  ev.kind == 'message.user' ||
-                  ev.kind == 'message.member' ||
-                  ev.kind.startsWith('turn.') ||
-                  ev.isBoundedActivity ||
-                  ev.isContinued ||
-                  ev.kind == 'authority.lost' ||
-                  ev.kind == 'authority.claimed',
-            )
-            .toList();
+    final acceptedEvents = _acceptedMessages.values
+        .where(
+          (accepted) => !_log.any((event) => event.eventId == accepted.eventId),
+        )
+        .toList();
+    final visibleEvents = <RoomLogEvent>[..._log, ...acceptedEvents]
+        .where((event) => !_hideIdle || !isGroupIdleEvent(event))
+        .where(
+          (ev) =>
+              ev.kind == 'message.user' ||
+              ev.kind == 'message.member' ||
+              ev.kind.startsWith('turn.') ||
+              ev.isBoundedActivity ||
+              ev.isContinued ||
+              ev.kind == 'authority.lost' ||
+              ev.kind == 'authority.claimed',
+        )
+        .toList();
+    Widget loadNewer() => TextButton.icon(
+      key: const Key('room-load-newer'),
+      onPressed: _load,
+      icon: const Icon(Icons.arrow_downward),
+      label: Text(l.load_more),
+    );
     return _BotRoomLayout(
       embedded: widget.onOpenChats != null,
       appBar: AppBar(
@@ -7176,6 +7208,13 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                               ),
                             ),
                           for (final ev in visibleEvents) ...[
+                            // Keep the missing-history boundary BEFORE the
+                            // receipt-confirmed tail, not after it: these rows
+                            // must never look adjacent to an older window.
+                            if (_historyHasNewer &&
+                                acceptedEvents.isNotEmpty &&
+                                identical(ev, acceptedEvents.first))
+                              loadNewer(),
                             if (ev.isBoundedActivity &&
                                 pauses.containsKey(ev.seq))
                               RoomPausedDiscussionCard(
@@ -7211,18 +7250,17 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                               RoomAttachmentStrip(
                                 attachments: ev.attachments,
                                 busy: _downloading,
-                                canDownload: _canDownloadAttachment,
+                                canDownload:
+                                    !_acceptedMessages.containsKey(
+                                      ev.eventId,
+                                    ) &&
+                                    _canDownloadAttachment,
                                 onDownload: (item) =>
                                     unawaited(_downloadAttachment(item)),
                               ),
                           ],
-                          if (_historyHasNewer)
-                            TextButton.icon(
-                              key: const Key('room-load-newer'),
-                              onPressed: _load,
-                              icon: const Icon(Icons.arrow_downward),
-                              label: Text(l.load_more),
-                            ),
+                          if (_historyHasNewer && acceptedEvents.isEmpty)
+                            loadNewer(),
                           if (pendingActions.isNotEmpty) ...[
                             const SizedBox(height: 12),
                             Text(
@@ -7396,7 +7434,8 @@ class _BotRoomScreenState extends State<BotRoomScreen>
                             ],
                             const SizedBox(height: 8),
                             if (_sendFailure != null ||
-                                _sendCapabilityBlocked) ...[
+                                (!_roomCapabilitiesPending &&
+                                    _sendCapabilityBlocked)) ...[
                               Text(
                                 _sendFailure?.localize(l) ??
                                     localizedRoomSendExplanation(

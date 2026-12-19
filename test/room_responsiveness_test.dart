@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:hermes_android/core/services/connection_manager.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/screens/bots_screen.dart';
 import 'package:hermes_android/core/services/remote_workspace.dart';
@@ -173,6 +176,97 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+
+  testWidgets('unknown initial capability disables Send but not conversation', (
+    tester,
+  ) async {
+    final gateway = _Gateway()
+      ..pending['groups.capabilities'] = Completer<void>();
+    final owner = botsReviewOwner(gateway);
+    addTearDown(() {
+      gateway.release();
+      owner.close();
+    });
+    await tester.pumpWidget(_app(owner, gateway));
+    await botsStep(tester);
+    expect(find.text('Existing conversation'), findsOneWidget);
+    await _send(tester);
+    expect(gateway.entered['groups.send'], isNull);
+    gateway.release();
+    await botsStep(tester);
+    await _send(tester);
+    expect(gateway.entered['groups.send'], 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('rebound socket does not inherit a held old details flight', (
+    tester,
+  ) async {
+    final first = _Gateway()
+      ..pending['groups.capabilities'] = Completer<void>();
+    final second = _Gateway();
+    final dashboard = DashboardClient(
+      host: '127.0.0.1',
+      port: 9,
+      username: 'fixture',
+      password: 'fixture-password',
+      gatewayProfile: 'work',
+      httpClient: MockClient((_) async => http.Response('{}', 200)),
+    );
+    var socket = BotsReviewSocket(dashboard.baseUrl, first);
+    final owner = RemoteWorkspaceOwner(
+      connectionId: 'c-bots',
+      expectedBaseUrl: dashboard.baseUrl,
+      profile: 'work',
+      dashboard: dashboard,
+      connect: () async => socket,
+      ownsSocket: (s) => identical(s, socket),
+    );
+    addTearDown(() {
+      first.release();
+      owner.close();
+      dashboard.close();
+    });
+    await tester.pumpWidget(_app(owner, first));
+    await botsStep(tester);
+    expect(first.entered['groups.capabilities'], 1);
+    socket = BotsReviewSocket(dashboard.baseUrl, second);
+    await tester.pump(const Duration(seconds: 4));
+    await botsStep(tester);
+    expect(second.entered['groups.capabilities'], 1);
+    await _send(tester);
+    expect(second.entered['groups.send'], 1);
+    first.release();
+    await botsStep(tester);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('new authority refreshes capabilities despite old held roster', (
+    tester,
+  ) async {
+    final gateway = _Gateway()..pending['profiles.list'] = Completer<void>();
+    final owner = botsReviewOwner(gateway);
+    addTearDown(() {
+      gateway.release();
+      owner.close();
+    });
+    await tester.pumpWidget(_app(owner, gateway));
+    await botsStep(tester);
+    expect(gateway.entered['groups.capabilities'], 1);
+    gateway.rooms['room-ops']!['authority_epoch'] = 2;
+    gateway.roomMethods.remove('groups.send');
+    await tester.pump(const Duration(seconds: 4));
+    await botsStep(tester);
+    expect(gateway.entered['groups.capabilities'], 2);
+    await _send(tester);
+    expect(gateway.entered['groups.send'], isNull);
+    gateway.release();
+    await botsStep(tester);
+    await _send(tester);
+    expect(gateway.entered['groups.send'], isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   for (final optionalMethod in ['groups.capabilities', 'profiles.list']) {
     testWidgets('conversation opens while $optionalMethod is held', (

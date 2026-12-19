@@ -291,6 +291,13 @@ class _NgModelWheelSheetState extends State<_NgModelWheelSheet>
   /// provider in view is offered first.
   Future<void> _enterCustomModel() async {
     if (_switching || _providers.isEmpty) return;
+    // A deferred wedge pick must not fire underneath this dialog and pop it
+    // as though it were the selector sheet.
+    _ticker.stop();
+    _target = null;
+    _afterTarget = null;
+    _velocity = 0;
+    FocusManager.instance.primaryFocus?.unfocus();
     final inView = _mode == _WheelMode.providers
         ? _providers[_focus].slug
         : _mode == _WheelMode.models
