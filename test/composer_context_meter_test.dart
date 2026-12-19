@@ -737,7 +737,7 @@ void main() {
         await tester.pump();
       }
       expect(find.text('Chat B prompt 500'), findsOneWidget);
-      expect(find.text('Stale A 9100'), findsNothing);
+      expect(find.text('Stale A 9,100'), findsNothing);
 
       // Start a turn on chat B, let 5s poll go in flight, end turn mid-flight.
       gateway.debugEmit(
