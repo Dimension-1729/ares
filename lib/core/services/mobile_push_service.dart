@@ -13,6 +13,7 @@ import 'connection_manager.dart';
 import 'connection_mutation_barrier.dart';
 import 'mobile_push_api.dart';
 import 'notification_prefs.dart';
+import 'push_binding_key.dart';
 
 /// A verified event route, not a URL or approval. Recheck [isRouteCurrent] after
 /// any asynchronous session lookup, immediately before navigating.
@@ -98,19 +99,40 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
 
   static DashboardClient _dashboard(SavedConnection c) =>
       DashboardClient.fromConnection(c);
-  static String binding(SavedConnection c) => sha256
-      .convert(
-        utf8.encode(
-          jsonEncode({
-            ...c.toMap(),
-            'api_key': c.apiKey,
-            'dashboard_password': c.dashboardPassword,
-            if (c.clientCertificate != null)
-              'client_key_password': c.clientCertificate!.privateKeyPassword,
-          }),
-        ),
-      )
-      .toString();
+  /// What a push, approval or recovery binding commits to: the connection's
+  /// id and authority (origin, prefixes, routing, profile, sign-in shape and
+  /// client certificate) and its credentials, custom headers and deployment
+  /// token included. Cosmetic and unrelated
+  /// settings (the label, the reconnect preference) are left out, so editing
+  /// them keeps approvals; any credential or authority change revokes them.
+  @visibleForTesting
+  static Map<String, dynamic> bindingFields(SavedConnection c) => {
+    'v': 2,
+    ...(c.toMap()
+      ..remove('label')
+      ..remove('fleet_reconnect')),
+    'api_key': c.apiKey,
+    'dashboard_password': c.dashboardPassword,
+    if (c.clientCertificate != null)
+      'client_key_password': c.clientCertificate!.privateKeyPassword,
+    // Secure-store-only transport credentials: an operator header or a
+    // deployment token change is a credential change too.
+    if (c.customHeaders.isNotEmpty)
+      'custom_headers': [
+        for (final name in (c.customHeaders.keys.toList()..sort()))
+          [name, c.customHeaders[name]],
+      ],
+    if (c.deploymentToken != null) 'deployment_token': c.deploymentToken,
+  };
+
+  /// HMAC-SHA256 of [bindingFields] under the per-install [PushBindingKey]:
+  /// an exported binding no longer lets anyone test guesses of the
+  /// credentials offline, and a binding written before this keyed form (an
+  /// unkeyed SHA-256) never matches, so it fails closed.
+  static String binding(SavedConnection c) => Hmac(
+    sha256,
+    PushBindingKey.current,
+  ).convert(utf8.encode(jsonEncode(bindingFields(c)))).toString();
   SavedConnection? _connection(String id) =>
       _manager?.getConnections().where((c) => c.id == id).firstOrNull;
 

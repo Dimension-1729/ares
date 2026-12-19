@@ -354,7 +354,7 @@ void main() {
   );
 
   test(
-    'non-mTLS connections keep existing receipt scope and push authority binding',
+    'non-mTLS connections keep existing receipt scope; push binding is keyed',
     () async {
       SharedPreferences.setMockInitialValues({});
       final c = _connection();
@@ -406,7 +406,9 @@ void main() {
             ),
           )
           .toString();
-      expect(MobilePushService.binding(c), legacyBinding);
+      // The unkeyed legacy binding is no longer produced: a payload carrying
+      // it fails closed against the keyed binding.
+      expect(MobilePushService.binding(c), isNot(legacyBinding));
     },
   );
 
