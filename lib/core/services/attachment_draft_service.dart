@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as image_lib;
@@ -172,38 +173,17 @@ class AttachmentDraftService {
       _ensureRemoteSlot(existingDrafts);
     }
 
-    Uint8List? sourceBytes;
-    image_lib.Image? decoded;
     File? destination;
     var committed = false;
     try {
-      sourceBytes = await source.readAsBytes();
-      final format = _detectImageFormat(sourceBytes);
-      if (format == null) {
-        throw const AttachmentDraftException(
-          'Unsupported image format. Choose a JPEG, PNG, or WebP image.',
-        );
-      }
-      decoded = image_lib.decodeImage(sourceBytes);
-      sourceBytes = null;
-      if (decoded == null) {
-        throw const AttachmentDraftException(
-          'The selected JPEG, PNG, or WebP image could not be decoded safely.',
-        );
-      }
-
-      var sanitized = image_lib.bakeOrientation(decoded);
-      decoded = null;
-      sanitized
-        ..exif.clear()
-        ..iccProfile = null
-        ..textData = null;
-
-      final outputIsJpeg = format == AttachmentImageFormat.jpeg;
-      Uint8List? outputBytes = outputIsJpeg
-          ? image_lib.encodeJpg(sanitized, quality: 85)
-          : image_lib.encodePng(sanitized, level: 6);
-      sanitized = image_lib.Image(width: 1, height: 1);
+      // Read, decode, orient, scrub, downscale and encode in a worker
+      // isolate: a large photo took seconds of UI-isolate time here.
+      final worked = await _sanitizeInWorker(sourcePath);
+      final failure = worked.failure;
+      if (failure != null) throw AttachmentDraftException(failure);
+      final format = worked.format!;
+      Uint8List? outputBytes = worked.bytes!;
+      final outputIsJpeg = worked.isJpeg;
 
       final outputLength = outputBytes.length;
       if (mode == AttachmentDraftMode.rest &&
@@ -240,8 +220,6 @@ class AttachmentDraftService {
         'Unable to sanitize this image. Choose a valid JPEG, PNG, or WebP image.',
       );
     } finally {
-      sourceBytes = null;
-      decoded = null;
       if (!committed && destination != null) {
         await _deleteIfPresent(destination);
       }
@@ -597,38 +575,6 @@ class AttachmentDraftService {
     }
   }
 
-  AttachmentImageFormat? _detectImageFormat(Uint8List bytes) {
-    if (bytes.length >= 3 &&
-        bytes[0] == 0xff &&
-        bytes[1] == 0xd8 &&
-        bytes[2] == 0xff) {
-      return AttachmentImageFormat.jpeg;
-    }
-    if (bytes.length >= 8 &&
-        bytes[0] == 0x89 &&
-        bytes[1] == 0x50 &&
-        bytes[2] == 0x4e &&
-        bytes[3] == 0x47 &&
-        bytes[4] == 0x0d &&
-        bytes[5] == 0x0a &&
-        bytes[6] == 0x1a &&
-        bytes[7] == 0x0a) {
-      return AttachmentImageFormat.png;
-    }
-    if (bytes.length >= 12 &&
-        bytes[0] == 0x52 &&
-        bytes[1] == 0x49 &&
-        bytes[2] == 0x46 &&
-        bytes[3] == 0x46 &&
-        bytes[8] == 0x57 &&
-        bytes[9] == 0x45 &&
-        bytes[10] == 0x42 &&
-        bytes[11] == 0x50) {
-      return AttachmentImageFormat.webp;
-    }
-    return null;
-  }
-
   Future<File> _newCacheFile(String extension) async {
     final directory = await _cacheDirectoryProvider();
     await directory.create(recursive: true);
@@ -658,4 +604,107 @@ class AttachmentDraftService {
       // The app-private OS cache remains bounded by platform cache eviction.
     }
   }
+}
+
+/// Runs [sanitizeImageFileForAttachment] in a worker isolate. A top-level
+/// function, so the closure sent to the isolate captures only [path].
+Future<SanitizedAttachmentImage> _sanitizeInWorker(String path) =>
+    Isolate.run(() => sanitizeImageFileForAttachment(path));
+
+/// Longest edge kept for an attached photo. Vision models scale their input
+/// far below this, so it loses nothing they can see, while it bounds the
+/// decoded pixels (about 64 MiB of RGBA at most) and the upload size.
+const int maxAttachmentImageEdge = 4096;
+
+/// What [sanitizeImageFileForAttachment] produced: the re-encoded bytes, or
+/// a user-facing [failure].
+typedef SanitizedAttachmentImage = ({
+  Uint8List? bytes,
+  bool isJpeg,
+  AttachmentImageFormat? format,
+  String? failure,
+});
+
+/// Reads, decodes, bakes orientation into, scrubs (EXIF, ICC profile, text
+/// chunks), downscales and re-encodes the image at [path]. Pure and
+/// synchronous, so it runs in a worker isolate; only the final bytes come
+/// back. JPEG stays JPEG; PNG and WebP become PNG, which keeps transparency.
+SanitizedAttachmentImage sanitizeImageFileForAttachment(
+  String path, {
+  int maxEdge = maxAttachmentImageEdge,
+}) {
+  SanitizedAttachmentImage fail(String message) =>
+      (bytes: null, isJpeg: false, format: null, failure: message);
+  try {
+    var sourceBytes = File(path).readAsBytesSync();
+    final format = _detectAttachmentImageFormat(sourceBytes);
+    if (format == null) {
+      return fail(
+        'Unsupported image format. Choose a JPEG, PNG, or WebP image.',
+      );
+    }
+    var decoded = image_lib.decodeImage(sourceBytes);
+    sourceBytes = Uint8List(0);
+    if (decoded == null) {
+      return fail(
+        'The selected JPEG, PNG, or WebP image could not be decoded safely.',
+      );
+    }
+    var image = image_lib.bakeOrientation(decoded);
+    decoded = null;
+    if (image.width > maxEdge || image.height > maxEdge) {
+      final landscape = image.width >= image.height;
+      image = image_lib.copyResize(
+        image,
+        width: landscape ? maxEdge : null,
+        height: landscape ? null : maxEdge,
+        interpolation: image_lib.Interpolation.average,
+      );
+    }
+    image
+      ..exif.clear()
+      ..iccProfile = null
+      ..textData = null;
+    final isJpeg = format == AttachmentImageFormat.jpeg;
+    final bytes = isJpeg
+        ? image_lib.encodeJpg(image, quality: 85)
+        : image_lib.encodePng(image, level: 6);
+    return (bytes: bytes, isJpeg: isJpeg, format: format, failure: null);
+  } catch (_) {
+    return fail(
+      'Unable to sanitize this image. Choose a valid JPEG, PNG, or WebP image.',
+    );
+  }
+}
+
+AttachmentImageFormat? _detectAttachmentImageFormat(Uint8List bytes) {
+  if (bytes.length >= 3 &&
+      bytes[0] == 0xff &&
+      bytes[1] == 0xd8 &&
+      bytes[2] == 0xff) {
+    return AttachmentImageFormat.jpeg;
+  }
+  if (bytes.length >= 8 &&
+      bytes[0] == 0x89 &&
+      bytes[1] == 0x50 &&
+      bytes[2] == 0x4e &&
+      bytes[3] == 0x47 &&
+      bytes[4] == 0x0d &&
+      bytes[5] == 0x0a &&
+      bytes[6] == 0x1a &&
+      bytes[7] == 0x0a) {
+    return AttachmentImageFormat.png;
+  }
+  if (bytes.length >= 12 &&
+      bytes[0] == 0x52 &&
+      bytes[1] == 0x49 &&
+      bytes[2] == 0x46 &&
+      bytes[3] == 0x46 &&
+      bytes[8] == 0x57 &&
+      bytes[9] == 0x45 &&
+      bytes[10] == 0x42 &&
+      bytes[11] == 0x50) {
+    return AttachmentImageFormat.webp;
+  }
+  return null;
 }
