@@ -298,6 +298,20 @@ class MathBlock extends StatelessWidget {
   }
 }
 
+final _plainCell = RegExp(r"^[\p{L}\p{N} ,.;'?%=]+$", unicode: true);
+final _listStart = RegExp(r'^\d+[.)]');
+
+/// Whether a table cell is plain words that Markdown would render exactly as
+/// written: no emphasis, code, link, autolink, HTML, maths, escape, list or
+/// heading marker, and no spacing Markdown would trim or fold.
+bool isPlainMarkdownTableCell(String text) =>
+    text.isNotEmpty &&
+    text.trim() == text &&
+    !text.contains('  ') &&
+    !text.toLowerCase().contains('www.') &&
+    !_listStart.hasMatch(text) &&
+    _plainCell.hasMatch(text);
+
 /// A bounded-width grid: measure no cell intrinsically. Sample only a few
 /// source lengths to budget columns, then let Table align multiline row heights.
 class ResizableMarkdownTable extends StatefulWidget {
@@ -443,19 +457,35 @@ class _ResizableMarkdownTableState extends State<ResizableMarkdownTable> {
     double scale, {
     bool header = false,
   }) {
-    final body =
-        widget.markdown?.call(header ? '**$text**' : text) ??
-        ValueListenableBuilder<bool>(
-          valueListenable: latexMathTypesetting,
-          builder: (context, typeset, _) => MarkdownBody(
-            key: ValueKey(typeset),
-            data: header ? '**$text**' : text,
-            selectable: false,
-            blockSyntaxes: latexMarkdownBlockSyntaxes(),
-            inlineSyntaxes: latexMarkdownInlineSyntaxes(),
-            builders: latexMarkdownBuilders(),
-          ),
-        );
+    final custom = widget.markdown;
+    final body = custom != null
+        ? custom(header ? '**$text**' : text)
+        : isPlainMarkdownTableCell(text)
+        // Plain words need no Markdown parse: the same paragraph (and, in a
+        // header, strong) style the Markdown body would give them.
+        ? Builder(
+            builder: (context) {
+              final sheet = MarkdownStyleSheet.fromTheme(Theme.of(context));
+              final style = header
+                  ? (sheet.p ?? const TextStyle()).merge(sheet.strong)
+                  : sheet.p;
+              return Text.rich(
+                TextSpan(text: text, style: style),
+                key: const Key('table-plain-cell'),
+              );
+            },
+          )
+        : ValueListenableBuilder<bool>(
+            valueListenable: latexMathTypesetting,
+            builder: (context, typeset, _) => MarkdownBody(
+              key: ValueKey(typeset),
+              data: header ? '**$text**' : text,
+              selectable: false,
+              blockSyntaxes: latexMarkdownBlockSyntaxes(),
+              inlineSyntaxes: latexMarkdownInlineSyntaxes(),
+              builders: latexMarkdownBuilders(),
+            ),
+          );
     return Stack(
       key: header ? Key('table-col-$index') : null,
       children: [
