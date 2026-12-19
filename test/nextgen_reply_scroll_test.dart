@@ -372,7 +372,7 @@ void main() {
       chat.historyWindow = true;
       chat.publish();
       await _pump(tester);
-      expect(find.byKey(const ValueKey('ng-history-window-banner')), findsOneWidget);
+      expect(find.byKey(const ValueKey('ng-history-window-banner')), findsNothing);
       final extent = scroll.position.maxScrollExtent;
       expect(extent, greaterThan(0));
       scroll.jumpTo(extent);

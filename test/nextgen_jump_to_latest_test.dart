@@ -286,11 +286,11 @@ void main() {
       await t.pumpAndSettle();
       await _enterHistoryWindow(t);
       expect(chat.viewingHistoryWindow, isTrue);
-      // Issue #563: slim orientation indicator stays, jump-to-latest button is
-      // removed in favor of the scrubber's bottom arrow.
+      // Issue #567: the scrubber alone carries orientation, so the banner row
+      // is gone and the bottom arrow remains the return-to-latest control.
       expect(
         find.byKey(const ValueKey('ng-history-window-banner')),
-        findsOneWidget,
+        findsNothing,
       );
       expect(
         find.byKey(const ValueKey('ng-history-jump-latest')),

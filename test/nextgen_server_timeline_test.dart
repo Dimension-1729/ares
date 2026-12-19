@@ -633,7 +633,7 @@ void main() {
         expect(chat.viewingHistoryWindow, isTrue);
         expect(
           find.byKey(const ValueKey('ng-history-window-banner')),
-          findsOneWidget,
+          findsNothing,
         );
         expect(
           find.byKey(const ValueKey('ng-history-jump-latest')),
@@ -671,7 +671,7 @@ void main() {
     );
 
     testWidgets(
-      'NgHistoryWindowBanner and NgShowAllButton fit 320px width at 2.0x text scale',
+      'NgShowAllButton fits 320px width at 2.0x text scale',
       (t) async {
         await t.binding.setSurfaceSize(const Size(320, 640));
         addTearDown(() => t.binding.setSurfaceSize(null));
@@ -690,7 +690,6 @@ void main() {
                 body: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const NgHistoryWindowBanner(),
                     NgShowAllButton(
                       onShowAll: () {},
                       contentBytes: 128000,

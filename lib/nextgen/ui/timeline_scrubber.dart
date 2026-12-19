@@ -385,6 +385,9 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
                               activeIndex + 1,
                               entries.length,
                             ),
+                            hint: widget.viewingHistoryWindow
+                                ? l10n.ng_h1tt_viewing_earlier_history
+                                : null,
                             increasedValue: activeIndex < entries.length - 1
                                 ? l10n.ng_h1tt_timeline_position(
                                     activeIndex + 2,

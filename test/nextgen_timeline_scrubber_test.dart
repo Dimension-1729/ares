@@ -734,6 +734,12 @@ void main() {
 
         final arrow = find.byKey(const ValueKey('ng-timeline-jump-to-bottom'));
         expect(arrow, findsOneWidget);
+        final semHandle = t.ensureSemantics();
+        try {
+          expect(find.semantics.byHint('Viewing earlier history'), findsOne);
+        } finally {
+          semHandle.dispose();
+        }
         await t.tap(arrow);
         await t.pump();
         expect(jumpedBottom, isTrue);
