@@ -2228,7 +2228,9 @@ class _NgChatViewState extends State<NgChatView>
     final source = chat;
     final writer = _draftWriter;
     final value = _input.value;
+    final stored = source.storedId;
     final drafts = List.of(_drafts);
+    final sent = withAttachments ? drafts : const <AttachmentDraft>[];
     final lease = ComposerSendFocusLease(_focus);
     final previous = _composerAttempt;
     final submission =
@@ -2238,36 +2240,70 @@ class _NgChatViewState extends State<NgChatView>
             listEquals(previous.drafts, drafts)
         ? previous.id
         : const Uuid().v4();
-    _composerAttempt = (
-      chat: source,
-      text: text,
-      drafts: drafts,
-      id: submission,
-    );
-    bool current() =>
+    final attempt = (chat: source, text: text, drafts: drafts, id: submission);
+    _composerAttempt = attempt;
+    _composerSending = true;
+    // Hand the message off at once: the composer empties (the cleared
+    // draft persists through the writer's own edit path) and the
+    // controller adds the pending row before its first wait, so neither
+    // waits on session binding, uploads or the gateway's receipt.
+    _input.clear();
+    if (withAttachments && _drafts.isNotEmpty) setState(_drafts.clear);
+    _checkpoint?.cancel();
+    unawaited(writer.flush());
+    final cleared = writer.revision;
+    bool untouched() =>
         mounted &&
         identical(source, chat) &&
         identical(writer, _draftWriter) &&
         source.draftOwnerCurrent &&
         writer.isCurrent &&
-        _input.value == value &&
-        listEquals(_drafts, drafts);
-    _composerSending = true;
+        writer.revision == cleared &&
+        _input.text.isEmpty &&
+        _drafts.isEmpty;
     try {
       final accepted = await source.send(
         text,
         submissionId: submission,
-        attachments: withAttachments ? drafts : const [],
+        attachments: sent,
         composerImageText: withAttachments ? value.text : null,
       );
-      if (!accepted || !current()) return;
-      lease.accepted(isCurrent: current);
-      _composerAttempt = null;
-      _input.clear();
-      if (withAttachments) setState(_drafts.clear);
+      if (accepted) {
+        if (identical(_composerAttempt, attempt)) _composerAttempt = null;
+        lease.accepted(isCurrent: untouched);
+        return;
+      }
+      // A refusal gives the words (and files) back, but only to the very
+      // composer they left, and only while nobody has typed, cleared or
+      // picked anything since. A new chat may bind its session meanwhile.
+      if (!untouched() || (stored != null && stored != source.storedId)) {
+        return;
+      }
+      // Prepared images whose journal took them are recovered from that
+      // journal (Recover image draft); restoring them here as well would
+      // offer the same files twice, and their cached copies are gone.
+      final journaled = withAttachments && _journaled(source, drafts);
+      if (!journaled && sent.isNotEmpty) setState(() => _drafts.addAll(sent));
+      if (!journaled) _input.value = value;
     } finally {
       if (mounted && identical(source, chat)) _composerSending = false;
     }
+  }
+
+  /// Whether the failed row for [drafts] handed them to the prepared-image
+  /// journal, which then owns their recovery.
+  bool _journaled(NgChatController source, List<AttachmentDraft> drafts) {
+    for (final item in source.items.reversed) {
+      if (item is! NgUserItem || item.attachments.length != drafts.length) {
+        continue;
+      }
+      var same = true;
+      for (var i = 0; i < drafts.length; i++) {
+        if (item.attachments[i].id != drafts[i].id) same = false;
+      }
+      if (same) return item.recoverInComposer;
+    }
+    return false;
   }
 
   Future<void> _send() async {
