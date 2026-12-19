@@ -33,10 +33,11 @@ jobs:
           python3 scripts/check_readme_release_window.py
 
       - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc  # v2.24.0
         with:
           flutter-version: '3.44.0'
           channel: 'stable'
+          cache: true
 
       - name: Cache Flutter dependencies
         uses: actions/cache@v6
@@ -46,7 +47,7 @@ jobs:
           restore-keys: flutter-${{ runner.os }}-
 
       - name: Install dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
         id: pub_get
 
       - name: Verify release identity and upgrade versionCode
@@ -96,11 +97,11 @@ jobs:
           exit ${PIPESTATUS[0]}
 
       # ── Step 2: Run tests ────────────────────────────────
-      - name: Linux profile save and Automotive settings regressions
+      # The parked Automotive and Play suites run once each, in their own
+      # steps below; this early step keeps only the Linux profile check.
+      - name: Linux profile save regression
         run: |
           flutter test --no-pub test/profile_admin_contract_test.dart
-          flutter test --no-pub --dart-define=ARES_PARKED_AUTOMOTIVE=true test_automotive/parked_ui_test.dart
-          flutter test --no-pub --dart-define=ARES_PLAY_BUILD=true test_play/play_distribution_test.dart
 
       - name: Run tests
         id: test

@@ -6872,7 +6872,7 @@ class AppLocalizationsUk extends AppLocalizations {
       other: '$count дочірнього агента',
       many: '$count дочірніх агентів',
       few: '$count дочірні агенти',
-      one: '1 дочірній агент',
+      one: '$count дочірній агент',
     );
     return '$_temp0';
   }
@@ -8630,7 +8630,7 @@ class AppLocalizationsUk extends AppLocalizations {
       other: '$count картки Kanban',
       many: '$count карток Kanban',
       few: '$count картки Kanban',
-      one: '1 картка Kanban',
+      one: '$count картка Kanban',
     );
     return '$_temp0';
   }

@@ -1877,7 +1877,7 @@
   "ng_loop_finished": "Завершён",
   "ng_loop_running": "Выполняется",
   "ng_loop_runs_of": "{fired} из {times} запусков",
-  "ng_loop_runs": "{count, plural, =1{1 запуск} one{{count} запуск} few{{count} запуска} many{{count} запусков} other{{count} запуска}}",
+  "ng_loop_runs": "{count, plural, one{{count} запуск} few{{count} запуска} many{{count} запусков} other{{count} запуска}}",
   "ng_loop_next": "следующий {time}",
   "ng_loop_due_now": "пора запускать",
   "ng_every_seconds": "каждые {seconds} с",
@@ -1969,7 +1969,7 @@
   "ng_dock_goal_done": "Цель завершена",
   "ng_dock_turn_of": "Ход {used}/{max}",
   "ng_dock_turn": "Ход {used}",
-  "ng_dock_subagents": "{count, plural, =1{{count} субагент} one{{count} субагент} few{{count} субагента} many{{count} субагентов} other{{count} субагента}}",
+  "ng_dock_subagents": "{count, plural, one{{count} субагент} few{{count} субагента} many{{count} субагентов} other{{count} субагента}}",
   "ng_dock_subagents_done": "{count} завершено",
   "ng_dock_tasks": "Задачи {done}/{total}",
   "ng_dock_previous_tasks": "Предыдущие задачи {done}/{total}",
@@ -2058,7 +2058,7 @@
   "appearance_embeds_ask": "Спрашивать",
   "appearance_embeds_always": "Всегда",
   "appearance_embeds_off": "Выкл.",
-  "appearance_embeds_reset": "{count, plural, =1{Сбросить 1 разрешённый сервис} one{Сбросить {count} разрешённый сервис} few{Сбросить {count} разрешённых сервиса} many{Сбросить {count} разрешённых сервисов} other{Сбросить {count} разрешённого сервиса}}",
+  "appearance_embeds_reset": "{count, plural, one{Сбросить {count} разрешённый сервис} few{Сбросить {count} разрешённых сервиса} many{Сбросить {count} разрешённых сервисов} other{Сбросить {count} разрешённого сервиса}}",
   "@appearance_embeds_reset": {
     "placeholders": {
       "count": {
