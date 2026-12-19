@@ -406,9 +406,12 @@ void main() {
             ),
           )
           .toString();
-      // The unkeyed legacy binding is no longer produced: a payload carrying
-      // it fails closed against the keyed binding.
+      // The unkeyed legacy binding no longer authenticates a payload: it
+      // fails closed against the keyed binding.
       expect(MobilePushService.binding(c), isNot(legacyBinding));
+      // Local draft journals keep their pre-upgrade scope; only the exported
+      // notification/approval authority moves to the keyed binding.
+      expect(MobilePushService.recoveryBinding(c), legacyBinding);
     },
   );
 

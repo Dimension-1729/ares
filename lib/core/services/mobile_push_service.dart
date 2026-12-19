@@ -99,7 +99,25 @@ class MobilePushService extends ChangeNotifier with WidgetsBindingObserver {
 
   static DashboardClient _dashboard(SavedConnection c) =>
       DashboardClient.fromConnection(c);
-  /// What a push, approval or recovery binding commits to: the connection's
+
+  /// Legacy local-only scope for existing draft journals. This value is never
+  /// put in a notification or approval payload; keeping it stable avoids
+  /// orphaning on-device drafts when the exported authority binding changes.
+  static String recoveryBinding(SavedConnection c) => sha256
+      .convert(
+        utf8.encode(
+          jsonEncode({
+            ...c.toMap(),
+            'api_key': c.apiKey,
+            'dashboard_password': c.dashboardPassword,
+            if (c.clientCertificate != null)
+              'client_key_password': c.clientCertificate!.privateKeyPassword,
+          }),
+        ),
+      )
+      .toString();
+
+  /// What a push or approval binding commits to: the connection's
   /// id and authority (origin, prefixes, routing, profile, sign-in shape and
   /// client certificate) and its credentials, custom headers and deployment
   /// token included. Cosmetic and unrelated
