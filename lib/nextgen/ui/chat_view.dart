@@ -1763,6 +1763,7 @@ class _NgChatViewState extends State<NgChatView>
   void _syncBreakdownPolling() {
     final owner = chat;
     if (!mounted ||
+        _appBackgrounded ||
         !owner.running ||
         owner.runtimeId == null ||
         isContextBreakdownUnsupported(_breakdownScope(owner)) ||
@@ -1774,6 +1775,7 @@ class _NgChatViewState extends State<NgChatView>
     _breakdownPollTimer ??= Timer.periodic(_breakdownPollInterval, (_) {
       final current = chat;
       if (!mounted ||
+          _appBackgrounded ||
           !current.running ||
           current.runtimeId == null ||
           isContextBreakdownUnsupported(_breakdownScope(current)) ||
@@ -1952,7 +1954,16 @@ class _NgChatViewState extends State<NgChatView>
     } else if (state == AppLifecycleState.resumed) {
       _appBackgrounded = false;
     }
-    chat.agentBrowser.setAppForeground(!backgrounded);
+    chat.agentBrowser.setAppForeground(!_appBackgrounded);
+    if (_appBackgrounded) {
+      _syncBreakdownPolling();
+    } else if (state == AppLifecycleState.resumed && wasBackgrounded) {
+      // Refresh even if the turn finished while away. Queue behind an older
+      // in-flight read rather than accepting it as the resumed snapshot.
+      _breakdownConsecutiveErrors = 0;
+      unawaited(_loadBreakdown(refreshAfterInFlight: true));
+      _syncBreakdownPolling();
+    }
     if (state != AppLifecycleState.resumed) {
       _checkpoint?.cancel();
       unawaited(_draftWriter.flush());
@@ -2664,6 +2675,11 @@ class _NgChatViewState extends State<NgChatView>
     bool refreshAfterInFlight = false,
     bool fromPoll = false,
   }) async {
+    if (!mounted) return;
+    if (_appBackgrounded) {
+      _breakdownRefreshPending = true;
+      return;
+    }
     final owner = chat;
     final initialScope = _breakdownScope(owner);
     if (isContextBreakdownUnsupported(initialScope)) {
@@ -2685,6 +2701,7 @@ class _NgChatViewState extends State<NgChatView>
       if (refreshAfterInFlight) _breakdownRefreshPending = true;
       return;
     }
+    _breakdownRefreshPending = false;
     final generation = _breakdownGeneration;
     final requestId = ++_breakdownActiveRequest;
     Object? requestScope;
@@ -2770,6 +2787,7 @@ class _NgChatViewState extends State<NgChatView>
       if (requestId == _breakdownActiveRequest) {
         _breakdownInFlight = false;
         if (_breakdownRefreshPending &&
+            !_appBackgrounded &&
             stillCurrent() &&
             !isContextBreakdownUnsupported(_breakdownScope(owner))) {
           _breakdownRefreshPending = false;

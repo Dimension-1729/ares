@@ -781,6 +781,94 @@ void main() {
     },
   );
 
+  testWidgets(
+    'NextGen breakdown polling pauses, coalesces resume and preserves background turn end',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(900, 800));
+      SharedPreferences.setMockInitialValues({});
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final prefs = await SharedPreferences.getInstance();
+      final manager = ConnectionManager(prefs);
+      final conn = SavedConnection(
+        id: 'ng-background-poll',
+        label: 'Home',
+        host: '10.0.0.5',
+        port: 9119,
+        apiKey: '',
+        desktopGatewayUrl: 'http://10.0.0.5:9119',
+        singleLogin: true,
+        signInMethod: 'none',
+        dashboardProxied: true,
+      );
+      final gateway = _NgGateway(conn, _emptyDashboard());
+      Completer<Map<String, dynamic>>? gate;
+      var reads = 0;
+      gateway.onCall = (method, _) async {
+        if (method != 'session.context_breakdown') return const {};
+        reads++;
+        return gate?.future ?? Future.value(_breakdownPayload(25));
+      };
+      final chat = NgChatController(gateway, sessionId: 'stored-poll')
+        ..runtimeId = 'rt-poll';
+      addTearDown(() {
+        chat.dispose();
+        gateway.dispose();
+      });
+      await tester.pumpWidget(_ngApp(gateway, manager, NgChatView(chat: chat)));
+      await _drainNg(tester);
+      expect(reads, 1);
+      gateway.debugEmit(
+        StreamEvent(type: 'message.start', sessionId: 'rt-poll', data: {}),
+      );
+      await _drainNg(tester);
+      gate = Completer<Map<String, dynamic>>();
+      await tester.pump(const Duration(seconds: 5));
+      expect(reads, 2);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump(const Duration(seconds: 20));
+      expect(reads, 2);
+      // Resume must queue exactly one fresh read behind the held older read.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await _drainNg(tester);
+      expect(reads, 2);
+      final held = gate;
+      gate = null;
+      held.complete(_breakdownPayload(35));
+      await _drainNg(tester);
+      expect(reads, 3);
+      await tester.pump(const Duration(seconds: 5));
+      await _drainNg(tester);
+      expect(reads, 4);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      gateway.debugEmit(
+        StreamEvent(
+          type: 'message.complete',
+          sessionId: 'rt-poll',
+          data: {'text': 'done'},
+        ),
+      );
+      await _drainNg(tester);
+      await tester.pump(const Duration(seconds: 20));
+      expect(reads, 4);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await _drainNg(tester);
+      expect(reads, 5);
+      await tester.pump(const Duration(seconds: 10));
+      expect(reads, 5, reason: 'idle chat has no periodic poll');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 10));
+      expect(reads, 5);
+    },
+  );
+
   testWidgets('meter uses green, amber and red context bands', (tester) async {
     for (final percent in [20, 65, 95]) {
       await tester.pumpWidget(
