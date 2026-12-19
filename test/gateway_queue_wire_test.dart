@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hermes_android/core/services/desktop_gateway_client.dart';
 import 'package:hermes_android/core/services/remote_workspace.dart';
 import 'package:hermes_android/nextgen/data/nextgen_gateway.dart';
+import 'package:hermes_android/nextgen/data/queue_command.dart';
 
 import 'support/workspace_worker_peer.dart';
 import 'support/queue_ledger.dart';
@@ -168,6 +169,44 @@ void main() {
     },
   );
 
+  test(
+    'manual retry after a lost admission ACK reuses identity and admits once',
+    () async {
+      const text = 'accepted before the first reply was lost';
+      final ids = NgQueueSubmissionIds(newId: () => 'queue-logical-1');
+      final a = await attach(true);
+      final q = await a.target.busyQueue();
+      peer.holdMethod = 'prompt.submit';
+      peer.dropHeldReply = true;
+      final lost = q.enqueue(text, ids.idFor(QueueLedger.sid, text));
+      await peer.held.future;
+      expect(ledger.rows.single['input_id'], 'queue-logical-1');
+      await peer.sockets.single.close();
+      peer.release.complete();
+      Object? failure;
+      try {
+        await lost;
+      } catch (error) {
+        failure = error;
+      }
+      expect(failure, isA<WorkspaceException>());
+      expect(isQueueDeliveryUnknown(failure!), isTrue);
+
+      final next = await attach(false);
+      final retry = await next.target.busyQueue();
+      expect(retry.entries, hasLength(1));
+      await retry.enqueue(text, ids.idFor(QueueLedger.sid, text));
+
+      expect(peer.calls('prompt.submit'), hasLength(2));
+      expect(
+        peer.calls('prompt.submit').map((p) => (p as Map)['submission_id']),
+        everyElement('queue-logical-1'),
+      );
+      expect(ledger.rows, hasLength(1));
+      expect(ledger.rows.single['text'], text);
+      expect(ledger.rows.single['input_id'], 'queue-logical-1');
+    },
+  );
   test(
     'malformed mutation reply never replays; reopening physically reads committed owner row',
     () async {
