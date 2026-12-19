@@ -251,14 +251,24 @@ void main() {
       await tester.pump();
 
       expect(find.text('Detailed internal reasoning step'), findsOneWidget);
+      // Tools stay one collapsed line even in verbose; one tap opens the
+      // batch, and verbose then shows each call's detail.
+      final group = find.byKey(const ValueKey('ng-tools-group-a1'));
+      expect(group, findsOneWidget);
+      expect(find.text('read_file'), findsNothing);
+      await tester.tap(find.text('Used read_file'));
+      await tester.pump();
       expect(find.text('read_file'), findsOneWidget);
       expect(find.text('/secret/private/path.env'), findsOneWidget);
       expect(find.text('TOP_SECRET=1'), findsOneWidget);
       expect(find.text('Background system details'), findsOneWidget);
       expect(find.byKey(const ValueKey('ng-verbose-meta-a1')), findsOneWidget);
 
-      // Turning verbose back off collapses and hides raw private args again.
+      // Turning verbose back off hides raw private args again; folding the
+      // batch the reader opened hides its calls.
       await VerboseModePreferenceStore.setEnabled(false, prefs: prefs);
+      await tester.pump();
+      await tester.tap(find.text('Used read_file'));
       await tester.pump();
       expect(find.text('Detailed internal reasoning step'), findsNothing);
       expect(find.text('read_file'), findsNothing);

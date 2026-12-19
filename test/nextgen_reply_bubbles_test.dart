@@ -367,14 +367,18 @@ void main() {
           );
         }
         expect(_bubble(3), findsNothing);
-        // Tool rows sit between the bubbles, in order.
+        // Each run of calls between two messages is one collapsed line,
+        // in order, never one line for the whole turn.
         expect(find.text('Used 3 tools'), findsNothing);
+        expect(find.text('read_logs'), findsNothing);
+        final item = chat.items.whereType<NgAssistantItem>().single;
+        final batch0 = find.byKey(ValueKey('ng-tools-batch-${item.key}-0'));
+        final batch1 = find.byKey(ValueKey('ng-tools-batch-${item.key}-1'));
         final y = [
           tester.getTopLeft(_bubble(0)).dy,
-          tester.getTopLeft(find.text('read_logs')).dy,
+          tester.getTopLeft(batch0).dy,
           tester.getTopLeft(_bubble(1)).dy,
-          tester.getTopLeft(find.text('clean_disk')).dy,
-          tester.getTopLeft(find.text('restart')).dy,
+          tester.getTopLeft(batch1).dy,
           tester.getTopLeft(_bubble(2)).dy,
         ];
         expect([...y]..sort(), y);

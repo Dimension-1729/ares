@@ -5211,11 +5211,22 @@ class _NgChatViewState extends State<NgChatView>
           _reasoningExpansions[item.key] ?? verboseModeEnabled.value,
       onToggleThinking: (next) =>
           _pinItemExpansion(item.key, _reasoningExpansions, item.key, next),
-      showTools: _toolsGroupExpansions[item.key] ?? verbose,
-      isToolsOpen: () =>
-          _toolsGroupExpansions[item.key] ?? verboseModeEnabled.value,
+      // A tool batch is one collapsed "Tools" line in every mode: only the
+      // reader's own tap opens it, and the pin lasts for this visit only
+      // ([_toolsGroupExpansions] is cleared when the chat is left). Verbose
+      // still opens each call's own detail once the batch is opened.
+      showTools: _toolsGroupExpansions[item.key] ?? false,
+      isToolsOpen: () => _toolsGroupExpansions[item.key] ?? false,
       onToggleTools: (next) =>
           _pinItemExpansion(item.key, _toolsGroupExpansions, item.key, next),
+      isToolBatchOpen: (batch) =>
+          _toolsGroupExpansions['${item.key}:batch:$batch'] ?? false,
+      onToggleToolBatch: (batch, next) => _pinItemExpansion(
+        item.key,
+        _toolsGroupExpansions,
+        '${item.key}:batch:$batch',
+        next,
+      ),
       isToolOpen: (toolId) =>
           _toolRowExpansions['${item.key}:$toolId'] ?? verboseModeEnabled.value,
       toolExpansionListenable: (toolId) =>
@@ -6334,6 +6345,8 @@ class _AssistantBlock extends StatefulWidget {
     required this.showTools,
     this.isToolsOpen,
     required this.onToggleTools,
+    this.isToolBatchOpen,
+    this.onToggleToolBatch,
     required this.isToolOpen,
     this.toolExpansionListenable,
     required this.onToggleTool,
@@ -6356,6 +6369,11 @@ class _AssistantBlock extends StatefulWidget {
   final bool showTools;
   final bool Function()? isToolsOpen;
   final ValueChanged<bool> onToggleTools;
+
+  /// Whether the [batch]th run of consecutive tool calls (separate-bubbles
+  /// layout) is open; null treats every batch as closed.
+  final bool Function(int batch)? isToolBatchOpen;
+  final void Function(int batch, bool open)? onToggleToolBatch;
   final bool Function(String toolId) isToolOpen;
   final Listenable Function(String toolId)? toolExpansionListenable;
   final void Function(String toolId, bool open) onToggleTool;
@@ -6688,6 +6706,57 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     );
   }
 
+  /// One collapsed "Tools" line for a run of consecutive [tools]: the
+  /// running call while one runs, else what was used. Tapping opens every
+  /// call of the run at once and tapping again folds them away.
+  Widget _toolsDisclosure({
+    required Key key,
+    required List<NgTool> tools,
+    required bool open,
+    required VoidCallback onToggle,
+  }) {
+    final runningTool = tools.where((t) => t.running).lastOrNull;
+    return KeyedSubtree(
+      key: key,
+      child: _Disclosure(
+        icon: Icons.build_outlined,
+        label: runningTool != null
+            ? runningTool.detail == null
+                  ? runningTool.name
+                  : ngL.ng_rel_chat_tool_detail(
+                      runningTool.name,
+                      runningTool.detail!,
+                    )
+            : tools.length == 1
+            ? ngL.ng_used(tools.first.name)
+            : ngL.ng_used_tools(tools.length),
+        busy: runningTool != null,
+        open: open,
+        onTap: onToggle,
+        child: TranscriptSelectionArea(
+          child: Column(children: [for (final t in tools) _toolRowFor(t)]),
+        ),
+      ),
+    );
+  }
+
+  Widget _toolRowFor(NgTool t) {
+    Widget row() => _ToolRow(
+      tool: t,
+      open: widget.isToolOpen(t.id),
+      onToggle: (next) => widget.onToggleTool(t.id, next),
+      onShowAll: t.truncated && t.rowId != null && widget.onShowAllTool != null
+          ? () => widget.onShowAllTool!(t)
+          : null,
+    );
+    final listenableFor = widget.toolExpansionListenable;
+    if (listenableFor == null) return row();
+    return ListenableBuilder(
+      listenable: listenableFor(t.id),
+      builder: (context, _) => row(),
+    );
+  }
+
   Widget _withExpansion(WidgetBuilder builder) {
     final listenable = widget.expansionListenable;
     if (listenable == null) return builder(context);
@@ -6707,7 +6776,6 @@ class _AssistantBlockState extends State<_AssistantBlock> {
     final c = NgColors.of(context);
     final item = widget.item;
     final tools = item.tools;
-    final runningTool = tools.where((t) => t.running).lastOrNull;
     final reading = widget.readAloud.isReading(item.key);
     final paused = reading && widget.readAloud.paused;
     // A reply that thought or used tools keeps its row; a `[SILENT]` answer
@@ -6747,58 +6815,11 @@ class _AssistantBlockState extends State<_AssistantBlock> {
             if (bubbles == null && tools.isNotEmpty)
               _withExpansion((context) {
                 final open = widget.isToolsOpen?.call() ?? widget.showTools;
-                return _Disclosure(
-                  icon: Icons.build_outlined,
-                  label: runningTool != null
-                      ? runningTool.detail == null
-                            ? runningTool.name
-                            : ngL.ng_rel_chat_tool_detail(
-                                runningTool.name,
-                                runningTool.detail!,
-                              )
-                      : tools.length == 1
-                      ? ngL.ng_used(tools.first.name)
-                      : ngL.ng_used_tools(tools.length),
-                  busy: runningTool != null,
+                return _toolsDisclosure(
+                  key: ValueKey('ng-tools-group-${item.key}'),
+                  tools: tools,
                   open: open,
-                  onTap: () => widget.onToggleTools(!open),
-                  child: TranscriptSelectionArea(
-                    child: Column(
-                      children: [
-                        for (final t in tools)
-                          if (widget.toolExpansionListenable
-                              case final listenableFor?)
-                            ListenableBuilder(
-                              listenable: listenableFor(t.id),
-                              builder: (context, _) => _ToolRow(
-                                tool: t,
-                                open: widget.isToolOpen(t.id),
-                                onToggle: (next) =>
-                                    widget.onToggleTool(t.id, next),
-                                onShowAll:
-                                    t.truncated &&
-                                        t.rowId != null &&
-                                        widget.onShowAllTool != null
-                                    ? () => widget.onShowAllTool!(t)
-                                    : null,
-                              ),
-                            )
-                          else
-                            _ToolRow(
-                              tool: t,
-                              open: widget.isToolOpen(t.id),
-                              onToggle: (next) =>
-                                  widget.onToggleTool(t.id, next),
-                              onShowAll:
-                                  t.truncated &&
-                                      t.rowId != null &&
-                                      widget.onShowAllTool != null
-                                  ? () => widget.onShowAllTool!(t)
-                                  : null,
-                            ),
-                      ],
-                    ),
-                  ),
+                  onToggle: () => widget.onToggleTools(!open),
                 );
               }),
             if (bubbles == null && showText)

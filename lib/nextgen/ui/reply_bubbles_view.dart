@@ -35,18 +35,24 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
         ? ngReactionId(item)
         : ngReactionId(item, index);
     final children = <Widget>[];
+    var batch = 0;
     for (final (i, part) in parts.indexed) {
       final text = part.text;
       if (text == null) {
+        // Each run of consecutive calls between two messages is one
+        // collapsed "Tools" line; a message always ends the run, so calls
+        // never fold across the prose between them.
+        final n = batch++;
         children.add(
-          Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: TranscriptSelectionArea(
-              child: Column(
-                children: [for (final t in part.tools) _separateToolRow(t)],
-              ),
-            ),
-          ),
+          _withExpansion((context) {
+            final open = widget.isToolBatchOpen?.call(n) ?? false;
+            return _toolsDisclosure(
+              key: ValueKey('ng-tools-batch-${item.key}-$n'),
+              tools: part.tools,
+              open: open,
+              onToggle: () => widget.onToggleToolBatch?.call(n, !open),
+            );
+          }),
         );
         continue;
       }
@@ -120,23 +126,6 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
       lastMessage: last < 0 ? null : parts[last].text,
       lastReactionId: last < 0 ? null : reactionId(parts[last].index),
       lastAnchor: last < 0 ? null : 'bubble-${parts[last].index}',
-    );
-  }
-
-  Widget _separateToolRow(NgTool t) {
-    Widget row() => _ToolRow(
-      tool: t,
-      open: widget.isToolOpen(t.id),
-      onToggle: (next) => widget.onToggleTool(t.id, next),
-      onShowAll: t.truncated && t.rowId != null && widget.onShowAllTool != null
-          ? () => widget.onShowAllTool!(t)
-          : null,
-    );
-    final listenableFor = widget.toolExpansionListenable;
-    if (listenableFor == null) return row();
-    return ListenableBuilder(
-      listenable: listenableFor(t.id),
-      builder: (context, _) => row(),
     );
   }
 }
