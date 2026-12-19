@@ -4,6 +4,7 @@ import json
 import socket
 import ssl
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import http_ece
@@ -306,3 +307,83 @@ def test_real_sender_never_follows_redirect_or_reuses_changed_dns(env, receiver,
         db.execute("UPDATE outbox SET next_at=0,lease_until=0")
     assert env.runtime.deliver_one()
     assert len(received) == 1
+
+
+def _fake_tls():
+    class TLS:
+        check_hostname = True
+        verify_mode = ssl.CERT_REQUIRED
+
+        def wrap_socket(self, sock, server_hostname):
+            assert server_hostname == "push.example.test"
+            return sock
+
+    return TLS()
+
+
+def test_pinned_connect_fails_over_to_the_next_validated_address(monkeypatch):
+    attempts = []
+
+    class Socket:
+        def __init__(self, family):
+            self.family = family
+
+        def settimeout(self, timeout):
+            assert timeout > 0
+
+        def connect(self, address):
+            attempts.append(address)
+            if address[0] == "2606:2800:220:1:248:1893:25c8:1946":
+                raise ConnectionRefusedError("no IPv6 route")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(socket, "socket", lambda family, *a, **kw: Socket(family))
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **kw: pytest.fail("DNS rebound"))
+    target = Target("push.example.test", 443, "/push", ("2606:2800:220:1:248:1893:25c8:1946", "93.184.216.34"))
+    connection = PinnedHTTPS(target, _fake_tls())
+    connection.connect()
+    assert attempts == [("2606:2800:220:1:248:1893:25c8:1946", 443), ("93.184.216.34", 443)]
+    assert connection.sock.family == socket.AF_INET
+    connection.close()
+
+
+def test_pinned_connect_raises_the_last_error_when_every_address_fails(monkeypatch):
+    class Socket:
+        def settimeout(self, timeout):
+            pass
+
+        def connect(self, address):
+            raise ConnectionRefusedError(address[0])
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(socket, "socket", lambda *a, **kw: Socket())
+    target = Target("push.example.test", 443, "/push", ("93.184.216.34", "93.184.216.35"))
+    with pytest.raises(ConnectionRefusedError, match="93.184.216.35"):
+        PinnedHTTPS(target, _fake_tls()).connect()
+
+
+def test_pinned_connect_stops_at_the_overall_deadline(monkeypatch):
+    attempts = []
+
+    class Socket:
+        def settimeout(self, timeout):
+            pass
+
+        def connect(self, address):
+            attempts.append(address)
+            connection.deadline = time.monotonic() - 1  # the first try used up the budget
+            raise TimeoutError("slow")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(socket, "socket", lambda *a, **kw: Socket())
+    target = Target("push.example.test", 443, "/push", ("93.184.216.34", "93.184.216.35"))
+    connection = PinnedHTTPS(target, _fake_tls())
+    with pytest.raises(TimeoutError):
+        connection.connect()
+    assert len(attempts) == 1

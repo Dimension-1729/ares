@@ -113,17 +113,37 @@ class PinnedHTTPS(http.client.HTTPSConnection):
 
     def connect(self):
         # Never pass a hostname to socket.create_connection: it would resolve it again.
-        address = self.target.addresses[0]
-        family = socket.AF_INET6 if ":" in address else socket.AF_INET
-        sock = socket.socket(family, socket.SOCK_STREAM)
-        sock.settimeout(self.remaining())
-        try:
-            sock.connect((address, self.target.port))
-            sock.settimeout(self.remaining())
-            self.sock = self._context.wrap_socket(sock, server_hostname=self.target.host)
-        except BaseException:
-            sock.close()
-            raise
+        # Every address was validated together, so any of them may carry the push;
+        # try each in turn within the one overall deadline. Only a failed TCP
+        # connect moves on: a TLS failure is about the service, not the address.
+        last_error = None
+        for address in self.target.addresses:
+            family = socket.AF_INET6 if ":" in address else socket.AF_INET
+            sock = socket.socket(family, socket.SOCK_STREAM)
+            try:
+                sock.settimeout(self.remaining())
+                sock.connect((address, self.target.port))
+            except TimeoutError as error:
+                sock.close()
+                if self.deadline - time.monotonic() <= 0:
+                    raise
+                last_error = error
+                continue
+            except OSError as error:
+                sock.close()
+                last_error = error
+                continue
+            except BaseException:
+                sock.close()
+                raise
+            try:
+                sock.settimeout(self.remaining())
+                self.sock = self._context.wrap_socket(sock, server_hostname=self.target.host)
+            except BaseException:
+                sock.close()
+                raise
+            return
+        raise last_error if last_error is not None else OSError("Push service unreachable")
 
 
 class PinnedSession:
