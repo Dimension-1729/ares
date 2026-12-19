@@ -211,6 +211,143 @@ Future<void> _pickNgModelChoice(
   }
 }
 
+/// The providers a typed model ID can be routed to: the ones the picker shows,
+/// plus the chosen provider when it is hidden or no longer listed, so a pick
+/// on it keeps its route.
+List<NgProviderModels> _ngCustomModelProviders(
+  List<NgProviderModels> shown,
+  List<NgProviderModels> all,
+  String? chosenProvider,
+) {
+  final out = [...shown];
+  final chosen = chosenProvider;
+  if (chosen != null && !out.any((p) => p.slug == chosen)) {
+    final known = all.where((p) => p.slug == chosen).firstOrNull;
+    out.add(NgProviderModels(chosen, known?.name ?? chosen, const []));
+  }
+  return out;
+}
+
+/// Asks for a model ID the inventory does not list and the provider to run
+/// it on. Null when cancelled or left blank, so nothing changes.
+Future<NgModelChoice?> _promptNgCustomModel(
+  BuildContext context, {
+  required List<NgProviderModels> providers,
+  String? initialProvider,
+}) {
+  if (providers.isEmpty) return Future.value();
+  return showDialog<NgModelChoice>(
+    context: context,
+    builder: (_) => _NgCustomModelDialog(
+      providers: providers,
+      initialProvider: initialProvider,
+    ),
+  );
+}
+
+class _NgCustomModelDialog extends StatefulWidget {
+  const _NgCustomModelDialog({required this.providers, this.initialProvider});
+
+  final List<NgProviderModels> providers;
+  final String? initialProvider;
+
+  @override
+  State<_NgCustomModelDialog> createState() => _NgCustomModelDialogState();
+}
+
+class _NgCustomModelDialogState extends State<_NgCustomModelDialog> {
+  final _model = TextEditingController();
+  late String _provider =
+      widget.providers.any((p) => p.slug == widget.initialProvider)
+      ? widget.initialProvider!
+      : widget.providers.first.slug;
+
+  @override
+  void dispose() {
+    _model.dispose();
+    super.dispose();
+  }
+
+  String get _id => _model.text.trim();
+
+  void _submit() {
+    if (_id.isEmpty) return;
+    final provider = widget.providers.firstWhere((p) => p.slug == _provider);
+    Navigator.of(context).pop(NgModelChoice(provider.slug, provider.name, _id));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = NgColors.of(context);
+    return AlertDialog(
+      title: Text(ngL.ng_custom_model),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              ngL.ng_custom_model_hint,
+              style: NgType.bodySmall.copyWith(color: c.text2),
+            ),
+            const SizedBox(height: 12),
+            if (widget.providers.length > 1)
+              DropdownButtonFormField<String>(
+                key: const ValueKey('ng-custom-model-provider'),
+                initialValue: _provider,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: ngL.ng_custom_model_provider,
+                ),
+                items: [
+                  for (final p in widget.providers)
+                    DropdownMenuItem(
+                      value: p.slug,
+                      child: Text(p.name, overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (v) {
+                  if (v != null) setState(() => _provider = v);
+                },
+              )
+            else
+              InputDecorator(
+                decoration: InputDecoration(
+                  labelText: ngL.ng_custom_model_provider,
+                ),
+                child: Text(widget.providers.first.name),
+              ),
+            const SizedBox(height: 12),
+            TextField(
+              key: const ValueKey('ng-custom-model-id'),
+              controller: _model,
+              autofocus: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              textInputAction: TextInputAction.done,
+              decoration: InputDecoration(labelText: ngL.ng_custom_model_id),
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _submit(),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('ng-custom-model-cancel'),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(ngL.ng_cancel),
+        ),
+        FilledButton(
+          key: const ValueKey('ng-custom-model-use'),
+          onPressed: _id.isEmpty ? null : _submit,
+          child: Text(ngL.ng_custom_model_use),
+        ),
+      ],
+    );
+  }
+}
+
 /// The sheet is built under the navigator, outside [scope]: hand it on.
 Widget _ngSheetScope(NgScope scope, Widget child) => NgScope(
   connManager: scope.connManager,
@@ -438,6 +575,21 @@ class _ModelSheetState extends State<_ModelSheet> {
     }
   }
 
+  Future<void> _enterCustomModel(List<NgProviderModels> shown) async {
+    if (_switching) return;
+    final choice = await _promptNgCustomModel(
+      context,
+      providers: _ngCustomModelProviders(
+        shown,
+        _providers ?? const [],
+        _chosenProvider,
+      ),
+      initialProvider: _providerFilter ?? _chosenProvider,
+    );
+    if (choice == null || !mounted) return;
+    await _pick(choice);
+  }
+
   Future<void> _toggleStar(String key) async {
     final prefs = NgScope.of(context).prefs;
     final starred = [...NextGenPreferences.starredModels(prefs)];
@@ -491,6 +643,34 @@ class _ModelSheetState extends State<_ModelSheet> {
         m.model.toLowerCase().contains(q) ||
         m.providerName.toLowerCase().contains(q) ||
         m.provider.toLowerCase().contains(q);
+    // A typed model the inventory does not list stays visible as the current
+    // pick, on the provider it was routed to.
+    final chosenProvider = _chosenProvider;
+    final chosenModel = _chosenModel;
+    NgModelChoice? customCurrent;
+    if (shownProviders != null &&
+        chosenProvider != null &&
+        chosenModel != null &&
+        (_providerFilter == null || _providerFilter == chosenProvider) &&
+        !(providers ?? const <NgProviderModels>[]).any(
+          (p) => p.slug == chosenProvider && p.models.contains(chosenModel),
+        )) {
+      final known = (providers ?? const <NgProviderModels>[])
+          .where((p) => p.slug == chosenProvider)
+          .firstOrNull;
+      customCurrent = NgModelChoice(
+        chosenProvider,
+        known?.name ?? chosenProvider,
+        chosenModel,
+      );
+    }
+    final customProviders = shownProviders == null
+        ? const <NgProviderModels>[]
+        : _ngCustomModelProviders(
+            shownProviders,
+            providers ?? const [],
+            chosenProvider,
+          );
 
     Widget modelTile(NgModelChoice m) {
       final current =
@@ -727,6 +907,29 @@ class _ModelSheetState extends State<_ModelSheet> {
                   ],
                 ),
               ),
+            if (customProviders.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+                child: NgRow(
+                  key: const ValueKey('ng-model-custom'),
+                  icon: Icons.edit_outlined,
+                  title: ngL.ng_custom_model,
+                  subtitle: ngL.ng_custom_model_hint,
+                  onTap: _switching
+                      ? null
+                      : () => _enterCustomModel(shownProviders ?? const []),
+                ),
+              ),
+            if (customCurrent != null && matches(customCurrent)) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: NgSectionLabel(ngL.ng_custom_model),
+              ),
+              KeyedSubtree(
+                key: const ValueKey('ng-model-custom-current'),
+                child: modelTile(customCurrent),
+              ),
+            ],
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.all(20),

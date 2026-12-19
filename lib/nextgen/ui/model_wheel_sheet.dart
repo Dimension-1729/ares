@@ -287,6 +287,28 @@ class _NgModelWheelSheetState extends State<_NgModelWheelSheet>
     }
   }
 
+  /// A model ID the inventory does not list, routed like a wheel pick. The
+  /// provider in view is offered first.
+  Future<void> _enterCustomModel() async {
+    if (_switching || _providers.isEmpty) return;
+    final inView = _mode == _WheelMode.providers
+        ? _providers[_focus].slug
+        : _mode == _WheelMode.models
+        ? _currentProvider.slug
+        : null;
+    final choice = await _promptNgCustomModel(
+      context,
+      providers: _ngCustomModelProviders(
+        _providers,
+        _providers,
+        _chosenProvider,
+      ),
+      initialProvider: inView ?? _chosenProvider,
+    );
+    if (choice == null || !mounted) return;
+    await _pick(choice);
+  }
+
   void _backSwipe() {
     if (_mode != _WheelMode.providers) {
       _ticker.stop();
@@ -557,6 +579,16 @@ class _NgModelWheelSheetState extends State<_NgModelWheelSheet>
                               style: NgType.label.copyWith(color: c.text),
                             ),
                           ),
+                        SizedBox(
+                          width: 48,
+                          height: 48,
+                          child: IconButton(
+                            key: const ValueKey('ng-wheel-custom-model'),
+                            tooltip: ngL.ng_custom_model,
+                            onPressed: _switching ? null : _enterCustomModel,
+                            icon: Icon(Icons.edit_outlined, color: c.text2),
+                          ),
+                        ),
                         SizedBox(
                           width: 48,
                           height: 48,

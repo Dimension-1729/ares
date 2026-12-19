@@ -11443,5 +11443,10 @@
   "ng_fr_highlight_models": "نماذج Nous Portal، أو استخدم مزوّدك الخاص",
   "ng_fr_ssh_existing": "Hermes موجود بالفعل على {host}. تركه Ares كما هو: سجّل الدخول ببيانات الدخول التي يستخدمها ذلك الكمبيوتر.",
   "ng_fr_err_existing_unreachable": "Hermes موجود بالفعل على ذلك الكمبيوتر، لكن هذا الهاتف لا يستطيع الوصول إليه. لن يغيّر Ares نسخة Hermes موجودة: شغّل hermes webapp --host 0.0.0.0 عليه بنفسك، أو استخدم تبويب الأمر.",
-  "ng_no_project": "بلا مشروع"
+  "ng_no_project": "بلا مشروع",
+  "ng_custom_model": "نموذج مخصص",
+  "ng_custom_model_hint": "استخدم معرّف نموذج غير ظاهر في القائمة.",
+  "ng_custom_model_provider": "المزوّد",
+  "ng_custom_model_id": "معرّف النموذج",
+  "ng_custom_model_use": "استخدام النموذج"
 }

@@ -17240,5 +17240,10 @@
   "ng_fr_highlight_models": "Modele Nous Portal albo własny dostawca",
   "ng_fr_ssh_existing": "Hermes jest już na {host}. Ares niczego nie zmienił: zaloguj się danymi, których ten komputer już używa.",
   "ng_fr_err_existing_unreachable": "Hermes jest już na tym komputerze, ale ten telefon nie może się z nim połączyć. Ares nie zmienia istniejącego Hermesa: uruchom na nim samodzielnie hermes webapp --host 0.0.0.0 albo użyj karty Polecenie.",
-  "ng_no_project": "Brak projektu"
+  "ng_no_project": "Brak projektu",
+  "ng_custom_model": "Własny model",
+  "ng_custom_model_hint": "Użyj identyfikatora modelu, którego nie ma na liście.",
+  "ng_custom_model_provider": "Dostawca",
+  "ng_custom_model_id": "Identyfikator modelu",
+  "ng_custom_model_use": "Użyj modelu"
 }

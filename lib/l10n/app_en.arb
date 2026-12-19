@@ -18189,5 +18189,25 @@
   "ng_no_project": "No project",
   "@ng_no_project": {
     "description": "Section heading for chats that do not belong to any project when grouping chats by project."
+  },
+  "ng_custom_model": "Custom model",
+  "@ng_custom_model": {
+    "description": "Model picker (list and wheel): row, button tooltip, dialog title and section heading for entering a model ID by hand."
+  },
+  "ng_custom_model_hint": "Use a model ID the list doesn't show.",
+  "@ng_custom_model_hint": {
+    "description": "Model picker: explains the custom model entry; shown under the row and in the dialog."
+  },
+  "ng_custom_model_provider": "Provider",
+  "@ng_custom_model_provider": {
+    "description": "Model picker custom entry dialog: label of the provider the typed model runs on."
+  },
+  "ng_custom_model_id": "Model ID",
+  "@ng_custom_model_id": {
+    "description": "Model picker custom entry dialog: label of the model ID text field. Keep 'ID' short."
+  },
+  "ng_custom_model_use": "Use model",
+  "@ng_custom_model_use": {
+    "description": "Model picker custom entry dialog: confirm button that picks the typed model."
   }
 }

@@ -10497,5 +10497,10 @@
   "ng_fr_highlight_models": "Modelos de Nous Portal o tu propio proveedor",
   "ng_fr_ssh_existing": "Hermes ya está en {host}. Ares lo ha dejado tal cual: inicia sesión con los datos que ya usa ese ordenador.",
   "ng_fr_err_existing_unreachable": "Hermes ya está en ese ordenador, pero este móvil no puede llegar a él. Ares no cambia un Hermes existente: ejecuta tú mismo hermes webapp --host 0.0.0.0 en él o usa la pestaña Comando.",
-  "ng_no_project": "Sin proyecto"
+  "ng_no_project": "Sin proyecto",
+  "ng_custom_model": "Modelo personalizado",
+  "ng_custom_model_hint": "Usa un ID de modelo que no aparece en la lista.",
+  "ng_custom_model_provider": "Proveedor",
+  "ng_custom_model_id": "ID del modelo",
+  "ng_custom_model_use": "Usar modelo"
 }

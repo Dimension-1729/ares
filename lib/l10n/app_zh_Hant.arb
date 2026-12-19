@@ -11455,5 +11455,10 @@
   "ng_fr_highlight_models": "使用 Nous Portal 的模型，或接入你自己的供應商",
   "ng_fr_ssh_existing": "{host} 上已經有 Hermes。Ares 沒有做任何變更：請用那台電腦現有的登入資訊登入。",
   "ng_fr_err_existing_unreachable": "那台電腦上已經有 Hermes，但這支手機連不上它。Ares 不會變更現有的 Hermes：請自行在那台電腦上執行 hermes webapp --host 0.0.0.0，或使用「指令」分頁。",
-  "ng_no_project": "無專案"
+  "ng_no_project": "無專案",
+  "ng_custom_model": "自訂模型",
+  "ng_custom_model_hint": "使用清單中未顯示的模型 ID。",
+  "ng_custom_model_provider": "供應商",
+  "ng_custom_model_id": "模型 ID",
+  "ng_custom_model_use": "使用模型"
 }
