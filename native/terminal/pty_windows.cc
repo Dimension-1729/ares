@@ -7,6 +7,8 @@
 #include <thread>
 #include <vector>
 
+#include "pty_resize.h"
+
 static bool copy_bytes(HANDLE handle, BYTE* p, DWORD n, bool reading) {
   while (n) {
     DWORD used = 0;
@@ -116,8 +118,13 @@ int main() {
     auto in=GetStdHandle(STD_INPUT_HANDLE); BYTE h[5], b[65536];
     while(copy_bytes(in,h,5,true)) {
       if (h[0]==1) {
-        COORD sz{SHORT(h[1]*256+h[2]),SHORT(h[3]*256+h[4])};
-        if (sz.X<=0 || sz.Y<=0 || FAILED(ResizePseudoConsole(pty,sz))) break;
+        // An invalid or refused size leaves the console as it is; it never
+        // ends the shell (the old code broke out and closed the session).
+        int cols=0, rows=0;
+        if (pty_resize_dims(h,&cols,&rows)) {
+          COORD sz{SHORT(cols),SHORT(rows)};
+          (void)ResizePseudoConsole(pty,sz);
+        }
       } else if (h[0]==0) {
         DWORD len=(DWORD(h[1])<<24)|(DWORD(h[2])<<16)|(DWORD(h[3])<<8)|h[4];
         if(len>sizeof b || !copy_bytes(in,b,len,true) || !copy_bytes(inWrite,b,len,false)) break;
