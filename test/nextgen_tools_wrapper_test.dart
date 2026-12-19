@@ -15,6 +15,7 @@ import 'package:hermes_android/nextgen/nextgen_preferences.dart';
 import 'package:hermes_android/nextgen/theme/nextgen_theme.dart';
 import 'package:hermes_android/nextgen/ui/chat_view.dart';
 import 'package:hermes_android/nextgen/ui/nextgen_scope.dart';
+import 'package:hermes_android/nextgen/ui/transcript_follow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 SavedConnection _conn() => SavedConnection(
@@ -120,52 +121,56 @@ void main() {
   });
 
   for (final verbose in [false, true]) {
-    testWidgets('live: many calls are one collapsed line (verbose $verbose); '
-        'a tap opens all, an update keeps it as the reader left it', (
-      tester,
-    ) async {
-      verboseModeEnabled.value = verbose;
-      final gateway = NextGenGateway(_conn());
-      final chat = NgChatController(gateway, sessionId: 's1');
-      addTearDown(() {
-        chat.dispose();
-        gateway.dispose();
+    for (final separate in [false, true]) {
+      testWidgets('live: many calls are one collapsed line (verbose $verbose, '
+          'separate $separate); a tap opens all, updates preserve reader choice', (
+        tester,
+      ) async {
+        nextGenSeparateReplyBubbles.value = separate;
+        verboseModeEnabled.value = verbose;
+        final gateway = NextGenGateway(_conn());
+        final chat = NgChatController(gateway, sessionId: 's1');
+        addTearDown(() {
+          chat.dispose();
+          gateway.dispose();
+        });
+        final reply = _live(chat, 2);
+        await _pump(tester, gateway, chat);
+
+        final group = separate ? _batch(reply.key, 0) : _group(reply.key);
+        expect(group, findsOneWidget);
+        // The running call names the line; no call row shows yet.
+        expect(find.text('run_tests'), findsOneWidget);
+        expect(find.text('step_0'), findsNothing);
+        expect(find.text('step_1'), findsNothing);
+
+        // A later event neither opens it nor adds a second line.
+        reply.addTool(NgTool(id: 'l9', name: 'step_9'));
+        // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+        chat.notifyListeners();
+        await tester.pump();
+        expect(group, findsOneWidget);
+        expect(find.text('step_9'), findsNothing);
+
+        await tester.tap(find.text('run_tests'));
+        await tester.pump();
+        for (final name in ['step_0', 'step_1', 'step_9']) {
+          expect(find.text(name), findsOneWidget);
+        }
+
+        // Stays open through the next update and the call finishing.
+        reply.tools.firstWhere((t) => t.id == 'run').running = false;
+        // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+        chat.notifyListeners();
+        await tester.pump();
+        expect(find.text('step_0'), findsOneWidget);
+
+        await tester.tap(find.text('Used 4 tools'));
+        await tester.pump();
+        expect(find.text('step_0'), findsNothing);
+        await _done(tester);
       });
-      final reply = _live(chat, 2);
-      await _pump(tester, gateway, chat);
-
-      expect(_group(reply.key), findsOneWidget);
-      // The running call names the line; no call row shows yet.
-      expect(find.text('run_tests'), findsOneWidget);
-      expect(find.text('step_0'), findsNothing);
-      expect(find.text('step_1'), findsNothing);
-
-      // A later event neither opens it nor adds a second line.
-      reply.addTool(NgTool(id: 'l9', name: 'step_9'));
-      // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
-      chat.notifyListeners();
-      await tester.pump();
-      expect(_group(reply.key), findsOneWidget);
-      expect(find.text('step_9'), findsNothing);
-
-      await tester.tap(find.text('run_tests'));
-      await tester.pump();
-      for (final name in ['step_0', 'step_1', 'step_9']) {
-        expect(find.text(name), findsOneWidget);
-      }
-
-      // Stays open through the next update and the call finishing.
-      reply.tools.firstWhere((t) => t.id == 'run').running = false;
-      // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
-      chat.notifyListeners();
-      await tester.pump();
-      expect(find.text('step_0'), findsOneWidget);
-
-      await tester.tap(find.text('Used 4 tools'));
-      await tester.pump();
-      expect(find.text('step_0'), findsNothing);
-      await _done(tester);
-    });
+    }
   }
 
   testWidgets('saved history (single layout) is one collapsed line', (
@@ -260,6 +265,45 @@ void main() {
     expect(find.text('read_logs'), findsNothing);
     await _done(tester);
   });
+
+  for (final separate in [false, true]) {
+    testWidgets('tool wrapper pin survives actual lazy eviction: separate '
+        '$separate', (tester) async {
+      nextGenSeparateReplyBubbles.value = separate;
+      final gateway = NextGenGateway(_conn());
+      final chat = NgChatController(gateway, sessionId: 'eviction')
+        ..runtimeId = 'rt-eviction'
+        ..debugApplyHistory(_saved);
+      addTearDown(() {
+        chat.dispose();
+        gateway.dispose();
+      });
+      final item = chat.items.whereType<NgAssistantItem>().single;
+      for (var i = 0; i < 35; i++) {
+        chat.items.insert(
+          0,
+          NgUserItem('tail-$i', 'Older reading context $i.\n' * 12),
+        );
+      }
+      await _pump(tester, gateway, chat);
+      final controller = tester
+          .widget<NgTranscriptListView>(find.byType(NgTranscriptListView))
+          .controller!;
+      controller.jumpTo(controller.position.minScrollExtent);
+      await tester.pump(const Duration(milliseconds: 400));
+      final header = separate ? 'Used 2 tools' : 'Used 3 tools';
+      await tester.tap(find.text(header));
+      await tester.pump();
+      expect(find.text('clean_disk'), findsOneWidget);
+      controller.jumpTo(controller.position.maxScrollExtent);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(separate ? _batch(item.key, 1) : _group(item.key), findsNothing);
+      controller.jumpTo(controller.position.minScrollExtent);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('clean_disk'), findsOneWidget);
+      await _done(tester);
+    });
+  }
 
   testWidgets('verbose off: the line still collapses; verbose meta stays '
       'hidden', (tester) async {

@@ -2487,11 +2487,7 @@ class _NgChatViewState extends State<NgChatView>
           _follow.startReply(_scroll);
           await chat.steer(text);
         case 'queue':
-          chat.enqueue(
-            text,
-            attachments: drafts,
-            composerImageText: imageText,
-          );
+          chat.enqueue(text, attachments: drafts, composerImageText: imageText);
         case 'stop':
           _follow.startReply(_scroll);
           await chat.stopAndSend(
@@ -6370,10 +6366,10 @@ class _AssistantBlock extends StatefulWidget {
   final bool Function()? isToolsOpen;
   final ValueChanged<bool> onToggleTools;
 
-  /// Whether the [batch]th run of consecutive tool calls (separate-bubbles
-  /// layout) is open; null treats every batch as closed.
-  final bool Function(int batch)? isToolBatchOpen;
-  final void Function(int batch, bool open)? onToggleToolBatch;
+  /// Whether the run beginning with tool [batch] (separate-bubbles layout)
+  /// is open. Tool identity keeps pins independent of mutable run positions.
+  final bool Function(String batch)? isToolBatchOpen;
+  final void Function(String batch, bool open)? onToggleToolBatch;
   final bool Function(String toolId) isToolOpen;
   final Listenable Function(String toolId)? toolExpansionListenable;
   final void Function(String toolId, bool open) onToggleTool;

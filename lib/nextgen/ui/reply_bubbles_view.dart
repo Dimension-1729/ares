@@ -43,14 +43,15 @@ extension _SeparateReplyBubbles on _AssistantBlockState {
         // collapsed "Tools" line; a message always ends the run, so calls
         // never fold across the prose between them.
         final n = batch++;
+        final batchId = part.tools.first.id;
         children.add(
           _withExpansion((context) {
-            final open = widget.isToolBatchOpen?.call(n) ?? false;
+            final open = widget.isToolBatchOpen?.call(batchId) ?? false;
             return _toolsDisclosure(
               key: ValueKey('ng-tools-batch-${item.key}-$n'),
               tools: part.tools,
               open: open,
-              onToggle: () => widget.onToggleToolBatch?.call(n, !open),
+              onToggle: () => widget.onToggleToolBatch?.call(batchId, !open),
             );
           }),
         );
