@@ -59,8 +59,16 @@ class _Chat extends NgChatController {
   }
 
   @override
-  Future<void> stopAndSend(String text) async {
-    await send(text);
+  Future<void> stopAndSend(
+    String text, {
+    List<AttachmentDraft> attachments = const [],
+    String? composerImageText,
+  }) async {
+    await send(
+      text,
+      attachments: attachments,
+      composerImageText: composerImageText,
+    );
   }
 
   Future<void> _reloadReturningToLatest() async {

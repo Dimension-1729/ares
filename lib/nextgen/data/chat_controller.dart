@@ -515,7 +515,21 @@ class NgQueued {
 
   /// What to show instead of [text] (a command's send/skill directive).
   final String? display;
-  NgQueued(this.key, this.text, {this.display});
+
+  /// Prepared local attachments staged with this queued prompt.
+  final List<AttachmentDraft> attachments;
+
+  /// Raw composer text captured alongside [attachments] for image-journal
+  /// recovery parity when the entry drains.
+  final String? composerImageText;
+
+  NgQueued(
+    this.key,
+    this.text, {
+    this.display,
+    this.attachments = const [],
+    this.composerImageText,
+  });
 }
 
 /// What running a typed command came to (see [NgChatController.runCommand]).
@@ -4034,7 +4048,14 @@ class NgChatController extends ChangeNotifier
       final next = _nextLocalDrain();
       if (next == null) return;
       queued.remove(next);
-      unawaited(send(next.text, display: next.display));
+      unawaited(
+        send(
+          next.text,
+          display: next.display,
+          attachments: next.attachments,
+          composerImageText: next.composerImageText,
+        ),
+      );
     });
   }
 
@@ -4059,7 +4080,10 @@ class NgChatController extends ChangeNotifier
   }
 
   void editLocalQueue(NgQueued original, String text) {
-    if (!draftOwnerCurrent || text.trim().isEmpty || original.display != null) {
+    final trimmed = text.trim();
+    if (!draftOwnerCurrent ||
+        (trimmed.isEmpty && original.attachments.isEmpty) ||
+        original.display != null) {
       return;
     }
     final index = queued.indexOf(original);
@@ -4070,7 +4094,12 @@ class NgChatController extends ChangeNotifier
       }
       return;
     }
-    queued[index] = NgQueued(original.key, text.trim());
+    queued[index] = NgQueued(
+      original.key,
+      trimmed,
+      attachments: original.attachments,
+      composerImageText: original.attachments.isNotEmpty ? trimmed : null,
+    );
     _changed();
   }
 
@@ -4782,21 +4811,35 @@ class NgChatController extends ChangeNotifier
       ? ngL.ng_turn_changed
       : _clean(e);
 
-  /// Queues [text] to send once the running turn ends.
+  /// Queues [text] (and any [attachments]) to send once the running turn ends.
   ///
   /// Queueing is fresh intent, so a park from Stop or a failed turn is lifted.
   /// The entry still waits while a turn is running.
-  void enqueue(String text) {
+  void enqueue(
+    String text, {
+    List<AttachmentDraft> attachments = const [],
+    String? composerImageText,
+  }) {
     final trimmed = text.trim();
-    if (trimmed.isEmpty || !draftOwnerCurrent) return;
-    queued.add(NgQueued(_key('q'), trimmed));
+    if ((trimmed.isEmpty && attachments.isEmpty) || !draftOwnerCurrent) return;
+    queued.add(
+      NgQueued(
+        _key('q'),
+        trimmed,
+        attachments: List.unmodifiable(attachments),
+        composerImageText: composerImageText,
+      ),
+    );
     localQueuePaused = false;
     _changed();
     _scheduleLocalDrain();
   }
 
   void unqueue(NgQueued item) {
-    queued.remove(item);
+    final removed = queued.remove(item);
+    if (removed && item.attachments.isNotEmpty) {
+      unawaited(attachmentService.removeAll(item.attachments));
+    }
     if (queued.isEmpty) localQueuePaused = false;
     _changed();
   }
@@ -4822,7 +4865,12 @@ class NgChatController extends ChangeNotifier
     if (queued.isEmpty || !identical(queued.first, item)) return;
     queued.removeAt(0);
     if (queued.isEmpty) localQueuePaused = false;
-    await send(item.text, display: item.display);
+    await send(
+      item.text,
+      display: item.display,
+      attachments: item.attachments,
+      composerImageText: item.composerImageText,
+    );
   }
 
   /// Stops the running turn. On the canonical session authority the stop
@@ -5186,9 +5234,23 @@ class NgChatController extends ChangeNotifier
     }
   }
 
-  /// Stops the running turn, then sends [text].
-  Future<void> stopAndSend(String text) async {
-    queued.insert(0, NgQueued(_key('q'), text.trim()));
+  /// Stops the running turn, then sends [text] (and any [attachments]).
+  Future<void> stopAndSend(
+    String text, {
+    List<AttachmentDraft> attachments = const [],
+    String? composerImageText,
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty && attachments.isEmpty) return;
+    queued.insert(
+      0,
+      NgQueued(
+        _key('q'),
+        trimmed,
+        attachments: List.unmodifiable(attachments),
+        composerImageText: composerImageText,
+      ),
+    );
     localQueuePaused = false;
     await stop(parkLocalQueue: false);
   }
@@ -6497,6 +6559,11 @@ class NgChatController extends ChangeNotifier
   @override
   void dispose() {
     _disposed = true;
+    for (final item in queued) {
+      if (item.attachments.isNotEmpty) {
+        unawaited(attachmentService.removeAll(item.attachments));
+      }
+    }
     _inlineBots.dispose();
     _unregisterPreviewHandler?.call();
     _unregisterPreviewHandler = null;

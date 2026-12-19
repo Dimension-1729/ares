@@ -264,6 +264,7 @@ class _NgSlashSuggestionsState extends State<NgSlashSuggestions> {
   String _localDescription(String name) => switch (name) {
     'new' || 'reset' || 'clear' => ngL.ng_new_chat,
     'stop' => ngL.ng_stop,
+    'steer' => ngL.ng_adds_this_to_the_running_turn,
     'model' => ngL.ng_model,
     'discard' => ngL.ng_slash_discard,
     'retry' => ngL.ng_retry,

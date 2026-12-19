@@ -8,13 +8,14 @@ import '../../core/widgets/slash_command_highlight.dart';
 
 /// Commands NextGen answers itself. They always run, whatever the catalogue
 /// says: chat lifecycle and recovery (`/new`, `/reset`, `/clear`, `/stop`,
-/// `/discard`), the model sheet, Retry, the canonical Queue, bare Compress,
-/// and the existing History/Export/Branch/Rewind/Checkpoint surfaces.
+/// `/steer`, `/discard`), the model sheet, Retry, the canonical Queue, bare
+/// Compress, and the existing History/Export/Branch/Rewind/Checkpoint surfaces.
 const Set<String> kNgLocalSlashCommands = {
   'new',
   'reset',
   'clear',
   'stop',
+  'steer',
   'model',
   'discard',
   'retry',
