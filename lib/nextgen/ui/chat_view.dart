@@ -4899,7 +4899,6 @@ class _NgChatViewState extends State<NgChatView>
       ],
       child: Column(
         children: [
-          if (chat.viewingHistoryWindow) const NgHistoryWindowBanner(),
           Expanded(
             child: NgStickyPromptOverlay(
               scroll: _scroll,
