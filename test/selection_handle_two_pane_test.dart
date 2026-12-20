@@ -312,5 +312,8 @@ void main() {
     // Disabling selection must not delete the glyphs from the transcript.
     expect(find.text('•'), findsWidgets);
     expect(find.text('1.'), findsWidgets);
+    // Pin the whole ordered sequence: '1.' alone would still match a
+    // zero-based off-by-one mutant rendering the list as 0./1./2..
+    expect(find.text('3.'), findsWidgets);
   });
 }
