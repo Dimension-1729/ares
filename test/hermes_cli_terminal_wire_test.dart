@@ -173,7 +173,13 @@ void main() {
     expect(secureHostTerminalOrigin('https://hermes.example:9119'), isTrue);
     expect(secureHostTerminalOrigin('http://127.0.0.1:9119/prefix'), isTrue);
     expect(secureHostTerminalOrigin('http://localhost:9119'), isTrue);
-    expect(secureHostTerminalOrigin('http://192.168.1.20:9119'), isFalse);
+    expect(secureHostTerminalOrigin('http://192.168.1.20:9119'), isTrue);
+    expect(secureHostTerminalOrigin('http://10.0.0.5:9119'), isTrue);
+    expect(secureHostTerminalOrigin('http://172.16.0.9:8080'), isTrue);
+    expect(secureHostTerminalOrigin('http://172.32.0.9:8080'), isFalse);
+    expect(secureHostTerminalOrigin('http://100.64.0.9:9119'), isTrue);
+    expect(secureHostTerminalOrigin('http://100.128.0.9:9119'), isFalse);
+    expect(secureHostTerminalOrigin('http://8.8.8.8:9119'), isFalse);
     expect(secureHostTerminalOrigin('http://hermes.local:9119'), isFalse);
     expect(secureHostTerminalOrigin('https://u:p@hermes.example'), isFalse);
     expect(secureHostTerminalOrigin('https://hermes.example/?x=1'), isFalse);

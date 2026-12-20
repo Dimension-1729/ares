@@ -74,9 +74,13 @@ extension HostTerminalSocket on DashboardClient {
   }
 }
 
-/// A workspace or host-terminal origin must be HTTPS, or plain HTTP only on
-/// loopback, with no credentials, query or fragment. Plain-HTTP LAN gateways
-/// cannot carry a host shell.
+/// A workspace or host-terminal origin must be HTTPS, or plain HTTP on
+/// loopback or on a private-network IPv4 literal, with no credentials, query
+/// or fragment. Named plain-HTTP hosts may resolve anywhere, so they stay
+/// excluded; IP literals inside the owner's own network (RFC1918 or a
+/// Tailscale/CGNAT 100.64.0.0/10 address) sit behind the same trust boundary
+/// the loopback exception already assumes, and are what the app's own docs
+/// recommend for LAN and tailnet connections.
 bool secureHostTerminalOrigin(String baseUrl) {
   final base = Uri.tryParse(baseUrl);
   if (base == null ||
@@ -85,9 +89,33 @@ bool secureHostTerminalOrigin(String baseUrl) {
       base.hasFragment) {
     return false;
   }
+  if (base.scheme == 'https') return true;
+  if (base.scheme != 'http') return false;
   const loopback = {'127.0.0.1', '::1', 'localhost'};
-  return base.scheme == 'https' ||
-      (base.scheme == 'http' && loopback.contains(base.host));
+  return loopback.contains(base.host) || _privateIPv4Literal(base.host);
+}
+
+/// True for a dotted-quad IPv4 literal inside 10/8, 172.16/12, 192.168/16 or
+/// 100.64/10 (CGNAT, and therefore Tailscale). Anything else — including a
+/// hostname or an IPv6 literal — is false.
+bool _privateIPv4Literal(String host) {
+  final m = RegExp(
+        r'^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$',
+      ).firstMatch(host) ??
+      (host.startsWith('[') && host.endsWith(']')
+          ? RegExp(
+              r'^\[(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\]$',
+            ).firstMatch(host)
+          : null);
+  if (m == null) return false;
+  final a = int.parse(m.group(1)!);
+  final b = int.parse(m.group(2)!);
+  if (a > 255 || b > 255) return false;
+  if (a == 10) return true;
+  if (a == 172 && b >= 16 && b <= 31) return true;
+  if (a == 192 && b == 168) return true;
+  if (a == 100 && b >= 64 && b <= 127) return true;
+  return false;
 }
 
 bool validHostTerminalId(String id) =>
