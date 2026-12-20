@@ -362,6 +362,6 @@ dependencies {
    implementation("com.google.crypto.tink:tink-android:1.24.0")
    testImplementation("junit:junit:4.13.2")
    testImplementation("org.robolectric:robolectric:$robolectricVersion")
-   testImplementation("org.json:json:20260814")
+   testImplementation("org.json:json:20261213")
    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }
