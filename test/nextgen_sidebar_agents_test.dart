@@ -1144,6 +1144,126 @@ void main() {
     );
 
     testWidgets(
+      'a look broadcast reloads fold state into the mounted sidebar',
+      (tester) async {
+        tester.view.physicalSize = const Size(900, 1200);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
+        final prefs = await SharedPreferences.getInstance();
+        final gateway = _SidebarTestGateway(_connection());
+        addTearDown(gateway.dispose);
+        final scope = _makeScope(
+          prefs: prefs,
+          gateway: gateway,
+          child: const SizedBox.shrink(),
+        );
+        final botsApi = _ConfigurableBotsGateway();
+        botsApi.profiles[0]['last_session'] = {
+          'id': 'sess-last-workbot',
+          'title': 'Last coding session',
+          'last_active': 1750000100,
+        };
+        final owner = _ownerFor(botsApi);
+        addTearDown(owner.close);
+
+        final sessions = NgSessionsModel(scope);
+        addTearDown(sessions.dispose);
+        final agents = NgSidebarAgentsModel(scope, owner: owner);
+        addTearDown(agents.dispose);
+
+        await tester.pumpWidget(
+          _sidebarHarness(
+            prefs: prefs,
+            gateway: gateway,
+            sessionsModel: sessions,
+            agentsModel: agents,
+          ),
+        );
+        await _settle(tester);
+        expect(find.text('WorkBot'), findsWidgets);
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-room-room-ops')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(
+            const ValueKey(
+              'ng-sidebar-agent-session-workbot-sess-last-workbot',
+            ),
+          ),
+          findsOneWidget,
+        );
+
+        // What a settings import leaves behind: the prefs rewritten on
+        // disk, then the look broadcast that tells mounted widgets to
+        // re-read what they copied into state at init.
+        await prefs.setBool(NextGenPreferences.sidebarAgentsCollapsedKey, true);
+        await prefs.setBool('nextgen.sidebar.groups_collapsed.c-sidebar', true);
+        await prefs.setStringList(
+          '${NextGenPreferences.sidebarCollapsedAgentsKeyPrefix}c-sidebar',
+          ['workbot'],
+        );
+        NextGenLook.instance.notifyRestyled();
+        await _settle(tester);
+
+        expect(find.text('WorkBot'), findsNothing);
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-room-room-ops')),
+          findsNothing,
+        );
+
+        // Expanding the Agents section again shows the imported per-agent
+        // fold: workbot's sessions stay hidden until unfolded.
+        await tester.tap(
+          find.byKey(const ValueKey('ng-sidebar-agents-toggle')),
+        );
+        await _settle(tester);
+        expect(find.text('WorkBot'), findsWidgets);
+        expect(
+          find.byKey(
+            const ValueKey(
+              'ng-sidebar-agent-session-workbot-sess-last-workbot',
+            ),
+          ),
+          findsNothing,
+        );
+
+        // The un-collapse direction: an import that clears the folds must
+        // also land live, without a drawer reopen.
+        await prefs.setBool(
+          NextGenPreferences.sidebarAgentsCollapsedKey,
+          false,
+        );
+        await prefs.setBool(
+          'nextgen.sidebar.groups_collapsed.c-sidebar',
+          false,
+        );
+        await prefs.setStringList(
+          '${NextGenPreferences.sidebarCollapsedAgentsKeyPrefix}c-sidebar',
+          [],
+        );
+        NextGenLook.instance.notifyRestyled();
+        await _settle(tester);
+        expect(find.text('WorkBot'), findsWidgets);
+        expect(
+          find.byKey(const ValueKey('ng-sidebar-room-room-ops')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(
+            const ValueKey(
+              'ng-sidebar-agent-session-workbot-sess-last-workbot',
+            ),
+          ),
+          findsOneWidget,
+        );
+
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+
+    testWidgets(
       'tapping Agents header label opens NgDestination.agents and Discover grid tile opens NgDestination.discover',
       (tester) async {
         tester.view.physicalSize = const Size(900, 1200);

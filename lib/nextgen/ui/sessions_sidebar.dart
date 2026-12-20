@@ -836,9 +836,9 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
       '${NextGenPreferences.sidebarGroupsCollapsedKeyPrefix}'
       '${widget.model.scope.connection.id}';
 
-  void _loadGroupsFold() {
+  void _loadGroupsFold({bool force = false}) {
     final id = widget.model.scope.connection.id;
-    if (_foldConnection == id) return;
+    if (!force && _foldConnection == id) return;
     _foldConnection = id;
     _groupsCollapsed =
         widget.model.scope.prefs.getBool(_groupsFoldKey) ?? false;
@@ -891,6 +891,24 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     );
   }
 
+  /// Re-reads the fold state that [initState] copies into widget fields.
+  /// A settings import rewrites the prefs and broadcasts through
+  /// [NextGenLook]; a sidebar that stays mounted must follow the import
+  /// without waiting for a drawer reopen.
+  void _reloadFoldState() {
+    _agentsCollapsed = NextGenPreferences.sidebarAgentsCollapsed(
+      widget.model.scope.prefs,
+    );
+    _loadGroupsFold(force: true);
+    _loadCollapsedAgents();
+    _syncAgentsVisibility();
+  }
+
+  // The import path ends in a look broadcast; follow it like a theme flip.
+  void _onLookRestyled() {
+    if (mounted) setState(_reloadFoldState);
+  }
+
   bool get _agentsFilterAllows => _filter == NgSidebarFilter.all;
 
   void _syncAgentsVisibility() {
@@ -926,13 +944,9 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
     _filter = widget.model._browsingCrons
         ? NgSidebarFilter.crons
         : NgSidebarFilter.all;
-    _agentsCollapsed = NextGenPreferences.sidebarAgentsCollapsed(
-      widget.model.scope.prefs,
-    );
-    _loadGroupsFold();
-    _loadCollapsedAgents();
-    _syncAgentsVisibility();
+    _reloadFoldState();
     nextGenSidebarAttentionFirst.addListener(_onAttentionFirstChanged);
+    NextGenLook.instance.addListener(_onLookRestyled);
     _scroll.addListener(() {
       if (_scroll.position.extentAfter < 400) widget.model.loadMore();
     });
@@ -974,6 +988,7 @@ class NgSessionsSidebarState extends State<NgSessionsSidebar> {
   @override
   void dispose() {
     nextGenSidebarAttentionFirst.removeListener(_onAttentionFirstChanged);
+    NextGenLook.instance.removeListener(_onLookRestyled);
     widget.agentsModel?.setSidebarOpen(false);
     _search.dispose();
     _searchFocus.dispose();
