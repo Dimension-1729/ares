@@ -42,6 +42,7 @@ class NgMarkdownProse extends StatelessWidget {
     final c = NgColors.of(context);
     final theme = Theme.of(context);
     final mentions = isAgentMention;
+    final listBulletStyle = NgType.body.copyWith(color: c.text);
     return MarkdownBody(
       // MarkdownBody re-parses only when its data changes: a new key makes
       // the switch take effect at once.
@@ -59,6 +60,21 @@ class NgMarkdownProse extends StatelessWidget {
           'agentmention': AgentMentionBuilder(onAgentMention ?? (_) {}),
       },
       selectable: false,
+      // Issue #595: the default list marker is its own one-character Text, so
+      // under the transcript SelectionArea the bullet/number glyph joins the
+      // selection region and leaks into copies ("•bullet one•bullet two").
+      // Rendering markers with selection disabled keeps copied text clean.
+      bulletBuilder: (params) => SelectionContainer.disabled(
+        child: Text(
+          params.style == BulletStyle.unorderedList
+              ? '•'
+              : '${params.index + 1}.',
+          textAlign: params.style == BulletStyle.unorderedList
+              ? TextAlign.center
+              : TextAlign.right,
+          style: listBulletStyle,
+        ),
+      ),
       sizedImageBuilder: (image) => externalEmbed(
         context,
         uri: '${image.uri}',
@@ -78,7 +94,7 @@ class NgMarkdownProse extends StatelessWidget {
       },
       styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
         p: chatTypeface(context, NgType.body.copyWith(color: c.text)),
-        listBullet: NgType.body.copyWith(color: c.text),
+        listBullet: listBulletStyle,
         h1: NgType.title.copyWith(color: c.text),
         h2: NgType.heading.copyWith(color: c.text, fontSize: 18),
         h3: NgType.heading.copyWith(color: c.text),
