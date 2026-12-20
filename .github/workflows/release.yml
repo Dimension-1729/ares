@@ -62,7 +62,7 @@ jobs:
           java-version: '17'
 
       - name: Set up pinned embedded Tailscale compiler
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.27.4'
           cache-dependency-path: native/tailscale/go.sum
@@ -471,7 +471,7 @@ jobs:
           flutter-version: '3.44.0'
           channel: stable
           cache: true
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: '1.27.4'
           cache-dependency-path: native/tailscale/go.sum
