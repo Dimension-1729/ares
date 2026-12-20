@@ -34,7 +34,7 @@ jobs:
           test "$(go env GOVERSION)" = 'go1.27.4'
           echo "PINNED_GO_BIN=$(dirname "$(command -v go)")" >> "$GITHUB_ENV"
       - name: Set up pinned Android command-line tools
-        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
           packages: platform-tools
       - name: Install pinned Tailscale NDK
