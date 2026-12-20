@@ -108,7 +108,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_app(width: 393));
     final pane = tester.getRect(find.byKey(_preview));
-    final text = tester.getRect(find.text('System prompt 19039'));
+    final text = tester.getRect(find.text('System prompt 19,039'));
     expect(text.left - pane.left, closeTo(16, 0.1));
     final track = tester.getRect(find.byType(ContextUsageBar));
     expect(text.top - track.bottom, greaterThanOrEqualTo(8));

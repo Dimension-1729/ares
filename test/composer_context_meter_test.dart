@@ -181,7 +181,51 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('composer-context-meter')));
     await tester.pump();
-    expect(find.text('System prompt 2000'), findsOneWidget);
+    expect(find.text('System prompt 2,000'), findsOneWidget);
+  });
+
+  // The breakdown's raw integers read as an unreadable run of digits
+  // (190478); they must render as grouped thousands in the person's locale.
+  testWidgets('breakdown token counts render with grouped thousands', (
+    tester,
+  ) async {
+    const breakdown = ContextReading(
+      categories: [
+        ContextCategory(id: 'system', label: 'System prompt', tokens: 190478),
+      ],
+      contextUsed: 65000,
+      contextMax: 100000,
+      contextPercent: 65,
+      usable: true,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ComposerContextStatus(
+            layout: StatusBarLayout.defaults().setVisible(
+              'context-usage',
+              true,
+            ),
+            usage: const UsageReading(
+              contextUsed: 65000,
+              contextMax: 100000,
+              contextPercent: 65,
+            ),
+            breakdown: breakdown,
+            compact: true,
+            showMenu: false,
+            maxHeight: 200,
+            onLayout: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('composer-context-meter')));
+    await tester.pump();
+    expect(find.text('System prompt 190,478'), findsOneWidget);
   });
 
   testWidgets('context meter stays visible when usage is not reported', (
@@ -466,7 +510,7 @@ void main() {
           tester.getSemantics(toggle).flagsCollection.isExpanded,
           Tristate.isTrue,
         );
-        expect(find.text('System prompt 4000'), findsOneWidget);
+        expect(find.text('System prompt 4,000'), findsOneWidget);
       } finally {
         semantics.dispose();
       }
@@ -693,7 +737,7 @@ void main() {
         await tester.pump();
       }
       expect(find.text('Chat B prompt 500'), findsOneWidget);
-      expect(find.text('Stale A 9100'), findsNothing);
+      expect(find.text('Stale A 9,100'), findsNothing);
 
       // Start a turn on chat B, let 5s poll go in flight, end turn mid-flight.
       gateway.debugEmit(
@@ -1075,7 +1119,7 @@ void main() {
             find.byKey(const ValueKey('composer-context-breakdown')),
             findsOneWidget,
           );
-          expect(find.text('System prompt 2000'), findsOneWidget);
+          expect(find.text('System prompt 2,000'), findsOneWidget);
           expect(
             find.byKey(const ValueKey('composer-generation-speed')),
             findsOneWidget,
@@ -1120,7 +1164,7 @@ void main() {
           );
           expect(find.byType(ContextUsageBar), findsNothing);
           expect(find.text('Context'), findsNothing);
-          expect(find.text('System prompt 2000'), findsNothing);
+          expect(find.text('System prompt 2,000'), findsNothing);
           expect(
             find.byKey(const ValueKey('composer-generation-speed')),
             findsNothing,
@@ -1253,7 +1297,7 @@ void main() {
         find.byKey(const ValueKey('composer-context-breakdown')),
         findsNothing,
       );
-      expect(find.text('System prompt 2000'), findsNothing);
+      expect(find.text('System prompt 2,000'), findsNothing);
       expect(
         find.byKey(const ValueKey('composer-status-menu')),
         findsOneWidget,

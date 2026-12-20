@@ -253,7 +253,7 @@ void main() {
     final meter = tester.getRect(find.byKey(_meter));
     expect(meter.height, greaterThanOrEqualTo(48));
     // The open breakdown spans the full width.
-    final category = tester.getRect(find.text('System prompt 19039'));
+    final category = tester.getRect(find.text('System prompt 19,039'));
     expect(category.left, closeTo(meter.left + 16, 0.1));
     expect(find.textContaining('Session avg'), findsOneWidget);
     final node = tester.getSemantics(find.byKey(_meter));
@@ -261,7 +261,7 @@ void main() {
     expect(node.label, contains('Current 9999.9 tok/s'));
     await tester.tap(find.byKey(_meter));
     await tester.pump();
-    expect(find.text('System prompt 19039'), findsNothing);
+    expect(find.text('System prompt 19,039'), findsNothing);
     semantics.dispose();
   });
 

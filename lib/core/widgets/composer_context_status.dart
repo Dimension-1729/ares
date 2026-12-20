@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:intl/intl.dart';
 
 import '../l10n/l10n.dart';
 import '../presentation/space_fill.dart';
@@ -688,7 +689,7 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _breakdown(l10n),
+                    _breakdown(l10n, context),
                     GenerationSpeedBreakdown(
                       speed: speed,
                       averageTps: reading.avgTps,
@@ -711,7 +712,7 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
     onLayout: widget.onLayout,
   );
 
-  Widget _breakdown(AppLocalizations l10n) {
+  Widget _breakdown(AppLocalizations l10n, BuildContext context) {
     final breakdown = widget.breakdown;
     if (widget.breakdownLoading && (breakdown == null || !breakdown.usable)) {
       return Text(l10n.composer_status_loading);
@@ -721,12 +722,17 @@ class _ComposerContextStatusState extends State<ComposerContextStatus> {
         breakdown.categories.isEmpty) {
       return Text(l10n.composer_status_empty);
     }
+    // Token counts read as grouped thousands in the person's own locale
+    // (190,478 in en, 190.478 in de) instead of a bare run of digits.
+    final counts = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toString(),
+    );
     return Column(
       key: const ValueKey('composer-context-breakdown'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final category in breakdown.categories)
-          Text('${category.label} ${category.tokens}'),
+          Text('${category.label} ${counts.format(category.tokens)}'),
       ],
     );
   }
