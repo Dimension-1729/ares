@@ -37,6 +37,10 @@ const ngTimelineBottomArrowSize = 48.0;
 /// carries the "latest" anchor signal without relying on accent color.
 const ngTimelineLatestBarWidth = 20.0;
 
+/// Maximum marker width and its padding from the outer edge of the hit target.
+const ngTimelineScrubberMarkerWidth = 18.0;
+const ngTimelineScrubberMarkerEdgePadding = 4.0;
+
 /// Trailing inset on touch platforms to stay clear of Android/iOS system
 /// edge-back gestures (~16–20 px).
 const ngTimelineScrubberTouchTrailingInset = 18.0;
@@ -58,6 +62,28 @@ double ngTimelineScrubberInset(BuildContext context, {required bool onLeft}) {
   return math.max(base, safe + 8);
 }
 
+/// Width reserved beside the transcript for the scrubber rail, including the
+/// edge inset and the widest hit slot (rail or bottom arrow). Both slots stay
+/// inside this gutter, inset from the screen edge, so their opaque hit areas
+/// cannot cover transcript content.
+double ngTimelineScrubberGutterWidth(BuildContext context, {required bool onLeft}) {
+  final inset = ngTimelineScrubberInset(context, onLeft: onLeft);
+  return inset +
+      math.max(ngTimelineScrubberHitWidth, ngTimelineBottomArrowSize);
+}
+
+/// Left coordinate of a painted marker inside its rail slot. The slot is
+/// already positioned inset from the screen edge, so only the marker's own
+/// edge padding applies here.
+double ngTimelineMarkerSlotLeft({
+  required double slotWidth,
+  required double markerWidth,
+  required bool rtl,
+}) =>
+    rtl
+        ? ngTimelineScrubberMarkerEdgePadding
+        : slotWidth - ngTimelineScrubberMarkerEdgePadding - markerWidth;
+
 /// Localised bar-width focus curve matching Desktop's `timelineBarWidth`
 /// (`apps/desktop/src/components/assistant-ui/thread/timeline-data.ts`).
 /// Returns logical pixels between `8.0` (resting) and `18.0` (active/focused),
@@ -74,7 +100,9 @@ double ngTimelineBarWidth(
 
   final activeCurve = curve((index - activeIndex).toDouble());
   final hoverCurve = focusIndex == null ? 0.0 : curve(index - focusIndex);
-  final base = 8.0 + 10.0 * math.max(activeCurve, hoverCurve);
+  final base =
+      8.0 +
+      (ngTimelineScrubberMarkerWidth - 8.0) * math.max(activeCurve, hoverCurve);
   return isLatest ? math.max(base, ngTimelineLatestBarWidth) : base;
 }
 
@@ -314,6 +342,7 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
     final onLeft =
         widget.onLeft ?? Directionality.of(context) == TextDirection.rtl;
     final edgeInset = ngTimelineScrubberInset(context, onLeft: onLeft);
+    final railFootprint = edgeInset + ngTimelineScrubberHitWidth;
 
     return ValueListenableBuilder<NgTranscriptViewportState>(
       valueListenable: widget.viewportState,
@@ -333,8 +362,11 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
               // bottom for padding above the composer.
               top: 44,
               bottom: 12,
-              left: onLeft ? edgeInset : 12,
-              right: onLeft ? 12 : edgeInset,
+              // The overlay container reaches the rail's screen edge so the
+              // bottom arrow slot fits inside the gutter; the rail slot keeps
+              // the trailing edge inset inside this container.
+              left: onLeft ? 0 : 12,
+              right: onLeft ? 12 : 0,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final hasBottomArrow = widget.onJumpToBottom != null;
@@ -362,7 +394,7 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
                     80.0,
                     math.min(
                       220.0,
-                      constraints.maxWidth - ngTimelineScrubberHitWidth - 12.0,
+                      constraints.maxWidth - railFootprint - 12.0,
                     ),
                   );
 
@@ -374,8 +406,10 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
                           key: const ValueKey('ng-timeline-scrubber-slot'),
                           top: 0,
                           bottom: arrowReserve,
-                          left: onLeft ? 0 : null,
-                          right: onLeft ? null : 0,
+                          // The slot stays inside the gutter, inset from the
+                          // screen edge to stay clear of edge-back gestures.
+                          left: onLeft ? edgeInset : null,
+                          right: onLeft ? null : edgeInset,
                           width: ngTimelineScrubberHitWidth,
                           child: Semantics(
                             container: true,
@@ -480,8 +514,8 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
                             'ng-timeline-jump-to-bottom-slot',
                           ),
                           bottom: 0,
-                          left: onLeft ? 0 : null,
-                          right: onLeft ? null : 0,
+                          left: onLeft ? edgeInset : null,
+                          right: onLeft ? null : edgeInset,
                           width: ngTimelineBottomArrowSize,
                           height: ngTimelineBottomArrowSize,
                           child: _TimelineJumpToBottomButton(
@@ -500,8 +534,8 @@ class _NgTimelineScrubberState extends State<NgTimelineScrubber> {
                           previewIndex < entries.length)
                         Positioned(
                           key: const ValueKey('ng-timeline-preview-slot'),
-                          left: onLeft ? ngTimelineScrubberHitWidth + 6 : null,
-                          right: onLeft ? null : ngTimelineScrubberHitWidth + 6,
+                          left: onLeft ? railFootprint + 6 : null,
+                          right: onLeft ? null : railFootprint + 6,
                           top: (geom.centerYForEntry(previewIndex) - 20).clamp(
                             0.0,
                             math.max(0.0, railHeight - 48),
@@ -725,7 +759,6 @@ class _TimelineScrubberPainter extends CustomPainter {
     if (entries.isEmpty || geometry.drawnCount <= 0) return;
     final paint = Paint()..style = PaintingStyle.fill;
     const barHeight = 2.5;
-    const edgePad = 4.0;
 
     for (var d = 0; d < geometry.drawnCount; d++) {
       final entryIndex = _entryIndexForDrawn(d);
@@ -752,7 +785,11 @@ class _TimelineScrubberPainter extends CustomPainter {
         focusColor: focusColor,
       );
 
-      final left = rtl ? edgePad : size.width - edgePad - width;
+      final left = ngTimelineMarkerSlotLeft(
+        slotWidth: size.width,
+        markerWidth: width,
+        rtl: rtl,
+      );
       final rrect = RRect.fromRectAndRadius(
         Rect.fromLTWH(left, y - barHeight / 2, width, barHeight),
         const Radius.circular(999),
