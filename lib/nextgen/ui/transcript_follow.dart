@@ -309,7 +309,12 @@ class _RenderAnchoredSliverList extends RenderSliverList {
       correction = replyOver;
       // A negative correction may never drag the end of the content past
       // the viewport: once the whole reply fits, the bottom pin takes over.
-      if (correction < -pixels) correction = -pixels;
+      // Only clamp negative corrections; the positive hold correction stays
+      // unchanged even during a negative-pixels bouncing overscroll.
+      if (correction < 0) {
+        final floor = pixels > 0 ? -pixels : 0.0;
+        if (correction < floor) correction = floor;
+      }
       _holdPinned = true;
       // Re-measured on the next pass, at the corrected offset.
       _anchorKey = null;
