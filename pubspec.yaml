@@ -80,7 +80,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   cryptography: ^2.7.0
   xterm: 4.0.0
-  dartssh2: 4.1.0
+  dartssh2: 4.5.0
   webview_flutter: ^4.14.1
   webview_windows: ^0.4.0
   dynamic_color: ^2.1.0
