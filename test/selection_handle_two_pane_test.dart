@@ -1,16 +1,17 @@
 // Issue #595 coverage for transcript text selection.
 //
-// Two guards live here:
+// Three guards live here:
 //
 // 1. Handle drags must extend a selection across markdown blocks (paragraph
 //    -> bullet list) in both the phone and the two-pane transcript layout.
 //    This is the #595 acceptance criterion and a regression guard for the
 //    single-SelectionArea wiring from PR #277.
-// 2. List markers (the bullet/number glyphs flutter_markdown renders as
-//    their own one-character Text) must not be part of the selection copy.
-//    Without the NgMarkdownProse bulletBuilder fix, copying a selected list
-//    yields "•bullet one•bullet two"; with it the copy is clean. This test
-//    fails on main and passes with the fix.
+// 2. Copying a dragged partial selection must yield exactly the selected
+//    text: no list marker glyphs, and nothing from outside the selection.
+// 3. A select-all copy must carry no marker glyphs (bullet or number) while
+//    the glyphs stay rendered. Without the NgMarkdownProse bulletBuilder
+//    fix the copy yields "•bullet one...1.first item"; these tests fail on
+//    main and pass with the fix.
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +30,7 @@ const String reply =
     'Alpha line one of the reply. Bravo line two of the reply. '
     'Charlie line three of the reply. Delta line four of the reply.\n\n'
     '- bullet one\n- bullet two\n- bullet three\n\n'
+    '1. first item\n2. second item\n3. third item\n\n'
     '```dart\nvoid main() {\n  print("echo");\n}\n```\n\n'
     'Echo line after the code fence closes the reply.';
 
@@ -61,11 +63,12 @@ Offset endHandleCenter(WidgetTester tester) {
   return center;
 }
 
-/// True once the "bullet one" list item reports an active selection span.
-bool selectionReachesBullets(WidgetTester tester) {
+/// True once the list item whose text starts with [prefix] reports an active
+/// selection span.
+bool selectionReaches(WidgetTester tester, String prefix) {
   for (final e in find.byType(RichText).evaluate()) {
     final w = e.widget as RichText;
-    if (!w.text.toPlainText().startsWith('bullet one')) continue;
+    if (!w.text.toPlainText().startsWith(prefix)) continue;
     final ro = e.renderObject! as RenderParagraph;
     if (ro.selections.isNotEmpty) return true;
   }
@@ -150,8 +153,13 @@ void main() {
   }
 
   /// Long-press a word in the reply paragraph, then drag the end handle down
-  /// into the bullet list and assert the selection followed across blocks.
-  Future<void> dragEndIntoList(WidgetTester tester, String label) async {
+  /// until the selection reaches the list item starting with [targetPrefix], and
+  /// assert the selection followed across blocks.
+  Future<void> dragEndIntoList(
+    WidgetTester tester,
+    String label, {
+    String targetPrefix = "bullet one",
+  }) async {
     final rich = find
         .byType(RichText)
         .evaluate()
@@ -161,6 +169,10 @@ void main() {
           ),
         );
     final ro = rich.renderObject! as RenderParagraph;
+    // The taller fixture can push the paragraph off the viewport fold; the
+    // long press must land on a visible caret offset.
+    ro.showOnScreen();
+    await tester.pumpAndSettle();
     final text = ro.text.toPlainText();
     final local = ro.getOffsetForCaret(
       TextPosition(offset: text.indexOf('Charlie') + 3),
@@ -176,7 +188,7 @@ void main() {
       reason: '$label: handles shown after long press',
     );
     expect(
-      selectionReachesBullets(tester),
+      selectionReaches(tester, "bullet one"),
       isFalse,
       reason: '$label: word-only selection starts above the list',
     );
@@ -186,15 +198,15 @@ void main() {
     // Drag down step by step; the selection must reach the list at some point
     // (block heights differ per layout, so stop as soon as it does).
     var reached = false;
-    for (var dy = 5.0; dy <= 150.0 && !reached; dy += 5) {
+    for (var dy = 5.0; dy <= 200.0 && !reached; dy += 5) {
       await g.moveTo(Offset(before.dx, before.dy + dy));
       await tester.pump();
-      reached = selectionReachesBullets(tester);
+      reached = selectionReaches(tester, targetPrefix);
     }
     await g.up();
     await tester.pumpAndSettle();
     expect(
-      selectionReachesBullets(tester),
+      selectionReaches(tester, targetPrefix),
       isTrue,
       reason:
           '$label: dragging the end handle down must extend the '
@@ -214,7 +226,8 @@ void main() {
     await dragEndIntoList(tester, 'two-pane');
   });
 
-  testWidgets('list markers stay out of the selection copy', (tester) async {
+  /// Installs a clipboard spy and returns the list of copied texts.
+  List<String> spyClipboard() {
     final clipboardLog = <String>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, (call) async {
@@ -223,6 +236,40 @@ void main() {
           }
           return null;
         });
+    return clipboardLog;
+  }
+
+  Future<void> tapToolbarButton(WidgetTester tester, String label) async {
+    await tester.tap(find.widgetWithText(TextButton, label).first);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('copying a dragged partial selection excludes the markers '
+      'and everything outside the selection', (tester) async {
+    final clipboardLog = spyClipboard();
+    await pumpChat(tester, twoPane: true);
+    // End the drag inside bullet two so bullet one is fully selected and
+    // everything from bullet three onward is outside the selection.
+    await dragEndIntoList(tester, 'copy-drag', targetPrefix: 'bullet two');
+    await tapToolbarButton(tester, 'Copy');
+
+    expect(clipboardLog, hasLength(1));
+    final copied = clipboardLog.single;
+    expect(copied, contains('bullet one'));
+    expect(
+      copied,
+      isNot(contains('•')),
+      reason: 'list marker glyphs must not leak into copied text',
+    );
+    // A Copy path that dumped the whole message (raw markdown, like the
+    // bubble copy icon) instead of the selection would show up here.
+    expect(copied, isNot(contains('bullet three')));
+    expect(copied, isNot(contains('Echo line after')));
+  });
+
+  testWidgets('select-all copy keeps every marker glyph out and the glyphs '
+      'stay rendered', (tester) async {
+    final clipboardLog = spyClipboard();
     await pumpChat(tester, twoPane: true);
 
     // Long-press a word in the reply, then use the selection toolbar's
@@ -236,6 +283,8 @@ void main() {
           ),
         );
     final ro = e.renderObject! as RenderParagraph;
+    ro.showOnScreen();
+    await tester.pumpAndSettle();
     final target =
         ro.localToGlobal(
           ro.getOffsetForCaret(const TextPosition(offset: 2), Rect.zero),
@@ -243,18 +292,25 @@ void main() {
         const Offset(4, 8);
     await tester.longPressAt(target);
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Select all').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Copy').first);
-    await tester.pumpAndSettle();
+    await tapToolbarButton(tester, 'Select all');
+    await tapToolbarButton(tester, 'Copy');
 
     expect(clipboardLog, hasLength(1));
     final copied = clipboardLog.single;
     expect(copied, contains('bullet one'));
+    expect(copied, contains('first item'));
     expect(
       copied,
       isNot(contains('•')),
-      reason: 'list marker glyphs must not leak into copied text',
+      reason: 'unordered marker glyphs must not leak into copied text',
     );
+    expect(
+      copied,
+      isNot(contains('1.')),
+      reason: 'ordered marker glyphs must not leak into copied text',
+    );
+    // Disabling selection must not delete the glyphs from the transcript.
+    expect(find.text('•'), findsWidgets);
+    expect(find.text('1.'), findsWidgets);
   });
 }

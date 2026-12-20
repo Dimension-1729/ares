@@ -42,6 +42,7 @@ class NgMarkdownProse extends StatelessWidget {
     final c = NgColors.of(context);
     final theme = Theme.of(context);
     final mentions = isAgentMention;
+    final listBulletStyle = NgType.body.copyWith(color: c.text);
     return MarkdownBody(
       // MarkdownBody re-parses only when its data changes: a new key makes
       // the switch take effect at once.
@@ -71,7 +72,7 @@ class NgMarkdownProse extends StatelessWidget {
           textAlign: params.style == BulletStyle.unorderedList
               ? TextAlign.center
               : TextAlign.right,
-          style: NgType.body.copyWith(color: c.text),
+          style: listBulletStyle,
         ),
       ),
       sizedImageBuilder: (image) => externalEmbed(
@@ -93,7 +94,7 @@ class NgMarkdownProse extends StatelessWidget {
       },
       styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
         p: chatTypeface(context, NgType.body.copyWith(color: c.text)),
-        listBullet: NgType.body.copyWith(color: c.text),
+        listBullet: listBulletStyle,
         h1: NgType.title.copyWith(color: c.text),
         h2: NgType.heading.copyWith(color: c.text, fontSize: 18),
         h3: NgType.heading.copyWith(color: c.text),
