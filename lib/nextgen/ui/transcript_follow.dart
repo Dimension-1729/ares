@@ -235,6 +235,12 @@ class _RenderAnchoredSliverList extends RenderSliverList {
   Object? _replyKey;
   bool _holdReply = true;
 
+  /// The held reply's first line has been pinned at the top of the viewport.
+  /// While pinned, a viewport that grows (the keyboard closing after a send)
+  /// must not drop the line below the pin until the next text growth pulls
+  /// it back — that alternation is the #577 jitter.
+  bool _holdPinned = false;
+
   bool _awayScheduled = false;
   bool _away = false;
 
@@ -279,15 +285,18 @@ class _RenderAnchoredSliverList extends RenderSliverList {
     if (replyKey != _replyKey) {
       _replyKey = replyKey;
       _holdReply = follow._armed || startInView;
+      _holdPinned = false;
       if (replyKey != null) follow._armed = false;
     }
     if (follow._recheck) {
       follow._recheck = false;
       _holdReply = startInView;
+      _holdPinned = false;
     }
     if (follow._pinEnd) {
       follow._pinEnd = false;
       _holdReply = false;
+      _holdPinned = false;
       _anchorKey = null;
     }
 
@@ -296,8 +305,12 @@ class _RenderAnchoredSliverList extends RenderSliverList {
         holdReplyStart &&
         _holdReply &&
         replyOver != null &&
-        replyOver > 0.5) {
+        (replyOver > 0.5 || (_holdPinned && replyOver < -0.5))) {
       correction = replyOver;
+      // A negative correction may never drag the end of the content past
+      // the viewport: once the whole reply fits, the bottom pin takes over.
+      if (correction < -pixels) correction = -pixels;
+      _holdPinned = true;
       // Re-measured on the next pass, at the corrected offset.
       _anchorKey = null;
     } else if (!(follow.following && atBottom)) {

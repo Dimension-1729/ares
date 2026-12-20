@@ -507,4 +507,97 @@ void main() {
     expect(_jump, findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets(
+    '#577: sending while the keyboard closes keeps the held line still',
+    (tester) async {
+      await mount(tester);
+      addTearDown(tester.view.resetViewInsets);
+
+      // Keyboard open while composing in an existing conversation.
+      tester.view.viewInsets = const FakeViewPadding(bottom: 340);
+      await _pump(tester, 4);
+
+      await tester.enterText(find.byType(TextField).last, 'Keyboard prompt');
+      await tester.pump();
+      await tester.tap(find.byTooltip('Send'));
+      await _pump(tester, 2);
+
+      // The reply streams at ~100 tok/s while the keyboard animates closed.
+      final reply = chat.reply(_line('Keyboard', 0));
+      final tops = <double>[];
+      for (var frame = 0; frame <= 40; frame++) {
+        tester.view.viewInsets = FakeViewPadding(
+          bottom: (340 - frame * 24).clamp(0, 340).toDouble(),
+        );
+        if (frame % 2 == 0 && frame ~/ 2 + 1 <= 20) {
+          reply.text = _paragraphs('Keyboard', frame ~/ 2 + 1);
+          chat.publish();
+        }
+        await tester.pump(const Duration(milliseconds: 16));
+        final first = _text(_line('Keyboard', 0));
+        if (tester.any(first)) tops.add(tester.getTopLeft(first).dy);
+      }
+
+      // Once the held line reaches the top of the transcript it must stay
+      // there: viewport growth from the closing keyboard may not push it
+      // down again until the next correction (the #577 jitter).
+      final top = _transcriptTop(tester);
+      final pinned = tops.indexWhere((t) => t >= top && t <= top + 40);
+      expect(
+        pinned,
+        greaterThanOrEqualTo(0),
+        reason: 'reply start never held: $tops',
+      );
+      for (var i = pinned + 1; i < tops.length; i++) {
+        expect(
+          tops[i],
+          lessThanOrEqualTo(tops[i - 1] + 0.5),
+          reason: 'frame $i moved back down: $tops',
+        );
+      }
+      expect(tops.last, inInclusiveRange(top, top + 40));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    '#577: a reply shorter than the full viewport never overscrolls past '
+    'the end',
+    (tester) async {
+      await mount(tester);
+      addTearDown(tester.view.resetViewInsets);
+
+      // Keyboard open while composing in an existing conversation.
+      tester.view.viewInsets = const FakeViewPadding(bottom: 340);
+      await _pump(tester, 4);
+
+      await tester.enterText(find.byType(TextField).last, 'Short prompt');
+      await tester.pump();
+      await tester.tap(find.byTooltip('Send'));
+      await _pump(tester, 2);
+
+      // The reply outgrows the keyboard-open viewport but ends shorter
+      // than the full viewport: the pin must release at the end instead of
+      // overscrolling into a blank gap below the last message.
+      final reply = chat.reply(_line('Short', 0));
+      for (var frame = 0; frame <= 40; frame++) {
+        tester.view.viewInsets = FakeViewPadding(
+          bottom: (340 - frame * 24).clamp(0, 340).toDouble(),
+        );
+        if (frame % 2 == 0 && frame ~/ 2 + 1 <= 4) {
+          reply.text = _paragraphs('Short', frame ~/ 2 + 1);
+          chat.publish();
+        }
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(
+          _scroll(tester).position.pixels,
+          greaterThanOrEqualTo(-0.5),
+          reason: 'frame $frame overscrolled past the end',
+        );
+      }
+      expect(_scroll(tester).position.pixels, lessThanOrEqualTo(0.5));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }
