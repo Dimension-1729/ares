@@ -26,10 +26,10 @@ const _truncatedNotice =
 SavedConnection _ngConnection(String id) => SavedConnection(
   id: id,
   label: 'Home $id',
-  host: '10.0.0.5',
+  host: '198.51.100.5',
   port: 9119,
   apiKey: 'k',
-  desktopGatewayUrl: 'http://10.0.0.5:9119',
+  desktopGatewayUrl: 'http://198.51.100.5:9119',
   singleLogin: true,
   signInMethod: 'none',
 );
@@ -50,7 +50,7 @@ String _page(int target) {
 
 class _Files extends RemoteFilesClient {
   _Files(this.html, {this.truncated = false})
-    : super(dashboard: DashboardClient(host: '10.0.0.5', port: 9119));
+    : super(dashboard: DashboardClient(host: '198.51.100.5', port: 9119));
 
   final String html;
   final bool truncated;

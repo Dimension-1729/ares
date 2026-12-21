@@ -107,10 +107,10 @@ class _Gateway extends NextGenGateway {
 final _nextGenConnection = SavedConnection(
   id: 'c1',
   label: 'Home',
-  host: '10.0.0.5',
+  host: '198.51.100.5',
   port: 9119,
   apiKey: '',
-  desktopGatewayUrl: 'http://10.0.0.5:9119',
+  desktopGatewayUrl: 'http://198.51.100.5:9119',
   singleLogin: true,
   signInMethod: 'none',
 );

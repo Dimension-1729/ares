@@ -77,10 +77,12 @@ extension HostTerminalSocket on DashboardClient {
 /// A workspace or host-terminal origin must be HTTPS, or plain HTTP on
 /// loopback or on a private-network IPv4 literal, with no credentials, query
 /// or fragment. Named plain-HTTP hosts may resolve anywhere, so they stay
-/// excluded; IP literals inside the owner's own network (RFC1918 or a
-/// Tailscale/CGNAT 100.64.0.0/10 address) sit behind the same trust boundary
-/// the loopback exception already assumes, and are what the app's own docs
-/// recommend for LAN and tailnet connections.
+/// excluded; strict IPv4 literals inside the owner's own network (RFC1918 or
+/// the CGNAT 100.64.0.0/10 space Tailscale uses) match what the app's own
+/// docs recommend for LAN and tailnet connections. The trust model here is
+/// "the owner's network is trusted" — unlike loopback these addresses cross
+/// shared media, and 100.64/10 is shared space rather than the owner's LAN
+/// per se.
 bool secureHostTerminalOrigin(String baseUrl) {
   final base = Uri.tryParse(baseUrl);
   if (base == null ||
@@ -95,26 +97,20 @@ bool secureHostTerminalOrigin(String baseUrl) {
   return loopback.contains(base.host) || _privateIPv4Literal(base.host);
 }
 
-/// True for a dotted-quad IPv4 literal inside 10/8, 172.16/12, 192.168/16 or
-/// 100.64/10 (CGNAT, and therefore Tailscale). Anything else — including a
-/// hostname or an IPv6 literal — is false.
+/// True for a strict IPv4 literal inside 10/8, 172.16/12, 192.168/16 or
+/// 100.64/10. [InternetAddress.tryParse] is the point: it rejects the
+/// leading-zero and out-of-range shapes whose text looks private but whose
+/// resolution is not (`010.8.8.8` becomes octal 8.8.8.8 at dial time,
+/// `10.0.0.256` and a trailing dot simply fail to parse). Hostnames, IPv6
+/// literals and anything else return false.
 bool _privateIPv4Literal(String host) {
-  final m = RegExp(
-        r'^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$',
-      ).firstMatch(host) ??
-      (host.startsWith('[') && host.endsWith(']')
-          ? RegExp(
-              r'^\[(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\]$',
-            ).firstMatch(host)
-          : null);
-  if (m == null) return false;
-  final a = int.parse(m.group(1)!);
-  final b = int.parse(m.group(2)!);
-  if (a > 255 || b > 255) return false;
-  if (a == 10) return true;
-  if (a == 172 && b >= 16 && b <= 31) return true;
-  if (a == 192 && b == 168) return true;
-  if (a == 100 && b >= 64 && b <= 127) return true;
+  final addr = InternetAddress.tryParse(host);
+  if (addr == null || addr.type != InternetAddressType.IPv4) return false;
+  final o = addr.rawAddress;
+  if (o[0] == 10) return true;
+  if (o[0] == 172 && o[1] >= 16 && o[1] <= 31) return true;
+  if (o[0] == 192 && o[1] == 168) return true;
+  if (o[0] == 100 && o[1] >= 64 && o[1] <= 127) return true;
   return false;
 }
 

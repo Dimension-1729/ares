@@ -36,10 +36,10 @@ const _frameBudgetMs = 50;
 SavedConnection _connection(String id) => SavedConnection(
   id: id,
   label: 'Home $id',
-  host: '10.0.0.5',
+  host: '198.51.100.5',
   port: 9119,
   apiKey: 'k',
-  desktopGatewayUrl: 'http://10.0.0.5:9119',
+  desktopGatewayUrl: 'http://198.51.100.5:9119',
   singleLogin: true,
   signInMethod: 'none',
 );
@@ -56,7 +56,7 @@ int _coldMs(void Function() warm, void Function() body) {
 
 class _WidgetFiles extends RemoteFilesClient {
   _WidgetFiles(this.html)
-    : super(dashboard: DashboardClient(host: '10.0.0.5', port: 9119));
+    : super(dashboard: DashboardClient(host: '198.51.100.5', port: 9119));
 
   final String html;
 
